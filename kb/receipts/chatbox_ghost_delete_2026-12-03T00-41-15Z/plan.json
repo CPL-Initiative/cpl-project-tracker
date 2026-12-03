@@ -1,0 +1,4075 @@
+{
+ "_about": "Ghost rows of chatbox_credentials: live rows whose unified_title the sync would not upsert from the reference (exact strings). Sam, Open Asks Sheet 183 card 6, 2026-11-12: \"delete\". Built by kb/_chatbox_ghost_delete.py plan; nothing was deleted by this file.",
+ "README": "Undo: dispatch .github/workflows/chatbox-ghost-delete.yml with mode=undo and plan_dir=<this directory>, or run SUPABASE_SERVICE_KEY=... python3 kb/_chatbox_ghost_delete.py undo --plan <this directory>. It re-inserts each before-row in plan.json that is absent (INSERT ... ON CONFLICT DO NOTHING, so a title the sync re-created stays as the sync wrote it), then files undone.json from a fresh read.",
+ "stamp": "2026-12-03T00-41-15Z",
+ "planned_at": "2026-12-03T00:41:15Z",
+ "table": "chatbox_credentials",
+ "reference": {
+  "path": "credential_reference_data.js",
+  "sha256": "ed7047ad9dd0b226d136bf712ac722b38ba33f255ecac31120640b2c66102dbc",
+  "generated_at": "2026-12-02T03:30:44+00:00",
+  "titles": 2950
+ },
+ "live_count": 3039,
+ "ghost_count": 89,
+ "ghost_share": 0.0293,
+ "guards": {
+  "max_share": 0.15,
+  "min_reference": 2000,
+  "apply_would_refuse_share": false
+ },
+ "columns": [
+  "adopter_colleges",
+  "applied_credits",
+  "ccc_rec",
+  "conf_title",
+  "cpl_types",
+  "curated_at",
+  "curated_by",
+  "discipline",
+  "eligible_credits",
+  "gen_rec",
+  "has_local",
+  "in_review_credits",
+  "issuer",
+  "n_articulation_lines",
+  "potential_colleges",
+  "raw_variants",
+  "search_text",
+  "served_suppressed",
+  "source_generated_at",
+  "statewide",
+  "students_served",
+  "synced_at",
+  "top_code",
+  "trainer",
+  "transcribed_credits",
+  "unified_title"
+ ],
+ "columns_differ_from_expected": [],
+ "alias_summary": {
+  "with_alias_to_a_reference_title": 84,
+  "without_alias": 5,
+  "exact_name_lost": 5
+ },
+ "aliases": {
+  "Adv ESL: Writing/Grammar": {
+   "alias_to": "Adv ESL: Writing and Grammar",
+   "alias_of": [
+    "Adv ESL: Writing and Grammar"
+   ],
+   "successors": [
+    "Adv ESL: Writing and Grammar"
+   ],
+   "exact_name_answered_by": [
+    "Adv ESL: Writing and Grammar"
+   ]
+  },
+  "Advanced Desserts and Pastry/Chocolate/Sugar": {
+   "alias_to": "Advanced Desserts and Pastry, Chocolate, and Sugar",
+   "alias_of": [
+    "Advanced Desserts and Pastry, Chocolate, and Sugar"
+   ],
+   "successors": [
+    "Advanced Desserts and Pastry, Chocolate, and Sugar"
+   ],
+   "exact_name_answered_by": [
+    "Advanced Desserts and Pastry, Chocolate, and Sugar"
+   ]
+  },
+  "Agricultural Business and Technology": {
+   "alias_to": null,
+   "alias_of": [
+    "Food Safety Management",
+    "Introduction to Food Microbiology"
+   ],
+   "successors": [
+    "Food Safety Management",
+    "Introduction to Food Microbiology"
+   ],
+   "exact_name_answered_by": [
+    "Food Safety Management",
+    "Introduction to Food Microbiology"
+   ]
+  },
+  "Arboriculture/Urban Forestry": {
+   "alias_to": "Arboriculture and Urban Forestry",
+   "alias_of": [
+    "Arboriculture and Urban Forestry"
+   ],
+   "successors": [
+    "Arboriculture and Urban Forestry"
+   ],
+   "exact_name_answered_by": [
+    "Arboriculture and Urban Forestry"
+   ]
+  },
+  "Architecture/Green Design: Implementation using AutoCAD": {
+   "alias_to": "Architecture and Green Design: Implementation using AutoCAD",
+   "alias_of": [
+    "Architecture and Green Design: Implementation using AutoCAD"
+   ],
+   "successors": [
+    "Architecture and Green Design: Implementation using AutoCAD"
+   ],
+   "exact_name_answered_by": [
+    "Architecture and Green Design: Implementation using AutoCAD"
+   ]
+  },
+  "Architecture/Green Design: Planning and Construction": {
+   "alias_to": "Architecture and Green Design: Planning and Construction",
+   "alias_of": [
+    "Architecture and Green Design: Planning and Construction"
+   ],
+   "successors": [
+    "Architecture and Green Design: Planning and Construction"
+   ],
+   "exact_name_answered_by": [
+    "Architecture and Green Design: Planning and Construction"
+   ]
+  },
+  "Architecture/Green Design: Principles and Practices": {
+   "alias_to": "Architecture and Green Design: Principles and Practices",
+   "alias_of": [
+    "Architecture and Green Design: Principles and Practices"
+   ],
+   "successors": [
+    "Architecture and Green Design: Principles and Practices"
+   ],
+   "exact_name_answered_by": [
+    "Architecture and Green Design: Principles and Practices"
+   ]
+  },
+  "Autodesk Certified User/Professional — AutoCAD": {
+   "alias_to": "Autodesk Certified User and Professional — AutoCAD",
+   "alias_of": [
+    "Autodesk Certified User and Professional — AutoCAD"
+   ],
+   "successors": [
+    "Autodesk Certified User and Professional — AutoCAD"
+   ],
+   "exact_name_answered_by": [
+    "Autodesk Certified User and Professional — AutoCAD"
+   ]
+  },
+  "Autodesk Certified User/Professional — Revit Architecture": {
+   "alias_to": "Autodesk Certified User and Professional — Revit Architecture",
+   "alias_of": [
+    "Autodesk Certified User and Professional — Revit Architecture"
+   ],
+   "successors": [
+    "Autodesk Certified User and Professional — Revit Architecture"
+   ],
+   "exact_name_answered_by": [
+    "Autodesk Certified User and Professional — Revit Architecture"
+   ]
+  },
+  "Building Automation System (BAS) Certification — Manufacturer/Vendor": {
+   "alias_to": "Building Automation System (BAS) Certification — Manufacturer and Vendor",
+   "alias_of": [
+    "Building Automation System (BAS) Certification — Manufacturer and Vendor"
+   ],
+   "successors": [
+    "Building Automation System (BAS) Certification — Manufacturer and Vendor"
+   ],
+   "exact_name_answered_by": [
+    "Building Automation System (BAS) Certification — Manufacturer and Vendor"
+   ]
+  },
+  "Calculations in Water/Wastewater Technology": {
+   "alias_to": "Calculations in Water and Wastewater Technology",
+   "alias_of": [
+    "Calculations in Water and Wastewater Technology"
+   ],
+   "successors": [
+    "Calculations in Water and Wastewater Technology"
+   ],
+   "exact_name_answered_by": [
+    "Calculations in Water and Wastewater Technology"
+   ]
+  },
+  "Carpenters Apprenticeship — Drywall/Lather": {
+   "alias_to": "Carpenters Apprenticeship — Drywall and Lather",
+   "alias_of": [
+    "Carpenters Apprenticeship — Drywall and Lather"
+   ],
+   "successors": [
+    "Carpenters Apprenticeship — Drywall and Lather"
+   ],
+   "exact_name_answered_by": [
+    "Carpenters Apprenticeship — Drywall and Lather"
+   ]
+  },
+  "Carpenters Apprenticeship — Drywall/Lather Journeyperson": {
+   "alias_to": "Carpenters Apprenticeship — Drywall and Lather Journeyperson",
+   "alias_of": [
+    "Carpenters Apprenticeship — Drywall and Lather Journeyperson"
+   ],
+   "successors": [
+    "Carpenters Apprenticeship — Drywall and Lather Journeyperson"
+   ],
+   "exact_name_answered_by": [
+    "Carpenters Apprenticeship — Drywall and Lather Journeyperson"
+   ]
+  },
+  "Carpenters Apprenticeship — Drywall/Lather Year 1": {
+   "alias_to": "Carpenters Apprenticeship — Drywall and Lather Year 1",
+   "alias_of": [
+    "Carpenters Apprenticeship — Drywall and Lather Year 1"
+   ],
+   "successors": [
+    "Carpenters Apprenticeship — Drywall and Lather Year 1"
+   ],
+   "exact_name_answered_by": [
+    "Carpenters Apprenticeship — Drywall and Lather Year 1"
+   ]
+  },
+  "Carpenters Apprenticeship — Drywall/Lather Year 2": {
+   "alias_to": "Carpenters Apprenticeship — Drywall and Lather Year 2",
+   "alias_of": [
+    "Carpenters Apprenticeship — Drywall and Lather Year 2"
+   ],
+   "successors": [
+    "Carpenters Apprenticeship — Drywall and Lather Year 2"
+   ],
+   "exact_name_answered_by": [
+    "Carpenters Apprenticeship — Drywall and Lather Year 2"
+   ]
+  },
+  "Carpenters Apprenticeship — Drywall/Lather Year 3": {
+   "alias_to": "Carpenters Apprenticeship — Drywall and Lather Year 3",
+   "alias_of": [
+    "Carpenters Apprenticeship — Drywall and Lather Year 3"
+   ],
+   "successors": [
+    "Carpenters Apprenticeship — Drywall and Lather Year 3"
+   ],
+   "exact_name_answered_by": [
+    "Carpenters Apprenticeship — Drywall and Lather Year 3"
+   ]
+  },
+  "Carpenters Apprenticeship — Drywall/Lather Year 4": {
+   "alias_to": "Carpenters Apprenticeship — Drywall and Lather Year 4",
+   "alias_of": [
+    "Carpenters Apprenticeship — Drywall and Lather Year 4"
+   ],
+   "successors": [
+    "Carpenters Apprenticeship — Drywall and Lather Year 4"
+   ],
+   "exact_name_answered_by": [
+    "Carpenters Apprenticeship — Drywall and Lather Year 4"
+   ]
+  },
+  "CCDET Clean Truck-Check & HD Safety/Pollution Certifications": {
+   "alias_to": "CCDET Clean Truck-Check & HD Safety and Pollution Certifications",
+   "alias_of": [
+    "CCDET Clean Truck-Check & HD Safety and Pollution Certifications"
+   ],
+   "successors": [
+    "CCDET Clean Truck-Check & HD Safety and Pollution Certifications"
+   ],
+   "exact_name_answered_by": [
+    "CCDET Clean Truck-Check & HD Safety and Pollution Certifications"
+   ]
+  },
+  "Concealed/Glue-Up/Staple-Up Ceiling Systems": {
+   "alias_to": "Concealed, Glue-Up, and Staple-Up Ceiling Systems",
+   "alias_of": [
+    "Concealed, Glue-Up, and Staple-Up Ceiling Systems"
+   ],
+   "successors": [
+    "Concealed, Glue-Up, and Staple-Up Ceiling Systems"
+   ],
+   "exact_name_answered_by": [
+    "Concealed, Glue-Up, and Staple-Up Ceiling Systems"
+   ]
+  },
+  "Confined Space Rescue Operations/Technician": {
+   "alias_to": "Confined Space Rescue Operations and Technician",
+   "alias_of": [
+    "Confined Space Rescue Operations and Technician"
+   ],
+   "successors": [
+    "Confined Space Rescue Operations and Technician"
+   ],
+   "exact_name_answered_by": [
+    "Confined Space Rescue Operations and Technician"
+   ]
+  },
+  "Diesel Electrical/Electronic Systems": {
+   "alias_to": "Diesel Electrical and Electronic Systems",
+   "alias_of": [
+    "Diesel Electrical and Electronic Systems"
+   ],
+   "successors": [
+    "Diesel Electrical and Electronic Systems"
+   ],
+   "exact_name_answered_by": [
+    "Diesel Electrical and Electronic Systems"
+   ]
+  },
+  "Doors, Windows, Exterior Systems/Building Documents": {
+   "alias_to": "Doors, Windows, Exterior Systems and Building Documents",
+   "alias_of": [
+    "Doors, Windows, Exterior Systems and Building Documents"
+   ],
+   "successors": [
+    "Doors, Windows, Exterior Systems and Building Documents"
+   ],
+   "exact_name_answered_by": [
+    "Doors, Windows, Exterior Systems and Building Documents"
+   ]
+  },
+  "Education / Careers in Education Intermediate": {
+   "alias_to": "Education and Careers in Education Intermediate",
+   "alias_of": [
+    "Education and Careers in Education Intermediate"
+   ],
+   "successors": [
+    "Education and Careers in Education Intermediate"
+   ],
+   "exact_name_answered_by": [
+    "Education and Careers in Education Intermediate"
+   ]
+  },
+  "Electrical/Electronic Systems (ASE A6 standards)": {
+   "alias_to": null,
+   "alias_of": [],
+   "successors": [],
+   "exact_name_answered_by": []
+  },
+  "Elementary French I": {
+   "alias_to": null,
+   "alias_of": [
+    "Elementary French 1"
+   ],
+   "successors": [
+    "Elementary French 1"
+   ],
+   "exact_name_answered_by": [
+    "Elementary French 1"
+   ]
+  },
+  "Emergency Medical Response — CPR Pro/Healthcare Provider": {
+   "alias_to": "Emergency Medical Response — CPR Pro and Healthcare Provider",
+   "alias_of": [
+    "Emergency Medical Response — CPR Pro and Healthcare Provider"
+   ],
+   "successors": [
+    "Emergency Medical Response — CPR Pro and Healthcare Provider"
+   ],
+   "exact_name_answered_by": [
+    "Emergency Medical Response — CPR Pro and Healthcare Provider"
+   ]
+  },
+  "ESL - Comprehensive I": {
+   "alias_to": null,
+   "alias_of": [],
+   "successors": [],
+   "exact_name_answered_by": []
+  },
+  "ESL - Comprehensive V": {
+   "alias_to": null,
+   "alias_of": [],
+   "successors": [],
+   "exact_name_answered_by": []
+  },
+  "Exterior/Advanced Fire Control System and Partitions": {
+   "alias_to": "Exterior and Advanced Fire Control System and Partitions",
+   "alias_of": [
+    "Exterior and Advanced Fire Control System and Partitions"
+   ],
+   "successors": [
+    "Exterior and Advanced Fire Control System and Partitions"
+   ],
+   "exact_name_answered_by": [
+    "Exterior and Advanced Fire Control System and Partitions"
+   ]
+  },
+  "Fire Control 4A — Ignitable Liquids and Gases Awareness/Operations": {
+   "alias_to": "Fire Control 4A — Ignitable Liquids and Gases Awareness and Operations",
+   "alias_of": [
+    "Fire Control 4A — Ignitable Liquids and Gases Awareness and Operations"
+   ],
+   "successors": [
+    "Fire Control 4A — Ignitable Liquids and Gases Awareness and Operations"
+   ],
+   "exact_name_answered_by": [
+    "Fire Control 4A — Ignitable Liquids and Gases Awareness and Operations"
+   ]
+  },
+  "Fuel Systems/Emission Controls": {
+   "alias_to": "Fuel Systems and Emission Controls",
+   "alias_of": [
+    "Fuel Systems and Emission Controls"
+   ],
+   "successors": [
+    "Fuel Systems and Emission Controls"
+   ],
+   "exact_name_answered_by": [
+    "Fuel Systems and Emission Controls"
+   ]
+  },
+  "Hairstyling Services/Haircutting 2": {
+   "alias_to": "Hairstyling Services and Haircutting 2",
+   "alias_of": [
+    "Hairstyling Services and Haircutting 2"
+   ],
+   "successors": [
+    "Hairstyling Services and Haircutting 2"
+   ],
+   "exact_name_answered_by": [
+    "Hairstyling Services and Haircutting 2"
+   ]
+  },
+  "HAZWOPER First Responder Awareness/Operations": {
+   "alias_to": "HAZWOPER First Responder Awareness and Operations",
+   "alias_of": [
+    "HAZWOPER First Responder Awareness and Operations"
+   ],
+   "successors": [
+    "HAZWOPER First Responder Awareness and Operations"
+   ],
+   "exact_name_answered_by": [
+    "HAZWOPER First Responder Awareness and Operations"
+   ]
+  },
+  "Heavy/Medium Duty Truck Technology Apprenticeship": {
+   "alias_to": "Heavy and Medium Duty Truck Technology Apprenticeship",
+   "alias_of": [
+    "Heavy and Medium Duty Truck Technology Apprenticeship"
+   ],
+   "successors": [
+    "Heavy and Medium Duty Truck Technology Apprenticeship"
+   ],
+   "exact_name_answered_by": [
+    "Heavy and Medium Duty Truck Technology Apprenticeship"
+   ]
+  },
+  "Hydraulics/Pneumatics": {
+   "alias_to": "Hydraulics and Pneumatics",
+   "alias_of": [
+    "Hydraulics and Pneumatics"
+   ],
+   "successors": [
+    "Hydraulics and Pneumatics"
+   ],
+   "exact_name_answered_by": [
+    "Hydraulics and Pneumatics"
+   ]
+  },
+  "Infant/Toddler Practicum": {
+   "alias_to": "Infant and Toddler Practicum",
+   "alias_of": [
+    "Infant and Toddler Practicum"
+   ],
+   "successors": [
+    "Infant and Toddler Practicum"
+   ],
+   "exact_name_answered_by": [
+    "Infant and Toddler Practicum"
+   ]
+  },
+  "Introduction to Engineering Design/Graphics": {
+   "alias_to": "Introduction to Engineering Design and Graphics",
+   "alias_of": [
+    "Introduction to Engineering Design and Graphics"
+   ],
+   "successors": [
+    "Introduction to Engineering Design and Graphics"
+   ],
+   "exact_name_answered_by": [
+    "Introduction to Engineering Design and Graphics"
+   ]
+  },
+  "Introduction to UNIX/Linux": {
+   "alias_to": "Introduction to UNIX and Linux",
+   "alias_of": [
+    "Introduction to UNIX and Linux"
+   ],
+   "successors": [
+    "Introduction to UNIX and Linux"
+   ],
+   "exact_name_answered_by": [
+    "Introduction to UNIX and Linux"
+   ]
+  },
+  "Ironworker Apprenticeship — OSHA 30/Extension Review": {
+   "alias_to": "Ironworker Apprenticeship — OSHA 30 and Extension Review",
+   "alias_of": [
+    "Ironworker Apprenticeship — OSHA 30 and Extension Review"
+   ],
+   "successors": [
+    "Ironworker Apprenticeship — OSHA 30 and Extension Review"
+   ],
+   "exact_name_answered_by": [
+    "Ironworker Apprenticeship — OSHA 30 and Extension Review"
+   ]
+  },
+  "Journeyman Certificate- Apprenticeship Carpentry, Drywall/Lather": {
+   "alias_to": "Journeyman Certificate- Apprenticeship Carpentry, Drywall and Lather",
+   "alias_of": [
+    "Journeyman Certificate- Apprenticeship Carpentry, Drywall and Lather"
+   ],
+   "successors": [
+    "Journeyman Certificate- Apprenticeship Carpentry, Drywall and Lather"
+   ],
+   "exact_name_answered_by": [
+    "Journeyman Certificate- Apprenticeship Carpentry, Drywall and Lather"
+   ]
+  },
+  "Journeyman Certificate- Apprenticeship Carpentry, Drywall/Lather (Interior Systems)": {
+   "alias_to": "Journeyman Certificate- Apprenticeship Carpentry, Drywall and Lather (Interior Systems)",
+   "alias_of": [
+    "Journeyman Certificate- Apprenticeship Carpentry, Drywall and Lather (Interior Systems)"
+   ],
+   "successors": [
+    "Journeyman Certificate- Apprenticeship Carpentry, Drywall and Lather (Interior Systems)"
+   ],
+   "exact_name_answered_by": [
+    "Journeyman Certificate- Apprenticeship Carpentry, Drywall and Lather (Interior Systems)"
+   ]
+  },
+  "Layout/Leveling Construction Site Practice": {
+   "alias_to": "Layout and Leveling Construction Site Practice",
+   "alias_of": [
+    "Layout and Leveling Construction Site Practice"
+   ],
+   "successors": [
+    "Layout and Leveling Construction Site Practice"
+   ],
+   "exact_name_answered_by": [
+    "Layout and Leveling Construction Site Practice"
+   ]
+  },
+  "Maternal/Newborn Nursing Care": {
+   "alias_to": "Maternal and Newborn Nursing Care",
+   "alias_of": [
+    "Maternal and Newborn Nursing Care"
+   ],
+   "successors": [
+    "Maternal and Newborn Nursing Care"
+   ],
+   "exact_name_answered_by": [
+    "Maternal and Newborn Nursing Care"
+   ]
+  },
+  "Mathematics for Drywall/Lathers": {
+   "alias_to": "Mathematics for Drywall and Lathers",
+   "alias_of": [
+    "Mathematics for Drywall and Lathers"
+   ],
+   "successors": [
+    "Mathematics for Drywall and Lathers"
+   ],
+   "exact_name_answered_by": [
+    "Mathematics for Drywall and Lathers"
+   ]
+  },
+  "Mechanical Design I": {
+   "alias_to": null,
+   "alias_of": [],
+   "successors": [],
+   "exact_name_answered_by": []
+  },
+  "Music Theory I": {
+   "alias_to": null,
+   "alias_of": [
+    "Music Theory 1"
+   ],
+   "successors": [
+    "Music Theory 1"
+   ],
+   "exact_name_answered_by": [
+    "Music Theory 1"
+   ]
+  },
+  "NCCER Commercial Electrician Level 4/Journey Level": {
+   "alias_to": "NCCER Commercial Electrician Level 4 and Journey Level",
+   "alias_of": [
+    "NCCER Commercial Electrician Level 4 and Journey Level"
+   ],
+   "successors": [
+    "NCCER Commercial Electrician Level 4 and Journey Level"
+   ],
+   "exact_name_answered_by": [
+    "NCCER Commercial Electrician Level 4 and Journey Level"
+   ]
+  },
+  "NCCER Industrial Electrician Level 4/Journey Level": {
+   "alias_to": "NCCER Industrial Electrician Level 4 and Journey Level",
+   "alias_of": [
+    "NCCER Industrial Electrician Level 4 and Journey Level"
+   ],
+   "successors": [
+    "NCCER Industrial Electrician Level 4 and Journey Level"
+   ],
+   "exact_name_answered_by": [
+    "NCCER Industrial Electrician Level 4 and Journey Level"
+   ]
+  },
+  "News Production III": {
+   "alias_to": null,
+   "alias_of": [],
+   "successors": [],
+   "exact_name_answered_by": []
+  },
+  "Nursing Skills/Clinical Simulation Laboratory Beginning": {
+   "alias_to": "Nursing Skills and Clinical Simulation Laboratory Beginning",
+   "alias_of": [
+    "Nursing Skills and Clinical Simulation Laboratory Beginning"
+   ],
+   "successors": [
+    "Nursing Skills and Clinical Simulation Laboratory Beginning"
+   ],
+   "exact_name_answered_by": [
+    "Nursing Skills and Clinical Simulation Laboratory Beginning"
+   ]
+  },
+  "Oil/Acrylic Painting: Beginning 1": {
+   "alias_to": "Oil and Acrylic Painting: Beginning 1",
+   "alias_of": [
+    "Oil and Acrylic Painting: Beginning 1"
+   ],
+   "successors": [
+    "Oil and Acrylic Painting: Beginning 1"
+   ],
+   "exact_name_answered_by": [
+    "Oil and Acrylic Painting: Beginning 1"
+   ]
+  },
+  "Practical PC and Career Technologies": {
+   "alias_to": null,
+   "alias_of": [
+    "Practical PC & Career Technologies"
+   ],
+   "successors": [
+    "Practical PC & Career Technologies"
+   ],
+   "exact_name_answered_by": [
+    "Practical PC & Career Technologies"
+   ]
+  },
+  "Prefab/Sound Panels": {
+   "alias_to": "Prefab and Sound Panels",
+   "alias_of": [
+    "Prefab and Sound Panels"
+   ],
+   "successors": [
+    "Prefab and Sound Panels"
+   ],
+   "exact_name_answered_by": [
+    "Prefab and Sound Panels"
+   ]
+  },
+  "Principles of Infant/Toddler Caregiving": {
+   "alias_to": "Principles of Infant and Toddler Caregiving",
+   "alias_of": [
+    "Principles of Infant and Toddler Caregiving"
+   ],
+   "successors": [
+    "Principles of Infant and Toddler Caregiving"
+   ],
+   "exact_name_answered_by": [
+    "Principles of Infant and Toddler Caregiving"
+   ]
+  },
+  "Principles of Power Mechanics/Small Engines": {
+   "alias_to": "Principles of Power Mechanics and Small Engines",
+   "alias_of": [
+    "Principles of Power Mechanics and Small Engines"
+   ],
+   "successors": [
+    "Principles of Power Mechanics and Small Engines"
+   ],
+   "exact_name_answered_by": [
+    "Principles of Power Mechanics and Small Engines"
+   ]
+  },
+  "Spanish/English Linguistics Analysis": {
+   "alias_to": "Spanish and English Linguistics Analysis",
+   "alias_of": [
+    "Spanish and English Linguistics Analysis"
+   ],
+   "successors": [
+    "Spanish and English Linguistics Analysis"
+   ],
+   "exact_name_answered_by": [
+    "Spanish and English Linguistics Analysis"
+   ]
+  },
+  "Standard First Aid/CPR/AED": {
+   "alias_to": "Standard First Aid, CPR, and AED",
+   "alias_of": [
+    "Standard First Aid, CPR, and AED"
+   ],
+   "successors": [
+    "Standard First Aid, CPR, and AED"
+   ],
+   "exact_name_answered_by": [
+    "Standard First Aid, CPR, and AED"
+   ]
+  },
+  "Tool/Equipment Applications — Emergency Response Procedures": {
+   "alias_to": "Tool and Equipment Applications — Emergency Response Procedures",
+   "alias_of": [
+    "Tool and Equipment Applications — Emergency Response Procedures"
+   ],
+   "successors": [
+    "Tool and Equipment Applications — Emergency Response Procedures"
+   ],
+   "exact_name_answered_by": [
+    "Tool and Equipment Applications — Emergency Response Procedures"
+   ]
+  },
+  "Tool/Equipment Applications — Fall Protection": {
+   "alias_to": "Tool and Equipment Applications — Fall Protection",
+   "alias_of": [
+    "Tool and Equipment Applications — Fall Protection"
+   ],
+   "successors": [
+    "Tool and Equipment Applications — Fall Protection"
+   ],
+   "exact_name_answered_by": [
+    "Tool and Equipment Applications — Fall Protection"
+   ]
+  },
+  "Transit Level/Laser": {
+   "alias_to": "Transit Level and Laser",
+   "alias_of": [
+    "Transit Level and Laser"
+   ],
+   "successors": [
+    "Transit Level and Laser"
+   ],
+   "exact_name_answered_by": [
+    "Transit Level and Laser"
+   ]
+  },
+  "UA Local 342 Plumbers/Pipefitters Apprenticeship — SHME 100": {
+   "alias_to": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 100",
+   "alias_of": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 100"
+   ],
+   "successors": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 100"
+   ],
+   "exact_name_answered_by": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 100"
+   ]
+  },
+  "UA Local 342 Plumbers/Pipefitters Apprenticeship — SHME 101": {
+   "alias_to": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 101",
+   "alias_of": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 101"
+   ],
+   "successors": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 101"
+   ],
+   "exact_name_answered_by": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 101"
+   ]
+  },
+  "UA Local 342 Plumbers/Pipefitters Apprenticeship — SHME 110": {
+   "alias_to": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 110",
+   "alias_of": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 110"
+   ],
+   "successors": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 110"
+   ],
+   "exact_name_answered_by": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 110"
+   ]
+  },
+  "UA Local 342 Plumbers/Pipefitters Apprenticeship — SHME 111": {
+   "alias_to": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 111",
+   "alias_of": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 111"
+   ],
+   "successors": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 111"
+   ],
+   "exact_name_answered_by": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 111"
+   ]
+  },
+  "UA Local 342 Plumbers/Pipefitters Apprenticeship — SHME 120": {
+   "alias_to": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 120",
+   "alias_of": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 120"
+   ],
+   "successors": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 120"
+   ],
+   "exact_name_answered_by": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 120"
+   ]
+  },
+  "UA Local 342 Plumbers/Pipefitters Apprenticeship — SHME 121": {
+   "alias_to": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 121",
+   "alias_of": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 121"
+   ],
+   "successors": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 121"
+   ],
+   "exact_name_answered_by": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 121"
+   ]
+  },
+  "UA Local 342 Plumbers/Pipefitters Apprenticeship — SHME 130": {
+   "alias_to": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 130",
+   "alias_of": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 130"
+   ],
+   "successors": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 130"
+   ],
+   "exact_name_answered_by": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 130"
+   ]
+  },
+  "UA Local 342 Plumbers/Pipefitters Apprenticeship — SHME 131": {
+   "alias_to": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 131",
+   "alias_of": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 131"
+   ],
+   "successors": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 131"
+   ],
+   "exact_name_answered_by": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 131"
+   ]
+  },
+  "UA Local 342 Plumbers/Pipefitters Apprenticeship — SHME 140": {
+   "alias_to": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 140",
+   "alias_of": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 140"
+   ],
+   "successors": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 140"
+   ],
+   "exact_name_answered_by": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 140"
+   ]
+  },
+  "UA Local 342 Plumbers/Pipefitters Apprenticeship — SHME 141": {
+   "alias_to": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 141",
+   "alias_of": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 141"
+   ],
+   "successors": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 141"
+   ],
+   "exact_name_answered_by": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 141"
+   ]
+  },
+  "UA Local 342 Plumbers/Pipefitters Apprenticeship — SHME 150": {
+   "alias_to": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 150",
+   "alias_of": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 150"
+   ],
+   "successors": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 150"
+   ],
+   "exact_name_answered_by": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 150"
+   ]
+  },
+  "UA Local 342 Plumbers/Pipefitters Apprenticeship — SHME 151": {
+   "alias_to": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 151",
+   "alias_of": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 151"
+   ],
+   "successors": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 151"
+   ],
+   "exact_name_answered_by": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 151"
+   ]
+  },
+  "UA Local 342 Plumbers/Pipefitters Apprenticeship — SMTEC 100": {
+   "alias_to": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 100",
+   "alias_of": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 100"
+   ],
+   "successors": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 100"
+   ],
+   "exact_name_answered_by": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 100"
+   ]
+  },
+  "UA Local 342 Plumbers/Pipefitters Apprenticeship — SMTEC 101": {
+   "alias_to": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 101",
+   "alias_of": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 101"
+   ],
+   "successors": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 101"
+   ],
+   "exact_name_answered_by": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 101"
+   ]
+  },
+  "UA Local 342 Plumbers/Pipefitters Apprenticeship — SMTEC 110": {
+   "alias_to": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 110",
+   "alias_of": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 110"
+   ],
+   "successors": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 110"
+   ],
+   "exact_name_answered_by": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 110"
+   ]
+  },
+  "UA Local 342 Plumbers/Pipefitters Apprenticeship — SMTEC 111": {
+   "alias_to": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 111",
+   "alias_of": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 111"
+   ],
+   "successors": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 111"
+   ],
+   "exact_name_answered_by": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 111"
+   ]
+  },
+  "UA Local 342 Plumbers/Pipefitters Apprenticeship — SMTEC 120": {
+   "alias_to": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 120",
+   "alias_of": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 120"
+   ],
+   "successors": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 120"
+   ],
+   "exact_name_answered_by": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 120"
+   ]
+  },
+  "UA Local 342 Plumbers/Pipefitters Apprenticeship — SMTEC 121": {
+   "alias_to": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 121",
+   "alias_of": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 121"
+   ],
+   "successors": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 121"
+   ],
+   "exact_name_answered_by": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 121"
+   ]
+  },
+  "UA Local 342 Plumbers/Pipefitters Apprenticeship — SMTEC 130": {
+   "alias_to": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 130",
+   "alias_of": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 130"
+   ],
+   "successors": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 130"
+   ],
+   "exact_name_answered_by": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 130"
+   ]
+  },
+  "UA Local 342 Plumbers/Pipefitters Apprenticeship — SMTEC 131": {
+   "alias_to": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 131",
+   "alias_of": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 131"
+   ],
+   "successors": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 131"
+   ],
+   "exact_name_answered_by": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 131"
+   ]
+  },
+  "UA Local 342 Plumbers/Pipefitters Apprenticeship — SMTEC 140": {
+   "alias_to": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 140",
+   "alias_of": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 140"
+   ],
+   "successors": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 140"
+   ],
+   "exact_name_answered_by": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 140"
+   ]
+  },
+  "UA Local 342 Plumbers/Pipefitters Apprenticeship — SMTEC 141": {
+   "alias_to": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 141",
+   "alias_of": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 141"
+   ],
+   "successors": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 141"
+   ],
+   "exact_name_answered_by": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 141"
+   ]
+  },
+  "UA Local 342 Plumbers/Pipefitters Apprenticeship Work Experience": {
+   "alias_to": "UA Local 342 Plumbers and Pipefitters Apprenticeship Work Experience",
+   "alias_of": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship Work Experience"
+   ],
+   "successors": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship Work Experience"
+   ],
+   "exact_name_answered_by": [
+    "UA Local 342 Plumbers and Pipefitters Apprenticeship Work Experience"
+   ]
+  },
+  "UA Plumbers/Pipefitters Apprenticeship — Journeyperson": {
+   "alias_to": "UA Plumbers and Pipefitters Apprenticeship — Journeyperson",
+   "alias_of": [
+    "UA Plumbers and Pipefitters Apprenticeship — Journeyperson"
+   ],
+   "successors": [
+    "UA Plumbers and Pipefitters Apprenticeship — Journeyperson"
+   ],
+   "exact_name_answered_by": [
+    "UA Plumbers and Pipefitters Apprenticeship — Journeyperson"
+   ]
+  },
+  "UA Plumbers/Pipefitters Apprenticeship — Level 2": {
+   "alias_to": "UA Plumbers and Pipefitters Apprenticeship — Level 2",
+   "alias_of": [
+    "UA Plumbers and Pipefitters Apprenticeship — Level 2"
+   ],
+   "successors": [
+    "UA Plumbers and Pipefitters Apprenticeship — Level 2"
+   ],
+   "exact_name_answered_by": [
+    "UA Plumbers and Pipefitters Apprenticeship — Level 2"
+   ]
+  },
+  "UA Plumbers/Pipefitters Apprenticeship — Level 3": {
+   "alias_to": "UA Plumbers and Pipefitters Apprenticeship — Level 3",
+   "alias_of": [
+    "UA Plumbers and Pipefitters Apprenticeship — Level 3"
+   ],
+   "successors": [
+    "UA Plumbers and Pipefitters Apprenticeship — Level 3"
+   ],
+   "exact_name_answered_by": [
+    "UA Plumbers and Pipefitters Apprenticeship — Level 3"
+   ]
+  },
+  "UA Plumbers/Pipefitters Apprenticeship — Level 4": {
+   "alias_to": "UA Plumbers and Pipefitters Apprenticeship — Level 4",
+   "alias_of": [
+    "UA Plumbers and Pipefitters Apprenticeship — Level 4"
+   ],
+   "successors": [
+    "UA Plumbers and Pipefitters Apprenticeship — Level 4"
+   ],
+   "exact_name_answered_by": [
+    "UA Plumbers and Pipefitters Apprenticeship — Level 4"
+   ]
+  },
+  "UNIX/Linux Systems and Programming": {
+   "alias_to": "UNIX and Linux Systems and Programming",
+   "alias_of": [
+    "UNIX and Linux Systems and Programming"
+   ],
+   "successors": [
+    "UNIX and Linux Systems and Programming"
+   ],
+   "exact_name_answered_by": [
+    "UNIX and Linux Systems and Programming"
+   ]
+  },
+  "Water/Wastewater Operator Certification": {
+   "alias_to": "Water and Wastewater Operator Certification",
+   "alias_of": [
+    "Water and Wastewater Operator Certification"
+   ],
+   "successors": [
+    "Water and Wastewater Operator Certification"
+   ],
+   "exact_name_answered_by": [
+    "Water and Wastewater Operator Certification"
+   ]
+  }
+ },
+ "ghosts": [
+  {
+   "unified_title": "Adv ESL: Writing/Grammar",
+   "issuer": "California Community Colleges",
+   "trainer": null,
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "Credit by Exam - ESL 083 F (High Intermediate Reading and Writing)"
+   ],
+   "search_text": "adv esl: writing/grammar credit by exam - esl 083 f (high intermediate reading and writing) california community colleges",
+   "conf_title": 1.0,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-10-19T19:22:24.177371+00:00"
+  },
+  {
+   "unified_title": "Advanced Desserts and Pastry/Chocolate/Sugar",
+   "issuer": "California Community Colleges",
+   "trainer": null,
+   "discipline": "Culinary Arts/Food Technology",
+   "top_code": "1306.30",
+   "cpl_types": [
+    "Portfolio Review"
+   ],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": "6 hours in Advanced Desserts and Pastry/Chocolate/Sugar",
+   "has_local": true,
+   "adopter_colleges": [
+    "San Bernardino Valley College"
+   ],
+   "potential_colleges": [],
+   "n_articulation_lines": 1,
+   "eligible_credits": 6.0,
+   "applied_credits": 6.0,
+   "transcribed_credits": 6.0,
+   "in_review_credits": 0.0,
+   "students_served": null,
+   "served_suppressed": true,
+   "raw_variants": [
+    "CULART 043 - Advanced Desserts and Pastry/Chocolate/Sugar"
+   ],
+   "search_text": "advanced desserts and pastry/chocolate/sugar culart 043 - advanced desserts and pastry/chocolate/sugar california community colleges culinary arts/food technology san bernardino valley college",
+   "conf_title": 0.75,
+   "curated_by": "map@rccd.edu",
+   "curated_at": "2026-07-08T17:18:20.444056+00:00",
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:47.135814+00:00"
+  },
+  {
+   "unified_title": "Agricultural Business and Technology",
+   "issuer": "California Community Colleges",
+   "trainer": null,
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "Credit By Exam- CFPL ABT 135",
+    "Credit by Exam-- CFPL ABT 132"
+   ],
+   "search_text": "agricultural business and technology credit by exam- cfpl abt 135 credit by exam-- cfpl abt 132 california community colleges",
+   "conf_title": 1.0,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-13T19:50:54+00:00",
+   "synced_at": "2026-11-11T20:16:03.454149+00:00"
+  },
+  {
+   "unified_title": "Arboriculture/Urban Forestry",
+   "issuer": "California Community Colleges",
+   "trainer": null,
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "Industry Training Evidence for HORT 56",
+    "Industry for HORT 56"
+   ],
+   "search_text": "arboriculture/urban forestry industry training evidence for hort 56 industry for hort 56 california community colleges",
+   "conf_title": 1.0,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-11-07T04:03:02.388495+00:00"
+  },
+  {
+   "unified_title": "Architecture/Green Design: Implementation using AutoCAD",
+   "issuer": "U.S. Green Building Council (USGBC)",
+   "trainer": null,
+   "discipline": "Drafting/CADD",
+   "top_code": "0924.00",
+   "cpl_types": [
+    "Industry Certification"
+   ],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": "3 hours in Architecture/Green Design: Implementation using AutoCAD",
+   "has_local": true,
+   "adopter_colleges": [
+    "Cabrillo College"
+   ],
+   "potential_colleges": [],
+   "n_articulation_lines": 1,
+   "eligible_credits": 6.0,
+   "applied_credits": 6.0,
+   "transcribed_credits": 3.0,
+   "in_review_credits": 0.0,
+   "students_served": null,
+   "served_suppressed": true,
+   "raw_variants": [
+    "Architecture/Green Design: Implementation using AutoCAD"
+   ],
+   "search_text": "architecture/green design: implementation using autocad architecture/green design: implementation using autocad u.s. green building council (usgbc) drafting/cadd cabrillo college",
+   "conf_title": 0.65,
+   "curated_by": "map@rccd.edu",
+   "curated_at": "2026-07-08T20:15:11.59789+00:00",
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:47.135814+00:00"
+  },
+  {
+   "unified_title": "Architecture/Green Design: Planning and Construction",
+   "issuer": "U.S. Green Building Council (USGBC)",
+   "trainer": null,
+   "discipline": "Drafting/CADD",
+   "top_code": "0924.00",
+   "cpl_types": [
+    "Industry Certification"
+   ],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": "3 hours in Architecture/Green Design: Planning and Construction",
+   "has_local": true,
+   "adopter_colleges": [
+    "Cabrillo College"
+   ],
+   "potential_colleges": [],
+   "n_articulation_lines": 1,
+   "eligible_credits": 6.0,
+   "applied_credits": 6.0,
+   "transcribed_credits": 3.0,
+   "in_review_credits": 0.0,
+   "students_served": null,
+   "served_suppressed": true,
+   "raw_variants": [
+    "Architecture/Green Design: Planning and Construction"
+   ],
+   "search_text": "architecture/green design: planning and construction architecture/green design: planning and construction u.s. green building council (usgbc) drafting/cadd cabrillo college",
+   "conf_title": 0.65,
+   "curated_by": "map@rccd.edu",
+   "curated_at": "2026-07-08T20:15:32.958894+00:00",
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:47.135814+00:00"
+  },
+  {
+   "unified_title": "Architecture/Green Design: Principles and Practices",
+   "issuer": "U.S. Green Building Council (USGBC)",
+   "trainer": null,
+   "discipline": "Industrial Technology",
+   "top_code": "0924.00",
+   "cpl_types": [
+    "Industry Certification"
+   ],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": "3 hours in Architecture/Green Design: Principles and Practices",
+   "has_local": true,
+   "adopter_colleges": [
+    "Cabrillo College"
+   ],
+   "potential_colleges": [],
+   "n_articulation_lines": 1,
+   "eligible_credits": 0.0,
+   "applied_credits": 0.0,
+   "transcribed_credits": 0.0,
+   "in_review_credits": 0.0,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "Architecture/Green Design: Principles and Practices"
+   ],
+   "search_text": "architecture/green design: principles and practices architecture/green design: principles and practices u.s. green building council (usgbc) industrial technology cabrillo college",
+   "conf_title": 0.65,
+   "curated_by": "map@rccd.edu",
+   "curated_at": "2026-07-08T20:15:55.910475+00:00",
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:47.135814+00:00"
+  },
+  {
+   "unified_title": "Autodesk Certified User/Professional — AutoCAD",
+   "issuer": "Autodesk",
+   "trainer": null,
+   "discipline": "Architecture",
+   "top_code": "0201.00",
+   "cpl_types": [
+    "Industry Certification"
+   ],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": "3 hours in Design Communication 2",
+   "has_local": true,
+   "adopter_colleges": [
+    "Santa Monica College"
+   ],
+   "potential_colleges": [],
+   "n_articulation_lines": 1,
+   "eligible_credits": 0.0,
+   "applied_credits": 0.0,
+   "transcribed_credits": 0.0,
+   "in_review_credits": 0.0,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "Autodesk Certification for AutoCAD for Design and Drafting"
+   ],
+   "search_text": "autodesk certified user/professional — autocad autodesk certification for autocad for design and drafting autodesk architecture santa monica college",
+   "conf_title": 0.85,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:48.32677+00:00"
+  },
+  {
+   "unified_title": "Autodesk Certified User/Professional — Revit Architecture",
+   "issuer": "Autodesk",
+   "trainer": null,
+   "discipline": "Architecture",
+   "top_code": "0201.00",
+   "cpl_types": [
+    "Industry Certification"
+   ],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": "3 hours in Design Communication 3",
+   "has_local": true,
+   "adopter_colleges": [
+    "Santa Monica College"
+   ],
+   "potential_colleges": [],
+   "n_articulation_lines": 1,
+   "eligible_credits": 0.0,
+   "applied_credits": 0.0,
+   "transcribed_credits": 0.0,
+   "in_review_credits": 0.0,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "Autodesk Certification for Revit for Architectural Design"
+   ],
+   "search_text": "autodesk certified user/professional — revit architecture autodesk certification for revit for architectural design autodesk architecture santa monica college",
+   "conf_title": 0.85,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:48.32677+00:00"
+  },
+  {
+   "unified_title": "Building Automation System (BAS) Certification — Manufacturer/Vendor",
+   "issuer": "Johnson Controls Training Institute",
+   "trainer": null,
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": true,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "Manufacturer/Vendor Specific Building Automation System (BAS) Certification"
+   ],
+   "search_text": "building automation system (bas) certification — manufacturer/vendor manufacturer/vendor specific building automation system (bas) certification johnson controls training institute",
+   "conf_title": 1.0,
+   "curated_by": "reviewer",
+   "curated_at": "2026-11-01T22:32:39.007902+00:00",
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-10-31T17:49:58.013666+00:00"
+  },
+  {
+   "unified_title": "Calculations in Water/Wastewater Technology",
+   "issuer": "California Community Colleges",
+   "trainer": null,
+   "discipline": "Environmental Technologies",
+   "top_code": "0958.00",
+   "cpl_types": [
+    "Credit By Exam"
+   ],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": "3 hours in Calculations in Water/Wastewater Technology",
+   "has_local": true,
+   "adopter_colleges": [
+    "Copper Mountain College"
+   ],
+   "potential_colleges": [
+    "Evergreen Valley College",
+    "Palomar College"
+   ],
+   "n_articulation_lines": 1,
+   "eligible_credits": 0.0,
+   "applied_credits": 0.0,
+   "transcribed_credits": 0.0,
+   "in_review_credits": 0.0,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "Calculations in Water/Wastewater Technology WTEC 049 Cx",
+    "Credit by Exam WWT 100 Calculations in Water/Wastewater Technology"
+   ],
+   "search_text": "calculations in water/wastewater technology calculations in water/wastewater technology wtec 049 cx credit by exam wwt 100 calculations in water/wastewater technology california community colleges environmental technologies copper mountain college",
+   "conf_title": 0.75,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:48.32677+00:00"
+  },
+  {
+   "unified_title": "Carpenters Apprenticeship — Drywall/Lather",
+   "issuer": "Carpenters Training Committee for Northern California / Southern California Carpenters Joint Apprenticeship",
+   "trainer": "Joint Apprenticeship Training Committee (JATC)",
+   "discipline": "Industrial Technology",
+   "top_code": "0952.80",
+   "cpl_types": [
+    "Industry Certification"
+   ],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": "1.5 hours in Drywall Applications",
+   "has_local": true,
+   "adopter_colleges": [
+    "Santiago Canyon College"
+   ],
+   "potential_colleges": [
+    "American River College",
+    "Norco College",
+    "Palomar College",
+    "Rio Hondo College"
+   ],
+   "n_articulation_lines": 29,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "Apprenticeship Carpentry, Drywall/Lather, AS",
+    "Apprenticeship Carpentry, Drywall/Lather, CA"
+   ],
+   "search_text": "carpenters apprenticeship — drywall/lather apprenticeship carpentry, drywall/lather, as apprenticeship carpentry, drywall/lather, ca carpenters training committee for northern california / southern california carpenters joint apprenticeship joint apprenticeship training committee (jatc) industrial technology santiago canyon college",
+   "conf_title": 0.8,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:48.32677+00:00"
+  },
+  {
+   "unified_title": "Carpenters Apprenticeship — Drywall/Lather Journeyperson",
+   "issuer": "Carpenters Training Committee for Northern California (CTCNC)",
+   "trainer": null,
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "Nor Cal Carpenters Training Drywall/Lather Journeyperson"
+   ],
+   "search_text": "carpenters apprenticeship — drywall/lather journeyperson nor cal carpenters training drywall/lather journeyperson carpenters training committee for northern california (ctcnc)",
+   "conf_title": 1.0,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-11-14T18:50:07.72849+00:00"
+  },
+  {
+   "unified_title": "Carpenters Apprenticeship — Drywall/Lather Year 1",
+   "issuer": "Carpenters Training Committee for Northern California (CTCNC)",
+   "trainer": null,
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "Nor Cal Carpenters Training Drywall/Lather Apprenticeship Year 1"
+   ],
+   "search_text": "carpenters apprenticeship — drywall/lather year 1 nor cal carpenters training drywall/lather apprenticeship year 1 carpenters training committee for northern california (ctcnc)",
+   "conf_title": 1.0,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-11-14T18:50:07.72849+00:00"
+  },
+  {
+   "unified_title": "Carpenters Apprenticeship — Drywall/Lather Year 2",
+   "issuer": "Carpenters Training Committee for Northern California (CTCNC)",
+   "trainer": null,
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "Nor Cal Carpenters Training Drywall/Lather Apprenticeship Year 2"
+   ],
+   "search_text": "carpenters apprenticeship — drywall/lather year 2 nor cal carpenters training drywall/lather apprenticeship year 2 carpenters training committee for northern california (ctcnc)",
+   "conf_title": 1.0,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-11-14T18:50:07.72849+00:00"
+  },
+  {
+   "unified_title": "Carpenters Apprenticeship — Drywall/Lather Year 3",
+   "issuer": "Carpenters Training Committee for Northern California (CTCNC)",
+   "trainer": null,
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "Nor Cal Carpenters Training Drywall/Lather Apprenticeship Year 3"
+   ],
+   "search_text": "carpenters apprenticeship — drywall/lather year 3 nor cal carpenters training drywall/lather apprenticeship year 3 carpenters training committee for northern california (ctcnc)",
+   "conf_title": 1.0,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-11-14T18:50:07.72849+00:00"
+  },
+  {
+   "unified_title": "Carpenters Apprenticeship — Drywall/Lather Year 4",
+   "issuer": "Carpenters Training Committee for Northern California (CTCNC)",
+   "trainer": null,
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "Nor Cal Carpenters Training Drywall/Lather Apprenticeship Year 4"
+   ],
+   "search_text": "carpenters apprenticeship — drywall/lather year 4 nor cal carpenters training drywall/lather apprenticeship year 4 carpenters training committee for northern california (ctcnc)",
+   "conf_title": 1.0,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-11-14T18:50:07.72849+00:00"
+  },
+  {
+   "unified_title": "CCDET Clean Truck-Check & HD Safety/Pollution Certifications",
+   "issuer": "California Air Resources Board (CARB)",
+   "trainer": null,
+   "discipline": "Diesel Mechanics",
+   "top_code": "0947.00",
+   "cpl_types": [
+    "Credit By Exam",
+    "Industry Certification"
+   ],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": "4 hours in Heavy Duty Emissions Systems",
+   "has_local": true,
+   "adopter_colleges": [
+    "Los Angeles Trade Technical College"
+   ],
+   "potential_colleges": [],
+   "n_articulation_lines": 1,
+   "eligible_credits": 0.0,
+   "applied_credits": 0.0,
+   "transcribed_credits": 0.0,
+   "in_review_credits": 0.0,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "CCDET Clean Truck-Check Certification, T2, SP/2 HD Safety & Pollution Certifications + Residency Units"
+   ],
+   "search_text": "ccdet clean truck-check & hd safety/pollution certifications ccdet clean truck-check certification, t2, sp/2 hd safety & pollution certifications + residency units california air resources board (carb) diesel mechanics los angeles trade technical college",
+   "conf_title": 0.55,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:48.32677+00:00"
+  },
+  {
+   "unified_title": "Concealed/Glue-Up/Staple-Up Ceiling Systems",
+   "issuer": "Southwest Carpenter And Affiliated Trade J.A.T.C.",
+   "trainer": null,
+   "discipline": "Industrial Technology",
+   "top_code": "0952.80",
+   "cpl_types": [
+    "Portfolio Review"
+   ],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": "1.5 hours in Concealed/Glue-Up/Staple-Up",
+   "has_local": true,
+   "adopter_colleges": [
+    "Norco College"
+   ],
+   "potential_colleges": [
+    "Santiago Canyon College"
+   ],
+   "n_articulation_lines": 1,
+   "eligible_credits": 0.0,
+   "applied_credits": 0.0,
+   "transcribed_credits": 0.0,
+   "in_review_credits": 0.0,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "Concealed/Glue-Up/Staple-Up Systems",
+    "Carpentry — Concealed/Glue-Up/Staple-Up Ceiling Systems"
+   ],
+   "search_text": "concealed/glue-up/staple-up ceiling systems concealed/glue-up/staple-up systems carpentry — concealed/glue-up/staple-up ceiling systems southwest carpenter and affiliated trade j.a.t.c. industrial technology norco college",
+   "conf_title": 0.65,
+   "curated_by": "map@rccd.edu",
+   "curated_at": "2026-07-08T22:05:27.133427+00:00",
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:49.008127+00:00"
+  },
+  {
+   "unified_title": "Confined Space Rescue Operations/Technician",
+   "issuer": "California State Fire Training (SFT)",
+   "trainer": "California Department of Forestry and Fire Protection (CAL FIRE)",
+   "discipline": "Fire Technology",
+   "top_code": "2133.00",
+   "cpl_types": [
+    "Industry Certification"
+   ],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": "1 hour in Confined Space Rescue Technician",
+   "has_local": true,
+   "adopter_colleges": [
+    "Palo Verde College"
+   ],
+   "potential_colleges": [],
+   "n_articulation_lines": 1,
+   "eligible_credits": 3.0,
+   "applied_credits": 3.0,
+   "transcribed_credits": 3.0,
+   "in_review_credits": 0.0,
+   "students_served": null,
+   "served_suppressed": true,
+   "raw_variants": [
+    "Cal Fire Confined Space Rescue Operations/Technician"
+   ],
+   "search_text": "confined space rescue operations/technician cal fire confined space rescue operations/technician california state fire training (sft) california department of forestry and fire protection (cal fire) fire technology palo verde college",
+   "conf_title": 0.85,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:49.008127+00:00"
+  },
+  {
+   "unified_title": "Diesel Electrical/Electronic Systems",
+   "issuer": "California Community Colleges",
+   "trainer": null,
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "Credit by Exam- Diesel Electrical/Electronic Systems"
+   ],
+   "search_text": "diesel electrical/electronic systems credit by exam- diesel electrical/electronic systems california community colleges",
+   "conf_title": 0.85,
+   "curated_by": "ccc-bulk-s108@bot",
+   "curated_at": "2026-07-09T00:11:47.219124+00:00",
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:49.339625+00:00"
+  },
+  {
+   "unified_title": "Doors, Windows, Exterior Systems/Building Documents",
+   "issuer": "Carpenters Training Committee for Northern California (CTCNC)",
+   "trainer": null,
+   "discipline": "Industrial Technology",
+   "top_code": "0952.80",
+   "cpl_types": [
+    "Industry Certification"
+   ],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": "1.5 hours in Doors, Windows, Exterior Systems/Building Documents",
+   "has_local": true,
+   "adopter_colleges": [
+    "American River College"
+   ],
+   "potential_colleges": [],
+   "n_articulation_lines": 1,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "Carpenter’s Training Center CTCNC CARP 105"
+   ],
+   "search_text": "doors, windows, exterior systems/building documents carpenter’s training center ctcnc carp 105 carpenters training committee for northern california (ctcnc) industrial technology american river college",
+   "conf_title": 0.75,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:49.339625+00:00"
+  },
+  {
+   "unified_title": "Education / Careers in Education Intermediate",
+   "issuer": "Century High School",
+   "trainer": "Century High School",
+   "discipline": "Child Development/Early Childhood Education",
+   "top_code": "1305.00",
+   "cpl_types": [
+    "Credit By Exam"
+   ],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": "1 hour in Careers in Teaching",
+   "has_local": true,
+   "adopter_colleges": [
+    "Santa Ana College"
+   ],
+   "potential_colleges": [
+    "Citrus College"
+   ],
+   "n_articulation_lines": 1,
+   "eligible_credits": 24.0,
+   "applied_credits": 24.0,
+   "transcribed_credits": 22.0,
+   "in_review_credits": 0.0,
+   "students_served": 12,
+   "served_suppressed": false,
+   "raw_variants": [
+    "Intermediate Education or Careers in Education - Century High School"
+   ],
+   "search_text": "education / careers in education intermediate intermediate education or careers in education - century high school century high school century high school child development/early childhood education santa ana college",
+   "conf_title": 0.7,
+   "curated_by": "map@rccd.edu",
+   "curated_at": "2026-07-08T23:33:43.799569+00:00",
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:49.339625+00:00"
+  },
+  {
+   "unified_title": "Electrical/Electronic Systems (ASE A6 standards)",
+   "issuer": "California Community Colleges",
+   "trainer": null,
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "AUTOTEC-15 SUMMIT HIGH SCHOOL- Auto Electricity and Electronics",
+    "AUTOTEC-15: Auto Electricity and Electronics",
+    "Noncredit for AUTO A6",
+    "Automotive Technology (ASE A6 Electrical/Electronic Systems)"
+   ],
+   "search_text": "electrical/electronic systems (ase a6 standards) autotec-15 summit high school- auto electricity and electronics autotec-15: auto electricity and electronics noncredit for auto a6 automotive technology (ase a6 electrical/electronic systems) california community colleges",
+   "conf_title": 1.0,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-12T11:52:19+00:00",
+   "synced_at": "2026-11-12T13:28:34.383402+00:00"
+  },
+  {
+   "unified_title": "Elementary French I",
+   "issuer": "California Community Colleges",
+   "trainer": null,
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "French 1-Elementary French 1st Quarter"
+   ],
+   "search_text": "elementary french i french 1-elementary french 1st quarter california community colleges",
+   "conf_title": 1.0,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-13T19:50:54+00:00",
+   "synced_at": "2026-11-11T20:16:04.817671+00:00"
+  },
+  {
+   "unified_title": "Emergency Medical Response — CPR Pro/Healthcare Provider",
+   "issuer": "American Red Cross",
+   "trainer": null,
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [
+    "Credit By Exam",
+    "Industry Certification"
+   ],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": "3 hours in Emergency Medical Response; CPR PRO/Healthcare Provider",
+   "has_local": true,
+   "adopter_colleges": [
+    "Modesto Junior College"
+   ],
+   "potential_colleges": [
+    "Allan Hancock College",
+    "Antelope Valley College",
+    "Bakersfield College",
+    "Butte College",
+    "Cabrillo College",
+    "Cerritos College",
+    "Chaffey College",
+    "Coalinga College",
+    "College of San Mateo",
+    "College of the Redwoods",
+    "Columbia College",
+    "Evergreen Valley College",
+    "Fresno City College",
+    "Fullerton College",
+    "Glendale Community College",
+    "Imperial Valley College",
+    "Laney College",
+    "Las Positas College",
+    "Lemoore College",
+    "Los Angeles City College",
+    "Los Angeles Harbor College",
+    "Los Angeles Pierce College",
+    "Los Angeles Trade Technical College",
+    "Merced College",
+    "Monterey Peninsula College",
+    "Moreno Valley College",
+    "Mt. San Antonio College",
+    "Napa Valley College",
+    "Ohlone College",
+    "Oxnard College",
+    "Palo Verde College",
+    "Reedley College",
+    "Rio Hondo College",
+    "San Joaquin Delta College",
+    "Santa Barbara City College",
+    "Shasta College",
+    "Ventura College",
+    "West Los Angeles College",
+    "Yuba College"
+   ],
+   "n_articulation_lines": 1,
+   "eligible_credits": 6.0,
+   "applied_credits": 6.0,
+   "transcribed_credits": 6.0,
+   "in_review_credits": 0.0,
+   "students_served": null,
+   "served_suppressed": true,
+   "raw_variants": [
+    "HE 101\tEmergency Medical Response; CPR PRO/Healthcare Provider - Credit by Exam",
+    "HE 101\tEmergency Medical Response; CPR PRO/Healthcare Provider - Industry Certification"
+   ],
+   "search_text": "emergency medical response — cpr pro/healthcare provider he 101 emergency medical response; cpr pro/healthcare provider - credit by exam he 101 emergency medical response; cpr pro/healthcare provider - industry certification american red cross modesto junior college",
+   "conf_title": 0.8,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:49.339625+00:00"
+  },
+  {
+   "unified_title": "ESL - Comprehensive I",
+   "issuer": "California Community Colleges",
+   "trainer": null,
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "ESLN 310A"
+   ],
+   "search_text": "esl - comprehensive i esln 310a california community colleges",
+   "conf_title": 1.0,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-22T14:48:09+00:00",
+   "synced_at": "2026-11-22T20:23:26.194696+00:00"
+  },
+  {
+   "unified_title": "ESL - Comprehensive V",
+   "issuer": "California Community Colleges",
+   "trainer": null,
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "ESLN 310E"
+   ],
+   "search_text": "esl - comprehensive v esln 310e california community colleges",
+   "conf_title": 1.0,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-22T14:48:09+00:00",
+   "synced_at": "2026-11-22T20:23:26.194696+00:00"
+  },
+  {
+   "unified_title": "Exterior/Advanced Fire Control System and Partitions",
+   "issuer": "Carpenters Training Committee for Northern California (CTCNC)",
+   "trainer": null,
+   "discipline": "Industrial Technology",
+   "top_code": "0952.80",
+   "cpl_types": [
+    "Industry Certification"
+   ],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": "1.5 hours in Exterior/Advanced Fire Control System and Partitions",
+   "has_local": true,
+   "adopter_colleges": [
+    "American River College"
+   ],
+   "potential_colleges": [],
+   "n_articulation_lines": 1,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "Carpenter’s Training Center CTCNC CARP 104"
+   ],
+   "search_text": "exterior/advanced fire control system and partitions carpenter’s training center ctcnc carp 104 carpenters training committee for northern california (ctcnc) industrial technology american river college",
+   "conf_title": 0.75,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:49.339625+00:00"
+  },
+  {
+   "unified_title": "Fire Control 4A — Ignitable Liquids and Gases Awareness/Operations",
+   "issuer": "California State Fire Training (SFT)",
+   "trainer": null,
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "Cal Fire Fire Control 4A: Ignitable Liquids and Gases Awareness/Operations"
+   ],
+   "search_text": "fire control 4a — ignitable liquids and gases awareness/operations cal fire fire control 4a: ignitable liquids and gases awareness/operations california state fire training (sft)",
+   "conf_title": 1.0,
+   "curated_by": "map@rccd.edu",
+   "curated_at": "2026-07-10T14:07:18.924639+00:00",
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-10-19T19:22:26.866434+00:00"
+  },
+  {
+   "unified_title": "Fuel Systems/Emission Controls",
+   "issuer": "California Community Colleges",
+   "trainer": null,
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "Credit by Exam AUTO 118 Fuel Systems/Emission Controls"
+   ],
+   "search_text": "fuel systems/emission controls credit by exam auto 118 fuel systems/emission controls california community colleges",
+   "conf_title": 1.0,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:49.82826+00:00"
+  },
+  {
+   "unified_title": "Hairstyling Services/Haircutting 2",
+   "issuer": "California Community Colleges",
+   "trainer": null,
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "COSM 223 Hairstyling Services/Haircutting II"
+   ],
+   "search_text": "hairstyling services/haircutting 2 cosm 223 hairstyling services/haircutting ii california community colleges",
+   "conf_title": 1.0,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-11-11T20:16:05.86585+00:00"
+  },
+  {
+   "unified_title": "HAZWOPER First Responder Awareness/Operations",
+   "issuer": "U.S. Occupational Safety and Health Administration (OSHA)",
+   "trainer": null,
+   "discipline": "Fire Technology",
+   "top_code": "2133.50",
+   "cpl_types": [
+    "Industry Certification"
+   ],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": "1 hour in Hazardous Materials First Responder Operational Level",
+   "has_local": true,
+   "adopter_colleges": [
+    "Palo Verde College"
+   ],
+   "potential_colleges": [
+    "El Camino College",
+    "Santa Ana College"
+   ],
+   "n_articulation_lines": 1,
+   "eligible_credits": 12.0,
+   "applied_credits": 12.0,
+   "transcribed_credits": 12.0,
+   "in_review_credits": 0.0,
+   "students_served": 12,
+   "served_suppressed": false,
+   "raw_variants": [
+    "First Responder Awareness/Operations"
+   ],
+   "search_text": "hazwoper first responder awareness/operations first responder awareness/operations u.s. occupational safety and health administration (osha) fire technology palo verde college",
+   "conf_title": 0.75,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:49.82826+00:00"
+  },
+  {
+   "unified_title": "Heavy/Medium Duty Truck Technology Apprenticeship",
+   "issuer": "California Division of Apprenticeship Standards (DAS)",
+   "trainer": null,
+   "discipline": "Heavy Duty Equipment Mechanics",
+   "top_code": "0947.00",
+   "cpl_types": [
+    "Other"
+   ],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": "3 hours in Introduction to Computer Literacy",
+   "has_local": true,
+   "adopter_colleges": [
+    "San Bernardino Valley College"
+   ],
+   "potential_colleges": [
+    "Allan Hancock College",
+    "American River College",
+    "Antelope Valley College",
+    "Bakersfield College",
+    "Cabrillo College",
+    "Cañada College",
+    "Coalinga College",
+    "College of the Canyons",
+    "College of the Redwoods",
+    "College of the Siskiyous",
+    "Columbia College",
+    "Cosumnes River College",
+    "Cuyamaca College",
+    "De Anza College",
+    "Evergreen Valley College",
+    "Fullerton College",
+    "Glendale Community College",
+    "Grossmont College",
+    "Imperial Valley College",
+    "Laney College",
+    "Las Positas College",
+    "Lemoore College",
+    "Los Angeles City College",
+    "Los Angeles Harbor College",
+    "MiraCosta College",
+    "Moorpark College",
+    "Mt. San Antonio College",
+    "Napa Valley College",
+    "Orange Coast College",
+    "Oxnard College",
+    "Palo Verde College",
+    "Pasadena City College",
+    "Rio Hondo College",
+    "Saddleback College",
+    "San Joaquin Delta College",
+    "Santa Ana College",
+    "Santa Barbara City College",
+    "Santa Rosa Junior College",
+    "Skyline College",
+    "Taft College",
+    "Ventura College",
+    "West Valley College"
+   ],
+   "n_articulation_lines": 9,
+   "eligible_credits": 0.0,
+   "applied_credits": 0.0,
+   "transcribed_credits": 0.0,
+   "in_review_credits": 0.0,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "Heavy/Medium Duty Truck Technology Apprenticeship Program"
+   ],
+   "search_text": "heavy/medium duty truck technology apprenticeship heavy/medium duty truck technology apprenticeship program california division of apprenticeship standards (das) heavy duty equipment mechanics san bernardino valley college",
+   "conf_title": 0.75,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:49.82826+00:00"
+  },
+  {
+   "unified_title": "Hydraulics/Pneumatics",
+   "issuer": "California Community Colleges",
+   "trainer": null,
+   "discipline": "Agriculture",
+   "top_code": "0116.00",
+   "cpl_types": [
+    "Credit By Exam",
+    "Industry Certification"
+   ],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": "3 hours in Hydraulics/Pneumatics",
+   "has_local": true,
+   "adopter_colleges": [
+    "Modesto Junior College"
+   ],
+   "potential_colleges": [],
+   "n_articulation_lines": 1,
+   "eligible_credits": 0.0,
+   "applied_credits": 0.0,
+   "transcribed_credits": 0.0,
+   "in_review_credits": 0.0,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "AGM 262\tHydraulics/Pneumatics - Credit by Exam",
+    "AGM 262\tHydraulics/Pneumatics - Industry Certification"
+   ],
+   "search_text": "hydraulics/pneumatics agm 262 hydraulics/pneumatics - credit by exam agm 262 hydraulics/pneumatics - industry certification california community colleges agriculture modesto junior college",
+   "conf_title": 0.85,
+   "curated_by": "map@rccd.edu",
+   "curated_at": "2026-07-08T23:31:49.959557+00:00",
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:50.308626+00:00"
+  },
+  {
+   "unified_title": "Infant/Toddler Practicum",
+   "issuer": "California Community Colleges",
+   "trainer": null,
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "CLDV-30L INFANT/TODDLER PRACTICUM"
+   ],
+   "search_text": "infant/toddler practicum cldv-30l infant/toddler practicum california community colleges",
+   "conf_title": 1.0,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-10-19T19:22:27.527937+00:00"
+  },
+  {
+   "unified_title": "Introduction to Engineering Design/Graphics",
+   "issuer": "California Community Colleges",
+   "trainer": null,
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "EGTECH-10 - High School: Introduction to Engineering Design/Graphics",
+    "EGTECH-10 SAN BERNARDINO HIGH SCHOOL- PLTW Intro to Engineering Design  IS414H/IS415H",
+    "EGTECH-10: Baldy View ROP - Introduction to Engineering Design",
+    "EGTECH-10: Upland Unified School District - Introduction to Engineering Design PLTW",
+    "San Bernardino High School - EGTECH-10: Introduction to Engineering Design/Graphics",
+    "San Gorgonio High School - EGTECH-10: Introduction to Engineering Design/Graphics"
+   ],
+   "search_text": "introduction to engineering design/graphics egtech-10 - high school: introduction to engineering design/graphics egtech-10 san bernardino high school- pltw intro to engineering design is414h/is415h egtech-10: baldy view rop - introduction to engineering design egtech-10: upland unified school district - introduction to engineering design pltw san bernardino high school - egtech-10: introduction to engineering design/graphics san gorgonio high school - egtech-10: introduction to engineering design/graphics california community colleges",
+   "conf_title": 1.0,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:50.308626+00:00"
+  },
+  {
+   "unified_title": "Introduction to UNIX/Linux",
+   "issuer": "California Community Colleges",
+   "trainer": null,
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "Introduciton to UNIX/Linux"
+   ],
+   "search_text": "introduction to unix/linux introduciton to unix/linux california community colleges",
+   "conf_title": 1.0,
+   "curated_by": "map@rccd.edu",
+   "curated_at": "2026-07-10T14:07:19.627846+00:00",
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-10-19T19:22:27.889227+00:00"
+  },
+  {
+   "unified_title": "Ironworker Apprenticeship — OSHA 30/Extension Review",
+   "issuer": "California Community Colleges",
+   "trainer": null,
+   "discipline": "Welding",
+   "top_code": "0956.50",
+   "cpl_types": [
+    "Credit By Exam"
+   ],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": "1.5 hours in OSHA 30/Extension Review",
+   "has_local": true,
+   "adopter_colleges": [
+    "Cerritos College"
+   ],
+   "potential_colleges": [],
+   "n_articulation_lines": 1,
+   "eligible_credits": 0.0,
+   "applied_credits": 0.0,
+   "transcribed_credits": 0.0,
+   "in_review_credits": 0.0,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "Ext & Review"
+   ],
+   "search_text": "ironworker apprenticeship — osha 30/extension review ext & review california community colleges welding cerritos college",
+   "conf_title": 0.2,
+   "curated_by": "map@rccd.edu",
+   "curated_at": "2026-07-08T22:57:50.40229+00:00",
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-10-05T21:18:26.946376+00:00"
+  },
+  {
+   "unified_title": "Journeyman Certificate- Apprenticeship Carpentry, Drywall/Lather",
+   "issuer": "Southwest Carpenter And Affiliated Trade J.A.T.C.",
+   "trainer": null,
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "Journeyman Certificate- Apprenticeship Carpentry, Drywall/Lather, AS",
+    "Journeyman Certificate- Apprenticeship Carpentry, Drywall/Lather, CA"
+   ],
+   "search_text": "journeyman certificate- apprenticeship carpentry, drywall/lather journeyman certificate- apprenticeship carpentry, drywall/lather, as journeyman certificate- apprenticeship carpentry, drywall/lather, ca southwest carpenter and affiliated trade j.a.t.c.",
+   "conf_title": 1.0,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:50.588678+00:00"
+  },
+  {
+   "unified_title": "Journeyman Certificate- Apprenticeship Carpentry, Drywall/Lather (Interior Systems)",
+   "issuer": "Southwest Carpenter And Affiliated Trade J.A.T.C.",
+   "trainer": null,
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "Journeyman Certificate- Apprenticeship Carpentry, Drywall/Lather (Interior Systems), CA (Active from Summer 2025)",
+    "Journeyman Certificate-Apprenticeship Carpentry, Drywall/Lather (Interior Systems), AS (Active from Summer 2025)"
+   ],
+   "search_text": "journeyman certificate- apprenticeship carpentry, drywall/lather (interior systems) journeyman certificate- apprenticeship carpentry, drywall/lather (interior systems), ca (active from summer 2025) journeyman certificate-apprenticeship carpentry, drywall/lather (interior systems), as (active from summer 2025) southwest carpenter and affiliated trade j.a.t.c.",
+   "conf_title": 1.0,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:50.588678+00:00"
+  },
+  {
+   "unified_title": "Layout/Leveling Construction Site Practice",
+   "issuer": "Carpenters Training Committee for Northern California (CTCNC)",
+   "trainer": null,
+   "discipline": "Construction Technology",
+   "top_code": "0952.10",
+   "cpl_types": [
+    "Industry Certification"
+   ],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": "1.5 hours in Layout/Leveling Construction Site Practice",
+   "has_local": true,
+   "adopter_colleges": [
+    "American River College"
+   ],
+   "potential_colleges": [],
+   "n_articulation_lines": 1,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "Carpenter’s Training Center CTCNC CARP 012",
+    "Carpenter’s Training Center CTCNC CARP 310"
+   ],
+   "search_text": "layout/leveling construction site practice carpenter’s training center ctcnc carp 012 carpenter’s training center ctcnc carp 310 carpenters training committee for northern california (ctcnc) construction technology american river college",
+   "conf_title": 0.75,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:50.588678+00:00"
+  },
+  {
+   "unified_title": "Maternal/Newborn Nursing Care",
+   "issuer": "California Board of Vocational Nursing and Psychiatric Technicians (BVNPT)",
+   "trainer": null,
+   "discipline": "Nursing",
+   "top_code": "1230.10",
+   "cpl_types": [
+    "Industry Certification"
+   ],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": "4 hours in Maternal/Newborn Nursing Care",
+   "has_local": true,
+   "adopter_colleges": [
+    "Napa Valley College"
+   ],
+   "potential_colleges": [],
+   "n_articulation_lines": 1,
+   "eligible_credits": 0.0,
+   "applied_credits": 0.0,
+   "transcribed_credits": 0.0,
+   "in_review_credits": 0.0,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "Maternal/Newborn Nursing Care - LVN Certification"
+   ],
+   "search_text": "maternal/newborn nursing care maternal/newborn nursing care - lvn certification california board of vocational nursing and psychiatric technicians (bvnpt) nursing napa valley college",
+   "conf_title": 0.7,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:50.588678+00:00"
+  },
+  {
+   "unified_title": "Mathematics for Drywall/Lathers",
+   "issuer": "Carpenters Training Committee for Northern California (CTCNC)",
+   "trainer": null,
+   "discipline": "Industrial Technology",
+   "top_code": "0952.80",
+   "cpl_types": [
+    "Industry Certification"
+   ],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": "2 hours in Mathematics for Drywall/Lathers",
+   "has_local": true,
+   "adopter_colleges": [
+    "American River College"
+   ],
+   "potential_colleges": [],
+   "n_articulation_lines": 1,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "Carpenter’s Training Center CTCNC CARP 103"
+   ],
+   "search_text": "mathematics for drywall/lathers carpenter’s training center ctcnc carp 103 carpenters training committee for northern california (ctcnc) industrial technology american river college",
+   "conf_title": 0.75,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:50.588678+00:00"
+  },
+  {
+   "unified_title": "Mechanical Design I",
+   "issuer": "California Community Colleges",
+   "trainer": null,
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "DRAFT 21: Mechanical Design I CX"
+   ],
+   "search_text": "mechanical design i draft 21: mechanical design i cx california community colleges",
+   "conf_title": 1.0,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-22T14:48:09+00:00",
+   "synced_at": "2026-11-22T20:23:27.627056+00:00"
+  },
+  {
+   "unified_title": "Music Theory I",
+   "issuer": "Monte Vista High School",
+   "trainer": null,
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "High School Articulation (Monte Vista)- Introduction to Music Theory and Performance"
+   ],
+   "search_text": "music theory i high school articulation (monte vista)- introduction to music theory and performance monte vista high school",
+   "conf_title": 1.0,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-22T14:48:09+00:00",
+   "synced_at": "2026-11-22T20:23:28.099498+00:00"
+  },
+  {
+   "unified_title": "NCCER Commercial Electrician Level 4/Journey Level",
+   "issuer": "NCCER",
+   "trainer": null,
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": true,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "NCCER Commercial Electrician Level 4/Journey Level"
+   ],
+   "search_text": "nccer commercial electrician level 4/journey level nccer commercial electrician level 4/journey level nccer",
+   "conf_title": 1.0,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:50.998225+00:00"
+  },
+  {
+   "unified_title": "NCCER Industrial Electrician Level 4/Journey Level",
+   "issuer": "NCCER",
+   "trainer": null,
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": true,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "NCCER Industrial Electrician Level 4/Journey Level"
+   ],
+   "search_text": "nccer industrial electrician level 4/journey level nccer industrial electrician level 4/journey level nccer",
+   "conf_title": 1.0,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:50.998225+00:00"
+  },
+  {
+   "unified_title": "News Production III",
+   "issuer": "California Community Colleges",
+   "trainer": null,
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "JOURN 18C News Production III"
+   ],
+   "search_text": "news production iii journ 18c news production iii california community colleges",
+   "conf_title": 1.0,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-18T03:59:11+00:00",
+   "synced_at": "2026-11-18T21:28:10.876427+00:00"
+  },
+  {
+   "unified_title": "Nursing Skills/Clinical Simulation Laboratory Beginning",
+   "issuer": "California Community Colleges",
+   "trainer": null,
+   "discipline": "Nursing",
+   "top_code": "1230.20",
+   "cpl_types": [
+    "Credit By Exam"
+   ],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": "1 hour in Beginning Nursing Skills/Clinical Simulation Laboratory",
+   "has_local": true,
+   "adopter_colleges": [
+    "Chaffey College"
+   ],
+   "potential_colleges": [],
+   "n_articulation_lines": 1,
+   "eligible_credits": 0.0,
+   "applied_credits": 0.0,
+   "transcribed_credits": 0.0,
+   "in_review_credits": 0.0,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "Beginning Nursing Skills/Clinical Simulation Laboratory"
+   ],
+   "search_text": "nursing skills/clinical simulation laboratory beginning beginning nursing skills/clinical simulation laboratory california community colleges nursing chaffey college",
+   "conf_title": 0.7,
+   "curated_by": "map@rccd.edu",
+   "curated_at": "2026-07-08T21:56:55.984653+00:00",
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:50.998225+00:00"
+  },
+  {
+   "unified_title": "Oil/Acrylic Painting: Beginning 1",
+   "issuer": "California Community Colleges",
+   "trainer": null,
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "Portfolio Evidence for ARTS 12A",
+    "Portfolio for ARTS 12A"
+   ],
+   "search_text": "oil/acrylic painting: beginning 1 portfolio evidence for arts 12a portfolio for arts 12a california community colleges",
+   "conf_title": 1.0,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-11-02T22:21:36.070877+00:00"
+  },
+  {
+   "unified_title": "Practical PC and Career Technologies",
+   "issuer": "California Community Colleges",
+   "trainer": null,
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "Portfolio Review CIS100-Practical PC & Career Technologies"
+   ],
+   "search_text": "practical pc and career technologies portfolio review cis100-practical pc & career technologies california community colleges",
+   "conf_title": 1.0,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-22T14:48:09+00:00",
+   "synced_at": "2026-11-21T20:08:26.985088+00:00"
+  },
+  {
+   "unified_title": "Prefab/Sound Panels",
+   "issuer": "California Community Colleges",
+   "trainer": null,
+   "discipline": "Industrial Technology",
+   "top_code": "0952.80",
+   "cpl_types": [
+    "Portfolio Review"
+   ],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": "1.5 hours in Prefab/Sound Panels",
+   "has_local": true,
+   "adopter_colleges": [
+    "Norco College"
+   ],
+   "potential_colleges": [
+    "Palomar College",
+    "Santiago Canyon College"
+   ],
+   "n_articulation_lines": 1,
+   "eligible_credits": 0.0,
+   "applied_credits": 0.0,
+   "transcribed_credits": 0.0,
+   "in_review_credits": 0.0,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "Prefab/Sound Panels"
+   ],
+   "search_text": "prefab/sound panels prefab/sound panels california community colleges industrial technology norco college",
+   "conf_title": 0.6,
+   "curated_by": "ccc-bulk-s108@bot",
+   "curated_at": "2026-07-09T00:12:53.810442+00:00",
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:51.439598+00:00"
+  },
+  {
+   "unified_title": "Principles of Infant/Toddler Caregiving",
+   "issuer": "California Community Colleges",
+   "trainer": null,
+   "discipline": "Child Development/Early Childhood Education",
+   "top_code": "1305.00",
+   "cpl_types": [
+    "Credit By Exam"
+   ],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": "3 hours in Principles of Infant-Toddler Caregiving",
+   "has_local": true,
+   "adopter_colleges": [
+    "San Diego City College",
+    "San Diego Mesa College",
+    "San Diego Miramar College"
+   ],
+   "potential_colleges": [],
+   "n_articulation_lines": 1,
+   "eligible_credits": 48.0,
+   "applied_credits": 48.0,
+   "transcribed_credits": 48.0,
+   "in_review_credits": 0.0,
+   "students_served": 16,
+   "served_suppressed": false,
+   "raw_variants": [
+    "Principles of Infant Toddler Caregiver"
+   ],
+   "search_text": "principles of infant/toddler caregiving principles of infant toddler caregiver california community colleges child development/early childhood education san diego city college san diego mesa college san diego miramar college",
+   "conf_title": 0.85,
+   "curated_by": "ccc-bulk-s108@bot",
+   "curated_at": "2026-07-09T00:13:56.007304+00:00",
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:51.439598+00:00"
+  },
+  {
+   "unified_title": "Principles of Power Mechanics/Small Engines",
+   "issuer": "California Community Colleges",
+   "trainer": null,
+   "discipline": "Agriculture",
+   "top_code": "0116.00",
+   "cpl_types": [
+    "Credit By Exam"
+   ],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": "3 hours in Principles of Power Mechanics/Small Engines",
+   "has_local": true,
+   "adopter_colleges": [
+    "Modesto Junior College"
+   ],
+   "potential_colleges": [],
+   "n_articulation_lines": 1,
+   "eligible_credits": 6.0,
+   "applied_credits": 6.0,
+   "transcribed_credits": 6.0,
+   "in_review_credits": 0.0,
+   "students_served": null,
+   "served_suppressed": true,
+   "raw_variants": [
+    "AGM 289\tPrinciples of Power Mechanics/Small Engines - Credit by Exam"
+   ],
+   "search_text": "principles of power mechanics/small engines agm 289 principles of power mechanics/small engines - credit by exam california community colleges agriculture modesto junior college",
+   "conf_title": 0.85,
+   "curated_by": "ccc-bulk-s108@bot",
+   "curated_at": "2026-07-09T00:13:56.007304+00:00",
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:51.439598+00:00"
+  },
+  {
+   "unified_title": "Spanish/English Linguistics Analysis",
+   "issuer": "California Community Colleges",
+   "trainer": null,
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "Credit by Exam SPAN 033 Spanish/English Linguistics Analysis"
+   ],
+   "search_text": "spanish/english linguistics analysis credit by exam span 033 spanish/english linguistics analysis california community colleges",
+   "conf_title": 1.0,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:51.439598+00:00"
+  },
+  {
+   "unified_title": "Standard First Aid/CPR/AED",
+   "issuer": "American Red Cross",
+   "trainer": null,
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [
+    "Industry Certification",
+    "Portfolio Review"
+   ],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": "3 hours in Standard First Aid/CPR/AED",
+   "has_local": true,
+   "adopter_colleges": [
+    "Modesto Junior College"
+   ],
+   "potential_colleges": [
+    "Allan Hancock College",
+    "Antelope Valley College",
+    "Bakersfield College",
+    "Butte College",
+    "Cabrillo College",
+    "Cerritos College",
+    "Chaffey College",
+    "Coalinga College",
+    "College of San Mateo",
+    "College of the Redwoods",
+    "Columbia College",
+    "Evergreen Valley College",
+    "Fresno City College",
+    "Fullerton College",
+    "Glendale Community College",
+    "Imperial Valley College",
+    "Laney College",
+    "Las Positas College",
+    "Lemoore College",
+    "Los Angeles City College",
+    "Los Angeles Harbor College",
+    "Los Angeles Pierce College",
+    "Los Angeles Trade Technical College",
+    "Merced College",
+    "Monterey Peninsula College",
+    "Moreno Valley College",
+    "Mt. San Antonio College",
+    "Napa Valley College",
+    "Ohlone College",
+    "Oxnard College",
+    "Palo Verde College",
+    "Reedley College",
+    "Rio Hondo College",
+    "San Joaquin Delta College",
+    "Santa Barbara City College",
+    "Shasta College",
+    "Ventura College",
+    "West Los Angeles College",
+    "Yuba College"
+   ],
+   "n_articulation_lines": 1,
+   "eligible_credits": 12.0,
+   "applied_credits": 12.0,
+   "transcribed_credits": 12.0,
+   "in_review_credits": 0.0,
+   "students_served": null,
+   "served_suppressed": true,
+   "raw_variants": [
+    "HE 100\tStandard First Aid/CPR/AED - Industry Certificate",
+    "HE 100\tStandard First Aid/CPR/AED - Portfolio Review"
+   ],
+   "search_text": "standard first aid/cpr/aed he 100 standard first aid/cpr/aed - industry certificate he 100 standard first aid/cpr/aed - portfolio review american red cross modesto junior college",
+   "conf_title": 0.85,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:51.439598+00:00"
+  },
+  {
+   "unified_title": "Tool/Equipment Applications — Emergency Response Procedures",
+   "issuer": "California Community Colleges",
+   "trainer": null,
+   "discipline": "Carpentry",
+   "top_code": "0952.10",
+   "cpl_types": [
+    "Portfolio Review"
+   ],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": "1.5 hours in Tool Eqmnt App - ER Resp Pro",
+   "has_local": true,
+   "adopter_colleges": [
+    "Norco College"
+   ],
+   "potential_colleges": [],
+   "n_articulation_lines": 1,
+   "eligible_credits": 0.0,
+   "applied_credits": 0.0,
+   "transcribed_credits": 0.0,
+   "in_review_credits": 0.0,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "Tool/Equipment Applications - Emergency Response Procedures"
+   ],
+   "search_text": "tool/equipment applications — emergency response procedures tool/equipment applications - emergency response procedures california community colleges carpentry norco college",
+   "conf_title": 0.6,
+   "curated_by": "ccc-bulk-s108@bot",
+   "curated_at": "2026-07-09T00:15:18.348746+00:00",
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:51.889754+00:00"
+  },
+  {
+   "unified_title": "Tool/Equipment Applications — Fall Protection",
+   "issuer": "California Community Colleges",
+   "trainer": null,
+   "discipline": "Carpentry",
+   "top_code": "0952.10",
+   "cpl_types": [
+    "Portfolio Review"
+   ],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": "1.5 hours in Tool Eqmt App - Fall Protect",
+   "has_local": true,
+   "adopter_colleges": [
+    "Norco College"
+   ],
+   "potential_colleges": [],
+   "n_articulation_lines": 1,
+   "eligible_credits": 0.0,
+   "applied_credits": 0.0,
+   "transcribed_credits": 0.0,
+   "in_review_credits": 0.0,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "Tool/Equipment Applications - Fall Protection"
+   ],
+   "search_text": "tool/equipment applications — fall protection tool/equipment applications - fall protection california community colleges carpentry norco college",
+   "conf_title": 0.6,
+   "curated_by": "ccc-bulk-s108@bot",
+   "curated_at": "2026-07-09T00:15:18.348746+00:00",
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:51.889754+00:00"
+  },
+  {
+   "unified_title": "Transit Level/Laser",
+   "issuer": "California Community Colleges",
+   "trainer": null,
+   "discipline": "Carpentry",
+   "top_code": "0952.10",
+   "cpl_types": [
+    "Portfolio Review"
+   ],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": "2 hours in Transit Level/Laser",
+   "has_local": true,
+   "adopter_colleges": [
+    "Norco College"
+   ],
+   "potential_colleges": [
+    "Palomar College"
+   ],
+   "n_articulation_lines": 1,
+   "eligible_credits": 0.0,
+   "applied_credits": 0.0,
+   "transcribed_credits": 0.0,
+   "in_review_credits": 0.0,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "Transit Level/Laser"
+   ],
+   "search_text": "transit level/laser transit level/laser california community colleges carpentry norco college",
+   "conf_title": 0.6,
+   "curated_by": "ccc-bulk-s108@bot",
+   "curated_at": "2026-07-09T00:15:18.348746+00:00",
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:51.889754+00:00"
+  },
+  {
+   "unified_title": "UA Local 342 Plumbers/Pipefitters Apprenticeship — SHME 100",
+   "issuer": "United Association (UA) Local 342",
+   "trainer": "UA Local 342 Joint Apprenticeship Training Committee",
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "UA Local 342 Plumbers/Pipefitters SHME 100"
+   ],
+   "search_text": "ua local 342 plumbers/pipefitters apprenticeship — shme 100 ua local 342 plumbers/pipefitters shme 100 united association (ua) local 342 ua local 342 joint apprenticeship training committee",
+   "conf_title": 0.78,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:51.889754+00:00"
+  },
+  {
+   "unified_title": "UA Local 342 Plumbers/Pipefitters Apprenticeship — SHME 101",
+   "issuer": "United Association (UA) Local 342",
+   "trainer": "UA Local 342 Joint Apprenticeship Training Committee",
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "UA Local 342 Plumbers/Pipefitters SHME 101"
+   ],
+   "search_text": "ua local 342 plumbers/pipefitters apprenticeship — shme 101 ua local 342 plumbers/pipefitters shme 101 united association (ua) local 342 ua local 342 joint apprenticeship training committee",
+   "conf_title": 0.78,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:51.889754+00:00"
+  },
+  {
+   "unified_title": "UA Local 342 Plumbers/Pipefitters Apprenticeship — SHME 110",
+   "issuer": "United Association (UA) Local 342",
+   "trainer": "UA Local 342 Joint Apprenticeship Training Committee",
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "UA Local 342 Plumbers/Pipefitters SHME 110"
+   ],
+   "search_text": "ua local 342 plumbers/pipefitters apprenticeship — shme 110 ua local 342 plumbers/pipefitters shme 110 united association (ua) local 342 ua local 342 joint apprenticeship training committee",
+   "conf_title": 0.78,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:51.889754+00:00"
+  },
+  {
+   "unified_title": "UA Local 342 Plumbers/Pipefitters Apprenticeship — SHME 111",
+   "issuer": "United Association (UA) Local 342",
+   "trainer": "UA Local 342 Joint Apprenticeship Training Committee",
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "UA Local 342 Plumbers/Pipefitters SHME 111"
+   ],
+   "search_text": "ua local 342 plumbers/pipefitters apprenticeship — shme 111 ua local 342 plumbers/pipefitters shme 111 united association (ua) local 342 ua local 342 joint apprenticeship training committee",
+   "conf_title": 0.78,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:51.889754+00:00"
+  },
+  {
+   "unified_title": "UA Local 342 Plumbers/Pipefitters Apprenticeship — SHME 120",
+   "issuer": "United Association (UA) Local 342",
+   "trainer": "UA Local 342 Joint Apprenticeship Training Committee",
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "UA Local 342 Plumbers/Pipefitters SHME 120"
+   ],
+   "search_text": "ua local 342 plumbers/pipefitters apprenticeship — shme 120 ua local 342 plumbers/pipefitters shme 120 united association (ua) local 342 ua local 342 joint apprenticeship training committee",
+   "conf_title": 0.78,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:51.889754+00:00"
+  },
+  {
+   "unified_title": "UA Local 342 Plumbers/Pipefitters Apprenticeship — SHME 121",
+   "issuer": "United Association (UA) Local 342",
+   "trainer": "UA Local 342 Joint Apprenticeship Training Committee",
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "UA Local 342 Plumbers/Pipefitters SHME 121"
+   ],
+   "search_text": "ua local 342 plumbers/pipefitters apprenticeship — shme 121 ua local 342 plumbers/pipefitters shme 121 united association (ua) local 342 ua local 342 joint apprenticeship training committee",
+   "conf_title": 0.78,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:51.889754+00:00"
+  },
+  {
+   "unified_title": "UA Local 342 Plumbers/Pipefitters Apprenticeship — SHME 130",
+   "issuer": "United Association (UA) Local 342",
+   "trainer": "UA Local 342 Joint Apprenticeship Training Committee",
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "UA Local 342 Plumbers/Pipefitters SHME 130"
+   ],
+   "search_text": "ua local 342 plumbers/pipefitters apprenticeship — shme 130 ua local 342 plumbers/pipefitters shme 130 united association (ua) local 342 ua local 342 joint apprenticeship training committee",
+   "conf_title": 0.78,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:51.889754+00:00"
+  },
+  {
+   "unified_title": "UA Local 342 Plumbers/Pipefitters Apprenticeship — SHME 131",
+   "issuer": "United Association (UA) Local 342",
+   "trainer": "UA Local 342 Joint Apprenticeship Training Committee",
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "UA Local 342 Plumbers/Pipefitters SHME 131"
+   ],
+   "search_text": "ua local 342 plumbers/pipefitters apprenticeship — shme 131 ua local 342 plumbers/pipefitters shme 131 united association (ua) local 342 ua local 342 joint apprenticeship training committee",
+   "conf_title": 0.78,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:51.889754+00:00"
+  },
+  {
+   "unified_title": "UA Local 342 Plumbers/Pipefitters Apprenticeship — SHME 140",
+   "issuer": "United Association (UA) Local 342",
+   "trainer": "UA Local 342 Joint Apprenticeship Training Committee",
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "UA Local 342 Plumbers/Pipefitters SHME 140"
+   ],
+   "search_text": "ua local 342 plumbers/pipefitters apprenticeship — shme 140 ua local 342 plumbers/pipefitters shme 140 united association (ua) local 342 ua local 342 joint apprenticeship training committee",
+   "conf_title": 0.78,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:51.889754+00:00"
+  },
+  {
+   "unified_title": "UA Local 342 Plumbers/Pipefitters Apprenticeship — SHME 141",
+   "issuer": "United Association (UA) Local 342",
+   "trainer": "UA Local 342 Joint Apprenticeship Training Committee",
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "UA Local 342 Plumbers/Pipefitters SHME 141"
+   ],
+   "search_text": "ua local 342 plumbers/pipefitters apprenticeship — shme 141 ua local 342 plumbers/pipefitters shme 141 united association (ua) local 342 ua local 342 joint apprenticeship training committee",
+   "conf_title": 0.78,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:51.889754+00:00"
+  },
+  {
+   "unified_title": "UA Local 342 Plumbers/Pipefitters Apprenticeship — SHME 150",
+   "issuer": "United Association (UA) Local 342",
+   "trainer": "UA Local 342 Joint Apprenticeship Training Committee",
+   "discipline": "Welding",
+   "top_code": "0956.40",
+   "cpl_types": [
+    "Industry Certification"
+   ],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": "3.5 hours in Sheet Metal Welding I",
+   "has_local": true,
+   "adopter_colleges": [
+    "American River College"
+   ],
+   "potential_colleges": [],
+   "n_articulation_lines": 1,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "UA Local 342 Plumbers/Pipefitters SHME 150"
+   ],
+   "search_text": "ua local 342 plumbers/pipefitters apprenticeship — shme 150 ua local 342 plumbers/pipefitters shme 150 united association (ua) local 342 ua local 342 joint apprenticeship training committee welding american river college",
+   "conf_title": 0.78,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:51.889754+00:00"
+  },
+  {
+   "unified_title": "UA Local 342 Plumbers/Pipefitters Apprenticeship — SHME 151",
+   "issuer": "United Association (UA) Local 342",
+   "trainer": "UA Local 342 Joint Apprenticeship Training Committee",
+   "discipline": "Welding",
+   "top_code": "0956.40",
+   "cpl_types": [
+    "Industry Certification"
+   ],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": "3.5 hours in Sheet Metal Welding II",
+   "has_local": true,
+   "adopter_colleges": [
+    "American River College"
+   ],
+   "potential_colleges": [],
+   "n_articulation_lines": 1,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "UA Local 342 Plumbers/Pipefitters SHME 151"
+   ],
+   "search_text": "ua local 342 plumbers/pipefitters apprenticeship — shme 151 ua local 342 plumbers/pipefitters shme 151 united association (ua) local 342 ua local 342 joint apprenticeship training committee welding american river college",
+   "conf_title": 0.78,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:51.889754+00:00"
+  },
+  {
+   "unified_title": "UA Local 342 Plumbers/Pipefitters Apprenticeship — SMTEC 100",
+   "issuer": "United Association (UA) Local 342",
+   "trainer": "UA Local 342 Joint Apprenticeship Training Committee",
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "UA Local 342 Plumbers/Pipefitters SMTEC 100"
+   ],
+   "search_text": "ua local 342 plumbers/pipefitters apprenticeship — smtec 100 ua local 342 plumbers/pipefitters smtec 100 united association (ua) local 342 ua local 342 joint apprenticeship training committee",
+   "conf_title": 0.78,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:51.889754+00:00"
+  },
+  {
+   "unified_title": "UA Local 342 Plumbers/Pipefitters Apprenticeship — SMTEC 101",
+   "issuer": "United Association (UA) Local 342",
+   "trainer": "UA Local 342 Joint Apprenticeship Training Committee",
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "UA Local 342 Plumbers/Pipefitters SMTEC 101"
+   ],
+   "search_text": "ua local 342 plumbers/pipefitters apprenticeship — smtec 101 ua local 342 plumbers/pipefitters smtec 101 united association (ua) local 342 ua local 342 joint apprenticeship training committee",
+   "conf_title": 0.78,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:51.889754+00:00"
+  },
+  {
+   "unified_title": "UA Local 342 Plumbers/Pipefitters Apprenticeship — SMTEC 110",
+   "issuer": "United Association (UA) Local 342",
+   "trainer": "UA Local 342 Joint Apprenticeship Training Committee",
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "UA Local 342 Plumbers/Pipefitters SMTEC 110"
+   ],
+   "search_text": "ua local 342 plumbers/pipefitters apprenticeship — smtec 110 ua local 342 plumbers/pipefitters smtec 110 united association (ua) local 342 ua local 342 joint apprenticeship training committee",
+   "conf_title": 0.78,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:51.889754+00:00"
+  },
+  {
+   "unified_title": "UA Local 342 Plumbers/Pipefitters Apprenticeship — SMTEC 111",
+   "issuer": "United Association (UA) Local 342",
+   "trainer": "UA Local 342 Joint Apprenticeship Training Committee",
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "UA Local 342 Plumbers/Pipefitters SMTEC 111"
+   ],
+   "search_text": "ua local 342 plumbers/pipefitters apprenticeship — smtec 111 ua local 342 plumbers/pipefitters smtec 111 united association (ua) local 342 ua local 342 joint apprenticeship training committee",
+   "conf_title": 0.78,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:51.889754+00:00"
+  },
+  {
+   "unified_title": "UA Local 342 Plumbers/Pipefitters Apprenticeship — SMTEC 120",
+   "issuer": "United Association (UA) Local 342",
+   "trainer": "UA Local 342 Joint Apprenticeship Training Committee",
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "UA Local 342 Plumbers/Pipefitters SMTEC 120"
+   ],
+   "search_text": "ua local 342 plumbers/pipefitters apprenticeship — smtec 120 ua local 342 plumbers/pipefitters smtec 120 united association (ua) local 342 ua local 342 joint apprenticeship training committee",
+   "conf_title": 0.78,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:51.889754+00:00"
+  },
+  {
+   "unified_title": "UA Local 342 Plumbers/Pipefitters Apprenticeship — SMTEC 121",
+   "issuer": "United Association (UA) Local 342",
+   "trainer": "UA Local 342 Joint Apprenticeship Training Committee",
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "UA Local 342 Plumbers/Pipefitters SMTEC 121"
+   ],
+   "search_text": "ua local 342 plumbers/pipefitters apprenticeship — smtec 121 ua local 342 plumbers/pipefitters smtec 121 united association (ua) local 342 ua local 342 joint apprenticeship training committee",
+   "conf_title": 0.78,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:51.889754+00:00"
+  },
+  {
+   "unified_title": "UA Local 342 Plumbers/Pipefitters Apprenticeship — SMTEC 130",
+   "issuer": "United Association (UA) Local 342",
+   "trainer": "UA Local 342 Joint Apprenticeship Training Committee",
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "UA Local 342 Plumbers/Pipefitters SMTEC 130"
+   ],
+   "search_text": "ua local 342 plumbers/pipefitters apprenticeship — smtec 130 ua local 342 plumbers/pipefitters smtec 130 united association (ua) local 342 ua local 342 joint apprenticeship training committee",
+   "conf_title": 0.78,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:51.889754+00:00"
+  },
+  {
+   "unified_title": "UA Local 342 Plumbers/Pipefitters Apprenticeship — SMTEC 131",
+   "issuer": "United Association (UA) Local 342",
+   "trainer": "UA Local 342 Joint Apprenticeship Training Committee",
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "UA Local 342 Plumbers/Pipefitters SMTEC 131"
+   ],
+   "search_text": "ua local 342 plumbers/pipefitters apprenticeship — smtec 131 ua local 342 plumbers/pipefitters smtec 131 united association (ua) local 342 ua local 342 joint apprenticeship training committee",
+   "conf_title": 0.78,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:51.889754+00:00"
+  },
+  {
+   "unified_title": "UA Local 342 Plumbers/Pipefitters Apprenticeship — SMTEC 140",
+   "issuer": "United Association (UA) Local 342",
+   "trainer": "UA Local 342 Joint Apprenticeship Training Committee",
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "UA Local 342 Plumbers/Pipefitters SMTEC 140"
+   ],
+   "search_text": "ua local 342 plumbers/pipefitters apprenticeship — smtec 140 ua local 342 plumbers/pipefitters smtec 140 united association (ua) local 342 ua local 342 joint apprenticeship training committee",
+   "conf_title": 0.78,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:51.889754+00:00"
+  },
+  {
+   "unified_title": "UA Local 342 Plumbers/Pipefitters Apprenticeship — SMTEC 141",
+   "issuer": "United Association (UA) Local 342",
+   "trainer": "UA Local 342 Joint Apprenticeship Training Committee",
+   "discipline": "Industrial Technology",
+   "top_code": "0956.40",
+   "cpl_types": [
+    "Industry Certification"
+   ],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": "2.5 hours in Sheet Metal Serv Tech Appr X",
+   "has_local": true,
+   "adopter_colleges": [
+    "American River College"
+   ],
+   "potential_colleges": [],
+   "n_articulation_lines": 1,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "UA Local 342 Plumbers/Pipefitters SMTEC 141"
+   ],
+   "search_text": "ua local 342 plumbers/pipefitters apprenticeship — smtec 141 ua local 342 plumbers/pipefitters smtec 141 united association (ua) local 342 ua local 342 joint apprenticeship training committee industrial technology american river college",
+   "conf_title": 0.78,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:51.889754+00:00"
+  },
+  {
+   "unified_title": "UA Local 342 Plumbers/Pipefitters Apprenticeship Work Experience",
+   "issuer": "United Association (UA) Local 342",
+   "trainer": "UA Local 342 Joint Apprenticeship Training Committee",
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "UA Local 342 Plumbers/Pipefitters Work Experience"
+   ],
+   "search_text": "ua local 342 plumbers/pipefitters apprenticeship work experience ua local 342 plumbers/pipefitters work experience united association (ua) local 342 ua local 342 joint apprenticeship training committee",
+   "conf_title": 0.8,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:51.889754+00:00"
+  },
+  {
+   "unified_title": "UA Plumbers/Pipefitters Apprenticeship — Journeyperson",
+   "issuer": "United Association (UA)",
+   "trainer": null,
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "Plumbers Pipefitters Journeyperson"
+   ],
+   "search_text": "ua plumbers/pipefitters apprenticeship — journeyperson plumbers pipefitters journeyperson united association (ua)",
+   "conf_title": 1.0,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-11-14T18:50:10.760667+00:00"
+  },
+  {
+   "unified_title": "UA Plumbers/Pipefitters Apprenticeship — Level 2",
+   "issuer": "United Association (UA)",
+   "trainer": null,
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "Plumbers Pipefitters Apprenticeship Level 2"
+   ],
+   "search_text": "ua plumbers/pipefitters apprenticeship — level 2 plumbers pipefitters apprenticeship level 2 united association (ua)",
+   "conf_title": 1.0,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-11-14T18:50:10.760667+00:00"
+  },
+  {
+   "unified_title": "UA Plumbers/Pipefitters Apprenticeship — Level 3",
+   "issuer": "United Association (UA)",
+   "trainer": null,
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "Plumbers Pipefitters Apprenticeship Level 3"
+   ],
+   "search_text": "ua plumbers/pipefitters apprenticeship — level 3 plumbers pipefitters apprenticeship level 3 united association (ua)",
+   "conf_title": 1.0,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-11-14T18:50:10.760667+00:00"
+  },
+  {
+   "unified_title": "UA Plumbers/Pipefitters Apprenticeship — Level 4",
+   "issuer": "United Association (UA)",
+   "trainer": null,
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "Plumbers Pipefitters Apprenticeship Level 4"
+   ],
+   "search_text": "ua plumbers/pipefitters apprenticeship — level 4 plumbers pipefitters apprenticeship level 4 united association (ua)",
+   "conf_title": 1.0,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-11-14T18:50:10.760667+00:00"
+  },
+  {
+   "unified_title": "UNIX/Linux Systems and Programming",
+   "issuer": "California Community Colleges",
+   "trainer": null,
+   "discipline": "Computer Science",
+   "top_code": "0706.00",
+   "cpl_types": [
+    "Credit By Exam"
+   ],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": "3 hours in Introduction to UNIX/Linux System and Programming",
+   "has_local": true,
+   "adopter_colleges": [
+    "Modesto Junior College"
+   ],
+   "potential_colleges": [],
+   "n_articulation_lines": 1,
+   "eligible_credits": 0.0,
+   "applied_credits": 0.0,
+   "transcribed_credits": 0.0,
+   "in_review_credits": 0.0,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "CSCI 210\tIntroduction to UNIX/Linux System and Programming - Credit by Exam"
+   ],
+   "search_text": "unix/linux systems and programming csci 210 introduction to unix/linux system and programming - credit by exam california community colleges computer science modesto junior college",
+   "conf_title": 0.85,
+   "curated_by": "map@rccd.edu",
+   "curated_at": "2026-07-08T23:52:41.776941+00:00",
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-08-10T14:59:51.889754+00:00"
+  },
+  {
+   "unified_title": "Water/Wastewater Operator Certification",
+   "issuer": "California State Water Resources Control Board (SWRCB)",
+   "trainer": null,
+   "discipline": null,
+   "top_code": null,
+   "cpl_types": [],
+   "statewide": false,
+   "ccc_rec": null,
+   "gen_rec": null,
+   "has_local": false,
+   "adopter_colleges": [],
+   "potential_colleges": [],
+   "n_articulation_lines": 0,
+   "eligible_credits": null,
+   "applied_credits": null,
+   "transcribed_credits": null,
+   "in_review_credits": null,
+   "students_served": null,
+   "served_suppressed": false,
+   "raw_variants": [
+    "California State Water Resources Control Board T3, T4, or T5 certification, D3, D4, or D5 certification, or wastewater grade III, IV, or V certification."
+   ],
+   "search_text": "water/wastewater operator certification california state water resources control board t3, t4, or t5 certification, d3, d4, or d5 certification, or wastewater grade iii, iv, or v certification. california state water resources control board (swrcb)",
+   "conf_title": 1.0,
+   "curated_by": null,
+   "curated_at": null,
+   "source_generated_at": "2026-11-17T03:11:26+00:00",
+   "synced_at": "2026-10-31T17:50:03.853961+00:00"
+  }
+ ]
+}

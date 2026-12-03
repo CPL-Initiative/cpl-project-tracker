@@ -242,8 +242,8 @@ function rule(t, value, words, similar) {
   }
   {
     const t = tab({ ruled: RULED });
-    await until(() => /1 ruled so far \(CNST M1009\), 1 with a reason marked for similar cards/.test(txt(t.d.body)));
-    check("(7) the note counts the rulings read back", /1 ruled so far \(CNST M1009\), 1 with a reason marked for similar cards/.test(txt(t.d.body)));
+    await until(() => /1 ruled so far \(CNST M1009 on \d{4}-\d\d-\d\d\), 1 with a reason marked for similar cards/.test(txt(t.d.body)));
+    check("(7) the note counts the rulings read back", /1 ruled so far \(CNST M1009 on \d{4}-\d\d-\d\d\), 1 with a reason marked for similar cards/.test(txt(t.d.body)));
     await openPanel(t, "Tool and Equipment Applications", /Why its common subject is in doubt/);
     check("(7) ⭐ a ruling read back shows on the card",
       /Kept Construction by a reviewer on 2026-11-09\. Why: Shop tools are taught for the trade\. Marked for similar cards\./.test(txt(panel(t.d))), txt(panel(t.d)).slice(0, 500));

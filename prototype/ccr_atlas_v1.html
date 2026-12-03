@@ -802,6 +802,18 @@ body.u-dark .u-views-menu,body.u-dark .u-show-menu,body.u-dark .sug{box-shadow:0
 .u-show-menu input{width:16px;height:16px;margin:0;accent-color:var(--cobalt);flex:none}
 .u-show-all{display:flex;flex-wrap:wrap;gap:4px 14px}
 .u-show-all .linkish{font-size:.84rem;min-height:24px;display:inline-flex;align-items:center}
+/* The college filter (2026-12-02): the Show menu's pattern, one list of 120
+ * names that scrolls inside its own panel, and a search that narrows it. */
+.u-col-menu{max-height:min(60vh,26rem);overflow-y:auto;width:min(22rem,calc(100vw - 32px));min-width:0}
+.u-col-tools{align-items:center}
+.u-col-qlab{font-size:.78rem;color:var(--text-muted);width:100%}
+.u-show-menu .u-col-tools input[type=text]{width:auto;flex:1 1 10rem;min-width:0;height:auto;min-height:28px;
+  padding:2px 6px;font:inherit;font-size:.84rem;color:var(--text-body);background:var(--surface-opaque);
+  border:1px solid var(--border-strong);border-radius:6px}
+.u-col-menu label[hidden]{display:none}
+.u-colmode .btn.mode[disabled]{cursor:default}
+.u-col-count{font-size:.8rem;color:var(--text-muted);align-self:center;white-space:nowrap}
+@media (max-width:560px){ .u-col-count{white-space:normal;flex:1 1 100%} .u-col-menu{left:0;right:auto} }
 /* the token search (2.1): chips before the box, a wider dropdown whose rows wrap (2.2, 2.4) */
 /* ⭐ THE CHIP ROW RESERVES ITS SPACE (Sam's ruling 3, 2026-09-06: "stability
    wins"). `.u-tokens{display:contents}` makes every chip a flex child of THIS

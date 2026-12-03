@@ -46,6 +46,11 @@ const LOW = (r) => r.kind === "outline_blocked_site";
 check("(1) the rows are ranked by what they free, largest first, the blocked outline sites last",
   rows.every((r, i) => i === 0 || (LOW(rows[i - 1]) === LOW(r) ? rows[i - 1].frees.n >= r.frees.n : !LOW(rows[i - 1]))));
 check("(1) each key is unique", new Set(rows.map((r) => r.key)).size === rows.length);
+// COBIx on the Kinesiology doubt page (2026-12-02): a passed recheck nothing was scheduled to make keeps its date, names
+// its cause and takes a new date, so no row sits "due since October" with no word on why.
+check("(1) a row whose recheck passed with nothing scheduled to make it names its cause and a new date",
+  rows.filter((r) => r.recheck_was).every((r) => r.recheck_cause && /^outcome not recorded: /.test(r.recheck_cause) && r.recheck_on > r.recheck_was)
+    && rows.filter((r) => r.recheck_was).length > 0);
 
 function draw(data, ok) {
   const d = new JSDOM('<!doctype html><html><head></head><body></body></html>', { runScripts: "outside-only" });
@@ -83,6 +88,15 @@ const FIX = { totals: { rows: 2, frees: 30, frees_by_unit: { courses: 30, creden
   check("(2) every header cell is scoped and the table sits in a labeled region",
     Array.from(a.sec.querySelectorAll("th")).every((th) => th.getAttribute("scope")) && a.sec.querySelector('[role="region"][aria-label]'));
   check("(2) the lede counts the rows, what they free and the due rows", /3 sources COBI cannot read; reading them frees 30 courses, and 4 credentials\. 2 rows are due/.test(txt(a.sec)), txt(a.sec).slice(0, 160));
+  check("(2) the due count names its sources by kind (COBIx, 2026-12-02: \"86 due for a recheck\" named none)",
+    /2 rows are due for a recheck \(1 outlines to find by hand; 1 no machine route to its course outlines\)/.test(txt(a.sec)), txt(a.sec).slice(0, 260));
+  const moved = await draw({ totals: { rows: 1, frees: 9 }, rows: [{ key: "outline_source|M", kind: "outline_source", college: "M College", source: "Course outlines",
+    reason: "the census found no course outline system", found_on: "2026-10-12", recheck_on: "2999-12-09", recheck_was: "2026-10-19",
+    recheck_cause: "outcome not recorded: the outline census runs only when dispatched", frees: { n: 9, what: "courses" }, owner: "COBI", examples: ["X 1", "X 2"] }] });
+  check("(2) a passed recheck with no outcome keeps its old date, states its cause and shows its new date",
+    /The recheck of 2026-10-19 passed: outcome not recorded: the outline census runs only when dispatched\./.test(txt(moved.sec)) &&
+    /1 row's recheck passed with no outcome recorded; each names its cause and its new date \(1 no machine route/.test(txt(moved.sec)) &&
+    moved.sec.querySelector("tbody tr").getAttribute("data-due") === "no", txt(moved.sec).slice(0, 400));
   const b = await draw(null, false);
   check("(2) an unread file says so", /could not be read/.test(txt(b.sec)), txt(b.sec));
 

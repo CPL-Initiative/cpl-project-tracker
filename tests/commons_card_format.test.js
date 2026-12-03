@@ -74,9 +74,11 @@ async function settle() { for (let i = 0; i < 80; i++) await tick(); }
   check("(F3) ⭐ a card with a Collect and a Curate job carries both, in pillar order", JSON.stringify(mixed.colleges) === '["Collect","Curate"]', JSON.stringify(mixed));
   check("(F3) ⭐ any card can need all three, each once", JSON.stringify(three.interconnect) === '["Collect","Curate","Connect"]', JSON.stringify(three));
   const ml = Array.from(d.querySelectorAll(".cmf-cardmarks .cmf-mark"));
-  check("(F3) each mark is a word with an aria-label naming it", ml.length > 0 && ml.every((m) => m.getAttribute("aria-label") === txt(m) + ": needs action"));
+  check("(F3) each mark is a word with an aria-label naming it", ml.length > 0 && ml.every((m) => m.getAttribute("aria-label") === txt(m) && /^(Collect|Curate|Connect): /.test(txt(m))));
   const subjects = d.querySelector('.cmf-card[data-key="subjects"]'), courses = d.querySelector('.cmf-card[data-key="courses"]');
-  check("(F3) the Subjects and Courses and M-IDs cards carry Curate, as their jobs are tagged", marks(subjects).join() === "Curate" && marks(courses).join() === "Curate", marks(subjects) + " / " + marks(courses));
+  // Three marks per card since the S766 marks rework: the tagged pillar needs action, earlier ones are done, later ones wait.
+  const curate = "Collect: done,Curate: needs action,Connect: waits on Curate";
+  check("(F3) the Subjects and Courses and M-IDs cards mark Curate as needing action, as their jobs are tagged", marks(subjects).join() === curate && marks(courses).join() === curate, marks(subjects) + " / " + marks(courses));
 
   /* (F4) the column totals */
   const totals = Array.from(d.querySelectorAll(".cmf-group[data-group]")).map((g) => {
