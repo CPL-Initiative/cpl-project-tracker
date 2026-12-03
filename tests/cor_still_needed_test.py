@@ -86,16 +86,11 @@ finally:
 
 committed = D.get("cor_needed") or {}
 same = json.dumps(committed.get("groups"), sort_keys=True) == json.dumps(out["groups"], sort_keys=True)
-# kb/status/commons_data.json is main's job to rebuild, never a PR's (scripts/check_generated.sh; COBIx, S766). A PR that
-# changes kb/cor_routes.json leaves the committed block behind until that rebuild, so the comparison binds on main only;
-# on a PR it says the file is behind and which job rebuilds it, and the module's own checks above still bind.
-on_pr = bool(os.environ.get("GITHUB_HEAD_REF")) or (
-    os.environ.get("GITHUB_REF_NAME", "main") != "main" and bool(os.environ.get("GITHUB_ACTIONS")))
-if not same and on_pr:
-    print("NOTE the committed kb/status/commons_data.json cor_needed block is behind kb/cor_routes.json on this PR; "
-          "main's commons-data job rebuilds it after the merge")
-else:
-    check("the committed data file carries the block the module computes", same)
+# CI builds kb/status/commons_data.json from the PR tree before this runs, so a mismatch there is a real builder/module
+# disagreement and fails (COBIx on #4096). A local run reads the committed copy: build it first, as CI does.
+if not same and not os.environ.get("GITHUB_ACTIONS"):
+    print("HINT locally, run `python3 kb/_build_commons_data_status.py --quiet` first, as CI does")
+check("the committed data file carries the block the module computes", same)
 
 print("%d of %d passed" % (sum(results), len(results)))
 sys.exit(0 if all(results) else 1)
