@@ -32,8 +32,7 @@ Spend: not available; 2026-12-03T01:35Z to 2026-12-03T04:40Z.
 2a. **Work order (2026-11-20):** collection first, data waves before fixes (`r-collection-first-sam-2026-11-20`;
    `r-collect-for-mids-work-order-sam-2026-11-20`).
 3. **Merge order** (COBIx's verdicts as of 04:30Z Dec 3): this checkpoint PR; **#4094** (No blockers on `2d7597e2`) then
-   **#4096** (No blockers on `9c355ab7`; re-merge `main`, rebuild `collect_hunts.json`); **#4100** (No blockers on
-   `4ba9bac1`); **#4104** (No blockers on `fad04d04`); **#4107** (No blockers on `a44c3451`); **#4095** (No blockers on
+   **#4096** (No blockers on `9c355ab7`; re-merge `main`, rebuild `collect_hunts.json`); **#4100** (new head `37562a93`, Sam's card owners; needs COBIx's verdict); **#4104** (No blockers on `fad04d04`); **#4107** (No blockers on `a44c3451`); **#4095** (No blockers on
    `997cc305`). Each needs one update from `main` first, then a fresh "No blockers" on the new head. With blockers:
    **#4101** (re-merge `main`: #4105 changed `prototype/ccr_universe.js`), **#4102**, **#4106**. The census branch
    `claude/s766-weekly-census` (`c3894361`) has no PR yet. Whichever of #4100 and #4102 merges second re-keys the
@@ -48,8 +47,8 @@ Spend: not available; 2026-12-03T01:35Z to 2026-12-03T04:40Z.
   `r-skyview-college-filter-sam-2026-12-02` split by time in two guarded UPDATEs, receipt
   `kb/receipts/cpl_memory_s768_skyview_row_fix_2026-12-03.sql`, logged in `cpl_memory_log`.
 - Sam, 8:16 PM PT Dec 2: Priority List card owners. Credentials card to the Credentials bot; Plan stays a COBIx and
-  Clarity roll-up with no sweep bot; Programs, Courses and Connect as designed. Their `held_cards` clear on #4100's next
-  push (or its follow-up), keeping the #4100 and #4102 order.
+  Clarity roll-up with no sweep bot; Programs, Courses and Connect as designed. Done on #4100's head `37562a93` (main
+  merged in, `held_cards` empty; tests pass); waits on COBIx. #4102, landing second, re-keys the cards.
 - The Sierra ghost-row delete is Sheet 183 card 6, Nov 12; COBIx read its scope on Dec 2 as covering the 89 rows.
 - `kb/receipts/cpl_memory_s766_checkpoint_rows_2026-12-02.sql` now holds a SELECT dump of the six rows.
 - `docs/reference/sam_rulings.md` carries S766's rulings (3:09, 3:20/3:22, 3:30, 3:43, 3:45 and 4:18 PM PT Dec 2) and
@@ -75,7 +74,7 @@ staged moves kept in localStorage, saved moves overlaid from `kb_curation`, the 
 2. **Re-mint readiness** (`common-subjects-reference`): after #4096, rerun `kb/_mid_outcomes_compare.py --source live`
    without writing; then type C members only; hunt rows for the 151 M-IDs needing outline text; item 4 waits on the
    hunt row above.
-3. **#4100 and #4102** (`commons`): #4100's next push clears the held card owners per Sam's 8:16 PM ruling; the Phase 1 Dates 15px buttons: check `main` before blaming #4102.
+3. **#4100 and #4102** (`commons`): #4100 (`37562a93`) carries Sam's 8:16 PM card owners and waits on COBIx; the Phase 1 Dates 15px buttons: check `main` before blaming #4102.
 4. **#4101** (C-ID pattern folds): re-merge `main`, owner text reads Courses, clear COBIx's blockers.
 5. **The weekly census** (`program-requirements-harvest`): open the PR for `claude/s766-weekly-census`.
 6. **Credential batch 1, #4106** (`cer-procedures`): clear its blockers; the Sierra 89 APPLY (`confirm_count=89`,
