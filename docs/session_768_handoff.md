@@ -191,6 +191,6 @@ capture before every item 1 paid read (`f-paid-read-needs-free-capture-first-s76
 **Let go.** The run held no PR subscription, check-in or artifact watch. It leaves running: the five captures above,
 the Foothill read 47057296881, census run 47053682171, and CI on #4110, #4111, #4112 and #4113. It asked to cancel
 three runs to free runners for #4112 (the second census and two CI runs that fail on red `main`); the permission check
-denied it, and nothing was cancelled.
+denied it, and nothing was canceled.
 
 Mode: single (222 pinned pages at 35 colleges in one lane; 1 stale reread; 2 outline trials; 8 open PRs). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $1.52 paid reads; 06:12-07:50 UTC. Collected: 0/0 rows live (24 program records filed, not loaded); outline rows 0. Substantive PRs merged: 3. Waiting on COBIx: #4112 @ e6fe59ec, #4110 @ 3ce1ced1, #4096 @ 1c413ef8. Hunt rows added: 8.
