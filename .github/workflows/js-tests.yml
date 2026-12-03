@@ -336,6 +336,10 @@ jobs:
       - name: COCI description cleanup (no _x000D_, no mojibake in the shards)
         if: matrix.shard == 3
         run: python3 tests/coci_desc_clean_test.py
+      # The false Citrus copies of College of the Desert courses leave the COCI list ingest (COBIx, 2026-12-02; S767).
+      - name: COCI list ingest drops the false Citrus / Desert rows
+        if: matrix.shard == 3
+        run: python3 tests/coci_false_college_rows_test.py
       # The docs-only lint skip (S737): the heavy steps listed in tests/lints_docs_only_skip.json read no docs file
       # (traced under strace), so on a docs-only diff they skip with `&& (needs.gate.outputs.decision == 'run')`.
       # Main's push run and every code PR run them. A step joins the skip only through that list.
