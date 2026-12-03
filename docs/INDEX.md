@@ -71,9 +71,9 @@ Every document in `docs/`, by lane. Rebuild with `python3 kb/_build_docs_index.p
 | KB notes | 612 | [`catalog/kb-notes.md`](catalog/kb-notes.md) |
 | Lessons docs | 96 | [`catalog/lessons.md`](catalog/lessons.md) |
 | Workstream docs | 116 | [`catalog/workstream-docs.md`](catalog/workstream-docs.md) |
-| Reference (pull-side) | 79 | [`catalog/reference.md`](catalog/reference.md) |
+| Reference (pull-side) | 80 | [`catalog/reference.md`](catalog/reference.md) |
 | Session handoffs | 718 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
-| **total** | **1627** | |
+| **total** | **1628** | |
 <!-- /generated:corpus -->
 
 Not covered by a lane catalog:

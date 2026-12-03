@@ -112,8 +112,9 @@ const buttonWords = (el) => Array.prototype.map.call(el.querySelectorAll("button
     check("A ⭐ and from the code's rendered words", !/>Publish it</.test(SRC) && !/"List publicly"/.test(SRC) && !/>List publicly</.test(SRC));
     check("A the words are underlined-word controls with no glyph", !!f && Array.prototype.every.call(f.querySelectorAll("button"), (b) => /lib-word/.test(b.className)) &&
       !/[←-⯿\u{1F300}-\u{1FAFF}]/u.test(words.join("")));
-    check("A a page already up offers Publish to Public Library in its side column, and a new piece does not",
-      !!m.root.querySelector('[data-pubtop="q1"]') && m.root.querySelector('[data-pubtop="q1"]').textContent === "Publish to Public Library" && !m.root.querySelector('[data-pubtop="n1"]'));
+    // Sam's mock, 2026-12-02: the card's top press is Publish, which opens the Publish step in the bottom bar.
+    check("A a page already up offers Publish on its card, and a new piece does not",
+      !!m.root.querySelector('[data-barpub="q1"]') && /^Publish\b/.test(m.root.querySelector('[data-barpub="q1"]').textContent) && !m.root.querySelector('[data-barpub="n1"]'));
   }
   // ── B. Internal: no record needed, one press, one status line ──
   {
@@ -254,11 +255,14 @@ const buttonWords = (el) => Array.prototype.map.call(el.querySelectorAll("button
     const m = loadModule({ rows: pageRow({ publish_target: "public", public_summary: "For agencies." }), checks: [chk("version:2")] });
     await m.M.activate(); await tick();
     const card = m.root.querySelector("#lib-t-v1").closest("article");
-    check("H ⭐ a waiting piece with a passing page check offers Publish to Public Library again, and no waiting line",
-      !!card.querySelector('[data-pubtop="v1"]') && !card.querySelector("[data-pubwait]"));
-    click(m.w, card.querySelector('[data-pubtop="v1"]'));
-    check("H its press opens the summary form", !!m.root.querySelector("#lp-sum") && (m.root.querySelector('[data-pubconfirm="v1"]') || {}).textContent === CONFIRM);
-    submit(m.w, m.root.querySelector('form[data-pubform="v1"]'));
+    check("H ⭐ a waiting piece with a passing page check offers Publish again, and no waiting line",
+      !!card.querySelector('[data-barpub="v1"]') && !card.querySelector("[data-pubwait]"));
+    click(m.w, card.querySelector('[data-barpub="v1"]'));
+    const bf = m.root.querySelector('#lib-bar form[data-barpubform="v1"]');
+    check("H its press opens the Publish step, its summary filled in and the confirmation said", !!bf && !!m.root.querySelector("#lp-sum") &&
+      m.root.querySelector("#lp-sum").value === "For agencies." && bf.textContent.indexOf(CONFIRM) >= 0);
+    const safe = m.root.querySelector("#lb-safe"); safe.checked = true; safe.dispatchEvent(new m.w.Event("change", { bubbles: true }));
+    submit(m.w, bf);
     await until(() => rpcCalls(m).length > 0);
     const b = rpcCalls(m)[0] ? rpcCalls(m)[0].body : {};
     check("H ⭐ and it lists through cpl_library_set_public(), with no second write of the choice",
@@ -268,7 +272,7 @@ const buttonWords = (el) => Array.prototype.map.call(el.querySelectorAll("button
     const m = loadModule({ rows: pageRow({ publish_target: "public" }), checks: [chk("version:2", "fail")] });
     await m.M.activate(); await tick();
     const card = m.root.querySelector("#lib-t-v1").closest("article");
-    check("H a waiting piece whose page check failed keeps its waiting line and offers no press", !!card.querySelector("[data-pubwait]") && !card.querySelector('[data-pubtop="v1"]'));
+    check("H a waiting piece whose page check failed keeps its waiting line and offers no press", !!card.querySelector("[data-pubwait]") && !card.querySelector('[data-barpub="v1"]'));
     m.M._state.open.v1 = true; m.M.render();
     check("H Details reads In the Internal Library, in a positive sentence, and says why: its check did not pass",
       /In the Internal Library\. Its accessibility check of [^.]+ did not pass\. The Public Library lists it once a new version passes its check\./.test(m.root.textContent) && !/not listed in the Public Library/.test(SRC));
@@ -333,8 +337,8 @@ const buttonWords = (el) => Array.prototype.map.call(el.querySelectorAll("button
     const card = m.root.querySelector("#lib-t-v1").closest("article");
     const w = card.querySelector("[data-pubwait]");
     check("J ⭐ a waiting piece whose check passed but has no public summary says it needs one, in plain words",
-      !!w && w.textContent === "Its accessibility check passed. The Public Library lists it once it has a public summary: press Publish to Public Library and add one."
-      && !!card.querySelector('[data-pubtop="v1"]'), w && w.textContent);
+      !!w && w.textContent === "Its accessibility check passed. The Public Library lists it once it has a public summary: press Publish and add one."
+      && !!card.querySelector('[data-barpub="v1"]'), w && w.textContent);
   }
   {
     // A version label outside the check table's key check: the run skips the page, and the card says why.
