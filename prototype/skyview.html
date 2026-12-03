@@ -2890,7 +2890,8 @@ try{window.CPL_CCR_UNIVERSE_MEMBERS=JSON.parse(document.getElementById("atlas-un
 <script src="../team_phrase.js"></script>
 <script src="../cpl_session.js"></script>
 <script src="../reviewer_signin.js"></script>
-<script>/* CCR Universe — SkyView, the graph view: the whole corpus on one canvas, with
+<script>window.CPL_COCI_FALSE_COLLEGE_ROWS=["CCC000140168","CCC000184388","CCC000212617","CCC000222782","CCC000231857","CCC000255006","CCC000277563","CCC000280616","CCC000282163","CCC000285368","CCC000286569","CCC000296894","CCC000297849","CCC000304215","CCC000305118","CCC000306065","CCC000324554","CCC000338149","CCC000507532","CCC000507538","CCC000507545","CCC000513214","CCC000513220","CCC000523759","CCC000525441","CCC000529567","CCC000529568","CCC000534635","CCC000570136","CCC000570139","CCC000570140","CCC000570142","CCC000575154","CCC000580628","CCC000580631","CCC000580632","CCC000581665","CCC000581666","CCC000582265","CCC000583678","CCC000583743","CCC000587414","CCC000599870","CCC000599871","CCC000599875","CCC000611424","CCC000611426","CCC000611539","CCC000618743","CCC000623857","CCC000623859","CCC000623982","CCC000625148","CCC000625162","CCC000625514","CCC000626165","CCC000627387","CCC000630460","CCC000630668","CCC000631329","CCC000631334","CCC000631390","CCC000631392","CCC000631395","CCC000631397","CCC000631398","CCC000631399","CCC000631446","CCC000631451","CCC000631453","CCC000631455","CCC000631457","CCC000631459","CCC000631460","CCC000631488","CCC000631838","CCC000631839","CCC000631841","CCC000632414","CCC000634058","CCC000634059","CCC000635360","CCC000635371","CCC000638188","CCC000638529","CCC000640061","CCC000641914","CCC000641915","CCC000642334","CCC000642456","CCC000643615","CCC000643788","CCC000643794","CCC000643846","CCC000644401","CCC000644520","CCC000645512","CCC000645616","CCC000645666","CCC000645700","CCC000646058","CCC000649368","CCC000649738","CCC000649739","CCC000649881","CCC000649882","CCC000651220","CCC000652561","CCC000652701","CCC000652744"];
+/* CCR Universe — SkyView, the graph view: the whole corpus on one canvas, with
  * cross-area repair. (Sam, 2026-08-24: "SkyView" names THIS canvas, not the
  * informational panes around it.)
  *
@@ -4597,7 +4598,7 @@ function colIndex(){
     var mem=(UNIVERSES.courses && UNIVERSES.courses.mem) || window.CPL_CCR_UNIVERSE_MEMBERS;
     if(!mem || !mem.m) return null;
     Object.keys(mem.m).forEach(function(id){
-      mem.m[id].forEach(function(r){ var ci=r[2]; if(ci!=null && colNames[ci]!=null) add(id, ci); });
+      mem.m[id].forEach(function(r){ var ci=r[2]; if(ci!=null && colNames[ci]!=null && !falseCollegeRow(mem, r)) add(id, ci); });
     });
   }
   colOfPt[u]=of; colPts[u]=pts;
@@ -4614,7 +4615,7 @@ function colHit(nd){
   return h;
 }
 function colIsoOK(nd){ return !colIso() || colHit(nd); }
-/* ⭐ ISOLATE KEEPS THE DROP TARGETS (Sam, 2026-12-02, 4:23 PM PT). While
+/* ⭐ ISOLATE KEEPS THE DROP TARGETS (the SkyView bot's probe of #4099, via COBIx's fix note). While
  * a course is carried, the identity groups on its own island (M-ID, C-ID and
  * CCN points, never a stand-alone) stay drawn, faded and unringed, and pick()
  * can land on them: an identity no chosen college teaches is exactly where a
@@ -5002,6 +5003,53 @@ function nodeRad(nd, kk){
  * expressed by `CN:<cn>` at all, so it is REFUSED rather than written wrong —
  * see canMove().
  */
+/* ⚠️ CITRUS / COLLEGE OF THE DESERT SHARED CONTROL NUMBERS (COBIx, 2026-12-02,
+ * COB-89 item 6). The ingested COCI list files 110 College of the Desert courses
+ * under BOTH colleges' names, and the members payload copies it: MUS 2 "Music
+ * Theory II" on CCC000184388 reads as a Citrus course and a Desert course, so
+ * canMove refused it as two courses on one key. Live COCI's Control Number
+ * filter returns one row, school DESERT, for 12 of 12 sampled numbers, and
+ * Citrus carries its own counterpart under its own number (MUSE 104 on
+ * CCC000419209). The Citrus rows are false. Dropped here, on read: a control
+ * number whose colleges are EXACTLY {Citrus College, College of the Desert}
+ * keeps its Desert rows only. This is one data error, never a rule for two
+ * colleges sharing a number: collegeKey does not fold these two, and any third
+ * college on the number leaves every row alone. The ingest drops them at the
+ * next members rebuild (skyview-ccr-interface lane). Memoized per payload.
+ *
+ * ⚠️ PINNED (COBIx's review of #4108): only a number in
+ * kb/reference/coci_false_college_rows.json drops, which build_ccr_atlas.py
+ * embeds as window.CPL_COCI_FALSE_COLLEGE_ROWS. An unlisted Citrus + Desert
+ * number keeps both rows, so canMove still refuses it; the ingest's queue files
+ * it as a hunt row. No list on the page drops nothing. */
+var FALSE_CN_DROP="Citrus College", FALSE_CN_KEEP="College of the Desert";
+var _fcMem=null, _fcSet=null;
+function falseCollegeCns(mem){
+  if(!mem || !mem.m || !mem.colleges) return {};
+  if(_fcMem===mem) return _fcSet;
+  var cols=mem.colleges.map(function(n){ return String(n==null?"":n).trim(); });
+  var pin={}, seen={}, out={};
+  (window.CPL_COCI_FALSE_COLLEGE_ROWS||[]).forEach(function(cn){
+    var h=/^CCC(\d{9})$/.exec(String(cn||"").trim().toUpperCase()); if(h) pin[String(parseInt(h[1],10))]=1;
+  });
+  Object.keys(mem.m).forEach(function(id){
+    (mem.m[id]||[]).forEach(function(r){
+      var c=cols[r[2]]; if(c==null) c="";
+      (seen[r[0]]||(seen[r[0]]={}))[c]=1;
+    });
+  });
+  Object.keys(seen).forEach(function(d){
+    var k=Object.keys(seen[d]);
+    if(pin[d] && k.length===2 && seen[d][FALSE_CN_DROP] && seen[d][FALSE_CN_KEEP]) out[d]=1;
+  });
+  _fcMem=mem; _fcSet=out;
+  return out;
+}
+/* Is this members row one of the false Citrus copies? */
+function falseCollegeRow(mem, r){
+  var c=mem.colleges[r[2]];
+  return c!=null && String(c).trim()===FALSE_CN_DROP && !!falseCollegeCns(mem)[r[0]];
+}
 /* ⭐ ONE COLLEGE UNDER TWO LABELS IS ONE COURSE (S766). MAP files a continuing
  * education college's credit courses under "X Credit" beside "X", so 1,322
  * control numbers (2,644 courses: North Orange Continuing Education and San
@@ -5056,7 +5104,7 @@ function buildMemberIndex(){
     var cols=MEM.colleges||[];
     var colL=cols.map(function(n){ return String(n==null?"":n).trim(); });
     Object.keys(MEM.m).forEach(function(id){
-      roster[id]=MEM.m[id].map(function(r){
+      roster[id]=MEM.m[id].filter(function(r){ return !falseCollegeRow(MEM, r); }).map(function(r){
         var digits=String(r[0]);
         var cn="CCC"+digits.padStart(9,"0");
         var rec={cn:cn, d:digits, n:r[1]||"", c:cols[r[2]]||"—"};
@@ -5132,21 +5180,28 @@ function sharedKeyReason(cn, code, others){
  * flag, so the flag rides in a sidecar, prototype/ccr_universe_cid.json
  * ({cid:{"<control number int>":["PH 100", ...]}}), built by an EXACT join of
  * the members to kb/reference/cid_articulations.json
- * (kb/_build_ccr_universe.py --cid-only). A missing sidecar means no chip and
- * no refusal, never a guess. */
+ * (kb/_build_ccr_universe.py --cid-only). A missing sidecar means no chip,
+ * never a guess, and it is SAID (COBIx on #4105): the hint names that the rule
+ * is not checked, and Save holds every move into an M-ID until the list is read
+ * (saveStagedMerges), so the rule never switches off in silence. */
 var cidMap=null, cidState="";
+var CID_MISSING="The C-ID list could not be read, so the C-ID rule is not checked.";
+function cidFailed(){
+  cidState="missing";
+  if(!isExhibits()) setHint(CID_MISSING);
+}
 function loadCid(){
   if(cidMap || cidState) return;              // one try per page; a missing sidecar stays missing
   var inl=window.CPL_CCR_UNIVERSE_CID;
   if(inl && inl.cid){ cidMap=inl.cid; cidState="ok"; return; }
-  if(typeof fetch!=="function"){ cidState="missing"; return; }
+  if(typeof fetch!=="function"){ cidFailed(); return; }
   cidState="loading";
   fetch("ccr_universe_cid.json").then(function(r){
     if(!r.ok) throw new Error("http "+r.status); return r.json();
   }).then(function(j){
     cidMap=(j&&j.cid)||{}; cidState="ok";
     if(selNode && !isExhibits()) renderNode();
-  }).catch(function(){ cidState="missing"; });
+  }).catch(cidFailed);
 }
 /* The C-ID numbers a course carries, or null. `cn` is the CCC… write key. */
 function cidOf(cn){
@@ -5449,7 +5504,7 @@ function loadSavedOverlay(){
   if(typeof fetch!=="function"){ overlayState="missing"; return; }
   overlayState="loading";
   var rows=[], PAGE=1000;
-  var base=ASK_URL+"/rest/v1/kb_curation?select=course_id,value&field=eq.merge_into&course_id=like.CN:*";
+  var base=ASK_URL+"/rest/v1/kb_curation?select=course_id,value&field=eq.merge_into&course_id=like.CN:*&order=course_id";   // a stable order, so Range pages never overlap or skip (COBIx on #4105)
   function page(from){
     return fetch(base, {headers:{apikey:ASK_ANON, Authorization:"Bearer "+ASK_ANON,
                                  "Range-Unit":"items", Range:from+"-"+(from+PAGE-1)}})
@@ -7850,7 +7905,7 @@ window.__ccrUniverseState = function(){
   return {view:view, moves:moves, sel:selNode?selNode.i:null,
           members:roster?Object.keys(roster).length:0, memberSource:memberSource,
           memberIndex:memIndex?memIndex.length:0,
-          sharedKeys:shared, canMove:canMove,
+          sharedKeys:shared, canMove:canMove, membersOf:membersOf, falseCollegeCns:function(){ return Object.keys(falseCollegeCns(window.CPL_CCR_UNIVERSE_MEMBERS)); },
           staged:{awayFrom:stagedAwayFrom, here:stagedHere, countHere:stagedCountHere, of:stagedMoveOf, words:stagedWords, unstage:unstageMove},
           proj:proj, sph:{yaw:sph.yaw, pitch:sph.pitch, half:sph.half, dist:sph.dist, spin:sph.spin}, rotating:rotating, reduceMotion:reduceMotion,
           dark:dark, day:dayOn(), darkChoice:darkChoice, namesOn:namesOn, skyState:skyState,
@@ -9991,6 +10046,24 @@ function openSigninSheet(){
   }
 }
 
+/* ⭐ THE C-ID RULE IS CHECKED AGAIN AT SAVE (COBIx on #4105). applyMove checks
+ * it once, at staging; a move staged before the sidecar loaded, or restored
+ * from the stored list, never was. A move into an M-ID (nd.s 0) is held, still
+ * staged and still stored, when its course carries a C-ID or the C-ID list is
+ * not read; the rest save. */
+function cidHold(list){
+  var held=[], batch=list.filter(function(m){
+    var t=nodeById(m.to), toM=!!(t && t.nd.s===0);
+    if(toM && (cidState!=="ok" || cidRefusal(m.cn, m.code, t.nd))){ held.push(m); return false; }
+    return true;
+  });
+  var words = held.length
+    ? " Held, still staged: "+held.map(function(m){ return "<strong>"+esc(m.code)+"</strong> into "+esc(m.to); }).join(", ")+
+      " — "+(cidState!=="ok" ? CID_MISSING.replace(/\.$/,"")+", and a move into an M-ID waits until it is."
+                             : "C-ID and CCN courses are not mapped to M-IDs.")
+    : "";
+  return {held:held, batch:batch, words:words};
+}
 /* ══ THE WRITE ══════════════════════════════════════════════════════════════
  * The SAME row unified_courses.js has always written: kb_curation, one
  * merge_into row per member, course_id "CN:<cn>", under a magic-link reviewer
@@ -10010,7 +10083,12 @@ function saveStagedMerges(){
   if(!canExecute()){ setHint("Sign in to save a staged merge."); return; }
   var btn=document.getElementById("u-save-merges");
   if(btn){ btn.disabled=true; btn.textContent="Saving…"; }
-  var batch=moves.slice();
+  var hold=cidHold(moves), batch=hold.batch, heldWords=hold.words;
+  if(!batch.length){
+    if(btn){ btn.disabled=false; }
+    setHint("Nothing saved."+heldWords); renderCurationLine();
+    return;
+  }
   window.CPL_SESSION.ensureFresh().then(function(sess){
     if(!sess || !sess.access_token) throw new Error("no-session");
     var body=batch.map(function(m){
@@ -10039,7 +10117,7 @@ function saveStagedMerges(){
     moves=moves.filter(function(m){ return batch.indexOf(m)<0; });
     setHint("Saved <strong>"+batch.length+"</strong> merge"+(batch.length===1?"":"s")+
             " to the Common Course Reference. Each stays where you put it, "+SAVED_WORDS+"; "+
-            "undo one in COBI’s Common Course Reference tab.");
+            "undo one in COBI’s Common Course Reference tab."+heldWords);
     drawWrites(); if(selNode) renderNode(); draw();
   }).catch(function(e){
     var why=(e&&e.message)||"network error";

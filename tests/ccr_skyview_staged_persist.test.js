@@ -94,6 +94,8 @@ const dom = new JSDOM(html, {
     window.CPL_SESSION = { get: () => ({ email: "curator@example.org" }),
                            ensureFresh: () => Promise.resolve({ access_token: "t", email: "curator@example.org" }) };
     window.CPL_SKYVIEW_OPENS = "map";
+    // The C-ID list is read (and names none of these courses), so Save may write a move into an M-ID.
+    window.CPL_CCR_UNIVERSE_CID = { cid: {} };
     const noop = () => {};
     window.HTMLCanvasElement.prototype.getContext = () => new Proxy({}, {
       get: (t, k) => (k === "measureText" ? (s) => ({ width: String(s).length * 6 }) :
