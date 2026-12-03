@@ -1792,6 +1792,7 @@ function buildMemberIndex(){
       });
     });
     memberSource="universe";
+    if(folds) applyFolds(); else loadFolds();
     return;
   }
   if(!A||!A.detail) return;
@@ -1882,6 +1883,40 @@ function courseInfo(isl, m){
   return {desc:rec[0]||null, title:rec[1]||"", units:rec[2]};
 }
 /* The record a curator actually picked up, for a course that has been moved. */
+/* THE C-ID/CCN PATTERN FOLDS (Sam, 2026-12-02 3:35 PM PT; kb/reference/cid_pattern_folds.json, written by
+ * kb/_build_cid_pattern_folds.py). A course built on a C-ID or CCN descriptor that its college never submitted for
+ * C-ID approval is drawn with that C-ID group, not its old M-ID, and its row says so in foldWords' words. A fold is
+ * never a C-ID approval: nothing here reads or sets the COCI carriage flag. A "with Support" course never folds.
+ * The list is fetched beside the page; opened from a file, the fetch is blocked and no course moves. */
+var folds=null, foldState="";
+function foldWords(t){ return "Pattern-folded into "+t+", not C-ID approved."; }
+function loadFolds(){
+  if(foldState) return;
+  if(typeof fetch!=="function"){ foldState="blocked"; return; }
+  foldState="loading";
+  fetch("../kb/reference/cid_pattern_folds.json").then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+    .then(function(F){
+      folds=F; foldState="ok";
+      if(roster && memberSource==="universe"){ applyFolds(); if(selNode && document.getElementById("u-detail")) renderNode(); }
+    }, function(){ foldState="blocked"; });
+}
+function applyFolds(){
+  if(!folds || !Array.isArray(folds.folded) || !roster) return;
+  folds.folded.forEach(function(f){
+    var to=f.target;
+    if(!to || /with\s+support/i.test((f.title||"")+" "+(f.target_title||""))) return;
+    // control_numbers names every COCI number under the course's code (a few are listed twice).
+    (f.control_numbers||(f.control_number?[f.control_number]:[])).forEach(function(cn){
+      var home=cnHome[cn], rec=byCn[cn];
+      if(!rec || !home || home===to) return;
+      roster[home]=(roster[home]||[]).filter(function(m){ return m.cn!==cn; });
+      rec.fold=to;
+      (roster[to]||(roster[to]=[])).push(rec);
+      cnHome[cn]=to;
+      memIndex.forEach(function(x){ if(x.cn===cn) x.id=to; });
+    });
+  });
+}
 function movedRecord(cn){
   for(var i=0;i<moves.length;i++)
     if(moves[i].cn===cn) return {cn:cn, d:moves[i].d, n:moves[i].code, c:moves[i].college};
@@ -5796,6 +5831,7 @@ function memberRow(m, isl, nd, moved){
     '<span class="co" title="'+esc(m.c)+'">'+esc(shortCollege(m.c))+"</span>"+
     (info&&info.units!=null?'<span class="un">'+esc(unitsWord(info.units))+"</span>":"")+
     (moved?' <span class="chip ok">'+esc(stagedWords(stagedMoveOf(m.cn),"here"))+'</span>':"")+
+    (m.fold?' <span class="chip mut">'+esc(foldWords(m.fold))+'</span>':"")+
     (shared?' <span class="chip warn" title="Control number '+esc(m.cn)+
       ' names '+coursesOn(m.cn).length+' different courses, so the '+
       'CN: write key cannot say which one to move.">shared key</span>':"")+

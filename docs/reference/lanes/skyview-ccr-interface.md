@@ -139,6 +139,18 @@ AND answers in a `role="status"` panel inside the search form.
 [`docs/ccr_atlas_lessons.md`](../../ccr_atlas_lessons.md) — this file states
 current truth, so do not re-inflate it with a log.
 
+## C-ID/CCN pattern folds (S766)
+
+**RULED (Sam, 2026-12-02 3:35 PM PT; COBIx's recommendation approved 4:18 PM PT):** a course built on a C-ID/CCN
+descriptor whose college never submitted it for C-ID approval folds into that C-ID/CCN group, not an M-ID. "With
+Support" variants stay separate from the base C-ID group. **DECIDED** (S766 conductor): the fold is a committed
+read-only file, `kb/reference/cid_pattern_folds.json` (built by `kb/_build_cid_pattern_folds.py` from Sam's ranked
+CSV, sha256 in its header), kept apart from the COCI/c-id.net carriage flag; every surface says *"Pattern-folded into
+`<C-ID>`, not C-ID approved."* `kb/cid_pattern_folds.py` takes folded courses out of M-ID membership in
+`_mid_outcomes_compare.py` load_members (so `_mid_readiness.py` too); SkyView draws them with their C-ID group; the
+Commons Priority List carries the emptied M-IDs (retire, never delete) and the person-flagged folds, each rechecked
+2026-12-09. Guards: `tests/cid_pattern_folds_test.py`, `tests/cid_pattern_folds.test.js`.
+
 ## Invariants — in their own file
 
 ⚠️ **[`docs/reference/skyview_invariants.md`](../skyview_invariants.md) — READ

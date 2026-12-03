@@ -453,6 +453,7 @@
     "commons_way_back.test.js": 23,
     "commons_priority_list.test.js": 40,
     "priority_owner_recheck.test.js": 15,
+    "cid_pattern_folds.test.js": 9,
     "commons_subjects_mq.test.js": 60,
     "commons_card_goals.test.js": 30,
     "commons_cards_checks.test.js": 14,

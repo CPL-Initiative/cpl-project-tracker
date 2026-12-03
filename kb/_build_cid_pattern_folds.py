@@ -1,0 +1,297 @@
+#!/usr/bin/env python3
+"""Write kb/reference/cid_pattern_folds.json, the C-ID/CCN pattern folds, from Sam's ranked CSV (S766).
+
+RULED (Sam, 2026-12-02 3:35 PM PT; COBIx's recommendation approved 4:18 PM PT): a course built on a C-ID or CCN
+descriptor whose college never submitted it for C-ID approval folds into that C-ID/CCN group, not an M-ID. "With
+Support" variants stay separate from the base C-ID group.
+
+DECIDED (the S766 conductor): the fold is a committed, read-only reference file. The CSV is not committed (2 MB); its
+name, row count and sha256 are in the file's header, so a rebuild from the same CSV is checkable.
+
+THE ROWS.
+  folded              tier strong or likely and no person decision (the CSV's recommended_fold "yes"), less any row
+                      whose title or target title says "with support" (the hard guard; kb/cid_pattern_folds.py
+                      applies it again on read).
+  flagged_for_review  tier strong or likely with a person decision (person_flags says why): held for a person's
+                      look, never folded. One Curate item on the Commons Priority List.
+  The review tier is left as it is: no row.
+Each row carries its COCI control number, joined from coci_lookup_data.js on (college, subject, number), then on the
+same code with its punctuation out, then on the title within the college. A row the join cannot place keeps a null
+control number and is listed under `unplaced` with its reason; nothing is dropped.
+
+THE COUNTS. From unified_courses_members.js as it stands at build time (its generated_at is recorded): how many M-IDs
+lose a member, and which are left with none. An emptied M-ID is a Curate item for retirement, not a delete.
+
+A fold is not a C-ID approval. The COCI/c-id.net carriage flag is a separate field; this file carries no carrier field
+and the display line says so: "Pattern-folded into <C-ID>, not C-ID approved."
+
+M-ID keys: the CSV was cut on 2026-12-02 against the members file of that day, after the newest alias map in
+kb/alias_chain.py, so its ids are current and `_rekeyed_through` names the whole chain. Every from_mid is checked
+against the live members file; one that is missing is reported, never resolved by guess.
+
+    python3 kb/_build_cid_pattern_folds.py --csv PATH/mapped_remint_rank_20261202_cid_pattern_folds.csv
+    python3 kb/_build_cid_pattern_folds.py --csv PATH --stdout     # print the counts, write nothing
+
+Standard library only.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import os
+import re
+import sys
+from collections import defaultdict
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.join(ROOT, "kb")
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+
+import cid_pattern_folds as cpf  # noqa: E402
+from alias_chain import ALIAS_MAPS  # noqa: E402
+from _suggest_unclassified import load_js  # noqa: E402
+from _text_repair import fix_moji  # noqa: E402
+
+OUT = os.path.join(ROOT, cpf.PATH)
+FOLDED_ON = "2026-12-02"
+RULED_BY = "Sam Lee"
+RULING = ("Sam, 2026-12-02 3:35 PM PT (rule) and 4:18 PM PT (approved COBIx's recommendation): courses built on a "
+          "C-ID/CCN descriptor whose colleges never submitted them for C-ID approval fold into that C-ID/CCN group, "
+          "not an M-ID. With Support variants stay separate from the base C-ID group.")
+RECHECK = "2026-12-09"
+EVIDENCE = ("pattern_title_match", "course_units", "group_modal_units", "group_units_share",
+            "catalog_description_vs_descriptor_cos", "outline_vs_descriptor_cos", "outline_vs_carriers_mean_cos",
+            "carriers_linked_pct", "margin_over_second", "carrier_outlines_independent_districts")
+SJCC = re.compile(r"^.*\(([A-Z0-9 ]+)\)\s*(\S+)$")
+
+
+def num(v):
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return v if v not in ("",) else None
+    return int(f) if f.is_integer() else f
+
+
+def compact(code):
+    return re.sub(r"[^A-Z0-9]", "", (code or "").upper())
+
+
+def norm_title(t):
+    return re.sub(r"[^a-z0-9]", "", (t or "").lower())
+
+
+class Coci:
+    """coci_lookup_data.js rows, indexed three ways for the control-number join."""
+
+    def __init__(self, root):
+        d = load_js(os.path.join(root, "coci_lookup_data.js"))
+        cols = [cpf.norm_college(fix_moji(c)) for c in d["colleges"]]
+        self.built = d.get("_built_at")
+        self.by_key, self.by_compact, self.by_title = defaultdict(list), defaultdict(list), defaultdict(list)
+        for r in d["rows"]:
+            col, code = cols[r[0]], (r[2] or "") + " " + (r[3] or "")
+            row = {"ctrl": r[1], "code": code.strip(), "title": r[4] or "", "mid": r[10] or "", "credit": r[6] or ""}
+            self.by_key[cpf.course_key(col, code)].append(row)
+            self.by_compact[(col, compact(code))].append(row)
+            self.by_title[(col, norm_title(row["title"]))].append(row)
+
+    @staticmethod
+    def _one(cands, title, mid):
+        if len(cands) <= 1:
+            return cands
+        for test in (lambda c: norm_title(c["title"]) == norm_title(title), lambda c: c["credit"] == "C",
+                     lambda c: c["mid"] == mid):
+            narrowed = [c for c in cands if test(c)]
+            if len(narrowed) == 1:
+                return narrowed
+            if narrowed:
+                cands = narrowed
+        return cands
+
+    def place(self, college, course, title, mid):
+        """(control_number or None, how, candidates)."""
+        col = cpf.norm_college(college)
+        m = SJCC.match(course.strip())
+        codes = [course] + ([m.group(1) + " " + m.group(2)] if m else [])
+        for code in codes:
+            for how, cands in (("code", self.by_key.get(cpf.course_key(college, code), [])),
+                               ("code, punctuation out", self.by_compact.get((col, compact(code)), []))):
+                got = self._one(cands, title, mid)
+                if len(got) == 1:
+                    return got[0]["ctrl"], how, []
+                if got:
+                    return None, "more than one COCI course under this code", [c["ctrl"] for c in got]
+        digits = re.sub(r"\D", "", codes[-1].split()[-1] if codes[-1].split() else "")
+        same = [c for c in self.by_title.get((col, norm_title(title)), [])
+                if digits and re.sub(r"\D", "", c["code"]).endswith(digits)]
+        got = self._one(same, title, mid)
+        if len(got) == 1:
+            return got[0]["ctrl"], "title and number within the college", []
+        if got:
+            return None, "more than one COCI course has this title and number at this college", [c["ctrl"] for c in got]
+        return None, "no COCI course under this code or title at this college", []
+
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def row_of(x, coci):
+    ctrl, how, cands = coci.place(x["college"], x["course"], x["title"], x["current_mid"])
+    out = {"control_number": ctrl, "college": x["college"], "course": x["course"], "title": x["title"],
+           "units": num(x["units"]), "from_mid": x["current_mid"], "target": x["target_group"],
+           "target_system": x["target_system"], "target_title": x["target_group_title"], "tier": x["tier"],
+           "evidence": {k: num(x.get(k)) for k in EVIDENCE}, "evidence_basis": x.get("evidence_basis") or ""}
+    # Where COCI lists one code under several control numbers, every one is named: the members file carries each, and
+    # each moves with the course. control_number stays null there, and the row is listed under `unplaced`.
+    out["control_numbers"] = [ctrl] if ctrl else cands
+    return out, how, cands
+
+
+def build(csv_path, root=ROOT):
+    with open(csv_path, encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    coci = Coci(root)
+    mem = load_js(os.path.join(root, "unified_courses_members.js"))
+    members = mem.get("members") or {}
+    folded, flagged, support, unplaced, skipped = [], [], [], [], []
+    for x in rows:
+        if x["tier"] not in ("strong", "likely"):
+            continue
+        r, how, cands = row_of(x, coci)
+        r["placed_by"] = how if r["control_number"] else None
+        if r["control_number"] is None:
+            unplaced.append({"college": r["college"], "course": r["course"], "from_mid": r["from_mid"],
+                             "reason": how, "candidates": cands})
+        if r["from_mid"] not in members:
+            skipped.append({"college": r["college"], "course": r["course"], "from_mid": r["from_mid"],
+                            "reason": "from_mid is not in unified_courses_members.js"})
+        if cpf.is_support(r["title"], r["target_title"]):
+            support.append(dict(r, reason="a With Support title stays separate from the base C-ID group"))
+            if x["person_decision"] != "yes":
+                continue
+        if x["person_decision"] == "yes":
+            r["person_flags"] = x.get("person_flags") or ""
+            r["with_support"] = cpf.is_support(r["title"], r["target_title"])
+            r["recheck_on"] = RECHECK
+            flagged.append(r)
+        elif x["recommended_fold"] == "yes":
+            r.update(folded_on=FOLDED_ON, ruled_by=RULED_BY, label=cpf.label(r["target"]))
+            folded.append(r)
+        else:
+            skipped.append({"college": r["college"], "course": r["course"], "from_mid": r["from_mid"],
+                            "reason": "strong or likely, but neither a recommended fold nor a person decision"})
+    doc = {"folded": folded}
+    after = cpf.apply_to_members({k: [{"college": mem["colleges"][m["c"]] if isinstance(m.get("c"), int) else "",
+                                       "code": m.get("n") or ""} for m in v] for k, v in members.items()}, doc)
+    shrunk = sorted({r["from_mid"] for r in folded if r["from_mid"] in members
+                     and len(after.get(r["from_mid"], [])) < len(members[r["from_mid"]])})
+    index = load_index(root)
+    emptied = [{"mid": k, "title": index.get(k, ""), "members_before": len(members[k]), "recheck_on": RECHECK}
+               for k in shrunk if k not in after]
+    not_moved = [{"college": r["college"], "course": r["course"], "from_mid": r["from_mid"]} for r in folded
+                 if r["from_mid"] in members
+                 and not any(m.get("fold") == r["target"] and cpf.course_key(m["college"], m["code"])
+                             == cpf.course_key(r["college"], r["course"]) for m in after.get(r["target"], []))]
+    return {
+        "_about": "C-ID/CCN pattern folds: courses built on a C-ID or CCN descriptor that their college never "
+                  "submitted for C-ID approval, folded into that C-ID/CCN group instead of an M-ID. READ-ONLY "
+                  "reference. A fold is NOT a C-ID approval: the COCI/c-id.net carriage flag is a separate field, "
+                  "and this file carries none.",
+        "_built_by": "kb/_build_cid_pattern_folds.py",
+        "_read_by": "kb/cid_pattern_folds.py (M-ID membership counts), prototype/ccr_universe.js (SkyView), "
+                    "commons_front.js (the Priority List)",
+        "_source": {"csv": os.path.basename(csv_path), "rows": len(rows), "sha256": sha256(csv_path),
+                    "coci_lookup_built": coci.built, "members_generated_at": mem.get("generated_at")},
+        "_rekeyed_through": list(ALIAS_MAPS),
+        "ruling": RULING,
+        "decided": "The fold label is this committed read-only file (the S766 conductor's design decision).",
+        "label_template": cpf.LABEL.replace("{target}", "<C-ID>"),
+        "counts": {"folded": len(folded), "folded_mids": len({r["from_mid"] for r in folded}),
+                   "folded_by_system": dict(sorted(_count(folded, "target_system").items())),
+                   "flagged_for_review": len(flagged), "with_support_never_folded": len(support),
+                   "mids_shrunk": len(shrunk), "mids_emptied": len(emptied), "unplaced": len(unplaced),
+                   "not_moved": len(not_moved), "skipped": len(skipped)},
+        "flagged_examples": examples(flagged),
+        "emptied_mids": emptied,
+        "unplaced": unplaced,
+        "not_moved": not_moved,
+        "skipped": skipped,
+        "with_support_never_folded": support,
+        "folded": folded,
+        "flagged_for_review": flagged,
+    }
+
+
+def examples(flagged, n=3):
+    """A person's first look: the first row of each of the first n kinds of flag (the words before a parenthesis)."""
+    seen, out = set(), []
+    for r in flagged:
+        kind = re.split(r"[(;]", r.get("person_flags") or "")[0].strip()
+        if kind not in seen:
+            seen.add(kind)
+            out.append({k: r[k] for k in ("college", "course", "title", "from_mid", "target", "target_title",
+                                          "person_flags")})
+        if len(out) == n:
+            break
+    return out
+
+
+def _count(rows, key):
+    out = {}
+    for r in rows:
+        out[r[key]] = out.get(r[key], 0) + 1
+    return out
+
+
+def load_index(root):
+    path = os.path.join(root, "unified_courses_index.js")
+    with open(path, encoding="utf-8") as f:
+        src = f.read()
+    start = re.search(r"window\.\w+\s*=\s*\[", src).end() - 1
+    return {r[0]: r[1] for r in json.loads(src[start:src.rindex("]") + 1])}
+
+
+def dumps(doc):
+    """One key per line and one row per line: a re-run's diff names the rows that moved, at a third of indent's size."""
+    def one(v):
+        return json.dumps(v, ensure_ascii=False, separators=(",", ":"))
+    parts = []
+    for k, v in doc.items():
+        if isinstance(v, list) and v and isinstance(v[0], dict):
+            body = "[\n" + ",\n".join(one(x) for x in v) + "\n]"
+        else:
+            body = one(v)
+        parts.append(one(k) + ":" + body)
+    return "{\n" + ",\n".join(parts) + "\n}\n"
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--csv", required=True)
+    ap.add_argument("--stdout", action="store_true")
+    a = ap.parse_args(argv)
+    doc = build(a.csv)
+    print(json.dumps(doc["counts"]))
+    for u in doc["unplaced"]:
+        print("unplaced: %s %s (%s): %s" % (u["college"], u["course"], u["from_mid"], u["reason"]))
+    for s in doc["skipped"]:
+        print("skipped: %s %s (%s): %s" % (s["college"], s["course"], s["from_mid"], s["reason"]))
+    if a.stdout:
+        return 0
+    with open(OUT, "w", encoding="utf-8") as f:
+        f.write(dumps(doc))
+    print("wrote %s (%d bytes)" % (os.path.relpath(OUT, ROOT), os.path.getsize(OUT)))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

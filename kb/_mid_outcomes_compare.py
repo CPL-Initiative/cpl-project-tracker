@@ -74,6 +74,7 @@ sys.path.insert(0, HERE)
 from _outcome_read_order import newest_runs  # noqa: E402
 
 from _suggest_unclassified import load_js, norm_college, split_code  # noqa: E402
+import cid_pattern_folds as cpf  # noqa: E402
 from _college_identity_latest import latest_crosswalk_path  # noqa: E402
 import alias_chain  # noqa: E402
 
@@ -388,7 +389,9 @@ def load_members(root=ROOT):
         out[mid] = [{"college": names[r["c"]] if isinstance(r.get("c"), int) and r["c"] < len(names) else "",
                      "code": r.get("n") or "", "title": r.get("t") or "", "units": r.get("u"), "top": r.get("p"),
                      "desc": ds[i] if i < len(ds) else ""} for i, r in enumerate(rows)]
-    return out, m.get("generated_at")
+    # The C-ID/CCN pattern folds (Sam, 2026-12-02 3:35 PM PT; kb/cid_pattern_folds.py): a folded course leaves its
+    # M-ID and joins its C-ID group, so it counts toward no M-ID here or in kb/_mid_readiness.py, which reads this.
+    return cpf.apply_to_members(out, root=root), m.get("generated_at")
 
 
 def load_index(root=ROOT):
