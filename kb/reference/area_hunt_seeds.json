@@ -2,14 +2,14 @@
  "_what": "Area-bot hunt-row seeds (Exhibits, Subjects, Common CRs, Courses, Programs), Dec 2, 2026, normalized by COBIx to kb/_collect_hunts.py's row shape at 45c492b4. Drop in as kb/reference/area_hunt_seeds.json; nothing here is derived by machine, so each row needs its own leave rule (a read succeeds or Sam resolves it).",
  "schema_from": "origin/claude/s763-collect-hunts 45c492b4ce08f37246ea23e4b023fc323e645464 kb/_collect_hunts.py build()",
  "totals": {
-  "rows": 122,
+  "rows": 123,
   "by_area": {
    "exhibits": 81,
    "subjects": 3,
    "common_crs": 2,
    "courses": 8,
    "programs": 25,
-   "skyview": 3
+   "skyview": 4
   },
   "exhibit_credentials": 349
  },
@@ -3915,6 +3915,38 @@
    "key": "coci_cn_district_check|hunt-skyview-ccc000546118-riverside-norco"
   },
   {
+   "area": "skyview",
+   "found_on": "2026-12-03",
+   "recheck_on": "2026-12-05",
+   "owner": "Sky (Courses)",
+   "from": "S768n night run, 2026-12-03 (tests/ccr_confidence_rules_test.py check 6, red on main after the nightly sync 929d59c1)",
+   "rank": null,
+   "id": "hunt-courses-rule-w-wrong-accept",
+   "kind": "confidence_rule_wrong_accept",
+   "rule": "W",
+   "college": null,
+   "source": "kb/_ccr_confidence_score.py calibrate(): five folds over the 149 decided cards, each scored with its own label and ruling taken out",
+   "reason": "Held rule W (a title word is excused when the title also holds an anchor word for the guess) makes 1 wrong auto-accept in 3 on the decided cards: it accepts Kinesiology for KINE M1663, Nutrition for Sports and Human Performance, which Sam moved to Nutritional Science/Dietetics on 2026-11-09. It was 0 wrong until the nightly sync of 2026-12-03 carried Sam's Dec 2 saves into kb/coci_curation.json and the folds changed. W is in HELD_RULES, so run() never applies it and no card moved. The rule needs a fix or a ruling before it can leave HELD_RULES; the test keeps it there while its count is above 0.",
+   "examples": [
+    "KINE M1663 Nutrition for Sports and Human Performance: W accepts Kinesiology; Sam's ruling is Nutritional Science/Dietetics",
+    "The excused word is 'nutrition'; with the card's own fold held out, its description no longer reads clearly as Nutritional Science/Dietetics, so nothing blocks the accept",
+    "KINE M1933: the base score (no rule) also accepts Kinesiology where a person set Physical Education Disabled Students; the base band is outside the rule check"
+   ],
+   "frees": {
+    "n": 0,
+    "what": "not counted"
+   },
+   "actions": [
+    "Read rule W's excuse on KINE M1663 and the other two cards it accepts",
+    "Change the rule so a decided card is never accepted against its ruling, or keep W held and say so in the lane",
+    "Rerun python3 tests/ccr_confidence_rules_test.py; the row leaves when W shows 0 wrong",
+    "Recheck on 2026-12-05"
+   ],
+   "pillar": "Curate",
+   "what_is_unreachable": "A version of rule W that makes no wrong auto-accept on the decided cards",
+   "key": "confidence_rule_wrong_accept|hunt-courses-rule-w-wrong-accept"
+  },
+  {
    "area": "subjects",
    "id": "hunt-subjects-remint-evidence-bar",
    "kind": "subject_remint_evidence_bar",
@@ -4091,5 +4123,5 @@
    "from": "kb/_item1_round.py (S765, COBIx's review of #4094, comment 7360780518)"
   }
  ],
- "_edits": "S763, per COBIx's note of 2026-12-02 (after #4075): dropped hunt-courses-elumen-8 (the 8 live eLumen colleges are loaded) and hunt-subjects-3 (Hancock, released by #4075); split hunt-courses-elumen-5-shells into one row per college (Calbright 30, Coalinga 271, Compton 491, Glendale 1,004, Merced about 618), which the builder folds into a college's outline row when one exists. A null frees.n reads 0; a row with no owner takes its area bot, and one with no recheck date takes 2026-12-09. Added 2026-12-02 by Sky, from COBIx's 6:35 AM PT note on the S763n night run: 12 rows (rule A recall at Hartnell, Citrus, Moreno Valley; Santa Monica's timed-out PDF; Mission's unchecked 2026-27 link; the unlanded branches; the page finder's 75 page-not-found programs plus Hancock's 17 rule-B pages). S764 (COBIx on #4087, 2026-12-02): dropped hunt-programs-rulea-citrus and hunt-programs-rulea-morenovalley (#4084 and the land #4087 clear both: Citrus 160 of 160, Moreno Valley 77 of 77); rewrote hunt-programs-rulea-hartnell to its three 'Info' for 'Information' pages (08871, 31592, 31593), recheck 2026-12-09. Added 2026-12-03 by Sky (S767), from COBIx's 2026-12-02 note on the Citrus / College of the Desert shared control numbers: three skyview rows (confirm the 98 unsampled numbers on live COCI; CCC000572195, a live COCI collision to flag upstream; CCC000546118, a Riverside City / Norco check before any drop rule). COBIx's review of #4108: hunt-skyview-citrus-desert-confirm-98 narrowed to the five numbers neither MIS CB fall 2025 nor the live COCI sample confirms, renamed hunt-skyview-citrus-desert-confirm. S768 (COBIx on #4103, 2026-12-03): added hunt-subjects-remint-evidence-bar, the re-mint evidence hold from the S766 lane's NEXT (4), owner Subjects (Sam rules), recheck 2026-12-09."
+ "_edits": "S763, per COBIx's note of 2026-12-02 (after #4075): dropped hunt-courses-elumen-8 (the 8 live eLumen colleges are loaded) and hunt-subjects-3 (Hancock, released by #4075); split hunt-courses-elumen-5-shells into one row per college (Calbright 30, Coalinga 271, Compton 491, Glendale 1,004, Merced about 618), which the builder folds into a college's outline row when one exists. A null frees.n reads 0; a row with no owner takes its area bot, and one with no recheck date takes 2026-12-09. Added 2026-12-02 by Sky, from COBIx's 6:35 AM PT note on the S763n night run: 12 rows (rule A recall at Hartnell, Citrus, Moreno Valley; Santa Monica's timed-out PDF; Mission's unchecked 2026-27 link; the unlanded branches; the page finder's 75 page-not-found programs plus Hancock's 17 rule-B pages). S764 (COBIx on #4087, 2026-12-02): dropped hunt-programs-rulea-citrus and hunt-programs-rulea-morenovalley (#4084 and the land #4087 clear both: Citrus 160 of 160, Moreno Valley 77 of 77); rewrote hunt-programs-rulea-hartnell to its three 'Info' for 'Information' pages (08871, 31592, 31593), recheck 2026-12-09. Added 2026-12-03 by Sky (S767), from COBIx's 2026-12-02 note on the Citrus / College of the Desert shared control numbers: three skyview rows (confirm the 98 unsampled numbers on live COCI; CCC000572195, a live COCI collision to flag upstream; CCC000546118, a Riverside City / Norco check before any drop rule). COBIx's review of #4108: hunt-skyview-citrus-desert-confirm-98 narrowed to the five numbers neither MIS CB fall 2025 nor the live COCI sample confirms, renamed hunt-skyview-citrus-desert-confirm. S768 (COBIx on #4103, 2026-12-03): added hunt-subjects-remint-evidence-bar, the re-mint evidence hold from the S766 lane's NEXT (4), owner Subjects (Sam rules), recheck 2026-12-09. S768n (night run, 2026-12-03): added hunt-courses-rule-w-wrong-accept (area skyview, owner Sky), held rule W's one wrong auto-accept on the decided cards (KINE M1663) after the nightly sync carried Sam's Dec 2 saves, recheck 2026-12-05."
 }
