@@ -287,7 +287,7 @@ check(ret[B.BAR]["value"] == 0 and [f["code"] for f in ret[B.FLAGS]][-1:] == [B.
       and ret["refused"] is None and "retired" not in " ".join(B.HARD_RULES),
       "RETIRED: the old title scores 0 and is flagged, never refused; HARD_RULES is unchanged")
 check(B.retired_record({"verdict": "RETIRED"})[B.BAR]["value"] == 0, "a retired certificate with no record is 0")
-NIC = B.not_in_catalog_round()
+NIC = B.not_in_catalog_round((B.NOT_IN_CATALOG_ROUND, B.CATALOG_CHECK_ROUND))   # the two 11-28 rounds (item 1 adds D)
 letters = {}
 for v in NIC.values():
     letters[v["recommendation"]] = letters.get(v["recommendation"], 0) + 1
