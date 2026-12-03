@@ -23,7 +23,7 @@ Spend: not available; 2026-12-03T15:56Z to 2026-12-03T21:05Z.
 1a. **Clone light:** `git clone --filter=blob:none` (or `--depth=1`); fetch `main` by name.
 2. **Merging is the workflow's (Sam, 11:30 AM PT, with MERGE_BOT_TOKEN).** A session never merges with
    `gh api PUT .../merge`. It takes a cleared PR out of draft and posts "Ready for COBIx review on <head SHA>" only
-   after CI's `test` passes. A PR with a migration is merged by a person after COBIx's No blockers.
+   after CI's `test` passes. A PR touching `kb/migrations/` is merged by the workflow after COBIx's No blockers (Sam, Dec 3, 12:59 PM PT).
 2b. **Pre-push (Sam, Dec 3; `r-pre-push-fast-job-tests-2026-12-03`):** run CI's fast selection for the changed files
    (`git diff --name-only origin/main...HEAD | python3 scripts/ci_fast_select.py`), four at once; the full `npm test`
    (over 10 minutes; run it in the background) only for shared plumbing: `tests/run.js`, a CI workflow,
@@ -56,7 +56,7 @@ cleared and clean, held only by red main.
    `branches: [main]`, no `ref:`; the comment block says why; `tests/cobix_merge_test.py` drops its "no
    pull_request_target" assertion for one pinning that exact trigger and still refusing `pull_request:` and `ref:`;
    `branch_policy.md`'s merge bullet adds "a PR leaving draft" and says the sweep skips drafts. Full `npm test` first.
-3. **The Butte PR** (`commons` lane OPEN S770; `claude/butte-outlines`, pushed, no PR yet). Hold until main is green; Sam merges it by hand (migration). Then item 1: Butte's public report IDs
+3. **The Butte PR** (`commons` lane OPEN S770; `claude/butte-outlines`, pushed, no PR yet). Hold until main is green; the workflow merges it after COBIx's No blockers (Sam, 12:59 PM PT). Then item 1: Butte's public report IDs
    past 213 and its objectives load, through `kb/course_outline_index/.run` in CI (the sandbox gets a 403 on
    butte.curriqunet.com).
 4. **Subjects job 6** (`common-subjects-reference` NEXT S770): one PR. Ask Sam or COBIx to paste the note again; it
@@ -97,3 +97,17 @@ S770 hit the context EMERGENCY line after this checkpoint. Not done since: posti
 and #4137 once `test` passes (both are out of draft with COBIx's No blockers); the merge-trigger PR (branch pushed,
 full `npm test` not finished); the Butte PR (branch pushed). COBIx asked Sam who merges a migration PR (#4137 comment):
 follow the ruling once relayed.
+
+## Brief relayed after the checkpoint (COBIx, Dec 3; Sam ruled 12:59 PM PT) — do these first
+
+Sam ruled: the merge workflow merges PRs that touch `kb/migrations/` (the `.apply` pointer included) once COBIx's
+review has read the SQL and posted No blockers on the head. No person or session merges them. This replaces S760's
+"a session merges a migration PR by hand" and this handoff's earlier "Sam merges it by hand".
+1. One small PR: drop the `kb/migrations/` hold in `scripts/cobix_merge.py` (MIGRATIONS, ~lines 18-20, 55-60, 106,
+   113; comments cite this ruling); say the same in `docs/reference/branch_policy.md`; in `tests/cobix_merge_test.py`
+   replace the hold test with a migration PR that merges on No blockers. Keep the funding-to-colleges hold exactly.
+   Leave the safety nets in `scripts/supabase_migrate.py` (#4045) alone. CI plumbing: full `npm test` first.
+2. In that PR (or the next checkpoint) fix the `commons` lane's Butte line the same way.
+3. Open the Butte PR once main is green; no "Sam merges by hand" on it.
+4. #4136: leave it alone (full-mode run 47200357475; COBIx starts the sweep when it passes).
+5. #4106: merge main into it and fix only the conflict.
