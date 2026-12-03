@@ -180,6 +180,10 @@ committed file records them.
 - **Three rulings #3055 names** (Ask an approver for funding only, #3054; the JST funnel; *Collected* for Harvested,
   #3229): [csm-workspace](lanes/csm-workspace.md); [commons](lanes/commons.md).
 - **Nov 25 to Dec 2, 2026, relayed by COBIx** (no committed file holds his words; newest first):
+  - **2026-12-02, 4:23 PM PT:** in SkyView's college filter, a college's "X Credit" label folds into "X" where both
+    exist (`collegeKey`; the North Orange and San Diego continuing education pairs), memory
+    `r-skyview-college-filter-sam-2026-12-02`: [skyview-ccr-interface](lanes/skyview-ccr-interface.md). Isolate's
+    drop targets are not this ruling; they came from the SkyView bot's probe of #4099.
   - **2026-12-02, 6:58 to 6:59 AM PT:** Keep on the three `#collect/outlines_stuck` colleges (Chaffey, Long Beach City,
     Palo Verde); nothing goes to any college. Palo Verde is his named exception to the current-catalog-year rule: read
     its public 2025-26 eLumen catalog under the Nov 29 delegate ruling, since its 2026-27 catalog moved to Acalog and no
