@@ -314,11 +314,11 @@ push and the full set in the queue; no CI restart for a main-only merge; a red m
   head, only when: open and ready, based on main, its head in this repository, `clean` or `unstable`; the GitHub
   Actions `test` check succeeded on the head; the newest cobi-cto (a User) `<!-- cobix -->` comment, never edited,
   carries one anchored line `Verdict: No blockers on <40-hex>` naming the head or one of the PR's commits the head
-  only merged main into (`Verdict: Blockers` or no verdict line holds it). The sweep skips a draft, and the workflow
-  runs again when a PR leaves draft (`pull_request_target` on `ready_for_review`, which runs main's scripts), so a
-  PR COBIx cleared as a draft merges once it is marked ready (S770: #4134); no reviewer's latest review requests
+  only merged main into (`Verdict: Blockers` or no verdict line holds it); no reviewer's latest review requests
   changes; no `hold` label; no funding figures for colleges; nothing under `kb/migrations/`, which a session merges
-  by hand ([the safety nets](#data-writes-the-safety-nets-sam-2026-12-01)). While main's last full JS tests run is
+  by hand ([the safety nets](#data-writes-the-safety-nets-sam-2026-12-01)). The sweep skips a draft, and the
+  workflow runs again when a PR leaves draft (`pull_request_target` on `ready_for_review`, which runs main's
+  scripts), so a PR COBIx cleared as a draft merges once it is marked ready (S770: #4134). While main's last full JS tests run is
   anything but a success, only a `fixes-main` PR merges, and only after a full-mode `test` on its head: `test` and
   all six `lints (N)` shards green. It reads every comment and review page first. **It merges only with `MERGE_BOT_TOKEN`** (a
   person's or an App's token with contents and pull-requests write): a merge with the built-in token starts no
