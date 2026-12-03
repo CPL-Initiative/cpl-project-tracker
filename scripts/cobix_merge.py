@@ -15,9 +15,9 @@ A PR merges (squash, pinned to its head SHA) when every one of these holds:
   - its head is in this repository; no reviewer's latest review requests changes;
   - no funding figures published to colleges (the funding-to-colleges label, or the public funding pages), the one
     act that waits for Sam (2026-12-01, 5:17 AM PT); no `hold` label;
-  - it touches nothing under kb/migrations/ (`.apply` and rollback files included, a rename out of there too). The bot
-    reads no SQL: a session merges a migration PR by hand after COBIx's No blockers (Sam, S760, 2026-12-01), and the
-    safety nets run at apply, in scripts/supabase_migrate.py (#4045);
+  - a PR that touches kb/migrations/ (the `.apply` pointer included) merges like any other once COBIx's review has
+    read the SQL and posted No blockers on its head (Sam, 2026-12-03, 12:59 PM PT, replacing S760's hand merge). The
+    bot reads no SQL: COBIx does, and the safety nets run at apply, in scripts/supabase_migrate.py (#4045);
   - main's last full `JS tests` run succeeded (cancelled or timed out is not green), or the PR carries `fixes-main`
     and a full-mode `test` (all six lints shards) passed on its head.
 Anything else leaves the PR alone and says why. It reads every comment page before it decides.
@@ -52,12 +52,11 @@ MERGEABLE = {"clean", "unstable"}
 # everything else, behind the safety nets (docs/reference/branch_policy.md, *Data writes: the safety nets*).
 FUNDING_LABEL = "funding-to-colleges"
 FUNDING_PUBLIC = ("cpl_funding_public.html", "funding-model/")
-# Sam, S760 (2026-12-01): the bot reads no SQL. Any PR that touches kb/migrations/ (the `.apply` pointer included) is
-# left for a session to merge by hand after COBIx's No blockers. The safety nets (one transaction, a backup first, the
-# declared row count, no DROP or TRUNCATE) run at apply in scripts/supabase_migrate.py (#4045), which reads the
-# database's own counts. COBIx's re-review of 7642af79 showed a diff scan cannot see what `.apply` points at, nor
-# quoted, aliased or dynamic writes.
-MIGRATIONS = "kb/migrations/"
+# Sam, 2026-12-03, 12:59 PM PT (relayed by COBIx): the workflow merges a PR that touches kb/migrations/ (the `.apply`
+# pointer included) once COBIx's review has read the SQL and posted No blockers on its head. No person or session
+# merges it. This replaces S760's "a session merges a migration PR by hand". The bot still reads no SQL; the safety
+# nets (one transaction, a backup first, the declared row count, no DROP or TRUNCATE) run at apply in
+# scripts/supabase_migrate.py (#4045), which reads the database's own counts.
 # `test` in full mode runs every lints shard; a fixes-main PR merges on a red main only when all of them succeeded on
 # its head. The count is js-tests.yml's lints matrix (tests/cobix_merge_test.py pins the two together).
 LINT_SHARDS = 6
@@ -102,17 +101,14 @@ def cobix_verdict(comments: list[dict]) -> tuple[str | None, str]:
 
 
 def held_path(files: list[dict]) -> str | None:
-    """Why the bot leaves the PR to a person or a session, read from file names alone: funding figures for colleges
-    (Sam's one hold), or anything under kb/migrations/ (merged by hand after COBIx's No blockers)."""
+    """Why the bot leaves the PR to Sam, read from file names alone: funding figures for colleges, his one hold. A
+    migration PR is not held (Sam, 2026-12-03, 12:59 PM PT)."""
     for f in files:
         for name in (f.get("filename") or "", f.get("previous_filename") or ""):
             if not name:
                 continue
             if name.startswith(FUNDING_PUBLIC) or name in FUNDING_PUBLIC:
                 return "it changes %s, funding figures published to colleges, which wait for Sam" % name
-            if name.startswith(MIGRATIONS) or os.path.basename(name) == ".apply":
-                return ("it touches %s: a migration PR is merged by hand after COBIx's No blockers, and its safety "
-                        "nets run at apply" % name)
     return None
 
 

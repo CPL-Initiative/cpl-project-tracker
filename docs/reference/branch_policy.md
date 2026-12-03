@@ -256,9 +256,10 @@ The safety nets every data write carries:
 - **The morning brief lists any change to people's saves** (a guarded update or delete of a person's or college's
   row), with its receipt and undo line.
 
-**Where each net runs (Sam, S760, 2026-12-01).** The merge bot reads no SQL. `scripts/cobix_merge.py` leaves alone
-any PR that touches `kb/migrations/` (the `.apply` pointer, a rollback file, or a rename out of there), and a session
-merges it by hand once `test` is green and COBIx's `Verdict: No blockers on <head>` is on it. The nets run where the
+**Where each net runs (Sam, S760, 2026-12-01; the merge, Sam, 2026-12-03, 12:59 PM PT).** The merge bot reads no SQL.
+COBIx's review reads it: `scripts/cobix_merge.py` merges a PR that touches `kb/migrations/` (the `.apply` pointer, a
+rollback file, or a rename out of there) like any other, once `test` is green and COBIx's
+`Verdict: No blockers on <head>` is on it. No person or session merges it; this replaces S760's hand merge. The nets run where the
 migration applies, in `scripts/supabase_migrate.py`, the step `supabase-migrate.yml` runs (#4045): one transaction,
 the affected rows backed up first, and a rollback when the rows touched differ from the declared count or the
 migration drops or truncates a table. A migration that writes rows names each table and its count in a
@@ -315,8 +316,8 @@ push and the full set in the queue; no CI restart for a main-only merge; a red m
   Actions `test` check succeeded on the head; the newest cobi-cto (a User) `<!-- cobix -->` comment, never edited,
   carries one anchored line `Verdict: No blockers on <40-hex>` naming the head or one of the PR's commits the head
   only merged main into (`Verdict: Blockers` or no verdict line holds it); no reviewer's latest review requests
-  changes; no `hold` label; no funding figures for colleges; nothing under `kb/migrations/`, which a session merges
-  by hand ([the safety nets](#data-writes-the-safety-nets-sam-2026-12-01)). While main's last full JS tests run is
+  changes; no `hold` label; no funding figures for colleges. A PR under `kb/migrations/` merges the same way, COBIx having
+  read its SQL (Sam, 2026-12-03, 12:59 PM PT; [the safety nets](#data-writes-the-safety-nets-sam-2026-12-01)). While main's last full JS tests run is
   anything but a success, only a `fixes-main` PR merges, and only after a full-mode `test` on its head: `test` and
   all six `lints (N)` shards green. It reads every comment and review page first. **It merges only with `MERGE_BOT_TOKEN`** (a
   person's or an App's token with contents and pull-requests write): a merge with the built-in token starts no
