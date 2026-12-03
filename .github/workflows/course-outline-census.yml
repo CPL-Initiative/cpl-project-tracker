@@ -10,11 +10,18 @@ name: Course outline census
 # merge of main into a branch also carries that file's change, so a merge commit
 # does not start it (S372: merging main into claude/s371-miramar-read re-ran the
 # gallery's thumbnail job the same way), nor a later push of a file main holds.
+# It also runs a full census every Sunday about 2 AM PT on main, and on a manual
+# dispatch (Sam, 2026-12-02, 3:43 PM PT: the census had sat since Oct 12). The Collect
+# hunt rows key their recheck off the newest census (kb/_collect_hunts.py
+# next_census), so the commit carries the rebuilt kb/status/collect_hunts.json.
 on:
   push:
     branches: ['claude/**']
     paths:
       - 'kb/course_outline_census/.run'
+  schedule:
+    - cron: '13 10 * * 0'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -30,7 +37,7 @@ jobs:
     # merge commit) starts this workflow (S376: a display push on a branch that had
     # merged main re-ran the SDCCD index). To run the same file again, change a
     # field in it (run=).
-    if: github.actor != 'github-actions[bot]' && !startsWith(github.event.head_commit.message, 'Merge')
+    if: github.event_name != 'push' || (github.actor != 'github-actions[bot]' && !startsWith(github.event.head_commit.message, 'Merge'))
     runs-on: ubuntu-latest
     outputs:
       go: ${{ steps.diff.outputs.go }}
@@ -38,6 +45,7 @@ jobs:
       - uses: actions/checkout@v7
       - id: diff
         run: |
+          if [ "${{ github.event_name }}" != "push" ]; then echo "go=1" >> "$GITHUB_OUTPUT"; exit 0; fi
           git fetch -q --depth=1 origin main
           if git diff --quiet FETCH_HEAD -- kb/course_outline_census/.run; then
             echo "go=0" >> "$GITHUB_OUTPUT"; echo "kb/course_outline_census/.run matches main's: nothing to run."
@@ -71,6 +79,8 @@ jobs:
           limit=$(sed -n 's/^limit=//p' kb/course_outline_census/.run)
           only=$(sed -n 's/^only=//p' kb/course_outline_census/.run)
           probe=$(sed -n 's/^probe=//p' kb/course_outline_census/.run)
+          # The weekly and dispatched runs are full: they ignore .run's fields.
+          if [ "${{ github.event_name }}" != "push" ]; then limit=; only=; probe=; fi
           [ "$probe" = "1" ] && args+=(--probe)
           [ -n "$limit" ] && args+=(--limit "$limit")
           [ -n "$only" ] && args+=(--only "$only")
@@ -80,7 +90,12 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add kb/course_outline_census/
+          python3 kb/_collect_hunts.py || echo "::warning::collect_hunts rebuild failed; the daily run rebuilds it"
+          git add kb/course_outline_census/ kb/status/collect_hunts.json
           if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
           git commit -m "Course outline census (run ${{ github.run_id }})"
-          git push origin HEAD:${{ github.ref_name }}
+          for i in 1 2 3 4; do
+            git push origin HEAD:${{ github.ref_name }} && exit 0
+            sleep $((i * 15)); git pull --rebase -q origin ${{ github.ref_name }} || exit 1
+          done
+          exit 1
