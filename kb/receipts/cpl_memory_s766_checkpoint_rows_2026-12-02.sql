@@ -1,7 +1,8 @@
 -- cpl_memory rows for SkyQuoll (S766), checkpoint of 2026-12-03: six of Sam's rulings of 2026-12-02, each relayed by COBIx.
 -- Author 'SkyQuoll (S766)'; kind 'decision'; status 'verified'; verified_by 'Sam Lee'.
 -- APPLIED: the INSERT ran via the Supabase MCP on 2026-12-03 ~00:47Z with ON CONFLICT (slug) DO NOTHING; 6 rows returned.
--- The full INSERT text is not kept here; one line per row (slug: title):
+-- The INSERT text as run was not kept; S768 (SkyBilby) added the SELECT dump of the live rows below (COBIx on #4103, item 7).
+-- One line per row (slug: title):
 --   r-cid-pattern-fold-sam-2026-12-02: Sam's C-ID pattern-fold rule (3:35 PM PT, approved 4:18 PM PT), labeled "Pattern-folded into <C-ID>, not C-ID approved."
 --   r-weekly-outline-census-sam-2026-12-02: the outline census runs weekly, no wait to Dec 9 (3:43 PM PT)
 --   r-skyview-college-filter-sam-2026-12-02: SkyView college filter over courses and exhibits, Highlight default and Isolate, mode in the URL (3:45 PM PT; Credit-label fold and Isolate drop targets 4:23 PM PT)
@@ -11,3 +12,13 @@
 -- ROLLBACK: delete from public.cpl_memory where author = 'SkyQuoll (S766)' and slug in ('r-cid-pattern-fold-sam-2026-12-02','r-weekly-outline-census-sam-2026-12-02','r-skyview-college-filter-sam-2026-12-02','r-cdc-bottom-bar-sam-2026-12-02','r-priority-list-marks-sam-2026-12-02','r-sierra-ghost-delete-89-sam-2026-12-02');
 -- VERIFY:
 select slug, kind, status, verified_by from public.cpl_memory where author = 'SkyQuoll (S766)' and slug like 'r-%-sam-2026-12-02' order by slug;
+
+-- SELECT dump, read live 2026-12-03 ~04:10Z by SkyBilby (S768), before the one UPDATE in
+-- kb/receipts/cpl_memory_s768_skyview_row_fix_2026-12-03.sql (slug, title | summary | source):
+--   r-cdc-bottom-bar-sam-2026-12-02: Sam: Collect data coverage becomes a Commons bottom bar | Sam, Dec 2 3:30 PM PT: "integrate cdc into the commons better...as a bottom bar and delete the redundant cards that sit on it." The Colleges and catalogs, Programs and Courses data cards leave; their goals move to the bar. Branch claude/s766-cdc-bottom-bar. | Sam, 2026-12-02 3:30 PM PT, relayed by COBIx
+--   r-cid-pattern-fold-sam-2026-12-02: Sam: never-submitted C-ID/CCN pattern courses fold into the C-ID group, not an M-ID | Sam, Dec 2 3:35 PM PT rule, approved 4:18 PM PT: courses built on a C-ID/CCN descriptor never submitted for C-ID approval fold into that group, not an M-ID. "With Support" stays separate. Label "Pattern-folded into <C-ID>, not C-ID approved.", apart from the carriage flag. 808 fold (PR 4101); 238 flagged go to a person. | Sam, 2026-12-02 4:18 PM PT, relayed by COBIx
+--   r-priority-list-marks-sam-2026-12-02: Sam: Priority List items carry three pillar marks and a Sam-acted line | Sam, Dec 2 3:20-3:22 PM PT: each item shows Collect, Curate, Connect as needs action, waits on, or done, from one rule; "Sam acted on this M-D-YY", earlier ones folded; after he acts the prompt opens with what he did and asks only the next need. Shipped PR 4098. | Sam, 2026-12-02 3:20-3:22 PM PT, relayed by COBIx
+--   r-sierra-ghost-delete-89-sam-2026-12-02: Sam: the Sheet 183 delete ruling covers Sierra's 89 ghost rows | Sam confirmed Dec 2 (via COBIx) that Sheet 183 card 6 "delete" covers the 89 chatbox_credentials ghost rows (3,039 live vs 2,950 titles). Apply from a committed reviewed plan (chatbox-ghost-delete.yml, confirm_count=89, allow_unaliased=false) after COBIx checks it, between daily rebuilds. | Sam, 2026-12-02, relayed by COBIx
+--   r-skyview-college-filter-sam-2026-12-02: Sam: SkyView college filter, Highlight default plus Isolate, mode in the URL | Sam, Dec 2 3:45 PM PT: college filter on SkyView for courses and exhibits, Highlight default plus Isolate, mode in the URL. 4:23 PM PT: Isolate keeps drop targets faded while carrying; "X Credit" labels fold into "X" where both exist. Shipped PR 4099. | Sam, 2026-12-02 3:45 and 4:23 PM PT, relayed by COBIx
+--   r-weekly-outline-census-sam-2026-12-02: Sam: the outline census runs weekly | Sam, Dec 2 3:43 PM PT: start a full outline census now and run it weekly (Sundays about 2 AM PT, course-outline-census.yml). Hunt rechecks key off the Sunday after the newest census, not a fixed date. Branch claude/s766-weekly-census. | Sam, 2026-12-02 3:43 PM PT, relayed by COBIx
+-- All six: kind decision, status verified, verified_by Sam Lee, event_date 2026-12-02.

@@ -44,9 +44,11 @@ Spend: not available; 2026-12-02T19:00Z to 2026-12-03T01:00Z.
 - 3:30 PM: College Data Collection as a Commons bottom bar (`r-cdc-bottom-bar-sam-2026-12-02`).
 - 3:35 PM, approved 4:18 PM: the C-ID pattern-fold rule (`r-cid-pattern-fold-sam-2026-12-02`).
 - 3:43 PM: a weekly outline census, no wait to Dec 9 (`r-weekly-outline-census-sam-2026-12-02`).
-- 3:45 PM, and 4:23 PM: SkyView's college filter over courses and exhibits, Highlight default and Isolate, mode in the URL;
-  the Credit-label fold and Isolate's drop targets (`r-skyview-college-filter-sam-2026-12-02`).
-- Dec 2: Sheet 183 card 6's delete covers Sierra's 89 ghost rows (`r-sierra-ghost-delete-89-sam-2026-12-02`).
+- 3:45 PM: SkyView's college filter over courses and exhibits, Highlight default and Isolate, mode in the URL; 4:23 PM: the
+  Credit-label fold (`r-skyview-college-filter-sam-2026-12-02`). Isolate's drop targets come from COBIx's review of #4099
+  (`notes/20261202-skyview-4099-fixes.md` item 1), Sam to confirm.
+- Nov 12 (Sheet 183 card 6, receipt `chatbox_ghost_delete_2026-11-12T13-37-23Z`): the ghost-row delete; COBIx read on Dec 2
+  that its scope covers Sierra's 89 ghost rows (`r-sierra-ghost-delete-89-sam-2026-12-02`).
 
 ## What shipped
 
@@ -63,11 +65,11 @@ Merged: #4097 (S765 checkpoint), #4098 (Kinesiology doubt page fixes, Priority L
 
 ## Open work, in order (the lanes' NEXT lines)
 
-1. **#4094** (head `2d7597e2`, programs item 1; paid-read hunt row): waits on COBIx; then **#4096** (head `9c355ab7`,
+1. **#4094** (head `2d7597e2`, programs item 1; paid-read hunt row): COBIx "No blockers" 00:50Z 2026-12-03; then **#4096** (head `9c355ab7`,
    Mt. SAC outlines; `cor_still_needed` binds everywhere), then the `.load`, SLOs and programs of study (`commons`).
 2. **Re-mint readiness** (`common-subjects-reference`): rerun `kb/_mid_outcomes_compare.py --source live` after #4096
    (expect ready 259 to 280); then items 2 and 3 (type C members only; hunt rows for 151 M-IDs); item 4 held for Sam.
-3. **#4100** (priority items built on main; held card owners wait on COBIx) and **#4102** (the CDC bar, draft, head
+3. **#4100** (priority items built on main; COBIx "No blockers" 01:27Z 2026-12-03) and **#4102** (the CDC bar, draft, head
    `31833af7`; goal keys `bar.catalogs`, `bar.programs`, `bar.outlines`). a11y: the Phase 1 Dates row buttons at 15px also
    fail on `commons-front-open` and `commons-fold`; check `main` before blaming #4102.
 4. **#4101** (C-ID pattern folds, head `84d9af1c`): on its next push the owner text reads Courses; COBIx names bar P's 259.
