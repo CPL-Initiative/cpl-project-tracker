@@ -1544,13 +1544,13 @@
   }
   /* "Sam acted on this 12-2-26" on an item he acted on (Sam, 2026-12-02, 3:20 PM PT): the latest action shows with the
      item collapsed; "Earlier actions" opens the rest, each with its date. */
-  function actedLine(it) {
-    var acts = jobActs(it);
+  function actedLine(it, list, cls) {
+    var acts = list || jobActs(it);
     if (!acts.length) return null;
     var kids = [el("span", { cls: "cmf-acted-lead", text: "Sam acted on this " + actDay(acts[0].date) + ": " + acts[0].what + "." })];
     if (acts.length > 1) kids.push(el("details", { cls: "cmf-acted-more" }, [el("summary", { text: "Earlier actions" }),
       el("ul", null, acts.slice(1).map(function (a) { return el("li", { text: actDay(a.date) + ": " + a.what }); }))]));
-    return el("div", { cls: "cmf-job-acted", "data-acted": actDay(acts[0].date) }, kids);
+    return el("div", { cls: cls || "cmf-job-acted", "data-acted": actDay(acts[0].date) }, kids);
   }
   function drawJobs(box, M, N, opts) {
     box.textContent = "";
@@ -2189,7 +2189,7 @@
       var acts = gone.map(function (id) {
         var v = by[id], what = v.ruling === "move" ? "ruled " + id + " to " + v.to : v.ruling === "crosslist" ? "kept " + id + " and also listed it as " + v.to
           : "kept " + id + " in " + (v.discipline_was || "its common subject");
-        return { date: String(at[id] || "").slice(0, 10), what: what };
+        return { id: id, date: String(at[id] || "").slice(0, 10), what: what };
       });
       return { left: left, ruled: M.doubtFile.length - left.length, last: last, each: each, acts: acts };
     });
@@ -2339,7 +2339,33 @@
   function jobActs(it) {
     var out = [];
     (RULED.list || []).forEach(function (e) { if (e.job === it.key) out.push({ date: e.live_at ? String(e.live_at).slice(0, 10) : e.date, what: actWhat(e) }); });
-    if (it.key === "doubt" && NOW.M) (NOW.M.doubtActs || []).forEach(function (a) { out.push(a); });
+    if (it.key === "doubt" && NOW.M) doubtActsAll(NOW.M).forEach(function (a) { out.push(a); });
+    if (it.key === "exhibit" && NOW.M) exhibitActs(NOW.M).forEach(function (a) { out.push(a); });
+    return out.sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
+  }
+  /* The doubt job's acts: every ruling kb/ccr_doubt.json already filed (settled), then each one read live that the file
+     does not hold yet. The file wins for a card both name, so a rebuild never takes a marker off. */
+  function settledWhat(x) {
+    return x.moved_to ? "ruled " + x.id + " to " + x.moved_to : x.kept ? "kept " + x.id + " in " + x.kept
+      : x.merged_into ? "merged " + x.id + " into " + x.merged_into : "ruled on " + x.id;
+  }
+  function doubtActsAll(M) {
+    var filed = {}, out = (M.doubtSettled || []).map(function (x) { filed[x.id] = true; return { id: x.id, date: String(x.at).slice(0, 10), what: settledWhat(x) }; });
+    (M.doubtActs || []).forEach(function (a) { if (!a.id || !filed[a.id]) out.push(a); });
+    return out;
+  }
+  /* The exhibit job's acts: each held title a person saved, read live (heldLive), on the date of the save. */
+  function exhibitActs(M) {
+    var L = M.heldLive;
+    return ((L && L.saved) || []).filter(function (x) { return x && x.at; }).map(function (x) {
+      return { date: String(x.at).slice(0, 10), what: "named “" + x.raw + "” as " + x.value };
+    });
+  }
+  /* A card's acts: every act on a job that belongs to the card, whether or not that job is on the list now (the held
+     job left the list once only shell titles remained, and the statewide Replace was never a job). */
+  function cardActs(k) {
+    var out = [];
+    Object.keys(JOB_CARD).forEach(function (j) { if (JOB_CARD[j] === k) jobActs({ key: j }).forEach(function (a) { out.push(a); }); });
     return out.sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
   }
   function actWhat(e) {
@@ -2699,7 +2725,7 @@
      a job can never disagree; a ruled item has already left its job (PR C1), and a fully ruled job is not open. */
   var JOB_CARD = { held: "subjects", titles: "subjects", doubt: "courses", owed: "courses", nosubj: "exhibit", exhibit: "exhibit",
     skills: "credentials", cor: "bar/catalogs", catalogs: "bar/catalogs", programs: "bar/programs", terms: "bar/outlines", hunt: "bar/outlines",
-    stuck: "bar/outlines", topfix: "bar/catalogs", hunts: "bar/sources", signin: "interconnect" };
+    stuck: "bar/outlines", topfix: "bar/catalogs", hunts: "bar/sources", signin: "interconnect", statewide: "subjects" };
   function jobCard(it) { return it.card || JOB_CARD[it.key] || null; }
   function cardMarks(items) {
     var by = {};
@@ -2765,6 +2791,11 @@
     Array.prototype.forEach.call(document.querySelectorAll(".cmf-cardmarks[data-card-marks]"), function (m) {
       var k = m.getAttribute("data-card-marks"), ps = by[k] || [];
       m.textContent = "";
+      /* "Sam acted on this M-D-YY" under the card's marks, from every act on its jobs, listed or not. */
+      var was = m.nextElementSibling;
+      if (was && was.classList.contains("cmf-card-acted")) was.parentNode.removeChild(was);
+      var line = actedLine(null, cardActs(k), "cmf-job-acted cmf-card-acted");
+      if (line) m.parentNode.insertBefore(line, m.nextSibling);
       if (!ps.length) { m.appendChild(el("span", { cls: "cmf-mark-none", text: "Nothing waits on you" })); return; }
       pillarMarks(states[k]).forEach(function (x) { m.appendChild(x); });
     });
@@ -3875,6 +3906,9 @@
       M.elumenGuest = elumenGuest(r[9], r[1]);
       /* Fixes owed reads the doubt list itself, so a carried ruling takes its card off Jobs (owedNow). */
       if (r[8] && Array.isArray(r[8].cards)) { M.doubtFile = r[8].cards.filter(function (c) { return c && c.id; }).map(function (c) { return c.id; }); setDoubt(M, M.doubtFile); M.doubtN = r[8].cards.length; }
+      /* The rulings the build already filed (settled) stay Sam's acts on the doubt job, so its marker never waits on a
+         live read and never leaves when the file is rebuilt (Sam, 2026-12-03, 5:58 AM PT). */
+      M.doubtSettled = r[8] && Array.isArray(r[8].settled) ? r[8].settled.filter(function (x) { return x && x.id && x.at; }) : [];
       M.readiness = subjReadiness(r[7], r[3]);
       M.platforms = {}; M.allColleges = ((r[1] && r[1].colleges) || []).length || null;
       ((r[1] && r[1].colleges) || []).forEach(function (c) { if (c && c.platform) M.platforms[c.platform] = (M.platforms[c.platform] || 0) + 1; });
@@ -4526,7 +4560,7 @@
   window.CPL_COMMONS_FRONT = { boot: boot, model: model, render: render, migrate: migrate, readFold: readFold, KEYS: KEYS,
     focusJobs: focusJobs, focusNeeds: focusJobs, jobsAddress: jobsAddress, pickJob: function (n) { JOBS_PICK.n = Math.max(1, n | 0); if (NOW.M) redrawJobs(NOW.M); },
     jobsArrive: jobsArrive, jobsLeave: jobsLeave, writePrompt: writePrompt, openView: openView, closeBar: closeBar, closePanel: closePanel, closePrompt: closePrompt, nextJob: nextJob,
-    layoutFront: layoutFront, botFor: botFor, botHref: botHref, PL: PL, JOB_NAMES: JOB_NAMES, jobItems: jobItems, jobNote: jobNote, needsModel: needsModel, setJobsOpen: setJobsOpen, openCourse: openCourse, closeCourse: closeCourse, foldCard: foldCard, unfoldCards: unfoldCards, foldedTo: function () { return PAGE.cur ? PAGE.cur.key() : ""; }, heldLive: heldLive, heldSplit: heldSplit, GOAL_METRICS: GOAL_METRICS, NOT_MEASURED: NOT_MEASURED, cardMarks: cardMarks, drawMarks: drawMarks, JOB_CARD: JOB_CARD, rulingsLoad: rulingsLoad, rulingsNow: rulingsNow, rulingMark: rulingMark, ruledTail: ruledTail, actDay: actDay, jobActs: jobActs, jobStates: jobStates, cardStates: cardStates, JOB_STATES: JOB_STATES, nextNeed: nextNeed, RULED: RULED, owedNow: owedNow, owedAsk: owedAsk, jump: jump, placeBack: placeBack, markBack: markBack, BACK: BACK, LIVE: LIVE,
+    layoutFront: layoutFront, botFor: botFor, botHref: botHref, PL: PL, JOB_NAMES: JOB_NAMES, jobItems: jobItems, jobNote: jobNote, needsModel: needsModel, setJobsOpen: setJobsOpen, openCourse: openCourse, closeCourse: closeCourse, foldCard: foldCard, unfoldCards: unfoldCards, foldedTo: function () { return PAGE.cur ? PAGE.cur.key() : ""; }, heldLive: heldLive, heldSplit: heldSplit, GOAL_METRICS: GOAL_METRICS, NOT_MEASURED: NOT_MEASURED, cardMarks: cardMarks, drawMarks: drawMarks, JOB_CARD: JOB_CARD, rulingsLoad: rulingsLoad, rulingsNow: rulingsNow, rulingMark: rulingMark, ruledTail: ruledTail, actDay: actDay, jobActs: jobActs, cardActs: cardActs, jobStates: jobStates, cardStates: cardStates, JOB_STATES: JOB_STATES, nextNeed: nextNeed, RULED: RULED, owedNow: owedNow, owedAsk: owedAsk, jump: jump, placeBack: placeBack, markBack: markBack, BACK: BACK, LIVE: LIVE,
     exhibitsNow: exhibitsNow, crNow: crNow, crLive: crLive, crFigures: crFigures, redrawCards: redrawCards, CRL: CRL, LIVE_WORDS: LIVE_WORDS,
     FOLD_KEY: FOLD_KEY, ORDER_KEY: ORDER_KEY, DETAILS_ORDER_KEY: DETAILS_ORDER_KEY, DETAILS_FOLD_KEY: DETAILS_FOLD_KEY, FILES: FILES, ASKED: ASKED,
     openBar: openBar, closeCollectBar: closeCollectBar, barArrive: barArrive, barAddress: barAddress, barNeeds: barNeeds, barFigures: barFigures, redrawBar: redrawBar,
