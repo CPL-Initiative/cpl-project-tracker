@@ -1,7 +1,7 @@
 ---
 title: Sam's rulings — one place to look up what he has ruled, in his words
 date: 2026-11-14
-updated: 2026-12-02
+updated: 2026-12-03
 tags: [reference, rulings, governance-team-enablement, decide-and-record]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference
@@ -180,10 +180,31 @@ committed file records them.
 - **Three rulings #3055 names** (Ask an approver for funding only, #3054; the JST funnel; *Collected* for Harvested,
   #3229): [csm-workspace](lanes/csm-workspace.md); [commons](lanes/commons.md).
 - **Nov 25 to Dec 2, 2026, relayed by COBIx** (no committed file holds his words; newest first):
+  - **2026-12-02, 8:16 PM PT:** (1) Priority List card owners in `kb/reference/cobi_area_bots.json`: the Credentials card
+    goes to the Credentials bot; the Plan card stays a COBIx and Clarity roll-up with no sweep bot (not Viz); Programs to
+    Colleges and catalogs, Courses to Courses and M-IDs, Connect to Interconnectivity, as designed; their `held_cards`
+    clear in #4100 or its follow-up: [commons](lanes/commons.md). (2) SkyView's Isolate keeps drop targets drawn, faded,
+    while a course is carried. Memory `r-skyview-college-filter-sam-2026-12-02`:
+    [skyview-ccr-interface](lanes/skyview-ccr-interface.md).
   - **2026-12-02, 4:23 PM PT:** in SkyView's college filter, a college's "X Credit" label folds into "X" where both
     exist (`collegeKey`; the North Orange and San Diego continuing education pairs), memory
     `r-skyview-college-filter-sam-2026-12-02`: [skyview-ccr-interface](lanes/skyview-ccr-interface.md). Isolate's
-    drop targets are not this ruling; they came from the SkyView bot's probe of #4099.
+    drop targets are his 8:16 PM ruling, above.
+  - **2026-12-02, 4:18 PM PT** (rule 3:35 PM PT): courses built on a C-ID or CCN descriptor never submitted for C-ID
+    approval fold into that C-ID group, not an M-ID; "With Support" stays separate; label "Pattern-folded into <C-ID>,
+    not C-ID approved." Memory `r-cid-pattern-fold-sam-2026-12-02`: [common-subjects-reference](lanes/common-subjects-reference.md) (#4101).
+  - **2026-12-02, 3:45 PM PT:** SkyView's college filter over courses and exhibits, Highlight by default plus Isolate,
+    the mode in the URL. Memory `r-skyview-college-filter-sam-2026-12-02`: [skyview-ccr-interface](lanes/skyview-ccr-interface.md) (#4099).
+  - **2026-12-02, 3:43 PM PT:** start a full outline census now and run it weekly, with no wait to Dec 9. Memory
+    `r-weekly-outline-census-sam-2026-12-02`: [program-requirements-harvest](lanes/program-requirements-harvest.md).
+  - **2026-12-02, 3:30 PM PT:** "integrate cdc into the commons better...as a bottom bar and delete the redundant cards
+    that sit on it." Memory `r-cdc-bottom-bar-sam-2026-12-02`: [commons](lanes/commons.md) (#4102).
+  - **2026-12-02, 3:20 and 3:22 PM PT:** each Priority List item shows Collect, Curate and Connect marks from one rule, a
+    "Sam acted on this M-D-YY" line, and a rebuilt prompt after he acts. Memory `r-priority-list-marks-sam-2026-12-02`:
+    [commons](lanes/commons.md) (#4098).
+  - **2026-12-02, 3:09 PM PT:** Kinesiology M1656 Healthful Living moves to Health (C-ID PH 100); M1806 Stress
+    Management stays in Kinesiology (C-ID PH 107). Memory `r-kine-m1656-m1806-sam-2026-12-02`; receipt
+    `kb/receipts/sam_rulings_kine_doubt_2026-12-02_s766.sql`.
   - **2026-12-02, 6:58 to 6:59 AM PT:** Keep on the three `#collect/outlines_stuck` colleges (Chaffey, Long Beach City,
     Palo Verde); nothing goes to any college. Palo Verde is his named exception to the current-catalog-year rule: read
     its public 2025-26 eLumen catalog under the Nov 29 delegate ruling, since its 2026-27 catalog moved to Acalog and no

@@ -45,8 +45,8 @@ Spend: not available; 2026-12-02T19:00Z to 2026-12-03T01:00Z.
 - 3:35 PM, approved 4:18 PM: the C-ID pattern-fold rule (`r-cid-pattern-fold-sam-2026-12-02`).
 - 3:43 PM: a weekly outline census, no wait to Dec 9 (`r-weekly-outline-census-sam-2026-12-02`).
 - 3:45 PM: SkyView's college filter over courses and exhibits, Highlight default and Isolate, mode in the URL; 4:23 PM: the
-  Credit-label fold (`r-skyview-college-filter-sam-2026-12-02`). Isolate's drop targets come from COBIx's review of #4099
-  (`notes/20261202-skyview-4099-fixes.md` item 1), Sam to confirm.
+  Credit-label fold (`r-skyview-college-filter-sam-2026-12-02`). 8:16 PM: Isolate's drop targets stay drawn,
+  faded, while a course is carried.
 - Nov 12 (Sheet 183 card 6, receipt `chatbox_ghost_delete_2026-11-12T13-37-23Z`): the ghost-row delete; COBIx read on Dec 2
   that its scope covers Sierra's 89 ghost rows (`r-sierra-ghost-delete-89-sam-2026-12-02`).
 

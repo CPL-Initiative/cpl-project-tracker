@@ -72,8 +72,8 @@ Every document in `docs/`, by lane. Rebuild with `python3 kb/_build_docs_index.p
 | Lessons docs | 96 | [`catalog/lessons.md`](catalog/lessons.md) |
 | Workstream docs | 116 | [`catalog/workstream-docs.md`](catalog/workstream-docs.md) |
 | Reference (pull-side) | 79 | [`catalog/reference.md`](catalog/reference.md) |
-| Session handoffs | 717 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
-| **total** | **1626** | |
+| Session handoffs | 718 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
+| **total** | **1627** | |
 <!-- /generated:corpus -->
 
 Not covered by a lane catalog:
@@ -124,6 +124,7 @@ Authoritative external sources we've cached:
 - [`reference/`](reference/) — ASCCC / COCI / CCN-CID source documents
 
 ## Update history
+- 2026-12-03 (S767 SkyNumbat, checkpointed by S768 SkyBilby, light): #4108 (the false Citrus copies of College of the Desert courses) and #4105 (SkyView batch 1) merged; S766's checkpoint #4103 carried with COBIx's nine items fixed (the re-mint hold as a hunt row, the 4:23 PM attribution, the memory dump, S766's rulings in `sam_rulings.md`); handoff 768.
 - 2026-12-03 (S766 SkyQuoll, Sam's plain session, full checkpoint): #4097, #4098 (Priority List three-pillar marks, the Kinesiology doubt page), #4099 (SkyView's college filter) merged; 7 `kb_curation` rows (`sam-rulings-s766@bot`); open #4094, #4096, #4100, #4101, #4102; lanes compacted into the new `roadmap_archive_9`; handoff 767 (SkyNumbat).
 - 2026-12-02 (S765 SkyPetrel, Sam's plain session, full checkpoint): #4091, #4090, #4089, #4092 (the runner's backup trigger returns NEW on UPDATE; the ASL rename re-applied and read back), #4093 merged; #4094 (Programs item 1), #4095 (Library part A), #4096 (Mt. SAC outlines) open; the noncredit pair table ready; lanes program-requirements-harvest, commons, nc-learning-partners, library; KB note on count checks; handoff `docs/session_766_handoff.md` (SkyQuoll).
 - 2026-12-02 (S764 SkyPrion, Sam's plain session, full checkpoint): #4078, #4081, #4084 (rule A's matcher, recall 96.2%, 0 wrong), #4082 (noncredit band route; held 1,338), #4083, #4085 (the cards' goals), #4086 (Kinesiology doubt page), #4087 (Citrus, Moreno Valley, Hartnell landed) merged; #4088, #4089, #4090 and #4091 merged in S765 (the ASL rename live only after #4092); the CCSF HLTH 5000-only correction live by direct write. Lanes `program-requirements-harvest`, `commons`, `common-subjects-reference` compacted; lessons *S764* in `docs/commons_lessons.md`; handoff 765 (SkyPetrel).

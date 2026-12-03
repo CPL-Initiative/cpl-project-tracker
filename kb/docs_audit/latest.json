@@ -10,10 +10,10 @@
     "other": 150000
   },
   "summary": {
-    "files": 1642,
-    "bytes": 18774754,
-    "over_budget": 5,
-    "handoff_max": 767,
+    "files": 1643,
+    "bytes": 18790085,
+    "over_budget": 4,
+    "handoff_max": 768,
     "always_loaded_files": 1,
     "always_loaded_bytes": 58898,
     "superseded_files": 0,
@@ -26,17 +26,17 @@
       },
       "other": {
         "files": 177,
-        "bytes": 6514176,
+        "bytes": 6521643,
         "over": 2
       },
       "index": {
         "files": 1,
-        "bytes": 11439,
+        "bytes": 11796,
         "over": 0
       },
       "lessons": {
         "files": 88,
-        "bytes": 2910912,
+        "bytes": 2912092,
         "over": 1
       },
       "kb_note": {
@@ -46,26 +46,26 @@
       },
       "roadmap_lane": {
         "files": 44,
-        "bytes": 558639,
-        "over": 2
+        "bytes": 557927,
+        "over": 1
       },
       "handoff": {
-        "files": 717,
-        "bytes": 5723821,
+        "files": 718,
+        "bytes": 5730860,
         "over": 0
       }
     },
     "by_rule": {
-      "oversized_doc": 5,
+      "oversized_doc": 4,
       "kb_note_dialect": 1,
       "vault_heavy_path": 93,
       "esl_monthly_pass_due": 1
     },
     "vault": {
-      "files": 32504,
-      "bytes": 1755956787,
-      "heavy_bytes": 1340878699,
-      "heavy_share": 0.764,
+      "files": 32511,
+      "bytes": 1756472373,
+      "heavy_bytes": 1340927617,
+      "heavy_share": 0.763,
       "ignore_filters": [
         "cpl-project-tracker/kb/program_requirements_college",
         "cpl-project-tracker/kb/regional_cpl_out",
@@ -218,19 +218,6 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 20849,
-        "limit": 20000,
-        "lane": "roadmap_lane",
-        "over_by": 849,
-        "ratio": 1.04
-      },
-      "message": "20,849 B is 1.0× the roadmap_lane budget (20,000 B) — candidate for compaction",
-      "path": "docs/reference/lanes/skyview-ccr-interface.md"
-    },
-    {
-      "rule": "oversized_doc",
-      "fixable": false,
-      "detail": {
         "bytes": 152789,
         "limit": 150000,
         "lane": "other",
@@ -265,10 +252,10 @@
       "fixable": false,
       "path": "kb/reference",
       "detail": {
-        "bytes": 88276137,
+        "bytes": 88276297,
         "kind": "dir"
       },
-      "message": "directory totals 88,276,137 B inside the vault"
+      "message": "directory totals 88,276,297 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -335,10 +322,10 @@
       "fixable": false,
       "path": "tests",
       "detail": {
-        "bytes": 20342661,
+        "bytes": 20391419,
         "kind": "dir"
       },
-      "message": "directory totals 20,342,661 B inside the vault"
+      "message": "directory totals 20,391,419 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
