@@ -652,8 +652,34 @@ def issuer_key_rules(a, b):
     return fired
 
 
+# A trailing all-caps acronym, "(CPC)", "(CCMA)", "(CPCT/A)", "(AI-900)": the one
+# parenthetical the issuer-key path drops. A Roman numeral is a level, never an acronym.
+_NAME_ACRONYM = re.compile(r"\s*\(([A-Z][A-Z0-9/&+.\-]{1,11})\)\s*$")
+_ROMAN = re.compile(r"^[IVX]+$")
+
+
+# An acronym inside the name goes only where it spells the initials of the words
+# before it: "Autodesk Certified User (ACU) 3ds Max".
+_INNER_ACRONYM = re.compile(r"((?:[A-Za-z][\w'-]*\s+)+)\(([A-Z]{2,8})\)")
+
+
+def _drop_initials(m):
+    words, acr = m.group(1).split(), m.group(2)
+    if len(words) >= len(acr) and "".join(w[0].upper() for w in words[-len(acr):]) == acr:
+        return m.group(1)
+    return m.group(0)
+
+
 def name_key(name):
-    return core(_MARKS.sub("", name or ""))
+    """The name side of the issuer-key match. core() drops every parenthetical, which
+    made Section 608 "(Type I)" and "(Type II)" one credential (COBIx on #4106). Here
+    a parenthetical stays in the key as words, except a trailing all-caps acronym."""
+    n = _MARKS.sub("", name or "").strip()
+    m = _NAME_ACRONYM.search(n)
+    if m and not _ROMAN.match(m.group(1)):
+        n = n[:m.start()]
+    n = _INNER_ACRONYM.sub(_drop_initials, n)
+    return core(n.replace("(", " ").replace(")", " "))
 
 
 def _pair_id(issuer_a, issuer_b, nkey):

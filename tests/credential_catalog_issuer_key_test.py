@@ -96,6 +96,24 @@ class Merges(unittest.TestCase):
                          "Cloud Technology Associate+ Certification"} <= names, names)
         self.assertNotEqual(b.name_key("Associate"), b.name_key("Associate+"))
 
+    def test_a_level_in_parentheses_stays_two(self):
+        # COBIx on #4106: core() drops every parenthetical, so Section 608 "(Type I)"
+        # and "(Type II)" took one key and Type II left the catalog.
+        one = "Section 608 Technician Certification (Type I)"
+        two = "Section 608 Technician Certification (Type II)"
+        self.assertNotEqual(b.name_key(one), b.name_key(two))
+        names = {r["name"] for r in self.rows if "Section 608 Technician" in r["name"]}
+        self.assertIn(one, names)
+        self.assertIn(two, names)
+        self.assertFalse([m for m in self.listed if set(m["names"]) == {one, two}])
+        # a trailing acronym, and one that spells the words before it, still go
+        self.assertEqual(b.name_key("Certified Professional Coder (CPC)"),
+                         b.name_key("Certified Professional Coder"))
+        self.assertEqual(b.name_key("Autodesk Certified User (ACU) 3ds Max"),
+                         b.name_key("Autodesk Certified User - 3DS Max"))
+        self.assertNotEqual(b.name_key("Chief Engineer (Limited)"), b.name_key("Chief Engineer (Unlimited)"))
+        self.assertNotEqual(b.name_key("Welder (II)"), b.name_key("Welder"))
+
     def test_no_private_keys_leak(self):
         self.assertFalse(any("_issuer0" in r for r in self.rows))
 
