@@ -40,7 +40,11 @@ const U = {
   islands: [
     { d: "Welding", sh: "welding", x: -100, y: 0, r: 60, n: 3, sa: 0, al: 0, p: [
       pt("WELD M1001", "Welding Practice", -108, 0), pt("WELD M1002", "Welding Safety", -100, 0),
-      pt("WELD M1003", "Welding Seminar", -92, 0)] },
+      pt("WELD M1003", "Welding Seminar", -92, 0),
+      /* Two stand-alones in orbit: Alpha's (the course a test carries) and
+       * Beta's (which must stay hidden while Alpha's is carried). */
+      Object.assign(pt("WELD M10SA", "Welding Lab A", -100, 20), { a: 1, o: "WELD M1001", n: 1 }),
+      Object.assign(pt("WELD M10SB", "Welding Lab B", -100, -20), { a: 1, o: "WELD M1001", n: 1 })] },
     { d: "Chemistry", sh: "chemistry", x: 100, y: 0, r: 60, n: 3, sa: 0, al: 0, p: [
       pt("CHEM M1001", "General Chemistry", 92, 0), pt("CHEM M1002", "Organic Chemistry", 100, 0),
       pt("CHEM M1003", "Chemistry Seminar", 108, 0)] },
@@ -48,12 +52,20 @@ const U = {
 };
 // ⚠️ The trailing space is real: the course payload writes "Cypress College " and
 // "San Jose City College " that way, and the CPL payload does not.
-const COLS = ["Alpha College", "Beta Community College ", "Mt. San Gamma College"];
+// ⚠️ "CaÃ±ada College" is the payload's mojibake for Cañada College, kept raw.
+// "Delta Continuing Education" and its "… Credit" twin are one college (Sam,
+// 2026-12-02); "Epsilon College Credit" has no plain twin and stays its own.
+const COLS = ["Alpha College", "Beta Community College ", "Mt. San Gamma College", "Ca\u00c3\u00b1ada College",
+              "Delta Continuing Education", "Delta Continuing Education Credit", "Epsilon College Credit"];
+const ENTRIES = COLS.length - 1;
 const MEM = { colleges: COLS, counts: { identities: 4, members: 6, dropped_no_key: 0, cn_on_multiple_identities: 0 },
   m: { "WELD M1001": [[101, "WELD 1", 0], [102, "WELD 10", 1]],
        "WELD M1002": [[201, "WELD 2", 1]],
-       "CHEM M1001": [[301, "CHEM 1A", 2]],
-       "CHEM M1002": [[401, "CHEM 12A", 0], [402, "CHEM 12", 2]] } };
+       "WELD M10SA": [[501, "WELD 5", 0]],
+       "WELD M10SB": [[601, "WELD 6", 1]],
+       "CHEM M1001": [[301, "CHEM 1A", 2], [302, "CHEM 1", 3], [303, "CHEM 1E", 6]],
+       "CHEM M1002": [[401, "CHEM 12A", 0], [402, "CHEM 12", 2], [403, "CHEM 12C", 5]] } };
+MEM.m["WELD M1002"].push([202, "WELD 2D", 4]);
 const ATLAS = { _generated_from: "fixture",
   totals: { decision_components: 0, identities_inbrowser: 6, suggestion_groups: 0, member_rows: 6 },
   disciplines: U.islands.map((I) => ({ name: I.d, decisions: 0, ids: 3, members: 3, flagged: 0, reviewed: 0 })),
@@ -103,6 +115,7 @@ function build(html, exu, exm) {
     url: "https://example.org/prototype/skyview.html",
     beforeParse(window) {
       window.CPL_SKYVIEW_OPENS = "map";
+      window.CPL_TEAM_PHRASE = { get: () => "fixture-team-phrase" };   // a carry stages only for a curator
       window.HTMLCanvasElement.prototype.getContext = function () { return fakeCtx(); };
       window.CPL_CCR_EXHIBITS = exu; window.CPL_CCR_EXHIBITS_MEMBERS = exm;
       window.fetch = () => Promise.resolve({ ok: false, status: 404, json: () => Promise.reject(new Error("404")) });
@@ -125,23 +138,23 @@ const loaded = (d, w) => new Promise((r) => { if (d.readyState === "complete") r
   check("(1) the row carries a College control, a word, reading All colleges",
     !!q("#u-col-sum") && /^College:\s*All colleges/.test(q("#u-col-sum").textContent.trim()), q("#u-col-sum") && q("#u-col-sum").textContent);
   check("(1) …a list of every college to tick, a search that narrows it, and Clear",
-    d.querySelectorAll("#u-col-menu input[data-col]").length === COLS.length && !!q("#u-col-q") && !!q("#u-col-clear") &&
+    d.querySelectorAll("#u-col-menu input[data-col]").length === ENTRIES && !!q("#u-col-q") && !!q("#u-col-clear") &&
     q("label[for=u-col-q]") !== null);
   const all = st().coursesShown;
   check("(2) ⭐ default All colleges: nothing dimmed, nothing hidden, both islands drawn",
-    !col().on && all === 6 && st().islandsShown === 2 &&
+    !col().on && all === 8 && st().islandsShown === 2 &&
     ["WELD M1001", "WELD M1003", "CHEM M1003"].every((id) => col().fades(id) === false), `shown=${all}`);
   check("(3) ⭐ with no college chosen the mode toggle cannot be pressed (disabled and aria-disabled)",
     q("#u-col-iso").disabled === true && q("#u-col-iso").getAttribute("aria-disabled") === "true" &&
     q("#u-col-hl").disabled === true && q("#u-col-hl").getAttribute("aria-pressed") === "true");
   check("(4) ⭐ points with no college are counted, never guessed",
-    col().noCollege === 2 && col().withCollege === 4 && col().total === 6, JSON.stringify(col()));
+    col().noCollege === 2 && col().withCollege === 6 && col().total === 8, JSON.stringify(col()));
 
   // ── Highlight ───────────────────────────────────────────────────────────────
   const box = d.querySelector('#u-col-menu input[data-col="0"]');
   box.click(); await tick();
   check("(5) ticking a college turns the filter on in Highlight, and the toggle arms",
-    col().on && col().mode === "highlight" && col().hit === 2 && q("#u-col-iso").disabled === false &&
+    col().on && col().mode === "highlight" && col().hit === 3 && q("#u-col-iso").disabled === false &&
     q("#u-col-hl").getAttribute("aria-pressed") === "true", JSON.stringify([col().sel, col().hit]));
   check("(6) ⭐ Highlight keeps the whole field: every point still passes, both islands drawn",
     st().coursesShown === all && st().islandsShown === 2, `shown=${st().coursesShown}`);
@@ -152,7 +165,7 @@ const loaded = (d, w) => new Promise((r) => { if (d.readyState === "complete") r
     col().fades("WELD M1003") && !col().rings("WELD M1003"));
   check("(9) Highlight goes through the dimmed path, never the search's hits", st().hits === 0, `hits=${st().hits}`);
   check("(10) the row says N of M points (college), and the word names it",
-    /2 of 6 points \(Alpha College\)/.test(q("#u-col-count").textContent) && !q("#u-col-count").hidden &&
+    /3 of 8 points \(Alpha College\)/.test(q("#u-col-count").textContent) && !q("#u-col-count").hidden &&
     /Alpha College/.test(q("#u-col-word").textContent), q("#u-col-count").textContent);
   check("(10) the hint counts the points that carry no college", /2 points carry no college/.test(q("#u-hint").textContent), q("#u-hint").textContent);
 
@@ -160,10 +173,10 @@ const loaded = (d, w) => new Promise((r) => { if (d.readyState === "complete") r
   const sigBefore = st().coursesShown;
   q("#u-col-iso").click(); await tick();
   check("(11) ⭐ Isolate draws only the chosen college's points — showSig carries it, so the count moves",
-    col().mode === "isolate" && st().coursesShown === 2 && sigBefore === 6 && st().islandsShown === 2,
+    col().mode === "isolate" && st().coursesShown === 3 && sigBefore === 8 && st().islandsShown === 2,
     `shown=${st().coursesShown} islands=${st().islandsShown}`);
   check("(12) ⭐ Isolate hides a point with no college", !col().fades("WELD M1003") &&
-    w.__ccrUniverseState().creditCounts.shown === 2);
+    w.__ccrUniverseState().creditCounts.shown === 3);
   col(["Mt. San Gamma College"], "isolate"); await tick();
   check("(13) ⭐ …and a discipline with none of the college's points leaves the map (islandPass follows)",
     st().coursesShown === 2 && st().islandsShown === 1, `shown=${st().coursesShown} islands=${st().islandsShown}`);
@@ -171,7 +184,7 @@ const loaded = (d, w) => new Promise((r) => { if (d.readyState === "complete") r
   // ── multi-select unions ─────────────────────────────────────────────────────
   col(["Alpha College", "Beta Community College"], "isolate"); await tick();
   check("(14) ⭐ two colleges union: every point either one teaches",
-    col().hit === 3 && st().coursesShown === 3 && col().sel.length === 2, JSON.stringify([col().hit, st().coursesShown]));
+    col().hit === 5 && st().coursesShown === 5 && col().sel.length === 2, JSON.stringify([col().hit, st().coursesShown]));
 
   // ── the card ────────────────────────────────────────────────────────────────
   col(["Alpha College"], "highlight"); await tick();
@@ -204,7 +217,7 @@ const loaded = (d, w) => new Promise((r) => { if (d.readyState === "complete") r
 
   await route("#map?college=beta-community-college,alpha-college&mode=isolate");
   check("(21) ⭐ a typed hash is read: two colleges, Isolate",
-    col().sel.join("|") === "Alpha College|Beta Community College" && col().mode === "isolate" && st().coursesShown === 3,
+    col().sel.join("|") === "Alpha College|Beta Community College" && col().mode === "isolate" && st().coursesShown === 5,
     JSON.stringify([col().sel, col().mode, st().coursesShown]));
   check("(21) …and the control paints what the hash said",
     d.querySelector('#u-col-menu input[data-col="0"]').checked && d.querySelector('#u-col-menu input[data-col="1"]').checked &&
@@ -214,6 +227,72 @@ const loaded = (d, w) => new Promise((r) => { if (d.readyState === "complete") r
     col().sel.join("|") === "Alpha College" && col().ignored.join() === "nowhere-college" &&
     /nowhere-college/.test(q("#u-hint").textContent) && !/nowhere/.test(String(w.location.hash)),
     JSON.stringify([col().sel, col().ignored, w.location.hash]));
+
+
+  // ── Isolate keeps the drop targets while a course is carried ────────────────
+  // Sam's ruling via COBIx (#4099): Chabot's MUSL 2A onto MUSI M1532, which no
+  // Chabot course is in. Here: Alpha's stand-alone WELD M10SA onto WELD M1002.
+  await route("#map");
+  col(["Alpha College"], "isolate"); await tick();
+  const PU = w.CPL_CCR_UNIVERSE;
+  const NODE = (id) => { for (const I of PU.islands) for (const p of I.p) if (p.i === id) return p; return null; };
+  const K = 3, CX = 480, CY = 300;
+  const cvs = () => q("#u-cvs");
+  const pointer = (type, x, y) => cvs().dispatchEvent(new w.MouseEvent(type, { clientX: x, clientY: y, bubbles: true, button: 0 }));
+  w.__ccrUniverseFly(NODE("WELD M10SA").x, NODE("WELD M10SA").y, K); await tick();
+  const scr = (id) => { const p = NODE(id); return [(p.x + st().view.x) * K + CX, (p.y + st().view.y) * K + CY]; };
+  const [tx, ty] = scr("WELD M1002");
+  const pk = w.__ccrPickAt(tx, ty, true);
+  check("(30) ⭐ Isolate, not carrying: an identity no chosen college teaches is neither drawn nor pickable",
+    col().shown("WELD M1002") === false && !(pk && pk.nd === "WELD M1002"), JSON.stringify(pk));
+  const before = { shown: st().coursesShown, islands: st().islandsShown, word: q("#u-show-word").textContent, sig: col().sig, hit: col().hit };
+  const moves0 = st().moves.length;
+  const [sx, sy] = scr("WELD M10SA");
+  pointer("pointerdown", sx, sy); pointer("pointermove", sx + 12, sy + 2); await tick();
+  check("(31) dragging the stand-alone carries its course", st().carrying === "WELD 5", String(st().carrying));
+  check("(32) ⭐ carrying: the identity is drawn (faded) and pickable",
+    col().shown("WELD M1002") === true && col().fades("WELD M1002") === false, String(col().shown("WELD M1002")));
+  check("(33) ⭐ …a stand-alone of another college stays hidden", col().shown("WELD M10SB") === false);
+  check("(34) ⭐ the ghosts are never counted: islandPass, the islands, Show and the college hit read the same, while the signature moves",
+    st().coursesShown === before.shown && st().islandsShown === before.islands && q("#u-show-word").textContent === before.word &&
+    col().hit === before.hit && col().sig !== before.sig,
+    JSON.stringify([before, st().coursesShown, st().islandsShown, col().sig]));
+  pointer("pointermove", tx, ty); await tick();
+  check("(35) the carry names the faded identity as its drop target", st().dropTarget === "WELD M1002", String(st().dropTarget));
+  pointer("pointerup", tx, ty); await tick();
+  check("(36) ⭐ the drop STAGES the move instead of parking it",
+    st().moves.length === moves0 + 1 && !/left where you dropped/i.test(q("#u-hint").textContent),
+    `${moves0} -> ${st().moves.length}: ${q("#u-hint").textContent.slice(0, 120)}`);
+  check("(37) the carry over, the ghosts go", st().carrying === null && col().shown("WELD M1002") === false && col().sig === before.sig);
+
+  // ── the mojibake name (Cañada) ──────────────────────────────────────────────
+  await route("#map?college=canada-college");
+  check("(38) ⭐ ?college=canada-college selects Cañada and labels it Cañada College",
+    col().sel.join() === "Cañada College" && q("#u-col-word").textContent === "Cañada College" &&
+    [...d.querySelectorAll("#u-col-menu label span")].some((x) => x.textContent === "Cañada College") &&
+    ![...d.querySelectorAll("#u-col-menu label span")].some((x) => /Ã/.test(x.textContent)), col().sel.join());
+  check("(39) …and its count is the raw label's count", col().hit === col().pointsOfRaw("CaÃ±ada College").length && col().hit === 1, String(col().hit));
+  await route("#map?college=ca-ada-college");
+  check("(40) the old ca-ada-college slug still works, and the URL rewrites to canada-college",
+    col().sel.join() === "Cañada College" && /\?college=canada-college$/.test(String(w.location.hash)), w.location.hash);
+
+  // ── one college, two labels ─────────────────────────────────────────────────
+  const groups = col().groups;
+  const delta = groups.filter((g) => /^Delta/.test(g.name));
+  check("(41) ⭐ one picker entry for \"X\" and \"X Credit\", named without Credit",
+    delta.length === 1 && delta[0].name === "Delta Continuing Education" && delta[0].raw.length === 2 &&
+    [...d.querySelectorAll("#u-col-menu label span")].filter((x) => /^Delta/.test(x.textContent)).length === 1, JSON.stringify(delta));
+  check("(42) no other college is merged: a \"Credit\" label with no plain twin keeps its own entry",
+    groups.length === ENTRIES && groups.filter((g) => g.raw.length > 1).length === 1 &&
+    groups.some((g) => g.name === "Epsilon College Credit") && col().key("Epsilon College Credit", COLS) === "epsilon college credit");
+  col(["Delta Continuing Education"]); await tick();
+  const sum = new Set(col().pointsOfRaw("Delta Continuing Education").concat(col().pointsOfRaw("Delta Continuing Education Credit"))).size;
+  check("(43) ⭐ the Highlight count covers both labels", col().hit === sum && sum === 2 &&
+    col().pointsOfRaw("Delta Continuing Education").length === 1 && col().pointsOfRaw("Delta Continuing Education Credit").length === 1, `${col().hit} vs ${sum}`);
+  await route("#map?college=delta-continuing-education-credit");
+  check("(44) the old -credit slug resolves to the merged entry and the URL rewrites to its slug",
+    col().sel.join() === "Delta Continuing Education" && /\?college=delta-continuing-education$/.test(String(w.location.hash)), w.location.hash);
+  await route("#map");
 
   // ── the CPL face ────────────────────────────────────────────────────────────
   await route("#skyview/cpl?college=beta-community-college&mode=isolate");
@@ -255,12 +334,23 @@ const loaded = (d, w) => new Promise((r) => { if (d.readyState === "complete") r
     check("(28) ⭐ real data: the page's college index matches an independent count of ccr_universe_members.json",
       rc.withCollege === withC && rc.total === pts.size && rc.noCollege === pts.size - withC && rc.names === RM.colleges.length && withC > 0,
       `page ${rc.withCollege}/${rc.total} vs file ${withC}/${pts.size}`);
+    const rg = rc.groups;
+    const merged = rg.filter((g) => g.raw.length > 1).map((g) => g.name).sort();
+    check("(45) ⭐ real data: exactly the two continuing education pairs merge, and Calbright College Credit stays its own",
+      merged.join("|") === "North Orange Continuing Education|San Diego College of Continuing Education" &&
+      rg.length === RM.colleges.length - 2 && rg.some((g) => g.name === "Calbright College Credit"), merged.join("|"));
+    check("(46) real data: no picker name carries mojibake", !rg.some((g) => /[ÃÂ]/.test(g.name)) && rg.some((g) => g.name === "Cañada College"));
     if (RXU) {
       rw.__ccrSetUniverse("cpl"); await tick(); await tick();
       const xc = rw.__ccrCollege();
       console.log(`  real CPL: ${xc.withCollege} of ${xc.total} credentials carry a college, ${xc.noCollege} none`);
       check("(29) ⭐ real data: the CPL face's index matches an independent count of ccr_cpl_universe_members.json",
         xc.withCollege === xWith && xc.total === xTotal && xWith > 0, `page ${xc.withCollege}/${xc.total} vs file ${xWith}/${xTotal}`);
+      /* The two names the course payload writes with a trailing space. */
+      const cy = rw.__ccrCollege(["Cypress College"]).hit, sj = rw.__ccrCollege(["San Jose City College"]).hit;
+      const both = rw.__ccrCollege(["Cypress College", "San Jose City College"]);
+      check("(47) ⭐ real data: Cypress College and San Jose City College are both selectable on the CPL face",
+        both.sel.length === 2 && cy > 0 && sj > 0, `cypress ${cy}, san jose ${sj}`);
     }
     rw.close();
   } else {

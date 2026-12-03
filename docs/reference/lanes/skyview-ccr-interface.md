@@ -41,8 +41,11 @@ staged move is marked on the course itself (S239).
 **College filter (S766, Sam 2026-12-02).** *College:* in the Show row, a searchable multi-select on both
 faces, with **Highlight** (default: chosen colleges' points ringed, the rest faded) and **Isolate** (only
 theirs drawn; `showSig` carries it). The URL holds it (`#skyview?college=norco-college&mode=isolate`).
-Points with no college are counted, faded or hidden, never assigned one. College names are matched
-trimmed, because the course payload writes two of them with a trailing space.
+Points with no college are counted, faded or hidden, never assigned one. While a course is carried,
+Isolate keeps the identity groups on its island drawn faded as drop targets, never counted. College
+names are matched trimmed, because the course payload writes two of them with a trailing space.
+Cañada's mojibake label is repaired for display only. "X Credit" folds into "X" where both exist
+(`collegeKey`: the North Orange and San Diego continuing education pairs, Sam 2026-12-02).
 `tests/ccr_skyview_college.test.js` checks both indexes against the payloads.
 
 **Swept end to end:** `npm run sweep` drives the served page through every reader
