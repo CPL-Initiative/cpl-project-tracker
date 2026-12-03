@@ -4591,7 +4591,7 @@ function colIndex(){
     var mem=(UNIVERSES.courses && UNIVERSES.courses.mem) || window.CPL_CCR_UNIVERSE_MEMBERS;
     if(!mem || !mem.m) return null;
     Object.keys(mem.m).forEach(function(id){
-      mem.m[id].forEach(function(r){ var ci=r[2]; if(ci!=null && colNames[ci]!=null) add(id, ci); });
+      mem.m[id].forEach(function(r){ var ci=r[2]; if(ci!=null && colNames[ci]!=null && !falseCollegeRow(mem, r)) add(id, ci); });
     });
   }
   colOfPt[u]=of; colPts[u]=pts;
@@ -4995,6 +4995,44 @@ function nodeRad(nd, kk){
  * expressed by `CN:<cn>` at all, so it is REFUSED rather than written wrong —
  * see canMove().
  */
+/* ⚠️ CITRUS / COLLEGE OF THE DESERT SHARED CONTROL NUMBERS (COBIx, 2026-12-02,
+ * COB-89 item 6). The ingested COCI list files 110 College of the Desert courses
+ * under BOTH colleges' names, and the members payload copies it: MUS 2 "Music
+ * Theory II" on CCC000184388 reads as a Citrus course and a Desert course, so
+ * canMove refused it as two courses on one key. Live COCI's Control Number
+ * filter returns one row, school DESERT, for 12 of 12 sampled numbers, and
+ * Citrus carries its own counterpart under its own number (MUSE 104 on
+ * CCC000419209). The Citrus rows are false. Dropped here, on read: a control
+ * number whose colleges are EXACTLY {Citrus College, College of the Desert}
+ * keeps its Desert rows only. This is one data error, never a rule for two
+ * colleges sharing a number: collegeKey does not fold these two, and any third
+ * college on the number leaves every row alone. The ingest drops them at the
+ * next members rebuild (skyview-ccr-interface lane). Memoized per payload. */
+var FALSE_CN_DROP="Citrus College", FALSE_CN_KEEP="College of the Desert";
+var _fcMem=null, _fcSet=null;
+function falseCollegeCns(mem){
+  if(!mem || !mem.m || !mem.colleges) return {};
+  if(_fcMem===mem) return _fcSet;
+  var cols=mem.colleges.map(function(n){ return String(n==null?"":n).trim(); });
+  var seen={}, out={};
+  Object.keys(mem.m).forEach(function(id){
+    (mem.m[id]||[]).forEach(function(r){
+      var c=cols[r[2]]; if(c==null) c="";
+      (seen[r[0]]||(seen[r[0]]={}))[c]=1;
+    });
+  });
+  Object.keys(seen).forEach(function(d){
+    var k=Object.keys(seen[d]);
+    if(k.length===2 && seen[d][FALSE_CN_DROP] && seen[d][FALSE_CN_KEEP]) out[d]=1;
+  });
+  _fcMem=mem; _fcSet=out;
+  return out;
+}
+/* Is this members row one of the false Citrus copies? */
+function falseCollegeRow(mem, r){
+  var c=mem.colleges[r[2]];
+  return c!=null && String(c).trim()===FALSE_CN_DROP && !!falseCollegeCns(mem)[r[0]];
+}
 function noteCourse(cn, rec){
   var l=cnCourses[cn]||(cnCourses[cn]=[]);
   for(var i=0;i<l.length;i++) if(l[i].n===rec.n && l[i].c===rec.c) return;
@@ -5041,7 +5079,7 @@ function buildMemberIndex(){
   if(MEM && MEM.m){
     var cols=MEM.colleges||[];
     Object.keys(MEM.m).forEach(function(id){
-      roster[id]=MEM.m[id].map(function(r){
+      roster[id]=MEM.m[id].filter(function(r){ return !falseCollegeRow(MEM, r); }).map(function(r){
         var digits=String(r[0]);
         var cn="CCC"+digits.padStart(9,"0");
         var rec={cn:cn, d:digits, n:r[1]||"", c:cols[r[2]]||"—"};
@@ -7605,7 +7643,7 @@ window.__ccrUniverseState = function(){
   return {view:view, moves:moves, sel:selNode?selNode.i:null,
           members:roster?Object.keys(roster).length:0, memberSource:memberSource,
           memberIndex:memIndex?memIndex.length:0,
-          sharedKeys:shared, canMove:canMove,
+          sharedKeys:shared, canMove:canMove, membersOf:membersOf, falseCollegeCns:function(){ return Object.keys(falseCollegeCns(window.CPL_CCR_UNIVERSE_MEMBERS)); },
           staged:{awayFrom:stagedAwayFrom, here:stagedHere, countHere:stagedCountHere, of:stagedMoveOf, words:stagedWords, unstage:unstageMove},
           proj:proj, sph:{yaw:sph.yaw, pitch:sph.pitch, half:sph.half, dist:sph.dist, spin:sph.spin}, rotating:rotating, reduceMotion:reduceMotion,
           dark:dark, day:dayOn(), darkChoice:darkChoice, namesOn:namesOn, skyState:skyState,

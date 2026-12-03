@@ -8150,6 +8150,60 @@ _MOJIBAKE_PAIRS = [  # longest-first; remnants the decode loop can't round-trip
 _MOJIBAKE_HINT = re.compile(r"[ÃÂ]|â€|ã‚â")
 
 
+# ⚠️ CITRUS / COLLEGE OF THE DESERT SHARED CONTROL NUMBERS (COBIx, 2026-12-02,
+# COB-89 item 6). The COCI list export files 110 College of the Desert courses
+# under BOTH colleges' names. Live COCI's Control Number filter returns one row,
+# school DESERT, for every number sampled (12 of 12), and Citrus carries its own
+# counterpart under its own number (CCC000184388 MUS 002 is Desert's; Citrus's
+# Harmony II is MUSE 104 on CCC000419209). The Citrus rows are false and are
+# dropped at ingest. Where the two rows carry the same course code and different
+# titles, the Citrus-labeled row's title is the one live COCI shows, so the
+# Desert row takes it. ONE data error, never a two-college rule: a third college
+# on the number leaves every row alone. SkyView drops the same rows on read
+# (prototype/ccr_universe.js::falseCollegeCns) until the members payload is rebuilt.
+FALSE_CN_DROP_COLLEGE = "Citrus College"
+FALSE_CN_KEEP_COLLEGE = "College of the Desert"
+
+
+def drop_false_college_rows(cn_rows, cid_rows, ccn_rows, colleges):
+    """Drop the false Citrus copies from the COCI-list join indexes, in place.
+
+    cn_rows / cid_rows / ccn_rows map a key to ent dicts ({"c": college index,
+    "n": code, "t": title, ...}) shared by object across the three indexes.
+    Returns {"numbers": [...], "dropped": n, "retitled": [...]}.
+    """
+    def name(e):
+        return str(colleges[e["c"]]).strip()
+
+    def code(e):
+        return " ".join(str(e.get("n") or "").split()).upper()
+
+    numbers, gone, retitled = [], set(), []
+    for cn in sorted(cn_rows):
+        ents = cn_rows[cn]
+        if {name(e) for e in ents} != {FALSE_CN_DROP_COLLEGE, FALSE_CN_KEEP_COLLEGE}:
+            continue
+        drop = [e for e in ents if name(e) == FALSE_CN_DROP_COLLEGE]
+        keep = [e for e in ents if name(e) == FALSE_CN_KEEP_COLLEGE]
+        for k in keep:
+            twin = [e for e in drop if code(e) == code(k) and (e.get("t") or "")]
+            if twin and twin[0]["t"] != (k.get("t") or ""):
+                retitled.append({"control_number": cn, "course": k.get("n"),
+                                 "was": k.get("t") or "", "now": twin[0]["t"]})
+                k["t"] = twin[0]["t"]
+        numbers.append(cn)
+        gone.update(id(e) for e in drop)
+        cn_rows[cn] = keep
+    for idx in (cid_rows, ccn_rows):
+        for key in list(idx):
+            left = [e for e in idx[key] if id(e) not in gone]
+            if left:
+                idx[key] = left
+            else:
+                del idx[key]
+    return {"numbers": numbers, "dropped": len(gone), "retitled": retitled}
+
+
 def _fix_text_encoding(s):
     """Repair mojibake in a raw COCI text field. Returns (fixed, changed).
 
@@ -9119,6 +9173,10 @@ def export_unified_courses():
             if ccnn:
                 ccn_rows.setdefault(ccnn, []).append(ent)
         wb.close()
+        _fc = drop_false_college_rows(cn_rows, cid_rows, ccn_rows, mcolleges)
+        print(f"  Unified Courses: {len(_fc['numbers'])} control numbers filed under both "
+              f"{FALSE_CN_DROP_COLLEGE} and {FALSE_CN_KEEP_COLLEGE} → {_fc['dropped']} false "
+              f"{FALSE_CN_DROP_COLLEGE} rows dropped, {len(_fc['retitled'])} titles taken from live COCI's wording")
         # COCI source-correction queue: every raw title the display layer had
         # to repair. Deterministic (sorted, no timestamp) → no-op daily diff
         # while the source data is unchanged; rows leave the queue when the

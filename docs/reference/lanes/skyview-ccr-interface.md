@@ -233,6 +233,15 @@ hover, Put back's hover and the pressed Night word; no route reaches those state
 
 ## NEXT
 
+**Citrus / College of the Desert shared control numbers (COBIx, 2026-12-02; S767).** The COCI list export files 110
+College of the Desert courses under both colleges' names; live COCI lists Desert alone (12 of 12 sampled). SkyView drops
+the Citrus rows on read (`falseCollegeCns` in `prototype/ccr_universe.js`), and the ingest drops them and takes live
+COCI's title for the five stale Desert titles (`drop_false_college_rows` in `excel_to_dashboard.py`). The members and
+layout payloads were not rebuilt; the next `kb/_build_ccr_universe.py` run after the daily regen carries the drop.
+⚠️ **`chatbox_college_courses` (synced 2026-08-13) still holds the same false Citrus rows.** The next COCI list refresh
+re-exports from live COCI rather than the old export. Open checks: the three `area: skyview` rows in
+`kb/reference/area_hunt_seeds.json` (recheck 2026-12-09).
+
 **The CCR list's UI pass (S378) left two items:** the Merge, Unify and worklist dialogs still paint about 90 inline hex colors in `unified_courses.js`, and the list's 15 column headers clip (*Commo*, *Memb*). Measure with `npm run a11y ccr-list ccr-list-dark` (the cobi sweep sees only the map).
 
 ⭐ **CPL MODE IS A SECOND UNIVERSE, NOT A RELABELING** (Sam's ruling, 2026-09-10).
