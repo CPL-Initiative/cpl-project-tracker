@@ -193,4 +193,84 @@ the Foothill read 47057296881, census run 47053682171, and CI on #4110, #4111, #
 three runs to free runners for #4112 (the second census and two CI runs that fail on red `main`); the permission check
 denied it, and nothing was canceled.
 
-Mode: single (222 pinned pages at 35 colleges in one lane; 1 stale reread; 2 outline trials; 8 open PRs). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $1.52 paid reads; 06:12-07:50 UTC. Collected: 0/0 rows live (24 program records filed, not loaded); outline rows 0. Substantive PRs merged: 3. Waiting on COBIx: #4112 @ e6fe59ec, #4110 @ 3ce1ced1, #4096 @ 1c413ef8. Hunt rows added: 8.
+Mode: single (222 pinned pages at 35 colleges in one lane; 1 stale reread; 2 outline trials; 8 open PRs). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $1.52 paid reads; 06:12-07:50 UTC. Collected: 0/0 rows live (24 program records filed, not loaded); outline rows 0. Substantive PRs merged: 3. Waiting on COBIx: #4112 @ e6fe59ec (cleared and merged by the 09:12Z firing; #4110 had Blockers on 3ce1ced1 and #4096 No blockers on 1c413ef8, corrected per COBIx on #4113). Hunt rows added: 8.
+
+### The 09:12Z firing (S768n, same night)
+
+The 06:12Z firing had signed off (07:50Z) and left its runs for this one; the PR update at 09:11Z was COBIx's review
+and the run in flight was the Hancock capture it left, so no session was live and this firing went on as S768n.
+
+**Mode: one session.** Counts at the start: item 1's lane (24 records filed and not loaded, 5 captures to read, 25
+colleges not started); 1 stale reread owed (Mission, link unchecked); the outline queue's one host (Foothill, 1,253
+pages read, 61 not answered); 8 open PRs. One lane with 25 programs due, so COBIx's provisional cutoff gives one
+session.
+
+**Merged (2), each on a green `test` and COBIx's "No blockers" on its head:** #4112 (`b0d79de1`), which turned `main`
+green again (`test` passed on `0ea7fb01`), and #4113 (`0ea7fb01`).
+
+**Collected: 39 program records, live.** `program_requirement_records` read 19,172 at the start and 19,211 at 09:59Z
+(one live SELECT; the six colleges' keys read 9, 14, 2, 6, 3 and 5). All add-only, no row replaced. The land is
+**#4115** (`claude/s768n-item1-land`), with each receipt and its one-line undo.
+
+| College | Paid read | Load | Inserted | Note |
+|---|---|---|---|---|
+| Bakersfield | 47059682102 ($0.50) | 47076792902 | 9 | the ninth is 09237, a committed record with no live row |
+| Victor Valley | 47059686015 ($0.92) | 47076797988 | 14 | |
+| Napa Valley | 47059689995 ($0.10) | 47076802646 | 2 | |
+| Cabrillo | 47076021007 (estimate $0.60) | 47076976421 | 6 | 06362 reads Nursing 2.0's page (hunt row) |
+| Fresno City | 47076892984 (estimate $0.30) | 47078541518 | 3 | 5 of 8 refused at the price step (hunt row) |
+| Allan Hancock | 47078673351 (estimate $0.50) | 47079452164 | 5 | 42208 and 42210 skipped by the loader's hard rule |
+
+Pasadena City (capture 47055527124) and Butte (47055549566) list nothing to send. Free captures started for the next
+six, each on `claude/s768n-item1-<slug>` from `main`: Mt. San Antonio 47079691236, Golden West 47079701898, Rio Hondo
+47079711858, San Diego City 47079721352, Santa Ana 47079732307, Santa Barbara City 47079742587. **The next firing:**
+read each `capture_preview.json`, dispatch a paid read of the `would_extract` programs whose `was_method` is
+`not_found`, drop any the price step refuses and dispatch again, then `step=load` and a second land PR. 19 colleges are
+not started (Foothill after its outline reread; the three RCCD colleges and the Coast district one at a time).
+
+**Course outlines.** #4111 (Foothill): COBIx's blocker is fixed at `668c264c`. A 404 is read again with the number's
+zeros dropped (`course_url_alternates`, `retry_alternates`; the row keeps `report`, `report_first` and
+`reports_tried`); the retry sits outside `read_one` and `read_courses`, so the parser fingerprint stays `2629a09a`;
+fixture test (5) in `tests/cor_route_templates_test.py`. The loader takes a host's newest read whole, so the fix is a
+full reread, not a 50-page patch: run **47078468453** (4 slices, queued behind the six captures at 10:00Z). **The next
+firing:** when every slice is filed, count the pages still not 200 (each a hunt row), run
+`tests/course_outcomes_objectives_standing_test.py`, then write `.load` with `host=foothill` once COBIx clears the
+head. No outline row loaded tonight; `course_outcomes` reads 85,139.
+
+**Open PRs, in the order to land them:**
+1. **#4096** (Mt. SAC outlines) @ `475067cc`: `main` merged in, both sides' seeds kept (125 rows), `collect_hunts.json`
+   rebuilt, `test` green, marked ready. The merge resolved a conflict, so it waits on COBIx's re-review. Then `.load`.
+2. **#4115** (the item 1 land) @ `18df10d6`: new; CI running at sign-off.
+3. **#4110** (the weekly census) @ `e5bb9c71`: COBIx's blocker fixed. Every outline skip is a hunt row or a named
+   exemption (`SKIP_EXEMPT`: the two Continuing Education Credit labels, Cal State LA); Yuba and Woodland hold rows;
+   test (7) reads `next_slo_colleges --all`. `main` merged in, the hunts file rebuilt (252 rows). Marked ready before
+   its `test` finished; the next firing checks it.
+4. **#4111** (Foothill) @ `668c264c`: `test` green; waits on COBIx and on the reread.
+5. **#4107** (Adult Ed student link): cleared on `a44c3451`; it conflicts in the seeds, so it takes `main` once, after
+   #4096 lands. `seeds_resolve` steps: keep both sides' rows, set `totals.rows` to the row count, join the two `_edits`
+   sentences, run `python3 kb/_collect_hunts.py`.
+6. **#4106**, **#4101**, **#4102**: not touched; their hunt rows above stand.
+
+**Hunt rows (7 added by this firing; with the 7 above, 14 wait to move into `kb/reference/area_hunt_seeds.json`).**
+
+| Source | What | Reason | Examples | Found | Owner | Recheck |
+|---|---|---|---|---|---|---|
+| The seeds file | 14 hunt rows held in this handoff | #4096, #4107 and #4106 each change the seeds, one at a time; COBIx asked for the move in the first PR after #4112 | the rule W row is in; College of Marin's pins; Cabrillo 06362 | 2026-12-03 | the queue | the firing after #4096 merges |
+| Fresno City, item 1 pins | 5 programs `would_extract` lists yet the price step refuses | "no text in the capture (not_found)" at staging from `sources_from`; the same fault as San Jose City 18738, a reader fault | 13639, 21216, 21225 | 2026-12-03 | Sky (Programs) | 2026-12-04 |
+| Cabrillo 06362 Nursing A.S. | A record read from another program's page | Its pin (confidence 70) prints "Nursing 2.0"; it places 0 of 10 listed courses; 46464 Nursing 2.0 has no record | 06362, 46464 | 2026-12-03 | Sky (Programs) | 2026-12-05 |
+| Records loaded with no blocks | 4 pinned pages that print no course list | The loader posts an empty-block record (lane NEXT (3)) | Bakersfield 02090; Napa Valley 03685; Victor Valley 07595 | 2026-12-03 | Sky (Programs) | 2026-12-05 |
+| Pasadena City and Butte, item 1 pins | 3 pins with nothing to send | The capture binds or keeps them and lists no program to extract | Pasadena 3 site pins; Butte 1 | 2026-12-03 | Sky (Programs) | 2026-12-05 |
+| Allan Hancock 42208, 42210 | 2 filed records the loader skips | "places none of its listed courses (another program's page)": both lose the Viticulture page to a program it names more fully | 42208, 42210 | 2026-12-03 | Sky (Programs) | 2026-12-09 |
+| Foothill outlines | 61 pages not HTTP 200 in read 47057296881 | 50 zero-padded codes (fixed, reread 47078468453 running); 11 others answer 404 | APSM 154C, DANC 14, CHLD 91 | 2026-12-03 | the queue | next nightly |
+
+Sandbox reach: `catalog.foothill.edu` is refused by the session's proxy, so the alternate address was not tried from
+here; the runner's reread tries it.
+
+**Decided (yours to revise):** this firing went on though a run was in flight, because the earlier firing had signed
+off and named that run as left for the next one (`d-orphan-run-is-not-a-live-session-s768n`); Foothill's fix is a full
+reread (`d-foothill-full-reread-not-patch-s768n`); Cabrillo 06362 loads flagged, per the no-gate ruling.
+
+**Let go.** This firing held no PR subscription, check-in or artifact watch. It leaves running: the six free captures
+above, the Foothill reread 47078468453, and CI on #4110, #4115 and this section's PR.
+
+Mode: single (item 1's lane: 24 filed records, 5 captures, 25 colleges not started; 1 stale reread; 1 outline host; 8 open PRs). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$35 model estimate (not metered: about 260k tokens of context at sign-off) + $1.40 paid reads on the estimates (Cabrillo $0.60, Fresno City $0.30, Allan Hancock $0.50); 09:12-10:10 UTC. Collected: 39/0 rows; outline rows 0. Substantive PRs merged: 2. Waiting on COBIx: #4096 @ 475067cc, #4115 @ 18df10d6, #4110 @ e5bb9c71, #4111 @ 668c264c. Hunt rows added: 7.
