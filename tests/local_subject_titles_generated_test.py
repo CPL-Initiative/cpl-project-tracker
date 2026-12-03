@@ -12,16 +12,24 @@ WHAT THIS GUARDS:
   (3) a printed heading keeps it and takes no generated title; a person's saved title wins over a generated one, and a
       save marked title_generated says so in decision.title_generated;
   (4) no code is left for the to-check queue: every row with no title, no person's title and no Not a subject has one
-      (the Subjects page's #commons/subjects/disagree reads exactly these rows);
+      (the Subjects page's #commons/subjects/disagree reads these rows, and keeps a not_read one under its
+      generated title, per (7));
   (5) two runs write the same bytes;
   (6) the family-letters test: HUMREL fits Human Relations, ECT fits Electronics Technology, BILING does not fit
-      Bilingual Education.
-It goes red if the generated branch is taken out of the builder.
+      Bilingual Education;
+  (7) a not_read code keeps title_state not_read under its generated title, and kb/_collect_hunts.py gives it one
+      Subjects reader hunt row with a recheck date (Sam, 2026-12-03, 2:56 PM PT, item 3: "Keep not_read codes counted
+      in a reader hunt row with a recheck date, so a reader miss doesn't vanish behind a generated title");
+  (8) a build without kb/status/local_subject_recommendations.json warns, naming the file (COBIx on #4142).
+It goes red if the generated branch is taken out of the builder, if the builder stops flagging a generated code
+not_read, or if the hunt collector drops the not_read rows.
 
 Run from repo root: python3 tests/local_subject_titles_generated_test.py
 """
+import contextlib
 import gzip
 import importlib.util
+import io
 import json
 import os
 import shutil
@@ -32,6 +40,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location("lst", os.path.join(HERE, "..", "kb", "_build_local_subject_titles.py"))
 lst = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(lst)
+spec = importlib.util.spec_from_file_location("hunts", os.path.join(HERE, "..", "kb", "_collect_hunts.py"))
+hunts = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(hunts)
 
 FAILS = []
 
@@ -116,8 +127,26 @@ try:
           out["totals"]["generated"] == sum(1 for rows in by.values() for r in rows.values() if r["generated"])
           and out["totals"]["generated_by_from"]["college_pattern"] >= 1 and out["_sources"]["recommendations"] == "kb/status/local_subject_recommendations.json")
     check("(5) two runs write the same bytes", lst.dump(lst.build(root)) == lst.dump(lst.build(root)))
+    check("(7) ⭐ a not_read code keeps title_state not_read under its generated title",
+          G["ODD"]["title_state"] == "not_read" and G["ODD"]["generated"]["title"] == "Odd Studies")
+    with open(os.path.join(root, hunts.SUBJECT_TITLES), "w", encoding="utf-8") as f:
+        f.write(lst.dump(out))
+    nr = hunts.subject_not_read_rows(root)
+    want = sorted((c["slug"], k) for c in out["colleges"] for k, r in by[c["slug"]].items() if r["title_state"] == "not_read")
+    check("(7) ⭐ every not_read code has one Subjects reader hunt row",
+          want and sorted((x["slug"], x["key"].split("|")[-1]) for x in nr) == want)
+    odd = [x for x in nr if x["key"] == "subject_not_read|gamma|ODD"]
+    check("(7) the row carries a recheck date 14 days on, its owner, the course count and the generated title as display only",
+          len(odd) == 1 and odd[0]["recheck_on"] == hunts.recheck(odd[0]["found_on"], 14) and odd[0]["found_on"] >= "2026-12-03"
+          and odd[0]["owner"] == "Subjects area bot" and odd[0]["frees"] == {"n": 1, "what": "courses"}
+          and "Odd Studies" in odd[0]["reason"] and "display only" in odd[0]["reason"])
     os.remove(os.path.join(root, lst.REC_FILE))
-    G2 = {r[0]: dict(zip(cols, r)) for c in lst.build(root)["colleges"] if c["slug"] == "gamma" for r in c["rows"]}
+    err = io.StringIO()
+    with contextlib.redirect_stderr(err):
+        built = lst.build(root)
+    check("(8) a build without the recommendations file warns, naming the file",
+          "kb/status/local_subject_recommendations.json is missing" in err.getvalue())
+    G2 = {r[0]: dict(zip(cols, r)) for c in built["colleges"] if c["slug"] == "gamma" for r in c["rows"]}
     check("(5) without the recommendations file the build still generates every title", G2["ODD"]["generated"]["title"] and G2["NC.BUS"]["generated"]["title"] == "Business")
 finally:
     shutil.rmtree(root)
