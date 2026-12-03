@@ -2,13 +2,13 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 275,
-  "frees": 47871,
+  "rows": 277,
+  "frees": 49246,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 8,
-   "courses": 47871,
+   "courses": 49246,
    "credentials": 1107,
    "other": 1376,
    "programs": 1434
@@ -29,6 +29,10 @@
    "outline_verdict": {
     "rows": 2,
     "frees": 1122
+   },
+   "outline_index": {
+    "rows": 2,
+    "frees": 1375
    },
    "credentials_review": {
     "rows": 8,
@@ -323,7 +327,7 @@
    "kind": "outline_reread",
    "college": "Santa Barbara City College",
    "source": "Course outlines (SLOs and objectives)",
-   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+   "reason": "no SLO is on an Active-program course yet (a load receipt names it), and the census found no course outline system",
    "found_on": "2026-12-03",
    "frees": {
     "n": 1397,
@@ -386,7 +390,7 @@
    "kind": "outline_reread",
    "college": "Cerritos College",
    "source": "Course outlines (SLOs and objectives)",
-   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+   "reason": "no SLO is on an Active-program course yet (a load receipt names it), and the census found no course outline system",
    "found_on": "2026-12-03",
    "frees": {
     "n": 1345,
@@ -1024,6 +1028,33 @@
    "key": "outline_verdict|Chaffey College"
   },
   {
+   "kind": "outline_index",
+   "college": "Reedley College",
+   "source": "Course outlines, https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3100",
+   "reason": "no course index for reedley.curriqunet.com names it; the read loads what its outlines print",
+   "found_on": "2026-12-03",
+   "frees": {
+    "n": 748,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py, its index step",
+   "recheck_on": "2026-12-04",
+   "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
+   "examples": [
+    "ACCTG 304A",
+    "ACCTG 31",
+    "ACCTG 331"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_index|Reedley College"
+  },
+  {
    "kind": "outline_source",
    "college": "Cuyamaca College",
    "source": "Course outlines (SLOs and objectives)",
@@ -1239,6 +1270,33 @@
     "No source"
    ],
    "key": "outline_source|Folsom Lake College"
+  },
+  {
+   "kind": "outline_index",
+   "college": "Butte College",
+   "source": "Course outlines, https://butte.curriqunet.com/Catalog/",
+   "reason": "no course index for butte.curriqunet.com names it; its outline report prints objectives under an Objectives heading and no SLOs, so the read loads objectives and tries the site's other public reports for SLOs",
+   "found_on": "2026-12-03",
+   "frees": {
+    "n": 627,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py, its index step",
+   "recheck_on": "2026-12-04",
+   "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
+   "examples": [
+    "AB 15",
+    "AB 20",
+    "AB 22"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_index|Butte College"
   },
   {
    "kind": "outline_source",
@@ -1615,7 +1673,7 @@
    "kind": "outline_reread",
    "college": "Napa Valley College",
    "source": "Course outlines (SLOs and objectives)",
-   "reason": "SLOs are loaded with courses left, and the census recorded refused at nextcat.napavalley.edu",
+   "reason": "no SLO is on an Active-program course yet (a load receipt names it), and the census recorded refused at nextcat.napavalley.edu",
    "found_on": "2026-12-03",
    "frees": {
     "n": 445,
