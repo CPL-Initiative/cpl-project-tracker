@@ -42,11 +42,31 @@ staged move is marked on the course itself (S239).
 faces, with **Highlight** (default: chosen colleges' points ringed, the rest faded) and **Isolate** (only
 theirs drawn; `showSig` carries it). The URL holds it (`#skyview?college=norco-college&mode=isolate`).
 Points with no college are counted, faded or hidden, never assigned one. While a course is carried,
-Isolate keeps the identity groups on its island drawn faded as drop targets, never counted. College
+Isolate keeps the identity groups on its island drawn faded as drop targets, never counted (Sam,
+2026-12-02, 4:23 PM PT). College
 names are matched trimmed, because the course payload writes two of them with a trailing space.
 Cañada's mojibake label is repaired for display only. "X Credit" folds into "X" where both exist
-(`collegeKey`: the North Orange and San Diego continuing education pairs, Sam 2026-12-02).
+(`collegeKey`: the North Orange and San Diego continuing education pairs, Sam, 2026-12-02, 4:23 PM PT).
 `tests/ccr_skyview_college.test.js` checks both indexes against the payloads.
+
+**Drops, saves and the C-ID rule (S766 batch 1, 2026-12-03).**
+- *Drop aim.* A drop takes, in order: an identity whose circle holds the pointer; an identity within
+  radius+6 px over a stand-alone; a stand-alone only with the pointer inside its own dot; else the
+  nearest dot. On MUSI M1532 the orbiters sit 9.3 world units out, so at zoom 1 a pointer 6 px up
+  used to land MUSL 2A on an orbiter. Reading is unchanged. The ~9.5 px jump at first pickup was the
+  foot growing a hint line and the flat map re-centring; `fitCanvas` now anchors the top edge.
+- *Staged moves persist* to localStorage `skyview:staged:<members _generated_from>` (moves only),
+  restore once after the roster loads, drop and name stale entries, and arm a `beforeunload` guard
+  only while a move is staged. *Saved moves stay* where they were saved, "saved, waiting for the next
+  rebuild" (`--row-saved`); one anon, Range-paged GET of `kb_curation` merge_into `CN:` rows overlays
+  saves the map has not rebuilt yet. Saved rows are undone in COBI's Common Course Reference tab.
+- *C-ID/CCN rule.* C-ID and CCN courses are not mapped to M-IDs. `prototype/ccr_universe_cid.json`
+  (`kb/_build_ccr_universe.py --cid-only`, an exact join to `cid_articulations.json`, sequence and
+  archived rows out) flags 18,449 control numbers; 234 sit inside 175 M-ID points today. A C-ID course
+  is refused onto an M-ID out loud and offered only C-ID/CCN drop ghosts in Isolate; a course without
+  a C-ID may fold into a C-ID or CCN group. The layout and members files are untouched by the build.
+- *Shared key.* `noteCourse` dedupes on `(code, collegeKey)`, so the 1,322 control numbers that only
+  differed by a "Credit" label move again: refused keys fell from 1,761 to 439.
 
 **Swept end to end:** `npm run sweep` drives the served page through every reader
 and curator action — **230 of 231 as of 2026-09-19**. The one failure is

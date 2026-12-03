@@ -1643,7 +1643,7 @@ function colFixText(n){
   if(!/[ÃÂ]/.test(t)) return t;
   try{ return decodeURIComponent(escape(t)); }catch(e){ return t; }
 }
-/* ⭐ ONE COLLEGE, TWO LABELS (Sam, 2026-12-02): MAP files a continuing
+/* ⭐ ONE COLLEGE, TWO LABELS (Sam, 2026-12-02, 4:23 PM PT): MAP files a continuing
  * education college's credit courses under "X Credit" beside "X". The key
  * trims, lower-cases and drops a trailing " credit" ONLY when both "x" and
  * "x credit" are in the list — data-driven, so "Calbright College Credit",
@@ -1722,7 +1722,7 @@ function colHit(nd){
   return h;
 }
 function colIsoOK(nd){ return !colIso() || colHit(nd); }
-/* ⭐ ISOLATE KEEPS THE DROP TARGETS (Sam, 2026-12-02, via COBIx on #4099). While
+/* ⭐ ISOLATE KEEPS THE DROP TARGETS (Sam, 2026-12-02, 4:23 PM PT). While
  * a course is carried, the identity groups on its own island (M-ID, C-ID and
  * CCN points, never a stand-alone) stay drawn, faded and unringed, and pick()
  * can land on them: an identity no chosen college teaches is exactly where a
@@ -1732,7 +1732,8 @@ function colIsoOK(nd){ return !colIso() || colHit(nd); }
 var _colCounting=false;
 function colDropGhost(nd){
   if(_colCounting || nd.a || !(nd.s<=2) || !drag || drag.kind!=="course" || !drag.fromIsl || !colIso()) return false;
-  // C-ID rule hook (no-op until the C-ID flag lands): a carried course that carries a C-ID/CCN offers only C-ID/CCN ghosts (nd.s 1 or 2).
+  // The C-ID rule (S766): a carried course that carries a C-ID offers only C-ID/CCN ghosts (nd.s 1 or 2), never an M-ID it may not join.
+  if(nd.s===0){ if(drag._cid===undefined) drag._cid=!!cidOf(drag.cn); if(drag._cid) return false; }
   var I=drag.fromIsl;
   if(I._ghDrag!==drag){ I._ghDrag=drag; for(var i=0;i<I.p.length;i++) I.p[i]._ghDrag=drag; }
   return nd._ghDrag===drag;
@@ -2109,10 +2110,17 @@ function nodeRad(nd, kk){
  * expressed by `CN:<cn>` at all, so it is REFUSED rather than written wrong —
  * see canMove().
  */
-function noteCourse(cn, rec){
+/* ⭐ ONE COLLEGE UNDER TWO LABELS IS ONE COURSE (S766). MAP files a continuing
+ * education college's credit courses under "X Credit" beside "X", so 1,322
+ * control numbers (2,644 courses: North Orange Continuing Education and San
+ * Diego College of Continuing Education) read as naming two courses and were
+ * refused as "cannot re-home". The dedupe keys on collegeKey(), the one fold
+ * the college filter uses (#4099); `list` is the members' college list. */
+function noteCourse(cn, rec, list){
   var l=cnCourses[cn]||(cnCourses[cn]=[]);
-  for(var i=0;i<l.length;i++) if(l[i].n===rec.n && l[i].c===rec.c) return;
-  l.push({n:rec.n, c:rec.c});
+  var k=collegeKey(rec.c, list);
+  for(var i=0;i<l.length;i++) if(l[i].n===rec.n && l[i].k===k) return;
+  l.push({n:rec.n, c:rec.c, k:k});
 }
 /* ⭐ AN ENTRY THAT IS NOT THE MAP STILL NEEDS THE CORPUS. `buildMemberIndex()`
  * ran only inside __ccrUniverse, so a reader who arrived on `#outline/<id>` —
@@ -2154,12 +2162,13 @@ function buildMemberIndex(){
   }
   if(MEM && MEM.m){
     var cols=MEM.colleges||[];
+    var colL=cols.map(function(n){ return String(n==null?"":n).trim(); });
     Object.keys(MEM.m).forEach(function(id){
       roster[id]=MEM.m[id].map(function(r){
         var digits=String(r[0]);
         var cn="CCC"+digits.padStart(9,"0");
         var rec={cn:cn, d:digits, n:r[1]||"", c:cols[r[2]]||"—"};
-        noteCourse(cn, rec);
+        noteCourse(cn, rec, colL);
         if(!(cn in byCn)){ byCn[cn]=rec; cnHome[cn]=id; }
         // The search index: every college course by code and by control number.
         memIndex.push({id:id, cn:cn, d:digits, code:rec.n, lc:rec.n.toLowerCase(), c:rec.c});
@@ -2167,6 +2176,7 @@ function buildMemberIndex(){
       });
     });
     memberSource="universe";
+    loadCid();                    // the C-ID sidecar rides with the members
     return;
   }
   if(!A||!A.detail) return;
@@ -2198,10 +2208,22 @@ function coursesOn(cn){ return (cnCourses&&cnCourses[cn])||[]; }
 function sharedKeyReason(cn, code, others){
   if(isExhibits()) return "Exhibits are curated in the Credential Reference; nothing is moved from the CPL map. "+
     "Switch to <strong>Courses</strong> to move a course.";
-  var them=(others||coursesOn(cn)).filter(function(o){return o.n!==code;});
+  var all=others||coursesOn(cn);
+  var them=all.filter(function(o){return o.n!==code;});
+  /* Every course the key names is this code at different college labels (103
+   * control numbers, e.g. one code at two colleges). The old sentence printed
+   * "also  ()" here; say what the key holds instead. */
+  if(!them.length){
+    var labels=all.map(function(o){ return String(o.c||"").trim(); });
+    return "Cannot re-home <strong>"+esc(code)+"</strong>: control number "+esc(cn)+
+      " names this course "+(all.length===2?"twice under two":all.length+" times under "+all.length)+
+      " college labels ("+esc(labels.join(", "))+"). The write is <code>CN:"+esc(cn)+"</code>, "+
+      "which cannot say which college's course moves. Fix the duplicate control number "+
+      "upstream in COCI, or widen the write key.";
+  }
   var list=them.slice(0,3).map(function(o){return o.n+" ("+o.c+")";}).join(", ");
   return "Cannot re-home <strong>"+esc(code)+"</strong>: control number "+esc(cn)+
-    " names "+((others||coursesOn(cn)).length)+" courses — also "+esc(list)+
+    " names "+all.length+" courses — also "+esc(list)+
     (them.length>3?" and "+(them.length-3)+" more":"")+
     ". The write is <code>CN:"+esc(cn)+"</code>, which cannot say which one, so "+
     "the move would land whichever course is indexed first. Fix the duplicate "+
@@ -2211,6 +2233,52 @@ function sharedKeyReason(cn, code, others){
  * say WHICH course, and the receiving end picks the first one it finds. So for
  * an ambiguous key a move is not merely risky, it is INEXPRESSIBLE. Refusing is
  * the honest answer. Widening the key is a schema decision. */
+/* ══ THE C-ID/CCN RULE (S766) ═══════════════════════════════════════════════
+ * C-ID and CCN courses are not mapped to M-IDs. A course with no C-ID may fold
+ * INTO a C-ID or CCN group (one patterned on a never-submitted descriptor
+ * included); that direction stays allowed. The members payload carries no C-ID
+ * flag, so the flag rides in a sidecar, prototype/ccr_universe_cid.json
+ * ({cid:{"<control number int>":["PH 100", ...]}}), built by an EXACT join of
+ * the members to kb/reference/cid_articulations.json
+ * (kb/_build_ccr_universe.py --cid-only). A missing sidecar means no chip and
+ * no refusal, never a guess. */
+var cidMap=null, cidState="";
+function loadCid(){
+  if(cidMap || cidState) return;              // one try per page; a missing sidecar stays missing
+  var inl=window.CPL_CCR_UNIVERSE_CID;
+  if(inl && inl.cid){ cidMap=inl.cid; cidState="ok"; return; }
+  if(typeof fetch!=="function"){ cidState="missing"; return; }
+  cidState="loading";
+  fetch("ccr_universe_cid.json").then(function(r){
+    if(!r.ok) throw new Error("http "+r.status); return r.json();
+  }).then(function(j){
+    cidMap=(j&&j.cid)||{}; cidState="ok";
+    if(selNode && !isExhibits()) renderNode();
+  }).catch(function(){ cidState="missing"; });
+}
+/* The C-ID numbers a course carries, or null. `cn` is the CCC… write key. */
+function cidOf(cn){
+  if(!cidMap || isExhibits()) return null;
+  var hit=/^CCC0*(\d+)$/.exec(String(cn||""));
+  var l=hit ? cidMap[hit[1]] : null;
+  return (l && l.length) ? l : null;
+}
+function cidChip(cn){
+  var l=cidOf(cn); if(!l) return "";
+  return ' <span class="chip cid" title="This course carries C-ID '+esc(l.join(", "))+
+    '. C-ID and CCN courses are not mapped to M-IDs.">C-ID '+esc(l.join(", "))+'</span>';
+}
+/* The refusal, in one place: a C-ID course onto an M-ID (nd.s 0). */
+function cidRefusal(cn, code, toNd){
+  var l=cidOf(cn);
+  if(!l || !toNd || toNd.s!==0) return "";
+  var open=l.map(function(c){
+    return nodeById(c) ? '<button type="button" class="linkish" data-hint-go="'+esc(c)+'">Open '+esc(c)+'</button>'
+                       : 'Open '+esc(c);
+  }).join(" · ");
+  return "<strong>"+esc(code)+"</strong> carries C-ID "+esc(l.join(", "))+
+    "; C-ID and CCN courses are not mapped to M-IDs. "+open+".";
+}
 function canMove(cn){
   if(isExhibits()) return {ok:false, others:[], exhibits:true};
   var l=coursesOn(cn);
@@ -2299,7 +2367,7 @@ function emptied(nd){
    * heuristic — and it is the usual case. Without it this ran a roster lookup
    * per point, ~50,000 a frame, and measured 7.0% of the profile with nothing
    * staged at all. */
-  if(!moves.length) return false;
+  if(!moves.length && !savedN) return false;
   if(!nd.a) return false;
   var rs=roster&&roster[nd.i]; if(!rs||!rs.length) return false;
   var m=rs[0];
@@ -2367,7 +2435,7 @@ window.__ccrRung = { rung: curationRung, canStage: canStage, canExecute: canExec
  * the same words. A view that reads movedTo directly to decide what to SAY is
  * the drift this exists to prevent. `home` on a record is the course's original
  * identity, so a course moved twice still shows as gone from where it began. */
-function stagedHere(cn, id){ return (cn in movedTo) && movedTo[cn]===id; }
+function stagedHere(cn, id){ return (cn in movedTo) && movedTo[cn]===id && !(saved[cn] && !stagedMoveOf(cn)); }
 function stagedMoveOf(cn){ for(var i=0;i<moves.length;i++) if(moves[i].cn===cn) return moves[i]; return null; }
 function stagedAwayFrom(id){
   return moves.filter(function(m){ return m.from===id || m.home===id; });
@@ -2388,13 +2456,154 @@ function unstageMove(cn){
   parkClear(cn);
   if(!(cn in movedTo)) return false;
   var mv=stagedMoveOf(cn);
-  delete movedTo[cn];
+  /* A SAVED move is not this page's to undo: it is a kb_curation row. */
+  if(!mv && saved[cn]){
+    setHint("<strong>"+esc(saved[cn].code)+"</strong> is "+SAVED_WORDS+"; undo it in COBI’s Common Course Reference tab.");
+    return false;
+  }
+  if(saved[cn]) movedTo[cn]=saved[cn].to; else delete movedTo[cn];
   moves=moves.filter(function(m){ return m.cn!==cn; });
   setHint("Put back <strong>"+esc(mv?mv.code:cn)+"</strong> \u2014 nothing is staged for it now."+
           (moves.length?" "+moves.length+" move"+(moves.length===1?"":"s")+" still staged.":""));
   drawWrites(); if(selNode) renderNode(); draw();
   return true;
 }
+
+/* ══ STAGED MOVES SURVIVE A RELOAD; SAVED MOVES STAY VISIBLE (S766) ═════════
+ * `moves` lived in memory only, so a reload lost every staged move, and Save
+ * deleted movedTo for the rows it wrote, so a saved move vanished from the map
+ * until the next rebuild (CCC000005358 is saved to PEDS M1029 and the map still
+ * drew it in PEDS M10CP).
+ *
+ *  · Staged moves persist to localStorage under "skyview:staged:<members
+ *    _generated_from>": the moves only, never a token or an email. A new
+ *    payload is a new key, so a stale list never lands on a rebuilt map.
+ *    Restore runs once, after the roster loads; an entry whose target is off
+ *    the map or whose course is no longer under its recorded home is dropped
+ *    and named in the hint. Unstage and Save rewrite the list (drawWrites).
+ *  · A beforeunload guard is registered only while a move is staged.
+ *  · A saved move stays where it was saved, in its own tone, reading
+ *    "saved, waiting for the next rebuild". On load one anon GET of
+ *    kb_curation (public SELECT) overlays saved merge_into rows the map does
+ *    not yet show. Saved rows are undone in COBI, never here. */
+var saved={}, savedN=0, stagedRestored=false, overlayState="", unloadOn=false;
+var SAVED_WORDS="saved, waiting for the next rebuild";
+function savedRec(cn){ return saved[cn]||null; }
+function savedAwayFrom(id){
+  var out=[];
+  Object.keys(saved).forEach(function(cn){
+    var s=saved[cn];
+    if((s.home===id || s.from===id) && !stagedMoveOf(cn)) out.push(s);
+  });
+  return out;
+}
+function stagedKey(){
+  var M=(UNIVERSES.courses&&UNIVERSES.courses.mem)||window.CPL_CCR_UNIVERSE_MEMBERS;
+  return "skyview:staged:"+((M&&M._generated_from)||"unstamped");
+}
+function unloadGuard(e){
+  if(!moves.length) return undefined;
+  e.preventDefault();
+  e.returnValue="";
+  return "";
+}
+function syncUnloadGuard(){
+  var want=moves.length>0;
+  if(want===unloadOn) return;
+  unloadOn=want;
+  if(want) window.addEventListener("beforeunload", unloadGuard);
+  else window.removeEventListener("beforeunload", unloadGuard);
+}
+function persistStaged(){
+  syncUnloadGuard();
+  if(!stagedRestored || isExhibits()) return;   // never overwrite the list before it is read back
+  try{
+    if(!moves.length) localStorage.removeItem(stagedKey());
+    else localStorage.setItem(stagedKey(), JSON.stringify(moves.map(function(m){
+      return {cn:m.cn, d:m.d, code:m.code, college:m.college, to:m.to, from:m.from, home:m.home};
+    })));
+  }catch(e){}
+}
+function restoreStaged(){
+  if(stagedRestored) return;
+  stagedRestored=true;
+  var list=null;
+  try{ list=JSON.parse(localStorage.getItem(stagedKey())||"null"); }catch(e){ list=null; }
+  if(!Array.isArray(list) || !list.length) return;
+  var kept=0, dropped=[];
+  list.forEach(function(m){
+    if(!m || !m.cn || !m.to) return;
+    var home=m.home||m.from;
+    var under=!!home && (roster&&roster[home]||[]).some(function(r){ return r.cn===m.cn; });
+    var why = !nodeById(m.to) ? "its target "+m.to+" is not on the map"
+            : !under ? "it is no longer under "+(home||"its recorded home")
+            : !canMove(m.cn).ok ? "its control number names more than one course"
+            : cidRefusal(m.cn, m.code, nodeById(m.to).nd) ? "it carries a C-ID and "+m.to+" is an M-ID"
+            : "";
+    if(why){ dropped.push((m.code||m.cn)+" ("+why+")"); return; }
+    movedTo[m.cn]=m.to;
+    moves=moves.filter(function(x){ return x.cn!==m.cn; });
+    moves.push({cn:m.cn, d:m.d||"", code:m.code||"", college:m.college||"", to:m.to, from:m.from||home, home:home});
+    kept++;
+  });
+  setHint((kept ? "Restored <strong>"+kept+"</strong> staged move"+(kept===1?"":"s")+" from this browser — not saved. " : "")+
+          (dropped.length ? "Dropped "+dropped.length+" staged move"+(dropped.length===1?"":"s")+
+            " that no longer fit"+(dropped.length===1?"s":"")+" the map: "+esc(dropped.join("; "))+"." : ""));
+  drawWrites(); if(selNode) renderNode(); draw();
+}
+/* One GET, Range-paginated (Rule 10 b): the saved SkyView merges. */
+function loadSavedOverlay(){
+  if(overlayState) return;
+  if(typeof fetch!=="function"){ overlayState="missing"; return; }
+  overlayState="loading";
+  var rows=[], PAGE=1000;
+  var base=ASK_URL+"/rest/v1/kb_curation?select=course_id,value&field=eq.merge_into&course_id=like.CN:*";
+  function page(from){
+    return fetch(base, {headers:{apikey:ASK_ANON, Authorization:"Bearer "+ASK_ANON,
+                                 "Range-Unit":"items", Range:from+"-"+(from+PAGE-1)}})
+      .then(function(r){ if(!r.ok) throw new Error("http "+r.status); return r.json(); })
+      .then(function(j){
+        if(!Array.isArray(j)) throw new Error("shape");
+        rows=rows.concat(j);
+        return j.length===PAGE ? page(from+PAGE) : rows;
+      });
+  }
+  page(0).then(function(all){ overlayState="ok"; applySavedOverlay(all); })
+    .catch(function(){
+      overlayState="failed";
+      var el=document.getElementById("u-hint");
+      if(el) el.innerHTML+=" Saved moves could not be read, so the map shows the last rebuild only.";
+    });
+}
+function applySavedOverlay(rows){
+  var n=0;
+  (rows||[]).forEach(function(r){
+    var cn=String(r&&r.course_id||"").replace(/^CN:/, ""), to=String(r&&r.value||"").trim();
+    if(!cn || !to || !byCn || !byCn[cn]) return;           // a course this map does not carry
+    if(!nodeById(to)) return;                               // a dead target
+    if((roster&&roster[to]||[]).some(function(m){ return m.cn===cn; })) return;   // already true on the map
+    var rec=byCn[cn], home=originOf(cn);
+    saved[cn]={cn:cn, d:rec.d||"", code:rec.n||"", college:rec.c||"", to:to, from:home, home:home, saved:true};
+    if(!(cn in movedTo)) movedTo[cn]=to;
+    n++;
+  });
+  savedN=Object.keys(saved).length;
+  if(n){
+    var el=document.getElementById("u-hint");
+    if(el) el.innerHTML+=" "+n+" saved move"+(n===1?" is":"s are")+" shown at "+(n===1?"its":"their")+
+      " new home"+(n===1?"":"s")+", "+SAVED_WORDS+"; undo one in COBI’s Common Course Reference tab.";
+    if(selNode) renderNode();
+    draw();
+  }
+}
+window.__ccrSavedOverlay=function(rows){ applySavedOverlay(rows); };
+/* The one staging route every gesture meets, for the suites: the real gates
+ * (rung, shared key, C-ID rule) run exactly as a drop runs them. */
+window.__ccrApplyMove=function(cn, toId){
+  ensureCorpus();
+  var r=byCn&&byCn[cn];
+  applyMove(cn, r?r.n:cn, r?r.c:"", toId, r?r.d:"");
+};
 /* What an identity's label and hover add when a move touches it. */
 function stagedLabelSuffix(nd){
   var here=stagedCountHere(nd.i), away=stagedAwayFrom(nd.i).length;
@@ -3345,12 +3554,31 @@ function pick(px,py,forDrop){
     if(!islandPass(isl) && !colGhostIsl(isl)) continue;
     if(nodesOnScreen(isl,kk)){
       var found=null, fd=1e9, inside=false;
+      /* ⭐ A DROP AIMS AT AN IDENTITY, NOT AT THE NEAREST DOT (S766). On MUSI
+       * M1532 "Musicianship" its orbiters sit 9.3 world units out, so at zoom
+       * 1.0 a pointer 6 px above the centre was nearer an orbiter than the
+       * circle and MUSL 2A landed on a stand-alone. For a drop, in order:
+       * (1) inside an identity's drawn circle takes it; (2) an identity within
+       * radius+6 px beats a stand-alone; (3) a stand-alone wins only with the
+       * pointer inside its own dot; (4) else the nearest within rad+3, as for
+       * reading. Reading is unchanged. */
+      var dIn=null, dInD=1e9, dNear=null, dNearD=1e9, dSat=null, dSatD=1e9;
       for(var j=0;j<isl.p.length;j++){
         var nd=isl.p[j], p=w2s(nd.x+(isl.dx||0), nd.y+(isl.dy||0), isl);
         if(!creditShown(nd)) continue;
         var rad=Math.max(3.2,nodeRad(nd, kk));
         var d=Math.hypot(px-p[0],py-p[1]);
         if(d<=rad+3 && d<fd){ found=nd; fd=d; inside=d<=rad; }
+        if(forDrop){
+          if(!nd.a){
+            if(d<=rad && d<dInD){ dIn=nd; dInD=d; }
+            if(d<=rad+6 && d<dNearD){ dNear=nd; dNearD=d; }
+          } else if(d<=rad && d<dSatD){ dSat=nd; dSatD=d; }
+        }
+      }
+      if(forDrop){
+        var dPick=dIn||dNear||dSat;
+        if(dPick) return {isl:isl, nd:dPick};
       }
       /* ⚠️ THE OPEN IDENTITY'S MEMBERS WIN OVER A NEIGHBOR'S CIRCLE. The rule
        * below is right on the open map and wrong the moment an identity is
@@ -3711,6 +3939,7 @@ window.__ccrUniverse = function(opts){
   rebound=false;
   restoreTokens();              // a selection parked by a trip off the map comes back
   drawWrites();                 // the staged moves survive every re-render (a trip off the map, a universe swap) — the pane is seeded empty
+  if(!isExhibits()){ restoreStaged(); loadSavedOverlay(); }   // once per page: a reload keeps staged moves, and saved ones show (S766)
   /* The course jump from an exhibit card: the other universe is drawn now, so
    * open the identity it named and say where the reader came from. */
   if(pendingOpen){ var po=pendingOpen; pendingOpen=null; if(nodeById(po.id)){ goNode(po.id); if(po.words) setHint(po.words); } }
@@ -3764,9 +3993,19 @@ function fitCanvas(){
     var top=rect.top+(window.scrollY||window.pageYOffset||0);
     h=Math.max(420, window.innerHeight-top-fh);
   }
+  /* ⭐ THE MAP HOLDS STILL WHEN THE FOOT GROWS (S766). Picking a course up
+   * writes a longer hint, the foot wraps one more line, the observer below
+   * re-fits, and the flat map re-centred on the shorter canvas: everything
+   * jumped half a line (about 9.5 px at zoom 1) under the hand that had just
+   * pressed. On the flat map the top edge is the anchor now, so what is on
+   * screen stays where it was; the sphere keeps its own centring. */
+  var h0=(cvs && cvs.clientHeight) || 0;
   wrap.style.height=h+"px";
   if(stage!==full && window.innerWidth>=700) stage.style.height=h+"px"; else if(stage!==full) stage.style.height="";
   sizeCanvas();
+  var h1=(cvs && cvs.clientHeight) || 0;
+  if(h0>0 && h1>0 && h1!==h0 && Math.abs(h1-h0)<=160 && !sphereOn() && view.k>0)
+    view.y-=(h1-h0)/2/view.k;
 }
 function sizeCanvas(){
   DPR=Math.min(2, window.devicePixelRatio||1);
@@ -4764,6 +5003,10 @@ window.__ccrUniverseState = function(){
           // land at all — the state Sam had no reading of when he reported the
           // map dead ("no go", 2026-09-07).
           dropTarget:(drag&&drag.kind==="course"&&drag.over)?drag.over.i:null,
+          saved:Object.keys(saved).map(function(cn){ return {cn:cn, to:saved[cn].to}; }),
+          unloadGuard:unloadOn, overlayState:overlayState, cidState:cidState,
+          movedTo:Object.assign({}, movedTo),
+          cidOf:function(cn){ return cidOf(cn); },
           descBases:DESC_BASES.slice(), descBasesFor:descBasesFor, descState:descState,
           placedBoxes:placedBoxes, titlesQueued:titlesQueued,
           // The zoom ceiling and the radius taper are here because a canvas
@@ -4876,6 +5119,13 @@ function hideTip(){ var tip=document.getElementById("u-tip"); if(tip) tip.hidden
 
 function wire(){
   window.addEventListener("resize", function(){ if(document.getElementById("u-cvs")===cvs){ fitCanvas(); syncViewK(); draw(); } });
+  /* "Open PH 100" in a C-ID refusal: the hint is rewritten by innerHTML, so
+   * the button is wired here, once, on the hint itself. */
+  var hintEl=document.getElementById("u-hint");
+  if(hintEl) hintEl.addEventListener("click", function(e){
+    var b=e.target && e.target.closest ? e.target.closest("[data-hint-go]") : null;
+    if(b){ e.preventDefault(); goNode(b.getAttribute("data-hint-go")); }
+  });
   /* ⚠️ THE CANVAS HEIGHT IS DERIVED FROM THE ROW'S HEIGHT, SO IT GOES STALE THE
    * MOMENT THE ROW CHANGES HEIGHT — and until 2026-09-09 nothing re-ran it.
    * Measured at 390x844: fitCanvas ran while the row was still 393px tall (the
@@ -6179,7 +6429,7 @@ function memberRow(m, isl, nd, moved){
   var st=descState[isl&&isl.sh];
   var shared=coursesOn(m.cn).length>1;
   var open=!!openDesc[m.cn];
-  var cls=(moved?"moved ":"")+(shared?"shared":"");
+  var cls=(moved?((savedRec(m.cn)&&!stagedMoveOf(m.cn))?"saved ":"moved "):"")+(shared?"shared":"");
   var h='<li'+(cls.trim()?' class="'+cls.trim()+'"':"")+' data-cn="'+esc(m.cn)+'">'+
     // The code is a button: click it for the catalog description (Sam: "course
     // descriptions on click of a course title").
@@ -6188,7 +6438,11 @@ function memberRow(m, isl, nd, moved){
     (info&&info.title?'<span class="mt">'+esc(info.title)+"</span>":"")+
     '<span class="co" title="'+esc(m.c)+'">'+esc(shortCollege(m.c))+"</span>"+
     (info&&info.units!=null?'<span class="un">'+esc(unitsWord(info.units))+"</span>":"")+
-    (moved?' <span class="chip ok">'+esc(stagedWords(stagedMoveOf(m.cn),"here"))+'</span>':"")+
+    (moved?(savedRec(m.cn)&&!stagedMoveOf(m.cn)
+      ? ' <span class="chip saved" title="Saved to the Common Course Reference; the map moves it at the next rebuild. Undo it in COBI’s Common Course Reference tab.">'+esc(SAVED_WORDS)+'</span>'
+      : ' <span class="chip ok">'+esc(stagedWords(stagedMoveOf(m.cn),"here"))+'</span>'):"")+
+    cidChip(m.cn)+
+    ((nd && nd.s===0 && cidOf(m.cn))?' <span class="cidnote">carries a C-ID; does not belong in an M-ID</span>':"")+
     (shared?' <span class="chip warn" title="Control number '+esc(m.cn)+
       ' names '+coursesOn(m.cn).length+' different courses, so the '+
       'CN: write key cannot say which one to move.">shared key</span>':"")+
@@ -6393,7 +6647,11 @@ function renderNode(){
           : " This course is filed under <strong>"+esc(nd.h)+"</strong>; the closest match in the whole reference is here, in "+esc(isl.d)+".")
           :"")+
         ' A suggestion only — nothing is written until you move it.</p>'+
-        '<p class="row">'+(m0 && !emptied(nd)
+        (m0 && cidOf(m0.cn)
+          ? '<p>'+cidChip(m0.cn)+(nd.s===0?' <span class="cidnote">carries a C-ID; does not belong in an M-ID</span>':'')+
+            (par.nd.s===0?' C-ID and CCN courses are not mapped to M-IDs, so this orbit is not offered as a move.':'')+'</p>'
+          : '')+
+        '<p class="row">'+(m0 && !emptied(nd) && !cidRefusal(m0.cn, m0.n, par.nd)
           ? '<button class="btn small primary" type="button" id="u-accept" data-cn="'+esc(m0.cn)+'" data-d="'+esc(m0.d||"")+
             '" data-code="'+esc(m0.n)+'" data-col="'+esc(m0.c)+'" data-to="'+esc(par.nd.i)+'">Move '+esc(m0.n)+' into '+esc(par.nd.i)+'</button> '
           : "")+
@@ -6467,6 +6725,20 @@ function renderNode(){
           '<button class="putback" type="button" data-putback="'+esc(mv.cn)+'" title="Drop the staged move; the course is home again">Put back</button></li>';
       }).join("")+'</ul>';
   }
+  /* Saved moves away from here (S766): written to kb_curation, waiting for the
+   * next rebuild. Named so a saved course is never a silent absence; undone
+   * in COBI, so there is no Put back. */
+  var savedAway=savedAwayFrom(nd.i);
+  if(savedAway.length){
+    h+='<h4 style="margin:.9em 0 .3em">Saved to move away ('+num(savedAway.length)+')</h4>'+
+      '<p class="sub">Each is '+esc(SAVED_WORDS)+'. Undo one in COBI’s Common Course Reference tab.</p>'+
+      '<ul class="mlist">'+savedAway.map(function(s){
+        var t=nodeById(s.to);
+        return '<li class="saved" data-cn="'+esc(s.cn)+'"><span class="cd">'+esc(s.code)+'</span>'+
+          '<span class="co" title="'+esc(s.college)+'">'+esc(shortCollege(s.college))+'</span>'+
+          ' <span class="chip saved">saved to '+esc(t?(t.nd.t||s.to):s.to)+', waiting for the next rebuild</span></li>';
+      }).join("")+'</ul>';
+  }
   if(nd.ar>0) h+=cplPanelHtml(nd, isl);
   // The stand-alone courses in orbit around this identity: the map's suggestions,
   // each with the verb that accepts it.
@@ -6487,8 +6759,10 @@ function renderNode(){
           (m?'<span class="co" title="'+esc(m.c)+'">'+esc(shortCollege(m.c))+"</span>":"")+
           '<span class="un">'+esc(unitsWord(s.u))+"</span>"+
           '<span class="why">'+esc(whyWords(s.w))+"</span>"+
+          (m?cidChip(m.cn):"")+
           (gone?' <span class="chip ok">moved</span>':
            m?(shared?'<span class="chip warn" title="'+esc(sharedKeyReason(m.cn,m.n).replace(/<[^>]+>/g,""))+'">shared key</span>':
+             cidRefusal(m.cn, m.n, nd)?'':
              '<button class="btn small accept" type="button" data-accept="1" data-cn="'+esc(m.cn)+'" data-d="'+esc(m.d||"")+
              '" data-code="'+esc(m.n)+'" data-col="'+esc(m.c)+'" data-to="'+esc(nd.i)+'">Move here</button>'):"")+
           "</li>";
@@ -6665,6 +6939,13 @@ function applyMove(cn, code, college, toId, d){
   }
   var gate=canMove(cn);
   if(!gate.ok){ setHint(sharedKeyReason(cn, code, gate.others)); return; }
+  /* ⭐ THE C-ID/CCN RULE REFUSES OUT LOUD (S766): a course that carries a C-ID
+   * never stages into an M-ID. Nothing is staged; like the gates above, the
+   * carry stays live so a C-ID group can still be chosen, and the hint names
+   * the C-ID group to open. */
+  var toHit=nodeById(toId);
+  var cidNo=cidRefusal(cn, code, toHit?toHit.nd:null);
+  if(cidNo){ setHint(cidNo); return; }
   var from=movedTo[cn]||originOf(cn);
   if(from===toId){ setHint("That course is already there."); return; }
   movedTo[cn]=toId;
@@ -6694,6 +6975,8 @@ function applyMove(cn, code, college, toId, d){
   var solo=document.body.classList.contains("u-solo");
   setHint("Staged to move <strong>"+esc(code)+"</strong> ("+esc(college)+") to <strong>"+
           esc(t?(t.nd.t||toId):toId)+"</strong>"+(t?" in "+esc(t.isl.d):"")+" \u2014 not saved. "+
+          ((t && (t.nd.s===1||t.nd.s===2) && !cidOf(cn))
+            ? "A course without a C-ID may fold into a C-ID or CCN group; that direction is fine. " : "")+
           (solo ? moves.length+" move"+(moves.length===1?"":"s")+" staged in this browser, listed under the map in the comprehensive view."
                 : "Recorded below the map."));
   drawWrites();
@@ -6705,6 +6988,7 @@ function drawWrites(){
    * #u-full and has to update even when #u-writes is absent or hidden, which
    * is every solo view — the one this band exists for. */
   renderCurationLine();
+  persistStaged();              // every route that changes `moves` ends here (S766)
   var el=document.getElementById("u-writes"); if(!el) return;
   if(!moves.length){ el.innerHTML='<p class="empty">No moves yet.</p>'; return; }
   el.innerHTML='<div class="writes">'+moves.map(function(m){
@@ -6850,12 +7134,19 @@ function saveStagedMerges(){
   }).then(function(r){
     if(!r.ok) throw new Error("status "+r.status);
     /* Saved rows stop being STAGED — they are now curation awaiting the next
-     * sync, the same state a merge made in COBI is in. Clearing them is what
-     * makes the count honest; leaving them would offer to save them twice. */
-    batch.forEach(function(m){ delete movedTo[m.cn]; });
+     * sync, the same state a merge made in COBI is in. Leaving them staged
+     * would offer to save them twice. ⭐ BUT THEY STAY WHERE THEY WERE PUT
+     * (S766): deleting movedTo here sent each saved course back to its old
+     * home on the map until the next rebuild. movedTo keeps the new home, and
+     * `saved` gives the row its own words and tone. */
+    batch.forEach(function(m){
+      saved[m.cn]={cn:m.cn, d:m.d, code:m.code, college:m.college, to:m.to, from:m.from, home:m.home, saved:true};
+      movedTo[m.cn]=m.to;
+    });
+    savedN=Object.keys(saved).length;
     moves=moves.filter(function(m){ return batch.indexOf(m)<0; });
     setHint("Saved <strong>"+batch.length+"</strong> merge"+(batch.length===1?"":"s")+
-            " to the Common Course Reference. They materialize on the next daily sync; "+
+            " to the Common Course Reference. Each stays where you put it, "+SAVED_WORDS+"; "+
             "undo one in COBI’s Common Course Reference tab.");
     drawWrites(); if(selNode) renderNode(); draw();
   }).catch(function(e){
