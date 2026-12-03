@@ -266,6 +266,29 @@ migration drops or truncates a table. A migration that writes rows names each ta
 `7642af79` showed why: a diff scan cannot see the file `.apply` points at, nor a quoted, aliased or dynamic write. The
 bot still holds the funding pages (`cpl_funding_public.html`, `funding-model/`) and the `funding-to-colleges` label.
 
+## Ending the review/merge loop (Sam, 2026-12-03)
+
+Sam's ruling, relayed by COBIx at 5:23 AM PT: *"end the review/merge loop."* The cause: every PR re-merged main and
+rebuilt and committed `kb/status/collect_hunts.json`, so each merge moved every other PR's head, voided COBIx's
+exact-head clear and restarted the wait. The Dec 1 rule ended it for `commons_data.json`; the hunt file (Dec 2) brought
+it back.
+
+1. **No PR commits a generated status file.** `commons-data-main.yml` runs `kb/_collect_hunts.py` after the Commons
+   data and before the Priority List, and commits `kb/status/collect_hunts.json` with them. The `js-tests.yml` gate
+   and `scripts/check_generated.sh` fail a PR that changes it; the suite, lints and fast jobs build it in the runner
+   to test it. `tests/commons_data_main_built_test.py` pins it. Fix on a branch that carries it:
+   `git checkout origin/main -- kb/status/collect_hunts.json`.
+2. **Merge right away.** Green CI plus a cobi-cto `Verdict: No blockers on <current head>` merges at once, in arrival
+   order. Never re-merge main into a cleared PR pre-emptively.
+3. **Re-merge main only on a real conflict.** A clean main merge (the PR's own diff unchanged) gets COBIx's automatic
+   carry-over clear on the new head; merge on that.
+4. **Wake on COBIx.** COBIx reviews on every PR opened or pushed, usually within minutes. A session watches its open
+   PRs for a new cobi-cto comment and acts as it lands (merge on No blockers, fix on Blockers), never on a timer.
+
+Other generated files checked on 2026-12-03: `library/adopt/adopt_data.json`, `adopt_more.json` and
+`kb/exhibit_cert_links.json` appear only in #4106, beside a change to their builder, so they cause no loop today. A
+generated file that starts appearing in most PRs joins this list the same way.
+
 ## Fast set, full set and the COBIx merge (in session, 2026-12-01)
 
 The ask, in session 2026-12-01 (S759): *"let's get the tracker out of the test-and-restart loop. COBIx now reviews

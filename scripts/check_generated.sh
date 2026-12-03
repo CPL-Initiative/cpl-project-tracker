@@ -30,18 +30,20 @@ report() {
 # on main in a job that runs after each merge, and have the PR checks build it but not commit it."). A branch whose
 # commits or index change kb/status/commons_data.json or kb/status/commons_data_programs/ against its merge base
 # with origin/main fails here, with the fix. kb/status/priority_items.json is main's to build too (COBIx, 2026-12-02):
-# scripts/build_priority_items.js writes it in the same job. Without origin/main, or with no merge base in a shallow clone, it passes:
+# scripts/build_priority_items.js writes it in the same job. So is kb/status/collect_hunts.json (Sam, 2026-12-03, 5:23 AM
+# PT: "No PR commits a generated status file"): kb/_collect_hunts.py runs in the same job. Without origin/main, or with no merge base in a shallow clone, it passes:
 # js-tests.yml's gate fails such a pull request in CI. It runs first, before any check below touches the index.
 commons_data_left_to_main() {
   git rev-parse -q --verify origin/main >/dev/null || return 0
   local mb hit
   mb=$(git merge-base origin/main HEAD 2>/dev/null) || return 0
-  hit=$(git diff --cached --name-only "$mb" -- kb/status/commons_data.json kb/status/commons_data_programs kb/status/priority_items.json)
+  hit=$(git diff --cached --name-only "$mb" -- kb/status/commons_data.json kb/status/commons_data_programs kb/status/priority_items.json kb/status/collect_hunts.json)
   [ -z "$hit" ] && return 0
   echo "$(echo "$hit" | wc -l) Commons data file(s) changed on this branch; .github/workflows/commons-data-main.yml builds them after each merge"
   echo "fix: git fetch origin main && git merge origin/main, then (a conflict on these files included)"
   echo "  git checkout --no-overlay origin/main -- kb/status/commons_data.json kb/status/commons_data_programs"
   echo "  and for kb/status/priority_items.json (main builds it too): git checkout origin/main -- kb/status/priority_items.json, or git rm -q --cached kb/status/priority_items.json while main has none"
+  echo "  and for kb/status/collect_hunts.json (main builds it too, Sam 2026-12-03): git checkout origin/main -- kb/status/collect_hunts.json"
   return 1
 }
 run "Commons data left to main" "commons_data_left_to_main"
@@ -87,9 +89,10 @@ report "dependency map"       "python3 kb/_build_dependency_map.py --check" \
 # before the tests that read it. A PR leaves both paths as main has them; the guard at the top fails one that does not.
 report "status: commons_data.json"   "python3 kb/_build_commons_data_status.py --check --quiet" \
   "behind this tree (notice only: the main job rebuilds it after each merge; do not commit it)"
-# The Collect hunt rows (S763) read the Commons data's live counts, which main builds: notice only, rebuilt daily.
+# The Collect hunt rows (S763) are main's to build too (Sam, 2026-12-03): commons-data-main.yml runs kb/_collect_hunts.py
+# after each merge. A PR leaves the file as main has it; the guard at the top fails one that does not.
 report "status: collect_hunts.json"   "python3 kb/_collect_hunts.py --check" \
-  "behind this tree (notice only: the daily build rebuilds it from main's Commons data)"
+  "behind this tree (notice only: the main job rebuilds it after each merge; do not commit it)"
 run "re-mint blast radius"    "python3 kb/_build_remint_blast_radius.py --check"
 run "docs corpus lint"        "python3 tests/docs_audit_test.py"
 run "docs index builder"      "python3 tests/docs_index_build_test.py"

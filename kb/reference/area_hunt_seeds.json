@@ -3165,8 +3165,8 @@
    "source": "kb/_ncl_lookup_per_college.py:65-69 HELD; kb/reference/ncl_lookup_per_college_s757.json",
    "reason": "14 lookup colleges held (verdict on, self-test passes) with no owner, expiry or hunt row; labels 'plain session' / 'off tonight' (Nov 30)",
    "found_on": "2026-12-02",
-   "recheck_on": null,
-   "owner": null,
+   "recheck_on": "2026-12-09",
+   "owner": "Sky (Programs)",
    "examples": [
     "El Camino 116/123",
     "Diablo Valley 195/203",
@@ -3197,8 +3197,8 @@
    "source": "kb/reference/ncl_lookup_per_college_s757.json (self-test 'off')",
    "reason": "5 colleges off with no recheck date; re-run after Mission and Madera's editions are fixed",
    "found_on": "2026-12-02",
-   "recheck_on": null,
-   "owner": null,
+   "recheck_on": "2026-12-09",
+   "owner": "Sky (Programs)",
    "examples": [
     "Cerritos 153/263",
     "Contra Costa 49/95",
@@ -3229,8 +3229,8 @@
    "source": "kb/reference/not_in_catalog_round_2026-11-28.json (flag not_in_current_catalog_verify)",
    "reason": "No 2025-26 catalog was available to check from public fetch; 189 of the 309 'not in catalog, to verify', 49 colleges",
    "found_on": "2026-12-02",
-   "recheck_on": null,
-   "owner": null,
+   "recheck_on": "2026-12-09",
+   "owner": "Sky (Programs)",
    "examples": [
     "Cuesta 14",
     "Fresno City 11",
@@ -3261,8 +3261,8 @@
    "source": "kb/program_requirements_college/{mission,madera}/capture.json",
    "reason": "Captured editions are older (Mission catalog/24-25, read Oct 17; Madera 2025-2026, read Nov 20) while catalog_year says 2026-2027; find the 2026-27 link for both",
    "found_on": "2026-12-02",
-   "recheck_on": null,
-   "owner": null,
+   "recheck_on": "2026-12-09",
+   "owner": "Sky (Programs)",
    "examples": [
     "Mission (catalog/24-25/cataloghome)",
     "Madera (2025-2026-MCC-Catalog-Cover)"
@@ -3295,8 +3295,8 @@
    "source": "kb/status/program-requirements.json notes.addenda (reader skips addenda, kb/_program_requirements_college.py:6158)",
    "reason": "71 catalog addenda unread; one read only (kb/addenda_reads/read_38504437775.json, 8 rows, Oct 14)",
    "found_on": "2026-12-02",
-   "recheck_on": null,
-   "owner": null,
+   "recheck_on": "2026-12-09",
+   "owner": "Sky (Programs)",
    "examples": [
     "kb/addenda_reads/read_38504437775.json (the one read)"
    ],
@@ -3325,8 +3325,8 @@
    "source": "kb/program_requirements_college/<slug>/held_for_person/<cn>.json",
    "reason": "12 records held for a person with no owner or recheck date; 3 (Cerritos 44984, Crafton Hills 41675, San Bernardino Valley 22768) are not in PR 12",
    "found_on": "2026-12-02",
-   "recheck_on": null,
-   "owner": null,
+   "recheck_on": "2026-12-09",
+   "owner": "Sky (Programs)",
    "examples": [
     "Napa Valley 19126 Studio Arts-Painting and Drawing Emphasis",
     "San Jose City 22225 Real Estate",
@@ -3357,8 +3357,8 @@
    "source": "kb/program_requirements_college/city_of_san_francisco/held_s713.json (written 2026-11-23T09:02Z)",
    "reason": "6 CCSF programs held since Nov 23 (5 under the old 0.5 share, 17954 failed units); nobody re-ran them under S752's MIN_COVERAGE",
    "found_on": "2026-11-23",
-   "recheck_on": null,
-   "owner": null,
+   "recheck_on": "2026-12-09",
+   "owner": "Sky (Programs)",
    "examples": [
     "09178 Data Journalism (0.333)",
     "17952 Liberal Arts and Sciences Emphasis in Arts and Humanities (0.0)",
@@ -3389,8 +3389,8 @@
    "source": "kb/collection_lane.py:15-22; kb/_program_named_gaps.py:2106 HELD_S681; kb/status/program_named_gaps.json held_colleges",
    "reason": "Collection lane and HELD_S681 (12 colleges) hold colleges with no date, owner or hunt row; docstring still says 'Tomorrow's run empties it'",
    "found_on": "2026-12-02",
-   "recheck_on": null,
-   "owner": null,
+   "recheck_on": "2026-12-09",
+   "owner": "Sky (Programs)",
    "examples": [
     "Lassen",
     "Allan Hancock",
@@ -3421,8 +3421,8 @@
    "source": "docs/reference/lanes/program-requirements-harvest.md NEXT (10) and NEXT (11) 'For a person'",
    "reason": "Named holds in lane prose with no hunt row, owner or recheck date; not covered by fixes 4a-4h (except San Jose City 22225)",
    "found_on": "2026-12-02",
-   "recheck_on": null,
-   "owner": null,
+   "recheck_on": "2026-12-09",
+   "owner": "Programs",
    "examples": [
     "San Jose City 18449",
     "San Diego City 22352",

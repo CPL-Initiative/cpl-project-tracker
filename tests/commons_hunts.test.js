@@ -112,7 +112,7 @@ const FIX = { totals: { rows: 2, frees: 30, frees_by_unit: { courses: 30, creden
   let built = "";
   try { built = execFileSync("python3", ["kb/_collect_hunts.py", "--check"], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }); }
   catch (e) { built = "STALE " + (e.stdout || e.message); }
-  // Notice only in CI (the daily build rebuilds it from main's Commons data); the check still names a stale file.
+  // Notice only in CI (main builds it after each merge, Sam 2026-12-03; CI builds it in the runner); the check still names a stale file.
   check("(4) kb/_collect_hunts.py --check runs and names the file", /collect_hunts\.json/.test(built), built.trim());
 
   let pass = 0;
