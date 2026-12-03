@@ -174,10 +174,11 @@ jobs:
       # it on main in a job that runs after each merge, and have the PR checks build it but not commit it."). A pull
       # request that changes kb/status/commons_data.json or a file under kb/status/commons_data_programs/ fails here
       # in every mode; commons-data-main.yml commits both after the merge, and the jobs below build them in the runner.
+      # kb/status/priority_items.json fails here too: the same main job builds it (scripts/build_priority_items.js).
       - name: No pull request commits the Commons data (main builds it)
         if: github.event_name == 'pull_request'
         run: |
-          hits=$(grep -E '^kb/status/commons_data\.json$|^kb/status/commons_data_programs/' "$RUNNER_TEMP/changed.txt" || true)
+          hits=$(grep -E '^kb/status/commons_data\.json$|^kb/status/commons_data_programs/|^kb/status/priority_items\.json$' "$RUNNER_TEMP/changed.txt" || true)
           if [ -n "$hits" ]; then
             echo "$hits" | head -5
             echo "::error::This pull request changes $(echo "$hits" | wc -l) Commons data file(s); .github/workflows/commons-data-main.yml builds them on main after each merge. Fix: git fetch origin main && git merge origin/main, then git checkout --no-overlay origin/main -- kb/status/commons_data.json kb/status/commons_data_programs, and commit."
@@ -336,6 +337,10 @@ jobs:
       - name: COCI description cleanup (no _x000D_, no mojibake in the shards)
         if: matrix.shard == 3
         run: python3 tests/coci_desc_clean_test.py
+      # The false Citrus copies of College of the Desert courses leave the COCI list ingest (COBIx, 2026-12-02; S767).
+      - name: COCI list ingest drops the false Citrus / Desert rows
+        if: matrix.shard == 3
+        run: python3 tests/coci_false_college_rows_test.py
       # The docs-only lint skip (S737): the heavy steps listed in tests/lints_docs_only_skip.json read no docs file
       # (traced under strace), so on a docs-only diff they skip with `&& (needs.gate.outputs.decision == 'run')`.
       # Main's push run and every code PR run them. A step joins the skip only through that list.
@@ -2680,6 +2685,13 @@ jobs:
       - name: SkyView member payload lint (kb/_build_ccr_universe.py)
         if: matrix.shard == 6
         run: python3 tests/ccr_universe_members_test.py
+      # SkyView C-ID sidecar (S766) — C-ID and CCN courses are not mapped to
+      # M-IDs, and the members payload carries no C-ID flag. The sidecar is an
+      # exact join; its build must leave the hand-rebuilt layout and members
+      # files byte-identical, and the committed copy must match a fresh build.
+      - name: SkyView C-ID sidecar lint (kb/_build_ccr_universe.py --cid-only)
+        if: matrix.shard == 6
+        run: python3 tests/ccr_universe_cid_test.py
       # SkyView orbit layout (Session 223) — every stand-alone course sits in
       # orbit around the identity it is most aligned to. Guards the alignment
       # floor (TOP + units + credit never earn an orbit alone; the title carries
