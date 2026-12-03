@@ -670,7 +670,11 @@ def route_index(slug: str, route: dict) -> dict:
     code. Filed under the route's host folder."""
     index = {}
     for code in index_mod.record_codes([slug])[slug]:
-        index[code] = [{"title": None, "course_id": None, "reports": [routes_mod.course_url(route["url"], code)]}]
+        entry = {"title": None, "course_id": None, "reports": [routes_mod.course_url(route["url"], code)]}
+        alternates = routes_mod.course_url_alternates(route["url"], code)
+        if alternates:
+            entry["alt_reports"] = alternates
+        index[code] = [entry]
     return {"url": route["url"].split("{")[0], "host": route["folder"], "index": index}
 
 
@@ -792,7 +796,8 @@ def wanted_courses(index: dict, slugs: list[str]) -> list[dict]:
             continue
         if reports:
             out.append({"code": code, "title": entries[0].get("title"), "course_id": entries[0].get("course_id"),
-                        "report": reports[0], "named_by": sorted(by_code[code])})
+                        "report": reports[0], "named_by": sorted(by_code[code]),
+                        **({"alt_reports": entries[0]["alt_reports"]} if entries[0].get("alt_reports") else {})})
     return out
 
 
@@ -1397,6 +1402,31 @@ def read_courses(reader, todo: list[dict], rows: list[dict], after=None) -> list
     return rows
 
 
+def retry_alternates(reader, course: dict, rows: list[dict]) -> bool:
+    """The row just filed, read again when it answered 404 and its route names another spelling of the address
+    (alt_reports: a zero-padded number with its zeros dropped; COBIx on #4111). The row keeps the address that
+    answered as its report, the first one as report_first, and every address tried, so the slug that answers is on
+    record; a code that answers 404 both ways stays a 404 at its first address. Apart from read_one and
+    read_courses, whose source the parser fingerprint covers. True when another address was tried."""
+    row = rows[-1]
+    row.pop("alt_reports", None)
+    alternates = course.get("alt_reports") or []
+    if not alternates or row.get("status") != 404:
+        return False
+    tried = [course["report"]]
+    for alt in alternates:
+        tried.append(alt)
+        again = read_one(reader, {**course, "report": alt})
+        if again.get("status") == 200:
+            row = {**again, "report": alt, "report_first": course["report"]}
+            break
+    row.pop("alt_reports", None)
+    row["reports_tried"] = tried
+    rows[-1] = row
+    print("     %-10s tried %s: %s" % (course["code"], tried[-1], row["status"]), flush=True)
+    return True
+
+
 def spread(items: list, n: int) -> list:
     """n items spread across the list (one per subject where it can)."""
     if n >= len(items):
@@ -1525,6 +1555,8 @@ def main(argv=None) -> int:
         reader = census.Reader(ctx.new_page(), ctx.request, a.delay)
 
         def after(n, course, row):
+            if retry_alternates(reader, course, rows):
+                course = {**course, "report": rows[-1]["report"]}
             if a.trial:
                 file_trial_page(reader, out_dir, course)
                 if outcomes_only(course["report"]):
