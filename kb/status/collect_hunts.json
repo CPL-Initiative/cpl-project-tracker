@@ -2,16 +2,16 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 267,
-  "frees": 49169,
+  "rows": 265,
+  "frees": 47794,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 8,
-   "courses": 49169,
+   "courses": 47794,
    "credentials": 349,
    "other": 617,
-   "programs": 1420
+   "programs": 1434
   },
   "kinds": {
    "cr_map_cr_id": {
@@ -19,8 +19,8 @@
     "frees": 31055
    },
    "outline_source": {
-    "rows": 54,
-    "frees": 42182
+    "rows": 52,
+    "frees": 40807
    },
    "outline_reread": {
     "rows": 27,
@@ -75,8 +75,8 @@
     "frees": 30
    },
    "programs_item1_pin_untried": {
-    "rows": 1,
-    "frees": 29
+    "rows": 2,
+    "frees": 42
    },
    "programs_item1_pdf_page_candidate": {
     "rows": 1,
@@ -110,13 +110,13 @@
     "rows": 1,
     "frees": 12
    },
+   "outline_by_hand": {
+    "rows": 24,
+    "frees": 50
+   },
    "programs_item1_weak_heading": {
     "rows": 1,
     "frees": 11
-   },
-   "outline_by_hand": {
-    "rows": 25,
-    "frees": 50
    },
    "programs_blocked_site": {
     "rows": 3,
@@ -150,11 +150,11 @@
     "rows": 1,
     "frees": 4
    },
-   "programs_rule_a_recall": {
-    "rows": 1,
-    "frees": 3
-   },
    "programs_item1_places_none": {
+    "rows": 1,
+    "frees": 4
+   },
+   "programs_rule_a_recall": {
     "rows": 1,
     "frees": 3
    },
@@ -235,15 +235,13 @@
    "college": "American River College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 1638,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -264,15 +262,13 @@
    "college": "Pasadena City College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census recorded sign_in at login.microsoftonline.com",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 1444,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -293,15 +289,13 @@
    "college": "Fullerton College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-11-19",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 1435,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-11-26",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-11-19; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -322,15 +316,13 @@
    "college": "Santa Barbara City College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and the census found no course outline system",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 1397,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-12-03",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -360,15 +352,13 @@
    "college": "Santa Monica College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 1352,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -389,15 +379,13 @@
    "college": "Cerritos College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and the census found no course outline system",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 1345,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -418,15 +406,13 @@
    "college": "College of the Desert",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 1330,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -447,15 +433,13 @@
    "college": "Santa Rosa Junior College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 1261,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -476,15 +460,13 @@
    "college": "College of the Canyons",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 1256,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -505,15 +487,13 @@
    "college": "Sacramento City College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 1178,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -534,15 +514,13 @@
    "college": "Fresno City College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census's fresno.curriqunet.com outline printed no SLO heading",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 1144,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -563,15 +541,13 @@
    "college": "Cypress College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-11-19",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 1142,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-11-26",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-11-19; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -591,16 +567,14 @@
    "kind": "outline_source",
    "college": "Glendale Community College",
    "source": "Course outlines (SLOs and objectives)",
-   "reason": "the census found no course outline system",
-   "found_on": "2026-10-12",
+   "reason": "the read has no reader for coursedog (list_only)",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 1101,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -630,15 +604,13 @@
    "college": "Southwestern College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-11-19",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 1100,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-11-26",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-11-19; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -659,15 +631,13 @@
    "college": "San Joaquin Delta College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 1031,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -688,15 +658,13 @@
    "college": "Citrus College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census recorded sign_in at login.microsoftonline.com",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 1029,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -717,15 +685,13 @@
    "college": "El Camino College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 1023,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -746,15 +712,13 @@
    "college": "San Bernardino Valley College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 1015,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -775,15 +739,13 @@
    "college": "Grossmont College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-11-19",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 1010,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-11-26",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-11-19; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -804,15 +766,13 @@
    "college": "Monterey Peninsula College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 974,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -833,15 +793,13 @@
    "college": "Cosumnes River College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 934,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -862,15 +820,13 @@
    "college": "Victor Valley College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census's victorvalley.curriqunet.com outline printed no SLO heading",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 922,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -891,15 +847,13 @@
    "college": "Ventura College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 889,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -920,15 +874,13 @@
    "college": "Moorpark College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 870,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -949,15 +901,13 @@
    "college": "Merced College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 819,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -987,15 +937,13 @@
    "college": "Sierra College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 797,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1016,15 +964,13 @@
    "college": "Mt. San Jacinto College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 773,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1071,47 +1017,16 @@
   },
   {
    "kind": "outline_source",
-   "college": "Reedley College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "the census recorded sign_in at reedley.curriqunet.com",
-   "found_on": "2026-10-12",
-   "frees": {
-    "n": 748,
-    "what": "courses"
-   },
-   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
-   "owner": "COBI (the nightly SLO read)",
-   "pillar": "Collect",
-   "examples": [
-    "ACCTG 304A",
-    "ACCTG 31",
-    "ACCTG 331"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_source|Reedley College"
-  },
-  {
-   "kind": "outline_source",
    "college": "Cuyamaca College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-11-19",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 731,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-11-26",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-11-19; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1132,15 +1047,13 @@
    "college": "MiraCosta College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 716,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1161,15 +1074,13 @@
    "college": "College of the Sequoias",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 713,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1190,15 +1101,13 @@
    "college": "Ohlone College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census recorded refused at www.curricunet.com",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 677,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1219,15 +1128,13 @@
    "college": "Oxnard College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 655,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1248,15 +1155,13 @@
    "college": "San Jose City College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census recorded unreached at sjcc.curricunet.com",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 640,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1277,15 +1182,13 @@
    "college": "Folsom Lake College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 631,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1303,47 +1206,16 @@
   },
   {
    "kind": "outline_source",
-   "college": "Butte College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "the census recorded sign_in at butte.curriqunet.com",
-   "found_on": "2026-10-12",
-   "frees": {
-    "n": 627,
-    "what": "courses"
-   },
-   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
-   "owner": "COBI (the nightly SLO read)",
-   "pillar": "Collect",
-   "examples": [
-    "AB 15",
-    "AB 20",
-    "AB 22"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_source|Butte College"
-  },
-  {
-   "kind": "outline_source",
    "college": "Gavilan College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census recorded sign_in at gavilan.curriqunet.com",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 610,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1364,15 +1236,13 @@
    "college": "Hartnell College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the read has no reader for coursedog (list_only)",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 581,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1393,15 +1263,13 @@
    "college": "Imperial Valley College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census's imperial.curriqunet.com outline printed no SLO heading",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 558,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1422,15 +1290,13 @@
    "college": "Compton College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 542,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1467,8 +1333,6 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
    "owner": "Courses (COBI)",
    "pillar": "Collect",
    "examples": [
@@ -1499,15 +1363,13 @@
    "college": "Mendocino College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 540,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1528,15 +1390,13 @@
    "college": "College of San Mateo",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 510,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1557,15 +1417,13 @@
    "college": "Skyline College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 484,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1586,15 +1444,13 @@
    "college": "Madera College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census's madera.curriqunet.com outline printed no SLO heading",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 478,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1614,16 +1470,14 @@
    "kind": "outline_source",
    "college": "Yuba College",
    "source": "Course outlines (SLOs and objectives)",
-   "reason": "the census found no course outline system",
-   "found_on": "2026-10-12",
+   "reason": "its eLumen catalog is not the catalog its harvest capture names",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 466,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1644,15 +1498,13 @@
    "college": "Clovis Community College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 456,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1673,15 +1525,13 @@
    "college": "Taft College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 453,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1702,15 +1552,13 @@
    "college": "Napa Valley College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and the census recorded refused at nextcat.napavalley.edu",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 445,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1731,15 +1579,13 @@
    "college": "Evergreen Valley College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census's evc.curriqunet.com outline printed no SLO heading",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 440,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1760,15 +1606,13 @@
    "college": "Barstow Community College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 361,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1789,15 +1633,13 @@
    "college": "Cañada College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 353,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1856,15 +1698,13 @@
    "college": "Lassen College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 343,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1884,16 +1724,14 @@
    "kind": "outline_reread",
    "college": "San Diego City College",
    "source": "Course outlines (SLOs and objectives)",
-   "reason": "SLOs are loaded with courses left, and no course index for sdccd.curriqunet.com names it",
-   "found_on": "2026-10-12",
+   "reason": "SLOs are loaded with courses left, and the census's sdccd.curriqunet.com outline printed no SLO heading",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 334,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1946,15 +1784,13 @@
    "college": "Cerro Coso Community College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 298,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1975,15 +1811,13 @@
    "college": "Coalinga College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 290,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2013,15 +1847,13 @@
    "college": "Copper Mountain College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census recorded refused at cmccd.curriqunet.com",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 284,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2042,15 +1874,13 @@
    "college": "North Orange Continuing Education",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census recorded refused at www.curricunet.com",
-   "found_on": "2026-11-19",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 271,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-11-26",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-11-19; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2101,16 +1931,14 @@
    "kind": "outline_source",
    "college": "Woodland Community College",
    "source": "Course outlines (SLOs and objectives)",
-   "reason": "the census found no course outline system",
-   "found_on": "2026-10-12",
+   "reason": "its eLumen catalog is not the catalog its harvest capture names",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 259,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2165,15 +1993,13 @@
    "college": "Santa Ana College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and no course index for sac.curriqunet.com names it",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 218,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2225,16 +2051,14 @@
    "kind": "outline_reread",
    "college": "San Diego Mesa College",
    "source": "Course outlines (SLOs and objectives)",
-   "reason": "SLOs are loaded with courses left, and no course index for sdccd.curriqunet.com names it",
-   "found_on": "2026-10-12",
+   "reason": "SLOs are loaded with courses left, and the census's sdccd.curriqunet.com outline printed no SLO heading",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 154,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2287,15 +2111,13 @@
    "college": "Laney College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and the census's lan.curriqunet.com outline printed no SLO heading",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 110,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2316,15 +2138,13 @@
    "college": "Irvine Valley College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and the census's irvine.curriqunet.com outline printed no SLO heading",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 106,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2344,16 +2164,14 @@
    "kind": "outline_reread",
    "college": "Rio Hondo College",
    "source": "Course outlines (SLOs and objectives)",
-   "reason": "SLOs are loaded with courses left, and the census's riohondo.curriqunet.com outline printed no SLO heading",
-   "found_on": "2026-10-12",
+   "reason": "SLOs are loaded with courses left, and the census recorded sign_in at riohondo.curriqunet.com",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 105,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2374,15 +2192,13 @@
    "college": "Los Angeles City College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and the census found no course outline system",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 101,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2432,15 +2248,13 @@
    "college": "Los Angeles Southwest College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and the census found no course outline system",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 89,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2461,15 +2275,13 @@
    "college": "Los Angeles Trade Technical College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and the census found no course outline system",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 89,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2490,15 +2302,13 @@
    "college": "Saddleback College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and the census's saddleback.curriqunet.com outline printed no SLO heading",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 88,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2579,15 +2389,13 @@
    "college": "West Valley College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and its eLumen catalog is not the catalog its harvest capture names",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 63,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2607,16 +2415,14 @@
    "kind": "outline_reread",
    "college": "San Diego Miramar College",
    "source": "Course outlines (SLOs and objectives)",
-   "reason": "SLOs are loaded with courses left, and no course index for sdccd.curriqunet.com names it",
-   "found_on": "2026-10-12",
+   "reason": "SLOs are loaded with courses left, and the census's sdccd.curriqunet.com outline printed no SLO heading",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 56,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2637,15 +2443,13 @@
    "college": "College of Alameda",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and the census's coa.curriqunet.com outline printed no SLO heading",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 52,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2666,15 +2470,13 @@
    "college": "Los Angeles Harbor College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and the census found no course outline system",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 52,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2695,15 +2497,13 @@
    "college": "Los Angeles Pierce College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and the census found no course outline system",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 52,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2753,15 +2553,13 @@
    "college": "East Los Angeles College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and the census found no course outline system",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 51,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2782,15 +2580,13 @@
    "college": "West Los Angeles College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and the census found no course outline system",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 36,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2840,15 +2636,13 @@
    "college": "Solano Community College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and its eLumen catalog is not the catalog its harvest capture names",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 33,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -3075,16 +2869,14 @@
    "kind": "outline_reread",
    "college": "Berkeley City College",
    "source": "Course outlines (SLOs and objectives)",
-   "reason": "SLOs are loaded with courses left, and the census recorded sign_in at bcc.curriqunet.com",
-   "found_on": "2026-10-12",
+   "reason": "SLOs are loaded with courses left, and the census's bcc.curriqunet.com outline printed no SLO heading",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 26,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -3256,15 +3048,13 @@
    "college": "Merritt College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and the census's mc.curriqunet.com outline printed no SLO heading",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 20,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -3522,15 +3312,13 @@
    "college": "Los Angeles Valley College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and the census found no course outline system",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 14,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -3608,6 +3396,35 @@
    "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)"
   },
   {
+   "area": "programs",
+   "id": "hunt-programs-i1read-pins-not-tried",
+   "key": "hunt-programs-i1read-pins-not-tried",
+   "kind": "programs_item1_pin_untried",
+   "college": "Statewide",
+   "source": "Item 1 free captures 47079691236 (Mt. San Antonio), 47079701898 (Golden West), 47079721352 (San Diego City), 47079732307 (Santa Ana), 47079742587 (Santa Barbara City)",
+   "reason": "12 item 1 pins the capture's site_pins never tried (Mt. San Antonio 5, Golden West 3, San Diego City 1, Santa Ana 1, Santa Barbara City 1), the same fault as College of Marin's 29, and one refused on its heading (Santa Ana 04197: the pinned page is headed 'Computer Science : A.S.-T Degree for Transfer'). A reader fault until shown otherwise.",
+   "examples": [
+    "Mt. San Antonio 11595, 11596, 24402",
+    "Golden West 03911, 11432, 19385",
+    "Santa Ana 04197 (refused on heading), 35217"
+   ],
+   "found_on": "2026-12-03",
+   "recheck_on": "2026-12-05",
+   "owner": "COBI (Programs)",
+   "frees": {
+    "n": 13,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "S768n night run, the 12:12Z firing, 2026-12-03"
+  },
+  {
    "area": "exhibits",
    "id": "hunt-exhibits-nosig-ccc-el-camino-college",
    "kind": "exhibit_no_signal",
@@ -3644,15 +3461,13 @@
    "college": "Los Angeles Mission College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and the census found no course outline system",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 12,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -3699,6 +3514,33 @@
    "rank": null,
    "what_is_unreachable": null,
    "note": "suggested owner in the Programs check: Sky fix 4f (routed, not landed)"
+  },
+  {
+   "kind": "outline_by_hand",
+   "college": "Allan Hancock College",
+   "source": "The course outline of record for LE 351, FTEC 304, WFT 307, ACCT 100, FTEC 302 and 6 more",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (BUSI M1037, BUSI M1251, CRIM M1234)",
+   "found_on": "2026-12-03",
+   "frees": {
+    "n": 11,
+    "what": "courses"
+   },
+   "examples": [
+    "LE 351 (CRIM M1234)",
+    "FTEC 304 (FIRE M1126)",
+    "WFT 307 (FIRE M1020)"
+   ],
+   "from": "kb/status/outline_hunt.json",
+   "recheck_on": "2026-12-10",
+   "owner": "Sam's lightning round",
+   "pillar": "Collect",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_by_hand|Allan Hancock College"
   },
   {
    "area": "exhibits",
@@ -3853,33 +3695,6 @@
    ],
    "pillar": "Collect",
    "from": "kb/_item1_round.py (S765, COBIx's review of #4094, comment 7360780518)"
-  },
-  {
-   "kind": "outline_by_hand",
-   "college": "Allan Hancock College",
-   "source": "The course outline of record for LE 351, FTEC 304, WFT 307, ACCT 100, FTEC 302 and 5 more",
-   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (BUSI M1037, CRIM M1234, FIRE M1020)",
-   "found_on": "2026-12-03",
-   "frees": {
-    "n": 10,
-    "what": "courses"
-   },
-   "examples": [
-    "LE 351 (CRIM M1234)",
-    "FTEC 304 (FIRE M1126)",
-    "WFT 307 (FIRE M1020)"
-   ],
-   "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-10",
-   "owner": "Sam's lightning round",
-   "pillar": "Collect",
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_by_hand|Allan Hancock College"
   },
   {
    "kind": "programs_blocked_site",
@@ -4554,33 +4369,6 @@
    "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
   },
   {
-   "kind": "outline_by_hand",
-   "college": "Cerritos College",
-   "source": "The course outline of record for ACCT 280, CIS 160, SLP 105, ART 189, BCOT 131",
-   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (ARTS M1497, BSOT M1146, BUSI M1006)",
-   "found_on": "2026-12-03",
-   "frees": {
-    "n": 5,
-    "what": "courses"
-   },
-   "examples": [
-    "ACCT 280 (BUSI M1006)",
-    "CIS 160 (ITIS M1329)",
-    "SLP 105 (SLPA M1003)"
-   ],
-   "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-10",
-   "owner": "Sam's lightning round",
-   "pillar": "Collect",
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_by_hand|Cerritos College"
-  },
-  {
    "area": "skyview",
    "found_on": "2026-12-02",
    "recheck_on": "2026-12-09",
@@ -4788,6 +4576,33 @@
     "No source"
    ],
    "key": "outline_by_hand|Cabrillo College"
+  },
+  {
+   "kind": "outline_by_hand",
+   "college": "Cerritos College",
+   "source": "The course outline of record for CIS 160, SLP 105, ART 189, BCOT 131",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (ARTS M1497, BSOT M1146, ITIS M1329)",
+   "found_on": "2026-12-03",
+   "frees": {
+    "n": 4,
+    "what": "courses"
+   },
+   "examples": [
+    "CIS 160 (ITIS M1329)",
+    "SLP 105 (SLPA M1003)",
+    "ART 189 (ARTS M1497)"
+   ],
+   "from": "kb/status/outline_hunt.json",
+   "recheck_on": "2026-12-10",
+   "owner": "Sam's lightning round",
+   "pillar": "Collect",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_by_hand|Cerritos College"
   },
   {
    "kind": "outline_by_hand",
@@ -5157,6 +4972,62 @@
   },
   {
    "area": "programs",
+   "id": "hunt-programs-i1read-own-page-places-none",
+   "key": "hunt-programs-i1read-own-page-places-none",
+   "kind": "programs_item1_places_none",
+   "college": "Statewide",
+   "source": "Item 1 reads 47078673351, 47076892984 and 47059686015",
+   "reason": "3 programs read from their own pinned page whose record places none of the state's listed courses. Fresno City 30874 prints MM 370 to 372 where the state lists MMCTC370 to 372 (another subject code); Allan Hancock 43479 prints HLTH 7001 and 7002 and places neither; Victor Valley 33025 prints all seven listed courses and places none. Named in tests/reader_page_checks_recall_test.py (REVIEWED) and tests/program_requirements_pin_plural_s742_test.py (PINNED_UNREAD). Mt. San Antonio 22161 Radio Broadcasting: On-Air joins them (read 47108482082: 0 of 8 listed courses placed, loaded flagged).",
+   "examples": [
+    "Allan Hancock 43479 Personal Care Attendant",
+    "Fresno City 30874 Maintenance Mechanic",
+    "Victor Valley 33025 Geography A.A.-T"
+   ],
+   "found_on": "2026-12-03",
+   "recheck_on": "2026-12-05",
+   "owner": "COBI (Programs)",
+   "frees": {
+    "n": 4,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)"
+  },
+  {
+   "kind": "outline_by_hand",
+   "college": "Crafton Hills College",
+   "source": "The course outline of record for FIRET 104, RADIOL 112, CIS 121",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (COMP M1105, FIRE M1249, RADT M1035)",
+   "found_on": "2026-12-03",
+   "frees": {
+    "n": 3,
+    "what": "courses"
+   },
+   "examples": [
+    "FIRET 104 (FIRE M1249)",
+    "RADIOL 112 (RADT M1035)",
+    "CIS 121 (COMP M1105)"
+   ],
+   "from": "kb/status/outline_hunt.json",
+   "recheck_on": "2026-12-10",
+   "owner": "Sam's lightning round",
+   "pillar": "Collect",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_by_hand|Crafton Hills College"
+  },
+  {
+   "area": "programs",
    "id": "hunt-programs-rulea-hartnell",
    "key": "hunt-programs-rulea-hartnell",
    "kind": "programs_rule_a_recall",
@@ -5398,35 +5269,6 @@
   },
   {
    "area": "programs",
-   "id": "hunt-programs-i1read-own-page-places-none",
-   "key": "hunt-programs-i1read-own-page-places-none",
-   "kind": "programs_item1_places_none",
-   "college": "Statewide",
-   "source": "Item 1 reads 47078673351, 47076892984 and 47059686015",
-   "reason": "3 programs read from their own pinned page whose record places none of the state's listed courses. Fresno City 30874 prints MM 370 to 372 where the state lists MMCTC370 to 372 (another subject code); Allan Hancock 43479 prints HLTH 7001 and 7002 and places neither; Victor Valley 33025 prints all seven listed courses and places none. Named in tests/reader_page_checks_recall_test.py (REVIEWED) and tests/program_requirements_pin_plural_s742_test.py (PINNED_UNREAD).",
-   "examples": [
-    "Allan Hancock 43479 Personal Care Attendant",
-    "Fresno City 30874 Maintenance Mechanic",
-    "Victor Valley 33025 Geography A.A.-T"
-   ],
-   "found_on": "2026-12-03",
-   "recheck_on": "2026-12-05",
-   "owner": "COBI (Programs)",
-   "frees": {
-    "n": 3,
-    "what": "programs"
-   },
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "pillar": "Build",
-   "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)"
-  },
-  {
-   "area": "programs",
    "id": "hunt-programs-i1read-hancock-viticulture",
    "key": "hunt-programs-i1read-hancock-viticulture",
    "kind": "programs_item1_loader_skip",
@@ -5510,32 +5352,6 @@
    "pillar": "Collect",
    "rank": 35,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "kind": "outline_by_hand",
-   "college": "Crafton Hills College",
-   "source": "The course outline of record for FIRET 104, RADIOL 112",
-   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (FIRE M1249, RADT M1035)",
-   "found_on": "2026-12-03",
-   "frees": {
-    "n": 2,
-    "what": "courses"
-   },
-   "examples": [
-    "FIRET 104 (FIRE M1249)",
-    "RADIOL 112 (RADT M1035)"
-   ],
-   "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-10",
-   "owner": "Sam's lightning round",
-   "pillar": "Collect",
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_by_hand|Crafton Hills College"
   },
   {
    "area": "exhibits",
@@ -5716,15 +5532,13 @@
    "college": "Porterville College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and its eLumen catalog is not the catalog its harvest capture names",
-   "found_on": "2026-10-12",
+   "found_on": "2026-12-03",
    "frees": {
     "n": 2,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -5879,32 +5693,6 @@
    ],
    "pillar": "Build",
    "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
-  },
-  {
-   "kind": "outline_by_hand",
-   "college": "Butte College",
-   "source": "The course outline of record for EH 20",
-   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (AGEH M1074)",
-   "found_on": "2026-12-03",
-   "frees": {
-    "n": 1,
-    "what": "courses"
-   },
-   "examples": [
-    "EH 20 (AGEH M1074)"
-   ],
-   "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-10",
-   "owner": "Sam's lightning round",
-   "pillar": "Collect",
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_by_hand|Butte College",
-   "examples_note": "one item"
   },
   {
    "kind": "outline_by_hand",
@@ -6063,32 +5851,6 @@
    "examples_note": "one item"
   },
   {
-   "kind": "outline_by_hand",
-   "college": "Cosumnes River College",
-   "source": "The course outline of record for HIT 160",
-   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (HEIT M1005)",
-   "found_on": "2026-12-03",
-   "frees": {
-    "n": 1,
-    "what": "courses"
-   },
-   "examples": [
-    "HIT 160 (HEIT M1005)"
-   ],
-   "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-10",
-   "owner": "Sam's lightning round",
-   "pillar": "Collect",
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_by_hand|Cosumnes River College",
-   "examples_note": "one item"
-  },
-  {
    "area": "exhibits",
    "id": "hunt-exhibits-nosig-ccc-cypress-college",
    "kind": "exhibit_no_signal",
@@ -6142,6 +5904,32 @@
     "No source"
    ],
    "key": "outline_by_hand|Cypress College",
+   "examples_note": "one item"
+  },
+  {
+   "kind": "outline_by_hand",
+   "college": "De Anza College",
+   "source": "The course outline of record for ACCT 67",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (BUSI M1343)",
+   "found_on": "2026-12-03",
+   "frees": {
+    "n": 1,
+    "what": "courses"
+   },
+   "examples": [
+    "ACCT 67 (BUSI M1343)"
+   ],
+   "from": "kb/status/outline_hunt.json",
+   "recheck_on": "2026-12-10",
+   "owner": "Sam's lightning round",
+   "pillar": "Collect",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_by_hand|De Anza College",
    "examples_note": "one item"
   },
   {
@@ -7910,11 +7698,11 @@
    "kind": "programs_unlanded_branch",
    "college": "Statewide",
    "source": "Item 1's paid read: one branch per college, claude/s768n-item1-<slug>, from main",
-   "reason": "Each college takes a free capture, then a paid read of the programs its capture_preview.json lists under would_extract, then step=load. 39 records at six colleges are live (19,172 to 19,211, 2026-12-03) and land in #4115. Six free captures were started at 10:00Z on 2026-12-03 and 19 colleges are not started. It leaves when every item 1 college is read and its land PR merges",
+   "reason": "Each college takes a free capture, then a paid read of the pinned programs its capture_preview.json lists under would_extract, then step=load. 39 records at six colleges are live (19,172 to 19,211) and land in #4115. A second land PR is owed for the 12:12Z firing's reads: Mt. San Antonio 22161 (load 47110736784) and Santa Ana 10565, 24362, 32272 and 43223 (load 47110744898) and San Diego City 39358 (load 47110740951) are live with receipts on their branches. Six more free captures were started at 12:45Z on 2026-12-03 and 14 colleges are not started. It leaves when every item 1 college is read and its land PR merges",
    "examples": [
-    "landed: Bakersfield 9, Victor Valley 14, Napa Valley 2, Cabrillo 6, Fresno City 3, Allan Hancock 5 (#4115)",
-    "captures to read: Mt. San Antonio 47079691236, Golden West 47079701898, Rio Hondo 47079711858, San Diego City 47079721352, Santa Ana 47079732307, Santa Barbara City 47079742587",
-    "19 colleges not started (Foothill after its outline reread; the three RCCD colleges and the Coast district one at a time)"
+    "landed in #4115: Bakersfield 9, Victor Valley 14, Napa Valley 2, Cabrillo 6, Fresno City 3, Allan Hancock 5",
+    "live, land PR owed: Mt. San Antonio 1, Santa Ana 4, San Diego City 4 (39358 and three older filed records, 22333, 22352 and 38732) (branches claude/s768n-item1-mtsac, -santaana, -sandiegocity)",
+    "captures to read: Foothill 47108610400, Moreno Valley 47108620916, Orange Coast 47108631374, Imperial Valley 47108642130, Cuesta 47108653735, San Diego Miramar 47108664389"
    ],
    "found_on": "2026-12-02",
    "owner": "The CPL queue (nightly)",
