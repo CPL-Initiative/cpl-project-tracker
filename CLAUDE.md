@@ -477,8 +477,8 @@ against, and the toggle history are in
 - **Always watch PRs.** Subscribe to activity and follow through — fixing
   small/clear issues, asking when ambiguous — until merged or closed.
 - **The COBIx merge workflow merges; sessions do not (Sam, 2026-12-03, 11:30 AM PT, with `MERGE_BOT_TOKEN`).**
-  `cobix-merge.yml` sweeps at :07 and :37, after each JS tests run and after each cobi-cto comment; never race it with
-  a session merge. A session posts "Ready for COBIx review on <head SHA>" once `test` passes on its head, and names
+  `cobix-merge.yml` sweeps on each cobi-cto comment, each session Ready comment and each JS tests run, with a backstop
+  cron; never race it with a session merge. A session posts "Ready for COBIx review on <head SHA>" once `test` passes on its head, and names
   to Sam any cleared PR the workflow holds (funding figures for colleges, `hold`); a migration PR merges on COBIx's No blockers (Sam, 12:59 PM PT).
 - **Every PR merges on its gates, as it stands; Sam's review is not a gate (2026-05-30; Sam, 2026-12-03).** A
   tracker PR merges, in arrival order, once `test` succeeded on its current head and the newest `cobi-cto` `<!-- cobix -->`
