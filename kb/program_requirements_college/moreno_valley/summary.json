@@ -2,10 +2,10 @@
  "college": "Moreno Valley College",
  "programs": 149,
  "with_closed_list": 144,
- "found": 141,
- "extracted": 141,
+ "found": 145,
+ "extracted": 144,
  "errors": 0,
- "passed_machine_checks": 135,
+ "passed_machine_checks": 138,
  "failed": {
   "coverage": 2,
   "invented": 0,
@@ -13,118 +13,19 @@
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 0.07,
- "cost_usd_filed": 9.62,
- "cost_per_program": 0.0682,
- "extract_calls": 2,
+ "cost_usd_run": 0.16,
+ "cost_usd_filed": 9.79,
+ "cost_per_program": 0.068,
+ "extract_calls": 3,
  "extract_failed": [],
  "not_found": [
-  {
-   "control_number": "30152",
-   "title": "Administration of Justice/Law Enforcement Basic Peace Officer Academy Intensive",
-   "award": "A.S. Degree",
-   "near_miss": {
-    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4458",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 1.0,
-    "body": 1.0,
-    "content": 1.0,
-    "net": 0,
-    "listed": 1,
-    "why": "coarse net: the page's code tokens name 0 of 1 listed courses",
-    "error": null,
-    "chars": {
-     "body": 3311,
-     "content": 3311,
-     "tabs": 0
-    },
-    "tab_panels": [],
-    "page_checks": true
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "37393",
-   "title": "Fire Service Leadership",
-   "award": "A.S. Degree",
-   "near_miss": {
-    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4521",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 1.0,
-    "body": 1.0,
-    "content": 1.0,
-    "net": 1,
-    "listed": 14,
-    "why": "coarse net: the page's code tokens name 1 of 14 listed courses",
-    "error": null,
-    "chars": {
-     "body": 2968,
-     "content": 2968,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
   {
    "control_number": "37431",
    "title": "Fire Service Leadership",
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
    "near_miss": {
     "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4521",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 1.0,
-    "body": 1.0,
-    "content": 1.0,
-    "net": 1,
-    "listed": 14,
-    "why": "coarse net: the page's code tokens name 1 of 14 listed courses",
-    "error": null,
-    "chars": {
-     "body": 2968,
-     "content": 2968,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "38458",
-   "title": "Administration of Justice/Law Enforcement Basic Peace Officer Modular Academy",
-   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-   "near_miss": {
-    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4459",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 1.0,
-    "body": 1.0,
-    "content": 1.0,
-    "net": 0,
-    "listed": 3,
-    "why": "coarse net: the page's code tokens name 0 of 3 listed courses",
-    "error": null,
-    "chars": {
-     "body": 4260,
-     "content": 4260,
-     "tabs": 0
-    },
-    "tab_panels": []
+    "why": "the reconcile entry's site_pages pin is refused: the pinned page's heading ('Fire Service Leadership - Associate of Science Degree and Certificate of Achievement - MAS895/C/MCE895') does not print the program's title, or prints another award"
    },
    "status": "Active"
   },
@@ -134,27 +35,10 @@
    "award": "A.S. Degree",
    "near_miss": {
     "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4459",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 1.0,
-    "body": 1.0,
-    "content": 1.0,
-    "net": 0,
-    "listed": 3,
-    "why": "coarse net: the page's code tokens name 0 of 3 listed courses",
-    "error": null,
-    "chars": {
-     "body": 4260,
-     "content": 4260,
-     "tabs": 0
-    },
-    "tab_panels": []
+    "why": "the reconcile entry's site_pages pin is refused: the pinned page's heading ('Administration of Justice/Law Enforcement Basic Peace Officer Modular Academy - Associate of Science Degree and Certificate of Achievement - MAS922/C/MCE922') does not print the program's title, or prints another award"
    },
    "status": "Active"
   }
  ],
- "run": "46828595361"
+ "run": "47280167938"
 }
