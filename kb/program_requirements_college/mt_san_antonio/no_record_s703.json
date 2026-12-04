@@ -1,7 +1,7 @@
 {
- "_readme": "S703 (worker levers for SkyDovekie), census lever 9 (Mt. San Antonio College, page not found, 28). Capture 44744647809 read these programs as not_found or page_claimed. Free page read 45029764686 printed each near-miss page, each claimed program's first candidate and an index page. Each program is filed here as a named gap with one reason. The state's lists were not read in this session (the coci_program_courses read goes to the conductor). No model call, no Supabase write. S759 (2026-12-01): 24284 Computer Systems Technology left this file. Capture 46590016735 binds it to its own page, so the filed capture no longer reads it with no page; it has no record yet and waits for a read. 27 programs remain.",
+ "_readme": "S703 (worker levers for SkyDovekie), census lever 9 (Mt. San Antonio College, page not found, 28). Capture 44744647809 read these programs as not_found or page_claimed. Free page read 45029764686 printed each near-miss page, each claimed program's first candidate and an index page. Each program is filed here as a named gap with one reason. The state's lists were not read in this session (the coci_program_courses read goes to the conductor). No model call, no Supabase write. S759 (2026-12-01): 24284 Computer Systems Technology left this file. Capture 46590016735 binds it to its own page, so the filed capture no longer reads it with no page; it has no record yet and waits for a read. 27 programs remain. S773n (2026-12-04): 22161 Radio Broadcasting: On-Air left this file. Item 1's paid read 47108482082 filed a record for it from its pinned page (load 47110736784, live at bar 10: it places 0 of the 8 listed courses), so it is a low record with its flags, no longer a named gap. 26 programs remain.",
  "college": "Mt. San Antonio College",
- "written": "2026-12-01T09:41:46Z",
+ "written": "2026-12-04T06:40:00Z",
  "capture": "44744647809",
  "page_read": "45029764686",
  "reasons": {
@@ -82,20 +82,6 @@
    "capture_method": "not_found",
    "reason": "no_own_page",
    "why": "No page the capture read names the program, and the index this read printed links none."
-  },
-  {
-   "control_number": "22161",
-   "title": "Radio Broadcasting: On-Air",
-   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-   "capture_method": "not_found",
-   "page": "https://catalog.mtsac.edu/programs/programsaz/radio-broadcasting/audio-media-certificate/",
-   "page_title": "Audio Media (Certificate N0948)",
-   "coarse_net": "0 of 8",
-   "page_coverage": 0.875,
-   "reason": "page_held_by_another_program",
-   "held_by": "22160",
-   "held_by_title": "Audio Media",
-   "why": "The page is 22160 Audio Media's, a program the state lists beside this one, which holds it."
   },
   {
    "control_number": "24056",
