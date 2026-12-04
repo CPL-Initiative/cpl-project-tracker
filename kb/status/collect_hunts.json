@@ -11,7 +11,7 @@
    "courses": 49406,
    "credentials": 1107,
    "other": 1406,
-   "programs": 1621
+   "programs": 1736
   },
   "kinds": {
    "cr_map_cr_id": {
@@ -54,6 +54,10 @@
     "rows": 1,
     "frees": 189
    },
+   "programs_item1_pin_untried": {
+    "rows": 2,
+    "frees": 175
+   },
    "programs_reader_fault": {
     "rows": 1,
     "frees": 137
@@ -73,10 +77,6 @@
    "programs_addenda_unread": {
     "rows": 1,
     "frees": 71
-   },
-   "programs_item1_pin_untried": {
-    "rows": 3,
-    "frees": 79
    },
    "programs_item1_page_not_found": {
     "rows": 18,
@@ -113,6 +113,10 @@
    "programs_item1_other_college_page": {
     "rows": 1,
     "frees": 21
+   },
+   "programs_item1_pin_refused_heading": {
+    "rows": 1,
+    "frees": 19
    },
    "programs_item1_short_listing": {
     "rows": 1,
@@ -2235,6 +2239,35 @@
   },
   {
    "area": "programs",
+   "id": "hunt-programs-i1read-pins-not-tried-s773n",
+   "key": "hunt-programs-i1read-pins-not-tried-s773n",
+   "kind": "programs_item1_pin_untried",
+   "college": "Statewide",
+   "source": "The filed captures of the colleges holding an item 1 pin (kb/_item1_round.py a_pins), read on main on 2026-12-04; first seen at the item 1 free captures of 2026-12-03 and 2026-12-04",
+   "reason": "A capture named few of the pins it was handed. Measured on main's filed captures on 2026-12-04 (the S773n 13:12Z firing): of 246 pins handed, the capture's site_pins names 79 and leaves 167 out; 163 of the 167 are programs with no closed course list, which site_pinned() in kb/_program_requirements_college.py passes over and wrote nothing of, and 4 are pins newer than the filed capture (Norco 30056, College of the Desert 38978, Pasadena City 36782, San Jose City 18738). The account is fixed in claude/s773n-pins-passed-over: every passed-over pin has a line in site_pins (passed_over: no_closed_list or not_in_programs) and the title-and-award lookup's answer joins it, with whether the page it found is the pinned one. No record moves. What is still owed is the read: the lookup reads these programs and does not look at the pin. Of the 163 it found 17 at the pinned page (filed), refused 14 at the pinned page as page_shared_by_awards (the page prints two awards and both programs are pinned to it), answered 117 'no page read names it by title and award' though a person pinned a page, 7 'two pages name it', 7 not_searched under the self-test floor (Imperial Valley 4, Cuesta 3) and 1 title_has_no_words. Next, a PR with a second reader and its own self-recall test (it changes the lookup's matcher): the lookup takes a pin as the person's call for the page, so a pinned page whose heading prints the title is found at a low bar, a pin picks between two pages that name the program, and a page shared by awards is given to each program pinned to it. It leaves when a capture after that PR reads each pinned no-closed-list program or names why not. Folded in: hunt-programs-i1read-pins-not-tried (the 12 pins of the 2026-12-03 captures and College of Marin's 29, the same cause).",
+   "examples": [
+    "Norco 30096 and 30097, both pinned to the page headed 'Construction Technology - Associate of Science Degree and Certificate of Achievement - NAS532/C/NCE532': page_shared_by_awards",
+    "Allan Hancock 05844, 05845, 05862: pinned, 'no page read names it by title and award'",
+    "Modesto 06692 and 32773; Mt. San Antonio 36041 and 37314: 'two pages name it'"
+   ],
+   "found_on": "2026-12-04",
+   "recheck_on": "2026-12-08",
+   "owner": "COBI (Programs)",
+   "frees": {
+    "n": 146,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "S773n night run, 2026-12-04 (docs/session_773_handoff.md, Night run (S773n))"
+  },
+  {
+   "area": "programs",
    "id": "hunt-programs-rulea-heading-forms",
    "key": "hunt-programs-rulea-heading-forms",
    "kind": "programs_reader_fault",
@@ -2923,35 +2956,6 @@
    "key": "outline_reread|East Los Angeles College"
   },
   {
-   "area": "programs",
-   "id": "hunt-programs-i1read-pins-not-tried-s773n",
-   "key": "hunt-programs-i1read-pins-not-tried-s773n",
-   "kind": "programs_item1_pin_untried",
-   "college": "Statewide",
-   "source": "Item 1 free captures 47108610400 (Foothill), 47108620916 (Moreno Valley), 47108631374 (Orange Coast), 47108642130 (Imperial Valley), 47108653735 (Cuesta), 47108664389 (San Diego Miramar)",
-   "reason": "26 of these six colleges' 35 item 1 pins are absent from the capture's site_pins, though site_pin_entries hands the capture all 35 (Foothill 11, Orange Coast 4, Imperial Valley 4, Cuesta 3, San Diego Miramar 3, Moreno Valley 1). Imperial Valley's and San Diego Miramar's site_pins is null. Two more were refused on the page's heading: Foothill 40239 and 40240, pinned to the page headed 'Communication Studies'. The same fault as College of Marin's 29 and the 12 of hunt-programs-i1read-pins-not-tried: a reader fault until shown otherwise. It leaves when a capture tries each pin. Cause read on 2026-12-04 (the 08:12Z firing): site_pinned() in kb/_program_requirements_college.py passes over a pinned program that has no closed course list (`if not prog or not prog.get(\"closed_list\"): continue`) and writes no account of it, so the pin is absent from site_pins, and site_pins is null when every pin is passed over. All 7 pins absent at that firing's first six captures are such programs (each appears under catalog_lookup): Antelope Valley 44807, Coastline 20391, Las Positas 38875 and 44894, Norco 30096, 30097 and 30101. The title-and-award lookup found Las Positas's two at their pinned pages and both loaded; the other five stay unread, as do Modesto's 2, Lake Tahoe's 1 and Riverside City's 1 (site_pins null). The fix (a follow-up PR, with a second reader, since it changes shared reader code): account for each passed-over pin with its reason, and bind a no-closed-list pin on its heading alone at a low bar.",
-   "examples": [
-    "Foothill 06011",
-    "Imperial Valley 19060",
-    "San Diego Miramar 05078"
-   ],
-   "found_on": "2026-12-04",
-   "recheck_on": "2026-12-08",
-   "owner": "COBI (Programs)",
-   "frees": {
-    "n": 37,
-    "what": "programs"
-   },
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "pillar": "Collect",
-   "from": "S773n night run, 2026-12-04 (docs/session_773_handoff.md, Night run (S773n))"
-  },
-  {
    "kind": "outline_reread",
    "college": "West Los Angeles College",
    "source": "Course outlines (SLOs and objectives)",
@@ -3597,6 +3601,35 @@
   },
   {
    "area": "programs",
+   "id": "hunt-programs-i1read-pins-refused-on-heading",
+   "key": "hunt-programs-i1read-pins-refused-on-heading",
+   "kind": "programs_item1_pin_refused_heading",
+   "college": "Statewide",
+   "source": "The filed captures of the colleges holding an item 1 pin, read on main on 2026-12-04 (the S773n 13:12Z firing)",
+   "reason": "19 pins a filed capture tried and refused because the pinned page's heading does not print the program's title, or prints another award: Fresno City 6 (the heading adds 'Formerly ...' and a major number), Moreno Valley 4 (one page headed with two awards), College of the Sequoias 2 (the award leads: 'Associate of Science in ...'), Foothill 2 (a department page, 'Communication Studies'), and one each at Allan Hancock, Mt. San Antonio, Palomar, San Diego City and Santa Ana. A different cause from the passed-over pins (hunt-programs-i1read-pins-not-tried-s773n), which named Santa Ana 04197 and Foothill 40239 and 40240 before its rewrite. Some of these captures are older than #4175 (San Diego City 39358, headed ': City') and some of these programs have since been read another way (Moreno Valley 37393 and 38458, Palomar 36802, Sequoias 10048 are loaded), so the count is of filed accounts, not of programs still unread. Next: a fresh capture's account at each college, then the heading forms that remain go to rule A's heading test with hunt-programs-rulea-heading-forms. It leaves when each of the 19 binds, is loaded another way, or is refused for a reason a person has read.",
+   "examples": [
+    "Fresno City 13639: 'Child Development - Formerly Associate Teacher, Certificate of Achievement - Major #5618'",
+    "College of the Sequoias 20064: 'Certificate of Achievement in Graphic Communication Design'",
+    "Santa Ana 04197: 'Computer Science : A.S.-T Degree for Transfer'"
+   ],
+   "found_on": "2026-12-04",
+   "recheck_on": "2026-12-11",
+   "owner": "COBI (Programs)",
+   "frees": {
+    "n": 19,
+    "what": "programs (filed accounts; some since loaded)"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "S773n night run, the 13:12Z firing, 2026-12-04 (the second reader of #4179)"
+  },
+  {
+   "area": "programs",
    "id": "hunt-programs-item1-short-listing",
    "key": "programs_item1_short_listing|statewide",
    "kind": "programs_item1_short_listing",
@@ -3915,35 +3948,6 @@
    ],
    "pillar": "Collect",
    "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)"
-  },
-  {
-   "area": "programs",
-   "id": "hunt-programs-i1read-pins-not-tried",
-   "key": "hunt-programs-i1read-pins-not-tried",
-   "kind": "programs_item1_pin_untried",
-   "college": "Statewide",
-   "source": "Item 1 free captures 47079691236 (Mt. San Antonio), 47079701898 (Golden West), 47079721352 (San Diego City), 47079732307 (Santa Ana), 47079742587 (Santa Barbara City)",
-   "reason": "12 item 1 pins the capture's site_pins never tried (Mt. San Antonio 5, Golden West 3, San Diego City 1, Santa Ana 1, Santa Barbara City 1), the same fault as College of Marin's 29, and one refused on its heading (Santa Ana 04197: the pinned page is headed 'Computer Science : A.S.-T Degree for Transfer'). A reader fault until shown otherwise.",
-   "examples": [
-    "Mt. San Antonio 11595, 11596, 24402",
-    "Golden West 03911, 11432, 19385",
-    "Santa Ana 04197 (refused on heading), 35217"
-   ],
-   "found_on": "2026-12-03",
-   "recheck_on": "2026-12-05",
-   "owner": "COBI (Programs)",
-   "frees": {
-    "n": 13,
-    "what": "programs"
-   },
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "pillar": "Build",
-   "from": "S768n night run, the 12:12Z firing, 2026-12-03"
   },
   {
    "area": "exhibits",
