@@ -77,16 +77,18 @@ checkpoint)*. Guards `tests/csr_list.test.js`, `tests/csr_list_panel.test.js`, `
 `tests/csr_local_subjects.test.js`. **Sync:** `phase-1e-sync.yml` is manual, and a code change lands with its re-mint.
 **Subjects job 6 (S771; Sam approved all 130 codes Dec 3, 12:36 PM PT, `d-subjects-job6-approved-sam-2026-12-03`).**
 **LIVE (#4142, S771):** `kb/_build_local_subject_titles.py` gives every code with no printed heading a generated title,
-chipped Generated on Subjects, and the code leaves the to-check queue (Sam, 12:36 PM PT). **OPEN (#4140, head
-`1148b29c`, main merged in for the `.apply` conflict with the Butte migration #4141):** his job 6 saves, 77 guarded
-UPDATEs and 131 INSERTs (54 land), exact declared 131; **DECIDED** (S771) the guarded UPDATE adds his approved titles to
-his 77 title-less saves. COBIx cleared it; it goes ready once `test` passes and the workflow merges it.
-**READY, no PR (`claude/subjects-job6-held`, `6551fc80`): Sam's three held codes (2:56 PM PT):** Glendale AD ST to ADST
-(13 courses ADDS to COUN), LATTC DEISLTK and DIESEL to DIESLTK (38 courses, mint routing AUTO to DIES); cohort
-`subjects-s771-held@bot`, exact 3, its own rollback; Glendale ADST's displayed title becomes *Addiction Studies*. It
-opens after #4140 merges and its apply runs. CCSF LIS keeps BSKL over the "common blank" line (Sam, 2:56 PM PT).
-**IN FLIGHT (`claude/subjects-not-read-hunt`):** a code the reader did not read stays counted in one reader hunt row
-with a recheck date (Sam, 2:56 PM PT, item 3), with COBIx's two notes on #4142.
+chipped Generated on Subjects, and the code leaves the to-check queue (Sam, 12:36 PM PT). **LIVE (#4140, merged 2026-12-03, apply run 47229833665):** his job 6 saves, 77 guarded UPDATEs and 131 INSERTs
+(54 land), exact declared 131; **DECIDED** (S771) the guarded UPDATE adds his approved titles to his 77 title-less saves.
+**LIVE (#4150, S772; supabase-migrate run 47244845103, receipt
+`kb/receipts/migration_s771_subjects_job6_held_47244845103.json`, cohort_rows 3): Sam's three held codes (2:56 PM PT).**
+Live SELECT 2026-12-04: `kb_curation` holds 3 rows under `subjects-s771-held@bot`: Glendale AD ST to COUN (13 courses
+ADDS to COUN; its title shows *Addiction Studies*), LATTC DEISLTK and DIESEL to DIES (38 courses). Undo: delete by that
+cohort. CCSF LIS keeps BSKL over the "common blank" line (Sam, 2:56 PM PT).
+**LIVE (#4147, merged 2026-12-04):** a code the reader did not read stays counted under its generated title, in one
+reader hunt row with a recheck date (Sam, 2:56 PM PT, item 3).
+**Pitfall (#4149, S772, `p-test-reads-nightly-rebuilt-status-s772`):** a test that reads a file main rebuilds
+(`kb/status/local_subject_titles.json`) goes red when the generator changes; `tests/commons_card_format.test.js` F3
+builds its own fixture now.
 **NEXT:** (1) the C3 reader misses: Bakersfield's catalog index "Art - ART"; Marin read from the 2024-25 PDF, not the
 2026-27 eLumen catalog; (2) the C4 ruling: HUMA M10AA..M10BK, M1001 and M10BH saved as a discipline ruling
 (Counseling/Human Services), never a `validated_at` PATCH (#3447), after checking whether any other college's members

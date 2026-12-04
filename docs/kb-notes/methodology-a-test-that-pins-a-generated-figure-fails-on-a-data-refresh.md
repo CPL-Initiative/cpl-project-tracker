@@ -1,7 +1,7 @@
 ---
 title: A test that pins a figure from a regenerated artifact fails on a data refresh, not on a defect
 created: 2026-09-17
-updated: 2026-12-01
+updated: 2026-12-04
 tags: [methodology, testing, funding, daily-pipeline]
 kb-status: published
 obsidian-folder: cpl-project-tracker/kb-notes
@@ -12,6 +12,7 @@ related:
 artifacts:
   - tests/cpl_funding_measure_picker.test.js
   - tests/cpl_funding_metric_pin.test.js
+  - tests/commons_card_format.test.js
   - cpl_funding_performance.js (regenerated daily)
   - tests/csr_quarterly_probe_test.py
   - kb/reference/csr_quarterly_baseline.json
@@ -164,3 +165,11 @@ with it. A fix split across two PRs can deadlock, each red on the failure the ot
 `main` in one PR. And a red `main` is a stop for new load PRs (Sam, 2026-12-01), so a figure pinned to live data
 blocks the data work itself, which is the strongest reason to pin a fixture.
 
+## A sixth instance: a generator change, not a data day (2026-12-04, S772)
+
+`tests/commons_card_format.test.js` F3 read `kb/status/local_subject_titles.json`, which main rebuilds nightly. #4142
+changed the generator itself (a code with no printed heading gets a generated title and leaves the Subjects queue), so
+the next rebuild moved the file and `main` went red with no change to the test or the view. #4149 gives F3 its own
+fixture. The trigger differs from the five above, a code change in a different PR rather than fresh data, and the rule
+is the same: a test that reads a file main rebuilds is coupled to every PR that touches that file's generator, so it
+reads a fixture it owns (`p-test-reads-nightly-rebuilt-status-s772`).

@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-03T04:13:38Z",
-  "session": 768,
-  "moniker": "SkyBilby",
+  "written_at": "2026-12-04T03:00:26Z",
+  "session": 772,
+  "moniker": "SkyQuokka",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_768_handoff.md",
+  "handoff": "docs/session_773_handoff.md",
   "next_step": {
-    "title": "Merge the first item of the Programs lightning round",
-    "text": "Update pull request 4094 from main and merge it on the reviewer's clear verdict, then 4096 (Mt. SAC outlines), then open the paid read's records pull request from its own branch. Hunt rows are rechecked on Dec 9."
+    "title": "Land the waiting paid-read records",
+    "text": "Open the second land pull request for the nine paid-read records at Mt. San Antonio, Santa Ana and San Diego City, then follow the reviewer's plan: pull requests 6, 12 and 16. Hunt rows are rechecked on Dec 9."
   },
   "calls": [
     {
@@ -337,6 +337,10 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-04T02:45:00Z",
+      "text": "The program display rebuild ran on main (run 47251765331) after the noncredit chip's second part merged (4148, 4153): 19,182 of 19,344 statements written, 162 with no live row. Cabrillo's two accounting programs both show their exam credit now."
+    },
     {
       "at": "2026-12-03T04:20:00Z",
       "text": "SkyView's mapping batch 1 merged (4105), and the false Citrus copies of College of the Desert courses were dropped (4108). The re-mint evidence hold became a Collect hunt row with an owner and a Dec 9 recheck."
@@ -1417,16 +1421,23 @@
       "complete": 15758,
       "colleges": 118,
       "gaps_noted": 2148
+    },
+    {
+      "day": "2026-12-04",
+      "active": 20282,
+      "complete": 15758,
+      "colleges": 118,
+      "gaps_noted": 2148
     }
   ],
   "next_run": {
     "name": "CPL Queue",
     "every_hours": 1,
-    "at": "2026-12-03T06:12:00Z"
+    "at": "2026-12-04T06:12:00Z"
   },
   "harvest": {
-    "day": "2026-12-03",
-    "gaps": 2976,
+    "day": "2026-12-04",
+    "gaps": 2954,
     "parts": {
       "links": {
         "catalog": [
@@ -1447,21 +1458,21 @@
         20282
       ],
       "coci": [
-        17631,
+        17677,
         20282
       ],
       "outcomes": {
         "slo": [
-          36298,
+          37282,
           88736
         ],
         "plo": [
-          17631,
+          17677,
           20282
         ]
       },
       "careers": [
-        16663,
+        16709,
         20282
       ]
     }

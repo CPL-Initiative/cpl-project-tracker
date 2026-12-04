@@ -1,7 +1,8 @@
 ---
 title: CI and merge machinery — Decisions & Lessons
 date: 2026-12-01
-prs: [4011, 4027, 4028, 4032, 4042, 4043, 4045, 4046, 4047, 4048, 4052, 4053, 4054, 4056, 4058, 4061, 4138, 4139, 4144]
+updated: 2026-12-04
+prs: [4011, 4027, 4028, 4032, 4042, 4043, 4045, 4046, 4047, 4048, 4052, 4053, 4054, 4056, 4058, 4061, 4138, 4139, 4144, 4148, 4149, 4151, 4154]
 tags: [lessons, ci, merge, branch-policy, cobix, testing, migrations]
 artifacts:
   - .github/workflows/js-tests.yml
@@ -203,3 +204,26 @@ replaces the relay in #4146 (closed).
   `blocked` PR.
 - **Name the events, never the cron's minutes.** The cron is a backstop; a doc that cites its minutes as the schedule
   tells a session to wait for a clock the events already beat.
+
+## S772 (SkyQuokka, 2026-12-04): a test that read main's rebuilt file, the Ready comment sweep, a pinned-words conflict
+
+Sam's session; the merges were the COBIx workflow's.
+
+**What landed.** #4149 (`fixes-main`), #4151 (the merge-delay audit), #4154 (`CLAUDE.md`'s merge line names the
+events), #4150 (the held Subjects codes), #4148 and #4153 (noncredit chip PR B and its page), #4156 (the display run on
+its receipt), #4152 (the ESL monthly pass), and the carried #4122, #4120 and #4145; #4121 closed as superseded.
+
+**Lessons.**
+
+- **A test must not assert on a file main rebuilds.** `tests/commons_card_format.test.js` F3 read
+  `kb/status/local_subject_titles.json`, which the nightly build rewrites; #4142 changed its generator (generated titles
+  leave the Subjects queue), so main went red with no test-side change. #4149 gives F3 its own fixture. A test reads a
+  fixture it owns, or the generator's output for a fixed input, never the committed product of a rebuild
+  (`p-test-reads-nightly-rebuilt-status-s772`).
+- **The Ready comment merges in minutes.** With #4151 a session's "Ready for COBIx review on <head SHA>" comment starts
+  a sweep: #4149 went from Ready to merged in 2m45s, #4150 in 1m22s, #4156 in about 3 minutes
+  (`f-ready-comment-sweep-merges-in-minutes-s772`). Post the comment once `test` passes on the head; never wait for the
+  backstop cron.
+- **Resolve only the conflicting hunks on a PR that pins Sam's words.** Merging `main` into #4148 and repairing #4122
+  (whose text quotes his Dec 3 rulings verbatim), the session took `main`'s side only where the hunks collided and left
+  every quoted line byte-for-byte; a resolution that rewords a pinned quote launders his words into the session's.
