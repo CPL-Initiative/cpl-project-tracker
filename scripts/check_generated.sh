@@ -40,10 +40,9 @@ commons_data_left_to_main() {
   hit=$(git diff --cached --name-only "$mb" -- kb/status/commons_data.json kb/status/commons_data_programs kb/status/priority_items.json kb/status/collect_hunts.json)
   [ -z "$hit" ] && return 0
   echo "$(echo "$hit" | wc -l) Commons data file(s) changed on this branch; .github/workflows/commons-data-main.yml builds them after each merge"
-  echo "fix: git fetch origin main && git merge origin/main, then (a conflict on these files included)"
-  echo "  git checkout --no-overlay origin/main -- kb/status/commons_data.json kb/status/commons_data_programs"
-  echo "  and for kb/status/priority_items.json (main builds it too): git checkout origin/main -- kb/status/priority_items.json, or git rm -q --cached kb/status/priority_items.json while main has none"
-  echo "  and for kb/status/collect_hunts.json (main builds it too, Sam 2026-12-03): git checkout origin/main -- kb/status/collect_hunts.json"
+  # Sam, 2026-12-03, 5:30 AM PT: no main merge to clear it. The PR diff is read from the merge base, so the copy that
+  # clears it is the merge base's (main's newer copy would still read as a change).
+  echo 'fix (restore the copy main had at the branch point; no main merge): git reset -q "$(git merge-base origin/main HEAD)" -- kb/status/commons_data.json kb/status/commons_data_programs kb/status/priority_items.json kb/status/collect_hunts.json, then commit'
   return 1
 }
 run "Commons data left to main" "commons_data_left_to_main"

@@ -3,15 +3,17 @@
 
 The ask, in session 2026-12-01: "When a PR has green required checks and a cobi-cto 'No blockers' comment on its
 head, it merges on its own (squash)" and "Its No blockers carries over to a new head that only merges main." The
-merge rule it carries out is Sam's of 2026-11-30 (every tracker PR merges on a green `test` and a `cobi-cto`
-`<!-- cobix -->` "No blockers" comment naming its current head; CLAUDE.md, Branch policy).
+merge rule it carries out is Sam's of 2026-11-30 as his rulings of 2026-12-03 (5:23 and 5:30 AM PT) extend it: a
+cleared PR merges as it stands, without a main merge first, and the verdict carries over a head that only merged main
+or rebuilt the generated status files (CLAUDE.md, Branch policy).
 
 A PR merges (squash, pinned to its head SHA) when every one of these holds:
-  - it is open, not a draft, based on main, and GitHub reads it `clean` or `unstable`;
+  - it is open, not a draft, based on main, and GitHub reads it `clean`, `unstable` or `behind` (never `dirty` or
+    `blocked`); GitHub refuses a merge that really conflicts, and CI on main after each merge catches anything else;
   - the `test` check succeeded on its head;
   - the newest `cobi-cto` (a User) `<!-- cobix -->` comment, never edited, carries one line
     `Verdict: No blockers on <40-hex>` naming the head, or one of the PR's commits whose own change equals the head's
-    (the newer head only merged main; scripts/pr_change_same.py);
+    (the newer head only merged main or rebuilt the generated status files; scripts/pr_change_same.py);
   - its head is in this repository; no reviewer's latest review requests changes;
   - no funding figures published to colleges (the funding-to-colleges label, or the public funding pages), the one
     act that waits for Sam (2026-12-01, 5:17 AM PT); no `hold` label;
@@ -51,7 +53,9 @@ MARK = "<!-- cobix -->"
 # else in a body never counts, so "1. Blocker: the earlier No blockers on X no longer holds" reads as no verdict.
 VERDICT = re.compile(r"^Verdict: (No blockers on ([0-9a-f]{40})|Blockers)\s*$", re.M)
 FENCE = re.compile(r"^[ \t]*(```|~~~).*?^[ \t]*\1[^\n]*$", re.M | re.S)
-MERGEABLE = {"clean", "unstable"}
+# Sam, 2026-12-03, 5:30 AM PT (r-merge-cleared-prs-as-is-sam-2026-12-03): "Merge cleared PRs as they stand ... Don't
+# merge main into it first." `behind` merges; `dirty` (a real conflict) and `blocked` never do.
+MERGEABLE = {"clean", "unstable", "behind"}
 # Sam, 2026-12-01, 5:17 AM PT (r-only-funding-waits-for-sam-sam-2026-12-01): only funding figures published to
 # colleges wait for him. A migration apply and a delete of college- or person-entered data merge on the check like
 # everything else, behind the safety nets (docs/reference/branch_policy.md, *Data writes: the safety nets*).
@@ -134,7 +138,7 @@ def changes_requested(reviews: list[dict]) -> str | None:
 def decide(pr: dict, test_ok: bool, comments: list[dict], files: list, main_red: bool, carried,
            reviews: list[dict] = (), commits: list[str] = (), full_ok: bool = False) -> tuple[bool, str]:
     """Whether to merge, and why. `files` are pulls/N/files entries (or bare names); `carried(sha)` says whether the
-    head only merged main after `sha`; `commits` are the PR's commit SHAs; `full_ok` says a full-mode `test` (every
+    head only merged main or rebuilt generated status files after `sha`; `commits` are the PR's commit SHAs; `full_ok` says a full-mode `test` (every
     lints shard, all six) passed on the head."""
     files = [f if isinstance(f, dict) else {"filename": f} for f in files]
     if pr.get("state") != "open" or pr.get("draft"):
@@ -171,7 +175,7 @@ def decide(pr: dict, test_ok: bool, comments: list[dict], files: list, main_red:
     if sha not in set(commits):
         return False, why + ", a SHA that is not one of this PR's commits"
     if carried(sha):
-        return True, why + ", carried: the head only merged main since"
+        return True, why + ", carried: the head only merged main or rebuilt generated status files since"
     return False, why + ", and the head changed the PR's own files since"
 
 

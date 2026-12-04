@@ -135,7 +135,6 @@ jobs:
             # conflict, never a side picked.
             git fetch origin +refs/heads/main:refs/remotes/origin/main
             git reset -q --hard origin/main
-            git checkout -q -- kb/status/collect_hunts.json 2>/dev/null || true
             git clean -fdq -- kb/status/commons_data_programs kb/status/priority_items.json
             if census_busy; then exit 0; fi
             if rebuild; then

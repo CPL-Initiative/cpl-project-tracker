@@ -40,7 +40,9 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WF = os.path.join(REPO, ".github", "workflows")
 JOB = os.path.join(WF, "commons-data-main.yml")
 PATHS = ["kb/status/commons_data.json", "kb/status/commons_data_programs"]
-FIX = "git checkout --no-overlay origin/main -- kb/status/commons_data.json kb/status/commons_data_programs"
+# The fix merges no main (Sam, 2026-12-03, 5:30 AM PT): it restores the copy main had at the branch point.
+FIX = ('git reset -q "$(git merge-base origin/main HEAD)" -- kb/status/commons_data.json kb/status/commons_data_programs'
+       ' kb/status/priority_items.json kb/status/collect_hunts.json')
 BUILD = "python3 kb/_build_commons_data_status.py --quiet"
 
 results = []
@@ -369,7 +371,8 @@ if fn and shutil.which("git"):
     git(dev, "reset", "-q", "--hard")
     git(dev, "clean", "-fdq")
 
-    # The fix clears a real conflict: main's job rebuilt the file after the branch committed its own.
+    # The fix merges no main (Sam, 2026-12-03, 5:30 AM PT): main's job rebuilt the file after the branch committed its
+    # own, and restoring the branch point's copy clears the branch without bringing main in.
     main2 = os.path.join(d, "main2")
     git(d, "clone", "-q", remote, main2)
     ident(main2)
@@ -379,14 +382,18 @@ if fn and shutil.which("git"):
     git(main2, "push", "-q", "origin", "HEAD:main")
     git(dev, "checkout", "-q", "dirty")
     git(dev, "fetch", "-q", "origin", "main")
-    merged = subprocess.run(["git", "merge", "-q", "--no-edit", "origin/main"], cwd=dev, capture_output=True, text=True)
+    before_mb = subprocess.run(["git", "merge-base", "origin/main", "HEAD"], cwd=dev, capture_output=True, text=True).stdout
     subprocess.run(["bash", "-c", FIX], cwd=dev, check=True, capture_output=True)
-    git(dev, "commit", "-qm", "take main's Commons data", check_rc=False)
+    git(dev, "commit", "-qm", "leave the Commons data to main", check_rc=False)
     r = guard(dev)
-    check("guard: the named fix clears a conflicted merge and drops a branch-only sidecar, then passes",
-          merged.returncode != 0 and r.returncode == 0
-          and not os.path.exists(os.path.join(dev, "kb/status/commons_data_programs/zz.json"))
-          and read(os.path.join(dev, "kb/status/commons_data.json")) == '{"v": 3}\n', r.stdout + r.stderr)
+    shown = subprocess.run(["git", "show", "HEAD:kb/status/commons_data.json"], cwd=dev, capture_output=True, text=True)
+    tracked = subprocess.run(["git", "ls-files", "kb/status/commons_data_programs"], cwd=dev, capture_output=True, text=True)
+    after_mb = subprocess.run(["git", "merge-base", "origin/main", "HEAD"], cwd=dev, capture_output=True, text=True).stdout
+    check("guard: the named fix clears the branch with no main merge and drops a branch-only sidecar, then passes",
+          r.returncode == 0 and before_mb == after_mb and shown.stdout == '{"v": 1}\n'
+          and "zz.json" not in tracked.stdout and "Merge" not in subprocess.run(
+              ["git", "log", "-3", "--format=%s"], cwd=dev, capture_output=True, text=True).stdout,
+          r.stdout + r.stderr)
 
     lone = os.path.join(d, "lone")
     git(d, "init", "-q", "-b", "main", lone)

@@ -104,9 +104,11 @@ want = sorted(c["college"] for c in live["colleges"] if not c["filed"] and not c
 got = sorted(r["college"] for r in rows if r["kind"] == "outline_blocked_site")
 check("(2) live: every unfiled blocked college off the to-do is an outline_blocked_site row in the built file",
       want and got == want, (want, got))
-committed = json.load(open(os.path.join(ROOT, H.OUT)))
-check("(2) the committed kb/status/collect_hunts.json carries those rows too",
-      sorted(r["college"] for r in committed["rows"] if r["kind"] == "outline_blocked_site") == want)
+# The built output, as kb/_collect_hunts.py writes it; main commits the file, a PR never does (Sam, 2026-12-03,
+# 5:23 AM PT), so the committed copy on a branch may trail this tree.
+written = json.loads(H.dump(doc))
+check("(2) the file kb/_collect_hunts.py writes carries those rows too",
+      sorted(r["college"] for r in written["rows"] if r["kind"] == "outline_blocked_site") == want)
 
 # (3) the blocked outlines rank below every catalog and program hunt.
 idx_low = [i for i, r in enumerate(rows) if r["kind"] == "outline_blocked_site"]
@@ -139,8 +141,8 @@ check("(4) each row carries both counts with their sources; the no-page-found co
       {c: prog.get(c, {}).get("counts") for c in NEW})
 
 # (6) "Sky" is internal: no row's owner, nor a folded seed's, says Sky (COBIx approved "COBI" for pages, S764).
-check("(6) no hunt row or folded seed names Sky as its owner (built and committed)",
-      not any(re.search(r"\bSky\b", str(o)) for d in (rows, committed["rows"]) for r in d
+check("(6) no hunt row or folded seed names Sky as its owner (built and as written)",
+      not any(re.search(r"\bSky\b", str(o)) for d in (rows, written["rows"]) for r in d
               for o in [r.get("owner")] + [a.get("owner") for a in r.get("also") or []]))
 check("(6) the owner shown for a seed that says Sky is COBI", H.shown_owner("Sky, as Sam's eLumen delegate") == "COBI, as Sam's eLumen delegate")
 

@@ -183,7 +183,9 @@ jobs:
           hits=$(grep -E '^kb/status/commons_data\.json$|^kb/status/commons_data_programs/|^kb/status/priority_items\.json$|^kb/status/collect_hunts\.json$' "$RUNNER_TEMP/changed.txt" || true)
           if [ -n "$hits" ]; then
             echo "$hits" | head -5
-            echo "::error::This pull request changes $(echo "$hits" | wc -l) Commons data file(s); .github/workflows/commons-data-main.yml builds them on main after each merge. Fix: git fetch origin main && git merge origin/main, then git checkout --no-overlay origin/main -- kb/status/commons_data.json kb/status/commons_data_programs kb/status/priority_items.json kb/status/collect_hunts.json, and commit."
+            echo "::error::This pull request changes $(echo "$hits" | wc -l) Commons data file(s); .github/workflows/commons-data-main.yml builds them on main after each merge."
+            # The fix merges no main (Sam, 2026-12-03, 5:30 AM PT); it restores the copy main had at the branch point.
+            echo '::error::Fix (no main merge): git reset -q "$(git merge-base origin/main HEAD)" -- kb/status/commons_data.json kb/status/commons_data_programs kb/status/priority_items.json kb/status/collect_hunts.json, then commit.'
             exit 1
           fi
           echo "ok: this pull request leaves the Commons data to main"

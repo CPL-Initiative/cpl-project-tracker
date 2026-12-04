@@ -156,6 +156,35 @@ for part in CHECK_PARTS + ("test is green", "Only three acts wait for Sam", "COB
                            "Tracker PRs only"):
     check(f"receipt summary names {part!r}", part in summary)
 
+# Sam, 2026-12-03, 5:23 and 5:30 AM PT: the verdict carries over a head that only merged main or rebuilt generated
+# status files, and a cleared PR merges as it stands. The old exact-head passages stay as the record, marked superseded;
+# CLAUDE.md, the Dec 3 section and the rulings rows carry the new rule.
+DEC3 = ("r-generated-status-on-main-and-carryover-sam-2026-12-03", "r-merge-cleared-prs-as-is-sam-2026-12-03")
+for part in ("`behind`", "never merge `main` in first", "never push to a cleared PR", "collect_hunts.json",
+             "rebuilt generated status files", "#ending-the-reviewmerge-loop-sam-2026-12-03", "arrival order",
+             "A load runs after the merge"):
+    check("CLAUDE.md merge rule (Dec 3) names %r" % part, part in " ".join(merge.split()))
+check("CLAUDE.md: one merge bullet, no separate End-the-loop bullet", "End the review/merge loop" not in claude_raw)
+dec3 = passage("docs/reference/branch_policy.md", "## Ending the review/merge loop (Sam, 2026-12-03)", ["\n## "])
+for part in DEC3 + ("Merge cleared PRs as they stand", "Don't merge main into it first", "Stop pushing to cleared PRs",
+                    "Fix blockers only", "Data loads get one test", "the load runs after merge",
+                    "`clean`, `unstable` or `behind`", "no cap on open PRs", "the PR's own (non-generated) diff is unchanged",
+                    "never force-push `main`", "a red `main` is a stop", "only funding figures published to colleges wait",
+                    "a migration PR merges on COBIx's No blockers", "a finding is never an approval", "never merge on silence"):
+    check("branch_policy.md Dec 3 section names %r" % part, part in dec3)
+check("branch_policy.md: the every-PR section says the Dec 3 rulings supersede its exact-head reading",
+      "exact-head reading and \"wait for a new comment\" give way" in policy)
+check("branch_policy.md: `behind` no longer gates", "**`behind` no longer gates**" in policy_raw)
+for slug in DEC3:
+    check("sam_rulings.md: the Dec 3 row %s sits above the vault-rule row" % slug,
+          0 <= rulings_raw.find("| `%s` |" % slug) < rulings_raw.find("r-vault-prs-auto-merge-sam-2026-12-03"))
+for slug in (SLUG, "r-cor-wave-merge-on-cobix-check-sam-2026-11-30", "r-internal-commons-merge-on-cobix-check-sam-2026-11-30",
+             "d-dependency-map-on-main-s683"):
+    row = next((l for l in rulings_raw.split("\n") if l.startswith("| 20") and "| `%s` |" % slug in l), "")
+    last = row.rstrip().rstrip("|").rsplit("|", 1)[-1] if row else ""
+    check("sam_rulings.md: %s is marked Replaced by a Dec 3 ruling" % slug, any(s in last for s in DEC3))
+check("sam_rulings.md: #4119's single loop row is gone", "r-end-review-merge-loop-sam-2026-12-03" not in rulings_raw)
+
 wf = raw(".github/workflows/js-tests.yml")
 check("js-tests.yml runs this test in shard 1",
       re.search(r"if: matrix\.shard == 1\s+run: python3 tests/every_pr_merge_rule_test\.py", wf))

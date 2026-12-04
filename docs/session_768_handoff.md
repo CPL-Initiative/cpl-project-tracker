@@ -26,14 +26,23 @@ Spend: not available; 2026-12-03T01:35Z to 2026-12-03T04:40Z.
    comment. Read a PR's whole thread (`gh api repos/O/R/issues/N/comments --paginate` and `.../pulls/N/reviews
    --paginate`) in the same step as the merge; the merge-read hook refuses a merge without it.
 1a. **Clone light:** `git clone --filter=blob:none` (or `--depth=1`); fetch `main` by name.
-2. **Merge rules:** `test` (the fan-in job of *JS tests*) succeeded on the head, plus the newest `cobi-cto` "No blockers"
-   naming that head; a PR touching `kb/migrations/` or `.apply` is merged by hand; at most 3 open, the oldest first; one
-   update from `main` right before a merge; no dependency-map rebuild inside a PR; a red `main` is a stop.
+2. **Merge rules (Sam, 2026-12-03, 5:23 and 5:30 AM PT; these replace this handoff's older lines on "at most 3 open",
+   "one update from `main` right before a merge", "a fresh No blockers" and "re-merge `main`, rebuild
+   `collect_hunts.json`", which are superseded):** `test` (the fan-in job of *JS tests*) succeeded on the head, plus the
+   newest `cobi-cto` `Verdict: No blockers on <head>`, or one that carries over (later commits only merged `main` or
+   rebuilt generated status files). Merge cleared PRs as they stand, at once, in arrival order (`clean`, `unstable`
+   or `behind`), with no cap on open PRs. Merge `main` in only when GitHub reads a PR `dirty`, push once, and wait for
+   COBIx's carry-over. Never push to a cleared PR; a follow-up is a new small PR. Never commit
+   `kb/status/collect_hunts.json` (or `commons_data.json`, its sidecars, `priority_items.json`) in a PR: main builds
+   them. A load PR is reviewed once and loads after its merge. A PR touching `kb/migrations/` or `.apply` is merged by
+   hand; no dependency-map rebuild inside a PR; a red `main` is a stop
+   ([`branch_policy`](reference/branch_policy.md#ending-the-reviewmerge-loop-sam-2026-12-03)).
 2a. **Work order (2026-11-20):** collection first, data waves before fixes (`r-collection-first-sam-2026-11-20`;
    `r-collect-for-mids-work-order-sam-2026-11-20`).
 3. **Merge order** (COBIx's verdicts as of 04:30Z Dec 3): this checkpoint PR; **#4094** (No blockers on `2d7597e2`) then
-   **#4096** (No blockers on `9c355ab7`; re-merge `main`, rebuild `collect_hunts.json`); **#4100** (new head `37562a93`, Sam's card owners; needs COBIx's verdict); **#4104** (No blockers on `fad04d04`); **#4107** (No blockers on `a44c3451`); **#4095** (No blockers on
-   `997cc305`). Each needs one update from `main` first, then a fresh "No blockers" on the new head. With blockers:
+   **#4096** (No blockers on `9c355ab7`; re-merge `main`, rebuild `collect_hunts.json`: superseded, item 2); **#4100** (new head `37562a93`, Sam's card owners; needs COBIx's verdict); **#4104** (No blockers on `fad04d04`); **#4107** (No blockers on `a44c3451`); **#4095** (No blockers on
+   `997cc305`). Each needs one update from `main` first, then a fresh "No blockers" on the new head (superseded by
+   Sam's 2026-12-03 rulings, item 2: a cleared PR merges as it stands). With blockers:
    **#4101** (re-merge `main`: #4105 changed `prototype/ccr_universe.js`), **#4102**, **#4106**. The census branch
    `claude/s766-weekly-census` (`c3894361`) has no PR yet. Whichever of #4100 and #4102 merges second re-keys the
    `cobi_area_bots.json` cards and their test.
@@ -132,7 +141,9 @@ red was seen; their CI ran on heads that held `main` from before `929d59c1`.
 
 **Open PRs, in the order to land them (the seeds file `kb/reference/area_hunt_seeds.json` makes it serial):**
 1. **#4112** fixes `main`. Then re-merge `main` into each below; keep both sides' seed rows, run
-   `python3 kb/_item1_round.py` and `python3 kb/_collect_hunts.py`, never hand-merge the built file.
+   `python3 kb/_item1_round.py` and `python3 kb/_collect_hunts.py`, never hand-merge the built file. *Superseded by
+   Sam's 2026-12-03 rulings (standing block, item 2): re-merge `main` only where GitHub reads a PR `dirty` (a seeds
+   conflict is one), and never commit `collect_hunts.json`; main builds it.*
 2. **#4096** (Mt. SAC outlines): `main` merged in at `1c413ef8` (124 seed rows, `mid_readiness.json` rebuilt, its seven
    tests pass locally); COBIx's "No blockers" is on `9c355ab7`. It needs `main` once more after #4112, then the `.load`.
 3. **#4107** (Adult Ed student link): cleared on `a44c3451`; not yet updated from `main` (it conflicts in the seeds).
@@ -248,7 +259,7 @@ head. No outline row loaded tonight; `course_outcomes` reads 85,139.
 4. **#4111** (Foothill) @ `668c264c`: `test` green; waits on COBIx and on the reread.
 5. **#4107** (Adult Ed student link): cleared on `a44c3451`; it conflicts in the seeds, so it takes `main` once, after
    #4096 lands. `seeds_resolve` steps: keep both sides' rows, set `totals.rows` to the row count, join the two `_edits`
-   sentences, run `python3 kb/_collect_hunts.py`.
+   sentences, run `python3 kb/_collect_hunts.py` to test, and do not commit `collect_hunts.json` (Sam, 2026-12-03).
 6. **#4106**, **#4101**, **#4102**: not touched; their hunt rows above stand.
 
 **Hunt rows (7 added by this firing; with the 7 above, 14 wait to move into `kb/reference/area_hunt_seeds.json`).**
