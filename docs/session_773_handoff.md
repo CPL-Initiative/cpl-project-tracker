@@ -424,7 +424,7 @@ reader was used, on #4179, since it changes shared reader code.
 **Collected: nothing new; no paid read and no load.** One SELECT at 13:14Z: `program_requirement_records` 19,267 and
 `course_outcomes` 90,193, both as the 11:12Z firing left them.
 
-**The fix owed before more item 1 reads: #4179** (`claude/s773n-pins-passed-over`, head `cbb776a1`). A capture's
+**The fix owed before more item 1 reads: #4179 merged** (`b76f8ed0`, 13:56Z; `claude/s773n-pins-passed-over`). `test` passed on `cbb776a1`, COBIx cleared that head (it had named the same two blockers on `79874bf8`), the Ready comment went up and the sweep merged it. A capture's
 `site_pins` account now names every pin it is handed. `site_pinned()` reads a pin only for a program with a closed
 course list and wrote nothing of the rest; `site_pins_passed()` writes each one's line (`passed_over`:
 `no_closed_list` or `not_in_programs`) and `site_pins_lookup()` joins the title-and-award lookup's answer, with
@@ -442,15 +442,14 @@ program tests had passed; `p-insert-above-a-loop-moves-it-under-the-new-if-s773n
 had dropped three heading-refused pins from every row. Its minor, the reason's wording on a capture that runs no
 lookup, is taken too.
 
-**Hunt rows (1 added, 1 rewritten, 1 folded; `kb/reference/area_hunt_seeds.json` on #4179, 159 rows).**
+**Hunt rows (1 added, 1 rewritten, 1 folded; `kb/reference/area_hunt_seeds.json`, on `main` with #4179, 159 rows).**
 
 | Id | What | Owner | Recheck |
 |---|---|---|---|
 | `hunt-programs-i1read-pins-not-tried-s773n` (rewritten) | The measured cause; the lookup reading the pin is owed for 146 programs | Sky (Programs) | 2026-12-08 |
 | `hunt-programs-i1read-pins-refused-on-heading` (new) | 19 pins a filed capture tried and refused on the page's heading (Fresno City 6, Moreno Valley 4, Santa Ana 04197, Foothill 40239 and 40240) | Sky (Programs) | 2026-12-11 |
 
-Folded into the first: `hunt-programs-i1read-pins-not-tried`. Until #4179 merges, these rows live on its branch; this
-table is their pointer.
+Folded into the first: `hunt-programs-i1read-pins-not-tried`.
 
 **Not reached:** Saddleback 38813 (its row stands, recheck 2026-12-06; the repeat steps' window is fixed before its
 next read, `f-saddleback-repeat-window-s731`, so no capture was started); Reedley's trial and Butte's index (the
@@ -462,7 +461,7 @@ which keep their rows and dates.
 since a matcher change wants its self-recall test; the older pin hunt row folds into the newer; the 19
 heading-refused pins get one row, counted as filed accounts.
 
-**Let go.** This firing held no PR subscription, check-in or artifact watch. It leaves running: CI on #4179 and on
-this subsection's PR.
+**Let go.** This firing held no PR subscription, check-in or artifact watch. It leaves running: CI on this subsection's
+PR (#4180).
 
-Mode: single (0 open PRs; item 1: 0 captures to read, 0 to land, the pins fix owed; 0 rereads; outline allowance spent). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$35 model estimate (not metered) + $0 paid reads; 13:12-14:05 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: #4179 @ cbb776a1 (draft until its `test` passes). Hunt rows added: 1.
+Mode: single (0 open PRs; item 1: 0 captures to read, 0 to land, the pins fix owed; 0 rereads; outline allowance spent). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$35 model estimate (not metered) + $0 paid reads; 13:12-14:05 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 1 (#4179, by the sweep). Waiting on COBIx: #4180 (the night section, docs only; draft until its `test` passes). Hunt rows added: 1.
