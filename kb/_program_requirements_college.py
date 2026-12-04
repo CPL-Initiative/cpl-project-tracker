@@ -6785,6 +6785,54 @@ def with_site_pins(given: dict[str, dict], pinned: dict[str, dict], pins: dict[s
     return out, account
 
 
+# A pin site_pinned() passes over (S773n, f-pin-passed-over-without-closed-list-s773n): it reads only a pinned program
+# that has a closed course list, and it wrote nothing of the others, so a capture's site_pins named 9 of the 35 item 1
+# pins six colleges were handed and read null where every pin was passed over. Each now has its line in the account.
+PIN_NO_CLOSED_LIST = "no_closed_list"
+PIN_NOT_IN_PROGRAMS = "not_in_programs"
+PIN_PASSED_WHY = {
+    PIN_NO_CLOSED_LIST: "passed over: the program has no closed course list, so no pin is tried for it "
+                        "(catalog_lookup, where this capture ran the title-and-award lookup, holds its answer)",
+    PIN_NOT_IN_PROGRAMS: "passed over: the pinned control number is not among the programs this capture read",
+}
+
+
+def site_pins_passed(programs: list[dict], pins: dict[str, dict], pinned: dict[str, dict]) -> dict[str, dict]:
+    """The account of each pin site_pinned() wrote nothing for: {control number: {url, bound: False, passed_over,
+    why}}. passed_over is no_closed_list (the program is read by the title-and-award lookup alone) or
+    not_in_programs (the capture read no such program: a limit, a prior-year read, or a pin on a retired number).
+    No record changes: a no-closed-list program keeps its no_closed_list source, and the lookup's answer joins the
+    line once it has run (site_pins_lookup)."""
+    by_cn = {p["control_number"]: p for p in programs}
+    out: dict[str, dict] = {}
+    for cn, pin in sorted(pins.items()):
+        if cn in pinned:
+            continue
+        kind = PIN_NOT_IN_PROGRAMS if cn not in by_cn else PIN_NO_CLOSED_LIST
+        if kind == PIN_NO_CLOSED_LIST and by_cn[cn].get("closed_list"):
+            # site_pinned() accounts for every closed-list program it is handed; one absent here was never handed.
+            continue
+        out[cn] = {"url": pin["url"], "bound": False, "passed_over": kind, "why": PIN_PASSED_WHY[kind]}
+    return out
+
+
+def site_pins_lookup(account: dict | None, answers: dict[str, dict]) -> None:
+    """Each passed-over no-closed-list pin's line takes the lookup's answer for its program: the result, the reason
+    where it names one, the page it found, and whether that page is the pinned one (at_pinned_page)."""
+    for cn, line in (account or {}).items():
+        ans = answers.get(cn)
+        if line.get("passed_over") != PIN_NO_CLOSED_LIST or not ans:
+            continue
+        got = {"result": ans.get("result")}
+        if ans.get("why"):
+            got["why"] = ans["why"]
+        url = (ans.get("page") or {}).get("url")
+        if url:
+            got["url"] = url
+            got["at_pinned_page"] = _page_key(url) == _page_key(line.get("url"))
+        line["catalog_lookup"] = got
+
+
 def capture(college: str, out_dir: str, limit: int = 0) -> int:
     t0 = time.time()
     programs = college_programs(college)
@@ -6988,6 +7036,11 @@ def capture(college: str, out_dir: str, limit: int = 0) -> int:
                 if "why" in got:
                     print("::warning::%s %s: the reconcile entry's site_pages pin is refused (%s); no page is read "
                           "for it" % (college, cn, got["why"]), flush=True)
+        passed_pins = site_pins_passed(programs, site_pins, pinned_site) if site_pins else {}
+        if passed_pins:
+            report["site_pins"] = dict(report.get("site_pins") or {}, **passed_pins)
+            print("%s: %d pin(s) passed over, each named in site_pins (%s)"
+                  % (college, len(passed_pins), ", ".join(sorted(passed_pins))), flush=True)
         refused = {}
         taken = {((g or {}).get("best") or {}).get("url") for g in given.values()} - {None}
         if platform == "coursedog":
@@ -7093,6 +7146,7 @@ def capture(college: str, out_dir: str, limit: int = 0) -> int:
                                        filed=ncl_filed_records(folder), yielded=ncl_filed_yields(folder),
                                        held_out=ncl_held_out(folder))
             # A page a no-closed-list program took back (ncl_yield, S668): its holder is read from no page now.
+            site_pins_lookup(report.get("site_pins"), answers)
             took = {a["took_from"]: cn for cn, a in answers.items() if a.get("took_from")}
             by_cn = {p["control_number"]: p for p in programs}
             for i, rec in enumerate(recs):
