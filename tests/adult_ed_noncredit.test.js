@@ -100,6 +100,23 @@ t("every Cabrillo noncredit row joins its COCI program; Quickbooks reads ACCT 46
     assert.ok(x[0] && x[2] && x[0] !== x[2] && typeof x[6] === "number", p[0] + ": an exam credit line without its two courses or score");
 });
 
+// An Approved COCI noncredit program counts beside an Active one (S772, COBIx's #4158 note). The failure this guards:
+// a program filter on STATUS "Active" alone, which dropped five page rows at colleges with exam credit, among them
+// Mt. San Antonio's Pharmacy Technician (COCI 41168, Approved).
+t("an Approved COCI noncredit program is listed and its page row joins it (Mt. San Antonio Pharmacy Technician)", () => {
+  const nc = core.noncredit;
+  assert.match(nc._sources.programs, /STATUS Active or Approved/);
+  const ph = nc.colleges["Mt. San Antonio"].programs.find((c) => tkey(c[0]) === tkey("Pharmacy Technician"));
+  assert.ok(ph, "Mt. San Antonio's Approved Pharmacy Technician is not listed");
+  assert.strictEqual(ph[1], "41168");
+  for (const [college, title] of [["Mt. San Antonio", "Pharmacy Technician"], ["Mission", "Emergency Medical Technician"],
+    ["Saddleback", "Community Health Worker"]]) {
+    const row = core.fams.some((f) => f.progs.some((p) => p[15] === "nc" && p[0] === college && tkey(p[1]) === tkey(title)));
+    assert.ok(row, college + " " + title + " is no longer a page row");
+    assert.ok(nc.colleges[college].programs.some((c) => tkey(c[0]) === tkey(title)), college + " " + title + " joins no COCI program");
+  }
+});
+
 (async () => {
   // one family's other credit college loses its landing entry in the copy the page reads
   const fNc = core.fams.find((x) => x.status === "adopt" && x.progs.some((p) => p[15] === "nc" && (x.credit || []).some((c) => c[0] === p[0])));
@@ -188,7 +205,7 @@ t("every Cabrillo noncredit row joins its COCI program; Quickbooks reads ACCT 46
 
   // Exam credit through the credit version of a course (noncredit chip PR C). Cabrillo's Accounting for Quickbooks
   // lists ACCT 463 through ACCT 163 (MAPCBEN-Q-1-001), its Send a student link names that exhibit, a pair under 100
-  // reads as unconfirmed, and the college's side lists every COCI Active noncredit program.
+  // reads as unconfirmed, and the college's side lists every COCI Active or Approved noncredit program.
   {
     w.location.hash = "#browse"; w.dispatchEvent(new w.HashChangeEvent("hashchange"));
     seg.value = "nc"; seg.dispatchEvent(new w.Event("change"));
@@ -202,7 +219,7 @@ t("every Cabrillo noncredit row joins its COCI program; Quickbooks reads ACCT 46
     assert.ok(all, "Cabrillo's side has no All noncredit programs list");
     const cab = coreDom.noncredit.colleges.Cabrillo.programs, chips = cab.filter((p) => p[2].length);
     assert.strictEqual(all.querySelector("h3").textContent, "All noncredit programs (" + cab.length + ")");
-    assert.match(all.textContent, new RegExp(chips.length + " of the " + cab.length + " active noncredit programs"));
+    assert.match(all.textContent, new RegExp(chips.length + " of the " + cab.length + " active or approved noncredit programs"));
     assert.strictEqual(all.querySelectorAll("ul.ncall")[0].children.length, chips.length, "the exam-credit programs are not all listed first");
     assert.ok(all.querySelector("details.ncmore"), "the programs with no exam credit are not set apart");
     const prog = [...body.querySelectorAll('button.rowbtn[data-side="prog"]')].find((b) => b.textContent === "Accounting for Quickbooks");

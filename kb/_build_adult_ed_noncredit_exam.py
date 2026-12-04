@@ -7,8 +7,8 @@ The page (library/adult-ed-cpl-starting-points/) is credential-led: a college no
 CAEP inventory matched it to a credential family. This build adds, for every college with a noncredit program row on
 the page, one `noncredit` block to the page's caep_core.json:
 
-  colleges[<the page's college name>].programs   every COCI Active noncredit program at the college, each with the
-                                                 noncredit courses that get exam credit through the credit version of
+  colleges[<the page's college name>].programs   every COCI Active or Approved noncredit program at the college,
+                                                 each with the noncredit courses that get exam credit through the credit version of
                                                  the course: [title, control number, [[nc code, nc title, credit code,
                                                  credit title, exhibit id or null, credential, pair score], ...]]
 
@@ -18,9 +18,11 @@ Credit By Exam and Mode of Learning N exhibits, keyed by college and course. Thi
 CPL Pathways read one rule. A pair scoring under 100 carries its score; the page adds "Matched by course title; the
 college hasn't confirmed this match yet."
 
-THE PROGRAMS are COCI's: the program export (tmc/source_data/coci_program_export_2026-06-17.csv) names each Active
-noncredit program (AWARD "Noncredit program", STATUS "Active"); the program-course file
-(kb/reference/coci_program_course_file.csv.gz) names its courses by college code. A course counts while COCI lists it
+THE PROGRAMS are COCI's: the program export (tmc/source_data/coci_program_export_2026-06-17.csv) names each
+noncredit program (AWARD "Noncredit program") with STATUS "Active" or "Approved" (PROGRAM_LIVE); the program-course
+file (kb/reference/coci_program_course_file.csv.gz) names its courses by college code, under the same ProgramStatus
+rule. Approved means chancellor-approved, and the page already lists the colleges delivering those programs (S772,
+COBIx's #4158 note: Mt. San Antonio's Pharmacy Technician was Approved and dropped). A course counts while COCI lists it
 Active or Active - Teachout Only; an Inactive course is not taught, so its exam credit does not show (Cabrillo's
 Berry Production lists only Inactive HORT 440A and 440B). Colleges resolve through the one identity crosswalk
 (kb/_college_identity_latest.py): its MIS code joins the course file, its names join the export, the pair table and
@@ -55,6 +57,7 @@ PAGE_DIR = os.path.join(ROOT, "library", "adult-ed-cpl-starting-points")
 CORE = os.path.join(PAGE_DIR, "caep_core.json")
 PROGRAMS = os.path.join(ROOT, "tmc", "source_data", "coci_program_export_2026-06-17.csv")
 PROGRAM_COURSES = os.path.join(HERE, "reference", "coci_program_course_file.csv.gz")
+PROGRAM_LIVE = {"Active", "Approved"}
 COURSE_LIVE = {"Active", "Active - Teachout Only"}
 
 
@@ -94,13 +97,13 @@ def build(core: dict) -> tuple[dict, dict]:
 
     programs = defaultdict(list)  # MIS code -> [(title, control)]
     for r in csv.DictReader(open(PROGRAMS, encoding="utf-8-sig")):
-        if r.get("AWARD") == "Noncredit program" and r.get("STATUS") == "Active":
+        if r.get("AWARD") == "Noncredit program" and r.get("STATUS") in PROGRAM_LIVE:
             c = xw.get(name_key(r.get("COLLEGE")))
             if c:
                 programs[c["mis_college_code"]].append((r["TITLE"].strip(), r["CONTROL NUMBER"].strip()))
     courses = defaultdict(dict)  # (MIS code, control) -> {ck: (code, title)}
     for r in csv.DictReader(gzip.open(PROGRAM_COURSES, "rt", encoding="utf-8-sig")):
-        if r.get("ProgramStatus") == "Active" and r.get("CourseStatus") in COURSE_LIVE:
+        if r.get("ProgramStatus") in PROGRAM_LIVE and r.get("CourseStatus") in COURSE_LIVE:
             code = r.get("CrsId") or ""
             courses[(r["CollegeCode"], r["ProgramControlNumber"])].setdefault(roep.ck(code), (code, r.get("Title") or ""))
 
@@ -129,8 +132,8 @@ def build(core: dict) -> tuple[dict, dict]:
     block = {
         "_built_by": "kb/_build_adult_ed_noncredit_exam.py",
         "_sources": {"exam_credit": "kb/_build_roep_display.py mirror_index(): " + stamp,
-                     "programs": os.path.relpath(PROGRAMS, ROOT) + " (AWARD Noncredit program, STATUS Active)",
-                     "courses": os.path.relpath(PROGRAM_COURSES, ROOT) + " (course Active or Active - Teachout Only)"},
+                     "programs": os.path.relpath(PROGRAMS, ROOT) + " (AWARD Noncredit program, STATUS Active or Approved)",
+                     "courses": os.path.relpath(PROGRAM_COURSES, ROOT) + " (program Active or Approved; course Active or Active - Teachout Only)"},
         "colleges": colleges,
     }
     report = {"page_colleges": len(page_colleges), "colleges_listed": len(colleges), "unnamed": unnamed,
