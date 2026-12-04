@@ -96,9 +96,24 @@ stop: fix it first under `fixes-main`. Every shell read that gates a destructive
 `d-history-rewrite-go-sam-2026-12-04`, `d-cdc-fold-into-commons-sam-2026-12-04`,
 `p-bash-loop-substitution-fails-open-s774`.
 
+## After the checkpoint: Terence's sign-in fixes (light, 4 commits)
+
+Terence's Funding Follow-up Dashboard read stage 7 Qualifies 0 because his browser was signed out; no data was lost,
+nothing restored, csm_log and RLS untouched. Merged: #4192 (the seven modules that refreshed tokens themselves go
+through `CPL_SESSION.ensureFresh()`, so two refreshers no longer revoke a session), #4193 (a 6-digit email code beside
+the magic link on `reviewer_signin.js`), #4194 (signed out, the board joins stages 6 and 7 as "6-7. All conditions met"
+and says the reader is signed out), #4195 (signed out, `#csm-workspace/qual` opens that joined view).
+
+OPEN, Sam's call (COBIx is taking it to him): the live Supabase Magic Link email template carries no `{{ .Token }}`,
+so the code box finds no code in the email yet, and a mail scanner can still spend the link. Recommended: the code plus
+a `{{ .TokenHash }}` link to our own page; the other option is a code-only email. After he picks, one small PR adds the
+hunt row with a recheck date (and the `reviewer_signin.js` TokenHash handling if he picks that). A light checkpoint:
+no lane, memory row or sheet refreshed for this part.
+
 ## Let go
 
-At sign-off S774 drops its PR subscriptions on #4189 and #4190, the check-in `trig_01P9nbB32PZ7Ff7ryzdMLzuj`, and the
+At sign-off S774 drops its PR subscriptions on #4189, #4190 and #4192 to #4195 (all merged), the check-ins `trig_01P9nbB32PZ7Ff7ryzdMLzuj` and
+`trig_01PFoB3sViyG32hs1QEB7Pfa` (both fired), and the
 COBIx watcher shell. No artifact watch.
 
 Opening line: *Greetings, you are SkyQuokka (Session 775), see SkyBettong's handoff — `docs/session_775_handoff.md` — let's keep rolling with our queue.*
