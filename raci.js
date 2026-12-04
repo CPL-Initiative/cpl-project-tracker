@@ -174,6 +174,11 @@
     sessionStorage.removeItem("cpl_sb");
     return null;
   }
+  /* ONE REFRESHER (2026-12-04). GoTrue rotates refresh tokens, and a second exchange of a rotated one revokes the
+   * whole session (a reviewer session revoked Dec 4, 8:02 AM PT: refresh_token_already_used). When the
+   * cpl_session.js keeper is on the page, it alone exchanges; this module keeps its own exchange only as the
+   * fallback for a page without the keeper. tests/session_one_refresher.test.js guards it. */
+  function keeper() { var K = window.CPL_SESSION; return K && typeof K.ensureFresh === "function" ? K : null; }
   function refreshToken(rt) {
     return fetch(SUPABASE_URL + "/auth/v1/token?grant_type=refresh_token", {
       method: "POST", headers: { apikey: SUPABASE_ANON, "Content-Type": "application/json" },
@@ -195,6 +200,8 @@
     if (!s) return Promise.resolve(null);
     state.sess = s;
     if (s.exp && s.exp <= Date.now() + 60000 && s.refresh_token) {
+      var K = keeper();
+      if (K) return Promise.resolve(K.ensureFresh()).then(function (ns) { state.sess = ns || null; return ns || null; });
       return refreshToken(s.refresh_token).then(function (tok) {
         if (!isValidJwt(tok.access_token)) throw new Error("bad refresh");
         s = { access_token: tok.access_token, refresh_token: tok.refresh_token || s.refresh_token,
