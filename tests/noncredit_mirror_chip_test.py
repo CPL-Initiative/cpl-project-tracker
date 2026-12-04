@@ -181,6 +181,34 @@ check(got and got[0]["flags"][:2] == ["through_credit_version", "match_score_70_
       "bands: 70-89 loads with its flag; a generic title loads with its flag, never held")
 check(b.load_band_flags(90) == [] and b.load_band_flags(100) == [], "bands: 90+ loads with no band flag")
 
+# 4b. Both inputs are committed on main: a missing or unreadable one fails the build loudly, never an empty chip set.
+import tempfile  # noqa: E402
+
+
+def raises(**paths):
+    saved = {k: getattr(b, k) for k in paths}
+    try:
+        for k, v in paths.items():
+            setattr(b, k, v)
+        b.mirror_index({})
+    except RuntimeError as exc:
+        return str(exc)
+    finally:
+        for k, v in saved.items():
+            setattr(b, k, v)
+    return None
+
+
+tmp = tempfile.mkdtemp()
+bad = os.path.join(tmp, "pairs.json")
+open(bad, "w").write("{not json")
+msg = raises(MIRROR_PAIRS=os.path.join(tmp, "missing.json"))
+check(msg and "missing.json" in msg, "inputs: a missing pair table raises, naming the file (got %r)" % msg)
+msg = raises(MIRROR_PAIRS=bad)
+check(msg and "pairs.json" in msg, "inputs: an unparseable pair table raises, naming the file (got %r)" % msg)
+msg = raises(STATEWIDE=os.path.join(tmp, "statewide_data.js"))
+check(msg and "statewide_data.js" in msg, "inputs: a missing statewide_data.js raises, naming the file (got %r)" % msg)
+
 # 5. The note's pins on the committed pair table and MAP's exhibits (statewide_data.js), as the display build reads them.
 feed_detail = b.articulation_index(b.Identity())[3]
 copies, stamp, counts = b.mirror_index(feed_detail)

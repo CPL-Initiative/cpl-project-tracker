@@ -246,7 +246,8 @@
  "mode_of_learning": {
   "field": "MAP's CPL Mode of Learning per exhibit, read from statewide_data.js exhibit_records[].mode (or learning_mode) when present",
   "today": "statewide_data.js carries the mode only as an aggregate (analysis.by_mode_of_learning), not per exhibit, so every Mode-of-Learning-N copy is decided by the id letter until the statewide builder writes the field.",
-  "exhibit_rows_unresolved": 4817
+  "exhibit_rows_unresolved": 4817,
+  "hunt": "hunt-exhibits-mode-of-learning-per-exhibit (kb/reference/area_hunt_seeds.json)"
  },
  "undo": {
   "code": "git revert the PR B merge commit.",

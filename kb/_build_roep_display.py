@@ -608,11 +608,16 @@ def merge_copies(exhibits: list, labels: dict, here_set: set, copies: list) -> l
 def mirror_index(feed_detail: dict):
     """Read the pair table and MAP's live exhibits, and return (copies by noncredit course, the inputs stamp, the
     counts the receipt reports)."""
+    # Both are committed inputs on main: a missing or unreadable one fails the build, never an empty chip set.
     try:
         table = json.load(open(MIRROR_PAIRS, encoding="utf-8"))
-    except (OSError, ValueError):
-        return {}, None, {}
-    statewide = load_js_object(STATEWIDE, "CPL_STATEWIDE") if os.path.exists(STATEWIDE) else {}
+    except (OSError, ValueError) as exc:
+        raise RuntimeError("the credit-version pair table %s is missing or unreadable (%s)"
+                           % (os.path.relpath(MIRROR_PAIRS, ROOT), exc))
+    if not os.path.exists(STATEWIDE):
+        raise RuntimeError("MAP's exhibits %s are missing; the credit-version copies need them"
+                           % os.path.relpath(STATEWIDE, ROOT))
+    statewide = load_js_object(STATEWIDE, "CPL_STATEWIDE")
     facts = exhibit_facts(statewide)
     _, codes_at = adopt_page_codes()
     idx, unresolved = exhibit_course_index(statewide, codes_at, feed_detail, facts)
@@ -1235,7 +1240,7 @@ def build() -> dict:
                if isinstance(v, dict) and v.get("unified_title")}
     feed_here, by_identity, feed_stamp, feed_detail = articulation_index(ident)
     adopt_here, adopt_detail, adoption_at = adoption_index()
-    mirror, mirror_at, _ = mirror_index(feed_detail)
+    mirror, mirror_at, mirror_counts = mirror_index(feed_detail)
     second = second_courses()
     statewide = statewide_cid_index()
     adopters, cer_at = cer_adopters()
@@ -1491,6 +1496,8 @@ def build() -> dict:
         ("articulations", feed_stamp),
         ("adoption", adoption_at),
         ("credit_version", mirror_at),
+        # what the copies left unresolved or unloaded, so a display run can be checked against the receipt
+        ("credit_version_counts", mirror_counts),
         ("memberships", ident.generated_at),
         ("cer", cer_at),
     ])
