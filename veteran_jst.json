@@ -1,18 +1,18 @@
 {
-  "scraped_at": "2026-12-03T06:33:47.212775+00:00",
+  "scraped_at": "2026-12-04T06:24:35.754383+00:00",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "star_threshold": 0.75,
   "statewide": {
     "vets": 34565,
-    "jst": 32960,
-    "star_colleges": 73
+    "jst": 33022,
+    "star_colleges": 74
   },
-  "computed_star_colleges": 73,
+  "computed_star_colleges": 74,
   "colleges": {
     "Los Angeles Pierce College": {
       "vets": 286,
-      "jst": 178,
+      "jst": 179,
       "star": false
     },
     "Santiago Canyon College": {
@@ -27,7 +27,7 @@
     },
     "City College of San Francisco": {
       "vets": 1326,
-      "jst": 1855,
+      "jst": 1856,
       "star": true
     },
     "San Diego Mesa College": {
@@ -52,7 +52,7 @@
     },
     "Bakersfield College": {
       "vets": 431,
-      "jst": 613,
+      "jst": 614,
       "star": true
     },
     "Norco College": {
@@ -162,7 +162,7 @@
     },
     "Santa Rosa Junior College": {
       "vets": 591,
-      "jst": 449,
+      "jst": 450,
       "star": true
     },
     "Irvine Valley College": {
@@ -182,17 +182,17 @@
     },
     "Mission College": {
       "vets": 167,
-      "jst": 174,
-      "star": true
-    },
-    "San Joaquin Delta College": {
-      "vets": 258,
-      "jst": 498,
+      "jst": 177,
       "star": true
     },
     "Glendale Community College": {
       "vets": 192,
       "jst": 231,
+      "star": true
+    },
+    "San Joaquin Delta College": {
+      "vets": 258,
+      "jst": 486,
       "star": true
     },
     "Los Angeles Trade Technical College": {
@@ -232,7 +232,7 @@
     },
     "Ventura College": {
       "vets": 238,
-      "jst": 206,
+      "jst": 207,
       "star": true
     },
     "Victor Valley College": {
@@ -262,7 +262,7 @@
     },
     "Napa Valley College": {
       "vets": 60,
-      "jst": 53,
+      "jst": 55,
       "star": true
     },
     "College of the Sequoias": {
@@ -355,6 +355,11 @@
       "jst": 140,
       "star": true
     },
+    "Coalinga College": {
+      "vets": 26,
+      "jst": 30,
+      "star": true
+    },
     "Palo Verde College": {
       "vets": 15,
       "jst": 9,
@@ -390,11 +395,6 @@
       "jst": 146,
       "star": false
     },
-    "Coalinga College": {
-      "vets": 26,
-      "jst": 11,
-      "star": false
-    },
     "College of the Redwoods": {
       "vets": 108,
       "jst": 90,
@@ -415,14 +415,19 @@
       "jst": 26,
       "star": false
     },
+    "American River College": {
+      "vets": 311,
+      "jst": 64,
+      "star": false
+    },
     "College of Alameda": {
       "vets": 21,
       "jst": 30,
       "star": true
     },
-    "American River College": {
-      "vets": 311,
-      "jst": 51,
+    "Compton College": {
+      "vets": 45,
+      "jst": 30,
       "star": false
     },
     "Cuesta College": {
@@ -434,11 +439,6 @@
       "vets": 154,
       "jst": 231,
       "star": true
-    },
-    "Compton College": {
-      "vets": 45,
-      "jst": 21,
-      "star": false
     },
     "Cañada College": {
       "vets": 52,
@@ -512,7 +512,7 @@
     },
     "Sacramento City College": {
       "vets": 233,
-      "jst": 127,
+      "jst": 128,
       "star": false
     },
     "Butte College": {
@@ -527,7 +527,12 @@
     },
     "Gavilan College": {
       "vets": 269,
-      "jst": 65,
+      "jst": 61,
+      "star": false
+    },
+    "Yuba College": {
+      "vets": 78,
+      "jst": 36,
       "star": false
     },
     "College of the Siskiyous": {
@@ -549,11 +554,6 @@
       "vets": 12,
       "jst": 12,
       "star": true
-    },
-    "Yuba College": {
-      "vets": 78,
-      "jst": 10,
-      "star": false
     },
     "Imperial Valley College": {
       "vets": 561,

@@ -4,14 +4,14 @@
  "measured_on_titled_codes": {
   "course_joins": {
    "few or mixed": {
-    "right": 2015,
-    "asked": 4138,
-    "share": 0.487,
-    "score": 49
+    "right": 2031,
+    "asked": 4188,
+    "share": 0.485,
+    "score": 48
    },
    "most courses agree": {
-    "right": 3968,
-    "asked": 4527,
+    "right": 3978,
+    "asked": 4538,
     "share": 0.877,
     "score": 88
    }
@@ -30,29 +30,29 @@
     "score": 88
    },
    "one college": {
-    "right": 52,
-    "asked": 54,
-    "share": 0.963,
+    "right": 54,
+    "asked": 56,
+    "share": 0.964,
     "score": 96
    }
   },
   "other_colleges": {
    "all agree": {
-    "right": 1725,
-    "asked": 1829,
-    "share": 0.943,
+    "right": 1726,
+    "asked": 1834,
+    "share": 0.941,
     "score": 94
    },
    "mixed": {
-    "right": 4761,
-    "asked": 5429,
-    "share": 0.877,
-    "score": 88
+    "right": 4789,
+    "asked": 5476,
+    "share": 0.875,
+    "score": 87
    },
    "one college": {
-    "right": 470,
-    "asked": 670,
-    "share": 0.701,
+    "right": 474,
+    "asked": 674,
+    "share": 0.703,
     "score": 70
    }
   },
@@ -72,15 +72,15 @@
   },
   "sibling": {
    "one letter apart": {
-    "right": 508,
-    "asked": 668,
-    "share": 0.76,
+    "right": 527,
+    "asked": 692,
+    "share": 0.762,
     "score": 76
    },
    "same letters": {
     "right": 8,
-    "asked": 8,
-    "share": 1.0,
+    "asked": 10,
+    "share": 0.8,
     "score": 59
    }
   }
@@ -89,43 +89,43 @@
   "title_from_the_list": {
    "courses match": {
     "right": 7,
-    "wrong": 49,
-    "asked": 56,
-    "share": 0.125,
-    "score": 13,
+    "wrong": 53,
+    "asked": 60,
+    "share": 0.117,
+    "score": 12,
     "used": false
    },
    "letters, one title": {
-    "right": 38,
-    "wrong": 72,
-    "asked": 110,
-    "share": 0.345,
+    "right": 40,
+    "wrong": 74,
+    "asked": 114,
+    "share": 0.351,
     "score": 35,
     "used": false
    },
    "letters, several titles": {
-    "right": 14,
-    "wrong": 91,
-    "asked": 105,
-    "share": 0.133,
-    "score": 13,
+    "right": 15,
+    "wrong": 109,
+    "asked": 124,
+    "share": 0.121,
+    "score": 12,
     "used": false
    },
    "same code": {
-    "right": 31,
-    "wrong": 9,
-    "asked": 40,
-    "share": 0.775,
-    "score": 78,
+    "right": 39,
+    "wrong": 13,
+    "asked": 52,
+    "share": 0.75,
+    "score": 75,
     "used": true
    }
   },
   "common_code_from_the_category": {
    "right": 7,
-   "wrong": 22,
-   "asked": 29,
-   "share": 0.241,
-   "score": 24
+   "wrong": 21,
+   "asked": 28,
+   "share": 0.25,
+   "score": 25
   },
   "note": "Measured on the noncredit-only codes that hold a catalog heading (titles) or a common code from the subject map (codes), each left out of its own vote. A title condition right less than half the time is a guess: it stays measured here, used false, and gives no recommendation. The common code's answer key is the subject map, which reads a code without its credit or noncredit band (f-subject-map-ignores-credit-band-s698), so its share is a floor."
  },
@@ -263,30 +263,29 @@
     "guarded": 2
    },
    "nc-clear-cut-mq": {
-    "already": 408,
-    "courses_flags": 575,
-    "fill": 47,
+    "already": 423,
+    "courses_flags": 529,
+    "fill": 34,
     "guarded": 9,
     "matched": 482,
-    "replace": 18
+    "replace": 16
    },
    "nc-clear-cut-mq:BSKL": {
-    "already": 124,
-    "fill": 11
+    "already": 130,
+    "fill": 5
    },
    "nc-clear-cut-mq:CTZN": {
-    "already": 13,
-    "fill": 1
+    "already": 14
    },
    "nc-clear-cut-mq:DSPN": {
     "already": 21,
     "fill": 2
    },
    "nc-clear-cut-mq:ESLN": {
-    "already": 41,
-    "fill": 3,
+    "already": 44,
+    "fill": 1,
     "guarded": 1,
-    "replace": 9
+    "replace": 8
    },
    "nc-clear-cut-mq:HLSN": {
     "already": 4,
@@ -297,18 +296,18 @@
     "already": 4
    },
    "nc-clear-cut-mq:OLAD": {
-    "already": 68,
-    "fill": 11,
+    "already": 70,
+    "fill": 10,
     "guarded": 1,
-    "replace": 2
+    "replace": 1
    },
    "nc-clear-cut-mq:PARN": {
     "already": 14,
     "fill": 1
    },
    "nc-clear-cut-mq:VOCE": {
-    "already": 119,
-    "fill": 15,
+    "already": 122,
+    "fill": 12,
     "guarded": 5,
     "replace": 7
    }
@@ -978,11 +977,11 @@
      "ESLB",
      "nc-clear-cut-mq",
      "ESLN",
-     null,
-     "fill",
-     null,
-     null,
-     null,
+     "ESLN",
+     "already",
+     "person",
+     "noncredit_decision",
+     "English as a Second Language (Noncredit)",
      0,
      5,
      "English as a Second Language (ESL)"
@@ -992,11 +991,11 @@
      "ESLC",
      "nc-clear-cut-mq",
      "CTZN",
-     null,
-     "fill",
-     null,
-     null,
-     null,
+     "CTZN",
+     "already",
+     "person",
+     "noncredit_decision",
+     "ESL Citizenship",
      0,
      4,
      "Citizenship for Immigrants"
@@ -1006,11 +1005,11 @@
      "ESLF",
      "nc-clear-cut-mq",
      "ESLN",
-     null,
-     "fill",
-     null,
-     null,
-     null,
+     "ESLN",
+     "already",
+     "person",
+     "noncredit_decision",
+     "English as a Second Language (Noncredit)",
      0,
      24,
      "English as a Second Language (ESL)"
@@ -1020,11 +1019,11 @@
      "ESLV",
      "nc-clear-cut-mq",
      "ESLN",
-     "ESOL",
-     "replace",
-     "subject_map",
-     null,
-     null,
+     "ESLN",
+     "already",
+     "person",
+     "noncredit_decision",
+     "English as a Second Language (Noncredit)",
      0,
      37,
      "English as a Second Language (ESL)"
@@ -1164,7 +1163,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Basic Skills (Noncredit)",
      0,
      2,
      "Elementary and Secondary Basic Skills"
@@ -1206,7 +1205,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Physical Education (Noncredit)",
      0,
      10,
      "Courses for Persons with Substantial Disabilities"
@@ -1220,7 +1219,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Vocational Hospitality",
      0,
      6,
      "Short-term Vocational"
@@ -1500,7 +1499,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Tutoring",
      0,
      1,
      "Elementary and Secondary Basic Skills"
@@ -1528,7 +1527,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Water Technology",
      0,
      2,
      "Short-term Vocational"
@@ -1864,7 +1863,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Reading (Noncredit)",
      0,
      1,
      "Elementary and Secondary Basic Skills"
@@ -1878,7 +1877,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Writing (Noncredit)",
      0,
      2,
      "Elementary and Secondary Basic Skills"
@@ -2312,7 +2311,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "ESL Testing",
      0,
      3,
      "English as a Second Language (ESL)"
@@ -2326,7 +2325,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Home Economics",
      0,
      4,
      "Home Economics"
@@ -2354,7 +2353,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Computer Science (Noncredit)",
      0,
      7,
      "Short-term Vocational"
@@ -2368,7 +2367,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Electronics Technology (Noncredit)",
      0,
      8,
      "Short-term Vocational"
@@ -2382,7 +2381,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Office Technology (Noncredit)",
      0,
      1,
      "Health & Safety"
@@ -2410,7 +2409,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Special Education",
      0,
      1,
      "Courses for Persons with Substantial Disabilities"
@@ -3250,7 +3249,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Basic Skills",
      0,
      2,
      "Elementary and Secondary Basic Skills"
@@ -3894,7 +3893,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Adult High School Government",
      0,
      1,
      "Elementary and Secondary Basic Skills"
@@ -3908,7 +3907,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Adult High School English",
      0,
      7,
      "Elementary and Secondary Basic Skills"
@@ -3922,7 +3921,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Adult High School Ethnic Studies",
      0,
      1,
      "Elementary and Secondary Basic Skills"
@@ -3936,7 +3935,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Adult High School Fine Arts",
      0,
      4,
      "Elementary and Secondary Basic Skills"
@@ -3946,11 +3945,11 @@
      "HSMTH",
      "nc-clear-cut-mq",
      "BSKL",
-     null,
-     "fill",
-     null,
-     null,
-     null,
+     "BSKL",
+     "already",
+     "person",
+     "noncredit_decision",
+     "Adult High School Math",
      0,
      5,
      "Elementary and Secondary Basic Skills"
@@ -3964,7 +3963,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Adult High School Science",
      0,
      7,
      "Elementary and Secondary Basic Skills"
@@ -3974,11 +3973,11 @@
      "HSUSH",
      "nc-clear-cut-mq",
      "BSKL",
-     null,
-     "fill",
-     null,
-     null,
-     null,
+     "BSKL",
+     "already",
+     "person",
+     "noncredit_decision",
+     "Adult High School U.S. History",
      0,
      2,
      "Elementary and Secondary Basic Skills"
@@ -3988,11 +3987,11 @@
      "NCART",
      "nc-clear-cut-mq",
      "OLAD",
-     "ARTS",
-     "replace",
-     "subject_map",
-     null,
-     null,
+     "OLAD",
+     "already",
+     "person",
+     "noncredit_decision",
+     "Noncredit Art",
      0,
      10,
      "Courses for Older Adults"
@@ -4002,11 +4001,11 @@
      "NCHAS",
      "nc-clear-cut-mq",
      "OLAD",
-     null,
-     "fill",
-     null,
-     null,
-     null,
+     "OLAD",
+     "already",
+     "person",
+     "noncredit_decision",
+     "Noncredit Health and Wellness",
      0,
      5,
      "Courses for Older Adults"
@@ -4016,11 +4015,11 @@
      "NCMTH",
      "nc-clear-cut-mq",
      "BSKL",
-     null,
-     "fill",
-     null,
-     null,
-     null,
+     "BSKL",
+     "already",
+     "person",
+     "noncredit_decision",
+     "Noncredit Math",
      0,
      5,
      "Elementary and Secondary Basic Skills"
@@ -4426,7 +4425,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Adult Basic Education-Noncredit",
      0,
      3,
      "English as a Second Language (ESL)"
@@ -4440,7 +4439,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Agriculture-Noncredit",
      0,
      1,
      "Short-term Vocational"
@@ -4510,7 +4509,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Learning Skills-Noncredit",
      0,
      2,
      "Elementary and Secondary Basic Skills"
@@ -4646,11 +4645,11 @@
      "CCTR",
      "nc-clear-cut-mq",
      "VOCE",
-     null,
-     "fill",
-     null,
-     null,
-     null,
+     "VOCE",
+     "already",
+     "person",
+     "noncredit_decision",
+     "Computer Center",
      0,
      2,
      "Short-term Vocational"
@@ -4692,7 +4691,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Construction",
      0,
      25,
      "Short-term Vocational"
@@ -4716,11 +4715,11 @@
      "CRPL",
      "nc-clear-cut-mq",
      "VOCE",
-     null,
-     "fill",
-     null,
-     null,
-     null,
+     "VOCE",
+     "already",
+     "person",
+     "noncredit_decision",
+     "Career Planning",
      0,
      21,
      "Short-term Vocational"
@@ -4748,7 +4747,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Early Childhood Education",
      0,
      1,
      "Short-term Vocational"
@@ -4944,7 +4943,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Shop",
      0,
      1,
      "Short-term Vocational"
@@ -6302,7 +6301,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Biology",
      0,
      1,
      "Elementary and Secondary Basic Skills"
@@ -6400,7 +6399,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Diesel Technology",
      0,
      2,
      "Short-term Vocational"
@@ -6428,7 +6427,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Engineering",
      0,
      1,
      "Short-term Vocational"
@@ -6596,7 +6595,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Marketing",
      0,
      1,
      "Short-term Vocational"
@@ -6652,7 +6651,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Office Bilingual",
      0,
      1,
      "Short-term Vocational"
@@ -6694,7 +6693,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Physical Science",
      0,
      1,
      "Elementary and Secondary Basic Skills"
@@ -7268,7 +7267,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "English as a Second Language (Noncredit)",
      0,
      46,
      "English as a Second Language (ESL)"
@@ -7282,7 +7281,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Vocational ESL",
      0,
      6,
      "English as a Second Language (ESL)"
@@ -7306,11 +7305,11 @@
      "GED",
      "nc-clear-cut-mq",
      "BSKL",
-     null,
-     "fill",
-     null,
-     null,
-     null,
+     "BSKL",
+     "already",
+     "person",
+     "noncredit_decision",
+     "GED",
      0,
      5,
      "Elementary and Secondary Basic Skills"
@@ -7352,7 +7351,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Adult High School Computer Applications",
      0,
      6,
      "Elementary and Secondary Basic Skills"
@@ -7366,7 +7365,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Adult High School Economics",
      0,
      2,
      "Elementary and Secondary Basic Skills"
@@ -7380,7 +7379,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Adult High School English",
      0,
      10,
      "Elementary and Secondary Basic Skills"
@@ -7394,7 +7393,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Adult High School Health",
      0,
      1,
      "Elementary and Secondary Basic Skills"
@@ -7408,7 +7407,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Adult High School History",
      0,
      3,
      "Elementary and Secondary Basic Skills"
@@ -7422,7 +7421,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Adult High School Math",
      0,
      5,
      "Elementary and Secondary Basic Skills"
@@ -7436,7 +7435,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Adult High School Personal Development",
      0,
      10,
      "Elementary and Secondary Basic Skills"
@@ -7450,7 +7449,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Adult High School Political Science",
      0,
      2,
      "Elementary and Secondary Basic Skills"
@@ -7464,7 +7463,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Adult High School Science",
      0,
      4,
      "Elementary and Secondary Basic Skills"
@@ -7478,7 +7477,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Adult High School Visual Arts",
      0,
      4,
      "Elementary and Secondary Basic Skills"
@@ -7492,7 +7491,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Adult High School World History",
      0,
      2,
      "Elementary and Secondary Basic Skills"
@@ -7520,7 +7519,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Multimedia Arts and Technologies (Noncredit)",
      0,
      2,
      "Short-term Vocational"
@@ -7530,11 +7529,11 @@
      "TUTW",
      "nc-clear-cut-mq",
      "VOCE",
-     null,
-     "fill",
-     null,
-     null,
-     null,
+     "VOCE",
+     "already",
+     "person",
+     "noncredit_decision",
+     "Tutoring Workforce",
      0,
      2,
      "Short-term Vocational"
@@ -7576,7 +7575,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Bilingual - Noncredit",
      0,
      3,
      "Courses for Older Adults"
@@ -7590,7 +7589,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Construction Technology - Noncredit",
      0,
      1,
      "Courses for Older Adults"
@@ -7632,7 +7631,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Home Economics - Noncredit",
      0,
      4,
      "Courses for Older Adults"
@@ -7646,7 +7645,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Human Relations - Noncredit",
      0,
      1,
      "Courses for Older Adults"
@@ -7660,7 +7659,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Occupational Skills - Noncredit",
      0,
      8,
      "Courses for Older Adults"
@@ -7674,7 +7673,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Secretarial - Noncredit",
      0,
      1,
      "Short-term Vocational"
@@ -7688,7 +7687,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Speech - Noncredit",
      0,
      1,
      "Courses for Older Adults"
@@ -7828,7 +7827,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Citizenship",
      0,
      1,
      "Citizenship for Immigrants"
@@ -7856,7 +7855,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "High School Subjects - Arts",
      0,
      6,
      "Elementary and Secondary Basic Skills"
@@ -7870,7 +7869,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "High School Subjects - English",
      0,
      23,
      "Elementary and Secondary Basic Skills"
@@ -7884,7 +7883,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "High School Subjects - Math",
      0,
      27,
      "Elementary and Secondary Basic Skills"
@@ -7898,7 +7897,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "High School Subjects - Other",
      0,
      12,
      "Elementary and Secondary Basic Skills"
@@ -7912,7 +7911,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "High School Subjects",
      0,
      12,
      "Elementary and Secondary Basic Skills"
@@ -7922,11 +7921,11 @@
      "HSSCI",
      "nc-clear-cut-mq",
      "BSKL",
-     null,
-     "fill",
-     null,
-     null,
-     null,
+     "BSKL",
+     "already",
+     "person",
+     "noncredit_decision",
+     "High School Subjects - Science",
      0,
      11,
      "Elementary and Secondary Basic Skills"
@@ -7940,7 +7939,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "High School Subjects - Social Sciences",
      0,
      8,
      "Elementary and Secondary Basic Skills"
@@ -7950,11 +7949,11 @@
      "MATHCE",
      "nc-clear-cut-mq",
      "BSKL",
-     null,
-     "fill",
-     null,
-     null,
-     null,
+     "BSKL",
+     "already",
+     "person",
+     "noncredit_decision",
+     "Mathematics (Noncredit)",
      0,
      3,
      "Elementary and Secondary Basic Skills"
@@ -7968,7 +7967,7 @@
      "already",
      "person",
      "noncredit_decision",
-     null,
+     "Music (Noncredit)",
      0,
      1,
      "Elementary and Secondary Basic Skills"
@@ -10140,450 +10139,6 @@
      "subject"
     ],
     [
-     "city_of_san_francisco",
-     "ESLV",
-     "3010",
-     "IMMIGRANT WORKERS' RIGHTS",
-     "N",
-     "ESOL M9168",
-     "ESOL",
-     "nc-clear-cut-mq",
-     "ESLN",
-     "subject"
-    ],
-    [
-     "city_of_san_francisco",
-     "ESLV",
-     "3800",
-     "Comm Skills for the Workplace",
-     "E",
-     "ESOL M9023",
-     "ESOL",
-     "nc-clear-cut-mq",
-     "ESLN",
-     "subject"
-    ],
-    [
-     "city_of_san_francisco",
-     "ESLV",
-     "3801",
-     "Intermediate ESL Workplace Communication",
-     "N",
-     "ESOL M9023",
-     "ESOL",
-     "nc-clear-cut-mq",
-     "ESLN",
-     "subject"
-    ],
-    [
-     "city_of_san_francisco",
-     "ESLV",
-     "3808",
-     "Comm Skills for Culinary Worke",
-     "E",
-     "ESOL M9168",
-     "ESOL",
-     "nc-clear-cut-mq",
-     "ESLN",
-     "subject"
-    ],
-    [
-     "city_of_san_francisco",
-     "ESLV",
-     "3813",
-     "ESL/ABE for Auto Tech",
-     "E",
-     "ESOL M9168",
-     "ESOL",
-     "nc-clear-cut-mq",
-     "ESLN",
-     "subject"
-    ],
-    [
-     "city_of_san_francisco",
-     "ESLV",
-     "3814",
-     "ESL for Cooking",
-     "N",
-     "ESOL M9168",
-     "ESOL",
-     "nc-clear-cut-mq",
-     "ESLN",
-     "subject"
-    ],
-    [
-     "city_of_san_francisco",
-     "ESLV",
-     "3819",
-     "Social Communication",
-     "N",
-     "ESOL M9168",
-     "ESOL",
-     "nc-clear-cut-mq",
-     "ESLN",
-     "subject"
-    ],
-    [
-     "city_of_san_francisco",
-     "ESLV",
-     "3822",
-     "Comm Skills for Cust Serv Empl",
-     "E",
-     "ESOL M9168",
-     "ESOL",
-     "nc-clear-cut-mq",
-     "ESLN",
-     "subject"
-    ],
-    [
-     "city_of_san_francisco",
-     "ESLV",
-     "3823",
-     "ESL for Job Search A",
-     "N",
-     "ESOL M9168",
-     "ESOL",
-     "nc-clear-cut-mq",
-     "ESLN",
-     "subject"
-    ],
-    [
-     "city_of_san_francisco",
-     "ESLV",
-     "3824",
-     "Comm Skills for Food Serv/Hosp",
-     "E",
-     "ESOL M9168",
-     "ESOL",
-     "nc-clear-cut-mq",
-     "ESLN",
-     "subject"
-    ],
-    [
-     "city_of_san_francisco",
-     "ESLV",
-     "3825",
-     "Career Exploration",
-     "E",
-     "COUN M1042",
-     "COUN",
-     "nc-clear-cut-mq",
-     "ESLN",
-     "subject"
-    ],
-    [
-     "city_of_san_francisco",
-     "ESLV",
-     "3826",
-     "Beginning Job Search",
-     "E",
-     "ESOL M9168",
-     "ESOL",
-     "nc-clear-cut-mq",
-     "ESLN",
-     "subject"
-    ],
-    [
-     "city_of_san_francisco",
-     "ESLV",
-     "3827",
-     "ESL for Hospitality Workers",
-     "E",
-     "ESOL M9168",
-     "ESOL",
-     "nc-clear-cut-mq",
-     "ESLN",
-     "subject"
-    ],
-    [
-     "city_of_san_francisco",
-     "ESLV",
-     "3829",
-     "Computer VESL - Intermediate",
-     "N",
-     "ESOL M9023",
-     "ESOL",
-     "nc-clear-cut-mq",
-     "ESLN",
-     "subject"
-    ],
-    [
-     "city_of_san_francisco",
-     "ESLV",
-     "3830",
-     "High Intermediate VESL for Healthcare Careers",
-     "E",
-     "ESOL M91IL",
-     "ESOL",
-     "nc-clear-cut-mq",
-     "ESLN",
-     "subject"
-    ],
-    [
-     "city_of_san_francisco",
-     "ESLV",
-     "3831",
-     "ESL for Construction Workers",
-     "E",
-     "ESOL M9168",
-     "ESOL",
-     "nc-clear-cut-mq",
-     "ESLN",
-     "subject"
-    ],
-    [
-     "city_of_san_francisco",
-     "ESLV",
-     "3832",
-     "ESL for Construction Workers",
-     "N",
-     "ESOL M9168",
-     "ESOL",
-     "nc-clear-cut-mq",
-     "ESLN",
-     "subject"
-    ],
-    [
-     "city_of_san_francisco",
-     "ESLV",
-     "3835",
-     "VESL for Banquet Servers",
-     "E",
-     "ESOL M9023",
-     "ESOL",
-     "nc-clear-cut-mq",
-     "ESLN",
-     "subject"
-    ],
-    [
-     "city_of_san_francisco",
-     "ESLV",
-     "3836",
-     "Beginning VESL for Customer Service",
-     "E",
-     "ESOL M9023",
-     "ESOL",
-     "nc-clear-cut-mq",
-     "ESLN",
-     "subject"
-    ],
-    [
-     "city_of_san_francisco",
-     "ESLV",
-     "3837",
-     "Comm Skills for New Transit Op",
-     "E",
-     "ESOL M9168",
-     "ESOL",
-     "nc-clear-cut-mq",
-     "ESLN",
-     "subject"
-    ],
-    [
-     "city_of_san_francisco",
-     "ESLV",
-     "3838",
-     "Comm Skills for Transit Operat",
-     "E",
-     "ESOL M9168",
-     "ESOL",
-     "nc-clear-cut-mq",
-     "ESLN",
-     "subject"
-    ],
-    [
-     "city_of_san_francisco",
-     "ESLV",
-     "3839",
-     "VESL for Printing",
-     "E",
-     "ESOL M9023",
-     "ESOL",
-     "nc-clear-cut-mq",
-     "ESLN",
-     "subject"
-    ],
-    [
-     "city_of_san_francisco",
-     "ESLV",
-     "3842",
-     "Healthcare communication I",
-     "E",
-     "ESOL M91IL",
-     "ESOL",
-     "nc-clear-cut-mq",
-     "ESLN",
-     "subject"
-    ],
-    [
-     "city_of_san_francisco",
-     "ESLV",
-     "3843",
-     "Healthcare Communication II",
-     "E",
-     "ESOL M91IL",
-     "ESOL",
-     "nc-clear-cut-mq",
-     "ESLN",
-     "subject"
-    ],
-    [
-     "city_of_san_francisco",
-     "ESLV",
-     "3844",
-     "Healthcare Communication III",
-     "E",
-     "ESOL M91IL",
-     "ESOL",
-     "nc-clear-cut-mq",
-     "ESLN",
-     "subject"
-    ],
-    [
-     "city_of_san_francisco",
-     "ESLV",
-     "3879",
-     "ESL for Healthcare Careers",
-     "E",
-     "ESOL M91IL",
-     "ESOL",
-     "nc-clear-cut-mq",
-     "ESLN",
-     "subject"
-    ],
-    [
-     "city_of_san_francisco",
-     "ESLV",
-     "3923",
-     "ESL for Job Search B",
-     "N",
-     "ESOL M9168",
-     "ESOL",
-     "nc-clear-cut-mq",
-     "ESLN",
-     "subject"
-    ],
-    [
-     "city_of_san_francisco",
-     "ESLV",
-     "4816",
-     "ESL for Custodians",
-     "N",
-     "ESOL M9168",
-     "ESOL",
-     "nc-clear-cut-mq",
-     "ESLN",
-     "subject"
-    ],
-    [
-     "city_of_san_francisco",
-     "ESLV",
-     "4822",
-     "ESL Workplace Communication Strategies",
-     "E",
-     "ESOL M9023",
-     "ESOL",
-     "nc-clear-cut-mq",
-     "ESLN",
-     "subject"
-    ],
-    [
-     "city_of_san_francisco",
-     "ESLV",
-     "4830",
-     "Comm Skills for Hlth Workers",
-     "E",
-     "ESOL M9168",
-     "ESOL",
-     "nc-clear-cut-mq",
-     "ESLN",
-     "subject"
-    ],
-    [
-     "city_of_san_francisco",
-     "ESLV",
-     "4831",
-     "Comm Skills for Hlth Wrkrs - B",
-     "E",
-     "ESOL M9168",
-     "ESOL",
-     "nc-clear-cut-mq",
-     "ESLN",
-     "subject"
-    ],
-    [
-     "city_of_san_francisco",
-     "ESLV",
-     "4837",
-     "Comm Skills for New Transit Op",
-     "E",
-     "ESOL M9168",
-     "ESOL",
-     "nc-clear-cut-mq",
-     "ESLN",
-     "subject"
-    ],
-    [
-     "city_of_san_francisco",
-     "ESLV",
-     "4838",
-     "Comm Skills for Transit Operat",
-     "E",
-     "ESOL M9168",
-     "ESOL",
-     "nc-clear-cut-mq",
-     "ESLN",
-     "subject"
-    ],
-    [
-     "city_of_san_francisco",
-     "ESLV",
-     "4839",
-     "Computer VESL - Health Workers",
-     "E",
-     "ESOL M9023",
-     "ESOL",
-     "nc-clear-cut-mq",
-     "ESLN",
-     "subject"
-    ],
-    [
-     "city_of_san_francisco",
-     "ESLV",
-     "4842",
-     "ESL for Work - Beginning",
-     "N",
-     "ESOL M9023",
-     "ESOL",
-     "nc-clear-cut-mq",
-     "ESLN",
-     "subject"
-    ],
-    [
-     "city_of_san_francisco",
-     "ESLV",
-     "5822",
-     "Basic Workplace Communication",
-     "E",
-     "ESOL M9023",
-     "ESOL",
-     "nc-clear-cut-mq",
-     "ESLN",
-     "subject"
-    ],
-    [
-     "city_of_san_francisco",
-     "ESLV",
-     "5830",
-     "VESL for Health Workers",
-     "E",
-     "ESOL M9023",
-     "ESOL",
-     "nc-clear-cut-mq",
-     "ESLN",
-     "subject"
-    ],
-    [
      "coastline_community",
      "DGA",
      "C100",
@@ -12717,114 +12272,6 @@
      "ESOL",
      "nc-clear-cut-mq",
      "ESLN",
-     "subject"
-    ],
-    [
-     "miracosta",
-     "NCART",
-     "11",
-     "Intermediate Techniques in Painting",
-     "N",
-     "ARTS M90FH",
-     "ARTS",
-     "nc-clear-cut-mq",
-     "OLAD",
-     "subject"
-    ],
-    [
-     "miracosta",
-     "NCART",
-     "12",
-     "Advanced Techniques in Painting",
-     "N",
-     "ARTS M90FE",
-     "ARTS",
-     "nc-clear-cut-mq",
-     "OLAD",
-     "subject"
-    ],
-    [
-     "miracosta",
-     "NCART",
-     "13",
-     "Acrylic Painting",
-     "N",
-     "ARTS 210",
-     "ARTS",
-     "nc-clear-cut-mq",
-     "OLAD",
-     "subject"
-    ],
-    [
-     "miracosta",
-     "NCART",
-     "17",
-     "Painting and Drawing",
-     "N",
-     "FCSH M9055",
-     "FCSH",
-     "nc-clear-cut-mq",
-     "OLAD",
-     "subject"
-    ],
-    [
-     "miracosta",
-     "NCART",
-     "20",
-     "Basic Drawing and Sketching",
-     "N",
-     "ARTS M90FF",
-     "ARTS",
-     "nc-clear-cut-mq",
-     "OLAD",
-     "subject"
-    ],
-    [
-     "miracosta",
-     "NCART",
-     "31",
-     "Watercolor Painting, Beginning",
-     "N",
-     "ARTS M90FL",
-     "ARTS",
-     "nc-clear-cut-mq",
-     "OLAD",
-     "subject"
-    ],
-    [
-     "miracosta",
-     "NCART",
-     "32",
-     "Watercolor Painting, Intermediate",
-     "N",
-     "ARTS M90FM",
-     "ARTS",
-     "nc-clear-cut-mq",
-     "OLAD",
-     "subject"
-    ],
-    [
-     "miracosta",
-     "NCART",
-     "35",
-     "Watercolor Painting on Location",
-     "N",
-     "ARTS M90FN",
-     "ARTS",
-     "nc-clear-cut-mq",
-     "OLAD",
-     "subject"
-    ],
-    [
-     "miracosta",
-     "NCART",
-     "70",
-     "Multimedia Sculpture",
-     "N",
-     "ARTS M90FI",
-     "ARTS",
-     "nc-clear-cut-mq",
-     "OLAD",
      "subject"
     ],
     [
@@ -21487,17 +20934,16 @@
   "common_90_plus": 158,
   "common_no_code_yet": 100,
   "common_none": 119,
-  "common_under_60": 100,
-  "no_common": 477,
-  "no_title": 155,
-  "noncredit_common": 75,
-  "noncredit_no_common": 258,
-  "noncredit_no_title": 128,
-  "noncredit_title": 12,
-  "noncredit_title_unused_condition": 28,
-  "title_60_to_89": 23,
+  "common_under_60": 96,
+  "no_common": 473,
+  "no_title": 29,
+  "noncredit_common": 71,
+  "noncredit_no_common": 254,
+  "noncredit_no_title": 3,
+  "noncredit_title_unused_condition": 1,
+  "title_60_to_89": 10,
   "title_90_plus": 7,
-  "title_none": 123,
+  "title_none": 10,
   "title_under_60": 2
  },
  "colleges": [
@@ -21561,7 +21007,7 @@
      "common": {
       "code": "HLSN",
       "discipline": "Health and Safety: Noncredit",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Health & Safety",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Health & Safety (2 of 3 noncredit courses, 67%)."
@@ -21663,7 +21109,7 @@
      "common": {
       "code": "HLSN",
       "discipline": "Health and Safety: Noncredit",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Health & Safety",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Health & Safety (5 of 6 noncredit courses, 83%)."
@@ -21796,7 +21242,7 @@
      "common": {
       "code": "BSKL",
       "discipline": "Interdisciplinary-Basic Skills: Noncredit",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Elementary and Secondary Basic Skills",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Elementary and Secondary Basic Skills (5 of 9 noncredit courses, 56%)."
@@ -21833,7 +21279,7 @@
      "common": {
       "code": "VOCE",
       "discipline": "Vocational",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Short-term Vocational",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Short-term Vocational (4 of 5 noncredit courses, 80%)."
@@ -21843,19 +21289,19 @@
      "code": "ART",
      "title": {
       "title": "Art",
-      "confidence": 99,
-      "from": "other_colleges",
-      "why": "other colleges: 94 of 103 other colleges (mixed, right 88% of the time); course joins: 21 of 30 joined courses (most courses agree, right 88% of the time). The sources agree.",
+      "confidence": 98,
+      "from": "course_joins",
+      "why": "course joins: 21 of 30 joined courses (most courses agree, right 88% of the time); other colleges: 94 of 103 other colleges (mixed, right 88% of the time). The sources agree.",
       "also": [],
       "candidates": [
        {
         "title": "Art",
-        "confidence": 99,
+        "confidence": 98,
         "from": [
-         "other_colleges",
-         "course_joins"
+         "course_joins",
+         "other_colleges"
         ],
-        "why": "other colleges: 94 of 103 other colleges (mixed, right 88% of the time); course joins: 21 of 30 joined courses (most courses agree, right 88% of the time)."
+        "why": "course joins: 21 of 30 joined courses (most courses agree, right 88% of the time); other colleges: 94 of 103 other colleges (mixed, right 88% of the time)."
        }
       ]
      }
@@ -21962,7 +21408,7 @@
      "common": {
       "code": "VOCE",
       "discipline": "Vocational",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Short-term Vocational",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Short-term Vocational (1 of 1 noncredit courses, 100%)."
@@ -22161,7 +21607,7 @@
      "common": {
       "code": "VOCE",
       "discipline": "Vocational",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Short-term Vocational",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Short-term Vocational (2 of 4 noncredit courses, 50%)."
@@ -22262,7 +21708,7 @@
      "common": {
       "code": "VOCE",
       "discipline": "Vocational",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Short-term Vocational",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Short-term Vocational (21 of 48 noncredit courses, 44%)."
@@ -22314,7 +21760,7 @@
       "title": "Health Education",
       "confidence": 88,
       "from": "other_colleges",
-      "why": "other colleges: 1 of 1 other colleges (one college, right 70% of the time); sibling: code HED at the same college (same letters, right 100% of the time). Another source reads differently.",
+      "why": "other colleges: 1 of 1 other colleges (one college, right 70% of the time); sibling: code HED at the same college (same letters, right 80% of the time). Another source reads differently.",
       "also": [
        {
         "title": "Kinesiology",
@@ -22329,15 +21775,15 @@
          "other_colleges",
          "sibling"
         ],
-        "why": "other colleges: 1 of 1 other colleges (one college, right 70% of the time); sibling: code HED at the same college (same letters, right 100% of the time)."
+        "why": "other colleges: 1 of 1 other colleges (one college, right 70% of the time); sibling: code HED at the same college (same letters, right 80% of the time)."
        },
        {
         "title": "Kinesiology",
-        "confidence": 49,
+        "confidence": 48,
         "from": [
          "course_joins"
         ],
-        "why": "course joins: 1 of 1 joined courses (few or mixed, right 49% of the time)."
+        "why": "course joins: 1 of 1 joined courses (few or mixed, right 48% of the time)."
        }
       ]
      }
@@ -22412,17 +21858,6 @@
      }
     },
     {
-     "code": "NC.BUS",
-     "common": {
-      "code": "VOCE",
-      "discipline": "Vocational",
-      "confidence": 24,
-      "from": "noncredit_category",
-      "category": "Short-term Vocational",
-      "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Short-term Vocational (7 of 11 noncredit courses, 64%)."
-     }
-    },
-    {
      "code": "NC.CAWT",
      "common": {
       "code": null,
@@ -22438,7 +21873,7 @@
      "common": {
       "code": "BSKL",
       "discipline": "Interdisciplinary-Basic Skills: Noncredit",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Elementary and Secondary Basic Skills",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Elementary and Secondary Basic Skills (3 of 4 noncredit courses, 75%)."
@@ -22482,7 +21917,7 @@
      "common": {
       "code": "VOCE",
       "discipline": "Vocational",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Short-term Vocational",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Short-term Vocational (1 of 2 noncredit courses, 50%)."
@@ -22548,21 +21983,10 @@
      "common": {
       "code": "HLSN",
       "discipline": "Health and Safety: Noncredit",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Health & Safety",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Health & Safety (78 of 101 noncredit courses, 77%)."
-     }
-    },
-    {
-     "code": "NC.HLTH",
-     "common": {
-      "code": "VOCE",
-      "discipline": "Vocational",
-      "confidence": 24,
-      "from": "noncredit_category",
-      "category": "Short-term Vocational",
-      "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Short-term Vocational (5 of 8 noncredit courses, 62%)."
      }
     },
     {
@@ -22581,7 +22005,7 @@
      "common": {
       "code": "VOCE",
       "discipline": "Vocational",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Short-term Vocational",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Short-term Vocational (15 of 21 noncredit courses, 71%)."
@@ -22592,7 +22016,7 @@
      "common": {
       "code": "HLSN",
       "discipline": "Health and Safety: Noncredit",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Health & Safety",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Health & Safety (8 of 11 noncredit courses, 73%)."
@@ -22814,7 +22238,7 @@
      "common": {
       "code": "HLSN",
       "discipline": "Health and Safety: Noncredit",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Health & Safety",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Health & Safety (6 of 8 noncredit courses, 75%)."
@@ -22830,7 +22254,7 @@
      "common": {
       "code": "BSKL",
       "discipline": "Interdisciplinary-Basic Skills: Noncredit",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Elementary and Secondary Basic Skills",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Elementary and Secondary Basic Skills (42 of 47 noncredit courses, 89%)."
@@ -22937,7 +22361,7 @@
      "common": {
       "code": "VOCE",
       "discipline": "Vocational",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Short-term Vocational",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Short-term Vocational (5 of 6 noncredit courses, 83%)."
@@ -22953,7 +22377,7 @@
      "common": {
       "code": "OLAD",
       "discipline": "Older Adults: Noncredit",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Courses for Older Adults",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Courses for Older Adults (23 of 25 noncredit courses, 92%)."
@@ -22974,7 +22398,7 @@
      "common": {
       "code": "DSPN",
       "discipline": "Disabled Student Programs and Services: Noncredit",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Courses for Persons with Substantial Disabilities",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Courses for Persons with Substantial Disabilities (1 of 2 noncredit courses, 50%)."
@@ -23000,19 +22424,19 @@
      "code": "AC/R",
      "title": {
       "title": "Air Conditioning and Refrigeration",
-      "confidence": 82,
+      "confidence": 81,
       "from": "program_titles",
-      "why": "program titles: 2 of 11 programs (several agree, right 64% of the time); course joins: 1 of 3 joined courses (few or mixed, right 49% of the time). The sources agree.",
+      "why": "program titles: 2 of 11 programs (several agree, right 64% of the time); course joins: 1 of 3 joined courses (few or mixed, right 48% of the time). The sources agree.",
       "also": [],
       "candidates": [
        {
         "title": "Air Conditioning and Refrigeration",
-        "confidence": 82,
+        "confidence": 81,
         "from": [
          "program_titles",
          "course_joins"
         ],
-        "why": "program titles: 2 of 11 programs (several agree, right 64% of the time); course joins: 1 of 3 joined courses (few or mixed, right 49% of the time)."
+        "why": "program titles: 2 of 11 programs (several agree, right 64% of the time); course joins: 1 of 3 joined courses (few or mixed, right 48% of the time)."
        }
       ]
      }
@@ -23021,7 +22445,7 @@
      "code": "ACR",
      "title": {
       "title": "Air Conditioning and Refrigeration",
-      "confidence": 88,
+      "confidence": 87,
       "from": "other_colleges",
       "why": "other colleges: 3 of 6 other colleges (mixed, right 88% of the time). Another source reads differently.",
       "also": [
@@ -23037,7 +22461,7 @@
       "candidates": [
        {
         "title": "Air Conditioning and Refrigeration",
-        "confidence": 88,
+        "confidence": 87,
         "from": [
          "other_colleges"
         ],
@@ -23053,11 +22477,11 @@
        },
        {
         "title": "Automotive Collision Repair",
-        "confidence": 49,
+        "confidence": 48,
         "from": [
          "course_joins"
         ],
-        "why": "course joins: 1 of 1 joined courses (few or mixed, right 49% of the time)."
+        "why": "course joins: 1 of 1 joined courses (few or mixed, right 48% of the time)."
        }
       ]
      }
@@ -23076,25 +22500,25 @@
      "code": "C",
      "title": {
       "title": "Business",
-      "confidence": 49,
+      "confidence": 48,
       "from": "course_joins",
-      "why": "course joins: 1 of 1 joined courses (few or mixed, right 49% of the time).",
+      "why": "course joins: 1 of 1 joined courses (few or mixed, right 48% of the time).",
       "also": [],
       "candidates": [
        {
         "title": "Business",
-        "confidence": 49,
+        "confidence": 48,
         "from": [
          "course_joins"
         ],
-        "why": "course joins: 1 of 1 joined courses (few or mixed, right 49% of the time)."
+        "why": "course joins: 1 of 1 joined courses (few or mixed, right 48% of the time)."
        }
       ]
      },
      "common": {
       "code": "BUSI",
       "discipline": "Business",
-      "confidence": 49,
+      "confidence": 48,
       "from": "title",
       "why": "The title names the discipline Business."
      }
@@ -23201,7 +22625,7 @@
      "common": {
       "code": "BSKL",
       "discipline": "Interdisciplinary-Basic Skills: Noncredit",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Elementary and Secondary Basic Skills",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Elementary and Secondary Basic Skills (19 of 29 noncredit courses, 66%)."
@@ -23316,25 +22740,25 @@
      "code": "F",
      "title": {
       "title": "Kinesiology",
-      "confidence": 49,
+      "confidence": 48,
       "from": "course_joins",
-      "why": "course joins: 6 of 44 joined courses (few or mixed, right 49% of the time).",
+      "why": "course joins: 6 of 44 joined courses (few or mixed, right 48% of the time).",
       "also": [],
       "candidates": [
        {
         "title": "Kinesiology",
-        "confidence": 49,
+        "confidence": 48,
         "from": [
          "course_joins"
         ],
-        "why": "course joins: 6 of 44 joined courses (few or mixed, right 49% of the time)."
+        "why": "course joins: 6 of 44 joined courses (few or mixed, right 48% of the time)."
        }
       ]
      },
      "common": {
       "code": "KINE",
       "discipline": "Kinesiology",
-      "confidence": 49,
+      "confidence": 48,
       "from": "title",
       "why": "The title names the discipline Kinesiology."
      }
@@ -23365,7 +22789,7 @@
      "common": {
       "code": "BSKL",
       "discipline": "Interdisciplinary-Basic Skills: Noncredit",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Elementary and Secondary Basic Skills",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Elementary and Secondary Basic Skills (52 of 54 noncredit courses, 96%)."
@@ -23375,31 +22799,19 @@
      "code": "AD ST",
      "title": {
       "title": "Addiction Studies Counseling",
-      "confidence": 64,
+      "confidence": 85,
       "from": "program_titles",
-      "why": "program titles: 2 of 2 programs (several agree, right 64% of the time). Another source reads differently.",
-      "also": [
-       {
-        "title": "Alcohol/Drug Studies",
-        "from": "sibling"
-       }
-      ],
+      "why": "program titles: 2 of 2 programs (several agree, right 64% of the time); sibling: code ADST at the same college (same letters, right 80% of the time). The sources agree.",
+      "also": [],
       "candidates": [
        {
         "title": "Addiction Studies Counseling",
-        "confidence": 64,
+        "confidence": 85,
         "from": [
-         "program_titles"
-        ],
-        "why": "program titles: 2 of 2 programs (several agree, right 64% of the time)."
-       },
-       {
-        "title": "Alcohol/Drug Studies",
-        "confidence": 59,
-        "from": [
+         "program_titles",
          "sibling"
         ],
-        "why": "sibling: code ADST at the same college (same letters, right 100% of the time)."
+        "why": "program titles: 2 of 2 programs (several agree, right 64% of the time); sibling: code ADST at the same college (same letters, right 80% of the time)."
        }
       ]
      }
@@ -23420,7 +22832,7 @@
       "title": "Computer Science and Information Systems",
       "confidence": 92,
       "from": "program_titles",
-      "why": "program titles: 2 of 18 programs (several agree, right 64% of the time); sibling: code CSIS at the same college (same letters, right 100% of the time); course joins: 9 of 24 joined courses (few or mixed, right 49% of the time). The sources agree.",
+      "why": "program titles: 2 of 18 programs (several agree, right 64% of the time); sibling: code CSIS at the same college (same letters, right 80% of the time); course joins: 9 of 24 joined courses (few or mixed, right 48% of the time). The sources agree.",
       "also": [],
       "candidates": [
        {
@@ -23431,7 +22843,7 @@
          "sibling",
          "course_joins"
         ],
-        "why": "program titles: 2 of 18 programs (several agree, right 64% of the time); sibling: code CSIS at the same college (same letters, right 100% of the time); course joins: 9 of 24 joined courses (few or mixed, right 49% of the time)."
+        "why": "program titles: 2 of 18 programs (several agree, right 64% of the time); sibling: code CSIS at the same college (same letters, right 80% of the time); course joins: 9 of 24 joined courses (few or mixed, right 48% of the time)."
        }
       ]
      }
@@ -23463,7 +22875,7 @@
       "title": "Political Science",
       "confidence": 95,
       "from": "course_joins",
-      "why": "course joins: 2 of 3 joined courses (most courses agree, right 88% of the time); sibling: code POLS at the same college (same letters, right 100% of the time). The sources agree.",
+      "why": "course joins: 2 of 3 joined courses (most courses agree, right 88% of the time); sibling: code POLS at the same college (same letters, right 80% of the time). The sources agree.",
       "also": [],
       "candidates": [
        {
@@ -23473,27 +22885,7 @@
          "course_joins",
          "sibling"
         ],
-        "why": "course joins: 2 of 3 joined courses (most courses agree, right 88% of the time); sibling: code POLS at the same college (same letters, right 100% of the time)."
-       }
-      ]
-     }
-    },
-    {
-     "code": "RUSSIAN",
-     "title": {
-      "title": "Russian",
-      "confidence": 70,
-      "from": "other_colleges",
-      "why": "other colleges: 1 of 1 other colleges (one college, right 70% of the time).",
-      "also": [],
-      "candidates": [
-       {
-        "title": "Russian",
-        "confidence": 70,
-        "from": [
-         "other_colleges"
-        ],
-        "why": "other colleges: 1 of 1 other colleges (one college, right 70% of the time)."
+        "why": "course joins: 2 of 3 joined courses (most courses agree, right 88% of the time); sibling: code POLS at the same college (same letters, right 80% of the time)."
        }
       ]
      }
@@ -23503,7 +22895,7 @@
      "common": {
       "code": "VOCE",
       "discipline": "Vocational",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Short-term Vocational",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Short-term Vocational (30 of 48 noncredit courses, 62%)."
@@ -23519,7 +22911,7 @@
      "common": {
       "code": "DSPN",
       "discipline": "Disabled Student Programs and Services: Noncredit",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Courses for Persons with Substantial Disabilities",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Courses for Persons with Substantial Disabilities (2 of 3 noncredit courses, 67%)."
@@ -23655,7 +23047,7 @@
      "common": {
       "code": "ESLN",
       "discipline": "English as a Second Language (ESL): Noncredit",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "English as a Second Language (ESL)",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, English as a Second Language (ESL) (22 of 23 noncredit courses, 96%)."
@@ -23780,7 +23172,7 @@
      "common": {
       "code": "VOCE",
       "discipline": "Vocational",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Short-term Vocational",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Short-term Vocational (5 of 7 noncredit courses, 71%)."
@@ -23883,7 +23275,7 @@
      "common": {
       "code": "VOCE",
       "discipline": "Vocational",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Short-term Vocational",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Short-term Vocational (17 of 32 noncredit courses, 53%)."
@@ -23915,7 +23307,7 @@
      "common": {
       "code": "BSKL",
       "discipline": "Interdisciplinary-Basic Skills: Noncredit",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Elementary and Secondary Basic Skills",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Elementary and Secondary Basic Skills (24 of 28 noncredit courses, 86%)."
@@ -23973,7 +23365,7 @@
       "title": "Biology",
       "confidence": 99,
       "from": "district",
-      "why": "district: 1 of 1 colleges in the district (one college, right 96% of the time); other colleges: 73 of 83 other colleges (mixed, right 88% of the time). The sources agree.",
+      "why": "district: 1 of 1 colleges in the district (one college, right 96% of the time); other colleges: 74 of 84 other colleges (mixed, right 88% of the time). The sources agree.",
       "also": [],
       "candidates": [
        {
@@ -23983,7 +23375,7 @@
          "district",
          "other_colleges"
         ],
-        "why": "district: 1 of 1 colleges in the district (one college, right 96% of the time); other colleges: 73 of 83 other colleges (mixed, right 88% of the time)."
+        "why": "district: 1 of 1 colleges in the district (one college, right 96% of the time); other colleges: 74 of 84 other colleges (mixed, right 88% of the time)."
        }
       ],
       "search": {
@@ -24000,7 +23392,7 @@
      "common": {
       "code": "BSKL",
       "discipline": "Interdisciplinary-Basic Skills: Noncredit",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Elementary and Secondary Basic Skills",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Elementary and Secondary Basic Skills (7 of 8 noncredit courses, 88%)."
@@ -24016,7 +23408,7 @@
      "common": {
       "code": "CTZN",
       "discipline": "Citizenship: Noncredit",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Citizenship for Immigrants",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Citizenship for Immigrants (3 of 4 noncredit courses, 75%)."
@@ -24032,7 +23424,7 @@
      "common": {
       "code": "BSKL",
       "discipline": "Interdisciplinary-Basic Skills: Noncredit",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Elementary and Secondary Basic Skills",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Elementary and Secondary Basic Skills (12 of 19 noncredit courses, 63%)."
@@ -24102,7 +23494,7 @@
      "common": {
       "code": "BSKL",
       "discipline": "Interdisciplinary-Basic Skills: Noncredit",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Elementary and Secondary Basic Skills",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Elementary and Secondary Basic Skills (10 of 21 noncredit courses, 48%)."
@@ -24240,7 +23632,7 @@
      "common": {
       "code": "DSPN",
       "discipline": "Disabled Student Programs and Services: Noncredit",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Courses for Persons with Substantial Disabilities",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Courses for Persons with Substantial Disabilities (1 of 2 noncredit courses, 50%)."
@@ -24273,36 +23665,6 @@
      }
     },
     {
-     "code": "HSENG",
-     "title": {
-      "title": "High School Subjects - English",
-      "confidence": 78,
-      "from": "noncredit_list",
-      "why": "noncredit list: the title under its dominant COCI noncredit category, Elementary and Secondary Basic Skills (6 of 6 noncredit courses, 100%) (same code).",
-      "also": []
-     }
-    },
-    {
-     "code": "HSMTH",
-     "title": {
-      "title": "High School Subjects - Math",
-      "confidence": 78,
-      "from": "noncredit_list",
-      "why": "noncredit list: the title under its dominant COCI noncredit category, Elementary and Secondary Basic Skills (2 of 2 noncredit courses, 100%) (same code).",
-      "also": []
-     }
-    },
-    {
-     "code": "HSSCI",
-     "title": {
-      "title": "High School Subjects - Natural Sciences",
-      "confidence": 78,
-      "from": "noncredit_list",
-      "why": "noncredit list: the title under its dominant COCI noncredit category, Elementary and Secondary Basic Skills (7 of 7 noncredit courses, 100%) (same code).",
-      "also": []
-     }
-    },
-    {
      "code": "NCBOT",
      "common": {
       "code": null,
@@ -24314,22 +23676,11 @@
      }
     },
     {
-     "code": "NCENG",
-     "common": {
-      "code": "BSKL",
-      "discipline": "Interdisciplinary-Basic Skills: Noncredit",
-      "confidence": 24,
-      "from": "noncredit_category",
-      "category": "Elementary and Secondary Basic Skills",
-      "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Elementary and Secondary Basic Skills (6 of 8 noncredit courses, 75%)."
-     }
-    },
-    {
      "code": "NCESL",
      "common": {
       "code": "ESLN",
       "discipline": "English as a Second Language (ESL): Noncredit",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "English as a Second Language (ESL)",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, English as a Second Language (ESL) (14 of 16 noncredit courses, 88%)."
@@ -24378,7 +23729,7 @@
      "common": {
       "code": "ESLN",
       "discipline": "English as a Second Language (ESL): Noncredit",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "English as a Second Language (ESL)",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, English as a Second Language (ESL) (28 of 29 noncredit courses, 97%)."
@@ -24416,7 +23767,7 @@
      "common": {
       "code": "ESLN",
       "discipline": "English as a Second Language (ESL): Noncredit",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "English as a Second Language (ESL)",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, English as a Second Language (ESL) (11 of 13 noncredit courses, 85%)."
@@ -24529,7 +23880,7 @@
      "common": {
       "code": "BSKL",
       "discipline": "Interdisciplinary-Basic Skills: Noncredit",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Elementary and Secondary Basic Skills",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Elementary and Secondary Basic Skills (14 of 15 noncredit courses, 93%)."
@@ -24555,7 +23906,7 @@
      "common": {
       "code": "VOCE",
       "discipline": "Vocational",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Short-term Vocational",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Short-term Vocational (7 of 14 noncredit courses, 50%)."
@@ -24571,7 +23922,7 @@
      "common": {
       "code": "HMEN",
       "discipline": "Home Economics: Noncredit",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Home Economics",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Home Economics (1 of 2 noncredit courses, 50%)."
@@ -24582,7 +23933,7 @@
      "common": {
       "code": "OLAD",
       "discipline": "Older Adults: Noncredit",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Courses for Older Adults",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Courses for Older Adults (1 of 2 noncredit courses, 50%)."
@@ -24657,7 +24008,7 @@
      "common": {
       "code": "BSKL",
       "discipline": "Interdisciplinary-Basic Skills: Noncredit",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Elementary and Secondary Basic Skills",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Elementary and Secondary Basic Skills (4 of 5 noncredit courses, 80%)."
@@ -24668,7 +24019,7 @@
      "common": {
       "code": "VOCE",
       "discipline": "Vocational",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Short-term Vocational",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Short-term Vocational (9 of 15 noncredit courses, 60%)."
@@ -24679,7 +24030,7 @@
      "common": {
       "code": "OLAD",
       "discipline": "Older Adults: Noncredit",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Courses for Older Adults",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Courses for Older Adults (25 of 26 noncredit courses, 96%)."
@@ -24690,7 +24041,7 @@
      "common": {
       "code": "OLAD",
       "discipline": "Older Adults: Noncredit",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Courses for Older Adults",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Courses for Older Adults (3 of 5 noncredit courses, 60%)."
@@ -24701,7 +24052,7 @@
      "common": {
       "code": "VOCE",
       "discipline": "Vocational",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Short-term Vocational",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Short-term Vocational (15 of 16 noncredit courses, 94%)."
@@ -24712,7 +24063,7 @@
      "common": {
       "code": "VOCE",
       "discipline": "Vocational",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Short-term Vocational",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Short-term Vocational (8 of 9 noncredit courses, 89%)."
@@ -24840,7 +24191,7 @@
      "common": {
       "code": "BSKL",
       "discipline": "Interdisciplinary-Basic Skills: Noncredit",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Elementary and Secondary Basic Skills",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Elementary and Secondary Basic Skills (1 of 2 noncredit courses, 50%)."
@@ -24856,7 +24207,7 @@
      "common": {
       "code": "ESLN",
       "discipline": "English as a Second Language (ESL): Noncredit",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "English as a Second Language (ESL)",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, English as a Second Language (ESL) (6 of 10 noncredit courses, 60%)."
@@ -24964,7 +24315,7 @@
      "common": {
       "code": "VOCE",
       "discipline": "Vocational",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Short-term Vocational",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Short-term Vocational (2 of 3 noncredit courses, 67%)."
@@ -24975,7 +24326,7 @@
      "common": {
       "code": "VOCE",
       "discipline": "Vocational",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Short-term Vocational",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Short-term Vocational (1 of 2 noncredit courses, 50%)."
@@ -24986,7 +24337,7 @@
      "common": {
       "code": "HLSN",
       "discipline": "Health and Safety: Noncredit",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Health & Safety",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Health & Safety (4 of 6 noncredit courses, 67%)."
@@ -24997,7 +24348,7 @@
      "common": {
       "code": "VOCE",
       "discipline": "Vocational",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Short-term Vocational",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Short-term Vocational (1 of 2 noncredit courses, 50%)."
@@ -25034,7 +24385,7 @@
      "common": {
       "code": "VOCE",
       "discipline": "Vocational",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Short-term Vocational",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Short-term Vocational (6 of 7 noncredit courses, 86%)."
@@ -25214,7 +24565,7 @@
      "common": {
       "code": "VOCE",
       "discipline": "Vocational",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Short-term Vocational",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Short-term Vocational (3 of 6 noncredit courses, 50%)."
@@ -25236,7 +24587,7 @@
      "common": {
       "code": "VOCE",
       "discipline": "Vocational",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Short-term Vocational",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Short-term Vocational (1 of 2 noncredit courses, 50%)."
@@ -25247,7 +24598,7 @@
      "common": {
       "code": "BSKL",
       "discipline": "Interdisciplinary-Basic Skills: Noncredit",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Elementary and Secondary Basic Skills",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Elementary and Secondary Basic Skills (1 of 2 noncredit courses, 50%)."
@@ -25258,7 +24609,7 @@
      "common": {
       "code": "VOCE",
       "discipline": "Vocational",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Short-term Vocational",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Short-term Vocational (1 of 2 noncredit courses, 50%)."
@@ -25280,7 +24631,7 @@
      "common": {
       "code": "VOCE",
       "discipline": "Vocational",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Short-term Vocational",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Short-term Vocational (1 of 2 noncredit courses, 50%)."
@@ -25347,7 +24698,7 @@
      "common": {
       "code": "ESLN",
       "discipline": "English as a Second Language (ESL): Noncredit",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "English as a Second Language (ESL)",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, English as a Second Language (ESL) (10 of 11 noncredit courses, 91%)."
@@ -25469,7 +24820,7 @@
      "common": {
       "code": "OLAD",
       "discipline": "Older Adults: Noncredit",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Courses for Older Adults",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Courses for Older Adults (1 of 2 noncredit courses, 50%)."
@@ -25491,7 +24842,7 @@
      "common": {
       "code": "OLAD",
       "discipline": "Older Adults: Noncredit",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Courses for Older Adults",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Courses for Older Adults (5 of 7 noncredit courses, 71%)."
@@ -25552,7 +24903,7 @@
      "common": {
       "code": "BSKL",
       "discipline": "Interdisciplinary-Basic Skills: Noncredit",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Elementary and Secondary Basic Skills",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Elementary and Secondary Basic Skills (2 of 2 noncredit courses, 100%)."
@@ -25563,7 +24914,7 @@
      "common": {
       "code": "VOCE",
       "discipline": "Vocational",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Short-term Vocational",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Short-term Vocational (36 of 39 noncredit courses, 92%)."
@@ -25574,7 +24925,7 @@
      "common": {
       "code": "VOCE",
       "discipline": "Vocational",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Short-term Vocational",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Short-term Vocational (14 of 15 noncredit courses, 93%)."
@@ -25622,7 +24973,7 @@
      "common": {
       "code": "VOCE",
       "discipline": "Vocational",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Short-term Vocational",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Short-term Vocational (2 of 3 noncredit courses, 67%)."
@@ -25633,7 +24984,7 @@
      "common": {
       "code": "VOCE",
       "discipline": "Vocational",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Short-term Vocational",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Short-term Vocational (6 of 10 noncredit courses, 60%)."
@@ -25702,24 +25053,6 @@
       "from": "noncredit_category",
       "category": "Workforce Preparation",
       "why": "The category has no common subject code yet: its dominant COCI noncredit category, Workforce Preparation (9 of 9 noncredit courses, 100%)."
-     }
-    },
-    {
-     "code": "HEAL",
-     "title": {
-      "title": "Health Education",
-      "confidence": 78,
-      "from": "noncredit_list",
-      "why": "noncredit list: the title under its dominant COCI noncredit category, Health & Safety (17 of 20 noncredit courses, 85%) (same code).",
-      "also": []
-     },
-     "common": {
-      "code": "HLSN",
-      "discipline": "Health and Safety: Noncredit",
-      "confidence": 24,
-      "from": "noncredit_category",
-      "category": "Health & Safety",
-      "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Health & Safety (17 of 20 noncredit courses, 85%)."
      }
     },
     {
@@ -25814,7 +25147,7 @@
      "common": {
       "code": "OLAD",
       "discipline": "Older Adults: Noncredit",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Courses for Older Adults",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Courses for Older Adults (42 of 43 noncredit courses, 98%)."
@@ -25937,16 +25270,6 @@
      }
     },
     {
-     "code": "CTZN",
-     "title": {
-      "title": "Citizenship",
-      "confidence": 78,
-      "from": "noncredit_list",
-      "why": "noncredit list: the title under its dominant COCI noncredit category, Citizenship for Immigrants (1 of 1 noncredit courses, 100%) (same code).",
-      "also": []
-     }
-    },
-    {
      "code": "ELCT",
      "common": {
       "code": "ELCT",
@@ -25954,76 +25277,6 @@
       "confidence": 95,
       "from": "own_courses",
       "why": "21 of 25 of its courses with an M-ID sit under ELCT."
-     }
-    },
-    {
-     "code": "HSART",
-     "title": {
-      "title": "High School Subjects - Arts",
-      "confidence": 78,
-      "from": "noncredit_list",
-      "why": "noncredit list: the title under its dominant COCI noncredit category, Elementary and Secondary Basic Skills (4 of 4 noncredit courses, 100%) (same code).",
-      "also": []
-     }
-    },
-    {
-     "code": "HSENG",
-     "title": {
-      "title": "High School Subjects - English",
-      "confidence": 78,
-      "from": "noncredit_list",
-      "why": "noncredit list: the title under its dominant COCI noncredit category, Elementary and Secondary Basic Skills (20 of 20 noncredit courses, 100%) (same code).",
-      "also": []
-     }
-    },
-    {
-     "code": "HSMTH",
-     "title": {
-      "title": "High School Subjects - Math",
-      "confidence": 78,
-      "from": "noncredit_list",
-      "why": "noncredit list: the title under its dominant COCI noncredit category, Elementary and Secondary Basic Skills (15 of 15 noncredit courses, 100%) (same code).",
-      "also": []
-     }
-    },
-    {
-     "code": "HSOTH",
-     "title": {
-      "title": "High School Subjects - Other",
-      "confidence": 78,
-      "from": "noncredit_list",
-      "why": "noncredit list: the title under its dominant COCI noncredit category, Elementary and Secondary Basic Skills (12 of 12 noncredit courses, 100%) (same code).",
-      "also": []
-     }
-    },
-    {
-     "code": "HSS",
-     "title": {
-      "title": "High School Subjects",
-      "confidence": 78,
-      "from": "noncredit_list",
-      "why": "noncredit list: the title under its dominant COCI noncredit category, Elementary and Secondary Basic Skills (12 of 12 noncredit courses, 100%) (same code).",
-      "also": []
-     }
-    },
-    {
-     "code": "HSSCI",
-     "title": {
-      "title": "High School Subjects - Natural Sciences",
-      "confidence": 78,
-      "from": "noncredit_list",
-      "why": "noncredit list: the title under its dominant COCI noncredit category, Elementary and Secondary Basic Skills (4 of 4 noncredit courses, 100%) (same code).",
-      "also": []
-     }
-    },
-    {
-     "code": "HSSOC",
-     "title": {
-      "title": "High School Subjects - Social Sciences",
-      "confidence": 78,
-      "from": "noncredit_list",
-      "why": "noncredit list: the title under its dominant COCI noncredit category, Elementary and Secondary Basic Skills (6 of 6 noncredit courses, 100%) (same code).",
-      "also": []
      }
     },
     {
@@ -26173,7 +25426,7 @@
      "common": {
       "code": "HMEN",
       "discipline": "Home Economics: Noncredit",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Home Economics",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Home Economics (9 of 13 noncredit courses, 69%)."
@@ -26205,7 +25458,7 @@
      "common": {
       "code": "VOCE",
       "discipline": "Vocational",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Short-term Vocational",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Short-term Vocational (15 of 15 noncredit courses, 100%)."
@@ -26216,7 +25469,7 @@
      "common": {
       "code": "VOCE",
       "discipline": "Vocational",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Short-term Vocational",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Short-term Vocational (8 of 9 noncredit courses, 89%)."
@@ -26227,7 +25480,7 @@
      "common": {
       "code": "VOCE",
       "discipline": "Vocational",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Short-term Vocational",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Short-term Vocational (6 of 7 noncredit courses, 86%)."
@@ -26305,7 +25558,7 @@
      "common": {
       "code": "BSKL",
       "discipline": "Interdisciplinary-Basic Skills: Noncredit",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Elementary and Secondary Basic Skills",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Elementary and Secondary Basic Skills (15 of 28 noncredit courses, 54%)."
@@ -26371,7 +25624,7 @@
      "common": {
       "code": "VOCE",
       "discipline": "Vocational",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Short-term Vocational",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Short-term Vocational (9 of 17 noncredit courses, 53%)."
@@ -26382,7 +25635,7 @@
      "common": {
       "code": "PARN",
       "discipline": "Parent Education: Noncredit",
-      "confidence": 24,
+      "confidence": 25,
       "from": "noncredit_category",
       "category": "Parenting",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Parenting (5 of 6 noncredit courses, 83%)."
