@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "what": "Each program ever listed in the gap census's collected_with_gaps: the UTC day of the first census that listed it, and 1 when that listing named a gap (checks.gaps), 0 when it carried only flags and a bar.",
- "census_day": "2026-12-03",
+ "census_day": "2026-12-04",
  "first": {
   "Allan Hancock College|05874": [
    "2026-11-28",
@@ -5675,17 +5675,49 @@
    "2026-11-22",
    1
   ],
+  "Orange Coast College|03962": [
+   "2026-12-04",
+   0
+  ],
   "Orange Coast College|03970": [
    "2026-11-29",
+   0
+  ],
+  "Orange Coast College|03979": [
+   "2026-12-04",
+   0
+  ],
+  "Orange Coast College|03988": [
+   "2026-12-04",
+   0
+  ],
+  "Orange Coast College|03991": [
+   "2026-12-04",
    0
   ],
   "Orange Coast College|03993": [
    "2026-11-28",
    1
   ],
+  "Orange Coast College|03995": [
+   "2026-12-04",
+   0
+  ],
   "Orange Coast College|03997": [
    "2026-11-22",
    1
+  ],
+  "Orange Coast College|03998": [
+   "2026-12-04",
+   0
+  ],
+  "Orange Coast College|04026": [
+   "2026-12-04",
+   0
+  ],
+  "Orange Coast College|04040": [
+   "2026-12-04",
+   0
   ],
   "Orange Coast College|08633": [
    "2026-11-22",
@@ -5719,6 +5751,14 @@
    "2026-11-22",
    1
   ],
+  "Orange Coast College|14409": [
+   "2026-12-04",
+   0
+  ],
+  "Orange Coast College|14411": [
+   "2026-12-04",
+   0
+  ],
   "Orange Coast College|16634": [
    "2026-11-29",
    0
@@ -5735,8 +5775,20 @@
    "2026-11-24",
    1
   ],
+  "Orange Coast College|22376": [
+   "2026-12-04",
+   0
+  ],
+  "Orange Coast College|22380": [
+   "2026-12-04",
+   0
+  ],
   "Orange Coast College|22389": [
    "2026-11-29",
+   0
+  ],
+  "Orange Coast College|22395": [
+   "2026-12-04",
    0
   ],
   "Orange Coast College|32189": [
@@ -5794,6 +5846,10 @@
   "Orange Coast College|43393": [
    "2026-11-22",
    1
+  ],
+  "Orange Coast College|44129": [
+   "2026-12-04",
+   0
   ],
   "Oxnard College|06929": [
    "2026-11-19",

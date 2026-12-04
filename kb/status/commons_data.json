@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-03T23:00:30Z",
+ "written_at": "2026-12-04T07:45:16Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -168,14 +168,14 @@
   "harvested": 118,
   "unread": 0,
   "programs": 22335,
-  "passing": 19560,
-  "gap": 2775,
+  "passing": 19571,
+  "gap": 2764,
   "with_gap": 116,
-  "cost_usd": 1367.27,
-  "passed_at_read": 16778,
+  "cost_usd": 1367.96,
+  "passed_at_read": 16787,
   "cost_receipts": 118,
-  "spent_usd": 1283.19,
-  "spent_runs": 336,
+  "spent_usd": 1283.88,
+  "spent_runs": 342,
   "spent_since": "2026-11-17",
   "slo_waiting": 4,
   "scouted": 11,
@@ -189,18 +189,18 @@
  },
  "census_check": {
   "universe": 22335,
-  "passing": 17066,
-  "gap": 2775,
-  "collected_with_gaps": 2494,
+  "passing": 17072,
+  "gap": 2764,
+  "collected_with_gaps": 2499,
   "discontinued": 0
  },
  "census_live": {
   "basis": "live",
-  "at": "2026-12-03 19:09Z",
+  "at": "2026-12-04 07:44Z",
   "colleges": 115,
   "programs": 20069,
-  "passing": 17693,
-  "gap": 2376
+  "passing": 17712,
+  "gap": 2357
  },
  "unmatched": [],
  "colleges": [
@@ -229,7 +229,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/allan_hancock.json",
    "outcomes_file": "kb/status/commons_data_programs/allan_hancock.outcomes.json",
@@ -329,7 +329,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/american_river.json",
    "outcomes_file": "kb/status/commons_data_programs/american_river.outcomes.json",
@@ -429,7 +429,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/antelope_valley.json",
    "outcomes_file": "kb/status/commons_data_programs/antelope_valley.outcomes.json",
@@ -534,7 +534,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/bakersfield.json",
    "outcomes_file": "kb/status/commons_data_programs/bakersfield.outcomes.json",
@@ -633,7 +633,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/barstow_community.json",
    "outcomes_file": "kb/status/commons_data_programs/barstow_community.outcomes.json",
@@ -724,7 +724,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/berkeley_city.json",
    "outcomes_file": "kb/status/commons_data_programs/berkeley_city.outcomes.json",
@@ -827,7 +827,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/butte.json",
    "outcomes_file": "kb/status/commons_data_programs/butte.outcomes.json",
@@ -916,7 +916,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/cabrillo.json",
    "outcomes_file": "kb/status/commons_data_programs/cabrillo.outcomes.json",
@@ -1015,7 +1015,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/calbright_credit.json",
    "outcomes_file": null,
@@ -1106,7 +1106,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/ca_ada.json",
    "outcomes_file": "kb/status/commons_data_programs/ca_ada.outcomes.json",
@@ -1197,7 +1197,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/cerritos.json",
    "outcomes_file": "kb/status/commons_data_programs/cerritos.outcomes.json",
@@ -1303,7 +1303,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/cerro_coso_community.json",
    "outcomes_file": "kb/status/commons_data_programs/cerro_coso_community.outcomes.json",
@@ -1394,7 +1394,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/chabot.json",
    "outcomes_file": "kb/status/commons_data_programs/chabot.outcomes.json",
@@ -1493,7 +1493,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/chaffey.json",
    "outcomes_file": "kb/status/commons_data_programs/chaffey.outcomes.json",
@@ -1591,7 +1591,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/citrus.json",
    "outcomes_file": "kb/status/commons_data_programs/citrus.outcomes.json",
@@ -1684,7 +1684,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/city_of_san_francisco.json",
    "outcomes_file": "kb/status/commons_data_programs/city_of_san_francisco.outcomes.json",
@@ -1793,7 +1793,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/clovis_community.json",
    "outcomes_file": "kb/status/commons_data_programs/clovis_community.outcomes.json",
@@ -1887,7 +1887,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/coalinga.json",
    "outcomes_file": "kb/status/commons_data_programs/coalinga.outcomes.json",
@@ -1992,7 +1992,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/coastline_community.json",
    "outcomes_file": "kb/status/commons_data_programs/coastline_community.outcomes.json",
@@ -2095,7 +2095,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/college_of_alameda.json",
    "outcomes_file": "kb/status/commons_data_programs/college_of_alameda.outcomes.json",
@@ -2194,7 +2194,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/college_of_marin.json",
    "outcomes_file": "kb/status/commons_data_programs/college_of_marin.outcomes.json",
@@ -2298,7 +2298,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/college_of_san_mateo.json",
    "outcomes_file": "kb/status/commons_data_programs/college_of_san_mateo.outcomes.json",
@@ -2392,7 +2392,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/college_of_the_canyons.json",
    "outcomes_file": "kb/status/commons_data_programs/college_of_the_canyons.outcomes.json",
@@ -2496,7 +2496,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/college_of_the_desert.json",
    "outcomes_file": "kb/status/commons_data_programs/college_of_the_desert.outcomes.json",
@@ -2595,7 +2595,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/college_of_the_redwoods.json",
    "outcomes_file": "kb/status/commons_data_programs/college_of_the_redwoods.outcomes.json",
@@ -2691,7 +2691,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/college_of_the_sequoias.json",
    "outcomes_file": "kb/status/commons_data_programs/college_of_the_sequoias.outcomes.json",
@@ -2781,7 +2781,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/college_of_the_siskiyous.json",
    "outcomes_file": "kb/status/commons_data_programs/college_of_the_siskiyous.outcomes.json",
@@ -2967,7 +2967,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/compton.json",
    "outcomes_file": "kb/status/commons_data_programs/compton.outcomes.json",
@@ -3061,7 +3061,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/contra_costa.json",
    "outcomes_file": "kb/status/commons_data_programs/contra_costa.outcomes.json",
@@ -3160,7 +3160,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/copper_mountain.json",
    "outcomes_file": "kb/status/commons_data_programs/copper_mountain.outcomes.json",
@@ -3250,7 +3250,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/cosumnes_river.json",
    "outcomes_file": "kb/status/commons_data_programs/cosumnes_river.outcomes.json",
@@ -3351,7 +3351,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/crafton_hills.json",
    "outcomes_file": "kb/status/commons_data_programs/crafton_hills.outcomes.json",
@@ -3450,7 +3450,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/cuesta.json",
    "outcomes_file": "kb/status/commons_data_programs/cuesta.outcomes.json",
@@ -3551,7 +3551,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/cuyamaca.json",
    "outcomes_file": "kb/status/commons_data_programs/cuyamaca.outcomes.json",
@@ -3638,7 +3638,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/cypress.json",
    "outcomes_file": "kb/status/commons_data_programs/cypress.outcomes.json",
@@ -3729,7 +3729,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/de_anza.json",
    "outcomes_file": "kb/status/commons_data_programs/de_anza.outcomes.json",
@@ -3836,7 +3836,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/diablo_valley.json",
    "outcomes_file": "kb/status/commons_data_programs/diablo_valley.outcomes.json",
@@ -3945,7 +3945,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/east_los_angeles.json",
    "outcomes_file": "kb/status/commons_data_programs/east_los_angeles.outcomes.json",
@@ -4059,7 +4059,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/el_camino.json",
    "outcomes_file": null,
@@ -4247,7 +4247,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/feather_river.json",
    "outcomes_file": "kb/status/commons_data_programs/feather_river.outcomes.json",
@@ -4343,7 +4343,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/folsom_lake.json",
    "outcomes_file": "kb/status/commons_data_programs/folsom_lake.outcomes.json",
@@ -4417,23 +4417,23 @@
    "harvested": true,
    "slug": "foothill",
    "programs": 209,
-   "passing": 170,
-   "gap": 39,
+   "passing": 171,
+   "gap": 38,
    "causes": {
     "no_closed_list": 18,
-    "page_not_found": 21
+    "page_not_found": 20
    },
    "census_causes": {
     "no_closed_list": 18,
-    "page_not_found": 21
+    "page_not_found": 20
    },
    "census_levers": {
-    "reader_page_search": 21,
+    "reader_page_search": 20,
     "program_course_file_refresh": 18
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/foothill.json",
    "outcomes_file": "kb/status/commons_data_programs/foothill.outcomes.json",
@@ -4441,10 +4441,10 @@
     "courseleaf"
    ],
    "objectives_printed": null,
-   "read_at": "2026-11-19T07:47:56Z",
+   "read_at": "2026-12-03T12:46:12Z",
    "read_kind": "capture",
-   "cost_usd": 13.73,
-   "passed_at_read": 144,
+   "cost_usd": 13.82,
+   "passed_at_read": 148,
    "slo_queue": null,
    "scout": null,
    "spot_check": null,
@@ -4453,13 +4453,13 @@
     "why": "machine checks only; no spot-check yet"
    },
    "listed_closed": 190,
-   "found": 169,
-   "extracted": 169,
+   "found": 170,
+   "extracted": 170,
    "errors": 0,
    "failed_checks": {
-    "coverage": 4,
+    "coverage": 2,
     "invented": 0,
-    "arithmetic": 23,
+    "arithmetic": 22,
     "repeated": 0,
     "outcomes": 0
    },
@@ -4469,21 +4469,21 @@
    "capture_root": "https://catalog.foothill.edu/",
    "catalog_now": null,
    "catalog_checks": null,
-   "read_seconds": 755.0,
-   "run": "44477699881",
+   "read_seconds": 797.7,
+   "run": "47280164555",
    "levers": {
-    "reader_page_search": 21,
+    "reader_page_search": 20,
     "program_course_file_check": 18
    },
    "collection": {
     "program_reader": {
-     "records": 169,
+     "records": 170,
      "models": {
-      "claude-opus-5-5": 169
+      "claude-opus-5-5": 170
      },
-     "run": "44477699881",
-     "at": "2026-11-19T07:47:56Z",
-     "cost_usd": 13.73,
+     "run": "47280164555",
+     "at": "2026-12-03T12:46:12Z",
+     "cost_usd": 13.82,
      "platform": "courseleaf"
     },
     "slo_read": {
@@ -4493,7 +4493,7 @@
      "source_kind": "course_outline",
      "file": "kb/course_outcomes/foothill/read_47078468453_p4of4.json"
     },
-    "plo_programs": 126,
+    "plo_programs": 127,
     "ppm_member": {
      "host": "foothill.programmapper.com",
      "by": "programmapper.org/ppm-schools, copied 2026-10-21"
@@ -4508,8 +4508,8 @@
     }
    },
    "census_programs": 194,
-   "census_gap": 39,
-   "census_passing": 155
+   "census_gap": 38,
+   "census_passing": 156
   },
   {
    "id": 55,
@@ -4535,7 +4535,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/fresno_city.json",
    "outcomes_file": "kb/status/commons_data_programs/fresno_city.outcomes.json",
@@ -4634,7 +4634,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/fullerton.json",
    "outcomes_file": "kb/status/commons_data_programs/fullerton.outcomes.json",
@@ -4731,7 +4731,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/gavilan.json",
    "outcomes_file": "kb/status/commons_data_programs/gavilan.outcomes.json",
@@ -4826,7 +4826,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/glendale_community.json",
    "outcomes_file": "kb/status/commons_data_programs/glendale_community.outcomes.json",
@@ -4931,7 +4931,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/golden_west.json",
    "outcomes_file": "kb/status/commons_data_programs/golden_west.outcomes.json",
@@ -5034,7 +5034,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/grossmont.json",
    "outcomes_file": "kb/status/commons_data_programs/grossmont.outcomes.json",
@@ -5137,7 +5137,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/hartnell.json",
    "outcomes_file": "kb/status/commons_data_programs/hartnell.outcomes.json",
@@ -5231,7 +5231,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/imperial_valley.json",
    "outcomes_file": "kb/status/commons_data_programs/imperial_valley.outcomes.json",
@@ -5325,7 +5325,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/irvine_valley.json",
    "outcomes_file": "kb/status/commons_data_programs/irvine_valley.outcomes.json",
@@ -5426,7 +5426,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/lake_tahoe_community.json",
    "outcomes_file": "kb/status/commons_data_programs/lake_tahoe_community.outcomes.json",
@@ -5525,7 +5525,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/laney.json",
    "outcomes_file": "kb/status/commons_data_programs/laney.outcomes.json",
@@ -5626,7 +5626,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/las_positas.json",
    "outcomes_file": "kb/status/commons_data_programs/las_positas.outcomes.json",
@@ -5729,7 +5729,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/lassen.json",
    "outcomes_file": "kb/status/commons_data_programs/lassen.outcomes.json",
@@ -5821,7 +5821,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/lemoore.json",
    "outcomes_file": "kb/status/commons_data_programs/lemoore.outcomes.json",
@@ -5931,7 +5931,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/long_beach_city.json",
    "outcomes_file": "kb/status/commons_data_programs/long_beach_city.outcomes.json",
@@ -6031,7 +6031,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/los_angeles_city.json",
    "outcomes_file": "kb/status/commons_data_programs/los_angeles_city.outcomes.json",
@@ -6134,7 +6134,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/los_angeles_harbor.json",
    "outcomes_file": "kb/status/commons_data_programs/los_angeles_harbor.outcomes.json",
@@ -6239,7 +6239,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/los_angeles_mission.json",
    "outcomes_file": "kb/status/commons_data_programs/los_angeles_mission.outcomes.json",
@@ -6342,7 +6342,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/los_angeles_pierce.json",
    "outcomes_file": "kb/status/commons_data_programs/los_angeles_pierce.outcomes.json",
@@ -6445,7 +6445,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/los_angeles_southwest.json",
    "outcomes_file": "kb/status/commons_data_programs/los_angeles_southwest.outcomes.json",
@@ -6549,7 +6549,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/los_angeles_trade_technical.json",
    "outcomes_file": "kb/status/commons_data_programs/los_angeles_trade_technical.outcomes.json",
@@ -6653,7 +6653,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/los_angeles_valley.json",
    "outcomes_file": "kb/status/commons_data_programs/los_angeles_valley.outcomes.json",
@@ -6755,7 +6755,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/los_medanos.json",
    "outcomes_file": "kb/status/commons_data_programs/los_medanos.outcomes.json",
@@ -6851,7 +6851,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/madera.json",
    "outcomes_file": "kb/status/commons_data_programs/madera.outcomes.json",
@@ -6944,7 +6944,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/mendocino.json",
    "outcomes_file": "kb/status/commons_data_programs/mendocino.outcomes.json",
@@ -7033,7 +7033,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/merced.json",
    "outcomes_file": null,
@@ -7124,7 +7124,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/merritt.json",
    "outcomes_file": "kb/status/commons_data_programs/merritt.outcomes.json",
@@ -7223,7 +7223,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/miracosta.json",
    "outcomes_file": "kb/status/commons_data_programs/miracosta.outcomes.json",
@@ -7318,7 +7318,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/mission.json",
    "outcomes_file": "kb/status/commons_data_programs/mission.outcomes.json",
@@ -7419,7 +7419,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/modesto_junior.json",
    "outcomes_file": "kb/status/commons_data_programs/modesto_junior.outcomes.json",
@@ -7521,7 +7521,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/monterey_peninsula.json",
    "outcomes_file": "kb/status/commons_data_programs/monterey_peninsula.outcomes.json",
@@ -7609,7 +7609,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/moorpark.json",
    "outcomes_file": "kb/status/commons_data_programs/moorpark.outcomes.json",
@@ -7686,23 +7686,23 @@
    "harvested": true,
    "slug": "moreno_valley",
    "programs": 149,
-   "passing": 143,
-   "gap": 6,
+   "passing": 146,
+   "gap": 3,
    "causes": {
     "no_closed_list": 1,
-    "page_not_found": 5
+    "page_not_found": 2
    },
    "census_causes": {
     "no_closed_list": 1,
-    "page_not_found": 5
+    "page_not_found": 2
    },
    "census_levers": {
-    "reader_page_search": 5,
+    "reader_page_search": 2,
     "program_course_file_refresh": 1
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/moreno_valley.json",
    "outcomes_file": "kb/status/commons_data_programs/moreno_valley.outcomes.json",
@@ -7710,10 +7710,10 @@
     "curriqunet"
    ],
    "objectives_printed": null,
-   "read_at": "2026-12-02T06:44:54Z",
+   "read_at": "2026-12-03T12:45:50Z",
    "read_kind": "capture",
-   "cost_usd": 9.62,
-   "passed_at_read": 135,
+   "cost_usd": 9.79,
+   "passed_at_read": 138,
    "slo_queue": null,
    "scout": null,
    "spot_check": null,
@@ -7722,8 +7722,8 @@
     "why": "machine checks only; no spot-check yet"
    },
    "listed_closed": 144,
-   "found": 141,
-   "extracted": 141,
+   "found": 145,
+   "extracted": 144,
    "errors": 0,
    "failed_checks": {
     "coverage": 2,
@@ -7738,21 +7738,21 @@
    "capture_root": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4710",
    "catalog_now": null,
    "catalog_checks": null,
-   "read_seconds": 658.9,
-   "run": "46828595361",
+   "read_seconds": 707.5,
+   "run": "47280167938",
    "levers": {
-    "reader_page_search": 5,
+    "reader_page_search": 2,
     "program_course_file_check": 1
    },
    "collection": {
     "program_reader": {
-     "records": 141,
+     "records": 144,
      "models": {
-      "claude-opus-5-5": 141
+      "claude-opus-5-5": 144
      },
-     "run": "46828595361",
-     "at": "2026-12-02T06:44:54Z",
-     "cost_usd": 9.62,
+     "run": "47280167938",
+     "at": "2026-12-03T12:45:50Z",
+     "cost_usd": 9.79,
      "platform": "curriqunet"
     },
     "slo_read": {
@@ -7762,7 +7762,7 @@
      "source_kind": "course_outline",
      "file": "kb/course_outcomes/rccd/read_43532407553_p4of4.json"
     },
-    "plo_programs": 141,
+    "plo_programs": 144,
     "ppm_member": null,
     "maps": {
      "held": 0,
@@ -7774,8 +7774,8 @@
     }
    },
    "census_programs": 149,
-   "census_gap": 6,
-   "census_passing": 143
+   "census_gap": 3,
+   "census_passing": 146
   },
   {
    "id": 86,
@@ -7785,11 +7785,11 @@
    "harvested": true,
    "slug": "mt_san_antonio",
    "programs": 469,
-   "passing": 401,
-   "gap": 68,
+   "passing": 402,
+   "gap": 67,
    "causes": {
     "no_closed_list": 24,
-    "page_not_found": 42,
+    "page_not_found": 41,
     "places_none": 2
    },
    "census_causes": {
@@ -7802,7 +7802,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/mt_san_antonio.json",
    "outcomes_file": "kb/status/commons_data_programs/mt_san_antonio.outcomes.json",
@@ -7810,9 +7810,9 @@
     "other"
    ],
    "objectives_printed": null,
-   "read_at": "2026-12-01T06:24:20Z",
+   "read_at": "2026-12-03T09:49:33Z",
    "read_kind": "capture",
-   "cost_usd": 22.89,
+   "cost_usd": 22.93,
    "passed_at_read": 372,
    "slo_queue": null,
    "scout": null,
@@ -7822,13 +7822,13 @@
     "why": "machine checks only; no spot-check yet"
    },
    "listed_closed": 428,
-   "found": 402,
-   "extracted": 400,
+   "found": 403,
+   "extracted": 401,
    "errors": 0,
    "failed_checks": {
-    "coverage": 14,
+    "coverage": 15,
     "invented": 0,
-    "arithmetic": 14,
+    "arithmetic": 15,
     "repeated": 0,
     "outcomes": 0
    },
@@ -7838,22 +7838,22 @@
    "capture_root": "https://catalog.mtsac.edu/",
    "catalog_now": null,
    "catalog_checks": null,
-   "read_seconds": 3051.8,
-   "run": "46597165747",
+   "read_seconds": 2948.4,
+   "run": "47108482082",
    "levers": {
-    "reader_page_search": 42,
+    "reader_page_search": 41,
     "program_course_file_check": 24,
     "reader_page_assignment": 2
    },
    "collection": {
     "program_reader": {
-     "records": 400,
+     "records": 401,
      "models": {
-      "claude-opus-5-5": 400
+      "claude-opus-5-5": 401
      },
-     "run": "46597165747",
-     "at": "2026-12-01T06:24:20Z",
-     "cost_usd": 22.89,
+     "run": "47108482082",
+     "at": "2026-12-03T09:49:33Z",
+     "cost_usd": 22.93,
      "platform": "courseleaf"
     },
     "slo_read": {
@@ -7905,7 +7905,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/mt_san_jacinto.json",
    "outcomes_file": "kb/status/commons_data_programs/mt_san_jacinto.outcomes.json",
@@ -7997,7 +7997,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/napa_valley.json",
    "outcomes_file": "kb/status/commons_data_programs/napa_valley.outcomes.json",
@@ -8097,7 +8097,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/norco.json",
    "outcomes_file": "kb/status/commons_data_programs/norco.outcomes.json",
@@ -8197,7 +8197,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/north_orange_continuing_education.json",
    "outcomes_file": null,
@@ -8289,7 +8289,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/ohlone.json",
    "outcomes_file": "kb/status/commons_data_programs/ohlone.outcomes.json",
@@ -8364,25 +8364,23 @@
    "harvested": true,
    "slug": "orange_coast",
    "programs": 328,
-   "passing": 286,
-   "gap": 42,
+   "passing": 287,
+   "gap": 41,
    "causes": {
     "no_closed_list": 13,
-    "page_not_found": 29
+    "page_not_found": 28
    },
    "census_causes": {
     "no_closed_list": 11,
-    "not_loaded": 14,
-    "page_not_found": 27
+    "page_not_found": 26
    },
    "census_levers": {
-    "reader_page_search": 27,
-    "reconcile_then_load": 14,
+    "reader_page_search": 26,
     "program_course_file_refresh": 11
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/orange_coast.json",
    "outcomes_file": "kb/status/commons_data_programs/orange_coast.outcomes.json",
@@ -8390,10 +8388,10 @@
     "courseleaf"
    ],
    "objectives_printed": null,
-   "read_at": "2026-11-30T17:14:20Z",
+   "read_at": "2026-12-03T12:46:23Z",
    "read_kind": "capture",
-   "cost_usd": 20.69,
-   "passed_at_read": 231,
+   "cost_usd": 20.8,
+   "passed_at_read": 232,
    "slo_queue": null,
    "scout": null,
    "spot_check": null,
@@ -8402,8 +8400,8 @@
     "why": "machine checks only; no spot-check yet"
    },
    "listed_closed": 301,
-   "found": 285,
-   "extracted": 285,
+   "found": 286,
+   "extracted": 286,
    "errors": 0,
    "failed_checks": {
     "coverage": 19,
@@ -8418,21 +8416,21 @@
    "capture_root": "https://catalog.cccd.edu/orange-coast/",
    "catalog_now": null,
    "catalog_checks": null,
-   "read_seconds": 2319.0,
-   "run": "46481236800",
+   "read_seconds": 2355.1,
+   "run": "47280171486",
    "levers": {
-    "reader_page_search": 29,
+    "reader_page_search": 28,
     "program_course_file_check": 13
    },
    "collection": {
     "program_reader": {
-     "records": 285,
+     "records": 286,
      "models": {
-      "claude-opus-5-5": 285
+      "claude-opus-5-5": 286
      },
-     "run": "46481236800",
-     "at": "2026-11-30T17:14:20Z",
-     "cost_usd": 20.69,
+     "run": "47280171486",
+     "at": "2026-12-03T12:46:23Z",
+     "cost_usd": 20.8,
      "platform": "courseleaf"
     },
     "slo_read": {
@@ -8442,7 +8440,7 @@
      "source_kind": "course_outline",
      "file": "kb/course_outcomes/cccd/read_42585338847_p4of4.json"
     },
-    "plo_programs": 275,
+    "plo_programs": 276,
     "ppm_member": {
      "host": "programmap.orangecoastcollege.edu",
      "by": "programmapper.org/ppm-schools, copied 2026-10-21"
@@ -8457,8 +8455,8 @@
     }
    },
    "census_programs": 317,
-   "census_gap": 52,
-   "census_passing": 265
+   "census_gap": 37,
+   "census_passing": 280
   },
   {
    "id": 90,
@@ -8483,7 +8481,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/oxnard.json",
    "outcomes_file": "kb/status/commons_data_programs/oxnard.outcomes.json",
@@ -8662,7 +8660,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/palomar.json",
    "outcomes_file": "kb/status/commons_data_programs/palomar.outcomes.json",
@@ -8764,7 +8762,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/pasadena_city.json",
    "outcomes_file": "kb/status/commons_data_programs/pasadena_city.outcomes.json",
@@ -8858,7 +8856,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/porterville.json",
    "outcomes_file": "kb/status/commons_data_programs/porterville.outcomes.json",
@@ -8957,7 +8955,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/reedley.json",
    "outcomes_file": "kb/status/commons_data_programs/reedley.outcomes.json",
@@ -9050,7 +9048,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/rio_hondo.json",
    "outcomes_file": "kb/status/commons_data_programs/rio_hondo.outcomes.json",
@@ -9149,7 +9147,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/riverside_city.json",
    "outcomes_file": "kb/status/commons_data_programs/riverside_city.outcomes.json",
@@ -9248,7 +9246,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/sacramento_city.json",
    "outcomes_file": "kb/status/commons_data_programs/sacramento_city.outcomes.json",
@@ -9340,7 +9338,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/saddleback.json",
    "outcomes_file": "kb/status/commons_data_programs/saddleback.outcomes.json",
@@ -9442,7 +9440,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/san_bernardino_valley.json",
    "outcomes_file": "kb/status/commons_data_programs/san_bernardino_valley.outcomes.json",
@@ -9528,11 +9526,11 @@
    "harvested": true,
    "slug": "san_diego_city",
    "programs": 203,
-   "passing": 174,
-   "gap": 29,
+   "passing": 175,
+   "gap": 28,
    "causes": {
     "no_closed_list": 9,
-    "page_not_found": 20
+    "page_not_found": 19
    },
    "census_causes": {
     "no_closed_list": 9,
@@ -9544,7 +9542,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/san_diego_city.json",
    "outcomes_file": "kb/status/commons_data_programs/san_diego_city.outcomes.json",
@@ -9552,10 +9550,10 @@
     "curriqunet"
    ],
    "objectives_printed": null,
-   "read_at": "2026-11-27T07:43:50Z",
+   "read_at": "2026-12-03T09:49:54Z",
    "read_kind": "capture",
-   "cost_usd": 12.89,
-   "passed_at_read": 165,
+   "cost_usd": 12.95,
+   "passed_at_read": 166,
    "slo_queue": null,
    "scout": null,
    "spot_check": null,
@@ -9564,8 +9562,8 @@
     "why": "machine checks only; no spot-check yet"
    },
    "listed_closed": 191,
-   "found": 165,
-   "extracted": 171,
+   "found": 166,
+   "extracted": 172,
    "errors": 0,
    "failed_checks": {
     "coverage": 3,
@@ -9580,21 +9578,21 @@
    "capture_root": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15489",
    "catalog_now": null,
    "catalog_checks": null,
-   "read_seconds": 5534.0,
-   "run": "45960365618",
+   "read_seconds": 5476.5,
+   "run": "47108486457",
    "levers": {
-    "reader_page_search": 20,
+    "reader_page_search": 19,
     "program_course_file_check": 9
    },
    "collection": {
     "program_reader": {
-     "records": 171,
+     "records": 172,
      "models": {
-      "claude-opus-5-5": 171
+      "claude-opus-5-5": 172
      },
-     "run": "45960365618",
-     "at": "2026-11-27T07:43:50Z",
-     "cost_usd": 12.89,
+     "run": "47108486457",
+     "at": "2026-12-03T09:49:54Z",
+     "cost_usd": 12.95,
      "platform": "curriqunet"
     },
     "slo_read": {
@@ -9604,7 +9602,7 @@
      "source_kind": "course_outline",
      "file": "kb/course_outcomes/sdccd/read_43566273142_p4of4.json"
     },
-    "plo_programs": 144,
+    "plo_programs": 145,
     "ppm_member": null,
     "maps": {
      "held": 0,
@@ -9643,7 +9641,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/san_diego_of_continuing_education.json",
    "outcomes_file": "kb/status/commons_data_programs/san_diego_of_continuing_education.outcomes.json",
@@ -9744,7 +9742,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/san_diego_mesa.json",
    "outcomes_file": "kb/status/commons_data_programs/san_diego_mesa.outcomes.json",
@@ -9843,7 +9841,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/san_diego_miramar.json",
    "outcomes_file": "kb/status/commons_data_programs/san_diego_miramar.outcomes.json",
@@ -9945,7 +9943,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/san_joaquin_delta.json",
    "outcomes_file": "kb/status/commons_data_programs/san_joaquin_delta.outcomes.json",
@@ -10043,7 +10041,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/san_jose_city.json",
    "outcomes_file": "kb/status/commons_data_programs/san_jose_city.outcomes.json",
@@ -10133,10 +10131,10 @@
    "harvested": true,
    "slug": "santa_ana",
    "programs": 370,
-   "passing": 350,
-   "gap": 20,
+   "passing": 354,
+   "gap": 16,
    "causes": {
-    "no_closed_list": 8,
+    "no_closed_list": 4,
     "page_not_found": 12
    },
    "census_causes": {
@@ -10149,7 +10147,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/santa_ana.json",
    "outcomes_file": "kb/status/commons_data_programs/santa_ana.outcomes.json",
@@ -10157,9 +10155,9 @@
     "curriqunet"
    ],
    "objectives_printed": null,
-   "read_at": "2026-11-26T14:51:09Z",
+   "read_at": "2026-12-03T09:49:48Z",
    "read_kind": "capture",
-   "cost_usd": 22.14,
+   "cost_usd": 22.36,
    "passed_at_read": 332,
    "slo_queue": null,
    "scout": null,
@@ -10169,11 +10167,11 @@
     "why": "machine checks only; no spot-check yet"
    },
    "listed_closed": 359,
-   "found": 348,
-   "extracted": 347,
+   "found": 354,
+   "extracted": 351,
    "errors": 0,
    "failed_checks": {
-    "coverage": 0,
+    "coverage": 4,
     "invented": 0,
     "arithmetic": 14,
     "repeated": 1,
@@ -10185,21 +10183,21 @@
    "capture_root": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/36562",
    "catalog_now": null,
    "catalog_checks": null,
-   "read_seconds": 7344.7,
-   "run": "45842667274",
+   "read_seconds": 7437.1,
+   "run": "47108492076",
    "levers": {
     "reader_page_search": 12,
-    "program_course_file_check": 8
+    "program_course_file_check": 4
    },
    "collection": {
     "program_reader": {
-     "records": 347,
+     "records": 351,
      "models": {
-      "claude-opus-5-5": 347
+      "claude-opus-5-5": 351
      },
-     "run": "45842667274",
-     "at": "2026-11-26T14:51:09Z",
-     "cost_usd": 22.14,
+     "run": "47108492076",
+     "at": "2026-12-03T09:49:48Z",
+     "cost_usd": 22.36,
      "platform": "curriqunet"
     },
     "slo_read": {
@@ -10209,7 +10207,7 @@
      "source_kind": "course_outline",
      "file": "kb/course_outcomes/sac/read_43666467090_p4of4.json"
     },
-    "plo_programs": 278,
+    "plo_programs": 282,
     "ppm_member": null,
     "maps": {
      "held": 0,
@@ -10248,7 +10246,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/santa_barbara_city.json",
    "outcomes_file": "kb/status/commons_data_programs/santa_barbara_city.outcomes.json",
@@ -10352,7 +10350,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/santa_monica.json",
    "outcomes_file": "kb/status/commons_data_programs/santa_monica.outcomes.json",
@@ -10449,7 +10447,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/santa_rosa_junior.json",
    "outcomes_file": "kb/status/commons_data_programs/santa_rosa_junior.outcomes.json",
@@ -10552,7 +10550,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/santiago_canyon.json",
    "outcomes_file": "kb/status/commons_data_programs/santiago_canyon.outcomes.json",
@@ -10664,7 +10662,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/shasta.json",
    "outcomes_file": "kb/status/commons_data_programs/shasta.outcomes.json",
@@ -10765,7 +10763,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/sierra.json",
    "outcomes_file": "kb/status/commons_data_programs/sierra.outcomes.json",
@@ -10869,7 +10867,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/skyline.json",
    "outcomes_file": "kb/status/commons_data_programs/skyline.outcomes.json",
@@ -10972,7 +10970,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/solano_community.json",
    "outcomes_file": "kb/status/commons_data_programs/solano_community.outcomes.json",
@@ -11081,7 +11079,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/southwestern.json",
    "outcomes_file": "kb/status/commons_data_programs/southwestern.outcomes.json",
@@ -11181,7 +11179,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/taft.json",
    "outcomes_file": "kb/status/commons_data_programs/taft.outcomes.json",
@@ -11272,7 +11270,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/ventura.json",
    "outcomes_file": "kb/status/commons_data_programs/ventura.outcomes.json",
@@ -11367,7 +11365,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/victor_valley.json",
    "outcomes_file": "kb/status/commons_data_programs/victor_valley.outcomes.json",
@@ -11459,7 +11457,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/west_los_angeles.json",
    "outcomes_file": "kb/status/commons_data_programs/west_los_angeles.outcomes.json",
@@ -11562,7 +11560,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/west_valley.json",
    "outcomes_file": "kb/status/commons_data_programs/west_valley.outcomes.json",
@@ -11661,7 +11659,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/woodland_community.json",
    "outcomes_file": "kb/status/commons_data_programs/woodland_community.outcomes.json",
@@ -11748,7 +11746,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-03 19:09Z"
+    "at": "2026-12-04 07:44Z"
    },
    "programs_file": "kb/status/commons_data_programs/yuba.json",
    "outcomes_file": "kb/status/commons_data_programs/yuba.outcomes.json",
@@ -17008,8 +17006,8 @@
   },
   "override": null,
   "last_attempt": {
-   "at": "2026-12-03T19:05:27Z",
-   "run_id": "47180912647",
+   "at": "2026-12-04T07:41:11Z",
+   "run_id": "47291093442",
    "ok": false,
    "error_class": "upstream 5xx",
    "http_status": 500,
