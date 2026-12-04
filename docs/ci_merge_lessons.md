@@ -172,11 +172,32 @@ superseded), and through the workflow #4106, #4141 (Butte), #4142 and #4143.
 
 - **`pull_request_target` on `ready_for_review` ends in `startup_failure`, zero jobs, every run** (relayed after
   3:26 PM PT). The workflow file parsed and its tests passed; only a live event shows a trigger that never starts. The
-  fix in flight: a relay workflow on `pull_request` that hands off through `workflow_run`
-  (`claude/cobix-ready-relay`). Until it lands, a PR leaving draft waits for the next sweep.
+  relay planned here was dropped (#4146 closed): GitHub restricts `pull_request_target` on public repositories by
+  default, and the merge-delay audit below (#4151) replaced the trigger with the session's Ready comment.
 - **A merge token needs the Workflows permission for any PR that edits `.github/workflows/*`.** The sweeps of #4142
   failed until Sam added it to `MERGE_BOT_TOKEN` (3:26 PM PT); contents and pull-requests write are not enough.
 - **Two migration PRs share `kb/migrations/.apply`, so the second needs a main merge.** #4140 conflicted with the Butte
   migration #4141 on that one line and took `main` in (head `1148b29c`); a real conflict, so the re-merge was due.
 - **A new committed `kb/reference` file needs its `pages_allowlist` line** in the same PR, or main's full set fails.
 
+## Merge-delay audit (Sam's session, 2026-12-03, 3:55 PM PT): no dropped sweeps, a ready trigger, a retry on unknown
+
+The audit, relayed for Sam's session, found three delays in `cobix-merge.yml` and `scripts/cobix_merge.py`. This PR
+replaces the relay in #4146 (closed).
+
+**Lessons.**
+
+- **A workflow-level concurrency group counts skipped runs.** A run whose only job its `if` skips (a session's own
+  comment, a JS tests run on a branch push) still takes the group's one pending slot and cancels the real pending run:
+  workflow_run 47223243919 was canceled at 23:00:46Z by comment run 47223249402, itself skipped, and 47 of 100 runs
+  that day ended canceled. The group now sits on the `decide` job, where a skipped job never enters it.
+- **`pull_request_target` never started on this public repository.** GitHub's default policy restricts it there, so
+  all six `ready_for_review` runs ended in startup_failure (47221242743 first, 47229575816 last). The file was fine. A
+  session's "Ready for COBIx review on <head SHA>" comment now starts the sweep; its body is read only in the job's `if`.
+- **Main going green is an event.** A held PR waits on main's JS tests, so a JS tests run on a push to main now starts
+  a sweep, beside the runs on pull requests.
+- **GitHub computes mergeability lazily.** The first read after a push often says `unknown`, and the sweep used to leave
+  that PR for the next event. `run()` now re-reads every 5 s for up to 40 s, then decides, and logs the raw state of a
+  `blocked` PR.
+- **Name the events, never the cron's minutes.** The cron is a backstop; a doc that cites its minutes as the schedule
+  tells a session to wait for a clock the events already beat.

@@ -287,6 +287,50 @@ def blocked_program_rows(root):
     return out
 
 
+SUBJECT_TITLES = os.path.join("kb", "status", "local_subject_titles.json")
+NOT_READ_RULED = "2026-12-03"   # Sam, 2026-12-03, 2:56 PM PT, item 3 (the not_read reader hunt)
+NOT_READ_RECHECK_DAYS = 14
+
+
+def subject_not_read_rows(root):
+    """One Subjects reader hunt row per not_read code in kb/status/local_subject_titles.json: the catalog was never read
+    for it (Sam, 2026-12-03, 2:56 PM PT, item 3: "Keep not_read codes counted in a reader hunt row with a recheck date,
+    so a reader miss doesn't vanish behind a generated title"). A generated title is for display; the row stays until a
+    re-read takes the code's heading or a person saves a title, and the builder then stops calling it not_read."""
+    path = os.path.join(root, SUBJECT_TITLES)
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as f:
+        d = json.load(f)
+    ci = {c: i for i, c in enumerate(d.get("columns") or [])}
+    if "title_state" not in ci:
+        return []
+    val = lambda r, k: r[ci[k]] if k in ci and ci[k] < len(r) else None
+    out = []
+    for c in d.get("colleges") or []:
+        found = max((c.get("read_at") or "")[:10], NOT_READ_RULED)
+        for r in c.get("rows") or []:
+            if val(r, "title_state") != "not_read":
+                continue
+            code, gen = r[0], val(r, "generated") or {}
+            n = max(val(r, "catalog_courses") or 0, val(r, "state_courses") or 0)
+            why = ("The %s catalog read (%s) took no heading for %s, so its title is not read. It stays counted in the "
+                   "Subjects to-check queue until a re-read prints its heading or a person saves a title"
+                   % (c.get("catalog_year") or "current", (c.get("read_at") or "date not recorded")[:10], code))
+            if gen.get("title"):
+                why += "; the generated title %s (from %s) is for display only" % (gen["title"], gen.get("from") or "the builder")
+            addr = val(r, "address")
+            out.append({"area": "subjects", "pillar": "Collect", "kind": "subject_not_read", "college": c.get("college"),
+                        "slug": c.get("slug"),
+                        "source": "%s catalog %s%s" % (c.get("college"), c.get("catalog_year") or "", (", " + addr) if addr else ""),
+                        "reason": why + ".", "found_on": found, "recheck_on": recheck(found, NOT_READ_RECHECK_DAYS),
+                        "owner": AREA_BOT["subjects"],
+                        "examples": [code + (" (generated: %s)" % gen["title"] if gen.get("title") else "")],
+                        "frees": {"n": n, "what": "courses"}, "actions": ACTIONS,
+                        "key": "subject_not_read|%s|%s" % (c.get("slug"), code), "from": SUBJECT_TITLES.replace(os.sep, "/")})
+    return out
+
+
 def unit(x):
     """The unit a row's count is in, from the start of its `what`: courses, credentials, CR rows, programs and so on."""
     w = str(x["frees"].get("what") or "").lower()
@@ -444,6 +488,7 @@ def build(root=ROOT):
         x.update(pillar="Collect", actions=ACTIONS, key="%s|%s" % (x["kind"], x["college"]))
         out.append(x)
     out.extend(false_college_rows(root))
+    out.extend(subject_not_read_rows(root))
     for x in out:
         if len(x.get("examples") or []) < 2 and not x.get("examples_note"):
             x["examples_note"] = "one item" if len(x.get("examples") or []) == 1 else "no examples on file yet"
