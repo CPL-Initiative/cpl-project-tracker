@@ -339,3 +339,72 @@ read first, since its capture was already filed.
 47296449393, Palomar's reread step 47305112593, and CI on #4171 and this subsection's PR.
 
 Mode: single (item 1: 6 captures to read, 8 colleges not started; 1 stale reread; 1 outline host at load; 1 open PR). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$45 model estimate (not metered) + $5.34 paid reads; 08:12-09:40 UTC. Collected: 23/27 rows; outline rows 2,588. Substantive PRs merged: 1 (#4166, by the sweep). Waiting on COBIx: #4171 @ e3d913a3 (draft until its `test` passes). Hunt rows added: 5.
+
+### The 11:12Z firing (S773n)
+
+No session was live: the newest act was the sweep's at 10:36Z, 36 minutes before, and #4171 last moved at 09:22Z. No
+run was in flight. The dashboard run for the UTC day had succeeded (47279712152), so none was dispatched. A light
+checkpoint: the lint, the lane `program-requirements-harvest` (NEXT (2), one sentence), memory receipt
+`kb/receipts/cpl_memory_s773n_rows_2026-12-04c.sql` (3 rows, applied and read back), the vault note, this subsection.
+
+**Mode: one session.** Counts at the start: item 1's lane (2 colleges to land, 1 held under rule A's floor, 1 capture
+to read, 1 not started behind robots.txt); 0 stale rereads; the outline queue's night allowance spent (one full read
+and one preparation run, both by the 08:12Z firing); 1 open PR. One program lane and no outline run: one session. One
+second reader was used, on #4175, since it changes shared reader code.
+
+**#4171 merged (`a3256033`, 12:00Z).** Its `test` was red on the route-template check #4174 had fixed on `main`. A
+new run started by a label (47323421684) checked out "Merge e3d913a3 into a371d630", the `main` from before the fix:
+GitHub had not rebuilt the PR's merge ref. `main` was merged in once (`85057689`, a merge-only commit); `test` passed,
+COBIx cleared that head, the Ready comment went up and the sweep merged it. The `enhancement` label on #4171 is the
+one that started the wasted run (`p-pr-test-reads-stale-main-merge-ref-s773n`).
+
+**Rule A reads San Diego CCD's heading tail: #4175 merged.** The right pages rule A's heading test refused were
+listed by form. San Diego City's and San Diego Miramar's headings end with the college after a colon ("Accounting -
+Associate of Science Degree: City"), which read as a sister option after a degree's award: 115 right pages (68 and
+47). `SITE_TAIL` in `kb/_reader_page_checks.py` drops `: City`, `: Mesa` or `: Miramar` for rule A alone. The second
+reader found two things, both fixed before Ready: a one-word option after a degree's colon had no check, and rule D
+(`title_printed`) lost a title ending in the college's word. Its sweep of every filed page found the tail at the
+three San Diego colleges only, and 205 own-page flips, all refused to accepted, none a wrong page. COBIx cleared
+`92b493ac` and the sweep merged it.
+
+**The land PR: #4176** (`claude/s773n-item1-land3`, head `856845aa`, draft until `test` passes): De Anza (4 inserted,
+27 replaced), Palomar (3 inserted, 1 replaced by reread 47305112593, 2 kept) and College of the Redwoods (5), with
+their five receipts. With #4175 the recall reads 41 colleges, 5,656 tested, 4,902 right, and rule A keeps 4,765
+(97.2%), so Redwoods is no longer held. Keep-better 1,864 to 1,865 (Redwoods 31005 Mathematics on 18226 Liberal Arts:
+Mathematics's new page, the known class). COBIx's note 1 on #4171 is carried: rule A's wrong pages are held by
+college, control number and both addresses. `_item1_round.py` rerun. **The next firing or S773:** when `test` passes
+and COBIx clears it, take it out of draft and post "Ready for COBIx review on <head>".
+
+**Collected: nothing new this firing; no paid read.** One SELECT at 11:50Z and at 12:13Z: `program_requirement_records`
+19,267 and `course_outcomes` 90,193, both unchanged; Redwoods's five keys read 5, 31 De Anza rows carry run
+47303461228, Palomar's four keys read 4.
+
+**Captures read.** Merritt's (47296449393): 81 of 83 programs have a closed list and all 81 filed records are kept;
+it lists nothing to send and its `site_pins` is null. Saddleback's (46824695902, from the S763 night): one program to
+send, 38813 Home Health Aide, found by the lookup at its own page; not sent, since the branch is two days behind
+`main` and Saddleback's repeat window is checked first.
+
+**Hunt rows (0 added, 3 rewritten, 1 removed; `kb/reference/area_hunt_seeds.json` on #4176, 160 to 159 rows).**
+
+| Id | What | Owner | Recheck |
+|---|---|---|---|
+| `hunt-programs-rulea-heading-forms` (was `hunt-programs-rulea-redwoods-held-land`) | 137 right pages rule A still refuses: Redwoods 22 (no award in the heading), Mission 21 (a trailing "CC"), Orange Coast 18 and Crafton Hills 11 (a banner h1) | Sky (Programs) | 2026-12-11 |
+| `hunt-programs-unlanded-item1-paid-read` (rewritten) | #4176; Merritt read, nothing to send; College of the Desert not started | The CPL queue (nightly) | 2026-12-08 |
+| `hunt-programs-unlanded-saddleback` (rewritten) | One program to send, 38813, after a fresh capture from `main` | The CPL queue (nightly) | 2026-12-06 |
+
+Removed: `hunt-programs-rulea-san-diego-city` (152 of 152). Until #4176 merges, these rows live on its branch; this
+table is their pointer.
+
+**Not reached:** the passed-over pins (`site_pinned()`, shared reader code: `hunt-programs-i1read-pins-not-tried-s773n`,
+recheck 2026-12-08); Reedley's trial and Butte's index (the night's outline allowance was spent); steps 6 to 10 (the
+06:12Z firing's counts stand); the 17 other hunt rows due by 2026-12-05, which keep their rows and dates.
+
+**Decided (yours to revise):** `main` was merged into the cleared #4171 once, though it was not in conflict, since
+nothing else could make its `test` read the fixed `main`; the site tail is three names in a list, the least fuzzy
+reading, and Mesa rides with it unmeasured by the found-pages test (the second reader read its 84 flips); Redwoods
+joined the De Anza and Palomar land in one PR.
+
+**Let go.** This firing held no PR subscription, check-in or artifact watch. It leaves running: CI on #4176 and on
+this subsection's PR.
+
+Mode: single (item 1: 2 colleges to land, 1 held, 1 capture to read; 0 rereads; outline allowance spent; 1 open PR). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$40 model estimate (not metered) + $0 paid reads; 11:12-12:35 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 2 (#4171, #4175, by the sweep). Waiting on COBIx: #4176 @ 856845aa (draft until its `test` passes). Hunt rows added: 0.
