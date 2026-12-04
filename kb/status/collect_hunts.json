@@ -2,7 +2,7 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 297,
+  "rows": 298,
   "frees": 49406,
   "frees_by_unit": {
    "CR rows": 31055,
@@ -235,6 +235,10 @@
     "frees": 0
    },
    "routine_request_waiting": {
+    "rows": 1,
+    "frees": 0
+   },
+   "signin_magic_link_template": {
     "rows": 1,
     "frees": 0
    },
@@ -8748,6 +8752,33 @@
    "pillar": "Build",
    "from": "S773n night run, 2026-12-04 (docs/session_773_handoff.md, Night run (S773n))",
    "examples_note": "one item"
+  },
+  {
+   "area": "signin",
+   "id": "hunt-signin-magic-link-template",
+   "key": "hunt-signin-magic-link-template",
+   "kind": "signin_magic_link_template",
+   "college": "Statewide",
+   "source": "Supabase dashboard, Authentication, Email Templates, Magic Link (project hvuwhnbuahrtptokpqfh)",
+   "reason": "The Magic Link template must carry the 6-digit code ({{ .Token }}) and the safer link to #signin-confirm with {{ .TokenHash }}, and no {{ .ConfirmationURL }}. Until a person pastes the template text from the PR that added the confirm page, the email still sends the old link a mail scanner can spend, and the code box asks for a code the email does not hold. No machine can edit the template; the recheck reads one sign-in email.",
+   "examples": [
+    "Terence's two links of 2026-12-04 (9:07 and 9:26 AM PT), verified within seconds from Microsoft addresses",
+    "A sign-in email with no 6-digit code, for the code box from #4193"
+   ],
+   "found_on": "2026-12-04",
+   "owner": "A person with Supabase dashboard access (Sam picked the template, 2026-12-04, 11:53 AM PT)",
+   "recheck_on": "2026-12-07",
+   "frees": {
+    "n": 0,
+    "what": "sign-ins (not counted; every reviewer sign-in email)"
+   },
+   "actions": [
+    "Paste the template",
+    "Send a test sign-in email",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "COBIx on #4196 (finding 1), added by Sky (S775, SkyQuokka)"
   },
   {
    "kind": "outline_blocked_site",
