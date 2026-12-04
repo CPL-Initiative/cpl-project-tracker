@@ -860,6 +860,30 @@ check(not heads("Computer Science and Info Systems-Computer Science Option", "AS
                 "Computer Science and Information Systems-Computer Science", "A.S. Degree"),
       "Hartnell 08871 stays refused: \"Info\" does not print the title's \"Information\"")
 
+# S773n (2026-12-04, the 11:12Z firing): San Diego CCD's curriQunet catalogs end a program's heading with the college
+# after a colon. After a degree's award the colon read as an option's, so rule A refused 115 right pages at San Diego
+# City and San Diego Miramar. Goes red with SITE_TAIL dropped (the first four) or reading any word (the last four).
+SDC = "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/%s"
+for cn, prog, h1, award, page in (
+        ("05225", "Accounting", "Accounting - Associate of Science Degree: City", "A.S. Degree", "15606"),
+        ("05257", "Theatre", "Theatre - Associate of Arts Degree: City", "A.A. Degree", "15750"),
+        ("09718", "Heavy Equipment Technology (HET) (Day Program)",
+         "Heavy Equipment Technology (HET) (Day Program) - Associate of Science Degree: Miramar", "A.S. Degree", "20061"),
+        ("05072", "Business Management", "Business Management - Associate of Science: Miramar", "A.S. Degree", "20005")):
+    check(heads(h1, h1, SDC % page, prog, award), "San Diego CCD %s: the college after the award is no sister" % cn)
+check(not heads("Automotive Technology - Associate of Science Degree: Engine Specialist", "", "",
+                "Automotive Technology", "A.S. Degree"), "an option after a degree's colon still names a sister program")
+check(not heads("Automotive Technology - Associate of Science Degree: City Fleet", "", "",
+                "Automotive Technology", "A.S. Degree"), "the college's word inside a longer option is no site tail")
+check(not heads("Accounting Technician - Associate of Science Degree: City", "", "", "Accounting", "A.S. Degree"),
+      "with the site tail off, a sister's word before the award still refuses the page")
+check(not heads("Automotive Technology - Associate of Science Degree: Diesel", "", "", "Automotive Technology",
+                "A.S. Degree"), "a one-word option after a degree's colon is no site tail (the tail is three names)")
+check(RC.title_printed(["Urban Studies: City"], "Urban Studies: City"),
+      "rule D reads the line whole: a title ending in the college's word is still printed")
+check(RC._site_tail_off("urban studies: city", "Urban Studies: City") == "urban studies: city",
+      "a title that prints the word keeps it")
+
 for f in failures:
     print("FAIL:", f)
 print("%d/%d checks passed: reader page checks" % (checks[0] - len(failures), checks[0]))
