@@ -2,7 +2,7 @@
 // not show two bases unlabeled; d-data-collection-two-bases-s648: each figure carries its base).
 //
 // WHAT THIS GUARDS:
-//   (P1) ⭐ the Colleges tab's programs column names its base in its header ("live read"), and every cell either draws
+//   (P1) ⭐ the Programs tab's by-college programs column names its base in its header ("live read"), and every cell either draws
 //        the live read's Active programs and Active programs with a complete record for that college (data-base live)
 //        or says its own base in the cell ("gap census, as of <day>" or "catalog read, as of <day>");
 //   (P2) ⭐ the figures are computed from kb/status/commons_data.json's live block, never typed in: Norco College reads
@@ -56,11 +56,11 @@ async function settle() { for (let i = 0; i < 40; i++) await tick(); }
   (DATA.colleges || []).forEach((c) => { bySlug[c.name] = c; });
   const nameOf = (tr) => txt(tr.querySelector("th"));
 
-  /* (P1) and (P2): the whole Colleges tab */
-  const x = load("#commons/bar/colleges");
+  /* (P1) and (P2): the whole Programs tab (the Colleges tab draws College Data Collection's own rows since Sam's 2026-12-04 ruling) */
+  const x = load("#commons/bar/programs");
   await x.M.boot(); await settle();
   const SL = (c) => x.w.CPL_COMMONS_DATA.slugOf(c);
-  const panel = x.d.getElementById("cmf-cview-colleges");
+  const panel = x.d.getElementById("cmf-cview-programs");
   const heads = Array.from(panel.querySelectorAll("thead th")).map(txt);
   check("(P1) ⭐ the column header names its base", heads.indexOf(x.F.BAR_PROG_COL) >= 0 && /live read/.test(x.F.BAR_PROG_COL) && heads.indexOf("Programs passing") < 0, heads.join(" | "));
   const rows = Array.from(panel.querySelectorAll("tbody tr[data-college]"));
@@ -68,7 +68,7 @@ async function settle() { for (let i = 0; i < 40; i++) await tick(); }
   const off = [];
   let liveRows = 0;
   rows.forEach((tr) => {
-    const td = tr.querySelectorAll("td")[2], c = bySlug[nameOf(tr)], base = td.getAttribute("data-base"), t = txt(td);
+    const td = tr.querySelectorAll("td")[0], c = bySlug[nameOf(tr)], base = td.getAttribute("data-base"), t = txt(td);
     if (t === "TBA") return;
     if (base === "live") {
       const r = c && LC[String(c.id)];
@@ -80,7 +80,7 @@ async function settle() { for (let i = 0; i < 40; i++) await tick(); }
   check("(P2) the live base is used where the live count holds the college", liveRows === rows.filter((tr) => { const c = bySlug[nameOf(tr)]; return c && LC[String(c.id)]; }).length, liveRows);
   const norco = (DATA.colleges || []).filter((c) => /^Norco/.test(c.name))[0], nr = norco && LC[String(norco.id)];
   if (nr) {
-    const td = panel.querySelector('tr[data-college="' + SL(norco) + '"] td:nth-of-type(3)');
+    const td = panel.querySelector('tr[data-college="' + SL(norco) + '"] td:nth-of-type(1)');
     check("(P2) ⭐ Norco College reads the live read's Active complete of Active programs", txt(td) === fmt(nr.records.active_passing) + " of " + fmt(nr.programs.active), txt(td));
   }
 
@@ -88,9 +88,9 @@ async function settle() { for (let i = 0; i < 40; i++) await tick(); }
   const pick = (DATA.colleges || []).filter((c) => c.census_programs != null)[0];
   const D2 = clone(DATA);
   delete D2.live.colleges[String(pick.id)];
-  const y = load("#commons/bar/colleges", { "kb/status/commons_data.json": D2 });
+  const y = load("#commons/bar/programs", { "kb/status/commons_data.json": D2 });
   await y.M.boot(); await settle();
-  const cell = y.d.querySelector('#cmf-cview-colleges tr[data-college="' + SL(pick) + '"] td:nth-of-type(3)');
+  const cell = y.d.querySelector('#cmf-cview-programs tr[data-college="' + SL(pick) + '"] td:nth-of-type(1)');
   check("(P3) ⭐ a college the live count misses reads the gap census with its base and day",
     cell && cell.getAttribute("data-base") === "census" && txt(cell).indexOf(fmt(pick.census_passing) + " of " + fmt(pick.census_programs) + " (gap census, as of ") === 0, txt(cell));
 

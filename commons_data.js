@@ -498,6 +498,7 @@
     return (vc ? "/college/" + slugOf(vc) : "") + (S.pane ? paneRoute(S.pane) : "");
   }
   function address() {
+    if (EMBED.on) return embedAddress();
     /* A college opened from a view keeps the view under it (review of #3261): .../<view>/college/<slug>/<pane>. */
     if (S.view) return "collect/" + S.view + viewTail();
     var a = "collect" + listRoute(S.filter, S.platform, S.district);
@@ -1894,12 +1895,12 @@
   }
   /* Leaving the data view by any path (another tab, #commons, #commons/ase, browser Back from an open panel) releases
      the page: commons.js draws another view into the root without telling this module. */
-  function onData() { return /^#?(?:commons\/(?:data|collect)|collect)(\/|$)/.test(String(location.hash || "")); }   /* the old #commons/data too: tabs.js rewrites it, a bare load may not */
+  function onData() { return (EMBED.on && /^#?commons\/bar\/(colleges|more)(\/|$)/.test(String(location.hash || ""))) || /^#?(?:commons\/(?:data|collect)|collect)(\/|$)/.test(String(location.hash || "")); }   /* the old #commons/data too: tabs.js rewrites it, a bare load may not */
   function leave() { if (!onData()) { S.panel = null; S.cause = null; S.pane = null; S.rowsOnly = false; releasePage(); } }
   window.addEventListener("cpl-tab-activated", leave);
   window.addEventListener("hashchange", leave);
   function panelShell() {
-    var box = el("aside", { cls: "cdd-panel", id: "cdd-panel", role: "dialog", "aria-labelledby": "cdd-panel-h", hidden: "" });
+    var box = el("aside", { cls: "cdd-panel" + (EMBED.on ? " cdd-panel-beside" : ""), id: "cdd-panel", role: "dialog", "aria-labelledby": "cdd-panel-h", hidden: "" });
     VIEW.panel = box;
     return box;
   }
@@ -1908,7 +1909,7 @@
     if (!box || !M) return;
     var c = byId(M, S.panel);
     box.textContent = "";
-    if (!c && !S.pane) { box.setAttribute("hidden", ""); releasePage(); return; }
+    if (!c && !S.pane) { box.setAttribute("hidden", ""); releasePage(); embedBeside(); return; }
     box.removeAttribute("hidden");
     document.removeEventListener("keydown", onDocKey, true);
     document.addEventListener("keydown", onDocKey, true);
@@ -1941,11 +1942,13 @@
       .concat(pv ? pv.kids : panelBody(M, c, now || VIEW.now)));
     box.appendChild(grip);
     box.appendChild(inner);
+    embedBeside();
   }
   function setWidth(w, box) {
     var room = (window.innerWidth || PW.max) - 24;
     S.pw = Math.round(Math.max(PW.min, Math.min(PW.max, Math.min(room, w))));
     box.style.setProperty("--cdd-pw", S.pw + "px");
+    embedBeside();
     var g = box.querySelector(".cdd-grip");
     if (g) { g.setAttribute("aria-valuenow", String(S.pw)); g.setAttribute("aria-valuetext", S.pw + " pixels wide"); }
   }
@@ -1970,6 +1973,7 @@
     });
   }
   function setAddress() {
+    if (EMBED.on) { if (EMBED.onAddress) EMBED.onAddress(address()); return; }
     var h = "#" + address();
     try { if (window.history && history.replaceState && location.hash !== h) history.replaceState(null, "", h); } catch (e) { /* the view still draws */ }
     if (VIEW.noted) VIEW.noted(String(location.hash || ""));
@@ -2040,7 +2044,11 @@
     S.district = districtName(M, R.district) ? R.district : "";
     root.removeAttribute("style");
     root.textContent = "";
-    var wrap = el("div", { cls: "cmn-wrap cdd" });
+    /* Embedded in the CPL Commons bottom bar (Sam, 2026-12-04, 7:30 AM PT): the list, its rows and the side panel, with
+       none of this page's own chrome; the bar holds the address. */
+    var emb = EMBED.on && root === EMBED.host;
+    var wrap = el("div", { cls: "cmn-wrap cdd" + (emb ? " cdd-embed" : "") });
+    if (emb) return renderEmbed(root, wrap, M, fixCause || fixFilter);
     wrap.appendChild(el("p", { cls: "cdd-trail" }, [el("a", { href: "#commons", text: "CPL Commons" }), " / ",
       S.view ? el("a", { href: "#collect", text: TITLE }) : el("span", { text: TITLE }), S.view ? " / " : null, S.view ? el("span", { text: VIEWS[S.view] }) : null]));
     wrap.appendChild(el("header", { cls: "cmn-top" }, [
@@ -2089,51 +2097,25 @@
         liveRead(M) ? "The overall bar and every figure marked live come from the " + liveWords(M) + ", kept apart from the committed files' figures." + (keptWords(M) ? " " + keptWords(M) : "")
           : "The overall bar and the live counts read TBA. " + liveReason(M)])]));
 
-    var grid = el("div", { cls: "cdd-tiles", role: "group", "aria-label": "Statewide figures" });
-    tiles(M).filter(Boolean).concat(extCall("tiles", [M, extHost()])).forEach(function (t) {
-      var kids = [el("span", { cls: "cdd-v" + (t.v === "TBA" ? " cdd-tba" : ""), text: t.v }), el("span", { cls: "cdd-l", text: t.l }),
-        t.conf ? el("span", { cls: "cdd-conf", text: t.conf }) : null, t.d ? el("span", { cls: "cdd-d", text: t.d }) : null];
-      if (t.parts) {
-        /* One card, several counts: each count is the word that opens the colleges it counts (a button may not hold
-           another, so the card is a group of them). */
-        var line = el("span", { cls: "cdd-v cdd-vparts" });
-        t.parts.forEach(function (p, i) {
-          if (i) line.appendChild(document.createTextNode(", "));
-          /* A zero count is plain text: a word that opened it would empty the list. */
-          if (!p[1]) { line.appendChild(el("span", { cls: "cdd-partz", "data-zero": p[0], text: "0 " + (p[2] || p[0]) })); return; }
-          var pb = el("button", { type: "button", cls: "cmn-word cdd-partw", "data-filter": p[0], "aria-pressed": S.filter === p[0] ? "true" : "false",
-            text: fmt(p[1]) + " " + (p[2] || p[0]) });
-          pb.addEventListener("click", function () { pick(p[0]); });
-          line.appendChild(pb);
-        });
-        grid.appendChild(el("div", { cls: "cdd-tile cdd-split", role: "group", "aria-label": t.l, "data-tile": t.l }, [line].concat(kids.slice(1))));
-      } else if (t.open) {
-        /* A figure summed over many colleges stays plain; the underlined word in it opens the colleges that hold it. */
-        var ow = el("button", { type: "button", cls: "cmn-word cdd-openw", "data-filter": t.open.f, "aria-pressed": S.filter === t.open.f ? "true" : "false", text: t.open.word });
-        ow.addEventListener("click", function () { pick(t.open.f); });
-        grid.appendChild(el("div", { cls: "cdd-tile", "data-tile": t.l }, kids.concat([el("span", { cls: "cdd-d" }, [ow])])));
-      } else if (t.f && !listFor(M, t.f).length) {
-        /* A card whose count is zero would open an empty list: it draws plain (review of #3257). */
-        grid.appendChild(el("div", { cls: "cdd-tile", "data-tile": t.l, "data-zero": t.f }, kids));
-      } else if (t.f) {
-        var b = el("button", { type: "button", cls: "cdd-tile cdd-open", "data-filter": t.f, "aria-pressed": S.filter === t.f ? "true" : "false" }, kids);
-        b.addEventListener("click", function () { pick(t.f); });
-        grid.appendChild(b);
-      } else if (t.pane) {
-        /* A card whose figure is a module's: it opens that module's pane in the side panel (#3360). */
-        var tp = el("button", { type: "button", cls: "cdd-tile cdd-open", "data-pane-tile": t.pane.k }, kids);
-        tp.addEventListener("click", function () { openPane(null, t.pane, tp); });
-        grid.appendChild(tp);
-      } else if (t.view) {
-        var v = el("button", { type: "button", cls: "cdd-tile cdd-open", "data-view": t.view }, kids);
-        v.addEventListener("click", function () { go(t.view); });
-        grid.appendChild(v);
-      } else grid.appendChild(el("div", { cls: "cdd-tile", "data-tile": t.l }, kids));
-    });
-    wrap.appendChild(grid);
+    wrap.appendChild(tileGrid(M));
 
     var hunt = blockedTodo(M);
     if (hunt) wrap.appendChild(hunt);
+    wrap.appendChild(listSection(M));
+    extCall("statewide", [M, extHost()]).forEach(function (n) { wrap.appendChild(n); });
+    wrap.appendChild(notes(M));
+    wrap.appendChild(comingNext(M));
+    var page = el("div", { cls: "cmn-page" }, [wrap, panelShell()]);   // the panel beside the wrapper, which stays live while it is open (#3310)
+    root.appendChild(page);
+    drawPanel(VIEW.now);
+    liveRefresh(false);   // the to-do takes the live hand-over counts (item 11)
+    if (fixCause || fixFilter) setAddress();
+    return page;
+  }
+
+  /* The college list: its search, its order in words, the platform words, and a row per college that opens in place.
+     The page and the CPL Commons bottom bar draw it from this one function. */
+  function listSection(M) {
     var list = el("section", { cls: "cdd-list", "aria-labelledby": "cdd-list-h" });
     list.appendChild(el("h3", { id: "cdd-list-h", cls: "cdd-h3", tabindex: "-1", text: "Colleges" }));
     var search = el("input", { type: "search", id: "cdd-q", cls: "cdd-q", autocomplete: "off", value: S.q });
@@ -2192,16 +2174,143 @@
     VIEW.drawBody = drawBody;
     drawHead(); drawBody();
     list.appendChild(el("div", { cls: "cdd-wrap", role: "region", "aria-label": "Colleges", tabindex: "0" }, [table]));
-    wrap.appendChild(list);
-    extCall("statewide", [M, extHost()]).forEach(function (n) { wrap.appendChild(n); });
-    wrap.appendChild(notes(M));
-    wrap.appendChild(comingNext(M));
-    var page = el("div", { cls: "cmn-page" }, [wrap, panelShell()]);   // the panel beside the wrapper, which stays live while it is open (#3310)
-    root.appendChild(page);
+    return list;
+  }
+  /* The statewide figures, each the button that opens what it counts. keep, when given, is the test a figure passes to
+     be drawn (the CPL Commons bottom bar draws only the ones no Commons card carries). */
+  function tileGrid(M, keep) {
+    var grid = el("div", { cls: "cdd-tiles", role: "group", "aria-label": "Statewide figures" });
+    tiles(M).filter(Boolean).concat(extCall("tiles", [M, extHost()])).filter(function (t) { return !keep || keep(t); }).forEach(function (t) {
+      var kids = [el("span", { cls: "cdd-v" + (t.v === "TBA" ? " cdd-tba" : ""), text: t.v }), el("span", { cls: "cdd-l", text: t.l }),
+        t.conf ? el("span", { cls: "cdd-conf", text: t.conf }) : null, t.d ? el("span", { cls: "cdd-d", text: t.d }) : null];
+      if (t.parts) {
+        /* One card, several counts: each count is the word that opens the colleges it counts (a button may not hold
+           another, so the card is a group of them). */
+        var line = el("span", { cls: "cdd-v cdd-vparts" });
+        t.parts.forEach(function (p, i) {
+          if (i) line.appendChild(document.createTextNode(", "));
+          /* A zero count is plain text: a word that opened it would empty the list. */
+          if (!p[1]) { line.appendChild(el("span", { cls: "cdd-partz", "data-zero": p[0], text: "0 " + (p[2] || p[0]) })); return; }
+          var pb = el("button", { type: "button", cls: "cmn-word cdd-partw", "data-filter": p[0], "aria-pressed": S.filter === p[0] ? "true" : "false",
+            text: fmt(p[1]) + " " + (p[2] || p[0]) });
+          pb.addEventListener("click", function () { pick(p[0]); });
+          line.appendChild(pb);
+        });
+        grid.appendChild(el("div", { cls: "cdd-tile cdd-split", role: "group", "aria-label": t.l, "data-tile": t.l }, [line].concat(kids.slice(1))));
+      } else if (t.open) {
+        /* A figure summed over many colleges stays plain; the underlined word in it opens the colleges that hold it. */
+        var ow = el("button", { type: "button", cls: "cmn-word cdd-openw", "data-filter": t.open.f, "aria-pressed": S.filter === t.open.f ? "true" : "false", text: t.open.word });
+        ow.addEventListener("click", function () { pick(t.open.f); });
+        grid.appendChild(el("div", { cls: "cdd-tile", "data-tile": t.l }, kids.concat([el("span", { cls: "cdd-d" }, [ow])])));
+      } else if (t.f && !listFor(M, t.f).length) {
+        /* A card whose count is zero would open an empty list: it draws plain (review of #3257). */
+        grid.appendChild(el("div", { cls: "cdd-tile", "data-tile": t.l, "data-zero": t.f }, kids));
+      } else if (t.f) {
+        var b = el("button", { type: "button", cls: "cdd-tile cdd-open", "data-filter": t.f, "aria-pressed": S.filter === t.f ? "true" : "false" }, kids);
+        b.addEventListener("click", function () { pick(t.f); });
+        grid.appendChild(b);
+      } else if (t.pane) {
+        /* A card whose figure is a module's: it opens that module's pane in the side panel (#3360). */
+        var tp = el("button", { type: "button", cls: "cdd-tile cdd-open", "data-pane-tile": t.pane.k }, kids);
+        tp.addEventListener("click", function () { openPane(null, t.pane, tp); });
+        grid.appendChild(tp);
+      } else if (t.view) {
+        var v = el("button", { type: "button", cls: "cdd-tile cdd-open", "data-view": t.view }, kids);
+        v.addEventListener("click", function () { go(t.view); });
+        grid.appendChild(v);
+      } else grid.appendChild(el("div", { cls: "cdd-tile", "data-tile": t.l }, kids));
+    });
+    return grid;
+  }
+  /* ── College Data Collection inside the CPL Commons bottom bar (Sam, 2026-12-04, 7:30 AM PT, verbatim: "Fold the
+     College Data Collection page's best metric cards into the CPL Commons cards wherever they fit a card's mission.
+     Show its college list rows in the Commons bottom bar, and keep its ETA widgets but start them collapsed when the
+     bar opens. Collect stays a column beside Curate and Connect, and any click that opens a new view opens it in a
+     side or bottom bar on the page.") ──
+     embed(host, o) draws the college list (the same listSection, rows that open in place, the same side panel) or one
+     of this page's views into host, a tab of the bar. The bar owns the address: every move reports
+     commons/bar/colleges[/<filter>][/college/<slug>] or commons/bar/more/<view>[/college/<slug>] through o.onAddress,
+     and the side panel opens beside the view through o.beside(width), never over it. The ETA widgets sit in a
+     disclosure that starts collapsed on every open of the bar (o.fresh). Nothing is stored (Sam, 2026-10-21). */
+  var EMBED = { on: false, host: null, onAddress: null, beside: null, keep: null, eta: false };
+  function embed(host, o) {
+    o = o || {};
+    if (!host) return Promise.resolve(null);
+    if (EMBED.on && EMBED.host !== host && VIEW.panel && VIEW.panel.parentNode) VIEW.panel.parentNode.removeChild(VIEW.panel);
+    EMBED.on = true; EMBED.host = host; EMBED.onAddress = o.onAddress || null; EMBED.beside = o.beside || null; EMBED.keep = o.keep || null; EMBED.navOnly = !!o.navOnly;
+    if (o.fresh) {
+      EMBED.eta = false;
+      S.q = ""; S.filter = ""; S.view = ""; S.platform = ""; S.district = ""; S.sort = null; S.open = null; S.panel = null; S.cause = null; S.pane = null; S.pw = PW.start;
+    }
+    var route = String(o.route || "").replace(/^\/+|\/+$/g, "") + (o.college ? (o.route ? "/" : "") + "college/" + o.college : "");
+    if (VIEW.M && cache) { render(host, VIEW.M, route, new Date()); return Promise.resolve(VIEW.M); }
+    host.textContent = "Reading the " + TITLE + " list…";
+    cache = cache || (o.data ? loadExts().then(function () { return model(o.data); }) : load());
+    return cache.then(function (M) {
+      if (!EMBED.on || EMBED.host !== host) return null;
+      render(host, M, route, new Date());
+      return M;
+    }, function (e) {
+      cache = null;
+      host.textContent = "The " + TITLE + " list could not be read (" + (e && e.message ? e.message : e) + "). Reload the tab to try again.";
+      return null;
+    });
+  }
+  /* The bar closed or moved to a tab with no list: the side panel leaves with it and the view takes its width back. */
+  function unembed() {
+    if (!EMBED.on) return false;
+    S.panel = null; S.cause = null; S.pane = null; S.open = null;
+    if (VIEW.panel && VIEW.panel.parentNode) VIEW.panel.parentNode.removeChild(VIEW.panel);
+    VIEW.panel = null; VIEW.root = null;
+    releasePage();
+    var b = EMBED.beside;
+    EMBED.on = false; EMBED.host = null; EMBED.onAddress = null; EMBED.beside = null; EMBED.keep = null;
+    if (b) b(0);
+    return true;
+  }
+  function embedAddress() {
+    var c = VIEW.M ? byId(VIEW.M, S.panel) : null;
+    var head = "commons/bar/" + (S.view ? "more/" + S.view : "colleges" + listRoute(S.filter, S.platform, S.district));
+    if (!c) return head + (S.pane ? paneRoute(S.pane) : "");
+    return head + "/college/" + slugOf(c) + (S.pane ? paneRoute(S.pane) : S.cause && causesOf(c)[S.cause] ? "/cause/" + S.cause : "");
+  }
+  /* The side panel beside the view: the host gives up the panel's width while it is open (o.beside). */
+  function embedBeside() {
+    if (!EMBED.on || !EMBED.beside) return;
+    var open = !!(VIEW.panel && !VIEW.panel.hasAttribute("hidden"));
+    EMBED.beside(open ? S.pw : 0);
+  }
+  function renderEmbed(root, wrap, M, fix) {
+    /* The More tab with no view named: this page's views as words, each opening in the tab. */
+    if (EMBED.navOnly && !S.view && S.panel == null) wrap.appendChild(viewNav());
+    else if (S.view) {
+      wrap.appendChild(viewNav());
+      wrap.appendChild(S.view === "districts" ? districtsView(M) : S.view === "slos" ? slosView(M) : S.view === "dictionary" ? dictionaryView(M) : S.view === "apis" ? apisView(M)
+        : S.view === "outlines-blocked" ? corView(M)
+        : extCall("view", [S.view, M, extHost()])[0] || tba("This view could not be drawn."));
+    } else {
+      /* The ETA widgets, kept and collapsed each time the bar opens: one word opens them. */
+      var etaKids = extCall("top", [M, extHost()]);
+      if (etaKids.length) {
+        var etaBox = el("div", { cls: "cdd-eta-fold", id: "cdd-eta-fold", hidden: EMBED.eta ? null : "" }, etaKids);
+        var etaWord = el("button", { type: "button", cls: "cmn-word cdd-eta-toggle", id: "cdd-eta-toggle", "aria-controls": "cdd-eta-fold",
+          "aria-expanded": EMBED.eta ? "true" : "false", text: EMBED.eta ? "Hide the College Collections ETA" : "Show the College Collections ETA" });
+        etaWord.addEventListener("click", function () {
+          EMBED.eta = !EMBED.eta;
+          if (EMBED.eta) etaBox.removeAttribute("hidden"); else etaBox.setAttribute("hidden", "");
+          etaWord.setAttribute("aria-expanded", EMBED.eta ? "true" : "false");
+          etaWord.textContent = EMBED.eta ? "Hide the College Collections ETA" : "Show the College Collections ETA";
+        });
+        wrap.appendChild(el("div", { cls: "cdd-eta-disclosure" }, [etaWord, etaBox]));
+      }
+      if (EMBED.keep) wrap.appendChild(tileGrid(M, EMBED.keep));
+      wrap.appendChild(listSection(M));
+    }
+    root.appendChild(wrap);
+    root.appendChild(panelShell());
     drawPanel(VIEW.now);
-    liveRefresh(false);   // the to-do takes the live hand-over counts (item 11)
-    if (fixCause || fixFilter) setAddress();
-    return page;
+    if (fix) setAddress();
+    return root;
   }
 
   /* The three views of the dashboard, as words: the list, the dictionary, the checklist. */
@@ -2210,7 +2319,7 @@
       .concat(exts().reduce(function (a, x) { return a.concat(Object.keys(x.views || {}).filter(function (k) { return !(x.unlisted || {})[k] || S.view === k; }).map(function (k) { return [k, VIEWS[k] || x.views[k]]; })); }, []));
     return el("nav", { cls: "cdd-views", "aria-label": "College Data Collection views" }, items.map(function (it) {
       var on = (S.view || "") === it[0];
-      var a = el("a", { href: "#collect" + (it[0] ? "/" + it[0] : ""), cls: "cdd-viewword", "data-goto": it[0] || "list", "aria-current": on ? "page" : null, text: it[1] });
+      var a = el("a", { href: EMBED.on ? "#commons/bar/" + (it[0] ? "more/" + it[0] : "colleges") : "#collect" + (it[0] ? "/" + it[0] : ""), cls: "cdd-viewword", "data-goto": it[0] || "list", "aria-current": on ? "page" : null, text: it[1] });
       a.addEventListener("click", function (e) {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) return;   // a new window opens the address itself
         e.preventDefault(); go(it[0]);
@@ -2483,9 +2592,12 @@
     if (!VIEW.root || !VIEW.M) return;
     var y = window.scrollY;
     render(VIEW.root, VIEW.M, filter);
-    var h = "#" + address();
-    try { if (window.history && history.replaceState && location.hash !== h) history.replaceState(null, "", h); } catch (e) { /* the view still draws */ }
-    if (VIEW.noted) VIEW.noted(String(location.hash || ""));
+    if (EMBED.on) setAddress();
+    else {
+      var h = "#" + address();
+      try { if (window.history && history.replaceState && location.hash !== h) history.replaceState(null, "", h); } catch (e) { /* the view still draws */ }
+      if (VIEW.noted) VIEW.noted(String(location.hash || ""));
+    }
     try { if (window.scrollTo && y) window.scrollTo(0, y); } catch (e) { /* jsdom */ }
     /* All colleges has no card since #3229: the focus goes to the list's heading, never lost to the body. */
     var t = VIEW.root.querySelector('.cdd-tiles [data-filter="' + S.filter + '"]') || VIEW.root.querySelector("#cdd-list-h");
@@ -2672,6 +2784,13 @@
        (--cmn-dialog; the dark --cmn-surface is glass), and above the site header (z-index 100 to 201), as a dialog is. */
     ".cdd-panel { position:fixed; top:0; right:0; bottom:0; z-index:1000; display:flex; width:min(var(--cdd-pw, 480px), calc(100vw - 24px)); background:var(--cmn-dialog); border-left:1px solid var(--cmn-line); box-shadow:-12px 0 32px color-mix(in srgb, var(--cmn-heading) 16%, transparent); color:var(--cmn-ink); }",
     ".cdd-panel[hidden] { display:none; }",
+    /* In the CPL Commons bottom bar: the panel stands beside the view, which gives up its width, and stops where 360px
+       of the view is left (Sam, 2026-11-23 and 11-24); below 900px it covers the view. */
+    "@media (min-width: 900px) { .cdd-panel.cdd-panel-beside { width:min(var(--cdd-pw, 480px), calc(100vw - 360px)); } }",
+    ".cmn-wrap.cdd.cdd-embed { padding:0; gap:12px; }",
+    ".cdd-eta-disclosure { display:grid; gap:8px; justify-items:start; }",
+    ".cdd-eta-fold { width:100%; }",
+    ".cdd-eta-fold[hidden] { display:none; }",
     ".cdd-grip { flex:0 0 14px; cursor:col-resize; touch-action:none; display:flex; align-items:center; justify-content:center; }",
     ".cdd-grip::after { content:\"\"; width:4px; height:48px; border-radius:4px; background:var(--cmn-line); }",
     ".cdd-grip:hover::after { background:var(--cmn-accent); }",
@@ -2739,9 +2858,10 @@
   }
 
   window.CPL_COMMONS_DATA = {
+    embed: embed, unembed: unembed, tileGrid: tileGrid,
     boot: boot, render: render, model: model, listFor: listFor, tiles: tiles, address: address, pick: pick, load: load, age: age,
     datasets: datasets, gaps: gaps, asks: asks, apiCount: apiCount, parseRouteViews: VIEWS, go: go, slugOf: slugOf, parseRoute: parseRoute, openPanel: openPanel, closePanel: closePanel, PW: PW,
     FILE: FILE, FILTERS: FILTERS, filterOf: filterOf, catalogState: catalogState, outlineState: outlineState, stuckFix: stuckFix, leversOf: leversOf, COLUMNS: COLUMNS, CSS: CSS, _state: S,
-    _reset: function () { cache = null; VIEW.M = null; S.filter = "all"; S.view = ""; S.platform = ""; S.district = ""; S.q = ""; S.sort = null; S.open = null; S.panel = null; S.cause = null; S.pane = null; S.rowsOnly = false; S.pw = PW.start; PROGS = {}; OUTS = {}; DRILL = {}; DOPEN = {}; }
+    _reset: function () { unembed(); cache = null; VIEW.M = null; S.filter = "all"; S.view = ""; S.platform = ""; S.district = ""; S.q = ""; S.sort = null; S.open = null; S.panel = null; S.cause = null; S.pane = null; S.rowsOnly = false; S.pw = PW.start; PROGS = {}; OUTS = {}; DRILL = {}; DOPEN = {}; }
   };
 })();

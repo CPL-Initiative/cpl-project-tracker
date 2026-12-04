@@ -1062,10 +1062,26 @@
       .then(function () { return need("commons_data.js", "CPL_COMMONS_DATA"); }).then(go);
   }
   window.addEventListener("cpl-tab-activated", function (e) { if (e && e.detail && e.detail.tab !== "commons") away = true; });
-  /* "commons/bar/<tab>[/college/<slug>]" as { tab, college }; null for any other address. */
+  /* "commons/bar/<tab>[/<sub>][/college/<slug>[/<tail>]]" as { tab, sub, college, tail }; null for any other address.
+     sub is a College Data Collection filter (the Colleges tab) or view (the More tab); tail is what a college's side
+     panel shows (a pane or a cause). */
   function barOf(h) {
-    var m = /^commons\/bar\/([a-z]+)(?:\/college\/([^/]+))?$/.exec(String(h || ""));
-    return m ? { tab: m[1], college: m[2] ? decodeURIComponent(m[2]) : "" } : null;
+    var m = /^#?commons\/bar\/([a-z]+)((?:\/[^/]+)*)\/?$/.exec(String(h || ""));
+    if (!m) return null;
+    var p = m[2].split("/").filter(Boolean).map(function (x) { try { return decodeURIComponent(x); } catch (e) { return x; } }), i = p.indexOf("college");
+    return { tab: m[1], sub: (i < 0 ? p : p.slice(0, i)).join("/"), college: i < 0 ? "" : p[i + 1] || "", tail: i < 0 ? "" : p.slice(i + 2).join("/") };
+  }
+  /* An old College Data Collection address (#collect[/...]) as the same view in the Commons bottom bar (Sam, 2026-12-04,
+     7:30 AM PT: any click that opens a new view opens it in a side or bottom bar on the page), so no link breaks. The
+     hunt rows open in Sources; a College Data Collection view in More; the list, a filter, a college and its panes in
+     Colleges. */
+  var COLLECT_MORE = /^(districts|slos|dictionary|apis|outlines-blocked|integrations|sharing|eta)$/;
+  function collectToBar(rest) {
+    var p = String(rest || "").replace(/^#?(?:commons\/)?(?:collect|data)\/?/, "").split("/").filter(Boolean);
+    if (p[0] === "hunts") return "commons/bar/sources";
+    if (p[0] === "clock") p = ["eta"].concat(p.slice(1));
+    if (p[0] && COLLECT_MORE.test(p[0])) return "commons/bar/more/" + p.join("/");
+    return "commons/bar/colleges" + (p.length ? "/" + p.join("/") : "");
   }
   function arrive() {
     var h = String(location.hash || ""), visit = away || h !== seenHash;
@@ -1077,6 +1093,14 @@
     /* The collection view (#3533): #collect[/...] (the tab router folds it into this tab), and commons/collect[/...],
        the form a sign-in link returns to. An old #commons/data[/...] link was already rewritten to #collect by tabs.js. */
     var cm = h.replace(/^#/, "").match(/^(?:commons\/)?collect(?:\/(.*))?$/);
+    /* College Data Collection lives in the Commons bottom bar now: the old address opens the same view there. Where the
+       front page cannot load (no commons_front.js and no loader), the page itself still draws, so a view never fails. */
+    if ((cm || (a && a[0] === "data")) && (window.CPL_COMMONS_FRONT || (window.CPL_TABS && CPL_TABS.loadScript))) {
+      var to = collectToBar(cm ? cm[1] || "" : a.slice(1).join("/"));
+      try { if (window.history && history.replaceState) history.replaceState(null, "", "#" + to); } catch (e) { /* the view still opens */ }
+      h = "#" + to; seenHash = h; cm = null;
+      a = to.split("/").slice(1);
+    }
     ASE.on = !!(a && a[0] === "ase");
     DATA.on = !!cm || !!(a && a[0] === "data");
     SUBJ.on = !cm && !!(a && a[0] === "subjects");
@@ -1620,6 +1644,7 @@
     machineState: machineState, sessionState: sessionState, cadenceWords: cadenceWords, fmt: fmt,
     queueSection: queueSection, REASONS: REASONS, confidenceSection: confidenceSection, nextBatchSection: nextBatchSection, batchSection: batchSection, caseSection: caseSection, saveRuling: saveRuling, runProcessor: runProcessor, PROCESS: PROCESS, batchList: batchList, countDecided: countDecided, BATCH: BATCH,
     ROOT_ID: ROOT_ID, STATUS_URL: STATUS_URL, ORDER_KEY: ORDER_KEY, FOLD_KEY: FOLD_KEY, FRONT_FOLD_KEY: FRONT_FOLD_KEY, showFront: showFront, CSS: CSS, TOKENS: TOKENS, CARDS: CARDS, TITLE: TITLE,
-    decisions: decisions, renderDecisions: renderDecisions, FIRST: FIRST, confBar: confBar, safeHref: safeHref
+    decisions: decisions, renderDecisions: renderDecisions, FIRST: FIRST, confBar: confBar, safeHref: safeHref,
+    barOf: barOf, collectToBar: collectToBar
   };
 })();
