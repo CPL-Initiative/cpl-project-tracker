@@ -179,7 +179,7 @@ S768n's 12, this is item 1's largest yield loss (`f-item1-capture-reports-few-pi
 yielded 5 new pinned records for 35 pins.
 
 **Course outlines (step 11).** Long Beach City's full read: **#4166** (`claude/slo-long_beach_city`, draft), run
-47279910629, four slices. It was still queued at sign-off behind tonight's captures on the runner pool. **The next
+47279910629, four slices that run one at a time; slice 1 started at 06:18Z and was running at sign-off. **The next
 firing:** when every slice is filed, count the pages not HTTP 200 (each a hunt row), run
 `tests/course_outcomes_objectives_standing_test.py`, then write `.load` with `host=` the folder the read files. No
 preparation run tonight: Reedley's and Butte's index runs are the next. No outline row loaded.
@@ -207,8 +207,7 @@ outline preparation run; Saddleback's capture 46824695902 and the other `hunt-pr
 2026-12-03, which keep their rows.
 
 **Decided (yours to revise):** #4165 was taken out of draft on S773's behalf, since it was cleared and S773 had gone
-quiet; six captures at once, on six hosts, which held Long Beach City's read in the queue (next time start the outline
-read's slices before the captures).
+quiet; six captures at once, on six hosts, beside the outline read.
 
 **Let go.** This firing held no PR subscription, check-in or artifact watch. It leaves running: the six free captures,
 Mission's capture, Long Beach City's read 47279910629, the dashboard run 47279712152, and CI on #4166, #4167 and this
