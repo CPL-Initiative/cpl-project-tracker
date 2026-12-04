@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 770,
-  "moniker": "SkyNumbat",
+  "session": 772,
+  "moniker": "SkyQuokka",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_771_handoff.md",
+  "handoff": "docs/session_773_handoff.md",
   "calls": [
     {
       "title": "Confirm Kinesiology's 627 where the descriptions and TOP both agree?",
@@ -103,13 +103,17 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-03T20:53:16Z",
+  "written_at": "2026-12-04T03:00:22Z",
   "project": "course",
   "next_step": {
-    "title": "Fix main, then Butte's outlines",
-    "text": "Merge #4136 on its gate, then open the Butte outlines PR (held for a person: a migration) and run Butte's report probe through CI."
+    "title": "Ship the Adult Ed page",
+    "text": "The noncredit chip's third part lists exam credit through the credit version of a course on each college's noncredit programs; it lands after the reviewer clears it, then a small wording fix for title-only pairs."
   },
   "changes": [
+    {
+      "at": "2026-12-04T02:45:00Z",
+      "text": "The noncredit chip's second part is live (4148, 4153): CPL Pathways names the credit version of a noncredit course, and the display run 47251765331 put it on 19,182 program statements."
+    },
     {
       "at": "2026-12-03T21:05:00Z",
       "text": "S770: the doubt row and Courses card read Sam's rulings live (#4132); Butte outlines and SBCC's misfiled ART B38 on claude/butte-outlines, pushed"

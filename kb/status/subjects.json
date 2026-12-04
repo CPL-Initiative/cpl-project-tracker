@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 770,
-  "moniker": "SkyNumbat",
+  "session": 772,
+  "moniker": "SkyQuokka",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_771_handoff.md",
+  "handoff": "docs/session_773_handoff.md",
   "calls": [
     {
       "title": "The noncredit subject title list",
@@ -62,13 +62,21 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-03T20:53:16Z",
+  "written_at": "2026-12-04T03:00:22Z",
   "project": "subjects",
   "next_step": {
-    "title": "Subjects: the disagree batch Sam approved",
-    "text": "Save every code Sam approved on the disagree view, as of Dec 3 130, in one PR, add the Generated title chip, give codes with no printed heading a generated title in the builder, fix the two reader misses, and save HUMA as a discipline ruling."
+    "title": "Rule on the Humanities codes",
+    "text": "Save HUMA M10AA to M10BK, M1001 and M10BH as a Counseling and Human Services discipline ruling after checking other colleges' members for true Humanities, then fix the reader misses at Bakersfield and Marin."
   },
   "changes": [
+    {
+      "at": "2026-12-04T01:45:00Z",
+      "text": "Sam's three held subject codes are live (4150, run 47244845103): Glendale AD ST to COUN, and LATTC DEISLTK and DIESEL to DIES, three saves under one cohort that a single delete undoes."
+    },
+    {
+      "at": "2026-12-04T00:49:00Z",
+      "text": "A code the reader did not read stays counted under its generated title, with a reader hunt row and a recheck date (4147)."
+    },
     {
       "at": "2026-12-03T21:05:00Z",
       "text": "S770: Sam approved Subjects job 6 (every code on the disagree view) at 12:36 PM PT; handed to S771"

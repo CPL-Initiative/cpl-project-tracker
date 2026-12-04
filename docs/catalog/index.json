@@ -5126,6 +5126,7 @@
      "governs": [
       "tests/cpl_funding_measure_picker.test.js",
       "tests/cpl_funding_metric_pin.test.js",
+      "tests/commons_card_format.test.js",
       "cpl_funding_performance.js",
       "tests/csr_quarterly_probe_test.py",
       "kb/reference/csr_quarterly_baseline.json",
@@ -5143,7 +5144,7 @@
      ],
      "title": "A test that pins a figure from a regenerated artifact fails on a data refresh, not on a defect",
      "type": "methodology",
-     "updated": "2026-12-01"
+     "updated": "2026-12-04"
     },
     {
      "created": "2026-08-07",
@@ -12460,7 +12461,7 @@
      ],
      "title": "CI and merge machinery \u2014 Decisions & Lessons",
      "type": null,
-     "updated": ""
+     "updated": "2026-12-04"
     },
     {
      "created": "2026-07-14",
@@ -17854,8 +17855,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 721,
+   "count": 722,
    "docs": [
+    {
+     "created": "2026-12-04",
+     "governs": [],
+     "n": 773,
+     "path": "docs/session_773_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 773 handoff (from S772 SkyQuokka, 2026-12-04: held Subjects codes live, noncredit chip B live, Ready-comment sweeps)",
+     "type": null,
+     "updated": "2026-12-04"
+    },
     {
      "created": "2026-12-03",
      "governs": [],
@@ -29722,5 +29737,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1631
+ "total": 1632
 }

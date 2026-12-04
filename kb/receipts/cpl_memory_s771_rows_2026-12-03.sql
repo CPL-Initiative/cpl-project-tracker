@@ -1,11 +1,11 @@
--- cpl_memory rows for SkyDibbler (S771), Sam's session, 2026-12-03. DRAFTED, NOT RUN: the conductor runs it through the Supabase MCP.
+-- cpl_memory rows for SkyDibbler (S771), Sam's session, 2026-12-03. APPLIED by the S771 conductor through the Supabase MCP (2026-12-04, emergency addendum: the 9 rows are written, each with its log create row).
 -- 9 rows. Sam's rulings land verified (verified_by Sam Lee); the session's decision and pitfalls land proposed.
 -- Sam's words reached the checkpoint worker as dated summaries, not verbatim; the conductor may paste his exact words.
 -- Every summary at most 400 characters, measured by script: 341, 265, 275, 353, 294, 258, 376, 270, 290.
 -- INSERT ... ON CONFLICT (slug) DO NOTHING (a replay is harmless). No row is superseded.
 -- ROLLBACK (by slug):
---   delete from cpl_memory_log where memory_id in (select id from cpl_memory where slug in (<the slugs>));
---   delete from cpl_memory where slug in (<the slugs>);
+--   delete from cpl_memory_log where memory_id in (select id from cpl_memory where slug in ('r-migration-prs-merge-on-cobix-no-blockers-sam-2026-12-03', 'r-subjects-generated-title-leaves-queue-sam-2026-12-03', 'd-job6-guarded-update-adds-approved-titles-s771', 'r-subjects-job6-held-codes-sam-2026-12-03', 'r-noncredit-chip-prs-a-b-c-in-order-sam-2026-12-03', 'f-merge-bot-token-has-workflows-permission-sam-2026-12-03', 'p-ready-for-review-target-startup-failure-s771', 'p-migration-prs-share-apply-pointer-s771', 'p-pasted-note-meets-american-spelling-s771'));
+--   delete from cpl_memory where slug in ('r-migration-prs-merge-on-cobix-no-blockers-sam-2026-12-03', 'r-subjects-generated-title-leaves-queue-sam-2026-12-03', 'd-job6-guarded-update-adds-approved-titles-s771', 'r-subjects-job6-held-codes-sam-2026-12-03', 'r-noncredit-chip-prs-a-b-c-in-order-sam-2026-12-03', 'f-merge-bot-token-has-workflows-permission-sam-2026-12-03', 'p-ready-for-review-target-startup-failure-s771', 'p-migration-prs-share-apply-pointer-s771', 'p-pasted-note-meets-american-spelling-s771');
 -- ONE execute_sql call: the insert, the log append, the verify.
 
 insert into public.cpl_memory (slug,kind,title,summary,tags,status,source,verified_by,verified_at,author,event_date) values
