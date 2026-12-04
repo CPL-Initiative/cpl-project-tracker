@@ -1680,6 +1680,10 @@ jobs:
       - name: Page pins S741 (American River's two windows, the site pins)
         if: matrix.shard == 1
         run: python3 tests/program_requirements_pins_s741_test.py
+      # S773n's pin account (#4179): a capture accounts for every pin it is handed, and a pin it passes over is named.
+      - name: Page pins S773n (every pin a capture is handed is accounted for)
+        if: matrix.shard == 1
+        run: python3 tests/program_requirements_pins_passed_over_s773n_test.py
       # Discontinued programs (S680; Sam, 2026-11-17 on #3480): a program's own catalog section marks it,
       # or a prior year prints it and this year does not; flagged out of the gap, never deleted. Pure stdlib.
       - name: Discontinued programs (own-section mark, out of the gap, the file is current)
