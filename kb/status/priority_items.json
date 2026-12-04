@@ -1,7 +1,7 @@
 {
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, jobActs) over the committed files, on main after each merge. items is the list in the page's order; card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2026-12-04T12:41:15Z",
- "head": "ab32dc9d27d703cf0902644a1507ce2b9c4cce9f",
+ "generated_at": "2026-12-04T16:31:48Z",
+ "head": "0a357c59251c2faa15e0050472361a67b83d9831",
  "items": [
   {
    "id": "cor",
@@ -248,8 +248,8 @@
    "pillar": "Curate",
    "wave": false,
    "card": "exhibit",
-   "metric": "9 titles to name",
-   "n": 9,
+   "metric": "13 titles to name",
+   "n": 13,
    "to": "#exhibits/held",
    "owner": "Sam (curator)",
    "recheck": "2026-12-09",
@@ -264,14 +264,14 @@
     "why": "A person's curation: The unified title for each held exhibit title."
    },
    "sam_acted": [],
-   "prompt": "COBI, lightning round: job 8 of 14 on CPL Commons (Curate).\nJob: Held exhibit titles.\nMetric: 9 titles to name.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#exhibits/held\nHow it was counted: kb/exhibits_review.json's held titles, less each one saved since (read live, Range-paged).\nStart with: The first title on the view.\nI can rule on: The unified title for each held exhibit title.\nHolds: A title in conflict with the reference waits in its own list.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
+   "prompt": "COBI, lightning round: job 8 of 14 on CPL Commons (Curate).\nJob: Held exhibit titles.\nMetric: 13 titles to name.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#exhibits/held\nHow it was counted: kb/exhibits_review.json's held titles, less each one saved since (read live, Range-paged).\nStart with: The first title on the view.\nI can rule on: The unified title for each held exhibit title.\nHolds: A title in conflict with the reference waits in its own list.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
    "sweep_prompt": null,
    "owner_bot": {
     "area": "Exhibits",
     "id": "ff833fba-edf3-407b-a962-23c584262d2a"
    },
    "assist_bots": [],
-   "state_hash": "e09e6cc25709f1d309c50f5b73148885c29ef1bec01166d810dfd504b3cecefa",
+   "state_hash": "b8b91f6ec6eac4cbe22d85e636acea352031323d6097bfe1a947f413c2671a22",
    "live_overlay": "the held exhibit title saves read live (heldLive, Range-paged): a title named since the build leaves the count"
   },
   {
