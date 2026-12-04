@@ -1,7 +1,7 @@
 ---
 title: "Branch policy — the full record (CLAUDE.md offload)"
 created: 2026-08-28
-updated: 2026-08-28
+updated: 2026-12-03
 tags: [reference, branch-policy, auto-merge, ci, claude-md-offload]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference
@@ -330,7 +330,8 @@ push and the full set in the queue; no CI restart for a main-only merge; a red m
   read its SQL (Sam, 2026-12-03, 12:59 PM PT; [the safety nets](#data-writes-the-safety-nets-sam-2026-12-01)). The
   sweep skips a draft; once a session marks a PR ready, its "Ready for COBIx review on <head SHA>" comment starts
   a sweep, so a PR COBIx cleared as a draft merges then (S770: #4134). The comment replaced a `pull_request_target`
-  trigger, which GitHub restricts on public repositories by default (merge-delay audit, 2026-12-03). While main's last full JS tests run is
+  trigger, which GitHub restricts on public repositories by default (merge-delay audit, 2026-12-03). A PR editing `.github/workflows/*` merges only because `MERGE_BOT_TOKEN` holds the
+  Workflows permission (Sam added it, 2026-12-03, 3:26 PM PT; sweeps before then failed on #4142). While main's last full JS tests run is
   anything but a success, only a `fixes-main` PR merges, and only after a full-mode `test` on its head: `test` and
   all six `lints (N)` shards green. It reads every comment and review page first. **It merges only with `MERGE_BOT_TOKEN`** (a
   person's or an App's token with contents and pull-requests write): a merge with the built-in token starts no

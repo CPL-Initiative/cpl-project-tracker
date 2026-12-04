@@ -1110,3 +1110,17 @@ Riverside's Colleague is the only other schedule system on file; no other colleg
 **LIVE (#4057, PR S, merged `cf9c5fea`, S762): Sam's Subjects college saves** (approved 12:36 PM PT, 2026-12-01): 148 `kb_curation` rows under `subjects-s761@bot` (24 held-code saves with the Hancock PHTO change, 2 Berkeley MM/DI, 3 Hancock course moves, 54 credit/noncredit splits, 65 near clear-cut noncredit saves), filed as his `subject_decision` rows; a person's save outranks statewide filings; no remint. `kb/subject_decisions.py` `slugs_by_college` was widened: without it only 13 of the 51 held courses release (held 1,394 to 1,343). **Merged and live (S762):** #4057 merged `cf9c5fea` as `148 max`; `supabase-migrate` run 46786135819 loaded all 148, skipped none (receipt `kb/receipts/migration_s761_subjects_college_saves_46786135819.json`). **Synced (S763):** after #4075 (`23ca699e`) `kb/status/held_subject_codes.json` reads held 1,340, released 54. The Commons' ruled markers (#4063) read applied for the 27 #4057 entries; the 4 Accounting entries wait on plan PR A, which must write `subject_discipline_confirm` as the plain string `Accounting`, the shape of the live Business rows. **NEXT, the 63 noncredit saves** (Sam, 5:41 PM PT, Dec 1; Sky note `20261201-subjects-nc-63-sky-note.md`): one load, `63 max`, keys `SUBJ:<slug>|<code>|nc:<category>`; Palomar N CTED, MiraCosta NCART stay held; adult HS* stay BSKL; NOCE BUSA is VOCE (not PR A); no key may already be a Sam save.
 
 **LIVE (#4008, merged by COBIx in S760, `04cce3c2`): the four rule families** in `kb/reference/subject_rule_families.json` (`cpr-nc-voce`, `art-family`, `film-studies-ftve`, `nc-clear-cut-mq`; score 90, source `family_rule`). S759 merged main in twice (the subject status family rebuilt from main's copies) and restamped `docs/subject_rule_families_nc_clear_cut_2026-11-30.md`'s *In the 377* column: 349 in, 121 out; four where the save wins (Crafton Hills CIS/N and HSE/N, Santa Ana SAFE, Siskiyous HOSP). 1,435 Courses flags, no remint. The four `r-subject-family-*-sam-2026-11-30` memory rows are live since 2026-12-01 (they had merged with 0 rows live; applied by S761's conductor). **NEXT:** `commons_subjects.js` has no label for `family_rule` yet.
+
+## S771 (SkyDibbler, 2026-12-03): job 6 lands in three PRs
+
+- **A generated title ends the to-check queue for a code with no printed heading** (Sam, 12:36 PM PT): #4142's
+  builder writes it and the Generated chip says where it came from, so a person never waits on a heading no catalog
+  prints.
+- **A save without a title takes the approved one by a guarded UPDATE** (S771 DECIDED): #4140's 77 UPDATEs touch only
+  Sam's own title-less saves; the INSERTs are add-only and 54 of 131 land, the rest already keyed.
+- **Held codes go in their own cohort and PR** (`subjects-s771-held@bot`, exact 3): the course moves they carry (13
+  Glendale courses ADDS to COUN, 38 LATTC courses with mint routing AUTO to DIES) undo with their own rollback,
+  apart from the 131.
+- **A verbatim pasted note still meets `american_spelling`.** Put identifiers in code spans and write the prose
+  American; the lint reads prose only.
+

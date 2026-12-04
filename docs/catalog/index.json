@@ -17097,7 +17097,7 @@
      ],
      "title": "NC / Learning Partners \u2014 lane state",
      "type": null,
-     "updated": "2026-11-29"
+     "updated": "2026-12-03"
     },
     {
      "created": "2026-08-28",
@@ -17372,7 +17372,7 @@
      ],
      "title": "Branch policy \u2014 the full record (CLAUDE.md offload)",
      "type": null,
-     "updated": "2026-08-28"
+     "updated": "2026-12-03"
     },
     {
      "created": "",
@@ -17854,8 +17854,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 720,
+   "count": 721,
    "docs": [
+    {
+     "created": "2026-12-03",
+     "governs": [],
+     "n": 772,
+     "path": "docs/session_772_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 772 handoff (from S771 SkyDibbler, 2026-12-03: job 6 saves, migration merges, noncredit chip A)",
+     "type": null,
+     "updated": "2026-12-03"
+    },
     {
      "created": "2026-12-03",
      "governs": [],
@@ -29708,5 +29722,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1630
+ "total": 1631
 }

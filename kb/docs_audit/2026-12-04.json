@@ -10,10 +10,10 @@
     "other": 150000
   },
   "summary": {
-    "files": 1648,
-    "bytes": 18917714,
-    "over_budget": 7,
-    "handoff_max": 771,
+    "files": 1649,
+    "bytes": 18932932,
+    "over_budget": 6,
+    "handoff_max": 772,
     "always_loaded_files": 1,
     "always_loaded_bytes": 60184,
     "superseded_files": 0,
@@ -26,17 +26,17 @@
       },
       "other": {
         "files": 180,
-        "bytes": 6625210,
+        "bytes": 6629251,
         "over": 2
       },
       "index": {
         "files": 1,
-        "bytes": 11459,
+        "bytes": 10796,
         "over": 0
       },
       "lessons": {
         "files": 88,
-        "bytes": 2898392,
+        "bytes": 2902673,
         "over": 1
       },
       "kb_note": {
@@ -46,26 +46,25 @@
       },
       "roadmap_lane": {
         "files": 44,
-        "bytes": 562834,
-        "over": 3
+        "bytes": 561822,
+        "over": 2
       },
       "handoff": {
-        "files": 720,
-        "bytes": 5762766,
+        "files": 721,
+        "bytes": 5771337,
         "over": 0
       }
     },
     "by_rule": {
-      "oversized_doc": 7,
+      "oversized_doc": 6,
       "kb_note_dialect": 1,
       "vault_heavy_path": 105,
-      "checkpoint_overdue": 1,
       "handoff_drops_active_lane": 1
     },
     "vault": {
-      "files": 32687,
-      "bytes": 1779523421,
-      "heavy_bytes": 1341745568,
+      "files": 32695,
+      "bytes": 1779695750,
+      "heavy_bytes": 1341858612,
       "heavy_share": 0.754,
       "ignore_filters": [
         "cpl-project-tracker/kb/program_requirements_college",
@@ -128,8 +127,8 @@
         "cpl-project-tracker/kb/coci_curation.json",
         "cpl-project-tracker/kb/it_ai_credential_catalog.json",
         "cpl-project-tracker/coci_lookup_desc_M.js",
-        "cpl-project-tracker/kb/reference/cid_articulations_raw.csv",
         "cpl-project-tracker/kb/status/local_subject_titles.json",
+        "cpl-project-tracker/kb/reference/cid_articulations_raw.csv",
         "cpl-project-tracker/kb/status/mid_outcomes_compare_2026-11-12.json",
         "cpl-project-tracker/coci_lookup_desc_P.js",
         "cpl-project-tracker/kb/automerge_out/2026-06-13-titlelane/supabase_ops.sql",
@@ -244,19 +243,6 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 20340,
-        "limit": 20000,
-        "lane": "roadmap_lane",
-        "over_by": 340,
-        "ratio": 1.02
-      },
-      "message": "20,340 B is 1.0× the roadmap_lane budget (20,000 B) — candidate for compaction",
-      "path": "docs/reference/lanes/common-subjects-reference.md"
-    },
-    {
-      "rule": "oversized_doc",
-      "fixable": false,
-      "detail": {
         "bytes": 27661,
         "limit": 20000,
         "lane": "roadmap_lane",
@@ -364,20 +350,20 @@
       "fixable": false,
       "path": "tests",
       "detail": {
-        "bytes": 20599463,
+        "bytes": 20619098,
         "kind": "dir"
       },
-      "message": "directory totals 20,599,463 B inside the vault"
+      "message": "directory totals 20,619,098 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
       "fixable": false,
       "path": "kb/migrations",
       "detail": {
-        "bytes": 16005778,
+        "bytes": 16023886,
         "kind": "dir"
       },
-      "message": "directory totals 16,005,778 B inside the vault"
+      "message": "directory totals 16,023,886 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -882,22 +868,22 @@
     {
       "rule": "vault_heavy_path",
       "fixable": false,
+      "path": "kb/status/local_subject_titles.json",
+      "detail": {
+        "bytes": 4880904,
+        "kind": "file"
+      },
+      "message": "4,880,904 B single file inside the vault"
+    },
+    {
+      "rule": "vault_heavy_path",
+      "fixable": false,
       "path": "kb/reference/cid_articulations_raw.csv",
       "detail": {
         "bytes": 4821815,
         "kind": "file"
       },
       "message": "4,821,815 B single file inside the vault"
-    },
-    {
-      "rule": "vault_heavy_path",
-      "fixable": false,
-      "path": "kb/status/local_subject_titles.json",
-      "detail": {
-        "bytes": 4805603,
-        "kind": "file"
-      },
-      "message": "4,805,603 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1330,28 +1316,16 @@
       "message": "2,014,560 B single file inside the vault"
     },
     {
-      "rule": "checkpoint_overdue",
-      "fixable": false,
-      "path": "docs/session_771_handoff.md",
-      "detail": {
-        "commits_since": 13,
-        "budget": 6,
-        "handoff": "session_771_handoff.md"
-      },
-      "message": "13 commit(s) have landed since `docs/session_771_handoff.md` was last written (budget 6), which is Rule 9's trigger. Run `/checkpoint`: improvising one from memory is how nine of its thirteen artifacts go missing."
-    },
-    {
       "rule": "handoff_drops_active_lane",
       "fixable": false,
-      "path": "docs/session_771_handoff.md",
+      "path": "docs/session_772_handoff.md",
       "detail": {
         "lanes": [
-          "cer-procedures",
           "program-requirements-harvest"
         ],
         "days": 7
       },
-      "message": "`docs/session_771_handoff.md` never names 2 lane(s) worked in the last 7 days that still carry a NEXT: cer-procedures, program-requirements-harvest. Build the open work from each lane's NEXT line, or say in the handoff why the lane waits (name it by slug). Copying the last handoff's list is how five firings found an empty queue (S583)."
+      "message": "`docs/session_772_handoff.md` never names 1 lane(s) worked in the last 7 days that still carry a NEXT: program-requirements-harvest. Build the open work from each lane's NEXT line, or say in the handoff why the lane waits (name it by slug). Copying the last handoff's list is how five firings found an empty queue (S583)."
     }
   ]
 }
