@@ -1,4 +1,4 @@
-# MID re-clustering, Step 1: outcomes and objectives against the M-IDs (2026-12-03)
+# MID re-clustering, Step 1: outcomes and objectives against the M-IDs (2026-12-04)
 
 Issue #2962, COBIx's operational brief of 2026-11-12, Sam's go relayed by COBIx ("yes, let's roll!", cpl_memory sam-mid-reclustering-step-1-go-2026-11-12). A no-write comparison: nothing here changes an M-ID, a table or a generated file. Built by `kb/_mid_outcomes_compare.py`; every M-ID's result is in the JSON beside this file.
 
@@ -12,12 +12,12 @@ Course outcomes live in one table, `course_outcomes` on Supabase, and every row 
 
 | Source | Rows | Courses | Colleges |
 |---|---|---|---|
-| SLOs | 47867 | 46647 | 60 |
-| Course objectives | 39738 | 38578 | 50 |
+| SLOs | 47867 | 46647 | 59 |
+| Course objectives | 39738 | 38578 | 49 |
 | PLOs | 0 | 0 | 0 |
-| Descriptions (COCI) | one per member | 92267 members in the M-IDs read here | statewide |
+| Descriptions (COCI) | one per member | 92331 members in the M-IDs read here | statewide |
 
-Of 47869 courses with outcomes text, 43588 match a member of an M-ID (college and code). 18552 M-IDs hold at least one member with text; 5310 hold two or more (the scope of this pass), and 2861 of those are same-college suites, two or more members from one college. That is 10.8% of the 49381 M-IDs.
+Of 47869 courses with outcomes text, 43589 match a member of an M-ID (college and code). 18484 M-IDs hold at least one member with text; 5272 hold two or more (the scope of this pass), and 2846 of those are same-college suites, two or more members from one college. That is 10.7% of the 49296 M-IDs.
 
 ## Method
 
@@ -25,7 +25,7 @@ Each course's outcome and objective statements become word stems, with the lead-
 
 Thresholds: agree at 0.30; strong confirmation at a mean of 0.50 with a second signal; merge candidate at 0.55 across two M-IDs of one Common SUBJ; descriptions agree at 0.30; titles agree at a stem overlap of 0.50, and a strong merge of two titles that each name something the other lacks needs descriptions at 0.50. A course with fewer than 12 stems after stripping is thin and treated as having no text; 5424 statements printed word for word by 4 or more courses were dropped as outline boilerplate.
 
-Where the data is strong, the method agrees with the M-IDs: 72516 pairs of same-titled courses at two colleges inside one M-ID score a median of 0.294, and 48% of them reach the agree line. 1209 sampled pairs of differently titled courses in different M-IDs of one Common SUBJ score a median of 0.052, and 2% of them reach it (95th percentile 0.219).
+Where the data is strong, the method agrees with the M-IDs: 72720 pairs of same-titled courses at two colleges inside one M-ID score a median of 0.294, and 48% of them reach the agree line. 1169 sampled pairs of differently titled courses in different M-IDs of one Common SUBJ score a median of 0.051, and 2% of them reach it (95th percentile 0.221).
 
 Confidence uses Sam's three match levels (Open Asks Sheet 181, 2026-11-11): strong, partial and limited. A split the outcomes alone propose is limited, a flag for a person, since an SLO never overrides on its own. A member with no text joins no group and is never the reason for a split. TOP and units are shown and read by nothing.
 
@@ -33,20 +33,20 @@ Blind spots. Word overlap misses a paraphrase: two colleges can teach the same c
 
 One district is one voice. District outlines printed once for several colleges (RCCD, SDCCD, LACCD) agree by construction, so a pair of colleges inside one district counts as one voice everywhere: it never makes a confirmation strong or partial, a merge pair inside one district is limited, and a split is strong only when a group holds outlines from two or more districts. The district is the committed college identity crosswalk's (`kb/_college_identity_latest.py`); a college it does not name is its own voice. The calibration above counts only same-titled pairs from two districts.
 
-## Counts by class and confidence (the 5310 M-IDs in scope)
+## Counts by class and confidence (the 5272 M-IDs in scope)
 
 | Class | Strong | Partial | Limited | All | First run (no district guard) |
 |---|---|---|---|---|---|
-| Confirmed | 144 | 691 | 1429 | 2264 | 557 (221 strong) |
-| Split | 17 | 1168 | 1190 | 2375 | 760 (19 strong) |
-| Merge candidate | 103 | 380 | 0 | 483 | 221 (63 strong) |
-| Not enough text | 0 | 0 | 0 | 188 | 319 |
+| Confirmed | 146 | 687 | 1421 | 2254 | 557 (221 strong) |
+| Split | 16 | 1166 | 1178 | 2360 | 760 (19 strong) |
+| Merge candidate | 100 | 372 | 0 | 472 | 221 (63 strong) |
+| Not enough text | 0 | 0 | 0 | 186 | 319 |
 
 What moved, and why: the district guard. A confirmation or a merge that rested on one district's shared outline is one voice now, so strong confirmations and merge candidates fall the most; an M-ID that had been a merge candidate only through such a pair returns to its own class. The guard changes a split's level, never whether its groups disagree, so the split count is unchanged; its strong splits fall where every group sat inside one district. A second correction moves the merges too: the first run read a title's level word alone, so *Elementary Spanish II* and *Spanish: Beginning I* read as one level and could pair; the level reader now reads the word and the numeral, and a lecture never pairs with its laboratory.
 
 A Merge candidate here is an M-ID whose outcomes otherwise confirm it and whose courses also agree, at partial or strong, with a course in another M-ID of the same Common SUBJ. A Not enough text M-ID in scope holds two members with outcomes text, one or both too thin to judge.
 
-Outliers. 9585 single-member M-IDs carry outcomes text; the outcomes place 367 of them beside a course in another M-ID of the same Common SUBJ at partial or strong, and leave 9218 alone.
+Outliers. 9590 single-member M-IDs carry outcomes text; the outcomes place 368 of them beside a course in another M-ID of the same Common SUBJ at partial or strong, and leave 9222 alone.
 
 ## AGAB M1002, Agricultural Ambassadors
 
@@ -65,7 +65,7 @@ educational opportunities in agriculture at Merced College and beyond. Students 
 
 ## Cases for Sam, by exhibit reach
 
-Sam's rule of 2026-11-12, relayed by COBIx (6829696579 point 2): order a batch by student blast radius, how many students or members of the public a correct call would help. The cases below come from the strong and partial splits and merges, ordered by exhibit reach first and strength second. Reach is the credit-by-exam credentials whose title comes from the M-ID, since a split or a rename retitles them; certifications keep their official names (Sam, 2026-11-12) and are shown, never counted (the two columns agreed on #3111, 6827702046). Of the 5310 M-IDs in scope, 254 carry credit-by-exam reach and 234 carry certifications; 31 strong or partial splits and 261 strong or partial merge pairs reach any credit-by-exam credential.
+Sam's rule of 2026-11-12, relayed by COBIx (6829696579 point 2): order a batch by student blast radius, how many students or members of the public a correct call would help. The cases below come from the strong and partial splits and merges, ordered by exhibit reach first and strength second. Reach is the credit-by-exam credentials whose title comes from the M-ID, since a split or a rename retitles them; certifications keep their official names (Sam, 2026-11-12) and are shown, never counted (the two columns agreed on #3111, 6827702046). Of the 5272 M-IDs in scope, 252 carry credit-by-exam reach and 228 carry certifications; 35 strong or partial splits and 239 strong or partial merge pairs reach any credit-by-exam credential.
 
 Potential-CPL blast radius. The repo holds no committed per-M-ID measure of the students or members of the public a call would reach: `prototype/ccr_cpl.json` and `unified_courses_aligned.js` count credentials and colleges, structural counts only, and students per title (`exhibit_title_students`) are a reviewer-only read in Supabase. So this report shows no such column and orders by credit-by-exam reach, the nearest committed measure; the earning colleges behind each credential are shown beside it.
 
@@ -117,7 +117,7 @@ Exhibit reach: COMP 112: 1 credit-by-exam credential titled from it (1 earning c
 
 ### 3. MATH 110 and MATH M11FK: proposed merge (strong)
 
-MATH 110, *Introduction to Statistics* (246 members) and MATH M11FK, *Introduction to Statistics Using R* (1 members), one Common SUBJ. The closest pair across two districts: STAT C1000 Introduction to Statistics, Laney College and MATH 116 Introduction to Statistics Using R, Antelope Valley College, outcomes 0.57, descriptions 0.36, titles 0.67; 2 course pairs reach the merge line.
+MATH 110, *Introduction to Statistics* (249 members) and MATH M11FK, *Introduction to Statistics Using R* (1 members), one Common SUBJ. The closest pair across two districts: STAT C1000 Introduction to Statistics, Laney College and MATH 116 Introduction to Statistics Using R, Antelope Valley College, outcomes 0.57, descriptions 0.36, titles 0.67; 2 course pairs reach the merge line.
 
 - Laney College (STAT C1000 Introduction to Statistics): "Assess how data were collected and recognize how data collection affects what conclusions can be drawn from the data."
 - Laney College (STAT C1000 Introduction to Statistics): "Identify appropriate graphs and summary statistics for variables and relationships between them and correctly interpret information from graphs and summary statistics."
@@ -147,7 +147,7 @@ Exhibit reach: REAL M1038: 1 credit-by-exam credential titled from it (1 earning
 
 ### 5. FIRE 140 X and FIRE M1268: proposed merge (strong)
 
-FIRE 140 X, *Fire Behavior and Combustion* (22 members) and FIRE M1268, *Fire Behavior and Combustion* (35 members), one Common SUBJ. The closest pair across two districts: FTEC 211 Fire Behavior and Combustion, Antelope Valley College and FIPT 105 Fire Behavior and Combustion, San Diego Miramar College, outcomes 0.81, descriptions 0.79, titles 1.00; 14 course pairs reach the merge line.
+FIRE 140 X, *Fire Behavior and Combustion* (24 members) and FIRE M1268, *Fire Behavior and Combustion* (33 members), one Common SUBJ. The closest pair across two districts: FTEC 211 Fire Behavior and Combustion, Antelope Valley College and FIPT 105 Fire Behavior and Combustion, San Diego Miramar College, outcomes 0.81, descriptions 0.79, titles 1.00; 16 course pairs reach the merge line.
 
 - Antelope Valley College (FTEC 211 Fire Behavior and Combustion): "1. Understand and describe the basic laws differentiating matter and energy."
 - Antelope Valley College (FTEC 211 Fire Behavior and Combustion): "2. Explain basic terminology, definitions, and phenomena of chemistry."
@@ -162,7 +162,7 @@ Exhibit reach: FIRE 140 X: 1 credit-by-exam credential titled from it (1 earning
 
 ### 6. MUS 110 and MUS 120: proposed merge (partial)
 
-MUS 110, *Music Fundamentals* (74 members) and MUS 120, *Music Theory I* (90 members), one Common SUBJ. The closest pair across two districts: MUS 1 The Basics Of Music, Saddleback College and MUS 111 Music Theory and Musicianship I, Santa Ana College, outcomes 0.60, descriptions 0.39, titles 0.25; 13 course pairs reach the merge line.
+MUS 110, *Music Fundamentals* (80 members) and MUS 120, *Music Theory I* (91 members), one Common SUBJ. The closest pair across two districts: MUS 1 The Basics Of Music, Saddleback College and MUS 111 Music Theory and Musicianship I, Santa Ana College, outcomes 0.60, descriptions 0.39, titles 0.25; 13 course pairs reach the merge line.
 
 - Saddleback College (MUS 1 The Basics Of Music): "Identify and write all major and minor key signatures."
 - Saddleback College (MUS 1 The Basics Of Music): "Identify and write all major and minor scales."
@@ -280,53 +280,53 @@ The likely call is a rename plus a split, not a split alone. The M-ID's index ti
 
 A member whose subject code names a different discipline from the rest of its M-ID, read from subject codes alone, with no outcome text (COBIx, 6829696579 point 3). A subject reads as a discipline only through `kb/reference/subject_discipline_map.json`, which leaves ambiguous codes null; TOP is never read (CLAUDE.md Rule 7). A member is flagged when at least three members map, one discipline holds more than half of them, the member's own discipline holds a quarter or less, and its title does not agree with the M-ID's title (an *Introduction to Public Health* filed under ALH is a prefix, not another course). The map is a staging draft and a cross-listed course (an ETHN literature course beside ENGL) is the discipline cross-listing lane's case, so each flag is a candidate for a person.
 
-319 M-IDs hold 918 flagged members. 277 of those M-IDs are in this report's outcomes scope, where the outcomes class them: Confirmed strong 6, Confirmed partial 50, Confirmed limited 26, Split strong 4, Split partial 65, Split limited 122, Not enough text 4.
+317 M-IDs hold 907 flagged members. 274 of those M-IDs are in this report's outcomes scope, where the outcomes class them: Confirmed strong 6, Confirmed partial 50, Confirmed limited 26, Split strong 4, Split partial 64, Split limited 120, Not enough text 4.
 
 | M-ID | Title | Members | Discipline of the rest | Flagged members |
 |---|---|---|---|---|
 | MATH 130 | Finite Mathematics | 68 | Mathematics | BUS 119 Quantitative Methods, College of the Sequoias (Business); BUS 39 Quantitative Analysis, Lemoore College (Business); BUS 014A Mathematical Analysis for Business-Finite, Pasadena City College (Business); CHEM 5 Quantitative Analysis, Cabrillo College (Chemistry) and 3 more |
 | PH 101 | Introduction to Public Health | 32 | Health | GEOG 106 Geography of Health, Modesto Junior College (Geography) |
 | ESOL M9168 | Beginning ESL | 1780 | English as a Second Language | ENGL 71 Spelling I, College of Marin (English); ESL NC 006CE English as a Second Language - 0, Los Angeles Pierce College (English as a Second Language (ESL): Noncredit); ESL NC 006CE English As A Second Language - 0, Los Angeles Southwest College (English as a Second Language (ESL): Noncredit); ESL NC 006CE English as a Second Language - 0, Los Angeles Trade Technical College (English as a Second Language (ESL): Noncredit) and 111 more |
-| MUS 180 | Major Ensemble | 850 | Music | MUSC 173 Jazz Ensemble B (Beginning), Antelope Valley College (Commercial Music); MUSC 273 Jazz Ensemble A (Advanced), Antelope Valley College (Commercial Music); MUSC 221 Studio Laboratory Band IV, Citrus College (Commercial Music); MUSC 223 Jazz Ensemble IV, Citrus College (Commercial Music) and 44 more |
+| MUS 180 | Major Ensemble | 855 | Music | MUSC 173 Jazz Ensemble B (Beginning), Antelope Valley College (Commercial Music); MUSC 273 Jazz Ensemble A (Advanced), Antelope Valley College (Commercial Music); MUSC 221 Studio Laboratory Band IV, Citrus College (Commercial Music); MUSC 223 Jazz Ensemble IV, Citrus College (Commercial Music) and 44 more |
 | THTR 191 | Rehearsal and Performance in Production | 361 | Theater Arts | DRAM 11 Youth Outreach Theatre, Butte College (Drama/Theater Arts); DRAM 246 Rehearsal and Performance of a Modern Comedy, College of Marin (Drama/Theater Arts); DRAM 247 Rehearsal and Performance of a Period Play, College of Marin (Drama/Theater Arts); DRAM 248 Rehearsal and Performance of a Play for Young Audiences, College of Marin (Drama/Theater Arts) and 40 more |
 | ESOL M9256 | Intermediate ESL | 964 | English as a Second Language | ESL NC 051CE Intermediate Conversation, East Los Angeles College (English as a Second Language (ESL): Noncredit); ESL NC 051CE Intermediate Conversation, Los Angeles Pierce College (English as a Second Language (ESL): Noncredit); ESL NC 051CE Intermediate Conversation, Los Angeles Southwest College (English as a Second Language (ESL): Noncredit); ESL NC 051CE Intermediate Conversation, Los Angeles Trade Technical College (English as a Second Language (ESL): Noncredit) and 29 more |
 | THTR 192 | Technical Theatre in Production | 261 | Theater Arts | DRAM 164 Production Crew, College of Marin (Drama/Theater Arts); DRAM 252B Seminar and Fieldwork Experience, College of Marin (Drama/Theater Arts); DRAMA 201 Technical Theater Laboratory, Diablo Valley College (Drama/Theater Arts); THTR 184 Technical Theatre in New Works, Devised, and Experimental Production, Glendale Community College (Drama/Theater Arts) and 26 more |
 | NUTR 110 | Introduction to Nutrition Science | 121 | Dietetics/Nutritional Science | BIOL 310 Nutrition, Cañada College (Biological Sciences); KIN 201 Nutrition for Health, Fitness, and Wellness, Cerritos College (Kinesiology); BIOL 310 Nutrition, College of San Mateo (Biological Sciences); KINE 1011 Nutrition, College of the Siskiyous (Kinesiology) and 20 more |
-| ARTH 100 | Understanding Art | 114 | Art | ARTH 300 Art Appreciation, American River College (Art History); ARTH 1 Introduction to Art, Chabot College (Art History); ARTH 1 Art Appreciation, College of the Sequoias (Art History); ARTH 300 Art Appreciation, Cosumnes River College (Art History) and 16 more |
-| CDEV 100 | Child Growth and Development | 161 | Child Development/Early Childhood Education | PSYC 010G Child Development (The Early Years), De Anza College (Psychology); PSYC 7 Developmental Psychology-Childhood And Adolescence, Irvine Valley College (Psychology); PSYC 31 Child Development: Conception Through Adolescence, Lassen College (Psychology); PSYC 21 Developmental Psychology: The Child, Pasadena City College (Psychology) and 12 more |
-| SOCI 150 | Introduction to Race and Ethnicity | 157 | Sociology | ETHN 210 Race and Ethnic Relations in the U.S, Cerritos College (Chicano Studies); HIST 19 History of Ethnic Relations in the United States, Chaffey College (History); ETHS 141H Race, Ethnicity and Diversity-Honors, Crafton Hills College (Ethnic Studies); ETHS 101HC Honors American Ethnic Studies, Cypress College (Ethnic Studies) and 12 more |
-| FTVE 105 | Introduction to Media Aesthetics and Cinematic Arts | 63 | Film and Media Studies | HUM 32 Film Appreciation, Coalinga College (Humanities); ENGL 237 Introduction To Film Studies, Cuesta College (English); HUM 3 Introduction to Cinematic Arts, Film and Television, Gavilan College (Humanities); PHOTO 501 Media Aesthetics And Design For Film And Digital Media, Los Angeles City College (Photography) and 12 more |
-| SOCI 160 | Introduction to Crime | 65 | Sociology | AJ 206 Criminology, Antelope Valley College (Administration of Justice); AOJ 29 Criminology, Coalinga College (Administration of Justice); AJ 113 Crime and Violence in America, Evergreen Valley College (Administration of Justice); ADJ 51 Criminology, Hartnell College (Administration of Justice) and 10 more |
+| ARTH 100 | Understanding Art | 116 | Art | ARTH 300 Art Appreciation, American River College (Art History); ARTH 1 Introduction to Art, Chabot College (Art History); ARTH 1 Art Appreciation, College of the Sequoias (Art History); ARTH 300 Art Appreciation, Cosumnes River College (Art History) and 16 more |
+| CDEV 100 | Child Growth and Development | 167 | Child Development/Early Childhood Education | PSYC 010G Child Development (The Early Years), De Anza College (Psychology); PSYC 7 Developmental Psychology-Childhood And Adolescence, Irvine Valley College (Psychology); PSYC 31 Child Development: Conception Through Adolescence, Lassen College (Psychology); PSYC 21 Developmental Psychology: The Child, Pasadena City College (Psychology) and 14 more |
+| SOCI 150 | Introduction to Race and Ethnicity | 164 | Sociology | ETHN 210 Race and Ethnic Relations in the U.S, Cerritos College (Chicano Studies); HIST 19 History of Ethnic Relations in the United States, Chaffey College (History); ETHS 141H Race, Ethnicity and Diversity-Honors, Crafton Hills College (Ethnic Studies); ETHS 101HC Honors American Ethnic Studies, Cypress College (Ethnic Studies) and 12 more |
+| FTVE 105 | Introduction to Media Aesthetics and Cinematic Arts | 67 | Film and Media Studies | HUM 32 Film Appreciation, Coalinga College (Humanities); ENGL 237 Introduction To Film Studies, Cuesta College (English); HUM 3 Introduction to Cinematic Arts, Film and Television, Gavilan College (Humanities); PHOTO 501 Media Aesthetics And Design For Film And Digital Media, Los Angeles City College (Photography) and 12 more |
 | ESOL M9023 | Vocational ESL | 213 | English as a Second Language | ESL NC 011CE Vocational English as a Second Language, Los Angeles Southwest College (English as a Second Language (ESL): Noncredit); ESL NC 010CE Vocational English As A Second Language, Los Angeles Trade Technical College (English as a Second Language (ESL): Noncredit); ESL NC 360CE Vesl: English For Special Uses, Los Angeles City College (English as a Second Language (ESL): Noncredit); ESL NC 360CE Vesl: English For Special Uses, Los Angeles Harbor College (English as a Second Language (ESL): Noncredit) and 7 more |
 | BUS 140 | Business Information Systems, Computer Information Systems | 85 | Computer Information Systems | CSCI 1001 Introduction to Computer Science, College of the Siskiyous (Computer Science); CAOT 35 Concepts In Information Systems, East Los Angeles College (Office Technologies); BUS 17 Computer Uses For Business, Los Angeles City College (Business); BUS 21 Introduction to Business Computing, Mission College (Business) and 7 more |
-| ITIS 130 | Introduction to Programming Concepts and Methodologies | 63 | Computer Information Systems | CS 111 Programming in Visual Basic, Los Angeles Harbor College (Computer Science); CS 111 Programming in Visual Basic, Los Angeles Pierce College (Computer Science); CS 111 Programming in Visual Basic, Los Angeles Trade Technical College (Computer Science); CS 111 Introduction to Computer Science I: Java, MiraCosta College (Computer Science) and 5 more |
 | ESOL M1141 | Advanced ESL | 473 | English as a Second Language | READ 78 Advanced Reading, Crafton Hills College (Reading); ESL NC 161CE College ESL VI: Writing and Grammar, East Los Angeles College (English as a Second Language (ESL): Noncredit); ESL NC 096CE College Esl Vi: Writing And Grammar, Los Angeles Harbor College (English as a Second Language (ESL): Noncredit); ESL NC 161CE College ESL VI: Writing and Grammar, Los Angeles Trade Technical College (English as a Second Language (ESL): Noncredit) and 3 more |
-| MUS 185 | Specialized Ensemble | 144 | Music | MUSC 124A Jazz Improvisation, Antelope Valley College (Commercial Music); MUSC 220A Popular Music Ensemble (Test Flight), Antelope Valley College (Commercial Music); MUSC 126 Guitar Ensemble, Victor Valley College (Commercial Music); MUSC 139 Studio Band, Victor Valley College (Commercial Music) and 3 more |
-| PSY 180 | Introduction to Lifespan Psychology | 129 | Psychology | ECE 14 Lifespan Development, Clovis Community College (Child Development/Early Childhood Education); ECE 1999 Human Development, College of the Siskiyous (Child Development/Early Childhood Education); AH 3 The Person in the Life Cycle, Gavilan College (Health); ECE 14 Lifespan Development, Reedley College (Child Development/Early Childhood Education) and 3 more |
-| ITIS 150 | Computer Network Fundamentals | 97 | Computer Information Systems | CSCI 240 Networking Essentials, Modesto Junior College (Computer Science); CS 56 Networking Essentials, San Joaquin Delta College (Computer Science); ELEC 142 Networking Academy Fundamentals (Cisco Certification Preparation), Southwestern College (Electricity); CS 152 Data Communications, Ohlone College (Computer Science) and 3 more |
+| MUS 185 | Specialized Ensemble | 146 | Music | MUSC 124A Jazz Improvisation, Antelope Valley College (Commercial Music); MUSC 220A Popular Music Ensemble (Test Flight), Antelope Valley College (Commercial Music); MUSC 126 Guitar Ensemble, Victor Valley College (Commercial Music); MUSC 139 Studio Band, Victor Valley College (Commercial Music) and 3 more |
+| PSY 180 | Introduction to Lifespan Psychology | 130 | Psychology | ECE 14 Lifespan Development, Clovis Community College (Child Development/Early Childhood Education); ECE 1999 Human Development, College of the Siskiyous (Child Development/Early Childhood Education); AH 3 The Person in the Life Cycle, Gavilan College (Health); ECE 14 Lifespan Development, Reedley College (Child Development/Early Childhood Education) and 3 more |
+| SOCI 140 | Introduction to Gender | 103 | Sociology | WMST 28 Sociology of Gender, De Anza College (Women’s Studies); PSYC 112 Gender and Social Interaction, Mt. San Jacinto College (Psychology); ANTHRO 109 Gender, Sex and Culture, Los Angeles Pierce College (Anthropology); ANTH 9 Gender, Sex and Culture, Pasadena City College (Anthropology) and 3 more |
+| ITIS 150 | Computer Network Fundamentals | 102 | Computer Information Systems | CSCI 240 Networking Essentials, Modesto Junior College (Computer Science); CS 56 Networking Essentials, San Joaquin Delta College (Computer Science); ELEC 142 Networking Academy Fundamentals (Cisco Certification Preparation), Southwestern College (Electricity); CS 152 Data Communications, Ohlone College (Computer Science) and 3 more |
 | KINE M1402 | Introduction to Care/Prevention of Activity/Sports-Related Injuries | 46 | Kinesiology | ES/T 251 Advanced Prevention And Care Of Athletic Injuries, Southwestern College (Physical Education); PE 274 Assessment and Management of Athletic Injuries, El Camino College (Physical Education); ATH 104 Care and Prevention of Athletic Injuries, Allan Hancock College (Physical Education); PE 272 Care and Prevention of Athletic Injuries, Compton College (Physical Education) and 3 more |
 | ANTH M1081 | Native American and Indigenous Peoples of the United States | 22 | Anthropology | HIST 121 Indigenous Peoples of California, Mt. San Jacinto College (History); AIS 106 Indigenous Peoples of North America, Imperial Valley College (Native American/American Indian Studies); AIS 108 Indigenous Peoples of the Southwest, Imperial Valley College (Native American/American Indian Studies); ETHN 101 Latin American and Indigenous Peoples History and Culture, College of San Mateo (Chicano Studies) and 3 more |
 | SOCI 130 | Introduction to Marriage and Family | 116 | Sociology | PSYC 354 The Psychology of Family Life and Intimate Relationships in a Diverse Society, American River College (Psychology); PSY 140 Family and Intimate Relationships, College of Marin (Psychology); PSYCH 96 Marriage, Family and Intimate Relationships, Evergreen Valley College (Psychology); PSYC 131 Marriage and Intimate Relationships, Glendale Community College (Psychology) and 2 more |
 | PH 100 | Personal Health and Wellness | 65 | Health | KIN 171H Health and Wellness in Society- Honors, Citrus College (Kinesiology); BIO 35 Health Science, Moreno Valley College (Biological Sciences); BIO 35 Health Science, Norco College (Biological Sciences); BIO 35 Health Science, Riverside City College (Biological Sciences) and 2 more |
-| MUS 160 | Applied Music | 360 | Music | MUSC 009A Individual Instruction I, Pasadena City College (Commercial Music); MUSC 009B Individual Instruction II (Classical), Pasadena City College (Commercial Music); MUSC 009C Individual Instruction III (Classical), Pasadena City College (Commercial Music); MUSC 009D Individual Instruction II (Jazz/Commercial), Pasadena City College (Commercial Music) and 1 more |
+| MUS 160 | Applied Music | 361 | Music | MUSC 009A Individual Instruction I, Pasadena City College (Commercial Music); MUSC 009B Individual Instruction II (Classical), Pasadena City College (Commercial Music); MUSC 009C Individual Instruction III (Classical), Pasadena City College (Commercial Music); MUSC 009D Individual Instruction II (Jazz/Commercial), Pasadena City College (Commercial Music) and 1 more |
+| ARTS 110 | Fundamentals of Drawing | 129 | Art | ARTD 15A Drawing: Beginning, Mt. San Antonio College (Commercial Art); ARCH 29A Freehand Drawing I, City College of San Francisco (Architecture); ARC 121 Freehand Drawing I, East Los Angeles College (Architecture); ARC 121 Freehand Drawing I, Los Angeles Harbor College (Architecture) and 1 more |
 
 Every flagged M-ID and member is in the JSON beside this file (`structural`).
 
 ## Impact track, first batch: Leadership and supervision
 
-Sam, relayed by COBIx, 2026-11-12: "the 3 hours leadership is a gold mine on the surface waiting for its day." 486 M-IDs carry Leadership or Supervision in their title; 193 of them hold a member with outcomes text and 52 hold two or more. The military side, the JST 3-hour Leadership recommendation, is in no committed file this script reads: MAP's ACE recommendation rows live in Supabase (`map_college_cr_unit`, `source_code` ACE, per `docs/military_cr_reference_scope.md`), which the anon key is not known to read. This section stays on the committed data in every run, live or not, and nothing is widened for it; which of these M-IDs those recommendations land on is a read for a later pass.
+Sam, relayed by COBIx, 2026-11-12: "the 3 hours leadership is a gold mine on the surface waiting for its day." 486 M-IDs carry Leadership or Supervision in their title; 192 of them hold a member with outcomes text and 51 hold two or more. The military side, the JST 3-hour Leadership recommendation, is in no committed file this script reads: MAP's ACE recommendation rows live in Supabase (`map_college_cr_unit`, `source_code` ACE, per `docs/military_cr_reference_scope.md`), which the anon key is not known to read. This section stays on the committed data in every run, live or not, and nothing is widened for it; which of these M-IDs those recommendations land on is a read for a later pass.
 
 | M-ID | Title | Members | Colleges | With text | Class | Colleges without outlines on file |
 |---|---|---|---|---|---|---|
 | LSKL M9004 | Supervised Tutoring | 90 | 80 | 10 | Split (limited) | Ohlone College, Contra Costa College, Feather River College, Fullerton College and 66 more |
 | CDEV M1024 | Adult Supervision and Mentoring in Early Learning and Education Programs | 43 | 42 | 15 | Merge candidate | Santiago Canyon College, Butte College, Cerritos College, Cerro Coso Community College and 23 more |
 | CDEV M1011 | Administration 2: Personnel and Leadership in Early Childhood Education | 34 | 34 | 12 | Split (limited) | American River College, Barstow Community College, Cerro Coso Community College, Clovis Community College and 15 more |
-| ADS 130 X | Group Process and Group Leadership | 16 | 16 | 6 | Split (limited) | Cerro Coso Community College, College of San Mateo, College of the Desert, Contra Costa College and 6 more |
+| ADS 130 X | Group Process and Group Leadership | 20 | 20 | 9 | Split (limited) | Cerro Coso Community College, College of San Mateo, College of the Desert, Contra Costa College and 7 more |
 | CRIM M1135 | Control and Supervision in Corrections | 15 | 14 | 4 | Confirmed (partial) | Lassen College, Barstow Community College, Citrus College, Clovis Community College and 6 more |
 | FCSH M1004 | Adult Mentoring and Supervision | 15 | 15 | 1 | Not enough text | Las Positas College, American River College, Cosumnes River College, Folsom Lake College and 8 more |
 | MGMT M1017 | Elements of Supervision | 15 | 15 | 11 | Split (limited) | Mt. San Jacinto College, North Orange Continuing Education, North Orange Continuing Education Credit, Victor Valley College |
 | BUSI M1384 | Leadership in Action: Organizational Learning | 14 | 12 | 4 | Split (partial) | Monterey Peninsula College, American River College, Allan Hancock College, Cerritos College and 4 more |
-| FIRE 251 X | Ethical Leadership | 11 | 9 | 2 | Split (partial) | College of the Canyons, Oxnard College, Santa Rosa Junior College, Sierra College and 4 more |
+| FIRE 251 X | Ethical Leadership | 12 | 10 | 2 | Split (partial) | College of the Canyons, Oxnard College, Santa Rosa Junior College, Sierra College and 5 more |
 | IDST M1072 | Civic Responsibility and Leadership | 11 | 2 | 0 | Not enough text | De Anza College, Fresno City College |
 | FIRE M1151 | S-339 Division/Group Supervisor- ALL RISK | 10 | 8 | 3 | Confirmed (partial) | College of the Canyons, Santa Ana College, Allan Hancock College, American River College and 2 more |
 | CDEV M1027 | Adult Supervision: The Mentor Teacher | 9 | 9 | 2 | Split (limited) | College of the Desert, Victor Valley College, College of the Canyons, Crafton Hills College and 3 more |
@@ -337,8 +337,8 @@ Sam, relayed by COBIx, 2026-11-12: "the 3 hours leadership is a gold mine on the
 | HUMA M1070 | Editorial Leadership Literary Magazine, National Edition | 8 | 1 | 0 | Not enough text | De Anza College |
 | COMM M1056 | Leadership and Communication | 7 | 7 | 2 | Confirmed (partial) | Reedley College, Ohlone College, College of the Canyons, Moorpark College and 1 more |
 | FCSH M1003 | Admin 2: Personnel and Leadership in Early Childhood Education | 7 | 7 | 3 | Split (partial) | Cerro Coso Community College, Woodland Community College, Butte College, Monterey Peninsula College |
-| FIRE M1317 | Ethical Leadership for Fire and Emergency Services Instructors | 7 | 6 | 1 | Not enough text | Crafton Hills College, Moreno Valley College, Las Positas College, Gavilan College and 1 more |
 | CRIM M1202 | Leadership Development | 6 | 6 | 0 | Not enough text | Allan Hancock College, American River College, College of the Redwoods, College of the Sequoias and 2 more |
+| FIRE M1317 | Ethical Leadership for Fire and Emergency Services Instructors | 6 | 5 | 1 | Not enough text | Crafton Hills College, Moreno Valley College, Las Positas College, Gavilan College |
 | IDST M1110 | Student Leadership in Higher Education | 6 | 6 | 0 | Not enough text | De Anza College, Gavilan College, Santa Monica College, Hartnell College and 2 more |
 | BUSI M1386 | Supervision and Leadership | 5 | 5 | 1 | Not enough text | Fresno City College, Santa Ana College, Long Beach City College, Southwestern College |
 | BUSI M1516 | Leading and Supervising Teams | 5 | 5 | 2 | Confirmed (strong) | Butte College, Allan Hancock College, College of San Mateo |
