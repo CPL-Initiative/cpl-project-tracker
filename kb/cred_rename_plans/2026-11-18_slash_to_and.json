@@ -503,6 +503,24 @@
    "new": "Beginning and Intermediate Jazz Dance",
    "kind": "rename",
    "why": "a slash joining words is written \"and\" (Sam, 2026-11-18)"
+  },
+  {
+   "old": "Basic CNC Machining/Mill",
+   "new": "Basic CNC Machining and Mill",
+   "kind": "rename",
+   "why": "a slash joining words is written \"and\" (Sam, 2026-11-18)"
+  },
+  {
+   "old": "CNC Operator/Programmer 1",
+   "new": "CNC Operator and Programmer 1",
+   "kind": "rename",
+   "why": "a slash joining words is written \"and\" (Sam, 2026-11-18)"
+  },
+  {
+   "old": "CNC Operator/Programmer 2",
+   "new": "CNC Operator and Programmer 2",
+   "kind": "rename",
+   "why": "a slash joining words is written \"and\" (Sam, 2026-11-18)"
   }
  ],
  "held": [
