@@ -265,6 +265,9 @@ def generate_titles(root, colleges, columns):
                 top = (t.get("candidates") or [t])[0] if t.get("title") else None
                 if top and top.get("title"):
                     recs[(c["slug"], r["code"])] = top
+    else:   # COBIx on #4142: the derived and recommendation tiers drop out without it, so say so
+        print("warning: %s is missing, so no generated title comes from the derived or recommendation tier"
+              % REC_FILE.replace(os.sep, "/"), file=sys.stderr)
     titled = lambda r: r[ci["printed_name"]] and r[ci["title_state"]] in ("catalog", "person")
     by_code, vocab, local = {}, {}, {}
     for c in colleges:
