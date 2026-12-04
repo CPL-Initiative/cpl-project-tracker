@@ -127,14 +127,17 @@ BASE = os.path.join(ROOT, "kb", "program_requirements_college")
 # (94.7%), under the floor (hunt row hunt-programs-rulea-redwoods-held-land). 54 colleges hold 514 Active
 # no-closed-list programs with a found page.
 # Pinned again 2026-12-04 for the S773n 11:12Z land (De Anza's 4 new records and its 27 reread, Palomar's 3 and its one
-# reread; claude/s773n-item1-land3): De Anza and Palomar join the colleges searched, so 40 colleges, 5590 tested, 4838
-# right (86.5%; Palomar's lookup finds 101 of its 257 passing records' pages and De Anza's 185 of 222); the one answer
-# that differs from its oracle is still Antelope Valley 16468; rule A keeps 4608 of the 4838 (95.2%, over the 0.95
-# floor). College of the Redwoods stays held out: with its 42 of 64, rule A would keep 4650 of 4902 (94.9%). 56 colleges
-# hold 517 Active no-closed-list programs with a found page.
-PINNED = "2026-12-04, S773n 11:12Z land of De Anza's and Palomar's item 1 reads and rereads"
-TESTED, RIGHT, BAND = 5590, 4838, 150
-FOUND_COLLEGES, FOUND_ACTIVE = 56, 517
+# reread, College of the Redwoods's 5; claude/s773n-item1-land3): the three join the colleges searched, so 41 colleges,
+# 5656 tested, 4902 right (86.7%; Palomar's lookup finds 101 of its 257 passing records' pages and De Anza's 185 of
+# 222); the one answer that differs from its oracle is still Antelope Valley 16468. Rule A keeps 4765 of the 4902
+# (97.2%): #4175 taught it San Diego CCD's heading tail (": City", ": Miramar"), which lifted San Diego City to 152 of
+# 152 and San Diego Miramar to 108 of 108 and brought the Redwoods records, held out of #4171 at 94.7%, over the 0.95
+# floor. Redwoods itself still keeps 42 of 64 (its eLumen headings print no award) and Mission 63 of 84 (a trailing
+# "CC"): hunt row hunt-programs-rulea-heading-forms. 57 colleges hold 520 Active no-closed-list programs with a found
+# page.
+PINNED = "2026-12-04, S773n 11:12Z land of De Anza's, Palomar's and College of the Redwoods's item 1 reads"
+TESTED, RIGHT, BAND = 5656, 4902, 150
+FOUND_COLLEGES, FOUND_ACTIVE = 57, 520
 
 
 def check(ok, what):
