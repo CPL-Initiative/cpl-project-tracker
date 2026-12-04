@@ -7,7 +7,9 @@ WHAT THIS GUARDS:
   (3) no hunt row sits in `gaps`. A gap is a note on a row, {area, id, missing}, and its id is a row's hunt- id, so
       the id alone cannot tell them apart; a gap that carries any other field (examples, frees, found_on ...) is a
       hunt row filed in the wrong array, and it never reaches the Collect hunts: kb/_collect_hunts.py
-      `_seed_file_rows()` reads only `rows` (#4159's head 612d5515 filed one there).
+      `_seed_file_rows()` reads only `rows` (#4159's head 612d5515 filed one there);
+  (4) every gap names a row: a gap whose id no row carries is an orphan left when its row was retired or split
+      (S773 removed three: hunt-courses-mtsac-webcms, hunt-courses-elumen-8, hunt-courses-elumen-5-shells).
 
 Run from repo root: python3 tests/area_hunt_seeds_totals_test.py
 Or against another copy:  python3 tests/area_hunt_seeds_totals_test.py PATH
@@ -44,6 +46,10 @@ GAP_FIELDS = {"area", "id", "missing"}
 misfiled = [(g.get("id"), sorted(set(g) - GAP_FIELDS)[:5]) for g in (d.get("gaps") or [])
             if isinstance(g, dict) and str(g.get("id") or "").startswith("hunt-") and set(g) - GAP_FIELDS]
 check("no hunt row sits in gaps (only rows reach _seed_file_rows)", not misfiled, misfiled)
+
+row_ids = {r.get("id") for r in rows}
+orphans = [g.get("id") for g in (d.get("gaps") or []) if isinstance(g, dict) and g.get("id") not in row_ids]
+check("every gap names a row (no orphan gap left by a retired row)", not orphans, orphans)
 
 if FAILS:
     print("%d FAILED" % len(FAILS))
