@@ -1,0 +1,35 @@
+{
+ "college": "Mission College",
+ "reread_run": "47298760019",
+ "function": "program_requirement_records_college_reread",
+ "extracted_run": "47296654382",
+ "at": "2026-12-04T08:35:42Z",
+ "posted": 5,
+ "batches": 1,
+ "skipped": [
+  {
+   "control_number": "30680",
+   "why": "places none of its listed courses (another program's page)"
+  }
+ ],
+ "error": null,
+ "replaced": 0,
+ "absent": 0,
+ "held": 0,
+ "kept": 5,
+ "carried": 0,
+ "replaced_keys": [],
+ "absent_keys": [],
+ "held_keys": [],
+ "kept_keys": [
+  "06305",
+  "06325",
+  "18067",
+  "41325",
+  "43968"
+ ],
+ "carried_keys": [],
+ "machine_pass": 3,
+ "rollback": null,
+ "before": []
+}

@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 175,
  "with_closed_list": 175,
- "started": "2026-11-20T12:38:30Z",
+ "started": "2026-12-04T06:21:40Z",
  "curriqunet": {
   "catalog": 10434,
   "view_prefix": "https://lan.curriqunet.com/catalog/view/iq/",
@@ -18,6 +18,10 @@
   "entries": 161,
   "stopped_at_cap": false,
   "same_title_entries": 0,
+  "group_ends": {
+   "pages": 31,
+   "lines": 38
+  },
   "entries_read": 161,
   "twin_ids": {},
   "failed_calls": 0
@@ -27,11 +31,25 @@
  "pages_answered": 161,
  "listing_failed": 0,
  "banner_h1": null,
+ "site_pins": {
+  "36572": {
+   "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44217/44293",
+   "bound": true,
+   "low_page_coverage": true,
+   "why": "coarse net: the page's code tokens name 5 of 21 listed courses"
+  },
+  "37932": {
+   "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44217/44294",
+   "bound": true,
+   "low_page_coverage": true,
+   "why": "coarse net: the page's code tokens name 6 of 22 listed courses"
+  }
+ },
  "catalog_lookup": {
   "self_test": {
-   "tested": 152,
-   "hits": 147,
-   "recall": 0.967,
+   "tested": 154,
+   "hits": 151,
+   "recall": 0.981,
    "false": 0,
    "false_off_own": 0,
    "false_no_claims": 0,
@@ -39,6 +57,8 @@
    "false_matches": [],
    "no_claims_matches": [],
    "searches": true,
+   "score": 98,
+   "sample": 1.0,
    "catalog_list": null
   },
   "programs": 0,
@@ -50,15 +70,64 @@
   "other_programs": [],
   "yields": [],
   "yield_unjudged": 0,
-  "yield_refused_passing": 0
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 138,
+   "right": 134,
+   "wrong": 2,
+   "not_found": 2,
+   "recall": 0.971,
+   "wrongs": [
+    {
+     "control_number": "21554",
+     "title": "Carpentry",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "found": "https://lan.curriqunet.com/catalog/view/iq/44166/44177/44283",
+     "read_from": "https://lan.curriqunet.com/catalog/view/iq/44166/44177/44282"
+    },
+    {
+     "control_number": "44127",
+     "title": "Japanese Language and Culture",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "found": "https://lan.curriqunet.com/catalog/view/iq/44166/44204/44523",
+     "read_from": "https://lan.curriqunet.com/catalog/view/iq/44166/44204/44522"
+    }
+   ],
+   "not_read": 0,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [
+    {
+     "control_number": "21554",
+     "title": "Carpentry",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "found": "https://lan.curriqunet.com/catalog/view/iq/44166/44177/44283",
+     "read_from": "https://lan.curriqunet.com/catalog/view/iq/44166/44177/44282"
+    },
+    {
+     "control_number": "44127",
+     "title": "Japanese Language and Culture",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "found": "https://lan.curriqunet.com/catalog/view/iq/44166/44204/44523",
+     "read_from": "https://lan.curriqunet.com/catalog/view/iq/44166/44204/44522"
+    }
+   ],
+   "raw_wrong": 2,
+   "oracle_errors_dropped": [],
+   "clears": false,
+   "reads": true,
+   "bar": 97,
+   "filed": 0,
+   "unfiled": {}
+  }
  },
  "loads": 293,
- "seconds": 1475.1,
- "found": 156,
+ "seconds": 1538.8,
+ "found": 158,
  "by_method": {
-  "not_found": 12,
+  "not_found": 10,
   "page_claimed": 7,
-  "sitemap_page": 156
+  "sitemap_page": 158
  },
  "shared_pages": {
   "https://lan.curriqunet.com/catalog/view/iq/44166/44177/44282": [
@@ -108,33 +177,6 @@
    "status": "Active"
   },
   {
-   "control_number": "36572",
-   "title": "Commercial Music",
-   "award": "A.A. Degree",
-   "near_miss": {
-    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44217/44293",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 1.0,
-    "body": 1.0,
-    "content": 1.0,
-    "net": 5,
-    "listed": 21,
-    "why": "coarse net: the page's code tokens name 5 of 21 listed courses",
-    "error": null,
-    "chars": {
-     "body": 2792,
-     "content": 2792,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
    "control_number": "36935",
    "title": "AudioVisual Technologist",
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
@@ -149,33 +191,6 @@
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
    "near_miss": {
     "why": "no page read names the program"
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "37932",
-   "title": "Commercial Music",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "near_miss": {
-    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44217/44294",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 1.0,
-    "body": 1.0,
-    "content": 1.0,
-    "net": 6,
-    "listed": 22,
-    "why": "coarse net: the page's code tokens name 6 of 22 listed courses",
-    "error": null,
-    "chars": {
-     "body": 2710,
-     "content": 2710,
-     "tabs": 0
-    },
-    "tab_panels": []
    },
    "status": "Active"
   },
@@ -293,338 +308,43 @@
  "coverage_bands": {
   "0.5-0.8": 0,
   "0.8-1.0": 5,
-  "1.0": 151
+  "1.0": 153
  },
  "would_extract": {
   "against": "kb/program_requirements_college/laney",
-  "kept": 124,
+  "kept": 156,
   "kept_moved": 0,
-  "programs": 32,
+  "programs": 2,
   "list": [
    {
-    "control_number": "01146",
-    "title": "Banking and Finance",
-    "award": "A.S. Degree",
-    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44175/44261",
-    "coverage": 1.0,
-    "was_url": "https://lan.curriqunet.com/catalog/view/iq/44166/44175/44261",
-    "was_coverage": 0.7,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "01147",
-    "title": "Management and Supervision",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44212/44436",
+    "control_number": "36572",
+    "title": "Commercial Music",
+    "award": "A.A. Degree",
+    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44217/44293",
     "coverage": 1.0,
     "was_url": null,
     "was_coverage": 0.0,
     "was_method": "not_found"
    },
    {
-    "control_number": "01148",
-    "title": "Marketing And Sales",
-    "award": "A.S. Degree",
-    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44176/44276",
-    "coverage": 1.0,
-    "was_url": "https://lan.curriqunet.com/catalog/view/iq/44166/44176/44276",
-    "was_coverage": 0.875,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "01150",
-    "title": "Journalism",
-    "award": "A.A. Degree",
-    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44205/44405",
-    "coverage": 1.0,
-    "was_url": "https://lan.curriqunet.com/catalog/view/iq/44166/44205/44405",
-    "was_coverage": 0.923,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "01156",
-    "title": "Residential and Light Commercial HVAC & R",
-    "award": "A.S. Degree",
-    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44192/44374",
-    "coverage": 1.0,
-    "was_url": "https://lan.curriqunet.com/catalog/view/iq/44166/44192/44374",
-    "was_coverage": 0.846,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "01182",
-    "title": "Ethnic Studies",
-    "award": "A.A. Degree",
-    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44196/44378",
-    "coverage": 1.0,
-    "was_url": "https://lan.curriqunet.com/catalog/view/iq/44166/44196/44378",
-    "was_coverage": 0.732,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "09036",
-    "title": "African American Studies",
-    "award": "A.A. Degree",
-    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44167/44248",
-    "coverage": 1.0,
-    "was_url": "https://lan.curriqunet.com/catalog/view/iq/44166/44167/44248",
-    "was_coverage": 0.95,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "09037",
-    "title": "Chicanx and Latinx Studies",
-    "award": "A.A. Degree",
-    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44211/44453",
+    "control_number": "37932",
+    "title": "Commercial Music",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44217/44294",
     "coverage": 1.0,
     "was_url": null,
     "was_coverage": 0.0,
     "was_method": "not_found"
-   },
-   {
-    "control_number": "14774",
-    "title": "Asian and Asian American Studies",
-    "award": "A.A. Degree",
-    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44171/44609",
-    "coverage": 1.0,
-    "was_url": "https://lan.curriqunet.com/catalog/view/iq/44166/44171/44609",
-    "was_coverage": 0.941,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "18734",
-    "title": "Commercial HVAC Systems",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44192/44372",
-    "coverage": 1.0,
-    "was_url": "https://lan.curriqunet.com/catalog/view/iq/44166/44192/44372",
-    "was_coverage": 0.882,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "18735",
-    "title": "Commercial HVAC Systems",
-    "award": "A.S. Degree",
-    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44192/44371",
-    "coverage": 1.0,
-    "was_url": "https://lan.curriqunet.com/catalog/view/iq/44166/44192/44371",
-    "was_coverage": 0.882,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "19056",
-    "title": "Humanities",
-    "award": "A.A. Degree",
-    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44203/44400",
-    "coverage": 0.981,
-    "was_url": "https://lan.curriqunet.com/catalog/view/iq/44166/44203/44400",
-    "was_coverage": 0.925,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "19059",
-    "title": "Social Sciences",
-    "award": "A.A. Degree",
-    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44225/44489",
-    "coverage": 1.0,
-    "was_url": "https://lan.curriqunet.com/catalog/view/iq/44166/44225/44489",
-    "was_coverage": 0.908,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "21538",
-    "title": "Banking and Finance",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44175/44260",
-    "coverage": 1.0,
-    "was_url": "https://lan.curriqunet.com/catalog/view/iq/44166/44175/44260",
-    "was_coverage": 0.667,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "21540",
-    "title": "Management and Supervision",
-    "award": "A.S. Degree",
-    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44212/44435",
-    "coverage": 1.0,
-    "was_url": "https://lan.curriqunet.com/catalog/view/iq/44166/44212/44435",
-    "was_coverage": 0.571,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "21553",
-    "title": "Residential and Light Commercial HVAC & R",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44192/44375",
-    "coverage": 1.0,
-    "was_url": "https://lan.curriqunet.com/catalog/view/iq/44166/44192/44375",
-    "was_coverage": 0.889,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "30515",
-    "title": "Building Automation Systems",
-    "award": "A.S. Degree",
-    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44192/44369",
-    "coverage": 1.0,
-    "was_url": "https://lan.curriqunet.com/catalog/view/iq/44166/44192/44369",
-    "was_coverage": 0.833,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "30533",
-    "title": "Building Automation Systems",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44192/44370",
-    "coverage": 1.0,
-    "was_url": "https://lan.curriqunet.com/catalog/view/iq/44166/44192/44370",
-    "was_coverage": 0.833,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "30964",
-    "title": "Electrical Technology",
-    "award": "A.S. Degree",
-    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44190/44612",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "31273",
-    "title": "Industrial Maintenance",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44213/44429",
-    "coverage": 1.0,
-    "was_url": "https://lan.curriqunet.com/catalog/view/iq/44166/44213/44429",
-    "was_coverage": 0.8,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "31279",
-    "title": "Electrical Technology",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44190/44613",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "35261",
-    "title": "Computer Systems Analysis",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44180/44306",
-    "coverage": 1.0,
-    "was_url": "https://lan.curriqunet.com/catalog/view/iq/44166/44180/44306",
-    "was_coverage": 0.926,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "36030",
-    "title": "English",
-    "award": "A.A- T Degree",
-    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44194/44349",
-    "coverage": 1.0,
-    "was_url": "https://lan.curriqunet.com/catalog/view/iq/44166/44194/44349",
-    "was_coverage": 0.929,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "36792",
-    "title": "Social Justice: Ethnic Studies",
-    "award": "A.A- T Degree",
-    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44196/44379",
-    "coverage": 1.0,
-    "was_url": "https://lan.curriqunet.com/catalog/view/iq/44166/44196/44379",
-    "was_coverage": 0.75,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "37460",
-    "title": "Social Justice: African American Studies",
-    "award": "A.A- T Degree",
-    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44167/44249",
-    "coverage": 1.0,
-    "was_url": "https://lan.curriqunet.com/catalog/view/iq/44166/44167/44249",
-    "was_coverage": 0.952,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "37473",
-    "title": "Solar Photovoltaic Professionals",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44190/44614",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "37484",
-    "title": "Social Justice Studies: Chicanx and Latinx Studies",
-    "award": "A.A- T Degree",
-    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44211/44454",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "37541",
-    "title": "Spanish",
-    "award": "A.A- T Degree",
-    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44226/44496",
-    "coverage": 1.0,
-    "was_url": "https://lan.curriqunet.com/catalog/view/iq/44166/44226/44496",
-    "was_coverage": 0.688,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "38060",
-    "title": "History",
-    "award": "A.A- T Degree",
-    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44201/44397",
-    "coverage": 1.0,
-    "was_url": "https://lan.curriqunet.com/catalog/view/iq/44166/44201/44397",
-    "was_coverage": 0.913,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "41267",
-    "title": "Indigenous Languages and Cultures-Mam",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44226/44495",
-    "coverage": 1.0,
-    "was_url": "https://lan.curriqunet.com/catalog/view/iq/44166/44226/44495",
-    "was_coverage": 0.75,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "43002",
-    "title": "Refrigeration Technology",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44192/44373",
-    "coverage": 1.0,
-    "was_url": "https://lan.curriqunet.com/catalog/view/iq/44166/44192/44373",
-    "was_coverage": 0.875,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "43452",
-    "title": "Building Codes and Inspections",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44182/44311",
-    "coverage": 1.0,
-    "was_url": "https://lan.curriqunet.com/catalog/view/iq/44166/44182/44311",
-    "was_coverage": 0.9,
-    "was_method": "sitemap_page"
    }
   ],
   "held_worse_window": [],
   "held_no_gain": [],
   "held_opens_on_list": [],
+  "only": [
+   "36572",
+   "37932"
+  ],
+  "not_named": [],
   "refused_passing": [],
   "forced_unbound": []
  },
@@ -634,7 +354,7 @@
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44176/44267"
   },
   "01146": {
-   "sha256": "9d48bb333289f6fc959d9c12ba10ad30f53e6d209d353aee3abfbb3d12a48b44",
+   "sha256": "c350ef8a43d52f880dcd8ba48defb79f562ee135d1e810973c9c8fb05f0c1000",
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44175/44261"
   },
   "01147": {
@@ -650,7 +370,7 @@
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44176/44273"
   },
   "01150": {
-   "sha256": "d3e234bb313b221fa5e362d319317d03f4e830d82d27e43254e40f77263bb3a6",
+   "sha256": "b7fbd613a858b1d7706650e505619d08a34aebd021f30c548984173b3646a1e6",
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44205/44405"
   },
   "01156": {
@@ -662,11 +382,11 @@
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44229/44515"
   },
   "01161": {
-   "sha256": "c5f26f98302f847e90a0fc8c57e6af383817bfded131a8cd7c03432c35a24d45",
+   "sha256": "c773cfc1d83da8ae74179adb8ad934c71161aaaa721dd562a5d78a9460f5d8ff",
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44213/44430"
   },
   "01162": {
-   "sha256": "1219de63cc4185ecaf89c7725f455abd167eb05797ccc31b22fc17eeba7765a3",
+   "sha256": "bdc423f68bd788cc117b0d593fb9c42fce123dbbabb40de4c2402ae3dc085fab",
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44230/44508"
   },
   "01163": {
@@ -686,7 +406,7 @@
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44196/44378"
   },
   "01188": {
-   "sha256": "4b22525668909c523357f1abc686e45c3eb22303ec8764a95a26c862d055778c",
+   "sha256": "a29cb6b44164afd3809ff17f8a7ac5c5ff1a8e3a2f9f421e0d058aa9b589aac7",
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44184/44318"
   },
   "09022": {
@@ -702,7 +422,7 @@
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44169/44593"
   },
   "09032": {
-   "sha256": "2087e391d66aedf33d9596b58de094d3bad47509b09c45a9f26e39452aeacf40",
+   "sha256": "cdd25281613691320f316fd74a2c1ecd3ae8375eb448ce44bb108bd66ab7f0e2",
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44170/44597"
   },
   "09033": {
@@ -710,7 +430,7 @@
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44187/44331"
   },
   "09034": {
-   "sha256": "588ab8501bb857d358474f5e3fe12a4f667a41ee14cefd785ba0d0dab1c0babd",
+   "sha256": "f4de2c3132474096d394b877b0321a387f7e263059b9b539c1fd5a7272de6a90",
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44186/44324"
   },
   "09036": {
@@ -718,7 +438,7 @@
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44167/44248"
   },
   "09037": {
-   "sha256": "b0cd429cef2824251b980ad164f318bc801ed4fdaef08c135eac5c29a1d6d9f5",
+   "sha256": "b3886efefefaa60c1cd38fc4424be627195a8c8aed09ff53f2745fa5f28e3eb6",
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44211/44453"
   },
   "14774": {
@@ -758,7 +478,7 @@
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44176/44268"
   },
   "21538": {
-   "sha256": "d567c465195b7aa819c456af2ee971e5d74989927ed52e491152c02fdc1ce71a",
+   "sha256": "ae7a9dcaf26edde16e04edf6211474409eb4d69ffb7dac3efd6ec8b297bd8dd7",
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44175/44260"
   },
   "21539": {
@@ -770,7 +490,7 @@
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44212/44435"
   },
   "21541": {
-   "sha256": "4f4070b9d2559944d43a62c8b1d276fc2550449f4a46b52308898e78e281a803",
+   "sha256": "e500ee59cdd36969c4717bb9e5d5e137ec46891e33de7baa9856168209901aa6",
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44176/44277"
   },
   "21542": {
@@ -790,7 +510,7 @@
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44229/44516"
   },
   "21559": {
-   "sha256": "e24eb474d9250d9f510e277e3fe6e3e0a82ae8b88de98a86ce11c8e3a15726fb",
+   "sha256": "0d81ca875389185fe85fcabdcc32685d6da2977e5b46178b5b3448f7b252c36c",
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44230/44509"
   },
   "21561": {
@@ -806,11 +526,11 @@
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44200/44392"
   },
   "21565": {
-   "sha256": "95d0a1cd781328c28afdd722845c9e4dfe37bee36d095bbf3cbb327b651480b1",
+   "sha256": "cb3b0bfc52ac2967b6d14c705d5d5e0eefc20a89f73ef5071d581775f821fb54",
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44186/44325"
   },
   "21567": {
-   "sha256": "79e1362e6c2d25ece82c449f6068174263ba01332b6ddd87a605824e96079235",
+   "sha256": "605983ddecfad6d931abfaa9aa3e3259503d60d4f68612f329696cf335bd2426",
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44184/44983"
   },
   "30515": {
@@ -830,7 +550,7 @@
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44214/44440"
   },
   "31273": {
-   "sha256": "e2e2c151829548fae524c66906993702caa2c44568d756c13ae5fdb7f5022d02",
+   "sha256": "368a2ca4a606a365449a7f447ce918fa86ef02262ae813d4d863cc821746630d",
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44213/44429"
   },
   "31279": {
@@ -842,7 +562,7 @@
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44222/44482"
   },
   "32880": {
-   "sha256": "189ffb3827901a129ace5b9b5e2877159b9de2402e3a41bd5c248071d9f1f7db",
+   "sha256": "48ac05e32572567c9609ad2b0783e548dbf77ea8aedae9b18b4fcc5066fcf90c",
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44208/44419"
   },
   "32884": {
@@ -850,19 +570,19 @@
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44224/44492"
   },
   "32885": {
-   "sha256": "2004a3174581110c645a6944287733e3c26db654abb26bfaced9405587bf6c88",
+   "sha256": "0fa210ba7adda7961ea144510269d3b4077d26d98fe69bf44da83bc2acee87d0",
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44223/44485"
   },
   "32973": {
-   "sha256": "6064843b7152df2c30141ab4af96bfc21968909da33e74ec96cf9438da8d3a75",
+   "sha256": "0d8698e0ab4cbbd50d9acdbc38fa949093558da5d54ad52d59deb33f996e22cc",
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44168/44252"
   },
   "32984": {
-   "sha256": "2f837a01499b64690a62fc60978ac1abe0ff52e16c7964fe768a950e4cabfaf0",
+   "sha256": "c72277c59fec88ca93b58e3da053be77b4dc36a670fefede8026382bd2f56b29",
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44170/44600"
   },
   "32991": {
-   "sha256": "7af86639c8d7beb960c512b5eee9f4716f4e67c976b19ea659b1ca574b87b61f",
+   "sha256": "f10fc4bbc9018df34c4c96e33eb9b17d470d0e1b7713048808e6404108c42c0f",
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44206/44411"
   },
   "33030": {
@@ -870,7 +590,7 @@
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44228/44505"
   },
   "33179": {
-   "sha256": "763e54bcd2c27833578411ea98093e8880e6cfb386e0843557ffb87c670acd15",
+   "sha256": "d185df8d985439c0932d85ae6744b60010ff2806aaa4c3eb77f2469cd999f3a7",
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44205/44406"
   },
   "33289": {
@@ -882,7 +602,7 @@
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44216/44462"
   },
   "35111": {
-   "sha256": "50cd4cabf5f8411041d35454098e27198ef15fc9b57e2a15e7e4bed1fbdfd90a",
+   "sha256": "e632b25ce1cb8eac85df9327cda68d286e8b1d8a1aeba47c76152cb928de8e4d",
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44214/44439"
   },
   "35120": {
@@ -890,7 +610,7 @@
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44180/44302"
   },
   "35121": {
-   "sha256": "08fea57d0083e14340ae38775651fab93e8cd58062174981324218ef2f7ff3e6",
+   "sha256": "e465222cc2752402c32b635f409294963000d24921ab9e43341e163bebeee86e",
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44180/44303"
   },
   "35235": {
@@ -902,7 +622,7 @@
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44180/44304"
   },
   "35260": {
-   "sha256": "7d986a099c7402383cfc3d58909ed05c90bfcfed20062ec7e2d33006c0d87dcd",
+   "sha256": "efc952a4db974920f199d05010f1318edca195e82520baf57af0e70ca0cfdcc6",
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44180/44307"
   },
   "35261": {
@@ -928,6 +648,10 @@
   "36394": {
    "sha256": "23a043996a93d099e4585cb420fc2533374e133271602e1ba446d3992b886e99",
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44195/44352"
+  },
+  "36572": {
+   "sha256": "f5a11ac71b22d1d8e2ce6d92a26f3a0098008202aaaf5ce7079a697ef7c48e1d",
+   "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44217/44293"
   },
   "36670": {
    "sha256": "3e3a58df5221a4723228ee7f3d4cf72da952b5498ebba16b763d69520dbcf9a9",
@@ -962,7 +686,7 @@
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44221/44479"
   },
   "37460": {
-   "sha256": "61c85a170c6250c1619529ca4f6bfdd7edeccdb29ff241a61863b51a7e1fb041",
+   "sha256": "1f9ca434455109d632289acb2783c6eb9a8191511ca9b844f09e4ce5974c0e03",
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44167/44249"
   },
   "37473": {
@@ -978,7 +702,7 @@
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44198/44384"
   },
   "37541": {
-   "sha256": "4d5fe574d3801d97cf79e058c45fc7c8b620712def408d34f353b62c0c92c33c",
+   "sha256": "12ccfa3ebf14cf908f3d936d585417b831f89f23f9875e8624b364a199689fc3",
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44226/44496"
   },
   "37796": {
@@ -988,6 +712,10 @@
   "37930": {
    "sha256": "2ff538d61baa8af7ba3d6d73a319231f74c9e8c0730bb59c6ee6acb1a9a30d59",
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44176/44275"
+  },
+  "37932": {
+   "sha256": "92370fc5d891e3f529b085e9c2dd96ed6f7ba3c41d8c3ad4a312177d1f0e71f4",
+   "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44217/44294"
   },
   "38060": {
    "sha256": "0dfc8d50b2c4205115dd0a0a5906a68d9b93f80b6f8b3d3c339fba5347625ea4",
@@ -1062,7 +790,7 @@
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44195/44356"
   },
   "41333": {
-   "sha256": "7d691426eb2f7843767689625f9f703bfd154413c62719fb6da9ecd586fb0737",
+   "sha256": "8d8693dde4a5eda2d9830cb7031df3084da10b53d0ac3686e1749f36e9ecde22",
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44205/44408"
   },
   "41334": {
@@ -1086,7 +814,7 @@
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44170/44598"
   },
   "41975": {
-   "sha256": "e5d6d1c23d7929ea44ddd501104980039695fdc4a9c66f305e5cbcd4a9378e27",
+   "sha256": "55b7220eafd18a2d634a5953664b404afdf947a4172136a977338a7d301f2a06",
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44181/44298"
   },
   "42391": {
@@ -1126,7 +854,7 @@
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44195/44353"
   },
   "42999": {
-   "sha256": "18ff928c5c72639956cb4937729ebbf069154637f8b2c5de0004c64d19c337b2",
+   "sha256": "de51ff17c267325b79da946410c5e8048c5ece69b4601add5d7eb259a0819af9",
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44195/44355"
   },
   "43002": {
@@ -1162,11 +890,11 @@
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44195/44358"
   },
   "43452": {
-   "sha256": "80c357cfef502d2ef66e06acf6703c41701c1ef8eec0d1334376f24d5d06d310",
+   "sha256": "1aa5e9b7780e83d1480920314ca4c6507ebaf663151dc67aba9161841e841177",
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44182/44311"
   },
   "43605": {
-   "sha256": "58bd23215cd3be1699c434f5df232dd57dc23aabb39171ebed92fde25af3b97e",
+   "sha256": "fbcbc24d6c9c5cbdab5c0c14a3bbe77a5102ce01e922f32e72990334a07abc8c",
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44181/44297"
   },
   "43614": {
@@ -1190,7 +918,7 @@
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44188/44339"
   },
   "43807": {
-   "sha256": "31a722f286fecae3b1948fa7ae8cc00e3cd6a25b58accd8d4a7b7b298f0dbd78",
+   "sha256": "9819fe931def778a87597d4778066e14edda16ff71ed9400a80bc0be20e494cc",
    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44214/44526"
   },
   "43831": {
@@ -1255,9 +983,9 @@
   }
  },
  "staged_from": {
-  "run": "44737354220",
-  "proof": "text sha256 of 156 programs",
+  "run": "47280383308",
+  "proof": "text sha256 of 158 programs",
   "pages_loaded": 0
  },
- "run": "44744386009"
+ "run": "47296172773"
 }

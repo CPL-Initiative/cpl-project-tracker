@@ -1568,7 +1568,8 @@
    }
   },
   "listed": 17,
-  "text_chars": 8162
+  "text_chars": 8162,
+  "text_truncated": false
  },
  {
   "control_number": "16508",
@@ -4097,12 +4098,30 @@
   "title": "High Intermediate ESL",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 0.083,
+  "codes_found": [
+   "ESL15CE"
+  ],
+  "source": {
+   "url": "https://avc.elumenapp.com/catalog/2026-27/program/high-intermediate-esl-certificate-noncredit-fall-2023",
+   "title": "High Intermediate ESL Certificate (Noncredit)",
+   "h1": "High Intermediate ESL Certificate (Noncredit)",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "noncredit",
+    "section_line": "high intermediate esl certificate (noncredit)",
+    "section_fit": 0.75,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "item1-2026-12-02"
+  },
   "listed": 12,
-  "text_chars": 0
+  "text_chars": 4015,
+  "text_truncated": false
  },
  {
   "control_number": "35809",

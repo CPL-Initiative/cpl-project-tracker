@@ -119,9 +119,16 @@ BASE = os.path.join(ROOT, "kb", "program_requirements_college")
 # (95.1%, over the 0.95 floor) and files no wrong one. San Diego City is the low one: rule A keeps 84 of its 152 right
 # pages (hunt row hunt-programs-rulea-san-diego-city). 52 colleges hold 506 Active no-closed-list programs with a found
 # page.
-PINNED = "2026-12-04, S773n land of item 1's paid reads at six more colleges"
-TESTED, RIGHT, BAND = 4644, 4121, 150
-FOUND_COLLEGES, FOUND_ACTIVE = 52, 506
+# Pinned again 2026-12-04 for the S773n 08:12Z land (Laney, Antelope Valley, College of the Sequoias, Las Positas and
+# Mission's reread; claude/s773n-item1-land2): Antelope Valley, Laney and Las Positas join the colleges searched, so 38
+# colleges, 5111 tested, 4552 right (89.1%); one answer differs from its oracle, Antelope Valley 16468, named below
+# (ORACLE_ON_SIBLING: the filed record is the one on a sibling's page); rule A keeps 4328 of the 4552 (95.1%, over the
+# 0.95 floor). College of the Redwoods's five records are held out of this land: with them rule A keeps 4370 of 4616
+# (94.7%), under the floor (hunt row hunt-programs-rulea-redwoods-held-land). 54 colleges hold 514 Active
+# no-closed-list programs with a found page.
+PINNED = "2026-12-04, S773n 08:12Z land of item 1's paid reads at four colleges and Mission's reread"
+TESTED, RIGHT, BAND = 5111, 4552, 150
+FOUND_COLLEGES, FOUND_ACTIVE = 54, 514
 
 
 def check(ok, what):
@@ -375,7 +382,20 @@ check(len(by_college) >= 15 and abs(tot["tested"] - TESTED) <= BAND,
 check(abs(tot["right"] - RIGHT) <= BAND and tot["right"] >= 0.8 * tot["tested"],
       "the lookup finds the page the passing record was read from for %d of %d (%d on %s)"
       % (tot["right"], tot["tested"], RIGHT, PINNED))
-check(not wrong, "it finds another program's page for none: %s" % wrong[:3])
+# S773n (2026-12-04, the 08:12Z firing): one answer differs from its oracle, and the oracle is the wrong one. Antelope
+# Valley 16468 Professional Bookkeeping, A.S. Degree, has a passing record read from the certificate's page
+# (professional-bookkeeping-cert-fall-2026, the page 20149's certificate is filed on); the lookup finds the degree's
+# own page (professional-bookkeeping-as-fall-2026). Paid read 47302584683 read that page: 17 of 17 listed courses
+# placed, and the degree total fails (59-61 units against the 60 the catalog prints), so keep-better kept the passing
+# record (kept_passing.json, passes_less). The pair is pinned by both addresses: any other answer for 16468, and any
+# other program, still fails here. Hunt row hunt-programs-av-16468-filed-from-certificate-page.
+ORACLE_ON_SIBLING = {("antelope_valley", "16468",
+                      "https://avc.elumenapp.com/catalog/2026-27/program/professional-bookkeeping-as-fall-2026",
+                      "https://avc.elumenapp.com/catalog/2026-27/program/professional-bookkeeping-cert-fall-2026")}
+wrong_real = [w for w in wrong if (w[0], w[1], w[3], w[4]) not in ORACLE_ON_SIBLING]
+wrong_open_real = [w for w in wrong_open if (w[0], w[1], w[3], w[4]) not in ORACLE_ON_SIBLING]
+check(not wrong_real, "it finds another program's page for none (Antelope Valley 16468's own page aside, where the "
+                      "filed record is the one on a sibling's page): %s" % wrong_real[:3])
 # S754: a Coursedog college is held to the floor by itself. The totals' band is 150 records wide, so one college of
 # Merced's size could go unread (as it did, with Glendale, until as_read) and move neither check above. Goes red
 # with as_read() returning the filed page (Glendale 8 of 165, Merced 0 of 148) or with C.cd_page() dropping the name.
@@ -394,10 +414,13 @@ check(len(tabs) >= 2 and all(by_college[s]["right"] >= 0.8 * by_college[s]["test
 # management-certificate-achievement, which the capture files for 20357 Retail Management, so in a capture it is
 # never given. Which of the two pages is 20356's own is not judged here: no verdict is recorded for it.
 OPEN_WRONG = {("san_bernardino_valley", "22830"), ("coastline_community", "20356")}
-check({(w[0], w[1]) for w in wrong_open} <= OPEN_WRONG and len(wrong_open) <= 2,
+check({(w[0], w[1]) for w in wrong_open_real} <= OPEN_WRONG and len(wrong_open_real) <= 2,
       "with no page claimed by any other program it finds another page for two at most, San Bernardino Valley "
-      "22830 and Coastline 20356 (%s)" % [(w[0], w[1]) for w in wrong_open])
-check(tot["right_rule_a"] <= tot["right"] and tot["right_rule_a"] >= 0.95 * tot["right"] and not tot["wrong_rule_a"],
+      "22830 and Coastline 20356 (%s)" % [(w[0], w[1]) for w in wrong_open_real])
+# wrong_rule_a counts the claimed setting alone: Antelope Valley 16468's own page (ORACLE_ON_SIBLING), whose heading
+# names the degree, may count once there; nothing else may.
+check(tot["right_rule_a"] <= tot["right"] and tot["right_rule_a"] >= 0.95 * tot["right"]
+      and tot["wrong_rule_a"] <= len(wrong) - len(wrong_real),
       "rule A's heading test keeps %d of the %d right pages and files no wrong one" % (tot["right_rule_a"], tot["right"]))
 
 # ── 5. the colleges ───────────────────────────────────────────────────────────────────────────────
