@@ -6462,6 +6462,24 @@
    "hints": "4f53cda18c",
    "asked": "2026-12-02"
   },
+  "Adult and Pediatric First Aid/CPR/AED Certificate": {
+   "raw_title": "Adult and Pediatric First Aid/CPR/AED Certificate",
+   "unified_title": "First Aid, CPR, and AED Certification",
+   "issuing_agency": "American Heart Association (AHA) / American Red Cross",
+   "training_agency": null,
+   "confidence_title": 0.72,
+   "confidence_issuer": 0.7,
+   "confidence_trainer": 0.8,
+   "procedures": [
+    "brand-family",
+    "join-when-likely-one",
+    "Rule 7"
+   ],
+   "_notes": "Joined to the house First Aid/CPR/AED family. The adult-and-pediatric wording matches Red Cross's course name, and faculty may split it out if the pediatric scope matters. The issuer follows the house family; the raw title does not name an issuer.",
+   "rules": "75e72fb99f8c",
+   "hints": "4f53cda18c",
+   "asked": "2026-12-04"
+  },
   "Advanced American College English MCC8027": {
    "raw_title": "Advanced American College English MCC8027",
    "unified_title": "American College English Advanced",
@@ -6498,6 +6516,24 @@
    "rules": "e9d6bb7f8641",
    "hints": "73c6aaf7fb",
    "asked": "2026-10-31"
+  },
+  "Advanced CNC Machining": {
+   "raw_title": "Advanced CNC Machining",
+   "unified_title": "CNC Machining Advanced",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.85,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "level-words-last",
+    "Rule 5c"
+   ],
+   "_notes": "Accepted the cx hint and moved the leading level word to the end. No CCN or C-ID identity could be verified, so this is the college's course title.",
+   "rules": "75e72fb99f8c",
+   "hints": "555be60fb9",
+   "asked": "2026-12-04"
   },
   "Advanced Design and Fabrication Practices-Credit by Exam": {
    "raw_title": "Advanced Design and Fabrication Practices-Credit by Exam",
@@ -8374,6 +8410,40 @@
    "rules": "e9d6bb7f8641",
    "hints": "c4eca982b0",
    "asked": "2026-10-31"
+  },
+  "Basic CNC Lathe": {
+   "raw_title": "Basic CNC Lathe",
+   "unified_title": "Basic CNC Lathe",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.85,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c"
+   ],
+   "_notes": "Accepted the cx hint, which is the college course title from San Jose City College.",
+   "rules": "75e72fb99f8c",
+   "hints": "11ec4a9c49",
+   "asked": "2026-12-04"
+  },
+  "Basic CNC Machining/Mill": {
+   "raw_title": "Basic CNC Machining/Mill",
+   "unified_title": "Basic CNC Machining/Mill",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.85,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c"
+   ],
+   "_notes": "Accepted the cx hint, which is the college course title from San Jose City College.",
+   "rules": "75e72fb99f8c",
+   "hints": "2a4e23e4ce",
+   "asked": "2026-12-04"
   },
   "Basic Conventional Machining Concepts and Operations": {
    "raw_title": "Basic Conventional Machining Concepts and Operations",
@@ -10523,6 +10593,60 @@
    "_notes": null,
    "rules": "575c290d755b",
    "asked": "2026-10-18"
+  },
+  "CNC Operator/Programmer I": {
+   "raw_title": "CNC Operator/Programmer I",
+   "unified_title": "CNC Operator/Programmer 1",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.85,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "arabic-level-numerals",
+    "Rule 5c"
+   ],
+   "_notes": "Mended the cx hint by changing the Roman numeral I to 1.",
+   "rules": "75e72fb99f8c",
+   "hints": "1fd85106c1",
+   "asked": "2026-12-04"
+  },
+  "CNC Operator/Programmer II": {
+   "raw_title": "CNC Operator/Programmer II",
+   "unified_title": "CNC Operator/Programmer 2",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.85,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "arabic-level-numerals",
+    "Rule 5c"
+   ],
+   "_notes": "Mended the cx hint by changing the Roman numeral II to 2.",
+   "rules": "75e72fb99f8c",
+   "hints": "1b79a6a9fe",
+   "asked": "2026-12-04"
+  },
+  "CNC Programming": {
+   "raw_title": "CNC Programming",
+   "unified_title": "CNC Programming",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.85,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c"
+   ],
+   "_notes": "Accepted the cx hint. Not joined to the house family Introduction to CNC Programming, because the scope is not confirmed to be the introductory course.",
+   "rules": "75e72fb99f8c",
+   "hints": "9ed550bed5",
+   "asked": "2026-12-04"
   },
   "CPE - C++ Certified Entry Level Programmer": {
    "raw_title": "CPE - C++ Certified Entry Level Programmer",
@@ -15824,6 +15948,23 @@
    "hints": "4f53cda18c",
    "asked": "2026-10-31"
   },
+  "GD&T Measurement Machine Technology": {
+   "raw_title": "GD&T Measurement Machine Technology",
+   "unified_title": "GD&T Measurement Machine Technology",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.8,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c"
+   ],
+   "_notes": "Kept the college course title. Not folded into the house family Geometrical Dimensioning and Tolerancing, because this course adds measurement-machine content.",
+   "rules": "75e72fb99f8c",
+   "hints": "99dd8e4143",
+   "asked": "2026-12-04"
+  },
   "GISCI GISP Certification - GEOG 025": {
    "raw_title": "GISCI GISP Certification - GEOG 025",
    "unified_title": "GIS Professional (GISP) Certification",
@@ -20781,6 +20922,24 @@
    "hints": "4f53cda18c",
    "asked": "2026-11-11"
   },
+  "Industry Training Evidence for ENGR 50": {
+   "raw_title": "Industry Training Evidence for ENGR 50",
+   "unified_title": "Engineering (ENGR 50)",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.45,
+   "confidence_issuer": 0.65,
+   "confidence_trainer": 0.7,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "Rule 9"
+   ],
+   "_notes": "This is a code-only course exhibit. The Las Positas COCI title for ENGR 50 could not be verified, so the title falls back to discipline plus code for a curator lookup. Industry training evidence is treated as course credit.",
+   "rules": "75e72fb99f8c",
+   "hints": "4f53cda18c",
+   "asked": "2026-12-04"
+  },
   "Industry Training Evidence for FST 1": {
    "raw_title": "Industry Training Evidence for FST 1",
    "unified_title": "Principles of Emergency Services",
@@ -21913,6 +22072,25 @@
    "hints": "b8a1fd61d3",
    "asked": "2026-10-31"
   },
+  "Intermediate Auto MLR I & Advanced Auto MLR II (Formerly Auto MLR I & II) - Santa Ana High School": {
+   "raw_title": "Intermediate Auto MLR I & Advanced Auto MLR II (Formerly Auto MLR I & II) - Santa Ana High School",
+   "unified_title": "Automotive Maintenance & Light Repair",
+   "issuing_agency": "Santa Ana High School",
+   "training_agency": "Santa Ana High School",
+   "confidence_title": 0.72,
+   "confidence_issuer": 0.85,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "local-trainer-is-agency",
+    "high-school-rop",
+    "Rule 5f",
+    "join-when-likely-one"
+   ],
+   "_notes": "Set aside the cx hint, which kept the school name and the course levels. Santa Ana High School is the named trainer, so it becomes the issuer and the trainer. The two-course MLR bundle joins the existing house family Automotive Maintenance & Light Repair, which is already used by other high schools.",
+   "rules": "75e72fb99f8c",
+   "hints": "7ddbd3856a",
+   "asked": "2026-12-04"
+  },
   "Intermediate Automotive Collision Repair I - Credit by Exam (ACRP 4C )": {
    "raw_title": "Intermediate Automotive Collision Repair I - Credit by Exam (ACRP 4C )",
    "unified_title": "Automotive Collision Repair 1 Intermediate",
@@ -22494,6 +22672,23 @@
    "rules": "e9d6bb7f8641",
    "hints": "4f53cda18c",
    "asked": "2026-10-31"
+  },
+  "Introduction to Digital Media": {
+   "raw_title": "Introduction to Digital Media",
+   "unified_title": "Introduction to Digital Media",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.85,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c"
+   ],
+   "_notes": "Accepted the cx hint, which is the Cabrillo course title. Not joined to Introduction to Digital Media Arts, because that may be a different course.",
+   "rules": "75e72fb99f8c",
+   "hints": "275c032740",
+   "asked": "2026-12-04"
   },
   "Introduction to Digital Media High School Articulation": {
    "raw_title": "Introduction to Digital Media High School Articulation",
@@ -29473,6 +29668,41 @@
    "rules": "75e72fb99f8c",
    "hints": "9c8dbdd70c",
    "asked": "2026-11-11"
+  },
+  "Portfolio Evidence for VWT 32": {
+   "raw_title": "Portfolio Evidence for VWT 32",
+   "unified_title": "Spring Vineyard Operations",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.85,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c"
+   ],
+   "_notes": "Used the catalog hint, which is the Las Positas course title for VWT 32. Set aside the cx hint 'Evidence for VWT 32' because it is a strip artifact.",
+   "rules": "75e72fb99f8c",
+   "hints": "d228076961",
+   "asked": "2026-12-04"
+  },
+  "Portfolio Evidence for VWT 42": {
+   "raw_title": "Portfolio Evidence for VWT 42",
+   "unified_title": "Winery Operations 2",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.85,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "arabic-level-numerals",
+    "Rule 5c"
+   ],
+   "_notes": "Used the catalog hint, the course title for VWT 42, with an Arabic numeral. Set aside the cx hint because it is a strip artifact.",
+   "rules": "75e72fb99f8c",
+   "hints": "ad51b38ee0",
+   "asked": "2026-12-04"
   },
   "Portfolio Review - MULTIMD 100": {
    "raw_title": "Portfolio Review - MULTIMD 100",
