@@ -229,3 +229,113 @@ The lint (`kb/_docs_audit.py`, `kb/docs_audit/2026-12-04.md`) flags `checkpoint_
 handoff are past the count, and the full checkpoint is S773's.
 
 Mode: single (item 1: 9 records owed a land PR, 6 captures to read, 14 colleges not started; 1 stale reread; 1 outline host; 1 open PR). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$30 model estimate (not metered) + $0.36 paid reads; 06:12-07:10 UTC. Collected: 24/0 rows; outline rows 0. Substantive PRs merged: 1 (#4165, by the sweep). Waiting on COBIx: #4170 (fixes `main`, first), then #4167 at its newest head (draft until its `test` passes). Hunt rows added: 4.
+
+### The 08:12Z firing (S773n)
+
+No session was live. #4166 had moved at 07:53Z, inside the 30 minutes, but the mover was COBIx's review of the read's
+fourth slice, and the 06:12Z firing had signed off (`d-orphan-run-is-not-a-live-session-s768n`). No run was in flight.
+The dashboard run for the UTC day had already succeeded (47279712152), so none was dispatched. A light checkpoint: the
+lint, the lane `program-requirements-harvest` (NEXT (2), one sentence), memory receipt
+`kb/receipts/cpl_memory_s773n_rows_2026-12-04b.sql` (4 rows, applied and read back), the vault note, this subsection.
+
+**Mode: one session.** Counts at the start: item 1's lane (6 captures to read, 8 colleges not started); 1 stale reread
+(Mission, its runner capture filed); the outline queue's one host at *load* (Long Beach City) and 2 colleges waiting on
+an index (Reedley, Butte); 1 open PR. One program lane and one outline host: COBIx's provisional cutoff gives one
+session.
+
+**Collected, live (one SELECT at 08:15Z and at 09:17Z):** `course_outcomes` 87,605 to 90,193 (2,588 inserted);
+`program_requirement_records` 19,244 to 19,267 (23 inserted) and 27 rows replaced by De Anza's reread (its 31 rows
+carry run 47303461228).
+
+**Course outlines (step 11): Long Beach City is loaded. #4166** (`claude/slo-long_beach_city`). Read 47279910629 filed
+four complete slices: 1,381 pages wanted, 1,356 answered 200, 25 answered 404. The standing test passed 28 of 28, then
+`.load` (`host=lbcc_public`). Load 47296008734 posted and inserted 2,588 rows and skipped 34 pages with nothing to file
+(the 25 and 9 that print no outcomes); the receipt carries every inserted id and the delete that undoes them. `main`
+was merged in twice, each time for `kb/status/mid_readiness.json`: CI named it stale after the load, and the outcomes
+compare the load started then rewrote it on `main` (`8c5d8ae1`), a real conflict. `test` passed on `a18737ef`, COBIx
+cleared it and the sweep merged it. **The night's one preparation run:** Reedley's course index, run 47301412578 on
+`claude/slo-reedley`: 1,050 Active codes indexed, 722 of Reedley's 748 wanted course codes with an outline. The branch
+has no PR; the trial is the next preparation run, then Butte's index.
+
+**Item 1 and rereads: 23 records inserted at eight colleges, 27 replaced at De Anza.**
+
+| College | Capture | Paid read | Load | Inserted | Note |
+|---|---|---|---|---|---|
+| Laney | 47280383308 | 47296172773 ($0.15) | 47296595905 | 2 | 36572, 37932 Commercial Music, both pass |
+| Antelope Valley | 47280361808 | 47296165332 ($0.06) | 47296598875 | 1 | 35323, 1 of 12 listed courses placed |
+| College of the Sequoias | 47280376056 | 47296390931 ($0.07) | 47296807441 | 1 | 10048; 20064 refused at the price step |
+| Las Positas | 47280391274 | 47296356764 ($0.15) | 47296810877 | 2 | 38875, 44894: no closed list, found by the lookup at their pinned pages |
+| College of the Redwoods | 47296426528 | 47298569630 ($0.29) | 47299378180 | 5 | 08395, 18226, 30418 new; 13559, 30811 from their own certificate pages |
+| Mission (the stale reread) | 47280882512 | 47296654382 ($0.37) | 47298540374 | 5 | 06305, 41325 from their own A.S. pages; 06325, 18067, 43968 new |
+| De Anza (a reread) | 47296434428 | 47303461228 ($3.97) | 47304640938 | 4 | 31 changed pages read; reread 47304878534 replaced 27 (before-values in its receipt) |
+| Palomar | 47296464850 | 47304645287 ($0.19) | 47304924233 | 3 | 08956, 36802 new; 10888 an older filed record; 18723's reread step 47305112593 running at sign-off |
+
+Paid reads: $5.34 (the eight above and $0.09 for Antelope Valley 16468, below). Three runs ended at $0 with nothing
+sent: Antelope Valley 47302385134 (`sources_from` named the capture's first run; the filed capture carried the paid
+read's), and two more: Norco 47296176643 (30056) and Sequoias 47296169023 (20064
+named beside 10048), each refused as "no text in the capture (not_found)"; the result is explained, and Sequoias's
+second run named 10048 alone. Mission's reread step (47298760019) replaced 0: the five rows were new to the table, since
+earlier loads had skipped 06305 and 41325 as read from another program's page. Coastline, Norco, Modesto, Lake Tahoe and
+Riverside City had nothing to send. Free captures started at 08:18Z on `claude/s773n-item1-<slug>`: Redwoods, De Anza
+and Palomar (read above), Modesto 47296457138, Lake Tahoe 47296441897 and Riverside City 47296472531 (each read,
+nothing to send), and Merritt 47296449393, running at sign-off. College of the Desert is not started (robots.txt).
+
+**Why a capture drops the pins it is handed (the 06:12Z firing's open question).** `site_pinned()` in
+`kb/_program_requirements_college.py` passes over a pinned program that has no closed course list and writes no
+account, so the pin is absent from `site_pins` (null when every pin is passed over). All 7 pins absent at this firing's
+first six captures are such programs: Antelope Valley 44807, Coastline 20391, Las Positas 38875 and 44894, Norco 30096,
+30097 and 30101. The title-and-award lookup found Las Positas's two at their pinned pages. The fix changes shared
+reader code, so it goes to a follow-up PR with a second reader: account for each passed-over pin, and bind a
+no-closed-list pin on its heading at a low bar (`f-pin-passed-over-without-closed-list-s773n`).
+
+**Mission's address.** The saved address (its path says 24-25) lists 120 program pages, and the pages of programs
+revised this year end `-2026fa`: it serves fall 2026 programs. The capture's year label comes from the registry, so the
+hunt row stays until a runner read or a person confirms no separate 2026-27 link exists.
+
+**The land PR: #4171** (`claude/s773n-item1-land2`, head `e3d913a3`, draft until `test` passes): the 11 records at
+Laney, Antelope Valley, Sequoias, Las Positas and Mission, seven receipts, the hunt seeds. Two tests re-pinned:
+keep-better 1,862 to 1,864 (Laney 01166 and 38118 Music on the new Commercial Music pages, the known class), and the
+found-pages recall (38 colleges, 5,111 tested, 4,552 right; rule A keeps 4,328, 95.1%). All 180 `tests/program*_test.py`
+ran before the push. **The next firing or S773:** when `test` passes, take it out of draft and post "Ready for COBIx
+review on <head>".
+
+**Three things are not in #4171.**
+- **College of the Redwoods's five records are live and held out.** With them rule A keeps 4,370 of 4,616 right pages
+  (94.7%), under its 0.95 floor; Redwoods alone keeps 42 of 64. The floor stands. They stay on
+  `claude/s773n-item1-redwoods` with their receipt until rule A's heading test is fixed
+  (`hunt-programs-rulea-redwoods-held-land`, `f-rule-a-under-floor-with-redwoods-s773n`).
+- **De Anza's and Palomar's records and receipts** sit on `claude/s773n-item1-deanza` and
+  `claude/s773n-item1-palomar`, live, and wait for a land PR: the next firing runs the recall with each before it
+  lands them.
+- **Antelope Valley 16468** (Professional Bookkeeping, A.S.) has a passing record read from the certificate's page. Its
+  own page read with a degree-total gap (59 to 61 units against 60), so keep-better kept the filed record. The
+  found-pages test names the pair (`ORACLE_ON_SIBLING`), a judgment call written up on #4171 for COBIx.
+
+**Hunt rows (5 added, 3 rewritten; `kb/reference/area_hunt_seeds.json` on #4171, 155 to 160 rows).**
+
+| Id | What | Owner | Recheck |
+|---|---|---|---|
+| `hunt-courses-lbcc-404-pages` (new) | 25 of Long Beach City's 1,381 course pages answer 404 (ANTHC 1001, HSET 600, COSA 55) | The CPL queue (nightly) | 2026-12-11 |
+| `hunt-programs-i1read-price-refusals-s773n` (new) | Norco 30056 and Sequoias 20064 listed under `would_extract`, refused at the price step | Sky (Programs) | 2026-12-08 |
+| `hunt-courses-reedley-index-run` (new) | Reedley's index is filed on its branch; the trial is next | The CPL queue (nightly) | 2026-12-05 |
+| `hunt-programs-av-16468-filed-from-certificate-page` (new) | An A.S. record read from its certificate's page; its own page fails the degree total | Sky (Programs) | 2026-12-11 |
+| `hunt-programs-rulea-redwoods-held-land` (new) | Redwoods's five live records, held out under rule A's floor | Sky (Programs) | 2026-12-08 |
+| `hunt-programs-unlanded-item1-paid-read` (rewritten) | #4171; De Anza and Palomar to land; Merritt's capture unread; College of the Desert not started | The CPL queue (nightly) | 2026-12-05 |
+| `hunt-programs-i1read-pins-not-tried-s773n` (rewritten) | The cause, and the 9 more pins left unread | Sky (Programs) | 2026-12-08 |
+| `hunt-programs-mission-2026-27` (rewritten) | The address serves fall 2026 pages; a separate 2026-27 link is unchecked | The CPL queue (nightly) | 2026-12-11 |
+
+Until #4171 merges, these rows live on its branch; this table is their pointer.
+
+**Not reached:** steps 6 to 10 (the counts stand as the 06:12Z firing wrote them); Reedley's trial and Butte's index
+run; Merritt's capture; Saddleback's capture 46824695902 and the other `hunt-programs-unlanded-*` rows dated
+2026-12-03, which keep their rows; the follow-up PR for the passed-over pins and rule A's heading test.
+
+**Decided (yours to revise):** the 07:53Z move on #4166 was COBIx's, so the firing ran; Mission's five were read from
+the saved address, since its pages are fall 2026's; #4166 took two merges of `main` for one generated file; Redwoods's
+records stay live while held out of the land; De Anza's 31 changed pages were reread though the routine names oldest
+read first, since its capture was already filed.
+
+**Let go.** This firing held no PR subscription, check-in or artifact watch. It leaves running: Merritt's capture
+47296449393, Palomar's reread step 47305112593, and CI on #4171 and this subsection's PR.
+
+Mode: single (item 1: 6 captures to read, 8 colleges not started; 1 stale reread; 1 outline host at load; 1 open PR). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$45 model estimate (not metered) + $5.34 paid reads; 08:12-09:40 UTC. Collected: 23/27 rows; outline rows 2,588. Substantive PRs merged: 1 (#4166, by the sweep). Waiting on COBIx: #4171 @ e3d913a3 (draft until its `test` passes). Hunt rows added: 5.
