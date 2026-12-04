@@ -159,3 +159,25 @@ checkpoint: #4061 (PR 18, main merged, waiting on its verdict), #4057 (PR S, dra
   fixed by dropping it first, with a two-loads-in-one-session test.
 - **One shared `.apply` makes every migration PR collide.** #4060, #4061 and #4057 each need it the same day; the
   plan's PR 19 (a per-file `-- apply-on-merge` marker) ends that.
+
+## Merge-delay audit (Sam's session, 2026-12-03, 3:55 PM PT): no dropped sweeps, a ready trigger, a retry on unknown
+
+The audit, relayed for Sam's session, found three delays in `cobix-merge.yml` and `scripts/cobix_merge.py`. This PR
+replaces the relay in #4146 (closed).
+
+**Lessons.**
+
+- **A workflow-level concurrency group counts skipped runs.** A run whose only job its `if` skips (a session's own
+  comment, a JS tests run on a branch push) still takes the group's one pending slot and cancels the real pending run:
+  workflow_run 47223243919 was canceled at 23:00:46Z by comment run 47223249402, itself skipped, and 47 of 100 runs
+  that day ended canceled. The group now sits on the `decide` job, where a skipped job never enters it.
+- **`pull_request_target` never started on this public repository.** GitHub's default policy restricts it there, so
+  all six `ready_for_review` runs ended in startup_failure (47221242743 first, 47229575816 last). The file was fine. A
+  session's "Ready for COBIx review on <head SHA>" comment now starts the sweep; its body is read only in the job's `if`.
+- **Main going green is an event.** A held PR waits on main's JS tests, so a JS tests run on a push to main now starts
+  a sweep, beside the runs on pull requests.
+- **GitHub computes mergeability lazily.** The first read after a push often says `unknown`, and the sweep used to leave
+  that PR for the next event. `run()` now re-reads every 5 s for up to 40 s, then decides, and logs the raw state of a
+  `blocked` PR.
+- **Name the events, never the cron's minutes.** The cron is a backstop; a doc that cites its minutes as the schedule
+  tells a session to wait for a clock the events already beat.

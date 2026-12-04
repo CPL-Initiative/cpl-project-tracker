@@ -320,8 +320,9 @@ generated file that starts appearing in most PRs joins this list the same way.
 ## Fast set, full set and the COBIx merge (in session, 2026-12-01)
 
 **Live since 2026-12-03, 11:30 AM PT: the workflow merges, sessions do not.** Sam added `MERGE_BOT_TOKEN` then, and
-`cobix-merge.yml` ran live at 11:31 (`HAS_BOT` true). It sweeps at :07 and :37, after each JS tests run and after each
-cobi-cto comment, and leaves a PR whose mergeable state GitHub still reads as unknown for the next sweep. A session
+`cobix-merge.yml` ran live at 11:31 (`HAS_BOT` true). It sweeps after each cobi-cto comment, each session's "Ready for
+COBIx review on <head SHA>" comment and each JS tests run on a PR or on main, with a backstop cron; it re-reads a PR
+GitHub reads as unknown every 5 s for up to 40 s before it decides. A session
 does not merge a tracker PR (no `gh api -X PUT .../pulls/N/merge`; it would race the sweep). It posts "Ready for
 COBIx review on <head SHA>" once `test` passes on its head, and names to Sam a cleared PR the workflow holds by design:
 one with funding figures for colleges or one labeled `hold` (a migration PR merges on COBIx's No blockers, Sam, 12:59 PM PT). The session-side merge
@@ -345,17 +346,17 @@ push and the full set in the queue; no CI restart for a main-only merge; a red m
   head whose `test` passed (`scripts/pr_change_same.py`: GitHub's compare, each head's own files, previous names,
   statuses and blobs), so nothing runs and `test` passes. In practice the fast set is the data and load PRs' path; a
   code PR that registers a step in `js-tests.yml` runs full.
-- **The merge.** `cobix-merge.yml` (on a cobi-cto comment, a finished PR run, a PR leaving draft, a half-hourly
-  schedule, or dispatch) sweeps every open, ready PR on main with `scripts/cobix_merge.py` (main's copy). A PR merges, squash, pinned to its
+- **The merge.** `cobix-merge.yml` (on a cobi-cto comment, a session's "Ready for COBIx review" comment, a finished
+  JS tests run on a PR or on main, a backstop cron, or dispatch) sweeps every open, ready PR on main with `scripts/cobix_merge.py` (main's copy). A PR merges, squash, pinned to its
   head, only when: open and ready, based on main, its head in this repository, `clean`, `unstable` or `behind` (Sam, 2026-12-03; `dirty` and `blocked` hold); the GitHub
   Actions `test` check succeeded on the head; the newest cobi-cto (a User) `<!-- cobix -->` comment, never edited,
   carries one anchored line `Verdict: No blockers on <40-hex>` naming the head or one of the PR's commits the head
   only merged main into or only rebuilt the generated status files after (`Verdict: Blockers` or no verdict line holds it); no reviewer's latest review requests
   changes; no `hold` label; no funding figures for colleges. A PR under `kb/migrations/` merges the same way, COBIx having
   read its SQL (Sam, 2026-12-03, 12:59 PM PT; [the safety nets](#data-writes-the-safety-nets-sam-2026-12-01)). The
-  sweep skips a draft, and the workflow runs again when a PR leaves draft (`pull_request_target` on
-  `ready_for_review`, which runs main's scripts), so a PR COBIx cleared as a draft merges once it is marked ready
-  (S770: #4134). While main's last full JS tests run is
+  sweep skips a draft; once a session marks a PR ready, its "Ready for COBIx review on <head SHA>" comment starts
+  a sweep, so a PR COBIx cleared as a draft merges then (S770: #4134). The comment replaced a `pull_request_target`
+  trigger, which GitHub restricts on public repositories by default (merge-delay audit, 2026-12-03). While main's last full JS tests run is
   anything but a success, only a `fixes-main` PR merges, and only after a full-mode `test` on its head: `test` and
   all six `lints (N)` shards green. It reads every comment and review page first. **It merges only with `MERGE_BOT_TOKEN`** (a
   person's or an App's token with contents and pull-requests write): a merge with the built-in token starts no

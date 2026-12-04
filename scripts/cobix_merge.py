@@ -24,6 +24,10 @@ A PR merges (squash, pinned to its head SHA) when every one of these holds:
     and a full-mode `test` (all six lints shards) passed on its head.
 Anything else leaves the PR alone and says why. It reads every comment page before it decides.
 
+GitHub computes mergeability lazily: the first read of an open PR after a push often says `unknown` (or `mergeable`
+null). run() re-reads an open, ready PR every 5 s, up to 8 times (40 s), while it reads that way, then decides on
+what it has (merge-delay audit, 2026-12-03). It logs the raw state when GitHub reads a PR `blocked`.
+
 It merges only with a token that starts the push workflows on main (secret MERGE_BOT_TOKEN). A merge made with the
 built-in token starts none of them, and about thirty workflows run on a push to main (the outcomes load and the
 migration apply among them), so without that secret it decides, reports and merges nothing.
@@ -37,6 +41,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -64,6 +69,10 @@ FUNDING_PUBLIC = ("cpl_funding_public.html", "funding-model/")
 # `test` in full mode runs every lints shard; a fixes-main PR merges on a red main only when all of them succeeded on
 # its head. The count is js-tests.yml's lints matrix (tests/cobix_merge_test.py pins the two together).
 LINT_SHARDS = 6
+# GitHub's lazy mergeability (merge-delay audit, Sam's session, 2026-12-03): re-read every UNKNOWN_WAIT seconds, at
+# most UNKNOWN_TRIES times, while an open, ready PR reads `unknown` or `mergeable` null.
+UNKNOWN_TRIES = 8
+UNKNOWN_WAIT = 5
 
 
 def gh(*args):
@@ -185,8 +194,30 @@ def main_is_red(repo: str) -> bool:
     return True
 
 
-def run(repo: str, number: int, dry: bool) -> str:
-    pr = gh("repos/%s/pulls/%d" % (repo, number))
+def unsettled(pr: dict) -> bool:
+    """GitHub has not finished computing whether an open, ready PR merges. A closed PR or a draft is decided at once."""
+    if pr.get("state") != "open" or pr.get("draft"):
+        return False
+    return pr.get("mergeable_state") in ("unknown", None) or pr.get("mergeable") is None
+
+
+def read_pr(repo: str, number: int, sleep=time.sleep) -> tuple[dict, int]:
+    """The PR, re-read while GitHub's mergeability is unsettled (at most UNKNOWN_TRIES re-reads), and the re-reads
+    it took. `sleep` is injectable so a test never waits."""
+    pr, n = gh("repos/%s/pulls/%d" % (repo, number)), 0
+    while unsettled(pr) and n < UNKNOWN_TRIES:
+        sleep(UNKNOWN_WAIT)
+        pr, n = gh("repos/%s/pulls/%d" % (repo, number)), n + 1
+    return pr, n
+
+
+def run(repo: str, number: int, dry: bool, sleep=time.sleep) -> str:
+    pr, rereads = read_pr(repo, number, sleep)
+    note = ""
+    if rereads:
+        note = " [re-read %d times for mergeability: %s]" % (rereads, pr.get("mergeable_state"))
+    if pr.get("mergeable_state") == "blocked":
+        note += " [raw mergeable_state=%r mergeable=%r]" % (pr.get("mergeable_state"), pr.get("mergeable"))
     head = pr["head"]["sha"]
     runs = (gh("repos/%s/commits/%s/check-runs?per_page=100" % (repo, head)) or {}).get("check_runs", [])
     ours = [c for c in runs if (c.get("app") or {}).get("slug") == "github-actions"]
@@ -199,11 +230,11 @@ def run(repo: str, number: int, dry: bool) -> str:
     carried = lambda sha: same(compare(repo, "main", sha), compare(repo, "main", head))  # noqa: E731
     ok, why = decide(pr, test_ok, comments, files, main_is_red(repo), carried, reviews, commits, full_ok)
     if not ok:
-        return "#%d left alone: %s" % (number, why)
+        return "#%d left alone: %s%s" % (number, why, note)
     if dry:
-        return "#%d would merge: %s" % (number, why)
+        return "#%d would merge: %s%s" % (number, why, note)
     gh("-X", "PUT", "repos/%s/pulls/%d/merge" % (repo, number), "-f", "merge_method=squash", "-f", "sha=" + head)
-    return "#%d merged at %s: %s" % (number, head[:8], why)
+    return "#%d merged at %s: %s%s" % (number, head[:8], why, note)
 
 
 def open_prs(repo: str) -> list[int]:
