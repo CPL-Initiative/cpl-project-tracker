@@ -80,6 +80,26 @@ t("nearly every credit row with a CPL page on file gets ?Exhibit=, shared builde
   assert.ok(shared > 0, "no shared-builder row carries ?Exhibit=");
 });
 
+// Exam credit through the credit version of a course (noncredit chip PR C, Sam Dec 2, 2026). The failure this guards:
+// a page row that loses its COCI program (the rows carry no control number, so the join is college and title), or a
+// noncredit course that shows a credit course other than its own credit version.
+const tkey = (t) => String(t || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+t("every Cabrillo noncredit row joins its COCI program; Quickbooks reads ACCT 463 through ACCT 163", () => {
+  const nc = core.noncredit;
+  assert.ok(nc && nc._built_by === "kb/_build_adult_ed_noncredit_exam.py", "no noncredit block from its builder");
+  const cab = nc.colleges.Cabrillo.programs;
+  const rows = core.fams.flatMap((f) => f.progs.filter((p) => p[15] === "nc" && p[0] === "Cabrillo"));
+  assert.strictEqual(rows.length, 12, "Cabrillo has " + rows.length + " noncredit rows on the page");
+  for (const p of rows) assert.ok(cab.some((c) => tkey(c[0]) === tkey(p[1])), p[1] + " joins no COCI program");
+  const qb = cab.find((c) => c[0] === "Accounting for Quickbooks");
+  assert.strictEqual(qb[1], "42622");
+  const e = qb[2].find((x) => x[0] === "ACCT 463");
+  assert.deepStrictEqual(e && [e[2], e[4], e[6]], ["ACCT 163", "MAPCBEN-Q-1-001", 100]);
+  assert.ok(cab.filter((c) => c[2].length).length >= 38, "Cabrillo has fewer than 38 programs with exam credit");
+  for (const c of Object.values(nc.colleges)) for (const p of c.programs) for (const x of p[2])
+    assert.ok(x[0] && x[2] && x[0] !== x[2] && typeof x[6] === "number", p[0] + ": an exam credit line without its two courses or score");
+});
+
 (async () => {
   // one family's other credit college loses its landing entry in the copy the page reads
   const fNc = core.fams.find((x) => x.status === "adopt" && x.progs.some((p) => p[15] === "nc" && (x.credit || []).some((c) => c[0] === p[0])));
@@ -87,6 +107,8 @@ t("nearly every credit row with a CPL page on file gets ?Exhibit=, shared builde
   const dropped = fNc.credit.map((c) => c[0]).find((n) => n !== ownName && (core.landing || {})[n]);
   const coreDom = JSON.parse(JSON.stringify(core));
   if (dropped) delete coreDom.landing[dropped];
+  // one Cabrillo pair scores under 100 in the copy the page reads, so its caveat shows beside a score-100 pair
+  coreDom.noncredit.colleges.Cabrillo.programs.find((p) => p[0] === "Accounting for Quickbooks")[2].find((e) => e[0] === "ACCT 451A")[6] = 75;
   const html = fs.readFileSync(path.join(DIR, "index.html"), "utf8");
   const dom = new JSDOM(html, {
     runScripts: "dangerously", pretendToBeVisual: true, url: "https://cpl-initiative.github.io/cpl-project-tracker/library/adult-ed-cpl-starting-points/#browse",
@@ -163,6 +185,43 @@ t("nearly every credit row with a CPL page on file gets ?Exhibit=, shared builde
   }
   console.log("ok  the page filters to college noncredit and names the own college's credit (" + f.name + ")");
   pass++;
+
+  // Exam credit through the credit version of a course (noncredit chip PR C). Cabrillo's Accounting for Quickbooks
+  // lists ACCT 463 through ACCT 163 (MAPCBEN-Q-1-001), its Send a student link names that exhibit, a pair under 100
+  // reads as unconfirmed, and the college's side lists every COCI Active noncredit program.
+  {
+    w.location.hash = "#browse"; w.dispatchEvent(new w.HashChangeEvent("hashchange"));
+    seg.value = "nc"; seg.dispatchEvent(new w.Event("change"));
+    const qb = core.fams.find((x) => x.id === "quickbooks-certified-user");
+    d.querySelector('.card button.fig[data-list="cc"][data-fam="' + qb.id + '"]').click();
+    const cabRow = [...d.querySelectorAll('.bbar tbody tr[data-fam="' + qb.id + '"]')].find((tr) => tr.dataset.key === "Cabrillo");
+    assert.ok(cabRow, "the QuickBooks noncredit list has no Cabrillo row");
+    cabRow.querySelector("button.rowbtn").click();
+    const body = d.getElementById("side-body");
+    const all = [...body.querySelectorAll(".sec")].find((s) => /^All noncredit programs/.test(s.querySelector("h3").textContent));
+    assert.ok(all, "Cabrillo's side has no All noncredit programs list");
+    const cab = coreDom.noncredit.colleges.Cabrillo.programs, chips = cab.filter((p) => p[2].length);
+    assert.strictEqual(all.querySelector("h3").textContent, "All noncredit programs (" + cab.length + ")");
+    assert.match(all.textContent, new RegExp(chips.length + " of the " + cab.length + " active noncredit programs"));
+    assert.strictEqual(all.querySelectorAll("ul.ncall")[0].children.length, chips.length, "the exam-credit programs are not all listed first");
+    assert.ok(all.querySelector("details.ncmore"), "the programs with no exam credit are not set apart");
+    const prog = [...body.querySelectorAll('button.rowbtn[data-side="prog"]')].find((b) => b.textContent === "Accounting for Quickbooks");
+    assert.ok(prog, "Cabrillo's side does not list Accounting for Quickbooks");
+    prog.click();
+    await new Promise((r) => setTimeout(r, 100)); // a program's side waits on caep_details.json
+    const exam = [...body.querySelectorAll(".sec")].find((s) => s.querySelector("h3").textContent === "Exam credit through the credit version of a course");
+    assert.ok(exam, "Accounting for Quickbooks has no exam credit section");
+    const items = [...exam.querySelectorAll("ul.exam li")];
+    const q = items.find((li) => /^ACCT 463 Using QuickBooks, through ACCT 163 Using QuickBooks: QuickBooks, exhibit MAPCBEN-Q-1-001/.test(li.textContent));
+    assert.ok(q, "ACCT 463 does not read through ACCT 163, MAPCBEN-Q-1-001");
+    assert.strictEqual(q.querySelector("a.qa-link").getAttribute("href"), studentUrl(coreDom.landing.Cabrillo, "MAPCBEN-Q-1-001"));
+    assert.ok(!/hasn’t confirmed/.test(q.textContent), "a score-100 pair reads as unconfirmed");
+    const low = items.find((li) => /^ACCT 451A/.test(li.textContent));
+    assert.ok(low && /Matched by course title; the college hasn’t confirmed this match yet\./.test(low.textContent), "the pair under 100 has no caveat");
+    assert.ok(!/mirror|twin/i.test(body.textContent), "the side says mirror or twin");
+    console.log("ok  Accounting for Quickbooks lists ACCT 463 through ACCT 163 with Send a student; " + chips.length + " of " + cab.length + " Cabrillo programs");
+    pass++;
+  }
   console.log(pass + " passed");
   w.close();
 })().catch((e) => { console.error(e); process.exit(1); });
