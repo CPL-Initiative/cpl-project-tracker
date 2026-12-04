@@ -1,16 +1,23 @@
 window.CPL_PATHWAYS_ROEP = {
  "_generated_by": "kb/_build_roep_display.py",
  "_note": "Each harvested program's catalog record and its display facts: CPL in three kinds per course, the up-to figure, the gaps and the map's status. The same facts sit in program_requirement_records.display, where Sierra reads them; both carry this build stamp. Do not edit; rerun the builder.",
- "build": "099dafa7f650",
+ "build": "ac531ae34270",
  "built": "2026-11-13",
  "inputs": {
-  "records": 18995,
+  "records": 19344,
   "map_read_at": "2026-11-13",
   "registry_read_at": "2026-11-13",
   "articulations": "2026-09-03T20:19:16Z",
-  "adoption": "2026-11-29T06:24:24Z",
-  "memberships": "2026-11-29 06:20",
-  "cer": "2026-11-29T06:21:11+00:00"
+  "adoption": "2026-12-03T06:39:37Z",
+  "credit_version": "pairs v1 (COCI 2026-05-21); exhibits 2026-12-03T06:32:58",
+  "credit_version_counts": {
+   "exhibit_rows_unresolved": 4817,
+   "pairs_skipped_title_differs": {
+    "description_exact": 6
+   }
+  },
+  "memberships": "2026-12-03 06:34",
+  "cer": "2026-12-03T06:35:11+00:00"
  },
  "definitions": {
   "here": "Articulated here: the college has articulated CPL to this course. MAP holds a credit recommendation for it at this college (military, industry or exam credit), or MAP's articulated-exhibit feed names the course at this college.",
@@ -263,7 +270,7 @@ window.CPL_PATHWAYS_ROEP = {
      "arithmetic": "equal",
      "reviewer": "ok",
      "confidence_bar": {
-      "value": 60,
+      "value": 90,
       "factors": {
        "catalog_year": 100,
        "course_list_match": 67,
@@ -271,11 +278,16 @@ window.CPL_PATHWAYS_ROEP = {
        "unit_arithmetic": 100
       },
       "discounts": {},
-      "formula": "min(factors) x product(discounts), 0-100"
+      "formula": "min(factors) x product(discounts), 0-100",
+      "machine_value": 60,
+      "confirmed": {
+       "by": "a person",
+       "at": "2026-10-04"
+      }
      },
      "flags": []
     },
-    "build": "099dafa7f650",
+    "build": "ac531ae34270",
     "built": "2026-11-13"
    }
   },
@@ -848,7 +860,7 @@ window.CPL_PATHWAYS_ROEP = {
      "arithmetic": "equal",
      "reviewer": "ok",
      "confidence_bar": {
-      "value": 60,
+      "value": 90,
       "factors": {
        "catalog_year": 100,
        "course_list_match": 80,
@@ -856,11 +868,16 @@ window.CPL_PATHWAYS_ROEP = {
        "unit_arithmetic": 100
       },
       "discounts": {},
-      "formula": "min(factors) x product(discounts), 0-100"
+      "formula": "min(factors) x product(discounts), 0-100",
+      "machine_value": 60,
+      "confirmed": {
+       "by": "a person",
+       "at": "2026-10-04"
+      }
      },
      "flags": []
     },
-    "build": "099dafa7f650",
+    "build": "ac531ae34270",
     "built": "2026-11-13"
    }
   },
@@ -2371,7 +2388,7 @@ window.CPL_PATHWAYS_ROEP = {
      "arithmetic": "equal",
      "reviewer": "ok",
      "confidence_bar": {
-      "value": 60,
+      "value": 90,
       "factors": {
        "catalog_year": 100,
        "course_list_match": 100,
@@ -2379,11 +2396,16 @@ window.CPL_PATHWAYS_ROEP = {
        "unit_arithmetic": 100
       },
       "discounts": {},
-      "formula": "min(factors) x product(discounts), 0-100"
+      "formula": "min(factors) x product(discounts), 0-100",
+      "machine_value": 60,
+      "confirmed": {
+       "by": "a person",
+       "at": "2026-10-04"
+      }
      },
      "flags": []
     },
-    "build": "099dafa7f650",
+    "build": "ac531ae34270",
     "built": "2026-11-13"
    }
   },
@@ -3276,7 +3298,7 @@ window.CPL_PATHWAYS_ROEP = {
      "arithmetic": "equal",
      "reviewer": "ok",
      "confidence_bar": {
-      "value": 60,
+      "value": 90,
       "factors": {
        "catalog_year": 100,
        "course_list_match": 100,
@@ -3284,11 +3306,16 @@ window.CPL_PATHWAYS_ROEP = {
        "unit_arithmetic": 100
       },
       "discounts": {},
-      "formula": "min(factors) x product(discounts), 0-100"
+      "formula": "min(factors) x product(discounts), 0-100",
+      "machine_value": 60,
+      "confirmed": {
+       "by": "a person",
+       "at": "2026-10-04"
+      }
      },
      "flags": []
     },
-    "build": "099dafa7f650",
+    "build": "ac531ae34270",
     "built": "2026-11-13"
    }
   },
@@ -4389,7 +4416,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "099dafa7f650",
+    "build": "ac531ae34270",
     "built": "2026-11-13"
    }
   },
@@ -5291,7 +5318,7 @@ window.CPL_PATHWAYS_ROEP = {
      "arithmetic": "equal",
      "reviewer": "ok",
      "confidence_bar": {
-      "value": 60,
+      "value": 90,
       "factors": {
        "catalog_year": 100,
        "course_list_match": 100,
@@ -5299,11 +5326,16 @@ window.CPL_PATHWAYS_ROEP = {
        "unit_arithmetic": 100
       },
       "discounts": {},
-      "formula": "min(factors) x product(discounts), 0-100"
+      "formula": "min(factors) x product(discounts), 0-100",
+      "machine_value": 60,
+      "confirmed": {
+       "by": "a person",
+       "at": "2026-10-04"
+      }
      },
      "flags": []
     },
-    "build": "099dafa7f650",
+    "build": "ac531ae34270",
     "built": "2026-11-13"
    }
   },
@@ -6205,7 +6237,7 @@ window.CPL_PATHWAYS_ROEP = {
      "arithmetic": "equal",
      "reviewer": "ok",
      "confidence_bar": {
-      "value": 60,
+      "value": 90,
       "factors": {
        "catalog_year": 100,
        "course_list_match": 100,
@@ -6213,11 +6245,16 @@ window.CPL_PATHWAYS_ROEP = {
        "unit_arithmetic": 100
       },
       "discounts": {},
-      "formula": "min(factors) x product(discounts), 0-100"
+      "formula": "min(factors) x product(discounts), 0-100",
+      "machine_value": 60,
+      "confirmed": {
+       "by": "a person",
+       "at": "2026-10-04"
+      }
      },
      "flags": []
     },
-    "build": "099dafa7f650",
+    "build": "ac531ae34270",
     "built": "2026-11-13"
    }
   },
@@ -7771,7 +7808,7 @@ window.CPL_PATHWAYS_ROEP = {
      "arithmetic": "equal",
      "reviewer": "ok",
      "confidence_bar": {
-      "value": 60,
+      "value": 90,
       "factors": {
        "catalog_year": 100,
        "course_list_match": 100,
@@ -7779,11 +7816,16 @@ window.CPL_PATHWAYS_ROEP = {
        "unit_arithmetic": 100
       },
       "discounts": {},
-      "formula": "min(factors) x product(discounts), 0-100"
+      "formula": "min(factors) x product(discounts), 0-100",
+      "machine_value": 60,
+      "confirmed": {
+       "by": "a person",
+       "at": "2026-10-04"
+      }
      },
      "flags": []
     },
-    "build": "099dafa7f650",
+    "build": "ac531ae34270",
     "built": "2026-11-13"
    }
   },
@@ -8313,7 +8355,7 @@ window.CPL_PATHWAYS_ROEP = {
      "arithmetic": "equal",
      "reviewer": "ok",
      "confidence_bar": {
-      "value": 60,
+      "value": 90,
       "factors": {
        "catalog_year": 100,
        "course_list_match": 80,
@@ -8321,11 +8363,16 @@ window.CPL_PATHWAYS_ROEP = {
        "unit_arithmetic": 100
       },
       "discounts": {},
-      "formula": "min(factors) x product(discounts), 0-100"
+      "formula": "min(factors) x product(discounts), 0-100",
+      "machine_value": 60,
+      "confirmed": {
+       "by": "a person",
+       "at": "2026-10-04"
+      }
      },
      "flags": []
     },
-    "build": "099dafa7f650",
+    "build": "ac531ae34270",
     "built": "2026-11-13"
    }
   },
@@ -8670,16 +8717,16 @@ window.CPL_PATHWAYS_ROEP = {
         "colleges_n": 11
        },
        {
-        "credential": "Firefighter 1",
-        "credit": "3 hours in Fire Protection Organization",
-        "cid": "FIRE 100 X",
-        "colleges_n": 15
-       },
-       {
         "credential": "Firefighter EMT Certificate",
         "credit": "3 hours in Fire Protection Organization",
         "cid": "FIRE 100 X",
         "colleges_n": 10
+       },
+       {
+        "credential": "Firefighter 1",
+        "credit": "3 hours in Fire Protection Organization",
+        "cid": "FIRE 100 X",
+        "colleges_n": 15
        },
        {
         "credential": "Fire Fighter Paramedic Journeyperson Certificate",
@@ -9004,16 +9051,16 @@ window.CPL_PATHWAYS_ROEP = {
         "colleges_n": 11
        },
        {
-        "credential": "Firefighter 1",
-        "credit": "3 hours in Building Construction for Fire Protection",
-        "cid": "FIRE 130 X",
-        "colleges_n": 15
-       },
-       {
         "credential": "Firefighter EMT Certificate",
         "credit": "3 hours in Building Construction for Fire Protection",
         "cid": "FIRE 130 X",
         "colleges_n": 10
+       },
+       {
+        "credential": "Firefighter 1",
+        "credit": "3 hours in Building Construction for Fire Protection",
+        "cid": "FIRE 130 X",
+        "colleges_n": 15
        },
        {
         "credential": "Fire Fighter Paramedic Journeyperson Certificate",
@@ -9752,7 +9799,7 @@ window.CPL_PATHWAYS_ROEP = {
      "arithmetic": "equal",
      "reviewer": "fix",
      "confidence_bar": {
-      "value": 60,
+      "value": 90,
       "factors": {
        "catalog_year": 100,
        "course_list_match": 100,
@@ -9760,11 +9807,16 @@ window.CPL_PATHWAYS_ROEP = {
        "unit_arithmetic": 100
       },
       "discounts": {},
-      "formula": "min(factors) x product(discounts), 0-100"
+      "formula": "min(factors) x product(discounts), 0-100",
+      "machine_value": 60,
+      "confirmed": {
+       "by": "a person",
+       "at": "2026-10-04"
+      }
      },
      "flags": []
     },
-    "build": "099dafa7f650",
+    "build": "ac531ae34270",
     "built": "2026-11-13"
    }
   },
@@ -11034,7 +11086,7 @@ window.CPL_PATHWAYS_ROEP = {
      "arithmetic": "equal",
      "reviewer": "fix",
      "confidence_bar": {
-      "value": 60,
+      "value": 90,
       "factors": {
        "catalog_year": 100,
        "course_list_match": 96,
@@ -11042,11 +11094,16 @@ window.CPL_PATHWAYS_ROEP = {
        "unit_arithmetic": 100
       },
       "discounts": {},
-      "formula": "min(factors) x product(discounts), 0-100"
+      "formula": "min(factors) x product(discounts), 0-100",
+      "machine_value": 60,
+      "confirmed": {
+       "by": "a person",
+       "at": "2026-10-04"
+      }
      },
      "flags": []
     },
-    "build": "099dafa7f650",
+    "build": "ac531ae34270",
     "built": "2026-11-13"
    }
   },
@@ -11767,7 +11824,7 @@ window.CPL_PATHWAYS_ROEP = {
      "arithmetic": "equal",
      "reviewer": "ok",
      "confidence_bar": {
-      "value": 60,
+      "value": 90,
       "factors": {
        "catalog_year": 100,
        "course_list_match": 100,
@@ -11775,11 +11832,16 @@ window.CPL_PATHWAYS_ROEP = {
        "unit_arithmetic": 100
       },
       "discounts": {},
-      "formula": "min(factors) x product(discounts), 0-100"
+      "formula": "min(factors) x product(discounts), 0-100",
+      "machine_value": 60,
+      "confirmed": {
+       "by": "a person",
+       "at": "2026-10-04"
+      }
      },
      "flags": []
     },
-    "build": "099dafa7f650",
+    "build": "ac531ae34270",
     "built": "2026-11-13"
    }
   },
@@ -12132,7 +12194,7 @@ window.CPL_PATHWAYS_ROEP = {
      "arithmetic": "unstated",
      "reviewer": "ok",
      "confidence_bar": {
-      "value": 60,
+      "value": 90,
       "factors": {
        "catalog_year": 100,
        "course_list_match": 82,
@@ -12140,11 +12202,16 @@ window.CPL_PATHWAYS_ROEP = {
        "unit_arithmetic": 100
       },
       "discounts": {},
-      "formula": "min(factors) x product(discounts), 0-100"
+      "formula": "min(factors) x product(discounts), 0-100",
+      "machine_value": 60,
+      "confirmed": {
+       "by": "a person",
+       "at": "2026-10-04"
+      }
      },
      "flags": []
     },
-    "build": "099dafa7f650",
+    "build": "ac531ae34270",
     "built": "2026-11-13"
    }
   },
@@ -12467,7 +12534,7 @@ window.CPL_PATHWAYS_ROEP = {
      "arithmetic": "equal",
      "reviewer": "ok",
      "confidence_bar": {
-      "value": 60,
+      "value": 90,
       "factors": {
        "catalog_year": 100,
        "course_list_match": 100,
@@ -12475,11 +12542,16 @@ window.CPL_PATHWAYS_ROEP = {
        "unit_arithmetic": 100
       },
       "discounts": {},
-      "formula": "min(factors) x product(discounts), 0-100"
+      "formula": "min(factors) x product(discounts), 0-100",
+      "machine_value": 60,
+      "confirmed": {
+       "by": "a person",
+       "at": "2026-10-04"
+      }
      },
      "flags": []
     },
-    "build": "099dafa7f650",
+    "build": "ac531ae34270",
     "built": "2026-11-13"
    }
   },
@@ -14402,7 +14474,7 @@ window.CPL_PATHWAYS_ROEP = {
      "arithmetic": "equal",
      "reviewer": "ok",
      "confidence_bar": {
-      "value": 60,
+      "value": 90,
       "factors": {
        "catalog_year": 100,
        "course_list_match": 100,
@@ -14410,11 +14482,16 @@ window.CPL_PATHWAYS_ROEP = {
        "unit_arithmetic": 100
       },
       "discounts": {},
-      "formula": "min(factors) x product(discounts), 0-100"
+      "formula": "min(factors) x product(discounts), 0-100",
+      "machine_value": 60,
+      "confirmed": {
+       "by": "a person",
+       "at": "2026-10-04"
+      }
      },
      "flags": []
     },
-    "build": "099dafa7f650",
+    "build": "ac531ae34270",
     "built": "2026-11-13"
    }
   },
@@ -14765,7 +14842,7 @@ window.CPL_PATHWAYS_ROEP = {
      "arithmetic": "equal",
      "reviewer": "ok",
      "confidence_bar": {
-      "value": 60,
+      "value": 90,
       "factors": {
        "catalog_year": 100,
        "course_list_match": 100,
@@ -14773,11 +14850,16 @@ window.CPL_PATHWAYS_ROEP = {
        "unit_arithmetic": 100
       },
       "discounts": {},
-      "formula": "min(factors) x product(discounts), 0-100"
+      "formula": "min(factors) x product(discounts), 0-100",
+      "machine_value": 60,
+      "confirmed": {
+       "by": "a person",
+       "at": "2026-10-04"
+      }
      },
      "flags": []
     },
-    "build": "099dafa7f650",
+    "build": "ac531ae34270",
     "built": "2026-11-13"
    }
   },
@@ -15536,7 +15618,7 @@ window.CPL_PATHWAYS_ROEP = {
      "arithmetic": "equal",
      "reviewer": "ok",
      "confidence_bar": {
-      "value": 60,
+      "value": 90,
       "factors": {
        "catalog_year": 100,
        "course_list_match": 100,
@@ -15544,11 +15626,16 @@ window.CPL_PATHWAYS_ROEP = {
        "unit_arithmetic": 100
       },
       "discounts": {},
-      "formula": "min(factors) x product(discounts), 0-100"
+      "formula": "min(factors) x product(discounts), 0-100",
+      "machine_value": 60,
+      "confirmed": {
+       "by": "a person",
+       "at": "2026-10-04"
+      }
      },
      "flags": []
     },
-    "build": "099dafa7f650",
+    "build": "ac531ae34270",
     "built": "2026-11-13"
    }
   },
@@ -17208,7 +17295,7 @@ window.CPL_PATHWAYS_ROEP = {
       }
      ]
     },
-    "build": "099dafa7f650",
+    "build": "ac531ae34270",
     "built": "2026-11-13"
    }
   },
@@ -18023,7 +18110,7 @@ window.CPL_PATHWAYS_ROEP = {
      "arithmetic": "equal",
      "reviewer": "ok",
      "confidence_bar": {
-      "value": 60,
+      "value": 90,
       "factors": {
        "catalog_year": 100,
        "course_list_match": 75,
@@ -18031,11 +18118,16 @@ window.CPL_PATHWAYS_ROEP = {
        "unit_arithmetic": 100
       },
       "discounts": {},
-      "formula": "min(factors) x product(discounts), 0-100"
+      "formula": "min(factors) x product(discounts), 0-100",
+      "machine_value": 60,
+      "confirmed": {
+       "by": "a person",
+       "at": "2026-10-04"
+      }
      },
      "flags": []
     },
-    "build": "099dafa7f650",
+    "build": "ac531ae34270",
     "built": "2026-11-13"
    }
   },
@@ -19079,7 +19171,7 @@ window.CPL_PATHWAYS_ROEP = {
      "arithmetic": "equal",
      "reviewer": "ok",
      "confidence_bar": {
-      "value": 60,
+      "value": 90,
       "factors": {
        "catalog_year": 100,
        "course_list_match": 79,
@@ -19087,11 +19179,16 @@ window.CPL_PATHWAYS_ROEP = {
        "unit_arithmetic": 100
       },
       "discounts": {},
-      "formula": "min(factors) x product(discounts), 0-100"
+      "formula": "min(factors) x product(discounts), 0-100",
+      "machine_value": 60,
+      "confirmed": {
+       "by": "a person",
+       "at": "2026-10-04"
+      }
      },
      "flags": []
     },
-    "build": "099dafa7f650",
+    "build": "ac531ae34270",
     "built": "2026-11-13"
    }
   },
@@ -19869,7 +19966,7 @@ window.CPL_PATHWAYS_ROEP = {
      "arithmetic": "equal",
      "reviewer": "ok",
      "confidence_bar": {
-      "value": 60,
+      "value": 90,
       "factors": {
        "catalog_year": 100,
        "course_list_match": 92,
@@ -19877,11 +19974,16 @@ window.CPL_PATHWAYS_ROEP = {
        "unit_arithmetic": 100
       },
       "discounts": {},
-      "formula": "min(factors) x product(discounts), 0-100"
+      "formula": "min(factors) x product(discounts), 0-100",
+      "machine_value": 60,
+      "confirmed": {
+       "by": "a person",
+       "at": "2026-10-04"
+      }
      },
      "flags": []
     },
-    "build": "099dafa7f650",
+    "build": "ac531ae34270",
     "built": "2026-11-13"
    }
   },
@@ -20049,7 +20151,7 @@ window.CPL_PATHWAYS_ROEP = {
      "arithmetic": "equal",
      "reviewer": "ok",
      "confidence_bar": {
-      "value": 60,
+      "value": 90,
       "factors": {
        "catalog_year": 100,
        "course_list_match": 100,
@@ -20057,11 +20159,16 @@ window.CPL_PATHWAYS_ROEP = {
        "unit_arithmetic": 100
       },
       "discounts": {},
-      "formula": "min(factors) x product(discounts), 0-100"
+      "formula": "min(factors) x product(discounts), 0-100",
+      "machine_value": 60,
+      "confirmed": {
+       "by": "a person",
+       "at": "2026-10-04"
+      }
      },
      "flags": []
     },
-    "build": "099dafa7f650",
+    "build": "ac531ae34270",
     "built": "2026-11-13"
    }
   }
