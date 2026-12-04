@@ -2,7 +2,7 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 287,
+  "rows": 288,
   "frees": 49364,
   "frees_by_unit": {
    "CR rows": 31055,
@@ -10,7 +10,7 @@
    "colleges": 8,
    "courses": 49364,
    "credentials": 1107,
-   "other": 1401,
+   "other": 1406,
    "programs": 1434
   },
   "kinds": {
@@ -153,6 +153,10 @@
    "programs_ccsf_held": {
     "rows": 1,
     "frees": 6
+   },
+   "exhibit_no_articulated_course": {
+    "rows": 1,
+    "frees": 5
    },
    "coci_cn_confirm": {
     "rows": 1,
@@ -4794,6 +4798,35 @@
    "rank": null,
    "what_is_unreachable": null,
    "note": "suggested owner in the Programs check: Sky fix 4f (routed, not landed)"
+  },
+  {
+   "area": "exhibits",
+   "id": "hunt-exhibits-cabrillo-noncredit-no-articulated-course",
+   "key": "hunt-exhibits-cabrillo-noncredit-no-articulated-course",
+   "kind": "exhibit_no_articulated_course",
+   "college": "Cabrillo College",
+   "source": "MAP's live exhibits (statewide_data.js): each of the five exhibit records carries 0 credit recommendation lines (MAPICN-PORI1-1-001 sits in one group with MAPICN-PORI-1-001, whose own record holds Cabrillo's RT 60 line)",
+   "reason": "Cabrillo's five noncredit exhibits have no articulated course in MAP, so no noncredit or credit course can show them: CPL Pathways' chip and the Adult Ed CPL Starting Points page's exam credit through the credit version of a course both start from an articulated course. They show once MAP articulates each to a Cabrillo course.",
+   "examples": [
+    "Portrait Photography (MAPCBEN-PP-1-001)",
+    "Creative Careers Art History (MAPPRN-CCAH-1-001)",
+    "Creative Careers Theatre Art (MAPPRN-CCTA-1-001)"
+   ],
+   "note": "exhibits: Portrait Photography (MAPCBEN-PP-1-001); Creative Careers Art History (MAPPRN-CCAH-1-001); Creative Careers Theatre Art (MAPPRN-CCTA-1-001); Creative Careers Dance (MAPPRN-CCD-1-001); Principles of Radiographic Imaging (MAPICN-PORI1-1-001)",
+   "found_on": "2026-12-04",
+   "recheck_on": "2026-12-11",
+   "owner": "Exhibits (recheck MAP's articulated courses); Cabrillo's noncredit lead articulates in MAP",
+   "frees": {
+    "n": 5,
+    "what": "exhibits"
+   },
+   "actions": [
+    "Recheck statewide_data.js for a credit recommendation line on each exhibit",
+    "Do not contact colleges",
+    "Still none on 2026-12-11: keep the row and record 'outcome not recorded'"
+   ],
+   "pillar": "Collect",
+   "from": "Noncredit CPL chip PR C (docs/notes/noncredit-mirror-chip-2026-12-03.md, item 3); added by Sky"
   },
   {
    "area": "programs",
