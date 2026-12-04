@@ -9,7 +9,7 @@
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 18125,
+  "input_tokens": 18119,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 18125,
-    "output_tokens": 13204,
+    "input_tokens": 18119,
+    "output_tokens": 14060,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,43 +30,46 @@
     "model": null
    }
   ],
-  "output_tokens": 13204,
+  "output_tokens": 14060,
   "output_tokens_details": {
-   "thinking_tokens": 1922
+   "thinking_tokens": 2764
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.33658,
- "ms": 137498,
- "seconds": 137.8,
+ "cost_usd": 0.35368,
+ "ms": 96159,
+ "seconds": 96.9,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 230,
+   "placed": 232,
    "listed": 232,
-   "share": 0.991,
-   "missing": [
-    "ECON1",
-    "ECON1H"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "ECONC2002",
+     "listed": "ECON1",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "ECONC2002H",
+     "listed": "ECON1H",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 2,
-   "codes": [
-    "ECONC2002",
-    "ECONC2002H"
-   ],
-   "flagged": [
-    "ECONC2002",
-    "ECONC2002H"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
@@ -649,189 +652,189 @@
     },
     "courses": [
      {
-      "code": "C DD010G",
+      "code": "C D 10G",
       "units": 4,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "C DD010H",
+      "code": "C D 10H",
       "units": 4,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "C DD012.",
+      "code": "C D 12",
       "units": 4,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "C DD050.",
+      "code": "C D 50",
       "units": 4,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "C DD051A",
+      "code": "C D 51A",
       "units": 5,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "C DD052.",
+      "code": "C D 52",
       "units": 4,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "C DD053.",
+      "code": "C D 53",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "C DD054.",
+      "code": "C D 54",
       "units": 4,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "C DD055.",
+      "code": "C D 55",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "C DD056.",
+      "code": "C D 56",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "C DD057.",
+      "code": "C D 57",
       "units": 5,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "C DD058.",
+      "code": "C D 58",
       "units": 5,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "C DD059G",
+      "code": "C D 59G",
       "units": 4,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "C DD059H",
+      "code": "C D 59H",
       "units": 4,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "C DD060.",
+      "code": "C D 60",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "C DD061.",
+      "code": "C D 61",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "C DD063.",
+      "code": "C D 63",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "C DD064.",
+      "code": "C D 64",
       "units": 4,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "C DD067.",
+      "code": "C D 67",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "C DD068.",
+      "code": "C D 68",
       "units": 4,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "C DD070.",
+      "code": "C D 70",
       "units": 1,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "C DD071.",
+      "code": "C D 71",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "C DD072.",
+      "code": "C D 72",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "C DD073.",
+      "code": "C D 73",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "C DD074.",
+      "code": "C D 74",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "C DD075.",
+      "code": "C D 75",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "C DD090.",
+      "code": "C D 90",
       "units": 3,
       "units_max": null,
       "alternatives": [],
@@ -1065,35 +1068,35 @@
     },
     "courses": [
      {
-      "code": "E SD001.",
+      "code": "E S 1",
       "units": 4,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "E SD002.",
+      "code": "E S 2",
       "units": 4,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "E SD003.",
+      "code": "E S 3",
       "units": 4,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "E SD004.",
+      "code": "E S 4",
       "units": 4,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "E SD006.",
+      "code": "E S 6",
       "units": 4,
       "units_max": null,
       "alternatives": [],
@@ -1112,12 +1115,12 @@
     },
     "courses": [
      {
-      "code": "F/TVD010.",
+      "code": "F/TV 10",
       "units": 4,
       "units_max": null,
       "alternatives": [
        {
-        "code": "F/TVD010H",
+        "code": "F/TV 10H",
         "units": 4,
         "catalog_addition": false
        }
@@ -2124,16 +2127,19 @@
    }
   ],
   "notes": [
-   "De Anza counts quarter units. The page prints 'Major Required: 27 Credits' (recorded as total_units) and 'Total Required: 90 Units' (recorded as degree_total), plus De Anza GE or Cal-GETC and electives as needed to reach at least 90 units (electives_fill_degree true).",
-   "Each subject-area list is printed with '(0 Units)' and no per-list rule; the text does not state how the 27 units must be chosen across the lists (e.g., any combination or a distribution). Blocks are recorded as choose_units with minimum null and stated null; reviewer should verify the selection rule.",
-   "Honors versions are recorded as alternatives of their base course per the note that students receive credit for only one version. Cross-listed courses (e.g., ADMJ 3/PARA 3/POLI 13, ADMJ 10/SOC 10, PSYC 15/SOC 15, WMST 12/PSYC 12, WMST 28/SOC 28) appear in separate subject blocks; credit is given for only one version.",
-   "Child Development, Environmental Studies and Film/TV codes are printed in a garbled form (e.g., 'C DD012.', 'E SD001.', 'F/TVD010.'); recorded as printed and matched to closed-list C D, E S and F TV courses.",
-   "ECONC2002 and ECONC2002H are not in the closed list (catalog additions); closed list has ECON 1/ECON 001H for Principles of Macroeconomics.",
-   "The beginning of the text contains Bachelor of Science degree requirements unrelated to this A.A. award; ignored. The program description is cut off at the end of the text.",
-   "No program learning outcomes or careers are printed in the text."
+   "Every subject list is printed with '(0 Units)'; this looks like a placeholder, so stated is left null for each block.",
+   "The page states no per-list selection rule. It prints only 'Major Required: 27 Credits'. Each subject list is recorded as a choose_units block with minimum null; the 27 units appear to be chosen across all lists combined.",
+   "Degree total is printed as 'Total Required: 90 Units' (De Anza quarter units). It is completed with De Anza GE or Cal-GETC plus 'electives as needed to reach at least 90 units'. No GE unit figure is printed.",
+   "The text opening the excerpt (Bachelor of Science Degree Requirements, 180 quarter units) is college-wide baccalaureate boilerplate, not this A.A. award, and was ignored.",
+   "The catalog prints codes without leading zeros, e.g. ADMJ 74A, ANTH 2H, C D 10G, HIST 3AH. The closed list stores ADMJ 074A, ANTH 002H, C D 010G, HIST 03AH. These were treated as the same courses, not catalog additions.",
+   "ECONC2002 and ECONC2002H are not in the closed list and are marked as catalog additions. They appear to replace ECON 1 and ECON 001H.",
+   "Some titles differ from the closed list: AFAM 12A/12B, NAIS 12 and NAIS 31. Codes match, so these were treated as the same courses.",
+   "Honors versions are recorded as alternatives of their base course. Cross-listed courses (e.g. ADMJ 3 / PARA 3 / POLI 13) appear in separate subject lists and are kept as printed. The catalog notes that students receive credit for only one version.",
+   "No program learning outcomes or careers are printed. The program description is cut off mid-sentence at the end of the excerpt."
   ]
  },
- "extracted_run": 43072075772,
+ "extracted_run": "47303461228",
+ "catalog_year": "2026-2027",
  "reconciled": [
   {
    "field": "ge_units",
@@ -2153,6 +2159,5 @@
    "now": true,
    "words": "electives as needed to reach at least 90 units"
   }
- ],
- "read_run": "43056325121"
+ ]
 }
