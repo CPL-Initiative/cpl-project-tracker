@@ -15,7 +15,7 @@ durable note crossed the bar; the run's lessons are in `docs/ci_merge_lessons.md
 count or re-mint moved), 10 (nothing durable beyond the lessons). Done: 0 (lint), 1 (three lane files), 4, 6, 8, 11,
 12. No `## Conductor settings` block: conductor mode is retired (Sam, 2026-11-15).
 
-Spend: not available; 2026-12-04T04:20Z to 2026-12-04T05:40Z.
+Spend: not available; 2026-12-04T04:20Z to 2026-12-04T13:45Z.
 
 ## Open with the standing block (Sam, 2026-12-03)
 
@@ -31,8 +31,7 @@ Spend: not available; 2026-12-04T04:20Z to 2026-12-04T05:40Z.
 2a. **Work order (2026-11-20):** collection first, data waves before fixes; collection fixes ranked by the M-ID cards
    they unblock.
 3. **No PR commits a generated status file** (`collect_hunts.json`, `commons_data.json`, `priority_items.json`).
-4. **Merge order now:** #4164 (`claude/s773-fuzzy-fixture`, test only, Ready posted, awaiting COBIx), #4165
-   (`claude/s773-esl-ruled-wording`, draft until `test` passes, then Ready), then this checkpoint's PR.
+4. **Merge order now:** this checkpoint's PR only. #4164 and #4165 merged; no other PR was open at sign-off.
 
 ## Decisions this run
 
@@ -46,7 +45,10 @@ ruling instead of "unruled".
 #4162 (3 orphan `gaps` out of `kb/reference/area_hunt_seeds.json`; `tests/area_hunt_seeds_totals_test.py` check 4:
 every gap names a row), #4163 (`cpl_pathways.js` `CREDIT_VERSION_NEAR`), #4101 (C-ID/CCN pattern folds, S766's PR,
 merged after S773 merged `main` in at `ef2e5cee`), CPLBrain#908 (#4159's "active or approved" wording in the Adult Ed
-page source `page.html`). Lessons: `docs/ci_merge_lessons.md`, *S773*.
+page source `page.html`), #4164 (the `title_fuzzy` fixture), #4165 (the ESL dry run names Sam's item 4 ruling). The
+CPL Queue routine ran beside it as S773n (four firings, 05:12Z to 12:35Z): item 1 lands #4167, #4171, #4176, Long
+Beach City's 2,588 outline rows (#4166), rule A's San Diego CCD heading tail (#4175), a `fixes-main` (#4174); its
+night sections are in `docs/session_773_handoff.md`. Lessons: `docs/ci_merge_lessons.md`, *S773*.
 
 ## Read in order
 
@@ -57,14 +59,16 @@ page source `page.html`). Lessons: `docs/ci_merge_lessons.md`, *S773*.
 
 ## Open work, in order (the lanes' NEXT lines)
 
-1. **#4164 and #4165** through COBIx (above).
+1. **Read handoff 773's S773n night sections** (the routine's state: what is held, what hunt rows it filed).
 2. **Subjects job 6** (`common-subjects-reference`): the C4 ruling, HUMA M10AA..M10BK, M1001 and M10BH as a discipline
    ruling (Counseling/Human Services), never a `validated_at` PATCH (#3447), after checking other colleges' members for
    true Humanities; the C3 reader misses (Bakersfield "Art - ART"; Marin's 2026-27 eLumen catalog). #4101's fold jobs
    (`foldretire`, `foldlook`, `foldstale`) now show on the Courses card; check the Priority List after the next
    Commons build.
-3. **Program requirements harvest** (`program-requirements-harvest`): the second land PR for the 9 item 1 records at Mt.
-   San Antonio, Santa Ana and San Diego City; hunt rows recheck 2026-12-09; then COBIx's PR 6, PR 12, PR 16.
+3. **Program requirements harvest** (`program-requirements-harvest`, NEXT (2)): before more paid reads, read why an
+   item 1 capture drops the pins it is handed (26 of 35 absent from `site_pins` at six colleges,
+   `f-item1-capture-reports-few-pins-s773n`); College of the Redwoods's 5 records held under rule A's floor; hunt rows
+   recheck 2026-12-09; then COBIx's PR 6, PR 12, PR 16.
 4. **Commons** (`commons`): Butte's report-ID probe and objectives load through `kb/course_outline_index/.run`; CDC
    into the Commons (get Sam's words verbatim first).
 5. **Noncredit** (`nc-learning-partners`): (1) the listing, on Sam's press; (2) the CAEP inventory into the Commons;
@@ -98,7 +102,7 @@ None written (light checkpoint; the run's lessons are in the lessons doc).
 
 ## Let go
 
-The conductor drops its PR subscriptions at sign-off (#4164, #4165, this checkpoint's PR). No check-ins, no artifact
+The session drops its PR subscriptions at sign-off (this checkpoint's PR; #4162 to #4165 and #4101 already closed). No check-ins, no artifact
 watch. The COBIx watcher ends with this container.
 
 Opening line: *Greetings, you are SkyBettong (Session 774), see SkyPotoroo's handoff — `docs/session_774_handoff.md` — let's keep rolling with our queue.*
