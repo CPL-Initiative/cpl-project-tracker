@@ -415,6 +415,13 @@ jobs:
       - name: Noncredit mirror pairs
         if: matrix.shard == 2
         run: python3 tests/noncredit_mirror_pairs_test.py
+      # The noncredit mirror chip, PR B (S765; Sam approved Dec 3, 2026): the display build copies a same-title credit
+      # course's Credit-by-Exam and Mode-of-Learning-N exhibits onto the noncredit course, joined by exhibit id (never a
+      # title), each once, with the note's pins (Cabrillo ACCT 451A takes MAPCBEN-ITAB-1-001 through ACCT 151A; AP 454
+      # takes nothing). About 5 s; needs node (statewide_data.js, the live members file).
+      - name: Noncredit mirror chip (the credit version's exhibits)
+        if: matrix.shard == 2
+        run: python3 tests/noncredit_mirror_chip_test.py
       # First Light contrast lint (Session 49) — verifies the live :root in
       # both HTMLs matches the blessed spec (prototype v1.6) and measures AA
       # on worst-case backdrops. Pure-stdlib python; part of this same

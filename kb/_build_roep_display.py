@@ -352,6 +352,28 @@ ADOPT_PAGE = os.path.join(ROOT, "library", "adopt", "adopt_data.json")
 EXHIBIT_CODE = re.compile(r"^[A-Za-z0-9]+(?:-[A-Za-z0-9]+){2,}$")
 
 
+def adopt_page_codes():
+    """From the adoption page (library/adopt/adopt_data.json): each credential's CPL types in words, and per
+    (credential, college) the MAP exhibit codes that college holds under it. ({title: types}, {(title, COLLEGE): [codes]})."""
+    kinds, codes_at = {}, defaultdict(list)
+    try:
+        page = json.load(open(ADOPT_PAGE, encoding="utf-8"))
+    except (OSError, ValueError):
+        return kinds, codes_at
+    types = page.get("types") or []
+    pnames = [c[0] for c in page.get("colleges") or []]
+    for cr in page.get("credentials") or []:
+        t = cr.get("t")
+        kinds[t] = ", ".join(types[i] for i in (cr.get("y") or []) if isinstance(i, int) and 0 <= i < len(types))
+        for m in cr.get("m") or []:
+            xid = str(m[0] or "").strip()
+            if len(m) > 1 and isinstance(m[1], int) and 0 <= m[1] < len(pnames) and EXHIBIT_CODE.match(xid):
+                key = (t, norm_college(pnames[m[1]]))
+                if xid not in codes_at[key]:
+                    codes_at[key].append(xid)
+    return kinds, codes_at
+
+
 def adoption_index():
     """What each college articulated to each of its courses, from MAP's live view as the Exhibits tab reads it every
     morning (kb/exhibits_adoption.json: per credential, each articulating college's [course, recommendation] lines),
@@ -366,22 +388,7 @@ def adoption_index():
     except (OSError, ValueError):
         return {}, {}, None
     names = adoption.get("colleges") or []
-    kinds, codes_at = {}, defaultdict(list)
-    try:
-        page = json.load(open(ADOPT_PAGE, encoding="utf-8"))
-        types = page.get("types") or []
-        pnames = [c[0] for c in page.get("colleges") or []]
-        for cr in page.get("credentials") or []:
-            t = cr.get("t")
-            kinds[t] = ", ".join(types[i] for i in (cr.get("y") or []) if isinstance(i, int) and 0 <= i < len(types))
-            for m in cr.get("m") or []:
-                xid = str(m[0] or "").strip()
-                if len(m) > 1 and isinstance(m[1], int) and 0 <= m[1] < len(pnames) and EXHIBIT_CODE.match(xid):
-                    key = (t, norm_college(pnames[m[1]]))
-                    if xid not in codes_at[key]:
-                        codes_at[key].append(xid)
-    except (OSError, ValueError):
-        pass
+    kinds, codes_at = adopt_page_codes()
     here, detail = defaultdict(list), defaultdict(list)
     for ut, e in sorted((adoption.get("credentials") or {}).items()):
         for k, v in sorted((e.get("a") or {}).items(), key=lambda kv: int(kv[0])):
@@ -411,6 +418,213 @@ def adoption_index():
                         ("exhibit", exhibits[0] if len(exhibits) == 1 else None), ("title", ut), ("credential", ut),
                         ("type", kinds.get(ut) or None), ("recs", recs[:6])]))
     return here, detail, adoption.get("written_at")
+
+
+# ── the credit version of a noncredit course (PR B of the noncredit mirror chip) ─────────────────────────────────
+# Sam approved Dec 3, 2026, 1:26 PM PT (docs/notes/noncredit-mirror-chip-2026-12-03.md, section B). On Dec 2, with
+# Cabrillo's noncredit lead, he asked that a noncredit course with the same title as a credit course show the credit
+# course's Credit-by-Exam and noncredit-sourced exhibits: Cabrillo ACCT 151A shows MAPCBEN-ITAB-1-001 on Payroll
+# Accounting (40585) and ACCT 451A, the same title, showed nothing on Accounting for Payroll (42431). MAP does not yet
+# store the noncredit course as evidence, so each copy is an inferred link, flagged through_credit_version with the
+# credit course's code. Courses owns the pair table (kb/noncredit_mirror_pairs.json, PR A); this build reads it.
+MIRROR_PAIRS = os.path.join(HERE, "noncredit_mirror_pairs.json")
+STATEWIDE = os.path.join(ROOT, "statewide_data.js")
+# A pair loads only when its titles match (the page says "the same title as"). The table matches description_exact
+# and crnc_only pairs on something other than the title; those are the note's number-only, title-differs exception.
+TITLE_BASES = ("map_evidence", "sam_curated", "title_exact", "title_normalized", "title_stopwords", "title_fuzzy")
+CREDIT_BY_EXAM = "credit by exam"
+# The id letter is the fallback only where MAP's CPL Mode of Learning is blank: MAPCBEN, MAPCXN, MAPICN, MAPON, MAPPRN.
+# It disagreed with the official mode on 138 exhibits (Addendum 2, Dec 2): never a seventh MAP type.
+MODE_N_ID = re.compile(r"^MAP[A-Z]*N-", re.I)
+MODE_CODE = re.compile(r"\(([A-Z])\)\s*$")
+
+
+def learning_mode(v) -> str | None:
+    """MAP's CPL Mode of Learning as its one-letter code: 'N' or 'Noncredit, community education, and contract
+    education coursework (N)' read N; blank reads None."""
+    s = _clean(v)
+    if not s:
+        return None
+    if len(s) == 1 and s.isalpha():
+        return s.upper()
+    m = MODE_CODE.search(s.upper())
+    return m.group(1) if m else None
+
+
+def exhibit_facts(statewide: dict) -> dict:
+    """Per MAP exhibit id (upper case): its official CPL type (View_ArticulatedMAPExhibits' CPL Type Description, the
+    group key of statewide_data.js), its exhibit title, and its CPL Mode of Learning where the record carries one
+    (`mode` or `learning_mode` on exhibit_records; blank today, so the id letter decides until it lands)."""
+    out = {}
+    for g in statewide.get("exhibits") or []:
+        recs = {str(r.get("id") or "").strip().upper(): r for r in g.get("exhibit_records") or [] if isinstance(r, dict)}
+        for i in g.get("exhibit_ids") or []:
+            xid = str(i or "").strip()
+            r = recs.get(xid.upper()) or {}
+            out.setdefault(xid.upper(), {"exhibit": xid, "type": _clean(g.get("cpl_type")) or None,
+                                         "title": _clean(r.get("title")) or _clean(g.get("title")) or None,
+                                         "credential": _clean(g.get("unified_title")) or _clean(g.get("title")) or None,
+                                         "mode": learning_mode(r.get("mode") or r.get("learning_mode"))})
+    return out
+
+
+def in_scope(fact: dict):
+    """Why an exhibit copies onto the noncredit course, and on what: ('credit_by_exam', 'type') for the official type
+    Credit By Exam; ('mode_of_learning_n', 'field') where MAP's mode is N; ('mode_of_learning_n', 'id_letter') where the
+    mode is blank and the id carries the trailing N (every candidate id, where MAP's view cannot tell them apart).
+    (None, basis) otherwise."""
+    if str(fact.get("type") or "").strip().lower() == CREDIT_BY_EXAM:
+        return "credit_by_exam", "type"
+    if fact.get("mode"):
+        return ("mode_of_learning_n" if fact["mode"] == "N" else None), "field"
+    ids = [fact["exhibit"]] if fact.get("exhibit") else list(fact.get("candidates") or [])
+    return ("mode_of_learning_n" if ids and all(MODE_N_ID.match(str(i)) for i in ids) else None), "id_letter"
+
+
+def copy_key(fact: dict) -> str:
+    """One exhibit, once: its id, or for an exhibit whose id MAP's view cannot tell apart, its credential."""
+    return str(fact.get("exhibit") or "").upper() or "~" + fold_label(fact.get("credential") or fact.get("title") or "")
+
+
+def exhibit_course_index(statewide: dict, codes_at: dict, feed_detail: dict, facts: dict):
+    """The exhibits MAP articulated to each course at each college, joined by ExhibitID (never by a title). The dated
+    articulation feed (kb/coci_articulations.json) names exhibit, college and course on one row. MAP's live view
+    (statewide_data.js: each exhibit group's credit_recs and, per college, the lines it articulated) gives the course
+    for the group's only id, or the one id the adoption page names for that college under the credential. Where a
+    group holds several ids and nothing names the college's, the course still loads (load, don't hold), its id left
+    blank with the candidates beside it and the flag exhibit_id_not_told_apart; the Get credit bar then opens the
+    landing page alone. Returns ({(COLLEGE, ck): [fact]}, that count of (group, college) rows)."""
+    idx, seen, unresolved = defaultdict(list), defaultdict(set), 0
+
+    def add(key, f, recs):
+        if not f or copy_key(f) in seen[key]:
+            return
+        seen[key].add(copy_key(f))
+        row = dict(f)
+        row["recs"] = [x for x in recs if x][:6]
+        idx[key].append(row)
+
+    for key, rows in sorted(feed_detail.items()):
+        for d in rows:
+            xid = str(d.get("exhibit") or "").strip()
+            if not xid:
+                continue
+            f = facts.get(xid.upper()) or {"exhibit": xid, "type": d.get("type"), "title": d.get("title"),
+                                           "credential": d.get("credential"), "mode": None}
+            add(key, f, d.get("recs") or [])
+    for g in statewide.get("exhibits") or []:
+        ids = [str(i).strip() for i in g.get("exhibit_ids") or [] if str(i or "").strip()]
+        recs = g.get("credit_recs") or []
+        for college, ix in sorted((g.get("adopter_rec_idx") or {}).items()):
+            nc = norm_college(college)
+            if len(ids) == 1:
+                own = ids
+            else:
+                named = {x.upper() for x in codes_at.get((g.get("unified_title"), nc)) or []}
+                own = [i for i in ids if i.upper() in named]
+            by_course = defaultdict(list)
+            for i in ix:
+                if isinstance(i, int) and 0 <= i < len(recs):
+                    code = file_code(str(recs[i].get("course") or "").strip())
+                    if code and re.search(r"\d", code):
+                        by_course[ck(code)].append(_clean(recs[i].get("credit")))
+            if len(own) == 1:
+                for c, lines in sorted(by_course.items()):
+                    add((nc, c), facts.get(own[0].upper()), lines)
+                continue
+            unresolved += 1
+            cands = own or ids
+            modes = {(facts.get(i.upper()) or {}).get("mode") for i in cands}
+            blank = OrderedDict([("exhibit", None), ("type", _clean(g.get("cpl_type")) or None),
+                                 ("title", _clean(g.get("title")) or None),
+                                 ("credential", _clean(g.get("unified_title")) or _clean(g.get("title")) or None),
+                                 ("mode", modes.pop() if len(modes) == 1 else None), ("candidates", cands)])
+            for c, lines in sorted(by_course.items()):
+                if any(i.upper() in seen[(nc, c)] for i in cands):
+                    continue  # the feed already names which of them this course holds
+                add((nc, c), blank, lines)
+    return idx, unresolved
+
+
+def load_band_flags(score) -> list:
+    """The chip's load bands (note, section B): 90+ loads as it is; 70-89 loads with a flag; below 70 loads with the
+    low-confidence flag. Nothing is held."""
+    s = score or 0
+    return [] if s >= 90 else ["match_score_70_89"] if s >= 70 else ["low_confidence"]
+
+
+def mirror_copies(pairs: list, idx: dict):
+    """Per noncredit course (COLLEGE, ck): the credit version's in-scope exhibits, each once. Pairs are read best
+    score first, so an exhibit two credit courses share copies through the stronger pair. Returns (copies, skipped:
+    {reason: pairs}) where a skipped pair is one whose credit course holds an in-scope exhibit."""
+    out, seen, skipped = defaultdict(list), defaultdict(set), defaultdict(int)
+    for r in sorted(pairs, key=lambda r: (-(r.get("score") or 0), r.get("pair_id") or "")):
+        credit = idx.get((norm_college(r.get("college")), ck(r.get("credit_code") or ""))) or []
+        scoped = [(f, in_scope(f)) for f in credit]
+        scoped = [(f, why) for f, why in scoped if why[0]]
+        if not scoped:
+            continue
+        if r.get("match_basis") not in TITLE_BASES:
+            skipped[r.get("match_basis") or "no_basis"] += 1
+            continue
+        key = (norm_college(r.get("college")), ck(r.get("nc_code") or ""))
+        for f, (why, basis) in scoped:
+            if copy_key(f) in seen[key]:
+                continue
+            seen[key].add(copy_key(f))
+            flags = ["through_credit_version"] + load_band_flags(r.get("score"))
+            if not f.get("exhibit"):
+                flags.append("exhibit_id_not_told_apart")
+            row = OrderedDict([
+                ("exhibit", f.get("exhibit")), ("title", f.get("title")),
+                ("credential", f.get("credential") or f.get("title")),
+                ("type", f.get("type")), ("recs", f.get("recs") or []),
+                ("flags", flags + list(r.get("flags") or [])),
+                ("credit_course", r.get("credit_code")), ("credit_title", r.get("credit_title")),
+                ("pair_id", r.get("pair_id")), ("pair_score", r.get("score")), ("match_basis", r.get("match_basis")),
+                ("copied_because", why), ("mode_from", basis)])
+            if f.get("candidates"):
+                row["candidates"] = list(f["candidates"])
+            out[key].append(row)
+    return out, dict(skipped)
+
+
+def merge_copies(exhibits: list, labels: dict, here_set: set, copies: list) -> list:
+    """Put the credit version's exhibits after the course's own, once each: an exhibit the course already holds (by id,
+    by any candidate id, or by its credential) is never counted again. Returns the copies added."""
+    held = {str(d.get("exhibit") or "").upper() for d in exhibits if d.get("exhibit")}
+    added = []
+    for c in copies:
+        ids = [c["exhibit"]] if c.get("exhibit") else list(c.get("candidates") or [])
+        if any(str(i).upper() in held for i in ids) or fold_label(c.get("credential") or "") in here_set:
+            continue
+        held.update(str(i).upper() for i in ids)
+        exhibits.append(c)
+        labels.setdefault(c.get("credential") or c.get("title") or c.get("exhibit"), True)
+        added.append(c)
+    return added
+
+
+def mirror_index(feed_detail: dict):
+    """Read the pair table and MAP's live exhibits, and return (copies by noncredit course, the inputs stamp, the
+    counts the receipt reports)."""
+    # Both are committed inputs on main: a missing or unreadable one fails the build, never an empty chip set.
+    try:
+        table = json.load(open(MIRROR_PAIRS, encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise RuntimeError("the credit-version pair table %s is missing or unreadable (%s)"
+                           % (os.path.relpath(MIRROR_PAIRS, ROOT), exc))
+    if not os.path.exists(STATEWIDE):
+        raise RuntimeError("MAP's exhibits %s are missing; the credit-version copies need them"
+                           % os.path.relpath(STATEWIDE, ROOT))
+    statewide = load_js_object(STATEWIDE, "CPL_STATEWIDE")
+    facts = exhibit_facts(statewide)
+    _, codes_at = adopt_page_codes()
+    idx, unresolved = exhibit_course_index(statewide, codes_at, feed_detail, facts)
+    copies, skipped = mirror_copies(table.get("rows") or [], idx)
+    stamp = "pairs v%s (COCI %s); exhibits %s" % (table.get("version"), table.get("coci_snapshot"),
+                                                 statewide.get("generated_at"))
+    return copies, stamp, {"exhibit_rows_unresolved": unresolved, "pairs_skipped_title_differs": skipped}
 
 
 # Words a recommendation and a course title share by field, never by form.
@@ -1026,6 +1240,7 @@ def build() -> dict:
                if isinstance(v, dict) and v.get("unified_title")}
     feed_here, by_identity, feed_stamp, feed_detail = articulation_index(ident)
     adopt_here, adopt_detail, adoption_at = adoption_index()
+    mirror, mirror_at, mirror_counts = mirror_index(feed_detail)
     second = second_courses()
     statewide = statewide_cid_index()
     adopters, cer_at = cer_adopters()
@@ -1104,7 +1319,10 @@ def build() -> dict:
                     for t in added:
                         labels.setdefault(t, True)
                     here_set = {fold_label(t) for t in labels} | {fold_label(unified[t]) for t in labels if t in unified}
-                    if mr.get("recs") or labels:
+                    # The credit version's exhibits (PR B): a credential the course already holds keeps its own line.
+                    copies = [c for c in mirror.get((norm_college(college), k), [])
+                              if fold_label(c["credential"]) not in here_set]
+                    if mr.get("recs") or labels or copies:
                         # The exhibits articulated here, for the CPL count and its drill-down (Sam,
                         # 2026-10-10: "the number should be the count of exhibits articulated to the
                         # course"): MAP's credit recommendations by title, then the feed's exhibits
@@ -1130,11 +1348,15 @@ def build() -> dict:
                         # the feed's named exhibits more often than not: Cerritos's HED 100 carries
                         # one of each for Basic Military Training. They count only past the feed's.
                         untitled = max(0, (mr.get("untitled_exhibits") or 0) - fed)
-                        entry["here"] = {"recs": mr.get("recs") or 0, "credentials_n": len(labels),
-                                         "credentials": list(labels)[:4],
-                                         "exhibits_n": len(exhibits) + untitled,
-                                         "untitled_n": untitled,
-                                         "exhibits": exhibits[:40]}
+                        copies = merge_copies(exhibits, labels, here_set, copies)
+                        if exhibits or untitled or mr.get("recs") or labels:
+                            entry["here"] = {"recs": mr.get("recs") or 0, "credentials_n": len(labels),
+                                             "credentials": list(labels)[:4],
+                                             "exhibits_n": len(exhibits) + untitled,
+                                             "untitled_n": untitled,
+                                             "exhibits": exhibits[:40]}
+                            if copies:
+                                entry["here"]["through_credit_version_n"] = len(copies)
                     # could adopt
                     pooled, shown = defaultdict(set), {}
                     for i in ids:
@@ -1273,6 +1495,9 @@ def build() -> dict:
         ("registry_read_at", registry.get("_read_at")),
         ("articulations", feed_stamp),
         ("adoption", adoption_at),
+        ("credit_version", mirror_at),
+        # what the copies left unresolved or unloaded, so a display run can be checked against the receipt
+        ("credit_version_counts", mirror_counts),
         ("memberships", ident.generated_at),
         ("cer", cer_at),
     ])
