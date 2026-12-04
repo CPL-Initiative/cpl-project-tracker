@@ -101,7 +101,7 @@
   "2026-12-01": 4.51,
   "2026-12-02": 1.91,
   "2026-12-03": 3.02,
-  "2026-12-04": 0.83
+  "2026-12-04": 5.28
  },
  "runner_runs": {
   "38322747831": {
@@ -1834,9 +1834,24 @@
    "usd": 0.37,
    "day": "2026-12-04"
   },
+  "47298569630": {
+   "college": "college_of_the_redwoods",
+   "usd": 0.29,
+   "day": "2026-12-04"
+  },
   "47302584683": {
    "college": "antelope_valley",
    "usd": 0.09,
+   "day": "2026-12-04"
+  },
+  "47303461228": {
+   "college": "de_anza",
+   "usd": 3.97,
+   "day": "2026-12-04"
+  },
+  "47304645287": {
+   "college": "palomar",
+   "usd": 0.19,
    "day": "2026-12-04"
   }
  },
@@ -1868,9 +1883,9 @@
    "sessions": 5,
    "not_available": 0,
    "tags": {
-    "curation": 136.0,
+    "collection": 256.0,
     "infrastructure": 109.9,
-    "collection": 256.0
+    "curation": 136.0
    },
    "untagged_usd": 0.0,
    "estimate_usd": 288.0
