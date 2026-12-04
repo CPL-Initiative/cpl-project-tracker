@@ -377,7 +377,10 @@ def row_course(root):
                            % (fmt(fr.get("needs_review", 0)), fmt(fr.get("needs_repair", 0)), fmt(fr.get("not_ready", 0))),
                   "open": tab}],
         "tests": ["scored by the auditor"],
-        "issues": [
+        # A known issue with nothing in it is not an issue (as on the Subjects row): once every description doubt card
+        # is ruled (Sam's rulings through 2026-12-03 left 0), that line leaves the card, never a bare zero; the doubt
+        # file keeps the measure.
+        "issues": [i for i in [
             {"n": tags.get("seed_untouched_discipline"), "words": "common courses (cards) carry a discipline no seed has touched, capped at %s" % (cap["n"] if cap["n"] is not None else "0.79"),
              "owner": "the Common Subjects reference", "carry": "no_procedure", "open": "#coci-lookup/list/seedless"},
             # The queue counts the description's cards alone: TOP is no person's item (Sam, 2026-11-04). The job also
@@ -392,7 +395,7 @@ def row_course(root):
             # TOP disagreement as those are input unchecked by colleges. CIP from the COCI programs records should be
             # more dependable"; Rule 7, TOP is last in line). The count stays in facts.tags for the Progress page.
             {"n": tags.get("blank_description"), "words": "common courses (cards) with a blank catalog description", "owner": "the colleges' COCI entries", "carry": "routine", "open": "#coci-lookup/list/nodesc"},
-        ],
+        ] if i.get("n") != 0],
         "procedures": procedures,
         "machine": {"what": "the auditor", "at": A.get("_generated_at"), "every_hours": 24},
         "facts": {"total": st["total_cards"], "ready": fr.get("ready", 0), "needs_review": fr.get("needs_review", 0),

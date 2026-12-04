@@ -1,402 +1,25 @@
 {
  "_about": "The Courses List's Discipline in doubt job (#coci-lookup/list/doubt), written by kb/_ccr_seed_recheck_dryrun.py --doubt. Each card's description points to another discipline, or TOP alone does. A person rules on each in the List's side panel and says why; a reason marked for similar cards is a proposed procedure (kb/ccr_procedures.json). Read-only: the ruling is the write.",
- "cards": [
-  {
-   "carried": true,
-   "colleges": 4,
-   "desc": [
-    [
-     "Recreation Administration",
-     0.1984
-    ],
-    [
-     "Kinesiology",
-     0.1449
-    ],
-    [
-     "Graphic Arts",
-     0.1187
-    ]
-   ],
-   "desc_kind": "desc_differs_clear",
-   "discipline": "Kinesiology",
-   "id": "KINE M1427",
-   "members": 4,
-   "title": "Foundations of Coaching",
-   "verdict": "for_a_curator",
-   "votes": {},
-   "why": [
-    "description"
-   ]
-  },
-  {
-   "carried": true,
-   "colleges": 3,
-   "desc": [
-    [
-     "Health",
-     0.3022
-    ],
-    [
-     "Kinesiology",
-     0.2428
-    ],
-    [
-     "Health Care Ancillaries",
-     0.1676
-    ]
-   ],
-   "desc_kind": "desc_differs_clear",
-   "discipline": "Kinesiology",
-   "id": "KINE M1542",
-   "members": 3,
-   "title": "Athletic Training: Injury Prevention, Evaluation and Care",
-   "verdict": "for_a_curator",
-   "votes": {},
-   "why": [
-    "description"
-   ]
-  },
-  {
-   "carried": true,
-   "colleges": 3,
-   "desc": [
-    [
-     "Health",
-     0.2363
-    ],
-    [
-     "Kinesiology",
-     0.1548
-    ],
-    [
-     "Fire Technology",
-     0.1149
-    ]
-   ],
-   "desc_kind": "desc_differs_clear",
-   "discipline": "Kinesiology",
-   "id": "KINE M1801",
-   "members": 4,
-   "title": "Lifeguarding",
-   "verdict": "for_a_curator",
-   "votes": {},
-   "why": [
-    "description"
-   ]
-  },
-  {
-   "colleges": 2,
-   "desc": [
-    [
-     "Health",
-     0.301
-    ],
-    [
-     "Respiratory Technologies",
-     0.1031
-    ],
-    [
-     "Health Care Ancillaries",
-     0.0765
-    ]
-   ],
-   "desc_kind": "desc_differs_clear",
-   "discipline": "Kinesiology",
-   "id": "KINE M1108",
-   "members": 3,
-   "title": "Pediatric CPR and AED",
-   "verdict": "for_a_curator",
-   "votes": {},
-   "why": [
-    "description"
-   ]
-  },
-  {
-   "carried": true,
-   "colleges": 2,
-   "desc": [
-    [
-     "Recreation Administration",
-     0.224
-    ],
-    [
-     "Kinesiology",
-     0.1343
-    ],
-    [
-     "Learning Assistance or Learning Skills",
-     0.1022
-    ]
-   ],
-   "desc_kind": "desc_differs_clear",
-   "discipline": "Kinesiology",
-   "id": "KINE M1205",
-   "members": 2,
-   "title": "Principles and Theory of Athletic Coaching",
-   "verdict": "for_a_curator",
-   "votes": {},
-   "why": [
-    "description"
-   ]
-  },
-  {
-   "carried": true,
-   "colleges": 2,
-   "desc": [
-    [
-     "Health",
-     0.221
-    ],
-    [
-     "Health Care Ancillaries",
-     0.1607
-    ],
-    [
-     "Kinesiology",
-     0.1556
-    ]
-   ],
-   "desc_kind": "desc_differs_clear",
-   "discipline": "Kinesiology",
-   "id": "KINE M1470",
-   "members": 2,
-   "title": "Introduction to CPR and First Aid for Coaches",
-   "verdict": "for_a_curator",
-   "votes": {},
-   "why": [
-    "description"
-   ]
-  },
-  {
-   "colleges": 2,
-   "desc": [
-    [
-     "Health",
-     0.2566
-    ],
-    [
-     "Fire Technology",
-     0.0869
-    ],
-    [
-     "Art",
-     0.081
-    ]
-   ],
-   "desc_kind": "desc_differs_clear",
-   "discipline": "Kinesiology",
-   "id": "KINE M1476",
-   "members": 2,
-   "title": "CPR, First Aid, and Emergencies",
-   "verdict": "for_a_curator",
-   "votes": {},
-   "why": [
-    "description"
-   ]
-  },
-  {
-   "colleges": 2,
-   "desc": [
-    [
-     "Recreation Administration",
-     0.1816
-    ],
-    [
-     "Kinesiology",
-     0.1147
-    ],
-    [
-     "Older Adults: Noncredit",
-     0.0932
-    ]
-   ],
-   "desc_kind": "desc_differs_clear",
-   "discipline": "Kinesiology",
-   "id": "KINE M1519",
-   "members": 2,
-   "title": "Sport Ethics",
-   "verdict": "for_a_curator",
-   "votes": {},
-   "why": [
-    "description"
-   ]
-  },
-  {
-   "colleges": 2,
-   "desc": [
-    [
-     "Physical Education Disabled Students",
-     0.2678
-    ],
-    [
-     "Kinesiology",
-     0.2037
-    ],
-    [
-     "Health Information Technology",
-     0.1046
-    ]
-   ],
-   "desc_kind": "desc_differs_clear",
-   "discipline": "Kinesiology",
-   "id": "KINE M1736",
-   "members": 2,
-   "title": "Personal Trainer Instructor",
-   "verdict": "for_a_curator",
-   "votes": {},
-   "why": [
-    "description"
-   ]
-  },
-  {
-   "carried": true,
-   "colleges": 2,
-   "desc": [
-    [
-     "Recreation Administration",
-     0.2022
-    ],
-    [
-     "Kinesiology",
-     0.13
-    ],
-    [
-     "Equine Science",
-     0.0898
-    ]
-   ],
-   "desc_kind": "desc_differs_clear",
-   "discipline": "Kinesiology",
-   "id": "KINE M1883",
-   "members": 2,
-   "title": "Theories & Techniques of Coaching Sports",
-   "verdict": "for_a_curator",
-   "votes": {},
-   "why": [
-    "description"
-   ]
-  },
-  {
-   "colleges": 2,
-   "desc": [
-    [
-     "Health",
-     0.3212
-    ],
-    [
-     "Art",
-     0.1238
-    ],
-    [
-     "Respiratory Technologies",
-     0.1065
-    ]
-   ],
-   "desc_kind": "desc_differs_clear",
-   "discipline": "Kinesiology",
-   "id": "KINE M9001",
-   "members": 3,
-   "title": "Adult CPR and AED",
-   "verdict": "for_a_curator",
-   "votes": {},
-   "why": [
-    "description"
-   ]
-  },
-  {
-   "colleges": 2,
-   "desc": [
-    [
-     "Health",
-     0.3047
-    ],
-    [
-     "Health Care Ancillaries",
-     0.1764
-    ],
-    [
-     "Fire Technology",
-     0.168
-    ]
-   ],
-   "desc_kind": "desc_differs_clear",
-   "discipline": "Kinesiology",
-   "id": "KINE M9026",
-   "members": 4,
-   "title": "Aquatic First Aid/CPR/AED for Lifeguard Rescue Non-Credit",
-   "verdict": "for_a_curator",
-   "votes": {},
-   "why": [
-    "description"
-   ]
-  },
-  {
-   "colleges": 1,
-   "desc": [
-    [
-     "Physical Education Disabled Students",
-     0.3453
-    ],
-    [
-     "Kinesiology",
-     0.2482
-    ],
-    [
-     "Health and Safety: Noncredit",
-     0.1811
-    ]
-   ],
-   "desc_kind": "desc_differs_clear",
-   "discipline": "Kinesiology",
-   "id": "KINE M1282",
-   "members": 2,
-   "title": "Advanced Core Balance and Fitness",
-   "verdict": "for_a_curator",
-   "votes": {},
-   "why": [
-    "description"
-   ]
-  },
-  {
-   "carried": true,
-   "colleges": 1,
-   "desc": [
-    [
-     "Physical Education Disabled Students",
-     0.3069
-    ],
-    [
-     "Kinesiology",
-     0.2483
-    ],
-    [
-     "Respiratory Technologies",
-     0.1136
-    ]
-   ],
-   "desc_kind": "desc_differs_clear",
-   "discipline": "Kinesiology",
-   "id": "KINE M1956",
-   "members": 2,
-   "title": "Functional Fitness Training Modes",
-   "verdict": "for_a_curator",
-   "votes": {},
-   "why": [
-    "description"
-   ]
-  }
- ],
+ "cards": [],
  "counts": {
-  "carried": 7,
-  "description": 14,
-  "settled": 19,
+  "carried": 0,
+  "description": 0,
+  "settled": 34,
   "top_only": 0
  },
  "discipline": "Kinesiology",
- "generated_at": "2026-12-03T06:41:01Z",
+ "generated_at": "2026-12-04T06:33:15Z",
  "schema": 1,
  "settled": [
+  {
+   "at": "2026-12-03",
+   "id": "KINE M1108",
+   "moved_to": "Health",
+   "title": "Pediatric CPR and AED",
+   "why": [
+    "description"
+   ]
+  },
   {
    "at": "2026-11-28",
    "id": "KINE M1142",
@@ -405,6 +28,22 @@
    "why": [
     "description",
     "top"
+   ]
+  },
+  {
+   "at": "2026-11-09",
+   "id": "KINE M1150",
+   "kept": "Kinesiology",
+   "title": "Introduction to Human Movement Anatomy",
+   "why": []
+  },
+  {
+   "at": "2026-12-03",
+   "id": "KINE M1205",
+   "kept": "Kinesiology",
+   "title": "Principles and Theory of Athletic Coaching",
+   "why": [
+    "description"
    ]
   },
   {
@@ -418,12 +57,49 @@
    ]
   },
   {
+   "at": "2026-12-03",
+   "id": "KINE M1282",
+   "kept": "Kinesiology",
+   "title": "Advanced Core Balance and Fitness",
+   "why": [
+    "description"
+   ]
+  },
+  {
    "at": "2026-06-13",
    "id": "KINE M1283",
    "merged_into": "KINE M1655",
    "title": "Beginner Hatha Chair Yoga",
    "why": [
+    "description",
     "top"
+   ]
+  },
+  {
+   "at": "2026-12-03",
+   "id": "KINE M1427",
+   "kept": "Kinesiology",
+   "title": "Foundations of Coaching",
+   "why": [
+    "description"
+   ]
+  },
+  {
+   "at": "2026-12-03",
+   "id": "KINE M1470",
+   "moved_to": "Health",
+   "title": "Introduction to CPR and First Aid for Coaches",
+   "why": [
+    "description"
+   ]
+  },
+  {
+   "at": "2026-12-03",
+   "id": "KINE M1476",
+   "moved_to": "Health",
+   "title": "CPR, First Aid, and Emergencies",
+   "why": [
+    "description"
    ]
   },
   {
@@ -436,6 +112,15 @@
    ]
   },
   {
+   "at": "2026-12-03",
+   "id": "KINE M1519",
+   "kept": "Kinesiology",
+   "title": "Sport Ethics",
+   "why": [
+    "description"
+   ]
+  },
+  {
    "at": "2026-11-09",
    "id": "KINE M1524",
    "kept": "Kinesiology",
@@ -443,6 +128,22 @@
    "why": [
     "top"
    ]
+  },
+  {
+   "at": "2026-12-03",
+   "id": "KINE M1542",
+   "kept": "Kinesiology",
+   "title": "Athletic Training: Injury Prevention, Evaluation and Care",
+   "why": [
+    "description"
+   ]
+  },
+  {
+   "at": "2026-11-28",
+   "id": "KINE M1553",
+   "kept": "Kinesiology",
+   "title": "Sport in Film",
+   "why": []
   },
   {
    "at": "2026-06-12",
@@ -493,6 +194,15 @@
    ]
   },
   {
+   "at": "2026-12-03",
+   "id": "KINE M1736",
+   "kept": "Kinesiology",
+   "title": "Personal Trainer Instructor",
+   "why": [
+    "description"
+   ]
+  },
+  {
    "at": "2026-11-28",
    "id": "KINE M1762",
    "moved_to": "Recreation Administration",
@@ -508,6 +218,15 @@
    "title": "Introduction to Sports Medicine",
    "why": [
     "top"
+   ]
+  },
+  {
+   "at": "2026-12-03",
+   "id": "KINE M1801",
+   "kept": "Kinesiology",
+   "title": "Lifeguarding",
+   "why": [
+    "description"
    ]
   },
   {
@@ -529,10 +248,10 @@
    ]
   },
   {
-   "at": "2026-07-03",
-   "id": "KINE M1862",
-   "merged_into": "KINE M1861",
-   "title": "Sport and United States Society",
+   "at": "2026-12-03",
+   "id": "KINE M1883",
+   "kept": "Kinesiology",
+   "title": "Theories & Techniques of Coaching Sports",
    "why": [
     "description"
    ]
@@ -545,6 +264,24 @@
    "why": [
     "description",
     "top"
+   ]
+  },
+  {
+   "at": "2026-12-03",
+   "id": "KINE M1956",
+   "kept": "Kinesiology",
+   "title": "Functional Fitness Training Modes",
+   "why": [
+    "description"
+   ]
+  },
+  {
+   "at": "2026-12-03",
+   "id": "KINE M9001",
+   "moved_to": "Health",
+   "title": "Adult CPR and AED",
+   "why": [
+    "description"
    ]
   },
   {
@@ -564,6 +301,15 @@
    "title": "Body Dynamics/Aging Process-Older Adults",
    "why": [
     "top"
+   ]
+  },
+  {
+   "at": "2026-12-03",
+   "id": "KINE M9026",
+   "moved_to": "Health",
+   "title": "Aquatic First Aid/CPR/AED for Lifeguard Rescue Non-Credit",
+   "why": [
+    "description"
    ]
   },
   {

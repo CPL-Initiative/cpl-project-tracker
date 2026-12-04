@@ -4,12 +4,14 @@
 "code_only":"Not applicable: every college's course on this shared course has a number but no title in the state's course list. Kept for the record; nothing to do.",
 "independent":"Not applicable: every college's course on this shared course is independent or directed study. Courses like this are set up one student at a time, so they aren't shared across colleges. Kept for the record; nothing to do.",
 "internship":"Not applicable: every college's course on this shared course is an internship or work experience. Courses like this are set up one student at a time, so they aren't shared across colleges. Kept for the record; nothing to do.",
-"mixed":"Not applicable: every college's course on this shared course is independent or directed study, an internship or work experience, or a listing with a number and no title. Kept for the record; nothing to do."
+"mixed":"Not applicable: every college's course on this shared course is independent or directed study, an internship or work experience, or a listing with a number and no title. Kept for the record; nothing to do.",
+"placeholder":"Not applicable: every college's course on this shared course is a placeholder record titled test, not a real course. Kept for the record; nothing to do."
 },
 "_course_notes":{
 "code_only":"Not applicable: the state's course list gives this course a number but no title. Kept for the record; nothing to do.",
 "independent":"Not applicable: independent or directed study. Courses like this are set up one student at a time, so they aren't shared across colleges. Kept for the record; nothing to do.",
 "internship":"Not applicable: an internship or work experience. Courses like this are set up one student at a time, so they aren't shared across colleges. Kept for the record; nothing to do.",
+"placeholder":"Not applicable: a placeholder record titled test, not a real course. Kept for the record; nothing to do.",
 "topics":"Not applicable: special or selected topics. What a course like this teaches changes from term to term, so it isn't one course shared across colleges. Kept for the record; nothing to do."
 },
 "_courses_shape":"college|control number -> [kind, title as the state's course list prints it]",
@@ -25,11 +27,11 @@
 },
 "curation":{
 "path":"kb/coci_curation.json",
-"sha256":"e045454815016b15fc23ddcee00882ebec0178c0a1d3a26b6f485585e487c7af"
+"sha256":"313e957f448c6957e07d95a1926301aaa020b7a5b233cf5a9ad04171b6613a95"
 },
 "list_members":{
 "path":"unified_courses_members.js",
-"sha256":"270ddc890303004200b80f9cec59d95dd9d14b94a12ff692a9d39f1552391b44"
+"sha256":"1e5f73a598031c34bb56c4e24fa8f6f78b1f6f71f6f697cc1905261bbb6ab74d"
 },
 "one_course_cards":{
 "path":"kb/coci_minted_singletons.json",
@@ -38,7 +40,7 @@
 },
 "_person_note":"A person reviewed this shared course{on}, and their ruling stands, so it stays in the counts. The machine's note reads: {note}",
 "_rule":"kb/_not_applicable_rule.py",
-"_rule_version":"2026-11-21.1",
+"_rule_version":"2026-12-03.1",
 "cards":{
 "ARTS M10JJ":{
 "courses":1,
@@ -554,6 +556,13 @@
 "kind":"code_only",
 "titles":[
 "E TECH  015"
+]
+},
+"INDT M90CA":{
+"courses":1,
+"kind":"placeholder",
+"titles":[
+"test"
 ]
 },
 "INTD M10AN":{
@@ -1148,11 +1157,12 @@
 }
 },
 "counts":{
-"cards":155,
+"cards":156,
 "cards_by_kind":{
 "code_only":86,
 "independent":58,
-"internship":11
+"internship":11,
+"placeholder":1
 },
 "courses":6282,
 "courses_by_kind":{
