@@ -113,9 +113,15 @@ BASE = os.path.join(ROOT, "kb", "program_requirements_college")
 # Valley, Cabrillo, Fresno City, Allan Hancock; claude/s768n-item1-land): Bakersfield joins the colleges searched, so
 # 33 colleges, 4141 tested, 3653 right (88.2%), wrong 0; rule A keeps 3522 of the 3653 (96.4%) and files no wrong one;
 # 50 colleges hold 496 Active no-closed-list programs with a found page.
-PINNED = "2026-12-03, S768n land of item 1's paid reads at six colleges"
-TESTED, RIGHT, BAND = 4141, 3653, 150
-FOUND_COLLEGES, FOUND_ACTIVE = 50, 496
+# Pinned again 2026-12-04 for the S773n land of item 1's paid reads at six more colleges (Mt. San Antonio, Santa Ana,
+# San Diego City, Foothill, Moreno Valley, Orange Coast; claude/s773n-item1-land): Orange Coast and San Diego City join
+# the colleges searched, so 35 colleges, 4644 tested, 4121 right (88.7%), wrong 0; rule A keeps 3919 of the 4121
+# (95.1%, over the 0.95 floor) and files no wrong one. San Diego City is the low one: rule A keeps 84 of its 152 right
+# pages (hunt row hunt-programs-rulea-san-diego-city). 52 colleges hold 506 Active no-closed-list programs with a found
+# page.
+PINNED = "2026-12-04, S773n land of item 1's paid reads at six more colleges"
+TESTED, RIGHT, BAND = 4644, 4121, 150
+FOUND_COLLEGES, FOUND_ACTIVE = 52, 506
 
 
 def check(ok, what):
