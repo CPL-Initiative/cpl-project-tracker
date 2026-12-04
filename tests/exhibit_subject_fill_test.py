@@ -229,8 +229,8 @@ held = {e.get("canonical_subj4") for e in json.load(open(os.path.join(ROOT, "kb"
 check(fam.get("ASE", {}).get("subject") == "AUTO", "the family table says ASE is automotive")
 check(all(f["subject"] in held for f in fam.values()), "every family subject is a Common SUBJ the reference holds")
 wf = open(os.path.join(ROOT, ".github", "workflows", "cer-procedures.yml"), encoding="utf-8").read()
-check("kb/_exhibit_subject_fill.py" in wf and "SUBJECT_FILL: ${{ inputs.subject_fill || 'preview' }}" in wf,
-      "the nightly CER run carries the fill, preview unless a dispatch turns it on")
+check("kb/_exhibit_subject_fill.py" in wf and "SUBJECT_FILL: ${{ inputs.subject_fill || 'on' }}" in wf,
+      "the nightly CER run writes the fill (Sam, 2026-12-04: let the nightly fill run); a dispatch may preview")
 check("kb/exhibit_subject_out" in wf, "the nightly run commits the fill's receipts and worklist")
 wl = json.load(open(os.path.join(ROOT, "kb", "exhibit_subject_out", "worklist.json")))
 check(isinstance(wl.get("no_subject"), int) and all("why" in i for i in wl["items"]),
