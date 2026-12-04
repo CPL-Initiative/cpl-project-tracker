@@ -2026,12 +2026,15 @@
     "portfolio review": "A portfolio review can earn credit for ",
     "standardized assessment": "This assessment can earn credit for "
   };
+  var CREDIT_VERSION_NEAR = { title_stopwords: 1, title_fuzzy: 1 };
   var CREDIT_VERSION_UNCONFIRMED = "Matched by course title; the college hasn't confirmed this match yet.";
   function creditVersionWords(e, college) {
     var cc = creditVersionOf(e);
     if (!cc) return [];
     var earns = CREDIT_VERSION_EARNS[String(e.type || "").trim().toLowerCase()] || "This exhibit can earn credit for ";
-    var out = ["This course has the same title as " + cc + " at " + college + ". " + earns + cc + "."];
+    /* A stopword or fuzzy pair's titles are close, not identical (COBIx's note on #4158): it says "nearly". */
+    var near = CREDIT_VERSION_NEAR[String(e.match_basis || "")] ? "nearly " : "";
+    var out = ["This course has " + near + "the same title as " + cc + " at " + college + ". " + earns + cc + "."];
     if (!(Number(e.pair_score) >= 100)) out.push(CREDIT_VERSION_UNCONFIRMED);
     return out;
   }

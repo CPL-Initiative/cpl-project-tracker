@@ -116,8 +116,8 @@ const sentences = (bar) => [...bar.querySelectorAll(".list .cv")].map(text);
   // Other at 75, generic title (Cuesta WELD 270B's type; Cabrillo WORK 99 / WORK 499's score): the unconfirmed line.
   const c = await render("Cabrillo College", [COPY_OTHER_GENERIC]);
   const cbar = await openBar(c);
-  check("(c) Other: Clarity's sentence", sentences(cbar)[0] ===
-    "This course has the same title as WORK 99 at Cabrillo College. This exhibit can earn credit for WORK 99.", sentences(cbar));
+  check("(c) Other, a title_stopwords pair: Clarity's sentence says nearly the same title", sentences(cbar)[0] ===
+    "This course has nearly the same title as WORK 99 at Cabrillo College. This exhibit can earn credit for WORK 99.", sentences(cbar));
   check("(d) under 100 the bar adds the unconfirmed line",
     sentences(cbar)[1] === "Matched by course title; the college hasn't confirmed this match yet.", sentences(cbar));
 
