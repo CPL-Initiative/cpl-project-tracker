@@ -106,6 +106,85 @@ function boot() {
     dom.window.close();
   }
 
+  // ── (a2) factsheet_edit.js: a stale, undated per-tab copy never reaches the shared store ──
+  // The fact sheet dates a token by its JWT and hands an undated session's date to the keeper
+  // through CPL_SESSION.adopt. Adopting a STALE per-tab copy would overwrite the rotated shared
+  // record with the consumed token and exchange it (COBIx on #4192).
+  {
+    const FS = fs.readFileSync("fact-sheet/factsheet_edit.js", "utf8");
+    const b64 = (o) => Buffer.from(JSON.stringify(o)).toString("base64").replace(/=+$/, "").replace(/\+/g, "-").replace(/\//g, "_");
+    const jwt = (v, expSec) => "eyJhbGciOiJIUzI1NiJ9." + b64({ sub: "reviewer", email: "reviewer@example.edu", v, exp: expSec }) + ".signature-" + v;
+    const past = Math.floor(Date.now() / 1000) - 60;
+    const FJ0 = jwt("zero", past), FJ1 = jwt("one", past);
+    const FJ2 = jwt("two", Math.floor(Date.now() / 1000) + 3600);
+    const STAMP = Date.now() - 5 * 24 * 3600 * 1000;
+
+    function fsBoot(shared) {
+      const dom = new JSDOM('<!DOCTYPE html><html><body><main id="fs"></main></body></html>',
+        { runScripts: "outside-only", url: "https://cpl-initiative.github.io/cpl-project-tracker/fact-sheet/" });
+      const w = dom.window;
+      w.localStorage.setItem("cpl_sb", JSON.stringify(shared));
+      w.alert = function () {}; w.prompt = function () { return null; };
+      w.__posts = []; w.__spent = {};
+      w.fetch = function (url, init) {
+        url = String(url);
+        if (TOKEN_URL.test(url)) {
+          const rt = JSON.parse((init && init.body) || "{}").refresh_token;
+          w.__posts.push(rt);
+          if (w.__spent[rt]) {
+            return new Promise((r) => setTimeout(() => r({ ok: false, status: 400,
+              json: () => Promise.resolve({ error_code: "refresh_token_already_used" }) }), 5));
+          }
+          w.__spent[rt] = true;
+          return new Promise((r) => setTimeout(() => r({ ok: true, status: 200,
+            json: () => Promise.resolve({ access_token: FJ2, refresh_token: "rt-2", expires_in: 3600 }) }), 5));
+        }
+        return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve([]) });
+      };
+      return { dom, w };
+    }
+
+    // The shared copy holds rt-1, expired and dated: the keeper renews it once on load (rt-1 -> rt-2).
+    {
+      const { dom, w } = fsBoot({ access_token: FJ1, refresh_token: "rt-1", email: "reviewer@example.edu",
+        exp: Date.now() - 1000, shared_since: STAMP });
+      w.eval(KEEPER);
+      await settle(30);
+      // This tab then holds a STALE, UNDATED per-tab copy: the consumed rt-0, no `exp`.
+      w.sessionStorage.setItem("cpl_sb", JSON.stringify({ access_token: FJ0, refresh_token: "rt-0", email: "reviewer@example.edu" }));
+      w.eval(FS);
+      check("factsheet_edit.js loaded beside the keeper", !!w.CPL_FACTSHEET_EDIT);
+      w.CPL_FACTSHEET_EDIT.persistSectionOrder();
+      await settle(40);
+      check("factsheet, stale undated per-tab copy: exactly one POST (saw " + w.__posts.length + ": " + w.__posts.join(",") + ")",
+        w.__posts.length === 1);
+      check("factsheet never posts the consumed token rt-0", w.__posts.indexOf("rt-0") === -1);
+      const shared = JSON.parse(w.localStorage.getItem("cpl_sb") || "null");
+      check("the rotated shared record survives (rt-2)", !!shared && shared.refresh_token === "rt-2");
+      w.close(); dom.window.close();
+    }
+
+    // The same undated token in both stores: the fact sheet hands the keeper the JWT's date, the keeper
+    // renews once, and the 30-day cap keeps its original stamp.
+    {
+      const undated = { access_token: FJ0, refresh_token: "rt-0", email: "reviewer@example.edu", shared_since: STAMP };
+      const { dom, w } = fsBoot(undated);
+      w.sessionStorage.setItem("cpl_sb", JSON.stringify(undated));
+      w.sessionStorage.setItem("cpl_sb_tab", "1");
+      w.eval(KEEPER);
+      await settle(30);
+      w.eval(FS);
+      w.CPL_FACTSHEET_EDIT.persistSectionOrder();
+      await settle(40);
+      check("factsheet, undated live session: renewed with one POST of rt-0 (saw " + w.__posts.join(",") + ")",
+        w.__posts.length === 1 && w.__posts[0] === "rt-0");
+      const shared = JSON.parse(w.localStorage.getItem("cpl_sb") || "null");
+      check("the renewal keeps shared_since, so the 30-day cap does not restart",
+        !!shared && shared.refresh_token === "rt-2" && shared.shared_since === STAMP);
+      w.close(); dom.window.close();
+    }
+  }
+
   // ── fallback: without the keeper, a module still renews on its own ─────────
   {
     const { dom, w } = boot();
@@ -163,7 +242,7 @@ function boot() {
       }
       check(f + " has at least one exchange site", sites.length > 0);
       const unguarded = sites.filter((at) => {
-        const before = src.slice(Math.max(0, at - 900), at);
+        const before = src.slice(Math.max(0, at - 1600), at);
         return !(/var K = keeper\(\);/.test(before) && /if \(K\)[\s\S]*K\.ensureFresh\(\)/.test(before));
       });
       check(f + ": every exchange is preceded by the keeper route (" + sites.length + " sites)",

@@ -587,6 +587,11 @@
       if (!t || !isValidJwt(t.access_token)) return false;
       var s = { access_token: t.access_token, refresh_token: t.refresh_token || null, email: jwtEmail(t.access_token) || t.email || "",
         exp: Date.now() + (parseInt(t.expires_in || "3600", 10) * 1000) };
+      // Re-dating a session must not restart MAX_SHARED_AGE_MS: keep the caller's stamp, or the shared record's
+      // when it is the same session (same refresh token). A new sign-in carries neither and is stamped afresh.
+      var prior = readShared();
+      if (t.shared_since) s.shared_since = t.shared_since;
+      else if (prior && prior.shared_since && s.refresh_token && prior.refresh_token === s.refresh_token) s.shared_since = prior.shared_since;
       write(s);
       announce(s);
       return true;
