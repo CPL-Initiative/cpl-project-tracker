@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-03",
+  "generated": "2026-12-04",
   "thresholds": {
     "always_loaded": 60000,
     "kb_note": 40000,
@@ -10,33 +10,33 @@
     "other": 150000
   },
   "summary": {
-    "files": 1646,
-    "bytes": 18869015,
-    "over_budget": 5,
+    "files": 1648,
+    "bytes": 18917714,
+    "over_budget": 7,
     "handoff_max": 771,
     "always_loaded_files": 1,
-    "always_loaded_bytes": 59702,
+    "always_loaded_bytes": 60184,
     "superseded_files": 0,
     "superseded_bytes": 0,
     "lanes": {
       "always_loaded": {
         "files": 1,
-        "bytes": 59702,
-        "over": 0
+        "bytes": 60184,
+        "over": 1
       },
       "other": {
-        "files": 178,
-        "bytes": 6581749,
+        "files": 180,
+        "bytes": 6625210,
         "over": 2
       },
       "index": {
         "files": 1,
-        "bytes": 11138,
+        "bytes": 11459,
         "over": 0
       },
       "lessons": {
         "files": 88,
-        "bytes": 2898253,
+        "bytes": 2898392,
         "over": 1
       },
       "kb_note": {
@@ -46,136 +46,150 @@
       },
       "roadmap_lane": {
         "files": 44,
-        "bytes": 560655,
-        "over": 2
+        "bytes": 562834,
+        "over": 3
       },
       "handoff": {
         "files": 720,
-        "bytes": 5760649,
+        "bytes": 5762766,
         "over": 0
       }
     },
     "by_rule": {
-      "oversized_doc": 5,
+      "oversized_doc": 7,
       "kb_note_dialect": 1,
-      "vault_heavy_path": 104,
-      "handoff_drops_active_lane": 1,
-      "esl_monthly_pass_due": 1
+      "vault_heavy_path": 105,
+      "checkpoint_overdue": 1,
+      "handoff_drops_active_lane": 1
     },
     "vault": {
-      "files": 32659,
-      "bytes": 1776257392,
-      "heavy_bytes": 1338907675,
+      "files": 32687,
+      "bytes": 1779523421,
+      "heavy_bytes": 1341745568,
       "heavy_share": 0.754,
       "ignore_filters": [
-        "wt-cp/kb/program_requirements_college",
-        "wt-cp/kb/regional_cpl_out",
-        "wt-cp/kb/unclassified_fold",
-        "wt-cp/cip_fitcheck",
-        "wt-cp/kb/course_outcomes/laccd",
-        "wt-cp/prototype/landing_page_video",
-        "wt-cp/kb/cpl_ai",
-        "wt-cp/library",
-        "wt-cp/tests",
-        "wt-cp/kb/migrations",
-        "wt-cp/tmc",
-        "wt-cp/kb/status/subject_courses",
-        "wt-cp/kb/course_outline_index",
-        "wt-cp/kb/status/statewide_code_courses",
-        "wt-cp/kb/status/commons_data_programs",
-        "wt-cp/unified_courses_member_desc.js",
-        "wt-cp/kb/coci_minted_singletons.json",
-        "wt-cp/kb/coci_minted_courses.json",
-        "wt-cp/kb/reference/coci_course_list.xlsx",
-        "wt-cp/unified_courses_details.js",
-        "wt-cp/kb/subj4_fold_out/2026-06-12/alias_map.json",
-        "wt-cp/kb/subj4_dryrun/alias_map.json",
-        "wt-cp/kb/subj4_apply/alias_map.json",
-        "wt-cp/kb/reference/cb_course_basic_fall2025.csv",
-        "wt-cp/kb/coci_minted_memberships.json",
-        "wt-cp/coci_lookup_data.js",
-        "wt-cp/prototype/noncredit_video/20261005_Noncredit_Summit_in_Motion_Narrated_v1.mp4",
-        "wt-cp/prototype/funding_video/20260926_CPL_Funding_in_Motion_Narrated_Draft_4.mp4",
-        "wt-cp/prototype/funding_video/20260930_CPL_Funding_in_Motion_Scenario_2_Narrated_Draft_7.mp4",
-        "wt-cp/prototype/funding_video/20260930_CPL_Funding_in_Motion_Scenario_2_Narrated_Draft_5.mp4",
-        "wt-cp/prototype/funding_video/20260930_CPL_Funding_in_Motion_Scenario_2_Narrated_Draft_4.mp4",
-        "wt-cp/unified_courses_standalone.js",
-        "wt-cp/kb/subj4_dryrun/collisions.json",
-        "wt-cp/unified_courses_members.js",
-        "wt-cp/prototype/funding_video/20260930_CPL_Funding_in_Motion_Scenario_2_Narrated_Draft_3.mp4",
-        "wt-cp/statewide_data.js",
-        "wt-cp/prototype/funding_video/20260926_CPL_Funding_in_Motion_Scenario_2_v13.mp4",
-        "wt-cp/kb/row_audit/latest.json",
-        "wt-cp/prototype/funding_video/20260926_CPL_Funding_in_Motion_Scenario_2_v12.mp4",
-        "wt-cp/prototype/funding_video/20260926_CPL_Funding_in_Motion_v4.mp4",
-        "wt-cp/prototype/funding_video/20260926_CPL_Funding_in_Motion_Scenario_2_v11.mp4",
-        "wt-cp/prototype/funding_video/20260926_CPL_Funding_in_Motion_Scenario_2_v10.mp4",
-        "wt-cp/prototype/noncredit_video/20261005_Noncredit_Summit_in_Motion_v1.mp4",
-        "wt-cp/unified_courses_data.js",
-        "wt-cp/kb/remint_dryrun/alias_map.json",
-        "wt-cp/kb/cid_articulation_joins.json",
-        "wt-cp/kb/reference/coci_program_course_file.csv.gz",
-        "wt-cp/coci_lookup_desc_A.js",
-        "wt-cp/tmc_college_courses.js",
-        "wt-cp/prototype/ironworker_video/20261004_Ironworker_Pathway_in_Motion_v1.mp4",
-        "wt-cp/kb/coci_articulations.json",
-        "wt-cp/prototype/ccr_universe.json",
-        "wt-cp/kb/reference/cid_articulations.json",
-        "wt-cp/coci_lookup_desc_C.js",
-        "wt-cp/kb/automerge_out/2026-06-13-titlelane/plan.json",
-        "wt-cp/exports/unified_courses.xlsx",
-        "wt-cp/coci_lookup_desc_E.js",
-        "wt-cp/kb/it_ai_credential_catalog.json",
-        "wt-cp/kb/coci_curation.json",
-        "wt-cp/coci_lookup_desc_M.js",
-        "wt-cp/kb/reference/cid_articulations_raw.csv",
-        "wt-cp/kb/status/local_subject_titles.json",
-        "wt-cp/kb/status/mid_outcomes_compare_2026-11-12.json",
-        "wt-cp/coci_lookup_desc_P.js",
-        "wt-cp/kb/automerge_out/2026-06-13-titlelane/supabase_ops.sql",
-        "wt-cp/kb/reference/moc_crosswalk.json",
-        "wt-cp/tools/first_light_candidates.json",
-        "wt-cp/prototype/ccr_universe_members.json",
-        "wt-cp/kb/course_outcomes/elumen_marin/read_46312672023_p1of1.json",
-        "wt-cp/unified_courses_index.js",
-        "wt-cp/credential_reference_data.js",
-        "wt-cp/unified_courses_suggestions.js",
-        "wt-cp/regional_cpl_opportunity_bay.js",
-        "wt-cp/kb/side_by_side.json",
-        "wt-cp/kb/course_outcomes/elumen_avc/read_46312672023_p1of1.json",
-        "wt-cp/regional_cpl_opportunity_la.js",
-        "wt-cp/coci_lookup_desc_B.js",
-        "wt-cp/coci_lookup_desc_H.js",
-        "wt-cp/kb/reference/cip_searchable_260715.xlsx",
-        "wt-cp/kb/reference/cip_searchable_260708.xlsx",
-        "wt-cp/kb/status/statewide_subject_codes.json",
-        "wt-cp/coci_lookup_desc_D.js",
-        "wt-cp/prototype/noncredit_video/narration.mp3",
-        "wt-cp/kb/course_outcomes/elumen_westvalley/read_46312672023_p1of1.json",
-        "wt-cp/kb/course_outcomes/elumen_bakersfield/read_46306454606_p2of2.json",
-        "wt-cp/kb/course_outcomes/elumen_bakersfield/read_46306454606_p1of2.json",
-        "wt-cp/kb/reference/cip_taxonomy_2026-09.pdf",
-        "wt-cp/kb/exhibit_audit/latest.json",
-        "wt-cp/kb/course_outcomes/mtsac_webcms/read_20261202215206_p3of3.json",
-        "wt-cp/kb/receipts/course_outcomes_laccd_46294292032.json",
-        "wt-cp/kb/remint_out/alias_map.json",
-        "wt-cp/kb/course_outcomes/elumen_solano/read_46312672023_p1of1.json",
-        "wt-cp/kb/unified_titles.json",
-        "wt-cp/coci_programs_data.js",
-        "wt-cp/kb/course_outcomes/mtsac_webcms/read_20261202215206_p1of3.json",
-        "wt-cp/kb/cr_reference_worklist.json",
-        "wt-cp/coci_lookup_desc_F.js",
-        "wt-cp/kb/course_outcomes/mtsac_webcms/read_20261202215206_p2of3.json",
-        "wt-cp/kb/course_outcomes/elumen_deanza/read_46312672023_p2of2.json",
-        "wt-cp/kb/receipts/program_requirement_records_named_gaps_2026-11-22_s703.json",
-        "wt-cp/kb/course_outcomes/elumen_deanza/read_46312672023_p1of2.json",
-        "wt-cp/prototype/funding_video/narration_s1.mp3",
-        "wt-cp/kb/authority_recode_out/2026-09-03/alias_map.json",
-        "wt-cp/coci_lookup_desc_K.js"
+        "cpl-project-tracker/kb/program_requirements_college",
+        "cpl-project-tracker/kb/regional_cpl_out",
+        "cpl-project-tracker/kb/unclassified_fold",
+        "cpl-project-tracker/cip_fitcheck",
+        "cpl-project-tracker/kb/course_outcomes/laccd",
+        "cpl-project-tracker/prototype/landing_page_video",
+        "cpl-project-tracker/kb/cpl_ai",
+        "cpl-project-tracker/library",
+        "cpl-project-tracker/tests",
+        "cpl-project-tracker/kb/migrations",
+        "cpl-project-tracker/tmc",
+        "cpl-project-tracker/kb/status/subject_courses",
+        "cpl-project-tracker/kb/course_outline_index",
+        "cpl-project-tracker/kb/status/statewide_code_courses",
+        "cpl-project-tracker/kb/status/commons_data_programs",
+        "cpl-project-tracker/unified_courses_member_desc.js",
+        "cpl-project-tracker/kb/coci_minted_singletons.json",
+        "cpl-project-tracker/kb/coci_minted_courses.json",
+        "cpl-project-tracker/kb/reference/coci_course_list.xlsx",
+        "cpl-project-tracker/unified_courses_details.js",
+        "cpl-project-tracker/kb/subj4_fold_out/2026-06-12/alias_map.json",
+        "cpl-project-tracker/kb/subj4_dryrun/alias_map.json",
+        "cpl-project-tracker/kb/subj4_apply/alias_map.json",
+        "cpl-project-tracker/kb/reference/cb_course_basic_fall2025.csv",
+        "cpl-project-tracker/kb/coci_minted_memberships.json",
+        "cpl-project-tracker/coci_lookup_data.js",
+        "cpl-project-tracker/prototype/noncredit_video/20261005_Noncredit_Summit_in_Motion_Narrated_v1.mp4",
+        "cpl-project-tracker/prototype/funding_video/20260926_CPL_Funding_in_Motion_Narrated_Draft_4.mp4",
+        "cpl-project-tracker/prototype/funding_video/20260930_CPL_Funding_in_Motion_Scenario_2_Narrated_Draft_7.mp4",
+        "cpl-project-tracker/prototype/funding_video/20260930_CPL_Funding_in_Motion_Scenario_2_Narrated_Draft_5.mp4",
+        "cpl-project-tracker/prototype/funding_video/20260930_CPL_Funding_in_Motion_Scenario_2_Narrated_Draft_4.mp4",
+        "cpl-project-tracker/unified_courses_standalone.js",
+        "cpl-project-tracker/kb/subj4_dryrun/collisions.json",
+        "cpl-project-tracker/unified_courses_members.js",
+        "cpl-project-tracker/prototype/funding_video/20260930_CPL_Funding_in_Motion_Scenario_2_Narrated_Draft_3.mp4",
+        "cpl-project-tracker/statewide_data.js",
+        "cpl-project-tracker/prototype/funding_video/20260926_CPL_Funding_in_Motion_Scenario_2_v13.mp4",
+        "cpl-project-tracker/kb/row_audit/latest.json",
+        "cpl-project-tracker/prototype/funding_video/20260926_CPL_Funding_in_Motion_Scenario_2_v12.mp4",
+        "cpl-project-tracker/prototype/funding_video/20260926_CPL_Funding_in_Motion_v4.mp4",
+        "cpl-project-tracker/prototype/funding_video/20260926_CPL_Funding_in_Motion_Scenario_2_v11.mp4",
+        "cpl-project-tracker/prototype/funding_video/20260926_CPL_Funding_in_Motion_Scenario_2_v10.mp4",
+        "cpl-project-tracker/prototype/noncredit_video/20261005_Noncredit_Summit_in_Motion_v1.mp4",
+        "cpl-project-tracker/unified_courses_data.js",
+        "cpl-project-tracker/kb/remint_dryrun/alias_map.json",
+        "cpl-project-tracker/kb/cid_articulation_joins.json",
+        "cpl-project-tracker/kb/reference/coci_program_course_file.csv.gz",
+        "cpl-project-tracker/coci_lookup_desc_A.js",
+        "cpl-project-tracker/tmc_college_courses.js",
+        "cpl-project-tracker/prototype/ironworker_video/20261004_Ironworker_Pathway_in_Motion_v1.mp4",
+        "cpl-project-tracker/kb/coci_articulations.json",
+        "cpl-project-tracker/prototype/ccr_universe.json",
+        "cpl-project-tracker/kb/reference/cid_articulations.json",
+        "cpl-project-tracker/coci_lookup_desc_C.js",
+        "cpl-project-tracker/kb/automerge_out/2026-06-13-titlelane/plan.json",
+        "cpl-project-tracker/exports/unified_courses.xlsx",
+        "cpl-project-tracker/coci_lookup_desc_E.js",
+        "cpl-project-tracker/kb/coci_curation.json",
+        "cpl-project-tracker/kb/it_ai_credential_catalog.json",
+        "cpl-project-tracker/coci_lookup_desc_M.js",
+        "cpl-project-tracker/kb/reference/cid_articulations_raw.csv",
+        "cpl-project-tracker/kb/status/local_subject_titles.json",
+        "cpl-project-tracker/kb/status/mid_outcomes_compare_2026-11-12.json",
+        "cpl-project-tracker/coci_lookup_desc_P.js",
+        "cpl-project-tracker/kb/automerge_out/2026-06-13-titlelane/supabase_ops.sql",
+        "cpl-project-tracker/kb/reference/moc_crosswalk.json",
+        "cpl-project-tracker/tools/first_light_candidates.json",
+        "cpl-project-tracker/prototype/ccr_universe_members.json",
+        "cpl-project-tracker/kb/course_outcomes/elumen_marin/read_46312672023_p1of1.json",
+        "cpl-project-tracker/unified_courses_index.js",
+        "cpl-project-tracker/credential_reference_data.js",
+        "cpl-project-tracker/unified_courses_suggestions.js",
+        "cpl-project-tracker/regional_cpl_opportunity_bay.js",
+        "cpl-project-tracker/kb/side_by_side.json",
+        "cpl-project-tracker/kb/course_outcomes/elumen_avc/read_46312672023_p1of1.json",
+        "cpl-project-tracker/regional_cpl_opportunity_la.js",
+        "cpl-project-tracker/coci_lookup_desc_B.js",
+        "cpl-project-tracker/kb/noncredit_mirror_pairs.json",
+        "cpl-project-tracker/coci_lookup_desc_H.js",
+        "cpl-project-tracker/kb/reference/cip_searchable_260715.xlsx",
+        "cpl-project-tracker/kb/reference/cip_searchable_260708.xlsx",
+        "cpl-project-tracker/kb/status/statewide_subject_codes.json",
+        "cpl-project-tracker/coci_lookup_desc_D.js",
+        "cpl-project-tracker/prototype/noncredit_video/narration.mp3",
+        "cpl-project-tracker/kb/course_outcomes/elumen_westvalley/read_46312672023_p1of1.json",
+        "cpl-project-tracker/kb/course_outcomes/elumen_bakersfield/read_46306454606_p2of2.json",
+        "cpl-project-tracker/kb/course_outcomes/elumen_bakersfield/read_46306454606_p1of2.json",
+        "cpl-project-tracker/kb/reference/cip_taxonomy_2026-09.pdf",
+        "cpl-project-tracker/kb/exhibit_audit/latest.json",
+        "cpl-project-tracker/kb/course_outcomes/mtsac_webcms/read_20261202215206_p3of3.json",
+        "cpl-project-tracker/kb/receipts/course_outcomes_laccd_46294292032.json",
+        "cpl-project-tracker/kb/remint_out/alias_map.json",
+        "cpl-project-tracker/kb/course_outcomes/elumen_solano/read_46312672023_p1of1.json",
+        "cpl-project-tracker/kb/unified_titles.json",
+        "cpl-project-tracker/coci_programs_data.js",
+        "cpl-project-tracker/kb/course_outcomes/mtsac_webcms/read_20261202215206_p1of3.json",
+        "cpl-project-tracker/kb/cr_reference_worklist.json",
+        "cpl-project-tracker/coci_lookup_desc_F.js",
+        "cpl-project-tracker/kb/course_outcomes/mtsac_webcms/read_20261202215206_p2of3.json",
+        "cpl-project-tracker/kb/course_outcomes/elumen_deanza/read_46312672023_p2of2.json",
+        "cpl-project-tracker/kb/receipts/program_requirement_records_named_gaps_2026-11-22_s703.json",
+        "cpl-project-tracker/kb/course_outcomes/elumen_deanza/read_46312672023_p1of2.json",
+        "cpl-project-tracker/prototype/funding_video/narration_s1.mp3",
+        "cpl-project-tracker/kb/authority_recode_out/2026-09-03/alias_map.json",
+        "cpl-project-tracker/coci_lookup_desc_K.js"
       ]
     }
   },
   "findings": [
+    {
+      "rule": "oversized_doc",
+      "fixable": false,
+      "detail": {
+        "bytes": 60184,
+        "limit": 60000,
+        "lane": "always_loaded",
+        "over_by": 184,
+        "ratio": 1.0
+      },
+      "message": "60,184 B is 1.0× the always_loaded budget (60,000 B) — candidate for compaction",
+      "path": "CLAUDE.md"
+    },
     {
       "rule": "oversized_doc",
       "fixable": false,
@@ -212,6 +226,19 @@
       },
       "message": "241,761 B is 1.6× the other budget (150,000 B) — candidate for compaction",
       "path": "docs/reference/dependency_map.md"
+    },
+    {
+      "rule": "oversized_doc",
+      "fixable": false,
+      "detail": {
+        "bytes": 21551,
+        "limit": 20000,
+        "lane": "roadmap_lane",
+        "over_by": 1551,
+        "ratio": 1.08
+      },
+      "message": "21,551 B is 1.1× the roadmap_lane budget (20,000 B) — candidate for compaction",
+      "path": "docs/reference/lanes/cer-procedures.md"
     },
     {
       "rule": "oversized_doc",
@@ -327,30 +354,30 @@
       "fixable": false,
       "path": "library",
       "detail": {
-        "bytes": 22305627,
+        "bytes": 22273549,
         "kind": "dir"
       },
-      "message": "directory totals 22,305,627 B inside the vault"
+      "message": "directory totals 22,273,549 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
       "fixable": false,
       "path": "tests",
       "detail": {
-        "bytes": 20534698,
+        "bytes": 20599463,
         "kind": "dir"
       },
-      "message": "directory totals 20,534,698 B inside the vault"
+      "message": "directory totals 20,599,463 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
       "fixable": false,
       "path": "kb/migrations",
       "detail": {
-        "bytes": 15871950,
+        "bytes": 16005778,
         "kind": "dir"
       },
-      "message": "directory totals 15,871,950 B inside the vault"
+      "message": "directory totals 16,005,778 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -825,22 +852,22 @@
     {
       "rule": "vault_heavy_path",
       "fixable": false,
-      "path": "kb/it_ai_credential_catalog.json",
-      "detail": {
-        "bytes": 5475815,
-        "kind": "file"
-      },
-      "message": "5,475,815 B single file inside the vault"
-    },
-    {
-      "rule": "vault_heavy_path",
-      "fixable": false,
       "path": "kb/coci_curation.json",
       "detail": {
         "bytes": 5382347,
         "kind": "file"
       },
       "message": "5,382,347 B single file inside the vault"
+    },
+    {
+      "rule": "vault_heavy_path",
+      "fixable": false,
+      "path": "kb/it_ai_credential_catalog.json",
+      "detail": {
+        "bytes": 5363040,
+        "kind": "file"
+      },
+      "message": "5,363,040 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1021,6 +1048,16 @@
         "kind": "file"
       },
       "message": "2,877,453 B single file inside the vault"
+    },
+    {
+      "rule": "vault_heavy_path",
+      "fixable": false,
+      "path": "kb/noncredit_mirror_pairs.json",
+      "detail": {
+        "bytes": 2784153,
+        "kind": "file"
+      },
+      "message": "2,784,153 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1293,27 +1330,28 @@
       "message": "2,014,560 B single file inside the vault"
     },
     {
+      "rule": "checkpoint_overdue",
+      "fixable": false,
+      "path": "docs/session_771_handoff.md",
+      "detail": {
+        "commits_since": 13,
+        "budget": 6,
+        "handoff": "session_771_handoff.md"
+      },
+      "message": "13 commit(s) have landed since `docs/session_771_handoff.md` was last written (budget 6), which is Rule 9's trigger. Run `/checkpoint`: improvising one from memory is how nine of its thirteen artifacts go missing."
+    },
+    {
       "rule": "handoff_drops_active_lane",
       "fixable": false,
       "path": "docs/session_771_handoff.md",
       "detail": {
         "lanes": [
+          "cer-procedures",
           "program-requirements-harvest"
         ],
         "days": 7
       },
-      "message": "`docs/session_771_handoff.md` never names 1 lane(s) worked in the last 7 days that still carry a NEXT: program-requirements-harvest. Build the open work from each lane's NEXT line, or say in the handoff why the lane waits (name it by slug). Copying the last handoff's list is how five firings found an empty queue (S583)."
-    },
-    {
-      "rule": "esl_monthly_pass_due",
-      "fixable": false,
-      "path": "kb/esl_sheet_out/",
-      "detail": {
-        "last_pass": "2026-10-29",
-        "days": 35,
-        "budget": 31
-      },
-      "message": "The ESL monthly pass is due: the last pass or ESL write was 2026-10-29, 35 days ago (Sam's verdict on item 8 of the ESL merging sheet, 2026-09-26: monthly). Run `python3 kb/_esl_monthly_pass.py --session <N>`, then dispatch `esl-sheet-apply.yml` with the plan dir it names; hand Sam what it lists."
+      "message": "`docs/session_771_handoff.md` never names 2 lane(s) worked in the last 7 days that still carry a NEXT: cer-procedures, program-requirements-harvest. Build the open work from each lane's NEXT line, or say in the handoff why the lane waits (name it by slug). Copying the last handoff's list is how five firings found an empty queue (S583)."
     }
   ]
 }
