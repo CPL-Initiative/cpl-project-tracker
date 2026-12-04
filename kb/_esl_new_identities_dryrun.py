@@ -14,7 +14,7 @@ anywhere yet. Each is placed by the rules in force, in their precedence:
   1. purpose first: citizenship -> Civic, health -> Vocational - Healthcare, vocational ->
      Vocational, a culture or leisure frame -> Enrichment (the fold's classifier and the
      apply's Enrichment and Healthcare rules, imported, never copied);
-  2. transfer composition stays apart (unruled, as in the first fold);
+  2. transfer composition stays apart (ruled apart, item 4 of the ESL merging sheet, Sam, 2026-09-26);
   3. a level word on the identity title, then its member courses' rungs through Sam's
      per-ladder sets with the noncredit shift (the ladder script's decide(), imported);
   4. Beginning when nothing speaks.
@@ -85,6 +85,10 @@ def member_subject(m, subj):
     return "".join(ch for ch in head if ch.isalpha())
 
 
+# Sam ruled transfer composition apart (ESL merging sheet item 4, 2026-09-26; _esl_monthly_pass.py KEEP_APART).
+TRANSFER_RULED = "ruled apart, item 4 of the ESL merging sheet, Sam, 2026-09-26"
+
+
 def place(title, members, ladders, table, over):
     """(bucket, how). Purpose first, transfer apart, then the level."""
     bucket, _, signal, _, _ = D.classify(title)
@@ -94,7 +98,7 @@ def place(title, members, ladders, table, over):
         return ("Vocational ESL — Healthcare" if A.is_healthcare(title) else "Vocational ESL",
                 "purpose: " + ("health" if A.is_healthcare(title) else "vocational"))
     if signal == "carveout-transfer":
-        return None, "transfer composition: held apart (unruled)"
+        return None, "transfer composition: held apart (" + TRANSFER_RULED + ")"
     if A.is_enrichment(title):
         return "Enrichment ESL", "purpose: culture or leisure frame"
     row = {"identity_title": title, "members": members}
@@ -133,7 +137,7 @@ def build():
         rec = {"id": r["id"], "title": r.get("title", ""), "credit": r.get("credit"),
                "members": len(ms), "discipline": r.get("disc")}
         if first.get(r["id"]) == "Transfer-level ESL (review)":
-            held.append(dict(rec, why="transfer composition in the first plan: held apart (unruled)"))
+            held.append(dict(rec, why="transfer composition in the first plan: held apart (" + TRANSFER_RULED + ")"))
             continue
         if outside:
             held.append(dict(rec, why="a member course's subject maps outside ESL: " + ", ".join(outside)))
