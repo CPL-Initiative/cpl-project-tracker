@@ -116,7 +116,9 @@ the event value as the fallback, and log both.
 docs/reference/lanes/repo-size.md."* `cpl_memory` `d-repo-size-part5-history-rewrite-go-sam-2026-12-04`. Rule 5's one
 permitted rewrite of `main`. The executor is `.github/workflows/history-rewrite.yml` (dispatch only): `main`'s ruleset
 21839496 (`deletion`, `non_fast_forward`; bypass Integration 262318) stops a session's force-push. Guard:
-`tests/history_rewrite_workflow_test.py`.
+`tests/history_rewrite_workflow_test.py`. **LIVE (#4187, S774):** the workflow is merged and pinned in the `daily-dashboard` group. **OPEN
+#4190** (`claude/history-rewrite-notes`): COBIx's five notes on #4187 and his blocker (both run-status reads fail
+closed: a `for` loop in a command substitution reports only its last pass); it waits on CI and COBIx's re-review.
 
 - **What it removes:** `.github/history_rewrite_paths.txt`, one list for the live-file check and `filter-repo`: the
   display receipts (`kb/receipts/program_requirement_records_display_*`, which also catches the applied records), the

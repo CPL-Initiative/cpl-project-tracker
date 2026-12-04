@@ -72,7 +72,7 @@
   },
   {
    "blurb": "Distilled, durable, reusable knowledge \u2014 the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).",
-   "count": 612,
+   "count": 613,
    "docs": [
     {
      "created": "2026-08-14",
@@ -2778,6 +2778,26 @@
      "title": "A locked mock's figures of record are the port's anchor test",
      "type": "methodology",
      "updated": "2026-08-31"
+    },
+    {
+     "created": "2026-12-04",
+     "governs": [
+      ".github/workflows/history-rewrite.yml",
+      "tests/history_rewrite_workflow_test.py"
+     ],
+     "path": "docs/kb-notes/methodology-a-loop-in-a-command-substitution-fails-open.md",
+     "status": "published",
+     "tags": [
+      "methodology",
+      "ci",
+      "bash",
+      "github-actions",
+      "fail-closed",
+      "safety"
+     ],
+     "title": "A loop in a command substitution fails open",
+     "type": "methodology",
+     "updated": "2026-12-04"
     },
     {
      "created": "2026-08-15",
@@ -16752,7 +16772,7 @@
      ],
      "title": "CER procedures and the simpler CER tab \u2014 lane state",
      "type": null,
-     "updated": "2026-12-03"
+     "updated": "2026-12-04"
     },
     {
      "created": "2026-09-08",
@@ -16823,7 +16843,7 @@
      ],
      "title": "Common Subjects Reference (CSR) \u2014 one Common SUBJ per MQ discipline \u2014 lane state",
      "type": null,
-     "updated": "2026-12-03"
+     "updated": "2026-12-04"
     },
     {
      "created": "2026-08-28",
@@ -17292,7 +17312,7 @@
      ],
      "title": "The Commons \u2014 one tracking system for the common references, and a Commons dash \u2014 lane state",
      "type": null,
-     "updated": "2026-12-03"
+     "updated": "2026-12-04"
     },
     {
      "created": "2026-08-28",
@@ -17855,8 +17875,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 723,
+   "count": 724,
    "docs": [
+    {
+     "created": "2026-12-04",
+     "governs": [],
+     "n": 775,
+     "path": "docs/session_775_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 775 handoff (from S774 SkyBettong, 2026-12-04: Sam's four Dec 4 rulings carried out; HUMA C4 live, the nightly subject fill on, the history-rewrite workflow, CDC folded into the Commons)",
+     "type": null,
+     "updated": "2026-12-04"
+    },
     {
      "created": "2026-12-04",
      "governs": [],
@@ -29751,5 +29785,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1633
+ "total": 1635
 }
