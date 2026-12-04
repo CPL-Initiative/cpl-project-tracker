@@ -2,16 +2,16 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 295,
-  "frees": 50552,
+  "rows": 298,
+  "frees": 49406,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 8,
-   "courses": 50552,
+   "courses": 49406,
    "credentials": 1107,
    "other": 1406,
-   "programs": 1542
+   "programs": 1559
   },
   "kinds": {
    "cr_map_cr_id": {
@@ -20,15 +20,11 @@
    },
    "outline_source": {
     "rows": 52,
-    "frees": 40807
+    "frees": 40819
    },
    "outline_reread": {
     "rows": 27,
     "frees": 5591
-   },
-   "outline_read_fault": {
-    "rows": 5,
-    "frees": 1447
    },
    "outline_verdict": {
     "rows": 2,
@@ -66,6 +62,10 @@
     "rows": 1,
     "frees": 100
    },
+   "outline_read_fault": {
+    "rows": 5,
+    "frees": 289
+   },
    "programs_addenda_unread": {
     "rows": 1,
     "frees": 71
@@ -73,6 +73,10 @@
    "programs_rule_a_recall": {
     "rows": 2,
     "frees": 71
+   },
+   "programs_item1_pin_untried": {
+    "rows": 3,
+    "frees": 79
    },
    "programs_item1_page_not_found": {
     "rows": 18,
@@ -93,10 +97,6 @@
    "subject_not_read": {
     "rows": 7,
     "frees": 52
-   },
-   "programs_item1_pin_untried": {
-    "rows": 3,
-    "frees": 70
    },
    "programs_item1_pdf_page_candidate": {
     "rows": 1,
@@ -147,8 +147,8 @@
     "frees": 50
    },
    "programs_unlanded_branch": {
-    "rows": 4,
-    "frees": 8
+    "rows": 5,
+    "frees": 13
    },
    "programs_item1_places_none": {
     "rows": 2,
@@ -171,8 +171,8 @@
     "frees": 5
    },
    "programs_item1_price_refusal": {
-    "rows": 1,
-    "frees": 5
+    "rows": 2,
+    "frees": 7
    },
    "noncredit_program_not_in_coci": {
     "rows": 1,
@@ -189,6 +189,10 @@
    "programs_item1_other_program_page": {
     "rows": 1,
     "frees": 2
+   },
+   "programs_record_on_sibling_page": {
+    "rows": 1,
+    "frees": 1
    },
    "coci_cn_district_check": {
     "rows": 1,
@@ -513,35 +517,6 @@
     "No source"
    ],
    "key": "outline_source|College of the Canyons"
-  },
-  {
-   "kind": "outline_read_fault",
-   "college": "Long Beach City College",
-   "source": "Course outlines, read run 47279910629",
-   "reason": "its newest read (run 47279910629) shows a read fault, 25 pages not HTTP 200: look at the read; it is not ranked lower",
-   "found_on": "2026-12-04",
-   "frees": {
-    "n": 1188,
-    "what": "courses"
-   },
-   "from": "scripts/next_slo_colleges.py reread_gains() over the filed reads and load receipts",
-   "examples": [
-    "BIOLC 1001 (HTTP 404)",
-    "CONST 284 (HTTP 404)",
-    "ESL 612 (HTTP 404)"
-   ],
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-12-05",
-   "recheck_cause": "outcome not recorded: no newer read of this college has been filed since the faulted read of 2026-12-04, and the reader fix that read needs is COBI's",
-   "owner": "COBI (reader fix)",
-   "pillar": "Build",
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_read_fault|Long Beach City College"
   },
   {
    "kind": "outline_source",
@@ -1101,7 +1076,16 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_index|Reedley College"
+   "key": "outline_index|Reedley College",
+   "also": [
+    {
+     "key": "hunt-courses-reedley-index-run",
+     "source": "Course outline index run 47301412578 (claude/slo-reedley, reedley.curriqunet.com), filed as kb/course_outline_index/index_47301412578.json",
+     "reason": "The index run of 2026-12-04 (08:52Z) filed 1,050 Active course codes, each with an outline report; 722 of the 748 course codes in Reedley's loaded records have an outline and 26 are missing from the index. The trial (12 pages) is the next preparation run, one a night, so it waits for the next nightly; Butte's index run follows it. The index sits on claude/slo-reedley with no PR yet. It leaves when the trial runs and the full read starts.",
+     "owner": "The CPL queue (nightly)",
+     "recheck_on": "2026-12-05"
+    }
+   ]
   },
   {
    "kind": "outline_source",
@@ -1132,6 +1116,33 @@
   },
   {
    "kind": "outline_source",
+   "college": "College of the Sequoias",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census found no course outline system",
+   "found_on": "2026-12-03",
+   "frees": {
+    "n": 725,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-12-10",
+   "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
+   "examples": [
+    "ACCT 001",
+    "ACCT 002",
+    "ACCT 210"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|College of the Sequoias"
+  },
+  {
+   "kind": "outline_source",
    "college": "MiraCosta College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
@@ -1156,33 +1167,6 @@
     "No source"
    ],
    "key": "outline_source|MiraCosta College"
-  },
-  {
-   "kind": "outline_source",
-   "college": "College of the Sequoias",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "the census found no course outline system",
-   "found_on": "2026-12-03",
-   "frees": {
-    "n": 713,
-    "what": "courses"
-   },
-   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
-   "owner": "COBI (the nightly SLO read)",
-   "pillar": "Collect",
-   "examples": [
-    "ACCT 001",
-    "ACCT 002",
-    "ACCT 210"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_source|College of the Sequoias"
   },
   {
    "area": "credentials",
@@ -2934,6 +2918,35 @@
    "key": "outline_reread|East Los Angeles College"
   },
   {
+   "area": "programs",
+   "id": "hunt-programs-i1read-pins-not-tried-s773n",
+   "key": "hunt-programs-i1read-pins-not-tried-s773n",
+   "kind": "programs_item1_pin_untried",
+   "college": "Statewide",
+   "source": "Item 1 free captures 47108610400 (Foothill), 47108620916 (Moreno Valley), 47108631374 (Orange Coast), 47108642130 (Imperial Valley), 47108653735 (Cuesta), 47108664389 (San Diego Miramar)",
+   "reason": "26 of these six colleges' 35 item 1 pins are absent from the capture's site_pins, though site_pin_entries hands the capture all 35 (Foothill 11, Orange Coast 4, Imperial Valley 4, Cuesta 3, San Diego Miramar 3, Moreno Valley 1). Imperial Valley's and San Diego Miramar's site_pins is null. Two more were refused on the page's heading: Foothill 40239 and 40240, pinned to the page headed 'Communication Studies'. The same fault as College of Marin's 29 and the 12 of hunt-programs-i1read-pins-not-tried: a reader fault until shown otherwise. It leaves when a capture tries each pin. Cause read on 2026-12-04 (the 08:12Z firing): site_pinned() in kb/_program_requirements_college.py passes over a pinned program that has no closed course list (`if not prog or not prog.get(\"closed_list\"): continue`) and writes no account of it, so the pin is absent from site_pins, and site_pins is null when every pin is passed over. All 7 pins absent at that firing's first six captures are such programs (each appears under catalog_lookup): Antelope Valley 44807, Coastline 20391, Las Positas 38875 and 44894, Norco 30096, 30097 and 30101. The title-and-award lookup found Las Positas's two at their pinned pages and both loaded; the other five stay unread, as do Modesto's 2, Lake Tahoe's 1 and Riverside City's 1 (site_pins null). The fix (a follow-up PR, with a second reader, since it changes shared reader code): account for each passed-over pin with its reason, and bind a no-closed-list pin on its heading alone at a low bar.",
+   "examples": [
+    "Foothill 06011",
+    "Imperial Valley 19060",
+    "San Diego Miramar 05078"
+   ],
+   "found_on": "2026-12-04",
+   "recheck_on": "2026-12-08",
+   "owner": "COBI (Programs)",
+   "frees": {
+    "n": 37,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S773n night run, 2026-12-04 (docs/session_773_handoff.md, Night run (S773n))"
+  },
+  {
    "kind": "outline_reread",
    "college": "West Los Angeles College",
    "source": "Course outlines (SLOs and objectives)",
@@ -3132,6 +3145,44 @@
    "examples_note": "shell not read yet"
   },
   {
+   "kind": "outline_read_fault",
+   "college": "Long Beach City College",
+   "source": "Course outlines, read run 47279910629",
+   "reason": "its newest read (run 47279910629) shows a read fault, 25 pages not HTTP 200: look at the read; it is not ranked lower",
+   "found_on": "2026-12-04",
+   "frees": {
+    "n": 30,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py reread_gains() over the filed reads and load receipts",
+   "examples": [
+    "BIOLC 1001 (HTTP 404)",
+    "CONST 284 (HTTP 404)",
+    "ESL 612 (HTTP 404)"
+   ],
+   "recheck_on": "2026-12-09",
+   "recheck_was": "2026-12-05",
+   "recheck_cause": "outcome not recorded: no newer read of this college has been filed since the faulted read of 2026-12-04, and the reader fix that read needs is COBI's",
+   "owner": "COBI (reader fix)",
+   "pillar": "Build",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_read_fault|Long Beach City College",
+   "also": [
+    {
+     "key": "hunt-courses-lbcc-404-pages",
+     "source": "Course outcomes read 47279910629 (lbcc-public.courseleaf.com/courses/, four slices), loaded by run 47296008734",
+     "reason": "25 of 1,381 course pages answer 404; 1,356 answer 200. The load (2,588 rows) skipped 34 pages with no outcomes to file: these 25 and 9 pages that print none. 8 of the 25 are HSET courses and 7 carry a common course number (ANTHC 1001, BIOLC 1001, SOCIC 1000 and their H and L forms), which the public site may print at another address. Each becomes an outline reread when its page is found.",
+     "owner": "The CPL queue (nightly)",
+     "recheck_on": "2026-12-11"
+    }
+   ]
+  },
+  {
    "area": "subjects",
    "pillar": "Collect",
    "kind": "subject_not_read",
@@ -3271,35 +3322,6 @@
    ],
    "pillar": "Build",
    "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
-  },
-  {
-   "area": "programs",
-   "id": "hunt-programs-i1read-pins-not-tried-s773n",
-   "key": "hunt-programs-i1read-pins-not-tried-s773n",
-   "kind": "programs_item1_pin_untried",
-   "college": "Statewide",
-   "source": "Item 1 free captures 47108610400 (Foothill), 47108620916 (Moreno Valley), 47108631374 (Orange Coast), 47108642130 (Imperial Valley), 47108653735 (Cuesta), 47108664389 (San Diego Miramar)",
-   "reason": "26 of these six colleges' 35 item 1 pins are absent from the capture's site_pins, though site_pin_entries hands the capture all 35 (Foothill 11, Orange Coast 4, Imperial Valley 4, Cuesta 3, San Diego Miramar 3, Moreno Valley 1). Imperial Valley's and San Diego Miramar's site_pins is null. Two more were refused on the page's heading: Foothill 40239 and 40240, pinned to the page headed 'Communication Studies'. The same fault as College of Marin's 29 and the 12 of hunt-programs-i1read-pins-not-tried: a reader fault until shown otherwise. It leaves when a capture tries each pin.",
-   "examples": [
-    "Foothill 06011",
-    "Imperial Valley 19060",
-    "San Diego Miramar 05078"
-   ],
-   "found_on": "2026-12-04",
-   "recheck_on": "2026-12-06",
-   "owner": "COBI (Programs)",
-   "frees": {
-    "n": 28,
-    "what": "programs"
-   },
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "pillar": "Collect",
-   "from": "S773n night run, 2026-12-04 (docs/session_773_handoff.md, Night run (S773n))"
   },
   {
    "area": "exhibits",
@@ -5009,6 +5031,35 @@
   },
   {
    "area": "programs",
+   "id": "hunt-programs-rulea-redwoods-held-land",
+   "key": "hunt-programs-rulea-redwoods-held-land",
+   "kind": "programs_unlanded_branch",
+   "college": "College of the Redwoods",
+   "source": "tests/program_requirements_found_pages_s748_test.py on the land branch with Redwoods's records (paid read 47298569630, load 47299378180)",
+   "reason": "Redwoods's five records are live (load 47299378180, 5 inserted; receipt and records on claude/s773n-item1-redwoods) and are not on main: with them the found-pages recall reads 39 colleges, 5,177 tested, 4,616 right, and rule A's heading test keeps 4,370 of the 4,616 (94.7%), under its 0.95 floor. Redwoods alone keeps 42 of its 64 right pages; without it the recall keeps 4,328 of 4,552 (95.1%). The floor stands. Rule A's heading test is fixed first, at San Diego City (84 of 152), San Diego Miramar (61 of 108), Mission (63 of 84) and Redwoods, then the branch lands. Undo, if wanted: delete from public.program_requirement_records where college = 'College of the Redwoods' and checked = false and control_number in ('08395','13559','18226','30418','30811').",
+   "examples": [
+    "College of the Redwoods: rule A keeps 42 of 64 right pages",
+    "San Diego City 84 of 152; San Diego Miramar 61 of 108; Mission 63 of 84",
+    "08395, 18226, 30418 new; 13559, 30811 read from their own certificate pages"
+   ],
+   "found_on": "2026-12-04",
+   "recheck_on": "2026-12-08",
+   "owner": "COBI (Programs)",
+   "frees": {
+    "n": 5,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "S773n night run, the 08:12Z firing, 2026-12-04 (docs/session_773_handoff.md, Night run (S773n))"
+  },
+  {
+   "area": "programs",
    "id": "hunt-programs-i1read-fresno-price-refusals",
    "key": "hunt-programs-i1read-fresno-price-refusals",
    "kind": "programs_item1_price_refusal",
@@ -6386,6 +6437,34 @@
   },
   {
    "area": "programs",
+   "id": "hunt-programs-i1read-price-refusals-s773n",
+   "key": "hunt-programs-i1read-price-refusals-s773n",
+   "kind": "programs_item1_price_refusal",
+   "college": "Statewide",
+   "source": "Item 1 paid reads 47296176643 (Norco) and 47296169023 (College of the Sequoias), each sources_from its free capture",
+   "reason": "2 programs that capture_preview.json lists under would_extract with was_method not_found are refused at the price step: 'no text in the capture (not_found)'. Both runs ended at $0; Sequoias's second run (47296390931) named 10048 alone and filed it. The same fault as Fresno City's five and San Jose City 18738: the preview lists a program the staging then holds no text for. A reader fault.",
+   "examples": [
+    "Norco 30056 Business Administration: General Business Concentration (preview coverage 0.556)",
+    "College of the Sequoias 20064 Graphic Design (preview coverage 0.0)"
+   ],
+   "found_on": "2026-12-04",
+   "recheck_on": "2026-12-08",
+   "owner": "COBI (Programs)",
+   "frees": {
+    "n": 2,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "S773n night run, the 08:12Z firing, 2026-12-04 (docs/session_773_handoff.md, Night run (S773n))"
+  },
+  {
+   "area": "programs",
    "id": "hunt-programs-item1-west-valley",
    "key": "programs_item1_page_not_found|west_valley",
    "kind": "programs_item1_page_not_found",
@@ -6411,6 +6490,35 @@
    ],
    "pillar": "Build",
    "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-av-16468-filed-from-certificate-page",
+   "key": "hunt-programs-av-16468-filed-from-certificate-page",
+   "kind": "programs_record_on_sibling_page",
+   "college": "Antelope Valley College",
+   "source": "Paid read 47302584683 (only=16468, staged from capture 47280361808), kept_passing.json",
+   "reason": "16468 Professional Bookkeeping, A.S. Degree, has a passing record read from the certificate's page (professional-bookkeeping-cert-fall-2026, where 20149's certificate is filed). The capture and the title-and-award lookup both find the degree's own page (professional-bookkeeping-as-fall-2026). Read from that page, 17 of 17 listed courses are placed and the degree total fails: the blocks and general education come to 59-61 units against the 60 the catalog prints. Keep-better kept the passing record, so the row live is the one from the certificate's page. tests/program_requirements_found_pages_s748_test.py names the pair (ORACLE_ON_SIBLING). It leaves when the degree's own page reads to a passing record, or a person rules which record stands.",
+   "examples": [
+    "filed: .../program/professional-bookkeeping-cert-fall-2026 (passes; major 32-33 units)",
+    "own page: .../program/professional-bookkeeping-as-fall-2026 (degree total 59-61 against 60)",
+    "reread step 47302849714 replaced 0"
+   ],
+   "found_on": "2026-12-04",
+   "recheck_on": "2026-12-11",
+   "owner": "COBI (Programs)",
+   "frees": {
+    "n": 1,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "S773n night run, the 08:12Z firing, 2026-12-04 (docs/session_773_handoff.md, Night run (S773n))"
   },
   {
    "kind": "outline_by_hand",
@@ -8345,14 +8453,15 @@
    "kind": "programs_old_edition",
    "college": "Mission College",
    "source": "The 2026-27 catalog link",
-   "reason": "the 2026-27 link is unchecked: the sandbox proxy refused both hosts. A free capture from a runner started 2026-12-04 (run 47280882512, claude/s773n-reread-mission); its capture_preview.json names the catalog year the saved address serves. It leaves when the address is confirmed current or replaced",
+   "reason": "The saved address (its path says 24-25) was read from a runner on 2026-12-04 (capture 47280882512): it lists 120 program pages, and the pages of programs revised this year end -2026fa, so it serves fall 2026 programs and is not the 2024-25 edition. The capture's year label (2026-2027) comes from the registry, not the page, and the sandbox proxy refuses both Mission hosts, so whether a separate 2026-27 address exists is unchecked. Five programs were read from it and loaded (run 47296654382, load 47298540374): 06305 and 41325 now from their own A.S. pages, 06325, 18067 and 43968 new. It leaves when a person or a runner read confirms the address is the current catalog's, or names the 2026-27 link",
    "examples": [
-    "run 47280882512",
-    "47 of 108 filed pages end -2026fa"
+    "capture 47280882512: 120 program pages listed, 111 of 124 programs found",
+    "06305 Graphic Design A.S.: graphic-design-as-2026fa (28 of 28 listed courses placed)",
+    "41325 Culinary Arts A.S.: culinary-arts-as-2026fa (23 of 23 placed)"
    ],
    "found_on": "2026-12-02",
    "owner": "The CPL queue (nightly)",
-   "recheck_on": "2026-12-05",
+   "recheck_on": "2026-12-11",
    "frees": {
     "n": 0,
     "what": "programs (not counted)"
@@ -8609,12 +8718,12 @@
    "key": "hunt-programs-unlanded-item1-paid-read",
    "kind": "programs_unlanded_branch",
    "college": "Statewide",
-   "source": "Item 1's paid read: one branch per college, claude/s768n-item1-<slug>, from main",
-   "reason": "Each college takes a free capture, then a paid read of the pinned programs its capture_preview.json lists under would_extract, then step=load. Landed: 39 records at six colleges in #4115. The S773n land PR (claude/s773n-item1-land) carries the 12:12Z firing's three colleges (Mt. San Antonio 1, Santa Ana 4, San Diego City 4) and three read on 2026-12-04: Foothill 35561 (read 47280164555, load 47280530037, 1 inserted), Moreno Valley 30152, 37393 and 38458 (read 47280167938, load 47280637638, 3 inserted) and Orange Coast 18998 (read 47280171486, load 47280704264, 20 inserted: 18998 and 19 older filed records). Imperial Valley, Cuesta and San Diego Miramar had nothing to send. Six free captures started 2026-12-04 on claude/s773n-item1-<slug> and are unread; 8 colleges are not started. It leaves when every item 1 college is read and its land PR merges",
+   "source": "Item 1's paid read: one branch per college, claude/s773n-item1-<slug> (earlier claude/s768n-item1-<slug>), from main",
+   "reason": "Each college takes a free capture, then a paid read of the programs its capture_preview.json lists under would_extract, then step=load. Landed: 39 records at six colleges in #4115 and 33 at six more in #4167. The 08:12Z firing of 2026-12-04 read and loaded 11 at five colleges: Laney 36572 and 37932, Antelope Valley 35323, College of the Sequoias 10048 and Las Positas 38875 and 44894 are in the land PR claude/s773n-item1-land2 with Mission's five; College of the Redwoods's five (08395, 13559, 18226, 30418, 30811; receipt on claude/s773n-item1-redwoods) are live and held out of the land PR, since they put rule A under its floor (hunt-programs-rulea-redwoods-held-land). Coastline, Norco, Modesto, Lake Tahoe and Riverside City had nothing to send. De Anza's capture (47296434428) lists 31 programs whose pages changed; their paid read (47303461228) is live: load 47304640938 inserted 4 (07090, 09226, 23067, 31308) and reread 47304878534 replaced 27, its receipt holding each row's before-values. Palomar's three (08956, 10888, 36802; read 47304645287, load 47304924233) are live, and 18723's reread step was running. Both colleges' records and receipts sit on claude/s773n-item1-deanza and claude/s773n-item1-palomar and wait for a land PR. Antelope Valley 16468 was read again from its own page and kept as filed (its own hunt row). Merritt's free capture (47296449393) was still running when the firing ended and is unread. College of the Desert is not started (its catalog is behind robots.txt). It leaves when every item 1 college is read and its land PR merges",
    "examples": [
-    "landed in #4115: Bakersfield 9, Victor Valley 14, Napa Valley 2, Cabrillo 6, Fresno City 3, Allan Hancock 5",
-    "in the S773n land PR, live: Mt. San Antonio 1, Santa Ana 4, San Diego City 4, Foothill 1, Moreno Valley 3, Orange Coast 20",
-    "captures to read: Antelope Valley 47280361808, Coastline 47280368995, College of the Sequoias 47280376056, Laney 47280383308, Las Positas 47280391274, Norco 47280398936"
+    "landed: #4115 (39 records at six colleges), #4167 (33 at six more)",
+    "in claude/s773n-item1-land2, live: Laney 2, Antelope Valley 1, College of the Sequoias 1, Las Positas 2, Mission 5",
+    "live and held out of the land: College of the Redwoods 5 (claude/s773n-item1-redwoods)"
    ],
    "found_on": "2026-12-02",
    "owner": "The CPL queue (nightly)",
