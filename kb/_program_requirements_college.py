@@ -6791,8 +6791,8 @@ def with_site_pins(given: dict[str, dict], pinned: dict[str, dict], pins: dict[s
 PIN_NO_CLOSED_LIST = "no_closed_list"
 PIN_NOT_IN_PROGRAMS = "not_in_programs"
 PIN_PASSED_WHY = {
-    PIN_NO_CLOSED_LIST: "passed over: the program has no closed course list, so no pin is tried for it; the "
-                        "title-and-award lookup reads it",
+    PIN_NO_CLOSED_LIST: "passed over: the program has no closed course list, so no pin is tried for it "
+                        "(catalog_lookup, where this capture ran the title-and-award lookup, holds its answer)",
     PIN_NOT_IN_PROGRAMS: "passed over: the pinned control number is not among the programs this capture read",
 }
 
@@ -7032,15 +7032,15 @@ def capture(college: str, out_dir: str, limit: int = 0) -> int:
         pinned_site = site_pinned(programs, pages, site_pins, held) if site_pins else {}
         if pinned_site:
             given, report["site_pins"] = with_site_pins(given, pinned_site, site_pins)
+            for cn, got in pinned_site.items():
+                if "why" in got:
+                    print("::warning::%s %s: the reconcile entry's site_pages pin is refused (%s); no page is read "
+                          "for it" % (college, cn, got["why"]), flush=True)
         passed_pins = site_pins_passed(programs, site_pins, pinned_site) if site_pins else {}
         if passed_pins:
             report["site_pins"] = dict(report.get("site_pins") or {}, **passed_pins)
             print("%s: %d pin(s) passed over, each named in site_pins (%s)"
                   % (college, len(passed_pins), ", ".join(sorted(passed_pins))), flush=True)
-            for cn, got in pinned_site.items():
-                if "why" in got:
-                    print("::warning::%s %s: the reconcile entry's site_pages pin is refused (%s); no page is read "
-                          "for it" % (college, cn, got["why"]), flush=True)
         refused = {}
         taken = {((g or {}).get("best") or {}).get("url") for g in given.values()} - {None}
         if platform == "coursedog":

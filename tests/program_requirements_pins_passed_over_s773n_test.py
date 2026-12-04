@@ -117,6 +117,11 @@ check("site_pins_passed(programs, site_pins, pinned_site) if site_pins else {}" 
       and 'report["site_pins"] = dict(report.get("site_pins") or {}, **passed_pins)' in src,
       "5 the account takes the passed-over pins after site_pinned()'s")
 check('site_pins_lookup(report.get("site_pins"), answers)' in src, "5 the lookup's answers join the account")
+warn = src.index("site_pages pin is refused")
+check(src.index("if pinned_site:") < warn < src.index("passed_pins = site_pins_passed(")
+      and src[src.index("if pinned_site:"):warn].count("if passed_pins") == 0,
+      "5 the refused-pin warning still prints under `if pinned_site:`, whether or not a pin was passed over "
+      "(the second reader of #4179)")
 first = src.index('if not prog["closed_list"]:')
 check(first < src.index('"why" in (pinned_site.get(prog["control_number"]) or {})'),
       "2 a no-closed-list program is filed no_closed_list before any pin is looked at: no record moves")
