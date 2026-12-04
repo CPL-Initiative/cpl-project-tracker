@@ -475,7 +475,9 @@ def _prints_title(line: str, words: list[str], title_len: int, toc_ok: bool = Fa
                   level: str | None = None, title: str | None = None) -> bool:
     if not toc_ok and TOC_LINE.search(line):
         return False
-    seg = _site_tail_off(_segment(line, words), title)
+    seg = _segment(line, words)
+    if title is not None:
+        seg = _site_tail_off(seg, title)      # rule A alone; rule D (title_printed) reads the line whole
     span = len(CODE_TAIL.sub("", ACRONYM.sub("", seg)).rstrip())   # a trailing program code and "(ADT)" add no words
     if not (all(re.search(r"\b" + re.escape(w), seg) for w in words) and span <= title_len + HEADING_SLACK):
         return False

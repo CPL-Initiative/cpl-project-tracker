@@ -877,6 +877,10 @@ check(not heads("Automotive Technology - Associate of Science Degree: City Fleet
                 "Automotive Technology", "A.S. Degree"), "the college's word inside a longer option is no site tail")
 check(not heads("Accounting Technician - Associate of Science Degree: City", "", "", "Accounting", "A.S. Degree"),
       "with the site tail off, a sister's word before the award still refuses the page")
+check(not heads("Automotive Technology - Associate of Science Degree: Diesel", "", "", "Automotive Technology",
+                "A.S. Degree"), "a one-word option after a degree's colon is no site tail (the tail is three names)")
+check(RC.title_printed(["Urban Studies: City"], "Urban Studies: City"),
+      "rule D reads the line whole: a title ending in the college's word is still printed")
 check(RC._site_tail_off("urban studies: city", "Urban Studies: City") == "urban studies: city",
       "a title that prints the word keeps it")
 
