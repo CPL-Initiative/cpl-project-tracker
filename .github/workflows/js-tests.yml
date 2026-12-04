@@ -611,6 +611,11 @@ jobs:
       - name: Subjects college saves (2026-12-01, kb/_file_subjects_college_saves.py)
         if: matrix.shard == 5
         run: python3 tests/subjects_college_saves_s761_test.py
+      # Subjects job 6, Sam-approved 2026-12-03 (S771): 134 codes from the approved note, 131 filed and 3 held where a
+      # fold would carry the save onto another code; the SQL rebuilds from the CSV and every row reads back. Pure stdlib.
+      - name: Subjects job 6 saves (2026-12-03, kb/_file_subjects_job6_saves.py)
+        if: matrix.shard == 5
+        run: python3 tests/subjects_job6_saves_test.py
       # COBI's common-subject picks (S749): a pick stands ahead of a statewide filing and behind a person's save, never
       # routes a mint, and a noncredit band or a code not yet canonical is refused and listed. Pure stdlib.
       - name: COBI common-subject picks (kb/subject_decisions.py)

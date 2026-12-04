@@ -8,7 +8,9 @@
 //   (2) ⭐ a person's save marked title_generated shows the chip beside the saved title and the save's own line;
 //   (3) ⭐ a printed title, and a person's save not marked generated, show no chip;
 //   (4) ⭐ a generated code is not in the to-check list (#commons/subjects/disagree), and an untitled code still is;
-//   (5) the chip's CSS is injected from the JS and uses tokens only, no raw color.
+//   (5) the chip's CSS is injected from the JS and uses tokens only, no raw color;
+//   (6) ⭐ a not_read code with a generated title stays in the to-check list and shows Not read yet (Sam, 2026-12-03,
+//       2:56 PM PT, item 3: the catalog was never read, so a reader miss must not vanish behind a generated title).
 //
 // Run from repo root: `npm test` (or `node tests/commons_subjects_generated.test.js`).
 const fs = require("fs");
@@ -27,6 +29,14 @@ const row = (slug, code) => FIX.colleges.find((c) => c.slug === slug).rows.find(
 row("alpha", "MATH")[at("generated")] = { title: "Mathematics (Noncredit)", from: "code_pattern", why: "the code reads MATH", confidence: null };
 row("alpha", "MATH")[at("title_source")] = "generated";
 // beta ENG stays untitled (no generated title in this file); beta WELD is saved below by a person, marked generated.
+// beta ART: not_read (the catalog was never read for it), with a generated title. Sam, 2026-12-03, 2:56 PM PT, item 3:
+// a not_read code stays counted in the to-check queue, so a reader miss does not vanish behind its generated title.
+(function () {
+  const beta = FIX.colleges.find((c) => c.slug === "beta"), art = beta.rows.find((r) => r[0] === "ENG").slice();
+  art[0] = "ART"; art[at("title_state")] = "not_read"; art[at("title_source")] = "generated";
+  art[at("generated")] = { title: "Art", from: "letters", why: "the letters of ART", confidence: null };
+  beta.rows.push(art);
+})();
 
 const SAVES = [
   { course_id: "SUBJ:beta|WELD|credit", value: JSON.stringify({ local_title: "Welding", title_generated: true, decided_by: "Sam" }), reviewed_at: "2026-12-03T20:40:00Z", reviewer_label: "Sam" },
@@ -94,6 +104,10 @@ const chipOf = (tr) => tr && tr.querySelector('.csb-chip[data-state="generated"]
   check("(4) ⭐ a generated code is not in the to-check list", codes.indexOf("MATH") < 0, codes.join(","));
   check("(4) ⭐ an untitled code with no generated title still is", codes.indexOf("ENG") >= 0, codes.join(","));
   check("(4) a code a person saved, generated or not, is not in it", codes.indexOf("WELD") < 0, codes.join(","));
+  check("(6) ⭐ a not_read code with a generated title is still in the to-check list", codes.indexOf("ART") >= 0, codes.join(","));
+  const qart = q.d.querySelector('.csb-codes tr[data-code="ART"]');
+  check("(6) it shows its generated title, the Generated chip and the Not read yet chip",
+    qart && chipOf(qart) && qart.querySelector('.csb-chip[data-state="not_read"]') && /Art Generated Not read yet/.test(txt(qart)), txt(qart));
 
   const css = Array.from(a.d.querySelectorAll("style")).map((s) => s.textContent).join("\n");
   const rule = (css.match(/\.csb-chip\[data-state='generated'\][^}]*\}/) || [""])[0];

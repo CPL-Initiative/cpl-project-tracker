@@ -556,7 +556,11 @@
   function genChip() {
     return el("span", { cls: "csb-chip csb-gen", role: "note", tabindex: "0", "data-state": "generated", "aria-label": GEN_WORD + ". " + GEN_TIP, title: GEN_TIP, text: GEN_WORD });
   }
-  function untitledNow(r) { var sv = savedOf(r), sk = skyTitle(r); return needsTitle(r) && r.title_state !== "not_a_subject" && !(sv && (sv.title || sv.notSubject)) && !(sk && sk.stands) && !genOf(r); }
+  /* A not_read code keeps its place in the to-check queue with a generated title (Sam, 2026-12-03, 2:56 PM PT, item 3):
+     the catalog was never read, so a reader miss must not vanish behind the generated title. kb/_collect_hunts.py
+     gives each one a reader hunt row with a recheck date. */
+  function genHides(r) { return !!genOf(r) && r.title_state !== "not_read"; }
+  function untitledNow(r) { var sv = savedOf(r), sk = skyTitle(r); return needsTitle(r) && r.title_state !== "not_a_subject" && !(sv && (sv.title || sv.notSubject)) && !(sk && sk.stands) && !genHides(r); }
   function figures(M) {
     var F = { named: 0, withCommon: 0, untitled: 0, notInCatalog: 0, notRead: 0, blocked: 0, saved: 0, colleges: 0, collegesNamed: 0, by: {} };
     ((M && M.list) || []).forEach(function (x) {
@@ -832,7 +836,7 @@
   function acceptRow(r) {
     var sv = savedOf(r), rec = recOf(r), top = candidatesOf(rec.title)[0];
     var gen = genOf(r);
-    var t = untitledNow(r) && top ? top.title : gen ? gen.title : "";
+    var t = gen ? gen.title : untitledNow(r) && top ? top.title : "";
     var v = acceptValue(r, t, true);
     if (!v.local_title && !(v.common_code && !(sv && sv.common) && !r.common)) return null;
     var what = [v.local_title, v.common_code].filter(Boolean).join(" and ");
@@ -863,7 +867,8 @@
         var sk = skyTitle(r), gen = genOf(r);
         var st = untitledNow(r) ? stateOf(r) : null;
         var title = sv && sv.title ? el("td", { "data-saved": "title" }, [sv.title, " ", sv.generated ? genChip() : null, sv.generated ? " " : null, savedLine(sv)])
-          : gen ? el("td", { "data-generated": "title" }, [gen.title, " ", gen.confidence != null ? bar(gen.confidence, gen.title) : null, gen.confidence != null ? " " : null, genChip()])
+          : gen ? el("td", { "data-generated": "title" }, [gen.title, " ", gen.confidence != null ? bar(gen.confidence, gen.title) : null, gen.confidence != null ? " " : null, genChip(),
+            st ? " " : null, st ? el("span", { cls: "csb-chip", role: "note", tabindex: "0", "data-state": r.title_state, "aria-label": st.word + ". " + st.tip, title: st.tip, text: st.word }) : null])
           : sk && sk.stands ? el("td", { "data-sky": "title" }, [sk.title, " ", bar(sk.confidence, sk.title), " ", el("span", { cls: "csb-sub csb-sky", text: "Derived title" })])
           : st ? el("td", { cls: "csb-tba" }, [
           titleCands(r),
@@ -2342,7 +2347,7 @@
       var tVal = "", fromRec = [];
       if (holder) {
         tVal = sv && sv.title ? sv.title : held && held.title ? held.title : row.printed_name || (genOf(row) || {}).title || (rec.title && rec.title.title) || "";
-        if (!(sv && sv.title) && !held && !row.printed_name && rec.title && rec.title.title) fromRec.push("the local title");
+        if (!(sv && sv.title) && !held && !row.printed_name && !genOf(row) && rec.title && rec.title.title) fromRec.push("the local title");
       }
       var kVal = hasCode ? (sv && sv.common ? sv.common : m.common_code) : "";
       if (hasCode && !(sv && sv.common)) fromRec.push("the common subject code");
