@@ -99,3 +99,30 @@ S771 holds PR subscriptions on #4140 and on each PR it opens this run (the relay
 noncredit PR B, this checkpoint); it drops them at sign-off. No check-ins, no artifact watch.
 
 Opening line: *Greetings, you are SkyQuokka (Session 772), see SkyDibbler's handoff — `docs/session_772_handoff.md` — let's keep rolling with our queue.*
+
+## Emergency addendum (S771, 2026-12-04 ~00:05Z, context exhausted)
+
+This is an emergency checkpoint addendum. Not refreshed since the body above: lane files, lessons, INDEX/catalog,
+kb/status run logs, pipeline viz. The 9 cpl_memory rows ARE written (each with its log create row). Vault note #904 merged.
+
+State at handoff, take in this order:
+1. #4149 (fixes-main, rebuilds kb/status/local_subject_titles.json, stale on main after #4142): COBIx cleared 2d94f889.
+   Its first test run was cancelled; mark ready + post the Ready line once test passes. Main is red until it lands.
+2. #4145 (this checkpoint): test fails only on main's stale file; merge main in after #4149 lands, then ready.
+3. #4150 (job 6 held codes, migration, exact 3): COBIx cleared afda18ff; ready after test. #4140's apply succeeded
+   (run 47229833665). After #4150 merges, confirm its supabase-migrate run and the live rows on the receipt.
+4. #4147 (not_read codes stay counted, Sam 2:56 PM PT item 3): COBIx cleared 54f4932d; ready after test.
+5. #4148 (noncredit chip PR B): both blockers fixed at f5615580 (hunt row hunt-exhibits-mode-of-learning-per-exhibit;
+   mirror_index raises on missing inputs). Needs COBIx re-review, then ready. After merge: run
+   python3 kb/_build_roep_display.py, commit the page (main's page is behind its inputs), dispatch
+   program-requirements-college.yml step=display, put the run id in kb/receipts/noncredit_mirror_chip_s765.json
+   display_run.run_id. Then PR C (Adult Ed page; keep #4107 Send-a-student). Later small PR: "same title" wording for
+   fuzzy/stopword pairs (COBIx note).
+6. Merge-delay audit PR "COBIx merge: no dropped sweeps, ready trigger, retry unknown" (relayed 3:55 PM PT): a worker is
+   building it on claude/cobix-merge-no-dropped-sweeps. #4146 (relay) is CLOSED as superseded. Fill in two
+   eligible-to-merged timings in its body after the next two merges. js-tests.yml waits on Sam (runner capacity).
+   Until it lands, marking ready starts no sweep; the cron rarely fires, so a cobi-cto comment or JS-tests run does.
+7. Next checkpoint: fix the "relay fix in flight" wording here, in ci_merge_lessons.md and branch_policy.md (the relay
+   was dropped; root cause is GitHub's default block of pull_request_target on public repos).
+
+Subscriptions held at handoff (drop or inherit): #4145, #4147, #4148, #4149, #4150.
