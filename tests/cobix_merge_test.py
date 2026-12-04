@@ -254,7 +254,8 @@ check("a JS tests run starts a sweep on a pull request or a push to main, and no
                                       "github.event.workflow_run.head_branch == 'main')))") >= 0, _ifs)
 check("no doc or header cites the cron's minutes as the schedule (item 5)",
       not re.search(r":07( and |/|, ):37", wf) and not re.search(
-          r":07( and |/|, ):37", open(os.path.join(HERE, "..", "docs", "ci_merge_lessons.md"), encoding="utf-8").read()))
+          r":07( and |/|, ):37", open(os.path.join(HERE, "..", "docs", "ci_merge_lessons.md"), encoding="utf-8").read())
+      and not re.search(r":07( and |/|, ):37", open(os.path.join(HERE, "..", "CLAUDE.md"), encoding="utf-8").read()))
 check("it squash-merges pinned to the head SHA, after reading comments and reviews to the last page",
       'merge_method=squash' in open(os.path.join(HERE, "..", "scripts", "cobix_merge.py")).read()
       and '"sha=" + head' in open(os.path.join(HERE, "..", "scripts", "cobix_merge.py")).read()
