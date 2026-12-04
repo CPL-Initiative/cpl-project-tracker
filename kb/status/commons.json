@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-04T06:33:21Z",
+ "written_at": "2026-12-04T16:29:37Z",
  "rows": [
   {
    "key": "requirements",
@@ -15,7 +15,7 @@
    "status_file": "kb/status/program-requirements.json",
    "pair": [
     {
-     "n": 15744,
+     "n": 15772,
      "of": 20282,
      "words": "complete at 118 colleges",
      "open": "#program-requirements/list"
@@ -26,14 +26,14 @@
    ],
    "issues": [
     {
-     "n": 2037,
+     "n": 2047,
      "words": "active programs whose record fails a check",
      "owner": "the college's reading procedure",
      "carry": "routine",
      "open": "#program-requirements/list/fail"
     },
     {
-     "n": 2501,
+     "n": 2463,
      "words": "active programs with no record yet",
      "owner": "the harvest",
      "carry": "routine",
@@ -55,17 +55,17 @@
    ],
    "machine": {
     "what": "the last college read",
-    "at": "2026-12-03T07:25:55Z",
+    "at": "2026-12-04T08:20:00Z",
     "every_hours": null
    },
    "facts": {
     "active": 20282,
-    "complete": 15744,
-    "failing": 2037,
-    "unread": 2501,
-    "records": 19390,
+    "complete": 15772,
+    "failing": 2047,
+    "unread": 2463,
+    "records": 19434,
     "colleges": 118,
-    "outside_active": 1609,
+    "outside_active": 1615,
     "confirmed": 33,
     "confirmed_complete": 29
    },
@@ -102,9 +102,9 @@
    ],
    "issues": [
     {
-     "n": 9,
+     "n": 13,
      "words": "titles held for a person",
-     "owner": "a curator (the classifier is unsure 6, the classifier's title has a course code left in 3)",
+     "owner": "a curator (the classifier is unsure 9, the classifier's title has a course code left in 4)",
      "carry": "unsure",
      "open": "#exhibits/held",
      "error": null
@@ -152,7 +152,7 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2026-12-03T06:34:02Z",
+    "at": "2026-12-04T16:29:21Z",
     "every_hours": 24
    },
    "facts": {
@@ -165,7 +165,7 @@
     "confirmed": 1582,
     "records": 3324,
     "records_stamped": 2554,
-    "saved_at": "2026-12-02T05:03:51Z",
+    "saved_at": "2026-12-04T16:29:21Z",
     "fold_at": "2026-12-03T06:34:02Z",
     "map_titles": 5469,
     "unclassified": 23,
@@ -226,14 +226,6 @@
      "owner": "the Common Subjects reference",
      "carry": "no_procedure",
      "open": "#coci-lookup/list/seedless"
-    },
-    {
-     "n": 0,
-     "words": "common courses (cards) whose catalog description reads as another discipline than the one they carry (Kinesiology)",
-     "owner": "Sam (rule on each and say why; a reason marked for similar cards becomes a procedure)",
-     "carry": "unsure",
-     "open": "#coci-lookup/list/doubt",
-     "error": null
     },
     {
      "n": 3200,
@@ -363,7 +355,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-02T03:36:27Z",
+    "at": "2026-12-04T06:33:26Z",
     "every_hours": null
    },
    "facts": {
@@ -557,9 +549,9 @@
    ],
    "pair": [
     {
-     "n": 100673,
+     "n": 103254,
      "of": null,
-     "words": "outcomes read from 46,509 courses at 60 colleges",
+     "words": "outcomes read from 47,856 courses at 61 colleges",
      "open": "#coci-lookup"
     }
    ],
@@ -567,8 +559,8 @@
     "read from the public outline"
    ],
    "facts": {
-    "outcomes": 100673,
-    "courses": 46509,
+    "outcomes": 103254,
+    "courses": 47856,
     "colleges": [
      "allan_hancock",
      "antelope_valley",
@@ -598,6 +590,7 @@
      "laney",
      "las_positas",
      "lemoore",
+     "long_beach_city",
      "los_angeles_city",
      "los_angeles_harbor",
      "los_angeles_mission",
@@ -631,11 +624,11 @@
      "west_los_angeles",
      "west_valley"
     ],
-    "reads": 112
+    "reads": 116
    },
    "machine": {
     "what": "the last outline read",
-    "at": "2026-12-03T11:07:55Z",
+    "at": "2026-12-04T07:52:00Z",
     "every_hours": null
    },
    "sources": [
@@ -708,18 +701,10 @@
      {
       "ref": "exhibit",
       "title": "Common Exhibit Reference",
-      "n": 9,
+      "n": 13,
       "words": "titles held for a person",
-      "owner": "a curator (the classifier is unsure 6, the classifier's title has a course code left in 3)",
+      "owner": "a curator (the classifier is unsure 9, the classifier's title has a course code left in 4)",
       "open": "#exhibits/held"
-     },
-     {
-      "ref": "course",
-      "title": "Common Course Reference",
-      "n": 0,
-      "words": "common courses (cards) whose catalog description reads as another discipline than the one they carry (Kinesiology)",
-      "owner": "Sam (rule on each and say why; a reason marked for similar cards becomes a procedure)",
-      "open": "#coci-lookup/list/doubt"
      },
      {
       "ref": "cr",
@@ -779,7 +764,7 @@
    {
     "ref": "requirements",
     "title": "Program Requirements",
-    "n": 2037,
+    "n": 2047,
     "words": "active programs whose record fails a check",
     "owner": "the college's reading procedure",
     "open": "#program-requirements/list/fail"
@@ -787,7 +772,7 @@
    {
     "ref": "requirements",
     "title": "Program Requirements",
-    "n": 2501,
+    "n": 2463,
     "words": "active programs with no record yet",
     "owner": "the harvest",
     "open": "#program-requirements/list/unread"
@@ -815,7 +800,7 @@
     "ref": "requirements",
     "title": "Program Requirements",
     "kind": "not_shrinking",
-    "n": 2037,
+    "n": 2047,
     "was": 1697,
     "since": "2026-11-27",
     "words": "active programs whose record fails a check",
@@ -854,24 +839,24 @@
    "procedures": [
     {
      "name": "classifier",
-     "placed": 982,
+     "placed": 991,
      "untouched": 905,
      "kept": 4,
      "renamed": 54,
      "moved": 0,
      "by_procedure": 19,
-     "left": 0,
+     "left": 9,
      "looked": 58
     },
     {
      "name": "brand-family",
-     "placed": 250,
+     "placed": 251,
      "untouched": 243,
      "kept": 0,
      "renamed": 2,
      "moved": 0,
      "by_procedure": 5,
-     "left": 0,
+     "left": 1,
      "looked": 2
     },
     {
@@ -942,13 +927,13 @@
     }
    ],
    "total": {
-    "placed": 1513,
+    "placed": 1523,
     "untouched": 1375,
     "kept": 23,
     "renamed": 91,
     "moved": 0,
     "by_procedure": 24,
-    "left": 0,
+    "left": 10,
     "looked": 114
    }
   },
