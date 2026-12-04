@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 772,
-  "moniker": "SkyQuokka",
+  "session": 774,
+  "moniker": "SkyBettong",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_773_handoff.md",
+  "handoff": "docs/session_775_handoff.md",
   "calls": [
     {
       "title": "The noncredit subject title list",
@@ -62,13 +62,17 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-04T03:00:22Z",
+  "written_at": "2026-12-04T17:32:40Z",
   "project": "subjects",
   "next_step": {
-    "title": "Rule on the Humanities codes",
-    "text": "Save HUMA M10AA to M10BK, M1001 and M10BH as a Counseling and Human Services discipline ruling after checking other colleges' members for true Humanities, then fix the reader misses at Bakersfield and Marin."
+    "title": "Fix the reader misses at Bakersfield and Marin",
+    "text": "Read Bakersfield's catalog index entry Art - ART and Marin's 2026-27 eLumen catalog instead of the 2024-25 PDF, then refile ECONMT and Electricity's adult-education codes in Local subjects."
   },
   "changes": [
+    {
+      "at": "2026-12-04T17:30:00Z",
+      "text": "Sam's ruling of Dec 4 is live (4183, run 47385210954): Allan Hancock's eight Human Services HUMA M-IDs, M1001, M10AD, M10AG, M10AM, M10BH, M10BI, M10BJ and M10BK, carry the Counseling discipline under one cohort that a single delete undoes. Eleven members of the range are true Humanities and stay; college local subject codes are unchanged."
+    },
     {
       "at": "2026-12-04T01:45:00Z",
       "text": "Sam's three held subject codes are live (4150, run 47244845103): Glendale AD ST to COUN, and LATTC DEISLTK and DIESEL to DIES, three saves under one cohort that a single delete undoes."

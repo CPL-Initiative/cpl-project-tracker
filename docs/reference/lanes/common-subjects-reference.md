@@ -1,7 +1,7 @@
 ---
 title: "Common Subjects Reference (CSR) — one Common SUBJ per MQ discipline — lane state"
 created: 2026-10-19
-updated: 2026-12-03
+updated: 2026-12-04
 tags: [reference, roadmap-lane, csr, commons, subjects, mq-disciplines]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -91,11 +91,7 @@ reader hunt row with a recheck date (Sam, 2:56 PM PT, item 3).
 builds its own fixture now.
 **NEXT:** (1) the C3 reader misses: Bakersfield's catalog index "Art - ART"; Marin read from the 2024-25 PDF, not the
 2026-27 eLumen catalog.
-**DECIDED (Sam, 2026-12-04 7:30 AM PT; S774 `claude/subjects-job6-c4`):** the C4 ruling lands as 8 `field=discipline`
-Counseling rows (cohort `subjects-s774-c4@bot`) on the live Allan Hancock HU SER M-IDs (HUMA M1001, M10AD, M10AG,
-M10AM, M10BH, M10BI, M10BJ, M10BK; the rest of M10AA..M10BK merge into M1001). Eleven other members of the range are
-true Humanities or speech and stay (receipt `kb/migrations/2026-12-04_s774_huma_human_services_counseling_receipt.json`).
-Local subject codes unchanged.
+**DONE, LIVE (#4183, S774; supabase-migrate run 47385210954): job 6 C4** (Sam, 2026-12-04 7:30 AM PT, `d-huma-counseling-move-sam-2026-12-04`: *"approved to move to Counseling/Human Services, after you check the other colleges' members for any that are true Humanities. Keep those in Humanities and list them in the PR. College local subject codes stay unchanged."*). 8 `field=discipline` Counseling rows, cohort `subjects-s774-c4@bot`, on HUMA M1001, M10AD, M10AG, M10AM, M10BH, M10BI, M10BJ, M10BK (the rest of M10AA..M10BK merge into M1001); 11 members are true Humanities or speech and stay. Live SELECT 2026-12-04T17:30Z: all 8 rows. Receipt `kb/migrations/2026-12-04_s774_huma_human_services_counseling_receipt.json`; undo: its rollback file (delete by the cohort). Local subject codes unchanged.
 
 **NEXT:** ECONMT and Electricity's adult-education codes, his refile in Local subjects; the Commons card's second count
 (local codes confirmed by a person) needs the confirms synced to a committed file.

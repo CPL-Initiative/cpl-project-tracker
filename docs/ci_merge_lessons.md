@@ -2,7 +2,7 @@
 title: CI and merge machinery — Decisions & Lessons
 date: 2026-12-01
 updated: 2026-12-04
-prs: [4011, 4027, 4028, 4032, 4042, 4043, 4045, 4046, 4047, 4048, 4052, 4053, 4054, 4056, 4058, 4061, 4138, 4139, 4144, 4148, 4149, 4151, 4154]
+prs: [4011, 4027, 4028, 4032, 4042, 4043, 4045, 4046, 4047, 4048, 4052, 4053, 4054, 4056, 4058, 4061, 4138, 4139, 4144, 4148, 4149, 4151, 4154, 4183, 4184, 4185, 4186, 4187, 4188, 4189, 4190]
 tags: [lessons, ci, merge, branch-policy, cobix, testing, migrations]
 artifacts:
   - .github/workflows/js-tests.yml
@@ -253,3 +253,25 @@ its receipt), #4152 (the ESL monthly pass), and the carried #4122, #4120 and #41
 - **A gap orphan is now a test failure.** #4162 removed the 3 `gaps` entries whose rows S763 and S765 retired, and
   `tests/area_hunt_seeds_totals_test.py` check (4) fails any gap whose id names no row (it fails on the old file with
   exactly those 3 ids).
+
+## S774 (SkyBettong, 2026-12-04): a loop that fails open, a family tried and removed, a fold with a fallback
+
+- **A `for` loop inside a bash command substitution fails open.** COBIx's blocker on #4190: the history-rewrite
+  workflow read the run statuses on `main` with `x=$(for s in queued in_progress ...; do gh api ...; done)`. The
+  substitution's exit status is the last pass's, so a failed read on an earlier status left `x` short and the
+  "nothing running" check passed. The fix (`2414db85`) guards each read inside the loop,
+  `gh api ... || { echo "::error::could not read $s runs on main; refusing." >&2; exit 1; }`: the `exit` leaves the
+  substitution's subshell at once with 1, the assignment takes that status, and Actions' default `bash -e` stops the
+  step. `set -e` alone does not catch it: bash does not carry it into a substitution, and the assignment takes the loop's last status.
+  Methodology note: `methodology-a-loop-in-a-command-substitution-fails-open`.
+- **Try a rule's family at its source, then read what colleges did with its titles.** Batch 1 of the 601 credentials
+  with no Common SUBJ added four issuer families; IBEW and the Iron Workers came out again because colleges credit
+  their lineman, wireman and Level titles to CNST, HVAC and WEXP courses, and one family subject would have held those
+  titles for a person. ICC (CBIT) and IAI (CRIM) stayed: 15 credentials (#4185).
+- **A fold that draws another page's figures needs its own failure word.** #4188 folded College Data Collection's
+  figures onto four Commons cards through `tiles()`; COBIx's note 3 found that a throw there emptied them silently.
+  #4189 shows "TBA (they could not be drawn)" on each card instead, the funding vocabulary's word for an unmeasured
+  figure, and check F8 breaks `tiles()` to prove it.
+- **Done means live, on the receipt.** #4183's migration receipt was written `not applied` at merge; the apply
+  (supabase-migrate run 47385210954) and the live SELECT (2026-12-04T17:30Z, 8 rows) are recorded on it at the
+  checkpoint, so the receipt, not the chat, says the rows are there.

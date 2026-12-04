@@ -9,6 +9,8 @@
  "before": "no discipline row on any of the 8 keys (live read S774); each M-ID's discipline is Humanities from the builder",
  "after": "field=discipline value Counseling on HUMA M1001, M10AD, M10AG, M10AM, M10BH, M10BI, M10BJ, M10BK",
  "kept_in_humanities": ["HUMA M10AH", "HUMA M10AL", "HUMA M10AN", "HUMA M10AO", "HUMA M10AR", "HUMA M10AV", "HUMA M10BA", "HUMA M10BB", "HUMA M10BC", "HUMA M10BD", "HUMA M10BG"],
- "status": "not applied",
+ "status": "applied",
+ "applied_by": "supabase-migrate.yml run 47385210954 (success), after #4183 merged",
+ "live_check": {"at": "2026-12-04T17:30Z", "query": "the verify below", "result": "8 rows, value Counseling, reviewer_email subjects-s774-c4@bot, on all 8 declared keys"},
  "verify": "select course_id, value, reviewer_email from public.kb_curation where reviewer_email = 'subjects-s774-c4@bot' and field = 'discipline';"
 }

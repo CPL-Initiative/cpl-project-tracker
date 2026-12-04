@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 747,
-  "moniker": "SkyShearwater",
+  "session": 774,
+  "moniker": "SkyBettong",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_748_handoff.md",
+  "handoff": "docs/session_775_handoff.md",
   "calls": [
     {
       "title": "Correct seven triage titles?",
@@ -72,13 +72,21 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-11-28T07:25:16Z",
+  "written_at": "2026-12-04T17:32:40Z",
   "project": "exhibit",
   "next_step": {
-    "title": "Name the held titles the Review view lists; the subject fill takes the rest",
-    "text": "The Review view lists the held titles, counted live. As the live Exhibits page read on Nov 28: 597 credentials carry no common subject code, which the nightly subject fill takes where courses and issuer families settle it, and 812 old titles no MAP exhibit uses wait to be retired or kept."
+    "title": "Take the next worklist batch of credentials with no common subject",
+    "text": "The nightly subject fill now writes. After its first run, read the cohort count again, then take the next batch of about 366 credentials on the worklist, fixing each at its rule's source; the 35 IBEW and Iron Workers titles wait for a later batch."
   },
   "changes": [
+    {
+      "at": "2026-12-04T17:16:00Z",
+      "text": "Batch 1 of the worklist: the ICC and IAI issuer families give 15 credentials the CBIT and CRIM common subjects (4185). IBEW and the Iron Workers were tried and removed, since colleges credit those titles to construction, HVAC and work experience courses."
+    },
+    {
+      "at": "2026-12-04T17:03:00Z",
+      "text": "The nightly exhibit subject fill writes by default (4184), on Sam's ruling of Dec 4; 1,492 fill rows were live before its first run under the new default."
+    },
     {
       "at": "2026-11-18T23:44:00Z",
       "text": "Opened for review: a Same subject list under each Exhibits Review card's related titles, on Sam's ask of Nov 18 (PR 3528)."
