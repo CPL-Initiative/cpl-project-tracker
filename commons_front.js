@@ -3643,7 +3643,11 @@
     var X = CDC(), C = M.cdc, out = {};
     if (!X || !C || !C.cm || typeof X.tiles !== "function") return out;
     var T = [];
-    try { T = X.tiles(C.cm).filter(Boolean); } catch (e) { T = []; }
+    try { T = X.tiles(C.cm).filter(Boolean); } catch (e) {
+      /* A fault in tiles() shows as TBA on each card that folds a figure, never as figures that silently vanish. */
+      CDC_FOLD.forEach(function (f) { var k = f[1]; if (!out[k]) out[k] = [{ l: "College Data Collection's figures", v: "TBA", tba: true, d: "they could not be drawn" }]; });
+      return out;
+    }
     T.forEach(function (t) { var k = cdcFoldCard(t.l); if (k) (out[k] = out[k] || []).push(t); });
     return out;
   }

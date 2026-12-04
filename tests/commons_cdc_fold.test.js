@@ -16,6 +16,8 @@
 //        #commons/bar/colleges/college/<slug>; Close gives the width back;
 //   (F5) ⭐ the ETA widgets start collapsed (aria-expanded="false", hidden) each time the bar opens;
 //   (F6) ⭐ an old #collect address opens the same view in the bar: #collect, a filter, a view, a college, the hunts;
+//   (F8) ⭐ a fault in tiles() reads TBA on each card that folds a figure, never figures that silently vanish
+//        (COBIx's note 3 on #4188);
 //   (F7) Collect stays a column beside Curate and Connect, and nothing the bar picks is stored.
 // Mutations that turn this red: drawing the old simple table in the Colleges tab (F3); opening the ETA expanded (F5);
 // leaving #collect on the old page (F6); a typed figure on a card (F1).
@@ -57,7 +59,7 @@ function load(hash, o) {
 }
 const tick = () => new Promise((r) => setTimeout(r, 0));
 async function settle() { for (let i = 0; i < 60; i++) await tick(); }
-async function open(hash, o) { const x = load(hash, o); await x.M.boot(); await settle(); return x; }
+async function open(hash, o) { const x = load(hash, o); if (o && o.breakTiles) x.X.tiles = function () { throw new Error("a code fault"); }; await x.M.boot(); await settle(); return x; }
 
 (async function () {
   let x = await open("#commons");
@@ -155,6 +157,13 @@ async function open(hash, o) { const x = load(hash, o); await x.M.boot(); await 
   const grp = y.querySelectorAll(".cmf-groups > .cmf-group");
   check("(F7) ⭐ Collect stays a column beside Curate and Connect", Array.from(grp).map((g) => g.getAttribute("data-group")).join() === "collect,curate,connect");
   check("(F7) nothing the bar picked is stored", !/cdd|bar|cview|eta/i.test(Object.keys(x.w.__store).join()), Object.keys(x.w.__store).join());
+
+  const b = await open("#commons", { breakTiles: true });
+  const tbaKeys = ["colleges", "programs", "courses-data", "interconnect"].filter((k) => {
+    const box = b.d.querySelector('.cmf-card[data-key="' + k + '"] .cmf-cdc-figs[data-cdc-figs="' + k + '"]');
+    return box && /TBA/.test(txt(box)) && /could not be drawn/.test(txt(box)) && !box.querySelector("a.cmf-cdc-fig");
+  });
+  check("(F8) ⭐ a fault in tiles() reads TBA, with its reason, on each card that folds a figure", tbaKeys.length === 4, tbaKeys.join());
 
   let bad = 0;
   results.forEach(([name, ok, why]) => { if (!ok) bad++; console.log((ok ? "ok   " : "FAIL ") + name + (ok || why == null ? "" : "  -- " + String(why).slice(0, 300))); });
