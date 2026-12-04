@@ -126,9 +126,15 @@ BASE = os.path.join(ROOT, "kb", "program_requirements_college")
 # 0.95 floor). College of the Redwoods's five records are held out of this land: with them rule A keeps 4370 of 4616
 # (94.7%), under the floor (hunt row hunt-programs-rulea-redwoods-held-land). 54 colleges hold 514 Active
 # no-closed-list programs with a found page.
-PINNED = "2026-12-04, S773n 08:12Z land of item 1's paid reads at four colleges and Mission's reread"
-TESTED, RIGHT, BAND = 5111, 4552, 150
-FOUND_COLLEGES, FOUND_ACTIVE = 54, 514
+# Pinned again 2026-12-04 for the S773n 11:12Z land (De Anza's 4 new records and its 27 reread, Palomar's 3 and its one
+# reread; claude/s773n-item1-land3): De Anza and Palomar join the colleges searched, so 40 colleges, 5590 tested, 4838
+# right (86.5%; Palomar's lookup finds 101 of its 257 passing records' pages and De Anza's 185 of 222); the one answer
+# that differs from its oracle is still Antelope Valley 16468; rule A keeps 4608 of the 4838 (95.2%, over the 0.95
+# floor). College of the Redwoods stays held out: with its 42 of 64, rule A would keep 4650 of 4902 (94.9%). 56 colleges
+# hold 517 Active no-closed-list programs with a found page.
+PINNED = "2026-12-04, S773n 11:12Z land of De Anza's and Palomar's item 1 reads and rereads"
+TESTED, RIGHT, BAND = 5590, 4838, 150
+FOUND_COLLEGES, FOUND_ACTIVE = 56, 517
 
 
 def check(ok, what):
@@ -309,6 +315,7 @@ check(sources > 20000 and not differs and not not_own,
 # ── 4. the self-recall ────────────────────────────────────────────────────────────────────────────
 print("4. the self-recall: the lookup against the page each passing record was read from")
 tot, by_college, wrong, wrong_open, found_at = collections.Counter(), {}, [], [], {}
+wrong_rule_a = []
 for folder in FOLDERS:
     slug = os.path.basename(os.path.dirname(folder))
     try:
@@ -362,6 +369,8 @@ for folder in FOLDERS:
             else:
                 n[key + "wrong"] += 1
                 n[key + "wrong_rule_a"] += heads
+                if heads and not key:
+                    wrong_rule_a.append((slug, cn, ans["page"]["url"], r["source_url"]))
                 bucket.append((slug, cn, prog["title"], ans["page"]["url"], r["source_url"]))
     by_college[slug] = n
     tot.update(n)
@@ -417,10 +426,12 @@ OPEN_WRONG = {("san_bernardino_valley", "22830"), ("coastline_community", "20356
 check({(w[0], w[1]) for w in wrong_open_real} <= OPEN_WRONG and len(wrong_open_real) <= 2,
       "with no page claimed by any other program it finds another page for two at most, San Bernardino Valley "
       "22830 and Coastline 20356 (%s)" % [(w[0], w[1]) for w in wrong_open_real])
-# wrong_rule_a counts the claimed setting alone: Antelope Valley 16468's own page (ORACLE_ON_SIBLING), whose heading
-# names the degree, may count once there; nothing else may.
+# wrong_rule_a lists, in the claimed setting, each wrong page rule A's heading test would keep, by college, control
+# number and both addresses. Antelope Valley 16468's own page (ORACLE_ON_SIBLING), whose heading names the degree, may
+# be there; nothing else may. Held by identity since the 11:12Z land (COBIx on #4171: a count let any one wrong page
+# through once 16468's heading stopped matching).
 check(tot["right_rule_a"] <= tot["right"] and tot["right_rule_a"] >= 0.95 * tot["right"]
-      and tot["wrong_rule_a"] <= len(wrong) - len(wrong_real),
+      and set(wrong_rule_a) <= ORACLE_ON_SIBLING and tot["wrong_rule_a"] == len(wrong_rule_a),
       "rule A's heading test keeps %d of the %d right pages and files no wrong one" % (tot["right_rule_a"], tot["right"]))
 
 # ── 5. the colleges ───────────────────────────────────────────────────────────────────────────────
