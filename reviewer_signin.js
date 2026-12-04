@@ -253,6 +253,15 @@
       ".cobi-rsi-verify[disabled]{opacity:.6;cursor:default;}" +
       ".cobi-rsi-code:focus-visible,.cobi-rsi-verify:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;}" +
       ".cobi-rsi-msg.err{color:var(--danger-text,#c00);}" +
+      ".cobi-rsi-confirm{position:fixed;inset:0;z-index:10000;overflow:auto;background:var(--surface,#fff);color:var(--text-body,#3A3A36);" +
+        "display:flex;align-items:flex-start;justify-content:center;padding:clamp(1rem,8vh,5rem) 1rem 1rem;font-family:inherit;}" +
+      ".cobi-rsi-confirm-box{width:100%;max-width:28rem;}" +
+      ".cobi-rsi-confirm-h{font-size:clamp(1.1rem,3vw,1.4rem);margin:0 0 .5rem;}" +
+      ".cobi-rsi-confirm-who{font-size:1rem;margin:0 0 1rem;word-break:break-all;}" +
+      ".cobi-rsi-confirm-go{min-height:24px;padding:0 2px;border:0;background:none;color:inherit;font-size:1rem;font-weight:700;" +
+        "font-family:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}" +
+      ".cobi-rsi-confirm-go[disabled]{opacity:.6;cursor:default;}" +
+      ".cobi-rsi-confirm-go:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;}" +
       ".cobi-rsi-msg.ok{color:var(--success-text,#2A7D4F);}";
     document.head.appendChild(st);
   }
@@ -315,7 +324,7 @@
     go.type = "button";
     go.className = "cobi-rsi-go";
     go.setAttribute("data-rsi-send", "");
-    go.textContent = "Email me a link";
+    go.textContent = m.sendLabel || "Email me a link";
 
     var out = document.createElement("div");
     out.className = "cobi-rsi-msg" + (m.msgKind ? " " + m.msgKind : "");
@@ -491,6 +500,118 @@
     m.el.appendChild(box);
   }
 
+  /* ── the confirm page, #signin-confirm (Sam, 2026-12-04, 11:53 AM PT: "code plus a safer link") ──────────────────
+   * The Magic Link email carries the 6-digit code and a link to #signin-confirm?token_hash=…&type=email&email=…
+   * Opening that page spends nothing: it reads the address and shows the email and one Sign in control. A mail
+   * scanner that opens the link (Safe Links, Terence's two spent links that morning) makes no auth call, so the token
+   * is still good when the person clicks. The click makes the one call, CPL_SESSION.verifyTokenHash (the same keeper
+   * every sign-in goes through, #4192), and returns the person to the view they asked from (the stash sendLink
+   * wrote). A spent or expired token says so and opens the code box (#4193) for the address, beside Send a new code.
+   * The template text a person pastes into Supabase is in the PR that added this page. */
+  var CONFIRM = "signin-confirm";
+  var confirmEl = null;
+  function confirmParams() {
+    var h = String((typeof location !== "undefined" && location.hash) || "").replace(/^#/, "");
+    if (h !== CONFIRM && h.indexOf(CONFIRM + "?") !== 0 && h.indexOf(CONFIRM + "/") !== 0) return null;
+    var p = {};
+    var q = h.indexOf("?") >= 0 ? h.slice(h.indexOf("?") + 1) : "";
+    q.split("&").forEach(function (kv) {
+      var i = kv.indexOf("=");
+      if (i <= 0) return;
+      try { p[decodeURIComponent(kv.slice(0, i))] = decodeURIComponent(kv.slice(i + 1)); } catch (e) { /* skip a garbled pair */ }
+    });
+    var email = String(p.email || "").trim();
+    return { token_hash: p.token_hash || "", type: p.type || "email", email: /^[^\s@]+@[^\s@]+$/.test(email) ? email : "" };
+  }
+  function closeConfirm(back) {
+    if (confirmEl && confirmEl.parentNode) confirmEl.parentNode.removeChild(confirmEl);
+    confirmEl = null;
+    try {
+      if (back) location.replace("#" + back);
+      else history.replaceState(null, "", location.pathname + location.search);
+    } catch (e) { /* no history API: the session is kept all the same */ }
+    renderAll();
+    refreshActiveTab();
+  }
+  function finishConfirm() {
+    if (!confirmEl) return;   // the keeper's announcement and the click's answer both land here; the first one acts
+    var back = null;
+    try { back = window.CPL_SESSION && CPL_SESSION.takeReturnTab ? CPL_SESSION.takeReturnTab() : null; } catch (e) { back = null; }
+    if (!back) { try { back = sessionStorage.getItem(RETURN_KEY); sessionStorage.removeItem(RETURN_KEY); } catch (e) { back = null; } }
+    closeConfirm(back && back !== CONFIRM && back.indexOf(CONFIRM) !== 0 ? back : null);
+  }
+  function renderConfirm() {
+    var p = confirmParams();
+    if (!p || typeof document === "undefined" || !document.body) return false;
+    ensureCss();
+    if (confirmEl && confirmEl.parentNode) confirmEl.parentNode.removeChild(confirmEl);
+    var wrap = document.createElement("div");
+    wrap.className = "cobi-rsi-confirm";
+    wrap.setAttribute("data-rsi-confirm", "");
+    wrap.setAttribute("role", "dialog");
+    wrap.setAttribute("aria-modal", "true");
+    wrap.setAttribute("aria-labelledby", "cobi-rsi-confirm-h");
+    var box = document.createElement("div");
+    box.className = "cobi-rsi-confirm-box";
+    var hd = document.createElement("h1");
+    hd.id = "cobi-rsi-confirm-h";
+    hd.className = "cobi-rsi-confirm-h";
+    hd.textContent = "Sign in";
+    box.appendChild(hd);
+    if (p.email) {
+      var who = document.createElement("p");
+      who.className = "cobi-rsi-confirm-who";
+      who.setAttribute("data-rsi-confirm-email", "");
+      who.textContent = p.email;
+      box.appendChild(who);
+    }
+    var go = document.createElement("button");
+    go.type = "button";
+    go.className = "cobi-rsi-confirm-go";
+    go.setAttribute("data-rsi-confirm-go", "");
+    go.textContent = "Sign in";
+    box.appendChild(go);
+    var msg = document.createElement("div");
+    msg.className = "cobi-rsi-msg";
+    msg.setAttribute("data-rsi-confirm-msg", "");
+    msg.setAttribute("role", "status");
+    msg.setAttribute("aria-live", "polite");
+    box.appendChild(msg);
+    var fallback = document.createElement("div");
+    fallback.setAttribute("data-rsi-confirm-fallback", "");
+    box.appendChild(fallback);
+    function say(text, kind) { msg.textContent = text; msg.className = "cobi-rsi-msg" + (kind ? " " + kind : ""); }
+    function offerCode(text) {
+      go.hidden = true;
+      say(text, "err");
+      mountInto(fallback, { title: "Sign in with the code", sendLabel: "Send a new code", codeFor: p.email || null,
+        blurb: "Enter the 6-digit code from the same email, or send a new code to your address." });
+    }
+    if (!p.token_hash) offerCode("This sign-in link is incomplete. Enter the code from the email, or send a new code.");
+    go.addEventListener("click", function () {
+      if (go.disabled) return;
+      if (!(window.CPL_SESSION && typeof CPL_SESSION.verifyTokenHash === "function")) {
+        say("The sign-in service did not load. Reload the page and try again.", "err");
+        return;
+      }
+      go.disabled = true;
+      say("Signing in.", "");
+      CPL_SESSION.verifyTokenHash(p.token_hash, p.type).then(function (r) {
+        go.disabled = false;
+        if (r && r.ok) { finishConfirm(); return; }
+        offerCode("This sign-in link has expired or was already used. Enter the code from the email, or send a new code.");
+      }).catch(function () {
+        go.disabled = false;
+        say("Could not reach the sign-in service. Your link is still good. Try again.", "err");
+      });
+    });
+    wrap.appendChild(box);
+    document.body.appendChild(wrap);
+    confirmEl = wrap;
+    try { go.focus(); } catch (e) { /* ignore */ }
+    return true;
+  }
+
   function renderAll() { mounts.forEach(renderMount); }
 
   // Mount the control into `el`. opts: {title?, blurb?, returnTab?}.
@@ -506,6 +627,10 @@
     m.blurb = opts.blurb;
     m.returnTab = opts.returnTab;
     m.door = !!opts.door;
+    m.sendLabel = opts.sendLabel;
+    // The confirm page's fallback opens with the address already known: the code box for it, and the address in the
+    // send box, so "Send a new code" is one click.
+    if (opts.codeFor) { m.codeFor = opts.codeFor; m.draft = opts.codeFor; }
     renderMount(m);
     return m;
   }
@@ -540,8 +665,15 @@
     ensureCss();
     if (!door) { door = doorRead(); if (door && door.id) startDoorPoll(); }
     mountAbout();
+    if (!confirmEl) renderConfirm();
     if (inited) return;
     inited = true;
+    // A link opened in a COBI tab already showing: the address changes, the page does not reload.
+    window.addEventListener("hashchange", function () { if (!confirmEl) renderConfirm(); });
+    // The code box on the confirm page signs in through the keeper too; once signed in, the page has done its job.
+    window.addEventListener("cpl-session-changed", function (e) {
+      if (confirmEl && e && e.detail && e.detail.signedIn) finishConfirm();
+    });
     // The session can be minted by the magic-link callback or dropped by
     // another surface; re-render so About never shows a stale identity.
     window.addEventListener("cpl-tab-activated", function () { prune(); renderAll(); });
@@ -558,6 +690,8 @@
     signOut: signOut,
     _sendLink: sendLink,
     _verifyCode: verifyCode,
+    _renderConfirm: renderConfirm,
+    _confirmParams: confirmParams,
     _askAccess: askAccess,
     _pollDoor: pollDoor,
     _door: function () { return door; },
