@@ -38,6 +38,12 @@ const COPY_OTHER_GENERIC = {
   type: "Other", recs: [], flags: ["through_credit_version", "match_score_70_89", "generic_title"],
   credit_course: "WORK 99", pair_score: 75, match_basis: "title_stopwords",
 };
+// A title_fuzzy pair (COBIx's non-blocking note on #4163): the second "nearly" key.
+const COPY_FUZZY = {
+  exhibit: "MAPCBEN-FZY-1-001", title: "Medical Terminology", credential: "Medical Terminology",
+  type: "Credit By Exam", recs: [], flags: ["through_credit_version"], credit_course: "HLTH 50",
+  pair_score: 80, match_basis: "title_fuzzy",
+};
 const COPY_PORTFOLIO = {
   exhibit: "MAPPRN-CCD-1-001", title: "Creative Careers", credential: "Creative Careers", type: "Portfolio Review",
   recs: [], flags: ["through_credit_version", "low_confidence"], credit_course: "ART 60", pair_score: 55,
@@ -120,6 +126,12 @@ const sentences = (bar) => [...bar.querySelectorAll(".list .cv")].map(text);
     "This course has nearly the same title as WORK 99 at Cabrillo College. This exhibit can earn credit for WORK 99.", sentences(cbar));
   check("(d) under 100 the bar adds the unconfirmed line",
     sentences(cbar)[1] === "Matched by course title; the college hasn't confirmed this match yet.", sentences(cbar));
+
+  // A title_fuzzy pair also says "nearly".
+  const f = await render("Cabrillo College", [COPY_FUZZY]);
+  const fbar = await openBar(f);
+  check("(c2) a title_fuzzy pair says nearly the same title", sentences(fbar)[0] ===
+    "This course has nearly the same title as HLTH 50 at Cabrillo College. Passing the exam earns credit for HLTH 50.", sentences(fbar));
 
   // Portfolio Review and Standardized Assessment.
   const d = await render("Cabrillo College", [COPY_PORTFOLIO, COPY_ASSESS]);
