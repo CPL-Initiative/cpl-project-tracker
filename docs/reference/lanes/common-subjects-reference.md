@@ -90,9 +90,12 @@ reader hunt row with a recheck date (Sam, 2:56 PM PT, item 3).
 (`kb/status/local_subject_titles.json`) goes red when the generator changes; `tests/commons_card_format.test.js` F3
 builds its own fixture now.
 **NEXT:** (1) the C3 reader misses: Bakersfield's catalog index "Art - ART"; Marin read from the 2024-25 PDF, not the
-2026-27 eLumen catalog; (2) the C4 ruling: HUMA M10AA..M10BK, M1001 and M10BH saved as a discipline ruling
-(Counseling/Human Services), never a `validated_at` PATCH (#3447), after checking whether any other college's members
-are truly Humanities (those split).
+2026-27 eLumen catalog.
+**DECIDED (Sam, 2026-12-04 7:30 AM PT; S774 `claude/subjects-job6-c4`):** the C4 ruling lands as 8 `field=discipline`
+Counseling rows (cohort `subjects-s774-c4@bot`) on the live Allan Hancock HU SER M-IDs (HUMA M1001, M10AD, M10AG,
+M10AM, M10BH, M10BI, M10BJ, M10BK; the rest of M10AA..M10BK merge into M1001). Eleven other members of the range are
+true Humanities or speech and stay (receipt `kb/migrations/2026-12-04_s774_huma_human_services_counseling_receipt.json`).
+Local subject codes unchanged.
 
 **NEXT:** ECONMT and Electricity's adult-education codes, his refile in Local subjects; the Commons card's second count
 (local codes confirmed by a person) needs the confirms synced to a committed file.
