@@ -232,3 +232,24 @@ its receipt), #4152 (the ESL monthly pass), and the carried #4122, #4120 and #41
   hand and nothing compares it to the arrays. COBIx caught it (fixed at `63e01d71`); #4160 adds
   `tests/area_hunt_seeds_totals_test.py` so the file checks its own count and no full hunt row sits in `gaps`; it
   also surfaced 3 orphan `gaps` entries on `main` whose ids are not in `rows`.
+
+## S773 (SkyPotoroo, 2026-12-04): a shallow clone's unrelated histories, a conflict decided by a ruling, the vault merge guard
+
+- **A shallow clone refuses an old PR branch's merge as "unrelated histories".** `git merge origin/main` on #4101's
+  branch (last touched S766) failed that way in a `--depth`-limited checkout: the merge base sat below the shallow
+  boundary. `git fetch --deepen=300 origin main <branch>` found it (`50e80dee`) and the merge ran. Deepen before
+  reading "unrelated" as real; never `--allow-unrelated-histories`.
+- **A conflict whose sides are two rulings resolves to the newer ruling.** #4101 conflicted with `main` on `JOB_CARD`
+  and the bots' `cards`: the branch had the Collect bottom-bar keys (`bar/outlines`, `bar/catalogs`), and `main` had
+  the Collect cards Sam restored on Dec 3 (6:58 AM PT, `r-sbbar-views-sam-2026-12-03`). Taking `main`'s keys and
+  adding only the PR's own three fold jobs kept COBIx's clear (it carried over in one comment) and the full local
+  `npm test` passed.
+- **COBIx's non-blocking notes become their own small PRs, in a row.** #4158's note 2 became #4163 (wording), and
+  #4163's own non-blocking note became #4164 (the second key's fixture); each merged or cleared within minutes of
+  Ready. Never push them onto the cleared PR.
+- **The vault merge guard wants the comment read in a separate, earlier call.** `gh api .../merge` on a CPLBrain PR is
+  refused until that PR's issue comments and reviews were read with `--paginate` in a prior tool call within 3
+  minutes; a read in the same command does not count.
+- **A gap orphan is now a test failure.** #4162 removed the 3 `gaps` entries whose rows S763 and S765 retired, and
+  `tests/area_hunt_seeds_totals_test.py` check (4) fails any gap whose id names no row (it fails on the old file with
+  exactly those 3 ids).
