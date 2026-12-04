@@ -1,0 +1,15 @@
+{
+ "_what": "Receipt for kb/migrations/2026-12-03_s770_sbcc_misfiled_art_b38.sql (S770): moves Bakersfield's ART B38 objective and SLO, misfiled under Santa Barbara City College by the eLumen reader's COCI route, back to Bakersfield College.",
+ "migration": "kb/migrations/2026-12-03_s770_sbcc_misfiled_art_b38.sql",
+ "rollback": "kb/migrations/2026-12-03_s770_sbcc_misfiled_art_b38_rollback.sql",
+ "table": "public.course_outcomes",
+ "declared_rows": "-- declared-rows: public.course_outcomes 2",
+ "approval": "Sam's brief to S770, 2026-12-03 (Butte outlines, item 4): correct SBCC's misfiled SLO",
+ "before": [
+  {"id": 77379, "kind": "objective", "college": "Santa Barbara City College", "course_code": "ART B38", "flags": ["tenant_college_differs", "no_code_match"], "confidence": 30, "read_run": 46306454606},
+  {"id": 77380, "kind": "slo", "college": "Santa Barbara City College", "course_code": "ART B38", "flags": ["tenant_college_differs", "no_code_match"], "confidence": 30, "read_run": 46306454606}
+ ],
+ "after": "college 'Bakersfield College', flags ['coci_control_elsewhere'], confidence 30 unchanged",
+ "status": "not applied",
+ "verify": "select id, college, flags from public.course_outcomes where id in (77379, 77380);"
+}

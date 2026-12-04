@@ -132,7 +132,20 @@ def census(root=KB):
     rows = {}
     for path in paths:
         rows.update({r["college"]: r for r in _json(path)["rows"]})
+    # A stored row whose SLO snippet is an Objectives heading and its lead-in printed no SLOs (S770: Butte's
+    # report 213). The flag reads false; the outline verdict, and so the read route for objectives, stands.
+    lead_in = _census_mod().objectives_lead_in
+    for r in rows.values():
+        if r.get("cor_prints_slos") and lead_in(r.get("cor_slo")):
+            rows[r["college"]] = dict(r, cor_prints_slos=False, slo_check="objectives_heading")
     return rows, os.path.relpath(paths[-1], os.path.dirname(root))
+
+
+def _census_mod():
+    spec = importlib.util.spec_from_file_location("course_outline_census_nsc", os.path.join(os.path.dirname(os.path.dirname(os.path.realpath(__file__))), "kb", "_course_outline_census.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
 
 
 def loaded(root=KB):
@@ -474,7 +487,7 @@ def queue(root=KB):
                                               "objectives on %d of %d Active-program courses" % (st["prints_none"], st["objectives"], st["of"]))
                            if st["prints_none"] else "course_outcomes holds SLOs on all %d Active-program courses" % st["of"])
             else:
-                row.update(state="gap", gap=st["gap"], trigger=None,
+                row.update(state="gap", gap=st["gap"], have=st["have"], trigger=None,
                            why="loaded: SLOs on %d of %d Active-program courses, %d left (live count %s)"
                            % (st["have"], st["of"], st["gap"], read_at or "undated"))
                 kind, where = route_of(name, folder, cen, routes) if folder and row["courses"] else (None, "no course codes")

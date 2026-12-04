@@ -23,6 +23,7 @@
     outline_elumen_guest: "eLumen trial shell, read as Sam's delegate",
     outline_trial_blocked: "Its pages refuse a machine read",
     outline_trial_quiet: "Its trial pages print no SLOs (a reader check)",
+    outline_index: "A public outline site, its course index not built yet",
     exhibit_no_signal: "Credentials with no subject signal",
     subject_noncredit_category: "A noncredit code that needs a ruling",
     cr_map_cr_id: "MAP's CR ID, not yet in its report",

@@ -191,7 +191,7 @@ def row_for(college: str, hosts: list[dict], slo_pages: list[dict], evidence: li
             # S373: what one course's outline showed, measured; the college's own
             # pages naming SLOs stay as evidence and no longer set the flag
             "cor_outline": out.get("verdict") or "not_probed", "cor_outline_url": out.get("url"),
-            "cor_prints_slos": out.get("verdict") in ("outline_with_slos", "slos"),
+            "cor_prints_slos": out.get("verdict") in ("outline_with_slos", "slos") and not objectives_lead_in(out.get("slo")),
             "cor_slo": out.get("slo"),
             "slo_pages": slo_pages[:3], "hosts": hosts, "evidence": evidence}
 
@@ -307,6 +307,10 @@ STRONG_LINK = re.compile(r"/DynamicReports/|entityType=Course|course_outline|cou
 SLO_HEADING = re.compile(
     r"^[ \t]*((student|course) learning outcomes?|upon (successful )?completion of (this|the) course)",
     re.I | re.M)
+# "Upon completion of this course" under an Objectives heading is the objectives
+# lead-in, never SLOs (Butte's report 213 prints Objectives only; its census row
+# read true on all three sample pages, S770 2026-12-03).
+OBJECTIVES_ABOVE = re.compile(r"\bobjectives?\b(?![\s\S]*\boutcomes?\b)[\s\S]*$", re.I)
 # The Reader keeps 6,000 characters of a page; an outline's outcomes often sit past
 # that, so the probe reads the whole text of a page it opens.
 FULL_BODY_JS = """() => (document.body ? document.body.innerText : '').slice(0, 80000)"""
@@ -337,10 +341,24 @@ def outline_links(page: dict, start_host: str) -> list[dict]:
     return sorted(out.values(), key=lambda x: (not x["strong"], len(x["href"])))
 
 
+# A stored snippet has lost its line breaks, so the heading test above cannot re-run on it. An Objectives heading
+# followed by its "Upon completion" lead-in, with no outcomes heading between, is the objectives list: Butte,
+# Chabot ("Measurable Objectives:"), Las Positas, Palomar ("Objectives Objective") and Shasta read this way (S770).
+OBJECTIVES_LEAD_IN = re.compile(r"\bobjectives?\b:?(?:\s+objective\b:?)?\s+upon (?:successful )?completion of", re.I)
+
+
+def objectives_lead_in(snippet: str | None) -> bool:
+    """True when the SLO snippet is an Objectives heading and its lead-in, so the outline printed no SLOs."""
+    m = OBJECTIVES_LEAD_IN.search(snippet or "")
+    return bool(m) and not re.search(r"\boutcomes?\b", (snippet or "")[:m.start()][-120:], re.I)
+
+
 def slo_snippet(body: str) -> str | None:
     """A learning outcomes heading with at least 60 characters of text after it, as
     printed; a menu item or a heading with nothing under it is no SLO."""
     for m in SLO_HEADING.finditer(body or ""):
+        if m.group(1).lower().startswith("upon") and OBJECTIVES_ABOVE.search(body[max(0, m.start() - 120): m.start()]):
+            continue
         after = (body[m.end(): m.end() + 400]).strip()
         words = re.sub(r"\s+", " ", after)
         if len(words) >= 60 and not re.match(r"(assessment|coordinator|committee|only)\b", words, re.I):

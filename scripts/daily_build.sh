@@ -367,6 +367,13 @@ step "Build the Subjects recommendations" <<'STEP'
 python3 kb/_build_local_subject_recommendations.py || { git checkout -- kb/status/local_subject_recommendations.json 2>/dev/null || true; echo "::warning title=Subject recommendations not rebuilt::kb/_build_local_subject_recommendations.py failed; the Subjects page reads yesterday's kb/status/local_subject_recommendations.json."; }
 STEP
 
+# The titles again, for their generated titles (Sam's standing rule, job 6, 2026-12-03): a code with no printed heading
+# takes a generated title, first from the recommendations just built. The recommender reads printed_name only, never
+# a generated title, so this second pass settles the file: its --check holds against today's recommendations (~1 s).
+step "Fill the Subjects card's generated titles" <<'STEP'
+python3 kb/_build_local_subject_titles.py --if-changed || echo "::warning title=Generated subject titles not rebuilt::kb/_build_local_subject_titles.py failed on its second pass, which writes nothing on a failure; the Commons Subjects card reads the first pass's generated titles."
+STEP
+
 # kb/status/mid_readiness.json (#3655, S709): which M-IDs in a re-mint's scope pass the draft readiness gate
 # (d-remint-ready-gate-draft-s707) and why each of the rest is held, for the Subjects page and the re-mint dry run.
 # After the subject files above and the pipeline (unified_courses_members.js). It does not rerun the outcomes

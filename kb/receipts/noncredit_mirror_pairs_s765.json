@@ -1,0 +1,2321 @@
+{
+ "_what": "Receipt for kb/noncredit_mirror_pairs.json, built by kb/_build_noncredit_mirror_pairs.py (S765, PR A, the Courses PR). A committed repo artifact only: no Supabase table is written and no college- or person-entered record is changed.",
+ "written": "2026-12-02T22:30:35Z",
+ "artifact": "kb/noncredit_mirror_pairs.json",
+ "artifact_sha256": "54fd40867dc2db54bffa42d4bc27d3ca1ed5edb82eb72f05e633c2160545450f",
+ "builder": "kb/_build_noncredit_mirror_pairs.py",
+ "test": "tests/noncredit_mirror_pairs_test.py",
+ "coci_snapshot": "2026-05-21",
+ "inputs_sha256": {
+  "kb/reference/coci_course_list.xlsx": "9739efab4c7e4175a084e6283abf742968ee645a1d3e115a9473fd8227123a8d",
+  "kb/reference/cb_course_basic_fall2025.csv": "85ac0b7bf9f7322b1b71bd1674feb5e5e85a64f701617ce8eeb13bde0e713e2b",
+  "kb/coci_minted_memberships.json": "9ec62bb21df66007dba0d450081f658de8f075ca3fdc04a1eb51d46fd46c01af",
+  "kb/crnc_mirrors.json": "3400817a404733dd8e911f3bdd5c75e61496b804320a66920a568ef8cd9b685c"
+ },
+ "courses_read": {
+  "credit": 125298,
+  "noncredit_labelled": 11435,
+  "noncredit_state_report": 2258,
+  "noncredit_inferred_zero_unit": 2747
+ },
+ "summary": {
+  "rows": 3738,
+  "credit_courses": 3288,
+  "noncredit_courses": 3032,
+  "colleges": 104,
+  "bands": {
+   "90-100": 2354,
+   "70-89": 451,
+   "50-69": 568,
+   "below_50": 365
+  },
+  "bands_by_credit_best": {
+   "50-69": 348,
+   "70-89": 448,
+   "90-100": 2354,
+   "below_50": 138
+  },
+  "match_basis": {
+   "crnc_only": 25,
+   "description_exact": 134,
+   "title_exact": 2863,
+   "title_fuzzy": 398,
+   "title_normalized": 300,
+   "title_stopwords": 18
+  },
+  "flags": {
+   "credit_side_zero_units": 28,
+   "crnc_pair_title_differs": 25,
+   "description_dissimilar": 154,
+   "description_missing": 54,
+   "description_only_unrelated_titles": 23,
+   "descriptions_blank": 14,
+   "fuzzy_title": 398,
+   "generic_title": 148,
+   "lab_vs_lecture": 29,
+   "level_differs": 270,
+   "many_credit_to_one_nc": 194,
+   "many_credit_to_one_nc_not_best": 276,
+   "many_to_many": 472,
+   "nc_side_has_units": 1,
+   "noncredit_inferred_not_labelled": 311,
+   "one_credit_to_many_nc": 31,
+   "one_credit_to_many_nc_not_best": 55,
+   "placeholder_title": 12,
+   "same_number": 713,
+   "subject_differs": 1087
+  },
+  "public": 2805,
+  "in_crnc_mirrors": 1243,
+  "same_mid": 2844
+ },
+ "expected_from_spec": {
+  "rows": 3717,
+  "credit_courses": 3347,
+  "noncredit_courses": 3109,
+  "colleges": 104,
+  "bands": {
+   "90-100": 2403,
+   "70-89": 485,
+   "50-69": 656,
+   "below_50": 173
+  }
+ },
+ "differences_from_spec": [
+  "title_fuzzy here is character similarity >= 0.88 AND two thirds of title words shared (398 rows; the spec's 328). Character similarity alone admitted 1,980 rows such as 'Intermediate Painting' / 'Intermediate Writing'.",
+  "level_differs also fires on level words (Low-, High-, Intermediate, Advanced, a level numeral or letter): 270 ESL and level-series fuzzy rows cap at 40, most of the below-50 band (365 here, 173 in the spec).",
+  "COCI repeats 1,840 CCNs at 64 colleges, so pair_id carries the college slug, and the two codes when one CCN sits under two codes at a college.",
+  "A description contained whole in the other counts as identical, so Santa Ana BIOL 190 / VHLTH 704 scores 87 as the spec states.",
+  "Mt. SAC EMT 90 / VOC EMT90 scores 100, not the 40 in COBIx's note: same title, description and TOP, listed in crnc_mirrors.json, one-to-one; no cap rule fires.",
+  "Cabrillo ACCT 151A / 451A sit under BUSI M1020 in kb/coci_minted_memberships.json, not BUSI M1019 (Mt. SAC's Bookkeeping-Accounting).",
+  "Cabrillo: 142 rows, 77 at 100, 78 at 90+; the 59-all-at-100 figure in the note does not reproduce (the 42 'Self-Directed Creative Careers' rows alone sit at 55 or 75)."
+ ],
+ "pins": {
+  "Cabrillo ACCT 151A/451A": [
+   100
+  ],
+  "Cabrillo ACCT 155/455": [
+   100
+  ],
+  "Cabrillo ACCT 163/463": [
+   100
+  ],
+  "Cabrillo AP 54/AP 454 (no row)": [],
+  "Cuesta WELD 270B/770B": [
+   100
+  ],
+  "Mt. SAC EMT 90/VOC EMT90": [
+   100
+  ],
+  "Santa Ana BIOL 190/VHLTH 704": [
+   87
+  ],
+  "Cabrillo CS 1/CS 1L": [
+   40
+  ],
+  "Allan Hancock Work Experience Education (title_exact)": [
+   [
+    55,
+    28
+   ]
+  ],
+  "Allan Hancock HU SER 379": [
+   40,
+   40,
+   40,
+   40
+  ],
+  "Evergreen Valley ESL Skills Development Lab": [
+   [
+    55,
+    24
+   ]
+  ]
+ },
+ "cabrillo": {
+  "rows": 142,
+  "score_100": 77,
+  "bands": {
+   "50-69": 46,
+   "70-89": 9,
+   "90-100": 78,
+   "below_50": 9
+  }
+ },
+ "capped_counts": {
+  "placeholder_title": 12,
+  "credit_side_zero_units": 28,
+  "nc_side_has_units": 1,
+  "many_to_many": 472,
+  "generic_title": 148,
+  "fuzzy_title": 398,
+  "level_differs": 270,
+  "lab_vs_lecture": 29,
+  "description_only_unrelated_titles": 23,
+  "crnc_pair_title_differs": 25,
+  "descriptions_blank": 14
+ },
+ "capped_rows_columns": [
+  "pair_id",
+  "college",
+  "credit_code",
+  "credit_title",
+  "nc_code",
+  "nc_title",
+  "match_basis",
+  "score"
+ ],
+ "capped_rows": {
+  "placeholder_title": [
+   [
+    "CCC000581618~CCC000300825@allan-hancock-college",
+    "Allan Hancock College",
+    "ART 382",
+    "Art Lab 1 (Sculpture)",
+    "ART 5996C",
+    "ART 382",
+    "description_exact",
+    40
+   ],
+   [
+    "CCC000510225~CCC000650495@allan-hancock-college",
+    "Allan Hancock College",
+    "CWE 149",
+    "CWE 149",
+    "WEEX 7149",
+    "Work Experience Education",
+    "description_exact",
+    40
+   ],
+   [
+    "CCC000238041~CCC000227796@allan-hancock-college",
+    "Allan Hancock College",
+    "FACS 4108I",
+    "FCS 379",
+    "FACS 4825I",
+    "FCS 379",
+    "title_exact",
+    40
+   ],
+   [
+    "CCC000264288~CCC000227796@allan-hancock-college",
+    "Allan Hancock College",
+    "FACS 4109I",
+    "FCS 379",
+    "FACS 4825I",
+    "FCS 379",
+    "title_exact",
+    40
+   ],
+   [
+    "CCC000054047~CCC000272195@allan-hancock-college",
+    "Allan Hancock College",
+    "HUMAN 4610I",
+    "HU SER 379",
+    "HUMAN 4829I",
+    "HU SER 379",
+    "title_exact",
+    40
+   ],
+   [
+    "CCC000114465~CCC000272195@allan-hancock-college",
+    "Allan Hancock College",
+    "HUMAN 4611I",
+    "HU SER 379",
+    "HUMAN 4829I",
+    "HU SER 379",
+    "title_exact",
+    40
+   ],
+   [
+    "CCC000391874~CCC000272195@allan-hancock-college",
+    "Allan Hancock College",
+    "HUMAN 4616I",
+    "HU SER 379",
+    "HUMAN 4829I",
+    "HU SER 379",
+    "title_exact",
+    40
+   ],
+   [
+    "CCC000066721~CCC000272195@allan-hancock-college",
+    "Allan Hancock College",
+    "HUMAN 4914I",
+    "HU SER 379",
+    "HUMAN 4829I",
+    "HU SER 379",
+    "title_exact",
+    40
+   ],
+   [
+    "CCC000422352~CCC000040710@allan-hancock-college",
+    "Allan Hancock College",
+    "MMAC 6082C",
+    "MMAC 380",
+    "MMAC 5659C",
+    "MMAC 380",
+    "title_exact",
+    40
+   ],
+   [
+    "CCC000069438~CCC000107631@allan-hancock-college",
+    "Allan Hancock College",
+    "PERSO 3162J",
+    "PD 379",
+    "PERSO 5746J",
+    "PD 379",
+    "title_exact",
+    40
+   ],
+   [
+    "CCC000079894~CCC000107631@allan-hancock-college",
+    "Allan Hancock College",
+    "PERSO 3781J",
+    "PD 379",
+    "PERSO 5746J",
+    "PD 379",
+    "title_exact",
+    40
+   ],
+   [
+    "CCC000206996~CCC000107631@allan-hancock-college",
+    "Allan Hancock College",
+    "PERSO 4257J",
+    "PD 379",
+    "PERSO 5746J",
+    "PD 379",
+    "title_exact",
+    40
+   ]
+  ],
+  "generic_title": [
+   [
+    "CCC000597696~CCC000643911@allan-hancock-college",
+    "Allan Hancock College",
+    "AG 149",
+    "Work Experience Education",
+    "AJN 7149",
+    "Work Experience Education",
+    "title_exact",
+    55
+   ],
+   [
+    "CCC000597696~CCC000649322@allan-hancock-college",
+    "Allan Hancock College",
+    "AG 149",
+    "Work Experience Education",
+    "ECSN 7149",
+    "Work Experience Education",
+    "title_exact",
+    55
+   ],
+   [
+    "CCC000597696~CCC000641579@allan-hancock-college",
+    "Allan Hancock College",
+    "AG 149",
+    "Work Experience Education",
+    "NURX 7149",
+    "Work Experience Education",
+    "title_exact",
+    55
+   ],
+   [
+    "CCC000597696~CCC000650495@allan-hancock-college",
+    "Allan Hancock College",
+    "AG 149",
+    "Work Experience Education",
+    "WEEX 7149",
+    "Work Experience Education",
+    "title_exact",
+    55
+   ],
+   [
+    "CCC000638991~CCC000643911@allan-hancock-college",
+    "Allan Hancock College",
+    "AJ 149",
+    "Work Experience Education",
+    "AJN 7149",
+    "Work Experience Education",
+    "title_exact",
+    55
+   ],
+   [
+    "CCC000638991~CCC000649322@allan-hancock-college",
+    "Allan Hancock College",
+    "AJ 149",
+    "Work Experience Education",
+    "ECSN 7149",
+    "Work Experience Education",
+    "title_exact",
+    55
+   ],
+   [
+    "CCC000638991~CCC000641579@allan-hancock-college",
+    "Allan Hancock College",
+    "AJ 149",
+    "Work Experience Education",
+    "NURX 7149",
+    "Work Experience Education",
+    "title_exact",
+    55
+   ],
+   [
+    "CCC000638991~CCC000650495@allan-hancock-college",
+    "Allan Hancock College",
+    "AJ 149",
+    "Work Experience Education",
+    "WEEX 7149",
+    "Work Experience Education",
+    "title_exact",
+    55
+   ],
+   [
+    "CCC000641516~CCC000643911@allan-hancock-college",
+    "Allan Hancock College",
+    "BUS 149",
+    "Work Experience Education",
+    "AJN 7149",
+    "Work Experience Education",
+    "title_exact",
+    55
+   ],
+   [
+    "CCC000641516~CCC000649322@allan-hancock-college",
+    "Allan Hancock College",
+    "BUS 149",
+    "Work Experience Education",
+    "ECSN 7149",
+    "Work Experience Education",
+    "title_exact",
+    55
+   ],
+   [
+    "CCC000641516~CCC000641579@allan-hancock-college",
+    "Allan Hancock College",
+    "BUS 149",
+    "Work Experience Education",
+    "NURX 7149",
+    "Work Experience Education",
+    "title_exact",
+    55
+   ],
+   [
+    "CCC000641516~CCC000650495@allan-hancock-college",
+    "Allan Hancock College",
+    "BUS 149",
+    "Work Experience Education",
+    "WEEX 7149",
+    "Work Experience Education",
+    "title_exact",
+    55
+   ],
+   [
+    "CCC000510225~CCC000650495@allan-hancock-college",
+    "Allan Hancock College",
+    "CWE 149",
+    "CWE 149",
+    "WEEX 7149",
+    "Work Experience Education",
+    "description_exact",
+    40
+   ],
+   [
+    "CCC000595163~CCC000643911@allan-hancock-college",
+    "Allan Hancock College",
+    "ECS 149",
+    "Work Experience Education",
+    "AJN 7149",
+    "Work Experience Education",
+    "title_exact",
+    55
+   ],
+   [
+    "CCC000595163~CCC000649322@allan-hancock-college",
+    "Allan Hancock College",
+    "ECS 149",
+    "Work Experience Education",
+    "ECSN 7149",
+    "Work Experience Education",
+    "title_exact",
+    55
+   ],
+   [
+    "CCC000595163~CCC000641579@allan-hancock-college",
+    "Allan Hancock College",
+    "ECS 149",
+    "Work Experience Education",
+    "NURX 7149",
+    "Work Experience Education",
+    "title_exact",
+    55
+   ],
+   [
+    "CCC000595163~CCC000650495@allan-hancock-college",
+    "Allan Hancock College",
+    "ECS 149",
+    "Work Experience Education",
+    "WEEX 7149",
+    "Work Experience Education",
+    "title_exact",
+    55
+   ],
+   [
+    "CCC000592768~CCC000650495@allan-hancock-college",
+    "Allan Hancock College",
+    "EMS 149",
+    "Cooperative Work Experience: Occupational",
+    "WEEX 7149",
+    "Work Experience Education",
+    "description_exact",
+    55
+   ],
+   [
+    "CCC000622914~CCC000650495@allan-hancock-college",
+    "Allan Hancock College",
+    "FSN 149",
+    "Cooperative Work Experience: Occupational",
+    "WEEX 7149",
+    "Work Experience Education",
+    "description_exact",
+    55
+   ],
+   [
+    "CCC000622915~CCC000643911@allan-hancock-college",
+    "Allan Hancock College",
+    "FT 149",
+    "Work Experience Education",
+    "AJN 7149",
+    "Work Experience Education",
+    "title_exact",
+    55
+   ],
+   [
+    "CCC000622915~CCC000649322@allan-hancock-college",
+    "Allan Hancock College",
+    "FT 149",
+    "Work Experience Education",
+    "ECSN 7149",
+    "Work Experience Education",
+    "title_exact",
+    55
+   ],
+   [
+    "CCC000622915~CCC000641579@allan-hancock-college",
+    "Allan Hancock College",
+    "FT 149",
+    "Work Experience Education",
+    "NURX 7149",
+    "Work Experience Education",
+    "title_exact",
+    55
+   ],
+   [
+    "CCC000622915~CCC000650495@allan-hancock-college",
+    "Allan Hancock College",
+    "FT 149",
+    "Work Experience Education",
+    "WEEX 7149",
+    "Work Experience Education",
+    "title_exact",
+    55
+   ],
+   [
+    "CCC000632575~CCC000643911@allan-hancock-college",
+    "Allan Hancock College",
+    "INTD 149",
+    "Work Experience Education",
+    "AJN 7149",
+    "Work Experience Education",
+    "title_exact",
+    55
+   ],
+   [
+    "CCC000632575~CCC000649322@allan-hancock-college",
+    "Allan Hancock College",
+    "INTD 149",
+    "Work Experience Education",
+    "ECSN 7149",
+    "Work Experience Education",
+    "title_exact",
+    55
+   ],
+   [
+    "CCC000632575~CCC000641579@allan-hancock-college",
+    "Allan Hancock College",
+    "INTD 149",
+    "Work Experience Education",
+    "NURX 7149",
+    "Work Experience Education",
+    "title_exact",
+    55
+   ],
+   [
+    "CCC000632575~CCC000650495@allan-hancock-college",
+    "Allan Hancock College",
+    "INTD 149",
+    "Work Experience Education",
+    "WEEX 7149",
+    "Work Experience Education",
+    "title_exact",
+    55
+   ],
+   [
+    "CCC000436783~CCC000650495@allan-hancock-college",
+    "Allan Hancock College",
+    "PE 149",
+    "Cooperative Work Experience: Occupational",
+    "WEEX 7149",
+    "Work Experience Education",
+    "description_exact",
+    58
+   ],
+   [
+    "CCC000639211~CCC000639209@allan-hancock-college",
+    "Allan Hancock College",
+    "PE 379",
+    "Experimental Courses in Physical Education",
+    "PE 179",
+    "Experimental Courses in Physical Education",
+    "title_exact",
+    60
+   ],
+   [
+    "CCC000519266~CCC000650495@allan-hancock-college",
+    "Allan Hancock College",
+    "WEE 149",
+    "Work Experience Education: Occupational",
+    "WEEX 7149",
+    "Work Experience Education",
+    "crnc_only",
+    60
+   ],
+   [
+    "CCC000575685~CCC000643911@allan-hancock-college",
+    "Allan Hancock College",
+    "WEE 302",
+    "Work Experience Education",
+    "AJN 7149",
+    "Work Experience Education",
+    "title_exact",
+    55
+   ],
+   [
+    "CCC000575685~CCC000649322@allan-hancock-college",
+    "Allan Hancock College",
+    "WEE 302",
+    "Work Experience Education",
+    "ECSN 7149",
+    "Work Experience Education",
+    "title_exact",
+    55
+   ],
+   [
+    "CCC000575685~CCC000641579@allan-hancock-college",
+    "Allan Hancock College",
+    "WEE 302",
+    "Work Experience Education",
+    "NURX 7149",
+    "Work Experience Education",
+    "title_exact",
+    55
+   ],
+   [
+    "CCC000575685~CCC000650495@allan-hancock-college",
+    "Allan Hancock College",
+    "WEE 302",
+    "Work Experience Education",
+    "WEEX 7149",
+    "Work Experience Education",
+    "title_exact",
+    55
+   ],
+   [
+    "CCC000645990~CCC000653268@cabrillo-college",
+    "Cabrillo College",
+    "ACCT 99",
+    "Accounting Internships/Work Experience",
+    "WORK 499",
+    "Internship and Work Experience",
+    "description_exact",
+    55
+   ],
+   [
+    "CCC000651052~CCC000653268@cabrillo-college",
+    "Cabrillo College",
+    "BUS 99",
+    "Business Internships/Work Experience",
+    "WORK 499",
+    "Internship and Work Experience",
+    "description_exact",
+    55
+   ],
+   [
+    "CCC000645993~CCC000653268@cabrillo-college",
+    "Cabrillo College",
+    "CABT 99",
+    "CABT Internships/Work Experience",
+    "WORK 499",
+    "Internship and Work Experience",
+    "description_exact",
+    55
+   ],
+   [
+    "CCC000645994~CCC000653268@cabrillo-college",
+    "Cabrillo College",
+    "CAHM 99",
+    "Culinary Arts Internships/Work Experience",
+    "WORK 499",
+    "Internship and Work Experience",
+    "description_exact",
+    55
+   ],
+   [
+    "CCC000645995~CCC000653268@cabrillo-college",
+    "Cabrillo College",
+    "CEM 99",
+    "CEM Internships/Work Experience",
+    "WORK 499",
+    "Internship and Work Experience",
+    "description_exact",
+    55
+   ],
+   [
+    "CCC000645997~CCC000653268@cabrillo-college",
+    "Cabrillo College",
+    "DM 99",
+    "Digital Media Internship/Work Experience",
+    "WORK 499",
+    "Internship and Work Experience",
+    "description_exact",
+    55
+   ],
+   [
+    "CCC000645998~CCC000653268@cabrillo-college",
+    "Cabrillo College",
+    "HORT 99",
+    "Horticulture Internships/Work Experience",
+    "WORK 499",
+    "Internship and Work Experience",
+    "description_exact",
+    55
+   ],
+   [
+    "CCC000645999~CCC000653268@cabrillo-college",
+    "Cabrillo College",
+    "HS 99",
+    "Health Science Internships/Work Experience",
+    "WORK 499",
+    "Internship and Work Experience",
+    "description_exact",
+    55
+   ],
+   [
+    "CCC000646001~CCC000653268@cabrillo-college",
+    "Cabrillo College",
+    "JOURN 99",
+    "Journalism Internships/Work Experience",
+    "WORK 499",
+    "Internship and Work Experience",
+    "description_exact",
+    55
+   ],
+   [
+    "CCC000646002~CCC000653268@cabrillo-college",
+    "Cabrillo College",
+    "MUS 99",
+    "Music Internships/Work Experience",
+    "WORK 499",
+    "Internship and Work Experience",
+    "description_exact",
+    55
+   ],
+   [
+    "CCC000646000~CCC000653268@cabrillo-college",
+    "Cabrillo College",
+    "WORK 99",
+    "Internship Work Experience",
+    "WORK 499",
+    "Internship and Work Experience",
+    "title_stopwords",
+    75
+   ],
+   [
+    "CCC000635069~CCC000637036@chaffey-college",
+    "Chaffey College",
+    "WORKEXP 97A",
+    "Work Experience Education",
+    "WORKEXP 697",
+    "General Work Experience",
+    "crnc_only",
+    60
+   ],
+   [
+    "CCC000562729~CCC000581693@cuesta-college",
+    "Cuesta College",
+    "CSS 168",
+    "TUTOR TRAINING: SELECTED TOPICS",
+    "CSS 768",
+    "TUTOR TRAINING: SELECTED TOPICS",
+    "title_exact",
+    60
+   ],
+   [
+    "CCC000652587~CCC000630004@irvine-valley-college",
+    "Irvine Valley College",
+    "BIO 167A",
+    "Work Experience Education: Biology",
+    "BIO 167",
+    "COOPERATIVE WORK EXPERIENCE: BIOLOGY",
+    "description_exact",
+    75
+   ],
+   [
+    "CCC000625830~CCC000630004@irvine-valley-college",
+    "Irvine Valley College",
+    "COMM 167",
+    "COOPERATIVE WORK EXPERIENCE: PROJECTS IN COMMUNICATION",
+    "BIO 167",
+    "COOPERATIVE WORK EXPERIENCE: BIOLOGY",
+    "description_exact",
+    55
+   ],
+   [
+    "CCC000397436~CCC000630004@irvine-valley-college",
+    "Irvine Valley College",
+    "MGT 168",
+    "COOPERATIVE WORK EXPERIENCE: MANAGEMENT",
+    "BIO 167",
+    "COOPERATIVE WORK EXPERIENCE: BIOLOGY",
+    "description_exact",
+    46
+   ],
+   [
+    "CCC000526311~CCC000630004@irvine-valley-college",
+    "Irvine Valley College",
+    "SRM 168",
+    "COOPERATIVE WORK EXPERIENCE: SUSTAINABILITY AND RESOURCE MANAGEMENT",
+    "BIO 167",
+    "COOPERATIVE WORK EXPERIENCE: BIOLOGY",
+    "description_exact",
+    46
+   ],
+   [
+    "CCC000652813~CCC000630004@irvine-valley-college",
+    "Irvine Valley College",
+    "SRM 168A",
+    "Work Experience Education: Sustainability & Resource Management",
+    "BIO 167",
+    "COOPERATIVE WORK EXPERIENCE: BIOLOGY",
+    "description_exact",
+    45
+   ],
+   [
+    "CCC000652814~CCC000630004@irvine-valley-college",
+    "Irvine Valley College",
+    "SRM 168B",
+    "Work Experience Education: Sustainability and Resource Management",
+    "BIO 167",
+    "COOPERATIVE WORK EXPERIENCE: BIOLOGY",
+    "description_exact",
+    45
+   ],
+   [
+    "CCC000652815~CCC000630004@irvine-valley-college",
+    "Irvine Valley College",
+    "SRM 168C",
+    "Work Experience Education: Sustainability and Resource Management",
+    "BIO 167",
+    "COOPERATIVE WORK EXPERIENCE: BIOLOGY",
+    "description_exact",
+    45
+   ],
+   [
+    "CCC000652816~CCC000630004@irvine-valley-college",
+    "Irvine Valley College",
+    "TA 168A",
+    "Work Experience Education: Live Entertainment",
+    "BIO 167",
+    "COOPERATIVE WORK EXPERIENCE: BIOLOGY",
+    "description_exact",
+    45
+   ],
+   [
+    "CCC000652817~CCC000630004@irvine-valley-college",
+    "Irvine Valley College",
+    "TA 168B",
+    "Work Experience Education: Live Entertainment",
+    "BIO 167",
+    "COOPERATIVE WORK EXPERIENCE: BIOLOGY",
+    "description_exact",
+    45
+   ],
+   [
+    "CCC000643124~CCC000659089@monterey-peninsula-college",
+    "Monterey Peninsula College",
+    "WORK 97",
+    "Service Learning Work Experience",
+    "WORK 497",
+    "Service Learning Work Experience",
+    "title_exact",
+    75
+   ],
+   [
+    "CCC000634406~CCC000659090@monterey-peninsula-college",
+    "Monterey Peninsula College",
+    "WORK 98",
+    "Exploratory Work Experience",
+    "WORK 498",
+    "Exploratory Work Experience",
+    "title_exact",
+    75
+   ],
+   [
+    "CCC000634407~CCC000652429@monterey-peninsula-college",
+    "Monterey Peninsula College",
+    "WORK 99",
+    "Career-Focused Work Experience",
+    "WORK 499",
+    "Career-Focused Work Experience",
+    "title_exact",
+    60
+   ],
+   [
+    "CCC000384059~CCC000650887@mt-san-antonio-college",
+    "Mt. San Antonio College",
+    "ANIM 137B",
+    "Work Experience",
+    "VOC NWE",
+    "Noncredit Work Experience",
+    "title_normalized",
+    54
+   ],
+   [
+    "CCC000399867~CCC000650887@mt-san-antonio-college",
+    "Mt. San Antonio College",
+    "ANIM 137C",
+    "Work Experience",
+    "VOC NWE",
+    "Noncredit Work Experience",
+    "title_normalized",
+    54
+   ],
+   [
+    "CCC000593836~CCC000649195@palomar-college",
+    "Palomar College",
+    "CE 100",
+    "COOPERATIVE EDUCATION",
+    "N AEWP 910",
+    "Noncredit Work Experience",
+    "description_exact",
+    45
+   ],
+   [
+    "CCC000651042~CCC000651291@santa-rosa-junior-college",
+    "Santa Rosa Junior College",
+    "WEE 94",
+    "Pre-Internship Preparation",
+    "WEE 494",
+    "Pre-Internship Preparation",
+    "title_exact",
+    75
+   ],
+   [
+    "CCC000640005~CCC000651040@santa-rosa-junior-college",
+    "Santa Rosa Junior College",
+    "WEE 97",
+    "Work Experience",
+    "WEE 497",
+    "Work Experience",
+    "title_exact",
+    75
+   ],
+   [
+    "CCC000073539~CCC000651041@santa-rosa-junior-college",
+    "Santa Rosa Junior College",
+    "WEE 99I",
+    "Internship Work Experience Education",
+    "WEE 499I",
+    "Internship Work Experience Education",
+    "title_exact",
+    60
+   ],
+   [
+    "CCC000641697~CCC000651266@shasta-college",
+    "Shasta College",
+    "HEOC 94",
+    "Health Occupations Work Experience Education",
+    "HEOC 394",
+    "Health Occupations Work Experience Education",
+    "title_exact",
+    75
+   ],
+   [
+    "CCC000595250~CCC000652492@victor-valley-college",
+    "Victor Valley College",
+    "AGNR 138",
+    "Work Experience Education Agriculture",
+    "AGNR 138",
+    "Noncredit Work Experience Education Agriculture",
+    "title_normalized",
+    55
+   ],
+   [
+    "CCC000595250~CCC000652418@victor-valley-college",
+    "Victor Valley College",
+    "AGNR 138",
+    "Work Experience Education Agriculture",
+    "ALDH 138",
+    "Noncredit Work Experience Allied Health",
+    "crnc_only",
+    55
+   ],
+   [
+    "CCC000595250~CCC000654493@victor-valley-college",
+    "Victor Valley College",
+    "AGNR 138",
+    "Work Experience Education Agriculture",
+    "ATHL 138",
+    "Noncredit Work Experience Education Athletics",
+    "crnc_only",
+    55
+   ],
+   [
+    "CCC000595250~CCC000654494@victor-valley-college",
+    "Victor Valley College",
+    "AGNR 138",
+    "Work Experience Education Agriculture",
+    "AUTO 138",
+    "Noncredit Work Experience Education Automotive",
+    "crnc_only",
+    55
+   ],
+   [
+    "CCC000595250~CCC000652493@victor-valley-college",
+    "Victor Valley College",
+    "AGNR 138",
+    "Work Experience Education Agriculture",
+    "BADM 138",
+    "Noncredit Work Experience Education Business Administration",
+    "crnc_only",
+    55
+   ],
+   [
+    "CCC000595250~CCC000647382@victor-valley-college",
+    "Victor Valley College",
+    "AGNR 138",
+    "Work Experience Education Agriculture",
+    "CHDV 138",
+    "Noncredit Work Experience Education Child Development",
+    "crnc_only",
+    55
+   ],
+   [
+    "CCC000595250~CCC000655340@victor-valley-college",
+    "Victor Valley College",
+    "AGNR 138",
+    "Work Experience Education Agriculture",
+    "CJ 138",
+    "Noncredit Work Experience Education of Criminal Justice",
+    "crnc_only",
+    54
+   ],
+   [
+    "CCC000595250~CCC000652470@victor-valley-college",
+    "Victor Valley College",
+    "AGNR 138",
+    "Work Experience Education Agriculture",
+    "COSM 138",
+    "Work Experience Education Cosmetology",
+    "crnc_only",
+    55
+   ],
+   [
+    "CCC000595250~CCC000652419@victor-valley-college",
+    "Victor Valley College",
+    "AGNR 138",
+    "Work Experience Education Agriculture",
+    "NURS 138",
+    "Noncredit - Work Experience Education Nursing",
+    "crnc_only",
+    55
+   ],
+   [
+    "CCC000595250~CCC000655361@victor-valley-college",
+    "Victor Valley College",
+    "AGNR 138",
+    "Work Experience Education Agriculture",
+    "PAL 138",
+    "Noncredit Work Experience Education Paralegal",
+    "crnc_only",
+    54
+   ],
+   [
+    "CCC000595250~CCC000655362@victor-valley-college",
+    "Victor Valley College",
+    "AGNR 138",
+    "Work Experience Education Agriculture",
+    "SOC 138",
+    "Noncredit Work Experience Education Sociology",
+    "crnc_only",
+    54
+   ],
+   [
+    "CCC000595250~CCC000647331@victor-valley-college",
+    "Victor Valley College",
+    "AGNR 138",
+    "Work Experience Education Agriculture",
+    "WEE AGNR0138",
+    "Noncredit Work Experience Education Agriculture",
+    "title_normalized",
+    55
+   ],
+   [
+    "CCC000654492~CCC000652418@victor-valley-college",
+    "Victor Valley College",
+    "ART 138",
+    "Noncredit Work Experience Education Art",
+    "ALDH 138",
+    "Noncredit Work Experience Allied Health",
+    "description_exact",
+    44
+   ],
+   [
+    "CCC000654492~CCC000654493@victor-valley-college",
+    "Victor Valley College",
+    "ART 138",
+    "Noncredit Work Experience Education Art",
+    "ATHL 138",
+    "Noncredit Work Experience Education Athletics",
+    "description_exact",
+    50
+   ],
+   [
+    "CCC000654492~CCC000654494@victor-valley-college",
+    "Victor Valley College",
+    "ART 138",
+    "Noncredit Work Experience Education Art",
+    "AUTO 138",
+    "Noncredit Work Experience Education Automotive",
+    "description_exact",
+    50
+   ],
+   [
+    "CCC000654492~CCC000652493@victor-valley-college",
+    "Victor Valley College",
+    "ART 138",
+    "Noncredit Work Experience Education Art",
+    "BADM 138",
+    "Noncredit Work Experience Education Business Administration",
+    "description_exact",
+    44
+   ],
+   [
+    "CCC000654492~CCC000647382@victor-valley-college",
+    "Victor Valley College",
+    "ART 138",
+    "Noncredit Work Experience Education Art",
+    "CHDV 138",
+    "Noncredit Work Experience Education Child Development",
+    "description_exact",
+    44
+   ],
+   [
+    "CCC000654492~CCC000655340@victor-valley-college",
+    "Victor Valley College",
+    "ART 138",
+    "Noncredit Work Experience Education Art",
+    "CJ 138",
+    "Noncredit Work Experience Education of Criminal Justice",
+    "description_exact",
+    42
+   ],
+   [
+    "CCC000654492~CCC000652470@victor-valley-college",
+    "Victor Valley College",
+    "ART 138",
+    "Noncredit Work Experience Education Art",
+    "COSM 138",
+    "Work Experience Education Cosmetology",
+    "description_exact",
+    44
+   ],
+   [
+    "CCC000654492~CCC000655361@victor-valley-college",
+    "Victor Valley College",
+    "ART 138",
+    "Noncredit Work Experience Education Art",
+    "PAL 138",
+    "Noncredit Work Experience Education Paralegal",
+    "description_exact",
+    50
+   ],
+   [
+    "CCC000654492~CCC000660131@victor-valley-college",
+    "Victor Valley College",
+    "ART 138",
+    "Noncredit Work Experience Education Art",
+    "PHT 9938",
+    "Non-Credit Work Experience Education Pharmacy Technician",
+    "description_exact",
+    36
+   ],
+   [
+    "CCC000654492~CCC000655362@victor-valley-college",
+    "Victor Valley College",
+    "ART 138",
+    "Noncredit Work Experience Education Art",
+    "SOC 138",
+    "Noncredit Work Experience Education Sociology",
+    "description_exact",
+    50
+   ],
+   [
+    "CCC000654492~CCC000647332@victor-valley-college",
+    "Victor Valley College",
+    "ART 138",
+    "Noncredit Work Experience Education Art",
+    "WEE ALDH0138",
+    "Noncredit Work Experience Allied Health",
+    "description_exact",
+    42
+   ],
+   [
+    "CCC000592698~CCC000647333@victor-valley-college",
+    "Victor Valley College",
+    "ART 138",
+    "Work Experience Education Art",
+    "WEE ART0138",
+    "Noncredit Work Experience Education Art",
+    "title_normalized",
+    55
+   ],
+   [
+    "CCC000654492~CCC000647333@victor-valley-college",
+    "Victor Valley College",
+    "ART 138",
+    "Noncredit Work Experience Education Art",
+    "WEE ART0138",
+    "Noncredit Work Experience Education Art",
+    "title_exact",
+    50
+   ],
+   [
+    "CCC000654492~CCC000647334@victor-valley-college",
+    "Victor Valley College",
+    "ART 138",
+    "Noncredit Work Experience Education Art",
+    "WEE ATHL0138",
+    "Noncredit Work Experience Education Athletics",
+    "description_exact",
+    50
+   ],
+   [
+    "CCC000654492~CCC000647335@victor-valley-college",
+    "Victor Valley College",
+    "ART 138",
+    "Noncredit Work Experience Education Art",
+    "WEE AUTO0138",
+    "Noncredit Work Experience Education Automotive",
+    "description_exact",
+    50
+   ],
+   [
+    "CCC000654492~CCC000647336@victor-valley-college",
+    "Victor Valley College",
+    "ART 138",
+    "Noncredit Work Experience Education Art",
+    "WEE BADM0138",
+    "Noncredit Work Experience Education Business Administration",
+    "description_exact",
+    42
+   ],
+   [
+    "CCC000654492~CCC000647383@victor-valley-college",
+    "Victor Valley College",
+    "ART 138",
+    "Noncredit Work Experience Education Art",
+    "WEE CJ0138",
+    "Noncredit Work Experience Education of Criminal Justice",
+    "description_exact",
+    42
+   ],
+   [
+    "CCC000654492~CCC000647384@victor-valley-college",
+    "Victor Valley College",
+    "ART 138",
+    "Noncredit Work Experience Education Art",
+    "WEE KIN0138",
+    "Noncredit Work Experience Education Kinesiology",
+    "description_exact",
+    50
+   ],
+   [
+    "CCC000654492~CCC000647390@victor-valley-college",
+    "Victor Valley College",
+    "ART 138",
+    "Noncredit Work Experience Education Art",
+    "WEE PAL0138",
+    "Work Experience Education Paralegal",
+    "description_exact",
+    50
+   ],
+   [
+    "CCC000654492~CCC000647394@victor-valley-college",
+    "Victor Valley College",
+    "ART 138",
+    "Noncredit Work Experience Education Art",
+    "WEE SOC0138",
+    "Noncredit Work Experience Education Sociology",
+    "description_exact",
+    50
+   ],
+   [
+    "CCC000619775~CCC000654493@victor-valley-college",
+    "Victor Valley College",
+    "ATHL 138",
+    "Work Experience Education Athletics",
+    "ATHL 138",
+    "Noncredit Work Experience Education Athletics",
+    "title_normalized",
+    55
+   ],
+   [
+    "CCC000619775~CCC000647334@victor-valley-college",
+    "Victor Valley College",
+    "ATHL 138",
+    "Work Experience Education Athletics",
+    "WEE ATHL0138",
+    "Noncredit Work Experience Education Athletics",
+    "title_normalized",
+    55
+   ],
+   [
+    "CCC000646499~CCC000652493@victor-valley-college",
+    "Victor Valley College",
+    "BADM 138",
+    "Work Experience Education Business Administration",
+    "BADM 138",
+    "Noncredit Work Experience Education Business Administration",
+    "title_normalized",
+    55
+   ],
+   [
+    "CCC000646499~CCC000647336@victor-valley-college",
+    "Victor Valley College",
+    "BADM 138",
+    "Work Experience Education Business Administration",
+    "WEE BADM0138",
+    "Noncredit Work Experience Education Business Administration",
+    "title_normalized",
+    55
+   ],
+   [
+    "CCC000647337~CCC000652493@victor-valley-college",
+    "Victor Valley College",
+    "BADM 138A",
+    "Work Experience Education Business Administration Level 1",
+    "BADM 138",
+    "Noncredit Work Experience Education Business Administration",
+    "title_fuzzy",
+    40
+   ],
+   [
+    "CCC000647337~CCC000647336@victor-valley-college",
+    "Victor Valley College",
+    "BADM 138A",
+    "Work Experience Education Business Administration Level 1",
+    "WEE BADM0138",
+    "Noncredit Work Experience Education Business Administration",
+    "title_fuzzy",
+    40
+   ],
+   [
+    "CCC000647338~CCC000652493@victor-valley-college",
+    "Victor Valley College",
+    "BADM 138B",
+    "Work Experience Education Business Administration Level 2",
+    "BADM 138",
+    "Noncredit Work Experience Education Business Administration",
+    "title_fuzzy",
+    40
+   ],
+   [
+    "CCC000647338~CCC000647336@victor-valley-college",
+    "Victor Valley College",
+    "BADM 138B",
+    "Work Experience Education Business Administration Level 2",
+    "WEE BADM0138",
+    "Noncredit Work Experience Education Business Administration",
+    "title_fuzzy",
+    40
+   ],
+   [
+    "CCC000647339~CCC000652493@victor-valley-college",
+    "Victor Valley College",
+    "BADM 138C",
+    "Work Experience Education Business Administration Level 3",
+    "BADM 138",
+    "Noncredit Work Experience Education Business Administration",
+    "title_fuzzy",
+    40
+   ],
+   [
+    "CCC000647339~CCC000647336@victor-valley-college",
+    "Victor Valley College",
+    "BADM 138C",
+    "Work Experience Education Business Administration Level 3",
+    "WEE BADM0138",
+    "Noncredit Work Experience Education Business Administration",
+    "title_fuzzy",
+    40
+   ],
+   [
+    "CCC000647340~CCC000652493@victor-valley-college",
+    "Victor Valley College",
+    "BADM 138D",
+    "Work Experience Education Business Administration Level 4",
+    "BADM 138",
+    "Noncredit Work Experience Education Business Administration",
+    "title_fuzzy",
+    40
+   ],
+   [
+    "CCC000647340~CCC000647336@victor-valley-college",
+    "Victor Valley College",
+    "BADM 138D",
+    "Work Experience Education Business Administration Level 4",
+    "WEE BADM0138",
+    "Noncredit Work Experience Education Business Administration",
+    "title_fuzzy",
+    40
+   ],
+   [
+    "CCC000647341~CCC000652493@victor-valley-college",
+    "Victor Valley College",
+    "BADM 138E",
+    "Work Experience Education Business Administration Level 5",
+    "BADM 138",
+    "Noncredit Work Experience Education Business Administration",
+    "title_fuzzy",
+    40
+   ],
+   [
+    "CCC000647341~CCC000647336@victor-valley-college",
+    "Victor Valley College",
+    "BADM 138E",
+    "Work Experience Education Business Administration Level 5",
+    "WEE BADM0138",
+    "Noncredit Work Experience Education Business Administration",
+    "title_fuzzy",
+    40
+   ],
+   [
+    "CCC000595315~CCC000647382@victor-valley-college",
+    "Victor Valley College",
+    "CHDV 138",
+    "Work Experience Education Child Development",
+    "CHDV 138",
+    "Noncredit Work Experience Education Child Development",
+    "title_normalized",
+    60
+   ],
+   [
+    "CCC000652469~CCC000647382@victor-valley-college",
+    "Victor Valley College",
+    "CHDV 138A",
+    "Work Experience Education Child Development - Level 1",
+    "CHDV 138",
+    "Noncredit Work Experience Education Child Development",
+    "title_fuzzy",
+    40
+   ],
+   [
+    "CCC000648360~CCC000647382@victor-valley-college",
+    "Victor Valley College",
+    "CHDV 138B",
+    "Work Experience Education Child Development - Level 2",
+    "CHDV 138",
+    "Noncredit Work Experience Education Child Development",
+    "title_fuzzy",
+    40
+   ],
+   [
+    "CCC000648361~CCC000647382@victor-valley-college",
+    "Victor Valley College",
+    "CHDV 138C",
+    "Work Experience Education Child Development - Level 3",
+    "CHDV 138",
+    "Noncredit Work Experience Education Child Development",
+    "title_fuzzy",
+    40
+   ],
+   [
+    "CCC000648362~CCC000647382@victor-valley-college",
+    "Victor Valley College",
+    "CHDV 138D",
+    "Work Experience Education Child Development - Level 4",
+    "CHDV 138",
+    "Noncredit Work Experience Education Child Development",
+    "title_fuzzy",
+    40
+   ],
+   [
+    "CCC000648363~CCC000647382@victor-valley-college",
+    "Victor Valley College",
+    "CHDV 138E",
+    "Work Experience Education Child Development - Level 5",
+    "CHDV 138",
+    "Noncredit Work Experience Education Child Development",
+    "title_fuzzy",
+    40
+   ],
+   [
+    "CCC000298703~CCC000655340@victor-valley-college#CJ138~CJ138",
+    "Victor Valley College",
+    "CJ 138",
+    "Work Experience Education of Criminal Justice",
+    "CJ 138",
+    "Noncredit Work Experience Education of Criminal Justice",
+    "title_normalized",
+    55
+   ],
+   [
+    "CCC000298703~CCC000647383@victor-valley-college#CJ138~WEECJ0138",
+    "Victor Valley College",
+    "CJ 138",
+    "Work Experience Education of Criminal Justice",
+    "WEE CJ0138",
+    "Noncredit Work Experience Education of Criminal Justice",
+    "title_normalized",
+    55
+   ],
+   [
+    "CCC000657206~CCC000647384@victor-valley-college",
+    "Victor Valley College",
+    "KIN 138",
+    "Work Experience Education Kinesiology",
+    "WEE KIN0138",
+    "Noncredit Work Experience Education Kinesiology",
+    "title_normalized",
+    55
+   ],
+   [
+    "CCC000215924~CCC000652419@victor-valley-college",
+    "Victor Valley College",
+    "NURS 138",
+    "Work Experience Education Nursing",
+    "NURS 138",
+    "Noncredit - Work Experience Education Nursing",
+    "title_normalized",
+    55
+   ],
+   [
+    "CCC000215924~CCC000646631@victor-valley-college",
+    "Victor Valley College",
+    "NURS 138",
+    "Work Experience Education Nursing",
+    "WEE NURS0138",
+    "Noncredit - Work Experience Education Nursing",
+    "title_normalized",
+    55
+   ],
+   [
+    "CCC000595327~CCC000655361@victor-valley-college",
+    "Victor Valley College",
+    "PAL 138",
+    "Work Experience Education Paralegal",
+    "PAL 138",
+    "Noncredit Work Experience Education Paralegal",
+    "title_normalized",
+    55
+   ],
+   [
+    "CCC000595327~CCC000647390@victor-valley-college",
+    "Victor Valley College",
+    "PAL 138",
+    "Work Experience Education Paralegal",
+    "WEE PAL0138",
+    "Work Experience Education Paralegal",
+    "title_exact",
+    55
+   ],
+   [
+    "CCC000646509~CCC000655362@victor-valley-college",
+    "Victor Valley College",
+    "SOC 138",
+    "Work Experience Education Sociology",
+    "SOC 138",
+    "Noncredit Work Experience Education Sociology",
+    "title_normalized",
+    55
+   ],
+   [
+    "CCC000646509~CCC000647394@victor-valley-college",
+    "Victor Valley College",
+    "SOC 138",
+    "Work Experience Education Sociology",
+    "WEE SOC0138",
+    "Noncredit Work Experience Education Sociology",
+    "title_normalized",
+    55
+   ],
+   [
+    "CCC000646461~CCC000647331@victor-valley-college",
+    "Victor Valley College",
+    "WEE ANTH138",
+    "Work Experience Education Anthropology",
+    "WEE AGNR0138",
+    "Noncredit Work Experience Education Agriculture",
+    "crnc_only",
+    55
+   ],
+   [
+    "CCC000646461~CCC000647332@victor-valley-college",
+    "Victor Valley College",
+    "WEE ANTH138",
+    "Work Experience Education Anthropology",
+    "WEE ALDH0138",
+    "Noncredit Work Experience Allied Health",
+    "crnc_only",
+    55
+   ],
+   [
+    "CCC000646461~CCC000647333@victor-valley-college",
+    "Victor Valley College",
+    "WEE ANTH138",
+    "Work Experience Education Anthropology",
+    "WEE ART0138",
+    "Noncredit Work Experience Education Art",
+    "crnc_only",
+    55
+   ],
+   [
+    "CCC000646461~CCC000647334@victor-valley-college",
+    "Victor Valley College",
+    "WEE ANTH138",
+    "Work Experience Education Anthropology",
+    "WEE ATHL0138",
+    "Noncredit Work Experience Education Athletics",
+    "crnc_only",
+    55
+   ],
+   [
+    "CCC000646461~CCC000647335@victor-valley-college",
+    "Victor Valley College",
+    "WEE ANTH138",
+    "Work Experience Education Anthropology",
+    "WEE AUTO0138",
+    "Noncredit Work Experience Education Automotive",
+    "crnc_only",
+    55
+   ],
+   [
+    "CCC000646461~CCC000647336@victor-valley-college",
+    "Victor Valley College",
+    "WEE ANTH138",
+    "Work Experience Education Anthropology",
+    "WEE BADM0138",
+    "Noncredit Work Experience Education Business Administration",
+    "crnc_only",
+    55
+   ],
+   [
+    "CCC000646461~CCC000647383@victor-valley-college",
+    "Victor Valley College",
+    "WEE ANTH138",
+    "Work Experience Education Anthropology",
+    "WEE CJ0138",
+    "Noncredit Work Experience Education of Criminal Justice",
+    "crnc_only",
+    55
+   ],
+   [
+    "CCC000646461~CCC000647384@victor-valley-college",
+    "Victor Valley College",
+    "WEE ANTH138",
+    "Work Experience Education Anthropology",
+    "WEE KIN0138",
+    "Noncredit Work Experience Education Kinesiology",
+    "crnc_only",
+    55
+   ],
+   [
+    "CCC000646461~CCC000646631@victor-valley-college",
+    "Victor Valley College",
+    "WEE ANTH138",
+    "Work Experience Education Anthropology",
+    "WEE NURS0138",
+    "Noncredit - Work Experience Education Nursing",
+    "crnc_only",
+    55
+   ],
+   [
+    "CCC000646461~CCC000647390@victor-valley-college",
+    "Victor Valley College",
+    "WEE ANTH138",
+    "Work Experience Education Anthropology",
+    "WEE PAL0138",
+    "Work Experience Education Paralegal",
+    "crnc_only",
+    55
+   ],
+   [
+    "CCC000646461~CCC000647394@victor-valley-college",
+    "Victor Valley College",
+    "WEE ANTH138",
+    "Work Experience Education Anthropology",
+    "WEE SOC0138",
+    "Noncredit Work Experience Education Sociology",
+    "crnc_only",
+    55
+   ],
+   [
+    "CCC000646463~CCC000647333@victor-valley-college",
+    "Victor Valley College",
+    "WEE ART138",
+    "Work Experience Education Art",
+    "WEE ART0138",
+    "Noncredit Work Experience Education Art",
+    "title_normalized",
+    55
+   ],
+   [
+    "CCC000646464~CCC000654493@victor-valley-college",
+    "Victor Valley College",
+    "WEE ATHL138",
+    "Work Experience Education Athletics",
+    "ATHL 138",
+    "Noncredit Work Experience Education Athletics",
+    "title_normalized",
+    55
+   ],
+   [
+    "CCC000646464~CCC000647334@victor-valley-college",
+    "Victor Valley College",
+    "WEE ATHL138",
+    "Work Experience Education Athletics",
+    "WEE ATHL0138",
+    "Noncredit Work Experience Education Athletics",
+    "title_normalized",
+    55
+   ],
+   [
+    "CCC000648359~CCC000647382@victor-valley-college",
+    "Victor Valley College",
+    "WEE CHDV138A",
+    "Work Experience Education Child Development - Level 1",
+    "CHDV 138",
+    "Noncredit Work Experience Education Child Development",
+    "title_fuzzy",
+    40
+   ],
+   [
+    "CCC000298703~CCC000655340@victor-valley-college#WEECJ138~CJ138",
+    "Victor Valley College",
+    "WEE CJ138",
+    "Work Experience Education of Criminal Justice",
+    "CJ 138",
+    "Noncredit Work Experience Education of Criminal Justice",
+    "title_normalized",
+    55
+   ],
+   [
+    "CCC000298703~CCC000647383@victor-valley-college#WEECJ138~WEECJ0138",
+    "Victor Valley College",
+    "WEE CJ138",
+    "Work Experience Education of Criminal Justice",
+    "WEE CJ0138",
+    "Noncredit Work Experience Education of Criminal Justice",
+    "title_normalized",
+    55
+   ],
+   [
+    "CCC000646472~CCC000647384@victor-valley-college",
+    "Victor Valley College",
+    "WEE KIN138",
+    "Work Experience Education Kinesiology",
+    "WEE KIN0138",
+    "Noncredit Work Experience Education Kinesiology",
+    "title_normalized",
+    55
+   ],
+   [
+    "CCC000646473~CCC000647384@victor-valley-college",
+    "Victor Valley College",
+    "WEE KIND138",
+    "Work Experience Education Kinesiology Dance",
+    "WEE KIN0138",
+    "Noncredit Work Experience Education Kinesiology",
+    "title_fuzzy",
+    60
+   ],
+   [
+    "CCC000646502~CCC000655361@victor-valley-college",
+    "Victor Valley College",
+    "WEE PAL138",
+    "Work Experience Education Paralegal",
+    "PAL 138",
+    "Noncredit Work Experience Education Paralegal",
+    "title_normalized",
+    55
+   ],
+   [
+    "CCC000646502~CCC000647390@victor-valley-college",
+    "Victor Valley College",
+    "WEE PAL138",
+    "Work Experience Education Paralegal",
+    "WEE PAL0138",
+    "Work Experience Education Paralegal",
+    "title_exact",
+    55
+   ]
+  ],
+  "credit_side_zero_units": [
+   [
+    "CCC000636444~CCC000636514@college-of-alameda",
+    "College of Alameda",
+    "PSYCH 509A",
+    "Psychology of Interpersonal Relations I",
+    "PSYCH 509B",
+    "Psychology of Interpersonal Relations II",
+    "description_exact",
+    40
+   ],
+   [
+    "CCC000645244~CCC000640256@college-of-the-desert",
+    "College of the Desert",
+    "MATH 80",
+    "Mathematics in Science Support",
+    "MATH 380",
+    "Mathematics in Science Support â€“ Noncredit",
+    "title_normalized",
+    50
+   ],
+   [
+    "CCC000648475~CCC000632990@hartnell-college",
+    "Hartnell College",
+    "ENGM 695",
+    "English and Spanish in the Community",
+    "ESL 639",
+    "English and Spanish in the Community",
+    "title_exact",
+    50
+   ],
+   [
+    "CCC000591544~CCC000582533@irvine-valley-college",
+    "Irvine Valley College",
+    "ART 403C",
+    "Art Media",
+    "ART 403",
+    "ART MEDIA",
+    "title_exact",
+    50
+   ],
+   [
+    "CCC000399102~CCC000591574@irvine-valley-college",
+    "Irvine Valley College",
+    "ENG 435",
+    "FILM GENRES",
+    "HUM 435C",
+    "Film Genres",
+    "title_exact",
+    50
+   ],
+   [
+    "CCC000645120~CCC000645120@irvine-valley-college",
+    "Irvine Valley College",
+    "ENGL 1001",
+    "Writing Conference for ENGL C10001 and C10001H",
+    "WR 182",
+    "WRITING CONFERENCE FOR WR 2/WR 2H",
+    "description_exact",
+    50
+   ],
+   [
+    "CCC000611968~CCC000611967@norco-college",
+    "Norco College",
+    "ESL 849",
+    "High-Intermediate American College English",
+    "ESL 848",
+    "Intermediate American College English",
+    "title_fuzzy",
+    40
+   ],
+   [
+    "CCC000119937~CCC000056434@ohlone-college",
+    "Ohlone College",
+    "GA 109A",
+    "Beginning Graphic Design I (Letter Forms and Typography)",
+    "ART 109A",
+    "Beginning Graphic Design I (Letter Forms and Typography)",
+    "title_exact",
+    50
+   ],
+   [
+    "CCC000271528~CCC000181789@ohlone-college",
+    "Ohlone College",
+    "GA 160B",
+    "Computer Graphics II",
+    "ART 160B",
+    "Computer Graphics II",
+    "title_exact",
+    50
+   ],
+   [
+    "CCC000654492~CCC000652418@victor-valley-college",
+    "Victor Valley College",
+    "ART 138",
+    "Noncredit Work Experience Education Art",
+    "ALDH 138",
+    "Noncredit Work Experience Allied Health",
+    "description_exact",
+    44
+   ],
+   [
+    "CCC000654492~CCC000654493@victor-valley-college",
+    "Victor Valley College",
+    "ART 138",
+    "Noncredit Work Experience Education Art",
+    "ATHL 138",
+    "Noncredit Work Experience Education Athletics",
+    "description_exact",
+    50
+   ],
+   [
+    "CCC000654492~CCC000654494@victor-valley-college",
+    "Victor Valley College",
+    "ART 138",
+    "Noncredit Work Experience Education Art",
+    "AUTO 138",
+    "Noncredit Work Experience Education Automotive",
+    "description_exact",
+    50
+   ],
+   [
+    "CCC000654492~CCC000652493@victor-valley-college",
+    "Victor Valley College",
+    "ART 138",
+    "Noncredit Work Experience Education Art",
+    "BADM 138",
+    "Noncredit Work Experience Education Business Administration",
+    "description_exact",
+    44
+   ],
+   [
+    "CCC000654492~CCC000647382@victor-valley-college",
+    "Victor Valley College",
+    "ART 138",
+    "Noncredit Work Experience Education Art",
+    "CHDV 138",
+    "Noncredit Work Experience Education Child Development",
+    "description_exact",
+    44
+   ],
+   [
+    "CCC000654492~CCC000655340@victor-valley-college",
+    "Victor Valley College",
+    "ART 138",
+    "Noncredit Work Experience Education Art",
+    "CJ 138",
+    "Noncredit Work Experience Education of Criminal Justice",
+    "description_exact",
+    42
+   ],
+   [
+    "CCC000654492~CCC000652470@victor-valley-college",
+    "Victor Valley College",
+    "ART 138",
+    "Noncredit Work Experience Education Art",
+    "COSM 138",
+    "Work Experience Education Cosmetology",
+    "description_exact",
+    44
+   ],
+   [
+    "CCC000654492~CCC000655361@victor-valley-college",
+    "Victor Valley College",
+    "ART 138",
+    "Noncredit Work Experience Education Art",
+    "PAL 138",
+    "Noncredit Work Experience Education Paralegal",
+    "description_exact",
+    50
+   ],
+   [
+    "CCC000654492~CCC000660131@victor-valley-college",
+    "Victor Valley College",
+    "ART 138",
+    "Noncredit Work Experience Education Art",
+    "PHT 9938",
+    "Non-Credit Work Experience Education Pharmacy Technician",
+    "description_exact",
+    36
+   ],
+   [
+    "CCC000654492~CCC000655362@victor-valley-college",
+    "Victor Valley College",
+    "ART 138",
+    "Noncredit Work Experience Education Art",
+    "SOC 138",
+    "Noncredit Work Experience Education Sociology",
+    "description_exact",
+    50
+   ],
+   [
+    "CCC000654492~CCC000647332@victor-valley-college",
+    "Victor Valley College",
+    "ART 138",
+    "Noncredit Work Experience Education Art",
+    "WEE ALDH0138",
+    "Noncredit Work Experience Allied Health",
+    "description_exact",
+    42
+   ],
+   [
+    "CCC000654492~CCC000647333@victor-valley-college",
+    "Victor Valley College",
+    "ART 138",
+    "Noncredit Work Experience Education Art",
+    "WEE ART0138",
+    "Noncredit Work Experience Education Art",
+    "title_exact",
+    50
+   ],
+   [
+    "CCC000654492~CCC000647334@victor-valley-college",
+    "Victor Valley College",
+    "ART 138",
+    "Noncredit Work Experience Education Art",
+    "WEE ATHL0138",
+    "Noncredit Work Experience Education Athletics",
+    "description_exact",
+    50
+   ],
+   [
+    "CCC000654492~CCC000647335@victor-valley-college",
+    "Victor Valley College",
+    "ART 138",
+    "Noncredit Work Experience Education Art",
+    "WEE AUTO0138",
+    "Noncredit Work Experience Education Automotive",
+    "description_exact",
+    50
+   ],
+   [
+    "CCC000654492~CCC000647336@victor-valley-college",
+    "Victor Valley College",
+    "ART 138",
+    "Noncredit Work Experience Education Art",
+    "WEE BADM0138",
+    "Noncredit Work Experience Education Business Administration",
+    "description_exact",
+    42
+   ],
+   [
+    "CCC000654492~CCC000647383@victor-valley-college",
+    "Victor Valley College",
+    "ART 138",
+    "Noncredit Work Experience Education Art",
+    "WEE CJ0138",
+    "Noncredit Work Experience Education of Criminal Justice",
+    "description_exact",
+    42
+   ],
+   [
+    "CCC000654492~CCC000647384@victor-valley-college",
+    "Victor Valley College",
+    "ART 138",
+    "Noncredit Work Experience Education Art",
+    "WEE KIN0138",
+    "Noncredit Work Experience Education Kinesiology",
+    "description_exact",
+    50
+   ],
+   [
+    "CCC000654492~CCC000647390@victor-valley-college",
+    "Victor Valley College",
+    "ART 138",
+    "Noncredit Work Experience Education Art",
+    "WEE PAL0138",
+    "Work Experience Education Paralegal",
+    "description_exact",
+    50
+   ],
+   [
+    "CCC000654492~CCC000647394@victor-valley-college",
+    "Victor Valley College",
+    "ART 138",
+    "Noncredit Work Experience Education Art",
+    "WEE SOC0138",
+    "Noncredit Work Experience Education Sociology",
+    "description_exact",
+    50
+   ]
+  ],
+  "nc_side_has_units": [
+   [
+    "CCC000639680~CCC000648484@madera-college",
+    "Madera College",
+    "VESL 213V",
+    "Vocational English as a Second Language - Intermediate",
+    "VESL 212V",
+    "Vocational English as a Second Language Ã¢â‚¬â€œ Low-Intermediate",
+    "title_fuzzy",
+    40
+   ]
+  ],
+  "crnc_pair_title_differs": [
+   [
+    "CCC000519266~CCC000650495@allan-hancock-college",
+    "Allan Hancock College",
+    "WEE 149",
+    "Work Experience Education: Occupational",
+    "WEEX 7149",
+    "Work Experience Education",
+    "crnc_only",
+    60
+   ],
+   [
+    "CCC000635069~CCC000637036@chaffey-college",
+    "Chaffey College",
+    "WORKEXP 97A",
+    "Work Experience Education",
+    "WORKEXP 697",
+    "General Work Experience",
+    "crnc_only",
+    60
+   ],
+   [
+    "CCC000396555~CCC000416958@santa-monica-college",
+    "Santa Monica College",
+    "MUSIC 32",
+    "Appreciation of Music",
+    "MUSIC E32",
+    "Music Appreciation",
+    "crnc_only",
+    70
+   ],
+   [
+    "CCC000595250~CCC000652418@victor-valley-college",
+    "Victor Valley College",
+    "AGNR 138",
+    "Work Experience Education Agriculture",
+    "ALDH 138",
+    "Noncredit Work Experience Allied Health",
+    "crnc_only",
+    55
+   ],
+   [
+    "CCC000595250~CCC000654493@victor-valley-college",
+    "Victor Valley College",
+    "AGNR 138",
+    "Work Experience Education Agriculture",
+    "ATHL 138",
+    "Noncredit Work Experience Education Athletics",
+    "crnc_only",
+    55
+   ],
+   [
+    "CCC000595250~CCC000654494@victor-valley-college",
+    "Victor Valley College",
+    "AGNR 138",
+    "Work Experience Education Agriculture",
+    "AUTO 138",
+    "Noncredit Work Experience Education Automotive",
+    "crnc_only",
+    55
+   ],
+   [
+    "CCC000595250~CCC000652493@victor-valley-college",
+    "Victor Valley College",
+    "AGNR 138",
+    "Work Experience Education Agriculture",
+    "BADM 138",
+    "Noncredit Work Experience Education Business Administration",
+    "crnc_only",
+    55
+   ],
+   [
+    "CCC000595250~CCC000647382@victor-valley-college",
+    "Victor Valley College",
+    "AGNR 138",
+    "Work Experience Education Agriculture",
+    "CHDV 138",
+    "Noncredit Work Experience Education Child Development",
+    "crnc_only",
+    55
+   ],
+   [
+    "CCC000595250~CCC000655340@victor-valley-college",
+    "Victor Valley College",
+    "AGNR 138",
+    "Work Experience Education Agriculture",
+    "CJ 138",
+    "Noncredit Work Experience Education of Criminal Justice",
+    "crnc_only",
+    54
+   ],
+   [
+    "CCC000595250~CCC000652470@victor-valley-college",
+    "Victor Valley College",
+    "AGNR 138",
+    "Work Experience Education Agriculture",
+    "COSM 138",
+    "Work Experience Education Cosmetology",
+    "crnc_only",
+    55
+   ],
+   [
+    "CCC000595250~CCC000652419@victor-valley-college",
+    "Victor Valley College",
+    "AGNR 138",
+    "Work Experience Education Agriculture",
+    "NURS 138",
+    "Noncredit - Work Experience Education Nursing",
+    "crnc_only",
+    55
+   ],
+   [
+    "CCC000595250~CCC000655361@victor-valley-college",
+    "Victor Valley College",
+    "AGNR 138",
+    "Work Experience Education Agriculture",
+    "PAL 138",
+    "Noncredit Work Experience Education Paralegal",
+    "crnc_only",
+    54
+   ],
+   [
+    "CCC000595250~CCC000655362@victor-valley-college",
+    "Victor Valley College",
+    "AGNR 138",
+    "Work Experience Education Agriculture",
+    "SOC 138",
+    "Noncredit Work Experience Education Sociology",
+    "crnc_only",
+    54
+   ],
+   [
+    "CCC000612318~CCC000633650@victor-valley-college",
+    "Victor Valley College",
+    "KIN 130A",
+    "Pickleball I",
+    "KIN 130",
+    "Pickleball",
+    "crnc_only",
+    40
+   ],
+   [
+    "CCC000646461~CCC000647331@victor-valley-college",
+    "Victor Valley College",
+    "WEE ANTH138",
+    "Work Experience Education Anthropology",
+    "WEE AGNR0138",
+    "Noncredit Work Experience Education Agriculture",
+    "crnc_only",
+    55
+   ],
+   [
+    "CCC000646461~CCC000647332@victor-valley-college",
+    "Victor Valley College",
+    "WEE ANTH138",
+    "Work Experience Education Anthropology",
+    "WEE ALDH0138",
+    "Noncredit Work Experience Allied Health",
+    "crnc_only",
+    55
+   ],
+   [
+    "CCC000646461~CCC000647333@victor-valley-college",
+    "Victor Valley College",
+    "WEE ANTH138",
+    "Work Experience Education Anthropology",
+    "WEE ART0138",
+    "Noncredit Work Experience Education Art",
+    "crnc_only",
+    55
+   ],
+   [
+    "CCC000646461~CCC000647334@victor-valley-college",
+    "Victor Valley College",
+    "WEE ANTH138",
+    "Work Experience Education Anthropology",
+    "WEE ATHL0138",
+    "Noncredit Work Experience Education Athletics",
+    "crnc_only",
+    55
+   ],
+   [
+    "CCC000646461~CCC000647335@victor-valley-college",
+    "Victor Valley College",
+    "WEE ANTH138",
+    "Work Experience Education Anthropology",
+    "WEE AUTO0138",
+    "Noncredit Work Experience Education Automotive",
+    "crnc_only",
+    55
+   ],
+   [
+    "CCC000646461~CCC000647336@victor-valley-college",
+    "Victor Valley College",
+    "WEE ANTH138",
+    "Work Experience Education Anthropology",
+    "WEE BADM0138",
+    "Noncredit Work Experience Education Business Administration",
+    "crnc_only",
+    55
+   ],
+   [
+    "CCC000646461~CCC000647383@victor-valley-college",
+    "Victor Valley College",
+    "WEE ANTH138",
+    "Work Experience Education Anthropology",
+    "WEE CJ0138",
+    "Noncredit Work Experience Education of Criminal Justice",
+    "crnc_only",
+    55
+   ],
+   [
+    "CCC000646461~CCC000647384@victor-valley-college",
+    "Victor Valley College",
+    "WEE ANTH138",
+    "Work Experience Education Anthropology",
+    "WEE KIN0138",
+    "Noncredit Work Experience Education Kinesiology",
+    "crnc_only",
+    55
+   ],
+   [
+    "CCC000646461~CCC000646631@victor-valley-college",
+    "Victor Valley College",
+    "WEE ANTH138",
+    "Work Experience Education Anthropology",
+    "WEE NURS0138",
+    "Noncredit - Work Experience Education Nursing",
+    "crnc_only",
+    55
+   ],
+   [
+    "CCC000646461~CCC000647390@victor-valley-college",
+    "Victor Valley College",
+    "WEE ANTH138",
+    "Work Experience Education Anthropology",
+    "WEE PAL0138",
+    "Work Experience Education Paralegal",
+    "crnc_only",
+    55
+   ],
+   [
+    "CCC000646461~CCC000647394@victor-valley-college",
+    "Victor Valley College",
+    "WEE ANTH138",
+    "Work Experience Education Anthropology",
+    "WEE SOC0138",
+    "Noncredit Work Experience Education Sociology",
+    "crnc_only",
+    55
+   ]
+  ]
+ },
+ "undo": "git revert the merge commit (or delete kb/noncredit_mirror_pairs.json and kb/_build_noncredit_mirror_pairs.py); no reader consumes the file in this PR, and no table or college- or person-entered record was written."
+}

@@ -15,7 +15,16 @@ name: COBIx merge
 # one pending, so a burst drops events, and a PR GitHub reads as `unknown` needs another look. The sweep and the
 # schedule decide each of them on the next run. The scripts are always main's: issue_comment, workflow_run and
 # schedule check out the default branch, never a pull request's code.
+#
+# A draft is never swept, so a PR COBIx cleared as a draft waits for its next event once it leaves draft (S770: #4134
+# was cleared at 19:47 UTC as a draft, and no comment, run or schedule came after it was marked ready). The
+# ready_for_review event starts a run. It is pull_request_target, never pull_request: pull_request_target runs this
+# file as main holds it and its checkout takes main's commit, so no pull request's code ever runs here (the job sets
+# no ref:, and the sweep reads the PR through the API only).
 on:
+  pull_request_target:
+    types: [ready_for_review]
+    branches: [main]
   issue_comment:
     types: [created]
   workflow_run:

@@ -129,7 +129,7 @@ check("CLAUDE.md: only funding figures published to colleges wait for Sam", bool
 for part in ("migration apply", "college- or person-entered data", "backup table", "undo line", "hard stop",
              "morning brief lists any change to people's saves", "#data-writes-the-safety-nets-sam-2026-12-01"):
     check("CLAUDE.md safety net: %r" % part, part in NEW)
-merge = passage("CLAUDE.md", "- **Merge every PR you open on its gates", ["\n- **", "\n## "])
+merge = passage("CLAUDE.md", "- **Every PR merges on its gates", ["\n- **", "\n## "])
 for part in ("cobi-cto", "<!-- cobix -->", "No blockers", "never on silence", "another", "#every-tracker-pr-sam-2026-11-30"):
     check("CLAUDE.md merge rule names %r" % part.replace("\n  ", " "), part in merge)
 check("CLAUDE.md hold list: for a tracker PR, only funding figures for colleges wait",
@@ -170,7 +170,7 @@ for part in DEC3 + ("Merge cleared PRs as they stand", "Don't merge main into it
                     "Fix blockers only", "Data loads get one test", "the load runs after merge",
                     "`clean`, `unstable` or `behind`", "no cap on open PRs", "the PR's own (non-generated) diff is unchanged",
                     "never force-push `main`", "a red `main` is a stop", "only funding figures published to colleges wait",
-                    "a migration PR merges by hand", "a finding is never an approval", "never merge on silence"):
+                    "a migration PR merges on COBIx's No blockers", "a finding is never an approval", "never merge on silence"):
     check("branch_policy.md Dec 3 section names %r" % part, part in dec3)
 check("branch_policy.md: the every-PR section says the Dec 3 rulings supersede its exact-head reading",
       "exact-head reading and \"wait for a new comment\" give way" in policy)

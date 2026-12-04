@@ -312,6 +312,25 @@ var INTRO={
  build:"No college gives credit for these yet. Most are listed in the Credential Catalog, where anyone can ask for a review."};
 var state={tab:"adopt",fam:null,region:"",sector:"",site:"",kind:"",seg:"",q:"",list:"schools",side:null,sw:380};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+// a student link to the college's CPL page names the exhibit on the card: MAP's landing page reads ?Exhibit=<MAP ID>
+// (Pedro, 2026-11-27). An ID that does not look like a MAP ID leaves the bare landing URL.
+function exhibitParam(list){
+ var out=[],seen={};list=list||[];
+ if(!list.length||list.length>10)return "";
+ for(var i=0;i<list.length;i++){
+  var id=String(list[i]||"").trim();
+  if(!id||id.length>60||/\s/.test(id)||(id.match(/-/g)||[]).length<2)return "";
+  var k=id.toLowerCase();if(seen[k])continue;seen[k]=1;out.push(id);
+ }
+ return out.join(",");
+}
+function studentUrl(landing,mapId){
+ if(!landing)return "";
+ var param=exhibitParam(Array.isArray(mapId)?mapId:[mapId]);
+ if(!param)return landing;
+ // encodeURIComponent leaves ( ) ! ' * bare; MAP IDs carry "(" (MAPICI-EMT(3-1-001), so encode them too
+ return landing+(landing.indexOf("?")>=0?"&":"?")+"Exhibit="+encodeURIComponent(param).replace(/[!'()*]/g,function(c){return "%"+c.charCodeAt(0).toString(16).toUpperCase()});
+}
 function short(c){return c.replace(/ Community College$| College$/,"")}
 function famBy(id){for(var i=0;i<F.length;i++)if(F[i].id===id)return F[i]}
 // one record per school, built from the programs
@@ -497,7 +516,7 @@ function adoptBlock(f,reg){
  var gives=(f.credit||[]).slice().sort(function(a,b){return (b[1]===reg)-(a[1]===reg)||a[0].localeCompare(b[0])});
  var here=gives.filter(function(c){return c[1]===reg}).length;
  var h=sec('Get credit at','<p class="note">'+(here?here+' in '+esc(reg)+', listed first. ':'None in '+esc(reg)+' yet. ')+'Click a college to see its exhibit card, or send a student to its CPL page to request credit.</p><ul class="list">'+
-  gives.map(function(c){var u=(D.landing||{})[c[0]];return '<li><button class="chip'+(c[1]===reg?' near':'')+'" data-side="college" data-key="'+c[2]+'">'+esc(c[0])+'</button>'+(u?'<a class="qa-link" href="'+esc(u)+'" target="_blank" rel="noopener">Send a student<span class="sr"> to '+esc(c[0])+'’s CPL page</span></a>':'<span class="sub">CPL page not on file</span>')+'</li>'}).join('')+'</ul>');
+  gives.map(function(c){var b=f.builders[c[2]],u=studentUrl((D.landing||{})[c[0]],b&&b[4]);return '<li><button class="chip'+(c[1]===reg?' near':'')+'" data-side="college" data-key="'+c[2]+'">'+esc(c[0])+'</button>'+(u?'<a class="qa-link" href="'+esc(u)+'" target="_blank" rel="noopener">Send a student<span class="sr"> to '+esc(c[0])+'’s CPL page</span></a>':'<span class="sub">CPL page not on file</span>')+'</li>'}).join('')+'</ul>');
  var could=(f.potential||[]).filter(function(p){return p[1]===reg});
  if(could.length){
   var bi=nearestBi(f,reg,could[0][2]&&could[0][2][0]),b=f.builders[bi];
@@ -524,8 +543,11 @@ function recBlock(f){
  if(h) h+='<p><a href="'+CAT+'" target="_blank" rel="noopener">See it in the Credential Catalog</a></p>';
  return h;
 }
+function sendUrl(f,name){var land=(D.landing||{})[name];if(!land)return "";
+ var row=(f.credit||[]).filter(function(c){return c[0]===name})[0],b=row&&f.builders[row[2]];
+ return studentUrl(land,b&&b[4])}
 function ownBlock(f,name){var o=ownCollege(f,name);
- if(o==='gives')return sec('Credit at this college','<p>'+esc(name)+' already gives credit for '+esc(f.name)+'. A student who completes this noncredit program and holds the credential can get credit on the college’s credit side.</p>'+((D.landing||{})[name]?'<p><a href="'+esc(D.landing[name])+'" target="_blank" rel="noopener">Send a student to '+esc(name)+'’s CPL page</a></p>':''));
+ if(o==='gives')return sec('Credit at this college','<p>'+esc(name)+' already gives credit for '+esc(f.name)+'. A student who completes this noncredit program and holds the credential can get credit on the college’s credit side.</p>'+(sendUrl(f,name)?'<p><a href="'+esc(sendUrl(f,name))+'" target="_blank" rel="noopener">Send a student to '+esc(name)+'’s CPL page</a></p>':''));
  if(o)return sec('Credit at this college','<p>'+esc(name)+' could adopt credit for '+esc(f.name)+': it teaches '+esc((o[3]||[]).join(', ')||'a course')+' under the same common course identity as a course another college articulated. Request Quick Adopt below asks it to review that exhibit.</p>');
  return sec('Credit at this college','<p>'+esc(name)+' does not give credit for '+esc(f.name)+' yet. The colleges below can show it how.</p>')}
 function showSide(){

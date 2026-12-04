@@ -412,6 +412,11 @@ jobs:
       - name: Every-PR merge rule doctrine
         if: matrix.shard == 1
         run: python3 tests/every_pr_merge_rule_test.py
+      # Noncredit mirror pairs (S765, the Courses PR): the scorer's caps on synthetic courses, the pins on the
+      # committed table (Cabrillo ACCT 151A/451A at 100, no AP 54/AP 454 pair), and its inputs unchanged. Pure stdlib.
+      - name: Noncredit mirror pairs
+        if: matrix.shard == 2
+        run: python3 tests/noncredit_mirror_pairs_test.py
       # First Light contrast lint (Session 49) — verifies the live :root in
       # both HTMLs matches the blessed spec (prototype v1.6) and measures AA
       # on worst-case backdrops. Pure-stdlib python; part of this same
@@ -507,6 +512,11 @@ jobs:
       - name: Local subject titles (kb/_build_local_subject_titles.py)
         if: matrix.shard == 5
         run: python3 tests/local_subject_titles_test.py
+      # The generated titles (Sam's standing rule, job 6, 2026-12-03): every code with no printed heading takes one, so
+      # none reaches the to-check queue; a printed heading and a person's save win. Pure stdlib.
+      - name: Generated subject titles (kb/_build_local_subject_titles.py)
+        if: matrix.shard == 5
+        run: python3 tests/local_subject_titles_generated_test.py
       # The post-apply chain's csr-seed step keeps every common subject the committed file carries (S733): the seeder
       # once dropped the 99 the CSR assigned ahead of any M-ID, with the sync stamps. Runs the real seeder on a temp copy.
       - name: csr-seed keeps assigned common subjects (kb/_seed_canonical_subj4.py)
@@ -596,6 +606,11 @@ jobs:
       - name: Subjects college saves (2026-12-01, kb/_file_subjects_college_saves.py)
         if: matrix.shard == 5
         run: python3 tests/subjects_college_saves_s761_test.py
+      # Subjects job 6, Sam-approved 2026-12-03 (S771): 134 codes from the approved note, 131 filed and 3 held where a
+      # fold would carry the save onto another code; the SQL rebuilds from the CSV and every row reads back. Pure stdlib.
+      - name: Subjects job 6 saves (2026-12-03, kb/_file_subjects_job6_saves.py)
+        if: matrix.shard == 5
+        run: python3 tests/subjects_job6_saves_test.py
       # COBI's common-subject picks (S749): a pick stands ahead of a statewide filing and behind a person's save, never
       # routes a mint, and a noncredit band or a code not yet canonical is refused and listed. Pure stdlib.
       - name: COBI common-subject picks (kb/subject_decisions.py)
@@ -2089,6 +2104,11 @@ jobs:
       - name: Credential catalog fields and MAP join
         if: matrix.shard == 4
         run: python3 tests/credential_catalog_widening_test.py
+      # The issuer key (R1-R5, only the pairs kb/reference/issuer_key_merges.json lists), the industry/CER join
+      # check, the retired credential keys and the broken-link flag (S766, COBIx's audit of 2026-12-02).
+      - name: Credential catalog issuer key, join check and retired keys
+        if: matrix.shard == 4
+        run: python3 tests/credential_catalog_issuer_key_test.py
       # The credential panel's training sites (Sheet 147 step 2): the overlay sync and exhibits.js
       # resolve the list against the one-trainer field by one rule; Mode A3 fills with the first site.
       - name: Credential panel training sites

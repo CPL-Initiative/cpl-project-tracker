@@ -1295,7 +1295,7 @@ async function seedPriorityList(page, theme, panel) {
 async function seedCommonsBar(page, theme) {
   await page.evaluate(() => { if (location.hash.replace(/^#/, "") !== "commons/bar/outlines") location.hash = "commons/bar/outlines"; });
   if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
-  await page.waitForSelector("#cmf-cbar[data-open='true'] #cmf-cbar-outlines:not([hidden])", { state: "attached", timeout: 60000 });
+  await page.waitForSelector("#cmf-cview[data-open='true'] #cmf-cview-outlines:not([hidden])", { state: "attached", timeout: 60000 });
   await page.waitForTimeout(300);
 }
 
@@ -3051,6 +3051,7 @@ module.exports = {
   "library-cpl-overview": { file: "library/cpl-initiative-overview/index.html", title: "The CPL Initiative overview (public Library page)" },
   "library-cpl-overview-dark": { file: "library/cpl-initiative-overview/index.html", title: "The CPL Initiative overview, dark", widths: [390, 1280],
     seed: (page) => page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark")) },
+  "library-adult-ed": { file: "library/adult-ed-cpl-starting-points/index.html", title: "Adult Education and Noncredit CPL Starting Points (public Library page)" },
   "library-dsp": { file: "library/dsp-credit-starting-points/index.html", title: "DSP Credit Starting Points (public Library page)" },
   "library-dsp-dark": { file: "library/dsp-credit-starting-points/index.html", title: "DSP Credit Starting Points, dark", widths: [390, 1280],
     seed: (page) => page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark")) },

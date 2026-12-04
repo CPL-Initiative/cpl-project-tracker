@@ -260,9 +260,10 @@ The safety nets every data write carries:
 - **The morning brief lists any change to people's saves** (a guarded update or delete of a person's or college's
   row), with its receipt and undo line.
 
-**Where each net runs (Sam, S760, 2026-12-01).** The merge bot reads no SQL. `scripts/cobix_merge.py` leaves alone
-any PR that touches `kb/migrations/` (the `.apply` pointer, a rollback file, or a rename out of there), and a session
-merges it by hand once `test` is green and COBIx's `Verdict: No blockers on <head>` is on it. The nets run where the
+**Where each net runs (Sam, S760, 2026-12-01; the merge, Sam, 2026-12-03, 12:59 PM PT).** The merge bot reads no SQL.
+COBIx's review reads it: `scripts/cobix_merge.py` merges a PR that touches `kb/migrations/` (the `.apply` pointer, a
+rollback file, or a rename out of there) like any other, once `test` is green and COBIx's
+`Verdict: No blockers on <head>` is on it. No person or session merges it; this replaces S760's hand merge. The nets run where the
 migration applies, in `scripts/supabase_migrate.py`, the step `supabase-migrate.yml` runs (#4045): one transaction,
 the affected rows backed up first, and a rollback when the rows touched differ from the declared count or the
 migration drops or truncates a table. A migration that writes rows names each table and its count in a
@@ -289,7 +290,8 @@ or elsewhere says otherwise, this section governs.
    then commit. `tests/commons_data_main_built_test.py` pins it.
 2. **Merge cleared PRs as they stand.** Sam: *"If a PR has green CI and a cobi-cto \"Verdict: No blockers on <its
    current head>\", merge it now. Don't merge main into it first. GitHub refuses a merge that really conflicts, and CI
-   on main after each merge catches anything else."* Merge in arrival order, on `clean`, `unstable` or `behind`;
+   on main after each merge catches anything else."* Since 11:30 AM PT the COBIx merge workflow carries this out, never a session (below). It merges in arrival order, on
+   `clean`, `unstable` or `behind`;
    `dirty` and `blocked` hold. There is no cap on open PRs.
 3. **The verdict carries over.** A `Verdict: No blockers on <40-hex>` carries to a new head when the later commits only
    merge main or rebuild the generated status files above, and the PR's own (non-generated) diff is unchanged
@@ -303,12 +305,12 @@ or elsewhere says otherwise, this section governs.
    Don't re-run the reread or re-collect on later pushes."* A COR wave loads after its merge too, never on the PR
    branch.
 8. **Wake on COBIx.** COBIx reviews on every push (a GitHub trigger). A session acts as soon as a COBIx comment lands
-   on the exact head or a valid carry-over (merge on No blockers, fix on Blockers), never on a timer or a later
+   on the exact head or a valid carry-over (fix on Blockers; on No blockers the workflow merges), never on a timer or a later
    1 AM or 5 AM firing.
 
 **Unchanged:** `test` green on the head; one real review per actual change; the anchored `Verdict:` line; never merge
 on silence, on a comment listing blockers, or on another login's comment; squash; never force-push `main`; a red `main`
-is a stop; only funding figures published to colleges wait for Sam; a migration PR merges by hand after No blockers;
+is a stop; only funding figures published to colleges wait for Sam; a migration PR merges on COBIx's No blockers (Sam, 12:59 PM PT);
 a finding is never an approval.
 
 Other generated files checked on 2026-12-03: `library/adopt/adopt_data.json`, `adopt_more.json` and
@@ -316,6 +318,14 @@ Other generated files checked on 2026-12-03: `library/adopt/adopt_data.json`, `a
 generated file that starts appearing in most PRs joins this list the same way.
 
 ## Fast set, full set and the COBIx merge (in session, 2026-12-01)
+
+**Live since 2026-12-03, 11:30 AM PT: the workflow merges, sessions do not.** Sam added `MERGE_BOT_TOKEN` then, and
+`cobix-merge.yml` ran live at 11:31 (`HAS_BOT` true). It sweeps at :07 and :37, after each JS tests run and after each
+cobi-cto comment, and leaves a PR whose mergeable state GitHub still reads as unknown for the next sweep. A session
+does not merge a tracker PR (no `gh api -X PUT .../pulls/N/merge`; it would race the sweep). It posts "Ready for
+COBIx review on <head SHA>" once `test` passes on its head, and names to Sam a cleared PR the workflow holds by design:
+one with funding figures for colleges or one labeled `hold` (a migration PR merges on COBIx's No blockers, Sam, 12:59 PM PT). The session-side merge
+permission (#4133, closed) is not needed; if the workflow is down, a person presses Merge.
 
 The ask, in session 2026-12-01 (S759): *"let's get the tracker out of the test-and-restart loop. COBIx now reviews
 every PR's diff as soon as it opens, without waiting for CI. Its No blockers carries over to a new head that only
@@ -335,16 +345,17 @@ push and the full set in the queue; no CI restart for a main-only merge; a red m
   head whose `test` passed (`scripts/pr_change_same.py`: GitHub's compare, each head's own files, previous names,
   statuses and blobs), so nothing runs and `test` passes. In practice the fast set is the data and load PRs' path; a
   code PR that registers a step in `js-tests.yml` runs full.
-- **The merge.** `cobix-merge.yml` (on a cobi-cto comment, a finished PR run, a half-hourly schedule, or dispatch)
-  sweeps every open, ready PR on main with `scripts/cobix_merge.py` (main's copy). A PR merges, squash, pinned to its
-  head, only when: open and ready, based on main, its head in this repository, `clean`, `unstable` or `behind`
-  (`behind` since Sam's 2026-12-03 ruling; `dirty` and `blocked` hold); the GitHub
+- **The merge.** `cobix-merge.yml` (on a cobi-cto comment, a finished PR run, a PR leaving draft, a half-hourly
+  schedule, or dispatch) sweeps every open, ready PR on main with `scripts/cobix_merge.py` (main's copy). A PR merges, squash, pinned to its
+  head, only when: open and ready, based on main, its head in this repository, `clean`, `unstable` or `behind` (Sam, 2026-12-03; `dirty` and `blocked` hold); the GitHub
   Actions `test` check succeeded on the head; the newest cobi-cto (a User) `<!-- cobix -->` comment, never edited,
   carries one anchored line `Verdict: No blockers on <40-hex>` naming the head or one of the PR's commits the head
-  only merged main into or only rebuilt the generated status files after (2026-12-03; `Verdict: Blockers` or no
-  verdict line holds it); no reviewer's latest review requests
-  changes; no `hold` label; no funding figures for colleges; nothing under `kb/migrations/`, which a session merges
-  by hand ([the safety nets](#data-writes-the-safety-nets-sam-2026-12-01)). While main's last full JS tests run is
+  only merged main into or only rebuilt the generated status files after (`Verdict: Blockers` or no verdict line holds it); no reviewer's latest review requests
+  changes; no `hold` label; no funding figures for colleges. A PR under `kb/migrations/` merges the same way, COBIx having
+  read its SQL (Sam, 2026-12-03, 12:59 PM PT; [the safety nets](#data-writes-the-safety-nets-sam-2026-12-01)). The
+  sweep skips a draft, and the workflow runs again when a PR leaves draft (`pull_request_target` on
+  `ready_for_review`, which runs main's scripts), so a PR COBIx cleared as a draft merges once it is marked ready
+  (S770: #4134). While main's last full JS tests run is
   anything but a success, only a `fixes-main` PR merges, and only after a full-mode `test` on its head: `test` and
   all six `lints (N)` shards green. It reads every comment and review page first. **It merges only with `MERGE_BOT_TOKEN`** (a
   person's or an App's token with contents and pull-requests write): a merge with the built-in token starts no

@@ -80,7 +80,8 @@ that `commits/{sha}/pulls` shows in a PR merged into main), both green and waiti
 **Sam's decisions (verified_by Sam).**
 1. #4043's scope, in session: restore the `gh` helpers with an end-to-end dry-run test; take the SQL parsing out of
    `cobix_merge.py`, so the bot skips PRs touching `kb/migrations/` or `.apply` and a session merges those by hand
-   after COBIx's No blockers; the full set needs all six lints; `cobix_pr_loop.md` points at the verdict line.
+   after COBIx's No blockers (that hand merge was superseded on 2026-12-03, 12:59 PM PT: the merge workflow now
+   merges a migration PR on COBIx's No blockers, #4138); the full set needs all six lints; `cobix_pr_loop.md` points at the verdict line.
    Follow-ups: the nets in the migrate runner (#4045), and a CLAUDE.md cleanup under 60,000 bytes where the size check
    flags but never blocks (#4046). Check the live widget before changing a test pin; fix main first.
 2. Mark #4044, #4045 and #4046 ready; #4038 and #4039 after #4037; rebase #4044 only if its spend hunk collides with
