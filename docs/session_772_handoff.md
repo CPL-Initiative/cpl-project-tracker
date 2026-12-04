@@ -107,7 +107,7 @@ kb/status run logs, pipeline viz. The 9 cpl_memory rows ARE written (each with i
 
 State at handoff, take in this order:
 1. #4149 (fixes-main, rebuilds kb/status/local_subject_titles.json, stale on main after #4142): COBIx cleared 2d94f889.
-   Its first test run was cancelled; mark ready + post the Ready line once test passes. Main is red until it lands.
+   Its first test run was canceled; mark ready + post the Ready line once test passes. Main is red until it lands.
 2. #4145 (this checkpoint): test fails only on main's stale file; merge main in after #4149 lands, then ready.
 3. #4150 (job 6 held codes, migration, exact 3): COBIx cleared afda18ff; ready after test. #4140's apply succeeded
    (run 47229833665). After #4150 merges, confirm its supabase-migrate run and the live rows on the receipt.
