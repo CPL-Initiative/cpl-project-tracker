@@ -2057,7 +2057,7 @@
     if (!f) { el.innerHTML = '<p class="empty">Loading the Funding Follow-up Dashboard&hellip;</p>'; return; }
     S = f.snapshot();
     // Signed out, stage 7 has no view of its own (viewHidden), so an address or a pick of it opens the joined
-    // "6-7. All conditions met" (COBIx on #4194). Read here, after S, since the snapshot is not there at arrive().
+    // "6-7. All conditions met" (COBIx on PR 4194). Read here, after S, since the snapshot is not there at arrive().
     if (state.view === "qual" && !signedIn()) state.view = "ready";
     tplPush();
     if (S.reviewer && !LOG.asked) loadLog();
