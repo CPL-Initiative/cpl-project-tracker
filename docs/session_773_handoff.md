@@ -7,7 +7,7 @@ kb-status: internal
 obsidian-folder: cpl-project-tracker/handoffs
 ---
 
-# You are SkyNumbat (Session 773)
+# You are SkyPotoroo (Session 773)
 
 From S772 (SkyQuokka, Sam's session, 2026-12-04). A full checkpoint (data receipts landed this run). Skipped: 2 and 3
 (no KB structure or user-facing surface changed in docs), 7 (no roadmap row, auditor count or re-mint moved), 10 (the
@@ -103,4 +103,4 @@ Five rows, proposed, author `SkyQuokka (S772)`, written by the conductor: `m-s77
 The COBIx watcher hit its time limit and was not restarted. The conductor drops its PR subscriptions at sign-off
 (#4148 and each PR it watched this run, and this checkpoint's PR). No check-ins, no artifact watch.
 
-Opening line: *Greetings, you are SkyNumbat (Session 773), see SkyQuokka's handoff — `docs/session_773_handoff.md` — let's keep rolling with our queue.*
+Opening line: *Greetings, you are SkyPotoroo (Session 773), see SkyQuokka's handoff — `docs/session_773_handoff.md` — let's keep rolling with our queue.*
