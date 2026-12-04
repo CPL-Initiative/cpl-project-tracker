@@ -25,9 +25,10 @@
  "display_run": {
   "workflow": "program-requirements-college.yml",
   "step": "display",
-  "run_id": null,
-  "applied_record": null,
-  "live_check": null
+  "run_id": "47251765331",
+  "dispatched": "2026-12-04T02:27:53Z (S772, on main 2636d0fe after #4153 committed the page)",
+  "applied_record": "cpl-receipts/display/applied/program_requirement_records_display_2026-11-13_ac531ae34270.applied_47251765331.json.gz (index committed on main 257e56f8; 19,182 rows of 19,344 statements; the rollback, per docs/reference/data_write_rollback.md)",
+  "live_check": "S772, 2026-12-04 about 02:45Z: select from public.program_requirement_records where college = 'Cabrillo College' and control_number in ('40585','42431'): both rows' display holds MAPCBEN-ITAB-1-001 and MAPCBEN-PTAW-1-001; 42431 held neither on Dec 2 (before_live_dec2)."
  },
  "before_live_dec2": "Cabrillo 40585 ACCT 151A and ACCT 155 have here; 42431 ACCT 451A and ACCT 455 do not.",
  "pins": [
