@@ -213,7 +213,19 @@ quiet; six captures at once, on six hosts, beside the outline read.
 Mission's capture, Long Beach City's read 47279910629, the dashboard run 47279712152, and CI on #4166, #4167 and this
 section's PR.
 
+**`main` is red, and #4170 fixes it (waits on COBIx).** The dashboard run this firing dispatched (47279712152, commit
+`23f09c00`) carried Sam's Dec 3 saves into the committed data: 57 Subjects decisions, the three held codes #4150 filed,
+and rulings on every description doubt card. Six tests that pinned the earlier state fail (lints 2 to 5, suites 3 and
+4): `commons_status_build_test` (the Courses row wrote a bare zero), `local_subject_recommendations_test`,
+`subjects_job6_held_test`, and three Commons JS tests on the doubt list. #4170 (`claude/s773n-fixes-main`, labeled
+`fixes-main`) changes one builder line (a known issue at 0 leaves the Courses row), rebuilds the recommendations file,
+and gives the three JS tests a fixture of the doubt list as it stood on 2026-12-03. The same pitfall as #4112 and
+#4149. **No load PR merges before #4170**; #4167 and this section's PR fail on `main`'s red until it lands (#4167 does
+not hold `main`'s new commit; GitHub tests it merged). #4167 took two more commits after its first CI round: Mt. San
+Antonio 22161 and Orange Coast 18998 left their named-gaps files, and the piles test names Orange Coast's capture on
+file. Its head is the branch's newest commit, not `1b53918b`.
+
 The lint (`kb/_docs_audit.py`, `kb/docs_audit/2026-12-04.md`) flags `checkpoint_overdue`: S773's commits since this
 handoff are past the count, and the full checkpoint is S773's.
 
-Mode: single (item 1: 9 records owed a land PR, 6 captures to read, 14 colleges not started; 1 stale reread; 1 outline host; 1 open PR). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$30 model estimate (not metered) + $0.36 paid reads; 06:12-06:40 UTC. Collected: 24/0 rows; outline rows 0. Substantive PRs merged: 1 (#4165, by the sweep). Waiting on COBIx: #4167 @ 1b53918b (draft until its `test` passes; CI was queued behind the captures at sign-off). Hunt rows added: 4.
+Mode: single (item 1: 9 records owed a land PR, 6 captures to read, 14 colleges not started; 1 stale reread; 1 outline host; 1 open PR). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$30 model estimate (not metered) + $0.36 paid reads; 06:12-07:10 UTC. Collected: 24/0 rows; outline rows 0. Substantive PRs merged: 1 (#4165, by the sweep). Waiting on COBIx: #4170 (fixes `main`, first), then #4167 at its newest head (draft until its `test` passes). Hunt rows added: 4.
