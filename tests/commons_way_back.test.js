@@ -115,8 +115,10 @@ function withHunt() { const d = JSON.parse(JSON.stringify(FILES["kb/status/commo
     && back(ny, "commons").closest("nav").getAttribute("aria-label") === "Back to the Commons Priority List");
 
   // ── (10) collapse all but the college rows ──
-  const c = load("#collect");
-  await c.M.boot(); await settle();
+  /* The page itself, drawn by its own module: #collect opens College Data Collection in the Commons bottom bar since
+     Sam's 2026-12-04 ruling, and the page stays the view where the front page cannot load. */
+  const c = load("#commons");
+  await c.w.CPL_COMMONS_DATA.boot(c.d.getElementById("commons-root"), ""); await settle();
   const word = c.d.getElementById("cdd-rowsonly"), wrap = c.d.querySelector(".cdd");
   check("(10) ⭐ one word at the top of College Data Collection, a button with aria-expanded", word && word.tagName === "BUTTON" && txt(word) === "Collapse all but the college rows" && word.getAttribute("aria-expanded") === "true");
   word.click();

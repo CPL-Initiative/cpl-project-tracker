@@ -434,8 +434,9 @@ const STORED = { "storage/v1/object/commons-handover": () => ({ status: 200, bod
   check("(10) ⭐ the address opens the college's own panel on the hand-over pane",
     cdd && !cdd.hasAttribute("hidden") && txt(cdd.querySelector("#cdd-panel-h")) === "Hand over course outlines" && txt(cdd).includes(OPEN[0].college) && !!cdd.querySelector('[data-handover-college="' + OPEN[0].college + '"] .cho-drop'),
     cdd ? txt(cdd).slice(0, 200) : "no panel");
-  check("(10) the address stands as it arrived", x.w.location.hash === "#collect/outlines-blocked/college/" + slug + "/handover", x.w.location.hash);
-  check("(10) the tab reports it for a sign-in link", x.address() === "commons/collect/outlines-blocked/college/" + slug + "/handover", String(x.address()));
+  /* #collect opens the same view in the Commons bottom bar (Sam, 2026-12-04): the address stands as the bar's. */
+  check("(10) the address stands as it arrived, in the bar", x.w.location.hash === "#commons/bar/more/outlines-blocked/college/" + slug + "/handover", x.w.location.hash);
+  check("(10) the tab reports it for a sign-in link", x.address() === "commons/bar/more/outlines-blocked/college/" + slug + "/handover", String(x.address()));
   check("(10) the pane says what stands and what was handed over", /Handed over/.test(txt(cdd)) && /1 file to be opened by our reader; 2 links read by our reader/.test(txt(cdd)), txt(cdd.querySelector(".cho-have")));
   check("(10) the pane goes back to the college", !!cdd.querySelector("#cdd-pane-back") && txt(cdd.querySelector("#cdd-pane-back")) === "Back to " + OPEN[0].college);
   const todo = x.d.querySelector("#cdd-blocked");
