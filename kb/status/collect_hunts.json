@@ -2,7 +2,7 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 288,
+  "rows": 289,
   "frees": 49364,
   "frees_by_unit": {
    "CR rows": 31055,
@@ -11,7 +11,7 @@
    "courses": 49364,
    "credentials": 1107,
    "other": 1406,
-   "programs": 1434
+   "programs": 1438
   },
   "kinds": {
    "cr_map_cr_id": {
@@ -165,6 +165,10 @@
    "programs_item1_price_refusal": {
     "rows": 1,
     "frees": 5
+   },
+   "noncredit_program_not_in_coci": {
+    "rows": 1,
+    "frees": 4
    },
    "programs_item1_empty_blocks": {
     "rows": 1,
@@ -5038,6 +5042,35 @@
    "rank": 20,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
    "note": "credentials: Certified Bloodstain Pattern Analyst (CBPA); Certified Crime Scene Investigator (CCSI); Certified Footwear Examiner (CFE); Certified Forensic Photographer (CFP); Certified Latent Print Examiner (CLPE)"
+  },
+  {
+   "area": "exhibits",
+   "id": "hunt-exhibits-noncredit-page-rows-no-coci-program",
+   "key": "hunt-exhibits-noncredit-page-rows-no-coci-program",
+   "kind": "noncredit_program_not_in_coci",
+   "college": "Bakersfield, De Anza, Santa Ana",
+   "source": "tmc/source_data/coci_program_export_2026-06-17.csv: no noncredit program (AWARD Noncredit program, any STATUS) at the college under the page row's title; the page rows are the CAEP inventory's (library/adult-ed-cpl-starting-points/caep_core.json)",
+   "reason": "Four college noncredit program rows on the Adult Ed CPL Starting Points page sit at colleges where other noncredit programs show exam credit through the credit version of a course, yet join no COCI noncredit program by college and title, so the page lists no courses or exam credit for them. Each shows once COCI lists the program (Active or Approved) under that title, or once a person names the COCI program it is.",
+   "examples": [
+    "Bakersfield: Security Guard Card",
+    "Santa Ana: Dental Assisting",
+    "Santa Ana: Early Childhood Education Pre-Apprenticeship Program"
+   ],
+   "note": "page rows: Bakersfield Security Guard Card; Santa Ana Dental Assisting; Santa Ana Early Childhood Education Pre-Apprenticeship Program; De Anza Bookkeeping (De Anza joined the colleges with exam credit when Approved programs began to count, S772)",
+   "found_on": "2026-12-04",
+   "recheck_on": "2026-12-11",
+   "owner": "Exhibits (recheck COCI's noncredit programs); each college's noncredit lead lists the program in COCI",
+   "frees": {
+    "n": 4,
+    "what": "programs"
+   },
+   "actions": [
+    "Rerun python3 kb/_build_adult_ed_noncredit_exam.py on a newer COCI program export and recheck each row's join",
+    "Do not contact colleges",
+    "Still none on 2026-12-11: keep the row and record 'outcome not recorded'"
+   ],
+   "pillar": "Collect",
+   "from": "COBIx's note on #4158 (144 of 419 page noncredit rows join no COCI program; 8 at colleges with exam credit, 5 of them Approved and now joined); added by Sky (S772)"
   },
   {
    "kind": "outline_by_hand",
