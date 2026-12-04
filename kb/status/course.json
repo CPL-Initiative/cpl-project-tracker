@@ -103,13 +103,17 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-04T03:00:22Z",
+  "written_at": "2026-12-04T03:47:34Z",
   "project": "course",
   "next_step": {
-    "title": "Ship the Adult Ed page",
-    "text": "The noncredit chip's third part lists exam credit through the credit version of a course on each college's noncredit programs; it lands after the reviewer clears it, then a small wording fix for title-only pairs."
+    "title": "Count approved noncredit programs on the Adult Ed page",
+    "text": "The pending change counts noncredit programs the state lists as Approved as well as Active, so 311 of 419 page rows find their program; it lands after the reviewer clears it, then the vault copy of the page takes its wording, then a small wording fix for title-only pairs."
   },
   "changes": [
+    {
+      "at": "2026-12-04T03:20:00Z",
+      "text": "The noncredit chip's third part is live (4158): the Adult Ed page lists exam credit through the credit version of a course on each college's noncredit programs; Sam ruled that courses listed as Teachout Only still count, so Cabrillo reads 39 of 81."
+    },
     {
       "at": "2026-12-04T02:45:00Z",
       "text": "The noncredit chip's second part is live (4148, 4153): CPL Pathways names the credit version of a noncredit course, and the display run 47251765331 put it on 19,182 program statements."

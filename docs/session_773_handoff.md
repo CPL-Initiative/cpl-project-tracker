@@ -1,5 +1,5 @@
 ---
-title: "Session 773 handoff (from S772 SkyQuokka, 2026-12-04: held Subjects codes live, noncredit chip B live, Ready-comment sweeps)"
+title: "Session 773 handoff (from S772 SkyQuokka, 2026-12-04: held Subjects codes live, noncredit chip B and C live, Sam's Teachout ruling, Ready-comment sweeps)"
 created: 2026-12-04
 updated: 2026-12-04
 tags: [handoff, session]
@@ -9,12 +9,13 @@ obsidian-folder: cpl-project-tracker/handoffs
 
 # You are SkyPotoroo (Session 773)
 
-From S772 (SkyQuokka, Sam's session, 2026-12-04). A full checkpoint (data receipts landed this run). Skipped: 2 and 3
+From S772 (SkyQuokka, Sam's session, 2026-12-04). A full checkpoint (data receipts landed this run), refreshed
+once after #4158 as a light-plus refresh (lane, handoff, lessons, course status, memory receipt only). Skipped: 2 and 3
 (no KB structure or user-facing surface changed in docs), 7 (no roadmap row, auditor count or re-mint moved), 10 (the
 conductor wrote the five memory rows itself; `kb/receipts/cpl_memory_s772_rows_2026-12-04.sql` records them). No
 `## Conductor settings` block: conductor mode is retired (Sam, 2026-11-15; checkpoint step 8).
 
-Spend: not available; 2026-12-04T00:34Z to 2026-12-04T03:05Z.
+Spend: not available; 2026-12-04T00:34Z to 2026-12-04T03:48Z.
 
 ## Open with the standing block (Sam, 2026-12-03)
 
@@ -28,13 +29,19 @@ Spend: not available; 2026-12-04T00:34Z to 2026-12-04T03:05Z.
 2a. **Work order (2026-11-20):** collection first, data waves before fixes; collection fixes ranked by the M-ID cards
    they unblock.
 3. **No PR commits a generated status file** (`collect_hunts.json`, `commons_data.json`, `priority_items.json`).
-4. **Merge order now:** none open besides PR C (`claude/s772-noncredit-chip-c`, not yet opened) and #4101 (a real
-   conflict, below).
+4. **Merge order now:** #4159 (`claude/s772-adult-ed-approved-programs`, head `63e01d71`; COBIx's blocker fixed,
+   awaiting re-review), then #4160 (the seed totals test, draft), then #4101 (a real conflict, below), then this checkpoint's PR.
 
 ## Decisions this run
 
-No new ruling. Sam asked the session to merge `main` into #4148 resolving only the conflicting hunks, and to fix or
-close #4122 and #4120; done (#4122 and #4120 merged, #4121 closed as superseded).
+- **RULED (Sam, Dec 3, 7:17 PM PT):** noncredit courses COCI lists as "Active - Teachout Only" count toward exam credit,
+  because students still take them; `COURSE_LIVE` stays; Cabrillo reads 39 of 81
+  (`d-noncredit-exam-credit-counts-teachout-courses-s772`, verified by Sam).
+- **DECIDED (S772, in #4159):** COCI noncredit programs with STATUS Approved count too (`PROGRAM_LIVE` = Active,
+  Approved): statewide rows matched 275 to 311 of 419, programs with exam credit 66 to 70, Cabrillo unchanged
+  (`d-adult-ed-approved-coci-programs-count-s772`, proposed).
+- Sam asked the session to merge `main` into #4148 resolving only the conflicting hunks, and to fix or close #4122 and
+  #4120; done (#4122 and #4120 merged, #4121 closed as superseded).
 
 ## What shipped (S772)
 
@@ -42,22 +49,31 @@ close #4122 and #4120; done (#4122 and #4120 merged, #4121 closed as superseded)
 a COBIx sweep; the `ready_for_review` relay #4146 dropped), #4154 (`CLAUDE.md`'s merge line names the events), #4150
 (the three held Subjects codes, supabase-migrate run 47244845103; live: 3 rows under `subjects-s771-held@bot`), #4147
 (a not-read code stays counted), #4148 and #4153 (noncredit chip PR B; display run 47251765331 wrote 19,182 of 19,344
-statements, 162 with no live row), #4156 (that run on its receipt), #4152 (ESL monthly pass: 0 applied, 3 kept ruled
+statements, 162 with no live row), #4156 (that run on its receipt), #4158 (noncredit chip PR C: the Adult Ed page lists exam credit through the credit
+version of a course, an "All noncredit programs" list per college, a hunt row for Cabrillo's 5 exhibits with no
+articulated course; builder `kb/_build_adult_ed_noncredit_exam.py`), CPLBrain#906 (the page's source, `page.html`), #4152 (ESL monthly pass: 0 applied, 3 kept ruled
 apart), #4122 (Dec 3 merge rulings), #4120 (handoff 768 night run), #4145 (S771 checkpoint). Lessons:
 `docs/ci_merge_lessons.md`, *S772*.
 
 ## Read in order
 
-1. `docs/reference/lanes/nc-learning-partners.md`, *IN FLIGHT (S765, S771, S772)* and its NEXT.
+1. `docs/reference/lanes/nc-learning-partners.md`, *The noncredit CPL chip* and its NEXT.
 2. `docs/reference/lanes/common-subjects-reference.md`, *Subjects job 6* and its NEXT.
 3. `docs/ci_merge_lessons.md`, *S772*.
 4. `docs/reference/lanes/program-requirements-harvest.md`, *NEXT, in order*.
 
 ## Open work, in order (the lanes' NEXT lines)
 
-1. **Noncredit chip PR C** (`nc-learning-partners`): the Adult Ed page, `library/adult-ed-cpl-starting-points/`, on
-   `claude/s772-noncredit-chip-c` (a worker was building it at sign-off; no PR yet). It lands after COBIx clears it;
-   keep #4107's Send-a-student. Then the small "same title" wording PR for fuzzy and stopword pairs (COBIx's note).
+1. **#4159 and the Adult Ed page** (`nc-learning-partners`): #4159 through COBIx's re-review (do not push to it once
+   cleared). After it merges, the vault's `CPLBrain/04-projects/cpl-initiative/20261125_Adult_Ed_CPL_Starting_Points/page.html`
+   takes #4159's three wording changes ("active" to "active or approved"); the S772 conductor carries those, so check
+   CPLBrain first. Any later page edit goes into `page.html` first. Then #4160 (draft,
+   `tests/area_hunt_seeds_totals_test.py`, in lints shard 5): `kb/reference/area_hunt_seeds.json`'s totals must match
+   its rows and no full hunt row may sit in `gaps`; it lands after #4159. Then the small "same title" wording PR for
+   fuzzy and stopword pairs (COBIx's note).
+1b. **Orphan gap entries:** on `main`, 3 entries in `area_hunt_seeds.json` `gaps` name ids not in `rows`
+   (`hunt-courses-mtsac-webcms`, `hunt-courses-elumen-8`, `hunt-courses-elumen-5-shells`); check each against the
+   S763 `_edits` note (dropped rows) and remove the orphans in a small PR.
 2. **#4101** (C-ID/CCN pattern folds, `claude/s766-cid-pattern-folds`, head `d8888ff0`): a real conflict with `main`;
    merge `main` in once, then Ready.
 3. **Subjects job 6** (`common-subjects-reference`): the C4 ruling, HUMA M10AA..M10BK, M1001 and M10BH as a discipline
@@ -83,7 +99,8 @@ the receipt in a follow-up PR (#4156), never by pushing to the cleared PR.
 ## Pitfalls
 
 A test that reads a file `main` rebuilds goes red when any PR changes that file's generator; give it its own fixture
-(`p-test-reads-nightly-rebuilt-status-s772`). On a PR that quotes Sam verbatim, resolve only the conflicting hunks and
+(`p-test-reads-nightly-rebuilt-status-s772`). A hunt row belongs in `area_hunt_seeds.json`'s `rows`, never `gaps`;
+`totals` is hand-kept, so no test caught #4159's slip (COBIx did). On a PR that quotes Sam verbatim, resolve only the conflicting hunks and
 keep every quoted line byte for byte.
 
 ## Safety
@@ -93,14 +110,15 @@ first under `fixes-main`.
 
 ## Memory rows this run
 
-Five rows, proposed, author `SkyQuokka (S772)`, written by the conductor: `m-s772-checkpoint`,
-`f-subjects-held-codes-live-s772`, `f-noncredit-chip-b-display-live-s772`, `p-test-reads-nightly-rebuilt-status-s772`,
-`f-ready-comment-sweep-merges-in-minutes-s772`. Receipt and undo by slug:
+Eight rows, written by the conductor: `m-s772-checkpoint`, `f-subjects-held-codes-live-s772`,
+`f-noncredit-chip-b-display-live-s772`, `p-test-reads-nightly-rebuilt-status-s772`,
+`f-ready-comment-sweep-merges-in-minutes-s772`, `d-noncredit-exam-credit-counts-teachout-courses-s772` (verified by
+Sam), `f-adult-ed-page-source-in-vault-s772`, `d-adult-ed-approved-coci-programs-count-s772` (proposed). Receipt and undo by slug:
 `kb/receipts/cpl_memory_s772_rows_2026-12-04.sql`. S771's receipt is now marked applied with its real slugs.
 
 ## Let go
 
 The COBIx watcher hit its time limit and was not restarted. The conductor drops its PR subscriptions at sign-off
-(#4148 and each PR it watched this run, and this checkpoint's PR). No check-ins, no artifact watch.
+(#4148, #4158, #4159, #4160 and each PR it watched this run, and both checkpoint PRs). No check-ins, no artifact watch.
 
 Opening line: *Greetings, you are SkyPotoroo (Session 773), see SkyQuokka's handoff — `docs/session_773_handoff.md` — let's keep rolling with our queue.*

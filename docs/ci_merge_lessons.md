@@ -227,3 +227,8 @@ its receipt), #4152 (the ESL monthly pass), and the carried #4122, #4120 and #41
 - **Resolve only the conflicting hunks on a PR that pins Sam's words.** Merging `main` into #4148 and repairing #4122
   (whose text quotes his Dec 3 rulings verbatim), the session took `main`'s side only where the hunks collided and left
   every quoted line byte-for-byte; a resolution that rewords a pinned quote launders his words into the session's.
+- **A hand-kept total cannot catch a misplaced row.** A worker on #4159 filed its hunt row in
+  `kb/reference/area_hunt_seeds.json`'s `gaps` array instead of `rows`; no test failed, because `totals` is typed by
+  hand and nothing compares it to the arrays. COBIx caught it (fixed at `63e01d71`); #4160 adds
+  `tests/area_hunt_seeds_totals_test.py` so the file checks its own count and no full hunt row sits in `gaps`; it
+  also surfaced 3 orphan `gaps` entries on `main` whose ids are not in `rows`.
