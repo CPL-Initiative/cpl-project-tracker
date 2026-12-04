@@ -164,5 +164,12 @@ gov = json.load(open(os.path.join(ROOT, "kb", "governance_surface_map.json"), en
 reason = gov["dismissed"].get("bucket:cpl-receipts/history", "")
 check("(10) the history/ prefix is dismissed with its reason", "history-rewrite.yml" in reason and len(reason) > 200)
 
+# (11) COBIx's notes on #4187: both refusals read the same run statuses, pending and waiting included (a run held
+# behind the daily-dashboard group sits there), and the backup step fails on a failed store, not on its tail.
+_st = ("queued", "in_progress", "pending", "waiting")
+check("(11) the first refusal reads queued, in progress, pending and waiting", all(x in runs[prs] for x in _st))
+check("(11) the push re-check reads the same four statuses", all(x in runs[push] for x in _st))
+check("(11) the backup step runs with pipefail", "pipefail" in runs[store])
+
 print("%d checks, %d failed" % (N[0], len(FAILS)))
 sys.exit(1 if FAILS else 0)
