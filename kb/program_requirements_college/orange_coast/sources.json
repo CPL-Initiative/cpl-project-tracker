@@ -4050,12 +4050,39 @@
   "title": "Professional Mariner",
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 0.189,
+  "codes_found": [
+   "BUSA120",
+   "FNA185",
+   "KINA107",
+   "KINA108",
+   "KINA131",
+   "MARAA156",
+   "MARAA157",
+   "MARAA200",
+   "MARAA201",
+   "MATHA170"
+  ],
+  "source": {
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/hospitality-food-tourism/professional-mariner/professional-mariner-certificate-achievement/",
+   "title": "Professional Mariner, Certificate of Achievement < Orange Coast College",
+   "h1": "Academic Catalogs",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "professional mariner, associate in science degree professional mariner, certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "item1-2026-12-02"
+  },
   "listed": 53,
-  "text_chars": 0
+  "text_chars": 3948,
+  "text_truncated": false
  },
  {
   "control_number": "19472",
