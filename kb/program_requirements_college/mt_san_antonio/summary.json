@@ -2,21 +2,21 @@
  "college": "Mt. San Antonio College",
  "programs": 469,
  "with_closed_list": 428,
- "found": 402,
- "extracted": 400,
+ "found": 403,
+ "extracted": 401,
  "errors": 0,
  "passed_machine_checks": 372,
  "failed": {
-  "coverage": 14,
+  "coverage": 15,
   "invented": 0,
-  "arithmetic": 14,
+  "arithmetic": 15,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 0.79,
- "cost_usd_filed": 22.89,
+ "cost_usd_run": 0.05,
+ "cost_usd_filed": 22.93,
  "cost_per_program": 0.0572,
- "extract_calls": 14,
+ "extract_calls": 1,
  "extract_failed": [],
  "not_found": [
   {
@@ -90,38 +90,6 @@
    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
    "near_miss": {
     "why": "no page read names the program"
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "22161",
-   "title": "Radio Broadcasting: On-Air",
-   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-   "near_miss": {
-    "url": "https://catalog.mtsac.edu/programs/programsaz/radio-broadcasting/audio-media-certificate/",
-    "label": {
-     "award": 1,
-     "title": 0.5
-    },
-    "field": "innerText",
-    "coverage": 0.875,
-    "body": 0.875,
-    "content": 0.0,
-    "net": 0,
-    "listed": 8,
-    "why": "coarse net: the page's code tokens name 0 of 8 listed courses",
-    "error": null,
-    "chars": {
-     "body": 2840,
-     "content": 48734,
-     "tabs": 0
-    },
-    "tab_panels": [
-     [
-      "Outcomes",
-      83
-     ]
-    ]
    },
    "status": "Active"
   },
@@ -576,39 +544,6 @@
    "status": "Approved"
   },
   {
-   "control_number": "43729",
-   "title": "Engineering Topics",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-electronics/electronics-computer-engineering/",
-    "label": {
-     "award": 1,
-     "title": 0.5
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 2,
-    "why": "coarse net: the page's code tokens name 0 of 2 listed courses",
-    "error": null,
-    "chars": {
-     "body": 3216,
-     "content": 48595,
-     "tabs": 0
-    },
-    "tab_panels": [
-     [
-      "Program Learning Outcomes",
-      846
-     ]
-    ],
-    "page_checks": true
-   },
-   "status": "Active"
-  },
-  {
    "control_number": "43777",
    "title": "Digital Media Specialist",
    "award": "Noncredit program",
@@ -645,5 +580,5 @@
    "status": "Approved"
   }
  ],
- "run": "46597165747"
+ "run": "47108482082"
 }

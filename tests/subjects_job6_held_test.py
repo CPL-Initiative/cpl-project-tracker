@@ -129,9 +129,17 @@ check("(3) the job 6 rollback deletes only its own cohort, so it cannot reach th
       and J6.COHORT != H.COHORT)
 
 # (4) The moves.
+# The filing is live (#4150, supabase-migrate run 47244845103), so the nightly sync carries its three rows into the
+# committed read (first on 2026-12-04, commit 23f09c00). The checks below measure the filing against the read as it
+# stood before it: the committed read with the filing's own three keys taken out. Any other save on those keys or on
+# the codes they fold onto still fails the first check.
 status = sd.read_status(ROOT)
-check("(4) the committed read holds no save on the three keys or the codes they fold onto", H.blockers(rows, status) == [],
-      H.blockers(rows, status))
+filed = [d for d in status.get("decisions") or [] if d["key"] in KEYS]
+check("(4) the committed read holds the filing's three saves, or none before the sync carries them",
+      len(filed) in (0, len(KEYS)), [d["key"] for d in filed])
+status = dict(status, decisions=[d for d in status.get("decisions") or [] if d["key"] not in KEYS])
+check("(4) apart from the filing's own rows, the committed read holds no save on the three keys or the codes they fold onto",
+      H.blockers(rows, status) == [], H.blockers(rows, status))
 api = [{"course_id": r["course_id"], "field": r["field"], "value": r["value"], "reviewed_at": "2026-12-03T23:00:00Z",
         "reviewer_label": sync.label_of(H.COHORT)} for r in rows]
 shaped = sync.shape(api, slugs=sd.read_slugs(ROOT))
@@ -144,8 +152,11 @@ tmp = tempfile.mkdtemp()
 path = os.path.join(tmp, "after.json")
 with open(path, "w", encoding="utf-8") as f:
     json.dump(after, f)
+before_path = os.path.join(tmp, "before.json")
+with open(before_path, "w", encoding="utf-8") as f:
+    json.dump(status, f)
 canon = json.loads(text(J6.CANONICAL))
-BEFORE, AFTER = sd.load(ROOT, canon), sd.load(ROOT, canon, path=path)
+BEFORE, AFTER = sd.load(ROOT, canon, path=before_path), sd.load(ROOT, canon, path=path)
 check("(4) none of the three is refused", not [x for x in AFTER.refused if x.get("key") in KEYS])
 rec = json.loads(text(H.RECEIPT))
 mv = {(m["slug"], m["code"]): m for m in rec["moves"]}

@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 149,
  "with_closed_list": 144,
- "started": "2026-12-02T06:44:54Z",
+ "started": "2026-12-03T12:45:50Z",
  "curriqunet": {
   "catalog": 115,
   "view_prefix": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/",
@@ -392,10 +392,38 @@
  "pages_answered": 132,
  "listing_failed": 0,
  "banner_h1": null,
+ "site_pins": {
+  "30152": {
+   "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4458",
+   "bound": true,
+   "low_page_coverage": true,
+   "why": "coarse net: the page's code tokens name 0 of 1 listed courses"
+  },
+  "37393": {
+   "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4521",
+   "bound": false,
+   "why": "the pinned page's heading ('Fire Service Leadership - Associate of Science Degree and Certificate of Achievement - MAS895/C/MCE895') does not print the program's title, or prints another award"
+  },
+  "37431": {
+   "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4521",
+   "bound": false,
+   "why": "the pinned page's heading ('Fire Service Leadership - Associate of Science Degree and Certificate of Achievement - MAS895/C/MCE895') does not print the program's title, or prints another award"
+  },
+  "38458": {
+   "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4459",
+   "bound": false,
+   "why": "the pinned page's heading ('Administration of Justice/Law Enforcement Basic Peace Officer Modular Academy - Associate of Science Degree and Certificate of Achievement - MAS922/C/MCE922') does not print the program's title, or prints another award"
+  },
+  "38874": {
+   "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4459",
+   "bound": false,
+   "why": "the pinned page's heading ('Administration of Justice/Law Enforcement Basic Peace Officer Modular Academy - Associate of Science Degree and Certificate of Achievement - MAS922/C/MCE922') does not print the program's title, or prints another award"
+  }
+ },
  "catalog_lookup": {
   "self_test": {
-   "tested": 85,
-   "hits": 81,
+   "tested": 86,
+   "hits": 82,
    "recall": 0.953,
    "false": 0,
    "false_off_own": 0,
@@ -428,8 +456,7 @@
     "awards": [
      "as"
     ],
-    "filed": false,
-    "unfiled": "rule A: the page does not print the program's title with its award"
+    "filed": true
    },
    {
     "control_number": "38799",
@@ -495,20 +522,18 @@
    "clears": false,
    "reads": true,
    "bar": 57,
-   "filed": 2,
-   "unfiled": {
-    "rule A": 1
-   }
+   "filed": 3,
+   "unfiled": {}
   }
  },
  "loads": 144,
- "seconds": 658.9,
- "found": 141,
+ "seconds": 707.5,
+ "found": 145,
  "by_method": {
-  "catalog_lookup": 2,
-  "no_closed_list": 3,
-  "not_found": 5,
-  "sitemap_page": 139
+  "catalog_lookup": 3,
+  "no_closed_list": 2,
+  "not_found": 2,
+  "sitemap_page": 142
  },
  "shared_pages": {
   "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4470": [
@@ -622,111 +647,12 @@
  },
  "not_found": [
   {
-   "control_number": "30152",
-   "title": "Administration of Justice/Law Enforcement Basic Peace Officer Academy Intensive",
-   "award": "A.S. Degree",
-   "near_miss": {
-    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4458",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 1.0,
-    "body": 1.0,
-    "content": 1.0,
-    "net": 0,
-    "listed": 1,
-    "why": "coarse net: the page's code tokens name 0 of 1 listed courses",
-    "error": null,
-    "chars": {
-     "body": 3311,
-     "content": 3311,
-     "tabs": 0
-    },
-    "tab_panels": [],
-    "page_checks": true
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "37393",
-   "title": "Fire Service Leadership",
-   "award": "A.S. Degree",
-   "near_miss": {
-    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4521",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 1.0,
-    "body": 1.0,
-    "content": 1.0,
-    "net": 1,
-    "listed": 14,
-    "why": "coarse net: the page's code tokens name 1 of 14 listed courses",
-    "error": null,
-    "chars": {
-     "body": 2968,
-     "content": 2968,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
    "control_number": "37431",
    "title": "Fire Service Leadership",
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
    "near_miss": {
     "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4521",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 1.0,
-    "body": 1.0,
-    "content": 1.0,
-    "net": 1,
-    "listed": 14,
-    "why": "coarse net: the page's code tokens name 1 of 14 listed courses",
-    "error": null,
-    "chars": {
-     "body": 2968,
-     "content": 2968,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "38458",
-   "title": "Administration of Justice/Law Enforcement Basic Peace Officer Modular Academy",
-   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-   "near_miss": {
-    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4459",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 1.0,
-    "body": 1.0,
-    "content": 1.0,
-    "net": 0,
-    "listed": 3,
-    "why": "coarse net: the page's code tokens name 0 of 3 listed courses",
-    "error": null,
-    "chars": {
-     "body": 4260,
-     "content": 4260,
-     "tabs": 0
-    },
-    "tab_panels": []
+    "why": "the reconcile entry's site_pages pin is refused: the pinned page's heading ('Fire Service Leadership - Associate of Science Degree and Certificate of Achievement - MAS895/C/MCE895') does not print the program's title, or prints another award"
    },
    "status": "Active"
   },
@@ -736,24 +662,7 @@
    "award": "A.S. Degree",
    "near_miss": {
     "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4459",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 1.0,
-    "body": 1.0,
-    "content": 1.0,
-    "net": 0,
-    "listed": 3,
-    "why": "coarse net: the page's code tokens name 0 of 3 listed courses",
-    "error": null,
-    "chars": {
-     "body": 4260,
-     "content": 4260,
-     "tabs": 0
-    },
-    "tab_panels": []
+    "why": "the reconcile entry's site_pages pin is refused: the pinned page's heading ('Administration of Justice/Law Enforcement Basic Peace Officer Modular Academy - Associate of Science Degree and Certificate of Achievement - MAS922/C/MCE922') does not print the program's title, or prints another award"
    },
    "status": "Active"
   }
@@ -763,43 +672,64 @@
  "coverage_bands": {
   "0.5-0.8": 0,
   "0.8-1.0": 25,
-  "1.0": 114
+  "1.0": 117
  },
  "would_extract": {
   "against": "kb/program_requirements_college/moreno_valley",
-  "kept": 138,
+  "kept": 140,
   "kept_moved": 0,
-  "programs": 2,
+  "programs": 3,
   "list": [
    {
-    "control_number": "38799",
-    "title": "Social Media for Business",
-    "award": "Noncredit program",
-    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4563",
-    "coverage": 0.0,
+    "control_number": "30152",
+    "title": "Administration of Justice/Law Enforcement Basic Peace Officer Academy Intensive",
+    "award": "A.S. Degree",
+    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4458",
+    "coverage": 1.0,
     "was_url": null,
     "was_coverage": 0.0,
-    "was_method": "no_closed_list"
+    "was_method": "not_found"
    },
    {
-    "control_number": "40329",
-    "title": "Beginning American College English",
-    "award": "Noncredit program",
-    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4465",
-    "coverage": 0.0,
+    "control_number": "37393",
+    "title": "Fire Service Leadership",
+    "award": "A.S. Degree",
+    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4521",
+    "coverage": 1.0,
     "was_url": null,
     "was_coverage": 0.0,
-    "was_method": "no_closed_list"
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "38458",
+    "title": "Administration of Justice/Law Enforcement Basic Peace Officer Modular Academy",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4459",
+    "coverage": 1.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
    }
   ],
   "held_worse_window": [],
   "held_no_gain": [],
   "held_opens_on_list": [],
   "only": [
-   "38799",
-   "40329"
+   "30152",
+   "37393",
+   "38458"
   ],
   "not_named": [
+   {
+    "control_number": "30139",
+    "title": "Dental Hygiene",
+    "award": "A.S. Degree",
+    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4494",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
    {
     "control_number": "30150",
     "title": "Administration of Justice",
@@ -903,6 +833,10 @@
    "sha256": "3571da5c10764a59fde413e94d5b5e52915c02f85910e32fd396bbdf1554f9fd",
    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4493"
   },
+  "30139": {
+   "sha256": "c7d4505e2408cc0067b803c6166c9925fb5dd94cd4fb633f31ffb0a1023488b4",
+   "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4494"
+  },
   "30142": {
    "sha256": "610eadac73f7c988088019c1b4c435ccb74b80e2b993a76ec9c7fa398c0dc7e8",
    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4552"
@@ -942,6 +876,10 @@
   "30151": {
    "sha256": "47719cbb9dbce2d35f6627681412a48c768bcf0c61f248226da86e836e42c87a",
    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4455"
+  },
+  "30152": {
+   "sha256": "2a0b861fc2af4a497c73659dab7cba5c388964bc100504a0253e2e2ed180f51d",
+   "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4458"
   },
   "30158": {
    "sha256": "ab909cb2536069e92746c1fd9124341ddd5bef5bef1ffa3c4ec572e70fb4ef8e",
@@ -1055,6 +993,10 @@
    "sha256": "b2ab77568d15f46e96c4df55f2f3be1b12b5aff782b9e0017923a25177cf283b",
    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4454"
   },
+  "37393": {
+   "sha256": "e495420709a3350b5a6d18d1990ec3f1f05764e3fc796e808152147b496d4644",
+   "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4521"
+  },
   "37440": {
    "sha256": "04c3143622da0057745eb09b83af20813e75a9ab034994cd38185dcb3c97996a",
    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4542"
@@ -1106,6 +1048,10 @@
   "38295": {
    "sha256": "b12a3b8c1c931b327f5fd1e90a49f8aebbf24fbecf6d1cfb09eb035d9afb4f30",
    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4551"
+  },
+  "38458": {
+   "sha256": "738c697f18d5fff5361bda16c54f28474b04a55687151c86039d025c9c32e8b9",
+   "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4459"
   },
   "38758": {
    "sha256": "a4d11654a6946a38ffc1f90c8b69b92746856c60549b9b1132576fb0468d63fb",
@@ -1381,9 +1327,9 @@
   }
  },
  "staged_from": {
-  "run": "46826907300",
-  "proof": "text sha256 of 141 programs",
+  "run": "47108620916",
+  "proof": "text sha256 of 145 programs",
   "pages_loaded": 0
  },
- "run": "46828595361"
+ "run": "47280167938"
 }

@@ -25,7 +25,9 @@ def check(ok, what):
         FAILS.append(what)
 
 
-SLUGS = {"ohlone": 34, "san_joaquin_delta": 5, "mt_san_antonio": 27, "santa_barbara_city": 26, "orange_coast": 27,
+# S773n (2026-12-04): Mt. San Antonio 22161 and Orange Coast 18998 left their files when item 1's paid reads filed a
+# record for each (27 to 26 at both).
+SLUGS = {"ohlone": 34, "san_joaquin_delta": 5, "mt_san_antonio": 26, "santa_barbara_city": 26, "orange_coast": 26,
          # S713: City College of San Francisco's lever 4, filed the same way (no_record_s713.json).
          "city_of_san_francisco": (47, "no_record_s713.json")}
 for slug, want in SLUGS.items():

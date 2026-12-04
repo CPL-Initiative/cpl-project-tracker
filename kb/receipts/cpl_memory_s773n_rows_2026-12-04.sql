@@ -1,0 +1,15 @@
+-- cpl_memory rows for the S773n night run (the CPL Queue routine's 06:12Z firing of 2026-12-04): the light checkpoint.
+-- 3 rows: one milestone, two findings. INSERT ... ON CONFLICT (slug) DO NOTHING, status 'proposed',
+-- author 'S773n night run'; every summary is 400 characters or fewer.
+-- APPLIED 2026-12-04 by the run through execute_sql; the read-back returned the three slugs, status proposed.
+-- ROLLBACK:
+--   delete from public.cpl_memory_log where memory_id in (select id from public.cpl_memory where author = 'S773n night run' and slug in ('m-collection-s773n','f-item1-capture-reports-few-pins-s773n','f-rule-a-keeps-95-1-of-right-pages-s773n'));
+--   delete from public.cpl_memory where author = 'S773n night run' and slug in ('m-collection-s773n','f-item1-capture-reports-few-pins-s773n','f-rule-a-keeps-95-1-of-right-pages-s773n');
+
+insert into public.cpl_memory (slug,kind,title,summary,tags,status,source,verified_by,verified_at,author,event_date,related) values
+('m-collection-s773n','milestone','S773n night: 24 program records at Foothill, Moreno Valley and Orange Coast','2026-12-04, the routine''s 06:12Z firing: item 1 paid reads ($0.36) loaded 24 program records, 19,220 to 19,244: Foothill 1, Moreno Valley 3, Orange Coast 20 (18998 and 19 older filed records). Land PR claude/s773n-item1-land carries them with the three colleges S768n left. Long Beach City''s outline read 47279910629 and six free captures were started.','{program-requirements-harvest,item1,collection,night-run}','proposed','docs/session_773_handoff.md',null,null,'S773n night run','2026-12-04','{}'),
+('f-item1-capture-reports-few-pins-s773n','fact','Item 1 captures try few of the pins they are handed: 26 of 35 absent at six colleges','2026-12-04: site_pin_entries hands each capture every item 1 pin, yet capture_preview.json site_pins names 9 of 35 at Foothill, Moreno Valley, Orange Coast, Imperial Valley, Cuesta and San Diego Miramar (null at the last two curriQunet colleges). With Marin''s 29 and S768n''s 12 this is item 1''s main yield loss; read why the capture drops a pin before more paid reads.','{program-requirements-harvest,item1,site-pins,finding}','proposed','docs/session_773_handoff.md',null,null,'S773n night run','2026-12-04','{}'),
+('f-rule-a-keeps-95-1-of-right-pages-s773n','fact','Rule A keeps 95.1% of right pages, just over its 0.95 floor; San Diego City keeps 84 of 152','2026-12-04: with Orange Coast and San Diego City joining the found-pages recall (35 colleges, 4,644 tested, 4,121 right, wrong 0), rule A keeps 3,919 of 4,121. San Diego City alone keeps 84 of 152. The next college that joins can put the test under the floor; fix rule A at San Diego City first (hunt-programs-rulea-san-diego-city). The floor stands.','{program-requirements-harvest,rule-a,found-pages,finding}','proposed','docs/session_773_handoff.md',null,null,'S773n night run','2026-12-04','{}')
+on conflict (slug) do nothing;
+
+select slug, status, author from public.cpl_memory where slug in ('m-collection-s773n','f-item1-capture-reports-few-pins-s773n','f-rule-a-keeps-95-1-of-right-pages-s773n');

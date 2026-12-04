@@ -3018,12 +3018,38 @@
   "title": "Business Administration",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36106/36271",
+   "title": "Business Administration: A.A. Degree",
+   "h1": "Business Administration: A.A. Degree",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 1981,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36106/36271",
+    "title": "Business Administration: A.A. Degree",
+    "h1": "Business Administration: A.A. Degree",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 97
+  }
  },
  {
   "control_number": "10629",
@@ -6148,12 +6174,38 @@
   "title": "Childcare Workers",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34298/36163/36246",
+   "title": "Childcare Workers: Certificate of Completion (Noncredit)",
+   "h1": "Childcare Workers: Certificate of Completion (Noncredit)",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 1441,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34298/36163/36246",
+    "title": "Childcare Workers: Certificate of Completion (Noncredit)",
+    "h1": "Childcare Workers: Certificate of Completion (Noncredit)",
+    "awards": [
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 97
+  }
  },
  {
   "control_number": "24364",
@@ -6994,12 +7046,38 @@
   "title": "Studio Arts",
   "award": "A.A- T Degree",
   "shape": "adt",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36103/36084",
+   "title": "Studio Arts: A.A.-T Degree for Transfer",
+   "h1": "Studio Arts: A.A.-T Degree for Transfer",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 3515,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36103/36084",
+    "title": "Studio Arts: A.A.-T Degree for Transfer",
+    "h1": "Studio Arts: A.A.-T Degree for Transfer",
+    "awards": [
+     "adt"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 97
+  }
  },
  {
   "control_number": "32343",
@@ -11379,12 +11457,38 @@
   "title": "Bus Operator/Driver",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34298/36163/36257",
+   "title": "Bus Operator/Driver: Certificate of Completion (Noncredit)",
+   "h1": "Bus Operator/Driver: Certificate of Completion (Noncredit)",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 1427,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34298/36163/36257",
+    "title": "Bus Operator/Driver: Certificate of Completion (Noncredit)",
+    "h1": "Bus Operator/Driver: Certificate of Completion (Noncredit)",
+    "awards": [
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 97
+  }
  },
  {
   "control_number": "43224",

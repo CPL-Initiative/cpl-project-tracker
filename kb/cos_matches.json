@@ -1,16 +1,32 @@
 {
  "_about": "CareerOneStop authority matches for CER unified titles (kb/_match_cos_authority.py). DERIVED overlay — the CER renders these as ✓ COS badges; display requires the attribution below.",
  "_attribution": "Source: CareerOneStop (www.careeronestop.org), sponsored by the U.S. Department of Labor, Employment and Training Administration; data maintained by the Minnesota Department of Employment and Economic Development (DEED).",
- "_authority_synced_at": "2026-11-03T16:24:25Z",
- "_generated_at": "2026-11-03T16:24:33Z",
- "count": 121,
+ "_authority_synced_at": "2026-12-04T06:52:57Z",
+ "_generated_at": "2026-12-04T06:53:06Z",
+ "count": 137,
  "matches": {
+  "ACE Certified Personal Trainer": {
+   "name": "ACE Certified Personal Trainer",
+   "org": "American Council on Exercise",
+   "tier": "exact",
+   "id": "0787-A",
+   "acronym": "ACE-CPT",
+   "type": "Core"
+  },
   "ACE Health Coach Certification": {
    "name": "ACE Health Coach Certification",
    "org": "American Council on Exercise",
    "tier": "exact",
    "id": "0788-C",
    "type": "Specialty"
+  },
+  "ACSM Certified Personal Trainer (ACSM-CPT)": {
+   "name": "Certified Personal Trainer",
+   "org": "American College of Sports Medicine",
+   "tier": "acronym",
+   "id": "3901-A",
+   "acronym": "ACSM-CPT",
+   "type": "Core"
   },
   "ACSM Exercise Physiologist and NSCA Certified Strength and Conditioning Specialist (CSCS)": {
    "name": "Certified Strength and Conditioning Specialist",
@@ -64,12 +80,36 @@
    "acronym": "CAP",
    "type": "Core"
   },
+  "Advanced Engine Performance Specialist (ASE L1 standards)": {
+   "name": "Advanced Engine Performance Specialist Certification - L1",
+   "org": "National Institute for Automotive Service Excellence",
+   "tier": "contains",
+   "id": "13185-C",
+   "acronym": "L1",
+   "type": "Specialty"
+  },
   "Aerospace Engineering": {
    "name": "Aerospace Engineering",
    "org": "NOCTI",
    "tier": "exact",
    "id": "14650-A",
    "type": "Core"
+  },
+  "Apprenticeship Traffic Control Technician": {
+   "name": "Traffic Control Technician",
+   "org": "American Traffic Safety Services Association",
+   "tier": "contains",
+   "id": "7349-A",
+   "acronym": "TCT",
+   "type": "Core"
+  },
+  "Autodesk Certified Associate in CAD for Mechanical Design": {
+   "name": "Autodesk Certified Associate in CAD for Mechanical Design",
+   "org": "Autodesk, Inc.",
+   "tier": "exact",
+   "id": "12898-D",
+   "acronym": "ACA",
+   "type": "Product/Equipment"
   },
   "Autodesk Certified User": {
    "name": "Autodesk Certified User",
@@ -79,7 +119,7 @@
    "acronym": "ACU",
    "type": "Product/Equipment"
   },
-  "Autodesk Certified User/Professional — AutoCAD": {
+  "Autodesk Certified User and Professional — AutoCAD": {
    "name": "AutoCAD Certified Professional",
    "org": "Autodesk, Inc.",
    "tier": "contains",
@@ -153,6 +193,22 @@
    "id": "9224-A",
    "acronym": "C/EH",
    "type": "Core"
+  },
+  "Certified Information Security Manager (CISM)": {
+   "name": "Certified Information Security Manager",
+   "org": "Information Systems Audit and Control Association",
+   "tier": "exact",
+   "id": "4569-B",
+   "acronym": "CISM",
+   "type": "Advanced"
+  },
+  "Certified Information Systems Auditor (CISA)": {
+   "name": "Certified Information Systems Auditor",
+   "org": "Information Systems Audit and Control Association",
+   "tier": "exact",
+   "id": "0858-C",
+   "acronym": "CISA",
+   "type": "Specialty"
   },
   "Certified Information Systems Security Professional (CISSP)": {
    "name": "Certified Information Systems Security Professional",
@@ -405,6 +461,14 @@
    "acronym": "EMT",
    "type": "Core"
   },
+  "Engine Performance Specialist (ASE L1) Advanced": {
+   "name": "Advanced Engine Performance Specialist Certification - L1",
+   "org": "National Institute for Automotive Service Excellence",
+   "tier": "contains",
+   "id": "13185-C",
+   "acronym": "L1",
+   "type": "Specialty"
+  },
   "Engineering Graphics": {
    "name": "Certified in Engineering Graphics",
    "org": "Association of Technology, Management, and Applied Engineering",
@@ -599,6 +663,22 @@
    "id": "14665-A",
    "type": "Core"
   },
+  "Light Duty Hybrid/Electric Vehicle Specialist (ASE L3 standards)": {
+   "name": "Light Duty Hybrid/Electric Vehicle Specialist Certification - L3",
+   "org": "National Institute for Automotive Service Excellence",
+   "tier": "contains",
+   "id": "13186-C",
+   "acronym": "L3",
+   "type": "Specialty"
+  },
+  "Light Duty Hybrid/Electric Vehicle Specialist (ASE L3)": {
+   "name": "Light Duty Hybrid/Electric Vehicle Specialist Certification - L3",
+   "org": "National Institute for Automotive Service Excellence",
+   "tier": "contains",
+   "id": "13186-C",
+   "acronym": "L3",
+   "type": "Specialty"
+  },
   "MSSC Certified Production Technician (CPT) — Machinist": {
    "name": "Certified Production Technician",
    "org": "Manufacturing Skill Standards Council",
@@ -607,18 +687,18 @@
    "acronym": "CPT",
    "type": "Core"
   },
-  "Maternal-Newborn Nursing": {
+  "Maternal and Newborn Nursing Care": {
    "name": "Maternal Newborn Nursing",
    "org": "The National Certification Corporation",
-   "tier": "exact",
+   "tier": "contains",
    "id": "0076-C",
    "acronym": "RNC-MNN",
    "type": "Specialty"
   },
-  "Maternal/Newborn Nursing Care": {
+  "Maternal-Newborn Nursing": {
    "name": "Maternal Newborn Nursing",
    "org": "The National Certification Corporation",
-   "tier": "contains",
+   "tier": "exact",
    "id": "0076-C",
    "acronym": "RNC-MNN",
    "type": "Specialty"
@@ -727,6 +807,52 @@
    "id": "12366-D",
    "type": "Product/Equipment"
   },
+  "Microsoft Office Specialist — Associate": {
+   "name": "Microsoft Office Specialist: Associate (Office 365 and Office 2019)",
+   "org": "Microsoft Corporation",
+   "tier": "exact",
+   "id": "12784-D",
+   "type": "Product/Equipment"
+  },
+  "Microsoft Office Specialist — Expert": {
+   "name": "Microsoft Office Specialist: Expert (Office 365 and Office 2019)",
+   "org": "Microsoft Corporation",
+   "tier": "exact",
+   "id": "12771-D",
+   "type": "Product/Equipment"
+  },
+  "Military Tactical Wheeled Vehicle – Chassis (ASE MIL4)": {
+   "name": "ASE Military Tactical Wheeled Vehicle Certification - MIL4 Chassis",
+   "org": "National Institute for Automotive Service Excellence",
+   "tier": "contains",
+   "id": "15229-C",
+   "acronym": "MIL4",
+   "type": "Specialty"
+  },
+  "Military Tactical Wheeled Vehicle – Drive Train (ASE MIL3)": {
+   "name": "ASE Military Tactical Wheeled Vehicle Certification - MIL3 Drive Train",
+   "org": "National Institute for Automotive Service Excellence",
+   "tier": "contains",
+   "id": "15228-C",
+   "acronym": "MIL3",
+   "type": "Specialty"
+  },
+  "Military Tactical Wheeled Vehicle – Electrical/Electronic Systems (ASE MIL6)": {
+   "name": "ASE Military Tactical Wheeled Vehicle Certification - MIL6 Electrical/ Electronic Systems",
+   "org": "National Institute for Automotive Service Excellence",
+   "tier": "contains",
+   "id": "15231-C",
+   "acronym": "MIL6",
+   "type": "Specialty"
+  },
+  "Military Tactical Wheeled Vehicle – Heating, Ventilation and Air Conditioning (ASE MIL7)": {
+   "name": "ASE Military Tactical Wheeled Vehicle Certification - MIL7 Heating, Ventilation & Air Conditioning (HVAC)",
+   "org": "National Institute for Automotive Service Excellence",
+   "tier": "contains",
+   "id": "15232-C",
+   "acronym": "MIL7",
+   "type": "Specialty"
+  },
   "NATE Ground Source Heat Pump Loop Installer": {
    "name": "Ground Source Heat Pump Loop",
    "org": "North American Technician Excellence, Inc.",
@@ -763,6 +889,13 @@
    "tier": "exact",
    "id": "7420-B",
    "acronym": "PMI-RMP",
+   "type": "Advanced"
+  },
+  "Personal Trainer": {
+   "name": "Personal Trainer",
+   "org": "American Education Certification Association",
+   "tier": "exact",
+   "id": "12948-B",
    "type": "Advanced"
   },
   "Portfolio Management Professional (PfMP)": {
@@ -844,13 +977,6 @@
    "id": "14361-A",
    "acronym": "RMF",
    "type": "Core"
-  },
-  "ServSafe Food Protection Manager": {
-   "name": "ServSafe Food Protection Manager Certification",
-   "org": "National Restaurant Association Educational Foundation",
-   "tier": "contains",
-   "id": "3428-B",
-   "type": "Advanced"
   },
   "ServSafe Food Protection Manager Certification": {
    "name": "ServSafe Food Protection Manager Certification",

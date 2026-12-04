@@ -6,7 +6,7 @@
   "the outcomes comparison saw every member the reads now give text (per M-ID), and no strong or partial split waits on an answer"
  ],
  "_sources": {
-  "members": "unified_courses_members.js generated 2026-12-03 06:34",
+  "members": "unified_courses_members.js generated 2026-12-04 06:25",
   "courses": "kb/status/subject_courses/<slug>.json",
   "decisions": "kb/status/subject_decisions.json",
   "subject_map": "kb/reference/subject_discipline_map.json",
@@ -15,7 +15,7 @@
   "state_list": "coci_lookup_data.js (band and category where a catalog is not filed)",
   "outcomes_compare": "kb/status/mid_outcomes_compare_2026-12-04.json.gz",
   "outcomes_compare_rows": 87605,
-  "outcomes_reads_rows": 90094,
+  "outcomes_reads_rows": 92682,
   "outcomes_current": false,
   "outcomes_stale_mids": 9
  },
@@ -2739,7 +2739,7 @@
       "17 call below Confident",
       "2 category has no common code",
       "110 no noncredit category",
-      "the outcomes comparison has not run on the current reads (15 members read since)"
+      "the outcomes comparison has not run on the current reads (30 members read since)"
      ],
      "held": [
       [

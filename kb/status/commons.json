@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-03T09:31:16Z",
+ "written_at": "2026-12-04T06:33:21Z",
  "rows": [
   {
    "key": "requirements",
@@ -15,7 +15,7 @@
    "status_file": "kb/status/program-requirements.json",
    "pair": [
     {
-     "n": 15727,
+     "n": 15744,
      "of": 20282,
      "words": "complete at 118 colleges",
      "open": "#program-requirements/list"
@@ -26,14 +26,14 @@
    ],
    "issues": [
     {
-     "n": 2016,
+     "n": 2037,
      "words": "active programs whose record fails a check",
      "owner": "the college's reading procedure",
      "carry": "routine",
      "open": "#program-requirements/list/fail"
     },
     {
-     "n": 2539,
+     "n": 2501,
      "words": "active programs with no record yet",
      "owner": "the harvest",
      "carry": "routine",
@@ -55,15 +55,15 @@
    ],
    "machine": {
     "what": "the last college read",
-    "at": "2026-12-02T06:50:11Z",
+    "at": "2026-12-03T07:25:55Z",
     "every_hours": null
    },
    "facts": {
     "active": 20282,
-    "complete": 15727,
-    "failing": 2016,
-    "unread": 2539,
-    "records": 19352,
+    "complete": 15744,
+    "failing": 2037,
+    "unread": 2501,
+    "records": 19390,
     "colleges": 118,
     "outside_active": 1609,
     "confirmed": 33,
@@ -91,8 +91,8 @@
    "pair": [
     {
      "n": 3232,
-     "of": 6271,
-     "words": "titles carry a review stamp, counting 9 titles MAP carries with no entry yet; 2,974 credentials, 2,578 of 3,348 records stamped",
+     "of": 6285,
+     "words": "titles carry a review stamp, counting 23 titles MAP carries with no entry yet; 2,951 credentials, 2,554 of 3,324 records stamped",
      "open": "#exhibits/list"
     }
    ],
@@ -119,7 +119,7 @@
      "error": null
     },
     {
-     "n": 814,
+     "n": 816,
      "words": "old titles no MAP exhibit uses any more: nothing breaks while they stay; retire each, or keep one a college may enter again",
      "owner": "Sam (retire or keep each, as curator)",
      "recheck_on": "2026-12-09",
@@ -128,8 +128,8 @@
      "error": null
     },
     {
-     "n": 12,
-     "words": "renamed titles on the Exhibits review list (3 brought back, 7 dead ends, 2 dead retires); 0 unacknowledged returned titles (target 0)",
+     "n": 14,
+     "words": "renamed titles on the Exhibits review list (3 brought back, 9 dead ends, 2 dead retires); 0 unacknowledged returned titles (target 0)",
      "owner": "a curator (kb/credential_title_moves.json)",
      "carry": "keep_call",
      "open": "#exhibits/renamed",
@@ -157,23 +157,23 @@
    },
    "facts": {
     "titles": 6262,
-    "backlog": 9,
+    "backlog": 23,
     "stamped": 3232,
     "person": 1582,
     "cohort": 1650,
-    "credentials": 2974,
+    "credentials": 2951,
     "confirmed": 1582,
-    "records": 3348,
-    "records_stamped": 2578,
+    "records": 3324,
+    "records_stamped": 2554,
     "saved_at": "2026-12-02T05:03:51Z",
     "fold_at": "2026-12-03T06:34:02Z",
-    "map_titles": 5457,
-    "unclassified": 9,
-    "left_map": 814,
+    "map_titles": 5469,
+    "unclassified": 23,
+    "left_map": 816,
     "below_80": 1117,
     "below_60": 235,
     "no_subject": 601,
-    "review_list": 12,
+    "review_list": 14,
     "returned_unacknowledged": 0
    },
    "sources": [
@@ -210,9 +210,9 @@
    "status_file": "kb/status/course.json",
    "pair": [
     {
-     "n": 4008,
+     "n": 4015,
      "of": 15871,
-     "words": "cards the auditor scores 0.85 or better; 9,679 at needs review, 2,184 at needs repair, 0 not ready",
+     "words": "cards the auditor scores 0.85 or better; 9,673 at needs review, 2,183 at needs repair, 0 not ready",
      "open": "#coci-lookup/courses"
     }
    ],
@@ -221,14 +221,14 @@
    ],
    "issues": [
     {
-     "n": 9725,
+     "n": 9711,
      "words": "common courses (cards) carry a discipline no seed has touched, capped at 0.79",
      "owner": "the Common Subjects reference",
      "carry": "no_procedure",
      "open": "#coci-lookup/list/seedless"
     },
     {
-     "n": 14,
+     "n": 0,
      "words": "common courses (cards) whose catalog description reads as another discipline than the one they carry (Kinesiology)",
      "owner": "Sam (rule on each and say why; a reason marked for similar cards becomes a procedure)",
      "carry": "unsure",
@@ -271,14 +271,14 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-12-03T06:38:56+00:00",
+    "at": "2026-12-04T06:30:52+00:00",
     "every_hours": 24
    },
    "facts": {
     "total": 15871,
-    "ready": 4008,
-    "needs_review": 9679,
-    "needs_repair": 2184,
+    "ready": 4015,
+    "needs_review": 9673,
+    "needs_repair": 2183,
     "not_ready": 0,
     "cap": 0.79,
     "kept_not_counted": {
@@ -296,7 +296,7 @@
      "blank_description": 5303,
      "discipline_title_mismatch": 948,
      "blank_discipline": 67,
-     "seed_untouched_discipline": 9725,
+     "seed_untouched_discipline": 9711,
      "top_discipline_disagreement": 1041,
      "unit_anomaly": 3200
     }
@@ -339,6 +339,13 @@
      "owner": "a curator",
      "carry": "no_procedure",
      "open": "#cr-reference/open"
+    },
+    {
+     "n": 1,
+     "words": "groups an official number reaches whose title shares no word with the wordings, held for a check",
+     "owner": "a curator",
+     "carry": "unsure",
+     "open": "#cr-reference/names"
     }
    ],
    "procedures": [
@@ -401,12 +408,12 @@
      }
     },
     "awaiting_look": 135,
-    "names_to_check": 0,
+    "names_to_check": 1,
     "held_by_screen": 0,
     "named_by_range": 88,
     "named_noncredit": 7,
     "units_differ": 113,
-    "named_official": 297
+    "named_official": 296
    },
    "sources": [
     "kb/cr_reference_worklist.json",
@@ -475,7 +482,7 @@
    ],
    "machine": {
     "what": "the daily sync of the picks and the daily scan",
-    "at": "2026-12-03T06:33:59Z",
+    "at": "2026-12-04T06:24:46Z",
     "every_hours": 24
    },
    "facts": {
@@ -488,7 +495,7 @@
     "modal": 0,
     "shared": [],
     "missed_alignment": 0,
-    "scanned_at": "2026-12-03",
+    "scanned_at": "2026-12-04",
     "procedures_on": 6
    },
    "sources": [
@@ -511,9 +518,9 @@
    ],
    "pair": [
     {
-     "n": 7728,
+     "n": 7493,
      "of": null,
-     "words": "credentials from 1,525 issuers",
+     "words": "credentials from 1,504 issuers",
      "open": "#exhibits"
     }
    ],
@@ -521,10 +528,10 @@
     "issuer-published"
    ],
    "facts": {
-    "credentials": 7728,
-    "issuers": 1525,
-    "in_map": 208,
-    "articulated": 160,
+    "credentials": 7493,
+    "issuers": 1504,
+    "in_map": 221,
+    "articulated": 168,
     "with_issuer_skills": 221,
     "tech_giant": 568,
     "with_ctid": 51
@@ -550,9 +557,9 @@
    ],
    "pair": [
     {
-     "n": 95390,
+     "n": 100673,
      "of": null,
-     "words": "outcomes read from 45,276 courses at 59 colleges",
+     "words": "outcomes read from 46,509 courses at 60 colleges",
      "open": "#coci-lookup"
     }
    ],
@@ -560,8 +567,8 @@
     "read from the public outline"
    ],
    "facts": {
-    "outcomes": 95390,
-    "courses": 45276,
+    "outcomes": 100673,
+    "courses": 46509,
     "colleges": [
      "allan_hancock",
      "antelope_valley",
@@ -584,6 +591,7 @@
      "diablo_valley",
      "east_los_angeles",
      "feather_river",
+     "foothill",
      "golden_west",
      "irvine_valley",
      "lake_tahoe_community",
@@ -623,11 +631,11 @@
      "west_los_angeles",
      "west_valley"
     ],
-    "reads": 105
+    "reads": 112
    },
    "machine": {
     "what": "the last outline read",
-    "at": "2026-11-30T00:58:35Z",
+    "at": "2026-12-03T11:07:55Z",
     "every_hours": null
    },
    "sources": [
@@ -671,7 +679,7 @@
      {
       "ref": "course",
       "title": "Common Course Reference",
-      "n": 9725,
+      "n": 9711,
       "words": "common courses (cards) carry a discipline no seed has touched, capped at 0.79",
       "owner": "the Common Subjects reference",
       "open": "#coci-lookup/list/seedless"
@@ -708,10 +716,18 @@
      {
       "ref": "course",
       "title": "Common Course Reference",
-      "n": 14,
+      "n": 0,
       "words": "common courses (cards) whose catalog description reads as another discipline than the one they carry (Kinesiology)",
       "owner": "Sam (rule on each and say why; a reason marked for similar cards becomes a procedure)",
       "open": "#coci-lookup/list/doubt"
+     },
+     {
+      "ref": "cr",
+      "title": "Common CR Reference",
+      "n": 1,
+      "words": "groups an official number reaches whose title shares no word with the wordings, held for a check",
+      "owner": "a curator",
+      "open": "#cr-reference/names"
      }
     ]
    },
@@ -742,7 +758,7 @@
      {
       "ref": "exhibit",
       "title": "Common Exhibit Reference",
-      "n": 814,
+      "n": 816,
       "words": "old titles no MAP exhibit uses any more: nothing breaks while they stay; retire each, or keep one a college may enter again",
       "owner": "Sam (retire or keep each, as curator)",
       "open": "#exhibits/list/left",
@@ -751,8 +767,8 @@
      {
       "ref": "exhibit",
       "title": "Common Exhibit Reference",
-      "n": 12,
-      "words": "renamed titles on the Exhibits review list (3 brought back, 7 dead ends, 2 dead retires); 0 unacknowledged returned titles (target 0)",
+      "n": 14,
+      "words": "renamed titles on the Exhibits review list (3 brought back, 9 dead ends, 2 dead retires); 0 unacknowledged returned titles (target 0)",
       "owner": "a curator (kb/credential_title_moves.json)",
       "open": "#exhibits/renamed"
      }
@@ -763,7 +779,7 @@
    {
     "ref": "requirements",
     "title": "Program Requirements",
-    "n": 2016,
+    "n": 2037,
     "words": "active programs whose record fails a check",
     "owner": "the college's reading procedure",
     "open": "#program-requirements/list/fail"
@@ -771,7 +787,7 @@
    {
     "ref": "requirements",
     "title": "Program Requirements",
-    "n": 2539,
+    "n": 2501,
     "words": "active programs with no record yet",
     "owner": "the harvest",
     "open": "#program-requirements/list/unread"
@@ -799,9 +815,9 @@
     "ref": "requirements",
     "title": "Program Requirements",
     "kind": "not_shrinking",
-    "n": 2016,
-    "was": 1736,
-    "since": "2026-11-26",
+    "n": 2037,
+    "was": 1697,
+    "since": "2026-11-27",
     "words": "active programs whose record fails a check",
     "owner": "the college's reading procedure",
     "open": "#program-requirements/list/fail"
@@ -812,7 +828,7 @@
     "kind": "not_shrinking",
     "n": 601,
     "was": 597,
-    "since": "2026-11-26",
+    "since": "2026-11-27",
     "words": "credentials with no Common SUBJ (450 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
     "owner": "Sam (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
     "open": "#exhibits/list/nosubj",
@@ -824,7 +840,7 @@
     "kind": "not_shrinking",
     "n": 5303,
     "was": 5303,
-    "since": "2026-11-26",
+    "since": "2026-11-27",
     "words": "common courses (cards) with a blank catalog description",
     "owner": "the colleges' COCI entries",
     "open": "#coci-lookup/list/nodesc"
@@ -1059,22 +1075,12 @@
      ]
     }
    ],
-   "at": "2026-12-03T06:39:40Z"
-  },
-  {
-   "kind": "job",
-   "ref": "course",
-   "n": 14,
-   "title": "Common Course Reference",
-   "words": "common courses (cards) whose catalog description reads as another discipline than the one they carry (Kinesiology)",
-   "teaches": "Sam (rule on each and say why; a reason marked for similar cards becomes a procedure)",
-   "open": "#coci-lookup/list/doubt",
-   "reason": "unsure"
+   "at": "2026-12-04T06:31:41Z"
   },
   {
    "kind": "job",
    "ref": "exhibit",
-   "n": 814,
+   "n": 816,
    "title": "Common Exhibit Reference",
    "words": "old titles no MAP exhibit uses any more: nothing breaks while they stay; retire each, or keep one a college may enter again",
    "teaches": "Sam (retire or keep each, as curator)",
@@ -1110,7 +1116,7 @@
     ]
    }
   ],
-  "at": "2026-12-03T06:39:40Z"
+  "at": "2026-12-04T06:31:41Z"
  },
  "credential_list": {
   "of": 2951,
@@ -1121,7 +1127,7 @@
   "eleven": 37,
   "max": 32,
   "lines": 4239,
-  "at": "2026-12-03T06:35:11+00:00",
+  "at": "2026-12-04T06:26:16+00:00",
   "source": "credential_reference_data.js"
  },
  "membership": {

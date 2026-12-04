@@ -5,24 +5,41 @@
  "catalog_year": "2026-2027",
  "programs": 209,
  "with_closed_list": 190,
- "started": "2026-11-19T07:47:56Z",
+ "started": "2026-12-03T12:46:12Z",
  "scope": null,
  "sitemap": {
   "url": "https://catalog.foothill.edu/sitemap.xml",
   "status": 200,
-  "listed": 2137,
+  "listed": 2146,
   "nested": 0,
-  "program_pages": 141,
+  "program_pages": 149,
   "refused": null,
   "errors": null,
-  "failed": null
+  "failed": null,
+  "challenged": null
  },
  "listing_failed": 0,
  "pages_read": 141,
- "pages_listed": 141,
+ "pages_listed": 149,
  "pages_answered": 141,
  "child_pages": 0,
  "banner_h1": "Academic Catalog",
+ "site_pins": {
+  "35561": {
+   "url": "https://catalog.foothill.edu/degrees-certificates/humanities/",
+   "bound": true
+  },
+  "40239": {
+   "url": "https://catalog.foothill.edu/degrees-certificates/communication-studies/",
+   "bound": false,
+   "why": "the pinned page's heading ('Communication Studies') does not print the program's title, or prints another award"
+  },
+  "40240": {
+   "url": "https://catalog.foothill.edu/degrees-certificates/communication-studies/",
+   "bound": false,
+   "why": "the pinned page's heading ('Communication Studies') does not print the program's title, or prints another award"
+  }
+ },
  "catalog_lookup": {
   "self_test": {
    "tested": 66,
@@ -35,11 +52,13 @@
    "false_matches": [],
    "no_claims_matches": [],
    "searches": false,
+   "score": 64,
+   "sample": 1.0,
    "catalog_list": null
   },
   "programs": 19,
   "by_result": {
-   "not_searched": 19
+   "not_matched": 19
   },
   "found": 0,
   "found_active": 0,
@@ -51,166 +70,185 @@
     "title": "Biological Sciences",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 42 of 66 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "06033",
     "title": "Engineering",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 42 of 66 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "06044",
     "title": "Art History",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 42 of 66 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "06046",
     "title": "Music Technology Pro Tools",
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 42 of 66 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "06057",
     "title": "Spanish",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 42 of 66 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "06059",
     "title": "Japanese",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 42 of 66 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "06077",
     "title": "Communication Studies",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 42 of 66 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "06086",
     "title": "Physics",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 42 of 66 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "06087",
     "title": "Chemistry",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 42 of 66 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "06093",
     "title": "General Studies/Social Science",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 42 of 66 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "06097",
     "title": "History",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 42 of 66 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "06099",
     "title": "Political Science",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 42 of 66 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "06100",
     "title": "Sociology",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 42 of 66 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "06103",
     "title": "General Studies: Science",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 42 of 66 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "09293",
     "title": "Women's Studies",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 42 of 66 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "11042",
     "title": "Diagnostic Medical Sonography",
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 42 of 66 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "17612",
     "title": "Enterprise Networking",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 42 of 66 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "34003",
     "title": "Dental Hygiene",
     "award": "Baccalaureate of Science (B.S.) Degree.",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 42 of 66 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "45361",
     "title": "Transfer Studies: Cal-GETC",
     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 42 of 66 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    }
   ],
   "yields": [],
   "yield_unjudged": 0,
-  "yield_refused_passing": 0
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 147,
+   "right": 33,
+   "wrong": 0,
+   "not_found": 114,
+   "recall": 0.224,
+   "wrongs": [],
+   "not_read": 0,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [],
+   "raw_wrong": 0,
+   "oracle_errors_dropped": [],
+   "clears": false,
+   "reads": true,
+   "bar": 22,
+   "filed": 0,
+   "unfiled": {}
+  }
  },
- "loads": 160,
- "seconds": 755.0,
- "found": 169,
+ "loads": 168,
+ "seconds": 797.7,
+ "found": 170,
  "by_method": {
   "no_closed_list": 19,
-  "not_found": 17,
+  "not_found": 16,
   "page_claimed": 4,
-  "sitemap_page": 169
+  "sitemap_page": 170
  },
  "shared_pages": {
   "https://catalog.foothill.edu/degrees-certificates/veterinary-technology/": [
@@ -404,7 +442,8 @@
       "Close this window",
       242
      ]
-    ]
+    ],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -436,39 +475,8 @@
       "Close this window",
       242
      ]
-    ]
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "35561",
-   "title": "Humanities",
-   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
-   "near_miss": {
-    "url": "https://catalog.foothill.edu/degrees-certificates/humanities/",
-    "label": {
-     "award": 0,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 1.0,
-    "body": 1.0,
-    "content": 0.222,
-    "net": 9,
-    "listed": 9,
-    "why": "a candidate, lost to a program the page names more fully",
-    "error": null,
-    "chars": {
-     "body": 10710,
-     "content": 11414,
-     "tabs": 0
-    },
-    "tab_panels": [
-     [
-      "Close this window",
-      242
-     ]
-    ]
+    ],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -477,7 +485,8 @@
    "title": "Music History & Literature",
    "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
    "near_miss": {
-    "why": "no page read names the program"
+    "why": "no page read names the program",
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -495,7 +504,8 @@
    "title": "Bio-Health Diversity and Inclusion Leadership",
    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
    "near_miss": {
-    "why": "no page read names the program"
+    "why": "no page read names the program",
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -504,7 +514,8 @@
    "title": "Advanced Software Development",
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
    "near_miss": {
-    "why": "no page read names the program"
+    "why": "no page read names the program",
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -513,7 +524,8 @@
    "title": "Software Development in Java",
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
    "near_miss": {
-    "why": "no page read names the program"
+    "why": "no page read names the program",
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -545,7 +557,8 @@
       "Close this window",
       242
      ]
-    ]
+    ],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -554,30 +567,9 @@
    "title": "Communication Studies I",
    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
    "near_miss": {
-    "url": "https://catalog.foothill.edu/degrees-certificates/communication-studies-2-aat/",
-    "label": {
-     "award": 0,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 1.0,
-    "body": 1.0,
-    "content": 0.1,
-    "net": 10,
-    "listed": 10,
-    "why": "a candidate, lost to a program the page names more fully",
-    "error": null,
-    "chars": {
-     "body": 4656,
-     "content": 5606,
-     "tabs": 0
-    },
-    "tab_panels": [
-     [
-      "Close this window",
-      242
-     ]
-    ]
+    "url": "https://catalog.foothill.edu/degrees-certificates/communication-studies/",
+    "why": "the reconcile entry's site_pages pin is refused: the pinned page's heading ('Communication Studies') does not print the program's title, or prints another award",
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -586,30 +578,9 @@
    "title": "Communication Studies II",
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
    "near_miss": {
-    "url": "https://catalog.foothill.edu/degrees-certificates/communication-studies-2-aat/",
-    "label": {
-     "award": 0,
-     "title": 0.667
-    },
-    "field": "innerText",
-    "coverage": 1.0,
-    "body": 1.0,
-    "content": 0.1,
-    "net": 10,
-    "listed": 10,
-    "why": "a candidate, lost to a program the page names more fully",
-    "error": null,
-    "chars": {
-     "body": 4656,
-     "content": 5606,
-     "tabs": 0
-    },
-    "tab_panels": [
-     [
-      "Close this window",
-      242
-     ]
-    ]
+    "url": "https://catalog.foothill.edu/degrees-certificates/communication-studies/",
+    "why": "the reconcile entry's site_pages pin is refused: the pinned page's heading ('Communication Studies') does not print the program's title, or prints another award",
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -641,7 +612,8 @@
       "Close this window",
       242
      ]
-    ]
+    ],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -650,7 +622,8 @@
    "title": "Web Applications Development",
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
    "near_miss": {
-    "why": "no page read names the program"
+    "why": "no page read names the program",
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -682,7 +655,8 @@
       "Close this window",
       242
      ]
-    ]
+    ],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -714,7 +688,8 @@
       "Close this window",
       242
      ]
-    ]
+    ],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -723,7 +698,8 @@
    "title": "Principles of Machine Learning and Artificial Intelligence",
    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
    "near_miss": {
-    "why": "no page read names the program"
+    "why": "no page read names the program",
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -732,7 +708,8 @@
    "title": "Pre-Law Studies",
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
    "near_miss": {
-    "why": "no page read names the program"
+    "why": "no page read names the program",
+    "page_checks": true
    },
    "status": "Active"
   }
@@ -779,7 +756,7 @@
  ],
  "page_challenged": [],
  "coverage_bands": {
-  "0.5-0.8": 7,
+  "0.5-0.8": 8,
   "0.8-1.0": 24,
   "1.0": 138
  },
@@ -790,19 +767,32 @@
   "programs": 1,
   "list": [
    {
+    "control_number": "35561",
+    "title": "Humanities",
+    "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+    "url": "https://catalog.foothill.edu/degrees-certificates/humanities/",
+    "coverage": 1.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   }
+  ],
+  "held_worse_window": [
+   {
     "control_number": "39351",
     "title": "Film, Television, and Electronic Media",
     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://catalog.foothill.edu/degrees-certificates/film-television-electronic-media/",
-    "coverage": 1.0,
-    "was_url": "https://catalog.foothill.edu/degree-certificate-requirements/cal-getc/",
-    "was_coverage": 0.833,
-    "was_method": "sitemap_page"
+    "url": "https://catalog.foothill.edu/degree-certificate-requirements/general-education-graduation-requirements/",
+    "coverage": 0.75,
+    "was_coverage": 1.0
    }
   ],
-  "held_worse_window": [],
   "held_no_gain": [],
   "held_opens_on_list": [],
+  "only": [
+   "35561"
+  ],
+  "not_named": [],
   "refused_passing": [],
   "forced_unbound": []
  },
@@ -1087,6 +1077,10 @@
    "sha256": "21b359d09449998dbe62db92a60597fbe7aa27e00a46a7c47233a958769c74d1",
    "url": "https://catalog.foothill.edu/degrees-certificates/personal-trainer/"
   },
+  "35561": {
+   "sha256": "cbec0c4e9e848d48dda37bb7fdfc0d07141e1ccfb99bda729f10bd7e14879af9",
+   "url": "https://catalog.foothill.edu/degrees-certificates/humanities/"
+  },
   "35594": {
    "sha256": "f1b2cc881694bfa206bd98e091d9bea15807cd69535c09e6ab2009667c1551ae",
    "url": "https://catalog.foothill.edu/degrees-certificates/biology-ast/"
@@ -1160,8 +1154,8 @@
    "url": "https://catalog.foothill.edu/degrees-certificates/veterinary-technology/"
   },
   "39351": {
-   "sha256": "7691ee21a64a712ac9ac96574940086d72808fe54f1c5fe1c29a405173364d3c",
-   "url": "https://catalog.foothill.edu/degrees-certificates/film-television-electronic-media/"
+   "sha256": "cc5ce0bd123ed924cab694cadb4fc75ab4232dddd26ea196d14df0d49abf7a03",
+   "url": "https://catalog.foothill.edu/degree-certificate-requirements/general-education-graduation-requirements/"
   },
   "39457": {
    "sha256": "87d9b8027d2895508382442ea577ee74cd98df7b7a3fb319660c69c6d029ccaf",
@@ -1484,5 +1478,10 @@
    "url": "https://catalog.foothill.edu/degrees-certificates/elementary-teacher-education-integrated-programs-aat/"
   }
  },
- "run": "44477699881"
+ "staged_from": {
+  "run": "47108610400",
+  "proof": "text sha256 of 170 programs",
+  "pages_loaded": 0
+ },
+ "run": "47280164555"
 }

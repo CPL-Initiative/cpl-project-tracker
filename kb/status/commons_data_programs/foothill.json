@@ -1,4 +1,4 @@
-{"schema":1,"college":"Foothill College","slug":"foothill","basis":"live","census_at":"2026-12-03 19:09Z","correction_rules":false,"programs":[
+{"schema":1,"college":"Foothill College","slug":"foothill","basis":"live","census_at":"2026-12-04 07:44Z","correction_rules":false,"programs":[
 {"cn":"06044","title":"Art History","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"06011","title":"Biological Sciences","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"06087","title":"Chemistry","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
@@ -26,7 +26,6 @@
 {"cn":"40240","title":"Communication Studies II","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"06104","title":"General Studies: Humanities","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"06051","title":"Graphic and Interactive Design","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"35561","title":"Humanities","award":"Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"36414","title":"Interventional Pulmonology Assistant","award":"Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
 {"cn":"35772","title":"Music History & Literature","award":"Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
 {"cn":"43207","title":"Photography Criticism","award":"Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
