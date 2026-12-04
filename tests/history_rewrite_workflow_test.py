@@ -164,5 +164,17 @@ gov = json.load(open(os.path.join(ROOT, "kb", "governance_surface_map.json"), en
 reason = gov["dismissed"].get("bucket:cpl-receipts/history", "")
 check("(10) the history/ prefix is dismissed with its reason", "history-rewrite.yml" in reason and len(reason) > 200)
 
+# (11) COBIx's notes on #4187: both refusals read the same run statuses, pending and waiting included (a run held
+# behind the daily-dashboard group sits there), and the backup step fails on a failed store, not on its tail.
+_st = ("queued", "in_progress", "pending", "waiting")
+check("(11) the first refusal reads queued, in progress, pending and waiting", all(x in runs[prs] for x in _st))
+check("(11) the push re-check reads the same four statuses", all(x in runs[push] for x in _st))
+check("(11) the backup step runs with pipefail", "pipefail" in runs[store])
+# COBIx's blocker on #4190: a for loop's status is its last pass, so a failed read in an earlier pass would leave
+# the list empty and let the push go ahead. Every read inside both loops fails the step.
+_failclosed = re.compile(r"gh api [^\n]*actions/runs\?branch=main&status=\$(?:s|st)\b[^;]*?\|\|\s*\{[^}]*exit 1;\s*\}", re.S)
+check("(11) the first refusal's read fails closed", bool(_failclosed.search(runs[prs])), runs[prs][:400])
+check("(11) the push re-check's read fails closed", bool(_failclosed.search(runs[push])), runs[push][:400])
+
 print("%d checks, %d failed" % (N[0], len(FAILS)))
 sys.exit(1 if FAILS else 0)

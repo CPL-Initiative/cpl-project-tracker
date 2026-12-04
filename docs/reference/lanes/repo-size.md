@@ -133,11 +133,14 @@ permitted rewrite of `main`. The executor is `.github/workflows/history-rewrite.
   `git clone --mirror repo.bundle`.
 - **Steps:** (1) dispatch `mode=dry-run` on `main`; read the step summary and the `history-rewrite-report-<run>` artifact
   (count-objects before and after, commit counts, the tree check). (2) On a quiet night, outside the cron rungs
-  (06:17, 09:17, 12:17 UTC; 30 minutes clear), every PR merged or closed, dispatch `mode=rewrite` with the phrase. It
+  (06:17, 09:17, 12:17 UTC; 30 minutes clear), every PR merged or closed, dispatch `mode=rewrite` with the phrase.
+  The dry-run's duration sets how wide that window must be: the run holds the `daily-dashboard` group, and a newer
+  pending run in the group cancels an older one, so a cron rung inside the window can drop. It
   disables every active workflow with a timer (the list goes to the summary), pushes `main` alone with
   `MERGE_BOT_TOKEN` and a lease on the old head, and re-enables exactly that list in an `always()` step. (3) After a
   push: every session and clone re-clones (Sam's Windows clone and the vault clones included; `/coord` tells the live
-  sessions), stale `claude/*` branches are deleted on Sam's list, and someone opens a GitHub Support request to purge
+  sessions), stale `claude/*` branches are deleted on Sam's list, the tags (`catalog-files`, as of 2026-12-04) are re-pointed
+  at rewritten commits or deleted, since each still holds the old objects, and someone opens a GitHub Support request to purge
   the cached objects behind the old pull requests. Open PRs from before are re-created, never rebased (the playbook).
 - **Unverified:** whether `MERGE_BOT_TOKEN` may bypass the ruleset (the run says *REFUSED* plainly and re-enables the
   timers); whether the job token's `actions: write` may disable and enable workflows; the bucket upload of a
@@ -151,7 +154,7 @@ permitted rewrite of `main`. The executor is `.github/workflows/history-rewrite.
    it.
 1. **Part 5, the history rewrite: go given (Sam, 2026-12-04).** The workflow is built (*Part 5 runbook*, above); it
    runs after NEXT 2 empties HEAD of the listed files: dry-run first, then rewrite on a quiet night with no PRs open.
-2. The spreadsheet export and the videos out of the tree; the PR that moves them lowers `TOTAL_CAP_MB` (1,500 MB, then
+2. **Recheck 2026-12-11.** The spreadsheet export and the videos out of the tree; the PR that moves them lowers `TOTAL_CAP_MB` (1,500 MB, then
    1,000 after Phase 3).
 3. Cap the timed workflows' commits (once a day), in a plain session (`d-slimming-to-plain-session-s683`: Sam's routine
    prompt of 2026-11-17 keeps conductor runs to collection; S683 left this, 4 and 5 untouched).
