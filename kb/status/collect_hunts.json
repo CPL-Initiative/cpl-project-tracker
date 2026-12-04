@@ -2,7 +2,7 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 289,
+  "rows": 291,
   "frees": 49364,
   "frees_by_unit": {
    "CR rows": 31055,
@@ -126,10 +126,6 @@
     "rows": 1,
     "frees": 12
    },
-   "outline_by_hand": {
-    "rows": 24,
-    "frees": 50
-   },
    "programs_item1_weak_heading": {
     "rows": 1,
     "frees": 11
@@ -141,6 +137,10 @@
    "subject_noncredit_category": {
     "rows": 2,
     "frees": 12
+   },
+   "outline_by_hand": {
+    "rows": 26,
+    "frees": 50
    },
    "programs_unlanded_branch": {
     "rows": 4,
@@ -3924,33 +3924,6 @@
    "note": "suggested owner in the Programs check: Sky fix 4f (routed, not landed)"
   },
   {
-   "kind": "outline_by_hand",
-   "college": "Allan Hancock College",
-   "source": "The course outline of record for LE 351, FTEC 304, WFT 307, ACCT 100, FTEC 302 and 6 more",
-   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (BUSI M1037, BUSI M1251, CRIM M1234)",
-   "found_on": "2026-12-03",
-   "frees": {
-    "n": 11,
-    "what": "courses"
-   },
-   "examples": [
-    "LE 351 (CRIM M1234)",
-    "FTEC 304 (FIRE M1126)",
-    "WFT 307 (FIRE M1020)"
-   ],
-   "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-10",
-   "owner": "Sam's lightning round",
-   "pillar": "Collect",
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_by_hand|Allan Hancock College"
-  },
-  {
    "area": "exhibits",
    "id": "hunt-exhibits-nosig-ccc-foothill-college",
    "kind": "exhibit_no_signal",
@@ -4281,6 +4254,33 @@
    "rank": 13,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
    "note": "credentials: Building Plans Examiner; California Building Code Certification; California Residential Code Certification; Certified Building Official; Commercial Building Inspector; Commercial Mechanical Inspector; Mechanical Plans Examiner; Residential Building Inspector; Residential Mechanical Inspector; Residential Plans Examiner"
+  },
+  {
+   "kind": "outline_by_hand",
+   "college": "Allan Hancock College",
+   "source": "The course outline of record for LE 351, WFT 307, ACCT 100, FT 368, WFT 310 and 4 more",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (BUSI M1037, BUSI M1251, COSM M1053)",
+   "found_on": "2026-12-03",
+   "frees": {
+    "n": 9,
+    "what": "courses"
+   },
+   "examples": [
+    "LE 351 (CRIM M1234)",
+    "WFT 307 (FIRE M1020)",
+    "ACCT 100 (BUSI M1037)"
+   ],
+   "from": "kb/status/outline_hunt.json",
+   "recheck_on": "2026-12-10",
+   "owner": "Sam's lightning round",
+   "pillar": "Collect",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_by_hand|Allan Hancock College"
   },
   {
    "kind": "programs_blocked_site",
@@ -6563,6 +6563,32 @@
    "examples_note": "one item"
   },
   {
+   "kind": "outline_by_hand",
+   "college": "Lake Tahoe Community College",
+   "source": "The course outline of record for CUL 128",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (CULN M1067)",
+   "found_on": "2026-12-03",
+   "frees": {
+    "n": 1,
+    "what": "courses"
+   },
+   "examples": [
+    "CUL 128 (CULN M1067)"
+   ],
+   "from": "kb/status/outline_hunt.json",
+   "recheck_on": "2026-12-10",
+   "owner": "Sam's lightning round",
+   "pillar": "Collect",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_by_hand|Lake Tahoe Community College",
+   "examples_note": "one item"
+  },
+  {
    "area": "subjects",
    "pillar": "Collect",
    "kind": "subject_not_read",
@@ -6923,6 +6949,32 @@
     "No source"
    ],
    "key": "outline_by_hand|Santa Ana College",
+   "examples_note": "one item"
+  },
+  {
+   "kind": "outline_by_hand",
+   "college": "Solano Community College",
+   "source": "The course outline of record for CJ 070B",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (CRIM M1159)",
+   "found_on": "2026-12-03",
+   "frees": {
+    "n": 1,
+    "what": "courses"
+   },
+   "examples": [
+    "CJ 070B (CRIM M1159)"
+   ],
+   "from": "kb/status/outline_hunt.json",
+   "recheck_on": "2026-12-10",
+   "owner": "Sam's lightning round",
+   "pillar": "Collect",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_by_hand|Solano Community College",
    "examples_note": "one item"
   },
   {
