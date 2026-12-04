@@ -239,28 +239,10 @@
  },
  "would_extract": {
   "against": "kb/program_requirements_college/antelope_valley",
-  "kept": 193,
+  "kept": 194,
   "kept_moved": 0,
   "programs": 1,
   "list": [
-   {
-    "control_number": "35323",
-    "title": "High Intermediate ESL",
-    "award": "Noncredit program",
-    "url": "https://avc.elumenapp.com/catalog/2026-27/program/high-intermediate-esl-certificate-noncredit-fall-2023",
-    "coverage": 0.083,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   }
-  ],
-  "held_worse_window": [],
-  "held_no_gain": [],
-  "held_opens_on_list": [],
-  "only": [
-   "35323"
-  ],
-  "not_named": [
    {
     "control_number": "16468",
     "title": "Professional Bookkeeping",
@@ -272,6 +254,13 @@
     "was_method": "sitemap_page"
    }
   ],
+  "held_worse_window": [],
+  "held_no_gain": [],
+  "held_opens_on_list": [],
+  "only": [
+   "16468"
+  ],
+  "not_named": [],
   "refused_passing": [],
   "forced_unbound": []
  },
@@ -1058,9 +1047,9 @@
   }
  },
  "staged_from": {
-  "run": "47280361808",
+  "run": "47296165332",
   "proof": "text sha256 of 195 programs",
   "pages_loaded": 0
  },
- "run": "47296165332"
+ "run": "47302584683"
 }

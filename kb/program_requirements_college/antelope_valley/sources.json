@@ -1568,7 +1568,8 @@
    }
   },
   "listed": 17,
-  "text_chars": 8162
+  "text_chars": 8162,
+  "text_truncated": false
  },
  {
   "control_number": "16508",

@@ -13,7 +13,7 @@
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 0.06,
+ "cost_usd_run": 0.09,
  "cost_usd_filed": 14.16,
  "cost_per_program": 0.0722,
  "extract_calls": 1,
@@ -75,7 +75,7 @@
    "status": "Active"
   }
  ],
- "run": "47296165332",
+ "run": "47302584683",
  "kept_no_read": [
   {
    "control_number": "35818",
