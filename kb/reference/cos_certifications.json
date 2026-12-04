@@ -2,18 +2,18 @@
  "_about": "CareerOneStop Certification Finder registry, slimmed for the CER authority-anchoring lane (kb/_match_cos_authority.py). Synced by kb/_sync_cos_certifications.py on a GitHub Actions runner (cos-authority-sync.yml) — the agent sandbox cannot reach careeronestop.org. Tracker-internal: display requires the attribution below; do not republish in the public KB without a CareerOneStop permission check.",
  "_attribution": "Source: CareerOneStop (www.careeronestop.org), sponsored by the U.S. Department of Labor, Employment and Training Administration; data maintained by the Minnesota Department of Employment and Economic Development (DEED).",
  "_lane": "api",
- "_synced_at": "2026-11-03T16:24:25Z",
- "count": 6498,
+ "_synced_at": "2026-12-04T06:52:57Z",
+ "count": 6496,
  "certifications": [
   {
    "name": "",
    "org": "",
-   "id": "8"
+   "id": "1"
   },
   {
    "name": "",
    "org": "",
-   "id": "3"
+   "id": "8"
   },
   {
    "name": "",
@@ -23,22 +23,22 @@
   {
    "name": "",
    "org": "",
-   "id": "4"
-  },
-  {
-   "name": "",
-   "org": "",
-   "id": "1"
-  },
-  {
-   "name": "",
-   "org": "",
-   "id": "5"
+   "id": "3"
   },
   {
    "name": "",
    "org": "",
    "id": "6"
+  },
+  {
+   "name": "",
+   "org": "",
+   "id": "4"
+  },
+  {
+   "name": "",
+   "org": "",
+   "id": "5"
   },
   {
    "name": "50001 Certified Professional - 50001 CP",
@@ -596,18 +596,18 @@
   {
    "name": "ACRP Certified Professional",
    "org": "Association of Clinical Research Professionals",
-   "id": "14051-A",
+   "id": "14051-B",
    "acronym": "ACRP-CP",
-   "type": "Core",
+   "type": "Advanced",
    "url": "https://acrpnet.org/certification/acrp-cp-certification",
    "org_url": "https://acrpnet.org/"
   },
   {
    "name": "ACRP Certified Professional",
    "org": "Association of Clinical Research Professionals",
-   "id": "14051-B",
+   "id": "14051-A",
    "acronym": "ACRP-CP",
-   "type": "Advanced",
+   "type": "Core",
    "url": "https://acrpnet.org/certification/acrp-cp-certification",
    "org_url": "https://acrpnet.org/"
   },
@@ -1044,17 +1044,17 @@
   {
    "name": "Adobe Experience Manager Site Architect Master Certification",
    "org": "Adobe Systems Incorporated",
-   "id": "10100-D",
-   "type": "Product/Equipment",
-   "url": "https://new.express.adobe.com/page/t8ASQanIS7sFg/",
+   "id": "11275-B",
+   "type": "Advanced",
+   "url": "https://express.adobe.com/page/t8ASQanIS7sFg/",
    "org_url": "https://www.adobe.com/"
   },
   {
    "name": "Adobe Experience Manager Site Architect Master Certification",
    "org": "Adobe Systems Incorporated",
-   "id": "11275-B",
-   "type": "Advanced",
-   "url": "https://express.adobe.com/page/t8ASQanIS7sFg/",
+   "id": "10100-D",
+   "type": "Product/Equipment",
+   "url": "https://new.express.adobe.com/page/t8ASQanIS7sFg/",
    "org_url": "https://www.adobe.com/"
   },
   {
@@ -1468,16 +1468,16 @@
   {
    "name": "Advanced Generalist Social Work Licensing Examination",
    "org": "Association of Social Work Boards (ASWB)",
-   "id": "14053-C",
-   "type": "Specialty",
+   "id": "14053-B",
+   "type": "Advanced",
    "url": "https://www.aswb.org/exam/",
    "org_url": "https://www.aswb.org/"
   },
   {
    "name": "Advanced Generalist Social Work Licensing Examination",
    "org": "Association of Social Work Boards (ASWB)",
-   "id": "14053-B",
-   "type": "Advanced",
+   "id": "14053-C",
+   "type": "Specialty",
    "url": "https://www.aswb.org/exam/",
    "org_url": "https://www.aswb.org/"
   },
@@ -5161,7 +5161,7 @@
   {
    "name": "Biological Evidence Screening",
    "org": "American Board of Criminalistics",
-   "id": "15043-B",
+   "id": "14302-B",
    "acronym": "ABC-BIO",
    "type": "Advanced",
    "url": "https://www.criminalistics.com/biological-screening.html",
@@ -5170,7 +5170,7 @@
   {
    "name": "Biological Evidence Screening",
    "org": "American Board of Criminalistics",
-   "id": "14302-B",
+   "id": "15043-B",
    "acronym": "ABC-BIO",
    "type": "Advanced",
    "url": "https://www.criminalistics.com/biological-screening.html",
@@ -6538,7 +6538,7 @@
   {
    "name": "Carbon Monoxide & Combustion Analysis Certification",
    "org": "ESCO Group",
-   "id": "12058-A",
+   "id": "12136-A",
    "type": "Core",
    "url": "https://www.escogroup.org/certifications/employmentready.aspx",
    "org_url": "https://www.escogroup.org/hvac/"
@@ -6546,7 +6546,7 @@
   {
    "name": "Carbon Monoxide & Combustion Analysis Certification",
    "org": "ESCO Group",
-   "id": "12136-A",
+   "id": "12058-A",
    "type": "Core",
    "url": "https://www.escogroup.org/certifications/employmentready.aspx",
    "org_url": "https://www.escogroup.org/hvac/"
@@ -7627,17 +7627,17 @@
   {
    "name": "Certification in Fire Alarm Systems",
    "org": "National Institute for Certification in Engineering Technologies",
-   "id": "5381-A",
-   "type": "Core",
+   "id": "0965-C",
+   "acronym": "FAS",
+   "type": "Specialty",
    "url": "https://www.nicet.org/certification-programs/electrical-and-mechanical-systems/fire-alarm-systems/",
    "org_url": "https://www.nicet.org"
   },
   {
    "name": "Certification in Fire Alarm Systems",
    "org": "National Institute for Certification in Engineering Technologies",
-   "id": "0965-C",
-   "acronym": "FAS",
-   "type": "Specialty",
+   "id": "5381-A",
+   "type": "Core",
    "url": "https://www.nicet.org/certification-programs/electrical-and-mechanical-systems/fire-alarm-systems/",
    "org_url": "https://www.nicet.org"
   },
@@ -8878,18 +8878,18 @@
   {
    "name": "Certified Agricultural Irrigation Specialist",
    "org": "Irrigation Association",
-   "id": "1457-A",
+   "id": "12080-C",
    "acronym": "CAIS",
-   "type": "Core",
+   "type": "Specialty",
    "url": "https://www.irrigation.org/IA/Certification/Agriculture-Certifications/CAIS/IA/Certification/CAIS.aspx",
    "org_url": "https://www.irrigation.org"
   },
   {
    "name": "Certified Agricultural Irrigation Specialist",
    "org": "Irrigation Association",
-   "id": "12080-C",
+   "id": "1457-A",
    "acronym": "CAIS",
-   "type": "Specialty",
+   "type": "Core",
    "url": "https://www.irrigation.org/IA/Certification/Agriculture-Certifications/CAIS/IA/Certification/CAIS.aspx",
    "org_url": "https://www.irrigation.org"
   },
@@ -9479,18 +9479,18 @@
   {
    "name": "Certified Automotive Fleet Manager",
    "org": "National Association of Fleet Administrators, Inc.",
-   "id": "1571-B",
+   "id": "12142-A",
    "acronym": "CAFM",
-   "type": "Advanced",
+   "type": "Core",
    "url": "https://www.nafa.org/certification/cafm/",
    "org_url": "https://www.nafa.org/"
   },
   {
    "name": "Certified Automotive Fleet Manager",
    "org": "National Association of Fleet Administrators, Inc.",
-   "id": "12142-A",
+   "id": "1571-B",
    "acronym": "CAFM",
-   "type": "Core",
+   "type": "Advanced",
    "url": "https://www.nafa.org/certification/cafm/",
    "org_url": "https://www.nafa.org/"
   },
@@ -11956,15 +11956,6 @@
   {
    "name": "Certified Dental Technician - Crown and Bridge",
    "org": "National Board for Certification in Dental Laboratory Technology",
-   "id": "14161-C",
-   "acronym": "CDT-CB",
-   "type": "Specialty",
-   "url": "https://nbccert.org/certificants/certified-dental-technician/index.cfm",
-   "org_url": "https://nbccert.org/homepage.cfm"
-  },
-  {
-   "name": "Certified Dental Technician - Crown and Bridge",
-   "org": "National Board for Certification in Dental Laboratory Technology",
    "id": "14161-A",
    "acronym": "CDT-CB",
    "type": "Core",
@@ -11972,10 +11963,10 @@
    "org_url": "https://nbccert.org/homepage.cfm"
   },
   {
-   "name": "Certified Dental Technician - Implants",
+   "name": "Certified Dental Technician - Crown and Bridge",
    "org": "National Board for Certification in Dental Laboratory Technology",
-   "id": "14162-C",
-   "acronym": "CDT-I",
+   "id": "14161-C",
+   "acronym": "CDT-CB",
    "type": "Specialty",
    "url": "https://nbccert.org/certificants/certified-dental-technician/index.cfm",
    "org_url": "https://nbccert.org/homepage.cfm"
@@ -11986,6 +11977,15 @@
    "id": "14162-A",
    "acronym": "CDT-I",
    "type": "Core",
+   "url": "https://nbccert.org/certificants/certified-dental-technician/index.cfm",
+   "org_url": "https://nbccert.org/homepage.cfm"
+  },
+  {
+   "name": "Certified Dental Technician - Implants",
+   "org": "National Board for Certification in Dental Laboratory Technology",
+   "id": "14162-C",
+   "acronym": "CDT-I",
+   "type": "Specialty",
    "url": "https://nbccert.org/certificants/certified-dental-technician/index.cfm",
    "org_url": "https://nbccert.org/homepage.cfm"
   },
@@ -12010,18 +12010,18 @@
   {
    "name": "Certified Dental Technician - Partial Dentures",
    "org": "National Board for Certification in Dental Laboratory Technology",
-   "id": "5633-A",
+   "id": "5633-C",
    "acronym": "CDT-PD",
-   "type": "Core",
+   "type": "Specialty",
    "url": "https://nbccert.org/certificants/certified-dental-technician/index.cfm",
    "org_url": "https://nbccert.org/homepage.cfm"
   },
   {
    "name": "Certified Dental Technician - Partial Dentures",
    "org": "National Board for Certification in Dental Laboratory Technology",
-   "id": "5633-C",
+   "id": "5633-A",
    "acronym": "CDT-PD",
-   "type": "Specialty",
+   "type": "Core",
    "url": "https://nbccert.org/certificants/certified-dental-technician/index.cfm",
    "org_url": "https://nbccert.org/homepage.cfm"
   },
@@ -12036,18 +12036,18 @@
   {
    "name": "Certified Designated Infection Control Officer",
    "org": "International Board of Specialty Certification",
-   "id": "14294-B",
+   "id": "14294-C",
    "acronym": "DICO-C",
-   "type": "Advanced",
+   "type": "Specialty",
    "url": "https://www.ibscertifications.org/roles/designated-infection-control-officer",
    "org_url": "https://www.ibscertifications.org/"
   },
   {
    "name": "Certified Designated Infection Control Officer",
    "org": "International Board of Specialty Certification",
-   "id": "14294-C",
+   "id": "14294-B",
    "acronym": "DICO-C",
-   "type": "Specialty",
+   "type": "Advanced",
    "url": "https://www.ibscertifications.org/roles/designated-infection-control-officer",
    "org_url": "https://www.ibscertifications.org/"
   },
@@ -13282,15 +13282,6 @@
    "type": "Specialty",
    "url": "https://www.thefoa.org/adv-cert.htm#FTTx",
    "org_url": "https://www.thefoa.org/"
-  },
-  {
-   "name": "Certified Finance Leader",
-   "org": "CFL Institute",
-   "id": "15348-A",
-   "acronym": "CFL",
-   "type": "Core",
-   "url": "https://www.cflinstitute.org/",
-   "org_url": "www.cflinstitute.org"
   },
   {
    "name": "Certified Financial Data Scientist",
@@ -16056,19 +16047,19 @@
   {
    "name": "Certified Internet of Things Practitioner",
    "org": "CertNexus",
-   "id": "15070-A",
-   "acronym": "CIoTP",
-   "type": "Core",
-   "url": "https://certnexus.com/certified-internet-of-things-practitioner-ciotp/",
+   "id": "12168-B",
+   "acronym": "CIoT",
+   "type": "Advanced",
+   "url": "https://certnexus.com/ciotp-readiness/",
    "org_url": "https://certnexus.com/"
   },
   {
    "name": "Certified Internet of Things Practitioner",
    "org": "CertNexus",
-   "id": "12168-B",
-   "acronym": "CIoT",
-   "type": "Advanced",
-   "url": "https://certnexus.com/ciotp-readiness/",
+   "id": "15070-A",
+   "acronym": "CIoTP",
+   "type": "Core",
+   "url": "https://certnexus.com/certified-internet-of-things-practitioner-ciotp/",
    "org_url": "https://certnexus.com/"
   },
   {
@@ -17070,19 +17061,19 @@
   {
    "name": "Certified Manufacturing Specialist",
    "org": "Association of Technology, Management, and Applied Engineering",
-   "id": "8182-C",
+   "id": "8181-C",
    "acronym": "CMS",
    "type": "Specialty",
-   "url": "https://atmae.org/certification/certified-manufacturing-specialist-cms/",
+   "url": "https://atmae.org/certification/",
    "org_url": "https://atmae.org/"
   },
   {
    "name": "Certified Manufacturing Specialist",
    "org": "Association of Technology, Management, and Applied Engineering",
-   "id": "8181-C",
+   "id": "8182-C",
    "acronym": "CMS",
    "type": "Specialty",
-   "url": "https://atmae.org/certification/",
+   "url": "https://atmae.org/certification/certified-manufacturing-specialist-cms/",
    "org_url": "https://atmae.org/"
   },
   {
@@ -17440,7 +17431,7 @@
   {
    "name": "Certified Medical Device Management Systems Auditor",
    "org": "Exemplar Global",
-   "id": "12088-C",
+   "id": "12102-C",
    "type": "Specialty",
    "url": "https://exemplarglobal.org/certification/medical-device-management-systems-auditor/",
    "org_url": "https://exemplarglobal.org/"
@@ -17448,7 +17439,7 @@
   {
    "name": "Certified Medical Device Management Systems Auditor",
    "org": "Exemplar Global",
-   "id": "12102-C",
+   "id": "12088-C",
    "type": "Specialty",
    "url": "https://exemplarglobal.org/certification/medical-device-management-systems-auditor/",
    "org_url": "https://exemplarglobal.org/"
@@ -17757,7 +17748,7 @@
   {
    "name": "Certified Mortgage Examiner",
    "org": "Conference of State Bank Supervisors",
-   "id": "8797-A",
+   "id": "8801-A",
    "acronym": "CME",
    "type": "Core",
    "url": "https://www.csbs.org/certified-mortgage-examiner-cme",
@@ -17766,7 +17757,7 @@
   {
    "name": "Certified Mortgage Examiner",
    "org": "Conference of State Bank Supervisors",
-   "id": "8801-A",
+   "id": "8797-A",
    "acronym": "CME",
    "type": "Core",
    "url": "https://www.csbs.org/certified-mortgage-examiner-cme",
@@ -19686,18 +19677,18 @@
   {
    "name": "Certified Professional Environmental Auditor - Environmental Compliance",
    "org": "Board for Global EHS Credentialing",
-   "id": "14062-B",
+   "id": "14062-C",
    "acronym": "CPEA-EC",
-   "type": "Advanced",
+   "type": "Specialty",
    "url": "https://gobgc.org/updated-applicant-cpea-handbook/",
    "org_url": "https://gobgc.org/"
   },
   {
    "name": "Certified Professional Environmental Auditor - Environmental Compliance",
    "org": "Board for Global EHS Credentialing",
-   "id": "14062-C",
+   "id": "14062-B",
    "acronym": "CPEA-EC",
-   "type": "Specialty",
+   "type": "Advanced",
    "url": "https://gobgc.org/updated-applicant-cpea-handbook/",
    "org_url": "https://gobgc.org/"
   },
@@ -25015,16 +25006,16 @@
   {
    "name": "Clinical Social Work Licensing Examination",
    "org": "Association of Social Work Boards (ASWB)",
-   "id": "14056-C",
-   "type": "Specialty",
+   "id": "14056-B",
+   "type": "Advanced",
    "url": "https://www.aswb.org/exam/",
    "org_url": "https://www.aswb.org/"
   },
   {
    "name": "Clinical Social Work Licensing Examination",
    "org": "Association of Social Work Boards (ASWB)",
-   "id": "14056-B",
-   "type": "Advanced",
+   "id": "14056-C",
+   "type": "Specialty",
    "url": "https://www.aswb.org/exam/",
    "org_url": "https://www.aswb.org/"
   },
@@ -25447,6 +25438,14 @@
   {
    "name": "Combustion Appliance Zone Certification",
    "org": "ESCO Group",
+   "id": "12057-A",
+   "type": "Core",
+   "url": "https://www.escogroup.org/certifications/employmentready.aspx",
+   "org_url": "https://www.escogroup.org/hvac/"
+  },
+  {
+   "name": "Combustion Appliance Zone Certification",
+   "org": "ESCO Group",
    "id": "12135-A",
    "type": "Core",
    "url": "https://www.escogroup.org/certifications/employmentready.aspx",
@@ -25456,14 +25455,6 @@
    "name": "Combustion Appliance Zone Certification",
    "org": "ESCO Group",
    "id": "12134-A",
-   "type": "Core",
-   "url": "https://www.escogroup.org/certifications/employmentready.aspx",
-   "org_url": "https://www.escogroup.org/hvac/"
-  },
-  {
-   "name": "Combustion Appliance Zone Certification",
-   "org": "ESCO Group",
-   "id": "12057-A",
    "type": "Core",
    "url": "https://www.escogroup.org/certifications/employmentready.aspx",
    "org_url": "https://www.escogroup.org/hvac/"
@@ -26343,18 +26334,18 @@
   {
    "name": "Corrections Certification Program",
    "org": "American Correctional Association",
-   "id": "11515-A",
+   "id": "11514-B",
    "acronym": "CCP",
-   "type": "Core",
+   "type": "Advanced",
    "url": "https://www.aca.org/certifications-and-accreditation/correctional-certification",
    "org_url": "https://www.aca.org/"
   },
   {
    "name": "Corrections Certification Program",
    "org": "American Correctional Association",
-   "id": "11514-B",
+   "id": "11515-A",
    "acronym": "CCP",
-   "type": "Advanced",
+   "type": "Core",
    "url": "https://www.aca.org/certifications-and-accreditation/correctional-certification",
    "org_url": "https://www.aca.org/"
   },
@@ -28254,16 +28245,16 @@
   {
    "name": "DoDEA Certification",
    "org": "Department of Defense Education Activity",
-   "id": "14081-B",
-   "type": "Advanced",
+   "id": "14081-A",
+   "type": "Core",
    "url": "https://www.dodea.edu/offices/human-resources/work-dodea/licensure",
    "org_url": "https://www.dodea.edu/"
   },
   {
    "name": "DoDEA Certification",
    "org": "Department of Defense Education Activity",
-   "id": "14081-A",
-   "type": "Core",
+   "id": "14081-B",
+   "type": "Advanced",
    "url": "https://www.dodea.edu/offices/human-resources/work-dodea/licensure",
    "org_url": "https://www.dodea.edu/"
   },
@@ -29380,18 +29371,18 @@
   {
    "name": "EPDM Systems Installer",
    "org": "National Roofing Contractors Association",
-   "id": "14219-C",
+   "id": "14219-A",
    "acronym": "EPDMSI",
-   "type": "Specialty",
+   "type": "Core",
    "url": "https://www.nrca.net/procertification/certifications/EPDM-systems-installer",
    "org_url": "https://www.nrca.net/"
   },
   {
    "name": "EPDM Systems Installer",
    "org": "National Roofing Contractors Association",
-   "id": "14219-A",
+   "id": "14219-C",
    "acronym": "EPDMSI",
-   "type": "Core",
+   "type": "Specialty",
    "url": "https://www.nrca.net/procertification/certifications/EPDM-systems-installer",
    "org_url": "https://www.nrca.net/"
   },
@@ -29584,16 +29575,16 @@
   {
    "name": "Examination in Marital and Family Therapy",
    "org": "Association of Marital & Family Therapy Regulatory Boards",
-   "id": "14052-B",
-   "type": "Advanced",
+   "id": "14052-C",
+   "type": "Specialty",
    "url": "https://amftrb.org/exam-info/",
    "org_url": "https://amftrb.org/"
   },
   {
    "name": "Examination in Marital and Family Therapy",
    "org": "Association of Marital & Family Therapy Regulatory Boards",
-   "id": "14052-C",
-   "type": "Specialty",
+   "id": "14052-B",
+   "type": "Advanced",
    "url": "https://amftrb.org/exam-info/",
    "org_url": "https://amftrb.org/"
   },
@@ -30710,7 +30701,7 @@
   {
    "name": "Forensic DNA",
    "org": "American Board of Criminalistics",
-   "id": "15046-B",
+   "id": "14303-B",
    "acronym": "ABC-DNA",
    "type": "Advanced",
    "url": "https://www.criminalistics.com/forensic-dna.html",
@@ -30719,7 +30710,7 @@
   {
    "name": "Forensic DNA",
    "org": "American Board of Criminalistics",
-   "id": "14303-B",
+   "id": "15046-B",
    "acronym": "ABC-DNA",
    "type": "Advanced",
    "url": "https://www.criminalistics.com/forensic-dna.html",
@@ -30794,7 +30785,7 @@
   {
    "name": "Fuel Oil Combustion Certification",
    "org": "ESCO Group",
-   "id": "12056-A",
+   "id": "12133-A",
    "type": "Core",
    "url": "https://www.escogroup.org/certifications/employmentready.aspx",
    "org_url": "https://www.escogroup.org/hvac/"
@@ -30802,7 +30793,7 @@
   {
    "name": "Fuel Oil Combustion Certification",
    "org": "ESCO Group",
-   "id": "12133-A",
+   "id": "12056-A",
    "type": "Core",
    "url": "https://www.escogroup.org/certifications/employmentready.aspx",
    "org_url": "https://www.escogroup.org/hvac/"
@@ -30819,17 +30810,17 @@
   {
    "name": "Functional Anatomy Specialist",
    "org": "International Fitness Professionals Association",
-   "id": "13598-C",
+   "id": "13607-C",
    "type": "Specialty",
-   "url": "https://www.ifpa-fitness.com/functional-anatomy-specialist",
+   "url": "https://www.ifpa-fitness.com/fitness-certifications",
    "org_url": "https://www.ifpa-fitness.com/"
   },
   {
    "name": "Functional Anatomy Specialist",
    "org": "International Fitness Professionals Association",
-   "id": "13607-C",
+   "id": "13598-C",
    "type": "Specialty",
-   "url": "https://www.ifpa-fitness.com/fitness-certifications",
+   "url": "https://www.ifpa-fitness.com/functional-anatomy-specialist",
    "org_url": "https://www.ifpa-fitness.com/"
   },
   {
@@ -33269,7 +33260,7 @@
   {
    "name": "IBM Certified Administrator - Cloud Pak for Multicloud Management v1.3 PLUS Red Hat Certified Specialist in OpenShift Administration",
    "org": "IBM Corporation",
-   "id": "13682-D",
+   "id": "13703-D",
    "type": "Product/Equipment",
    "url": "https://www.ibm.com/training/certification/ibm-certified-administrator-cloud-pak-for-multicloud-management-v13-plus-red-hat-certified-specialist-in-openshift-administration-C0006620",
    "org_url": "https://www.ibm.com/us-en"
@@ -33277,7 +33268,7 @@
   {
    "name": "IBM Certified Administrator - Cloud Pak for Multicloud Management v1.3 PLUS Red Hat Certified Specialist in OpenShift Administration",
    "org": "IBM Corporation",
-   "id": "13703-D",
+   "id": "13682-D",
    "type": "Product/Equipment",
    "url": "https://www.ibm.com/training/certification/ibm-certified-administrator-cloud-pak-for-multicloud-management-v13-plus-red-hat-certified-specialist-in-openshift-administration-C0006620",
    "org_url": "https://www.ibm.com/us-en"
@@ -33309,7 +33300,7 @@
   {
    "name": "IBM Certified Administrator - Cloud Pak for Network Automation v2.4",
    "org": "IBM Corporation",
-   "id": "13670-D",
+   "id": "12577-D",
    "type": "Product/Equipment",
    "url": "https://www.ibm.com/training/certification/ibm-certified-administrator-cloud-pak-for-network-automation-v24-C9004900",
    "org_url": "https://www.ibm.com/us-en"
@@ -33317,7 +33308,7 @@
   {
    "name": "IBM Certified Administrator - Cloud Pak for Network Automation v2.4",
    "org": "IBM Corporation",
-   "id": "12577-D",
+   "id": "13670-D",
    "type": "Product/Equipment",
    "url": "https://www.ibm.com/training/certification/ibm-certified-administrator-cloud-pak-for-network-automation-v24-C9004900",
    "org_url": "https://www.ibm.com/us-en"
@@ -33349,7 +33340,7 @@
   {
    "name": "IBM Certified Administrator - Cloud Pak for Watson AIOps v3.2",
    "org": "IBM Corporation",
-   "id": "13647-D",
+   "id": "13648-D",
    "type": "Product/Equipment",
    "url": "https://www.ibm.com/training/certification/ibm-certified-administrator-cloud-pak-for-watson-aiops-v32-C9003300",
    "org_url": "https://www.ibm.com/us-en"
@@ -33357,7 +33348,7 @@
   {
    "name": "IBM Certified Administrator - Cloud Pak for Watson AIOps v3.2",
    "org": "IBM Corporation",
-   "id": "13648-D",
+   "id": "13647-D",
    "type": "Product/Equipment",
    "url": "https://www.ibm.com/training/certification/ibm-certified-administrator-cloud-pak-for-watson-aiops-v32-C9003300",
    "org_url": "https://www.ibm.com/us-en"
@@ -33397,7 +33388,7 @@
   {
    "name": "IBM Certified Administrator - IBM Netcool Operations Insight v1.6.1",
    "org": "IBM Corporation",
-   "id": "13701-D",
+   "id": "13690-D",
    "type": "Product/Equipment",
    "url": "https://www.ibm.com/training/certification/ibm-certified-administrator-ibm-netcool-operations-insight-v161-C0010000",
    "org_url": "https://www.ibm.com/us-en"
@@ -33405,7 +33396,7 @@
   {
    "name": "IBM Certified Administrator - IBM Netcool Operations Insight v1.6.1",
    "org": "IBM Corporation",
-   "id": "13690-D",
+   "id": "13701-D",
    "type": "Product/Equipment",
    "url": "https://www.ibm.com/training/certification/ibm-certified-administrator-ibm-netcool-operations-insight-v161-C0010000",
    "org_url": "https://www.ibm.com/us-en"
@@ -33421,7 +33412,7 @@
   {
    "name": "IBM Certified Administrator - Maximo Manage v8.x",
    "org": "IBM Corporation",
-   "id": "13687-D",
+   "id": "12582-D",
    "type": "Product/Equipment",
    "url": "https://www.ibm.com/training/certification/ibm-certified-administrator-maximo-manage-v8x-C9002600",
    "org_url": "https://www.ibm.com/us-en"
@@ -33429,7 +33420,7 @@
   {
    "name": "IBM Certified Administrator - Maximo Manage v8.x",
    "org": "IBM Corporation",
-   "id": "12582-D",
+   "id": "13687-D",
    "type": "Product/Equipment",
    "url": "https://www.ibm.com/training/certification/ibm-certified-administrator-maximo-manage-v8x-C9002600",
    "org_url": "https://www.ibm.com/us-en"
@@ -33517,7 +33508,7 @@
   {
    "name": "IBM Certified Advocate - Cloud v2",
    "org": "IBM Corporation",
-   "id": "13675-D",
+   "id": "13643-D",
    "type": "Product/Equipment",
    "url": "https://www.ibm.com/training/certification/ibm-certified-advocate-cloud-v2-C9003700",
    "org_url": "https://www.ibm.com/us-en"
@@ -33525,7 +33516,7 @@
   {
    "name": "IBM Certified Advocate - Cloud v2",
    "org": "IBM Corporation",
-   "id": "13643-D",
+   "id": "13675-D",
    "type": "Product/Equipment",
    "url": "https://www.ibm.com/training/certification/ibm-certified-advocate-cloud-v2-C9003700",
    "org_url": "https://www.ibm.com/us-en"
@@ -33533,7 +33524,7 @@
   {
    "name": "IBM Certified Analyst - Security QRadar SIEM V7.5",
    "org": "IBM Corporation",
-   "id": "13659-D",
+   "id": "9577-D",
    "type": "Product/Equipment",
    "url": "https://www.ibm.com/training/certification/ibm-certified-analyst-security-qradar-siem-v75-C9005200",
    "org_url": "https://www.ibm.com/us-en"
@@ -33541,7 +33532,7 @@
   {
    "name": "IBM Certified Analyst - Security QRadar SIEM V7.5",
    "org": "IBM Corporation",
-   "id": "9577-D",
+   "id": "13659-D",
    "type": "Product/Equipment",
    "url": "https://www.ibm.com/training/certification/ibm-certified-analyst-security-qradar-siem-v75-C9005200",
    "org_url": "https://www.ibm.com/us-en"
@@ -33557,7 +33548,7 @@
   {
    "name": "IBM Certified Application Developer-Business Automation Workflow v19 using IID",
    "org": "IBM Corporation",
-   "id": "13704-D",
+   "id": "12570-D",
    "type": "Product/Equipment",
    "url": "https://www.ibm.com/training/certification/ibm-certified-application-developer-business-automation-workflow-v19-using-iid-C0004904",
    "org_url": "https://www.ibm.com/us-en"
@@ -33565,7 +33556,7 @@
   {
    "name": "IBM Certified Application Developer-Business Automation Workflow v19 using IID",
    "org": "IBM Corporation",
-   "id": "12570-D",
+   "id": "13704-D",
    "type": "Product/Equipment",
    "url": "https://www.ibm.com/training/certification/ibm-certified-application-developer-business-automation-workflow-v19-using-iid-C0004904",
    "org_url": "https://www.ibm.com/us-en"
@@ -33652,14 +33643,6 @@
   {
    "name": "IBM Certified Business Analyst - Blueworks Live and Business Automation Workflow v18",
    "org": "IBM Corporation",
-   "id": "12550-D",
-   "type": "Product/Equipment",
-   "url": "https://www.ibm.com/training/certification/ibm-certified-business-analyst-blueworks-live-and-business-automation-workflow-v18-C0002504",
-   "org_url": "https://www.ibm.com/us-en"
-  },
-  {
-   "name": "IBM Certified Business Analyst - Blueworks Live and Business Automation Workflow v18",
-   "org": "IBM Corporation",
    "id": "12551-D",
    "type": "Product/Equipment",
    "url": "https://www.ibm.com/training/certification/ibm-certified-business-analyst-blueworks-live-and-business-automation-workflow-v18-C0002504",
@@ -33669,6 +33652,14 @@
    "name": "IBM Certified Business Analyst - Blueworks Live and Business Automation Workflow v18",
    "org": "IBM Corporation",
    "id": "9383-D",
+   "type": "Product/Equipment",
+   "url": "https://www.ibm.com/training/certification/ibm-certified-business-analyst-blueworks-live-and-business-automation-workflow-v18-C0002504",
+   "org_url": "https://www.ibm.com/us-en"
+  },
+  {
+   "name": "IBM Certified Business Analyst - Blueworks Live and Business Automation Workflow v18",
+   "org": "IBM Corporation",
+   "id": "12550-D",
    "type": "Product/Equipment",
    "url": "https://www.ibm.com/training/certification/ibm-certified-business-analyst-blueworks-live-and-business-automation-workflow-v18-C0002504",
    "org_url": "https://www.ibm.com/us-en"
@@ -33788,7 +33779,8 @@
   {
    "name": "IBM Certified Developer - Cloud Pak for Applications v4.1 PLUS Red Hat Certified Specialist in OpenShift Application Development",
    "org": "IBM Corporation",
-   "id": "13655-D",
+   "id": "12549-D",
+   "acronym": "C0007320",
    "type": "Product/Equipment",
    "url": "https://www.ibm.com/training/certification/ibm-certified-developer-cloud-pak-for-applications-v41-plus-red-hat-certified-specialist-in-openshift-application-development-C0007320",
    "org_url": "https://www.ibm.com/us-en"
@@ -33796,8 +33788,7 @@
   {
    "name": "IBM Certified Developer - Cloud Pak for Applications v4.1 PLUS Red Hat Certified Specialist in OpenShift Application Development",
    "org": "IBM Corporation",
-   "id": "12549-D",
-   "acronym": "C0007320",
+   "id": "13655-D",
    "type": "Product/Equipment",
    "url": "https://www.ibm.com/training/certification/ibm-certified-developer-cloud-pak-for-applications-v41-plus-red-hat-certified-specialist-in-openshift-application-development-C0007320",
    "org_url": "https://www.ibm.com/us-en"
@@ -34007,7 +33998,7 @@
   {
    "name": "IBM Certified Solution Implementer - API Connect v10.0.3",
    "org": "IBM Corporation",
-   "id": "13699-D",
+   "id": "12548-D",
    "type": "Product/Equipment",
    "url": "https://www.ibm.com/training/certification/ibm-certified-solution-implementer-api-connect-v1003-C0002604",
    "org_url": "https://www.ibm.com/us-en"
@@ -34015,7 +34006,7 @@
   {
    "name": "IBM Certified Solution Implementer - API Connect v10.0.3",
    "org": "IBM Corporation",
-   "id": "12548-D",
+   "id": "13699-D",
    "type": "Product/Equipment",
    "url": "https://www.ibm.com/training/certification/ibm-certified-solution-implementer-api-connect-v1003-C0002604",
    "org_url": "https://www.ibm.com/us-en"
@@ -34023,7 +34014,8 @@
   {
    "name": "IBM Certified Solution Implementer - DataPower Gateway v7.6",
    "org": "IBM Corporation",
-   "id": "12567-D",
+   "id": "12537-D",
+   "acronym": "C1000-005",
    "type": "Product/Equipment",
    "url": "https://www.ibm.com/training/certification/ibm-certified-solution-implementer-datapower-gateway-v76-C0000308",
    "org_url": "https://www.ibm.com/us-en"
@@ -34031,8 +34023,7 @@
   {
    "name": "IBM Certified Solution Implementer - DataPower Gateway v7.6",
    "org": "IBM Corporation",
-   "id": "12537-D",
-   "acronym": "C1000-005",
+   "id": "12567-D",
    "type": "Product/Equipment",
    "url": "https://www.ibm.com/training/certification/ibm-certified-solution-implementer-datapower-gateway-v76-C0000308",
    "org_url": "https://www.ibm.com/us-en"
@@ -34073,6 +34064,14 @@
   {
    "name": "IBM Certified Technical Advocate - Cloud v5",
    "org": "IBM Corporation",
+   "id": "13681-D",
+   "type": "Product/Equipment",
+   "url": "https://www.ibm.com/training/certification/ibm-certified-technical-advocate-cloud-v5-C9005600",
+   "org_url": "https://www.ibm.com/us-en"
+  },
+  {
+   "name": "IBM Certified Technical Advocate - Cloud v5",
+   "org": "IBM Corporation",
    "id": "13695-D",
    "type": "Product/Equipment",
    "url": "https://www.ibm.com/training/certification/ibm-certified-technical-advocate-cloud-v5-C9005600",
@@ -34082,14 +34081,6 @@
    "name": "IBM Certified Technical Advocate - Cloud v5",
    "org": "IBM Corporation",
    "id": "13708-D",
-   "type": "Product/Equipment",
-   "url": "https://www.ibm.com/training/certification/ibm-certified-technical-advocate-cloud-v5-C9005600",
-   "org_url": "https://www.ibm.com/us-en"
-  },
-  {
-   "name": "IBM Certified Technical Advocate - Cloud v5",
-   "org": "IBM Corporation",
-   "id": "13681-D",
    "type": "Product/Equipment",
    "url": "https://www.ibm.com/training/certification/ibm-certified-technical-advocate-cloud-v5-C9005600",
    "org_url": "https://www.ibm.com/us-en"
@@ -34121,7 +34112,7 @@
   {
    "name": "IBM Cloud Pak for Data System V1.x Administrator Specialty",
    "org": "IBM Corporation",
-   "id": "13688-D",
+   "id": "9278-D",
    "type": "Product/Equipment",
    "url": "https://www.ibm.com/training/certification/ibm-cloud-pak-for-data-system-v1x-administrator-specialty-S0010100",
    "org_url": "https://www.ibm.com/us-en"
@@ -34129,7 +34120,7 @@
   {
    "name": "IBM Cloud Pak for Data System V1.x Administrator Specialty",
    "org": "IBM Corporation",
-   "id": "9278-D",
+   "id": "13688-D",
    "type": "Product/Equipment",
    "url": "https://www.ibm.com/training/certification/ibm-cloud-pak-for-data-system-v1x-administrator-specialty-S0010100",
    "org_url": "https://www.ibm.com/us-en"
@@ -36793,17 +36784,17 @@
   {
    "name": "Light Commercial Air Conditioning Certification",
    "org": "ESCO Group",
-   "id": "6143-C",
-   "type": "Specialty",
-   "url": "https://www.escogroup.org/certifications/credentialing.aspx",
+   "id": "11962-A",
+   "type": "Core",
+   "url": "https://www.escogroup.org/certifications/employmentready.aspx",
    "org_url": "https://www.escogroup.org/hvac/"
   },
   {
    "name": "Light Commercial Air Conditioning Certification",
    "org": "ESCO Group",
-   "id": "11962-A",
-   "type": "Core",
-   "url": "https://www.escogroup.org/certifications/employmentready.aspx",
+   "id": "6143-C",
+   "type": "Specialty",
+   "url": "https://www.escogroup.org/certifications/credentialing.aspx",
    "org_url": "https://www.escogroup.org/hvac/"
   },
   {
@@ -38004,16 +37995,16 @@
   {
    "name": "Master Specialist Hands On Air Economizer Controls",
    "org": "ESCO Group",
-   "id": "12292-B",
-   "type": "Advanced",
+   "id": "12071-A",
+   "type": "Core",
    "url": "https://www.escogroup.org/certifications/masterspecialist.aspx",
    "org_url": "https://www.escogroup.org/hvac/"
   },
   {
    "name": "Master Specialist Hands On Air Economizer Controls",
    "org": "ESCO Group",
-   "id": "12071-A",
-   "type": "Core",
+   "id": "12292-B",
+   "type": "Advanced",
    "url": "https://www.escogroup.org/certifications/masterspecialist.aspx",
    "org_url": "https://www.escogroup.org/hvac/"
   },
@@ -38108,23 +38099,15 @@
   {
    "name": "Master Specialist Hands On Duct Leak Testing",
    "org": "ESCO Group",
-   "id": "12273-B",
-   "type": "Advanced",
-   "url": "https://www.escogroup.org/certifications/masterspecialist.aspx",
-   "org_url": "https://www.escogroup.org/hvac/"
-  },
-  {
-   "name": "Master Specialist Hands On Duct Leak Testing",
-   "org": "ESCO Group",
    "id": "12061-A",
    "type": "Core",
    "url": "https://www.escogroup.org/certifications/masterspecialist.aspx",
    "org_url": "https://www.escogroup.org/hvac/"
   },
   {
-   "name": "Master Specialist Hands On Economizer Set-up and Commissioning",
+   "name": "Master Specialist Hands On Duct Leak Testing",
    "org": "ESCO Group",
-   "id": "12286-B",
+   "id": "12273-B",
    "type": "Advanced",
    "url": "https://www.escogroup.org/certifications/masterspecialist.aspx",
    "org_url": "https://www.escogroup.org/hvac/"
@@ -38138,9 +38121,9 @@
    "org_url": "https://www.escogroup.org/hvac/"
   },
   {
-   "name": "Master Specialist Hands On Envelope Leak Testing",
+   "name": "Master Specialist Hands On Economizer Set-up and Commissioning",
    "org": "ESCO Group",
-   "id": "12146-B",
+   "id": "12286-B",
    "type": "Advanced",
    "url": "https://www.escogroup.org/certifications/masterspecialist.aspx",
    "org_url": "https://www.escogroup.org/hvac/"
@@ -38154,9 +38137,9 @@
    "org_url": "https://www.escogroup.org/hvac/"
   },
   {
-   "name": "Master Specialist Hands On Fault Detection & Diagnostics for Packaged DX Units Set-up and Commissioning",
+   "name": "Master Specialist Hands On Envelope Leak Testing",
    "org": "ESCO Group",
-   "id": "12296-B",
+   "id": "12146-B",
    "type": "Advanced",
    "url": "https://www.escogroup.org/certifications/masterspecialist.aspx",
    "org_url": "https://www.escogroup.org/hvac/"
@@ -38166,6 +38149,14 @@
    "org": "ESCO Group",
    "id": "12075-A",
    "type": "Core",
+   "url": "https://www.escogroup.org/certifications/masterspecialist.aspx",
+   "org_url": "https://www.escogroup.org/hvac/"
+  },
+  {
+   "name": "Master Specialist Hands On Fault Detection & Diagnostics for Packaged DX Units Set-up and Commissioning",
+   "org": "ESCO Group",
+   "id": "12296-B",
+   "type": "Advanced",
    "url": "https://www.escogroup.org/certifications/masterspecialist.aspx",
    "org_url": "https://www.escogroup.org/hvac/"
   },
@@ -38441,18 +38432,18 @@
   {
    "name": "Masters Level - Registered Addiction Specialist",
    "org": "The Breining Institute",
-   "id": "14069-B",
+   "id": "14069-C",
    "acronym": "M-RAS",
-   "type": "Advanced",
+   "type": "Specialty",
    "url": "https://wp.breining.edu/index.php/professional-certification/registered-addiction-specialist-ras-career-track/",
    "org_url": "https://www.breining.edu/"
   },
   {
    "name": "Masters Level - Registered Addiction Specialist",
    "org": "The Breining Institute",
-   "id": "14069-C",
+   "id": "14069-B",
    "acronym": "M-RAS",
-   "type": "Specialty",
+   "type": "Advanced",
    "url": "https://wp.breining.edu/index.php/professional-certification/registered-addiction-specialist-ras-career-track/",
    "org_url": "https://www.breining.edu/"
   },
@@ -41675,7 +41666,7 @@
   {
    "name": "NetApp Certified Hybrid Cloud Administrator",
    "org": "Network Appliance, Inc.",
-   "id": "12014-D",
+   "id": "12013-D",
    "type": "Product/Equipment",
    "url": "https://www.netapp.com/support-and-training/netapp-learning-services/certifications/cloud-administrator/",
    "org_url": "https://www.netapp.com/"
@@ -41683,7 +41674,7 @@
   {
    "name": "NetApp Certified Hybrid Cloud Administrator",
    "org": "Network Appliance, Inc.",
-   "id": "12013-D",
+   "id": "12014-D",
    "type": "Product/Equipment",
    "url": "https://www.netapp.com/support-and-training/netapp-learning-services/certifications/cloud-administrator/",
    "org_url": "https://www.netapp.com/"
@@ -41798,17 +41789,17 @@
   {
    "name": "Network Automation",
    "org": "OpenText",
-   "id": "12617-D",
+   "id": "12599-D",
    "type": "Product/Equipment",
-   "url": "https://www.opentext.com/learning-services/learning-paths-network-automation#/",
+   "url": "https://www.opentext.com/learning-services/learning-paths#section5",
    "org_url": "https://www.opentext.com/?o=mf"
   },
   {
    "name": "Network Automation",
    "org": "OpenText",
-   "id": "12599-D",
+   "id": "12617-D",
    "type": "Product/Equipment",
-   "url": "https://www.opentext.com/learning-services/learning-paths#section5",
+   "url": "https://www.opentext.com/learning-services/learning-paths-network-automation#/",
    "org_url": "https://www.opentext.com/?o=mf"
   },
   {
@@ -42086,16 +42077,16 @@
   {
    "name": "NRCA ProCertified Thermoplastic Systems Installer",
    "org": "National Roofing Contractors Association",
-   "id": "14223-C",
-   "type": "Specialty",
+   "id": "14223-B",
+   "type": "Advanced",
    "url": "https://nrca.net/procertification/certifications/for-roofing-foreman",
    "org_url": "https://www.nrca.net/"
   },
   {
    "name": "NRCA ProCertified Thermoplastic Systems Installer",
    "org": "National Roofing Contractors Association",
-   "id": "14223-B",
-   "type": "Advanced",
+   "id": "14223-C",
+   "type": "Specialty",
    "url": "https://nrca.net/procertification/certifications/for-roofing-foreman",
    "org_url": "https://www.nrca.net/"
   },
@@ -43321,7 +43312,7 @@
   {
    "name": "Oracle Risk Management Cloud 2024 Implementation Professional",
    "org": "Oracle Corporation",
-   "id": "12656-D",
+   "id": "12459-D",
    "type": "Product/Equipment",
    "url": "https://www.oracle.com/education/certification/#erp",
    "org_url": "https://www.oracle.com/"
@@ -43329,7 +43320,7 @@
   {
    "name": "Oracle Risk Management Cloud 2024 Implementation Professional",
    "org": "Oracle Corporation",
-   "id": "12459-D",
+   "id": "12656-D",
    "type": "Product/Equipment",
    "url": "https://www.oracle.com/education/certification/#erp",
    "org_url": "https://www.oracle.com/"
@@ -45711,14 +45702,6 @@
    "org_url": "https://www.asaporg.com/"
   },
   {
-   "name": "Professional Certification in Customer Service and Sales",
-   "org": "National Retail Federation Foundation",
-   "id": "5263-A",
-   "type": "Core",
-   "url": "https://nrffoundation.org/rise-up/credentials/retail-industry-fundamentals",
-   "org_url": "https://nrf.com"
-  },
-  {
    "name": "Professional Certification Program",
    "org": "National Association of County Collectors, Treasurers and Finance Officers",
    "id": "14151-A",
@@ -46175,18 +46158,18 @@
   {
    "name": "Project and Portfolio Management",
    "org": "OpenText",
-   "id": "14432-D",
-   "type": "Product/Equipment",
-   "url": "https://www.opentext.com/learning-services/learning-paths-project-and-portfolio-management#/",
-   "org_url": "https://www.opentext.com/"
-  },
-  {
-   "name": "Project and Portfolio Management",
-   "org": "OpenText",
    "id": "12620-D",
    "type": "Product/Equipment",
    "url": "https://www.opentext.com/learning-services/learning-paths-project-and-portfolio-management#/",
    "org_url": "https://www.opentext.com/?o=mf"
+  },
+  {
+   "name": "Project and Portfolio Management",
+   "org": "OpenText",
+   "id": "14432-D",
+   "type": "Product/Equipment",
+   "url": "https://www.opentext.com/learning-services/learning-paths-project-and-portfolio-management#/",
+   "org_url": "https://www.opentext.com/"
   },
   {
    "name": "Project and Portfolio Management Certified Professional",
@@ -46823,15 +46806,6 @@
   {
    "name": "Radon Measurement Field Technician",
    "org": "National Radon Proficiency Program",
-   "id": "14346-D",
-   "acronym": "RMFT",
-   "type": "Product/Equipment",
-   "url": "https://nrpp.info/certification/types-of-certification/",
-   "org_url": "https://nrpp.info/"
-  },
-  {
-   "name": "Radon Measurement Field Technician",
-   "org": "National Radon Proficiency Program",
    "id": "14346-A",
    "acronym": "RMFT",
    "type": "Core",
@@ -46839,11 +46813,11 @@
    "org_url": "https://nrpp.info/"
   },
   {
-   "name": "Radon Measurement Professional",
+   "name": "Radon Measurement Field Technician",
    "org": "National Radon Proficiency Program",
-   "id": "14344-A",
-   "acronym": "RMP",
-   "type": "Core",
+   "id": "14346-D",
+   "acronym": "RMFT",
+   "type": "Product/Equipment",
    "url": "https://nrpp.info/certification/types-of-certification/",
    "org_url": "https://nrpp.info/"
   },
@@ -46853,6 +46827,15 @@
    "id": "14344-D",
    "acronym": "RMP",
    "type": "Product/Equipment",
+   "url": "https://nrpp.info/certification/types-of-certification/",
+   "org_url": "https://nrpp.info/"
+  },
+  {
+   "name": "Radon Measurement Professional",
+   "org": "National Radon Proficiency Program",
+   "id": "14344-A",
+   "acronym": "RMP",
+   "type": "Core",
    "url": "https://nrpp.info/certification/types-of-certification/",
    "org_url": "https://nrpp.info/"
   },
@@ -46895,18 +46878,18 @@
   {
    "name": "Radon Mitigation Specialist",
    "org": "National Radon Proficiency Program",
-   "id": "14345-A",
+   "id": "14345-D",
    "acronym": "RMS",
-   "type": "Core",
+   "type": "Product/Equipment",
    "url": "https://nrpp.info/certification/types-of-certification/",
    "org_url": "https://nrpp.info/"
   },
   {
    "name": "Radon Mitigation Specialist",
    "org": "National Radon Proficiency Program",
-   "id": "14345-D",
+   "id": "14345-A",
    "acronym": "RMS",
-   "type": "Product/Equipment",
+   "type": "Core",
    "url": "https://nrpp.info/certification/types-of-certification/",
    "org_url": "https://nrpp.info/"
   },
@@ -47257,19 +47240,19 @@
   {
    "name": "Registered Cardiac Sonographer",
    "org": "Cardiovascular Credentialing International",
-   "id": "5914-C",
+   "id": "1811-C",
    "acronym": "RCS",
    "type": "Specialty",
-   "url": "https://cci-online.org/credentials/registered-congenital-cardiac-sonographer/",
+   "url": "https://cci-online.org/credentials/registered-cardiac-sonographer/",
    "org_url": "https://cci-online.org"
   },
   {
    "name": "Registered Cardiac Sonographer",
    "org": "Cardiovascular Credentialing International",
-   "id": "1811-C",
+   "id": "5914-C",
    "acronym": "RCS",
    "type": "Specialty",
-   "url": "https://cci-online.org/credentials/registered-cardiac-sonographer/",
+   "url": "https://cci-online.org/credentials/registered-congenital-cardiac-sonographer/",
    "org_url": "https://cci-online.org"
   },
   {
@@ -48402,6 +48385,14 @@
   {
    "name": "Residential HVAC  NC3 Certifications - Airflow",
    "org": "Trane",
+   "id": "14502-D",
+   "type": "Product/Equipment",
+   "url": "https://www.nc3.net/partner-trane/",
+   "org_url": "https://www.trane.com/index.html"
+  },
+  {
+   "name": "Residential HVAC  NC3 Certifications - Airflow",
+   "org": "Trane",
    "id": "14501-D",
    "type": "Product/Equipment",
    "url": "https://www.nc3.net/partner-trane/",
@@ -48412,14 +48403,6 @@
    "org": "Trane",
    "id": "14501-A",
    "type": "Core",
-   "url": "https://www.nc3.net/partner-trane/",
-   "org_url": "https://www.trane.com/index.html"
-  },
-  {
-   "name": "Residential HVAC  NC3 Certifications - Airflow",
-   "org": "Trane",
-   "id": "14502-D",
-   "type": "Product/Equipment",
    "url": "https://www.nc3.net/partner-trane/",
    "org_url": "https://www.trane.com/index.html"
   },
@@ -48853,19 +48836,19 @@
   {
    "name": "Rocheston Certified Cybersecurity Engineer - Level 1",
    "org": "Rocheston",
-   "id": "15025-A",
-   "acronym": "RCCE",
+   "id": "15088-A",
+   "acronym": "RCCE-L2",
    "type": "Core",
-   "url": "https://www.rocheston.com/training/extremehacking/",
+   "url": "https://www.rocheston.com/courses/rcce-level-2/",
    "org_url": "https://rocheston.com/"
   },
   {
    "name": "Rocheston Certified Cybersecurity Engineer - Level 1",
    "org": "Rocheston",
-   "id": "15088-A",
-   "acronym": "RCCE-L2",
+   "id": "15025-A",
+   "acronym": "RCCE",
    "type": "Core",
-   "url": "https://www.rocheston.com/courses/rcce-level-2/",
+   "url": "https://www.rocheston.com/training/extremehacking/",
    "org_url": "https://rocheston.com/"
   },
   {
@@ -49344,7 +49327,7 @@
   {
    "name": "SAP Certified Associate - Data Engineer - Data Fabric",
    "org": "SAP America, Inc.",
-   "id": "12113-D",
+   "id": "12209-D",
    "acronym": "C_BW4H",
    "type": "Product/Equipment",
    "url": "https://learning.sap.com/certifications/sap-certified-associate-reporting-modelling-and-data-acquisition-with-sap-bw-4hana",
@@ -49371,7 +49354,7 @@
   {
    "name": "SAP Certified Associate - Data Engineer - Data Fabric",
    "org": "SAP America, Inc.",
-   "id": "12209-D",
+   "id": "12113-D",
    "acronym": "C_BW4H",
    "type": "Product/Equipment",
    "url": "https://learning.sap.com/certifications/sap-certified-associate-reporting-modelling-and-data-acquisition-with-sap-bw-4hana",
@@ -49488,7 +49471,7 @@
   {
    "name": "SAP Certified Associate - Implementation Consultant - SAP Customer Data Cloud",
    "org": "SAP America, Inc.",
-   "id": "10252-D",
+   "id": "12471-D",
    "acronym": "C_C4H62",
    "type": "Product/Equipment",
    "url": "https://learning.sap.com/certifications/sap-certified-associate-developer-sap-customer-data-cloud",
@@ -49497,7 +49480,7 @@
   {
    "name": "SAP Certified Associate - Implementation Consultant - SAP Customer Data Cloud",
    "org": "SAP America, Inc.",
-   "id": "12471-D",
+   "id": "10252-D",
    "acronym": "C_C4H62",
    "type": "Product/Equipment",
    "url": "https://learning.sap.com/certifications/sap-certified-associate-developer-sap-customer-data-cloud",
@@ -49515,7 +49498,7 @@
   {
    "name": "SAP Certified Associate - Implementation Consultant - SAP S/4HANA Cloud Public Edition, Financial Accounting",
    "org": "SAP America, Inc.",
-   "id": "13151-D",
+   "id": "11602-D",
    "acronym": "C_S4CFI",
    "type": "Product/Equipment",
    "url": "https://learning.sap.com/certifications/sap-certified-associate-implementation-consultant-sap-s-4hana-cloud-public-edition-financial-accounting-1",
@@ -49524,7 +49507,7 @@
   {
    "name": "SAP Certified Associate - Implementation Consultant - SAP S/4HANA Cloud Public Edition, Financial Accounting",
    "org": "SAP America, Inc.",
-   "id": "11602-D",
+   "id": "13151-D",
    "acronym": "C_S4CFI",
    "type": "Product/Equipment",
    "url": "https://learning.sap.com/certifications/sap-certified-associate-implementation-consultant-sap-s-4hana-cloud-public-edition-financial-accounting-1",
@@ -49605,8 +49588,8 @@
   {
    "name": "SAP Certified Associate - Implementation Consultant - SAP SuccessFactors Recruiting: Candidate Experience",
    "org": "SAP America, Inc.",
-   "id": "13109-D",
-   "acronym": "THR84",
+   "id": "13108-D",
+   "acronym": "C_THR84_2411",
    "type": "Product/Equipment",
    "url": "https://learning.sap.com/certifications/sap-certified-associate-sap-successfactors-recruiting-candidate-experience",
    "org_url": "https://www.sap.com/index.html"
@@ -49614,8 +49597,8 @@
   {
    "name": "SAP Certified Associate - Implementation Consultant - SAP SuccessFactors Recruiting: Candidate Experience",
    "org": "SAP America, Inc.",
-   "id": "13108-D",
-   "acronym": "C_THR84_2411",
+   "id": "13109-D",
+   "acronym": "THR84",
    "type": "Product/Equipment",
    "url": "https://learning.sap.com/certifications/sap-certified-associate-sap-successfactors-recruiting-candidate-experience",
    "org_url": "https://www.sap.com/index.html"
@@ -49749,7 +49732,16 @@
   {
    "name": "SAP Certified Associate - SAP S/4HANA Asset Management",
    "org": "SAP America, Inc.",
-   "id": "13098-D",
+   "id": "13121-D",
+   "acronym": "C_S43_2023",
+   "type": "Product/Equipment",
+   "url": "https://learning.sap.com/certifications/sap-certified-associate-sap-s-4hana-asset-management",
+   "org_url": "https://www.sap.com/index.html"
+  },
+  {
+   "name": "SAP Certified Associate - SAP S/4HANA Asset Management",
+   "org": "SAP America, Inc.",
+   "id": "13120-D",
    "acronym": "C_S43",
    "type": "Product/Equipment",
    "url": "https://learning.sap.com/certifications/sap-certified-associate-sap-s-4hana-asset-management",
@@ -49776,17 +49768,8 @@
   {
    "name": "SAP Certified Associate - SAP S/4HANA Asset Management",
    "org": "SAP America, Inc.",
-   "id": "13120-D",
+   "id": "13098-D",
    "acronym": "C_S43",
-   "type": "Product/Equipment",
-   "url": "https://learning.sap.com/certifications/sap-certified-associate-sap-s-4hana-asset-management",
-   "org_url": "https://www.sap.com/index.html"
-  },
-  {
-   "name": "SAP Certified Associate - SAP S/4HANA Asset Management",
-   "org": "SAP America, Inc.",
-   "id": "13121-D",
-   "acronym": "C_S43_2023",
    "type": "Product/Equipment",
    "url": "https://learning.sap.com/certifications/sap-certified-associate-sap-s-4hana-asset-management",
    "org_url": "https://www.sap.com/index.html"
@@ -49821,7 +49804,7 @@
   {
    "name": "SAP Certified Associate - SAP S/4HANA Cloud Private Edition, Sourcing and Procurement",
    "org": "SAP America, Inc.",
-   "id": "13127-D",
+   "id": "13128-D",
    "acronym": "C_TS452",
    "type": "Product/Equipment",
    "url": "https://learning.sap.com/certifications/sap-certified-associate-sap-s-4hana-sourcing-and-procurement",
@@ -49830,7 +49813,7 @@
   {
    "name": "SAP Certified Associate - SAP S/4HANA Cloud Private Edition, Sourcing and Procurement",
    "org": "SAP America, Inc.",
-   "id": "13128-D",
+   "id": "13127-D",
    "acronym": "C_TS452",
    "type": "Product/Equipment",
    "url": "https://learning.sap.com/certifications/sap-certified-associate-sap-s-4hana-sourcing-and-procurement",
@@ -49839,7 +49822,7 @@
   {
    "name": "SAP Certified Associate - SAP S/4HANA for Management Accounting Associates",
    "org": "SAP America, Inc.",
-   "id": "13134-D",
+   "id": "13133-D",
    "acronym": "C_TS4CO",
    "type": "Product/Equipment",
    "url": "https://learning.sap.com/certifications/sap-certified-associate-sap-s-4hana-for-management-accounting-associates",
@@ -49857,7 +49840,7 @@
   {
    "name": "SAP Certified Associate - SAP S/4HANA for Management Accounting Associates",
    "org": "SAP America, Inc.",
-   "id": "13133-D",
+   "id": "13134-D",
    "acronym": "C_TS4CO",
    "type": "Product/Equipment",
    "url": "https://learning.sap.com/certifications/sap-certified-associate-sap-s-4hana-for-management-accounting-associates",
@@ -49911,7 +49894,7 @@
   {
    "name": "SAP Certified Associate - SAP S/4HANA Sourcing and Procurement",
    "org": "SAP America, Inc.",
-   "id": "12197-D",
+   "id": "13141-D",
    "acronym": "C_TS452",
    "type": "Product/Equipment",
    "url": "https://learning.sap.com/certifications/sap-certified-associate-sap-s-4hana-sourcing-and-procurement",
@@ -49920,7 +49903,7 @@
   {
    "name": "SAP Certified Associate - SAP S/4HANA Sourcing and Procurement",
    "org": "SAP America, Inc.",
-   "id": "13141-D",
+   "id": "12197-D",
    "acronym": "C_TS452",
    "type": "Product/Equipment",
    "url": "https://learning.sap.com/certifications/sap-certified-associate-sap-s-4hana-sourcing-and-procurement",
@@ -50712,18 +50695,18 @@
   {
    "name": "Service Manager",
    "org": "OpenText",
-   "id": "14417-D",
-   "type": "Product/Equipment",
-   "url": "https://www.opentext.com/learning-services/learning-paths-service-manager#/",
-   "org_url": "https://www.opentext.com/"
-  },
-  {
-   "name": "Service Manager",
-   "org": "OpenText",
    "id": "12639-D",
    "type": "Product/Equipment",
    "url": "https://www.opentext.com/learning-services/learning-paths-service-manager#/",
    "org_url": "https://www.opentext.com/?o=mf"
+  },
+  {
+   "name": "Service Manager",
+   "org": "OpenText",
+   "id": "14417-D",
+   "type": "Product/Equipment",
+   "url": "https://www.opentext.com/learning-services/learning-paths-service-manager#/",
+   "org_url": "https://www.opentext.com/"
   },
   {
    "name": "Service Manager for Admins Certified",
@@ -52598,16 +52581,16 @@
   {
    "name": "Subspecialty Certification in Mohs Micrographic Surgery",
    "org": "American Osteopathic Board of Dermatology",
-   "id": "14379-A",
-   "type": "Core",
+   "id": "14388-C",
+   "type": "Specialty",
    "url": "https://certification.osteopathic.org/dermatology/certification-process/mohs-micrographic-surgery/",
    "org_url": "https://certification.osteopathic.org/"
   },
   {
    "name": "Subspecialty Certification in Mohs Micrographic Surgery",
    "org": "American Osteopathic Board of Dermatology",
-   "id": "14388-C",
-   "type": "Specialty",
+   "id": "14379-A",
+   "type": "Core",
    "url": "https://certification.osteopathic.org/dermatology/certification-process/mohs-micrographic-surgery/",
    "org_url": "https://certification.osteopathic.org/"
   },
@@ -53380,18 +53363,18 @@
   {
    "name": "Thermoplastic Systems Installer",
    "org": "National Roofing Contractors Association",
-   "id": "14220-A",
+   "id": "14220-C",
    "acronym": "TSI",
-   "type": "Core",
+   "type": "Specialty",
    "url": "https://nrca.net/procertification/certifications/thermoplastic-systems-installer",
    "org_url": "https://www.nrca.net/"
   },
   {
    "name": "Thermoplastic Systems Installer",
    "org": "National Roofing Contractors Association",
-   "id": "14220-C",
+   "id": "14220-A",
    "acronym": "TSI",
-   "type": "Specialty",
+   "type": "Core",
    "url": "https://nrca.net/procertification/certifications/thermoplastic-systems-installer",
    "org_url": "https://www.nrca.net/"
   },
@@ -54346,10 +54329,10 @@
   {
    "name": "Unified Cloud Management",
    "org": "VMWare",
-   "id": "11313-D",
-   "acronym": "VCAP-CMA",
+   "id": "11323-D",
+   "acronym": "VCDX-CMA",
    "type": "Product/Equipment",
-   "url": "https://www.vmware.com/products/cloud-infrastructure/vmware-cloud-foundation",
+   "url": "https://www.vmware.com/products",
    "org_url": "https://www.vmware.com/"
   },
   {
@@ -54363,10 +54346,10 @@
   {
    "name": "Unified Cloud Management",
    "org": "VMWare",
-   "id": "11323-D",
-   "acronym": "VCDX-CMA",
+   "id": "11313-D",
+   "acronym": "VCAP-CMA",
    "type": "Product/Equipment",
-   "url": "https://www.vmware.com/products",
+   "url": "https://www.vmware.com/products/cloud-infrastructure/vmware-cloud-foundation",
    "org_url": "https://www.vmware.com/"
   },
   {
@@ -54876,15 +54859,6 @@
   {
    "name": "VMware Certified Professional - Cloud Management and Automation 2022",
    "org": "VMWare",
-   "id": "11325-D",
-   "acronym": "VCP-CMA",
-   "type": "Product/Equipment",
-   "url": "https://www.vmware.com/products",
-   "org_url": "https://www.vmware.com/"
-  },
-  {
-   "name": "VMware Certified Professional - Cloud Management and Automation 2022",
-   "org": "VMWare",
    "id": "10960-D",
    "acronym": "VCP-CMA",
    "type": "Product/Equipment",
@@ -54898,6 +54872,15 @@
    "acronym": "VCP-CMA",
    "type": "Product/Equipment",
    "url": "https://www.broadcom.com/support/education/vmware/certification/vcp-cma",
+   "org_url": "https://www.vmware.com/"
+  },
+  {
+   "name": "VMware Certified Professional - Cloud Management and Automation 2022",
+   "org": "VMWare",
+   "id": "11325-D",
+   "acronym": "VCP-CMA",
+   "type": "Product/Equipment",
+   "url": "https://www.vmware.com/products",
    "org_url": "https://www.vmware.com/"
   },
   {

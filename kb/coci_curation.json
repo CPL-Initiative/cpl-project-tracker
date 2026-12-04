@@ -1,8 +1,8 @@
 {
   "_about": "Human curation overlay for the COCI staging KB. Git-canonical and reviewable. Synced from the Supabase kb_curation table by kb/_apply_curation.py, then applied on top of the AI-drafted coci_* files by excel_to_dashboard.py (export_unified_courses) so curation is regen-safe. Keyed by course_id (M-ID / UC cluster / C-ID). Does NOT touch curated common_courses.json / course_crosswalk.json.",
   "_synced_from": "Supabase project hvuwhnbuahrtptokpqfh, table public.kb_curation",
-  "_synced_at": "2026-12-03T06:33:59Z",
-  "count": 31196,
+  "_synced_at": "2026-12-04T06:24:45Z",
+  "count": 31203,
   "curations": {
     "AF M10AA": {
       "merge_into": "AFXX M1001",
@@ -33563,6 +33563,16 @@
       "merge_into": "PEDS M1029",
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
+    },
+    "CN:CCC000580069": {
+      "merge_into": "KINE M1801",
+      "reviewed_by": "sam-rulings-s769@bot",
+      "reviewed_at": "2026-12-03T15:43:00+00:00"
+    },
+    "CN:CCC000580917": {
+      "merge_into": "KINE M1801",
+      "reviewed_by": "sam-rulings-s769@bot",
+      "reviewed_at": "2026-12-03T15:43:00+00:00"
     },
     "CN:CCC000581538": {
       "merge_into": "PEDS M1029",
@@ -111178,6 +111188,11 @@
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
+    "KINE M1108": {
+      "discipline": "Health",
+      "reviewed_by": "sam-rulings-s769@bot",
+      "reviewed_at": "2026-12-03T15:37:00+00:00"
+    },
     "KINE M1109": {
       "unified_title": "Aerobic Strength Conditioning",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -112957,6 +112972,11 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00",
       "unified_title": "Care and Prevention of Athletic Injuries"
     },
+    "KINE M1205": {
+      "discipline": "Kinesiology",
+      "reviewed_by": "sam-rulings-s769@bot",
+      "reviewed_at": "2026-12-03T15:37:00+00:00"
+    },
     "KINE M1206": {
       "unified_title": "Futsal 2 (Indoor Soccer)",
       "reviewed_by": "automerge-v1@bot",
@@ -113192,9 +113212,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "KINE M1282": {
-      "unified_title": "Advanced Core Balance and Fitness",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Kinesiology",
+      "reviewed_by": "sam-rulings-s769@bot",
+      "reviewed_at": "2026-12-03T15:37:00+00:00",
+      "unified_title": "Advanced Core Balance and Fitness"
     },
     "KINE M1283": {
       "merge_into": "KINE M1655",
@@ -116137,6 +116158,11 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "KINE M1427": {
+      "discipline": "Kinesiology",
+      "reviewed_by": "sam-rulings-s769@bot",
+      "reviewed_at": "2026-12-03T15:37:00+00:00"
+    },
     "KINE M1432": {
       "unified_title": "Theory of Coaching Sports",
       "reviewed_by": "automerge-v1@bot",
@@ -116268,14 +116294,16 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "KINE M1470": {
-      "unified_title": "Introduction to CPR and First Aid for Coaches",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Health",
+      "reviewed_by": "sam-rulings-s769@bot",
+      "reviewed_at": "2026-12-03T15:37:00+00:00",
+      "unified_title": "Introduction to CPR and First Aid for Coaches"
     },
     "KINE M1476": {
-      "unified_title": "CPR, First Aid, and Emergencies",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "discipline": "Health",
+      "reviewed_by": "sam-rulings-s769@bot",
+      "reviewed_at": "2026-12-03T15:37:00+00:00",
+      "unified_title": "CPR, First Aid, and Emergencies"
     },
     "KINE M1477": {
       "unified_title": "Aikido - Beginning",
@@ -116670,6 +116698,11 @@
         "at": "2026-11-09T21:44:21.30194+00:00"
       }
     },
+    "KINE M1519": {
+      "discipline": "Kinesiology",
+      "reviewed_by": "sam-rulings-s769@bot",
+      "reviewed_at": "2026-12-03T15:37:00+00:00"
+    },
     "KINE M1520": {
       "unified_title": "Ethics in Sports",
       "reviewed_by": "automerge-v1@bot",
@@ -116722,9 +116755,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "KINE M1542": {
-      "unified_title": "Athletic Training: Injury Prevention, Evaluation and Care",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Kinesiology",
+      "reviewed_by": "sam-rulings-s769@bot",
+      "reviewed_at": "2026-12-03T15:37:00+00:00",
+      "unified_title": "Athletic Training: Injury Prevention, Evaluation and Care"
     },
     "KINE M1549": {
       "unified_title": "Psychology of Specific Athletic Competition - Minimal Contact",
@@ -117341,9 +117375,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "KINE M1736": {
-      "unified_title": "Personal Trainer Health Fitness Instructor",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Kinesiology",
+      "reviewed_by": "sam-rulings-s769@bot",
+      "reviewed_at": "2026-12-03T15:37:00+00:00",
+      "unified_title": "Personal Trainer Health Fitness Instructor"
     },
     "KINE M1737": {
       "merge_into": "KINE M1735",
@@ -117503,6 +117538,11 @@
       "unified_title": "Yoga Pedagogy Research 2",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "KINE M1801": {
+      "discipline": "Kinesiology",
+      "reviewed_by": "sam-rulings-s769@bot",
+      "reviewed_at": "2026-12-03T15:37:00+00:00"
     },
     "KINE M1802": {
       "unified_title": "Intermediate Weight Lifting and Weight Training",
@@ -117794,9 +117834,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "KINE M1883": {
-      "unified_title": "Theories & Techniques of Coaching Sports",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Kinesiology",
+      "reviewed_by": "sam-rulings-s769@bot",
+      "reviewed_at": "2026-12-03T15:37:00+00:00",
+      "unified_title": "Theories & Techniques of Coaching Sports"
     },
     "KINE M1884": {
       "unified_title": "Meditation, Mindfulness and Self-Compassion",
@@ -118090,9 +118131,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "KINE M1956": {
-      "unified_title": "Functional Fitness Training Modes",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Kinesiology",
+      "reviewed_by": "sam-rulings-s769@bot",
+      "reviewed_at": "2026-12-03T15:37:00+00:00",
+      "unified_title": "Functional Fitness Training Modes"
     },
     "KINE M1957": {
       "unified_title": "Intermediate Kickboxing for Fitness",
@@ -118413,9 +118455,10 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "KINE M9001": {
-      "unified_title": "Advanced CPR and AED",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Health",
+      "reviewed_by": "sam-rulings-s769@bot",
+      "reviewed_at": "2026-12-03T15:37:00+00:00",
+      "unified_title": "Advanced CPR and AED"
     },
     "KINE M9002": {
       "merge_into": "KINE M9020",
@@ -118469,9 +118512,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "KINE M9026": {
-      "unified_title": "Aquatic First Aid/CPR/AED for Lifeguard Rescue Non-Credit",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "discipline": "Health",
+      "reviewed_by": "sam-rulings-s769@bot",
+      "reviewed_at": "2026-12-03T15:37:00+00:00",
+      "unified_title": "Aquatic First Aid/CPR/AED for Lifeguard Rescue Non-Credit"
     },
     "KINE M9027": {
       "unified_title": "Sports Med Facility Operations & Emerg Mgmt- Non Contact",

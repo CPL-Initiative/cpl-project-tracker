@@ -3,19 +3,20 @@
  "_rule": "A person's save wins over the catalog, the subject map and any recommendation (r-subject-save-path-kb-curation-sam-2026-11-22). Precedence for a college's code and band: its decision, then a statewide filing, then the subject map, then a recommendation. A credit decision reads the code's credit courses only; whole reads a code COCI lists no course under; nc:<slug> reads the code's noncredit courses in that COCI noncredit category only.",
  "statewide_read": true,
  "totals": {
-  "decisions": 578,
+  "decisions": 635,
   "by_band": {
-   "credit": 74,
-   "nc:citizenship-for-immigrants": 14,
-   "nc:courses-for-older-adults": 77,
+   "credit": 80,
+   "nc:citizenship-for-immigrants": 16,
+   "nc:courses-for-older-adults": 81,
    "nc:courses-for-persons-with-substantial-disabilities": 25,
-   "nc:elementary-and-secondary-basic-skills": 154,
-   "nc:english-as-a-second-language-esl": 50,
-   "nc:health-and-safety": 9,
+   "nc:elementary-and-secondary-basic-skills": 169,
+   "nc:english-as-a-second-language-esl": 56,
+   "nc:health-and-safety": 11,
    "nc:home-economics": 7,
-   "nc:parenting": 13,
-   "nc:short-term-vocational": 154,
-   "whole": 1
+   "nc:parenting": 14,
+   "nc:short-term-vocational": 171,
+   "nc:uncategorized": 1,
+   "whole": 4
   },
   "colleges": 99,
   "statewide": 1320,
@@ -24,6 +25,18 @@
  },
  "decisions": [
   {
+   "key": "SUBJ:allan_hancock|COM SCI|nc:uncategorized",
+   "college": "allan_hancock",
+   "code": "COM SCI",
+   "band": "nc:uncategorized",
+   "local_title": "Computer Science",
+   "common_code": null,
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
+  },
+  {
    "key": "SUBJ:allan_hancock|EDUN|nc:short-term-vocational",
    "college": "allan_hancock",
    "code": "EDUN",
@@ -31,6 +44,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -42,6 +56,7 @@
    "local_title": null,
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -53,6 +68,7 @@
    "local_title": null,
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -64,8 +80,45 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:allan_hancock|GEOGR|credit",
+   "college": "allan_hancock",
+   "code": "GEOGR",
+   "band": "credit",
+   "local_title": null,
+   "common_code": "GEOG",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-03"
+  },
+  {
+   "key": "SUBJ:allan_hancock|HUMAN|credit",
+   "college": "allan_hancock",
+   "code": "HUMAN",
+   "band": "credit",
+   "local_title": null,
+   "common_code": "COUN",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-03"
+  },
+  {
+   "key": "SUBJ:allan_hancock|NESL|nc:english-as-a-second-language-esl",
+   "college": "allan_hancock",
+   "code": "NESL",
+   "band": "nc:english-as-a-second-language-esl",
+   "local_title": "Noncredit ESL",
+   "common_code": "ESLN",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
   },
   {
    "key": "SUBJ:allan_hancock|PHTO|credit",
@@ -75,6 +128,7 @@
    "local_title": null,
    "common_code": "PHOT",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -86,6 +140,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -97,6 +152,7 @@
    "local_title": null,
    "common_code": "MULT",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -108,6 +164,7 @@
    "local_title": null,
    "common_code": "FTVE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -119,6 +176,7 @@
    "local_title": null,
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -130,8 +188,21 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:bakersfield|ART|credit",
+   "college": "bakersfield",
+   "code": "ART",
+   "band": "credit",
+   "local_title": null,
+   "common_code": "ARTS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-03"
   },
   {
    "key": "SUBJ:bakersfield|BSAD|credit",
@@ -141,6 +212,7 @@
    "local_title": null,
    "common_code": "BUSI",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -152,6 +224,7 @@
    "local_title": null,
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -163,6 +236,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -174,6 +248,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -185,6 +260,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -196,6 +272,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -207,6 +284,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -218,6 +296,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -229,6 +308,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -240,6 +320,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -251,6 +332,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -262,6 +344,7 @@
    "local_title": null,
    "common_code": "MULT",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -273,6 +356,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -284,6 +368,7 @@
    "local_title": null,
    "common_code": "DSPN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -295,6 +380,7 @@
    "local_title": null,
    "common_code": "PARN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -306,6 +392,7 @@
    "local_title": null,
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -317,6 +404,7 @@
    "local_title": null,
    "common_code": null,
    "not_a_subject": true,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-27T15:02:58."
   },
@@ -328,6 +416,7 @@
    "local_title": "Anatomy and Physiology",
    "common_code": "BIOL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-22T04:45:03."
   },
@@ -339,6 +428,7 @@
    "local_title": "Access Learning",
    "common_code": "DSPS",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-22T04:45:03."
   },
@@ -350,6 +440,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-23T18:35:46."
   },
@@ -361,6 +452,7 @@
    "local_title": null,
    "common_code": "DSPN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-23T18:35:50."
   },
@@ -372,6 +464,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-23T18:35:28."
   },
@@ -383,6 +476,7 @@
    "local_title": null,
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-23T18:35:40."
   },
@@ -394,6 +488,7 @@
    "local_title": null,
    "common_code": "HLSN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-23T18:35:56."
   },
@@ -405,6 +500,7 @@
    "local_title": "Adult Education",
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-22T14:22:11."
   },
@@ -416,6 +512,7 @@
    "local_title": "Africana Studies",
    "common_code": "ETHS",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-22T04:45:03."
   },
@@ -427,6 +524,7 @@
    "local_title": "Anatomy and Physiology",
    "common_code": "BIOL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-22T04:45:03."
   },
@@ -438,6 +536,7 @@
    "local_title": "Asian American Studies",
    "common_code": "ETHS",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-22T04:45:03."
   },
@@ -449,6 +548,7 @@
    "local_title": "Athletics",
    "common_code": "KINE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-22T04:45:03."
   },
@@ -460,6 +560,7 @@
    "local_title": "Business Administration",
    "common_code": "BUSI",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-22T04:45:03."
   },
@@ -471,6 +572,7 @@
    "local_title": "Business Communications Office Technology",
    "common_code": "BSOT",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-22T04:45:03."
   },
@@ -482,6 +584,7 @@
    "local_title": "Biotechnology",
    "common_code": "BIOT",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-22T04:45:03."
   },
@@ -493,6 +596,7 @@
    "local_title": "Culinary Arts",
    "common_code": "CULN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-22T04:45:03."
   },
@@ -504,6 +608,7 @@
    "local_title": "Child Development/Early Childhood",
    "common_code": "CDEV",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-22T04:45:03."
   },
@@ -515,6 +620,7 @@
    "local_title": "Child Development/Infant Toddler",
    "common_code": "CDEV",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-22T04:45:03."
   },
@@ -526,6 +632,7 @@
    "local_title": "Child Development/Special Education",
    "common_code": "CDEV",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-22T04:45:03."
   },
@@ -537,6 +644,7 @@
    "local_title": "Education",
    "common_code": "EDUC",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-22T04:45:03."
   },
@@ -548,6 +656,7 @@
    "local_title": "Educational Technology",
    "common_code": "EDTC",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-22T04:45:03."
   },
@@ -559,6 +668,7 @@
    "local_title": "Electrical Apprenticeship",
    "common_code": "ELEC",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-22T04:45:03."
   },
@@ -570,6 +680,7 @@
    "local_title": "English as a Second Language",
    "common_code": "ESOL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-23T08:57:51."
   },
@@ -581,6 +692,7 @@
    "local_title": "Engineering Technology",
    "common_code": "ENGT",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-22T04:45:03."
   },
@@ -592,6 +704,7 @@
    "local_title": "Health Education",
    "common_code": "HLTH",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-22T04:45:03."
   },
@@ -603,6 +716,7 @@
    "local_title": "Journalism and Multimedia Studies",
    "common_code": "JOUR",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-22T04:45:03."
   },
@@ -614,6 +728,7 @@
    "local_title": "Korean",
    "common_code": "FLNG",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-22T04:45:03."
   },
@@ -625,6 +740,7 @@
    "local_title": "Microbiology",
    "common_code": "BIOL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-22T04:45:03."
   },
@@ -636,6 +752,7 @@
    "local_title": "Native American and Indigenous Studies",
    "common_code": "ETHA",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-22T04:45:03."
   },
@@ -647,6 +764,7 @@
    "local_title": "Nursing",
    "common_code": "NRSR",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-22T04:45:03."
   },
@@ -658,6 +776,7 @@
    "local_title": "Physical Education",
    "common_code": "KINE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-22T04:45:03."
   },
@@ -669,6 +788,7 @@
    "local_title": "Pharmacy Technician",
    "common_code": "PHMT",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-22T04:45:03."
   },
@@ -680,6 +800,7 @@
    "local_title": "Political Science",
    "common_code": "POLS",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-23T08:58:42."
   },
@@ -691,6 +812,7 @@
    "local_title": "Physical Science",
    "common_code": "PHSC",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-22T04:45:03."
   },
@@ -702,6 +824,7 @@
    "local_title": "Speech-Language Pathology",
    "common_code": "SLPA",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-22T04:45:03."
   },
@@ -713,6 +836,7 @@
    "local_title": "Theatre Arts",
    "common_code": "THTR",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-22T04:45:03."
   },
@@ -724,6 +848,7 @@
    "local_title": "Women's and Gender Studies",
    "common_code": "WMST",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-22T04:45:03."
   },
@@ -735,6 +860,7 @@
    "local_title": "Zoology",
    "common_code": "BIOL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-22T04:45:03."
   },
@@ -746,6 +872,7 @@
    "local_title": "Administration of Justice",
    "common_code": null,
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-26T16:25:48."
   },
@@ -757,6 +884,7 @@
    "local_title": "Business Office Technology",
    "common_code": null,
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-27T15:06:10."
   },
@@ -768,6 +896,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -779,6 +908,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -790,6 +920,7 @@
    "local_title": "Emergency Medical Technician",
    "common_code": null,
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-27T15:11:42."
   },
@@ -801,6 +932,7 @@
    "local_title": null,
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -812,6 +944,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -823,6 +956,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -834,6 +968,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -845,6 +980,7 @@
    "local_title": "Physical Education Activity",
    "common_code": null,
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-26T16:26:30."
   },
@@ -856,6 +992,7 @@
    "local_title": null,
    "common_code": null,
    "not_a_subject": true,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-27T19:12:45."
   },
@@ -867,6 +1004,7 @@
    "local_title": null,
    "common_code": null,
    "not_a_subject": true,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-27T19:12:49."
   },
@@ -878,6 +1016,7 @@
    "local_title": null,
    "common_code": null,
    "not_a_subject": true,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-27T19:12:50."
   },
@@ -889,6 +1028,7 @@
    "local_title": null,
    "common_code": null,
    "not_a_subject": true,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-27T19:12:51."
   },
@@ -900,6 +1040,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -911,6 +1052,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -922,6 +1064,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -933,6 +1076,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -944,6 +1088,7 @@
    "local_title": null,
    "common_code": "PHOT",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -955,8 +1100,57 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:city_of_san_francisco|ESLB|nc:english-as-a-second-language-esl",
+   "college": "city_of_san_francisco",
+   "code": "ESLB",
+   "band": "nc:english-as-a-second-language-esl",
+   "local_title": "English as a Second Language (Noncredit)",
+   "common_code": "ESLN",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
+  },
+  {
+   "key": "SUBJ:city_of_san_francisco|ESLC|nc:citizenship-for-immigrants",
+   "college": "city_of_san_francisco",
+   "code": "ESLC",
+   "band": "nc:citizenship-for-immigrants",
+   "local_title": "ESL Citizenship",
+   "common_code": "CTZN",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
+  },
+  {
+   "key": "SUBJ:city_of_san_francisco|ESLF|nc:english-as-a-second-language-esl",
+   "college": "city_of_san_francisco",
+   "code": "ESLF",
+   "band": "nc:english-as-a-second-language-esl",
+   "local_title": "English as a Second Language (Noncredit)",
+   "common_code": "ESLN",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
+  },
+  {
+   "key": "SUBJ:city_of_san_francisco|ESLV|nc:english-as-a-second-language-esl",
+   "college": "city_of_san_francisco",
+   "code": "ESLV",
+   "band": "nc:english-as-a-second-language-esl",
+   "local_title": "English as a Second Language (Noncredit)",
+   "common_code": "ESLN",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
   },
   {
    "key": "SUBJ:city_of_san_francisco|LACR|nc:short-term-vocational",
@@ -966,6 +1160,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -974,9 +1169,10 @@
    "college": "city_of_san_francisco",
    "code": "LIS",
    "band": "nc:elementary-and-secondary-basic-skills",
-   "local_title": null,
+   "local_title": "Library Information Science",
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -988,6 +1184,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -999,6 +1196,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -1010,6 +1208,7 @@
    "local_title": "Anthropology",
    "common_code": "ANTH",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-23T08:59:05."
   },
@@ -1021,6 +1220,7 @@
    "local_title": "Child Development",
    "common_code": "PARN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-23T15:08:12."
   },
@@ -1032,6 +1232,7 @@
    "local_title": "Work Experience Education (Formerly (Cotr) Cooperative Work Experience",
    "common_code": "WEXP",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-23T15:19:02."
   },
@@ -1043,6 +1244,7 @@
    "local_title": "Data Science",
    "common_code": "COMP",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-23T15:12:56."
   },
@@ -1054,6 +1256,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1065,6 +1268,7 @@
    "local_title": null,
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1076,6 +1280,7 @@
    "local_title": null,
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1087,6 +1292,7 @@
    "local_title": null,
    "common_code": "DSPN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -1098,6 +1304,7 @@
    "local_title": null,
    "common_code": "HLTH",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -1109,6 +1316,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -1117,20 +1325,46 @@
    "college": "college_of_marin",
    "code": "ESBS",
    "band": "nc:elementary-and-secondary-basic-skills",
-   "local_title": null,
+   "local_title": "Basic Skills (Noncredit)",
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:college_of_marin|ESLV|nc:english-as-a-second-language-esl",
+   "college": "college_of_marin",
+   "code": "ESLV",
+   "band": "nc:english-as-a-second-language-esl",
+   "local_title": "English as a Second Language Noncredit",
+   "common_code": "ESOL",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-03"
+  },
+  {
+   "key": "SUBJ:college_of_marin|H ED|credit",
+   "college": "college_of_marin",
+   "code": "H ED",
+   "band": "credit",
+   "local_title": null,
+   "common_code": "ATTR",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-03"
   },
   {
    "key": "SUBJ:college_of_marin|PEN|nc:courses-for-persons-with-substantial-disabilities",
    "college": "college_of_marin",
    "code": "PEN",
    "band": "nc:courses-for-persons-with-substantial-disabilities",
-   "local_title": null,
+   "local_title": "Physical Education (Noncredit)",
    "common_code": "DSPN",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1139,9 +1373,10 @@
    "college": "college_of_marin",
    "code": "VOCH",
    "band": "nc:short-term-vocational",
-   "local_title": null,
+   "local_title": "Vocational Hospitality",
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1153,6 +1388,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -1164,6 +1400,7 @@
    "local_title": null,
    "common_code": "MULT",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -1175,6 +1412,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1186,8 +1424,21 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:college_of_the_canyons|NC.BUS|nc:short-term-vocational",
+   "college": "college_of_the_canyons",
+   "code": "NC.BUS",
+   "band": "nc:short-term-vocational",
+   "local_title": "Business",
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
   },
   {
    "key": "SUBJ:college_of_the_canyons|NC.CIAC|nc:short-term-vocational",
@@ -1197,6 +1448,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1208,6 +1460,7 @@
    "local_title": null,
    "common_code": "CTZN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1219,6 +1472,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1230,6 +1484,7 @@
    "local_title": null,
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -1241,8 +1496,21 @@
    "local_title": null,
    "common_code": "DSPN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:college_of_the_canyons|NC.HLTH|nc:short-term-vocational",
+   "college": "college_of_the_canyons",
+   "code": "NC.HLTH",
+   "band": "nc:short-term-vocational",
+   "local_title": "Health",
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
   },
   {
    "key": "SUBJ:college_of_the_canyons|NC.MATH|nc:elementary-and-secondary-basic-skills",
@@ -1252,6 +1520,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1263,6 +1532,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -1274,6 +1544,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1285,6 +1556,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1296,6 +1568,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1304,9 +1577,10 @@
    "college": "college_of_the_canyons",
    "code": "NC.TUTR",
    "band": "nc:elementary-and-secondary-basic-skills",
-   "local_title": null,
+   "local_title": "Tutoring",
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1318,6 +1592,7 @@
    "local_title": null,
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1326,9 +1601,10 @@
    "college": "college_of_the_canyons",
    "code": "NC.WATR",
    "band": "nc:short-term-vocational",
-   "local_title": null,
+   "local_title": "Water Technology",
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1340,6 +1616,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1351,6 +1628,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1362,6 +1640,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -1373,6 +1652,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -1384,6 +1664,7 @@
    "local_title": null,
    "common_code": "DSPN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1395,6 +1676,7 @@
    "local_title": null,
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -1406,6 +1688,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -1417,6 +1700,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -1428,6 +1712,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -1439,6 +1724,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1450,6 +1736,7 @@
    "local_title": null,
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1461,6 +1748,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -1472,6 +1760,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1483,6 +1772,7 @@
    "local_title": null,
    "common_code": "CTZN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -1494,6 +1784,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1505,6 +1796,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -1516,6 +1808,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1527,6 +1820,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1538,6 +1832,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1549,6 +1844,7 @@
    "local_title": null,
    "common_code": "CTZN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1560,6 +1856,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1571,6 +1868,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1579,9 +1877,10 @@
    "college": "crafton_hills",
    "code": "READ/N",
    "band": "nc:elementary-and-secondary-basic-skills",
-   "local_title": null,
+   "local_title": "Reading (Noncredit)",
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1590,9 +1889,10 @@
    "college": "crafton_hills",
    "code": "WRIT/N",
    "band": "nc:elementary-and-secondary-basic-skills",
-   "local_title": null,
+   "local_title": "Writing (Noncredit)",
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1604,6 +1904,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1615,6 +1916,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -1626,6 +1928,7 @@
    "local_title": null,
    "common_code": "DSPN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1637,6 +1940,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1648,6 +1952,7 @@
    "local_title": null,
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1659,6 +1964,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1670,6 +1976,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1681,6 +1988,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -1692,6 +2000,7 @@
    "local_title": null,
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -1703,6 +2012,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -1714,6 +2024,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -1725,6 +2036,7 @@
    "local_title": null,
    "common_code": "CTZN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1736,6 +2048,7 @@
    "local_title": null,
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -1747,6 +2060,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1758,6 +2072,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1769,6 +2084,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1780,6 +2096,7 @@
    "local_title": "English as a Second Language",
    "common_code": "ESOL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-23T08:57:51."
   },
@@ -1791,6 +2108,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1802,6 +2120,7 @@
    "local_title": null,
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1813,6 +2132,7 @@
    "local_title": null,
    "common_code": "PARN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1824,6 +2144,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1835,6 +2156,7 @@
    "local_title": null,
    "common_code": "FTVE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -1846,6 +2168,7 @@
    "local_title": null,
    "common_code": null,
    "not_a_subject": true,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-27T15:03:49."
   },
@@ -1857,6 +2180,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1868,28 +2192,79 @@
    "local_title": null,
    "common_code": "DSPN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:glendale_community|AD ST|credit",
+   "college": "glendale_community",
+   "code": "AD ST",
+   "band": "credit",
+   "local_title": "Addiction Studies",
+   "common_code": "COUN",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
+  },
+  {
+   "key": "SUBJ:glendale_community|AMN|nc:citizenship-for-immigrants",
+   "college": "glendale_community",
+   "code": "AMN",
+   "band": "nc:citizenship-for-immigrants",
+   "local_title": "Amnesty",
+   "common_code": "CTZN",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
   },
   {
    "key": "SUBJ:glendale_community|BASIC|nc:home-economics",
    "college": "glendale_community",
    "code": "BASIC",
    "band": "nc:home-economics",
-   "local_title": null,
+   "local_title": "Basic Home Economics",
    "common_code": "HMEN",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:glendale_community|BLS|nc:elementary-and-secondary-basic-skills",
+   "college": "glendale_community",
+   "code": "BLS",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": "Basic Life Skills",
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
+  },
+  {
+   "key": "SUBJ:glendale_community|DSL|nc:elementary-and-secondary-basic-skills",
+   "college": "glendale_community",
+   "code": "DSL",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": "High School Subjects",
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
   },
   {
    "key": "SUBJ:glendale_community|ESLT|nc:english-as-a-second-language-esl",
    "college": "glendale_community",
    "code": "ESLT",
    "band": "nc:english-as-a-second-language-esl",
-   "local_title": null,
+   "local_title": "ESL Testing",
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1901,6 +2276,7 @@
    "local_title": null,
    "common_code": "FTVE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -1909,9 +2285,10 @@
    "college": "glendale_community",
    "code": "HOM",
    "band": "nc:home-economics",
-   "local_title": null,
+   "local_title": "Home Economics",
    "common_code": "HMEN",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1920,9 +2297,10 @@
    "college": "glendale_community",
    "code": "LAW",
    "band": "nc:elementary-and-secondary-basic-skills",
-   "local_title": null,
+   "local_title": "Law",
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1931,9 +2309,10 @@
    "college": "glendale_community",
    "code": "MATHL",
    "band": "nc:elementary-and-secondary-basic-skills",
-   "local_title": null,
+   "local_title": "Mathematics (Noncredit)",
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1942,9 +2321,10 @@
    "college": "glendale_community",
    "code": "NCCS",
    "band": "nc:short-term-vocational",
-   "local_title": null,
+   "local_title": "Computer Science (Noncredit)",
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1953,9 +2333,10 @@
    "college": "glendale_community",
    "code": "NCECT",
    "band": "nc:short-term-vocational",
-   "local_title": null,
+   "local_title": "Electronics Technology (Noncredit)",
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1964,11 +2345,48 @@
    "college": "glendale_community",
    "code": "NCSOT",
    "band": "nc:health-and-safety",
-   "local_title": null,
+   "local_title": "Office Technology (Noncredit)",
    "common_code": "HLSN",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:glendale_community|OBT|nc:short-term-vocational",
+   "college": "glendale_community",
+   "code": "OBT",
+   "band": "nc:short-term-vocational",
+   "local_title": "Office Business Technology",
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
+  },
+  {
+   "key": "SUBJ:glendale_community|OSC|nc:short-term-vocational",
+   "college": "glendale_community",
+   "code": "OSC",
+   "band": "nc:short-term-vocational",
+   "local_title": "Office Skills (Noncredit)",
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
+  },
+  {
+   "key": "SUBJ:glendale_community|PEP|nc:parenting",
+   "college": "glendale_community",
+   "code": "PEP",
+   "band": "nc:parenting",
+   "local_title": "Parent Education",
+   "common_code": "PARN",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
   },
   {
    "key": "SUBJ:glendale_community|RET S|nc:courses-for-older-adults",
@@ -1978,17 +2396,31 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:glendale_community|RUSSIAN|credit",
+   "college": "glendale_community",
+   "code": "RUSSIAN",
+   "band": "credit",
+   "local_title": "Russian",
+   "common_code": "RUSS",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
   },
   {
    "key": "SUBJ:glendale_community|SCIL|nc:elementary-and-secondary-basic-skills",
    "college": "glendale_community",
    "code": "SCIL",
    "band": "nc:elementary-and-secondary-basic-skills",
-   "local_title": null,
+   "local_title": "Life Science (Noncredit)",
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -1997,9 +2429,10 @@
    "college": "glendale_community",
    "code": "SCI",
    "band": "nc:elementary-and-secondary-basic-skills",
-   "local_title": null,
+   "local_title": "Science (Noncredit)",
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2008,9 +2441,10 @@
    "college": "glendale_community",
    "code": "SPECD",
    "band": "nc:courses-for-persons-with-substantial-disabilities",
-   "local_title": null,
+   "local_title": "Special Education",
    "common_code": "DSPN",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2019,9 +2453,10 @@
    "college": "glendale_community",
    "code": "TLADV",
    "band": "nc:home-economics",
-   "local_title": null,
+   "local_title": "Advanced Tailoring",
    "common_code": "HMEN",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2033,6 +2468,7 @@
    "local_title": null,
    "common_code": "MULT",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -2044,6 +2480,7 @@
    "local_title": null,
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -2055,6 +2492,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2066,6 +2504,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2077,6 +2516,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -2088,6 +2528,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2099,6 +2540,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2110,6 +2552,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -2121,6 +2564,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -2132,6 +2576,7 @@
    "local_title": null,
    "common_code": "CTZN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2143,6 +2588,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2154,6 +2600,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2165,6 +2612,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -2176,6 +2624,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -2187,6 +2636,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2198,6 +2648,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2209,6 +2660,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -2220,6 +2672,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2231,6 +2684,7 @@
    "local_title": null,
    "common_code": "HMEN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2242,6 +2696,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -2253,6 +2708,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -2264,6 +2720,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2275,6 +2732,7 @@
    "local_title": null,
    "common_code": "CTZN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2286,6 +2744,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2297,6 +2756,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -2308,6 +2768,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -2319,6 +2780,7 @@
    "local_title": null,
    "common_code": "PARN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2330,6 +2792,7 @@
    "local_title": null,
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2341,6 +2804,7 @@
    "local_title": "English as a Second Language",
    "common_code": "ESOL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-23T08:57:51."
   },
@@ -2352,6 +2816,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2363,6 +2828,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2374,6 +2840,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2385,6 +2852,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -2396,6 +2864,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2407,6 +2876,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2418,6 +2888,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2429,6 +2900,7 @@
    "local_title": null,
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -2440,6 +2912,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2451,6 +2924,7 @@
    "local_title": null,
    "common_code": "PARN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2462,6 +2936,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2473,6 +2948,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2484,6 +2960,7 @@
    "local_title": null,
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2495,6 +2972,7 @@
    "local_title": "English as a Second Language",
    "common_code": "ESOL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-23T08:57:51."
   },
@@ -2506,6 +2984,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2517,6 +2996,7 @@
    "local_title": null,
    "common_code": "PARN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2528,6 +3008,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2539,6 +3020,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2550,6 +3032,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2561,6 +3044,7 @@
    "local_title": null,
    "common_code": "PARN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2572,6 +3056,7 @@
    "local_title": null,
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -2583,6 +3068,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2594,6 +3080,7 @@
    "local_title": "Older Adults",
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-26T17:06:54."
   },
@@ -2605,6 +3092,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2613,9 +3101,10 @@
    "college": "los_angeles_southwest",
    "code": "BASIC SKILLS",
    "band": "nc:elementary-and-secondary-basic-skills",
-   "local_title": null,
+   "local_title": "Basic Skills",
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2627,6 +3116,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2638,6 +3128,7 @@
    "local_title": null,
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2649,6 +3140,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2660,6 +3152,7 @@
    "local_title": null,
    "common_code": "PARN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2671,6 +3164,7 @@
    "local_title": "Political Science",
    "common_code": "POLS",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-23T08:58:42."
   },
@@ -2682,8 +3176,33 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:los_angeles_trade_technical|DEISLTK|whole",
+   "college": "los_angeles_trade_technical",
+   "code": "DEISLTK",
+   "band": "whole",
+   "local_title": "Diesel and Related Technology",
+   "common_code": "DIES",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
+  },
+  {
+   "key": "SUBJ:los_angeles_trade_technical|DIESEL|whole",
+   "college": "los_angeles_trade_technical",
+   "code": "DIESEL",
+   "band": "whole",
+   "local_title": "Diesel and Related Technology",
+   "common_code": "DIES",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
   },
   {
    "key": "SUBJ:los_angeles_trade_technical|ESL NC|nc:english-as-a-second-language-esl",
@@ -2693,6 +3212,7 @@
    "local_title": null,
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -2704,8 +3224,21 @@
    "local_title": null,
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:los_angeles_trade_technical|HLTHHOC|whole",
+   "college": "los_angeles_trade_technical",
+   "code": "HLTHHOC",
+   "band": "whole",
+   "local_title": "Health Occupations",
+   "common_code": "HTEC",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
   },
   {
    "key": "SUBJ:los_angeles_trade_technical|SGNGRPH|credit",
@@ -2715,6 +3248,7 @@
    "local_title": null,
    "common_code": "GFCD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -2726,6 +3260,7 @@
    "local_title": null,
    "common_code": "GFCD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -2737,6 +3272,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2748,6 +3284,7 @@
    "local_title": null,
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2759,6 +3296,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2770,6 +3308,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2781,6 +3320,7 @@
    "local_title": null,
    "common_code": "PARN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2792,6 +3332,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2803,6 +3344,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2814,6 +3356,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2825,6 +3368,7 @@
    "local_title": null,
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2836,6 +3380,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2847,6 +3392,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2858,6 +3404,7 @@
    "local_title": null,
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -2869,6 +3416,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2880,6 +3428,7 @@
    "local_title": null,
    "common_code": "DSPN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2891,6 +3440,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2902,6 +3452,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2913,6 +3464,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2924,6 +3476,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2935,6 +3488,7 @@
    "local_title": null,
    "common_code": "HLSN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2946,6 +3500,7 @@
    "local_title": null,
    "common_code": "CTZN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2957,6 +3512,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2968,6 +3524,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2979,6 +3536,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -2990,6 +3548,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3001,6 +3560,7 @@
    "local_title": null,
    "common_code": "HMEN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3012,6 +3572,7 @@
    "local_title": null,
    "common_code": "DSPN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3023,6 +3584,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3034,6 +3596,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3045,6 +3608,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3053,20 +3617,34 @@
    "college": "miracosta",
    "code": "HSAGT",
    "band": "nc:elementary-and-secondary-basic-skills",
-   "local_title": null,
+   "local_title": "Adult High School Government",
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:miracosta|HSECN|nc:elementary-and-secondary-basic-skills",
+   "college": "miracosta",
+   "code": "HSECN",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": "Adult High School Economics",
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
   },
   {
    "key": "SUBJ:miracosta|HSENG|nc:elementary-and-secondary-basic-skills",
    "college": "miracosta",
    "code": "HSENG",
    "band": "nc:elementary-and-secondary-basic-skills",
-   "local_title": null,
+   "local_title": "Adult High School English",
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -3075,9 +3653,10 @@
    "college": "miracosta",
    "code": "HSETHN",
    "band": "nc:elementary-and-secondary-basic-skills",
-   "local_title": null,
+   "local_title": "Adult High School Ethnic Studies",
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3086,22 +3665,168 @@
    "college": "miracosta",
    "code": "HSIFA",
    "band": "nc:elementary-and-secondary-basic-skills",
-   "local_title": null,
+   "local_title": "Adult High School Fine Arts",
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:miracosta|HSMTH|nc:elementary-and-secondary-basic-skills",
+   "college": "miracosta",
+   "code": "HSMTH",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": "Adult High School Math",
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
   },
   {
    "key": "SUBJ:miracosta|HSSCI|nc:elementary-and-secondary-basic-skills",
    "college": "miracosta",
    "code": "HSSCI",
    "band": "nc:elementary-and-secondary-basic-skills",
-   "local_title": null,
+   "local_title": "Adult High School Science",
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:miracosta|HSUSH|nc:elementary-and-secondary-basic-skills",
+   "college": "miracosta",
+   "code": "HSUSH",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": "Adult High School U.S. History",
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
+  },
+  {
+   "key": "SUBJ:miracosta|HSWFP|nc:short-term-vocational",
+   "college": "miracosta",
+   "code": "HSWFP",
+   "band": "nc:short-term-vocational",
+   "local_title": "Adult High School Workforce Preparation",
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
+  },
+  {
+   "key": "SUBJ:miracosta|HSWHG|nc:elementary-and-secondary-basic-skills",
+   "college": "miracosta",
+   "code": "HSWHG",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": "Adult High School World History and Geography",
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
+  },
+  {
+   "key": "SUBJ:miracosta|NCABE|nc:elementary-and-secondary-basic-skills",
+   "college": "miracosta",
+   "code": "NCABE",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": "Noncredit Adult Basic Education",
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
+  },
+  {
+   "key": "SUBJ:miracosta|NCART|nc:courses-for-older-adults",
+   "college": "miracosta",
+   "code": "NCART",
+   "band": "nc:courses-for-older-adults",
+   "local_title": "Noncredit Art",
+   "common_code": "OLAD",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
+  },
+  {
+   "key": "SUBJ:miracosta|NCENG|nc:elementary-and-secondary-basic-skills",
+   "college": "miracosta",
+   "code": "NCENG",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": "Noncredit English",
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
+  },
+  {
+   "key": "SUBJ:miracosta|NCHAS|nc:courses-for-older-adults",
+   "college": "miracosta",
+   "code": "NCHAS",
+   "band": "nc:courses-for-older-adults",
+   "local_title": "Noncredit Health and Wellness",
+   "common_code": "OLAD",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
+  },
+  {
+   "key": "SUBJ:miracosta|NCHORT|nc:short-term-vocational",
+   "college": "miracosta",
+   "code": "NCHORT",
+   "band": "nc:short-term-vocational",
+   "local_title": "Noncredit Horticulture",
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
+  },
+  {
+   "key": "SUBJ:miracosta|NCMTH|nc:elementary-and-secondary-basic-skills",
+   "college": "miracosta",
+   "code": "NCMTH",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": "Noncredit Math",
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
+  },
+  {
+   "key": "SUBJ:miracosta|NCNUR|nc:short-term-vocational",
+   "college": "miracosta",
+   "code": "NCNUR",
+   "band": "nc:short-term-vocational",
+   "local_title": "Noncredit Nursing",
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
+  },
+  {
+   "key": "SUBJ:miracosta|NCPSY|nc:courses-for-older-adults",
+   "college": "miracosta",
+   "code": "NCPSY",
+   "band": "nc:courses-for-older-adults",
+   "local_title": "Noncredit Psychology",
+   "common_code": "OLAD",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
   },
   {
    "key": "SUBJ:miracosta|NCVOC|nc:short-term-vocational",
@@ -3111,8 +3836,21 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:miracosta|NCWRT|nc:courses-for-older-adults",
+   "college": "miracosta",
+   "code": "NCWRT",
+   "band": "nc:courses-for-older-adults",
+   "local_title": "Noncredit Writing",
+   "common_code": "OLAD",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
   },
   {
    "key": "SUBJ:mission|NCB|nc:elementary-and-secondary-basic-skills",
@@ -3122,6 +3860,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3133,6 +3872,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3144,6 +3884,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3155,6 +3896,7 @@
    "local_title": null,
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -3166,6 +3908,7 @@
    "local_title": null,
    "common_code": "DSPN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3177,6 +3920,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3188,6 +3932,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3199,6 +3944,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3210,6 +3956,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -3221,6 +3968,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3232,6 +3980,7 @@
    "local_title": null,
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -3243,6 +3992,7 @@
    "local_title": null,
    "common_code": "FTVE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -3254,6 +4004,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -3265,6 +4016,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3276,6 +4028,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -3287,6 +4040,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3298,6 +4052,7 @@
    "local_title": null,
    "common_code": "GFCD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -3309,6 +4064,7 @@
    "local_title": null,
    "common_code": "ARTS",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -3320,6 +4076,7 @@
    "local_title": null,
    "common_code": "CTZN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3331,6 +4088,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -3342,6 +4100,7 @@
    "local_title": "Zoology",
    "common_code": "BIOL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-23T09:04:19."
   },
@@ -3353,6 +4112,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3364,6 +4124,7 @@
    "local_title": null,
    "common_code": "CTZN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3375,6 +4136,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3386,6 +4148,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3397,6 +4160,7 @@
    "local_title": null,
    "common_code": "DSPN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3405,9 +4169,10 @@
    "college": "napa_valley",
    "code": "ABEN",
    "band": "nc:english-as-a-second-language-esl",
-   "local_title": null,
+   "local_title": "Adult Basic Education-Noncredit",
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3416,9 +4181,10 @@
    "college": "napa_valley",
    "code": "AGN",
    "band": "nc:short-term-vocational",
-   "local_title": null,
+   "local_title": "Agriculture-Noncredit",
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3430,17 +4196,31 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:napa_valley|FAMN|nc:short-term-vocational",
+   "college": "napa_valley",
+   "code": "FAMN",
+   "band": "nc:short-term-vocational",
+   "local_title": "Family Studies-Noncredit",
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
   },
   {
    "key": "SUBJ:napa_valley|LRNSNC|nc:elementary-and-secondary-basic-skills",
    "college": "napa_valley",
    "code": "LRNSNC",
    "band": "nc:elementary-and-secondary-basic-skills",
-   "local_title": null,
+   "local_title": "Learning Skills-Noncredit",
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3452,6 +4232,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3463,6 +4244,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3474,6 +4256,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3485,6 +4268,7 @@
    "local_title": null,
    "common_code": "DSPN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3496,6 +4280,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -3504,11 +4289,24 @@
    "college": "north_orange_continuing_education",
    "code": "ACAR",
    "band": "nc:short-term-vocational",
-   "local_title": null,
+   "local_title": "Air Conditioning and Refrigeration",
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:north_orange_continuing_education|ACRT|nc:short-term-vocational",
+   "college": "north_orange_continuing_education",
+   "code": "ACRT",
+   "band": "nc:short-term-vocational",
+   "local_title": "Automotive Technology",
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
   },
   {
    "key": "SUBJ:north_orange_continuing_education|APR|nc:short-term-vocational",
@@ -3518,8 +4316,21 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:north_orange_continuing_education|CCTR|nc:short-term-vocational",
+   "college": "north_orange_continuing_education",
+   "code": "CCTR",
+   "band": "nc:short-term-vocational",
+   "local_title": "Computer Center",
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
   },
   {
    "key": "SUBJ:north_orange_continuing_education|CNED|nc:courses-for-older-adults",
@@ -3529,6 +4340,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3537,11 +4349,24 @@
    "college": "north_orange_continuing_education",
    "code": "CONS",
    "band": "nc:short-term-vocational",
-   "local_title": null,
+   "local_title": "Construction",
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:north_orange_continuing_education|CRPL|nc:short-term-vocational",
+   "college": "north_orange_continuing_education",
+   "code": "CRPL",
+   "band": "nc:short-term-vocational",
+   "local_title": "Career Planning",
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
   },
   {
    "key": "SUBJ:north_orange_continuing_education|DAN|nc:health-and-safety",
@@ -3551,6 +4376,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3562,6 +4388,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3573,6 +4400,7 @@
    "local_title": null,
    "common_code": "DSPN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -3584,6 +4412,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3592,9 +4421,10 @@
    "college": "north_orange_continuing_education",
    "code": "ECE",
    "band": "nc:short-term-vocational",
-   "local_title": null,
+   "local_title": "Early Childhood Education",
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3603,9 +4433,10 @@
    "college": "north_orange_continuing_education",
    "code": "ECNO",
    "band": "nc:courses-for-older-adults",
-   "local_title": null,
+   "local_title": "Economics",
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3617,6 +4448,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -3625,9 +4457,10 @@
    "college": "north_orange_continuing_education",
    "code": "ELEC",
    "band": "nc:short-term-vocational",
-   "local_title": null,
+   "local_title": "Electronics",
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3639,6 +4472,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -3647,9 +4481,10 @@
    "college": "north_orange_continuing_education",
    "code": "ENED",
    "band": "nc:short-term-vocational",
-   "local_title": null,
+   "local_title": "Environmental Education",
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3661,6 +4496,7 @@
    "local_title": null,
    "common_code": "HLSN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3669,9 +4505,10 @@
    "college": "north_orange_continuing_education",
    "code": "FLOR",
    "band": "nc:short-term-vocational",
-   "local_title": null,
+   "local_title": "Floral Design",
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3680,9 +4517,10 @@
    "college": "north_orange_continuing_education",
    "code": "GPHY",
    "band": "nc:elementary-and-secondary-basic-skills",
-   "local_title": null,
+   "local_title": "Geography",
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3691,9 +4529,10 @@
    "college": "north_orange_continuing_education",
    "code": "GUNS",
    "band": "nc:short-term-vocational",
-   "local_title": null,
+   "local_title": "Gunsmithing",
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3705,6 +4544,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3716,8 +4556,21 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:north_orange_continuing_education|LABS|nc:elementary-and-secondary-basic-skills",
+   "college": "north_orange_continuing_education",
+   "code": "LABS",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": "Learning Labs",
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
   },
   {
    "key": "SUBJ:north_orange_continuing_education|MEOC|nc:short-term-vocational",
@@ -3727,6 +4580,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -3735,9 +4589,10 @@
    "college": "north_orange_continuing_education",
    "code": "MOER",
    "band": "nc:short-term-vocational",
-   "local_title": null,
+   "local_title": "Marine Engine Repair",
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3749,6 +4604,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3757,9 +4613,10 @@
    "college": "north_orange_continuing_education",
    "code": "PHSY",
    "band": "nc:elementary-and-secondary-basic-skills",
-   "local_title": null,
+   "local_title": "Philosophy",
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3768,9 +4625,10 @@
    "college": "north_orange_continuing_education",
    "code": "PSYC",
    "band": "nc:home-economics",
-   "local_title": null,
+   "local_title": "Psychology",
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3782,17 +4640,43 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:north_orange_continuing_education|RSST|nc:short-term-vocational",
+   "college": "north_orange_continuing_education",
+   "code": "RSST",
+   "band": "nc:short-term-vocational",
+   "local_title": "Residential Services",
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
+  },
+  {
+   "key": "SUBJ:north_orange_continuing_education|SAFE|nc:health-and-safety",
+   "college": "north_orange_continuing_education",
+   "code": "SAFE",
+   "band": "nc:health-and-safety",
+   "local_title": "Safety",
+   "common_code": "HLSN",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
   },
   {
    "key": "SUBJ:north_orange_continuing_education|SHOP|nc:short-term-vocational",
    "college": "north_orange_continuing_education",
    "code": "SHOP",
    "band": "nc:short-term-vocational",
-   "local_title": null,
+   "local_title": "Shop",
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3804,6 +4688,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -3815,6 +4700,7 @@
    "local_title": null,
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -3826,6 +4712,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3837,6 +4724,7 @@
    "local_title": null,
    "common_code": "ARTS",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -3848,6 +4736,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3859,6 +4748,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3870,6 +4760,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -3881,6 +4772,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3892,6 +4784,7 @@
    "local_title": null,
    "common_code": "CTZN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3903,6 +4796,7 @@
    "local_title": null,
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -3914,6 +4808,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3925,6 +4820,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3936,6 +4832,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3947,6 +4844,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3958,6 +4856,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3969,6 +4868,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3980,6 +4880,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -3991,6 +4892,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4002,6 +4904,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4013,6 +4916,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4024,6 +4928,7 @@
    "local_title": null,
    "common_code": "DSPN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4035,6 +4940,7 @@
    "local_title": null,
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4046,6 +4952,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4057,6 +4964,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4068,6 +4976,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4079,6 +4988,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4090,6 +5000,7 @@
    "local_title": null,
    "common_code": "CTZN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4101,6 +5012,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4112,6 +5024,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4123,6 +5036,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4134,6 +5048,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -4145,6 +5060,7 @@
    "local_title": null,
    "common_code": "PARN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4156,6 +5072,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4167,6 +5084,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4178,6 +5096,7 @@
    "local_title": null,
    "common_code": "MULT",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -4189,6 +5108,7 @@
    "local_title": null,
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -4200,6 +5120,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -4211,6 +5132,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4222,6 +5144,7 @@
    "local_title": null,
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4233,6 +5156,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4244,6 +5168,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4255,6 +5180,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -4266,6 +5192,7 @@
    "local_title": null,
    "common_code": "HLSN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4277,6 +5204,7 @@
    "local_title": null,
    "common_code": "CTZN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4288,6 +5216,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4299,6 +5228,7 @@
    "local_title": null,
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -4310,6 +5240,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4321,6 +5252,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4332,6 +5264,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -4343,6 +5276,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -4354,6 +5288,7 @@
    "local_title": null,
    "common_code": "AVIA",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -4365,6 +5300,7 @@
    "local_title": null,
    "common_code": "FTVE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -4376,6 +5312,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -4387,6 +5324,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -4398,6 +5336,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4409,6 +5348,7 @@
    "local_title": null,
    "common_code": "FTVE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -4420,6 +5360,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4431,6 +5372,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4442,6 +5384,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4453,6 +5396,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4464,6 +5408,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4475,6 +5420,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4486,6 +5432,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4497,6 +5444,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4508,6 +5456,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4519,6 +5468,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4530,6 +5480,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4541,6 +5492,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4552,6 +5504,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4563,6 +5516,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4574,6 +5528,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4585,6 +5540,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4596,6 +5552,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4607,6 +5564,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4618,6 +5576,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4629,6 +5588,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -4640,6 +5600,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -4651,6 +5612,7 @@
    "local_title": null,
    "common_code": "DSPN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -4662,6 +5624,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4673,6 +5636,7 @@
    "local_title": null,
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -4684,6 +5648,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -4695,6 +5660,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4706,6 +5672,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4717,6 +5684,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4725,9 +5693,10 @@
    "college": "san_diego_of_continuing_education",
    "code": "BIOL",
    "band": "nc:elementary-and-secondary-basic-skills",
-   "local_title": null,
+   "local_title": "Biology",
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4739,6 +5708,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4750,6 +5720,7 @@
    "local_title": null,
    "common_code": "HMEN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -4761,6 +5732,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4772,6 +5744,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4780,9 +5753,10 @@
    "college": "san_diego_of_continuing_education",
    "code": "DIES",
    "band": "nc:short-term-vocational",
-   "local_title": null,
+   "local_title": "Diesel Technology",
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4794,6 +5768,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4802,9 +5777,10 @@
    "college": "san_diego_of_continuing_education",
    "code": "ENGE",
    "band": "nc:short-term-vocational",
-   "local_title": null,
+   "local_title": "Engineering",
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4816,6 +5792,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4827,6 +5804,7 @@
    "local_title": null,
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4838,6 +5816,7 @@
    "local_title": null,
    "common_code": "HMEN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -4849,6 +5828,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4860,6 +5840,7 @@
    "local_title": null,
    "common_code": "PARN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -4871,6 +5852,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4882,6 +5864,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -4893,6 +5876,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4904,6 +5888,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4915,6 +5900,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4923,9 +5909,10 @@
    "college": "san_diego_of_continuing_education",
    "code": "MARK",
    "band": "nc:short-term-vocational",
-   "local_title": null,
+   "local_title": "Marketing",
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4937,6 +5924,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4948,6 +5936,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4956,9 +5945,10 @@
    "college": "san_diego_of_continuing_education",
    "code": "OFBA",
    "band": "nc:short-term-vocational",
-   "local_title": null,
+   "local_title": "Office Bilingual",
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4970,6 +5960,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4981,6 +5972,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -4989,9 +5981,10 @@
    "college": "san_diego_of_continuing_education",
    "code": "PHYN",
    "band": "nc:elementary-and-secondary-basic-skills",
-   "local_title": null,
+   "local_title": "Physical Science",
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5003,6 +5996,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5014,6 +6008,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5025,6 +6020,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5036,6 +6032,7 @@
    "local_title": null,
    "common_code": "DSPN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5047,6 +6044,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5058,6 +6056,7 @@
    "local_title": null,
    "common_code": "DSPN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -5069,6 +6068,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5080,6 +6080,7 @@
    "local_title": null,
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -5091,6 +6092,7 @@
    "local_title": null,
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -5102,6 +6104,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -5113,6 +6116,7 @@
    "local_title": null,
    "common_code": "CTZN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5124,6 +6128,7 @@
    "local_title": "English as a Second Language",
    "common_code": "ESOL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-23T08:57:51."
   },
@@ -5135,6 +6140,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -5146,6 +6152,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5157,6 +6164,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5168,6 +6176,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5179,6 +6188,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5190,6 +6200,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5201,6 +6212,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5212,6 +6224,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5223,6 +6236,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5234,6 +6248,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5245,6 +6260,7 @@
    "local_title": null,
    "common_code": "PARN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5256,6 +6272,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5267,6 +6284,7 @@
    "local_title": null,
    "common_code": "DSPN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5278,6 +6296,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -5289,6 +6308,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5300,6 +6320,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5311,6 +6332,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5322,6 +6344,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5333,6 +6356,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -5344,6 +6368,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5355,6 +6380,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5366,6 +6392,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5377,6 +6404,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -5388,6 +6416,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5399,6 +6428,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -5410,6 +6440,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5421,6 +6452,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5432,6 +6464,7 @@
    "local_title": null,
    "common_code": "PARN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -5443,17 +6476,43 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:santa_barbara_city|ENTW|nc:short-term-vocational",
+   "college": "santa_barbara_city",
+   "code": "ENTW",
+   "band": "nc:short-term-vocational",
+   "local_title": "Entrepreneurship Workforce",
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
+  },
+  {
+   "key": "SUBJ:santa_barbara_city|ESLNC|nc:english-as-a-second-language-esl",
+   "college": "santa_barbara_city",
+   "code": "ESLNC",
+   "band": "nc:english-as-a-second-language-esl",
+   "local_title": "ESL Noncredit",
+   "common_code": "ESLN",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
   },
   {
    "key": "SUBJ:santa_barbara_city|ESLN|nc:english-as-a-second-language-esl",
    "college": "santa_barbara_city",
    "code": "ESLN",
    "band": "nc:english-as-a-second-language-esl",
-   "local_title": null,
+   "local_title": "English as a Second Language (Noncredit)",
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5462,11 +6521,36 @@
    "college": "santa_barbara_city",
    "code": "ESLV",
    "band": "nc:english-as-a-second-language-esl",
-   "local_title": null,
+   "local_title": "Vocational ESL",
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:santa_barbara_city|GED|nc:elementary-and-secondary-basic-skills",
+   "college": "santa_barbara_city",
+   "code": "GED",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": "GED",
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
+  },
+  {
+   "key": "SUBJ:santa_barbara_city|HEAL|nc:health-and-safety",
+   "college": "santa_barbara_city",
+   "code": "HEAL",
+   "band": "nc:health-and-safety",
+   "local_title": "Health",
+   "common_code": "HLSN",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
   },
   {
    "key": "SUBJ:santa_barbara_city|HMEC|nc:home-economics",
@@ -5476,6 +6560,7 @@
    "local_title": null,
    "common_code": "HMEN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -5484,9 +6569,10 @@
    "college": "santa_barbara_city",
    "code": "HSCA",
    "band": "nc:elementary-and-secondary-basic-skills",
-   "local_title": null,
+   "local_title": "Adult High School Computer Applications",
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5495,9 +6581,10 @@
    "college": "santa_barbara_city",
    "code": "HSEC",
    "band": "nc:elementary-and-secondary-basic-skills",
-   "local_title": null,
+   "local_title": "Adult High School Economics",
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5506,9 +6593,10 @@
    "college": "santa_barbara_city",
    "code": "HSEN",
    "band": "nc:elementary-and-secondary-basic-skills",
-   "local_title": null,
+   "local_title": "Adult High School English",
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -5517,9 +6605,10 @@
    "college": "santa_barbara_city",
    "code": "HSHE",
    "band": "nc:elementary-and-secondary-basic-skills",
-   "local_title": null,
+   "local_title": "Adult High School Health",
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5528,9 +6617,10 @@
    "college": "santa_barbara_city",
    "code": "HSHI",
    "band": "nc:elementary-and-secondary-basic-skills",
-   "local_title": null,
+   "local_title": "Adult High School History",
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5539,9 +6629,10 @@
    "college": "santa_barbara_city",
    "code": "HSMA",
    "band": "nc:elementary-and-secondary-basic-skills",
-   "local_title": null,
+   "local_title": "Adult High School Math",
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5550,9 +6641,10 @@
    "college": "santa_barbara_city",
    "code": "HSPD",
    "band": "nc:elementary-and-secondary-basic-skills",
-   "local_title": null,
+   "local_title": "Adult High School Personal Development",
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5561,9 +6653,10 @@
    "college": "santa_barbara_city",
    "code": "HSPS",
    "band": "nc:elementary-and-secondary-basic-skills",
-   "local_title": null,
+   "local_title": "Adult High School Political Science",
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5572,9 +6665,10 @@
    "college": "santa_barbara_city",
    "code": "HSSC",
    "band": "nc:elementary-and-secondary-basic-skills",
-   "local_title": null,
+   "local_title": "Adult High School Science",
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -5583,9 +6677,10 @@
    "college": "santa_barbara_city",
    "code": "HSVA",
    "band": "nc:elementary-and-secondary-basic-skills",
-   "local_title": null,
+   "local_title": "Adult High School Visual Arts",
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5594,9 +6689,10 @@
    "college": "santa_barbara_city",
    "code": "HSWH",
    "band": "nc:elementary-and-secondary-basic-skills",
-   "local_title": null,
+   "local_title": "Adult High School World History",
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5605,9 +6701,10 @@
    "college": "santa_barbara_city",
    "code": "MATNC",
    "band": "nc:short-term-vocational",
-   "local_title": null,
+   "local_title": "Multimedia Arts and Technologies (Noncredit)",
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5619,8 +6716,21 @@
    "local_title": null,
    "common_code": "RADT",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:santa_barbara_city|TUTW|nc:short-term-vocational",
+   "college": "santa_barbara_city",
+   "code": "TUTW",
+   "band": "nc:short-term-vocational",
+   "local_title": "Tutoring Workforce",
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
   },
   {
    "key": "SUBJ:santa_barbara_city|WELO|nc:courses-for-older-adults",
@@ -5630,6 +6740,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5641,6 +6752,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5649,20 +6761,34 @@
    "college": "santa_monica",
    "code": "BILING",
    "band": "nc:courses-for-older-adults",
-   "local_title": null,
+   "local_title": "Bilingual - Noncredit",
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:santa_monica|CNA|nc:short-term-vocational",
+   "college": "santa_monica",
+   "code": "CNA",
+   "band": "nc:short-term-vocational",
+   "local_title": "Certified Nursing Assistant - Noncredit",
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
   },
   {
    "key": "SUBJ:santa_monica|CT|nc:courses-for-older-adults",
    "college": "santa_monica",
    "code": "CT",
    "band": "nc:courses-for-older-adults",
-   "local_title": null,
+   "local_title": "Construction Technology - Noncredit",
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5674,17 +6800,31 @@
    "local_title": null,
    "common_code": "GFCD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:santa_monica|HHA|nc:short-term-vocational",
+   "college": "santa_monica",
+   "code": "HHA",
+   "band": "nc:short-term-vocational",
+   "local_title": "Home Health Aide - Noncredit",
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
   },
   {
    "key": "SUBJ:santa_monica|HME EC|nc:courses-for-older-adults",
    "college": "santa_monica",
    "code": "HME EC",
    "band": "nc:courses-for-older-adults",
-   "local_title": null,
+   "local_title": "Home Economics - Noncredit",
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5693,20 +6833,34 @@
    "college": "santa_monica",
    "code": "HUMREL",
    "band": "nc:courses-for-older-adults",
-   "local_title": null,
+   "local_title": "Human Relations - Noncredit",
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:santa_monica|KNIT|nc:short-term-vocational",
+   "college": "santa_monica",
+   "code": "KNIT",
+   "band": "nc:short-term-vocational",
+   "local_title": "Knitting - Noncredit",
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
   },
   {
    "key": "SUBJ:santa_monica|OCC|nc:courses-for-older-adults",
    "college": "santa_monica",
    "code": "OCC",
    "band": "nc:courses-for-older-adults",
-   "local_title": null,
+   "local_title": "Occupational Skills - Noncredit",
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -5715,9 +6869,10 @@
    "college": "santa_monica",
    "code": "SECRTR",
    "band": "nc:short-term-vocational",
-   "local_title": null,
+   "local_title": "Secretarial - Noncredit",
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5726,9 +6881,10 @@
    "college": "santa_monica",
    "code": "SPEECH",
    "band": "nc:courses-for-older-adults",
-   "local_title": null,
+   "local_title": "Speech - Noncredit",
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5740,6 +6896,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5751,6 +6908,7 @@
    "local_title": null,
    "common_code": "DSPN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -5762,6 +6920,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5773,6 +6932,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -5784,6 +6944,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -5795,6 +6956,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5806,6 +6968,7 @@
    "local_title": null,
    "common_code": "DSPN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5817,6 +6980,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5828,6 +6992,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5836,9 +7001,10 @@
    "college": "santiago_canyon",
    "code": "CTZN",
    "band": "nc:citizenship-for-immigrants",
-   "local_title": null,
+   "local_title": "Citizenship",
    "common_code": "CTZN",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5847,9 +7013,10 @@
    "college": "santiago_canyon",
    "code": "HSART",
    "band": "nc:elementary-and-secondary-basic-skills",
-   "local_title": null,
+   "local_title": "High School Subjects - Arts",
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -5858,20 +7025,34 @@
    "college": "santiago_canyon",
    "code": "HSENG",
    "band": "nc:elementary-and-secondary-basic-skills",
-   "local_title": null,
+   "local_title": "High School Subjects - English",
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:santiago_canyon|HSGED|nc:elementary-and-secondary-basic-skills",
+   "college": "santiago_canyon",
+   "code": "HSGED",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": "High School Subjects - GED",
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
   },
   {
    "key": "SUBJ:santiago_canyon|HSMTH|nc:elementary-and-secondary-basic-skills",
    "college": "santiago_canyon",
    "code": "HSMTH",
    "band": "nc:elementary-and-secondary-basic-skills",
-   "local_title": null,
+   "local_title": "High School Subjects - Math",
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -5880,20 +7061,34 @@
    "college": "santiago_canyon",
    "code": "HSOTH",
    "band": "nc:elementary-and-secondary-basic-skills",
-   "local_title": null,
+   "local_title": "High School Subjects - Other",
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:santiago_canyon|HSSCI|nc:elementary-and-secondary-basic-skills",
+   "college": "santiago_canyon",
+   "code": "HSSCI",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": "High School Subjects - Science",
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
   },
   {
    "key": "SUBJ:santiago_canyon|HSSOC|nc:elementary-and-secondary-basic-skills",
    "college": "santiago_canyon",
    "code": "HSSOC",
    "band": "nc:elementary-and-secondary-basic-skills",
-   "local_title": null,
+   "local_title": "High School Subjects - Social Sciences",
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -5902,20 +7097,34 @@
    "college": "santiago_canyon",
    "code": "HSS",
    "band": "nc:elementary-and-secondary-basic-skills",
-   "local_title": null,
+   "local_title": "High School Subjects",
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:santiago_canyon|MATHCE|nc:elementary-and-secondary-basic-skills",
+   "college": "santiago_canyon",
+   "code": "MATHCE",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": "Mathematics (Noncredit)",
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
   },
   {
    "key": "SUBJ:santiago_canyon|MUSCE|nc:elementary-and-secondary-basic-skills",
    "college": "santiago_canyon",
    "code": "MUSCE",
    "band": "nc:elementary-and-secondary-basic-skills",
-   "local_title": null,
+   "local_title": "Music (Noncredit)",
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5927,6 +7136,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -5938,6 +7148,7 @@
    "local_title": null,
    "common_code": "PARN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5949,6 +7160,7 @@
    "local_title": null,
    "common_code": "DSPN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5960,6 +7172,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -5971,6 +7184,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5982,6 +7196,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -5993,6 +7208,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -6004,6 +7220,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -6015,6 +7232,7 @@
    "local_title": null,
    "common_code": "COSM",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -6026,6 +7244,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -6037,6 +7256,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -6048,6 +7268,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -6059,6 +7280,7 @@
    "local_title": "English as a Second Language",
    "common_code": "ESOL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-23T08:57:51."
   },
@@ -6070,6 +7292,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -6081,6 +7304,7 @@
    "local_title": null,
    "common_code": "HLSN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -6092,6 +7316,7 @@
    "local_title": null,
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -6103,6 +7328,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -6114,6 +7340,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -6125,6 +7352,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -6136,6 +7364,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -6147,6 +7376,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -6158,6 +7388,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -6169,6 +7400,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -6180,6 +7412,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -6191,8 +7424,21 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:west_los_angeles|BASIC SKILLS|nc:elementary-and-secondary-basic-skills",
+   "college": "west_los_angeles",
+   "code": "BASIC SKILLS",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": "Basic Skills",
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "title_generated": true,
+   "who": "Sam",
+   "at": "2026-12-03"
   },
   {
    "key": "SUBJ:west_los_angeles|ESL NC|nc:english-as-a-second-language-esl",
@@ -6202,6 +7448,7 @@
    "local_title": null,
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -6213,6 +7460,7 @@
    "local_title": null,
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -6224,6 +7472,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -6235,6 +7484,7 @@
    "local_title": null,
    "common_code": "OLAD",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -6246,6 +7496,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -6257,6 +7508,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -6268,6 +7520,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -6279,6 +7532,7 @@
    "local_title": null,
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -6290,6 +7544,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -6301,6 +7556,7 @@
    "local_title": null,
    "common_code": "DSPN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -6312,6 +7568,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -6323,6 +7580,7 @@
    "local_title": null,
    "common_code": "DSPN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -6334,6 +7592,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -6345,6 +7604,7 @@
    "local_title": null,
    "common_code": "VOCE",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -6356,6 +7616,7 @@
    "local_title": null,
    "common_code": "ESLN",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   },
@@ -6367,6 +7628,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
   },
@@ -6378,6 +7640,7 @@
    "local_title": null,
    "common_code": "BSKL",
    "not_a_subject": null,
+   "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
   }

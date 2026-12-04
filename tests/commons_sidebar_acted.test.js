@@ -21,6 +21,13 @@ const results = [];
 function check(name, cond, why) { results.push([name, !!cond, why]); }
 function txt(el) { return (el && el.textContent || "").replace(/\s+/g, " ").trim(); }
 const J = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
+// The doubt list as it stood on 2026-12-03, before the nightly sync of 2026-12-04 carried Sam's Dec 3 rulings into
+// kb/ccr_doubt.json and emptied it (main went red, #fixes-main S773n). The case these checks were written for is a
+// list with open and settled cards, so the three files the page reads for it are pinned here; a test that reads a
+// file main rebuilds takes its own fixture (p-test-reads-nightly-rebuilt-status-s772).
+const FIXDIR = "tests/fixtures/commons_doubt_2026-12-03/";
+const FIX = { "kb/ccr_doubt.json": J(FIXDIR + "ccr_doubt.json"), "kb/status/commons.json": J(FIXDIR + "commons.json"),
+  "kb/status/priority_items.json": J(FIXDIR + "priority_items.json") };
 
 const SRC = { front: fs.readFileSync("commons_front.js", "utf8"), subj: fs.readFileSync("commons_subjects.js", "utf8"), router: fs.readFileSync("commons.js", "utf8") };
 const SCRIPTS = [fs.readFileSync("commons_progress.js", "utf8"), fs.readFileSync("commons_program_records.js", "utf8"), SRC.front, SRC.subj, SRC.router];
@@ -60,6 +67,7 @@ function load(hash, opt) {
     }
     const path = url.split("?")[0];
     if (opt.files && path in opt.files) return opt.files[path] ? ok(opt.files[path]) : Promise.resolve({ ok: false, status: 404, json: () => Promise.reject(new Error("404")) });
+    if (path in FIX) return ok(FIX[path]);
     if (fs.existsSync(path) && /\.json$/.test(path)) return ok(J(path));
     return Promise.resolve({ ok: false, status: 404, json: () => Promise.reject(new Error("404")) });
   };
@@ -72,7 +80,7 @@ async function settle() { for (let i = 0; i < 80; i++) await tick(); }
 const job = (x, key) => x.d.querySelector('#cmf-jobs-list > li[data-job="' + key + '"]');
 const metric = (x, key) => txt((job(x, key) || { querySelector: () => null }).querySelector(".cmf-job-m"));
 const click = (x, el) => { if (el) el.dispatchEvent(new x.w.MouseEvent("click", { bubbles: true, cancelable: true, button: 0 })); };
-const DOUBT = J("kb/ccr_doubt.json");
+const DOUBT = FIX["kb/ccr_doubt.json"];
 const actDay = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s); return (+m[2]) + "-" + (+m[3]) + "-" + m[1].slice(2); };
 const lead = (n) => txt(n && n.querySelector(".cmf-acted-lead"));
 const card = (x, k) => x.d.querySelector('.cmf-card[data-key="' + k + '"]');
