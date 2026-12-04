@@ -189,7 +189,7 @@
     "cpl_stories_render.test.js": 18,
     "cpl_theme.test.js": 66,
     "cr_reference.test.js": 42,
-    "csm_workspace_stages.test.js": 31,
+    "csm_workspace_stages.test.js": 33,
     "csr_alias_chip.test.js": 7,
     "csr_authority_chip.test.js": 9,
     "csr_fl_split.test.js": 6,

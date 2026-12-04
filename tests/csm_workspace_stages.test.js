@@ -200,6 +200,17 @@ function sample(g) {
   check("6e: ⭐ signed in, the stages stay as they were: a qualify row counts its college in 7, and the line is absent",
     inn.indexOf("1 7. Qualifies") >= 0 && inn.indexOf("3 6. Qualifying email to send") >= 0 && !inn.some((m) => /6-7/.test(m)) &&
     !g.root.querySelector(".signedout") && flat(g.root).indexOf(signedOut) < 0, inn.join("|"));
+  // 6f: the stage 7 address, signed out, opens the joined view, not an empty list with nothing selected.
+  const q = setup("#csm-workspace/qual");
+  const arrived = q.W._state.view;   // what the address opened; sample() repaints from Every stage, so put it back
+  sample(q); q.T.csm.snapshot().reviewer = false; q.W._state.view = arrived; q.W.paint();
+  const sel = q.root.querySelector("#cw-view");
+  const picked = sel && sel.options[sel.selectedIndex] ? flat(sel.options[sel.selectedIndex]) : "";
+  check("6f: ⭐ signed out, #csm-workspace/qual opens \"6-7. All conditions met\"",
+    arrived === "qual" && q.W._state.view === "ready" && /^6-7\. All conditions met/.test(picked), q.W._state.view + " | " + picked);
+  const q2 = setup("#csm-workspace/qual");
+  sample(q2); q2.T.csm.snapshot().reviewer = true; q2.W._state.view = "qual"; q2.W.paint();
+  check("6g: signed in, #csm-workspace/qual still opens 7. Qualifies", q2.W._state.view === "qual");
 }
 // ── 5. an address saved for a retired list opens the stage that now holds its colleges ──
 {
