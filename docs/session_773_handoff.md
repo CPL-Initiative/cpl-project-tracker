@@ -122,3 +122,110 @@ The COBIx watcher hit its time limit and was not restarted. The conductor drops 
 (#4148, #4158, #4159, #4160 and each PR it watched this run, and both checkpoint PRs). No check-ins, no artifact watch.
 
 Opening line: *Greetings, you are SkyPotoroo (Session 773), see SkyQuokka's handoff — `docs/session_773_handoff.md` — let's keep rolling with our queue.*
+
+## Night run (S773n), 2026-12-04
+
+The CPL Queue routine's 06:12Z firing. No session was live: S773's last act was 05:26Z (#4164 merged), 46 minutes
+before, and no run was in flight. S773 had worked since this handoff, so the run is S773n: no moniker, no
+`session_774_handoff.md`. S773 writes the next numbered handoff. A light checkpoint: the lint, the lane
+`program-requirements-harvest` (NEXT (2), one sentence), memory receipt
+`kb/receipts/cpl_memory_s773n_rows_2026-12-04.sql` (3 rows, applied and read back), the vault note, this section.
+
+**Mode: one session.** Counts at the start: item 1's lane (9 records live with no land PR, 6 captures to read, 14
+colleges not started; 35 pins at the six captured colleges); 1 stale reread owed (Mission, link unchecked); the outline
+queue's one host (Long Beach City, 1,381 course codes, trial 12 of 12) and 2 colleges waiting on an index (Reedley,
+Butte); 1 open PR. One program lane and one outline host: COBIx's provisional cutoff gives one session.
+
+**The dashboard run:** dispatched at the start (47279712152, on `main`); no successful run existed for the UTC day. It
+was still running at sign-off.
+
+**Open PRs at the start: one.** #4165 (S773's ESL wording, `fc3ba104`) was a draft with a passing `test` and COBIx's
+"No blockers" on its head. This run took it out of draft and posted the Ready comment; the sweep merged it. Nothing was
+pushed to it.
+
+**Collected, live: 24 program records. `program_requirement_records` read 19,220 at 06:20Z and 19,244 at 06:28Z (one
+SELECT; the 24 keys of the three receipts read 24). `course_outcomes` 87,605, unchanged.**
+
+| College | Capture | Paid read | Load | Inserted | Note |
+|---|---|---|---|---|---|
+| Foothill | 47108610400 | 47280164555 ($0.09) | 47280530037 | 1 | 35561 Humanities, bar 80 |
+| Moreno Valley | 47108620916 | 47280167938 ($0.16) | 47280637638 | 3 | 30152, 37393, 38458 |
+| Orange Coast | 47108631374 | 47280171486 ($0.11) | 47280704264 | 20 | 18998 (bar 19) and 19 older filed records |
+
+Orange Coast's 19 older rows are records already on `main` that earlier loads skipped; this is the college's first
+load since #3971, the case `f-s753-rule-loads-older-skipped-records-s768n` describes. Five read at bar 9 (03970, 22389,
+32235, 42115, 42117), 14 are found-page records at bars 20 to 60; all carry their flags. Imperial Valley, Cuesta and San
+Diego Miramar had no pinned program to send. Each receipt carries its one-line undo.
+
+**The land PR: #4167** (`claude/s773n-item1-land`, head `1b53918b`, draft until `test` passes). It carries the 9
+records the S768n 12:12Z firing left (Mt. San Antonio 1, Santa Ana 4, San Diego City 4) and tonight's 24, with all six
+receipts. Re-pinned: the found-pages recall (35 colleges, 4,644 tested, 4,121 right, wrong 0; rule A keeps 3,919, 95.1%
+against the 0.95 floor) and the keep-better admissions (1,859 to 1,862: Moreno Valley 30150 and 30151 on the two newly
+filed academy pages, a title inside a longer title). `_item1_round.py` rerun (219 pins). `scripts/check_generated.sh`
+passes. **The next firing or S773:** when `test` passes, take it out of draft and post "Ready for COBIx review on
+<head>"; never push to it once cleared.
+
+**Free captures started (06:19Z), each on `claude/s773n-item1-<slug>` from `main`, all running at sign-off:** Antelope
+Valley 47280361808, Coastline 47280368995, College of the Sequoias 47280376056, Laney 47280383308, Las Positas
+47280391274, Norco 47280398936. Not started (8): College of the Desert (behind robots.txt), College of the Redwoods, De
+Anza, Lake Tahoe, Merritt (after Laney: one host), Modesto, Palomar, Riverside City (after Norco: one host). **The next
+firing:** read each `capture_preview.json`, send the `would_extract` programs whose `was_method` is `not_found`, then
+`step=load`, then a land PR.
+
+**Read this before more paid reads:** the captures try few of the pins they are handed. `site_pin_entries` returns all
+35 item 1 pins for tonight's six colleges; the captures' `site_pins` name 9 (Foothill 3 of 14, Moreno Valley 5 of 6,
+Orange Coast 1 of 5, Imperial Valley 0 of 4, Cuesta 0 of 3, San Diego Miramar 0 of 3). With College of Marin's 29 and
+S768n's 12, this is item 1's largest yield loss (`f-item1-capture-reports-few-pins-s773n`). Tonight's 6 colleges
+yielded 5 new pinned records for 35 pins.
+
+**Course outlines (step 11).** Long Beach City's full read: **#4166** (`claude/slo-long_beach_city`, draft), run
+47279910629, four slices that run one at a time; slice 1 started at 06:18Z and was running at sign-off. **The next
+firing:** when every slice is filed, count the pages not HTTP 200 (each a hunt row), run
+`tests/course_outcomes_objectives_standing_test.py`, then write `.load` with `host=` the folder the read files. No
+preparation run tonight: Reedley's and Butte's index runs are the next. No outline row loaded.
+
+**Mission's stale reread:** a free capture from a runner (47280882512, `claude/s773n-reread-mission`) reads the saved
+address, since the sandbox proxy refuses both Mission hosts. Its `capture_preview.json` shows the catalog year served.
+
+**Hunt rows (4 added, 2 rewritten, 2 removed; all in `kb/reference/area_hunt_seeds.json` on #4167, 153 to 155 rows).**
+
+| Id | What | Owner | Recheck |
+|---|---|---|---|
+| `hunt-programs-i1read-pins-not-tried-s773n` (new) | 26 pins absent from `site_pins` at six colleges; Foothill 40239 and 40240 refused on the heading 'Communication Studies' | Sky (Programs) | 2026-12-06 |
+| `hunt-programs-i1read-orangecoast-older-records` (new) | Orange Coast's 5 records at bar 9 and 18998 at bar 19 | Sky (Programs) | 2026-12-09 |
+| `hunt-programs-rulea-san-diego-city` (new) | Rule A keeps 84 of San Diego City's 152 right pages; statewide 95.1% against the 0.95 floor | Sky (Programs) | 2026-12-09 |
+| `hunt-exhibits-cer-procedure-request-38b4` (new) | A rule sent from the Exhibits tab on 2026-11-19 with no `cer_procedure_built` row; outcome not recorded in the lane | The CPL queue (nightly) | 2026-12-05 |
+| `hunt-programs-unlanded-item1-paid-read` (rewritten) | #4167, the six captures running, the 8 colleges not started | The CPL queue (nightly) | 2026-12-05 |
+| `hunt-programs-mission-2026-27` (rewritten) | The runner capture 47280882512 | The CPL queue (nightly) | 2026-12-05 |
+
+Removed: `hunt-courses-unlanded-4101-4102` and `hunt-exhibits-unlanded-4106` (#4101, #4102 and #4106 have merged).
+Until #4167 merges, these rows live on its branch; this table is their pointer.
+
+**Not reached:** steps 6 to 10 beyond a count (2 requested Library briefs and 3 regenerate or refresh notes, each
+waiting on a person per the `library` lane; 1 CER rule request, the hunt row above; 0 open re-analysis requests); the
+outline preparation run; Saddleback's capture 46824695902 and the other `hunt-programs-unlanded-*` rows dated
+2026-12-03, which keep their rows.
+
+**Decided (yours to revise):** #4165 was taken out of draft on S773's behalf, since it was cleared and S773 had gone
+quiet; six captures at once, on six hosts, beside the outline read.
+
+**Let go.** This firing held no PR subscription, check-in or artifact watch. It leaves running: the six free captures,
+Mission's capture, Long Beach City's read 47279910629, the dashboard run 47279712152, and CI on #4166, #4167 and this
+section's PR.
+
+**`main` is red, and #4170 fixes it (waits on COBIx).** The dashboard run this firing dispatched (47279712152, commit
+`23f09c00`) carried Sam's Dec 3 saves into the committed data: 57 Subjects decisions, the three held codes #4150 filed,
+and rulings on every description doubt card. Six tests that pinned the earlier state fail (lints 2 to 5, suites 3 and
+4): `commons_status_build_test` (the Courses row wrote a bare zero), `local_subject_recommendations_test`,
+`subjects_job6_held_test`, and three Commons JS tests on the doubt list. #4170 (`claude/s773n-fixes-main`, labeled
+`fixes-main`) changes one builder line (a known issue at 0 leaves the Courses row), rebuilds the recommendations file,
+and gives the three JS tests a fixture of the doubt list as it stood on 2026-12-03. The same pitfall as #4112 and
+#4149. **No load PR merges before #4170**; #4167 and this section's PR fail on `main`'s red until it lands (#4167 does
+not hold `main`'s new commit; GitHub tests it merged). #4167 took two more commits after its first CI round: Mt. San
+Antonio 22161 and Orange Coast 18998 left their named-gaps files, and the piles test names Orange Coast's capture on
+file. Its head is the branch's newest commit, not `1b53918b`.
+
+The lint (`kb/_docs_audit.py`, `kb/docs_audit/2026-12-04.md`) flags `checkpoint_overdue`: S773's commits since this
+handoff are past the count, and the full checkpoint is S773's.
+
+Mode: single (item 1: 9 records owed a land PR, 6 captures to read, 14 colleges not started; 1 stale reread; 1 outline host; 1 open PR). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$30 model estimate (not metered) + $0.36 paid reads; 06:12-07:10 UTC. Collected: 24/0 rows; outline rows 0. Substantive PRs merged: 1 (#4165, by the sweep). Waiting on COBIx: #4170 (fixes `main`, first), then #4167 at its newest head (draft until its `test` passes). Hunt rows added: 4.
