@@ -408,3 +408,61 @@ joined the De Anza and Palomar land in one PR.
 this subsection's PR.
 
 Mode: single (item 1: 2 colleges to land, 1 held, 1 capture to read; 0 rereads; outline allowance spent; 1 open PR). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$40 model estimate (not metered) + $0 paid reads; 11:12-12:35 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 2 (#4171, #4175, by the sweep). Waiting on COBIx: #4176 @ 856845aa (draft until its `test` passes). Hunt rows added: 0.
+
+### The 13:12Z firing (S773n)
+
+No session was live: the newest act was the sweep's merge of #4176 at 12:32Z, 40 minutes before, no PR was open and no
+run was in flight. The dashboard run for the UTC day had succeeded, so none was dispatched. A light checkpoint: the
+lint, the lane `program-requirements-harvest` (NEXT (2), one sentence), memory receipt
+`kb/receipts/cpl_memory_s773n_rows_2026-12-04d.sql` (2 rows, applied and read back), the vault note, this subsection.
+
+**Mode: one session.** Counts at the start: 0 open PRs; item 1's lane (0 captures to read, 0 colleges to land, the
+passed-over pins fix owed before more reads, Saddleback's one program); 0 stale rereads; the outline queue's night
+allowance spent by the 08:12Z firing; 0 lookup cohorts ready. No lane has 25 programs due: one session. One second
+reader was used, on #4179, since it changes shared reader code.
+
+**Collected: nothing new; no paid read and no load.** One SELECT at 13:14Z: `program_requirement_records` 19,267 and
+`course_outcomes` 90,193, both as the 11:12Z firing left them.
+
+**The fix owed before more item 1 reads: #4179** (`claude/s773n-pins-passed-over`, head `cbb776a1`). A capture's
+`site_pins` account now names every pin it is handed. `site_pinned()` reads a pin only for a program with a closed
+course list and wrote nothing of the rest; `site_pins_passed()` writes each one's line (`passed_over`:
+`no_closed_list` or `not_in_programs`) and `site_pins_lookup()` joins the title-and-award lookup's answer, with
+whether the page it found is the pinned one. No record, bar or count moves. Measured on `main`'s filed captures: 246
+pins handed, 79 named, 167 left out; 163 of the 167 are no-closed-list programs and 4 are pins newer than the filed
+capture. Of the 163 the lookup found 17 at the pinned page, refused 14 there as `page_shared_by_awards` (Norco 30096
+and 30097, both pinned to one page headed with two awards), answered 117 "no page read names it by title and award"
+(Allan Hancock 05844, 05845, 05862), 7 "two pages name it", 7 `not_searched` (Imperial Valley 4, Cuesta 3) and 1
+`title_has_no_words`. **146 pinned programs stay unread, and the account is not the read:** the lookup does not look
+at the pin. That is the next PR (a matcher change: its own self-recall test and a second reader).
+
+**The second reader** read `79874bf8`, recounted every figure (they hold) and found two faults, both fixed in
+`cbb776a1`: the refused-pin warning had moved under `if passed_pins:` when the new block went in above it (all 183
+program tests had passed; `p-insert-above-a-loop-moves-it-under-the-new-if-s773n`), and folding the older hunt row
+had dropped three heading-refused pins from every row. Its minor, the reason's wording on a capture that runs no
+lookup, is taken too.
+
+**Hunt rows (1 added, 1 rewritten, 1 folded; `kb/reference/area_hunt_seeds.json` on #4179, 159 rows).**
+
+| Id | What | Owner | Recheck |
+|---|---|---|---|
+| `hunt-programs-i1read-pins-not-tried-s773n` (rewritten) | The measured cause; the lookup reading the pin is owed for 146 programs | Sky (Programs) | 2026-12-08 |
+| `hunt-programs-i1read-pins-refused-on-heading` (new) | 19 pins a filed capture tried and refused on the page's heading (Fresno City 6, Moreno Valley 4, Santa Ana 04197, Foothill 40239 and 40240) | Sky (Programs) | 2026-12-11 |
+
+Folded into the first: `hunt-programs-i1read-pins-not-tried`. Until #4179 merges, these rows live on its branch; this
+table is their pointer.
+
+**Not reached:** Saddleback 38813 (its row stands, recheck 2026-12-06; the repeat steps' window is fixed before its
+next read, `f-saddleback-repeat-window-s731`, so no capture was started); Reedley's trial and Butte's index (the
+night's outline allowance was spent); steps 6 to 10 (the 06:12Z firing's counts stand, each waiting on a person per the
+`library` lane); the 137 right pages rule A refuses by form (2026-12-11); the other hunt rows due by 2026-12-05,
+which keep their rows and dates.
+
+**Decided (yours to revise):** this firing built the account alone and left the lookup's matcher for its own PR,
+since a matcher change wants its self-recall test; the older pin hunt row folds into the newer; the 19
+heading-refused pins get one row, counted as filed accounts.
+
+**Let go.** This firing held no PR subscription, check-in or artifact watch. It leaves running: CI on #4179 and on
+this subsection's PR.
+
+Mode: single (0 open PRs; item 1: 0 captures to read, 0 to land, the pins fix owed; 0 rereads; outline allowance spent). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$35 model estimate (not metered) + $0 paid reads; 13:12-14:05 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: #4179 @ cbb776a1 (draft until its `test` passes). Hunt rows added: 1.
