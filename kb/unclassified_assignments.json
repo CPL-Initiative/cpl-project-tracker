@@ -1,8 +1,8 @@
 {
   "_about": "CER unclassified-triage assignments synced from Supabase kb_curation (_UNCLASSIFIED::<raw_title> namespace). Each entry assigns a raw MAP exhibit title a unified credential title (+ optional issuer). RECORDED here for durability/review; the fold into kb/unified_titles.json + kb/credentials.json is PR-3 (dry-run-first, since it mutates the curated credential KB).",
   "_synced_from": "Supabase project hvuwhnbuahrtptokpqfh, table public.kb_curation",
-  "_synced_at": "2026-12-03T06:34:01Z",
-  "count": 3082,
+  "_synced_at": "2026-12-04T20:50:24Z",
+  "count": 3092,
   "assignments": {
     "1st Receiver Ops & Decon": {
       "issuing_agency": "",
@@ -4231,6 +4231,12 @@
       "reviewed_at": "2026-10-31T15:38:58.136117+00:00",
       "unified_title": "CAD/CAM Engineering Advanced"
     },
+    "Advanced CNC Machining": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-04T16:29:22.150654+00:00",
+      "unified_title": "CNC Machining Advanced"
+    },
     "Advanced Design and Fabrication Practices-Credit by Exam": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "cer-procedure-classifier@bot",
@@ -5282,6 +5288,18 @@
       "reviewed_by": "slee@cccco.edu",
       "reviewed_at": "2026-10-31T14:01:01.108182+00:00",
       "unified_title": "Basic Baking and Pastry"
+    },
+    "Basic CNC Lathe": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-04T16:29:22.150654+00:00",
+      "unified_title": "Basic CNC Lathe"
+    },
+    "Basic CNC Machining/Mill": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-04T16:29:22.150654+00:00",
+      "unified_title": "Basic CNC Machining/Mill"
     },
     "Basic Conventional Machining Concepts and Operations": {
       "issuing_agency": "California Community Colleges",
@@ -7344,6 +7362,24 @@
       "reviewed_by": "map@rccd.edu",
       "reviewed_at": "2026-07-08T00:04:27.750204+00:00",
       "unified_title": "CNC Operation"
+    },
+    "CNC Operator/Programmer I": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-04T16:29:22.150654+00:00",
+      "unified_title": "CNC Operator/Programmer 1"
+    },
+    "CNC Operator/Programmer II": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-04T16:29:22.150654+00:00",
+      "unified_title": "CNC Operator/Programmer 2"
+    },
+    "CNC Programming": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-04T16:29:22.150654+00:00",
+      "unified_title": "CNC Programming"
     },
     "COMM C1000 Portfolio Review": {
       "unified_title": "Public Speaking (COMM C1000)",
@@ -13695,6 +13731,12 @@
       "reviewed_at": "2026-10-31T14:01:01.108182+00:00",
       "unified_title": "Introduction to Appetizers and Baking Preparation"
     },
+    "Intro CAD/CAM": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-04T16:29:22.150654+00:00",
+      "unified_title": "Introduction to CAD/CAM"
+    },
     "Intro Community Mental Health HS/CE": {
       "issuing_agency": "Local High School",
       "reviewed_by": "slee@cccco.edu",
@@ -13818,6 +13860,12 @@
       "reviewed_by": "slee@cccco.edu",
       "reviewed_at": "2026-10-31T15:37:17.421683+00:00",
       "unified_title": "Concepts of Criminal Law"
+    },
+    "Introduction to Digital Media": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-04T16:29:22.150654+00:00",
+      "unified_title": "Introduction to Digital Media"
     },
     "Introduction to Digital Media High School Articulation": {
       "issuing_agency": "Local High School",
@@ -16965,6 +17013,18 @@
       "reviewed_by": "slee@cccco.edu",
       "reviewed_at": "2026-11-13T20:43:34.703156+00:00",
       "unified_title": "Introduction to Photojournalism"
+    },
+    "Portfolio Evidence for VWT 32": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-04T16:29:22.150654+00:00",
+      "unified_title": "Spring Vineyard Operations"
+    },
+    "Portfolio Evidence for VWT 42": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-04T16:29:22.150654+00:00",
+      "unified_title": "Winery Operations 2"
     },
     "Portfolio Painting II (ART 228)": {
       "issuing_agency": "California Community Colleges",

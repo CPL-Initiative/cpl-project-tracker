@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-04T16:29:37Z",
+ "written_at": "2026-12-04T20:58:42Z",
  "rows": [
   {
    "key": "requirements",
@@ -90,9 +90,9 @@
    "status_file": "kb/status/exhibit.json",
    "pair": [
     {
-     "n": 3232,
-     "of": 6285,
-     "words": "titles carry a review stamp, counting 23 titles MAP carries with no entry yet; 2,951 credentials, 2,554 of 3,324 records stamped",
+     "n": 3242,
+     "of": 6287,
+     "words": "titles carry a review stamp, counting 15 titles MAP carries with no entry yet; 2,960 credentials, 2,563 of 3,333 records stamped",
      "open": "#exhibits/list"
     }
    ],
@@ -152,23 +152,23 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2026-12-04T16:29:21Z",
+    "at": "2026-12-04T20:50:25Z",
     "every_hours": 24
    },
    "facts": {
-    "titles": 6262,
-    "backlog": 23,
-    "stamped": 3232,
+    "titles": 6272,
+    "backlog": 15,
+    "stamped": 3242,
     "person": 1582,
-    "cohort": 1650,
-    "credentials": 2951,
+    "cohort": 1660,
+    "credentials": 2960,
     "confirmed": 1582,
-    "records": 3324,
-    "records_stamped": 2554,
+    "records": 3333,
+    "records_stamped": 2563,
     "saved_at": "2026-12-04T16:29:21Z",
-    "fold_at": "2026-12-03T06:34:02Z",
-    "map_titles": 5469,
-    "unclassified": 23,
+    "fold_at": "2026-12-04T20:50:25Z",
+    "map_titles": 5471,
+    "unclassified": 15,
     "left_map": 816,
     "below_80": 1117,
     "below_60": 235,
@@ -221,7 +221,7 @@
    ],
    "issues": [
     {
-     "n": 9711,
+     "n": 9710,
      "words": "common courses (cards) carry a discipline no seed has touched, capped at 0.79",
      "owner": "the Common Subjects reference",
      "carry": "no_procedure",
@@ -263,7 +263,7 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-12-04T06:30:52+00:00",
+    "at": "2026-12-04T20:55:59+00:00",
     "every_hours": 24
    },
    "facts": {
@@ -288,7 +288,7 @@
      "blank_description": 5303,
      "discipline_title_mismatch": 948,
      "blank_discipline": 67,
-     "seed_untouched_discipline": 9711,
+     "seed_untouched_discipline": 9710,
      "top_discipline_disagreement": 1041,
      "unit_anomaly": 3200
     }
@@ -474,7 +474,7 @@
    ],
    "machine": {
     "what": "the daily sync of the picks and the daily scan",
-    "at": "2026-12-04T06:24:46Z",
+    "at": "2026-12-04T20:50:21Z",
     "every_hours": 24
    },
    "facts": {
@@ -672,7 +672,7 @@
      {
       "ref": "course",
       "title": "Common Course Reference",
-      "n": 9711,
+      "n": 9710,
       "words": "common courses (cards) carry a discipline no seed has touched, capped at 0.79",
       "owner": "the Common Subjects reference",
       "open": "#coci-lookup/list/seedless"
@@ -840,23 +840,23 @@
     {
      "name": "classifier",
      "placed": 991,
-     "untouched": 905,
+     "untouched": 914,
      "kept": 4,
      "renamed": 54,
      "moved": 0,
      "by_procedure": 19,
-     "left": 9,
+     "left": 0,
      "looked": 58
     },
     {
      "name": "brand-family",
      "placed": 251,
-     "untouched": 243,
+     "untouched": 244,
      "kept": 0,
      "renamed": 2,
      "moved": 0,
      "by_procedure": 5,
-     "left": 1,
+     "left": 0,
      "looked": 2
     },
     {
@@ -928,12 +928,12 @@
    ],
    "total": {
     "placed": 1523,
-    "untouched": 1375,
+    "untouched": 1385,
     "kept": 23,
     "renamed": 91,
     "moved": 0,
     "by_procedure": 24,
-    "left": 10,
+    "left": 0,
     "looked": 114
    }
   },
@@ -1060,7 +1060,7 @@
      ]
     }
    ],
-   "at": "2026-12-04T06:31:41Z"
+   "at": "2026-12-04T20:56:48Z"
   },
   {
    "kind": "job",
@@ -1101,10 +1101,10 @@
     ]
    }
   ],
-  "at": "2026-12-04T06:31:41Z"
+  "at": "2026-12-04T20:56:48Z"
  },
  "credential_list": {
-  "of": 2951,
+  "of": 2960,
   "credit": 1603,
   "one": 1261,
   "two5": 247,
@@ -1112,7 +1112,7 @@
   "eleven": 37,
   "max": 32,
   "lines": 4239,
-  "at": "2026-12-04T06:26:16+00:00",
+  "at": "2026-12-04T20:51:38+00:00",
   "source": "credential_reference_data.js"
  },
  "membership": {

@@ -4,11 +4,11 @@
  "counts": {
   "carried": 0,
   "description": 0,
-  "settled": 34,
+  "settled": 25,
   "top_only": 0
  },
  "discipline": "Kinesiology",
- "generated_at": "2026-12-04T06:33:15Z",
+ "generated_at": "2026-12-04T20:58:38Z",
  "schema": 1,
  "settled": [
   {
@@ -38,15 +38,6 @@
    "why": []
   },
   {
-   "at": "2026-12-03",
-   "id": "KINE M1205",
-   "kept": "Kinesiology",
-   "title": "Principles and Theory of Athletic Coaching",
-   "why": [
-    "description"
-   ]
-  },
-  {
    "at": "2026-11-24",
    "id": "KINE M1267",
    "moved_to": "Physical Education Disabled Students",
@@ -57,15 +48,6 @@
    ]
   },
   {
-   "at": "2026-12-03",
-   "id": "KINE M1282",
-   "kept": "Kinesiology",
-   "title": "Advanced Core Balance and Fitness",
-   "why": [
-    "description"
-   ]
-  },
-  {
    "at": "2026-06-13",
    "id": "KINE M1283",
    "merged_into": "KINE M1655",
@@ -73,15 +55,6 @@
    "why": [
     "description",
     "top"
-   ]
-  },
-  {
-   "at": "2026-12-03",
-   "id": "KINE M1427",
-   "kept": "Kinesiology",
-   "title": "Foundations of Coaching",
-   "why": [
-    "description"
    ]
   },
   {
@@ -112,30 +85,12 @@
    ]
   },
   {
-   "at": "2026-12-03",
-   "id": "KINE M1519",
-   "kept": "Kinesiology",
-   "title": "Sport Ethics",
-   "why": [
-    "description"
-   ]
-  },
-  {
    "at": "2026-11-09",
    "id": "KINE M1524",
    "kept": "Kinesiology",
    "title": "Introduction to Sport and Exercise Psychology",
    "why": [
     "top"
-   ]
-  },
-  {
-   "at": "2026-12-03",
-   "id": "KINE M1542",
-   "kept": "Kinesiology",
-   "title": "Athletic Training: Injury Prevention, Evaluation and Care",
-   "why": [
-    "description"
    ]
   },
   {
@@ -194,15 +149,6 @@
    ]
   },
   {
-   "at": "2026-12-03",
-   "id": "KINE M1736",
-   "kept": "Kinesiology",
-   "title": "Personal Trainer Instructor",
-   "why": [
-    "description"
-   ]
-  },
-  {
    "at": "2026-11-28",
    "id": "KINE M1762",
    "moved_to": "Recreation Administration",
@@ -218,15 +164,6 @@
    "title": "Introduction to Sports Medicine",
    "why": [
     "top"
-   ]
-  },
-  {
-   "at": "2026-12-03",
-   "id": "KINE M1801",
-   "kept": "Kinesiology",
-   "title": "Lifeguarding",
-   "why": [
-    "description"
    ]
   },
   {
@@ -248,15 +185,6 @@
    ]
   },
   {
-   "at": "2026-12-03",
-   "id": "KINE M1883",
-   "kept": "Kinesiology",
-   "title": "Theories & Techniques of Coaching Sports",
-   "why": [
-    "description"
-   ]
-  },
-  {
    "at": "2026-11-24",
    "id": "KINE M1933",
    "moved_to": "Physical Education Disabled Students",
@@ -264,15 +192,6 @@
    "why": [
     "description",
     "top"
-   ]
-  },
-  {
-   "at": "2026-12-03",
-   "id": "KINE M1956",
-   "kept": "Kinesiology",
-   "title": "Functional Fitness Training Modes",
-   "why": [
-    "description"
    ]
   },
   {

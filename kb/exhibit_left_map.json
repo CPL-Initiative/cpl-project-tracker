@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "built_from": {
-  "audit": "2026-12-04T06:31:03+00:00",
-  "unified_titles": 6262
+  "audit": "2026-12-04T20:56:14+00:00",
+  "unified_titles": 6272
  },
  "rule": {
   "graded": [
@@ -12187,6 +12187,14 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
+  "Basic CNC Lathe": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Basic CNC Machining/Mill": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Basic Cabinet Making": {
    "type": "Industry Certification",
    "group": "cert"
@@ -12863,6 +12871,10 @@
    "type": "Portfolio Review",
    "group": "graded"
   },
+  "CNC Machining Advanced": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "CNC Mill Programming": {
    "type": "Credit By Exam",
    "group": "graded"
@@ -12871,9 +12883,21 @@
    "type": "CPL type not recorded",
    "group": ""
   },
+  "CNC Operator/Programmer 1": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "CNC Operator/Programmer 2": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "CNC Program Writing": {
    "type": "Portfolio Review",
    "group": "graded"
+  },
+  "CNC Programming": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "CNPS Certified Field Botanist": {
    "type": "CPL type not recorded",
@@ -17443,6 +17467,10 @@
    "type": "CPL type not recorded",
    "group": ""
   },
+  "Introduction to Digital Media": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Introduction to Digital Media Arts": {
    "type": "Credit By Exam and Portfolio Review (mixed)",
    "group": "graded"
@@ -21219,6 +21247,10 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
+  "Spring Vineyard Operations": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Sprinkler Fitter Apprenticeship": {
    "type": "Credit By Exam",
    "group": "graded"
@@ -22482,6 +22514,10 @@
   "Wine, Beverage, and Food Pairing Concepts": {
    "type": "Credit By Exam",
    "group": "graded"
+  },
+  "Winery Operations 2": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Women's Health Education": {
    "type": "CPL type not recorded",

@@ -1,14 +1,14 @@
 {
-  "scraped_at": "2026-12-04T06:24:35.754383+00:00",
+  "scraped_at": "2026-12-04T20:50:04.497327+00:00",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "star_threshold": 0.75,
   "statewide": {
     "vets": 34565,
-    "jst": 33022,
-    "star_colleges": 74
+    "jst": 33197,
+    "star_colleges": 77
   },
-  "computed_star_colleges": 74,
+  "computed_star_colleges": 77,
   "colleges": {
     "Los Angeles Pierce College": {
       "vets": 286,
@@ -177,7 +177,12 @@
     },
     "College of the Canyons": {
       "vets": 413,
-      "jst": 535,
+      "jst": 537,
+      "star": true
+    },
+    "East Los Angeles College": {
+      "vets": 642,
+      "jst": 539,
       "star": true
     },
     "Mission College": {
@@ -200,24 +205,19 @@
       "jst": 478,
       "star": true
     },
-    "East Los Angeles College": {
-      "vets": 642,
-      "jst": 409,
-      "star": false
-    },
     "Clovis Community College": {
       "vets": 135,
       "jst": 201,
       "star": true
     },
+    "Shasta College": {
+      "vets": 250,
+      "jst": 194,
+      "star": true
+    },
     "Antelope Valley College": {
       "vets": 286,
       "jst": 285,
-      "star": true
-    },
-    "Shasta College": {
-      "vets": 250,
-      "jst": 189,
       "star": true
     },
     "Cerro Coso Community College": {
@@ -375,6 +375,11 @@
       "jst": 105,
       "star": true
     },
+    "Columbia College": {
+      "vets": 43,
+      "jst": 41,
+      "star": true
+    },
     "Berkeley City College": {
       "vets": 29,
       "jst": 52,
@@ -400,11 +405,6 @@
       "jst": 90,
       "star": true
     },
-    "Columbia College": {
-      "vets": 43,
-      "jst": 28,
-      "star": false
-    },
     "Madera College": {
       "vets": 59,
       "jst": 52,
@@ -427,8 +427,8 @@
     },
     "Compton College": {
       "vets": 45,
-      "jst": 30,
-      "star": false
+      "jst": 35,
+      "star": true
     },
     "Cuesta College": {
       "vets": 208,
@@ -462,7 +462,7 @@
     },
     "Chabot College": {
       "vets": 293,
-      "jst": 131,
+      "jst": 151,
       "star": false
     },
     "Moorpark College": {

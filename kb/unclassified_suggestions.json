@@ -1,8 +1,17 @@
 {
  "_about": "Identity-anchored title suggestions for the CER unclassified-triage worklist (kb/_suggest_unclassified.py). Precedence per skill Rule 5c: CCN > C-ID > (M-ID once stable) > modal local course title; plus CareerOneStop authority matches when the registry is synced. One-click FILL chips — the curator always confirms; never auto-applied. `aligned` names each title's aligned course: the course its exhibit's credit recommendation names, as CCN > C-ID > M-ID > the college's course title (Sam, 2026-10-30); exam brands keep their names.",
- "_generated_at": "2026-12-04T06:31:30Z",
- "count": 0,
- "suggestions": {},
+ "_generated_at": "2026-12-04T20:56:37Z",
+ "count": 1,
+ "suggestions": {
+  "Pediatric Advanced Life Support (PALS)": [
+   {
+    "kind": "cos",
+    "id": "1552-C",
+    "title": "Pediatric Advanced Life Support",
+    "org": "American Heart Association"
+   }
+  ]
+ },
  "aligned": {
   "Adult Nursing Laboratory Military CPL": {
    "kind": "course",
@@ -17,6 +26,13 @@
    "title": "First Aid, CPR and AED",
    "code": "HLTH 102",
    "college": "Glendale Community College"
+  },
+  "Pediatric Advanced Life Support (PALS)": {
+   "kind": "course",
+   "id": "EMST M10GB",
+   "title": "Pediatric CPR and First Aid",
+   "code": "EMT 11A",
+   "college": "City College of San Francisco"
   },
   "Linux Operating System and Apache Web Server - CompTIA": {
    "kind": "mid",

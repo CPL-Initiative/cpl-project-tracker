@@ -67648,5 +67648,85 @@
     "classified_by": "curator (CER unclassified-triage)",
     "reviewed_at": "2026-12-02T05:03:51.543536+00:00",
     "reviewed_by": "cer-procedure-course-identity@bot"
+  },
+  "Advanced CNC Machining": {
+    "unified_title": "CNC Machining Advanced",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-04",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-04T16:29:22.150654+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Basic CNC Lathe": {
+    "unified_title": "Basic CNC Lathe",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-04",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-04T16:29:22.150654+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Basic CNC Machining/Mill": {
+    "unified_title": "Basic CNC Machining/Mill",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-04",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-04T16:29:22.150654+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "CNC Operator/Programmer I": {
+    "unified_title": "CNC Operator/Programmer 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-04",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-04T16:29:22.150654+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "CNC Operator/Programmer II": {
+    "unified_title": "CNC Operator/Programmer 2",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-04",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-04T16:29:22.150654+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "CNC Programming": {
+    "unified_title": "CNC Programming",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-04",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-04T16:29:22.150654+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Intro CAD/CAM": {
+    "unified_title": "Introduction to CAD/CAM",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-04",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-04T16:29:22.150654+00:00",
+    "reviewed_by": "cer-procedure-brand-family@bot"
+  },
+  "Introduction to Digital Media": {
+    "unified_title": "Introduction to Digital Media",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-04",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-04T16:29:22.150654+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio Evidence for VWT 32": {
+    "unified_title": "Spring Vineyard Operations",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-04",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-04T16:29:22.150654+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Portfolio Evidence for VWT 42": {
+    "unified_title": "Winery Operations 2",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-04",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-04T16:29:22.150654+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
   }
 }

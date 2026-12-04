@@ -1,0 +1,151 @@
+{
+  "folded": [
+    {
+      "raw": "Advanced CNC Machining",
+      "assigned": "CNC Machining Advanced",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-04T16:29:22.150654+00:00"
+    },
+    {
+      "raw": "Basic CNC Lathe",
+      "assigned": "Basic CNC Lathe",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-04T16:29:22.150654+00:00"
+    },
+    {
+      "raw": "Basic CNC Machining/Mill",
+      "assigned": "Basic CNC Machining/Mill",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-04T16:29:22.150654+00:00"
+    },
+    {
+      "raw": "CNC Operator/Programmer I",
+      "assigned": "CNC Operator/Programmer 1",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-04T16:29:22.150654+00:00"
+    },
+    {
+      "raw": "CNC Operator/Programmer II",
+      "assigned": "CNC Operator/Programmer 2",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-04T16:29:22.150654+00:00"
+    },
+    {
+      "raw": "CNC Programming",
+      "assigned": "CNC Programming",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-04T16:29:22.150654+00:00"
+    },
+    {
+      "raw": "Intro CAD/CAM",
+      "assigned": "Introduction to CAD/CAM",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-04T16:29:22.150654+00:00"
+    },
+    {
+      "raw": "Introduction to Digital Media",
+      "assigned": "Introduction to Digital Media",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-04T16:29:22.150654+00:00"
+    },
+    {
+      "raw": "Portfolio Evidence for VWT 32",
+      "assigned": "Spring Vineyard Operations",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-04T16:29:22.150654+00:00"
+    },
+    {
+      "raw": "Portfolio Evidence for VWT 42",
+      "assigned": "Winery Operations 2",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-04T16:29:22.150654+00:00"
+    }
+  ],
+  "superseded": [],
+  "revised": [],
+  "credential_moved": [],
+  "credential_retired": [],
+  "held": [],
+  "credential_added": [
+    {
+      "raw": "Advanced CNC Machining",
+      "assigned": "CNC Machining Advanced",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-04T16:29:22.150654+00:00"
+    },
+    {
+      "raw": "Basic CNC Lathe",
+      "assigned": "Basic CNC Lathe",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-04T16:29:22.150654+00:00"
+    },
+    {
+      "raw": "Basic CNC Machining/Mill",
+      "assigned": "Basic CNC Machining/Mill",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-04T16:29:22.150654+00:00"
+    },
+    {
+      "raw": "CNC Operator/Programmer I",
+      "assigned": "CNC Operator/Programmer 1",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-04T16:29:22.150654+00:00"
+    },
+    {
+      "raw": "CNC Operator/Programmer II",
+      "assigned": "CNC Operator/Programmer 2",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-04T16:29:22.150654+00:00"
+    },
+    {
+      "raw": "CNC Programming",
+      "assigned": "CNC Programming",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-04T16:29:22.150654+00:00"
+    },
+    {
+      "raw": "Introduction to Digital Media",
+      "assigned": "Introduction to Digital Media",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-04T16:29:22.150654+00:00"
+    },
+    {
+      "raw": "Portfolio Evidence for VWT 32",
+      "assigned": "Spring Vineyard Operations",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-04T16:29:22.150654+00:00"
+    },
+    {
+      "raw": "Portfolio Evidence for VWT 42",
+      "assigned": "Winery Operations 2",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-04T16:29:22.150654+00:00"
+    }
+  ],
+  "credential_issuer_fills": [],
+  "credential_issuer_adds": [],
+  "credential_pruned": [],
+  "articulations_repointed": 0,
+  "title_anchors_stamped": 0,
+  "audit_pruned": 10,
+  "unified_titles_count": 6272
+}
