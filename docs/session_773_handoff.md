@@ -449,7 +449,10 @@ lookup, is taken too.
 | `hunt-programs-i1read-pins-not-tried-s773n` (rewritten) | The measured cause; the lookup reading the pin is owed for 146 programs | Sky (Programs) | 2026-12-08 |
 | `hunt-programs-i1read-pins-refused-on-heading` (new) | 19 pins a filed capture tried and refused on the page's heading (Fresno City 6, Moreno Valley 4, Santa Ana 04197, Foothill 40239 and 40240) | Sky (Programs) | 2026-12-11 |
 
-Folded into the first: `hunt-programs-i1read-pins-not-tried`.
+Folded into the first: `hunt-programs-i1read-pins-not-tried`. Its six "never tried" pins (Mt. San Antonio 11595, 11596, 24402; Golden West 03911,
+11432, 19385) each have no closed course list and are among the 117; they are examples on the rewritten row, added in
+#4180 on COBIx's finding 2 and S773's note. S773 was live during this firing (its message arrived at 13:51Z); it
+dropped a parallel fix and left #4179 to this run.
 
 **Not reached:** Saddleback 38813 (its row stands, recheck 2026-12-06; the repeat steps' window is fixed before its
 next read, `f-saddleback-repeat-window-s731`, so no capture was started); Reedley's trial and Butte's index (the
