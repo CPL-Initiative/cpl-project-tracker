@@ -608,12 +608,123 @@ def load_js_object(path):
     return json.loads(src[src.index("{"):src.rindex("}") + 1])
 
 
-def _add(rows, index, issuer, name, fields, source):
+# One issuer under a CareerOneStop string and a Credential Engine string
+# ("Pet Sitters International" and "Pet Sitters International (PSI)"; "Autodesk"
+# and "Autodesk, Inc."). issuer_key applies R1 to R5, in order, and nothing else:
+# no initials, no substrings, so it never guesses (issuer_agrees() is fuzzy and
+# stays out of this key). A pair the key would merge merges only when
+# kb/reference/issuer_key_merges.json lists it; any other pair stays two rows and
+# lands on kb/reference/issuer_review_groups.json for a person.
+_R1 = re.compile(r"\s*\((?=[^)]*[A-Z])[A-Z0-9&/.\\-]+\)\s*$")
+_R2 = re.compile(r",?\s+Inc\.$")
+_R3 = re.compile(r"^The\s+")
+_MARKS = re.compile(r"[\u00ae\u2122\u00a9]")
+_CATALOG_ISSUERS = {name for _p, name, _s in ISSUERS}
+ISSUER_KEY_RULES = ("R1", "R2", "R3", "R4", "R5")
+
+
+def _issuer_steps(s):
+    """The issuer string after each rule, R1 to R5, in order."""
+    s = (s or "").strip()
+    out = []
+    s = _R1.sub("", s).strip(); out.append(s)          # R1 trailing acronym
+    s = _R2.sub("", s).strip(); out.append(s)          # R2 Inc.
+    s = _R3.sub("", s).strip(); out.append(s)          # R3 leading The
+    s = s.replace("\\&", "&").replace("&", " and "); out.append(s)   # R4 & = and
+    s = re.sub(r"[^\w+#]|_", "", s.casefold()); out.append(s)       # R5
+    return out
+
+
+def issuer_key(s):
+    return _issuer_steps(s)[-1]
+
+
+def issuer_key_rules(a, b):
+    """The rule ids that changed either string on the way to their shared key."""
+    sa, sb = [(a or "").strip()] + _issuer_steps(a), [(b or "").strip()] + _issuer_steps(b)
+    fired = []
+    for i, rid in enumerate(ISSUER_KEY_RULES):
+        if rid == "R5":
+            if sa[i] != sb[i]:
+                fired.append(rid)
+        elif sa[i + 1] != sa[i] or sb[i + 1] != sb[i]:
+            fired.append(rid)
+    return fired
+
+
+# A trailing all-caps acronym, "(CPC)", "(CCMA)", "(CPCT/A)", "(AI-900)": the one
+# parenthetical the issuer-key path drops. A Roman numeral is a level, never an acronym.
+_NAME_ACRONYM = re.compile(r"\s*\(([A-Z][A-Z0-9/&+.\-]{1,11})\)\s*$")
+_ROMAN = re.compile(r"^[IVX]+$")
+
+
+# An acronym inside the name goes only where it spells the initials of the words
+# before it: "Autodesk Certified User (ACU) 3ds Max".
+_INNER_ACRONYM = re.compile(r"((?:[A-Za-z][\w'-]*\s+)+)\(([A-Z]{2,8})\)")
+
+
+def _drop_initials(m):
+    words, acr = m.group(1).split(), m.group(2)
+    if len(words) >= len(acr) and "".join(w[0].upper() for w in words[-len(acr):]) == acr:
+        return m.group(1)
+    return m.group(0)
+
+
+def name_key(name):
+    """The name side of the issuer-key match. core() drops every parenthetical, which
+    made Section 608 "(Type I)" and "(Type II)" one credential (COBIx on #4106). Here
+    a parenthetical stays in the key as words, except a trailing all-caps acronym."""
+    n = _MARKS.sub("", name or "").strip()
+    m = _NAME_ACRONYM.search(n)
+    if m and not _ROMAN.match(m.group(1)):
+        n = n[:m.start()]
+    n = _INNER_ACRONYM.sub(_drop_initials, n)
+    return core(n.replace("(", " ").replace(")", " "))
+
+
+def _pair_id(issuer_a, issuer_b, nkey):
+    return (tuple(sorted((issuer_a, issuer_b))), nkey)
+
+
+def load_issuer_merges(root):
+    path = os.path.join(root, "kb", "reference", "issuer_key_merges.json")
+    if not os.path.exists(path):
+        return set()
+    return {_pair_id(m["issuers"][0], m["issuers"][1], name_key(m["names"][0]))
+            for m in load_json(path).get("merges", [])}
+
+
+def _add(rows, index, issuer, name, fields, source, merge=None):
     key = (issuer, core(name))
     code = (fields.get("code") or "").upper().strip()
     hit = index.get(key) or (index.get((issuer, "#" + code)) if code else None)
+    if hit is None and merge is not None:
+        kkey = ("\x00key", issuer_key(issuer), name_key(name))
+        prior = index.get(kkey)
+        if prior is not None and prior["issuer"] != issuer:
+            pid = _pair_id(prior["_issuer0"], issuer, name_key(name))
+            rec = {"issuers": [prior["_issuer0"], issuer], "names": [prior["name"], name],
+                   "sources": [list(prior["sources"]), source],
+                   "rules": issuer_key_rules(prior["_issuer0"], issuer)}
+            if pid in merge["allowed"]:
+                hit = prior
+                merge["merged"].append(rec)
+                # The issuer string that carries the acronym is the one shown;
+                # else the Credential Engine form; a catalog issuer's own name
+                # (Mile2) stays; and a Credential Engine URL first.
+                ce = source.startswith("Credential Engine")
+                if hit["issuer"] not in _CATALOG_ISSUERS and not _R1.search(hit["issuer"]) \
+                        and (_R1.search(issuer) or ce):
+                    hit["issuer"] = issuer
+                if ce and fields.get("url"):
+                    hit["url"] = fields["url"]
+            else:
+                merge["unlisted"].append(rec)
     if hit is None:
         hit = {"issuer": issuer, "name": name, "sources": []}
+        if merge is not None:
+            hit["_issuer0"] = issuer
+            index.setdefault(("\x00key", issuer_key(issuer), name_key(name)), hit)
         rows.append(hit)
     for k, v in fields.items():
         if v not in (None, "", []) and hit.get(k) in (None, "", []):
@@ -647,7 +758,7 @@ def official_exam_lists():
     ]
 
 
-def build(root=ROOT):
+def build(root=ROOT, allow_all_merges=False):
     cos = load_json(os.path.join(root, "kb", "reference", "cos_certifications.json"))
     ce = load_json(os.path.join(root, "kb", "reference",
                                 "credential_registry_national_sample.json"))
@@ -673,6 +784,12 @@ def build(root=ROOT):
     cer = load_js_object(os.path.join(root, "credential_reference_data.js"))
 
     rows, index = [], {}
+    merge = {"allowed": load_issuer_merges(root), "merged": [], "unlisted": []}
+    if allow_all_merges:
+        class _All:
+            def __contains__(self, _x):
+                return True
+        merge["allowed"] = _All()
 
     # The issuers' own pages first, so their current official names win.
     for w in watch.get("credentials", []):
@@ -689,7 +806,7 @@ def build(root=ROOT):
             "ace_credit": w.get("ace_credit"), "formerly": w.get("formerly"),
             "domain_hint": w.get("domain"), "notes": w.get("notes"),
             "verified_on": watch.get("_verified_on"),
-        }, "issuer site")
+        }, "issuer site", merge=merge)
         # A renamed credential keeps its old names as keys, so the registry
         # row and the MAP exhibit filed under the old name land on this row
         # (Cisco CyberOps Associate is CCNA Cybersecurity since 2026-02-03).
@@ -707,7 +824,7 @@ def build(root=ROOT):
         _add(rows, index, issuer, c["name"], {
             "kind": "certification", "acronym": c.get("acronym"),
             "cos_type": c.get("type"), "url": c.get("url"), "cos_id": c.get("id"),
-        }, "CareerOneStop")
+        }, "CareerOneStop", merge=merge)
 
     for c in ce["credentials"]:
         issuer, scope = issuer_of(c.get("provider"))
@@ -716,7 +833,7 @@ def build(root=ROOT):
         if scope == "it" and domain_of(c["name"], issuer) not in IT_DOMAINS:
             continue
         _add(rows, index, issuer, c["name"], {"kind": "certification"},
-             "Credential Engine")
+             "Credential Engine", merge=merge)
 
     # Every other field (the widening of 2026-10-30). The IT sources above stay
     # scoped by issuer; these come in whole, and each row is marked `wide` until
@@ -726,7 +843,8 @@ def build(root=ROOT):
 
     def add_wide(issuer, name, fields, source, ctdl=None):
         before = len(rows)
-        hit = _add(rows, index, issuer, name, {"kind": "certification", **fields}, source)
+        hit = _add(rows, index, issuer, name, {"kind": "certification", **fields}, source,
+                   merge=merge)
         if len(rows) > before:
             hit["wide"] = True
             if ctdl:
@@ -865,7 +983,7 @@ def build(root=ROOT):
             # A MAP credential no registry lists (CompTIA Linux+, a retired
             # Microsoft exam, a Networking Academy course). It still belongs in
             # the catalog: colleges articulated it.
-            hit = _add(rows, index, issuer, title, {"kind": "certification"}, "MAP")
+            hit = _add(rows, index, issuer, title, {"kind": "certification"}, "MAP", merge=merge)
             hit["domain"] = domain_of(title, issuer)
             hit["tech_giant"] = issuer in TECH_GIANTS
             hit["emerging"] = False
@@ -947,6 +1065,39 @@ def build(root=ROOT):
                     r["sources"].remove("MAP")
                 hand_kept_out += 1
 
+    # The hand check of industry rows that share a title with a CER credential
+    # (kb/reference/industry_cer_join_check.json, 2026-12-02), keyed by issuer and
+    # name, matched by issuer_key and name_key so a merged row still finds its check.
+    # in_map joins the row to the title named; related keeps it out of MAP and off
+    # the shares-a-CER-title flag below; person changes nothing.
+    jc_path = os.path.join(root, "kb", "reference", "industry_cer_join_check.json")
+    jchecks = load_json(jc_path).get("checks", []) if os.path.exists(jc_path) else []
+    by_keys = defaultdict(list)
+    for r in rows:
+        by_keys[(issuer_key(r["issuer"]), name_key(r["name"]))].append(r)
+        if r.get("_issuer0"):
+            by_keys[(issuer_key(r["_issuer0"]), name_key(r["name"]))].append(r)
+    jc_joined, jc_kept_out, jc_unmatched, related_rows = 0, 0, [], set()
+    for c in jchecks:
+        hits = {id(r): r for r in by_keys.get((issuer_key(c["issuer"]), name_key(c["name"])), [])}
+        if not hits:
+            jc_unmatched.append(f'{c["issuer"]} | {c["name"]}')
+        for r in hits.values():
+            if c.get("verdict") == "in_map":
+                u = ut_by_title.get(c.get("map_title"))
+                if u is None:
+                    jc_unmatched.append(f'{c["issuer"]} | {c["name"]} -> {c.get("map_title")}')
+                elif c["map_title"] not in (r.get("map") or {}).get("titles", []):
+                    attach(r, u)
+                    jc_joined += 1
+            elif c.get("verdict") == "related":
+                related_rows.add(id(r))
+                if r.get("map"):
+                    del r["map"]
+                    if "MAP" in r["sources"]:
+                        r["sources"].remove("MAP")
+                    jc_kept_out += 1
+
     for r in rows:
         if r.get("wide"):
             code, src = field_cip(r["name"], r.pop("_ctdl_src", None), r["issuer"])
@@ -974,6 +1125,20 @@ def build(root=ROOT):
         else:
             r["map_status"] = "not in MAP"
 
+    # The shares-a-CER-title flag: a row marked "not in MAP" whose name is a
+    # reference title's, which a person should read. A related verdict above
+    # settles it, so it is never flagged again.
+    cer_by_nk = defaultdict(list)
+    for u in cer["unified_titles"]:
+        cer_by_nk[name_key(u["ut"])].append(u["ut"])
+    shares_cer_title = sorted(
+        ({"issuer": r["issuer"], "name": r["name"], "cer_titles": sorted(cer_by_nk[name_key(r["name"])])}
+         for r in rows if r["map_status"] == "not in MAP" and id(r) not in related_rows
+         and name_key(r["name"]) in cer_by_nk),
+        key=lambda x: (x["issuer"], x["name"]))
+
+    for r in rows:
+        r.pop("_issuer0", None)
     rows.sort(key=lambda r: (r["domain"], not r["tech_giant"], r["issuer"],
                              -(r.get("map") or {}).get("colleges_n", 0), r["name"]))
     for i, r in enumerate(rows, 1):
@@ -1017,7 +1182,14 @@ def build(root=ROOT):
             "by_domain": {d: dict(c) for d, c in sorted(by_domain.items())},
             "map_titles_generic": sorted(map_generic),
             "map_titles_without_registry_row": sorted(map_unmatched),
+            "issuer_key_merges": len(merge["merged"]),
+            "issuer_key_unlisted": len(merge["unlisted"]),
+            "industry_cer_hand_joined": jc_joined,
+            "industry_cer_hand_kept_out": jc_kept_out,
+            "industry_cer_checks_unmatched": jc_unmatched,
+            "not_in_map_shares_cer_title": shares_cer_title,
         },
+        "_issuer_merges": merge,
         "credentials": rows,
     }
 
@@ -1144,17 +1316,87 @@ def write_xlsx(cat, path):
     wb.save(path)
 
 
+MERGES_OUT = os.path.join(HERE, "reference", "issuer_key_merges.json")
+REVIEW_OUT = os.path.join(HERE, "reference", "issuer_review_groups.json")
+
+
+def _strip_paren(s):
+    return re.sub(r"\s*\([^)]*\)\s*$", "", s or "")
+
+
+def review_groups(cat):
+    """What the issuer key leaves for a person: near-pairs (one issuer string with a
+    trailing parenthetical that is not an acronym, "(Certification Board)"), the
+    rows sharing an exact name under two or more issuers, and any key match the
+    merge list does not name."""
+    rows = cat["credentials"]
+    by_name = defaultdict(list)
+    for r in rows:
+        by_name[r["name"]].append(r)
+    groups = []
+    for name, rs in sorted(by_name.items()):
+        if len({r["issuer"] for r in rs}) > 1:
+            groups.append({"name": name, "rows": [
+                {"id": r["id"], "issuer": r["issuer"], "sources": r["sources"],
+                 "map_status": r["map_status"]} for r in rs]})
+    by_nk = defaultdict(list)
+    for r in rows:
+        by_nk[name_key(r["name"])].append(r)
+    near = []
+    for nk, rs in sorted(by_nk.items()):
+        for i, a in enumerate(rs):
+            for b in rs[i + 1:]:
+                if a["issuer"] != b["issuer"] and issuer_key(a["issuer"]) != issuer_key(b["issuer"]) \
+                        and issuer_key(_strip_paren(a["issuer"])) == issuer_key(_strip_paren(b["issuer"])):
+                    near.append({"issuers": [a["issuer"], b["issuer"]], "names": [a["name"], b["name"]],
+                                 "ids": [a["id"], b["id"]]})
+    return {
+        "_about": ("Issuer pairs and same-name groups the issuer key does not merge, for a "
+                   "person to decide (hunt row hunt-credentials-issuer-review). DERIVED by "
+                   "kb/_build_it_ai_credential_catalog.py; ids renumber each build, so read "
+                   "a row by issuer and name."),
+        "_stats": {"near_pairs": len(near), "same_name_groups": len(groups),
+                   "same_name_rows": sum(len(g["rows"]) for g in groups),
+                   "unlisted_key_matches": len(cat["_issuer_merges"]["unlisted"])},
+        "near_pairs": near,
+        "unlisted_key_matches": cat["_issuer_merges"]["unlisted"],
+        "same_name_groups": groups,
+    }
+
+
+def write_json(path, obj):
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(json.dumps(obj, indent=1, ensure_ascii=False) + "\n")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--xlsx", help="also write a workbook to this path")
+    ap.add_argument("--write-issuer-merges", action="store_true",
+                    help="rewrite kb/reference/issuer_key_merges.json from every pair the "
+                         "issuer key matches; a person reads the diff before it lands")
     args = ap.parse_args(argv)
-    cat = build()
-    text = json.dumps(cat, indent=1, ensure_ascii=False) + "\n"
-    with open(OUT, "w", encoding="utf-8") as fh:
-        fh.write(text)
+    cat = build(allow_all_merges=args.write_issuer_merges)
+    merge = cat.pop("_issuer_merges")
+    if args.write_issuer_merges:
+        write_json(MERGES_OUT, {
+            "_about": ("Each issuer pair the issuer key (R1 to R5 in "
+                       "kb/_build_it_ai_credential_catalog.py) merges into one catalog row. "
+                       "The builder merges only the pairs listed here; any other key match "
+                       "stays two rows and goes to issuer_review_groups.json. "
+                       "tests/credential_catalog_issuer_key_test.py asserts this exact set."),
+            "merges": sorted(({k: m[k] for k in ("issuers", "names", "rules")} for m in merge["merged"]),
+                             key=lambda m: (m["issuers"], m["names"])),
+        })
+        print(f"wrote {os.path.relpath(MERGES_OUT, ROOT)}: {len(merge['merged'])} pairs")
+    cat["_issuer_merges"] = merge
+    write_json(REVIEW_OUT, review_groups(cat))
+    cat.pop("_issuer_merges")
+    write_json(OUT, cat)
     s = cat["_stats"]
     print(f"wrote {os.path.relpath(OUT, ROOT)}: {s['credentials']} credentials, "
-          f"{s['issuers']} issuers, {s['in_map']} in MAP, {s['articulated']} articulated")
+          f"{s['issuers']} issuers, {s['in_map']} in MAP, {s['articulated']} articulated, "
+          f"{s['issuer_key_merges']} issuer-key merges, {s['issuer_key_unlisted']} unlisted")
     if args.xlsx:
         write_xlsx(cat, args.xlsx)
         print(f"wrote {args.xlsx}")

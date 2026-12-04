@@ -117,7 +117,7 @@ function exhibit(x) {
 }
 /* The Jobs list's row for the held titles (S756): the titles still to name, or 0 when the row is gone. */
 function needsHeld(x) { return job(x, "exhibit"); }
-function outlines(x) { return { fig: num(fig(x, "cbar-outlines", 3)), quick: job(x, "hunt") }; }
+function outlines(x) { return { fig: num(fig(x, "courses-data", 3)), quick: job(x, "hunt") }; }
 /* The Courses data card's Course Outline Fixes: one link a course still to find. */
 function needsOutlines(x) { return x.d.querySelectorAll("#cmf-outline-list a[data-course]").length; }
 
@@ -161,7 +161,7 @@ function needsOutlines(x) { return x.d.querySelectorAll("#cmf-outline-list a[dat
   let h1 = outlines(x);
   check("(H2) ⭐ a hand-over moves the check's figure and the Jobs row at once, and the card's list shows the same number",
     h1.fig === HUNT_OPEN - 1 && h1.quick === HUNT_OPEN - 1 && needsOutlines(x) === h1.fig, JSON.stringify(h1) + " needs " + needsOutlines(x));
-  const act = Array.from(x.d.querySelectorAll("#cmf-cbar-outlines-check-3 .cmf-act a")).map((a) => a.getAttribute("href"));
+  const act = Array.from(x.d.querySelectorAll("#cmf-courses-data-check-3 .cmf-act a")).map((a) => a.getAttribute("href"));
   const cdd = load("#collect/outlines-blocked", { handed: handed });
   await cdd.M.boot(); await settle();
   if (cdd.w.CPL_HANDOVER) { await cdd.w.CPL_HANDOVER.summary(true); cdd.w.dispatchEvent(new cdd.w.CustomEvent("cpl-tab-activated", { detail: { tab: "commons" } })); await settle(); }

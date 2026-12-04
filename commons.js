@@ -961,7 +961,7 @@
     /* The collection view's address is #collect/...; inside the tab it reads commons/collect/..., which arrive() opens. */
     if (DATA.on) return "commons/" + (window.CPL_COMMONS_DATA ? CPL_COMMONS_DATA.address() : "collect");
     /* A card the page is folded to (#commons/card/<key>), unless a course's panel is open over it. */
-    /* The Collect bar open at a tab (#commons/bar/<tab>[/college/<slug>]), unless a course's panel is open over it. */
+    /* The Collect detail view open at a tab (#commons/bar/<tab>[/college/<slug>]), unless a course's panel is open over it. */
     if (FRONT.on && FRONT.bar && !FRONT.course) return FRONT.bar;
     if (FRONT.on && FRONT.card && !FRONT.course) return "commons/card/" + FRONT.card;
     if (FRONT.on) return FRONT.course ? "commons/course/" + FRONT.course : FRONT.focus ? (window.CPL_COMMONS_FRONT && CPL_COMMONS_FRONT.jobsAddress ? CPL_COMMONS_FRONT.jobsAddress() : "commons/jobs") : "commons";
@@ -1025,8 +1025,9 @@
   /* #commons/card/<key> opens the front page folded to that card under its trail (the anchor page, step 3, S729). */
   /* #commons/jobs/<n>/view[/<item>[/panel[/<college>/<code>]]] (Sam, 2026-11-30, the Priority List): job n's Detailed
      View bar, its selected item and its row panel, so a reload keeps the place (FRONT.view). */
-  /* #commons/bar/<tab>[/college/<slug>] opens the front page with the Collect bar open at that tab (Sam, 2026-12-02,
-     3:30 PM PT: Collect as a bottom bar); FRONT.bar holds the address the bar last reported. */
+  /* #commons/bar/<tab>[/college/<slug>] opens the front page with the Collect detail view open at that tab in a bottom
+     bar (Sam, 2026-12-03, 6:58 AM PT: a click that opens a new view opens it in a side or bottom bar on the page);
+     FRONT.bar holds the address the view last reported. */
   var FRONT = { on: true, focus: "", job: 0, course: "", card: "", view: null, bar: "" };
   /* The decision record (#3566, design decision 2): #commons/details/decisions. */
   var RECORD = { on: false };
@@ -1124,7 +1125,7 @@
       /* A card's address folds the page to it; leaving that address (browser Back, a link home) unfolds every card. */
       if (F && named && FRONT.card && F.foldCard) F.foldCard(FRONT.card);
       else if (F && hadCard && !FRONT.card && F.unfoldCards) F.unfoldCards();
-      /* The Collect bar's address opens it at its tab; leaving that address (browser Back) collapses it. */
+      /* The Collect detail view's address opens it at its tab; leaving that address (browser Back) closes it. */
       if (F && named && FRONT.bar && F.barArrive) F.barArrive(barOf(FRONT.bar));
       else if (F && hadBar && !FRONT.bar && F.barArrive) F.barArrive(null);
       if (F && named && FRONT.focus) {

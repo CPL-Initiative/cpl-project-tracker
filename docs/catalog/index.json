@@ -14287,7 +14287,7 @@
      ],
      "title": "The Commons \u2014 lessons",
      "type": null,
-     "updated": "2026-12-02"
+     "updated": "2026-12-03"
     },
     {
      "created": "2026-11-14",
@@ -16342,7 +16342,7 @@
      ],
      "title": "The Commons \u2014 lessons archive, part 2 (S648 onward)",
      "type": null,
-     "updated": "2026-11-22"
+     "updated": "2026-12-03"
     },
     {
      "created": "2026-08-19",
@@ -17854,8 +17854,36 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 718,
+   "count": 720,
    "docs": [
+    {
+     "created": "2026-12-03",
+     "governs": [],
+     "n": 771,
+     "path": "docs/session_771_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 771 handoff (from S770 SkyNumbat, 2026-12-03: the doubt overlay, the merge workflow, Butte outlines, fixing main)",
+     "type": null,
+     "updated": "2026-12-03"
+    },
+    {
+     "created": "2026-12-03",
+     "governs": [],
+     "n": 770,
+     "path": "docs/session_770_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 770 handoff (from S769 SkyKowari, 2026-12-03: the acted marker, Collect keeps its cards, Kinesiology job 7)",
+     "type": null,
+     "updated": "2026-12-03"
+    },
     {
      "created": "2026-12-03",
      "governs": [],
@@ -29680,5 +29708,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1628
+ "total": 1630
 }

@@ -58,7 +58,8 @@ RECHECK_DAYS = 7
 NIGHTLY = 1                 # a read fault or a hunt flag is rechecked by the next nightly read (Sam, 2026-12-02)
 OWNER = {"outline_source": "COBI (the nightly SLO read)", "outline_reread": "COBI (the nightly SLO read)",
          "outline_verdict": "COBI (the nightly SLO read)", "outline_read_fault": "COBI (reader fix)",
-         "outline_no_gain": "COBI (the source hunt)", "outline_trial_quiet": "COBI (reader fix)", "outline_trial_blocked": "Sam's lightning round", "outline_by_hand": "Sam's lightning round"}
+         "outline_no_gain": "COBI (the source hunt)", "outline_trial_quiet": "COBI (reader fix)", "outline_trial_blocked": "Sam's lightning round", "outline_by_hand": "Sam's lightning round",
+         "outline_index": "COBI (the nightly SLO read)"}
 ACTIONS = ["Paste a URL", "Name a contact", "Needs a sign-in", "No source"]
 
 
@@ -286,6 +287,50 @@ def blocked_program_rows(root):
     return out
 
 
+SUBJECT_TITLES = os.path.join("kb", "status", "local_subject_titles.json")
+NOT_READ_RULED = "2026-12-03"   # Sam, 2026-12-03, 2:56 PM PT, item 3 (the not_read reader hunt)
+NOT_READ_RECHECK_DAYS = 14
+
+
+def subject_not_read_rows(root):
+    """One Subjects reader hunt row per not_read code in kb/status/local_subject_titles.json: the catalog was never read
+    for it (Sam, 2026-12-03, 2:56 PM PT, item 3: "Keep not_read codes counted in a reader hunt row with a recheck date,
+    so a reader miss doesn't vanish behind a generated title"). A generated title is for display; the row stays until a
+    re-read takes the code's heading or a person saves a title, and the builder then stops calling it not_read."""
+    path = os.path.join(root, SUBJECT_TITLES)
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as f:
+        d = json.load(f)
+    ci = {c: i for i, c in enumerate(d.get("columns") or [])}
+    if "title_state" not in ci:
+        return []
+    val = lambda r, k: r[ci[k]] if k in ci and ci[k] < len(r) else None
+    out = []
+    for c in d.get("colleges") or []:
+        found = max((c.get("read_at") or "")[:10], NOT_READ_RULED)
+        for r in c.get("rows") or []:
+            if val(r, "title_state") != "not_read":
+                continue
+            code, gen = r[0], val(r, "generated") or {}
+            n = max(val(r, "catalog_courses") or 0, val(r, "state_courses") or 0)
+            why = ("The %s catalog read (%s) took no heading for %s, so its title is not read. It stays counted in the "
+                   "Subjects to-check queue until a re-read prints its heading or a person saves a title"
+                   % (c.get("catalog_year") or "current", (c.get("read_at") or "date not recorded")[:10], code))
+            if gen.get("title"):
+                why += "; the generated title %s (from %s) is for display only" % (gen["title"], gen.get("from") or "the builder")
+            addr = val(r, "address")
+            out.append({"area": "subjects", "pillar": "Collect", "kind": "subject_not_read", "college": c.get("college"),
+                        "slug": c.get("slug"),
+                        "source": "%s catalog %s%s" % (c.get("college"), c.get("catalog_year") or "", (", " + addr) if addr else ""),
+                        "reason": why + ".", "found_on": found, "recheck_on": recheck(found, NOT_READ_RECHECK_DAYS),
+                        "owner": AREA_BOT["subjects"],
+                        "examples": [code + (" (generated: %s)" % gen["title"] if gen.get("title") else "")],
+                        "frees": {"n": n, "what": "courses"}, "actions": ACTIONS,
+                        "key": "subject_not_read|%s|%s" % (c.get("slug"), code), "from": SUBJECT_TITLES.replace(os.sep, "/")})
+    return out
+
+
 def unit(x):
     """The unit a row's count is in, from the start of its `what`: courses, credentials, CR rows, programs and so on."""
     w = str(x["frees"].get("what") or "").lower()
@@ -307,6 +352,7 @@ def build(root=ROOT):
     kb = os.path.join(root, "kb")
     S = _scheduler()
     rows, _census = S.queue(kb)
+    cen_rows = S.census(kb)[0] if hasattr(S, "census") else {}
     cdates = census_dates(kb)
     census_next = next_census(cdates)
     notes = S.ledger(kb)
@@ -330,6 +376,17 @@ def build(root=ROOT):
                         "reason": why, "found_on": r.get("trial_at"), "recheck_days": NIGHTLY,
                         "frees": {"n": r.get("courses") or 0, "what": "courses"},
                         "from": "scripts/next_slo_colleges.py, the trial's own rows"})
+            continue
+        if state in ("index", "reindex"):
+            # A public outline site with a route and no course index yet: a row, never silence (S770: Butte had none).
+            c = cen_rows.get(name) or {}
+            what = ("its outline report prints objectives under an Objectives heading and no SLOs, so the read "
+                    "loads objectives and tries the site's other public reports for SLOs"
+                    if c.get("slo_check") == "objectives_heading" else "the read loads what its outlines print")
+            out.append({"kind": "outline_index", "college": name, "source": "Course outlines, %s" % (c.get("cor_url") or "its public outline site"),
+                        "reason": "%s; %s" % (why, what), "found_on": cdates.get(name), "recheck_days": NIGHTLY,
+                        "frees": {"n": r.get("courses") or 0, "what": "courses"},
+                        "from": "scripts/next_slo_colleges.py, its index step"})
             continue
         if state == "gap" and r.get("trigger") and ("shows a read fault" in why or r.get("hunt")):
             fault = "shows a read fault" in why
@@ -357,7 +414,11 @@ def build(root=ROOT):
                         "from": "scripts/next_slo_colleges.py over kb/course_outline_census/"})
         elif state == "gap" and not r.get("trigger") and "no reread to offer" in why:
             out.append({"kind": "outline_reread", "college": name, "source": "Course outlines (SLOs and objectives)",
-                        "reason": "SLOs are loaded with courses left, and " + why.split("no reread to offer: ", 1)[-1],
+                        # "Loaded" only where the live count holds an SLO: a load receipt can name a college for a
+                        # misfiled row alone (S770: SBCC, one Bakersfield course filed under it, 0 live).
+                        "reason": ("SLOs are loaded with courses left, and " if r.get("have") else
+                                   "no SLO is on an Active-program course yet (a load receipt names it), and ")
+                                  + why.split("no reread to offer: ", 1)[-1],
                         "found_on": cdates.get(name), "frees": {"n": r.get("gap") or 0, "what": "courses"},
                         "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json"})
     out.extend(outline_rows(kb))
@@ -401,7 +462,10 @@ def build(root=ROOT):
         host = outline_by_college.get(sd["college"]) if sd["kind"].startswith("outline_") else None
         if host:
             host.setdefault("also", []).append({k: sd.get(k) for k in ("key", "source", "reason", "owner", "recheck_on")})
-            if sd["recheck_on"] and (not host.get("recheck_on") or sd["recheck_on"] < host["recheck_on"]):
+            # An earlier seed date never pulls a row back to the recheck it already marked as passed (recheck_was):
+            # Foothill's 404 seed (2026-12-04) undid its read fault's floor and left recheck_on == recheck_was (S769).
+            if sd["recheck_on"] and (not host.get("recheck_on") or sd["recheck_on"] < host["recheck_on"]) \
+                    and sd["recheck_on"] > host.get("recheck_was", ""):
                 host["recheck_on"] = sd["recheck_on"]
             continue
         out.append(sd)
@@ -424,6 +488,7 @@ def build(root=ROOT):
         x.update(pillar="Collect", actions=ACTIONS, key="%s|%s" % (x["kind"], x["college"]))
         out.append(x)
     out.extend(false_college_rows(root))
+    out.extend(subject_not_read_rows(root))
     for x in out:
         if len(x.get("examples") or []) < 2 and not x.get("examples_note"):
             x["examples_note"] = "one item" if len(x.get("examples") or []) == 1 else "no examples on file yet"

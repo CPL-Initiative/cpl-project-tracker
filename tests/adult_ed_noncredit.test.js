@@ -45,12 +45,53 @@ t("noncredit rows are full program rows, and ROPs are marked", () => {
   for (const k of ["nc_programs", "nc_colleges", "nc_own_credit", "cc_colleges", "rop_inventory"]) assert.ok(T[k] > 0, k);
 });
 
+
+// "Send a student" names the exhibit on the card (bug confirmed by COBIx on main and live MAP, 2026-12-02): MAP's
+// college landing page reads ?Exhibit=<MAP ID> (Pedro, 2026-11-27). The failure this guards: a student link built
+// from the bare landing URL, so the student lands on every exhibit at the college instead of the one on the card.
+const PAGE = fs.readFileSync(path.join(DIR, "index.html"), "utf8");
+const helperSrc = (() => {
+  const a = PAGE.indexOf("function exhibitParam"), b = PAGE.indexOf("function studentUrl");
+  const rest = PAGE.slice(b);
+  return PAGE.slice(a, b) + rest.slice(0, rest.indexOf("\n}\n") + 3);
+})();
+const studentUrl = new Function(helperSrc + "return studentUrl;")();
+const LAND = "https://cpldashboardcccco.azurewebsites.net/CABC";
+
+t("studentUrl attaches the MAP ID, keeps the parenthetical, and leaves a bad ID bare", () => {
+  assert.strictEqual(studentUrl(LAND, "MAPICI-EMTN-1-001"), LAND + "?Exhibit=MAPICI-EMTN-1-001");
+  assert.strictEqual(studentUrl("https://x/LAMC", "MAPICI-EMT(3-1-001"), "https://x/LAMC?Exhibit=MAPICI-EMT%283-1-001");
+  assert.strictEqual(studentUrl(LAND + "?a=1", "MAPICI-EMTN-1-001"), LAND + "?a=1&Exhibit=MAPICI-EMTN-1-001");
+  assert.strictEqual(studentUrl(LAND, "MAPICI EMTN-1-001"), LAND, "an ID with a space was attached");
+  assert.strictEqual(studentUrl(LAND, "MAPICI-EMTN"), LAND, "an ID with one hyphen was attached");
+  assert.strictEqual(studentUrl(LAND, ""), LAND);
+  assert.strictEqual(studentUrl(LAND, undefined), LAND);
+  assert.strictEqual(studentUrl("", "MAPICI-EMTN-1-001"), "");
+});
+
+t("nearly every credit row with a CPL page on file gets ?Exhibit=, shared builders included", () => {
+  let rows = 0, ex = 0, shared = 0;
+  for (const f of core.fams) for (const c of f.credit || []) {
+    rows++;
+    const b = f.builders[c[2]], u = studentUrl((core.landing || {})[c[0]], b && b[4]);
+    if (/\?Exhibit=/.test(u)) { ex++; if (b[0] !== c[0]) shared++; }
+  }
+  assert.ok(rows > 200 && ex >= rows - 5, ex + " of " + rows + " credit rows carry ?Exhibit=");
+  assert.ok(shared > 0, "no shared-builder row carries ?Exhibit=");
+});
+
 (async () => {
+  // one family's other credit college loses its landing entry in the copy the page reads
+  const fNc = core.fams.find((x) => x.status === "adopt" && x.progs.some((p) => p[15] === "nc" && (x.credit || []).some((c) => c[0] === p[0])));
+  const ownName = fNc.progs.find((p) => p[15] === "nc" && fNc.credit.some((c) => c[0] === p[0]))[0];
+  const dropped = fNc.credit.map((c) => c[0]).find((n) => n !== ownName && (core.landing || {})[n]);
+  const coreDom = JSON.parse(JSON.stringify(core));
+  if (dropped) delete coreDom.landing[dropped];
   const html = fs.readFileSync(path.join(DIR, "index.html"), "utf8");
   const dom = new JSDOM(html, {
     runScripts: "dangerously", pretendToBeVisual: true, url: "https://cpl-initiative.github.io/cpl-project-tracker/library/adult-ed-cpl-starting-points/#browse",
     beforeParse(w) {
-      w.fetch = (u) => Promise.resolve({ ok: true, json: () => Promise.resolve(/details/.test(u) ? det : core) });
+      w.fetch = (u) => Promise.resolve({ ok: true, json: () => Promise.resolve(/details/.test(u) ? det : coreDom) });
       w.matchMedia = w.matchMedia || (() => ({ matches: false, addListener() {}, removeListener() {}, addEventListener() {} }));
       w.scrollTo = () => {}; w.HTMLElement.prototype.scrollIntoView = () => {};
     },
@@ -72,6 +113,37 @@ t("noncredit rows are full program rows, and ROPs are marked", () => {
   assert.ok(row, "the noncredit list names no college that gives credit");
   row.querySelector("button.rowbtn").click();
   assert.match(d.getElementById("side-body").textContent, /already gives credit for/);
+  {
+    const body = d.getElementById("side-body");
+    const ownRow = f.credit.find((c) => c[0] === row.querySelector("button.rowbtn").textContent.trim()) ||
+      f.credit.find((c) => body.textContent.includes(c[0] + " already gives credit"));
+    assert.ok(ownRow, "no credit row for the own college");
+    const ownLink = [...body.querySelectorAll("p a")].find((a) => /^Send a student to/.test(a.textContent));
+    assert.ok(ownLink, "the own-college block has no Send a student link");
+    assert.strictEqual(ownLink.getAttribute("href"), studentUrl(coreDom.landing[ownRow[0]], f.builders[ownRow[2]][4]));
+    assert.match(ownLink.getAttribute("href"), /\?Exhibit=/);
+    // "Get credit at": each college's Send a student carries the MAP ID of the exhibit its chip opens
+    const items = [...body.querySelectorAll("ul.list li")].filter((li) => li.querySelector('button.chip[data-side="college"]'));
+    assert.strictEqual(items.length, f.credit.length, "Get credit at lists " + items.length + " of " + f.credit.length);
+    let sharedSeen = 0, notOnFile = 0;
+    for (const li of items) {
+      const bi = +li.querySelector("button.chip").dataset.key, c = f.credit.find((x) => x[2] === bi && li.textContent.startsWith(x[0]));
+      assert.ok(c, "a chip with no credit row");
+      const a = [...li.querySelectorAll("a.qa-link")].find((x) => /Send a student/.test(x.textContent));
+      if (!coreDom.landing[c[0]]) { assert.ok(!a && /CPL page not on file/.test(li.textContent), c[0] + " has no page on file"); notOnFile++; continue; }
+      assert.strictEqual(a.getAttribute("href"), studentUrl(coreDom.landing[c[0]], f.builders[bi][4]), c[0]);
+      assert.match(a.getAttribute("href"), /\?Exhibit=/);
+      if (f.builders[bi][0] !== c[0]) sharedSeen++;
+    }
+    if (dropped) assert.strictEqual(notOnFile, 1, "the college with no landing entry does not read CPL page not on file");
+    // Request Quick Adopt still opens the builder's own exhibit URL, untouched
+    const builderUrls = new Set(f.builders.map((b) => b[2]));
+    for (const a of [...body.querySelectorAll("a.qa-link")].filter((x) => /Request Quick Adopt/.test(x.textContent))) {
+      assert.ok(builderUrls.has(a.getAttribute("href")), "a Request Quick Adopt href changed: " + a.getAttribute("href"));
+    }
+    console.log("ok  Send a student carries ?Exhibit= in both blocks (" + items.length + " colleges, " + sharedSeen + " on a shared builder; Quick Adopt untouched)");
+    pass++;
+  }
   // the CPL chip (Sam, 2026-11-27, carried from CPL Pathways): opens the colleges that give credit below, and says so
   const chip = d.querySelector('.card .cplchip[data-cpl="' + f.id + '"]');
   assert.ok(chip && chip.querySelector("svg path"), "the card has no CPL chip with the MAP pointer");

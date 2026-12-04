@@ -54,7 +54,7 @@ async function settle() { for (let i = 0; i < 80; i++) await tick(); }
   cards.forEach((c) => console.log("  " + c.getAttribute("data-key") + ": " + head(c) + " | " + txt(c.querySelector(".cmf-subline")) + " | " + (marks(c).join(", ") || txt(c.querySelector(".cmf-mark-none")))));
   Array.from(d.querySelectorAll(".cmf-group-total")).forEach((t) => console.log("  " + txt(t)));
 
-  check("(F1) six cards sit in the Curate and Connect columns (Collect is the Collect bar, Sam 2026-12-02, 3:30 PM PT)", cards.length === 6, cards.length);
+  check("(F1) nine cards sit in the three columns (College Data Collection folded into Colleges and catalogs, Sam 2026-12-02)", cards.length === 9, cards.length);
   const bad = cards.filter((c) => !/^\d[\d,]* of \d[\d,]* /.test(head(c)));
   check("(F1) ⭐ every card in the columns leads with <number> of <number>", !bad.length, bad.map((c) => c.getAttribute("data-key") + ": " + head(c)).join(" / "));
   check("(F1) no card's headline opens on a bare percent", cards.every((c) => !/^\d+%/.test(head(c))));
@@ -69,9 +69,9 @@ async function settle() { for (let i = 0; i < 80; i++) await tick(); }
   const items = Array.from(d.querySelectorAll("#cmf-jobs-list > li[data-job]")).map((li) => li.getAttribute("data-job"));
   const F = x.F();
   check("(F3) every Priority List job belongs to a card or is a decision", items.every((k) => F.JOB_CARD[k] || /^decision-/.test(k)), items.filter((k) => !F.JOB_CARD[k]).join(","));
-  const mixed = F.cardMarks([{ key: "cor", pillar: "Collect" }, { key: "x", card: "bar/catalogs", pillar: "Curate" }]);
+  const mixed = F.cardMarks([{ key: "cor", pillar: "Collect" }, { key: "x", card: "colleges", pillar: "Curate" }]);
   const three = F.cardMarks([{ key: "signin", pillar: "Connect" }, { key: "a", card: "interconnect", pillar: "Curate" }, { key: "b", card: "interconnect", pillar: "Collect" }, { key: "signin", pillar: "Connect" }]);
-  check("(F3) ⭐ a card with a Collect and a Curate job carries both, in pillar order", JSON.stringify(mixed["bar/catalogs"]) === '["Collect","Curate"]', JSON.stringify(mixed));
+  check("(F3) ⭐ a card with a Collect and a Curate job carries both, in pillar order", JSON.stringify(mixed.colleges) === '["Collect","Curate"]', JSON.stringify(mixed));
   check("(F3) ⭐ any card can need all three, each once", JSON.stringify(three.interconnect) === '["Collect","Curate","Connect"]', JSON.stringify(three));
   const ml = Array.from(d.querySelectorAll(".cmf-cardmarks .cmf-mark"));
   check("(F3) each mark is a word with an aria-label naming it", ml.length > 0 && ml.every((m) => m.getAttribute("aria-label") === txt(m) && /^(Collect|Curate|Connect): /.test(txt(m))));
@@ -85,7 +85,7 @@ async function settle() { for (let i = 0; i < 80; i++) await tick(); }
     const cs = Array.from(g.querySelectorAll(".cmf-card[data-key]")), n = cs.filter((c) => marks(c).length).length;
     return [txt(g.querySelector(".cmf-group-total")), g.getAttribute("data-name") + ": " + n + " of " + cs.length + (cs.length === 1 ? " card needs" : " cards need") + " action"];
   });
-  check("(F4) ⭐ each column's total counts its cards with a mark", totals.length === 2 && totals.every((t) => t[0] === t[1]), JSON.stringify(totals));
+  check("(F4) ⭐ each column's total counts its cards with a mark", totals.length === 3 && totals.every((t) => t[0] === t[1]), JSON.stringify(totals));
 
   /* (F5) */
   check("(F5) no headline or subline says confirmed", cards.every((c) => !/confirm/i.test(head(c) + " " + txt(c.querySelector(".cmf-subline")))));

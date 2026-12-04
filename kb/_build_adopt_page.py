@@ -274,6 +274,19 @@ def more_rows(root, adoption, settled, ref_by, col_at, src_names):
     return held, harvested
 
 
+def mark_broken_links(root, rows):
+    """A card whose issuer link kb/_check_credential_links.py found broken keeps `u` and gains lk "broken" and lc,
+    the date checked; adopt.js then names the page as not found, with no link. Unverified and ok change nothing."""
+    checks = (load_json(root, "kb/reference/credential_link_checks.json", {}) or {}).get("checks") or {}
+    n = 0
+    for r in rows:
+        c = checks.get(r.get("u") or "")
+        if c and c.get("status") == "broken":
+            r["lk"], r["lc"] = "broken", c.get("checked_on")
+            n += 1
+    return n
+
+
 def statewide_recs(root):
     """The Fact Sheet's statewide credit recommendations by credential title: [{t, u, cid, id}]."""
     try:
@@ -500,6 +513,7 @@ def build(root):
 
     review, unchecked, joined, review_sectors = review_rows(root, set((adoption.get("credentials") or {}).keys()))
     held_rows, harvested = more_rows(root, adoption, settled, ref_by, col_at, src_names)
+    mark_broken_links(root, creds + review + held_rows + harvested)
     matched = cpl_ai_title_matches(root, harvested)
     by_exhibit = set(((load_json(root, CPL_AI_JOIN, {}) or {}).get("by_exhibit") or {}).keys())
     extra = {}

@@ -170,7 +170,7 @@ async function back(x) { x.w.history.back(); await settle(); x.w.dispatchEvent(n
     !x.d.getElementById("csb-panel") && !!x.d.getElementById("cmf-prompt") && !!x.d.getElementById("cmf-bar") && x.d.activeElement === barRows(x)[0].querySelector(".csb-embed-act")
     && x.w.location.hash === "#commons/jobs/1/view/WELD", x.w.location.hash);
   esc(x);
-  check("(P4) ⭐ the second closes the prompt only; focus returns to Write a Bot Prompt", !x.d.getElementById("cmf-prompt") && !!x.d.getElementById("cmf-bar")
+  check("(P4) ⭐ the second closes the prompt only; focus returns to Prompt Bot", !x.d.getElementById("cmf-prompt") && !!x.d.getElementById("cmf-bar")
     && x.d.activeElement === job(x, "held").querySelector(".cmf-job-pick"));
   esc(x);
   check("(P4) ⭐ the third closes the bar; focus returns to Detailed View", !x.d.getElementById("cmf-bar") && x.d.activeElement === job(x, "held").querySelector(".cmf-job-dv") && x.w.location.hash === "#commons/jobs/1");
@@ -223,7 +223,7 @@ async function back(x) { x.w.history.back(); await settle(); x.w.dispatchEvent(n
   check("(P7) ⭐ Next job closes the prompt, the bar and the row panel, and selects job 2 with neither reopened",
     !y.d.getElementById("cmf-prompt") && !y.d.getElementById("cmf-bar") && !y.d.getElementById("csb-panel") && two.classList.contains("cmf-job-on")
     && !y.d.querySelector(".cmf-page").classList.contains("cmf-row-on"));
-  check("(P7) ⭐ focus lands on the next row's Write a Bot Prompt", y.d.activeElement === two.querySelector(".cmf-job-pick"));
+  check("(P7) ⭐ focus lands on the next row's Prompt Bot", y.d.activeElement === two.querySelector(".cmf-job-pick"));
 
   /* ── (P8) the area bots ── */
   check("(P8) ⭐ no bot id is written in a script", BOTS.bots.every((b) => [SRC.front, SRC.subj, SRC.router].every((s) => s.indexOf(b.id) < 0)));
@@ -257,7 +257,7 @@ async function back(x) { x.w.history.back(); await settle(); x.w.dispatchEvent(n
   /* ── (P9) 24px targets ── */
   check("(P9) every close × is a 24px target named Close", /\.cmf-close-x \{[^}]*min-width:24px; min-height:24px;/.test(SRC.front)
     && ["cmf-jobs-close"].every((id) => x.d.getElementById(id).getAttribute("aria-label") === "Close" && x.d.getElementById(id).classList.contains("cmf-close-x")));
-  check("(P9) Write a Bot Prompt, Detailed View, the rail's numbers and the bar's picks are 24px targets", /\.cmf-page button\.cmf-job-dv, \.cmf-page button\.cmf-job-pick, \.cmf-page button\.cmf-rail-n, \.cmf-page button\.cmf-bar-pick \{ display:inline-block; min-height:24px; min-width:24px; line-height:24px; \}/.test(SRC.front)
+  check("(P9) Prompt Bot, Detailed View, the rail's numbers and the bar's picks are 24px targets", /\.cmf-page button\.cmf-job-dv, \.cmf-page button\.cmf-job-pick, \.cmf-page button\.cmf-rail-n, \.cmf-page button\.cmf-bar-pick \{ display:inline-block; min-height:24px; min-width:24px; line-height:24px; \}/.test(SRC.front)
     && /\.cmf-page button\.cmf-rail-n \{[^}]*display:inline-flex;[^}]*min-width:32px; min-height:28px;/.test(SRC.front));
   check("(P9) Open … bot and the bar's links are 24px tall", /\.cmf-job-x, \.cmf-bot-link, \.cmf-bar-open, \.cmf-bar-full a \{ display:inline-block; min-height:24px; line-height:24px; \}/.test(SRC.front));
   check("(P9) the row action and the bar's details are 24px targets", /\.csb-embed-t button\.csb-word, \.csb-embed-t button\.csb-embed-act \{ display:inline-block; min-height:24px; min-width:24px; line-height:24px; \}/.test(SRC.subj)

@@ -108,6 +108,27 @@ check("(6) ⭐ a carried card ruled or curated since is named in settled with ho
       [c["id"] for c in doc4["cards"]] == ["KINE M0901"] and st4.get("KINE M0902", {}).get("moved_to") == "Health"
       and st4["KINE M0902"].get("at") == "2026-12-02" and st4.get("KINE M0903", {}).get("kept") == "Kinesiology"
       and st4["KINE M0903"].get("at") == "2026-11-09")
+# (8) A ruling in kb/ccr_procedures.json requests whose save landed is settled by name even when the model no longer
+# flags the card (S769: Sam kept KINE M1553 on 2026-11-28, live, and neither list named it). A ruling with no save yet,
+# or on another discipline's seed card, stays off the settled list.
+with tempfile.TemporaryDirectory() as d:
+    R.HERE = d
+    try:
+        req5 = [{"mid": "KINE M0951", "ruling": "keep", "ruled_on": "2026-11-28"},
+                {"mid": "KINE M0952", "ruling": "keep", "ruled_on": "2026-11-28"},
+                {"mid": "ARTS M0953", "ruling": "keep", "ruled_on": "2026-11-28"}]
+        cur5 = {"KINE M0951": {"discipline": "Kinesiology", "reviewed_at": "2026-11-28T15:28:16+00:00"},
+                "ARTS M0953": {"discipline": "Art"}}
+        crs5 = {"KINE M0951": {"discipline": "Kinesiology", "common_title": "Sport in Film"},
+                "KINE M0952": {"discipline": "Kinesiology", "common_title": "Unsaved"},
+                "ARTS M0953": {"discipline": "Art", "common_title": "Other"}}
+        doc5 = R.write_doubt("Kinesiology", {}, "2026-12-03T15:00:00Z", cur5, [], None, req5, crs5)
+    finally:
+        R.HERE = old
+st5 = {s["id"]: s for s in doc5["settled"]}
+check("(8) a saved ruling the model no longer flags is settled by name, with its title and date; an unsaved one is not",
+      st5.get("KINE M0951", {}).get("kept") == "Kinesiology" and st5["KINE M0951"].get("at") == "2026-11-28"
+      and st5["KINE M0951"].get("title") == "Sport in Film" and "KINE M0952" not in st5 and "ARTS M0953" not in st5)
 store = json.load(open(os.path.join(ROOT, "kb", "ccr_procedures.json"), encoding="utf-8"))
 check("(7) every ruling marked for similar cards and not yet written has an owner and a recheck date",
       all(q.get("owner") and q.get("recheck_on") for q in store.get("requests") or [] if q.get("state") != "written"))
