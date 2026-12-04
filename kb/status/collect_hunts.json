@@ -2,7 +2,7 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 291,
+  "rows": 293,
   "frees": 49364,
   "frees_by_unit": {
    "CR rows": 31055,
@@ -11,7 +11,7 @@
    "courses": 49364,
    "credentials": 1107,
    "other": 1406,
-   "programs": 1438
+   "programs": 1542
   },
   "kinds": {
    "cr_map_cr_id": {
@@ -60,7 +60,7 @@
    },
    "programs_item1_page_held": {
     "rows": 1,
-    "frees": 98
+    "frees": 100
    },
    "outline_read_fault": {
     "rows": 4,
@@ -68,6 +68,10 @@
    },
    "programs_addenda_unread": {
     "rows": 1,
+    "frees": 71
+   },
+   "programs_rule_a_recall": {
+    "rows": 2,
     "frees": 71
    },
    "programs_item1_page_not_found": {
@@ -91,8 +95,8 @@
     "frees": 52
    },
    "programs_item1_pin_untried": {
-    "rows": 2,
-    "frees": 42
+    "rows": 3,
+    "frees": 70
    },
    "programs_item1_pdf_page_candidate": {
     "rows": 1,
@@ -146,6 +150,10 @@
     "rows": 4,
     "frees": 8
    },
+   "programs_item1_places_none": {
+    "rows": 2,
+    "frees": 10
+   },
    "mid_compare_wait": {
     "rows": 1,
     "frees": 6
@@ -173,14 +181,6 @@
    "programs_item1_empty_blocks": {
     "rows": 1,
     "frees": 4
-   },
-   "programs_item1_places_none": {
-    "rows": 1,
-    "frees": 4
-   },
-   "programs_rule_a_recall": {
-    "rows": 1,
-    "frees": 3
    },
    "programs_item1_loader_skip": {
     "rows": 1,
@@ -222,8 +222,8 @@
     "rows": 1,
     "frees": 0
    },
-   "unlanded_branch": {
-    "rows": 2,
+   "routine_request_waiting": {
+    "rows": 1,
     "frees": 0
    },
    "outline_blocked_site": {
@@ -2391,7 +2391,7 @@
    "kind": "programs_item1_page_held",
    "college": "Statewide",
    "source": "Item 1 bucket a, page held by another program (kb/reference/programs/item1_round_a_2026-12-02.json)",
-   "reason": "98 candidate pages are already another program's filed source at the college, usually a sister award (25 colleges; Mt. San Antonio College 18, Pasadena City College 14, Rio Hondo College 11). Each needs its own page found, or a call that it shares one. Mt. San Antonio 24088 Landscape Irrigation is on 08049's page with the same title and award: it looks like a duplicate control number, not a sister award.",
+   "reason": "100 candidate pages are already another program's filed source at the college, usually a sister award (26 colleges; Mt. San Antonio College 18, Pasadena City College 14, Rio Hondo College 11). Each needs its own page found, or a call that it shares one. Mt. San Antonio 24088 Landscape Irrigation is on 08049's page with the same title and award: it looks like a duplicate control number, not a sister award.",
    "examples": [
     "Mt. San Antonio 24088 Landscape Irrigation on 08049's page",
     "Rio Hondo 45631 Electronic Digital Instrument on 45795's page",
@@ -2401,7 +2401,7 @@
    "recheck_on": "2026-12-09",
    "owner": "Programs",
    "frees": {
-    "n": 98,
+    "n": 100,
     "what": "programs"
    },
    "actions": [
@@ -2619,6 +2619,34 @@
    "what_is_unreachable": null,
    "note": "suggested owner in the Programs check: Sky fix 4e (routed, not landed)",
    "examples_note": "one item"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-rulea-san-diego-city",
+   "key": "hunt-programs-rulea-san-diego-city",
+   "kind": "programs_rule_a_recall",
+   "college": "San Diego City College",
+   "source": "tests/program_requirements_found_pages_s748_test.py, the recall of 2026-12-04",
+   "reason": "Rule A's heading test keeps 84 of San Diego City's 152 right pages (55%), the lowest of the 35 colleges searched; statewide it keeps 3,919 of 4,121 (95.1%), just over the 0.95 floor. The floor stands; the fix is in rule A's reading of San Diego City's headings.",
+   "examples": [
+    "San Diego City: 152 right, 84 kept",
+    "Orange Coast: 216 right, 198 kept"
+   ],
+   "found_on": "2026-12-04",
+   "recheck_on": "2026-12-09",
+   "owner": "COBI (Programs)",
+   "frees": {
+    "n": 68,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "S773n night run, 2026-12-04 (docs/session_773_handoff.md, Night run (S773n))"
   },
   {
    "area": "credentials",
@@ -3214,6 +3242,35 @@
    ],
    "pillar": "Build",
    "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-i1read-pins-not-tried-s773n",
+   "key": "hunt-programs-i1read-pins-not-tried-s773n",
+   "kind": "programs_item1_pin_untried",
+   "college": "Statewide",
+   "source": "Item 1 free captures 47108610400 (Foothill), 47108620916 (Moreno Valley), 47108631374 (Orange Coast), 47108642130 (Imperial Valley), 47108653735 (Cuesta), 47108664389 (San Diego Miramar)",
+   "reason": "26 of these six colleges' 35 item 1 pins are absent from the capture's site_pins, though site_pin_entries hands the capture all 35 (Foothill 11, Orange Coast 4, Imperial Valley 4, Cuesta 3, San Diego Miramar 3, Moreno Valley 1). Imperial Valley's and San Diego Miramar's site_pins is null. Two more were refused on the page's heading: Foothill 40239 and 40240, pinned to the page headed 'Communication Studies'. The same fault as College of Marin's 29 and the 12 of hunt-programs-i1read-pins-not-tried: a reader fault until shown otherwise. It leaves when a capture tries each pin.",
+   "examples": [
+    "Foothill 06011",
+    "Imperial Valley 19060",
+    "San Diego Miramar 05078"
+   ],
+   "found_on": "2026-12-04",
+   "recheck_on": "2026-12-06",
+   "owner": "COBI (Programs)",
+   "frees": {
+    "n": 28,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S773n night run, 2026-12-04 (docs/session_773_handoff.md, Night run (S773n))"
   },
   {
    "area": "exhibits",
@@ -4743,6 +4800,35 @@
    ],
    "pillar": "Build",
    "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-i1read-orangecoast-older-records",
+   "key": "hunt-programs-i1read-orangecoast-older-records",
+   "kind": "programs_item1_places_none",
+   "college": "Orange Coast College",
+   "source": "Item 1 load 47280704264 (receipt kb/receipts/program_requirement_records_college_orange_coast_47280704264.json)",
+   "reason": "Orange Coast's first load since S753 inserted 19 filed records that earlier loads skipped, beside 18998. Five read at bar 9 and place none of the state's listed courses on a page that does not name the title and award (03970, 22389, 32235, 42115, 42117). 18998 Professional Mariner reads at bar 19: its pinned page prints 10 of the 53 listed courses. The other 14 are found-page records at bars 20 to 60 with no state course list. Each low record needs its own page found or a call that the page is right.",
+   "examples": [
+    "03970",
+    "42115",
+    "18998 Professional Mariner"
+   ],
+   "found_on": "2026-12-04",
+   "recheck_on": "2026-12-09",
+   "owner": "COBI (Programs)",
+   "frees": {
+    "n": 6,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S773n night run, 2026-12-04 (docs/session_773_handoff.md, Night run (S773n))"
   },
   {
    "area": "courses",
@@ -8205,13 +8291,14 @@
    "kind": "programs_old_edition",
    "college": "Mission College",
    "source": "The 2026-27 catalog link",
-   "reason": "the 2026-27 link is unchecked: the sandbox proxy refused both hosts; read it from a runner",
+   "reason": "the 2026-27 link is unchecked: the sandbox proxy refused both hosts. A free capture from a runner started 2026-12-04 (run 47280882512, claude/s773n-reread-mission); its capture_preview.json names the catalog year the saved address serves. It leaves when the address is confirmed current or replaced",
    "examples": [
-    "capture.json reads catalog/24-25/cataloghome"
+    "run 47280882512",
+    "47 of 108 filed pages end -2026fa"
    ],
    "found_on": "2026-12-02",
    "owner": "The CPL queue (nightly)",
-   "recheck_on": "2026-12-03",
+   "recheck_on": "2026-12-05",
    "frees": {
     "n": 0,
     "what": "programs (not counted)"
@@ -8223,8 +8310,7 @@
     "No source"
    ],
    "pillar": "Collect",
-   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky",
-   "examples_note": "one item"
+   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
   },
   {
    "area": "programs",
@@ -8470,15 +8556,15 @@
    "kind": "programs_unlanded_branch",
    "college": "Statewide",
    "source": "Item 1's paid read: one branch per college, claude/s768n-item1-<slug>, from main",
-   "reason": "Each college takes a free capture, then a paid read of the pinned programs its capture_preview.json lists under would_extract, then step=load. 39 records at six colleges are live (19,172 to 19,211) and land in #4115. A second land PR is owed for the 12:12Z firing's reads: Mt. San Antonio 22161 (load 47110736784) and Santa Ana 10565, 24362, 32272 and 43223 (load 47110744898) and San Diego City 39358 (load 47110740951) are live with receipts on their branches. Six more free captures were started at 12:45Z on 2026-12-03 and 14 colleges are not started. It leaves when every item 1 college is read and its land PR merges",
+   "reason": "Each college takes a free capture, then a paid read of the pinned programs its capture_preview.json lists under would_extract, then step=load. Landed: 39 records at six colleges in #4115. The S773n land PR (claude/s773n-item1-land) carries the 12:12Z firing's three colleges (Mt. San Antonio 1, Santa Ana 4, San Diego City 4) and three read on 2026-12-04: Foothill 35561 (read 47280164555, load 47280530037, 1 inserted), Moreno Valley 30152, 37393 and 38458 (read 47280167938, load 47280637638, 3 inserted) and Orange Coast 18998 (read 47280171486, load 47280704264, 20 inserted: 18998 and 19 older filed records). Imperial Valley, Cuesta and San Diego Miramar had nothing to send. Six free captures started 2026-12-04 on claude/s773n-item1-<slug> and are unread; 8 colleges are not started. It leaves when every item 1 college is read and its land PR merges",
    "examples": [
     "landed in #4115: Bakersfield 9, Victor Valley 14, Napa Valley 2, Cabrillo 6, Fresno City 3, Allan Hancock 5",
-    "live, land PR owed: Mt. San Antonio 1, Santa Ana 4, San Diego City 4 (39358 and three older filed records, 22333, 22352 and 38732) (branches claude/s768n-item1-mtsac, -santaana, -sandiegocity)",
-    "captures to read: Foothill 47108610400, Moreno Valley 47108620916, Orange Coast 47108631374, Imperial Valley 47108642130, Cuesta 47108653735, San Diego Miramar 47108664389"
+    "in the S773n land PR, live: Mt. San Antonio 1, Santa Ana 4, San Diego City 4, Foothill 1, Moreno Valley 3, Orange Coast 20",
+    "captures to read: Antelope Valley 47280361808, Coastline 47280368995, College of the Sequoias 47280376056, Laney 47280383308, Las Positas 47280391274, Norco 47280398936"
    ],
    "found_on": "2026-12-02",
    "owner": "The CPL queue (nightly)",
-   "recheck_on": "2026-12-04",
+   "recheck_on": "2026-12-05",
    "frees": {
     "n": 0,
     "what": "programs (not counted)"
@@ -8493,48 +8579,18 @@
    "from": "COBIx review of #4094, 2026-12-02; added by Sky"
   },
   {
-   "area": "courses",
-   "id": "hunt-courses-unlanded-4101-4102",
-   "key": "hunt-courses-unlanded-4101-4102",
-   "kind": "unlanded_branch",
-   "college": "Statewide",
-   "source": "PRs #4101 (C-ID/CCN pattern folds) and #4102 (the Collect bottom bar)",
-   "reason": "Two open PRs with COBIx's blockers open and conflicts with main; Courses and Commons build work, behind collection on the night runs of 2026-12-03.",
-   "examples": [
-    "#4101: stale folds skipped silently; conflicts in 14 files",
-    "#4102: two bases on the Programs line"
-   ],
-   "found_on": "2026-12-03",
-   "recheck_on": "2026-12-04",
-   "owner": "COBI (Courses)",
-   "frees": {
-    "n": 0,
-    "what": "not counted"
-   },
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "pillar": "Build",
-   "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)"
-  },
-  {
    "area": "exhibits",
-   "id": "hunt-exhibits-unlanded-4106",
-   "key": "hunt-exhibits-unlanded-4106",
-   "kind": "unlanded_branch",
+   "id": "hunt-exhibits-cer-procedure-request-38b4",
+   "key": "hunt-exhibits-cer-procedure-request-38b4",
+   "kind": "routine_request_waiting",
    "college": "Statewide",
-   "source": "PR #4106 (credentials cleanup batch 1)",
-   "reason": "COBIx's blocker is fixed at fa546a8a; still owed are the merge of main (seeds, adopt_data.json, adopt_more.json), the adopt and exhibit_cert_links.json rebuild, and hunt row H5's wording.",
+   "source": "kb_curation, _CER_PROCEDURE_REQUEST::2026-11-19T17:41:13Z-38b4 (Teach a rule, Send to the routine)",
+   "reason": "One rule sent from the Exhibits tab on 2026-11-19 has no cer_procedure_built row beside it. Its words open: 'when an exhibit has a credit recommendation/articulation to a course that is not in COCI and is Cx, portfolio, or used to clear a prerequisite for admission, the recommended title should be'. The cer-procedures lane records no outcome for it, and the night runs since have put collection first. It leaves when the rule is built or answered.",
    "examples": [
-    "adopt_data.json",
-    "adopt_more.json",
-    "hunt row H5's wording"
+    "_CER_PROCEDURE_REQUEST::2026-11-19T17:41:13Z-38b4"
    ],
-   "found_on": "2026-12-03",
-   "recheck_on": "2026-12-04",
+   "found_on": "2026-12-04",
+   "recheck_on": "2026-12-05",
    "owner": "The CPL queue (nightly)",
    "frees": {
     "n": 0,
@@ -8547,7 +8603,8 @@
     "No source"
    ],
    "pillar": "Build",
-   "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)"
+   "from": "S773n night run, 2026-12-04 (docs/session_773_handoff.md, Night run (S773n))",
+   "examples_note": "one item"
   },
   {
    "kind": "outline_blocked_site",
