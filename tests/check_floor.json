@@ -291,6 +291,7 @@
     "reviewer_signin.test.js": 42,
     "reviewer_signin_email_code.test.js": 30,
     "runner_capture.test.js": 11,
+    "session_one_refresher.test.js": 37,
     "shard.test.js": 14,
     "sierra_adopter_landing_pages.test.js": 20,
     "sierra_adopter_names.test.js": 19,
