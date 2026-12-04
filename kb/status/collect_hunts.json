@@ -2,7 +2,7 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 286,
+  "rows": 287,
   "frees": 49364,
   "frees_by_unit": {
    "CR rows": 31055,
@@ -10,7 +10,7 @@
    "colleges": 8,
    "courses": 49364,
    "credentials": 1107,
-   "other": 1376,
+   "other": 1401,
    "programs": 1434
   },
   "kinds": {
@@ -101,6 +101,10 @@
    "exhibit_no_signal": {
     "rows": 81,
     "frees": 349
+   },
+   "source_field": {
+    "rows": 1,
+    "frees": 25
    },
    "programs_item1_other_college_page": {
     "rows": 1,
@@ -3354,6 +3358,33 @@
    "rank": 3,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
    "note": "credentials: DSST A History of the Vietnam War; DSST A History of the Vietnam War / Civil War and Reconstruction; DSST Art of the Western World; DSST Business Mathematics; DSST Computing and Information Technology; DSST Foundations of Education; DSST Fundamentals of Counseling; DSST Fundamentals of Cybersecurity; DSST General Anthropology; DSST Health and Human Development; DSST Here's to Your Health; DSST History of the Soviet Union; DSST Human Resource Management; DSST Introduction to Geography; DSST Introduction to Law Enforcement; DSST Management Information Systems; DSST Math for Liberal Arts; DSST Money and Banking; DSST Organizational Behavior; DSST Personal Finance; DSST Physical Geography; DSST Principles of Advanced English Composition; DSST Principles of Physical Science 1; DSST Substance Abuse; DSST Technical Writing"
+  },
+  {
+   "area": "exhibits",
+   "id": "hunt-exhibits-mode-of-learning-per-exhibit",
+   "key": "hunt-exhibits-mode-of-learning-per-exhibit",
+   "kind": "source_field",
+   "college": "Statewide",
+   "source": "statewide_data.js / the statewide builder",
+   "reason": "statewide_data.js carries CPL Mode of Learning only as analysis.by_mode_of_learning, so the id letter decides every Mode-of-Learning-N copy the noncredit mirror chip makes (#4148). Addendum 2 (Dec 2) found 138 exhibits where the letter and the official mode disagree, including 25 official-N exhibits with no N, 5 of them MAPOP exhibits that are not Credit By Exam. Ask the statewide builder to write exhibit_records[].mode (each exhibit's CPL Mode of Learning) from View_ArticulatedMAPExhibits_APIDataset; kb/_build_roep_display.py already reads it.",
+   "examples": [
+    "MAPOP-LNC64-1-001",
+    "MAPCXS-CBEE6-1-001",
+    "MAPCXH-V6IT-1-001"
+   ],
+   "found_on": "2026-12-03",
+   "recheck_on": "2026-12-10",
+   "owner": "Exhibits area bot",
+   "frees": {
+    "n": 25,
+    "what": "official-N exhibits whose ids carry no N"
+   },
+   "actions": [
+    "Read the examples and the file named in the source",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "COBIx on #4148 (PR B of the noncredit mirror chip), 2026-12-03"
   },
   {
    "area": "programs",
