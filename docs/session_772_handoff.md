@@ -118,11 +118,11 @@ State at handoff, take in this order:
    program-requirements-college.yml step=display, put the run id in kb/receipts/noncredit_mirror_chip_s765.json
    display_run.run_id. Then PR C (Adult Ed page; keep #4107 Send-a-student). Later small PR: "same title" wording for
    fuzzy/stopword pairs (COBIx note).
-6. Merge-delay audit PR "COBIx merge: no dropped sweeps, ready trigger, retry unknown" (relayed 3:55 PM PT): a worker is
+6. Merge-delay audit PR #4151 ("COBIx merge: no dropped sweeps, ready trigger, retry unknown", relayed 3:55 PM PT): opened by a worker
    building it on claude/cobix-merge-no-dropped-sweeps. #4146 (relay) is CLOSED as superseded. Fill in two
    eligible-to-merged timings in its body after the next two merges. js-tests.yml waits on Sam (runner capacity).
    Until it lands, marking ready starts no sweep; the cron rarely fires, so a cobi-cto comment or JS-tests run does.
 7. Next checkpoint: fix the "relay fix in flight" wording here, in ci_merge_lessons.md and branch_policy.md (the relay
    was dropped; root cause is GitHub's default block of pull_request_target on public repos).
 
-Subscriptions held at handoff (drop or inherit): #4145, #4147, #4148, #4149, #4150.
+Subscriptions dropped at handoff: #4145, #4147, #4148, #4149, #4150, #4151 (resubscribe in S772).
