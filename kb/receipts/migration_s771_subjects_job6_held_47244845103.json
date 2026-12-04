@@ -1,0 +1,25 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2026-12-03_s771_subjects_job6_held.sql",
+ "name": "s771_subjects_job6_held",
+ "version": "20261204014220",
+ "sha256": "1064c8a57428d255836d729125f53a46a7f2db7cbdbb4147159d9d89b9d64eb9",
+ "run": "47244845103",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {
+   "public.kb_curation": 3
+  },
+  "rewrites": [],
+  "backup_tables": {
+   "public.kb_curation": "public.kb_curation_backup_m20261204014220"
+  },
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source"
+ },
+ "status": 201,
+ "response": "[{\"json_build_object\":{\"cohort_rows\":3}}]",
+ "ledger_status": 201,
+ "ledger_response": "[]"
+}

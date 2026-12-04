@@ -45,6 +45,12 @@ withhold tools
 withhold *.xlsx
 # kb/ staging, curated anchors and lexicons: generator inputs baked into the served unified_courses_*.js.
 withhold kb/ccr_curator_precedent.json
+# The credential catalog's inputs and review lists (S766): builder inputs, never read by a page.
+withhold kb/credentials_retired.json
+withhold kb/reference/credential_link_checks.json
+withhold kb/reference/industry_cer_join_check.json
+withhold kb/reference/issuer_key_merges.json
+withhold kb/reference/issuer_review_groups.json
 withhold kb/cdc_data_dictionary.json
 withhold kb/cdc_integrations.json
 withhold kb/cid_articulation_joins.json
@@ -94,6 +100,7 @@ withhold kb/reference/item1_hunt_rows_2026-12-02.json
 withhold kb/reference/item1_round_b_2026-12-02.json
 # The pinned Citrus / Desert false rows (S767): build_ccr_atlas.py embeds the list; no page fetches it.
 withhold kb/reference/coci_false_college_rows.json
+withhold kb/reference/subjects_job6_2026-12-03.csv
 withhold kb/reference/mtsac
 withhold kb/reference/cip_taxonomy_2026-09.pdf
 withhold kb/reference/cip_taxonomy_202609.json
@@ -188,6 +195,7 @@ withhold kb/docs_audit
 withhold kb/memory_audit
 withhold kb/migrations
 withhold kb/mid_forwarding.csv
+withhold kb/noncredit_mirror_pairs.json
 withhold kb/supabase_*.sql
 withhold map
 # Python scripts at the root and in kb/ (both already split): build and sync tooling, never fetched by a page.

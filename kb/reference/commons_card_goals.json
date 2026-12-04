@@ -2,8 +2,36 @@
   "schema": 1,
   "about": "What 100 percent means on each CPL Commons card, in Sam's words, and the measures under it. commons_front.js reads this file and draws, under each card's headline, the goal line and one line per measure. A line with a metric shows the figure the page computes from a committed file or a live read (GOAL_METRICS in commons_front.js names each one and its source); a line marked not_measured reads \"not measured yet\" until a source lands, and then gains a metric here. The goal text lives here, never in code. Guard: tests/commons_card_goals.test.js.",
   "ruled": "Sam, December 2, 2026, relayed by COBIx to session S764: every Commons card gets a one-line 100 percent means statement with its live metric under it; the goal text lives in this file; every number is computed; a field with no source reads not measured yet.",
-  "bar_ruled": "Sam, December 2, 2026, 3:30 PM PT: \"integrate cdc into the commons better...as a bottom bar and delete the redundant cards that sit on it.\" The Colleges and catalogs, Programs and Courses data cards left the Commons; their goals moved, word for word, to the Collect bar's Catalogs, Programs and Outlines tabs (bar, below), which commons_front.js draws the same way.",
   "cards": {
+    "colleges": {
+      "goal": "Every college's current catalog and any addendums collected, read and unblocked, with a refresh procedure on a schedule, recommended connection improvements, and a known course outline source.",
+      "lines": [
+        { "label": "Catalogs collected", "metric": "catalogs_collected" },
+        { "label": "Catalogs read in full", "metric": "catalogs_read_in_full" },
+        { "label": "Catalogs blocked", "metric": "catalogs_blocked" },
+        { "label": "Course outline source known", "metric": "outline_sources" },
+        { "label": "Addendums collected", "not_measured": true },
+        { "label": "Refresh procedure on a schedule", "not_measured": true },
+        { "label": "Recommended connection improvements", "not_measured": true }
+      ]
+    },
+    "programs": {
+      "goal": "Every Active program complete, or collected with a named gap and a confidence score, plus recommended connection improvements.",
+      "lines": [
+        { "label": "Complete or collected with a named gap", "metric": "programs_collected" },
+        { "label": "Neither yet", "metric": "programs_neither" },
+        { "label": "Confidence score on each collected program", "not_measured": true },
+        { "label": "Recommended connection improvements", "not_measured": true }
+      ]
+    },
+    "courses-data": {
+      "goal": "Every course in an Active program has its SLOs and objectives loaded, or a visible hunt row with its reason, owner and recheck date.",
+      "lines": [
+        { "label": "SLOs loaded", "metric": "slo_courses" },
+        { "label": "Objectives loaded", "metric": "objective_courses" },
+        { "label": "Hunt rows for course outlines", "metric": "course_hunt_rows" }
+      ]
+    },
     "subjects": {
       "goal": "Every local code has its college title and a common code at 90 or better, and no course is held for want of a code.",
       "lines": [
@@ -79,37 +107,6 @@
         { "label": "Phase 1, due January 1, 2027", "metric": "phase_1" },
         { "label": "Phase 2, due May 28, 2027", "metric": "phase_2" },
         { "label": "Phase 3, due May 28, 2027", "metric": "phase_3" }
-      ]
-    }
-  },
-  "bar": {
-    "catalogs": {
-      "goal": "Every college's current catalog and any addendums collected, read and unblocked, with a refresh procedure on a schedule, recommended connection improvements, and a known course outline source.",
-      "lines": [
-        { "label": "Catalogs collected", "metric": "catalogs_collected" },
-        { "label": "Catalogs read in full", "metric": "catalogs_read_in_full" },
-        { "label": "Catalogs blocked", "metric": "catalogs_blocked" },
-        { "label": "Course outline source known", "metric": "outline_sources" },
-        { "label": "Addendums collected", "not_measured": true },
-        { "label": "Refresh procedure on a schedule", "not_measured": true },
-        { "label": "Recommended connection improvements", "not_measured": true }
-      ]
-    },
-    "programs": {
-      "goal": "Every Active program complete, or collected with a named gap and a confidence score, plus recommended connection improvements.",
-      "lines": [
-        { "label": "Complete or collected with a named gap", "metric": "programs_collected" },
-        { "label": "Neither yet", "metric": "programs_neither" },
-        { "label": "Confidence score on each collected program", "not_measured": true },
-        { "label": "Recommended connection improvements", "not_measured": true }
-      ]
-    },
-    "outlines": {
-      "goal": "Every course in an Active program has its SLOs and objectives loaded, or a visible hunt row with its reason, owner and recheck date.",
-      "lines": [
-        { "label": "SLOs loaded", "metric": "slo_courses" },
-        { "label": "Objectives loaded", "metric": "objective_courses" },
-        { "label": "Hunt rows for course outlines", "metric": "course_hunt_rows" }
       ]
     }
   }

@@ -3,24 +3,30 @@
 
 The ask, in session 2026-12-01: "When a PR has green required checks and a cobi-cto 'No blockers' comment on its
 head, it merges on its own (squash)" and "Its No blockers carries over to a new head that only merges main." The
-merge rule it carries out is Sam's of 2026-11-30 (every tracker PR merges on a green `test` and a `cobi-cto`
-`<!-- cobix -->` "No blockers" comment naming its current head; CLAUDE.md, Branch policy).
+merge rule it carries out is Sam's of 2026-11-30 as his rulings of 2026-12-03 (5:23 and 5:30 AM PT) extend it: a
+cleared PR merges as it stands, without a main merge first, and the verdict carries over a head that only merged main
+or rebuilt the generated status files (CLAUDE.md, Branch policy).
 
 A PR merges (squash, pinned to its head SHA) when every one of these holds:
-  - it is open, not a draft, based on main, and GitHub reads it `clean` or `unstable`;
+  - it is open, not a draft, based on main, and GitHub reads it `clean`, `unstable` or `behind` (never `dirty` or
+    `blocked`); GitHub refuses a merge that really conflicts, and CI on main after each merge catches anything else;
   - the `test` check succeeded on its head;
   - the newest `cobi-cto` (a User) `<!-- cobix -->` comment, never edited, carries one line
     `Verdict: No blockers on <40-hex>` naming the head, or one of the PR's commits whose own change equals the head's
-    (the newer head only merged main; scripts/pr_change_same.py);
+    (the newer head only merged main or rebuilt the generated status files; scripts/pr_change_same.py);
   - its head is in this repository; no reviewer's latest review requests changes;
   - no funding figures published to colleges (the funding-to-colleges label, or the public funding pages), the one
     act that waits for Sam (2026-12-01, 5:17 AM PT); no `hold` label;
-  - it touches nothing under kb/migrations/ (`.apply` and rollback files included, a rename out of there too). The bot
-    reads no SQL: a session merges a migration PR by hand after COBIx's No blockers (Sam, S760, 2026-12-01), and the
-    safety nets run at apply, in scripts/supabase_migrate.py (#4045);
+  - a PR that touches kb/migrations/ (the `.apply` pointer included) merges like any other once COBIx's review has
+    read the SQL and posted No blockers on its head (Sam, 2026-12-03, 12:59 PM PT, replacing S760's hand merge). The
+    bot reads no SQL: COBIx does, and the safety nets run at apply, in scripts/supabase_migrate.py (#4045);
   - main's last full `JS tests` run succeeded (cancelled or timed out is not green), or the PR carries `fixes-main`
     and a full-mode `test` (all six lints shards) passed on its head.
 Anything else leaves the PR alone and says why. It reads every comment page before it decides.
+
+GitHub computes mergeability lazily: the first read of an open PR after a push often says `unknown` (or `mergeable`
+null). run() re-reads an open, ready PR every 5 s, up to 8 times (40 s), while it reads that way, then decides on
+what it has (merge-delay audit, 2026-12-03). It logs the raw state when GitHub reads a PR `blocked`.
 
 It merges only with a token that starts the push workflows on main (secret MERGE_BOT_TOKEN). A merge made with the
 built-in token starts none of them, and about thirty workflows run on a push to main (the outcomes load and the
@@ -35,6 +41,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -46,21 +53,26 @@ MARK = "<!-- cobix -->"
 # else in a body never counts, so "1. Blocker: the earlier No blockers on X no longer holds" reads as no verdict.
 VERDICT = re.compile(r"^Verdict: (No blockers on ([0-9a-f]{40})|Blockers)\s*$", re.M)
 FENCE = re.compile(r"^[ \t]*(```|~~~).*?^[ \t]*\1[^\n]*$", re.M | re.S)
-MERGEABLE = {"clean", "unstable"}
+# Sam, 2026-12-03, 5:30 AM PT (r-merge-cleared-prs-as-is-sam-2026-12-03): "Merge cleared PRs as they stand ... Don't
+# merge main into it first." `behind` merges; `dirty` (a real conflict) and `blocked` never do.
+MERGEABLE = {"clean", "unstable", "behind"}
 # Sam, 2026-12-01, 5:17 AM PT (r-only-funding-waits-for-sam-sam-2026-12-01): only funding figures published to
 # colleges wait for him. A migration apply and a delete of college- or person-entered data merge on the check like
 # everything else, behind the safety nets (docs/reference/branch_policy.md, *Data writes: the safety nets*).
 FUNDING_LABEL = "funding-to-colleges"
 FUNDING_PUBLIC = ("cpl_funding_public.html", "funding-model/")
-# Sam, S760 (2026-12-01): the bot reads no SQL. Any PR that touches kb/migrations/ (the `.apply` pointer included) is
-# left for a session to merge by hand after COBIx's No blockers. The safety nets (one transaction, a backup first, the
-# declared row count, no DROP or TRUNCATE) run at apply in scripts/supabase_migrate.py (#4045), which reads the
-# database's own counts. COBIx's re-review of 7642af79 showed a diff scan cannot see what `.apply` points at, nor
-# quoted, aliased or dynamic writes.
-MIGRATIONS = "kb/migrations/"
+# Sam, 2026-12-03, 12:59 PM PT (relayed by COBIx): the workflow merges a PR that touches kb/migrations/ (the `.apply`
+# pointer included) once COBIx's review has read the SQL and posted No blockers on its head. No person or session
+# merges it. This replaces S760's "a session merges a migration PR by hand". The bot still reads no SQL; the safety
+# nets (one transaction, a backup first, the declared row count, no DROP or TRUNCATE) run at apply in
+# scripts/supabase_migrate.py (#4045), which reads the database's own counts.
 # `test` in full mode runs every lints shard; a fixes-main PR merges on a red main only when all of them succeeded on
 # its head. The count is js-tests.yml's lints matrix (tests/cobix_merge_test.py pins the two together).
 LINT_SHARDS = 6
+# GitHub's lazy mergeability (merge-delay audit, Sam's session, 2026-12-03): re-read every UNKNOWN_WAIT seconds, at
+# most UNKNOWN_TRIES times, while an open, ready PR reads `unknown` or `mergeable` null.
+UNKNOWN_TRIES = 8
+UNKNOWN_WAIT = 5
 
 
 def gh(*args):
@@ -102,17 +114,14 @@ def cobix_verdict(comments: list[dict]) -> tuple[str | None, str]:
 
 
 def held_path(files: list[dict]) -> str | None:
-    """Why the bot leaves the PR to a person or a session, read from file names alone: funding figures for colleges
-    (Sam's one hold), or anything under kb/migrations/ (merged by hand after COBIx's No blockers)."""
+    """Why the bot leaves the PR to Sam, read from file names alone: funding figures for colleges, his one hold. A
+    migration PR is not held (Sam, 2026-12-03, 12:59 PM PT)."""
     for f in files:
         for name in (f.get("filename") or "", f.get("previous_filename") or ""):
             if not name:
                 continue
             if name.startswith(FUNDING_PUBLIC) or name in FUNDING_PUBLIC:
                 return "it changes %s, funding figures published to colleges, which wait for Sam" % name
-            if name.startswith(MIGRATIONS) or os.path.basename(name) == ".apply":
-                return ("it touches %s: a migration PR is merged by hand after COBIx's No blockers, and its safety "
-                        "nets run at apply" % name)
     return None
 
 
@@ -129,7 +138,7 @@ def changes_requested(reviews: list[dict]) -> str | None:
 def decide(pr: dict, test_ok: bool, comments: list[dict], files: list, main_red: bool, carried,
            reviews: list[dict] = (), commits: list[str] = (), full_ok: bool = False) -> tuple[bool, str]:
     """Whether to merge, and why. `files` are pulls/N/files entries (or bare names); `carried(sha)` says whether the
-    head only merged main after `sha`; `commits` are the PR's commit SHAs; `full_ok` says a full-mode `test` (every
+    head only merged main or rebuilt generated status files after `sha`; `commits` are the PR's commit SHAs; `full_ok` says a full-mode `test` (every
     lints shard, all six) passed on the head."""
     files = [f if isinstance(f, dict) else {"filename": f} for f in files]
     if pr.get("state") != "open" or pr.get("draft"):
@@ -166,7 +175,7 @@ def decide(pr: dict, test_ok: bool, comments: list[dict], files: list, main_red:
     if sha not in set(commits):
         return False, why + ", a SHA that is not one of this PR's commits"
     if carried(sha):
-        return True, why + ", carried: the head only merged main since"
+        return True, why + ", carried: the head only merged main or rebuilt generated status files since"
     return False, why + ", and the head changed the PR's own files since"
 
 
@@ -185,8 +194,30 @@ def main_is_red(repo: str) -> bool:
     return True
 
 
-def run(repo: str, number: int, dry: bool) -> str:
-    pr = gh("repos/%s/pulls/%d" % (repo, number))
+def unsettled(pr: dict) -> bool:
+    """GitHub has not finished computing whether an open, ready PR merges. A closed PR or a draft is decided at once."""
+    if pr.get("state") != "open" or pr.get("draft"):
+        return False
+    return pr.get("mergeable_state") in ("unknown", None) or pr.get("mergeable") is None
+
+
+def read_pr(repo: str, number: int, sleep=time.sleep) -> tuple[dict, int]:
+    """The PR, re-read while GitHub's mergeability is unsettled (at most UNKNOWN_TRIES re-reads), and the re-reads
+    it took. `sleep` is injectable so a test never waits."""
+    pr, n = gh("repos/%s/pulls/%d" % (repo, number)), 0
+    while unsettled(pr) and n < UNKNOWN_TRIES:
+        sleep(UNKNOWN_WAIT)
+        pr, n = gh("repos/%s/pulls/%d" % (repo, number)), n + 1
+    return pr, n
+
+
+def run(repo: str, number: int, dry: bool, sleep=time.sleep) -> str:
+    pr, rereads = read_pr(repo, number, sleep)
+    note = ""
+    if rereads:
+        note = " [re-read %d times for mergeability: %s]" % (rereads, pr.get("mergeable_state"))
+    if pr.get("mergeable_state") == "blocked":
+        note += " [raw mergeable_state=%r mergeable=%r]" % (pr.get("mergeable_state"), pr.get("mergeable"))
     head = pr["head"]["sha"]
     runs = (gh("repos/%s/commits/%s/check-runs?per_page=100" % (repo, head)) or {}).get("check_runs", [])
     ours = [c for c in runs if (c.get("app") or {}).get("slug") == "github-actions"]
@@ -199,11 +230,11 @@ def run(repo: str, number: int, dry: bool) -> str:
     carried = lambda sha: same(compare(repo, "main", sha), compare(repo, "main", head))  # noqa: E731
     ok, why = decide(pr, test_ok, comments, files, main_is_red(repo), carried, reviews, commits, full_ok)
     if not ok:
-        return "#%d left alone: %s" % (number, why)
+        return "#%d left alone: %s%s" % (number, why, note)
     if dry:
-        return "#%d would merge: %s" % (number, why)
+        return "#%d would merge: %s%s" % (number, why, note)
     gh("-X", "PUT", "repos/%s/pulls/%d/merge" % (repo, number), "-f", "merge_method=squash", "-f", "sha=" + head)
-    return "#%d merged at %s: %s" % (number, head[:8], why)
+    return "#%d merged at %s: %s%s" % (number, head[:8], why, note)
 
 
 def open_prs(repo: str) -> list[int]:

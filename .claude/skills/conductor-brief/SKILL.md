@@ -24,7 +24,8 @@ A worker that writes shared data or changes an apply runs at high effort (pass `
 `worker`: never merges and holds no Supabase tools (SQL comes back as one SELECT returning one JSON value); no
 dispatch, paid run, subscription, empty commit, force-push or comment unless the brief says so; fetch by name; no repository copies and
 scratch in a scratchpad subfolder with `python3 -I`; `git add` then `check_generated.sh` and its last line; merge
-`main` with a merge commit and regenerate; a new test's workflow and floor; the Pages allowlist line; `date -u` before
+`main` only on a real conflict, pushed once, never into a cleared PR, and never commit a generated status file (Sam,
+2026-12-03); a new test's workflow and floor; the Pages allowlist line; `date -u` before
 a time; never print a receipt whole; American spelling and plain active prose; the trailer lines and PR footer; a
 default report cap. `second-reader`: read-only, refute by running code, the severity tags, the verdict line, the
 M-ID rewiring check and the self-recall test. `checkpoint-docs`: `checkpoint.md` as authority, the handoff's shape,

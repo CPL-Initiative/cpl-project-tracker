@@ -406,7 +406,15 @@ def route(control: str | None, home: dict, ref: dict) -> tuple[dict, list[str]]:
 
 def scored(code, title, control, home: dict, active: dict, ref: dict) -> tuple[dict, dict, list[str]]:
     col, flags = route(control, home, ref)
-    return col, confidence_of(code, title, control, col["slug"], active, ref), flags
+    conf = confidence_of(code, title, control, col["slug"], active, ref)
+    if col is not home and conf["record_code"] is None:
+        # The routed college's records hold no such code and the tenant's do: the tenant's course, flagged
+        # coci_control_elsewhere (S770: Bakersfield's ART B38 filed under Santa Barbara City College, whose codes
+        # carry no B; COCI files that control number under SBCC).
+        mine = confidence_of(code, title, control, home["slug"], active, ref)
+        if mine["record_code"] is not None:
+            return home, mine, ["coci_control_elsewhere"]
+    return col, conf, flags
 
 
 # ── One outline ──────────────────────────────────────────────────────────────────────────────────────────────────

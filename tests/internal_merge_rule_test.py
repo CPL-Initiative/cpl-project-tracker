@@ -58,6 +58,11 @@ check("CLAUDE.md hold list keeps a public KB merge as a hold", "standing holds: 
 check("cobix_pr_loop.md: a COBIx comment is never an approval",
       "Nothing on GitHub lets CC treat a COBIx comment as an approval" in loop)
 check("conductor_mode.md: a public KB merge waits for Sam", "a public KB merge waits for Sam" in cond)
+# Sam, 2026-12-03 (5:23 and 5:30 AM PT): "wait for a new comment that names the new head" gives way to the carry-over.
+check("branch_policy.md: the Commons check's wait-for-a-new-comment line is marked superseded by the carry-over",
+      "names the new head (superseded 2026-12-03 by the carry-over" in policy)
+check("CLAUDE.md: the merge rule carries over a head that only merged main or rebuilt generated status files",
+      "only merged `main` or rebuilt generated status files" in claude)
 check("sam_rulings.md: the ruling row with its slug",
       "| 2026-11-30 | \"do all 3\" |" in rulings and "r-internal-commons-merge-on-cobix-check-sam-2026-11-30" in rulings)
 for public in ("fact-sheet/**", "library/**", "sierra/**", "cloudflare-worker-proxy.js", "kb/migrations/**",

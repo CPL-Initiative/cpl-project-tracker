@@ -5126,6 +5126,7 @@
      "governs": [
       "tests/cpl_funding_measure_picker.test.js",
       "tests/cpl_funding_metric_pin.test.js",
+      "tests/commons_card_format.test.js",
       "cpl_funding_performance.js",
       "tests/csr_quarterly_probe_test.py",
       "kb/reference/csr_quarterly_baseline.json",
@@ -5143,7 +5144,7 @@
      ],
      "title": "A test that pins a figure from a regenerated artifact fails on a data refresh, not on a defect",
      "type": "methodology",
-     "updated": "2026-12-01"
+     "updated": "2026-12-04"
     },
     {
      "created": "2026-08-07",
@@ -12460,7 +12461,7 @@
      ],
      "title": "CI and merge machinery \u2014 Decisions & Lessons",
      "type": null,
-     "updated": ""
+     "updated": "2026-12-04"
     },
     {
      "created": "2026-07-14",
@@ -14287,7 +14288,7 @@
      ],
      "title": "The Commons \u2014 lessons",
      "type": null,
-     "updated": "2026-12-02"
+     "updated": "2026-12-03"
     },
     {
      "created": "2026-11-14",
@@ -16342,7 +16343,7 @@
      ],
      "title": "The Commons \u2014 lessons archive, part 2 (S648 onward)",
      "type": null,
-     "updated": "2026-11-22"
+     "updated": "2026-12-03"
     },
     {
      "created": "2026-08-19",
@@ -17097,7 +17098,7 @@
      ],
      "title": "NC / Learning Partners \u2014 lane state",
      "type": null,
-     "updated": "2026-11-29"
+     "updated": "2026-12-04"
     },
     {
      "created": "2026-08-28",
@@ -17372,7 +17373,7 @@
      ],
      "title": "Branch policy \u2014 the full record (CLAUDE.md offload)",
      "type": null,
-     "updated": "2026-08-28"
+     "updated": "2026-12-03"
     },
     {
      "created": "",
@@ -17854,8 +17855,64 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 718,
+   "count": 722,
    "docs": [
+    {
+     "created": "2026-12-04",
+     "governs": [],
+     "n": 773,
+     "path": "docs/session_773_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 773 handoff (from S772 SkyQuokka, 2026-12-04: held Subjects codes live, noncredit chip B and C live, Sam's Teachout ruling, Ready-comment sweeps)",
+     "type": null,
+     "updated": "2026-12-04"
+    },
+    {
+     "created": "2026-12-03",
+     "governs": [],
+     "n": 772,
+     "path": "docs/session_772_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 772 handoff (from S771 SkyDibbler, 2026-12-03: job 6 saves, migration merges, noncredit chip A)",
+     "type": null,
+     "updated": "2026-12-03"
+    },
+    {
+     "created": "2026-12-03",
+     "governs": [],
+     "n": 771,
+     "path": "docs/session_771_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 771 handoff (from S770 SkyNumbat, 2026-12-03: the doubt overlay, the merge workflow, Butte outlines, fixing main)",
+     "type": null,
+     "updated": "2026-12-03"
+    },
+    {
+     "created": "2026-12-03",
+     "governs": [],
+     "n": 770,
+     "path": "docs/session_770_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 770 handoff (from S769 SkyKowari, 2026-12-03: the acted marker, Collect keeps its cards, Kinesiology job 7)",
+     "type": null,
+     "updated": "2026-12-03"
+    },
     {
      "created": "2026-12-03",
      "governs": [],
@@ -29680,5 +29737,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1628
+ "total": 1632
 }

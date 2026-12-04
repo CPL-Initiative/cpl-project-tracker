@@ -1,0 +1,260 @@
+{
+ "_what": "Receipt for PR B of the noncredit mirror chip: kb/_build_roep_display.py copies a same-title credit course's Credit-by-Exam and Mode-of-Learning-N exhibits onto the noncredit course (flag through_credit_version, the credit course code), and cpl_pathways.js says it in Clarity's words. Ruling: docs/notes/noncredit-mirror-chip-2026-12-03.md, section B (Sam approved Dec 3, 2026, 1:26 PM PT).",
+ "written": "2026-12-03T23:38:50Z",
+ "base": "origin/main ea16216e235a0b7bca5d0293bc17d782e96be265",
+ "code": [
+  "kb/_build_roep_display.py",
+  "cpl_pathways.js"
+ ],
+ "tests": [
+  "tests/noncredit_mirror_chip_test.py",
+  "tests/cpl_pathways_credit_version.test.js"
+ ],
+ "inputs": {
+  "pairs": "kb/noncredit_mirror_pairs.json",
+  "exhibits": "statewide_data.js",
+  "stamp": "pairs v1 (COCI 2026-05-21); exhibits 2026-12-03T06:32:58"
+ },
+ "display_build": {
+  "before": "ad04cc2b33a5",
+  "after": "ac531ae34270",
+  "programs_whose_display_changed": 93,
+  "page_committed": false,
+  "note": "Code only: the page (cpl_pathways_roep_data.js) and the display column are rebuilt after merge. The figures below are this branch's local build; the display run re-reads the morning inputs, so its own counts go beside them."
+ },
+ "display_run": {
+  "workflow": "program-requirements-college.yml",
+  "step": "display",
+  "run_id": "47251765331",
+  "dispatched": "2026-12-04T02:27:53Z (S772, on main 2636d0fe after #4153 committed the page)",
+  "applied_record": "cpl-receipts/display/applied/program_requirement_records_display_2026-11-13_ac531ae34270.applied_47251765331.json.gz (index committed on main 257e56f8; 19,182 rows of 19,344 statements; the rollback, per docs/reference/data_write_rollback.md)",
+  "missing": 162,
+  "missing_note": "build statements with no live row, per the run log (19,344 statements, 19,182 written)",
+  "live_check": "S772, 2026-12-04 about 02:45Z: select from public.program_requirement_records where college = 'Cabrillo College' and control_number in ('40585','42431'): both rows' display holds MAPCBEN-ITAB-1-001 and MAPCBEN-PTAW-1-001; 42431 held neither on Dec 2 (before_live_dec2)."
+ },
+ "before_live_dec2": "Cabrillo 40585 ACCT 151A and ACCT 155 have here; 42431 ACCT 451A and ACCT 455 do not.",
+ "pins": [
+  {
+   "college": "Cabrillo College",
+   "program": "40585",
+   "course": "ACCT151A",
+   "before": [
+    "MAPCBEN-ITAB-1-001"
+   ],
+   "after": [
+    "MAPCBEN-ITAB-1-001"
+   ]
+  },
+  {
+   "college": "Cabrillo College",
+   "program": "40585",
+   "course": "ACCT155",
+   "before": [
+    "MAPCBEN-PTAW-1-001"
+   ],
+   "after": [
+    "MAPCBEN-PTAW-1-001"
+   ]
+  },
+  {
+   "college": "Cabrillo College",
+   "program": "42431",
+   "course": "ACCT451A",
+   "before": [],
+   "after": [
+    "MAPCBEN-ITAB-1-001"
+   ]
+  },
+  {
+   "college": "Cabrillo College",
+   "program": "42431",
+   "course": "ACCT455",
+   "before": [],
+   "after": [
+    "MAPCBEN-PTAW-1-001"
+   ]
+  }
+ ],
+ "table_level": {
+  "noncredit_courses": 206,
+  "colleges": 21,
+  "copies": 241,
+  "bands": {
+   "50-69": 23,
+   "70-89": 37,
+   "90-100": 171,
+   "below_50": 10
+  },
+  "copied_because": {
+   "credit_by_exam": 237,
+   "mode_of_learning_n": 4
+  },
+  "mode_decided_by": {
+   "id_letter": 4
+  },
+  "types": {
+   "Credit By Exam": 237,
+   "Industry Certification": 2,
+   "Other": 2
+  },
+  "non_exam_types": 4,
+  "generic_title": 1,
+  "subject_differs_low_confidence": 15,
+  "subject_differs": 90,
+  "match_score_70_89": 37,
+  "low_confidence": 33,
+  "exhibit_id_not_told_apart": 11,
+  "under_100_line_shown": 105,
+  "cabrillo_noncredit_courses": 65
+ },
+ "display_level": {
+  "build": "ac531ae34270",
+  "built": "2026-11-13",
+  "programs_in_build": 19344,
+  "noncredit_courses_gained_here": 173,
+  "colleges": 19,
+  "programs": 93,
+  "cabrillo_courses": 64,
+  "cabrillo_programs": 40,
+  "copies": 208,
+  "bands": {
+   "50-69": 21,
+   "70-89": 30,
+   "90-100": 147,
+   "below_50": 10
+  },
+  "copied_because": {
+   "credit_by_exam": 205,
+   "mode_of_learning_n": 3
+  },
+  "mode_decided_by": {
+   "id_letter": 3
+  },
+  "types": {
+   "Credit By Exam": 205,
+   "Industry Certification": 2,
+   "Other": 1
+  },
+  "non_exam_types": 3,
+  "generic_title": 0,
+  "subject_differs_low_confidence": 13,
+  "subject_differs": 69,
+  "match_score_70_89": 30,
+  "low_confidence": 31,
+  "exhibit_id_not_told_apart": 8,
+  "under_100_line_shown": 88
+ },
+ "exhibit_id_additions_cabrillo": [
+  {
+   "noncredit": "AP414A",
+   "exhibit": "MAPCXN-VI1-1-001",
+   "credit_course": "AP 14A",
+   "pair_score": 100
+  },
+  {
+   "noncredit": "AP432A",
+   "exhibit": "MAPCXN-CPI-1-001",
+   "credit_course": "AP 32A",
+   "pair_score": 100
+  },
+  {
+   "noncredit": "MUS457B",
+   "exhibit": "MAPCXN-MPIA-1-001",
+   "credit_course": "MUS 57B",
+   "pair_score": 100
+  }
+ ],
+ "cabrillo_exhibit_scoped": {
+  "dec2_draft": 59,
+  "note_expected": 62,
+  "this_build": 65,
+  "why": "The three CXN exhibit-id additions take 59 to 62. WORK 499 also loads: MAPCXN-IAWE-1-001 sits on WORK 99, and WORK 99 / WORK 499 is a title_stopwords pair at 75 on the committed table (generic_title), not number-only, so it loads with match_score_70_89 and generic_title. The rest are exhibits MAP's view names on a course of a group whose id it cannot tell apart (loaded, flagged exhibit_id_not_told_apart).",
+  "courses": [
+   "ACCT451A",
+   "ACCT455",
+   "ACCT463",
+   "AP406",
+   "AP414A",
+   "AP426A",
+   "AP432A",
+   "AP442",
+   "AP446A",
+   "AP446B",
+   "AP446C",
+   "AP457",
+   "ART495A",
+   "ART495B",
+   "BUS450",
+   "BUS482",
+   "BUS488",
+   "BUS489",
+   "CABT402",
+   "CABT410",
+   "CABT418",
+   "CABT430AD",
+   "CABT455",
+   "CABT462AM",
+   "CAHM432",
+   "CAHM434",
+   "CAHM436",
+   "CAHM479",
+   "CEM451",
+   "CEM451L",
+   "CEM455",
+   "CEM462",
+   "CIS433A",
+   "CIS433B",
+   "CIS434A",
+   "CIS434B",
+   "CIS435A",
+   "CIS435B",
+   "CJ411",
+   "DM401",
+   "DM420",
+   "DM421",
+   "DM422",
+   "DM434",
+   "DM436",
+   "DM456",
+   "DM457",
+   "ECE433",
+   "ECE434",
+   "EDUC400",
+   "EDUC401STEM",
+   "FT479",
+   "HORT440A",
+   "HORT440B",
+   "HS430",
+   "HS431",
+   "JOURN435",
+   "MUS431A",
+   "MUS431B",
+   "MUS456M",
+   "MUS457A",
+   "MUS457B",
+   "MUS459A",
+   "MUS459B",
+   "WORK499"
+  ]
+ },
+ "not_loaded": {
+  "pairs_whose_titles_differ": {
+   "description_exact": 6
+  },
+  "rule": "A pair loads only on a title basis (title_exact, title_normalized, title_stopwords, title_fuzzy; map_evidence and sam_curated when they exist). description_exact and crnc_only match on something else; the note's number-only exception.",
+  "number_only_examples": [
+   "Cabrillo AP 54 / AP 454 (MAPCXN-PFVP-1-001): no pair in the table"
+  ]
+ },
+ "mode_of_learning": {
+  "field": "MAP's CPL Mode of Learning per exhibit, read from statewide_data.js exhibit_records[].mode (or learning_mode) when present",
+  "today": "statewide_data.js carries the mode only as an aggregate (analysis.by_mode_of_learning), not per exhibit, so every Mode-of-Learning-N copy is decided by the id letter until the statewide builder writes the field.",
+  "exhibit_rows_unresolved": 4817,
+  "hunt": "hunt-exhibits-mode-of-learning-per-exhibit (kb/reference/area_hunt_seeds.json)"
+ },
+ "undo": {
+  "code": "git revert the PR B merge commit.",
+  "display": "Re-apply the previous display build from its stored receipt: dispatch program-requirements-college.yml step=display with force=<the prior program_requirement_records_display receipt name> (and the applied record of this run to limit it to the rows it touched). Each row's before-build is in the applied record.",
+  "data": "No college- or person-entered data is written or deleted; only the derived display column."
+ }
+}

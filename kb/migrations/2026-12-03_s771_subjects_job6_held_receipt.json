@@ -1,0 +1,422 @@
+{
+  "_what": "Receipt for kb/migrations/2026-12-03_s771_subjects_job6_held.sql (S771): the three Subjects job 6 codes the job 6 filer held, ruled by Sam at 2:56 PM PT on 2026-12-03 (relayed by COBIx), as 3 kb_curation subject_decision rows under one cohort, INSERT only.",
+  "migration": "kb/migrations/2026-12-03_s771_subjects_job6_held.sql",
+  "rollback": "kb/migrations/2026-12-03_s771_subjects_job6_held_rollback.sql",
+  "filer": "kb/_file_subjects_job6_held.py",
+  "apply_name": "s771_subjects_job6_held",
+  "source_csv": "kb/reference/subjects_job6_2026-12-03.csv",
+  "source_note": "docs/notes/subjects-job6-2026-12-03.md",
+  "table": "public.kb_curation",
+  "field": "subject_decision",
+  "shape": "INSERT only, ON CONFLICT (course_id, field) DO NOTHING, one cohort",
+  "cohort_reviewer_email": "subjects-s771-held@bot",
+  "cohort_why": "its own cohort: the job 6 rollback deletes every subjects-s771@bot row with a SUBJ: key, so a shared cohort would let either rollback take the other's rows",
+  "declared_rows": "-- declared-rows: public.kb_curation 3 (exact)",
+  "ruling": "Sam, 2:56 PM PT, 2026-12-03 (relayed by COBIx): \"File the three held job 6 codes as approved and accept the course moves Sam was shown: Glendale AD ST folds into ADST (13 credit courses move ADDS to COUN), and LATTC DEISLTK and DIESEL fold into DIESLTK (38 credit courses and their mint routing move AUTO to DIES).\" Also: CCSF LIS keeps BSKL (his earlier save stands over the job 6 'common blank' line); the job 6 filing already keeps it, and this file writes nothing there.",
+  "status": "not applied",
+  "apply_how": "From main, after the PR merges and after the job 6 filing has applied, through kb/migrations/.apply (supabase-migrate.yml), which this PR points at the file. Exact count: a key a person saved first rolls the whole file back with nothing written.",
+  "rows": 3,
+  "rows_md5": "8fdf169c34d64f97ed2c0bde84252653",
+  "rows_md5_rule": "md5 of each row's course_id, a tab and its value, joined by newline, in course_id order",
+  "keys": [
+    {
+      "item": "B1",
+      "key": "SUBJ:glendale_community|AD ST|credit",
+      "common_code": "COUN",
+      "local_title": "Addiction Studies",
+      "folds_to": "ADST"
+    },
+    {
+      "item": "B111",
+      "key": "SUBJ:los_angeles_trade_technical|DEISLTK|whole",
+      "common_code": "DIES",
+      "local_title": "Diesel and Related Technology",
+      "folds_to": "DIESLTK"
+    },
+    {
+      "item": "B112",
+      "key": "SUBJ:los_angeles_trade_technical|DIESEL|whole",
+      "common_code": "DIES",
+      "local_title": "Diesel and Related Technology",
+      "folds_to": "DIESLTK"
+    }
+  ],
+  "blockers_read_from": "kb/status/subject_decisions.json as committed when this receipt was written",
+  "blockers": [],
+  "moves_read_from": "kb/status/local_subject_titles.json and kb/status/subject_courses/<slug>.json as committed when this receipt was written",
+  "moves": [
+    {
+      "slug": "glendale_community",
+      "code": "ADST",
+      "carried_from": [
+        "AD ST"
+      ],
+      "band_saved": "credit",
+      "common_before": "ADDS",
+      "common_before_source": "cobi",
+      "title_before": "Alcohol/Drug Studies",
+      "common_after": "COUN",
+      "title_after": "Addiction Studies",
+      "credit_courses": 13,
+      "courses": [
+        {
+          "number": "50",
+          "title": "Alcohol and Drug Studies Internship",
+          "control": "CCC000583001",
+          "mid": ""
+        },
+        {
+          "number": "101",
+          "title": "Alcohol/Drug Abuse and Dependency",
+          "control": "CCC000219554",
+          "mid": "COUN M10AM"
+        },
+        {
+          "number": "103",
+          "title": "Chemical Dependency: Intervention, Treatment, And Recovery",
+          "control": "CCC000299509",
+          "mid": "COUN M1058"
+        },
+        {
+          "number": "105",
+          "title": "Pharmacology: Alcohol And Other Drugs",
+          "control": "CCC000222036",
+          "mid": "COUN M10GA"
+        },
+        {
+          "number": "110",
+          "title": "Counseling Techniques And Case Management",
+          "control": "CCC000291701",
+          "mid": ""
+        },
+        {
+          "number": "111",
+          "title": "FAMILY DYNAMICS AND ADDICTION",
+          "control": "CCC000320501",
+          "mid": ""
+        },
+        {
+          "number": "112",
+          "title": "Group Counseling and the Theraputic Process",
+          "control": "CCC000104263",
+          "mid": ""
+        },
+        {
+          "number": "114",
+          "title": "Treatment Considerations with Diverse Populations",
+          "control": "CCC000211407",
+          "mid": "COUN M10NQ"
+        },
+        {
+          "number": "119",
+          "title": "Chemical Dependency and Co-Occurring Disorders",
+          "control": "CCC000422469",
+          "mid": "COUN M1056"
+        },
+        {
+          "number": "150",
+          "title": "SELF-HELP GROUPS AND RECOVERY",
+          "control": "CCC000304123",
+          "mid": "COUN M10TO"
+        },
+        {
+          "number": "152",
+          "title": "INTERNSHIP I",
+          "control": "CCC000229634",
+          "mid": ""
+        },
+        {
+          "number": "153",
+          "title": "INTERNSHIP II",
+          "control": "CCC000289220",
+          "mid": ""
+        },
+        {
+          "number": "154",
+          "title": "Legal and Ethical Issues and Community Networking",
+          "control": "CCC000589887",
+          "mid": "COUN M10NA"
+        }
+      ]
+    },
+    {
+      "slug": "los_angeles_trade_technical",
+      "code": "DIESLTK",
+      "carried_from": [
+        "DEISLTK",
+        "DIESEL"
+      ],
+      "band_saved": "whole",
+      "common_before": "AUTO",
+      "common_before_source": "statewide_filing",
+      "title_before": "Diesel and Related Technology",
+      "common_after": "DIES",
+      "title_after": "Diesel and Related Technology",
+      "credit_courses": 38,
+      "courses": [
+        {
+          "number": "112",
+          "title": "DIESEL ENGINE FUNDAMENTALS",
+          "control": "CCC000211305",
+          "mid": "DIES M1009"
+        },
+        {
+          "number": "112A",
+          "title": "Heavy and Related Technology",
+          "control": "CCC000612183",
+          "mid": "DIES M10FI"
+        },
+        {
+          "number": "112B",
+          "title": "Diesel and Related Technology",
+          "control": "CCC000612435",
+          "mid": "DIES M10EH"
+        },
+        {
+          "number": "112C",
+          "title": "Heavy Duty Electrical Systems",
+          "control": "CCC000610147",
+          "mid": "DIES M10ER"
+        },
+        {
+          "number": "122",
+          "title": "DIESEL FUEL SYSTEMS AND ELECTRIC COMPONENT THEORY",
+          "control": "CCC000612436",
+          "mid": "DIES M1007"
+        },
+        {
+          "number": "122A",
+          "title": "DIESEL FUEL SYSTEMS AND ELECTRIC COMPONENT THEORY",
+          "control": "CCC000465922",
+          "mid": "DIES M1007"
+        },
+        {
+          "number": "122B",
+          "title": "Heavy Duty Hydraulics",
+          "control": "CCC000612438",
+          "mid": "DIES M10EU"
+        },
+        {
+          "number": "122C",
+          "title": "Heavy Duty Heating, Ventilation, and Air Conditioning (HVAC)",
+          "control": "CCC000608484",
+          "mid": "DIES M10FY"
+        },
+        {
+          "number": "132",
+          "title": "Heavy Duty Transmissions, Brakes, and Suspension",
+          "control": "CCC000034293",
+          "mid": "DIES M10HN"
+        },
+        {
+          "number": "132A",
+          "title": "HEAVY DUTY TRANSMISSIONS",
+          "control": "CCC000465924",
+          "mid": "DIES M1020"
+        },
+        {
+          "number": "132B",
+          "title": "HEAVY DUTY DRIVE TRAIN FUNDAMENTALS",
+          "control": "CCC000465925",
+          "mid": "DIES M1020"
+        },
+        {
+          "number": "132C",
+          "title": "Heavy Duty Suspension and Steering Systems",
+          "control": "CCC000608485",
+          "mid": "DIES M10EX"
+        },
+        {
+          "number": "142",
+          "title": "HEAVY DUTY ENGINE OVERHAUL, ELECTRONIC ENGINE CONTROLS AND EMISSIONS SYSTEMS",
+          "control": "CCC000612441",
+          "mid": "DIES M10CX"
+        },
+        {
+          "number": "142A",
+          "title": "HEAVY DUTY ENGINE OVERHAUL",
+          "control": "CCC000532619",
+          "mid": "DIES M1011"
+        },
+        {
+          "number": "142B",
+          "title": "ELECTRONIC ENGINE CONTROLS",
+          "control": "CCC000532620",
+          "mid": "DIES M10CY"
+        },
+        {
+          "number": "142C",
+          "title": "Heavy Duty Emissions Systems",
+          "control": "CCC000610148",
+          "mid": "DIES M10ET"
+        },
+        {
+          "number": "185",
+          "title": "DIRECTED STUDY - DIESEL AND RELATED TECHNOLOGY",
+          "control": "CCC000192929",
+          "mid": ""
+        },
+        {
+          "number": "265",
+          "title": "COMPRESSED NATURAL GAS (CNG), LIQUEFIED NATURAL GAS (LNG) FUEL & ELECTRONIC CONTROLS",
+          "control": "CCC000159729",
+          "mid": "DIES M10ES"
+        },
+        {
+          "number": "285",
+          "title": "DIRECTED STUDY - DIESEL AND RELATED TECHNOLOGY",
+          "control": "CCC000202986",
+          "mid": ""
+        },
+        {
+          "number": "301",
+          "title": "INTRODUCTION TO ALTERNATIVE FUELS & HYBRID AND ELECTRIC VEHICLE TECHNOLOGY",
+          "control": "CCC000630706",
+          "mid": "AUTO M10IS"
+        },
+        {
+          "number": "302",
+          "title": "HYBRID AND PLUG-IN ELECTRIC VEHICLE",
+          "control": "CCC000526945",
+          "mid": "DIES M10EY"
+        },
+        {
+          "number": "303",
+          "title": "ADVANCED HYBRID AND PLUG-IN ELECTRIC VEHICLES",
+          "control": "CCC000526944",
+          "mid": "DIES M10GJ"
+        },
+        {
+          "number": "385",
+          "title": "DIRECTED STUDY - DIESEL AND RELATED TECHNOLOGY",
+          "control": "CCC000214640",
+          "mid": ""
+        },
+        {
+          "number": "401",
+          "title": "RAIL SYSTEMS OVERVIEW, SAFETY, TOOLS, AND MECHANICAL PRINCIPLES",
+          "control": "CCC000578777",
+          "mid": "INDT M10YA"
+        },
+        {
+          "number": "401A",
+          "title": "RAIL SYSTEMS OVERVIEW, SAFETY AND TOOLS",
+          "control": "CCC000586603",
+          "mid": "INDT M10YY"
+        },
+        {
+          "number": "401B",
+          "title": "MECHANICAL PRINCIPLES",
+          "control": "CCC000586600",
+          "mid": "INDT M10YB"
+        },
+        {
+          "number": "402",
+          "title": "RAIL ELECTRICAL AND ELECTRONIC PRINCIPLES",
+          "control": "CCC000578778",
+          "mid": "INDT M10QL"
+        },
+        {
+          "number": "402A",
+          "title": "RAIL ELECTRICAL PRINCIPLES",
+          "control": "CCC000586601",
+          "mid": "INDT M10QP"
+        },
+        {
+          "number": "402B",
+          "title": "RAIL ELECTRONIC PRINCIPLES",
+          "control": "CCC000586602",
+          "mid": "INDT M10RE"
+        },
+        {
+          "number": "403",
+          "title": "RAIL VEHICLE PNEUMATIC & HYDRAULIC CONTROLS AND HVAC & CAR BODY MAINTENANCE",
+          "control": "CCC000580877",
+          "mid": "HVAC M10KY"
+        },
+        {
+          "number": "403A",
+          "title": "RAIL VEHICLE PNEUMATIC & HYDRAULIC CONTROLS",
+          "control": "CCC000586605",
+          "mid": "INDT M10NQ"
+        },
+        {
+          "number": "403B",
+          "title": "RAIL VEHICLE HVAC AND CAR BODY",
+          "control": "CCC000586604",
+          "mid": "HVAC M10KZ"
+        },
+        {
+          "number": "404",
+          "title": "RAIL DIESEL ENGINE FUNDAMENTALS AND RAIL ACCESSORY/SUPPORT SYSTEMS",
+          "control": "CCC000576921",
+          "mid": "DIES M10GD"
+        },
+        {
+          "number": "404A",
+          "title": "RAIL DIESEL ENGINE FUNDAMENTALS",
+          "control": "CCC000586569",
+          "mid": "DIES M10DN"
+        },
+        {
+          "number": "404B",
+          "title": "RAIL ACCESSORY/SUPPORT SYSTEMS",
+          "control": "CCC000586568",
+          "mid": "INDT M10DC"
+        },
+        {
+          "number": "921",
+          "title": "COOPERATIVE EDUCATION – DIESEL AND RELATED TECHNOLOGY",
+          "control": "CCC000465934",
+          "mid": "WEXP M1001"
+        },
+        {
+          "number": "931",
+          "title": "COOPERATIVE EDUCATION - DIESEL AND RELATED TECHNOLOGY",
+          "control": "CCC000465935",
+          "mid": "WEXP M1001"
+        },
+        {
+          "number": "941",
+          "title": "COOPERATIVE EDUCATION - DIESEL AND RELATED TECHNOLOGY",
+          "control": "CCC000055297",
+          "mid": "WEXP M1001"
+        }
+      ]
+    }
+  ],
+  "moves_agree_with_ruling": [
+    {
+      "slug": "glendale_community",
+      "code": "ADST",
+      "shown": [
+        13,
+        "ADDS",
+        "COUN"
+      ],
+      "committed": [
+        13,
+        "ADDS",
+        "COUN"
+      ],
+      "agrees": true
+    },
+    {
+      "slug": "los_angeles_trade_technical",
+      "code": "DIESLTK",
+      "shown": [
+        38,
+        "AUTO",
+        "DIES"
+      ],
+      "committed": [
+        38,
+        "AUTO",
+        "DIES"
+      ],
+      "agrees": true
+    }
+  ],
+  "undo_all": "kb/migrations/2026-12-03_s771_subjects_job6_held_rollback.sql: deletes the cohort's rows on the three keys; read live first.",
+  "proof": "the read-back select at the end of kb/migrations/2026-12-03_s771_subjects_job6_held.sql; then the Subjects sync (kb/_sync_subject_decisions.py) carries the rows into kb/status/subject_decisions.json."
+}

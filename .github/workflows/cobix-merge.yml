@@ -11,10 +11,27 @@ name: COBIx merge
 # job reports what it would do and merges nothing. The token is a person's or an App's with contents and
 # pull-requests write on this repository; Sam adds it in the repository's Actions secrets.
 #
-# Every run sweeps every open, ready PR on main (COBIx on #4043, finding 6): the concurrency group keeps one run and
-# one pending, so a burst drops events, and a PR GitHub reads as `unknown` needs another look. The sweep and the
-# schedule decide each of them on the next run. The scripts are always main's: issue_comment, workflow_run and
-# schedule check out the default branch, never a pull request's code.
+# Every run sweeps every open, ready PR on main (COBIx on #4043, finding 6), and a PR GitHub still reads as `unknown`
+# gets a re-read every 5 s for up to 40 s before the sweep decides it (scripts/cobix_merge.py). The cron is a backstop
+# only: a run starts on each event below, and no doc cites the cron's minutes as the schedule.
+#
+# A sweep starts on:
+#   - a cobi-cto comment on a PR (its verdict);
+#   - a session's own "Ready for COBIx review on <head>" comment (samueltlee), so a PR COBIx cleared as a draft merges
+#     once a session marks it ready and says so. This replaces the pull_request_target trigger on ready_for_review
+#     (S770, #4134): GitHub's default policy restricts pull_request_target on public repositories, so all six of its
+#     runs ended in startup_failure (47221242743 first, 47229575816 last). The comment body is read in the job's `if`
+#     only, never in a shell step;
+#   - a finished JS tests run on a pull request, or on a push to main (main went green, so a held PR may merge now);
+#   - the backstop cron and a dispatch.
+# The scripts are always main's: issue_comment, workflow_run and schedule check out the default branch, never a pull
+# request's code (the job sets no ref:, and the sweep reads each PR through the API only).
+#
+# The concurrency group sits on the `decide` job, never the workflow (merge-delay audit, 2026-12-03). At workflow
+# level a run whose job its `if` skips (a session's other comments, a JS tests run on a branch push) still takes the
+# group's one pending slot and cancels the real pending run: workflow_run 47223243919 was canceled at 23:00:46Z by
+# comment run 47223249402, itself skipped, and 47 of 100 runs that day ended canceled. A skipped job never enters a
+# job-level group.
 on:
   issue_comment:
     types: [created]
@@ -25,10 +42,6 @@ on:
     - cron: '7,37 * * * *'
   workflow_dispatch:
 
-concurrency:
-  group: cobix-merge
-  cancel-in-progress: false
-
 permissions:
   contents: read
   pull-requests: read
@@ -37,10 +50,17 @@ permissions:
 
 jobs:
   decide:
-    # Not on a comment from anyone but cobi-cto, or a JS tests run that was not on a pull request.
+    # A comment starts a sweep only from cobi-cto, or from samueltlee when it opens "Ready for COBIx review"; a JS
+    # tests run only on a pull request or a push to main.
     if: >-
-      (github.event_name != 'issue_comment' || (github.event.issue.pull_request && github.event.comment.user.login == 'cobi-cto'))
-      && (github.event_name != 'workflow_run' || github.event.workflow_run.event == 'pull_request')
+      (github.event_name != 'issue_comment' || (github.event.issue.pull_request
+        && (github.event.comment.user.login == 'cobi-cto'
+          || (github.event.comment.user.login == 'samueltlee' && startsWith(github.event.comment.body, 'Ready for COBIx review')))))
+      && (github.event_name != 'workflow_run' || (github.event.workflow_run.event == 'pull_request'
+        || (github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main')))
+    concurrency:
+      group: cobix-merge
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

@@ -1,7 +1,7 @@
 ---
 title: "Branch policy — the full record (CLAUDE.md offload)"
 created: 2026-08-28
-updated: 2026-08-28
+updated: 2026-12-03
 tags: [reference, branch-policy, auto-merge, ci, claude-md-offload]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference
@@ -53,9 +53,10 @@ related:
   and rebuilding after a lost push, never forcing; it holds while a Harvest gap census run on main is filing
   those files and runs again when the census ends. `js-tests.yml` builds them in the runner, uncommitted,
   before the suite shards, every lints shard and the fast set, and its gate fails a pull request that changes
-  either path. `scripts/check_generated.sh` reports them on a notice line and fails a branch that commits
-  them, with the fix: merge `origin/main`, then
-  `git checkout --no-overlay origin/main -- kb/status/commons_data.json kb/status/commons_data_programs`.
+  either path. `kb/status/priority_items.json` and, since Sam's 2026-12-03 ruling,
+  `kb/status/collect_hunts.json` are main's to build the same way. `scripts/check_generated.sh` reports them
+  on a notice line and fails a branch that commits them, with the fix (no main merge): restore the copy main
+  had at the branch point, as [the Dec 3 section](#ending-the-reviewmerge-loop-sam-2026-12-03) gives it.
   The dependency map follows the same rule (Sam, 2026-11-18). Pinned by
   `tests/commons_data_main_built_test.py`.
 - **Sam's one-time repo toggles — ALL SET 2026-06-11:** ① **Allow
@@ -92,7 +93,9 @@ related:
     *non-required* check is still pending/failing — a pending/failing *required*
     check reads **`blocked`**, never `unstable`). **So merge on `unstable` too —
     do NOT wait for it to flip to `clean`.** Only **`blocked`** (required check
-    failing/pending), **`dirty`** (merge conflict), or **`behind`** actually gate.
+    failing/pending) or **`dirty`** (merge conflict) gate. **`behind` no longer gates**
+    (Sam, 2026-12-03, 5:30 AM PT: *"Merge cleared PRs as they stand ... Don't merge main
+    into it first"*; [the Dec 3 section](#ending-the-reviewmerge-loop-sam-2026-12-03)).
     (Over-waiting for `clean` on `unstable` PRs — then ending the turn so the
     CI-success event never woke the session — is what made #221/#223 sit until
     Sam nudged "Go!", 2026-06-01. Don't.)
@@ -211,8 +214,9 @@ merge; never an empty commit.
 ## Auto-merge procedure (relocated from `CLAUDE.md`, 2026-09-09)
 
 *The GATE is PUSH and stays in `CLAUDE.md`: `test` must have succeeded on the
-current head, then merge on `clean` or `unstable`. This is the procedure you
-read once you are at the merge button.*
+current head, then merge on `clean`, `unstable` or `behind`, with no main merge
+first (Sam, 2026-12-03). This is the procedure you read once you are at the
+merge button.*
 
 - **Poll CI via the MCP `github` tools, NOT `curl`.** The sandbox cannot reach
     `api.github.com`; a curl loop watching CI silently times out. Use
@@ -256,9 +260,10 @@ The safety nets every data write carries:
 - **The morning brief lists any change to people's saves** (a guarded update or delete of a person's or college's
   row), with its receipt and undo line.
 
-**Where each net runs (Sam, S760, 2026-12-01).** The merge bot reads no SQL. `scripts/cobix_merge.py` leaves alone
-any PR that touches `kb/migrations/` (the `.apply` pointer, a rollback file, or a rename out of there), and a session
-merges it by hand once `test` is green and COBIx's `Verdict: No blockers on <head>` is on it. The nets run where the
+**Where each net runs (Sam, S760, 2026-12-01; the merge, Sam, 2026-12-03, 12:59 PM PT).** The merge bot reads no SQL.
+COBIx's review reads it: `scripts/cobix_merge.py` merges a PR that touches `kb/migrations/` (the `.apply` pointer, a
+rollback file, or a rename out of there) like any other, once `test` is green and COBIx's
+`Verdict: No blockers on <head>` is on it. No person or session merges it; this replaces S760's hand merge. The nets run where the
 migration applies, in `scripts/supabase_migrate.py`, the step `supabase-migrate.yml` runs (#4045): one transaction,
 the affected rows backed up first, and a rollback when the rows touched differ from the declared count or the
 migration drops or truncates a table. A migration that writes rows names each table and its count in a
@@ -268,28 +273,60 @@ bot still holds the funding pages (`cpl_funding_public.html`, `funding-model/`) 
 
 ## Ending the review/merge loop (Sam, 2026-12-03)
 
-Sam's ruling, relayed by COBIx at 5:23 AM PT: *"end the review/merge loop."* The cause: every PR re-merged main and
-rebuilt and committed `kb/status/collect_hunts.json`, so each merge moved every other PR's head, voided COBIx's
-exact-head clear and restarted the wait. The Dec 1 rule ended it for `commons_data.json`; the hunt file (Dec 2) brought
-it back.
+Two rulings, relayed by COBIx: 5:23 AM PT (`r-generated-status-on-main-and-carryover-sam-2026-12-03`) and 5:30 AM PT
+(`r-merge-cleared-prs-as-is-sam-2026-12-03`). The cause: every PR re-merged main and rebuilt and committed
+`kb/status/collect_hunts.json`, so each merge moved every other PR's head, voided COBIx's exact-head clear and
+restarted the wait. They replace the exact-head reading, "one update from main right before its merge", "at most 3
+open PRs", and the COR wave's load on the PR branch. This is the merge procedure; where an older passage on this page
+or elsewhere says otherwise, this section governs.
 
-1. **No PR commits a generated status file.** `commons-data-main.yml` runs `kb/_collect_hunts.py` after the Commons
-   data and before the Priority List, and commits `kb/status/collect_hunts.json` with them. The `js-tests.yml` gate
-   and `scripts/check_generated.sh` fail a PR that changes it; the suite, lints and fast jobs build it in the runner
-   to test it. `tests/commons_data_main_built_test.py` pins it. Fix on a branch that carries it:
-   `git checkout origin/main -- kb/status/collect_hunts.json`.
-2. **Merge right away.** Green CI plus a cobi-cto `Verdict: No blockers on <current head>` merges at once, in arrival
-   order. Never re-merge main into a cleared PR pre-emptively.
-3. **Re-merge main only on a real conflict.** A clean main merge (the PR's own diff unchanged) gets COBIx's automatic
-   carry-over clear on the new head; merge on that.
-4. **Wake on COBIx.** COBIx reviews on every PR opened or pushed, usually within minutes. A session watches its open
-   PRs for a new cobi-cto comment and acts as it lands (merge on No blockers, fix on Blockers), never on a timer.
+1. **No PR commits a generated status file.** `kb/status/collect_hunts.json` joins `kb/status/commons_data.json`, its
+   sidecars under `kb/status/commons_data_programs/` and `kb/status/priority_items.json`: `commons-data-main.yml`
+   rebuilds and commits all of them on main after each merge. PR checks build them to test them and never commit
+   them; the `js-tests.yml` gate and `scripts/check_generated.sh` fail a PR that changes one, and
+   `course-outline-census.yml` commits the hunt rows only on main. The fix restores the copy main had at the branch
+   point, with no main merge:
+   `git reset -q "$(git merge-base origin/main HEAD)" -- kb/status/commons_data.json kb/status/commons_data_programs kb/status/priority_items.json kb/status/collect_hunts.json`,
+   then commit. `tests/commons_data_main_built_test.py` pins it.
+2. **Merge cleared PRs as they stand.** Sam: *"If a PR has green CI and a cobi-cto \"Verdict: No blockers on <its
+   current head>\", merge it now. Don't merge main into it first. GitHub refuses a merge that really conflicts, and CI
+   on main after each merge catches anything else."* Since 11:30 AM PT the COBIx merge workflow carries this out, never a session (below). It merges in arrival order, on
+   `clean`, `unstable` or `behind`;
+   `dirty` and `blocked` hold. There is no cap on open PRs.
+3. **The verdict carries over.** A `Verdict: No blockers on <40-hex>` carries to a new head when the later commits only
+   merge main or rebuild the generated status files above, and the PR's own (non-generated) diff is unchanged
+   (`scripts/pr_change_same.py`; `scripts/cobix_merge.py` merges on it).
+4. **No push to a cleared PR.** *"Stop pushing to cleared PRs. Every push moves the head and costs a re-clear. Put
+   follow-up fixes in a new small PR instead of adding commits to a cleared one."*
+5. **Merge main only on a real conflict.** *"If you must merge main (real conflict only), push once and wait for
+   COBIx's carry-over comment, usually within minutes. Don't rebuild generated files in the PR."*
+6. **Fix blockers only.** *"Keep the diff to the named finding."*
+7. **"Data loads get one test."** *"A load PR's script and .load step are reviewed once; the load runs after merge.
+   Don't re-run the reread or re-collect on later pushes."* A COR wave loads after its merge too, never on the PR
+   branch.
+8. **Wake on COBIx.** COBIx reviews on every push (a GitHub trigger). A session acts as soon as a COBIx comment lands
+   on the exact head or a valid carry-over (fix on Blockers; on No blockers the workflow merges), never on a timer or a later
+   1 AM or 5 AM firing.
+
+**Unchanged:** `test` green on the head; one real review per actual change; the anchored `Verdict:` line; never merge
+on silence, on a comment listing blockers, or on another login's comment; squash; never force-push `main`; a red `main`
+is a stop; only funding figures published to colleges wait for Sam; a migration PR merges on COBIx's No blockers (Sam, 12:59 PM PT);
+a finding is never an approval.
 
 Other generated files checked on 2026-12-03: `library/adopt/adopt_data.json`, `adopt_more.json` and
 `kb/exhibit_cert_links.json` appear only in #4106, beside a change to their builder, so they cause no loop today. A
 generated file that starts appearing in most PRs joins this list the same way.
 
 ## Fast set, full set and the COBIx merge (in session, 2026-12-01)
+
+**Live since 2026-12-03, 11:30 AM PT: the workflow merges, sessions do not.** Sam added `MERGE_BOT_TOKEN` then, and
+`cobix-merge.yml` ran live at 11:31 (`HAS_BOT` true). It sweeps after each cobi-cto comment, each session's "Ready for
+COBIx review on <head SHA>" comment and each JS tests run on a PR or on main, with a backstop cron; it re-reads a PR
+GitHub reads as unknown every 5 s for up to 40 s before it decides. A session
+does not merge a tracker PR (no `gh api -X PUT .../pulls/N/merge`; it would race the sweep). It posts "Ready for
+COBIx review on <head SHA>" once `test` passes on its head, and names to Sam a cleared PR the workflow holds by design:
+one with funding figures for colleges or one labeled `hold` (a migration PR merges on COBIx's No blockers, Sam, 12:59 PM PT). The session-side merge
+permission (#4133, closed) is not needed; if the workflow is down, a person presses Merge.
 
 The ask, in session 2026-12-01 (S759): *"let's get the tracker out of the test-and-restart loop. COBIx now reviews
 every PR's diff as soon as it opens, without waiting for CI. Its No blockers carries over to a new head that only
@@ -309,14 +346,18 @@ push and the full set in the queue; no CI restart for a main-only merge; a red m
   head whose `test` passed (`scripts/pr_change_same.py`: GitHub's compare, each head's own files, previous names,
   statuses and blobs), so nothing runs and `test` passes. In practice the fast set is the data and load PRs' path; a
   code PR that registers a step in `js-tests.yml` runs full.
-- **The merge.** `cobix-merge.yml` (on a cobi-cto comment, a finished PR run, a half-hourly schedule, or dispatch)
-  sweeps every open, ready PR on main with `scripts/cobix_merge.py` (main's copy). A PR merges, squash, pinned to its
-  head, only when: open and ready, based on main, its head in this repository, `clean` or `unstable`; the GitHub
+- **The merge.** `cobix-merge.yml` (on a cobi-cto comment, a session's "Ready for COBIx review" comment, a finished
+  JS tests run on a PR or on main, a backstop cron, or dispatch) sweeps every open, ready PR on main with `scripts/cobix_merge.py` (main's copy). A PR merges, squash, pinned to its
+  head, only when: open and ready, based on main, its head in this repository, `clean`, `unstable` or `behind` (Sam, 2026-12-03; `dirty` and `blocked` hold); the GitHub
   Actions `test` check succeeded on the head; the newest cobi-cto (a User) `<!-- cobix -->` comment, never edited,
   carries one anchored line `Verdict: No blockers on <40-hex>` naming the head or one of the PR's commits the head
-  only merged main into (`Verdict: Blockers` or no verdict line holds it); no reviewer's latest review requests
-  changes; no `hold` label; no funding figures for colleges; nothing under `kb/migrations/`, which a session merges
-  by hand ([the safety nets](#data-writes-the-safety-nets-sam-2026-12-01)). While main's last full JS tests run is
+  only merged main into or only rebuilt the generated status files after (`Verdict: Blockers` or no verdict line holds it); no reviewer's latest review requests
+  changes; no `hold` label; no funding figures for colleges. A PR under `kb/migrations/` merges the same way, COBIx having
+  read its SQL (Sam, 2026-12-03, 12:59 PM PT; [the safety nets](#data-writes-the-safety-nets-sam-2026-12-01)). The
+  sweep skips a draft; once a session marks a PR ready, its "Ready for COBIx review on <head SHA>" comment starts
+  a sweep, so a PR COBIx cleared as a draft merges then (S770: #4134). The comment replaced a `pull_request_target`
+  trigger, which GitHub restricts on public repositories by default (merge-delay audit, 2026-12-03). A PR editing `.github/workflows/*` merges only because `MERGE_BOT_TOKEN` holds the
+  Workflows permission (Sam added it, 2026-12-03, 3:26 PM PT; sweeps before then failed on #4142). While main's last full JS tests run is
   anything but a success, only a `fixes-main` PR merges, and only after a full-mode `test` on its head: `test` and
   all six `lints (N)` shards green. It reads every comment and review page first. **It merges only with `MERGE_BOT_TOKEN`** (a
   person's or an App's token with contents and pull-requests write): a merge with the built-in token starts no
@@ -341,7 +382,9 @@ so about 4 to 5 min in CI with the checkout and `npm install`. A code PR that to
 ## Every tracker PR (Sam, 2026-11-30)
 
 **Superseded in part (Sam, 2026-12-01, 5:17 AM PT):** of "COBIx's three" below, only funding figures for colleges
-still wait for Sam; see [the safety nets](#data-writes-the-safety-nets-sam-2026-12-01).
+still wait for Sam; see [the safety nets](#data-writes-the-safety-nets-sam-2026-12-01). **And (Sam, 2026-12-03):** the
+exact-head reading and "wait for a new comment" give way to the carry-over and the as-is merge in
+[Ending the review/merge loop](#ending-the-reviewmerge-loop-sam-2026-12-03).
 
 Sam's rule of 1:55 PM PT on 2026-11-30, as COBIx relayed it on #4014 and #4011 the same day: *"Merge path: under
 Sam's 1:55 PM PT rule, every tracker PR merges on green tests plus a cobi-cto "No blockers" comment naming its
@@ -365,9 +408,12 @@ The morning brief lists every merge.
 
 **Comment hygiene, the same as the signed-in Commons rule.** A comment on an older SHA does not count. A comment that
 lists blockers does not count. Never merge on silence. A comment from any other login is not the check, Sam's
-`## COBIx` relays included. After a new push, wait for a new comment that names the new head.
+`## COBIx` relays included. After a new push, wait for a new comment that names the new head. *Superseded 2026-12-03
+(`r-generated-status-on-main-and-carryover-sam-2026-12-03`, `r-merge-cleared-prs-as-is-sam-2026-12-03`): the verdict
+carries over a head that only merged main or rebuilt generated status files, a cleared PR merges as it stands, and
+nothing is pushed to it; [Ending the review/merge loop](#ending-the-reviewmerge-loop-sam-2026-12-03) governs.*
 
-**What it does not change.** Squash, merge on `clean` or `unstable`, the merge-read guard (a `gh api` read of the
+**What it does not change.** Squash, merge on `clean` or `unstable` (`behind` too since 2026-12-03), the merge-read guard (a `gh api` read of the
 thread in the last 3 minutes, then one `gh api -X PUT .../pulls/N/merge`), and "never force-push `main`" are unchanged.
 
 **Only three acts still wait for Sam ("COBIx's three").** Once `test` is green and COBIx's check names the current
@@ -415,7 +461,8 @@ A comment on the PR from the GitHub login **`cobi-cto`** whose body:
 3. names the PR's **current head SHA**.
 
 A comment on an older SHA does not count. A comment that lists blockers does not count, even if it also says no
-blockers on a subset. After a new push, wait for a new comment that names the new head. If COBIx has not commented,
+blockers on a subset. After a new push, wait for a new comment that names the new head (superseded 2026-12-03 by the
+carry-over in [Ending the review/merge loop](#ending-the-reviewmerge-loop-sam-2026-12-03)). If COBIx has not commented,
 nudge with a comment as the loop already allows; never merge on silence. A comment from any other login, Sam's
 `## COBIx` relays included, is not this check ([`cobix_pr_loop`](cobix_pr_loop.md)). The comment is still a finding,
 never an approval: "No blockers" on the current head plus a green `test` is the check the rule asks for, and Sam
@@ -486,6 +533,11 @@ the morning brief. Other data PRs, Los Rios and eLumen included, merge under the
    after the merge-read guard, as for any PR).
 5. Each wave gets a one-line summary in the morning brief. Sam can undo any wave from its receipt's undo line.
 
+*Step 4 is superseded (Sam, 2026-12-03, 5:30 AM PT, `r-merge-cleared-prs-as-is-sam-2026-12-03`): "Data loads get one
+test. A load PR's script and .load step are reviewed once; the load runs after merge." A wave merges on its clear and
+loads from `main`; its receipt lands then. [Ending the review/merge loop](#ending-the-reviewmerge-loop-sam-2026-12-03)
+governs.*
+
 **Comment hygiene, the same as the signed-in Commons rule.** A comment on an older SHA does not count. A comment that
 lists blockers does not count. Never merge on silence. A comment from any other login is not the check.
 
@@ -496,7 +548,8 @@ The `test` check on the current head, merge on `clean` or `unstable`, the merge-
 
 Verbatim, the Branch policy merge bullets as they stood before Sam's 5:17 AM PT ruling of 2026-12-01 shortened them
 in `CLAUDE.md`. "COBIx's three" below is superseded by [the safety nets](#data-writes-the-safety-nets-sam-2026-12-01):
-only funding figures for colleges wait for Sam.
+only funding figures for colleges wait for Sam. The exact-head reading, the COR wave's load on the PR branch, and
+`behind` as a gate are superseded by [Sam's 2026-12-03 rulings](#ending-the-reviewmerge-loop-sam-2026-12-03).
 
 - **Auto-merge authorization (Sam, trust-expanded 2026-05-30).** Claude sessions
   merge **every** PR they open, as soon as the gates below are met. **Sam's

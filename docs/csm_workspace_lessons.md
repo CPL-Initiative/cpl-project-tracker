@@ -120,7 +120,9 @@ Marin and Butte (the page lists one, the directory none).
   file through `supabase-migrate.yml`, whose receipt commit is a bot push that starts no CI, so a commit of your own
   follows it.
 - **Two PRs that touch the same module both regenerate `kb/dependency_map.json`,** which carries line numbers, so
-  the second always conflicts. Merge main into it and run the builder; never pick a side.
+  the second always conflicts. Merge main into it and run the builder; never pick a side. *Superseded: one job on
+  `main` builds the map (Sam, 2026-11-18), and a cleared PR merges as it stands, with `main` merged in only on a real
+  conflict (Sam, 2026-12-03).*
 - **The suite outgrew Node's default heap.** `tests/csm_workspace.test.js` builds the funding tab once per case and
   needs the runner's `--max-old-space-size=12288` when run by hand.
 

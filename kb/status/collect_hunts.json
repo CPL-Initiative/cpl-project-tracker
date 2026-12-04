@@ -2,16 +2,16 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 265,
-  "frees": 47794,
+  "rows": 289,
+  "frees": 49364,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 8,
-   "courses": 47794,
-   "credentials": 349,
-   "other": 617,
-   "programs": 1434
+   "courses": 49364,
+   "credentials": 1107,
+   "other": 1406,
+   "programs": 1438
   },
   "kinds": {
    "cr_map_cr_id": {
@@ -29,6 +29,14 @@
    "outline_verdict": {
     "rows": 2,
     "frees": 1122
+   },
+   "outline_index": {
+    "rows": 2,
+    "frees": 1375
+   },
+   "credentials_review": {
+    "rows": 8,
+    "frees": 1517
    },
    "programs_lookup_held": {
     "rows": 1,
@@ -55,8 +63,8 @@
     "frees": 98
    },
    "outline_read_fault": {
-    "rows": 3,
-    "frees": 162
+    "rows": 4,
+    "frees": 259
    },
    "programs_addenda_unread": {
     "rows": 1,
@@ -66,6 +74,10 @@
     "rows": 18,
     "frees": 159
    },
+   "subject_reader_miss": {
+    "rows": 2,
+    "frees": 66
+   },
    "programs_finder_not_found": {
     "rows": 4,
     "frees": 92
@@ -73,6 +85,10 @@
    "outline_elumen_guest": {
     "rows": 1,
     "frees": 30
+   },
+   "subject_not_read": {
+    "rows": 7,
+    "frees": 52
    },
    "programs_item1_pin_untried": {
     "rows": 2,
@@ -86,13 +102,13 @@
     "rows": 81,
     "frees": 349
    },
+   "source_field": {
+    "rows": 1,
+    "frees": 25
+   },
    "programs_item1_other_college_page": {
     "rows": 1,
     "frees": 21
-   },
-   "outline_reread_404": {
-    "rows": 1,
-    "frees": 20
    },
    "programs_item1_short_listing": {
     "rows": 1,
@@ -138,6 +154,10 @@
     "rows": 1,
     "frees": 6
    },
+   "exhibit_no_articulated_course": {
+    "rows": 1,
+    "frees": 5
+   },
    "coci_cn_confirm": {
     "rows": 1,
     "frees": 5
@@ -145,6 +165,10 @@
    "programs_item1_price_refusal": {
     "rows": 1,
     "frees": 5
+   },
+   "noncredit_program_not_in_coci": {
+    "rows": 1,
+    "frees": 4
    },
    "programs_item1_empty_blocks": {
     "rows": 1,
@@ -183,6 +207,14 @@
     "frees": 0
    },
    "cr_ace_military_guide": {
+    "rows": 1,
+    "frees": 0
+   },
+   "map_landing_exhibit_search": {
+    "rows": 1,
+    "frees": 0
+   },
+   "map_landing_no_course_param": {
     "rows": 1,
     "frees": 0
    },
@@ -315,7 +347,7 @@
    "kind": "outline_reread",
    "college": "Santa Barbara City College",
    "source": "Course outlines (SLOs and objectives)",
-   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+   "reason": "no SLO is on an Active-program course yet (a load receipt names it), and the census found no course outline system",
    "found_on": "2026-12-03",
    "frees": {
     "n": 1397,
@@ -378,7 +410,7 @@
    "kind": "outline_reread",
    "college": "Cerritos College",
    "source": "Course outlines (SLOs and objectives)",
-   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+   "reason": "no SLO is on an Active-program course yet (a load receipt names it), and the census found no course outline system",
    "found_on": "2026-12-03",
    "frees": {
     "n": 1345,
@@ -1016,6 +1048,33 @@
    "key": "outline_verdict|Chaffey College"
   },
   {
+   "kind": "outline_index",
+   "college": "Reedley College",
+   "source": "Course outlines, https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3100",
+   "reason": "no course index for reedley.curriqunet.com names it; the read loads what its outlines print",
+   "found_on": "2026-12-03",
+   "frees": {
+    "n": 748,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py, its index step",
+   "recheck_on": "2026-12-04",
+   "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
+   "examples": [
+    "ACCTG 304A",
+    "ACCTG 31",
+    "ACCTG 331"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_index|Reedley College"
+  },
+  {
    "kind": "outline_source",
    "college": "Cuyamaca College",
    "source": "Course outlines (SLOs and objectives)",
@@ -1095,6 +1154,34 @@
     "No source"
    ],
    "key": "outline_source|College of the Sequoias"
+  },
+  {
+   "area": "credentials",
+   "id": "hunt-credentials-links-unverified",
+   "key": "hunt-credentials-links-unverified",
+   "kind": "credentials_review",
+   "college": "Statewide",
+   "source": "kb/reference/credential_link_checks.json (kb/_check_credential_links.py)",
+   "reason": "Issuer links the link check could not confirm (a 403, a bot challenge, a 5xx, a soft 404 or a first-seen 404): 700 as of the 2026-12-02 audit. The committed file is a seed: this sandbox's proxy refused 87% of the hosts, so the first run wrote no results. Run the check where the hosts are reachable, nightly.",
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Credentials area bot; recheck nightly via the link check",
+   "examples": [
+    "aaham.org/page/CRCP (403)",
+    "aaham.org/page/CCT (403)",
+    "ardms.org RDMS Breast (403)"
+   ],
+   "frees": {
+    "n": 700,
+    "what": "issuer links (unverified, as of the 2026-12-02 audit)"
+   },
+   "actions": [
+    "Read the examples and the file named in the source",
+    "A title-word or issuer-string match is never a decision",
+    "Recheck on 2026-12-09; if nothing moved, keep the row and record 'outcome not recorded'"
+   ],
+   "pillar": "Collect",
+   "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766"
   },
   {
    "kind": "outline_source",
@@ -1203,6 +1290,33 @@
     "No source"
    ],
    "key": "outline_source|Folsom Lake College"
+  },
+  {
+   "kind": "outline_index",
+   "college": "Butte College",
+   "source": "Course outlines, https://butte.curriqunet.com/Catalog/",
+   "reason": "no course index for butte.curriqunet.com names it; its outline report prints objectives under an Objectives heading and no SLOs, so the read loads objectives and tries the site's other public reports for SLOs",
+   "found_on": "2026-12-03",
+   "frees": {
+    "n": 627,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py, its index step",
+   "recheck_on": "2026-12-04",
+   "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
+   "examples": [
+    "AB 15",
+    "AB 20",
+    "AB 22"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_index|Butte College"
   },
   {
    "kind": "outline_source",
@@ -1521,6 +1635,34 @@
    "key": "outline_source|Clovis Community College"
   },
   {
+   "area": "credentials",
+   "id": "hunt-credentials-issuer-review",
+   "key": "hunt-credentials-issuer-review",
+   "kind": "credentials_review",
+   "college": "Statewide",
+   "source": "kb/reference/issuer_review_groups.json (the industry credential catalog's issuer review list)",
+   "reason": "Not merged by rule: 1 near-pair (an issuer with a non-acronym parenthetical) and 215 same-name, different-issuer groups (454 rows). The issuer key merges only an acronym, Inc., a leading The, & and case or punctuation; anything else is two issuers until a person says otherwise.",
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Credentials area bot (prepare); a person decides",
+   "examples": [
+    "American Association of Legal Nurse Consultants (AALNC) vs (Certification Board), Legal Nurse Consultant Certified",
+    "Elanco vs Elanco Animal Health, Elanco Veterinary Medical Applications Certification",
+    "Microsoft vs Certiport, Dynamics 365 Fundamentals (CRM)"
+   ],
+   "frees": {
+    "n": 456,
+    "what": "credentials (catalog rows to review)"
+   },
+   "actions": [
+    "Read the examples and the file named in the source",
+    "A title-word or issuer-string match is never a decision",
+    "Recheck on 2026-12-09; if nothing moved, keep the row and record 'outcome not recorded'"
+   ],
+   "pillar": "Collect",
+   "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766"
+  },
+  {
    "kind": "outline_source",
    "college": "Taft College",
    "source": "Course outlines (SLOs and objectives)",
@@ -1551,7 +1693,7 @@
    "kind": "outline_reread",
    "college": "Napa Valley College",
    "source": "Course outlines (SLOs and objectives)",
-   "reason": "SLOs are loaded with courses left, and the census recorded refused at nextcat.napavalley.edu",
+   "reason": "no SLO is on an Active-program course yet (a load receipt names it), and the census recorded refused at nextcat.napavalley.edu",
    "found_on": "2026-12-03",
    "frees": {
     "n": 445,
@@ -1756,7 +1898,7 @@
    "reason": "14 lookup colleges held (verdict on, self-test passes) with no owner, expiry or hunt row; labels 'plain session' / 'off tonight' (Nov 30)",
    "found_on": "2026-12-02",
    "recheck_on": "2026-12-09",
-   "owner": "Programs area bot",
+   "owner": "COBI (Programs)",
    "examples": [
     "El Camino 116/123",
     "Diablo Valley 195/203",
@@ -1963,7 +2105,7 @@
    "reason": "Captured editions are older (Mission catalog/24-25, read Oct 17; Madera 2025-2026, read Nov 20) while catalog_year says 2026-2027; find the 2026-27 link for both",
    "found_on": "2026-12-02",
    "recheck_on": "2026-12-09",
-   "owner": "Programs area bot",
+   "owner": "COBI (Programs)",
    "examples": [
     "Mission (catalog/24-25/cataloghome)",
     "Madera (2025-2026-MCC-Catalog-Cover)"
@@ -2024,7 +2166,7 @@
    "reason": "No 2025-26 catalog was available to check from public fetch; 189 of the 309 'not in catalog, to verify', 49 colleges",
    "found_on": "2026-12-02",
    "recheck_on": "2026-12-09",
-   "owner": "Programs area bot",
+   "owner": "COBI (Programs)",
    "examples": [
     "Cuesta 14",
     "Fresno City 11",
@@ -2075,6 +2217,34 @@
    "key": "outline_reread|San Diego Mesa College"
   },
   {
+   "area": "credentials",
+   "id": "hunt-credentials-bundles",
+   "key": "hunt-credentials-bundles",
+   "kind": "credentials_review",
+   "college": "Statewide",
+   "source": "credential_reference_data.js (the CER), bundled identities",
+   "reason": "135 bundled CER identities outside a declared family (ASE bundles are one), serving 3,534 of 30,078 students (11.7%). Each needs a ruling: split, keep as a bundle, or declare a family.",
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Credentials area bot (prepare); Sam rules",
+   "examples": [
+    "EMT Certification",
+    "Emergency Medical Responder (12 issuers folded)",
+    "NCCER Certification Bundle (10 Certificates)"
+   ],
+   "frees": {
+    "n": 135,
+    "what": "credentials (bundled CER identities)"
+   },
+   "actions": [
+    "Read the examples and the file named in the source",
+    "A title-word or issuer-string match is never a decision",
+    "Recheck on 2026-12-09; if nothing moved, keep the row and record 'outcome not recorded'"
+   ],
+   "pillar": "Collect",
+   "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766"
+  },
+  {
    "area": "programs",
    "id": "hunt-programs-a2",
    "kind": "programs_lookup_off",
@@ -2083,7 +2253,7 @@
    "reason": "5 colleges off with no recheck date; re-run after Mission and Madera's editions are fixed",
    "found_on": "2026-12-02",
    "recheck_on": "2026-12-09",
-   "owner": "Programs area bot",
+   "owner": "COBI (Programs)",
    "examples": [
     "Cerritos 153/263",
     "Contra Costa 49/95",
@@ -2244,6 +2414,44 @@
    "from": "kb/_item1_round.py (S765, COBIx's review of #4094, comment 7360780518)"
   },
   {
+   "kind": "outline_read_fault",
+   "college": "Foothill College",
+   "source": "Course outlines, read run 47078468453",
+   "reason": "its newest read (run 47078468453) shows a read fault, 20 pages not HTTP 200: look at the read; it is not ranked lower",
+   "found_on": "2026-12-03",
+   "frees": {
+    "n": 97,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py reread_gains() over the filed reads and load receipts",
+   "examples": [
+    "APSM 154C (HTTP 404)",
+    "APSM 159B (HTTP 404)",
+    "DANC 002B (HTTP 404)"
+   ],
+   "recheck_on": "2026-12-09",
+   "recheck_was": "2026-12-04",
+   "recheck_cause": "outcome not recorded: no newer read of this college has been filed since the faulted read of 2026-12-03, and the reader fix that read needs is COBI's",
+   "owner": "COBI (reader fix)",
+   "pillar": "Build",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_read_fault|Foothill College",
+   "also": [
+    {
+     "key": "hunt-courses-foothill-404-pages",
+     "source": "Course outcomes reread 47078468453 (4 slices, #4111)",
+     "reason": "20 of 1,253 outline pages answer 404 after the retry with the number's zeros dropped; 1,233 answer 200. 9 are DANC or APSM courses, which may be retired. Each becomes an outline_reread row when the parts load (COBIx on #4111).",
+     "owner": "The CPL queue (nightly)",
+     "recheck_on": "2026-12-04"
+    }
+   ]
+  },
+  {
    "kind": "outline_reread",
    "college": "Los Angeles Southwest College",
    "source": "Course outlines (SLOs and objectives)",
@@ -2354,6 +2562,34 @@
    "key": "outline_read_fault|Golden West College"
   },
   {
+   "area": "credentials",
+   "id": "hunt-credentials-cer-dups",
+   "key": "hunt-credentials-cer-dups",
+   "kind": "credentials_review",
+   "college": "Statewide",
+   "source": "credential_reference_data.js (the CER), likely-duplicate titles",
+   "reason": "40 likely-duplicate CER groups (83 records). A merge goes through the cred-rename apply with its receipt, never this hunt row.",
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Credentials area bot (prepare); Sam rules",
+   "examples": [
+    "Brakes (ASE A5 standards) vs Brakes (ASE A5)",
+    "Automatic Transmission/Transaxle (ASE A2 standards) vs (ASE A2)",
+    "Automotive Technology vs (AUTO INT) vs (AUTO INTL)"
+   ],
+   "frees": {
+    "n": 83,
+    "what": "credentials (CER records in 40 groups)"
+   },
+   "actions": [
+    "Read the examples and the file named in the source",
+    "A title-word or issuer-string match is never a decision",
+    "Recheck on 2026-12-09; if nothing moved, keep the row and record 'outcome not recorded'"
+   ],
+   "pillar": "Collect",
+   "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766"
+  },
+  {
    "area": "programs",
    "id": "hunt-programs-d",
    "kind": "programs_addenda_unread",
@@ -2362,7 +2598,7 @@
    "reason": "71 catalog addenda unread; one read only (kb/addenda_reads/read_38504437775.json, 8 rows, Oct 14)",
    "found_on": "2026-12-02",
    "recheck_on": "2026-12-09",
-   "owner": "Programs area bot",
+   "owner": "COBI (Programs)",
    "examples": [
     "kb/addenda_reads/read_38504437775.json (the one read)"
    ],
@@ -2383,6 +2619,43 @@
    "what_is_unreachable": null,
    "note": "suggested owner in the Programs check: Sky fix 4e (routed, not landed)",
    "examples_note": "one item"
+  },
+  {
+   "area": "credentials",
+   "id": "hunt-credentials-issuer-missing",
+   "key": "hunt-credentials-issuer-missing",
+   "kind": "credentials_review",
+   "college": "Statewide",
+   "source": "credential_reference_data.js (the CER), issuer field",
+   "reason": "In the CER, 40 titles carry no issuer and 28 carry 'Local High School'. Name the issuer from the exhibit. The Las Positas apprenticeship rows already have their own row, hunt-exhibits-nosig-issuer-missing-las-positas.",
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Exhibits area bot (existing rows) and Credentials area bot",
+   "examples": [
+    "Apprenticeship Aerial Work Platform Initial (no issuer)",
+    "Apprenticeship Concrete Techniques (no issuer)",
+    "Engine Repair (Local High School)"
+   ],
+   "frees": {
+    "n": 68,
+    "what": "credentials (40 with no issuer, 28 Local High School)"
+   },
+   "actions": [
+    "Read the examples and the file named in the source",
+    "A title-word or issuer-string match is never a decision",
+    "Recheck on 2026-12-09; if nothing moved, keep the row and record 'outcome not recorded'"
+   ],
+   "pillar": "Collect",
+   "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766",
+   "also": [
+    {
+     "key": "hunt-exhibits-nosig-issuer-missing-las-positas",
+     "source": "Issuer missing — Las Positas College apprenticeship training-evidence exhibits",
+     "reason": "The Las Positas apprenticeship exhibits among the no-issuer titles; that row hunts them.",
+     "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
+     "recheck_on": "2026-12-09"
+    }
+   ]
   },
   {
    "kind": "outline_reread",
@@ -2410,6 +2683,34 @@
     "No source"
    ],
    "key": "outline_reread|West Valley College"
+  },
+  {
+   "area": "credentials",
+   "id": "hunt-credentials-recs-ghosts",
+   "key": "hunt-credentials-recs-ghosts",
+   "kind": "credentials_review",
+   "college": "Statewide",
+   "source": "Supabase chatbox_credential_recs (Sierra's recommendation rows)",
+   "reason": "59 recommendation rows sit on ghost titles of chatbox_credentials; the recs sync is upsert-only, so the chatbox ghost delete leaves them behind. Plan their delete or re-point the same way, with a receipt.",
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Credentials area bot",
+   "examples": [
+    "Hydraulics/Pneumatics",
+    "Water/Wastewater Operator Certification",
+    "Standard First Aid/CPR/AED"
+   ],
+   "frees": {
+    "n": 59,
+    "what": "recommendation rows on ghost titles"
+   },
+   "actions": [
+    "Read the examples and the file named in the source",
+    "A title-word or issuer-string match is never a decision",
+    "Recheck on 2026-12-09; if nothing moved, keep the row and record 'outcome not recorded'"
+   ],
+   "pillar": "Collect",
+   "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766"
   },
   {
    "kind": "outline_reread",
@@ -2632,6 +2933,32 @@
    "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
   },
   {
+   "area": "subjects",
+   "id": "hunt-subjects-reader-miss-bakersfield-art",
+   "key": "hunt-subjects-reader-miss-bakersfield-art",
+   "kind": "subject_reader_miss",
+   "college": "Bakersfield College",
+   "source": "Bakersfield College 2026-2027 catalog, its subject index entry \"Art - ART\"",
+   "reason": "The reader did not take the index entry \"Art - ART\", so ART reads not_in_catalog and shows a generated title (Art) over 34 COCI courses. Teach the reader the index's \"Name - CODE\" form, then re-read the catalog; the printed title replaces the generated one (subjects-job6 note C3 (docs/notes/subjects-job6-2026-12-03.md); Sam, 2026-12-03, 2:56 PM PT, item 3).",
+   "found_on": "2026-12-03",
+   "recheck_on": "2026-12-17",
+   "owner": "Subjects area bot",
+   "examples": [
+    "ART (generated: Art)"
+   ],
+   "frees": {
+    "n": 34,
+    "what": "courses"
+   },
+   "actions": [
+    "Re-read the catalog index",
+    "Paste a URL",
+    "No source"
+   ],
+   "from": "kb/reference/area_hunt_seeds.json",
+   "examples_note": "one item"
+  },
+  {
    "kind": "outline_reread",
    "college": "Solano Community College",
    "source": "Course outlines (SLOs and objectives)",
@@ -2657,6 +2984,33 @@
     "No source"
    ],
    "key": "outline_reread|Solano Community College"
+  },
+  {
+   "area": "subjects",
+   "id": "hunt-subjects-reader-miss-marin-elumen",
+   "key": "hunt-subjects-reader-miss-marin-elumen",
+   "kind": "subject_reader_miss",
+   "college": "College of Marin",
+   "source": "College of Marin 2026-27 elumen catalog (the reader read the 2024-25 PDF)",
+   "reason": "The reader read Marin's 2024-25 PDF catalog instead of the 2026-27 elumen catalog, so ESLV, ESBS, PEN, VOCH and H ED read not_in_catalog and show generated titles over 32 COCI courses (the elumen catalog prints ESLV as English as a Second Language Noncredit). Point the reader at the elumen catalog and re-read (subjects-job6 note C3 (docs/notes/subjects-job6-2026-12-03.md); Sam, 2026-12-03, 2:56 PM PT, item 3).",
+   "found_on": "2026-12-03",
+   "recheck_on": "2026-12-17",
+   "owner": "Subjects area bot",
+   "examples": [
+    "ESLV",
+    "PEN",
+    "ESBS"
+   ],
+   "frees": {
+    "n": 32,
+    "what": "courses"
+   },
+   "actions": [
+    "Re-read from the elumen catalog",
+    "Paste a URL",
+    "No source"
+   ],
+   "from": "kb/reference/area_hunt_seeds.json"
   },
   {
    "area": "programs",
@@ -2719,6 +3073,34 @@
    ],
    "note": "Hosts from cor-slo-lightning-round-for-sky-2026-11-28.md: calbright., westhillscoalinga., compton., glendale. (+ Merced) .elumenapp.com/public/",
    "examples_note": "shell not read yet"
+  },
+  {
+   "area": "subjects",
+   "pillar": "Collect",
+   "kind": "subject_not_read",
+   "college": "West Los Angeles College",
+   "slug": "west_los_angeles",
+   "source": "West Los Angeles College catalog 2026-2027",
+   "reason": "The 2026-2027 catalog read (2026-11-20) took no heading for AVIATEK, so its title is not read. It stays counted in the Subjects to-check queue until a re-read prints its heading or a person saves a title; the generated title Aviation Technology (from derived) is for display only.",
+   "found_on": "2026-12-03",
+   "recheck_on": "2026-12-17",
+   "owner": "Subjects area bot",
+   "examples": [
+    "AVIATEK (generated: Aviation Technology)"
+   ],
+   "frees": {
+    "n": 30,
+    "what": "courses"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "subject_not_read|west_los_angeles|AVIATEK",
+   "from": "kb/status/local_subject_titles.json",
+   "examples_note": "one item"
   },
   {
    "area": "programs",
@@ -2986,6 +3368,33 @@
    "note": "credentials: DSST A History of the Vietnam War; DSST A History of the Vietnam War / Civil War and Reconstruction; DSST Art of the Western World; DSST Business Mathematics; DSST Computing and Information Technology; DSST Foundations of Education; DSST Fundamentals of Counseling; DSST Fundamentals of Cybersecurity; DSST General Anthropology; DSST Health and Human Development; DSST Here's to Your Health; DSST History of the Soviet Union; DSST Human Resource Management; DSST Introduction to Geography; DSST Introduction to Law Enforcement; DSST Management Information Systems; DSST Math for Liberal Arts; DSST Money and Banking; DSST Organizational Behavior; DSST Personal Finance; DSST Physical Geography; DSST Principles of Advanced English Composition; DSST Principles of Physical Science 1; DSST Substance Abuse; DSST Technical Writing"
   },
   {
+   "area": "exhibits",
+   "id": "hunt-exhibits-mode-of-learning-per-exhibit",
+   "key": "hunt-exhibits-mode-of-learning-per-exhibit",
+   "kind": "source_field",
+   "college": "Statewide",
+   "source": "statewide_data.js / the statewide builder",
+   "reason": "statewide_data.js carries CPL Mode of Learning only as analysis.by_mode_of_learning, so the id letter decides every Mode-of-Learning-N copy the noncredit mirror chip makes (#4148). Addendum 2 (Dec 2) found 138 exhibits where the letter and the official mode disagree, including 25 official-N exhibits with no N, 5 of them MAPOP exhibits that are not Credit By Exam. Ask the statewide builder to write exhibit_records[].mode (each exhibit's CPL Mode of Learning) from View_ArticulatedMAPExhibits_APIDataset; kb/_build_roep_display.py already reads it.",
+   "examples": [
+    "MAPOP-LNC64-1-001",
+    "MAPCXS-CBEE6-1-001",
+    "MAPCXH-V6IT-1-001"
+   ],
+   "found_on": "2026-12-03",
+   "recheck_on": "2026-12-10",
+   "owner": "Exhibits area bot",
+   "frees": {
+    "n": 25,
+    "what": "official-N exhibits whose ids carry no N"
+   },
+   "actions": [
+    "Read the examples and the file named in the source",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "COBIx on #4148 (PR B of the noncredit mirror chip), 2026-12-03"
+  },
+  {
    "area": "programs",
    "id": "hunt-programs-item1-other-college-page",
    "key": "programs_item1_other_college_page|statewide",
@@ -3013,35 +3422,6 @@
    ],
    "pillar": "Collect",
    "from": "kb/_item1_round.py (S765, COBIx's review of #4094, comment 7360780518)"
-  },
-  {
-   "area": "courses",
-   "id": "hunt-courses-foothill-404-pages",
-   "key": "hunt-courses-foothill-404-pages",
-   "kind": "outline_reread_404",
-   "college": "Foothill College",
-   "source": "Course outcomes reread 47078468453 (4 slices, #4111)",
-   "reason": "20 of 1,253 outline pages answer 404 after the retry with the number's zeros dropped; 1,233 answer 200. 9 are DANC or APSM courses, which may be retired. Each becomes an outline_reread row when the parts load (COBIx on #4111).",
-   "examples": [
-    "APSM 155B",
-    "CHLD 91",
-    "DANC 003B"
-   ],
-   "found_on": "2026-12-03",
-   "recheck_on": "2026-12-04",
-   "owner": "The CPL queue (nightly)",
-   "frees": {
-    "n": 20,
-    "what": "course outlines"
-   },
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "pillar": "Collect",
-   "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)"
   },
   {
    "kind": "outline_reread",
@@ -3168,7 +3548,7 @@
    "reason": "Named holds in lane prose with no hunt row, owner or recheck date; not covered by fixes 4a-4h (except San Jose City 22225)",
    "found_on": "2026-12-02",
    "recheck_on": "2026-12-09",
-   "owner": "Programs area bot",
+   "owner": "Programs",
    "examples": [
     "San Jose City 18449",
     "San Diego City 22352",
@@ -3306,6 +3686,34 @@
    ],
    "pillar": "Build",
    "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
+  },
+  {
+   "area": "subjects",
+   "pillar": "Collect",
+   "kind": "subject_not_read",
+   "college": "Los Angeles City College",
+   "slug": "los_angeles_city",
+   "source": "Los Angeles City College catalog 2026-2027",
+   "reason": "The 2026-2027 catalog read (2026-11-20) took no heading for E.S.L., so its title is not read. It stays counted in the Subjects to-check queue until a re-read prints its heading or a person saves a title; the generated title English as a Second Language-12 (from derived) is for display only.",
+   "found_on": "2026-12-03",
+   "recheck_on": "2026-12-17",
+   "owner": "Subjects area bot",
+   "examples": [
+    "E.S.L. (generated: English as a Second Language-12)"
+   ],
+   "frees": {
+    "n": 14,
+    "what": "courses"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "subject_not_read|los_angeles_city|E.S.L.",
+   "from": "kb/status/local_subject_titles.json",
+   "examples_note": "one item"
   },
   {
    "kind": "outline_reread",
@@ -3492,7 +3900,7 @@
    "reason": "12 records held for a person with no owner or recheck date; 3 (Cerritos 44984, Crafton Hills 41675, San Bernardino Valley 22768) are not in PR 12",
    "found_on": "2026-12-02",
    "recheck_on": "2026-12-09",
-   "owner": "Programs area bot",
+   "owner": "COBI (Programs)",
    "examples": [
     "Napa Valley 19126 Studio Arts-Painting and Drawing Emphasis",
     "San Jose City 22225 Real Estate",
@@ -4040,6 +4448,62 @@
    "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
   },
   {
+   "area": "credentials",
+   "id": "hunt-credentials-cdi-issuer",
+   "key": "hunt-credentials-cdi-issuer",
+   "kind": "credentials_review",
+   "college": "Statewide",
+   "source": "kb/reference/california_occupational_licenses.json and kb/it_ai_credential_catalog.json",
+   "reason": "California insurance agent and adjuster licenses carry the issuer 'California Department of Industrial Relations'; the California Department of Insurance issues them. Cite the Department of Insurance license page, then fix the issuer in batch 2.",
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Credentials area bot",
+   "examples": [
+    "Limited Lines Automobile Insurance Agent",
+    "Travel Insurance Agent",
+    "Portable Electronics Insurance Agent"
+   ],
+   "frees": {
+    "n": 8,
+    "what": "credentials (license rows)"
+   },
+   "actions": [
+    "Read the examples and the file named in the source",
+    "A title-word or issuer-string match is never a decision",
+    "Recheck on 2026-12-09; if nothing moved, keep the row and record 'outcome not recorded'"
+   ],
+   "pillar": "Collect",
+   "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766"
+  },
+  {
+   "area": "credentials",
+   "id": "hunt-credentials-x1-review",
+   "key": "hunt-credentials-x1-review",
+   "kind": "credentials_review",
+   "college": "Statewide",
+   "source": "kb/reference/industry_cer_join_check.json, verdict person",
+   "reason": "Industry rows marked 'not in MAP' that share a title with a CER credential, where the issuer string or name leaves it open whether they are the same credential. The row stays as it is until a person sets in_map or related in the check file.",
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Credentials area bot",
+   "examples": [
+    "Certiport, Microsoft Office Specialist Expert (Office 2019)",
+    "SOLIDWORKS, Certified SOLIDWORKS Associate",
+    "National Restaurant Association Educational Foundation vs National Restaurant Association, ServSafe Food Protection Manager"
+   ],
+   "frees": {
+    "n": 8,
+    "what": "credentials (industry rows)"
+   },
+   "actions": [
+    "Read the examples and the file named in the source",
+    "A title-word or issuer-string match is never a decision",
+    "Recheck on 2026-12-09; if nothing moved, keep the row and record 'outcome not recorded'"
+   ],
+   "pillar": "Collect",
+   "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766"
+  },
+  {
    "area": "exhibits",
    "id": "hunt-exhibits-nosig-issuer-corona-norco-unified-school-district",
    "kind": "exhibit_no_signal",
@@ -4316,7 +4780,7 @@
    "reason": "6 CCSF programs held since Nov 23 (5 under the old 0.5 share, 17954 failed units); nobody re-ran them under S752's MIN_COVERAGE",
    "found_on": "2026-11-23",
    "recheck_on": "2026-12-09",
-   "owner": "Programs area bot",
+   "owner": "COBI (Programs)",
    "examples": [
     "09178 Data Journalism (0.333)",
     "17952 Liberal Arts and Sciences Emphasis in Arts and Humanities (0.0)",
@@ -4338,6 +4802,35 @@
    "rank": null,
    "what_is_unreachable": null,
    "note": "suggested owner in the Programs check: Sky fix 4f (routed, not landed)"
+  },
+  {
+   "area": "exhibits",
+   "id": "hunt-exhibits-cabrillo-noncredit-no-articulated-course",
+   "key": "hunt-exhibits-cabrillo-noncredit-no-articulated-course",
+   "kind": "exhibit_no_articulated_course",
+   "college": "Cabrillo College",
+   "source": "MAP's live exhibits (statewide_data.js): each of the five exhibit records carries 0 credit recommendation lines (MAPICN-PORI1-1-001 sits in one group with MAPICN-PORI-1-001, whose own record holds Cabrillo's RT 60 line)",
+   "reason": "Cabrillo's five noncredit exhibits have no articulated course in MAP, so no noncredit or credit course can show them: CPL Pathways' chip and the Adult Ed CPL Starting Points page's exam credit through the credit version of a course both start from an articulated course. They show once MAP articulates each to a Cabrillo course.",
+   "examples": [
+    "Portrait Photography (MAPCBEN-PP-1-001)",
+    "Creative Careers Art History (MAPPRN-CCAH-1-001)",
+    "Creative Careers Theatre Art (MAPPRN-CCTA-1-001)"
+   ],
+   "note": "exhibits: Portrait Photography (MAPCBEN-PP-1-001); Creative Careers Art History (MAPPRN-CCAH-1-001); Creative Careers Theatre Art (MAPPRN-CCTA-1-001); Creative Careers Dance (MAPPRN-CCD-1-001); Principles of Radiographic Imaging (MAPICN-PORI1-1-001)",
+   "found_on": "2026-12-04",
+   "recheck_on": "2026-12-11",
+   "owner": "Exhibits (recheck MAP's articulated courses); Cabrillo's noncredit lead articulates in MAP",
+   "frees": {
+    "n": 5,
+    "what": "exhibits"
+   },
+   "actions": [
+    "Recheck statewide_data.js for a credit recommendation line on each exhibit",
+    "Do not contact colleges",
+    "Still none on 2026-12-11: keep the row and record 'outcome not recorded'"
+   ],
+   "pillar": "Collect",
+   "from": "Noncredit CPL chip PR C (docs/notes/noncredit-mirror-chip-2026-12-03.md, item 3); added by Sky"
   },
   {
    "area": "programs",
@@ -4549,6 +5042,35 @@
    "rank": 20,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
    "note": "credentials: Certified Bloodstain Pattern Analyst (CBPA); Certified Crime Scene Investigator (CCSI); Certified Footwear Examiner (CFE); Certified Forensic Photographer (CFP); Certified Latent Print Examiner (CLPE)"
+  },
+  {
+   "area": "exhibits",
+   "id": "hunt-exhibits-noncredit-page-rows-no-coci-program",
+   "key": "hunt-exhibits-noncredit-page-rows-no-coci-program",
+   "kind": "noncredit_program_not_in_coci",
+   "college": "Bakersfield, De Anza, Santa Ana",
+   "source": "tmc/source_data/coci_program_export_2026-06-17.csv: no noncredit program (AWARD Noncredit program, any STATUS) at the college under the page row's title; the page rows are the CAEP inventory's (library/adult-ed-cpl-starting-points/caep_core.json)",
+   "reason": "Four college noncredit program rows on the Adult Ed CPL Starting Points page sit at colleges where other noncredit programs show exam credit through the credit version of a course, yet join no COCI noncredit program by college and title, so the page lists no courses or exam credit for them. Each shows once COCI lists the program (Active or Approved) under that title, or once a person names the COCI program it is.",
+   "examples": [
+    "Bakersfield: Security Guard Card",
+    "Santa Ana: Dental Assisting",
+    "Santa Ana: Early Childhood Education Pre-Apprenticeship Program"
+   ],
+   "note": "page rows: Bakersfield Security Guard Card; Santa Ana Dental Assisting; Santa Ana Early Childhood Education Pre-Apprenticeship Program; De Anza Bookkeeping (De Anza joined the colleges with exam credit when Approved programs began to count, S772)",
+   "found_on": "2026-12-04",
+   "recheck_on": "2026-12-11",
+   "owner": "Exhibits (recheck COCI's noncredit programs); each college's noncredit lead lists the program in COCI",
+   "frees": {
+    "n": 4,
+    "what": "programs"
+   },
+   "actions": [
+    "Rerun python3 kb/_build_adult_ed_noncredit_exam.py on a newer COCI program export and recheck each row's join",
+    "Do not contact colleges",
+    "Still none on 2026-12-11: keep the row and record 'outcome not recorded'"
+   ],
+   "pillar": "Collect",
+   "from": "COBIx's note on #4158 (144 of 419 page noncredit rows join no COCI program; 8 at colleges with exam credit, 5 of them Approved and now joined); added by Sky (S772)"
   },
   {
    "kind": "outline_by_hand",
@@ -5268,6 +5790,34 @@
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
   },
   {
+   "area": "subjects",
+   "pillar": "Collect",
+   "kind": "subject_not_read",
+   "college": "West Los Angeles College",
+   "slug": "west_los_angeles",
+   "source": "West Los Angeles College catalog 2026-2027",
+   "reason": "The 2026-2027 catalog read (2026-11-20) took no heading for THEATER, so its title is not read. It stays counted in the Subjects to-check queue until a re-read prints its heading or a person saves a title; the generated title Theater (from derived) is for display only.",
+   "found_on": "2026-12-03",
+   "recheck_on": "2026-12-17",
+   "owner": "Subjects area bot",
+   "examples": [
+    "THEATER (generated: Theater)"
+   ],
+   "frees": {
+    "n": 3,
+    "what": "courses"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "subject_not_read|west_los_angeles|THEATER",
+   "from": "kb/status/local_subject_titles.json",
+   "examples_note": "one item"
+  },
+  {
    "area": "programs",
    "id": "hunt-programs-i1read-hancock-viticulture",
    "key": "hunt-programs-i1read-hancock-viticulture",
@@ -5412,6 +5962,34 @@
    "pillar": "Collect",
    "rank": 37,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+  },
+  {
+   "area": "subjects",
+   "pillar": "Collect",
+   "kind": "subject_not_read",
+   "college": "Los Angeles Trade-Technical College",
+   "slug": "los_angeles_trade_technical",
+   "source": "Los Angeles Trade-Technical College catalog 2026-2027",
+   "reason": "The 2026-2027 catalog read (2026-11-20) took no heading for HLTHHOC, so its title is not read. It stays counted in the Subjects to-check queue until a re-read prints its heading or a person saves a title; the generated title HLTHHOC (from code) is for display only.",
+   "found_on": "2026-12-03",
+   "recheck_on": "2026-12-17",
+   "owner": "Subjects area bot",
+   "examples": [
+    "HLTHHOC (generated: HLTHHOC)"
+   ],
+   "frees": {
+    "n": 2,
+    "what": "courses"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "subject_not_read|los_angeles_trade_technical|HLTHHOC",
+   "from": "kb/status/local_subject_titles.json",
+   "examples_note": "one item"
   },
   {
    "area": "programs",
@@ -5985,6 +6563,34 @@
    "examples_note": "one item"
   },
   {
+   "area": "subjects",
+   "pillar": "Collect",
+   "kind": "subject_not_read",
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "source": "Los Angeles Mission College catalog 2026-2027",
+   "reason": "The 2026-2027 catalog read (2026-11-20) took no heading for BIOL, so its title is not read. It stays counted in the Subjects to-check queue until a re-read prints its heading or a person saves a title; the generated title Biology (from derived) is for display only.",
+   "found_on": "2026-12-03",
+   "recheck_on": "2026-12-17",
+   "owner": "Subjects area bot",
+   "examples": [
+    "BIOL (generated: Biology)"
+   ],
+   "frees": {
+    "n": 1,
+    "what": "courses"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "subject_not_read|los_angeles_mission|BIOL",
+   "from": "kb/status/local_subject_titles.json",
+   "examples_note": "one item"
+  },
+  {
    "area": "programs",
    "id": "hunt-programs-item1-los-angeles-southwest",
    "key": "programs_item1_page_not_found|los_angeles_southwest",
@@ -6011,6 +6617,62 @@
    ],
    "pillar": "Build",
    "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
+  },
+  {
+   "area": "subjects",
+   "pillar": "Collect",
+   "kind": "subject_not_read",
+   "college": "Los Angeles Trade-Technical College",
+   "slug": "los_angeles_trade_technical",
+   "source": "Los Angeles Trade-Technical College catalog 2026-2027",
+   "reason": "The 2026-2027 catalog read (2026-11-20) took no heading for DEISLTK, so its title is not read. It stays counted in the Subjects to-check queue until a re-read prints its heading or a person saves a title; the generated title DEISLTK (from code) is for display only.",
+   "found_on": "2026-12-03",
+   "recheck_on": "2026-12-17",
+   "owner": "Subjects area bot",
+   "examples": [
+    "DEISLTK (generated: DEISLTK)"
+   ],
+   "frees": {
+    "n": 1,
+    "what": "courses"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "subject_not_read|los_angeles_trade_technical|DEISLTK",
+   "from": "kb/status/local_subject_titles.json",
+   "examples_note": "one item"
+  },
+  {
+   "area": "subjects",
+   "pillar": "Collect",
+   "kind": "subject_not_read",
+   "college": "Los Angeles Trade-Technical College",
+   "slug": "los_angeles_trade_technical",
+   "source": "Los Angeles Trade-Technical College catalog 2026-2027",
+   "reason": "The 2026-2027 catalog read (2026-11-20) took no heading for DIESEL, so its title is not read. It stays counted in the Subjects to-check queue until a re-read prints its heading or a person saves a title; the generated title Diesel (from letters) is for display only.",
+   "found_on": "2026-12-03",
+   "recheck_on": "2026-12-17",
+   "owner": "Subjects area bot",
+   "examples": [
+    "DIESEL (generated: Diesel)"
+   ],
+   "frees": {
+    "n": 1,
+    "what": "courses"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "subject_not_read|los_angeles_trade_technical|DIESEL",
+   "from": "kb/status/local_subject_titles.json",
+   "examples_note": "one item"
   },
   {
    "area": "programs",
@@ -7631,6 +8293,64 @@
    "note": "examples are status checks, not records"
   },
   {
+   "area": "library",
+   "id": "hunt-library-map-landing-exhibit-search-slow",
+   "key": "hunt-library-map-landing-exhibit-search-slow",
+   "kind": "map_landing_exhibit_search",
+   "college": "Statewide",
+   "source": "MAP college landing page with ?Exhibit=<MAP ID>, which loads courses from /api/cpl-courses?searchTerm=<MAP ID>",
+   "reason": "With ?Exhibit=, MAP's landing page loads its courses from /api/cpl-courses?searchTerm=<MAP ID>, which often takes over 60 seconds or returns too few courses, so a student sent to the exhibit can see an empty or thin page. Controls: Cabrillo's landing page unfiltered loads in 2 s, and /api/cpl-exhibits?creditCollegeId=23&searchTerm=MAPICI-EMTN-1-001 answers in 0.9 s.",
+   "examples": [
+    "Cabrillo CABC?Exhibit=MAPICI-EMTN-1-001 (60 s timeout)",
+    "LA Mission LAMC?Exhibit=MAPICI-EMT(3-1-001 (60 s timeout)",
+    "Chabot ?Exhibit=MAPICA-EMTR-1-001 (54 s, only EMS 1)"
+   ],
+   "found_on": "2026-12-02",
+   "owner": "MAP / Pedro (Sam has the ask)",
+   "recheck_on": "2026-12-09",
+   "frees": {
+    "n": 0,
+    "what": "student links (not counted; 253 Send a student links on Adult Ed CPL Starting Points carry ?Exhibit=)"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "COBIx, 2026-12-02 (bug on Adult Ed CPL Starting Points, confirmed on main and live MAP); added by Sky"
+  },
+  {
+   "area": "library",
+   "id": "hunt-library-map-landing-no-course-param",
+   "key": "hunt-library-map-landing-no-course-param",
+   "kind": "map_landing_no_course_param",
+   "college": "Statewide",
+   "source": "MAP college landing page URL parameters",
+   "reason": "MAP's landing page takes ?Exhibit= but no course-level parameter, so a Library page cannot send a student to one course under an exhibit. None of the forms tried filter to the course.",
+   "examples": [
+    "CABC?Course=FT%20183",
+    "CABC?course=FT%20183",
+    "CABC?Exhibit=MAPICI-EMTN-1-001&Course=FT%20183"
+   ],
+   "found_on": "2026-12-02",
+   "owner": "MAP / Pedro (same ask)",
+   "recheck_on": "2026-12-09",
+   "frees": {
+    "n": 0,
+    "what": "course-level student links (not counted)"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "COBIx, 2026-12-02 (bug on Adult Ed CPL Starting Points, confirmed on main and live MAP); added by Sky"
+  },
+  {
    "area": "programs",
    "id": "hunt-programs-g",
    "kind": "programs_collection_lane",
@@ -7639,7 +8359,7 @@
    "reason": "Collection lane and HELD_S681 (12 colleges) hold colleges with no date, owner or hunt row; docstring still says 'Tomorrow's run empties it'",
    "found_on": "2026-12-02",
    "recheck_on": "2026-12-09",
-   "owner": "Programs area bot",
+   "owner": "COBI (Programs)",
    "examples": [
     "Lassen",
     "Allan Hancock",

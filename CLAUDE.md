@@ -476,22 +476,25 @@ against, and the toggle history are in
   Manual artifact commits only when the workflow itself is broken.
 - **Always watch PRs.** Subscribe to activity and follow through — fixing
   small/clear issues, asking when ambiguous — until merged or closed.
-- **Merge every PR you open on its gates; Sam's review is not a gate (2026-05-30).** A tracker PR merges once `test`
-  succeeded on its current head and the newest `cobi-cto` `<!-- cobix -->` comment says "No blockers" and names the
-  current head SHA, or a head the current one only merged `main` into; never on silence, an older head's own change, or
-  another login. It supersedes the signed-in Commons rule in scope for the merge. Squash; branches auto-delete (never `git push origin --delete`); never force-push `main`. Beyond `test`,
-  merge on `clean` or `unstable`. The rule's wording, the COR-wave rule, the fast set and the COBIx merge workflow:
-  [`branch_policy`](docs/reference/branch_policy.md#every-tracker-pr-sam-2026-11-30).
+- **The COBIx merge workflow merges; sessions do not (Sam, 2026-12-03, 11:30 AM PT, with `MERGE_BOT_TOKEN`).**
+  `cobix-merge.yml` sweeps on each cobi-cto comment, each session Ready comment and each JS tests run, with a backstop
+  cron; never race it with a session merge. A session posts "Ready for COBIx review on <head SHA>" once `test` passes on its head, and names
+  to Sam any cleared PR the workflow holds (funding figures for colleges, `hold`); a migration PR merges on COBIx's No blockers (Sam, 12:59 PM PT).
+- **Every PR merges on its gates, as it stands; Sam's review is not a gate (2026-05-30; Sam, 2026-12-03).** A
+  tracker PR merges, in arrival order, once `test` succeeded on its current head and the newest `cobi-cto` `<!-- cobix -->`
+  comment says "No blockers" and names the current head SHA, or a head whose later commits only merged `main` or rebuilt
+  generated status files; never on silence, an older head's own change, or another login. It supersedes the signed-in
+  Commons rule in scope for the merge. Merge on `clean`, `unstable` or `behind`; never merge `main` in first (only on a
+  real conflict, pushed once), never push to a cleared PR (a follow-up is a new small PR), and no PR commits a generated
+  status file (`commons_data.json`, `priority_items.json`, `collect_hunts.json`: main builds them). A load runs after the
+  merge. Squash; branches auto-delete (never `git push origin --delete`); never force-push `main`. Wording, the COR-wave
+  rule, the fast set, the COBIx merge workflow: [`branch_policy`](docs/reference/branch_policy.md#every-tracker-pr-sam-2026-11-30), [Dec 3](docs/reference/branch_policy.md#ending-the-reviewmerge-loop-sam-2026-12-03).
 - **Only funding figures published to colleges wait for Sam (Sam, 2026-12-01, 5:17 AM PT).** A migration apply and a
   delete of college- or person-entered data merge on the check like everything else, behind the safety nets: every
   delete or overwrite first copies the affected rows into a backup table, the receipt's undo line restores them, a
   dropped or truncated table or more rows than the PR declares is a hard stop, and the morning brief lists any change
   to people's saves ([`branch_policy`](docs/reference/branch_policy.md#data-writes-the-safety-nets-sam-2026-12-01)).
   Tracker PRs only; the public KB repo is outside it.
-- **End the review/merge loop (Sam, 2026-12-03, 5:23 AM PT).** No PR commits a generated status file
-  (`commons_data.json`, `priority_items.json`, `collect_hunts.json`: main builds them). Merge a PR the moment `test` is
-  green and COBIx's No blockers names its head, in arrival order; re-merge main only on a real conflict; wake on
-  COBIx's comment, never a timer ([`branch_policy`](docs/reference/branch_policy.md#ending-the-reviewmerge-loop-sam-2026-12-03)).
 - **A red `main` is a stop:** fix `main` first (label the fix `fixes-main`), before any new load PR.
 
 ## Presentation rules — every view we ship
@@ -584,6 +587,9 @@ file.
   for narrow work and bottom bar for wide work"*, a sidebar where the row must stay in sight; a bottom bar spans the
   page, as tall as its content, and stacks below another; its tabs act as well as inform. Nothing opens a separate
   tab. Words: `r-sidebar-narrow-bottom-bar-wide-sam-2026-11-24`, `r-bottom-bar-tabs-act-and-inform-sam-2026-11-24`.
+- **A click that opens a new view opens it in a side or bottom bar on the page, never another page (Sam, 2026-12-03,
+  6:58 AM PT, for every Commons card).** He did not ask to move Collect into a bottom bar; the Collect cards stand and
+  open their tables this way. Each other card converts at its UI pass (`r-sbbar-views-sam-2026-12-03`).
 - **Confidence is one 0–100 bar (Sam, 2026-11-24):** *"a simple bar from 0-100 is the most recognizable and quickly
   understood indicator--better that high, medium, low or others."* One component, `CPL_COMMONS.confBar` (`commons.js`),
   its number beside it; each view converts at its UI pass. First built on Subject codes with no title.

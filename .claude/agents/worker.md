@@ -30,9 +30,12 @@ disagree, the brief wins only where it says so in words ("post a comment on #N")
   read its last line. A builder it names (`python3 kb/_build_docs_index.py` and others) runs, and its output joins
   the commit. The dependency map is the exception: do NOT run `kb/_build_dependency_map.py` or commit its output;
   one job on `main` rebuilds it after each merge (Sam, 2026-11-18).
-- **When `main` moves under an open PR:** merge `main` with a merge commit, never a rebase, and regenerate generated
-  files with their tools; a generated-file conflict is never resolved by picking a side. A PR that changes a builder
-  of a committed file runs the builder (the dependency map's excepted, above).
+- **When `main` moves under an open PR, leave it (Sam, 2026-12-03).** A cleared PR merges as it stands; merge `main`
+  only on a real conflict (GitHub reads it `dirty`), with a merge commit, never a rebase, pushed once. Never push to a
+  cleared PR (a follow-up is a new small PR), and keep a fix to the named finding. No PR commits a generated status
+  file (`kb/status/commons_data.json` and its sidecars, `priority_items.json`, `collect_hunts.json`): main builds
+  them. A PR that changes a builder of another committed file runs the builder (the dependency map's excepted, above);
+  a conflict on such a file is never resolved by picking a side.
 - **A new test file** must be one a workflow runs (`.github/workflows/js-tests.yml` for a Python test; `tests/run.js`
   finds `tests/*.test.js`). A new `*.test.js` needs its floor in `tests/check_floor.json` (`npm run test:floor`;
   never grep that file without `| cut -c1-200`).

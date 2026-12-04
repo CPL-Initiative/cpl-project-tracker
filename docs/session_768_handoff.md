@@ -5,6 +5,8 @@ updated: 2026-12-03
 tags: [handoff, session]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/handoffs
+superseded: true
+superseded_by: session_773_handoff.md
 ---
 
 # You are SkyBilby (Session 768)
@@ -26,14 +28,23 @@ Spend: not available; 2026-12-03T01:35Z to 2026-12-03T04:40Z.
    comment. Read a PR's whole thread (`gh api repos/O/R/issues/N/comments --paginate` and `.../pulls/N/reviews
    --paginate`) in the same step as the merge; the merge-read hook refuses a merge without it.
 1a. **Clone light:** `git clone --filter=blob:none` (or `--depth=1`); fetch `main` by name.
-2. **Merge rules:** `test` (the fan-in job of *JS tests*) succeeded on the head, plus the newest `cobi-cto` "No blockers"
-   naming that head; a PR touching `kb/migrations/` or `.apply` is merged by hand; at most 3 open, the oldest first; one
-   update from `main` right before a merge; no dependency-map rebuild inside a PR; a red `main` is a stop.
+2. **Merge rules (Sam, 2026-12-03, 5:23 and 5:30 AM PT; these replace this handoff's older lines on "at most 3 open",
+   "one update from `main` right before a merge", "a fresh No blockers" and "re-merge `main`, rebuild
+   `collect_hunts.json`", which are superseded):** `test` (the fan-in job of *JS tests*) succeeded on the head, plus the
+   newest `cobi-cto` `Verdict: No blockers on <head>`, or one that carries over (later commits only merged `main` or
+   rebuilt generated status files). Merge cleared PRs as they stand, at once, in arrival order (`clean`, `unstable`
+   or `behind`), with no cap on open PRs. Merge `main` in only when GitHub reads a PR `dirty`, push once, and wait for
+   COBIx's carry-over. Never push to a cleared PR; a follow-up is a new small PR. Never commit
+   `kb/status/collect_hunts.json` (or `commons_data.json`, its sidecars, `priority_items.json`) in a PR: main builds
+   them. A load PR is reviewed once and loads after its merge. A PR touching `kb/migrations/` or `.apply` is merged by
+   hand; no dependency-map rebuild inside a PR; a red `main` is a stop
+   ([`branch_policy`](reference/branch_policy.md#ending-the-reviewmerge-loop-sam-2026-12-03)).
 2a. **Work order (2026-11-20):** collection first, data waves before fixes (`r-collection-first-sam-2026-11-20`;
    `r-collect-for-mids-work-order-sam-2026-11-20`).
 3. **Merge order** (COBIx's verdicts as of 04:30Z Dec 3): this checkpoint PR; **#4094** (No blockers on `2d7597e2`) then
-   **#4096** (No blockers on `9c355ab7`; re-merge `main`, rebuild `collect_hunts.json`); **#4100** (new head `37562a93`, Sam's card owners; needs COBIx's verdict); **#4104** (No blockers on `fad04d04`); **#4107** (No blockers on `a44c3451`); **#4095** (No blockers on
-   `997cc305`). Each needs one update from `main` first, then a fresh "No blockers" on the new head. With blockers:
+   **#4096** (No blockers on `9c355ab7`; re-merge `main`, rebuild `collect_hunts.json`: superseded, item 2); **#4100** (new head `37562a93`, Sam's card owners; needs COBIx's verdict); **#4104** (No blockers on `fad04d04`); **#4107** (No blockers on `a44c3451`); **#4095** (No blockers on
+   `997cc305`). Each needs one update from `main` first, then a fresh "No blockers" on the new head (superseded by
+   Sam's 2026-12-03 rulings, item 2: a cleared PR merges as it stands). With blockers:
    **#4101** (re-merge `main`: #4105 changed `prototype/ccr_universe.js`), **#4102**, **#4106**. The census branch
    `claude/s766-weekly-census` (`c3894361`) has no PR yet. Whichever of #4100 and #4102 merges second re-keys the
    `cobi_area_bots.json` cards and their test.
@@ -132,7 +143,9 @@ red was seen; their CI ran on heads that held `main` from before `929d59c1`.
 
 **Open PRs, in the order to land them (the seeds file `kb/reference/area_hunt_seeds.json` makes it serial):**
 1. **#4112** fixes `main`. Then re-merge `main` into each below; keep both sides' seed rows, run
-   `python3 kb/_item1_round.py` and `python3 kb/_collect_hunts.py`, never hand-merge the built file.
+   `python3 kb/_item1_round.py` and `python3 kb/_collect_hunts.py`, never hand-merge the built file. *Superseded by
+   Sam's 2026-12-03 rulings (standing block, item 2): re-merge `main` only where GitHub reads a PR `dirty` (a seeds
+   conflict is one), and never commit `collect_hunts.json`; main builds it.*
 2. **#4096** (Mt. SAC outlines): `main` merged in at `1c413ef8` (124 seed rows, `mid_readiness.json` rebuilt, its seven
    tests pass locally); COBIx's "No blockers" is on `9c355ab7`. It needs `main` once more after #4112, then the `.load`.
 3. **#4107** (Adult Ed student link): cleared on `a44c3451`; not yet updated from `main` (it conflicts in the seeds).
@@ -248,7 +261,7 @@ head. No outline row loaded tonight; `course_outcomes` reads 85,139.
 4. **#4111** (Foothill) @ `668c264c`: `test` green; waits on COBIx and on the reread.
 5. **#4107** (Adult Ed student link): cleared on `a44c3451`; it conflicts in the seeds, so it takes `main` once, after
    #4096 lands. `seeds_resolve` steps: keep both sides' rows, set `totals.rows` to the row count, join the two `_edits`
-   sentences, run `python3 kb/_collect_hunts.py`.
+   sentences, run `python3 kb/_collect_hunts.py` to test, and do not commit `collect_hunts.json` (Sam, 2026-12-03).
 6. **#4106**, **#4101**, **#4102**: not touched; their hunt rows above stand.
 
 **Hunt rows (7 added by this firing; with the 7 above, 14 wait to move into `kb/reference/area_hunt_seeds.json`).**
@@ -274,3 +287,74 @@ reread (`d-foothill-full-reread-not-patch-s768n`); Cabrillo 06362 loads flagged,
 above, the Foothill reread 47078468453, and CI on #4110, #4115 and this section's PR.
 
 Mode: single (item 1's lane: 24 filed records, 5 captures, 25 colleges not started; 1 stale reread; 1 outline host; 8 open PRs). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$35 model estimate (not metered: about 260k tokens of context at sign-off) + $1.40 paid reads on the estimates (Cabrillo $0.60, Fresno City $0.30, Allan Hancock $0.50); 09:12-10:10 UTC. Collected: 39/0 rows; outline rows 0. Substantive PRs merged: 2. Waiting on COBIx: #4096 @ 475067cc, #4115 @ 18df10d6, #4110 @ e5bb9c71, #4111 @ 668c264c. Hunt rows added: 7.
+
+### The 12:12Z firing (S768n, same night)
+
+No session was live: the newest PR update (11:46Z) was COBIx's review of #4111, the last session act was 10:04Z, and
+no run was in flight. The dashboard had run today (47097394726), so none was dispatched.
+
+**Mode: one session.** Counts at the start: item 1's lane (6 captures to read, 20 colleges not started; no lane with 25
+programs due); 1 stale reread owed (Mission, link unchecked); the outline queue's one host (Foothill, 1,253 pages
+reread) and 1 trial (Long Beach City); 9 open PRs. COBIx's provisional cutoff gives one session.
+
+**Merged (3), each on a green `test` and COBIx's "No blockers" on its head:** #4096 (Mt. SAC outlines, `d19554f7`),
+#4116 (the 09:12Z section, `c1a45d78`), #4110 (the weekly census, `f657665f`). #4110's `test` was red on `e5bb9c71`:
+the census is a scheduled workflow and `workflow-failure-watch.yml` did not list it; one line fixed it.
+
+**Collected, live (one SELECT at 13:13Z): `course_outcomes` 85,139 to 87,605; `program_requirement_records` 19,211 to
+19,220.**
+- **Foothill's outlines, 2,466 rows** (1,233 SLO, 1,233 objective), load 47108269833 on #4111, receipt
+  `kb/receipts/course_outcomes_foothill_47108269833.json` (ids 92597 to 95062; its `rollback` line deletes them). The
+  standing test passed 28/28 before `.load` was pushed. 20 pages answer 404 and loaded nothing (hunt row).
+- **Item 1, 9 program records**, add-only, each receipt with its undo on the college's branch:
+
+| College | Capture | Paid read | Load | Inserted | Note |
+|---|---|---|---|---|---|
+| Mt. San Antonio | 47079691236 | 47108482082 ($0.05) | 47110736784 | 1 | 22161 places 0 of 8, bar 10 |
+| Santa Ana | 47079732307 | 47108492076 ($0.22) | 47110744898 | 4 | 10565, 24362, 32272, 43223; no closed list, bar 60 |
+| San Diego City | 47079721352 | 47108486457 ($0.06) | 47110740951 | 4 | 39358 (bar 75) and three older filed records |
+
+  San Diego City's three extra rows (22333, 22352, 38732, bar 10) are filed records that three earlier loads skipped
+  as "places none (another program's page)". Since S753 (#3971) that hard rule holds only a page another program's
+  record was read from, so this load, the college's first since, posts them flagged
+  (`f-s753-rule-loads-older-skipped-records-s768n`). Golden West, Rio Hondo and Santa Barbara City list no pinned
+  program to send; Rio Hondo holds no item 1 pin. **The second land PR is owed** (the three branches' records and
+  receipts, after #4115 merges; the seeds row names it).
+- **Free captures started (12:45Z), each on `claude/s768n-item1-<slug>` from `main`:** Foothill 47108610400, Moreno
+  Valley 47108620916 and Imperial Valley 47108642130 are done and unread; Orange Coast 47108631374, Cuesta 47108653735
+  and San Diego Miramar 47108664389 were running at sign-off. 14 colleges are not started.
+- **Long Beach City's outline trial** (#4118, run 47111209599): 12 of 12 pages answered 200 and all parsed (27
+  outcomes), so the college moves to a full read, the next night's.
+
+**Open PRs, in the order to land them (each changes the hunt seeds or the built hunts file, so one at a time):**
+1. **#4115** (the item 1 land) @ `d9bac5f7`. Its `test` was red on `18df10d6` though COBIx had cleared it: three
+   tests written before the item 1 round did not know its pins. Fixed: a filed pinned page is read against the round's
+   pins too; Allan Hancock 43479 and Fresno City 30874 join `REVIEWED`; Victor Valley 33025 is a named pinned-unread
+   case; `RIGHT` 18 to 23 (against the held answer still 1); Cabrillo 06362 is `YIELDS_S768N`; `_item1_round.py` rerun
+   (221 pins, Napa Valley 19942's page is held by 03685). COBIx cleared `2458dec0`; two commits followed.
+2. **#4111** (Foothill) @ `55ef7c41`: the load's receipt is on the branch and `main` is merged in. COBIx asked to
+   review the `.load` step.
+3. **#4107** (Adult Ed student link) @ `d8928e71`: `main` merged in twice, both sides' seeds kept (its two library
+   rows), marked ready.
+4. **#4118** (Long Beach City trial): draft; it merges with the full read.
+5. **#4106**, **#4101**, **#4102**: not touched; each has a seeds row now.
+
+**Hunt rows.** The 14 rows the two earlier firings held here are in `kb/reference/area_hunt_seeds.json` on #4115 (13
+new rows, `hunt-programs-unlanded-item1-paid-read` rewritten; ids `hunt-programs-i1read-*`, since
+`hunt-programs-item1-*` is the round builder's prefix). Added by this firing: `hunt-programs-i1read-own-page-places-none`
+(4 programs), `hunt-programs-i1read-pins-not-tried` (12 pins untried and 1 refused at five colleges),
+`hunt-courses-foothill-404-pages` (20). Not carried: the second census run 47053682171 (#4110 merged with it). One row
+waits here until the seeds are free:
+
+| Source | What | Reason | Examples | Found | Owner | Recheck |
+|---|---|---|---|---|---|---|
+| Item 1 captures of 12:45Z | 3 captures unread, 3 running, 14 colleges not started | The firing ended before they finished | Foothill 47108610400; Moreno Valley 47108620916; Imperial Valley 47108642130 | 2026-12-03 | the queue | 2026-12-04 (next nightly) |
+
+**Decided (yours to revise):** item 1's pins count as named pins in the older pin check
+(`d-item1-pins-count-as-named-pins-s768n`); #4107 took `main` before #4115 landed, so COBIx's next pass can clear both.
+Mission's stale reread and steps 6 to 10 were not reached; Mission's row stands in the lane.
+
+**Let go.** This firing held no PR subscription, check-in or artifact watch. It leaves running: the three captures
+above and CI on #4115, #4111, #4107 and this section's PR.
+
+Mode: single (item 1: 6 captures to read, 20 colleges not started; 1 stale reread; 1 outline host and 1 trial; 9 open PRs). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$40 model estimate (not metered) + $0.33 paid reads; 12:12-13:25 UTC. Collected: 2,475/0 rows; outline rows 2,466. Substantive PRs merged: 2. Waiting on COBIx: #4115 @ d9bac5f7, #4111 @ 55ef7c41, #4107 @ d8928e71. Hunt rows added: 4.

@@ -50,19 +50,7 @@ the local Esthetics code at 4 cosmetology and barbering colleges; #3730 made the
 an assigned code (8 Confident, 84 Likely, 3 Leaning: ECOL, HOSP, UASY); no M-ID sits under an assigned code yet.
 `statewide_subject_codes.json` and `local_subject_recommendations.json` were rebuilt, since both read the code list.
 
-**LIVE: the 20th edition and the MQ view's data (#3726).** `kb/_mq_handbook_parse.py` writes `kb/reference/mq_handbook_20th.json`
-from the CO's PDF (address and sha256 recorded, the PDF out of the repo): 251 disciplines, 3 new since the 19th
-(Counseling: Mental Health is printed in the master's list and missing from the index), each with its list type per CCR 53407(a)(2)-(4)
-(master's 91, a degree in the discipline plus experience 20, any degree plus experience 146) and the Title 5
-provisions read from printed pages 56-67 (printed page = PDF page - 6: 53410.1 licenses, 53412 to 53417). The
-19th-edition `kb/reference/mq_sections.json` folds the second list into the third (`f-mq-20th-edition-vs-dataset-s717`).
-`kb/_mq_view.py` writes `kb/status/mq_view.json` nightly: each discipline's list type, provisions, code and confidence,
-M-IDs, vocational TOP share, local codes, noncredit categories and *To look at* (46 today: 26 list type against
-vocational share, 15 names, 4 codes on a C-ID or CCN prefix attributed elsewhere, 3 new). Guards
-`tests/mq_view_test.py`, `tests/csr_code_history_test.py`. Mock: https://claude.ai/artifact/SHS5eNN4nb5vLkNCzzWvVE.
-The COBI view, `#commons/subjects/mq`, is live (#3745, `48d67aa4`; [`commons`](commons.md)), and Pages now
-serves `kb/status/mq_view.json`. **FINDING** `f-mq-sections-still-19th-s719` (informational): the quarterly probe's
-`committed_edition` still reads 19, because `kb/reference/mq_sections.json` was read from the 19th edition. **FINDING** `f-mq-sections-reread-reaches-the-vocabulary-s722`: the re-read is its own planned pass. `mq_handbook_20th.json`'s parse checks against the PDF (sha256 matches; Physics/Astronomy and Theater Arts carry one mark, master's only, where the 19th listed both), but `mq_sections.json` shares its 248 names with `mq_disciplines.json`, which about ten builders read (the discipline list, M-ID seeding, the auditor's fire-gate vocabulary), and `tests/mq_sections.test.js` pins the 19th's both-lists rows. Plan it: keep the 19th file under its own name for `_mq_view.py`'s *new in the 20th* check, map 20th names to the 19th keys, then measure each reader's change.
+**LIVE: the 20th edition and the MQ view's data (#3726; the MQ view `#commons/subjects/mq`, #3745):** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md (S771 checkpoint)*.
 
 **RULED (Sam, 2026-11-23).** `r-csr-codes-settled-on-list-confidence-not-confirmation-sam-2026-11-23`: every MQ
 discipline takes a code without waiting for a course; a code on the list is settled; confidence informs, and a person
@@ -87,6 +75,25 @@ view retired into it, 2026-11-04) and `#canonical-subj4/local[/<filter>]` (one r
 [`docs/roadmap_archive_8.md`](../../roadmap_archive_8.md), *Moved from lanes/common-subjects-reference.md (S719
 checkpoint)*. Guards `tests/csr_list.test.js`, `tests/csr_list_panel.test.js`, `tests/csr_list_reference_port.test.js`,
 `tests/csr_local_subjects.test.js`. **Sync:** `phase-1e-sync.yml` is manual, and a code change lands with its re-mint.
+**Subjects job 6 (S771; Sam approved all 130 codes Dec 3, 12:36 PM PT, `d-subjects-job6-approved-sam-2026-12-03`).**
+**LIVE (#4142, S771):** `kb/_build_local_subject_titles.py` gives every code with no printed heading a generated title,
+chipped Generated on Subjects, and the code leaves the to-check queue (Sam, 12:36 PM PT). **LIVE (#4140, merged 2026-12-03, apply run 47229833665):** his job 6 saves, 77 guarded UPDATEs and 131 INSERTs
+(54 land), exact declared 131; **DECIDED** (S771) the guarded UPDATE adds his approved titles to his 77 title-less saves.
+**LIVE (#4150, S772; supabase-migrate run 47244845103, receipt
+`kb/receipts/migration_s771_subjects_job6_held_47244845103.json`, cohort_rows 3): Sam's three held codes (2:56 PM PT).**
+Live SELECT 2026-12-04: `kb_curation` holds 3 rows under `subjects-s771-held@bot`: Glendale AD ST to COUN (13 courses
+ADDS to COUN; its title shows *Addiction Studies*), LATTC DEISLTK and DIESEL to DIES (38 courses). Undo: delete by that
+cohort. CCSF LIS keeps BSKL over the "common blank" line (Sam, 2:56 PM PT).
+**LIVE (#4147, merged 2026-12-04):** a code the reader did not read stays counted under its generated title, in one
+reader hunt row with a recheck date (Sam, 2:56 PM PT, item 3).
+**Pitfall (#4149, S772, `p-test-reads-nightly-rebuilt-status-s772`):** a test that reads a file main rebuilds
+(`kb/status/local_subject_titles.json`) goes red when the generator changes; `tests/commons_card_format.test.js` F3
+builds its own fixture now.
+**NEXT:** (1) the C3 reader misses: Bakersfield's catalog index "Art - ART"; Marin read from the 2024-25 PDF, not the
+2026-27 eLumen catalog; (2) the C4 ruling: HUMA M10AA..M10BK, M1001 and M10BH saved as a discipline ruling
+(Counseling/Human Services), never a `validated_at` PATCH (#3447), after checking whether any other college's members
+are truly Humanities (those split).
+
 **NEXT:** ECONMT and Electricity's adult-education codes, his refile in Local subjects; the Commons card's second count
 (local codes confirmed by a person) needs the confirms synced to a committed file.
 
@@ -133,7 +140,7 @@ The stray-codes paragraph (S730 to S733: `r-no-mid-on-a-stray-code-sam-2026-11-2
 
 **RECORDED, not applied (#3991, S756): Sam's CTE remint intents** (`kb/cte_remint/intents_2026-11-29.json`; FCSH M1020, BIOL M1022, HLTH M1157): verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md (S766 checkpoint)*. **NEXT:** its dry run under the playbook ([`mid_lifecycle`](../mid_lifecycle.md)).
 
-**OPEN (S766): C-ID pattern folds, #4101** (head `84d9af1c`; Sam's rule 3:35 PM PT, approved 4:18 PM PT, `r-cid-pattern-fold-sam-2026-12-02`): `kb/reference/cid_pattern_folds.json`, 808 folds from 302 M-IDs, 85 M-IDs emptied (not about 101), 238 flagged for a person, labeled "Pattern-folded into <C-ID>, not C-ID approved."; Priority List jobs `foldretire` and `foldlook`. **On its next push:** the owner text reads Courses, not "Sam (curator)". Bar P: no committed bar-P rule was found; COBIx names the source of the 259. SkyView batch 1 merged as #4105 (`b50e8006`, 2026-12-03), so #4101 re-merges `main` (both touch `prototype/ccr_universe.js`) and clears COBIx's blockers of 01:27Z 2026-12-03 before it merges.
+**OPEN (S766): C-ID pattern folds, #4101** (head `d8888ff0`, a real conflict with main; Sam's rule 3:35 PM PT, approved 4:18 PM PT, `r-cid-pattern-fold-sam-2026-12-02`): `kb/reference/cid_pattern_folds.json`, 808 folds from 302 M-IDs, 85 M-IDs emptied (not about 101), 238 flagged for a person, labeled "Pattern-folded into <C-ID>, not C-ID approved."; Priority List jobs `foldretire` and `foldlook`. **On its next push:** the owner text reads Courses, not "Sam (curator)". Bar P: no committed bar-P rule was found; COBIx names the source of the 259. SkyView batch 1 merged as #4105 (`b50e8006`, 2026-12-03), so #4101 re-merges `main` (both touch `prototype/ccr_universe.js`) and clears COBIx's blockers of 01:27Z 2026-12-03 before it merges.
 **NEXT, the re-mint readiness, in order:** (1) after #4096 merges, rerun `kb/_mid_outcomes_compare.py --source live` without writing (expect ready 259 to 280, 8 needs-text to ready) and confirm `mid_readiness.json`; (2) credit M-IDs count only COCI type C members, and C-ID or CCN carriers leave the scoring (191 in 111 M-IDs); (3) Collect hunt rows for the 151 M-IDs that need outline text (American River, El Camino, Santa Rosa, Canyons, Cypress, Monterey Peninsula, then Santa Barbara, San Joaquin Delta, Southwestern, Gavilan; owner, 2026-12-09 recheck, examples); (4) HELD for Sam, as Collect hunt row `hunt-subjects-remint-evidence-bar` (owner Subjects, Sam rules; recheck 2026-12-09; examples ADS 190 X, AG-AB 104, AG-EH 132 X): the re-mint evidence records wait for him to adopt the bar; the 49 C-ID/CCN candidates are review-only.
 
 **NEXT (S749), in order:**

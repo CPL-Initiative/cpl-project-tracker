@@ -1,7 +1,8 @@
 ---
 title: CI and merge machinery — Decisions & Lessons
 date: 2026-12-01
-prs: [4011, 4027, 4028, 4032, 4042, 4043, 4045, 4046, 4047, 4048, 4052, 4053, 4054, 4056, 4058, 4061]
+updated: 2026-12-04
+prs: [4011, 4027, 4028, 4032, 4042, 4043, 4045, 4046, 4047, 4048, 4052, 4053, 4054, 4056, 4058, 4061, 4138, 4139, 4144, 4148, 4149, 4151, 4154]
 tags: [lessons, ci, merge, branch-policy, cobix, testing, migrations]
 artifacts:
   - .github/workflows/js-tests.yml
@@ -80,7 +81,8 @@ that `commits/{sha}/pulls` shows in a PR merged into main), both green and waiti
 **Sam's decisions (verified_by Sam).**
 1. #4043's scope, in session: restore the `gh` helpers with an end-to-end dry-run test; take the SQL parsing out of
    `cobix_merge.py`, so the bot skips PRs touching `kb/migrations/` or `.apply` and a session merges those by hand
-   after COBIx's No blockers; the full set needs all six lints; `cobix_pr_loop.md` points at the verdict line.
+   after COBIx's No blockers (that hand merge was superseded on 2026-12-03, 12:59 PM PT: the merge workflow now
+   merges a migration PR on COBIx's No blockers, #4138); the full set needs all six lints; `cobix_pr_loop.md` points at the verdict line.
    Follow-ups: the nets in the migrate runner (#4045), and a CLAUDE.md cleanup under 60,000 bytes where the size check
    flags but never blocks (#4046). Check the live widget before changing a test pin; fix main first.
 2. Mark #4044, #4045 and #4046 ready; #4038 and #4039 after #4037; rebase #4044 only if its spend hunk collides with
@@ -105,7 +107,9 @@ check read GitHub's `cancelled` conclusion and could stall merges. The main-buil
   removes the conflict instead of re-running the rebuild round per PR
   ([`methodology-chain-prs-when-every-merge-conflicts-a-generated-file`](kb-notes/methodology-chain-prs-when-every-merge-conflicts-a-generated-file.md), *S760*).
 - **A COBIx verdict carries over only a pure merge of main.** A merge that also rebuilds a generated file changes the
-  diff, so it needs a fresh verdict (COBIx said so on #4037).
+  diff, so it needs a fresh verdict (COBIx said so on #4037). *Superseded (Sam, 2026-12-03, 5:23 AM PT): the
+  verdict also carries over commits that only rebuild the generated status files, and no PR commits those files now
+  ([`branch_policy`](reference/branch_policy.md#ending-the-reviewmerge-loop-sam-2026-12-03)).*
 - **An in-process stub of a module function hides its deletion.** #4043's tests stubbed `gh()` and `pages()` in
   process, so deleting them left the suite green. Run the script as a subprocess with a fake `gh` on `PATH`; the
   end-to-end dry-run test failed under the mutation that deletes them.
@@ -156,3 +160,75 @@ checkpoint: #4061 (PR 18, main merged, waiting on its verdict), #4057 (PR S, dra
   fixed by dropping it first, with a two-loads-in-one-session test.
 - **One shared `.apply` makes every migration PR collide.** #4060, #4061 and #4057 each need it the same day; the
   plan's PR 19 (a per-file `-- apply-on-merge` marker) ends that.
+
+
+## S771 (SkyDibbler, 2026-12-03): migration PRs merge on the check, a trigger that never starts, the token's Workflows permission
+
+Sam's session; the merges were the COBIx workflow's.
+
+**What landed.** #4138 (`scripts/cobix_merge.py` drops its `kb/migrations/` hold: a migration PR merges on COBIx's
+No blockers, Sam, 2026-12-03, 12:59 PM PT; the funding-to-colleges hold stays), #4139 (`cobix-merge.yml` gains
+`pull_request_target: types: [ready_for_review]`), #4144 (this doc's pointer: S760's migration hand merge is
+superseded), and through the workflow #4106, #4141 (Butte), #4142 and #4143.
+
+**Lessons.**
+
+- **`pull_request_target` on `ready_for_review` ends in `startup_failure`, zero jobs, every run** (relayed after
+  3:26 PM PT). The workflow file parsed and its tests passed; only a live event shows a trigger that never starts. The
+  relay planned here was dropped (#4146 closed): GitHub restricts `pull_request_target` on public repositories by
+  default, and the merge-delay audit below (#4151) replaced the trigger with the session's Ready comment.
+- **A merge token needs the Workflows permission for any PR that edits `.github/workflows/*`.** The sweeps of #4142
+  failed until Sam added it to `MERGE_BOT_TOKEN` (3:26 PM PT); contents and pull-requests write are not enough.
+- **Two migration PRs share `kb/migrations/.apply`, so the second needs a main merge.** #4140 conflicted with the Butte
+  migration #4141 on that one line and took `main` in (head `1148b29c`); a real conflict, so the re-merge was due.
+- **A new committed `kb/reference` file needs its `pages_allowlist` line** in the same PR, or main's full set fails.
+
+## Merge-delay audit (Sam's session, 2026-12-03, 3:55 PM PT): no dropped sweeps, a ready trigger, a retry on unknown
+
+The audit, relayed for Sam's session, found three delays in `cobix-merge.yml` and `scripts/cobix_merge.py`. This PR
+replaces the relay in #4146 (closed).
+
+**Lessons.**
+
+- **A workflow-level concurrency group counts skipped runs.** A run whose only job its `if` skips (a session's own
+  comment, a JS tests run on a branch push) still takes the group's one pending slot and cancels the real pending run:
+  workflow_run 47223243919 was canceled at 23:00:46Z by comment run 47223249402, itself skipped, and 47 of 100 runs
+  that day ended canceled. The group now sits on the `decide` job, where a skipped job never enters it.
+- **`pull_request_target` never started on this public repository.** GitHub's default policy restricts it there, so
+  all six `ready_for_review` runs ended in startup_failure (47221242743 first, 47229575816 last). The file was fine. A
+  session's "Ready for COBIx review on <head SHA>" comment now starts the sweep; its body is read only in the job's `if`.
+- **Main going green is an event.** A held PR waits on main's JS tests, so a JS tests run on a push to main now starts
+  a sweep, beside the runs on pull requests.
+- **GitHub computes mergeability lazily.** The first read after a push often says `unknown`, and the sweep used to leave
+  that PR for the next event. `run()` now re-reads every 5 s for up to 40 s, then decides, and logs the raw state of a
+  `blocked` PR.
+- **Name the events, never the cron's minutes.** The cron is a backstop; a doc that cites its minutes as the schedule
+  tells a session to wait for a clock the events already beat.
+
+## S772 (SkyQuokka, 2026-12-04): a test that read main's rebuilt file, the Ready comment sweep, a pinned-words conflict
+
+Sam's session; the merges were the COBIx workflow's.
+
+**What landed.** #4149 (`fixes-main`), #4151 (the merge-delay audit), #4154 (`CLAUDE.md`'s merge line names the
+events), #4150 (the held Subjects codes), #4148 and #4153 (noncredit chip PR B and its page), #4156 (the display run on
+its receipt), #4152 (the ESL monthly pass), and the carried #4122, #4120 and #4145; #4121 closed as superseded.
+
+**Lessons.**
+
+- **A test must not assert on a file main rebuilds.** `tests/commons_card_format.test.js` F3 read
+  `kb/status/local_subject_titles.json`, which the nightly build rewrites; #4142 changed its generator (generated titles
+  leave the Subjects queue), so main went red with no test-side change. #4149 gives F3 its own fixture. A test reads a
+  fixture it owns, or the generator's output for a fixed input, never the committed product of a rebuild
+  (`p-test-reads-nightly-rebuilt-status-s772`).
+- **The Ready comment merges in minutes.** With #4151 a session's "Ready for COBIx review on <head SHA>" comment starts
+  a sweep: #4149 went from Ready to merged in 2m45s, #4150 in 1m22s, #4156 in about 3 minutes
+  (`f-ready-comment-sweep-merges-in-minutes-s772`). Post the comment once `test` passes on the head; never wait for the
+  backstop cron.
+- **Resolve only the conflicting hunks on a PR that pins Sam's words.** Merging `main` into #4148 and repairing #4122
+  (whose text quotes his Dec 3 rulings verbatim), the session took `main`'s side only where the hunks collided and left
+  every quoted line byte-for-byte; a resolution that rewords a pinned quote launders his words into the session's.
+- **A hand-kept total cannot catch a misplaced row.** A worker on #4159 filed its hunt row in
+  `kb/reference/area_hunt_seeds.json`'s `gaps` array instead of `rows`; no test failed, because `totals` is typed by
+  hand and nothing compares it to the arrays. COBIx caught it (fixed at `63e01d71`); #4160 adds
+  `tests/area_hunt_seeds_totals_test.py` so the file checks its own count and no full hunt row sits in `gaps`; it
+  also surfaced 3 orphan `gaps` entries on `main` whose ids are not in `rows`.
