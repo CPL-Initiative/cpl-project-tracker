@@ -3046,6 +3046,10 @@ jobs:
       - name: Collect hunt rows (kb/_collect_hunts.py)
         if: matrix.shard == 5
         run: python3 tests/collect_hunts_test.py
+      # The hunt seed file agrees with itself, and no hunt row sits in gaps (S772; COBIx's note on #4159).
+      - name: Hunt seed totals (kb/reference/area_hunt_seeds.json)
+        if: matrix.shard == 5
+        run: python3 tests/area_hunt_seeds_totals_test.py
       # Every hunt row has an owner and a recheck date; nothing blocked is set aside (S764; Sam, 2026-12-02).
       - name: Hunt rows, owners and recheck dates (kb/_collect_hunts.py, kb/_blocked_catalogs.py)
         if: matrix.shard == 5
