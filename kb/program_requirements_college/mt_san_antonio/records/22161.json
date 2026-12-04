@@ -1,0 +1,179 @@
+{
+ "college": "Mt. San Antonio College",
+ "control_number": "22161",
+ "shape": "certificate",
+ "title": "Radio Broadcasting: On-Air",
+ "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+ "source_url": "https://catalog.mtsac.edu/programs/programsaz/radio-broadcasting/",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6700,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 6700,
+    "output_tokens": 994,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 994,
+  "output_tokens_details": {
+   "thinking_tokens": 324
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.04668,
+ "ms": 9758,
+ "seconds": 13.7,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 8,
+   "share": 0.0,
+   "missing": [
+    "RTV1",
+    "RTV10",
+    "RTV15",
+    "RTV3",
+    "RTV32",
+    "RTV36",
+    "RTV9",
+    "RTV99"
+   ],
+   "unexplained": [],
+   "none_placed": true,
+   "pass": false
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": false,
+   "status": "incomplete",
+   "computed": [
+    0.0,
+    0.0
+   ],
+   "stated": null,
+   "against": null,
+   "why": [
+    "the record names no total"
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 0,
+   "courses": 0,
+   "count": 0,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Radio Broadcasting",
+   "measure": "units",
+   "total_units": {
+    "min": null,
+    "max": null
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [],
+   "careers": []
+  },
+  "blocks": [],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "R TV 1",
+    "why": "not in the text; no On-Air certificate section on the page"
+   },
+   {
+    "code": "R TV 10",
+    "why": "not in the text; no On-Air certificate section on the page"
+   },
+   {
+    "code": "R TV 15",
+    "why": "not in the text; no On-Air certificate section on the page"
+   },
+   {
+    "code": "R TV 3",
+    "why": "not in the text; no On-Air certificate section on the page"
+   },
+   {
+    "code": "R TV 32",
+    "why": "not in the text; no On-Air certificate section on the page"
+   },
+   {
+    "code": "R TV 36",
+    "why": "not in the text; no On-Air certificate section on the page"
+   },
+   {
+    "code": "R TV 9",
+    "why": "not in the text; no On-Air certificate section on the page"
+   },
+   {
+    "code": "R TV 99",
+    "why": "not in the text; no On-Air certificate section on the page"
+   }
+  ],
+  "notes": [
+   "The captured page is the Radio Broadcasting overview only. It lists collapsed toggles for 'Audio Media (AS Degree S0949)' and 'Audio Media (Certificate N0948)', but has no section for the Radio Broadcasting: On-Air Certificate of Achievement. No requirements, totals or outcomes for this award appear in the text.",
+   "The On-Air certificate may be discontinued, renamed (possibly folded into Audio Media), or printed on another page. A reviewer should check the catalog for its current status.",
+   "The department overview says the program prepares students for 'successful careers both on-air and behind-the-scenes in radio broadcasting.' This is a general department statement, not part of this award's section, so careers was left empty. A reviewer may decide to record 'radio broadcasting' as a career field."
+  ]
+ },
+ "extracted_run": "47108482082",
+ "catalog_year": "2026-2027"
+}

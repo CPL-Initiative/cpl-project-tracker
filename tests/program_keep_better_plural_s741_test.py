@@ -121,6 +121,11 @@ EXACT_ON_SIBLING = EXACT_ON_SIBLING + (1856,)
 # page 06362 Nursing was filed from, a pin at confidence 70 whose heading prints "Nursing 2.0" (it places 0 of 10
 # listed courses; a hunt row in handoff 768, Night run (S768n)).
 EXACT_ON_SIBLING = EXACT_ON_SIBLING + (1859,)
+# S773n (item 1's paid reads at six more colleges, 2026-12-04) files three more of the same class, a title inside a
+# longer title, all at Moreno Valley: 30150 Administration of Justice on the newly filed pages of 30152 Administration
+# of Justice/Law Enforcement Basic Peace Officer Academy Intensive and 38458 Administration of Justice/Law Enforcement
+# Basic Peace Officer Modular Academy, and 30151 Administration of Justice on 38458's.
+EXACT_ON_SIBLING = EXACT_ON_SIBLING + (1862,)
 WRONG =[("coastline_community", "43057", "33014"), ("grossmont", "19823", "19608")]
 # The 2.0 degree's page Coastline's reconcile entry pins for 43057 (site_pages), where paid read 46119872022 filed it.
 COAST_PIN = ("https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/communication-studies/"

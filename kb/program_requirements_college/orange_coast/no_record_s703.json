@@ -1,12 +1,11 @@
 {
- "_readme": "S703 (worker levers for SkyDovekie), census lever 13 (Orange Coast College, page not found, 27). Capture 44747523200 read these programs as not_found or page_claimed. Free page read 45029864826 printed each near-miss page, each claimed program's first candidate and an index page. Each program is filed here as a named gap with one reason. The state's lists were not read in this session (the coci_program_courses read goes to the conductor). No model call, no Supabase write.",
+ "_readme": "S703 (worker levers for SkyDovekie), census lever 13 (Orange Coast College, page not found, 27). Capture 44747523200 read these programs as not_found or page_claimed. Free page read 45029864826 printed each near-miss page, each claimed program's first candidate and an index page. Each program is filed here as a named gap with one reason. The state's lists were not read in this session (the coci_program_courses read goes to the conductor). No model call, no Supabase write. S773n (2026-12-04): 18998 Professional Mariner left this file. Item 1's paid read 47280171486 filed a record for it from its own pinned page (load 47280704264, live at bar 19: the page prints 10 of the 53 listed courses), so it is a low record with its flags, no longer a named gap. 26 programs remain.",
  "college": "Orange Coast College",
- "written": "2026-11-22T14:03:40Z",
+ "written": "2026-12-04T06:40:00Z",
  "capture": "44747523200",
  "page_read": "45029864826",
  "reasons": {
   "no_own_page": "No page in the catalog is the program's own.",
-  "own_page_coverage_low": "The program's own page (its title); it prints few of the state's listed courses.",
   "page_held_by_another_program": "The page the capture reached holds another program the state lists, which the capture placed there; this one is an older or sibling listing."
  },
  "programs": [
@@ -161,19 +160,6 @@
    "page_title": "Music",
    "reason": "no_own_page",
    "why": "The nearest page is another program's (Music), and no page the capture or this read reached is this one's."
-  },
-  {
-   "control_number": "18998",
-   "title": "Professional Mariner",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "capture_method": "not_found",
-   "page": "https://catalog.cccd.edu/orange-coast/pathways/hospitality-food-tourism/professional-mariner/professional-mariner-certificate-achievement/",
-   "page_title": "Professional Mariner, Certificate of Achievement",
-   "coarse_net": "10 of 53",
-   "page_coverage": 0.0,
-   "reason": "own_page_coverage_low",
-   "page_prints": [],
-   "why": "The page is the program's own (its title), and it prints few of the state's listed courses."
   },
   {
    "control_number": "22379",

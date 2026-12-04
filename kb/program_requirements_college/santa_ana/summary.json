@@ -2,21 +2,21 @@
  "college": "Santa Ana College",
  "programs": 370,
  "with_closed_list": 359,
- "found": 348,
- "extracted": 347,
+ "found": 354,
+ "extracted": 351,
  "errors": 0,
  "passed_machine_checks": 332,
  "failed": {
-  "coverage": 0,
+  "coverage": 4,
   "invented": 0,
   "arithmetic": 14,
   "repeated": 1,
   "outcomes": 0
  },
- "cost_usd_run": 0.11,
- "cost_usd_filed": 22.14,
- "cost_per_program": 0.0638,
- "extract_calls": 1,
+ "cost_usd_run": 0.22,
+ "cost_usd_filed": 22.36,
+ "cost_per_program": 0.0637,
+ "extract_calls": 4,
  "extract_failed": [],
  "not_found": [
   {
@@ -25,24 +25,7 @@
    "award": "A.S. Degree",
    "near_miss": {
     "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36111/36016",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 1,
-    "why": "coarse net: the page's code tokens name 0 of 1 listed courses",
-    "error": null,
-    "chars": {
-     "body": 2591,
-     "content": 2591,
-     "tabs": 0
-    },
-    "tab_panels": []
+    "why": "the reconcile entry's site_pages pin is refused: the pinned page's heading ('Computer Science : A.S.-T Degree for Transfer') does not print the program's title, or prints another award"
    },
    "status": "Active"
   },
@@ -110,5 +93,5 @@
    "status": "Active"
   }
  ],
- "run": "45842667274"
+ "run": "47108492076"
 }

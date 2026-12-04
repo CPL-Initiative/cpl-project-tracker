@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 469,
  "with_closed_list": 428,
- "started": "2026-12-01T06:24:20Z",
+ "started": "2026-12-03T09:49:33Z",
  "scope": null,
  "sitemap": {
   "url": "https://catalog.mtsac.edu/sitemap.xml",
@@ -28,6 +28,11 @@
   "41116": {
    "url": "https://catalog.mtsac.edu/programs/programsaz/electronics/electronics-technology-level-1-certificate/",
    "bound": true
+  },
+  "22161": {
+   "url": "https://catalog.mtsac.edu/programs/programsaz/radio-broadcasting/",
+   "bound": false,
+   "why": "the pinned page's heading ('Radio Broadcasting') does not print the program's title, or prints another award"
   }
  },
  "catalog_lookup": {
@@ -610,15 +615,15 @@
   }
  },
  "loads": 581,
- "seconds": 3051.8,
- "found": 402,
+ "seconds": 2948.4,
+ "found": 403,
  "by_method": {
   "catalog_lookup": 14,
-  "link_search": 15,
+  "link_search": 16,
   "no_closed_list": 27,
-  "not_found": 29,
+  "not_found": 27,
   "page_claimed": 11,
-  "sitemap_page": 373
+  "sitemap_page": 374
  },
  "shared_pages": {
   "https://catalog.mtsac.edu/programs/programsaz/electronics/electronics-computer-engineering-technology-certificate/": [
@@ -636,7 +641,8 @@
   "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/adult-basic-education/": [
    "24058",
    "30805",
-   "36870"
+   "36870",
+   "43729"
   ],
   "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-international-business/international-business--level-2/": [
    "24107",
@@ -754,38 +760,6 @@
    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
    "near_miss": {
     "why": "no page read names the program"
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "22161",
-   "title": "Radio Broadcasting: On-Air",
-   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-   "near_miss": {
-    "url": "https://catalog.mtsac.edu/programs/programsaz/radio-broadcasting/audio-media-certificate/",
-    "label": {
-     "award": 1,
-     "title": 0.5
-    },
-    "field": "innerText",
-    "coverage": 0.875,
-    "body": 0.875,
-    "content": 0.0,
-    "net": 0,
-    "listed": 8,
-    "why": "coarse net: the page's code tokens name 0 of 8 listed courses",
-    "error": null,
-    "chars": {
-     "body": 2840,
-     "content": 48734,
-     "tabs": 0
-    },
-    "tab_panels": [
-     [
-      "Outcomes",
-      83
-     ]
-    ]
    },
    "status": "Active"
   },
@@ -1240,39 +1214,6 @@
    "status": "Approved"
   },
   {
-   "control_number": "43729",
-   "title": "Engineering Topics",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-electronics/electronics-computer-engineering/",
-    "label": {
-     "award": 1,
-     "title": 0.5
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 2,
-    "why": "coarse net: the page's code tokens name 0 of 2 listed courses",
-    "error": null,
-    "chars": {
-     "body": 3216,
-     "content": 48595,
-     "tabs": 0
-    },
-    "tab_panels": [
-     [
-      "Program Learning Outcomes",
-      846
-     ]
-    ],
-    "page_checks": true
-   },
-   "status": "Active"
-  },
-  {
    "control_number": "43777",
    "title": "Digital Media Specialist",
    "award": "Noncredit program",
@@ -1431,173 +1372,30 @@
  "coverage_bands": {
   "0.5-0.8": 5,
   "0.8-1.0": 27,
-  "1.0": 355
+  "1.0": 356
  },
  "would_extract": {
   "against": "kb/program_requirements_college/mt_san_antonio",
-  "kept": 385,
+  "kept": 399,
   "kept_moved": 0,
-  "programs": 14,
+  "programs": 1,
   "list": [
    {
-    "control_number": "03000",
-    "title": "General Business",
-    "award": "A.S. Degree",
-    "url": "https://catalog.mtsac.edu/programs/programsaz/business/general-business-degree/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "03003",
-    "title": "Business Management",
-    "award": "A.S. Degree",
-    "url": "https://catalog.mtsac.edu/programs/programsaz/business/business-management-degree/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "03005",
-    "title": "Marketing Management",
-    "award": "A.S. Degree",
-    "url": "https://catalog.mtsac.edu/programs/programsaz/business/marketing-management-degree/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "03011",
-    "title": "Computer - Database Management Systems",
-    "award": "A.S. Degree",
-    "url": "https://catalog.mtsac.edu/programs/programsaz/computer-database-management-systems/computer-database-management-systems/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "03030",
-    "title": "Manufacturing Technology",
-    "award": "A.S. Degree",
-    "url": "https://catalog.mtsac.edu/programs/programsaz/manufacturing-technology/manufacturing-technology-degree/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "08049",
-    "title": "Landscape Irrigation",
+    "control_number": "22161",
+    "title": "Radio Broadcasting: On-Air",
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "url": "https://catalog.mtsac.edu/programs/programsaz/landscape-park-management/landscape-irrigation-certificate/",
+    "url": "https://catalog.mtsac.edu/programs/programsaz/radio-broadcasting/",
     "coverage": 0.0,
     "was_url": null,
     "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "08056",
-    "title": "Business Management - Level III",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "url": "https://catalog.mtsac.edu/programs/programsaz/business/business-management-level-iii-certificate/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "08079",
-    "title": "Architectural Technology Concentration",
-    "award": "A.S. Degree",
-    "url": "https://catalog.mtsac.edu/programs/programsaz/architectural-technology-concentration/architectural-technology-concentration-degree/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "11592",
-    "title": "Business Management - Level II",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "url": "https://catalog.mtsac.edu/programs/programsaz/business/business-management-level-ii-certificate/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "11594",
-    "title": "Small Business Management",
-    "award": "A.S. Degree",
-    "url": "https://catalog.mtsac.edu/programs/programsaz/business/business-small-business-management-degree/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "11896",
-    "title": "Business: International - Level II",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "url": "https://catalog.mtsac.edu/programs/programsaz/business/business-international-level-ii-certificate/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "18744",
-    "title": "Public Works/Landscape Management",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "url": "https://catalog.mtsac.edu/programs/programsaz/landscape-park-management/public-works-landscape-management-certificate/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "19893",
-    "title": "Photography Digital Technician",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "url": "https://catalog.mtsac.edu/programs/programsaz/photography/photography-digital-technician-certificate/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "22156",
-    "title": "Marketing Management",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "url": "https://catalog.mtsac.edu/programs/programsaz/business/marketing-management-certificate/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
+    "was_method": "not_found"
    }
   ],
   "held_worse_window": [],
   "held_no_gain": [],
   "held_opens_on_list": [],
   "only": [
-   "03000",
-   "03003",
-   "03005",
-   "03011",
-   "03030",
-   "08049",
-   "08056",
-   "08079",
-   "11592",
-   "11594",
-   "11896",
-   "18744",
-   "19893",
-   "22156"
+   "22161"
   ],
   "not_named": [
    {
@@ -2114,6 +1912,10 @@
   "22160": {
    "sha256": "30f0e724442f9d6f8c40bf6dd63add19e621a30cf799251e70db7df14a7b751e",
    "url": "https://catalog.mtsac.edu/programs/programsaz/radio-broadcasting/audio-media-certificate/"
+  },
+  "22161": {
+   "sha256": "49e860b21f805e32e92f3de4aaf5fb4b9d7363646a8c0810c9d4135f6bfc8756",
+   "url": "https://catalog.mtsac.edu/programs/programsaz/radio-broadcasting/"
   },
   "22162": {
    "sha256": "a6b36be064f15e53ce123fd61b3fe8a88804dc25f28fe4cb130c2b8a6f2b2d5c",
@@ -3244,10 +3046,13 @@
    "url": "https://catalog.mtsac.edu/programs/programsaz/printmaking-certificate/"
   }
  },
+ "refused_staged": [
+  "43729"
+ ],
  "staged_from": {
-  "run": "46590016735",
-  "proof": "text sha256 of 402 programs",
+  "run": "47079691236",
+  "proof": "text sha256 of 404 programs",
   "pages_loaded": 0
  },
- "run": "46597165747"
+ "run": "47108482082"
 }

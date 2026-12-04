@@ -1290,12 +1290,30 @@
   "title": "Administration of Justice/Law Enforcement Basic Peace Officer Academy Intensive",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 1.0,
+  "codes_found": [
+   "ADJB1B"
+  ],
+  "source": {
+   "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4458",
+   "title": "Administration of Justice/Law Enforcement Basic Peace Officer Academy Intensive - Associate of Science Degree - MAS931/C",
+   "h1": "Administration of Justice/Law Enforcement Basic Peace Officer Academy Intensive - Associate of Science Degree - MAS931/C",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "as",
+    "section_line": "administration of justice/law enforcement basic peace officer academy intensive - associate of science degree - mas931/c",
+    "section_fit": 0.9,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "item1-2026-12-02"
+  },
   "listed": 1,
-  "text_chars": 0
+  "text_chars": 2877,
+  "text_truncated": false
  },
  {
   "control_number": "30158",
@@ -3317,12 +3335,38 @@
   "title": "Fire Service Leadership",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 1.0,
+  "codes_found": [
+   "FITC30",
+   "FITCFO3A",
+   "FITCFO3B",
+   "FITCFO3C",
+   "FITCFO3D",
+   "FITCO2A",
+   "FITCO2B",
+   "FITCO2C",
+   "FITCO2D",
+   "FITCO2E",
+   "FITCOH1",
+   "FITDO1A",
+   "FITDO1B",
+   "FITINS2"
+  ],
+  "source": {
+   "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4521",
+   "title": "Fire Service Leadership - Associate of Science Degree and Certificate of Achievement - MAS895/C/MCE895",
+   "h1": "Fire Service Leadership - Associate of Science Degree and Certificate of Achievement - MAS895/C/MCE895",
+   "text_from": "innerText",
+   "label": {
+    "award": null,
+    "title": null
+   },
+   "round": "item1-2026-12-02"
+  },
   "listed": 14,
-  "text_chars": 0
+  "text_chars": 2968,
+  "text_truncated": false
  },
  {
   "control_number": "37431",
@@ -3959,12 +4003,27 @@
   "title": "Administration of Justice/Law Enforcement Basic Peace Officer Modular Academy",
   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
   "shape": "certificate",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 1.0,
+  "codes_found": [
+   "ADJR1A2",
+   "ADJR1B",
+   "ADJR1C"
+  ],
+  "source": {
+   "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4459",
+   "title": "Administration of Justice/Law Enforcement Basic Peace Officer Modular Academy - Associate of Science Degree and Certificate of Achievement - MAS922/C/MCE922",
+   "h1": "Administration of Justice/Law Enforcement Basic Peace Officer Modular Academy - Associate of Science Degree and Certificate of Achievement - MAS922/C/MCE922",
+   "text_from": "innerText",
+   "label": {
+    "award": null,
+    "title": null
+   },
+   "round": "item1-2026-12-02"
+  },
   "listed": 3,
-  "text_chars": 0
+  "text_chars": 3013,
+  "text_truncated": false
  },
  {
   "control_number": "38758",

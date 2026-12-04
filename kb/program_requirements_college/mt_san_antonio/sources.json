@@ -5178,12 +5178,23 @@
   "title": "Radio Broadcasting: On-Air",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "not_found",
+  "method": "sitemap_page",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.mtsac.edu/programs/programsaz/radio-broadcasting/",
+   "title": "Radio Broadcasting < Mt. San Antonio College",
+   "h1": "Radio Broadcasting",
+   "text_from": "innerText",
+   "label": {
+    "award": null,
+    "title": null
+   },
+   "round": "item1-2026-12-02"
+  },
   "listed": 8,
-  "text_chars": 0
+  "text_chars": 1734,
+  "text_truncated": false
  },
  {
   "control_number": "22162",

@@ -3,14 +3,14 @@
  "catalog_url": "https://catalog.cccd.edu/orange-coast/",
  "platform": "courseleaf",
  "catalog_year": "2026-2027",
- "programs": 328,
+ "programs": 329,
  "with_closed_list": 301,
- "started": "2026-11-30T17:14:20Z",
+ "started": "2026-12-03T12:46:23Z",
  "scope": "/orange-coast/",
  "sitemap": {
   "url": "https://catalog.cccd.edu/sitemap.xml",
   "status": 200,
-  "listed": 4749,
+  "listed": 4748,
   "nested": 0,
   "program_pages": 466,
   "refused": null,
@@ -44,6 +44,12 @@
   "33569": {
    "url": "https://catalog.cccd.edu/orange-coast/pathways/math-science-engineering/geology/geology-associate-science-degree-transfer-ast/",
    "bound": true
+  },
+  "18998": {
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/hospitality-food-tourism/professional-mariner/professional-mariner-certificate-achievement/",
+   "bound": true,
+   "low_page_coverage": true,
+   "why": "coarse net: the page's code tokens name 10 of 53 listed courses"
   }
  },
  "catalog_lookup": {
@@ -63,10 +69,10 @@
    "sample": 1.0,
    "catalog_list": null
   },
-  "programs": 27,
+  "programs": 28,
   "by_result": {
    "found": 14,
-   "not_matched": 13
+   "not_matched": 14
   },
   "found": 14,
   "found_active": 14,
@@ -359,6 +365,19 @@
     "status": "Active",
     "result": "not_matched",
     "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "46863",
+    "title": "Mathematics 2.0",
+    "award": "A.S. T Degree",
+    "status": "Added (catalog)",
+    "result": "not_matched",
+    "why": "the page names 32235 (Mathematics)",
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/math-science-engineering/mathematics/mathematics-associate-science-degree-transfer-ast/",
+    "h1": "",
+    "awards": [
+     "adt"
+    ]
    }
   ],
   "yields": [],
@@ -400,12 +419,12 @@
    "unfiled": {}
   }
  },
- "loads": 481,
- "seconds": 2319.0,
- "found": 285,
+ "loads": 480,
+ "seconds": 2355.1,
+ "found": 286,
  "by_method": {
   "catalog_lookup": 14,
-  "no_closed_list": 13,
+  "no_closed_list": 14,
   "not_found": 8,
   "page_claimed": 21,
   "sitemap_page": 272
@@ -905,149 +924,19 @@
  },
  "would_extract": {
   "against": "kb/program_requirements_college/orange_coast",
-  "kept": 268,
+  "kept": 282,
   "kept_moved": 0,
-  "programs": 14,
+  "programs": 1,
   "list": [
    {
-    "control_number": "03962",
-    "title": "General Marketing",
-    "award": "A.S. Degree",
-    "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/marketing/general-marketing-associate-science-degree/",
-    "coverage": 0.0,
+    "control_number": "18998",
+    "title": "Professional Mariner",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/hospitality-food-tourism/professional-mariner/professional-mariner-certificate-achievement/",
+    "coverage": 0.189,
     "was_url": null,
     "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "03979",
-    "title": "Construction Technology: Construction Technology",
-    "award": "A.S. Degree",
-    "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/construction-technology/construction-technology-associate-science-degree/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "03988",
-    "title": "Music",
-    "award": "A.A. Degree",
-    "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/music/music-associate-arts-degree/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "03991",
-    "title": "Theatre Arts",
-    "award": "A.A. Degree",
-    "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/theatre-arts/theatre-arts-associate-arts-degree/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "03995",
-    "title": "Photography: Still",
-    "award": "A.S. Degree",
-    "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/photography/photography-still-associate-science-degree/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "03998",
-    "title": "Foreign Languages",
-    "award": "A.A. Degree",
-    "url": "https://catalog.cccd.edu/orange-coast/pathways/language-communication/foreign-languages/foreign-languages-associate-arts-degree/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "04026",
-    "title": "Chemistry",
-    "award": "A.S. Degree",
-    "url": "https://catalog.cccd.edu/orange-coast/pathways/math-science-engineering/chemistry/chemistry-associate-science-degree/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "04040",
-    "title": "Liberal Arts",
-    "award": "A.A. Degree",
-    "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/liberal-arts/liberal-arts-associate-arts-degree/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "14409",
-    "title": "Architecture",
-    "award": "A.S. Degree",
-    "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/architectural-technology/architecture-associate-science-degree/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "14411",
-    "title": "Journalism",
-    "award": "A.A. Degree",
-    "url": "https://catalog.cccd.edu/orange-coast/pathways/language-communication/journalism/journalism-associate-arts-degree/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "22376",
-    "title": "General Marketing",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/marketing/general-marketing-certificate-achievement/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "22380",
-    "title": "Real Estate Broker",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/real-estate/real-estate-broker-certificate-achievement/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "22395",
-    "title": "Construction Technology: Construction Technology",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/construction-technology/construction-technology-certificate-achievement/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "44129",
-    "title": "Digital Communication Fundamentals",
-    "award": "Noncredit program",
-    "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/noncredit-certificate-programs/computer-high-technology/digital-communication-fundamentals-certificate-completion/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
+    "was_method": "not_found"
    }
   ],
   "held_worse_window": [
@@ -1080,20 +969,7 @@
   ],
   "held_opens_on_list": [],
   "only": [
-   "03962",
-   "03979",
-   "03988",
-   "03991",
-   "03995",
-   "03998",
-   "04026",
-   "04040",
-   "14409",
-   "14411",
-   "22376",
-   "22380",
-   "22395",
-   "44129"
+   "18998"
   ],
   "not_named": [],
   "refused_passing": [],
@@ -1113,7 +989,7 @@
    "url": "https://catalog.cccd.edu/orange-coast/pathways/math-science-engineering/biology/biology-associate-science-degree/"
   },
   "03960": {
-   "sha256": "0282d4e755da74457470d74fd7610f32501baa514491c707dc309abdda928013",
+   "sha256": "a2bb952f3cf361a14f804a98a39bd130fe629badfabd47ae7f418e418c5dc1b4",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/accounting/accounting-associate-science-degree/"
   },
   "03961": {
@@ -1129,7 +1005,7 @@
    "url": "https://catalog.cccd.edu/orange-coast/pathways/language-communication/communication-studies/mass-communications-media-studies-associate-arts-degree/"
   },
   "03967": {
-   "sha256": "a6ba8e90c933a9813977630b337b00bbab0373628907dd83a6b199e67efffb8f",
+   "sha256": "689e6efcb06369b20b5b53b0af28b094252b8d7c84b7c51705e10a9606975cfb",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/film-television/film-television-associate-arts-degree/"
   },
   "03968": {
@@ -1444,6 +1320,10 @@
    "sha256": "68d20d6f1c376075ec80079ba3634c77b50a5f9ed9d555a33d75b058c79375ea",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/careers-healthcare/nutrition-dietetics/nutrition-fitness-education-certificate-achievement/"
   },
+  "18998": {
+   "sha256": "9a49792c35a98f8e56ea525bf0fd986195e099450fd781d7e47d090c75270be2",
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/hospitality-food-tourism/professional-mariner/professional-mariner-certificate-achievement/"
+  },
   "19472": {
    "sha256": "e243029abfa15b93f330dc7350c9ea4ab8c2e9ff2b0ae4b7e61dd32dae33055f",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/construction-technology/residential-construction-development-first-award-certificate-achievement/"
@@ -1501,7 +1381,7 @@
    "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/architectural-technology/architectural-design-2-certificate-achievement/"
   },
   "22371": {
-   "sha256": "f480d1bae763ac65a4dc94e6e3fb8b33ab3acab4b4773303ac79dbd02c35864b",
+   "sha256": "dfa247da22d5eddd6ae17454ab95f226e0007d3b7218fadcb6d2f6275517f239",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/accounting/accounting-certificate-achievement/"
   },
   "22372": {
@@ -1529,7 +1409,7 @@
    "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/real-estate/real-estate-broker-certificate-achievement/"
   },
   "22383": {
-   "sha256": "1a7c86b150de74fe98fa1bd0e03fc0baec859fc98ffbda785afa79b382a5c5da",
+   "sha256": "32fe8aef5243ed5d9fba156ca87b593310a98aa1fcfe3b38d452213df24febdd",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/film-television/film-television-certificate-achievement/"
   },
   "22384": {
@@ -1621,11 +1501,11 @@
    "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/aviation-science/aviation-science-certificate-achievement/"
   },
   "30591": {
-   "sha256": "4a3dc700c61ffa5a3105c24db1f267622089f0f590a6301527c652b5e6e407d1",
+   "sha256": "5ac9c7b9ec7f9d7579428bdc4b4e4b065fcdad72e2e7f5e5b7db99cc8b7031f9",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/social-science-humanities/sociology/sociology-associate-arts-degree-transfer-aat/"
   },
   "30596": {
-   "sha256": "ebfdb687d04ef088b4c8db0e58af8f8ab4e804d8997f6142c6aec49431fd17d5",
+   "sha256": "c1605622519347fc0305086d78a8ef2c0e39f0d13e2054d22dcf08c4f21730dc",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/social-science-humanities/psychology/psychology-associate-arts-degree-transfer-aat/"
   },
   "30642": {
@@ -1637,11 +1517,11 @@
    "url": "https://catalog.cccd.edu/orange-coast/pathways/teaching-education/child-development-education/early-childhood-education-ast/"
   },
   "31334": {
-   "sha256": "00af04f3f1b8558f2c76c0320ebe9cbd688602b9e9e82bc9ff53b2dbba1ea995",
+   "sha256": "36eaa76b7bd0c500741af283fa7e2dc77fc367dde6e9a78562432271e977f1b9",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/kinesiology-fitness-wellness-sports-athletic-performance/kinesiology/kinesiology-associate-arts-degree-transfer-aat/"
   },
   "31439": {
-   "sha256": "8b910b2b328c1f30d422cd9704063205b7173474b6ece4fee5ca831ff1f53721",
+   "sha256": "7f25f22f4dc897420fdf1feea5bfdfb94f062723ba3ff1888bd85b2f11d57064",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/social-science-humanities/political-science/political-science-associate-arts-degree-transfer-aat/"
   },
   "31516": {
@@ -1657,7 +1537,7 @@
    "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/architectural-technology/integrated-project-design-certificate-achievement/"
   },
   "32074": {
-   "sha256": "dcc90998be08e11f50529f371c6ef909df8c7faadb309f49f5fcda8c0df80d6d",
+   "sha256": "5acb280d9c5cf6be7a2501b0afe03a30a483d89b516aa8e31c8b62c974487ffb",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/math-science-engineering/physics/physics-associate-science-degree-transfer-ast/"
   },
   "32081": {
@@ -1665,31 +1545,31 @@
    "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/theatre-arts/theatre-arts-associate-arts-degree-transfer-aat/"
   },
   "32086": {
-   "sha256": "b6f2590e1fee0d689737f5b9afa19c86d5cf96bd29566626fe81fea98d38d87f",
+   "sha256": "a28506f0f5c91c8af34b50008165e23b7be6e235803b62df0ee6d5631260cf4b",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/business/business-administration-associate-science-degree-transfer/"
   },
   "32179": {
-   "sha256": "103099aff86f024076a6a01af321c29eba60653e581e687020bbeb634723d271",
+   "sha256": "652357c86ac53f0a119eb9067931a7cfcd1892e3830ba1f612137900598a8c78",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/language-communication/journalism/journalism-associate-arts-degree-transfer-aat/"
   },
   "32189": {
-   "sha256": "b60c11f6a40b2ef02094720babec5dc89063adc0432e18afb427df8bf5ffefbb",
+   "sha256": "27e97eb39428a5afb4b27d971a27ae0b990289f30922d3e5aa975a393ccbf786",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/language-communication/english/english-associate-arts-degree-transfer-aat/"
   },
   "32202": {
-   "sha256": "9379e05ef38d4e95147cfdf96be5b40b898a39dc1a4cd337a29b84545c77013d",
+   "sha256": "6028abcccc6ff715f318a7b5d71bcca36a3f71ef99d63a48a55590ff4b769576",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/teaching-education/child-development-education/elementary-teacher-education-integrated-programs-aat/"
   },
   "32205": {
-   "sha256": "123df07aa414275b454ffd358ce2c060fc40fcc2b2a074371028ddac497441ec",
+   "sha256": "46e3cfc77f0e46bc8bd57556211afa07a3c1924e73be5051f53b206c62f25aeb",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/social-science-humanities/geography/geography-associate-arts-degree-transfer-aat/"
   },
   "32218": {
-   "sha256": "165ccdea10d25d65df511b40581392cc73a5eedfb10cc54fe5eae351488d0818",
+   "sha256": "3635b9464832a4a38f4c3a7790e630e5c408e2d76515643cd5641299129ae6e7",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/social-science-humanities/history/history-associate-arts-degree-transfer-aat/"
   },
   "32231": {
-   "sha256": "a7c209d2aaceb54c9aa86de27109a01a8681e7498fa8f3ff2002d96ba264d2a6",
+   "sha256": "1c2552a93bcab0256f68cf8f099b5193fa374a53a893050117c4c57b4ac6daed",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/music/music-associate-arts-degree-transfer-aat/"
   },
   "32235": {
@@ -1697,23 +1577,23 @@
    "url": "https://catalog.cccd.edu/orange-coast/pathways/math-science-engineering/mathematics/"
   },
   "32488": {
-   "sha256": "1e839d578a0c887a89c77716286daf13b7702a689523b3ca6c5666759f66720b",
+   "sha256": "c13b442c33d2e33b61772ea2f6c988192d7780e0f539fe68323ecd708ccc5ad5",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/social-science-humanities/anthropology/anthropology-associate-arts-degree-transfer-aat/"
   },
   "32532": {
-   "sha256": "69f8c4895cf81247ac7b23424165556f8055cebb1081c2377c46c30bf918b494",
+   "sha256": "089170e84fa80db9a52447d5fb22b4093a72d1ee038927c4a45669d775c74ab8",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/art/art-history-associate-arts-degree-transfer-aat/"
   },
   "32536": {
-   "sha256": "af2cd97c8abff8f38417920033cacb60891b2eaa5e78f3ccc2c041f1a64258a3",
+   "sha256": "8689a53be1386d7b345882b72295c1ce6a38655482baedb3fed4739e3ad13bca",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/art/studio-arts-associate-arts-degree-transfer-aat/"
   },
   "32737": {
-   "sha256": "7cb81a042c73c6a0294b65a9d54cdbb9a202ad37db49e94635963fbe22ab2d22",
+   "sha256": "7c9951aa53a2f8482d0d20f4264a96a1be7f236ebd1d69bc7aa79e2e387fe1d2",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/language-communication/foreign-languages/spanish-associate-arts-degree-transfer-aat/"
   },
   "32790": {
-   "sha256": "841cec7f5f0a809ee219e5902b10e13837e9f73839ba00588163da850667b7ee",
+   "sha256": "9b303bbc0df7ce05e3319049cce2602b485f30498d4c2241ddacc98e0d3446a1",
    "url": "https://catalog.cccd.edu/orange-coast/general-education-patterns/associate-degree-general-education-calgetc/"
   },
   "32791": {
@@ -1721,11 +1601,11 @@
    "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/photography/digital-slr-photography-videography-technician-certificate-achievement/"
   },
   "32804": {
-   "sha256": "dfd3a063ea8ff6db1f83f769bd19fb2247c4ed1068b97a7b7b73b70869f628fd",
+   "sha256": "6ef532d9b1a1d7e937b060b7722ca177a5824c149f713cde0f86df6943ad05c4",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/social-science-humanities/philosophy/philosophy-associate-arts-degree-transfer-aat/"
   },
   "33283": {
-   "sha256": "4d45332dc3a5c3054e94fc8f654e4062721f9bd1c82733557e3a6ee418fe9799",
+   "sha256": "90e039a2baa4c79d643ee3220476501afd1757e6172926a9f458100ecefc99cb",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/economics/economics-associate-arts-degree-transfer/"
   },
   "33363": {
@@ -1733,11 +1613,11 @@
    "url": "https://catalog.cccd.edu/orange-coast/pathways/kinesiology-fitness-wellness-sports-athletic-performance/kinesiology/athletic-training-level-1-certificate-achievement/"
   },
   "33518": {
-   "sha256": "2a28b14314c1812b01b94a98f850fa98d2aeed707c43ecb7939764ca5a2eb08e",
+   "sha256": "c7a82b4c4f8878592193c94de6d9014c9607aab906ac06627dfb00565a543853",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/kinesiology-fitness-wellness-sports-athletic-performance/athletics/athletics-certificate-achievement/"
   },
   "33569": {
-   "sha256": "eda2fda2bc18c16f391076e07d001d6f9b61dbaf2fd9df1d5d7c29c1f26ea622",
+   "sha256": "50374f850aa88b11018bddae1cf835a106f121c74abb420171d444604941cbd6",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/math-science-engineering/geology/geology-associate-science-degree-transfer-ast/"
   },
   "33763": {
@@ -1761,11 +1641,11 @@
    "url": "https://catalog.cccd.edu/orange-coast/pathways/careers-healthcare/public-health/public-health-ast/"
   },
   "35524": {
-   "sha256": "b7aef39a382d4c116838606ee375013e7c3139aa8ad2f2899ef651342023f65d",
+   "sha256": "18ffc0dbfae50a258dedd2305039d05d4519dfe21af3897e5266c1365722eefc",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/careers-healthcare/nutrition-dietetics/nutrition-dietetics-associate-science-degree-transfer-ast/"
   },
   "35918": {
-   "sha256": "c122fb5c4c47cddd0ca07a1f63e3266962d5c195d8ed02155914dab6890b1924",
+   "sha256": "5deae08e110eb4d63797f18ba3fc062fd52dbc8f13c2051cc0687afb21851361",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/math-science-engineering/biology/biology-associate-science-degree-transfer-ast/"
   },
   "35945": {
@@ -1773,7 +1653,7 @@
    "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/noncredit-certificate-programs/kinesiology/lifeguard-training-professional-rescue-certificate-completion/"
   },
   "36032": {
-   "sha256": "e488df596754c0760d132e603585f46e1ed081e49c2b0cbf181853896a2172a2",
+   "sha256": "d84402de7da730d530de2a19cfcd55a2117d215f5b74490584d120f567503ad3",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/social-science-humanities/global-studies/global-studies-associate-arts-degree-transfer-aat/"
   },
   "36374": {
@@ -1881,7 +1761,7 @@
    "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/noncredit-certificate-programs/english-language-learning/advanced-english-language-skills-certificate-competency/"
   },
   "39134": {
-   "sha256": "2b75a701564180c16f374285aa0d4d5a05bf9ef9e4a9eedb7d21d21e6b6f0327",
+   "sha256": "cc406f7761a3a42ff51af93bae2a8604f4f5438f4e08cc8bacf3e0c402c35c86",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/film-television/media-arts-creative-entertainment-certificate-achievement/"
   },
   "39359": {
@@ -1889,7 +1769,7 @@
    "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/art/entertainment-art-certificate-achievement/"
   },
   "39515": {
-   "sha256": "e7d7e893b62e75d37b2c31d3687cc88edef632f5885f443628ba7adfb5cdad19",
+   "sha256": "8f75d53cc801ecc4e132fe89fcb9b9541a77258105b86fca90760fba9a45330f",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/careers-healthcare/public-health/public-health-coa/"
   },
   "39639": {
@@ -1993,7 +1873,7 @@
    "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/electronics/automation-fundamentals-certificate-achievement/"
   },
   "41373": {
-   "sha256": "b6f2590e1fee0d689737f5b9afa19c86d5cf96bd29566626fe81fea98d38d87f",
+   "sha256": "a28506f0f5c91c8af34b50008165e23b7be6e235803b62df0ee6d5631260cf4b",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/business/business-administration-associate-science-degree-transfer/"
   },
   "41397": {
@@ -2117,7 +1997,7 @@
    "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/construction-technology/residential-electrical-certificate-specialization/"
   },
   "42953": {
-   "sha256": "84f61073989ca819679a607ef63b8e51c684adc26f829924df5a10977bb9efa0",
+   "sha256": "14c9323e1ccc40e4eee9fd2c6892d5b9f6318c2cadb37369669e7be6e98c1a71",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/accounting/accounting-data-analytics-coa/"
   },
   "42955": {
@@ -2237,17 +2117,14 @@
    "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/noncredit-certificate-programs/allied-health/pharmacy-technician-noncredit-certificate-completion/"
   },
   "45785": {
-   "sha256": "9379e05ef38d4e95147cfdf96be5b40b898a39dc1a4cd337a29b84545c77013d",
+   "sha256": "6028abcccc6ff715f318a7b5d71bcca36a3f71ef99d63a48a55590ff4b769576",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/teaching-education/child-development-education/elementary-teacher-education-integrated-programs-aat/"
   }
  },
- "refused_staged": [
-  "18998"
- ],
  "staged_from": {
-  "run": "46470835591",
+  "run": "47108631374",
   "proof": "text sha256 of 286 programs",
   "pages_loaded": 0
  },
- "run": "46481236800"
+ "run": "47280171486"
 }
