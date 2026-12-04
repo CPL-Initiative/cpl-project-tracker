@@ -1,0 +1,1135 @@
+{
+ "schema": 1,
+ "written_at": "2026-12-03T09:31:16Z",
+ "rows": [
+  {
+   "key": "requirements",
+   "title": "Program Requirements",
+   "tab": "#program-requirements",
+   "links": [
+    {
+     "href": "#program-requirements/list",
+     "text": "Open the tab"
+    }
+   ],
+   "status_file": "kb/status/program-requirements.json",
+   "pair": [
+    {
+     "n": 15727,
+     "of": 20282,
+     "words": "complete at 118 colleges",
+     "open": "#program-requirements/list"
+    }
+   ],
+   "tests": [
+    "machine-checked"
+   ],
+   "issues": [
+    {
+     "n": 2016,
+     "words": "active programs whose record fails a check",
+     "owner": "the college's reading procedure",
+     "carry": "routine",
+     "open": "#program-requirements/list/fail"
+    },
+    {
+     "n": 2539,
+     "words": "active programs with no record yet",
+     "owner": "the harvest",
+     "carry": "routine",
+     "open": "#program-requirements/list/unread"
+    }
+   ],
+   "procedures": [
+    {
+     "n": 118,
+     "words": "reading procedures, one per college read, versioned",
+     "open": "#program-requirements"
+    },
+    {
+     "words": "A misread is fixed in the procedure, and the records it touched are reread together"
+    },
+    {
+     "words": "Counted from the records committed at the last checkpoint; the tab reads the harvest live, so between checkpoints its figures run ahead of these"
+    }
+   ],
+   "machine": {
+    "what": "the last college read",
+    "at": "2026-12-02T06:50:11Z",
+    "every_hours": null
+   },
+   "facts": {
+    "active": 20282,
+    "complete": 15727,
+    "failing": 2016,
+    "unread": 2539,
+    "records": 19352,
+    "colleges": 118,
+    "outside_active": 1609,
+    "confirmed": 33,
+    "confirmed_complete": 29
+   },
+   "sources": [
+    "coci_programs_data.js",
+    "kb/program_requirements_college/*/records/*.json",
+    "kb/program_requirements_pilot/records/*.json",
+    "kb/program_requirements_college/*/capture.json",
+    "kb/status/program-requirements-checked.json"
+   ]
+  },
+  {
+   "key": "exhibit",
+   "title": "Common Exhibit Reference",
+   "tab": "#exhibits",
+   "links": [
+    {
+     "href": "#exhibits/list",
+     "text": "Open Exhibits"
+    }
+   ],
+   "status_file": "kb/status/exhibit.json",
+   "pair": [
+    {
+     "n": 3232,
+     "of": 6271,
+     "words": "titles carry a review stamp, counting 9 titles MAP carries with no entry yet; 2,974 credentials, 2,578 of 3,348 records stamped",
+     "open": "#exhibits/list"
+    }
+   ],
+   "tests": [
+    "curator-stamped",
+    "procedure-settled"
+   ],
+   "issues": [
+    {
+     "n": 9,
+     "words": "titles held for a person",
+     "owner": "a curator (the classifier is unsure 6, the classifier's title has a course code left in 3)",
+     "carry": "unsure",
+     "open": "#exhibits/held",
+     "error": null
+    },
+    {
+     "n": 601,
+     "words": "credentials with no Common SUBJ (450 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
+     "owner": "Sam (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
+     "recheck_on": "2026-12-09",
+     "carry": "routine",
+     "open": "#exhibits/list/nosubj",
+     "error": null
+    },
+    {
+     "n": 814,
+     "words": "old titles no MAP exhibit uses any more: nothing breaks while they stay; retire each, or keep one a college may enter again",
+     "owner": "Sam (retire or keep each, as curator)",
+     "recheck_on": "2026-12-09",
+     "carry": "keep_call",
+     "open": "#exhibits/list/left",
+     "error": null
+    },
+    {
+     "n": 12,
+     "words": "renamed titles on the Exhibits review list (3 brought back, 7 dead ends, 2 dead retires); 0 unacknowledged returned titles (target 0)",
+     "owner": "a curator (kb/credential_title_moves.json)",
+     "carry": "keep_call",
+     "open": "#exhibits/renamed",
+     "error": null
+    }
+   ],
+   "procedures": [
+    {
+     "n": 16,
+     "words": "in force: 8 rules applied by code, 8 read by the classifier",
+     "open": "#exhibits/rules",
+     "error": null
+    },
+    {
+     "words": "A procedure's saves undo together"
+    },
+    {
+     "words": "Counted from the nightly procedures run; the tab's Progress view also lists its own queues (another look, rules to turn on) and drops a title from them the moment a person decides it"
+    }
+   ],
+   "machine": {
+    "what": "the saving run and the fold",
+    "at": "2026-12-03T06:34:02Z",
+    "every_hours": 24
+   },
+   "facts": {
+    "titles": 6262,
+    "backlog": 9,
+    "stamped": 3232,
+    "person": 1582,
+    "cohort": 1650,
+    "credentials": 2974,
+    "confirmed": 1582,
+    "records": 3348,
+    "records_stamped": 2578,
+    "saved_at": "2026-12-02T05:03:51Z",
+    "fold_at": "2026-12-03T06:34:02Z",
+    "map_titles": 5457,
+    "unclassified": 9,
+    "left_map": 814,
+    "below_80": 1117,
+    "below_60": 235,
+    "no_subject": 601,
+    "review_list": 12,
+    "returned_unacknowledged": 0
+   },
+   "sources": [
+    "kb/unified_titles.json",
+    "kb/credentials.json",
+    "kb/exhibit_audit/latest.json",
+    "kb/cer_procedures_out/latest.json",
+    "kb/cer_procedures.json",
+    "kb/cer_procedures_out/saved/",
+    "kb/unclassified_fold/*/report.json",
+    "kb/exhibit_subject_out/worklist.json",
+    "kb/credential_title_moves.json",
+    "kb/returned_titles_acknowledged.json"
+   ]
+  },
+  {
+   "key": "course",
+   "title": "Common Course Reference",
+   "tab": "#coci-lookup/courses",
+   "links": [
+    {
+     "href": "#coci-lookup/courses",
+     "text": "Open the Courses List"
+    },
+    {
+     "href": "https://cpl-initiative.github.io/cpl-project-tracker/prototype/skyview.html",
+     "text": "Open SkyView"
+    },
+    {
+     "href": "#coci-lookup/progress",
+     "text": "Open Progress"
+    }
+   ],
+   "status_file": "kb/status/course.json",
+   "pair": [
+    {
+     "n": 4008,
+     "of": 15871,
+     "words": "cards the auditor scores 0.85 or better; 9,679 at needs review, 2,184 at needs repair, 0 not ready",
+     "open": "#coci-lookup/courses"
+    }
+   ],
+   "tests": [
+    "scored by the auditor"
+   ],
+   "issues": [
+    {
+     "n": 9725,
+     "words": "common courses (cards) carry a discipline no seed has touched, capped at 0.79",
+     "owner": "the Common Subjects reference",
+     "carry": "no_procedure",
+     "open": "#coci-lookup/list/seedless"
+    },
+    {
+     "n": 14,
+     "words": "common courses (cards) whose catalog description reads as another discipline than the one they carry (Kinesiology)",
+     "owner": "Sam (rule on each and say why; a reason marked for similar cards becomes a procedure)",
+     "carry": "unsure",
+     "open": "#coci-lookup/list/doubt",
+     "error": null
+    },
+    {
+     "n": 3200,
+     "words": "common courses (cards) with a unit anomaly",
+     "owner": "a curator (an identity keeps its unit range)",
+     "carry": "no_procedure",
+     "open": "#coci-lookup/list/units"
+    },
+    {
+     "n": 5303,
+     "words": "common courses (cards) with a blank catalog description",
+     "owner": "the colleges' COCI entries",
+     "carry": "routine",
+     "open": "#coci-lookup/list/nodesc"
+    }
+   ],
+   "procedures": [
+    {
+     "n": 16388,
+     "words": "identities and 33,417 stand-alone courses on the canvas (the 2026-11-06 layout); 33,373 stand-alone in today's build",
+     "open": "https://cpl-initiative.github.io/cpl-project-tracker/prototype/skyview.html",
+     "error": null
+    },
+    {
+     "words": "TOP is a last-in-line signal; an identity keeps one record across its unit range; a stored id resolves through the alias chain"
+    },
+    {
+     "words": "Re-mints follow the playbook, one cron window each"
+    },
+    {
+     "n": 3966,
+     "words": "cards kept for the record and left out of these counts: 2,816 merged, 7 retired, 1,118 inactive, 25 not applicable",
+     "open": "#coci-lookup/courses"
+    }
+   ],
+   "machine": {
+    "what": "the auditor",
+    "at": "2026-12-03T06:38:56+00:00",
+    "every_hours": 24
+   },
+   "facts": {
+    "total": 15871,
+    "ready": 4008,
+    "needs_review": 9679,
+    "needs_repair": 2184,
+    "not_ready": 0,
+    "cap": 0.79,
+    "kept_not_counted": {
+     "merged": 2816,
+     "inactive": 1118,
+     "not_applicable": 25,
+     "retired": 7
+    },
+    "confirmed": 296,
+    "confirmed_ready": 145,
+    "confirmed_kept": {
+     "merged": 350
+    },
+    "tags": {
+     "blank_description": 5303,
+     "discipline_title_mismatch": 948,
+     "blank_discipline": 67,
+     "seed_untouched_discipline": 9725,
+     "top_discipline_disagreement": 1041,
+     "unit_anomaly": 3200
+    }
+   },
+   "sources": [
+    "kb/row_audit/latest.json",
+    "kb/coci_curation.json",
+    "prototype/ccr_universe.json",
+    "unified_courses_standalone.js",
+    "kb/ccr_doubt.json"
+   ]
+  },
+  {
+   "key": "cr",
+   "title": "Common CR Reference",
+   "tab": "#cr-reference",
+   "links": [
+    {
+     "href": "#cr-reference/list",
+     "text": "Open the tab"
+    }
+   ],
+   "status_file": "kb/status/cr.json",
+   "pair": [
+    {
+     "n": 491,
+     "of": 2344,
+     "words": "wordings resolve to a settled reference; 6,143 of 9,377 articulations",
+     "open": "#cr-reference/list"
+    }
+   ],
+   "tests": [
+    "rule-settled",
+    "curator-decided"
+   ],
+   "issues": [
+    {
+     "n": 1853,
+     "words": "wordings no rule places and no curator has decided, where a curator judges across groups",
+     "owner": "a curator",
+     "carry": "no_procedure",
+     "open": "#cr-reference/open"
+    }
+   ],
+   "procedures": [
+    {
+     "n": 156,
+     "words": "groups a rung 1 to 4 rule folds: five rungs, groups form on a shared key, the course count gates a cartesian line",
+     "open": "#cr-reference/auto"
+    },
+    {
+     "words": "0 hours reads as noncredit; a range names the group"
+    },
+    {
+     "words": "Of the settled wordings, 411 are placed by a rung 1 to 4 rule and 80 more by a curator; the curator count holds the decisions saved through Nov 19, 2026, and decisions saved on the tab since then join it once they are copied here"
+    }
+   ],
+   "machine": {
+    "what": "the worklist build, last changed",
+    "at": "2026-12-02T03:36:27Z",
+    "every_hours": null
+   },
+   "facts": {
+    "groups": 2159,
+    "by_rule": 156,
+    "rung_5": 1933,
+    "rows": 9377,
+    "decided": 66,
+    "decisions_through": "Nov 19, 2026",
+    "live_rows": 0,
+    "verdicts": 51,
+    "reached": 1184,
+    "receipts": 2,
+    "wordings": 2344,
+    "settled": 491,
+    "settled_rows": 6143,
+    "rule_wordings": 411,
+    "rule_rows": 4885,
+    "rule_groups": 226,
+    "curator_wordings": 139,
+    "curator_only": 80,
+    "confirmed": 139,
+    "confirmed_settled": 139,
+    "curator_only_rows": 1258,
+    "unsettled": 1853,
+    "unsettled_rows": 3234,
+    "head": {
+     "50": {
+      "settled": 48,
+      "of": 50,
+      "rows": 4642
+     },
+     "100": {
+      "settled": 79,
+      "of": 100,
+      "rows": 5511
+     },
+     "250": {
+      "settled": 162,
+      "of": 250,
+      "rows": 6510
+     }
+    },
+    "awaiting_look": 135,
+    "names_to_check": 0,
+    "held_by_screen": 0,
+    "named_by_range": 88,
+    "named_noncredit": 7,
+    "units_differ": 113,
+    "named_official": 297
+   },
+   "sources": [
+    "kb/cr_reference_worklist.json",
+    "kb/receipts/cr_reference_decisions_*.json",
+    "kb/status/cr_decisions_live.json"
+   ]
+  },
+  {
+   "key": "subjects",
+   "title": "Common Subjects Reference",
+   "tab": "#canonical-subj4",
+   "links": [
+    {
+     "href": "#canonical-subj4/list",
+     "text": "Open the tab"
+    }
+   ],
+   "status_file": "kb/status/subjects.json",
+   "pair": [
+    {
+     "n": 247,
+     "of": 247,
+     "words": "MQ disciplines with courses carry a settled Common SUBJ: confirmed, on the authority rule, in no collision",
+     "open": "#canonical-subj4/list"
+    }
+   ],
+   "tests": [
+    "confirmed",
+    "authority rule",
+    "collision-free"
+   ],
+   "issues": [
+    {
+     "n": 4,
+     "words": "curated anchor entries keyed off a Common SUBJ that changed, or in the dead key format",
+     "owner": "a re-key of the anchor under the playbook",
+     "carry": "reaches",
+     "open": "#canonical-subj4/progress"
+    },
+    {
+     "n": 71,
+     "words": "identity codes that are neither a Common SUBJ nor an umbrella code, on 158 identities",
+     "owner": "a re-mint under the playbook",
+     "carry": "reaches",
+     "open": "#coci-lookup/list/stray"
+    }
+   ],
+   "procedures": [
+    {
+     "n": 6,
+     "words": "procedures in force, of 8 written",
+     "open": "#canonical-subj4/progress"
+    },
+    {
+     "words": "The authority's code sets the Common SUBJ"
+    },
+    {
+     "words": "Umbrellas, fan-ins and cross-listed courses"
+    },
+    {
+     "words": "A person confirms each pick; a procedure may confirm the authority's own"
+    },
+    {
+     "words": "Counted from the picks as the daily sync committed them; the tab reads them live, so between syncs its figures run ahead of these"
+    }
+   ],
+   "machine": {
+    "what": "the daily sync of the picks and the daily scan",
+    "at": "2026-12-03T06:33:59Z",
+    "every_hours": 24
+   },
+   "facts": {
+    "disciplines": 247,
+    "confirmed": 247,
+    "person": 137,
+    "cohort": 110,
+    "person_settled": 137,
+    "settled": 247,
+    "modal": 0,
+    "shared": [],
+    "missed_alignment": 0,
+    "scanned_at": "2026-12-03",
+    "procedures_on": 6
+   },
+   "sources": [
+    "kb/discipline_canonical_subj4.json",
+    "kb/csr_out/latest.json",
+    "kb/csr_procedures.json"
+   ]
+  }
+ ],
+ "building": [
+  {
+   "key": "credentials",
+   "title": "Industry credentials",
+   "tab": "#exhibits",
+   "links": [
+    {
+     "href": "#exhibits",
+     "text": "Open Exhibits"
+    }
+   ],
+   "pair": [
+    {
+     "n": 7728,
+     "of": null,
+     "words": "credentials from 1,525 issuers",
+     "open": "#exhibits"
+    }
+   ],
+   "tests": [
+    "issuer-published"
+   ],
+   "facts": {
+    "credentials": 7728,
+    "issuers": 1525,
+    "in_map": 208,
+    "articulated": 160,
+    "with_issuer_skills": 221,
+    "tech_giant": 568,
+    "with_ctid": 51
+   },
+   "machine": {
+    "what": "the credential watch's catalog",
+    "at": "2026-11-15T00:00:00Z",
+    "every_hours": null
+   },
+   "sources": [
+    "kb/it_ai_credential_catalog.json"
+   ]
+  },
+  {
+   "key": "outcomes",
+   "title": "Course outcomes",
+   "tab": "#coci-lookup",
+   "links": [
+    {
+     "href": "#coci-lookup",
+     "text": "Open the Courses List"
+    }
+   ],
+   "pair": [
+    {
+     "n": 95390,
+     "of": null,
+     "words": "outcomes read from 45,276 courses at 59 colleges",
+     "open": "#coci-lookup"
+    }
+   ],
+   "tests": [
+    "read from the public outline"
+   ],
+   "facts": {
+    "outcomes": 95390,
+    "courses": 45276,
+    "colleges": [
+     "allan_hancock",
+     "antelope_valley",
+     "bakersfield",
+     "berkeley_city",
+     "cabrillo",
+     "cerritos",
+     "chabot",
+     "city_of_san_francisco",
+     "coastline_community",
+     "college_of_alameda",
+     "college_of_marin",
+     "college_of_the_redwoods",
+     "college_of_the_siskiyous",
+     "columbia",
+     "contra_costa",
+     "crafton_hills",
+     "cuesta",
+     "de_anza",
+     "diablo_valley",
+     "east_los_angeles",
+     "feather_river",
+     "golden_west",
+     "irvine_valley",
+     "lake_tahoe_community",
+     "laney",
+     "las_positas",
+     "lemoore",
+     "los_angeles_city",
+     "los_angeles_harbor",
+     "los_angeles_mission",
+     "los_angeles_pierce",
+     "los_angeles_southwest",
+     "los_angeles_trade_technical",
+     "los_angeles_valley",
+     "los_medanos",
+     "merritt",
+     "mission",
+     "modesto_junior",
+     "moreno_valley",
+     "mt_san_antonio",
+     "napa_valley",
+     "norco",
+     "orange_coast",
+     "palomar",
+     "porterville",
+     "rio_hondo",
+     "riverside_city",
+     "saddleback",
+     "san_diego_city",
+     "san_diego_mesa",
+     "san_diego_miramar",
+     "san_diego_of_continuing_education",
+     "santa_ana",
+     "santa_barbara_city",
+     "santiago_canyon",
+     "shasta",
+     "solano_community",
+     "west_los_angeles",
+     "west_valley"
+    ],
+    "reads": 105
+   },
+   "machine": {
+    "what": "the last outline read",
+    "at": "2026-11-30T00:58:35Z",
+    "every_hours": null
+   },
+   "sources": [
+    "kb/course_outcomes/*/read_*.json"
+   ]
+  },
+  {
+   "key": "skills",
+   "title": "Skills",
+   "tab": null,
+   "links": [],
+   "pair": [
+    {
+     "n": 221,
+     "of": null,
+     "words": "credentials list their issuer's skills so far",
+     "open": null
+    }
+   ],
+   "tests": [
+    "issuer-published"
+   ],
+   "facts": {
+    "with_issuer_skills": 221
+   },
+   "machine": {
+    "what": "the credential watch's catalog",
+    "at": "2026-11-15T00:00:00Z",
+    "every_hours": null
+   },
+   "sources": [
+    "kb/it_ai_credential_catalog.json"
+   ]
+  }
+ ],
+ "queue": {
+  "reasons": [
+   {
+    "key": "no_procedure",
+    "items": [
+     {
+      "ref": "course",
+      "title": "Common Course Reference",
+      "n": 9725,
+      "words": "common courses (cards) carry a discipline no seed has touched, capped at 0.79",
+      "owner": "the Common Subjects reference",
+      "open": "#coci-lookup/list/seedless"
+     },
+     {
+      "ref": "course",
+      "title": "Common Course Reference",
+      "n": 3200,
+      "words": "common courses (cards) with a unit anomaly",
+      "owner": "a curator (an identity keeps its unit range)",
+      "open": "#coci-lookup/list/units"
+     },
+     {
+      "ref": "cr",
+      "title": "Common CR Reference",
+      "n": 1853,
+      "words": "wordings no rule places and no curator has decided, where a curator judges across groups",
+      "owner": "a curator",
+      "open": "#cr-reference/open"
+     }
+    ]
+   },
+   {
+    "key": "unsure",
+    "items": [
+     {
+      "ref": "exhibit",
+      "title": "Common Exhibit Reference",
+      "n": 9,
+      "words": "titles held for a person",
+      "owner": "a curator (the classifier is unsure 6, the classifier's title has a course code left in 3)",
+      "open": "#exhibits/held"
+     },
+     {
+      "ref": "course",
+      "title": "Common Course Reference",
+      "n": 14,
+      "words": "common courses (cards) whose catalog description reads as another discipline than the one they carry (Kinesiology)",
+      "owner": "Sam (rule on each and say why; a reason marked for similar cards becomes a procedure)",
+      "open": "#coci-lookup/list/doubt"
+     }
+    ]
+   },
+   {
+    "key": "reaches",
+    "items": [
+     {
+      "ref": "subjects",
+      "title": "Common Subjects Reference",
+      "n": 4,
+      "words": "curated anchor entries keyed off a Common SUBJ that changed, or in the dead key format",
+      "owner": "a re-key of the anchor under the playbook",
+      "open": "#canonical-subj4/progress"
+     },
+     {
+      "ref": "subjects",
+      "title": "Common Subjects Reference",
+      "n": 71,
+      "words": "identity codes that are neither a Common SUBJ nor an umbrella code, on 158 identities",
+      "owner": "a re-mint under the playbook",
+      "open": "#coci-lookup/list/stray"
+     }
+    ]
+   },
+   {
+    "key": "keep_call",
+    "items": [
+     {
+      "ref": "exhibit",
+      "title": "Common Exhibit Reference",
+      "n": 814,
+      "words": "old titles no MAP exhibit uses any more: nothing breaks while they stay; retire each, or keep one a college may enter again",
+      "owner": "Sam (retire or keep each, as curator)",
+      "open": "#exhibits/list/left",
+      "recheck_on": "2026-12-09"
+     },
+     {
+      "ref": "exhibit",
+      "title": "Common Exhibit Reference",
+      "n": 12,
+      "words": "renamed titles on the Exhibits review list (3 brought back, 7 dead ends, 2 dead retires); 0 unacknowledged returned titles (target 0)",
+      "owner": "a curator (kb/credential_title_moves.json)",
+      "open": "#exhibits/renamed"
+     }
+    ]
+   }
+  ],
+  "carried": [
+   {
+    "ref": "requirements",
+    "title": "Program Requirements",
+    "n": 2016,
+    "words": "active programs whose record fails a check",
+    "owner": "the college's reading procedure",
+    "open": "#program-requirements/list/fail"
+   },
+   {
+    "ref": "requirements",
+    "title": "Program Requirements",
+    "n": 2539,
+    "words": "active programs with no record yet",
+    "owner": "the harvest",
+    "open": "#program-requirements/list/unread"
+   },
+   {
+    "ref": "exhibit",
+    "title": "Common Exhibit Reference",
+    "n": 601,
+    "words": "credentials with no Common SUBJ (450 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
+    "owner": "Sam (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
+    "open": "#exhibits/list/nosubj",
+    "recheck_on": "2026-12-09"
+   },
+   {
+    "ref": "course",
+    "title": "Common Course Reference",
+    "n": 5303,
+    "words": "common courses (cards) with a blank catalog description",
+    "owner": "the colleges' COCI entries",
+    "open": "#coci-lookup/list/nodesc"
+   }
+  ],
+  "stalled": [
+   {
+    "ref": "requirements",
+    "title": "Program Requirements",
+    "kind": "not_shrinking",
+    "n": 2016,
+    "was": 1736,
+    "since": "2026-11-26",
+    "words": "active programs whose record fails a check",
+    "owner": "the college's reading procedure",
+    "open": "#program-requirements/list/fail"
+   },
+   {
+    "ref": "exhibit",
+    "title": "Common Exhibit Reference",
+    "kind": "not_shrinking",
+    "n": 601,
+    "was": 597,
+    "since": "2026-11-26",
+    "words": "credentials with no Common SUBJ (450 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
+    "owner": "Sam (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
+    "open": "#exhibits/list/nosubj",
+    "recheck_on": "2026-12-09"
+   },
+   {
+    "ref": "course",
+    "title": "Common Course Reference",
+    "kind": "not_shrinking",
+    "n": 5303,
+    "was": 5303,
+    "since": "2026-11-26",
+    "words": "common courses (cards) with a blank catalog description",
+    "owner": "the colleges' COCI entries",
+    "open": "#coci-lookup/list/nodesc"
+   }
+  ]
+ },
+ "confidence": [
+  {
+   "ref": "exhibit",
+   "unit": "titles",
+   "procedures": [
+    {
+     "name": "classifier",
+     "placed": 982,
+     "untouched": 905,
+     "kept": 4,
+     "renamed": 54,
+     "moved": 0,
+     "by_procedure": 19,
+     "left": 0,
+     "looked": 58
+    },
+    {
+     "name": "brand-family",
+     "placed": 250,
+     "untouched": 243,
+     "kept": 0,
+     "renamed": 2,
+     "moved": 0,
+     "by_procedure": 5,
+     "left": 0,
+     "looked": 2
+    },
+    {
+     "name": "course-identity",
+     "placed": 203,
+     "untouched": 174,
+     "kept": 0,
+     "renamed": 29,
+     "moved": 0,
+     "by_procedure": 0,
+     "left": 0,
+     "looked": 29
+    },
+    {
+     "name": "high-school-rop",
+     "placed": 66,
+     "untouched": 41,
+     "kept": 19,
+     "renamed": 6,
+     "moved": 0,
+     "by_procedure": 0,
+     "left": 0,
+     "looked": 25
+    },
+    {
+     "name": "nccer-verbatim",
+     "placed": 5,
+     "untouched": 5,
+     "kept": 0,
+     "renamed": 0,
+     "moved": 0,
+     "by_procedure": 0,
+     "left": 0,
+     "looked": 0
+    },
+    {
+     "name": "statewide-catalog",
+     "placed": 4,
+     "untouched": 4,
+     "kept": 0,
+     "renamed": 0,
+     "moved": 0,
+     "by_procedure": 0,
+     "left": 0,
+     "looked": 0
+    },
+    {
+     "name": "cslb-classification",
+     "placed": 2,
+     "untouched": 2,
+     "kept": 0,
+     "renamed": 0,
+     "moved": 0,
+     "by_procedure": 0,
+     "left": 0,
+     "looked": 0
+    },
+    {
+     "name": "apprenticeship-trades",
+     "placed": 1,
+     "untouched": 1,
+     "kept": 0,
+     "renamed": 0,
+     "moved": 0,
+     "by_procedure": 0,
+     "left": 0,
+     "looked": 0
+    }
+   ],
+   "total": {
+    "placed": 1513,
+    "untouched": 1375,
+    "kept": 23,
+    "renamed": 91,
+    "moved": 0,
+    "by_procedure": 24,
+    "left": 0,
+    "looked": 114
+   }
+  },
+  {
+   "ref": "subjects",
+   "unit": "picks",
+   "procedures": [
+    {
+     "name": "confirm-authority",
+     "placed": 13,
+     "untouched": 13,
+     "kept": 0,
+     "renamed": 0,
+     "moved": 0,
+     "by_procedure": 0,
+     "left": 0,
+     "looked": 0
+    }
+   ],
+   "total": {
+    "placed": 13,
+    "untouched": 13,
+    "kept": 0,
+    "renamed": 0,
+    "moved": 0,
+    "by_procedure": 0,
+    "left": 0,
+    "looked": 0
+   }
+  },
+  {
+   "ref": "cr",
+   "unit": "groups",
+   "procedures": [
+    {
+     "name": "rung 1",
+     "placed": 113,
+     "untouched": 101,
+     "kept": 3,
+     "renamed": 0,
+     "moved": 0,
+     "by_procedure": 0,
+     "left": 0,
+     "widened": 9,
+     "looked": 12
+    },
+    {
+     "name": "rung 2",
+     "placed": 26,
+     "untouched": 12,
+     "kept": 3,
+     "renamed": 0,
+     "moved": 0,
+     "by_procedure": 0,
+     "left": 0,
+     "widened": 11,
+     "looked": 14
+    },
+    {
+     "name": "rung 3",
+     "placed": 45,
+     "untouched": 45,
+     "kept": 0,
+     "renamed": 0,
+     "moved": 0,
+     "by_procedure": 0,
+     "left": 0,
+     "widened": 0,
+     "looked": 0
+    },
+    {
+     "name": "rung 4",
+     "placed": 42,
+     "untouched": 42,
+     "kept": 0,
+     "renamed": 0,
+     "moved": 0,
+     "by_procedure": 0,
+     "left": 0,
+     "widened": 0,
+     "looked": 0
+    }
+   ],
+   "total": {
+    "placed": 226,
+    "untouched": 200,
+    "kept": 6,
+    "renamed": 0,
+    "moved": 0,
+    "by_procedure": 0,
+    "left": 0,
+    "widened": 20,
+    "looked": 26
+   }
+  }
+ ],
+ "docket": [],
+ "batches": [
+  {
+   "kind": "another-look",
+   "n": 2,
+   "of": 2,
+   "open": "#exhibits/another-look/batch",
+   "title": "Another look at 2 exhibit titles",
+   "teaches": "Keep what works, correct what does not; each answer teaches the next nightly sweep.",
+   "stop": "The batch ends when its cards are decided.",
+   "rules": [
+    "course-code",
+    "fold"
+   ],
+   "cards": [
+    {
+     "id": "1a582025f38c",
+     "current": "Artificial Intelligence Portfolio Review",
+     "keys": [
+      "_UNCLASSIFIED::AI-1 and AI-3 Portfolio Review KG 11/23/26"
+     ]
+    },
+    {
+     "id": "a08b5742f933",
+     "current": "Principles of Fire and Emergency Services Safety & Survival",
+     "keys": [
+      "_UNCLASSIFIED::FIRETEC 9 Principles of Fire and Emergency Services Safety & Survival HSA"
+     ]
+    }
+   ],
+   "at": "2026-12-03T06:39:40Z"
+  },
+  {
+   "kind": "job",
+   "ref": "course",
+   "n": 14,
+   "title": "Common Course Reference",
+   "words": "common courses (cards) whose catalog description reads as another discipline than the one they carry (Kinesiology)",
+   "teaches": "Sam (rule on each and say why; a reason marked for similar cards becomes a procedure)",
+   "open": "#coci-lookup/list/doubt",
+   "reason": "unsure"
+  },
+  {
+   "kind": "job",
+   "ref": "exhibit",
+   "n": 814,
+   "title": "Common Exhibit Reference",
+   "words": "old titles no MAP exhibit uses any more: nothing breaks while they stay; retire each, or keep one a college may enter again",
+   "teaches": "Sam (retire or keep each, as curator)",
+   "open": "#exhibits/list/left",
+   "reason": "keep_call"
+  }
+ ],
+ "next_batch": {
+  "kind": "another-look",
+  "n": 2,
+  "of": 2,
+  "open": "#exhibits/another-look/batch",
+  "title": "Another look at 2 exhibit titles",
+  "teaches": "Keep what works, correct what does not; each answer teaches the next nightly sweep.",
+  "stop": "The batch ends when its cards are decided.",
+  "rules": [
+   "course-code",
+   "fold"
+  ],
+  "cards": [
+   {
+    "id": "1a582025f38c",
+    "current": "Artificial Intelligence Portfolio Review",
+    "keys": [
+     "_UNCLASSIFIED::AI-1 and AI-3 Portfolio Review KG 11/23/26"
+    ]
+   },
+   {
+    "id": "a08b5742f933",
+    "current": "Principles of Fire and Emergency Services Safety & Survival",
+    "keys": [
+     "_UNCLASSIFIED::FIRETEC 9 Principles of Fire and Emergency Services Safety & Survival HSA"
+    ]
+   }
+  ],
+  "at": "2026-12-03T06:39:40Z"
+ },
+ "credential_list": {
+  "of": 2951,
+  "credit": 1603,
+  "one": 1261,
+  "two5": 247,
+  "six10": 58,
+  "eleven": 37,
+  "max": 32,
+  "lines": 4239,
+  "at": "2026-12-03T06:35:11+00:00",
+  "source": "credential_reference_data.js"
+ },
+ "membership": {
+  "cards": 19564,
+  "missing": 4044,
+  "sources": [
+   "kb/coci_minted_courses.json",
+   "kb/coci_minted_memberships.json"
+  ]
+ }
+}
