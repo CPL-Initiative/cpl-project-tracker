@@ -82,10 +82,11 @@ jobs:
           prs=$(gh api "repos/$REPO/pulls?state=open&per_page=100" --paginate --jq '.[] | "#\(.number) \(.head.ref) \(.title)"')
           runs=$(for s in queued in_progress pending waiting; do
             gh api "repos/$REPO/actions/runs?branch=main&status=$s&per_page=100" \
-              --jq ".workflow_runs[] | select(.id != $GITHUB_RUN_ID) | \"\(.id) \(.name) \(.status)\""; done)
+              --jq ".workflow_runs[] | select(.id != $GITHUB_RUN_ID) | \"\(.id) \(.name) \(.status)\"" \
+              || { echo "::error::could not read $s runs on main; refusing." >&2; exit 1; }; done)
           echo "Open pull requests: $(printf '%s' "$prs" | grep -c . || true)"
           printf '%s\n' "$prs"
-          echo "Other runs on main, queued or in progress: $(printf '%s' "$runs" | grep -c . || true)"
+          echo "Other runs on main, queued, in progress, pending or waiting: $(printf '%s' "$runs" | grep -c . || true)"
           printf '%s\n' "$runs"
           if [ -n "$prs" ] || [ -n "$runs" ]; then
             { echo "Refused: open pull requests or other runs on main."; echo '```'; printf '%s\n%s\n' "$prs" "$runs"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
@@ -223,7 +224,8 @@ jobs:
           if [ "$prs" != "0" ]; then echo "::error::A pull request opened during the run; nothing was pushed."; exit 1; fi
           going=$(for st in queued in_progress pending waiting; do
             gh api "repos/$REPO/actions/runs?branch=main&status=$st&per_page=100" \
-              --jq ".workflow_runs[] | select(.id != $GITHUB_RUN_ID) | \"\(.id) \(.name) \(.status)\""; done)
+              --jq ".workflow_runs[] | select(.id != $GITHUB_RUN_ID) | \"\(.id) \(.name) \(.status)\"" \
+              || { echo "::error::could not read $st runs on main; nothing was pushed." >&2; exit 1; }; done)
           if [ -n "$going" ]; then
             { echo "Refused at the push: other runs on main (queued, in progress, pending or waiting):"; echo '```'; printf '%s\n' "$going"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
             echo "::error::Another run on main is queued, in progress, pending or waiting; nothing was pushed."; exit 1
