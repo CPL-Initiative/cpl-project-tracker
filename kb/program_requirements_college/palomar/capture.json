@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 342,
  "with_closed_list": 331,
- "started": "2026-11-07T12:19:04Z",
+ "started": "2026-12-04T08:19:52Z",
  "curriqunet": {
   "catalog": 27,
   "view_prefix": "https://palomar.curriqunet.com/catalog/alias/college/iq/",
@@ -21,15 +21,233 @@
   "entries": 235,
   "stopped_at_cap": false,
   "same_title_entries": 0,
-  "entries_read": 235
+  "group_ends": {
+   "pages": 60,
+   "lines": 70
+  },
+  "entries_read": 235,
+  "twin_ids": {},
+  "failed_calls": 0
  },
  "pages_read": 235,
+ "pages_listed": 235,
+ "pages_answered": 235,
+ "listing_failed": 0,
  "banner_h1": null,
+ "site_pins": {
+  "36802": {
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/NoncreditPrograms/Alphabetical/Pre-Apprenticeship-CertificateCompetency",
+   "bound": false,
+   "why": "the pinned page's heading ('Pre-Apprenticeship - Certificate of Competency (Noncredit-Hours only; no units)') does not print the program's title, or prints another award"
+  }
+ },
+ "catalog_lookup": {
+  "self_test": {
+   "tested": 128,
+   "hits": 120,
+   "recall": 0.938,
+   "false": 0,
+   "false_off_own": 0,
+   "false_no_claims": 0,
+   "shared": 151,
+   "false_matches": [],
+   "no_claims_matches": [],
+   "searches": true,
+   "oracle_suspects": 1,
+   "oracle_suspect_matches": [
+    {
+     "control_number": "36577",
+     "title": "Air Conditioning/Heating/Refrigeration",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "own_page": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/AirConditioningHeatingRefrigerationEntryEmploymentReady-CP",
+     "own_h1": "Air Conditioning, Heating and Refrigeration Entry Employment Ready - Certificate of Proficiency (Less than 18 units)",
+     "found_page": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/AirConditioningHeatingRefrigeration-CA",
+     "found_h1": "Air Conditioning/Heating/Refrigeration - Certificate of Achievement (12-17 units)",
+     "why": "the filed page names another program or award"
+    }
+   ],
+   "score": 94,
+   "sample": 1.0,
+   "catalog_list": null
+  },
+  "programs": 11,
+  "by_result": {
+   "not_matched": 9,
+   "found": 2
+  },
+  "found": 2,
+  "found_active": 2,
+  "found_pages": 2,
+  "found_programs": [
+   {
+    "control_number": "08956",
+    "title": "Basic Police Academy",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "status": "Active",
+    "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/BasicPoliceAcademy-CA",
+    "h1": "Basic Police Academy - Certificate of Achievement (18 units or more)",
+    "page_title": "Basic Police Academy - Certificate of Achievement (18 units or more)",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "45034",
+    "title": "California General Education Transfer Curriculum (Cal-GETC)",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "status": "Active",
+    "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/CalGETC-CA",
+    "h1": "California General Education Transfer Curriculum (Cal-GETC) - Certificate of Achievement (18 units or more)",
+    "page_title": "California General Education Transfer Curriculum (Cal-GETC) - Certificate of Achievement (18 units or more)",
+    "awards": [
+     "coa"
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
+   }
+  ],
+  "other_programs": [
+   {
+    "control_number": "05171",
+    "title": "Construction Inspection",
+    "award": "A.S. Degree",
+    "status": "Active - Teachout Only",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "05221",
+    "title": "Apprenticeship-Electrician",
+    "award": "A.S. Degree",
+    "status": "Active - Teachout Only",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "17684",
+    "title": "Public Works Management - Level I",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active - Teachout Only",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "18328",
+    "title": "California State University General Education Breadth",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "18329",
+    "title": "Intersegmental General Education Transfer Curriculum",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "status": "Active - Teachout Only",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "22529",
+    "title": "Apprenticeship-Electrician",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "status": "Active - Teachout Only",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "22547",
+    "title": "Construction Inspection",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active - Teachout Only",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "22549",
+    "title": "Water Technology Education",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "page_shared_by_awards 08937 (Water Technology Education)",
+    "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/WaterTechnologyEducation-AS-CA",
+    "h1": "Water Technology Education - A.S. Degree Major/Cert. Achievement (18 units or more)",
+    "awards": [
+     "as",
+     "coa"
+    ]
+   },
+   {
+    "control_number": "30416",
+    "title": "Eco-Building Professional",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active - Teachout Only",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   }
+  ],
+  "yields": [],
+  "yield_unjudged": 0,
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 257,
+   "right": 102,
+   "wrong": 2,
+   "not_found": 153,
+   "recall": 0.397,
+   "wrongs": [
+    {
+     "control_number": "36577",
+     "title": "Air Conditioning/Heating/Refrigeration",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "found": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/AirConditioningHeatingRefrigeration-CA",
+     "read_from": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/AirConditioningHeatingRefrigerationEntryEmploymentReady-CP"
+    },
+    {
+     "control_number": "41244",
+     "title": "Geographic Information Systems",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "found": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/GeographicInformationSystems-CA",
+     "read_from": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/AdvancedGeographicInformationSystems-AS-CA"
+    }
+   ],
+   "not_read": 0,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [
+    {
+     "control_number": "36577",
+     "title": "Air Conditioning/Heating/Refrigeration",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "found": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/AirConditioningHeatingRefrigeration-CA",
+     "read_from": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/AirConditioningHeatingRefrigerationEntryEmploymentReady-CP"
+    },
+    {
+     "control_number": "41244",
+     "title": "Geographic Information Systems",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "found": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/GeographicInformationSystems-CA",
+     "read_from": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/AdvancedGeographicInformationSystems-AS-CA"
+    }
+   ],
+   "raw_wrong": 2,
+   "oracle_errors_dropped": [],
+   "clears": false,
+   "reads": true,
+   "bar": 40,
+   "filed": 1,
+   "unfiled": {
+    "rule B": 1
+   }
+  }
+ },
  "loads": 720,
- "seconds": 3170.1,
- "found": 282,
+ "seconds": 3142.5,
+ "found": 283,
  "by_method": {
-  "no_closed_list": 11,
+  "catalog_lookup": 1,
+  "no_closed_list": 10,
   "not_found": 4,
   "page_claimed": 45,
   "sitemap_page": 282
@@ -105,7 +323,6 @@
   ],
   "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ChildDevelopmentTeacher-AS-CA": [
    "05208",
-   "18723",
    "22562"
   ],
   "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/AmericanSignLanguageEnglishTranslationInterpretingStudies-AS-CA": [
@@ -224,6 +441,10 @@
    "17591",
    "22538"
   ],
+  "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ChildDevelopmentAdministration-AS-CA": [
+   "18722",
+   "18723"
+  ],
   "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ComputerScienceEmphasisinVideoGaming-AS-CA": [
    "18899",
    "18900"
@@ -336,6 +557,16 @@
  },
  "not_found": [
   {
+   "control_number": "10888",
+   "title": "Archaeological Surveyor and Lab Assistant",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "near_miss": {
+    "why": "no page read names the program",
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
    "control_number": "14584",
    "title": "Public Works Management - Level II",
    "award": "A.S. Degree",
@@ -359,7 +590,8 @@
      "tabs": 0
     },
     "tab_panels": []
-   }
+   },
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "22570",
@@ -385,7 +617,8 @@
      "tabs": 0
     },
     "tab_panels": []
-   }
+   },
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "35404",
@@ -393,33 +626,8 @@
    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
    "near_miss": {
     "why": "no page read names the program"
-   }
-  },
-  {
-   "control_number": "36802",
-   "title": "Pre-Apprenticeship",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/NoncreditPrograms/Alphabetical/Pre-Apprenticeship-CertificateCompetency",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 1.0,
-    "body": 1.0,
-    "content": 1.0,
-    "net": 0,
-    "listed": 8,
-    "why": "coarse net: the page's code tokens name 0 of 8 listed courses",
-    "error": null,
-    "chars": {
-     "body": 1407,
-     "content": 1407,
-     "tabs": 0
-    },
-    "tab_panels": []
-   }
+   },
+   "status": "Active - Teachout Only"
   }
  ],
  "page_claimed": [
@@ -431,7 +639,8 @@
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/GeneralStudiesEmphasisinScienceMathematics-AS",
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/UniversityStudiesEmphasisinScientificStudies-AS",
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/UniversityStudiesEmphasisinHealthFitness-AS"
-   ]
+   ],
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "05152",
@@ -441,7 +650,8 @@
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/E-Marketing-AS-CA",
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/GeneralBusiness-AS",
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Accounting-AS-CA"
-   ]
+   ],
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "05155",
@@ -450,7 +660,8 @@
    "pages": [
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/MultimediaJournalism-CA",
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Journalism-AAT"
-   ]
+   ],
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "05161",
@@ -459,7 +670,8 @@
    "pages": [
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/GraphicCommunications-AS-CA",
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ScreenPrinting-AS-CA"
-   ]
+   ],
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "05176",
@@ -467,7 +679,8 @@
    "award": "A.S. Degree",
    "pages": [
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/GeneralBusiness-AS"
-   ]
+   ],
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "05187",
@@ -475,16 +688,17 @@
    "award": "A.A. Degree",
    "pages": [
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/GeneralStudiesEmphasisinSocialBehavioralSciences-AA"
-   ]
+   ],
+   "status": "Active"
   },
   {
    "control_number": "05207",
    "title": "Administration of Justice-Law Enforcement",
    "award": "A.S. Degree",
    "pages": [
-    "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/AdministrationJustice-General-AS",
-    "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/AdministrationJusticeModernPolicing-CA"
-   ]
+    "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/AdministrationJustice-General-AS"
+   ],
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "05222",
@@ -492,7 +706,8 @@
    "award": "A.S. Degree",
    "pages": [
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/GeneralBusiness-AS"
-   ]
+   ],
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "08926",
@@ -505,7 +720,8 @@
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/DigitalVideo-AS-CA",
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/MultimediaDesign-AS-CA",
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/GraphicDesignerI-CA"
-   ]
+   ],
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "08927",
@@ -513,7 +729,8 @@
    "award": "A.S. Degree",
    "pages": [
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/AutoCollisionRepair-AS-CA"
-   ]
+   ],
+   "status": "Active"
   },
   {
    "control_number": "08928",
@@ -521,7 +738,8 @@
    "award": "A.S. Degree",
    "pages": [
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/DieselTechnology-AS-CA"
-   ]
+   ],
+   "status": "Active"
   },
   {
    "control_number": "08930",
@@ -529,7 +747,8 @@
    "award": "A.S. Degree",
    "pages": [
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Apprenticeship-SoundTechnician-AS-CA"
-   ]
+   ],
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "08934",
@@ -537,7 +756,8 @@
    "award": "A.S. Degree",
    "pages": [
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/MultimediaDesign-AS-CA"
-   ]
+   ],
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "08940",
@@ -546,7 +766,8 @@
    "pages": [
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/TheatreArts-AA",
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/TheatreArts-AAT"
-   ]
+   ],
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "16602",
@@ -555,7 +776,8 @@
    "pages": [
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ComputerNetworkAdministrationEmphasisCisco-AS-CA",
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ComputerNetworkAdministrationEmphasisMicrosoft-AS-CA"
-   ]
+   ],
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "16855",
@@ -563,16 +785,17 @@
    "award": "A.S. Degree",
    "pages": [
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/AdministrationJustice-General-AS"
-   ]
+   ],
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "16856",
    "title": "Administration of Justice- Investigations",
    "award": "A.S. Degree",
    "pages": [
-    "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/AdministrationJustice-General-AS",
-    "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/AdministrationJusticeModernPolicing-CA"
-   ]
+    "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/AdministrationJustice-General-AS"
+   ],
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "18664",
@@ -581,7 +804,8 @@
    "pages": [
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ComputerNetworkAdministrationEmphasisCisco-AS-CA",
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ComputerNetworkAdministrationEmphasisMicrosoft-AS-CA"
-   ]
+   ],
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "18725",
@@ -591,7 +815,8 @@
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ChildDevelopmentTeacher-AS-CA",
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ChildDevelopmentAdministration-AS-CA",
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/EarlyChildhoodEducation-AST"
-   ]
+   ],
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "18728",
@@ -601,7 +826,8 @@
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ChildDevelopmentTeacher-AS-CA",
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ChildDevelopmentAdministration-AS-CA",
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/EarlyChildhoodEducation-AST"
-   ]
+   ],
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "18729",
@@ -611,7 +837,8 @@
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ChildDevelopmentTeacher-AS-CA",
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ChildDevelopmentAdministration-AS-CA",
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/EarlyChildhoodEducation-AST"
-   ]
+   ],
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "18730",
@@ -622,7 +849,8 @@
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ChildDevelopmentAdministration-AS-CA",
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/UniversityStudiesElementaryEducationPreparation-AA",
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/EarlyChildhoodEducation-AST"
-   ]
+   ],
+   "status": "Active"
   },
   {
    "control_number": "18731",
@@ -633,7 +861,8 @@
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ChildDevelopmentAdministration-AS-CA",
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/UniversityStudiesElementaryEducationPreparation-AA",
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/EarlyChildhoodEducation-AST"
-   ]
+   ],
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "20796",
@@ -641,7 +870,8 @@
    "award": "A.S. Degree",
    "pages": [
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/GeneralStudiesEmphasisinSocialBehavioralSciences-AA"
-   ]
+   ],
+   "status": "Active"
   },
   {
    "control_number": "22486",
@@ -651,7 +881,8 @@
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/GeneralStudiesEmphasisinScienceMathematics-AS",
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/UniversityStudiesEmphasisinScientificStudies-AS",
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/UniversityStudiesEmphasisinHealthFitness-AS"
-   ]
+   ],
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "22489",
@@ -659,7 +890,8 @@
    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
    "pages": [
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/GeneralBusiness-AS"
-   ]
+   ],
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "22490",
@@ -667,7 +899,8 @@
    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
    "pages": [
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/GeneralBusiness-AS"
-   ]
+   ],
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "22491",
@@ -677,7 +910,8 @@
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/E-Marketing-AS-CA",
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Accounting-AS-CA",
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/GeneralBusiness-AS"
-   ]
+   ],
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "22521",
@@ -686,7 +920,8 @@
    "pages": [
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/GraphicCommunications-AS-CA",
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ScreenPrinting-AS-CA"
-   ]
+   ],
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "22522",
@@ -699,7 +934,8 @@
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/DigitalImaging-AS-CA",
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/DigitalVideo-AS-CA",
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/MultimediaDesign-AS-CA"
-   ]
+   ],
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "22524",
@@ -707,7 +943,8 @@
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
    "pages": [
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/AutoCollisionRepair-AS-CA"
-   ]
+   ],
+   "status": "Active"
   },
   {
    "control_number": "22525",
@@ -715,7 +952,8 @@
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
    "pages": [
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/DieselTechnology-AS-CA"
-   ]
+   ],
+   "status": "Active"
   },
   {
    "control_number": "22526",
@@ -723,7 +961,8 @@
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
    "pages": [
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/33523"
-   ]
+   ],
+   "status": "Active"
   },
   {
    "control_number": "22531",
@@ -731,7 +970,8 @@
    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
    "pages": [
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Apprenticeship-SoundTechnician-AS-CA"
-   ]
+   ],
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "22541",
@@ -739,7 +979,8 @@
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
    "pages": [
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/MultimediaDesign-AS-CA"
-   ]
+   ],
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "31631",
@@ -749,7 +990,8 @@
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/VeneeringTechnology-AS-CA",
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/WoodworkingSkillsTechnology-AS-CA",
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/CaseFurnitureConstructionManufacturing-AS-CA"
-   ]
+   ],
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "31640",
@@ -759,7 +1001,8 @@
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/VeneeringTechnology-AS-CA",
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/WoodworkingSkillsTechnology-AS-CA",
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/CaseFurnitureConstructionManufacturing-AS-CA"
-   ]
+   ],
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "32325",
@@ -767,7 +1010,8 @@
    "award": "A.S. Degree",
    "pages": [
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/FashionMerchandising-AS-CA"
-   ]
+   ],
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "32787",
@@ -775,7 +1019,8 @@
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
    "pages": [
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/FashionMerchandising-AS-CA"
-   ]
+   ],
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "35879",
@@ -784,7 +1029,8 @@
    "pages": [
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/InformationTechnology-AS-CA",
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/AdvancedGeographicInformationSystems-AS-CA"
-   ]
+   ],
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "35926",
@@ -793,7 +1039,8 @@
    "pages": [
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/WebFrontEndDesign-AS-CA",
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/E-Marketing-AS-CA"
-   ]
+   ],
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "36012",
@@ -802,7 +1049,8 @@
    "pages": [
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/WebFrontEndDesign-AS-CA",
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/E-Marketing-AS-CA"
-   ]
+   ],
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "40712",
@@ -812,7 +1060,8 @@
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ChildDevelopmentTeacher-AS-CA",
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ChildDevelopmentAdministration-AS-CA",
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/EarlyChildhoodEducation-AST"
-   ]
+   ],
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "40775",
@@ -822,7 +1071,8 @@
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ChildDevelopmentTeacher-AS-CA",
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ChildDevelopmentAdministration-AS-CA",
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/EarlyChildhoodEducation-AST"
-   ]
+   ],
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "43101",
@@ -834,30 +1084,1203 @@
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/UniversityStudiesElementaryEducationPreparation-AA",
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/EarlyChildhoodEducation-AST",
     "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/UniversityStudiesEmphasisinSocialSciences-AA"
-   ]
+   ],
+   "status": "Active - Teachout Only"
   }
  ],
+ "page_challenged": [],
  "coverage_bands": {
   "0.5-0.8": 6,
-  "0.8-1.0": 22,
-  "1.0": 254
+  "0.8-1.0": 21,
+  "1.0": 255
  },
  "would_extract": {
   "against": "kb/program_requirements_college/palomar",
-  "kept": 281,
-  "programs": 1,
+  "kept": 280,
+  "kept_moved": 0,
+  "programs": 3,
   "list": [
    {
-    "control_number": "05201",
-    "title": "Chemistry",
+    "control_number": "08956",
+    "title": "Basic Police Academy",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/BasicPoliceAcademy-CA",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "18723",
+    "title": "Child Development: Administration",
     "award": "A.S. Degree",
-    "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Chemistry-AS",
+    "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ChildDevelopmentAdministration-AS-CA",
     "coverage": 1.0,
-    "was_url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Chemistry-AS",
-    "was_coverage": 0.833,
+    "was_url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ChildDevelopmentTeacher-AS-CA",
+    "was_coverage": 0.917,
     "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "36802",
+    "title": "Pre-Apprenticeship",
+    "award": "Noncredit program",
+    "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/NoncreditPrograms/Alphabetical/Pre-Apprenticeship-CertificateCompetency",
+    "coverage": 1.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
    }
-  ]
+  ],
+  "held_worse_window": [],
+  "held_no_gain": [],
+  "held_opens_on_list": [],
+  "only": [
+   "08956",
+   "18723",
+   "36802"
+  ],
+  "not_named": [],
+  "refused_passing": [],
+  "forced_unbound": []
  },
- "run": "42371822077"
+ "fingerprints": {
+  "05146": {
+   "sha256": "9b3587418957be0d880a6769f3be5c580fbaa777f23ba2199284e0327e07bb09",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Apprenticeship-SheetMetal-AS-CA"
+  },
+  "05150": {
+   "sha256": "7cb656ad26f8ae83ba0c81db4e3e04df27268eb541a89a5705b01ed28a9ff54f",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Accounting-AS-CA"
+  },
+  "05153": {
+   "sha256": "85f6788f87fd6df7f50f13aa8515619d4fe7cc3c5f10ee73fd972c7e145ed802",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/RealEstateBrokerLicensePreparation-AS-CA"
+  },
+  "05154": {
+   "sha256": "0f5b49141b1b00f1019acc3a43d24ddefc6df5a4ede318e51e7586257bf03aed",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/AdministrativeAssistant-AS-CA"
+  },
+  "05156": {
+   "sha256": "c0a7cf9788a29939ffe8921cdb058cda8534e49bab989a18bcf408460575ff0f",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/RadioTelevision-AA-CA"
+  },
+  "05157": {
+   "sha256": "6ea8e122ae2c63f14b256efd79ae2436b26b6b39b4d97421575ede0bed8e4b27",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ComputerScience-AS-CA"
+  },
+  "05158": {
+   "sha256": "904c4268accc8ac5b5d4b0bd83137103b6cf236842327194311adde87ca166f3",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Kinesiology-AA"
+  },
+  "05159": {
+   "sha256": "5229d05038631b92b0db151ecc62322728828f0ccc61bfaba7677caafe067b12",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Engineering-AS"
+  },
+  "05162": {
+   "sha256": "50f5411f34504e433fd90e6d9f7c5aff6b9cef83571fea6c99adc3d11a054dfa",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/DieselTechnology-AS-CA"
+  },
+  "05163": {
+   "sha256": "69c5c94f93ef9d48a2c5d72205cb18ea4bbfdde1e6af7c80339c6d6b4fc4ccbc",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/33523"
+  },
+  "05164": {
+   "sha256": "d86587a9290dc07397b0d41466ad1b743799ba63c9c747f42b84156211b323cd",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/AutoCollisionRepair-AS-CA"
+  },
+  "05167": {
+   "sha256": "67e78ba7893a74c3485deb950c8a6a1b02d96470e2c9d64e51a26dfb077d5a43",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/CabinetmakingMillwork-AS-CA"
+  },
+  "05168": {
+   "sha256": "a61a7f4ead63934d09b094768de14ee6e1ddf7bb918470b9d276ce49beb05012",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ArchitecturalDrafting-AS-CA"
+  },
+  "05169": {
+   "sha256": "0f86dc538861dea07eb5acbd71cd26ea5c52f289493f4fb55870a7494c5b7edf",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/WeldingTechnology-AS-CA"
+  },
+  "05173": {
+   "sha256": "b1074708cea171a5d7a4d1539978898d3d896e0f9b06c47b5012f45f5c7a66b0",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/WastewaterTechnologyEducation-AS-CA"
+  },
+  "05174": {
+   "sha256": "f672a7889ad710374591cd396f5a1b43680dab23a59a4422c28fcdf348836717",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/PictorialArtsPainting-AA"
+  },
+  "05175": {
+   "sha256": "f2f22b1fd1aea20e9e2cbb57ce24dcfdb977a6745913b3bf479e00b70da88784",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Music-AA"
+  },
+  "05177": {
+   "sha256": "46957341fe321f37d00837fe7998ed69f7b4bf648478e6adb9ef795ba604a554",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/TheatreArts-AA"
+  },
+  "05181": {
+   "sha256": "f1a71c7f5d9ac3a5a6cb27118f4e7764a3bd657bedf9d8dd090078ed9a9a10a2",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Photography-AA-CA"
+  },
+  "05189": {
+   "sha256": "5e847cec07c9e8b14de457245f533be99c4635255cc0fe9131b8b3043d8f5534",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/RegisteredDentalAssisting-AS-CA"
+  },
+  "05191": {
+   "sha256": "eb204442656546cc63ed1ce47ef9ed9d880543f86561b7ced85e7bb4e9d2cfe8",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/InteriorDesign-AS"
+  },
+  "05192": {
+   "sha256": "3814d8d6c7275f462cfd32629237ea8bd4675c2df3d18b49dbe849bf877234d8",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/FashionDesign-AS-CA"
+  },
+  "05195": {
+   "sha256": "22fcdccbda7fa3d5b31eda2832937288550630d3f7c7ac9bf15ab8339106c1a1",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/GraphicCommunications-AS-CA"
+  },
+  "05196": {
+   "sha256": "1b442923a3e3f69e92e74adf8b7d0c6577d54aa4a7cbbbb9c7d214f71fbce966",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/SpeechCommunication-AA"
+  },
+  "05198": {
+   "sha256": "f3d1495e428ae1f3e36351a032bb88733d0ac4bda3af9f34c08f7e2729cd7caa",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/LibraryInformationTechnology-AS-CA"
+  },
+  "05199": {
+   "sha256": "0f29d2c19a0e70f0fd5a8df2528053b2cfdad6458bee0adddb7e834f0819074a",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Mathematics-AS"
+  },
+  "05201": {
+   "sha256": "562794a35d086b4d2c72add017b40a326012220c2f49f74e31d90d059aca7c49",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Chemistry-AS"
+  },
+  "05203": {
+   "sha256": "5d321704ebf48f0a4b4d9b434b02ebfb84c8b8aa9662266957fb88a72920ee5e",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Geology-AS"
+  },
+  "05208": {
+   "sha256": "acd66b95671bf6d55735f5a8a1d3632718cdf6aabf947ce8ec7322b1d8eb2db0",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ChildDevelopmentTeacher-AS-CA"
+  },
+  "05209": {
+   "sha256": "efbc8a619b471567b9ada0647142dedd7bdd0de86a65fe14f25a7f61d8f9e9d2",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/AmericanSignLanguageEnglishTranslationInterpretingStudies-AS-CA"
+  },
+  "05211": {
+   "sha256": "c599f75d2f25b8fd3166e9182648d85e79d4c43d323cd8916a787d4ac8075862",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/FireTechnology-General-AS-CA"
+  },
+  "05213": {
+   "sha256": "a50f9f70162ffa73ed6d0a55645da0542bc5423187cb8da94996f61568be8104",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/AmericanIndianStudies-CA"
+  },
+  "05214": {
+   "sha256": "25d2979a48e636f900ada8dc4e308aa1db72ccc69108b21aeb4a11fd1ea7b1d6",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Archaeology-AA"
+  },
+  "05215": {
+   "sha256": "a37e1884c0b76a388ddec16360c1c8fbe9f89f95678f78687a625d781934dac4",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Economics-AA-CA"
+  },
+  "08910": {
+   "sha256": "db38106ad0b04354b17b895904db9dacf27771392d1a4e6719740173ebb3a11f",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Biology-Preprofessional-AS-CA"
+  },
+  "08911": {
+   "sha256": "114777b7e4a390d4b1430faec259f16e17ae148016aba3e3e82c6c66aa3e80a9",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/GeneralBusiness-AS"
+  },
+  "08918": {
+   "sha256": "c5c2d048df37d89168446a7d18143a91b13939204dcfe681525fa28fee35b9bc",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/MedicalOfficeSpecialist-AS-CA"
+  },
+  "08921": {
+   "sha256": "f7290c9e3c33b987b13605bc0734740f77cdf665e9e5593b442512dec443d8be",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/CinemaStudies-AA"
+  },
+  "08922": {
+   "sha256": "0795d275d7657f0509e7ca661ec4afda68418030be8d5ef447fe382127353fc8",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/InformationTechnology-AS-CA"
+  },
+  "08923": {
+   "sha256": "56677121ab6d3eb671292d8419fb63773ff8fd37c63d2c36255b2c105bd10a6a",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/AdultFitnessHealth-CA"
+  },
+  "08929": {
+   "sha256": "80b3f5646ec585642f3fc1b2bb7ea3ae9584c72baa21a5011e73ac941319e8c0",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Apprenticeship-Carpentry-AS-CA"
+  },
+  "08933": {
+   "sha256": "41db4bb82b0b2509b20aa791e611bec0237a10c56ba024098cd98efd5f230cc4",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/DraftingDesignCADDCAMTechnology-AS-CA"
+  },
+  "08935": {
+   "sha256": "6e03e9e5f0c8b85de9db5b7a380cb3e840ed6ce244ee8951e553d7805244b545",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/MechanicalEngineeringDraftingDesignTechnology-AS-CA"
+  },
+  "08936": {
+   "sha256": "419c864949d2619f750bdc646fde4c858fbed6fb8238619d73d838b12c751b1b",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ElectricalEngineeringDraftingDesignTechnology-AS-CA"
+  },
+  "08937": {
+   "sha256": "50769d74ab6203d48fbe8e13d448a606d913b774786cee51986691b1846597f0",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/WaterTechnologyEducation-AS-CA"
+  },
+  "08938": {
+   "sha256": "af4946165976389f8263540108c804e5367e22a2a777de110c160916a9473f78",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Three-DimensionalArtsSculpture-AA"
+  },
+  "08939": {
+   "sha256": "04b7ec40aff580bb1a0900923093620db97015a9a5f230b1e7f8731e955f4f66",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Three-DimensionalArtsCeramics-AA"
+  },
+  "08941": {
+   "sha256": "08c0748e6c164b2ec4b81285987733a1aa07a9ea3fdaeb1617011ea43e879a43",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Three-DimensionalArts-JewelryMetalsmithing-AA"
+  },
+  "08942": {
+   "sha256": "a84014d189dea46328cd81f19df38d557c0af9960b39aa839c3dbca9cc6f5a85",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Illustration-AS"
+  },
+  "08943": {
+   "sha256": "5bf7c4a5cd6288928a1b2991a7f0905fcc2a4fdf7ca88b2d07e4ada4a275f0cf",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/GraphicDesign-AS"
+  },
+  "08944": {
+   "sha256": "7b4af0b9b1d1f4c7f39e0307528337cd46b7e8f922720578e5428361a3c4742d",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ScreenPrinting-AS-CA"
+  },
+  "08945": {
+   "sha256": "3ea0f27e2f0be0450c6869a52adb6beb333f23fb73ce6c5a10198987b3b9bdbc",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/InteractiveMediaDesignEmphasisin3DModelingAnimation-AS-CA"
+  },
+  "08947": {
+   "sha256": "67cd0a2e96b4691671e5af9360bcbddff82157d1aa9b2b7c7adbac5bf8671421",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ParamedicTraining-AS-CA"
+  },
+  "08949": {
+   "sha256": "e2ee0a18a69ff2388fab13dc46ef0d327dbc9bb4e3ee0f14db82d412cb003896",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/FashionMerchandising-AS-CA"
+  },
+  "08956": {
+   "sha256": "8074c30a36f88a98e2b5a903c62d2a559bc4b2c2ee36ac9c845d634299b7a0a5",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/BasicPoliceAcademy-CA"
+  },
+  "08959": {
+   "sha256": "3cee1298c89a4971ccb8d780906407618671508d4ce6fc58a8a7c519699f6ed0",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/GenderWomen-sStudies-AA"
+  },
+  "10875": {
+   "sha256": "5f679233e7d08678e9e7d1c056866186fa548612160b74400605d6eb5d245719",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Three-DimensionalArtsCrafts-AA"
+  },
+  "10876": {
+   "sha256": "548eec41d5ba33e5753340cb8fb56929abfd3644dfa021703502f28485020f33",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Three-DimensionalArtsGlass-AA"
+  },
+  "10883": {
+   "sha256": "f322cb44a47ac133ccfdf528aa61baffdf7f03667437784b0d7769147f465193",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Apprenticeship-DrywallLather-AS-CA"
+  },
+  "10886": {
+   "sha256": "5eb195e2beed935e032d45887a32e76b432ed455610c5c8819ca6587d418af98",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/MultimediaDesign-AS-CA"
+  },
+  "10887": {
+   "sha256": "9877a499542fde0250c5d98dad2c55a8f818c60dfdddfe4649e9636419edb999",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ArchaeologicalFieldTechnician-CA"
+  },
+  "12001": {
+   "sha256": "61307ccd11ff3961640dd0731d79ae11f4667884ae1e903920fea852ad1967f9",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/DigitalImaging-AS-CA"
+  },
+  "12012": {
+   "sha256": "daf950c37a093ca8498b2c50e2d8b65a2620fea45ed2319a33aab21e145abcca",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/WebFrontEndDesign-AS-CA"
+  },
+  "12060": {
+   "sha256": "f5df2fb2a9e9cd5869df3c96c87acd199f43bf3345de45d4decf4a027d6d23aa",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/GeneralStudiesEmphasisinArtsHumanities-AA"
+  },
+  "12288": {
+   "sha256": "334c03a33726832f29f419e88d28f8654f18200c3af06c08ca139ab26f53e11b",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/RetailManagement-CA"
+  },
+  "12728": {
+   "sha256": "077768486cf48e5f0de1acbdf705c2697a053961802de53cecc2d216a1c812c6",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/DigitalVideo-AS-CA"
+  },
+  "14779": {
+   "sha256": "3577962439affff985c9e717c7b55511ba88dcd33bc8e9960bd30d719aeec615",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/GeneralStudiesEmphasisinScienceMathematics-AS"
+  },
+  "14780": {
+   "sha256": "d5a144f93ecd740a6cd02990e2b2c7b0b809dbf04cea7514a68a47af2345e349",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/GeneralStudiesEmphasisinSocialBehavioralSciences-AA"
+  },
+  "15469": {
+   "sha256": "6685db97759dbc6ea94af45b41e3a42b6cd8238eede961bc84f2844f47853e9a",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/NewMediaCompositingAuthoringDistribution-AS-CA"
+  },
+  "15493": {
+   "sha256": "3c7998988e7c818b77946f52085e9cd6ebc7b821df7ba2edb33bb83eb21302af",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Apprenticeship-SoundTechnician-AS-CA"
+  },
+  "16603": {
+   "sha256": "ceea17110e9e5b0561909949b21b05577010f7383f4338b12975a02f4687d197",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ComputerNetworkAdministrationEmphasisCisco-AS-CA"
+  },
+  "16604": {
+   "sha256": "1b8047b6e731d3c3c406730448f281caef5699d5470c536a485da8ee0156a28b",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ComputerNetworkAdministrationEmphasisMicrosoft-AS-CA"
+  },
+  "16648": {
+   "sha256": "239c0ffb71a57d82aba0207051300c01da0cdcf74cd92ea0e5a52505bda9787d",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/English-AA"
+  },
+  "16854": {
+   "sha256": "97173b2f203d835974cd93689032912b0ca6b97511d9c4cc8801d5fa2717624c",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/AdministrationJustice-General-AS"
+  },
+  "16857": {
+   "sha256": "f0c5c6202a90d301201a983ed61b95a7e2ba362fbf796456716a2273a7a9e434",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/FireTechnology-EmergencyManagement-AS-CA"
+  },
+  "16889": {
+   "sha256": "60f430859d4e01563d24bf18607f5d1af67921f5cc1374300fd80ca6411f6a80",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Apprenticeship-AcousticalInstaller-AS-CA"
+  },
+  "16969": {
+   "sha256": "a6987989397cddd882c0d1297dea2952e003e288669de766b82ab4dffe714c69",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Apprenticeship-InsideWireman-AS-CA"
+  },
+  "17287": {
+   "sha256": "d7f0e38c0c557237b7f25858caad9935687bec1844b1a734518a25a825dd5853",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/French-AA-CA"
+  },
+  "17289": {
+   "sha256": "9bdfdd33be110ac66e5f3308bccac39e0e783dfd1d3b9ac3b071153993827b84",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/AlcoholOtherDrugStudies-AS-CA"
+  },
+  "17591": {
+   "sha256": "367c8b4344fd491a1fbe2cc3105c636b79fdf1a6c15ec7717c84cc9359037f52",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Apprenticeship-Plasterer-AS-CA"
+  },
+  "18662": {
+   "sha256": "ceea17110e9e5b0561909949b21b05577010f7383f4338b12975a02f4687d197",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ComputerNetworkAdministrationEmphasisCisco-AS-CA"
+  },
+  "18663": {
+   "sha256": "1b8047b6e731d3c3c406730448f281caef5699d5470c536a485da8ee0156a28b",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ComputerNetworkAdministrationEmphasisMicrosoft-AS-CA"
+  },
+  "18722": {
+   "sha256": "5f41752472494da6ae97d50f03385b8fce07abbf9379db3f1621ce679bdc5692",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ChildDevelopmentAdministration-AS-CA"
+  },
+  "18723": {
+   "sha256": "5f41752472494da6ae97d50f03385b8fce07abbf9379db3f1621ce679bdc5692",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ChildDevelopmentAdministration-AS-CA"
+  },
+  "18724": {
+   "sha256": "d4e58ff965c5f5e9d3e3de98a6dc024e945763ffa71865cda441063ed020fb90",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ChildDevelopmentMasterTeacherInfantToddler-AS-CA"
+  },
+  "18899": {
+   "sha256": "67bd2f0b5594d8113477d5ada60b782d43ea7df0d2c1a4b7ac8077e281b3efd0",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ComputerScienceEmphasisinVideoGaming-AS-CA"
+  },
+  "18900": {
+   "sha256": "67bd2f0b5594d8113477d5ada60b782d43ea7df0d2c1a4b7ac8077e281b3efd0",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ComputerScienceEmphasisinVideoGaming-AS-CA"
+  },
+  "19779": {
+   "sha256": "a5a81a85ef553d7db9c13a5e0a51d8abbb1d3052e1d1991102604675c1da801f",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/UniversityStudiesElementaryEducationPreparation-AA"
+  },
+  "19780": {
+   "sha256": "2e83f88520ff107851a26038aba10985efbf9579e0ef39bf6e270672e8f361ca",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/UniversityStudiesEmphasisinArtsHumanities-AA"
+  },
+  "19781": {
+   "sha256": "919a63cbb627be0642138a34cf8e0ba203dc7da20bbe23776f9e54a906686cac",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/UniversityStudiesEmphasisinHealthFitness-AS"
+  },
+  "19783": {
+   "sha256": "4e7886c78e0f67dc366813e28809302063fe40973e7cb42a63429fc44cac059d",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/UniversityStudiesEmphasisinScientificStudies-AS"
+  },
+  "19785": {
+   "sha256": "4c35875c42a207bda421a2410e1eaf02b4a45d7e3b19c9e202002277ac3c2609",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/UniversityStudiesEmphasisinSocialSciences-AA"
+  },
+  "22487": {
+   "sha256": "db38106ad0b04354b17b895904db9dacf27771392d1a4e6719740173ebb3a11f",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Biology-Preprofessional-AS-CA"
+  },
+  "22488": {
+   "sha256": "7cb656ad26f8ae83ba0c81db4e3e04df27268eb541a89a5705b01ed28a9ff54f",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Accounting-AS-CA"
+  },
+  "22493": {
+   "sha256": "85f6788f87fd6df7f50f13aa8515619d4fe7cc3c5f10ee73fd972c7e145ed802",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/RealEstateBrokerLicensePreparation-AS-CA"
+  },
+  "22496": {
+   "sha256": "0f5b49141b1b00f1019acc3a43d24ddefc6df5a4ede318e51e7586257bf03aed",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/AdministrativeAssistant-AS-CA"
+  },
+  "22500": {
+   "sha256": "c5c2d048df37d89168446a7d18143a91b13939204dcfe681525fa28fee35b9bc",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/MedicalOfficeSpecialist-AS-CA"
+  },
+  "22502": {
+   "sha256": "101925a55eeaa239d272cfeda89bb2d5bf0a140f8fdb5d4d8cbdd9d8dd34acf3",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/MultimediaJournalism-CA"
+  },
+  "22503": {
+   "sha256": "c0a7cf9788a29939ffe8921cdb058cda8534e49bab989a18bcf408460575ff0f",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/RadioTelevision-AA-CA"
+  },
+  "22505": {
+   "sha256": "077768486cf48e5f0de1acbdf705c2697a053961802de53cecc2d216a1c812c6",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/DigitalVideo-AS-CA"
+  },
+  "22506": {
+   "sha256": "5eb195e2beed935e032d45887a32e76b432ed455610c5c8819ca6587d418af98",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/MultimediaDesign-AS-CA"
+  },
+  "22507": {
+   "sha256": "6685db97759dbc6ea94af45b41e3a42b6cd8238eede961bc84f2844f47853e9a",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/NewMediaCompositingAuthoringDistribution-AS-CA"
+  },
+  "22509": {
+   "sha256": "3ea0f27e2f0be0450c6869a52adb6beb333f23fb73ce6c5a10198987b3b9bdbc",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/InteractiveMediaDesignEmphasisin3DModelingAnimation-AS-CA"
+  },
+  "22510": {
+   "sha256": "22fcdccbda7fa3d5b31eda2832937288550630d3f7c7ac9bf15ab8339106c1a1",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/GraphicCommunications-AS-CA"
+  },
+  "22511": {
+   "sha256": "61307ccd11ff3961640dd0731d79ae11f4667884ae1e903920fea852ad1967f9",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/DigitalImaging-AS-CA"
+  },
+  "22512": {
+   "sha256": "daf950c37a093ca8498b2c50e2d8b65a2620fea45ed2319a33aab21e145abcca",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/WebFrontEndDesign-AS-CA"
+  },
+  "22513": {
+   "sha256": "0795d275d7657f0509e7ca661ec4afda68418030be8d5ef447fe382127353fc8",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/InformationTechnology-AS-CA"
+  },
+  "22514": {
+   "sha256": "6ea8e122ae2c63f14b256efd79ae2436b26b6b39b4d97421575ede0bed8e4b27",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ComputerScience-AS-CA"
+  },
+  "22518": {
+   "sha256": "efbc8a619b471567b9ada0647142dedd7bdd0de86a65fe14f25a7f61d8f9e9d2",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/AmericanSignLanguageEnglishTranslationInterpretingStudies-AS-CA"
+  },
+  "22523": {
+   "sha256": "50f5411f34504e433fd90e6d9f7c5aff6b9cef83571fea6c99adc3d11a054dfa",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/DieselTechnology-AS-CA"
+  },
+  "22527": {
+   "sha256": "d86587a9290dc07397b0d41466ad1b743799ba63c9c747f42b84156211b323cd",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/AutoCollisionRepair-AS-CA"
+  },
+  "22528": {
+   "sha256": "80b3f5646ec585642f3fc1b2bb7ea3ae9584c72baa21a5011e73ac941319e8c0",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Apprenticeship-Carpentry-AS-CA"
+  },
+  "22530": {
+   "sha256": "a6987989397cddd882c0d1297dea2952e003e288669de766b82ab4dffe714c69",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Apprenticeship-InsideWireman-AS-CA"
+  },
+  "22533": {
+   "sha256": "3c7998988e7c818b77946f52085e9cd6ebc7b821df7ba2edb33bb83eb21302af",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Apprenticeship-SoundTechnician-AS-CA"
+  },
+  "22535": {
+   "sha256": "67e78ba7893a74c3485deb950c8a6a1b02d96470e2c9d64e51a26dfb077d5a43",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/CabinetmakingMillwork-AS-CA"
+  },
+  "22537": {
+   "sha256": "f322cb44a47ac133ccfdf528aa61baffdf7f03667437784b0d7769147f465193",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Apprenticeship-DrywallLather-AS-CA"
+  },
+  "22538": {
+   "sha256": "367c8b4344fd491a1fbe2cc3105c636b79fdf1a6c15ec7717c84cc9359037f52",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Apprenticeship-Plasterer-AS-CA"
+  },
+  "22539": {
+   "sha256": "60f430859d4e01563d24bf18607f5d1af67921f5cc1374300fd80ca6411f6a80",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Apprenticeship-AcousticalInstaller-AS-CA"
+  },
+  "22540": {
+   "sha256": "41db4bb82b0b2509b20aa791e611bec0237a10c56ba024098cd98efd5f230cc4",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/DraftingDesignCADDCAMTechnology-AS-CA"
+  },
+  "22542": {
+   "sha256": "6e03e9e5f0c8b85de9db5b7a380cb3e840ed6ce244ee8951e553d7805244b545",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/MechanicalEngineeringDraftingDesignTechnology-AS-CA"
+  },
+  "22543": {
+   "sha256": "a61a7f4ead63934d09b094768de14ee6e1ddf7bb918470b9d276ce49beb05012",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ArchitecturalDrafting-AS-CA"
+  },
+  "22544": {
+   "sha256": "419c864949d2619f750bdc646fde4c858fbed6fb8238619d73d838b12c751b1b",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ElectricalEngineeringDraftingDesignTechnology-AS-CA"
+  },
+  "22545": {
+   "sha256": "9b3587418957be0d880a6769f3be5c580fbaa777f23ba2199284e0327e07bb09",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Apprenticeship-SheetMetal-AS-CA"
+  },
+  "22546": {
+   "sha256": "0f86dc538861dea07eb5acbd71cd26ea5c52f289493f4fb55870a7494c5b7edf",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/WeldingTechnology-AS-CA"
+  },
+  "22548": {
+   "sha256": "b1074708cea171a5d7a4d1539978898d3d896e0f9b06c47b5012f45f5c7a66b0",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/WastewaterTechnologyEducation-AS-CA"
+  },
+  "22551": {
+   "sha256": "f1a71c7f5d9ac3a5a6cb27118f4e7764a3bd657bedf9d8dd090078ed9a9a10a2",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Photography-AA-CA"
+  },
+  "22552": {
+   "sha256": "7b4af0b9b1d1f4c7f39e0307528337cd46b7e8f922720578e5428361a3c4742d",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ScreenPrinting-AS-CA"
+  },
+  "22553": {
+   "sha256": "d7f0e38c0c557237b7f25858caad9935687bec1844b1a734518a25a825dd5853",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/French-AA-CA"
+  },
+  "22556": {
+   "sha256": "5e847cec07c9e8b14de457245f533be99c4635255cc0fe9131b8b3043d8f5534",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/RegisteredDentalAssisting-AS-CA"
+  },
+  "22557": {
+   "sha256": "67cd0a2e96b4691671e5af9360bcbddff82157d1aa9b2b7c7adbac5bf8671421",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ParamedicTraining-AS-CA"
+  },
+  "22559": {
+   "sha256": "83776fb934b42268da0d4a395dcd78e01647cb17d4f30e8856906a81a71b19e7",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/InteriorDesign-CA"
+  },
+  "22562": {
+   "sha256": "acd66b95671bf6d55735f5a8a1d3632718cdf6aabf947ce8ec7322b1d8eb2db0",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ChildDevelopmentTeacher-AS-CA"
+  },
+  "22565": {
+   "sha256": "f3d1495e428ae1f3e36351a032bb88733d0ac4bda3af9f34c08f7e2729cd7caa",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/LibraryInformationTechnology-AS-CA"
+  },
+  "22567": {
+   "sha256": "528a8255f3caa5b3d2d75574afd59332df26a5ca8f4dc27beedea14c25a3070c",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Astronomy-CA"
+  },
+  "22571": {
+   "sha256": "9bdfdd33be110ac66e5f3308bccac39e0e783dfd1d3b9ac3b071153993827b84",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/AlcoholOtherDrugStudies-AS-CA"
+  },
+  "22572": {
+   "sha256": "c599f75d2f25b8fd3166e9182648d85e79d4c43d323cd8916a787d4ac8075862",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/FireTechnology-General-AS-CA"
+  },
+  "22573": {
+   "sha256": "f0c5c6202a90d301201a983ed61b95a7e2ba362fbf796456716a2273a7a9e434",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/FireTechnology-EmergencyManagement-AS-CA"
+  },
+  "22574": {
+   "sha256": "a37e1884c0b76a388ddec16360c1c8fbe9f89f95678f78687a625d781934dac4",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Economics-AA-CA"
+  },
+  "24044": {
+   "sha256": "f223654f288c9d4fae135e58b6d4332cd568bdcd300a6879fac0878a42f52465",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/NoncreditPrograms/Alphabetical/EnglishasaSecondLanguage-CertificateCompletion"
+  },
+  "24440": {
+   "sha256": "8efb780729dfcf5b898adc21b40e64f597e86eff7edfabb1b3dea7fce2970840",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/NoncreditPrograms/Alphabetical/AdultBasicEducation-CertificateCompletion"
+  },
+  "30040": {
+   "sha256": "8b0d9a4fd177c2ef5dd0750f00f07e5cffaa7416f54d2642fc147038e69e86f5",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/AdvancedGeographicInformationSystems-AS-CA"
+  },
+  "30041": {
+   "sha256": "8b0d9a4fd177c2ef5dd0750f00f07e5cffaa7416f54d2642fc147038e69e86f5",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/AdvancedGeographicInformationSystems-AS-CA"
+  },
+  "30573": {
+   "sha256": "fdb21f222f4a2e93f940e232cf9b03c181474a91d37bf139729762734570c7e5",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Architecture-AS-CA"
+  },
+  "30574": {
+   "sha256": "fdb21f222f4a2e93f940e232cf9b03c181474a91d37bf139729762734570c7e5",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Architecture-AS-CA"
+  },
+  "30605": {
+   "sha256": "6717a1e5b586f26a8d4149682aee1ee9e370a1b1170fb4e9af10b25e337840b0",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Sociology-AAT"
+  },
+  "30736": {
+   "sha256": "9a8966432ff3f5929280f5a273ca24ba0681ae05ad2c15d8d0b7822192daab87",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Psychology-AAT"
+  },
+  "31228": {
+   "sha256": "cf9de71c817c79cc649687633b64cbfaf96b5042e7902bae0c2363e150ee9c1e",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/E-Marketing-AS-CA"
+  },
+  "31243": {
+   "sha256": "cf9de71c817c79cc649687633b64cbfaf96b5042e7902bae0c2363e150ee9c1e",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/E-Marketing-AS-CA"
+  },
+  "31312": {
+   "sha256": "2446881bee2ad9930cea9526f859c42dac69a12550dcc29f529fba7aaf331006",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/DanceEmphasisinWorldDance-AA-CA"
+  },
+  "31315": {
+   "sha256": "223a1f04fbbd51e464ea9739b6ca07c56f7de7da36f78097b6f835aa5e4aa9e5",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/DanceEmphasisinGeneralDance-AA-CA"
+  },
+  "31322": {
+   "sha256": "4a1b3fc5ac059d57b3268f251b3d745dc9fc936896985387d0649ef3cc0a4a0e",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/DanceEmphasisinEuro-WesternDance-AA-CA"
+  },
+  "31369": {
+   "sha256": "223a1f04fbbd51e464ea9739b6ca07c56f7de7da36f78097b6f835aa5e4aa9e5",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/DanceEmphasisinGeneralDance-AA-CA"
+  },
+  "31370": {
+   "sha256": "2446881bee2ad9930cea9526f859c42dac69a12550dcc29f529fba7aaf331006",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/DanceEmphasisinWorldDance-AA-CA"
+  },
+  "31377": {
+   "sha256": "4a1b3fc5ac059d57b3268f251b3d745dc9fc936896985387d0649ef3cc0a4a0e",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/DanceEmphasisinEuro-WesternDance-AA-CA"
+  },
+  "31383": {
+   "sha256": "e05047421c8ca93e695a326a720dae676ba1e386c9b8a3d935973d73973e8ade",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/33486"
+  },
+  "31621": {
+   "sha256": "999f74cfdf99b381ecc20b25ab817d31f01f58bcb510c249d5d4b53a6b14fae4",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/LatheTurningTechnology-AS-CA"
+  },
+  "31622": {
+   "sha256": "999f74cfdf99b381ecc20b25ab817d31f01f58bcb510c249d5d4b53a6b14fae4",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/LatheTurningTechnology-AS-CA"
+  },
+  "31627": {
+   "sha256": "eb21aae42740d927eae5090baf6cdd7474fa36fdc6aa3e875c23942e32eaa3b2",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/WoodworkingSkillsTechnology-AS-CA"
+  },
+  "31630": {
+   "sha256": "337d6585d756e645ad074b19601842c9c45d13552bac1b15212f71a8bb94f7a4",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/CaseFurnitureConstructionManufacturing-AS-CA"
+  },
+  "31632": {
+   "sha256": "9506a7635535fc04138326e48b4f50e09dca671ec8d1d5dae7ce19d70f1c2382",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/TableChairManufacturing-AS-CA"
+  },
+  "31633": {
+   "sha256": "6c20794fff922cc62e1c8d2678b989417e77cc08a82b8dcd6ab9149c78fb6bce",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/GuitarMakingTechnology-AS-CA"
+  },
+  "31634": {
+   "sha256": "1118aa4e57068f97e4934907f09319c8aa07c434749467277cf6eac715d7625f",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/VeneeringTechnology-AS-CA"
+  },
+  "31639": {
+   "sha256": "337d6585d756e645ad074b19601842c9c45d13552bac1b15212f71a8bb94f7a4",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/CaseFurnitureConstructionManufacturing-AS-CA"
+  },
+  "31642": {
+   "sha256": "9506a7635535fc04138326e48b4f50e09dca671ec8d1d5dae7ce19d70f1c2382",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/TableChairManufacturing-AS-CA"
+  },
+  "31643": {
+   "sha256": "6c20794fff922cc62e1c8d2678b989417e77cc08a82b8dcd6ab9149c78fb6bce",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/GuitarMakingTechnology-AS-CA"
+  },
+  "31646": {
+   "sha256": "1118aa4e57068f97e4934907f09319c8aa07c434749467277cf6eac715d7625f",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/VeneeringTechnology-AS-CA"
+  },
+  "31649": {
+   "sha256": "eb21aae42740d927eae5090baf6cdd7474fa36fdc6aa3e875c23942e32eaa3b2",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/WoodworkingSkillsTechnology-AS-CA"
+  },
+  "31979": {
+   "sha256": "68f657472ecdd16853d688e10d7234326b48946668e8d64fa520c7f6da6b6ba0",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/FireAcademy-CA"
+  },
+  "32058": {
+   "sha256": "66e2ed77b0c7182da2805210a8bdc40ebdf99369d2d62333826c07ac50af4b61",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/BusinessAdministrationAS-T20-AssociateinScience-Transfer-AST"
+  },
+  "32059": {
+   "sha256": "37febacf2934a8b3cf3366e9554acde92e06c62a8892dec30e7ccda563fe9aca",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/EarlyChildhoodEducation-AST"
+  },
+  "32070": {
+   "sha256": "91f3a48737216ea42dec517fb4904e200514c803b37c8ccfa96be116d732d36f",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Journalism-AAT"
+  },
+  "32310": {
+   "sha256": "e318d115187cfd0d1d3ba07fb634958827899a2699b38fec8d6d67702107c7c7",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/TheatreArts-AAT"
+  },
+  "32326": {
+   "sha256": "18a98eb320ebdfab844da17ee3fed089c04316cd5620c6a309c28db54dc2ad17",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/FashionVisualMerchandising-AS-CA"
+  },
+  "32437": {
+   "sha256": "e8ea68fa38ce9017e8710fcd65076be0bdda1d53bc3bb4f946eb99b671afcdb3",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Geology-AST"
+  },
+  "32535": {
+   "sha256": "2e9a44bd6e20f00e7f6946263f916aa58f7be804fb52352e3c4ba84578375e39",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Geography-AAT"
+  },
+  "32548": {
+   "sha256": "18a98eb320ebdfab844da17ee3fed089c04316cd5620c6a309c28db54dc2ad17",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/FashionVisualMerchandising-AS-CA"
+  },
+  "32601": {
+   "sha256": "e2ee0a18a69ff2388fab13dc46ef0d327dbc9bb4e3ee0f14db82d412cb003896",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/FashionMerchandising-AS-CA"
+  },
+  "32940": {
+   "sha256": "c74e0e18a257cff2f282024bfa985b6bd01222802b5936433945cecb08864253",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/AdministrationJustice-AST"
+  },
+  "32969": {
+   "sha256": "1844962de37f731e23a87bd0e84cfb9dc5c364934899b3de6e26d059bb8ece4a",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/English-AAT"
+  },
+  "33248": {
+   "sha256": "3814d8d6c7275f462cfd32629237ea8bd4675c2df3d18b49dbe849bf877234d8",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/FashionDesign-AS-CA"
+  },
+  "33389": {
+   "sha256": "ca6077502451bcdfd0799f97eb60feb2b392737853683bad2a67e224f192d3d7",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Philosophy-AAT"
+  },
+  "33736": {
+   "sha256": "9c847572b87e65e8bb25460a653a19df3c665b8cbf2fdc8ef74b9dd3c479af16",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/WoodworkingFundamentals-CA"
+  },
+  "33767": {
+   "sha256": "30e4a74f35151d83590b118026e9f2e67f93ffc8d837e810e9542a61adab1f5f",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/CISDataAnalytics-AS-CA"
+  },
+  "33775": {
+   "sha256": "3f74375fed07493a22092ad295388ffc8c53663ddc72998d2ab43e9efa792e55",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ManagementInformationSystems-AS-CA"
+  },
+  "33808": {
+   "sha256": "3f74375fed07493a22092ad295388ffc8c53663ddc72998d2ab43e9efa792e55",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ManagementInformationSystems-AS-CA"
+  },
+  "33826": {
+   "sha256": "b66a8f75a2f84fd3da37b144b3024347ef290683e41b394099fa2a055fdd9b82",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Spanish-AAT"
+  },
+  "33835": {
+   "sha256": "30e4a74f35151d83590b118026e9f2e67f93ffc8d837e810e9542a61adab1f5f",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/CISDataAnalytics-AS-CA"
+  },
+  "33884": {
+   "sha256": "d31f4212ac22803129af49676bf24b2052faf248d34a70729dfe0bd2e3e2783a",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Kinesiology-AAT"
+  },
+  "35206": {
+   "sha256": "d1585f95e86db0f37515d9c33eadd4effe63633e9b44123945490d383762700b",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Economics-AAT"
+  },
+  "35238": {
+   "sha256": "92df4243342e4808f148c67cb3496a5bcb18f4b789814859e28e475807d3f8af",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/SocialMedia-CA"
+  },
+  "35243": {
+   "sha256": "952cdab735b36b6439565d7e9dbbbb2d613e670b0cad7f02443e2ba89b1f71dd",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/StudioArts-AAT"
+  },
+  "35247": {
+   "sha256": "212061b1e09b024efdef4f32183def5992a9596af260286c8f60395b771a512a",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/CommunicationStudies2-0_AAT"
+  },
+  "35390": {
+   "sha256": "dec04e2eb8c65716eda5328342f83bf9309b58ceb3394a989972e773b9cb178b",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ArtHistory-AAT"
+  },
+  "35560": {
+   "sha256": "659b2ab43ece5378e5a547f4d4046accbaff2f0a4839e88ec2b2f0e55bc1a66f",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Biology-AST"
+  },
+  "35609": {
+   "sha256": "f314d6e936cdfefe77538ed5f9573205754750e258d816af4507c524d98cbc43",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Music-AAT"
+  },
+  "35851": {
+   "sha256": "14c58dcf3278af148b49bb14105f924d7621ee62c381fc5b74fdafd2aa6c3f80",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ChildAdolescentDevelopment-AAT"
+  },
+  "35889": {
+   "sha256": "11e716ae814870084eb2092effcf1bdca527cffb69c3d4f42beb7404ed9b45a3",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/NutritionDietetics-AST"
+  },
+  "36200": {
+   "sha256": "05a68f109569caf8607e406a7729528cf91f0b80e9bf9d9e9257701c644ca869",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/History-AAT"
+  },
+  "36232": {
+   "sha256": "ba4e186c7e5ccbd07d6f58b04602f692baa0c6d359e4958224bd8dce4e8f15a3",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/DroneOperations-CA"
+  },
+  "36577": {
+   "sha256": "96fd89e7e8324bebc49c7ae1177aef610bc66af96c523a82dd6011c0f4e027f0",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/AirConditioningHeatingRefrigerationEntryEmploymentReady-CP"
+  },
+  "36578": {
+   "sha256": "16cfaf4366224924c947b2b3f9bed01f0d8eb21453fec83a0629c13ad9720d2b",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/AirConditioningHeatingRefrigeration-AS"
+  },
+  "36757": {
+   "sha256": "54f690cb711a1e6cb06b7af35c7ed4e8ef8206767fad7e09d0ea4c1d9b4f28be",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/German-AA-CA"
+  },
+  "36758": {
+   "sha256": "54f690cb711a1e6cb06b7af35c7ed4e8ef8206767fad7e09d0ea4c1d9b4f28be",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/German-AA-CA"
+  },
+  "36764": {
+   "sha256": "e245a8e09e3566dfcd0e38c97687d1fb2e064872fe3d73d5fe70c68825ee31c3",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Apprenticeship-IntelligentTransportationSystems-AS-CA"
+  },
+  "36765": {
+   "sha256": "e245a8e09e3566dfcd0e38c97687d1fb2e064872fe3d73d5fe70c68825ee31c3",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Apprenticeship-IntelligentTransportationSystems-AS-CA"
+  },
+  "36766": {
+   "sha256": "7d01c44488850107f39fb369fc9ad070f11f6168160c5153b72167b004657ff7",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Italian-AA-CA"
+  },
+  "36767": {
+   "sha256": "7d01c44488850107f39fb369fc9ad070f11f6168160c5153b72167b004657ff7",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Italian-AA-CA"
+  },
+  "36779": {
+   "sha256": "798037c28d99a35748c734248609cc7602f9b298cc5161a6b5ba25916a451693",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/DroneApplicationsTechnologies-AS"
+  },
+  "36802": {
+   "sha256": "dad5ab2152adee6c02d8446f274953d02acb5e8398d81b476058b91ef93a6754",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/NoncreditPrograms/Alphabetical/Pre-Apprenticeship-CertificateCompetency"
+  },
+  "36862": {
+   "sha256": "faa6d7cf43051add714a5661076a7c3ff266e5d6b0d591c273699be67bba2bd6",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Spanish-CA"
+  },
+  "36886": {
+   "sha256": "67f42ff9488df775d7bac76e41421a45093109d232fdeac10d578a385492f59c",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/NoncreditPrograms/Alphabetical/MedicalProfessionsPrep-CertificateCompetency"
+  },
+  "37176": {
+   "sha256": "206822a5eb68890e49a0b691fdabd0456954c2193e9d37e6f965a3a373724eb6",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/DeafStudies-AA"
+  },
+  "37197": {
+   "sha256": "07f4b80c4fdf42ebead0e43bb14cf24716b837859830c745b8311bfc1f28b4c7",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/FilmTelevisionElectronicMedia-AST"
+  },
+  "37466": {
+   "sha256": "64865fa2dee54002d90c5d8af293d572721baa53faa401f2dd7b95231b9465c3",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Cybersecurity-AS"
+  },
+  "37476": {
+   "sha256": "058080090d3182d91ba002bb0625c028581c40d624ab2d909317e0c3b737e087",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Japanese-AA-CA"
+  },
+  "37516": {
+   "sha256": "058080090d3182d91ba002bb0625c028581c40d624ab2d909317e0c3b737e087",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Japanese-AA-CA"
+  },
+  "37836": {
+   "sha256": "1b8fa61e7a43e8a78b4a4c51e423fd70598cf490397a2ed941fc9dc33f06d54b",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/NoncreditPrograms/Alphabetical/ProjectManagement-CertificateCompetency"
+  },
+  "37894": {
+   "sha256": "3a076d23477a76cd9482e24883329074d7561260945e0280ef27564fceef98be",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/MusicalTheatrePreparation-CA"
+  },
+  "38596": {
+   "sha256": "84fedb386dd6f2530ef24d5044ea940f39423869a1e50b8507ec731631779482",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/LawPublicPolicySociety-AAT"
+  },
+  "39034": {
+   "sha256": "e34fe2138cf374bb38a6d2c743843dfbcab77ed83e329651f0a4efb8c3b47a30",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/NoncreditPrograms/Alphabetical/ComputerSkillsESL-CertificateCompletion"
+  },
+  "39035": {
+   "sha256": "9ce8f69c4def15e4d73ef953248c7723b25a96474d41dd564399bf930d2a7794",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/NoncreditPrograms/Alphabetical/SpeakingSkillsESL-CertificateCompletion"
+  },
+  "39036": {
+   "sha256": "859189e32051cc0ce36001e4809005248ab6d14870e7880ef03530485dabca1a",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/NoncreditPrograms/Alphabetical/GrammarSkillsESL-CertificateCompletion"
+  },
+  "39195": {
+   "sha256": "beb3874b54f3cdaf8073445be18f93f7b36e6dc385f0c35b9194b9a332082df4",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/NoncreditPrograms/Alphabetical/CollegePreparation-CertificateCompetency"
+  },
+  "39437": {
+   "sha256": "1c2c7d60fab4a47fe53017301e222c72d83b291b257b6adc547f6530d8851f4f",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/PoliticalScience-AAT"
+  },
+  "39487": {
+   "sha256": "1465fb66d46914eeb0895444f518efcd560cf9fb6ac8fcd204371ba65862271e",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/NoncreditPrograms/Alphabetical/ConversationSkillsESL-CertificateCompletion"
+  },
+  "39672": {
+   "sha256": "b29f75218e98237682116a815cd37ea791b7ab93af3dc8559e6c3ea70ef157de",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/EnvironmentalStudies-CA"
+  },
+  "39739": {
+   "sha256": "c8b8ca3c3a017ae17d3ce8947d630313f22cda9d44082e3a2aad0b1cec9fb6cb",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/MilitaryLeadership-AS-CA"
+  },
+  "39740": {
+   "sha256": "c8b8ca3c3a017ae17d3ce8947d630313f22cda9d44082e3a2aad0b1cec9fb6cb",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/MilitaryLeadership-AS-CA"
+  },
+  "39850": {
+   "sha256": "25aeda7fa035e601d74bbfe93eb03cb4b1df257a074ef58b2f2637ffa5148c1c",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Pre-AlliedHealth-AS-CA"
+  },
+  "39851": {
+   "sha256": "25aeda7fa035e601d74bbfe93eb03cb4b1df257a074ef58b2f2637ffa5148c1c",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Pre-AlliedHealth-AS-CA"
+  },
+  "40023": {
+   "sha256": "0b34dc61b4570ec7cc8bb98eaf4a64294bfdfeeeed014e76edaf97bba961e7b7",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/SocialJusticeStudiesChicanaChicanoStudies-AAT"
+  },
+  "40043": {
+   "sha256": "acf43c45bf947d031d4508efe29b72c7d64e1a87c86d6fa9877baa2ac4654915",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/EntryLevelMasterCAMProgrammer-CA"
+  },
+  "40044": {
+   "sha256": "7e9d932857b4443d59d8cee78c6640be58ca024272e1d362e7c585e8b33ddfa6",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/MachiningTechnology-AS-CA"
+  },
+  "40045": {
+   "sha256": "7e9d932857b4443d59d8cee78c6640be58ca024272e1d362e7c585e8b33ddfa6",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/MachiningTechnology-AS-CA"
+  },
+  "40046": {
+   "sha256": "e26b3616adf1acee93dc9cbf6d267493ebf6966a300c2cf2b7fce4a75b8dc843",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/QualityControlInspectionTechnician-CA"
+  },
+  "40047": {
+   "sha256": "a5c4400c95362b82f87edee3b9f2453eca3eb12a0c7beec87b58acae16f24978",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/SocialWorkHumanServices-AA-CA"
+  },
+  "40048": {
+   "sha256": "a5c4400c95362b82f87edee3b9f2453eca3eb12a0c7beec87b58acae16f24978",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/SocialWorkHumanServices-AA-CA"
+  },
+  "40049": {
+   "sha256": "60dba4a9e946602b50dfdaa17e9900d4d8aad138319d08bae9c297fbd4ee2aad",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ChildDevelopmentAssociateTeacher-CA"
+  },
+  "40182": {
+   "sha256": "b991a4aa1b2c7f82d434db746d71e04cdad9bb87fc2c67247ee7b6952b5a22bc",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/SocialJusticeWomenGenderSexualityStudies-AAT"
+  },
+  "40345": {
+   "sha256": "437723279b2dfb0e198bad7998964678f92332544f996d3ef429e70bdebf51fb",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ChildDevelopmentSchoolAgeAssistant-CA"
+  },
+  "40572": {
+   "sha256": "1f573f014d2dec5b98de90493e2492d89b3f564e7445ef74150fa46dbd72f67b",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/BasicDanceCertificate-CA"
+  },
+  "40622": {
+   "sha256": "8bf45aca47b0d49bdebd97ce133466a1b434e410243bd12ad958fa5d7423a9aa",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/33538"
+  },
+  "40687": {
+   "sha256": "61842581051ead059c72907b8c513c47e1aeaf0a6f33bd28b0dc0ebd0f3c26fb",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/33535"
+  },
+  "40688": {
+   "sha256": "3348fa9ef8df0f1275d8d38bbc268a482d3ee1cff8ab310f0a1815d8c70fad16",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/AutoCADDraftingDesign-CA"
+  },
+  "40914": {
+   "sha256": "bb172bb286c6fc91c50b858f54f58b5c0ed8266e581521ebc50036c84b62c69e",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/NoncreditPrograms/Alphabetical/33517"
+  },
+  "41052": {
+   "sha256": "a555d82ac4886759a2791dd7faeb4750a71f09c35ca3a25bbbbb5d26cf7b42d1",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/CyberDefenseInfrastructureSupportSpecialist-CA"
+  },
+  "41060": {
+   "sha256": "621def84d8f1a3821cd4a1d475381d846a0192737168b9e69c0ca49bf45f41c2",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/CybersecuritySpecialist-CA"
+  },
+  "41065": {
+   "sha256": "f1dc18d06429027e835b65dcaac218997df37840cffaf7802e1bd5ff08c8125c",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/CloudComputingVirtualization-AS"
+  },
+  "41066": {
+   "sha256": "a2a5aad795e3351ca1f18e849f965f42ae86e88257faa3ef289dc0520c979d7f",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/CloudComputingTechnician-CA"
+  },
+  "41094": {
+   "sha256": "84ecb570cda2129f8a42fdbb22696a04e550e8379e8f329e08575545ac8c50ea",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/WebDesignerI-CA"
+  },
+  "41128": {
+   "sha256": "acd564b21305258072a86714a06db5ebfcf70f8736ffb2b77eeb9a481eff1da2",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/CinemaStudies-CA"
+  },
+  "41190": {
+   "sha256": "6e257e6d716d768f1878f1dfe4073f283bfb25565821a8dc3b3b374def422f7f",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/AdvertisingMarketing-CA"
+  },
+  "41192": {
+   "sha256": "a9f153938b237ddc42e36763464010825a26177b738fb79a104f2b6eef1a35ee",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/JournalismBlogging-CA"
+  },
+  "41194": {
+   "sha256": "9b656e4bbdc584e8c66bf6de111b4cb7b4a41b403a38e9b144a7bf256d4d98b6",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/PublicRelations-CA"
+  },
+  "41197": {
+   "sha256": "1eb5690292ee09ae3af84ee14c96be95e615efa87b90a132a3bd92b0383e79d9",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/BusinessManagement-CA"
+  },
+  "41206": {
+   "sha256": "afbe9cb5701fabfd65da43915c408daddbd114f9de597e4838e55faa53d89050",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/SmallBusinessEntrepreneurship-CA"
+  },
+  "41207": {
+   "sha256": "fa8464c0ccda3833da6eb24d34ad4ae691d28f1d310a1f41277fe7b882a6bda0",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/DroneOperatorI-CA"
+  },
+  "41244": {
+   "sha256": "8b0d9a4fd177c2ef5dd0750f00f07e5cffaa7416f54d2642fc147038e69e86f5",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/AdvancedGeographicInformationSystems-AS-CA"
+  },
+  "41586": {
+   "sha256": "66e2ed77b0c7182da2805210a8bdc40ebdf99369d2d62333826c07ac50af4b61",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/BusinessAdministrationAS-T20-AssociateinScience-Transfer-AST"
+  },
+  "41806": {
+   "sha256": "756eda05ebcab095f417029b5a1e8d368800f8568812a6807947713e0a65b2ea",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/InternationalBusiness-CA"
+  },
+  "41808": {
+   "sha256": "7fccc5ccfdb7f69d59e06871038e93aab31d19e991a687346d53a333a23b7892",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Biliteracy-CA"
+  },
+  "42015": {
+   "sha256": "df6265ea89bd05c3d4d1f7854418392cbb4e45633347d705d3d426631e9eccd0",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/NoncreditPrograms/Alphabetical/ReadingSkillsESLCertificateCompletion-CertificateCompletion"
+  },
+  "42250": {
+   "sha256": "8e87192ee0d612d025cf7887382329c18dc3fea0f3c55d302282af91d70c4bce",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ScreenPrinterI-CA"
+  },
+  "42251": {
+   "sha256": "35f535fc740c7ed676abb6470ffd3f7820365f08a18d1cdf773435c9eea8578a",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/GraphicDesignerI-CA"
+  },
+  "42283": {
+   "sha256": "5355f6fe9adde7b99122c039143b97a08b909fd8cfaa714eed50a284dc3cc425",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/MultimediaProductionI-CA"
+  },
+  "42697": {
+   "sha256": "96b7d3b5cb35794f759fa5f76a7f1abfe4b9072dbcd55c589ea781f2c4c2d653",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/GlobalStudies-AAT"
+  },
+  "43516": {
+   "sha256": "9f594b47e7273f048dba8034aabc87bd3dff7be075af89b4e0cbc69dff98b9a6",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Coaching-CA"
+  },
+  "43517": {
+   "sha256": "37278c26794f1a7c41e37f1766851ac3c44a244b5e3a7f67fbc1fbfc90314026",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/CompositesTechnology-AS-CA"
+  },
+  "43518": {
+   "sha256": "37278c26794f1a7c41e37f1766851ac3c44a244b5e3a7f67fbc1fbfc90314026",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/CompositesTechnology-AS-CA"
+  },
+  "43519": {
+   "sha256": "39c7f4aeb179cf78da82cdfaf73d532f79e655a66017627cec7ae5896a02f75b",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/MediumHeavyDutyZeroEmissionsVehicleTechnologies-ASCA"
+  },
+  "43522": {
+   "sha256": "39c7f4aeb179cf78da82cdfaf73d532f79e655a66017627cec7ae5896a02f75b",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/MediumHeavyDutyZeroEmissionsVehicleTechnologies-ASCA"
+  },
+  "44084": {
+   "sha256": "0cab7ab3a18dc2ce223127fa3513e4fe15031f840b6e9822404616c6f55e7b68",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/BookkeepingAccountingClerk-CP"
+  },
+  "44150": {
+   "sha256": "fd0f180781b5868735b990b67a49778d027f63d31f62b8b31d51eac0823e329b",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/NoncreditPrograms/Alphabetical/ESLWorkReadiness-NC"
+  },
+  "44461": {
+   "sha256": "4462c05efa2dbb86e70ae36d90c555529d854caed7169771e6f56af150716653",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/DataScience-AS"
+  },
+  "44988": {
+   "sha256": "505aad1bcc71b0c6a06c192b7fce75f8f2c5b72bc1557f556dc58af4e5061345",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/Glassblowing-CA"
+  },
+  "44991": {
+   "sha256": "5b5af879ac2156485bf80acb26c8f378238813a9d91d22773ad2e55506d7ed1d",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/PathwayLaw-CA"
+  },
+  "45009": {
+   "sha256": "4da3d8cbd039776ea3ee6ce41d7188bfdd20b0441bea9933953fd95b3e7fbb99",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/NoncreditPrograms/Alphabetical/AdultEducationWorkforcePreparation-NC"
+  },
+  "45389": {
+   "sha256": "56f4869d46f012888b54c9d5e890e0237b4f7fbf55ad52050990a57d817c7b8b",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/PoliceAcademyModuleIII-CA"
+  },
+  "45390": {
+   "sha256": "1f7e84d6a071cbde95a7840c7d3824d91aaf3ecadc49513fcb597d72f95da106",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/PoliceAcademyModuleII-CA"
+  },
+  "45403": {
+   "sha256": "cee0ffaa51d648e7b547e85abede0815b031121f9d5e811bdfa0bbfbd8d750d0",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/AdministrationJustice-CA"
+  },
+  "45405": {
+   "sha256": "77c88c05798b962b346035a7035ec551177c0d22d45011da144fcff0d9c261fc",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/PoliceAcademyModuleI-CA"
+  },
+  "45419": {
+   "sha256": "d56dbfa1c72fbd6ced479d845a124435ad7815a912323bd81aaa6a45acdb0e0e",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/AdministrationJusticeEmergMgmt-CA"
+  },
+  "45421": {
+   "sha256": "365d66a57b1ff01da60dd3616f2b27d1c2670412c5ad5a904ee2cff47b276105",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/AdministrationJusticeModernPolicing-CA"
+  }
+ },
+ "staged_from": {
+  "run": "47296464850",
+  "proof": "text sha256 of 283 programs",
+  "pages_loaded": 0
+ },
+ "run": "47304645287"
 }
