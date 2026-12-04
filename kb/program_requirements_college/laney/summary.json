@@ -2,10 +2,10 @@
  "college": "Laney College",
  "programs": 175,
  "with_closed_list": 175,
- "found": 156,
- "extracted": 156,
+ "found": 158,
+ "extracted": 158,
  "errors": 0,
- "passed_machine_checks": 138,
+ "passed_machine_checks": 140,
  "failed": {
   "coverage": 0,
   "invented": 0,
@@ -13,10 +13,10 @@
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 2.5,
- "cost_usd_filed": 10.5,
- "cost_per_program": 0.0673,
- "extract_calls": 32,
+ "cost_usd_run": 0.15,
+ "cost_usd_filed": 10.65,
+ "cost_per_program": 0.0674,
+ "extract_calls": 2,
  "extract_failed": [],
  "not_found": [
   {
@@ -56,33 +56,6 @@
    "status": "Active"
   },
   {
-   "control_number": "36572",
-   "title": "Commercial Music",
-   "award": "A.A. Degree",
-   "near_miss": {
-    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44217/44293",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 1.0,
-    "body": 1.0,
-    "content": 1.0,
-    "net": 5,
-    "listed": 21,
-    "why": "coarse net: the page's code tokens name 5 of 21 listed courses",
-    "error": null,
-    "chars": {
-     "body": 2792,
-     "content": 2792,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
    "control_number": "36935",
    "title": "AudioVisual Technologist",
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
@@ -97,33 +70,6 @@
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
    "near_miss": {
     "why": "no page read names the program"
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "37932",
-   "title": "Commercial Music",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "near_miss": {
-    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44217/44294",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 1.0,
-    "body": 1.0,
-    "content": 1.0,
-    "net": 6,
-    "listed": 22,
-    "why": "coarse net: the page's code tokens name 6 of 22 listed courses",
-    "error": null,
-    "chars": {
-     "body": 2710,
-     "content": 2710,
-     "tabs": 0
-    },
-    "tab_panels": []
    },
    "status": "Active"
   },
@@ -164,5 +110,5 @@
    "status": "Active"
   }
  ],
- "run": "44744386009"
+ "run": "47296172773"
 }

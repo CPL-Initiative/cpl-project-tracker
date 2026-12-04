@@ -5122,15 +5122,37 @@
   "title": "Actors Conservatory",
   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/178/2099/2103",
+   "title": "Actors Conservatory, Certificate of Achievement (CA)",
+   "h1": "Actors Conservatory, Certificate of Achievement (CA)",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 4559,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 173 of 193 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/178/2099/2103",
+    "title": "Actors Conservatory, Certificate of Achievement (CA)",
+    "h1": "Actors Conservatory, Certificate of Achievement (CA)",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 98
   }
  },
  {
@@ -7065,15 +7087,37 @@
   "title": "Lesbian, Gay, Bisexual, Transgender, and Queer Studies",
   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/154/1865/1868",
+   "title": "Lesbian, Gay, Bisexual, Transgender, and Queer Studies, Certificate of Achievement (CA)",
+   "h1": "Lesbian, Gay, Bisexual, Transgender, and Queer Studies, Certificate of Achievement (CA)",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 3506,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 173 of 193 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/154/1865/1868",
+    "title": "Lesbian, Gay, Bisexual, Transgender, and Queer Studies, Certificate of Achievement (CA)",
+    "h1": "Lesbian, Gay, Bisexual, Transgender, and Queer Studies, Certificate of Achievement (CA)",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 98
   }
  },
  {
