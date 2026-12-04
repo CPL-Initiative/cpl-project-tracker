@@ -17855,8 +17855,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 722,
+   "count": 723,
    "docs": [
+    {
+     "created": "2026-12-04",
+     "governs": [],
+     "n": 774,
+     "path": "docs/session_774_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 774 handoff (from S773 SkyPotoroo, 2026-12-04: #4101 C-ID pattern folds merged, orphan gaps out, the 'nearly the same title' wording)",
+     "type": null,
+     "updated": "2026-12-04"
+    },
     {
      "created": "2026-12-04",
      "governs": [],
@@ -29737,5 +29751,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1632
+ "total": 1633
 }
