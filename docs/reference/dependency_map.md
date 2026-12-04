@@ -386,6 +386,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `*retired_or_fix*.csv` | scripts: `kb/coci_subject_folds.py` | — |
 | `.claude/commands/checkpoint.md` | scripts: `kb/_consolidation_loss_audit.py`, `kb/_doctrine_scenarios.py` | — |
 | `.claude/settings.json` | scripts: `scripts/check_hooks_live.py`, `scripts/install_prompt_guards.py` | scripts: `scripts/install_prompt_guards.py` |
+| `.github/history_rewrite_paths.txt` | scripts: `scripts/history_backup.py` | — |
 | `.github/pages_allowlist.txt` | scripts: `kb/_build_cdc_sharing.py` | — |
 | `.github/repo_size_exceptions.txt` | scripts: `scripts/repo_size_guard.py` | committed by: `receipt-slim.yml` |
 | `/<slug>.json` | scripts: `kb/_mid_readiness.py` | — |
@@ -1523,6 +1524,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `tests/harvest_ncl_lookup_census_test.py` | workflows: `js-tests.yml` | — |
 | `tests/harvest_no_closed_list_diagnosis_test.py` | workflows: `js-tests.yml` | — |
 | `tests/held_subject_codes_test.py` | workflows: `js-tests.yml` | — |
+| `tests/history_rewrite_workflow_test.py` | workflows: `js-tests.yml` | — |
 | `tests/honors_mints_redraw_test.py` | workflows: `js-tests.yml` | — |
 | `tests/honors_of_rows_check_test.py` | workflows: `js-tests.yml` | — |
 | `tests/honors_of_test.py` | workflows: `js-tests.yml` | — |
@@ -1757,6 +1759,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `tests/program_requirements_pilot_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_requirements_pin_check_s758_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_requirements_pin_plural_s742_test.py` | workflows: `js-tests.yml` | — |
+| `tests/program_requirements_pins_passed_over_s773n_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_requirements_pins_s703_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_requirements_pins_s741_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_requirements_prior_read_test.py` | workflows: `js-tests.yml` | — |
@@ -1946,7 +1949,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `fonts.gstatic.com` | scripts: `kb/_build_college_offering_crosswalk.py`, `kb/_write_oc_medical_assistant_html.py`, `kb/_write_openclassrooms_html.py`, `prototype/mockup_harness/assemble.py`, `prototype/mockup_harness/assemble_model_words.py`, `prototype/mockup_harness/assemble_mycpl.py` |
 | `foothill.edu` | tabs: `map-queue`, `map-users` |
 | `futurohealth.org` | tabs: `map-queue`, `map-users` |
-| `github.com` | pages: `kb-portal/index.html` · scripts: `scripts/library_check.py` |
+| `github.com` | pages: `kb-portal/index.html` · scripts: `scripts/library_check.py` · workflows: `history-rewrite.yml` |
 | `github.com/CPL-Initiative/cpl-knowledge-base` | pages: `kb-portal/index.html` |
 | `github.com/CPL-Initiative/cpl-project-tracker` | tabs: `canonical-subj4`, `commons`, `cr-reference`, `credential-reference`, `exhibits`, `governance`, `program-requirements`, `unified-courses` · modules: `commons_eta_clock.js`, `commons_front.js` · scripts: `prototype/ironworker_video/build.py`, `prototype/noncredit_video/build.py` |
 | `github.com/CPL-Initiative/cpl-project-tracker)` | scripts: `kb/_csr_quarterly_probe.py` |
@@ -2122,5 +2125,5 @@ check these BY HAND before trusting an absence:
 - `kb/_row_audit_prune.py`
 - `scripts/supabase_migrate.py`
 
-Coverage: 119 Supabase tables · 68 RPCs · 16 edge functions · 1545 file
-datasets · 208 external services · 788 consumers · 80 workflows · 41 tabs.
+Coverage: 119 Supabase tables · 68 RPCs · 16 edge functions · 1548 file
+datasets · 208 external services · 790 consumers · 81 workflows · 41 tabs.

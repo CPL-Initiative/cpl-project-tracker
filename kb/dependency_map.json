@@ -4,10 +4,10 @@
   "supabase_tables": 119,
   "rpcs": 68,
   "edge_functions": 16,
-  "file_datasets": 1545,
+  "file_datasets": 1548,
   "external_services": 208,
-  "consumers": 788,
-  "workflows": 80,
+  "consumers": 790,
+  "workflows": 81,
   "data_js_files": 71,
   "tabs": 41
  },
@@ -1323,7 +1323,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1915
+     "line": 1916
     },
     {
      "id": "module:admin.js",
@@ -2072,7 +2072,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 2576
+     "line": 2577
     }
    ],
    "main_committers": []
@@ -2135,7 +2135,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1597,
+     "line": 1621,
      "tabs": [
       "commons"
      ]
@@ -2350,6 +2350,13 @@
      "direction": "read",
      "how": "url",
      "line": 397
+    },
+    {
+     "id": "workflow:history-rewrite.yml",
+     "kind": "workflow",
+     "direction": "read",
+     "how": "yaml",
+     "line": 0
     }
    ],
    "main_committers": []
@@ -2750,7 +2757,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1525
+     "line": 1526
     }
    ],
    "main_committers": []
@@ -2769,7 +2776,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1870
+     "line": 1871
     },
     {
      "id": "module:college_briefing.js",
@@ -3521,7 +3528,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1926
+     "line": 1927
     },
     {
      "id": "module:dashboard_filters.js",
@@ -4946,7 +4953,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 2240
+     "line": 2241
     }
    ],
    "main_committers": []
@@ -5151,6 +5158,19 @@
      "direction": "write",
      "how": "literal",
      "line": 302
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:.github/history_rewrite_paths.txt": {
+   "consumers": [
+    {
+     "id": "script:scripts/history_backup.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 28
     }
    ],
    "served": false,
@@ -6353,7 +6373,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 2124
+     "line": 2125
     },
     {
      "id": "module:admin.js",
@@ -7315,7 +7335,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1174,
+     "line": 1198,
      "tabs": [
       "commons"
      ]
@@ -7363,7 +7383,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1294,
+     "line": 1295,
      "tabs": [
       "commons"
      ]
@@ -7796,7 +7816,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2515
+     "line": 2516
     },
     {
      "id": "module:college_briefing.js",
@@ -8009,7 +8029,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 1585
+     "line": 1586
     },
     {
      "id": "module:cpl_funding.js",
@@ -9567,7 +9587,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 8515
+     "line": 8569
     },
     {
      "id": "script:kb/_program_requirements_wave.py",
@@ -9587,7 +9607,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 8591
+     "line": 8645
     },
     {
      "id": "script:kb/_program_requirements_wave.py",
@@ -20545,7 +20565,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 9475
+     "line": 9529
     }
    ],
    "served": false,
@@ -25304,7 +25324,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1488,
+     "line": 1489,
      "tabs": [
       "commons"
      ]
@@ -26959,7 +26979,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 9085
+     "line": 9139
     },
     {
      "id": "script:kb/_program_requirements_wave.py",
@@ -26979,7 +26999,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 7926
+     "line": 7980
     }
    ],
    "served": false,
@@ -27722,7 +27742,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 9342
+     "line": 9396
     }
    ],
    "served": false,
@@ -27735,7 +27755,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 8553
+     "line": 8607
     },
     {
      "id": "script:kb/_program_requirements_wave.py",
@@ -33032,6 +33052,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:tests/history_rewrite_workflow_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:tests/honors_mints_redraw_test.py": {
    "consumers": [
     {
@@ -36090,6 +36123,19 @@
    "main_committers": []
   },
   "file:tests/program_requirements_pin_plural_s742_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:tests/program_requirements_pins_passed_over_s773n_test.py": {
    "consumers": [
     {
      "id": "workflow:js-tests.yml",
@@ -39859,7 +39905,7 @@
      "kind": "script",
      "direction": "call",
      "how": "literal",
-     "line": 9449
+     "line": 9503
     }
    ],
    "main_committers": []
@@ -39871,7 +39917,7 @@
      "kind": "script",
      "direction": "call",
      "how": "literal",
-     "line": 9583
+     "line": 9637
     }
    ],
    "main_committers": []
@@ -39926,7 +39972,7 @@
      "kind": "module",
      "direction": "call",
      "how": "literal",
-     "line": 1348,
+     "line": 1372,
      "tabs": [
       "commons"
      ]
@@ -40722,7 +40768,7 @@
      "kind": "module",
      "direction": "read",
      "how": "helper",
-     "line": 1041,
+     "line": 1042,
      "tabs": [
       "commons"
      ]
@@ -43682,7 +43728,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1326,
+     "line": 1350,
      "tabs": [
       "commons"
      ]
@@ -45289,6 +45335,18 @@
    "chain": [],
    "urls": []
   },
+  "history-rewrite.yml": {
+   "name": "History rewrite",
+   "crons": [],
+   "scripts": [],
+   "adds": [],
+   "push": null,
+   "deploys": [],
+   "chain": [],
+   "urls": [
+    "https://github.com/$REPO.git"
+   ]
+  },
   "js-tests.yml": {
    "name": "JS tests",
    "crons": [
@@ -45310,6 +45368,7 @@
     "tests/pages_allowlist.test.js",
     "scripts/repo_size_guard.py",
     "tests/repo_size_guard_test.py",
+    "tests/history_rewrite_workflow_test.py",
     "tests/cobix_watch_test.py",
     "tests/internal_merge_rule_test.py",
     "tests/nc_subject_saves_test.py",
@@ -45559,6 +45618,7 @@
     "tests/program_reconcile_s748_alameda_test.py",
     "tests/program_reconcile_s748_cosumnes_test.py",
     "tests/program_requirements_pins_s741_test.py",
+    "tests/program_requirements_pins_passed_over_s773n_test.py",
     "tests/program_discontinued_test.py",
     "tests/reader_page_checks_test.py",
     "tests/reader_page_checks_recall_test.py",
