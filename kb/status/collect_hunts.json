@@ -3069,12 +3069,12 @@
    "college": "West Los Angeles College",
    "slug": "west_los_angeles",
    "source": "West Los Angeles College catalog 2026-2027",
-   "reason": "The 2026-2027 catalog read (2026-11-20) took no heading for AVIATEK, so its title is not read. It stays counted in the Subjects to-check queue until a re-read prints its heading or a person saves a title.",
+   "reason": "The 2026-2027 catalog read (2026-11-20) took no heading for AVIATEK, so its title is not read. It stays counted in the Subjects to-check queue until a re-read prints its heading or a person saves a title; the generated title Aviation Technology (from derived) is for display only.",
    "found_on": "2026-12-03",
    "recheck_on": "2026-12-17",
    "owner": "Subjects area bot",
    "examples": [
-    "AVIATEK"
+    "AVIATEK (generated: Aviation Technology)"
    ],
    "frees": {
     "n": 30,
@@ -3655,12 +3655,12 @@
    "college": "Los Angeles City College",
    "slug": "los_angeles_city",
    "source": "Los Angeles City College catalog 2026-2027",
-   "reason": "The 2026-2027 catalog read (2026-11-20) took no heading for E.S.L., so its title is not read. It stays counted in the Subjects to-check queue until a re-read prints its heading or a person saves a title.",
+   "reason": "The 2026-2027 catalog read (2026-11-20) took no heading for E.S.L., so its title is not read. It stays counted in the Subjects to-check queue until a re-read prints its heading or a person saves a title; the generated title English as a Second Language-12 (from derived) is for display only.",
    "found_on": "2026-12-03",
    "recheck_on": "2026-12-17",
    "owner": "Subjects area bot",
    "examples": [
-    "E.S.L."
+    "E.S.L. (generated: English as a Second Language-12)"
    ],
    "frees": {
     "n": 14,
@@ -5699,12 +5699,12 @@
    "college": "West Los Angeles College",
    "slug": "west_los_angeles",
    "source": "West Los Angeles College catalog 2026-2027",
-   "reason": "The 2026-2027 catalog read (2026-11-20) took no heading for THEATER, so its title is not read. It stays counted in the Subjects to-check queue until a re-read prints its heading or a person saves a title.",
+   "reason": "The 2026-2027 catalog read (2026-11-20) took no heading for THEATER, so its title is not read. It stays counted in the Subjects to-check queue until a re-read prints its heading or a person saves a title; the generated title Theater (from derived) is for display only.",
    "found_on": "2026-12-03",
    "recheck_on": "2026-12-17",
    "owner": "Subjects area bot",
    "examples": [
-    "THEATER"
+    "THEATER (generated: Theater)"
    ],
    "frees": {
     "n": 3,
@@ -5873,12 +5873,12 @@
    "college": "Los Angeles Trade-Technical College",
    "slug": "los_angeles_trade_technical",
    "source": "Los Angeles Trade-Technical College catalog 2026-2027",
-   "reason": "The 2026-2027 catalog read (2026-11-20) took no heading for HLTHHOC, so its title is not read. It stays counted in the Subjects to-check queue until a re-read prints its heading or a person saves a title.",
+   "reason": "The 2026-2027 catalog read (2026-11-20) took no heading for HLTHHOC, so its title is not read. It stays counted in the Subjects to-check queue until a re-read prints its heading or a person saves a title; the generated title HLTHHOC (from code) is for display only.",
    "found_on": "2026-12-03",
    "recheck_on": "2026-12-17",
    "owner": "Subjects area bot",
    "examples": [
-    "HLTHHOC"
+    "HLTHHOC (generated: HLTHHOC)"
    ],
    "frees": {
     "n": 2,
@@ -6472,12 +6472,12 @@
    "college": "Los Angeles Mission College",
    "slug": "los_angeles_mission",
    "source": "Los Angeles Mission College catalog 2026-2027",
-   "reason": "The 2026-2027 catalog read (2026-11-20) took no heading for BIOL, so its title is not read. It stays counted in the Subjects to-check queue until a re-read prints its heading or a person saves a title.",
+   "reason": "The 2026-2027 catalog read (2026-11-20) took no heading for BIOL, so its title is not read. It stays counted in the Subjects to-check queue until a re-read prints its heading or a person saves a title; the generated title Biology (from derived) is for display only.",
    "found_on": "2026-12-03",
    "recheck_on": "2026-12-17",
    "owner": "Subjects area bot",
    "examples": [
-    "BIOL"
+    "BIOL (generated: Biology)"
    ],
    "frees": {
     "n": 1,
@@ -6528,12 +6528,12 @@
    "college": "Los Angeles Trade-Technical College",
    "slug": "los_angeles_trade_technical",
    "source": "Los Angeles Trade-Technical College catalog 2026-2027",
-   "reason": "The 2026-2027 catalog read (2026-11-20) took no heading for DEISLTK, so its title is not read. It stays counted in the Subjects to-check queue until a re-read prints its heading or a person saves a title.",
+   "reason": "The 2026-2027 catalog read (2026-11-20) took no heading for DEISLTK, so its title is not read. It stays counted in the Subjects to-check queue until a re-read prints its heading or a person saves a title; the generated title DEISLTK (from code) is for display only.",
    "found_on": "2026-12-03",
    "recheck_on": "2026-12-17",
    "owner": "Subjects area bot",
    "examples": [
-    "DEISLTK"
+    "DEISLTK (generated: DEISLTK)"
    ],
    "frees": {
     "n": 1,
@@ -6556,12 +6556,12 @@
    "college": "Los Angeles Trade-Technical College",
    "slug": "los_angeles_trade_technical",
    "source": "Los Angeles Trade-Technical College catalog 2026-2027",
-   "reason": "The 2026-2027 catalog read (2026-11-20) took no heading for DIESEL, so its title is not read. It stays counted in the Subjects to-check queue until a re-read prints its heading or a person saves a title.",
+   "reason": "The 2026-2027 catalog read (2026-11-20) took no heading for DIESEL, so its title is not read. It stays counted in the Subjects to-check queue until a re-read prints its heading or a person saves a title; the generated title Diesel (from letters) is for display only.",
    "found_on": "2026-12-03",
    "recheck_on": "2026-12-17",
    "owner": "Subjects area bot",
    "examples": [
-    "DIESEL"
+    "DIESEL (generated: Diesel)"
    ],
    "frees": {
     "n": 1,
