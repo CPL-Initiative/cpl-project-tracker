@@ -473,6 +473,7 @@ publish kb/reference/cid_articulations.json
 publish kb/reference/cid_articulations_raw.csv
 publish kb/reference/cid_claim_holds.json
 publish kb/reference/cid_descriptors.json
+publish kb/reference/cid_pattern_folds.json
 publish kb/reference/cip_cte_certified_260715.json
 publish kb/reference/cobi_area_bots.json
 publish kb/reference/coci_courses.json

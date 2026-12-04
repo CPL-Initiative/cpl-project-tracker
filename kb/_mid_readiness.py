@@ -256,8 +256,11 @@ def text_keys_seen(entry, comp):
 
 def build(root=ROOT, members=None, members_at=None, reads_rows=None, reads_text=None):
     comp = _compare_module()
+    folds_not_applied = None                # members handed in by a caller: their folds are the caller's to report
     if members is None:
-        members, members_at = comp.load_members(root)
+        not_applied = []
+        members, members_at = comp.load_members(root, not_applied=not_applied)
+        folds_not_applied = comp.cpf.summary(not_applied)
     if reads_text is None:
         rows_now = comp.outcome_rows_from_files(root)[0]
         if reads_rows is None:
@@ -354,6 +357,9 @@ def build(root=ROOT, members=None, members_at=None, reads_rows=None, reads_text=
                      "outcomes_compare": cmp_path, "outcomes_compare_rows": cmp_rows,
                      "outcomes_reads_rows": reads_rows, "outcomes_current": bool(cmp_doc) and not stale_mids,
                      "outcomes_stale_mids": stale_mids},
+        # The C-ID/CCN pattern folds load_members did not apply (the course left its M-ID): a count and up to 3
+        # examples. The Commons' Priority List names them when the count is above 0 (COBIx's review of #4101).
+        "folds_not_applied": folds_not_applied,
         "scopes": scopes,
     }
 

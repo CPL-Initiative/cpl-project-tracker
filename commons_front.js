@@ -46,7 +46,8 @@
     skills: "kb/reference/industry_credential_skills.json", subjects: "kb/status/local_subject_titles.json",
     held: "kb/status/held_subject_codes.json", readiness: "kb/status/mid_readiness.json", history: "kb/status/commons_history.json", spend: "kb/reference/model_spend_daily.json",
     doubt: "kb/ccr_doubt.json", integ: "kb/status/cdc_integrations.json", bots: "kb/reference/cobi_area_bots.json",
-    hunts: "kb/status/collect_hunts.json", goals: "kb/reference/commons_card_goals.json" };
+    hunts: "kb/status/collect_hunts.json", goals: "kb/reference/commons_card_goals.json",
+    folds: "kb/reference/cid_pattern_folds.json" };
   /* Collect / Curate / Connect, then the Plan (Sam, 2026-11-21, item 4: "check every card sits under the right one"):
      Credentials and Credit Recommendations are curated references, so they sit under Curate. College Data Collection
      folded into Colleges and catalogs (Sam's card goals, 2026-12-02, relayed by COBIx), so it has no card of its own.
@@ -1337,6 +1338,14 @@
       return fmt(n[k]) + " " + (w ? w[n[k] === 1 ? 0 : 1] : String(k).replace(/_/g, " "));
     }).join(", ");
   }
+  /* kb/reference/cid_pattern_folds.json, as the Priority List reads it: the emptied M-IDs and the flagged rows. */
+  function foldsOf(F) {
+    if (!F || !Array.isArray(F.folded)) return null;
+    var c = F.counts || {};
+    var flagged = F.flagged_for_review || [];
+    return { emptied: F.emptied_mids || [], flagged: flagged, examples: F.flagged_examples || flagged.slice(0, 3), folded: c.folded || F.folded.length,
+      shrunk: c.mids_shrunk || 0, asOf: F._source && F._source.members_generated_at || null };
+  }
   /* Every Priority List row names an owner and a recheck date (Sam, 2026-12-02, 3:31 AM PT: nothing waits without a
      visible reason, owner and recheck date; relayed by COBIx to S764). A row whose work is a person's curation is
      Sam's; the rest are COBI's machine side. A row with no computed recheck takes JOB_RECHECK.
@@ -1345,7 +1354,8 @@
   var JOB_OWNER = { held: "Sam (curator)", hunt: "Sam (curator)", titles: "Sam (curator)", doubt: "Sam (curator)",
     exhibit: "Sam (curator)", nosubj: "Sam (curator)", terms: "Sam (hands over each term report)",
     signin: "Sam (asks the college for access)", catalogs: "COBI", cor: "COBI", stuck: "COBI", hunts: "COBI",
-    programs: "COBI", topfix: "COBI", skills: "COBI", owed: "COBI" };
+    programs: "COBI", topfix: "COBI", skills: "COBI", owed: "COBI", foldretire: "Sam (curator)", foldlook: "Sam (curator)",
+    foldstale: "COBI" };
   function jobOwner(it) { return String(it.owner || JOB_OWNER[it.key] || (/^decision-/.test(it.key) ? "Sam (curator)" : "COBI")).replace(/\bSky\b/g, "COBI"); }   /* Sky is internal; pages say COBI */
   function jobItems(M, N, opts) {
     var items = [];
@@ -1444,6 +1454,34 @@
       metric: plural(skillsLeft, "credential", "credentials"),
       counted: "the Credentials card: kb/reference/industry_credential_skills.json via kb/status/commons.json (" + fmt(B.skillsCreds) + " of " + fmt(B.industry) + " with skills)",
       first: "The whole set.", rule: "Little to rule on; this is collection work for issuer skills.", holds: "Last in your Nov 20 curation order." });
+    /* The C-ID/CCN pattern folds (Sam, 2026-12-02 3:35 PM PT; kb/reference/cid_pattern_folds.json): an M-ID the folds
+       left with no member is retired by a person, never deleted; a strong or likely fold a person flagged waits for a
+       look. A fold is not a C-ID approval. */
+    var FO = M.folds;
+    if (FO && FO.emptied.length) add({ key: "foldretire", pillar: "Curate", n: FO.emptied.length, to: "#coci-lookup/courses",
+      name: "M-IDs the C-ID pattern folds emptied", recheck: "2026-12-09",
+      metric: plural(FO.emptied.length, "M-ID", "M-IDs") + " with no member left, to retire",
+      counted: "kb/reference/cid_pattern_folds.json emptied_mids (kb/_build_cid_pattern_folds.py over unified_courses_members.js as of " + (FO.asOf || "its build") + "): " + fmt(FO.folded) + " courses folded from " + fmt(FO.shrunk) + " M-IDs",
+      first: FO.emptied.slice(0, 3).map(function (x) { return x.mid + " " + x.title; }).join("; ") + ".",
+      rule: "Per M-ID: retire it, or say why it stays. Each of its courses now sits in a C-ID group as pattern-folded, not C-ID approved.",
+      holds: "Nothing is deleted. A retirement goes through the re-mint playbook." });
+    if (FO && FO.flagged.length) add({ key: "foldlook", pillar: "Curate", n: FO.flagged.length, to: "#coci-lookup/courses",
+      name: "C-ID pattern folds a person flagged", recheck: "2026-12-09",
+      metric: plural(FO.flagged.length, "course", "courses") + " to fold or keep",
+      counted: "kb/reference/cid_pattern_folds.json flagged_for_review: strong or likely folds with a person flag; none is folded",
+      first: FO.examples.map(function (r) { return r.college + " " + r.course + " " + r.title + " to " + r.target + " (" + r.person_flags + ")"; }).join("; ") + ".",
+      rule: "Per course: fold it into the C-ID group, or keep it in its M-ID.",
+      holds: "A With Support course stays separate from the base C-ID group." });
+    /* A fold whose course is no longer under its M-ID is not applied, and it is said here, never skipped in silence
+       (COBIx's review of #4101): kb/_mid_readiness.py writes the count and up to 3 examples from load_members. */
+    var FN = M.foldsNotApplied;
+    if (FN && FN.n > 0) add({ key: "foldstale", pillar: "Curate", n: FN.n, to: "#coci-lookup/courses",
+      name: "C-ID pattern folds not applied", owner: "COBI", recheck: "2026-12-09",
+      metric: plural(FN.n, "fold", "folds") + " whose course left its M-ID",
+      counted: "kb/status/mid_readiness.json folds_not_applied (kb/_mid_outcomes_compare.py load_members over kb/reference/cid_pattern_folds.json)",
+      first: (FN.examples || []).map(function (x) { return x.college + " " + x.course + " (" + x.from_mid + " to " + x.target + "): " + x.why; }).join("; ") + ".",
+      rule: "Per fold: rebuild the fold list against today's members, or drop the fold.",
+      holds: "The course counts in whatever M-ID holds it now until the fold list is rebuilt." });
     (((opts || {}).decisions || {}).open || []).forEach(function (x, i) {
       var t = String(x.title || x.call && x.call.title || "A decision").split(":")[0].replace(/\?$/, "");
       add({ key: "decision-" + i, pillar: "Curate", n: 1, name: "Decision waiting: " + t, metric: "one decision", to: x.href || "#commons/details/decisions",
@@ -2799,7 +2837,8 @@
      a job can never disagree; a ruled item has already left its job (PR C1), and a fully ruled job is not open. */
   var JOB_CARD = { held: "subjects", titles: "subjects", doubt: "courses", owed: "courses", nosubj: "exhibit", exhibit: "exhibit",
     skills: "credentials", cor: "colleges", catalogs: "colleges", programs: "programs", terms: "courses-data", hunt: "courses-data",
-    stuck: "colleges", topfix: "colleges", hunts: "colleges", signin: "interconnect" };
+    stuck: "colleges", topfix: "colleges", hunts: "colleges", signin: "interconnect",
+    foldretire: "courses", foldlook: "courses", foldstale: "courses" };
   /* Acts filed under a key that is never a Priority List job, and the card that carries them: the statewide Replace
      (rulings_waiting.json job "statewide") belongs on the Subjects card. Read only by cardActs. */
   var ACT_CARD = { statewide: "subjects" };
@@ -3977,11 +4016,12 @@
     var bots = readJson(FILES.bots).then(null, function () { return null; });   /* the Priority List's area bots; none read, the COBI chat line */
     var hunts = readJson(FILES.hunts).then(null, function () { return null; });   /* the Collect hunt rows (Sam, 2026-12-02) */
     var goals = readJson(FILES.goals).then(null, function () { return null; });   /* each card's 100 percent means line (Sam, 2026-12-02) */
+    var folds = readJson(FILES.folds).then(null, function () { return null; });   /* the C-ID/CCN pattern folds (Sam, 2026-12-02) */
     /* Sam's rulings not yet filed (PR C1): read before the model, so the first draw already leaves them out; the live
        read then marks each applied or waiting and the counts draw again. */
     RULED.promise = null;
     var ruled = rulingsLoad(rulingsMoved).then(null, function () { return []; });
-    return Promise.all([readJson(FILES.program), readJson(FILES.data), readJson(FILES.skills), titles, heldCodes, history, spend, readiness, doubt, integ, bots, ruled, hunts, goals]).then(function (r) {
+    return Promise.all([readJson(FILES.program), readJson(FILES.data), readJson(FILES.skills), titles, heldCodes, history, spend, readiness, doubt, integ, bots, ruled, hunts, goals, folds]).then(function (r) {
       var M = model(C, r[0], r[1], r[2], r[3], r[4], r[5], r[6]);
       M._heldFile = r[4] && r[4].totals ? r[4] : null;
       M.laOutlines = laOutlines(r[9]);
@@ -3999,6 +4039,8 @@
       M.integ = r[9] && Array.isArray(r[9].integrations) ? r[9] : null;
       M.goals = r[13] && r[13].cards ? r[13] : null;
       M.cdcWritten = r[1] && r[1].written_at || null;   /* the Collect bar's "as of" */
+      M.folds = foldsOf(r[14]);
+      M.foldsNotApplied = r[7] && r[7].folds_not_applied || null;   /* kb/_mid_readiness.py: folds whose course left its M-ID */
       if (r[10] && Array.isArray(r[10].bots)) BOTS = { scheme: botScheme(r[10].scheme), bots: r[10].bots };
       if (opts.job) JOBS_PICK.n = JOBS_OPEN.pick = opts.job;   /* #commons/jobs/<n>: the job the Priority List selects, expanded */
       render(root, M, opts);
@@ -4645,7 +4687,7 @@
   window.CPL_COMMONS_FRONT = { boot: boot, model: model, render: render, migrate: migrate, readFold: readFold, KEYS: KEYS,
     focusJobs: focusJobs, focusNeeds: focusJobs, jobsAddress: jobsAddress, pickJob: function (n) { JOBS_PICK.n = JOBS_OPEN.pick = Math.max(1, n | 0); if (NOW.M) redrawJobs(NOW.M); },
     jobsArrive: jobsArrive, JOBS_OPEN: JOBS_OPEN, toggleAll: toggleAll, jobsLeave: jobsLeave, writePrompt: writePrompt, openView: openView, closeBar: closeBar, closePanel: closePanel, closePrompt: closePrompt, nextJob: nextJob,
-    layoutFront: layoutFront, botFor: botFor, botHref: botHref, PL: PL, JOB_NAMES: JOB_NAMES, jobItems: jobItems, jobNote: jobNote, needsModel: needsModel, setJobsOpen: setJobsOpen, openCourse: openCourse, closeCourse: closeCourse, foldCard: foldCard, unfoldCards: unfoldCards, foldedTo: function () { return PAGE.cur ? PAGE.cur.key() : ""; }, heldLive: heldLive, heldSplit: heldSplit, GOAL_METRICS: GOAL_METRICS, NOT_MEASURED: NOT_MEASURED, cardMarks: cardMarks, drawMarks: drawMarks, JOB_CARD: JOB_CARD, ACT_CARD: ACT_CARD, rulingsLoad: rulingsLoad, rulingsNow: rulingsNow, rulingMark: rulingMark, ruledTail: ruledTail, actDay: actDay, jobActs: jobActs, cardActs: cardActs, jobStates: jobStates, cardStates: cardStates, JOB_STATES: JOB_STATES, nextNeed: nextNeed, RULED: RULED, owedNow: owedNow, owedAsk: owedAsk, jump: jump, placeBack: placeBack, markBack: markBack, BACK: BACK, LIVE: LIVE,
+    layoutFront: layoutFront, botFor: botFor, botHref: botHref, PL: PL, JOB_NAMES: JOB_NAMES, jobItems: jobItems, foldsOf: foldsOf, jobNote: jobNote, needsModel: needsModel, setJobsOpen: setJobsOpen, openCourse: openCourse, closeCourse: closeCourse, foldCard: foldCard, unfoldCards: unfoldCards, foldedTo: function () { return PAGE.cur ? PAGE.cur.key() : ""; }, heldLive: heldLive, heldSplit: heldSplit, GOAL_METRICS: GOAL_METRICS, NOT_MEASURED: NOT_MEASURED, cardMarks: cardMarks, drawMarks: drawMarks, JOB_CARD: JOB_CARD, ACT_CARD: ACT_CARD, rulingsLoad: rulingsLoad, rulingsNow: rulingsNow, rulingMark: rulingMark, ruledTail: ruledTail, actDay: actDay, jobActs: jobActs, cardActs: cardActs, jobStates: jobStates, cardStates: cardStates, JOB_STATES: JOB_STATES, nextNeed: nextNeed, RULED: RULED, owedNow: owedNow, owedAsk: owedAsk, jump: jump, placeBack: placeBack, markBack: markBack, BACK: BACK, LIVE: LIVE,
     exhibitsNow: exhibitsNow, crNow: crNow, crLive: crLive, crFigures: crFigures, redrawCards: redrawCards, CRL: CRL, LIVE_WORDS: LIVE_WORDS,
     FOLD_KEY: FOLD_KEY, ORDER_KEY: ORDER_KEY, DETAILS_ORDER_KEY: DETAILS_ORDER_KEY, DETAILS_FOLD_KEY: DETAILS_FOLD_KEY, FILES: FILES, ASKED: ASKED,
     openBar: openBar, closeCollectBar: closeCollectBar, barArrive: barArrive, barAddress: barAddress, barFigures: barFigures, redrawBar: redrawBar,

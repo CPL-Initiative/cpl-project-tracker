@@ -2890,7 +2890,8 @@ try{window.CPL_CCR_UNIVERSE_MEMBERS=JSON.parse(document.getElementById("atlas-un
 <script src="../team_phrase.js"></script>
 <script src="../cpl_session.js"></script>
 <script src="../reviewer_signin.js"></script>
-<script>window.CPL_COCI_FALSE_COLLEGE_ROWS=["CCC000140168","CCC000184388","CCC000212617","CCC000222782","CCC000231857","CCC000255006","CCC000277563","CCC000280616","CCC000282163","CCC000285368","CCC000286569","CCC000296894","CCC000297849","CCC000304215","CCC000305118","CCC000306065","CCC000324554","CCC000338149","CCC000507532","CCC000507538","CCC000507545","CCC000513214","CCC000513220","CCC000523759","CCC000525441","CCC000529567","CCC000529568","CCC000534635","CCC000570136","CCC000570139","CCC000570140","CCC000570142","CCC000575154","CCC000580628","CCC000580631","CCC000580632","CCC000581665","CCC000581666","CCC000582265","CCC000583678","CCC000583743","CCC000587414","CCC000599870","CCC000599871","CCC000599875","CCC000611424","CCC000611426","CCC000611539","CCC000618743","CCC000623857","CCC000623859","CCC000623982","CCC000625148","CCC000625162","CCC000625514","CCC000626165","CCC000627387","CCC000630460","CCC000630668","CCC000631329","CCC000631334","CCC000631390","CCC000631392","CCC000631395","CCC000631397","CCC000631398","CCC000631399","CCC000631446","CCC000631451","CCC000631453","CCC000631455","CCC000631457","CCC000631459","CCC000631460","CCC000631488","CCC000631838","CCC000631839","CCC000631841","CCC000632414","CCC000634058","CCC000634059","CCC000635360","CCC000635371","CCC000638188","CCC000638529","CCC000640061","CCC000641914","CCC000641915","CCC000642334","CCC000642456","CCC000643615","CCC000643788","CCC000643794","CCC000643846","CCC000644401","CCC000644520","CCC000645512","CCC000645616","CCC000645666","CCC000645700","CCC000646058","CCC000649368","CCC000649738","CCC000649739","CCC000649881","CCC000649882","CCC000651220","CCC000652561","CCC000652701","CCC000652744"];
+<script>window.CPL_CID_FOLD_COUNT=808;
+window.CPL_COCI_FALSE_COLLEGE_ROWS=["CCC000140168","CCC000184388","CCC000212617","CCC000222782","CCC000231857","CCC000255006","CCC000277563","CCC000280616","CCC000282163","CCC000285368","CCC000286569","CCC000296894","CCC000297849","CCC000304215","CCC000305118","CCC000306065","CCC000324554","CCC000338149","CCC000507532","CCC000507538","CCC000507545","CCC000513214","CCC000513220","CCC000523759","CCC000525441","CCC000529567","CCC000529568","CCC000534635","CCC000570136","CCC000570139","CCC000570140","CCC000570142","CCC000575154","CCC000580628","CCC000580631","CCC000580632","CCC000581665","CCC000581666","CCC000582265","CCC000583678","CCC000583743","CCC000587414","CCC000599870","CCC000599871","CCC000599875","CCC000611424","CCC000611426","CCC000611539","CCC000618743","CCC000623857","CCC000623859","CCC000623982","CCC000625148","CCC000625162","CCC000625514","CCC000626165","CCC000627387","CCC000630460","CCC000630668","CCC000631329","CCC000631334","CCC000631390","CCC000631392","CCC000631395","CCC000631397","CCC000631398","CCC000631399","CCC000631446","CCC000631451","CCC000631453","CCC000631455","CCC000631457","CCC000631459","CCC000631460","CCC000631488","CCC000631838","CCC000631839","CCC000631841","CCC000632414","CCC000634058","CCC000634059","CCC000635360","CCC000635371","CCC000638188","CCC000638529","CCC000640061","CCC000641914","CCC000641915","CCC000642334","CCC000642456","CCC000643615","CCC000643788","CCC000643794","CCC000643846","CCC000644401","CCC000644520","CCC000645512","CCC000645616","CCC000645666","CCC000645700","CCC000646058","CCC000649368","CCC000649738","CCC000649739","CCC000649881","CCC000649882","CCC000651220","CCC000652561","CCC000652701","CCC000652744"];
 /* CCR Universe — SkyView, the graph view: the whole corpus on one canvas, with
  * cross-area repair. (Sam, 2026-08-24: "SkyView" names THIS canvas, not the
  * informational panes around it.)
@@ -5116,6 +5117,7 @@ function buildMemberIndex(){
       });
     });
     memberSource="universe";
+    if(folds) applyFolds(); else loadFolds();
     loadCid();                    // the C-ID sidecar rides with the members
     return;
   }
@@ -5188,7 +5190,7 @@ var cidMap=null, cidState="";
 var CID_MISSING="The C-ID list could not be read, so the C-ID rule is not checked.";
 function cidFailed(){
   cidState="missing";
-  if(!isExhibits()) setHint(CID_MISSING);
+  if(!isExhibits()) setHint(CID_MISSING+(foldMsg?" "+foldMsg:""));   // a fold line already said stays said
 }
 function loadCid(){
   if(cidMap || cidState) return;              // one try per page; a missing sidecar stays missing
@@ -5272,6 +5274,64 @@ function courseInfo(isl, m){
   return {desc:rec[0]||null, title:rec[1]||"", units:rec[2]};
 }
 /* The record a curator actually picked up, for a course that has been moved. */
+/* THE C-ID/CCN PATTERN FOLDS (Sam, 2026-12-02 3:35 PM PT; kb/reference/cid_pattern_folds.json, written by
+ * kb/_build_cid_pattern_folds.py). A course built on a C-ID or CCN descriptor that its college never submitted for
+ * C-ID approval is drawn with that C-ID group, not its old M-ID, and its row says so in foldWords' words. A fold is
+ * never a C-ID approval: nothing here reads or sets the COCI carriage flag. A "with Support" course never folds.
+ * The list is fetched beside the page; opened from a file, the fetch is blocked and no course moves. */
+var folds=null, foldState="", foldsSkipped=[], foldMsg="";
+function foldWords(t){ return "Pattern-folded into "+t+", not C-ID approved."; }
+/* Neither a failed read nor a fold left unapplied is silent (COBIx's review of #4101): each puts one line in the
+ * hint, as the saved-moves read does, and the C-ID list's own failure line keeps it (foldMsg). The count a failed
+ * read leaves out comes from the build (window.CPL_CID_FOLD_COUNT, written by prototype/build_ccr_atlas.py from the
+ * fold file), never typed. */
+function foldNote(words){
+  foldMsg=words;
+  var el=document.getElementById("u-hint");
+  if(el && el.innerHTML.indexOf(words)<0) el.innerHTML+=" "+words;
+}
+function foldsFailed(){
+  foldState="blocked";
+  var n=window.CPL_CID_FOLD_COUNT;
+  foldNote("The C-ID pattern folds could not be read, so "+(typeof n==="number" ? num(n)+" folded courses show" :
+    "the folded courses show")+" in their old M-IDs.");
+}
+function loadFolds(){
+  if(foldState) return;
+  if(typeof fetch!=="function"){ foldsFailed(); return; }
+  foldState="loading";
+  fetch("../kb/reference/cid_pattern_folds.json").then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+    .then(function(F){
+      folds=F; foldState="ok";
+      if(roster && memberSource==="universe"){ applyFolds(); if(selNode && document.getElementById("u-detail")) renderNode(); }
+    }, foldsFailed);
+}
+function applyFolds(){
+  if(!folds || !Array.isArray(folds.folded) || !roster) return;
+  foldsSkipped=[];
+  folds.folded.forEach(function(f){
+    var to=f.target, placed=false;
+    if(!to || /with\s+support/i.test((f.title||"")+" "+(f.target_title||""))) return;
+    // control_numbers names every COCI number under the course's code (a few are listed twice).
+    (f.control_numbers||(f.control_number?[f.control_number]:[])).forEach(function(cn){
+      var home=cnHome[cn], rec=byCn[cn];
+      if(!rec || !home) return;                  // not in the members: counted below, never guessed
+      placed=true;
+      if(home===to) return;                      // applied already
+      roster[home]=(roster[home]||[]).filter(function(m){ return m.cn!==cn; });
+      rec.fold=to;
+      (roster[to]||(roster[to]=[])).push(rec);
+      cnHome[cn]=to;
+      memIndex.forEach(function(x){ if(x.cn===cn) x.id=to; });
+    });
+    if(!placed) foldsSkipped.push({college:f.college, course:f.course, from_mid:f.from_mid, target:to});
+  });
+  if(foldsSkipped.length){
+    var k=foldsSkipped.length;
+    foldNote(num(k)+" C-ID pattern fold"+(k===1?" was":"s were")+" not applied: the course is no longer in the map's members ("+
+      esc(foldsSkipped.slice(0,3).map(function(x){ return x.college+" "+x.course+", "+x.from_mid; }).join("; "))+").");
+  }
+}
 function movedRecord(cn){
   for(var i=0;i<moves.length;i++)
     if(moves[i].cn===cn) return {cn:cn, d:moves[i].d, n:moves[i].code, c:moves[i].college};
@@ -7912,6 +7972,7 @@ window.__ccrUniverseState = function(){
           /* Parked courses, so a test can assert a drop STAYED rather than
            * inferring it from a hint string — the hint is wording, this is the
            * state the drawing actually reads. */
+          foldState:foldState, foldsSkipped:foldsSkipped,
           parked:Object.keys(parkedMem),
           parkedAt:function(cn){ var q=parkedMem[cn]; return q ? {wx:q.wx, wy:q.wy} : null; },
           regions:(skyRegions||[]).map(function(r){ return {text:r.text, on:!!r.p}; }),
@@ -9390,6 +9451,7 @@ function memberRow(m, isl, nd, moved){
       : ' <span class="chip ok">'+esc(stagedWords(stagedMoveOf(m.cn),"here"))+'</span>'):"")+
     cidChip(m.cn)+
     ((nd && nd.s===0 && cidOf(m.cn))?' <span class="cidnote">carries a C-ID; does not belong in an M-ID</span>':"")+
+    (m.fold?' <span class="chip mut">'+esc(foldWords(m.fold))+'</span>':"")+
     (shared?' <span class="chip warn" title="Control number '+esc(m.cn)+
       ' names '+coursesOn(m.cn).length+' different courses, so the '+
       'CN: write key cannot say which one to move.">shared key</span>':"")+

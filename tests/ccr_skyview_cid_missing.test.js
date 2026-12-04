@@ -126,7 +126,7 @@ const loaded = (w) => new Promise((r) => { if (w.document.readyState === "comple
   check("(6a) both moves were restored before the list landed", b.w.__ccrUniverseState().moves.length === 2,
     JSON.stringify(b.w.__ccrUniverseState().moves));
   check("(6) a read sidecar says nothing about the rule", b.w.__ccrUniverseState().cidState === "ok" &&
-    !/could not be read/.test(hint(b.w)), hint(b.w));
+    !/C-ID list could not be read/.test(hint(b.w)), hint(b.w));
   const btnB = b.w.document.getElementById("u-save-merges");
   if (btnB) btnB.click();
   for (let i = 0; i < 4; i++) await tick();

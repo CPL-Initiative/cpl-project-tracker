@@ -19,6 +19,32 @@
   "outcomes_current": false,
   "outcomes_stale_mids": 9
  },
+ "folds_not_applied": {
+  "n": 3,
+  "examples": [
+   {
+    "college": "Citrus College",
+    "course": "COMM 5",
+    "from_mid": "COMM M1043",
+    "target": "COMM 115",
+    "why": "the course is no longer under COMM M1043"
+   },
+   {
+    "college": "Citrus College",
+    "course": "MATH 955",
+    "from_mid": "MATH M1295",
+    "target": "MATH 955",
+    "why": "the course is no longer under MATH M1295"
+   },
+   {
+    "college": "Citrus College",
+    "course": "GEOG 10",
+    "from_mid": "GEOG M1022",
+    "target": "GEOG 140",
+    "why": "the course is no longer under GEOG M1022"
+   }
+  ]
+ },
  "scopes": {
   "aed": {
    "college": "Cerritos College",

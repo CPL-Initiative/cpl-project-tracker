@@ -79,7 +79,8 @@ def load_catalog(root=ROOT):
     return {r["course_id"]: r for r in rows if isinstance(r, dict) and r.get("course_id")}
 
 
-def build(members, compare, catalog, voice, jaccard, members_at=None, compare_path=None, limit=LIMIT):
+def build(members, compare, catalog, voice, jaccard, members_at=None, compare_path=None, limit=LIMIT,
+          folds_not_applied=None):
     """The document. members: {mid: [{college, code, title, units, top}]}; compare: the comparison document;
     catalog: {course_id: minted row}; voice: college -> district; jaccard: title_jaccard."""
     cmids = (compare or {}).get("mids") or {}
@@ -166,6 +167,8 @@ def build(members, compare, catalog, voice, jaccard, members_at=None, compare_pa
         "totals": {"listed": len(out), "mids": len({r["mid"] for r in out}), "candidate_mids": len(cands),
                    "skipped": skipped},
         "courses": out,
+        # The C-ID pattern folds load_members did not apply: said, never skipped in silence (COBIx on #4101).
+        **({"folds_not_applied": folds_not_applied} if folds_not_applied is not None else {}),
     }
 
 
@@ -179,10 +182,12 @@ def main(argv=None):
     ap.add_argument("--check", action="store_true", help="exit 1 if the committed file is behind its inputs; write nothing")
     a = ap.parse_args(argv)
     comp = _compare_module()
-    members, members_at = comp.load_members(ROOT)
+    not_applied = []
+    members, members_at = comp.load_members(ROOT, not_applied=not_applied)
     districts, _ = comp.load_districts(ROOT)
     path, compare = newest_compare(ROOT)
-    doc = build(members, compare, load_catalog(ROOT), comp.voice_of(districts), comp.title_jaccard, members_at, path)
+    doc = build(members, compare, load_catalog(ROOT), comp.voice_of(districts), comp.title_jaccard, members_at, path,
+                folds_not_applied=comp.cpf.summary(not_applied))
     if a.stdout:
         for r in doc["courses"]:
             print("%2d  %-34s %-12s %-40s %s (%d districts, %d with text)" % (

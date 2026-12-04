@@ -96,10 +96,12 @@ check("(5) every listed course is an M-ID, CTE and credit in the catalog",
       [r["mid"] for r in C if not (catalog.get(r["mid"], {}).get("cte") is True)][:5])
 check("(5) no shell title", not any(oh.SHELL_RE.search(r["mid_title"] or "") for r in C))
 comp = oh._compare_module()
-mem_live, at = comp.load_members(ROOT)
+not_applied = []
+mem_live, at = comp.load_members(ROOT, not_applied=not_applied)
 dists, _ = comp.load_districts(ROOT)
 path, cmp_doc = oh.newest_compare(ROOT)
-again = oh.dump(oh.build(mem_live, cmp_doc, catalog, comp.voice_of(dists), comp.title_jaccard, at, path))
+again = oh.dump(oh.build(mem_live, cmp_doc, catalog, comp.voice_of(dists), comp.title_jaccard, at, path,
+                         folds_not_applied=comp.cpf.summary(not_applied)))
 check("(5) a rerun on the committed inputs writes the same bytes", again == open(p, encoding="utf-8").read())
 check("(5) the file names no email", not re.search(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}", again))
 

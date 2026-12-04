@@ -2223,6 +2223,7 @@ function buildMemberIndex(){
       });
     });
     memberSource="universe";
+    if(folds) applyFolds(); else loadFolds();
     loadCid();                    // the C-ID sidecar rides with the members
     return;
   }
@@ -2295,7 +2296,7 @@ var cidMap=null, cidState="";
 var CID_MISSING="The C-ID list could not be read, so the C-ID rule is not checked.";
 function cidFailed(){
   cidState="missing";
-  if(!isExhibits()) setHint(CID_MISSING);
+  if(!isExhibits()) setHint(CID_MISSING+(foldMsg?" "+foldMsg:""));   // a fold line already said stays said
 }
 function loadCid(){
   if(cidMap || cidState) return;              // one try per page; a missing sidecar stays missing
@@ -2379,6 +2380,64 @@ function courseInfo(isl, m){
   return {desc:rec[0]||null, title:rec[1]||"", units:rec[2]};
 }
 /* The record a curator actually picked up, for a course that has been moved. */
+/* THE C-ID/CCN PATTERN FOLDS (Sam, 2026-12-02 3:35 PM PT; kb/reference/cid_pattern_folds.json, written by
+ * kb/_build_cid_pattern_folds.py). A course built on a C-ID or CCN descriptor that its college never submitted for
+ * C-ID approval is drawn with that C-ID group, not its old M-ID, and its row says so in foldWords' words. A fold is
+ * never a C-ID approval: nothing here reads or sets the COCI carriage flag. A "with Support" course never folds.
+ * The list is fetched beside the page; opened from a file, the fetch is blocked and no course moves. */
+var folds=null, foldState="", foldsSkipped=[], foldMsg="";
+function foldWords(t){ return "Pattern-folded into "+t+", not C-ID approved."; }
+/* Neither a failed read nor a fold left unapplied is silent (COBIx's review of #4101): each puts one line in the
+ * hint, as the saved-moves read does, and the C-ID list's own failure line keeps it (foldMsg). The count a failed
+ * read leaves out comes from the build (window.CPL_CID_FOLD_COUNT, written by prototype/build_ccr_atlas.py from the
+ * fold file), never typed. */
+function foldNote(words){
+  foldMsg=words;
+  var el=document.getElementById("u-hint");
+  if(el && el.innerHTML.indexOf(words)<0) el.innerHTML+=" "+words;
+}
+function foldsFailed(){
+  foldState="blocked";
+  var n=window.CPL_CID_FOLD_COUNT;
+  foldNote("The C-ID pattern folds could not be read, so "+(typeof n==="number" ? num(n)+" folded courses show" :
+    "the folded courses show")+" in their old M-IDs.");
+}
+function loadFolds(){
+  if(foldState) return;
+  if(typeof fetch!=="function"){ foldsFailed(); return; }
+  foldState="loading";
+  fetch("../kb/reference/cid_pattern_folds.json").then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+    .then(function(F){
+      folds=F; foldState="ok";
+      if(roster && memberSource==="universe"){ applyFolds(); if(selNode && document.getElementById("u-detail")) renderNode(); }
+    }, foldsFailed);
+}
+function applyFolds(){
+  if(!folds || !Array.isArray(folds.folded) || !roster) return;
+  foldsSkipped=[];
+  folds.folded.forEach(function(f){
+    var to=f.target, placed=false;
+    if(!to || /with\s+support/i.test((f.title||"")+" "+(f.target_title||""))) return;
+    // control_numbers names every COCI number under the course's code (a few are listed twice).
+    (f.control_numbers||(f.control_number?[f.control_number]:[])).forEach(function(cn){
+      var home=cnHome[cn], rec=byCn[cn];
+      if(!rec || !home) return;                  // not in the members: counted below, never guessed
+      placed=true;
+      if(home===to) return;                      // applied already
+      roster[home]=(roster[home]||[]).filter(function(m){ return m.cn!==cn; });
+      rec.fold=to;
+      (roster[to]||(roster[to]=[])).push(rec);
+      cnHome[cn]=to;
+      memIndex.forEach(function(x){ if(x.cn===cn) x.id=to; });
+    });
+    if(!placed) foldsSkipped.push({college:f.college, course:f.course, from_mid:f.from_mid, target:to});
+  });
+  if(foldsSkipped.length){
+    var k=foldsSkipped.length;
+    foldNote(num(k)+" C-ID pattern fold"+(k===1?" was":"s were")+" not applied: the course is no longer in the map's members ("+
+      esc(foldsSkipped.slice(0,3).map(function(x){ return x.college+" "+x.course+", "+x.from_mid; }).join("; "))+").");
+  }
+}
 function movedRecord(cn){
   for(var i=0;i<moves.length;i++)
     if(moves[i].cn===cn) return {cn:cn, d:moves[i].d, n:moves[i].code, c:moves[i].college};
@@ -5019,6 +5078,7 @@ window.__ccrUniverseState = function(){
           /* Parked courses, so a test can assert a drop STAYED rather than
            * inferring it from a hint string — the hint is wording, this is the
            * state the drawing actually reads. */
+          foldState:foldState, foldsSkipped:foldsSkipped,
           parked:Object.keys(parkedMem),
           parkedAt:function(cn){ var q=parkedMem[cn]; return q ? {wx:q.wx, wy:q.wy} : null; },
           regions:(skyRegions||[]).map(function(r){ return {text:r.text, on:!!r.p}; }),
@@ -6497,6 +6557,7 @@ function memberRow(m, isl, nd, moved){
       : ' <span class="chip ok">'+esc(stagedWords(stagedMoveOf(m.cn),"here"))+'</span>'):"")+
     cidChip(m.cn)+
     ((nd && nd.s===0 && cidOf(m.cn))?' <span class="cidnote">carries a C-ID; does not belong in an M-ID</span>':"")+
+    (m.fold?' <span class="chip mut">'+esc(foldWords(m.fold))+'</span>':"")+
     (shared?' <span class="chip warn" title="Control number '+esc(m.cn)+
       ' names '+coursesOn(m.cn).length+' different courses, so the '+
       'CN: write key cannot say which one to move.">shared key</span>':"")+

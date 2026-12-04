@@ -74,6 +74,7 @@ sys.path.insert(0, HERE)
 from _outcome_read_order import newest_runs  # noqa: E402
 
 from _suggest_unclassified import load_js, norm_college, split_code  # noqa: E402
+import cid_pattern_folds as cpf  # noqa: E402
 from _college_identity_latest import latest_crosswalk_path  # noqa: E402
 import alias_chain  # noqa: E402
 
@@ -377,7 +378,9 @@ def clean_college(name):
     return name
 
 
-def load_members(root=ROOT):
+def load_members(root=ROOT, not_applied=None):
+    """{M-ID: [member row]} with the C-ID/CCN pattern folds applied, and the members file's stamp. A caller that
+    passes a list as not_applied gets the folds that did not apply added to it, to say in its status output."""
     m = load_js(os.path.join(root, "unified_courses_members.js"))
     d = load_js(os.path.join(root, "unified_courses_member_desc.js"))
     names = [clean_college(c) for c in m["colleges"]]
@@ -388,7 +391,12 @@ def load_members(root=ROOT):
         out[mid] = [{"college": names[r["c"]] if isinstance(r.get("c"), int) and r["c"] < len(names) else "",
                      "code": r.get("n") or "", "title": r.get("t") or "", "units": r.get("u"), "top": r.get("p"),
                      "desc": ds[i] if i < len(ds) else ""} for i, r in enumerate(rows)]
-    return out, m.get("generated_at")
+    # The C-ID/CCN pattern folds (Sam, 2026-12-02 3:35 PM PT; kb/cid_pattern_folds.py): a folded course leaves its
+    # M-ID and joins its C-ID group, so it counts toward no M-ID here or in kb/_mid_readiness.py, which reads this.
+    folded, skipped = cpf.apply_to_members(out, root=root)
+    if not_applied is not None:
+        not_applied.extend(skipped)
+    return folded, m.get("generated_at")
 
 
 def load_index(root=ROOT):
@@ -1417,6 +1425,7 @@ def to_json(state, inv, counts):
             "aligned_keys_attached": state.get("aligned_hit"),
             "aligned_keys_not_in_members": state.get("aligned_homeless") or [],
             "structural": state.get("structural") or {},
+            "folds_not_applied": state.get("folds_not_applied") or cpf.summary([]),
             "mids": out}
 
 
@@ -1446,7 +1455,11 @@ def main(argv=None):
             len(hosts), len(rows))
     if not rows:
         raise SystemExit("No outcome rows were read: nothing to compare, and no report is written.")
-    members, members_at = load_members()
+    not_applied = []
+    members, members_at = load_members(not_applied=not_applied)
+    if not_applied:
+        print("%d C-ID pattern folds not applied (the course left its M-ID), e.g. %s" % (
+            len(not_applied), "; ".join("%s %s: %s" % (x["college"], x["course"], x["why"]) for x in not_applied[:3])))
     aligned, homeless = load_aligned(live=set(members))
     districts, crosswalk = load_districts()
     index = load_index()
@@ -1456,6 +1469,7 @@ def main(argv=None):
     state["rows"], state["members"] = rows, members
     state["aligned_homeless"], state["crosswalk"] = homeless, crosswalk
     state["aligned_hit"] = len(aligned)
+    state["folds_not_applied"] = cpf.summary(not_applied)
     md, inv, counts = render(state, members_at)
     if a.stdout:
         print(md)

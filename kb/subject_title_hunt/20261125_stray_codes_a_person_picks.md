@@ -4,18 +4,18 @@ The 50 local subjects behind the stray M-ID codes whose common subject scores un
 
 | Confidence | College | Local subject | Title | Courses | Sample course titles | Suggested |
 |---|---|---|---|---|---|---|
-| 89 | Las Positas College | JAMS | Journalism and Media Studies | 1 | Introduction to Media | JOUR Journalism |
-| 89 | Santa Ana College | JAMS | Journalism and Media Studies | 4 | Advanced Intermediate Multimedia News Production; Advanced Multimedia News Production; Vis | JOUR Journalism |
+| 88 | Las Positas College | JAMS | Journalism and Media Studies | 1 | Introduction to Media | JOUR Journalism |
+| 88 | Santa Ana College | JAMS | Journalism and Media Studies | 4 | Advanced Intermediate Multimedia News Production; Advanced Multimedia News Production; Vis | JOUR Journalism |
 | 78 | Mt. San Antonio College | AIRT | Air Traffic Control | 1 | Enroute Radar Laboratory | AVIA Aviation |
-| 68 | San Joaquin Delta College | DMEDIA | Digital Media | 1 | Fundamentals of Audio Production | FTVE Film and Media Studies |
-| 67 | Santa Monica College | IXD | Interaction Design | 1 | Product Design | ARTS Art |
+| 67 | San Joaquin Delta College | DMEDIA | Digital Media | 1 | Fundamentals of Audio Production | FTVE Film and Media Studies |
 | 66 | Madera College | LIBSKL | Library Skills | 1 | Information and Computer Literacy | LIBR Library Science |
 | 66 | Reedley College | LIBSKL | Library Skills | 3 | Information and Computer Literacy; Information and Computer Literacy; AI Literacy: in Educ | LIBR Library Science |
+| 65 | Santa Monica College | IXD | Interaction Design | 1 | Product Design | ARTS Art |
+| 64 | Cosumnes River College | ENGWR | English - Writing | 1 | Introduction to Technical and Professional Writing | ENGL English |
 | 63 | Santa Ana College | INFO | Information Studies | 4 | AI Literacy; Library Research Fundamentals; Researching in the Digital Age | LIBR Library Science |
 | 63 | Santiago Canyon College | INFO | Information Studies | 5 | AI Literacy; Library Research Fundamentals; Researching in the Digital Age | LIBR Library Science |
-| 62 | Cosumnes River College | ENGWR | English - Writing | 1 | Introduction to Technical and Professional Writing | ENGL English |
 | 61 | Palomar College | GCIP | Graphic Communications - Imaging and Publishing | 1 | PAGE LAYOUT AND DESIGN I | ARTS Art |
-| 61 | Palomar College | GCMW | Graphic Communications - Multimedia and Web | 3 | MULTIMEDIA FOR SOCIAL NETWORKING; SEARCH ENGINE OPTIMIZATION (SEO) FOR WEB DESIGN; WEB PAG | ARTS Art |
+| 58 | Palomar College | GCMW | Graphic Communications - Multimedia and Web | 3 | MULTIMEDIA FOR SOCIAL NETWORKING; SEARCH ENGINE OPTIMIZATION (SEO) FOR WEB DESIGN; WEB PAG | ARTS Art |
 | 58 | Sierra College | SKDV | Skill Development | 1 | Information Literacy and Research Skills | LSKL Learning Assistance or Learning Skills |
 | 55 | Contra Costa College | LIBST | Library Studies | 1 | Finding Information on Line and in Print | LIBR Library Science |
 | 50 | Cerro Coso Community College | ARTC | (none) | 1 | Survey of Western Art from Renaissance to Contemporary Honors | ARTS Art |
@@ -30,10 +30,10 @@ The 50 local subjects behind the stray M-ID codes whose common subject scores un
 | 45 | Coastline Community College | SPED | Special Education | 4 | Exhibition; Guest Services Basics; Maintenance Basics | DSPN Disabled Student Programs and Services: Noncredit |
 | 44 | Las Positas College | NAVI | Noncredit Aviation | 2 | FAA Remote Pilot Certificate Exam Preparation; Orientation to Drones and Unoccupied Aerial | AVIA Aviation |
 | 43 | Chabot College | LIBS | Library Studies | 1 | Library Research and Information Literacy Skills via Popular Culture | LIBR Library Science |
-| 40 | Monterey Peninsula College | ARTV | Art - Video | 1 | Introduction to Film/Video | FTVE Film and Media Studies |
-| 30 | Orange Coast College | ARLN | Airline and Travel Careers | 2 | Airline Service Excellence; Operations, Terminology & Safety | CULN Culinary Arts/Food Technology |
+| 39 | Monterey Peninsula College | ARTV | Art - Video | 1 | Introduction to Film/Video | FTVE Film and Media Studies |
+| 28 | Orange Coast College | ARLN | Airline and Travel Careers | 2 | Airline Service Excellence; Operations, Terminology & Safety | CULN Culinary Arts/Food Technology |
+| 21 | Grossmont College | TELE | (none) | 1 | FILM ADAPTATIONS OF LITERATURE | ENGL English |
 | 21 | Rio Hondo College | RDIO | Radio | 1 | Introduction to Radio News Writing | COMM Communication Studies |
-| 20 | Grossmont College | TELE | (none) | 1 | FILM ADAPTATIONS OF LITERATURE | ENGL English |
 | 18 | Bakersfield College | OFFT | Office Technology | 1 | Product Design | VOCE Vocational |
 | 17 | College of the Sequoias | CINA | Cinema Arts | 2 | Film Appreciation-American; Film Appreciation-International | FTVE Film and Media Studies |
 | 14 | American River College | TECCOM | (none) | 2 | Introduction to Technical/Professional Communication; Writing Technical Manuals | ESOL English as a Second Language |
@@ -43,9 +43,9 @@ The 50 local subjects behind the stray M-ID codes whose common subject scores un
 | 7 | Mt. San Antonio College | ARTZ | Art: Special Studio Arts | 1 | Specialized Studio-Art Studies | ARTS Art |
 | 7 | San Jose City College | Broadcasting (BROAD) | Broadcasting | 1 | Intermediate Radio Production | FTVE Film and Media Studies |
 | 6 | Citrus College | ESTH | Esthetician | 2 | Salon Success - Full-time; Salon Success Part I - Part-time | COSM Cosmetology |
+| 4 | Ohlone College | AF | (none) | 2 | Evolution of the U.S. Air Force Air and Space Power; Foundations of the U.S. Air Force | FIRE Fire Technology |
 | 4 | Southwestern College | IDNM | (none) | 1 | TRENDS AND CAREERS IN NEW MEDIA | FMED Media Production |
-| 3 | North Orange Continuing Education Credit | COSY | (none) | 2 | MANICURIST/PEDICURIST; NEW CONCEPTS IN HAIR DESIGN | ARCH Architecture |
-| 3 | Ohlone College | AF | (none) | 2 | Evolution of the U.S. Air Force Air and Space Power; Foundations of the U.S. Air Force | FIRE Fire Technology |
+| 3 | North Orange Continuing Education Credit | COSY | (none) | 2 | MANICURIST/PEDICURIST; NEW CONCEPTS IN HAIR DESIGN | HORT Architecture |
 | 0 | College of the Canyons | NC.COMM | Communications Studies | 3 | Public Speaking for Interviews; Public Speaking for Social Media; Strategies and Tactics o | COMM Communication Studies (Speech Communication) |
 | 0 | College of the Canyons | NC.PHOT | Photography | 2 | Fundamentals of Digital Camera Equipment; Lab Practices for the Digital Darkroom | PHOT Photography |
 | 0 | College of the Canyons | NC.THTR | Theatre | 2 | Business of Acting; Auditioning Skills for Actors | THTR Drama/Theater Arts |
