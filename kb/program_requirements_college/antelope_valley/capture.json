@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 199,
  "with_closed_list": 197,
- "started": "2026-11-25T12:19:48Z",
+ "started": "2026-12-04T06:21:29Z",
  "elumen": {
   "catalog": "2026-27",
   "read": "publish/content",
@@ -62,26 +62,33 @@
   "43150": {
    "url": "https://avc.elumenapp.com/catalog/2026-27/program/all-automotive-systems-as-fall-2026",
    "bound": true
+  },
+  "35323": {
+   "url": "https://avc.elumenapp.com/catalog/2026-27/program/high-intermediate-esl-certificate-noncredit-fall-2023",
+   "bound": true,
+   "low_page_coverage": true,
+   "why": "coarse net: the page's code tokens name 1 of 12 listed courses"
   }
  },
  "catalog_lookup": {
   "self_test": {
-   "tested": 188,
-   "hits": 116,
-   "recall": 0.617,
+   "tested": 189,
+   "hits": 180,
+   "recall": 0.952,
    "false": 0,
    "false_off_own": 0,
    "false_no_claims": 0,
    "shared": 6,
    "false_matches": [],
    "no_claims_matches": [],
-   "searches": false,
+   "searches": true,
+   "score": 95,
+   "sample": 1.0,
    "catalog_list": null
   },
   "programs": 2,
   "by_result": {
-   "not_matched": 1,
-   "not_searched": 1
+   "not_matched": 2
   },
   "found": 0,
   "found_active": 0,
@@ -101,21 +108,56 @@
     "title": "Community Modern Policing",
     "award": "Noncredit program",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 116 of 188 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    }
   ],
   "yields": [],
   "yield_unjudged": 0,
-  "yield_refused_passing": 0
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 180,
+   "right": 166,
+   "wrong": 1,
+   "not_found": 13,
+   "recall": 0.922,
+   "wrongs": [
+    {
+     "control_number": "16468",
+     "title": "Professional Bookkeeping",
+     "award": "A.S. Degree",
+     "found": "https://avc.elumenapp.com/catalog/2026-27/program/professional-bookkeeping-as-fall-2026",
+     "read_from": "https://avc.elumenapp.com/catalog/2026-27/program/professional-bookkeeping-cert-fall-2026"
+    }
+   ],
+   "not_read": 0,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [
+    {
+     "control_number": "16468",
+     "title": "Professional Bookkeeping",
+     "award": "A.S. Degree",
+     "found": "https://avc.elumenapp.com/catalog/2026-27/program/professional-bookkeeping-as-fall-2026",
+     "read_from": "https://avc.elumenapp.com/catalog/2026-27/program/professional-bookkeeping-cert-fall-2026"
+    }
+   ],
+   "raw_wrong": 1,
+   "oracle_errors_dropped": [],
+   "clears": false,
+   "reads": true,
+   "bar": 92,
+   "filed": 0,
+   "unfiled": {}
+  }
  },
  "loads": 278,
- "seconds": 1168.5,
- "found": 194,
+ "seconds": 1155.3,
+ "found": 195,
  "by_method": {
   "no_closed_list": 2,
-  "not_found": 3,
-  "sitemap_page": 194
+  "not_found": 2,
+  "sitemap_page": 195
  },
  "shared_pages": {
   "https://avc.elumenapp.com/catalog/2026-27/program/mathematics-2-0-as-t-fall-2026": [
@@ -160,33 +202,6 @@
    "status": "Active"
   },
   {
-   "control_number": "35323",
-   "title": "High Intermediate ESL",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://avc.elumenapp.com/catalog/2026-27/program/high-intermediate-esl-certificate-noncredit-fall-2023",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.083,
-    "body": 0.083,
-    "content": 0.083,
-    "net": 1,
-    "listed": 12,
-    "why": "coarse net: the page's code tokens name 1 of 12 listed courses",
-    "error": null,
-    "chars": {
-     "body": 5640,
-     "content": 5640,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
    "control_number": "35818",
    "title": "Chemistry",
    "award": "A.S. T Degree",
@@ -224,180 +239,10 @@
  },
  "would_extract": {
   "against": "kb/program_requirements_college/antelope_valley",
-  "kept": 155,
+  "kept": 194,
   "kept_moved": 0,
-  "programs": 39,
+  "programs": 1,
   "list": [
-   {
-    "control_number": "02150",
-    "title": "Air Conditioning & Refrigeration Specialist",
-    "award": "A.S. Degree",
-    "url": "https://avc.elumenapp.com/catalog/2026-27/program/air-conditioning-refrigeration-specialist-as-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://avc.elumenapp.com/catalog/2026-27/program/air-conditioning-refrigeration-specialist-as-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "02152",
-    "title": "Automotive Collision Repair Specialist",
-    "award": "A.S. Degree",
-    "url": "https://avc.elumenapp.com/catalog/2026-27/program/automotive-collision-repair-specialist-as-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://avc.elumenapp.com/catalog/2026-27/program/automotive-collision-repair-specialist-as-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "02155",
-    "title": "Welding",
-    "award": "A.S. Degree",
-    "url": "https://avc.elumenapp.com/catalog/2026-27/program/welding-as-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://avc.elumenapp.com/catalog/2026-27/program/welding-as-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "02160",
-    "title": "Commercial Photography",
-    "award": "A.A. Degree",
-    "url": "https://avc.elumenapp.com/catalog/2026-27/program/commercial-photography-aa-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://avc.elumenapp.com/catalog/2026-27/program/commercial-photography-aa-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "02184",
-    "title": "Instructional Aide",
-    "award": "A.A. Degree",
-    "url": "https://avc.elumenapp.com/catalog/2026-27/program/instructional-aide-aa-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://avc.elumenapp.com/catalog/2026-27/program/instructional-aide-aa-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "02185",
-    "title": "Fire Technology",
-    "award": "A.S. Degree",
-    "url": "https://avc.elumenapp.com/catalog/2026-27/program/fire-technology-as-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://avc.elumenapp.com/catalog/2026-27/program/fire-technology-as-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "07242",
-    "title": "School-Aged Child Care",
-    "award": "A.A. Degree",
-    "url": "https://avc.elumenapp.com/catalog/2026-27/program/school-aged-child-care-aa-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://avc.elumenapp.com/catalog/2026-27/program/school-aged-child-care-aa-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "07246",
-    "title": "Video Design and Production",
-    "award": "A.A. Degree",
-    "url": "https://avc.elumenapp.com/catalog/2026-27/program/video-design-and-production-aa-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://avc.elumenapp.com/catalog/2026-27/program/video-design-and-production-aa-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "07247",
-    "title": "Interactive Media-Web Design",
-    "award": "A.A. Degree",
-    "url": "https://avc.elumenapp.com/catalog/2026-27/program/interactive-media-web-design-aa-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://avc.elumenapp.com/catalog/2026-27/program/interactive-media-web-design-aa-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "07248",
-    "title": "Deaf Studies: American Sign Language",
-    "award": "A.A. Degree",
-    "url": "https://avc.elumenapp.com/catalog/2026-27/program/deaf-studies-american-sign-language-aa-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://avc.elumenapp.com/catalog/2026-27/program/deaf-studies-american-sign-language-aa-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "10234",
-    "title": "Refrigeration Specialist",
-    "award": "A.S. Degree",
-    "url": "https://avc.elumenapp.com/catalog/2026-27/program/refrigeration-specialist-as-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://avc.elumenapp.com/catalog/2026-27/program/refrigeration-specialist-as-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "10235",
-    "title": "Air Conditioning Specialist",
-    "award": "A.S. Degree",
-    "url": "https://avc.elumenapp.com/catalog/2026-27/program/air-conditioning-specialist-as-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://avc.elumenapp.com/catalog/2026-27/program/air-conditioning-specialist-as-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "10237",
-    "title": "Automotive Refinishing Specialist",
-    "award": "A.S. Degree",
-    "url": "https://avc.elumenapp.com/catalog/2026-27/program/automotive-refinishing-specialist-as-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://avc.elumenapp.com/catalog/2026-27/program/automotive-refinishing-specialist-as-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "10238",
-    "title": "Automotive Collision Repair and Refinishing Specialist",
-    "award": "A.S. Degree",
-    "url": "https://avc.elumenapp.com/catalog/2026-27/program/automotive-collision-repair-and-refinishing-specialist-as-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://avc.elumenapp.com/catalog/2026-27/program/automotive-collision-repair-and-refinishing-specialist-as-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "10241",
-    "title": "Graphic Design",
-    "award": "A.A. Degree",
-    "url": "https://avc.elumenapp.com/catalog/2026-27/program/graphic-design-aa-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://avc.elumenapp.com/catalog/2026-27/program/graphic-design-aa-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "12137",
-    "title": "Deaf Studies: Interpreter Training",
-    "award": "A.A. Degree",
-    "url": "https://avc.elumenapp.com/catalog/2026-27/program/deaf-studies-interpreter-training-aa-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://avc.elumenapp.com/catalog/2026-27/program/deaf-studies-interpreter-training-aa-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "14790",
-    "title": "Computer Networking Multi-Platform",
-    "award": "A.S. Degree",
-    "url": "https://avc.elumenapp.com/catalog/2026-27/program/computer-networking-multi-platform-as-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://avc.elumenapp.com/catalog/2026-27/program/computer-networking-multi-platform-as-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
    {
     "control_number": "16468",
     "title": "Professional Bookkeeping",
@@ -407,261 +252,13 @@
     "was_url": "https://avc.elumenapp.com/catalog/2026-27/program/professional-bookkeeping-as-fall-2026",
     "was_coverage": 1.0,
     "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "19460",
-    "title": "Electronics Technology",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://avc.elumenapp.com/catalog/2026-27/program/electronics-technology-cert-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://avc.elumenapp.com/catalog/2026-27/program/electronics-technology-cert-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "19463",
-    "title": "Deaf Studies: American Sign Language",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://avc.elumenapp.com/catalog/2026-27/program/deaf-studies-american-sign-language-cert-fall-2025",
-    "coverage": 1.0,
-    "was_url": "https://avc.elumenapp.com/catalog/2026-27/program/deaf-studies-american-sign-language-cert-fall-2025",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "19464",
-    "title": "Deaf Studies: Interpreting Training",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://avc.elumenapp.com/catalog/2026-27/program/deaf-studies-interpreter-training-cert-fall-2025",
-    "coverage": 1.0,
-    "was_url": "https://avc.elumenapp.com/catalog/2026-27/program/deaf-studies-interpreter-training-cert-fall-2025",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "19465",
-    "title": "Commercial Photography",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://avc.elumenapp.com/catalog/2026-27/program/commercial-photography-cert-fall-2025",
-    "coverage": 1.0,
-    "was_url": "https://avc.elumenapp.com/catalog/2026-27/program/commercial-photography-cert-fall-2025",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "19467",
-    "title": "Computer Animation",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://avc.elumenapp.com/catalog/2026-27/program/computer-animation-cert-fall-2025",
-    "coverage": 1.0,
-    "was_url": "https://avc.elumenapp.com/catalog/2026-27/program/computer-animation-cert-fall-2025",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "19469",
-    "title": "Graphic Design",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://avc.elumenapp.com/catalog/2026-27/program/graphic-design-cert-fall-2025",
-    "coverage": 1.0,
-    "was_url": "https://avc.elumenapp.com/catalog/2026-27/program/graphic-design-cert-fall-2025",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "19470",
-    "title": "Interactive Media- Web Design",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://avc.elumenapp.com/catalog/2026-27/program/interactive-media-web-design-cert-fall-2025",
-    "coverage": 1.0,
-    "was_url": "https://avc.elumenapp.com/catalog/2026-27/program/interactive-media-web-design-cert-fall-2025",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "19471",
-    "title": "Video Design and Production",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://avc.elumenapp.com/catalog/2026-27/program/video-design-and-production-cert-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://avc.elumenapp.com/catalog/2026-27/program/video-design-and-production-cert-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "20149",
-    "title": "Professional Bookkeeping",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://avc.elumenapp.com/catalog/2026-27/program/professional-bookkeeping-cert-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://avc.elumenapp.com/catalog/2026-27/program/professional-bookkeeping-cert-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "20159",
-    "title": "Computer Applications",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://avc.elumenapp.com/catalog/2026-27/program/computer-applications-cert-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://avc.elumenapp.com/catalog/2026-27/program/computer-applications-cert-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "20162",
-    "title": "Computer Networking Multi-Platform",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://avc.elumenapp.com/catalog/2026-27/program/computer-networking-multi-platform-cert-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://avc.elumenapp.com/catalog/2026-27/program/computer-networking-multi-platform-cert-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "20163",
-    "title": "Instructional Aide",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://avc.elumenapp.com/catalog/2026-27/program/instructional-aide-cert-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://avc.elumenapp.com/catalog/2026-27/program/instructional-aide-cert-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "20175",
-    "title": "General Aircraft Maintenance",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://avc.elumenapp.com/catalog/2026-27/program/general-aircraft-maintenance-cert-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://avc.elumenapp.com/catalog/2026-27/program/general-aircraft-maintenance-cert-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "20179",
-    "title": "Aircraft Powerplant",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://avc.elumenapp.com/catalog/2026-27/program/aircraft-powerplant-cert-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://avc.elumenapp.com/catalog/2026-27/program/aircraft-powerplant-cert-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "20181",
-    "title": "Aircraft Fabrication and Assembly Technician",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://avc.elumenapp.com/catalog/2026-27/program/aircraft-fabrication-assembly-technician-cert-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://avc.elumenapp.com/catalog/2026-27/program/aircraft-fabrication-assembly-technician-cert-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "20202",
-    "title": "School-Aged Child Care",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://avc.elumenapp.com/catalog/2026-27/program/school-aged-child-care-cert-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://avc.elumenapp.com/catalog/2026-27/program/school-aged-child-care-cert-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "20203",
-    "title": "Fire Technology",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://avc.elumenapp.com/catalog/2026-27/program/fire-technology-cert-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://avc.elumenapp.com/catalog/2026-27/program/fire-technology-cert-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "43150",
-    "title": "All Automotive Systems",
-    "award": "A.S. Degree",
-    "url": "https://avc.elumenapp.com/catalog/2026-27/program/all-automotive-systems-as-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://avc.elumenapp.com/catalog/2026-27/program/all-automotive-systems-cert-fall-2025",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "43151",
-    "title": "All Automotive Systems",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://avc.elumenapp.com/catalog/2026-27/program/all-automotive-systems-cert-fall-2025",
-    "coverage": 1.0,
-    "was_url": "https://avc.elumenapp.com/catalog/2026-27/program/all-automotive-systems-cert-fall-2025",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "43843",
-    "title": "Paramedic",
-    "award": "A.S. Degree",
-    "url": "https://avc.elumenapp.com/catalog/2026-27/program/paramedic-as-spring-2026",
-    "coverage": 1.0,
-    "was_url": "https://avc.elumenapp.com/catalog/2026-27/program/paramedic-as-spring-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "45151",
-    "title": "Paramedic",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://avc.elumenapp.com/catalog/2026-27/program/paramedic-cert-spring-2026",
-    "coverage": 1.0,
-    "was_url": "https://avc.elumenapp.com/catalog/2026-27/program/paramedic-cert-spring-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
    }
   ],
   "held_worse_window": [],
   "held_no_gain": [],
   "held_opens_on_list": [],
   "only": [
-   "02150",
-   "02152",
-   "02155",
-   "02160",
-   "02184",
-   "02185",
-   "07242",
-   "07246",
-   "07247",
-   "07248",
-   "10234",
-   "10235",
-   "10237",
-   "10238",
-   "10241",
-   "12137",
-   "14790",
-   "16468",
-   "19460",
-   "19463",
-   "19464",
-   "19465",
-   "19467",
-   "19469",
-   "19470",
-   "19471",
-   "20149",
-   "20159",
-   "20162",
-   "20163",
-   "20175",
-   "20179",
-   "20181",
-   "20202",
-   "20203",
-   "43150",
-   "43151",
-   "43843",
-   "45151"
+   "16468"
   ],
   "not_named": [],
   "refused_passing": [],
@@ -1064,6 +661,10 @@
    "sha256": "8b90f7e419e445fca745dfc287c17e83ae55336aaa1a082418cd8438294f69c4",
    "url": "https://avc.elumenapp.com/catalog/2026-27/program/airframe-manufacturing-technology-bs-fall-2026"
   },
+  "35323": {
+   "sha256": "217000374fa21058c2066d78c8ef504e66ea45116d5c32feff3d09922662e522",
+   "url": "https://avc.elumenapp.com/catalog/2026-27/program/high-intermediate-esl-certificate-noncredit-fall-2023"
+  },
   "35809": {
    "sha256": "067ece565e0377280338011bb9fdc9e9d77147c512f8ed4b922deaa1a93ae1b4",
    "url": "https://avc.elumenapp.com/catalog/2026-27/program/biology-as-t-fall-2026"
@@ -1445,5 +1046,10 @@
    "url": "https://avc.elumenapp.com/catalog/2026-27/program/physics-2-0-as-t-fall-2026"
   }
  },
- "run": "45612549421"
+ "staged_from": {
+  "run": "47296165332",
+  "proof": "text sha256 of 195 programs",
+  "pages_loaded": 0
+ },
+ "run": "47302584683"
 }

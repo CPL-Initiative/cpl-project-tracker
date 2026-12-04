@@ -108,8 +108,11 @@ for r in nc_only:
     if t_ and t_["from"] == "noncredit_list":
         got = R.noncredit_list(data, r)
         fed[got[1] if got else None] += 1
+# A person's saves can settle every row the list would title (Sam's 57 saves of 2026-12-03 left none: the totals
+# carry no noncredit_title key, synced 2026-12-04). Then nothing is fed and the check holds on the measures alone;
+# while the totals count a list title, at least one must be fed.
 check("⭐ no noncredit title condition measured under 50% right feeds a recommendation",
-      fed and all(c is not None and nct[c]["share"] >= 0.5 and nct[c]["used"] for c in fed)
+      (fed or not doc["totals"].get("noncredit_title")) and all(c is not None and nct[c]["share"] >= 0.5 and nct[c]["used"] for c in fed)
       and all(m["used"] == (m["share"] >= 0.5) for m in nct.values()))
 check("all four conditions stay measured in the file, the two guesses marked unused",
       set(nct) == {"same code", "letters, one title", "letters, several titles", "courses match"}

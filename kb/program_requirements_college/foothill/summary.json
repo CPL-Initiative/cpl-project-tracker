@@ -2,20 +2,20 @@
  "college": "Foothill College",
  "programs": 209,
  "with_closed_list": 190,
- "found": 169,
- "extracted": 169,
+ "found": 170,
+ "extracted": 170,
  "errors": 0,
- "passed_machine_checks": 144,
+ "passed_machine_checks": 148,
  "failed": {
-  "coverage": 4,
+  "coverage": 2,
   "invented": 0,
-  "arithmetic": 23,
+  "arithmetic": 22,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 0.07,
- "cost_usd_filed": 13.73,
- "cost_per_program": 0.0812,
+ "cost_usd_run": 0.09,
+ "cost_usd_filed": 13.82,
+ "cost_per_program": 0.0813,
  "extract_calls": 1,
  "extract_failed": [],
  "not_found": [
@@ -47,7 +47,8 @@
       "Close this window",
       242
      ]
-    ]
+    ],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -79,39 +80,8 @@
       "Close this window",
       242
      ]
-    ]
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "35561",
-   "title": "Humanities",
-   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
-   "near_miss": {
-    "url": "https://catalog.foothill.edu/degrees-certificates/humanities/",
-    "label": {
-     "award": 0,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 1.0,
-    "body": 1.0,
-    "content": 0.222,
-    "net": 9,
-    "listed": 9,
-    "why": "a candidate, lost to a program the page names more fully",
-    "error": null,
-    "chars": {
-     "body": 10710,
-     "content": 11414,
-     "tabs": 0
-    },
-    "tab_panels": [
-     [
-      "Close this window",
-      242
-     ]
-    ]
+    ],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -120,7 +90,8 @@
    "title": "Music History & Literature",
    "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
    "near_miss": {
-    "why": "no page read names the program"
+    "why": "no page read names the program",
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -138,7 +109,8 @@
    "title": "Bio-Health Diversity and Inclusion Leadership",
    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
    "near_miss": {
-    "why": "no page read names the program"
+    "why": "no page read names the program",
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -147,7 +119,8 @@
    "title": "Advanced Software Development",
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
    "near_miss": {
-    "why": "no page read names the program"
+    "why": "no page read names the program",
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -156,7 +129,8 @@
    "title": "Software Development in Java",
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
    "near_miss": {
-    "why": "no page read names the program"
+    "why": "no page read names the program",
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -188,7 +162,8 @@
       "Close this window",
       242
      ]
-    ]
+    ],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -197,30 +172,9 @@
    "title": "Communication Studies I",
    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
    "near_miss": {
-    "url": "https://catalog.foothill.edu/degrees-certificates/communication-studies-2-aat/",
-    "label": {
-     "award": 0,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 1.0,
-    "body": 1.0,
-    "content": 0.1,
-    "net": 10,
-    "listed": 10,
-    "why": "a candidate, lost to a program the page names more fully",
-    "error": null,
-    "chars": {
-     "body": 4656,
-     "content": 5606,
-     "tabs": 0
-    },
-    "tab_panels": [
-     [
-      "Close this window",
-      242
-     ]
-    ]
+    "url": "https://catalog.foothill.edu/degrees-certificates/communication-studies/",
+    "why": "the reconcile entry's site_pages pin is refused: the pinned page's heading ('Communication Studies') does not print the program's title, or prints another award",
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -229,30 +183,9 @@
    "title": "Communication Studies II",
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
    "near_miss": {
-    "url": "https://catalog.foothill.edu/degrees-certificates/communication-studies-2-aat/",
-    "label": {
-     "award": 0,
-     "title": 0.667
-    },
-    "field": "innerText",
-    "coverage": 1.0,
-    "body": 1.0,
-    "content": 0.1,
-    "net": 10,
-    "listed": 10,
-    "why": "a candidate, lost to a program the page names more fully",
-    "error": null,
-    "chars": {
-     "body": 4656,
-     "content": 5606,
-     "tabs": 0
-    },
-    "tab_panels": [
-     [
-      "Close this window",
-      242
-     ]
-    ]
+    "url": "https://catalog.foothill.edu/degrees-certificates/communication-studies/",
+    "why": "the reconcile entry's site_pages pin is refused: the pinned page's heading ('Communication Studies') does not print the program's title, or prints another award",
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -284,7 +217,8 @@
       "Close this window",
       242
      ]
-    ]
+    ],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -293,7 +227,8 @@
    "title": "Web Applications Development",
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
    "near_miss": {
-    "why": "no page read names the program"
+    "why": "no page read names the program",
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -325,7 +260,8 @@
       "Close this window",
       242
      ]
-    ]
+    ],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -357,7 +293,8 @@
       "Close this window",
       242
      ]
-    ]
+    ],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -366,7 +303,8 @@
    "title": "Principles of Machine Learning and Artificial Intelligence",
    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
    "near_miss": {
-    "why": "no page read names the program"
+    "why": "no page read names the program",
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -375,10 +313,11 @@
    "title": "Pre-Law Studies",
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
    "near_miss": {
-    "why": "no page read names the program"
+    "why": "no page read names the program",
+    "page_checks": true
    },
    "status": "Active"
   }
  ],
- "run": "44477699881"
+ "run": "47280164555"
 }

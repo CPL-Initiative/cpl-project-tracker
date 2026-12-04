@@ -2,20 +2,33 @@
  "college": "Palomar College",
  "programs": 342,
  "with_closed_list": 331,
- "found": 282,
- "extracted": 282,
+ "found": 283,
+ "extracted": 284,
  "errors": 0,
- "passed_machine_checks": 265,
+ "passed_machine_checks": 270,
  "failed": {
-  "coverage": 3,
+  "coverage": 2,
   "invented": 1,
-  "arithmetic": 14,
+  "arithmetic": 12,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd": 18.75,
- "cost_per_program": 0.0665,
+ "cost_usd_run": 0.19,
+ "cost_usd_filed": 18.86,
+ "cost_per_program": 0.0664,
+ "extract_calls": 3,
+ "extract_failed": [],
  "not_found": [
+  {
+   "control_number": "10888",
+   "title": "Archaeological Surveyor and Lab Assistant",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "near_miss": {
+    "why": "no page read names the program",
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
   {
    "control_number": "14584",
    "title": "Public Works Management - Level II",
@@ -40,7 +53,8 @@
      "tabs": 0
     },
     "tab_panels": []
-   }
+   },
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "22570",
@@ -66,7 +80,8 @@
      "tabs": 0
     },
     "tab_panels": []
-   }
+   },
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "35404",
@@ -74,34 +89,9 @@
    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
    "near_miss": {
     "why": "no page read names the program"
-   }
-  },
-  {
-   "control_number": "36802",
-   "title": "Pre-Apprenticeship",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/NoncreditPrograms/Alphabetical/Pre-Apprenticeship-CertificateCompetency",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 1.0,
-    "body": 1.0,
-    "content": 1.0,
-    "net": 0,
-    "listed": 8,
-    "why": "coarse net: the page's code tokens name 0 of 8 listed courses",
-    "error": null,
-    "chars": {
-     "body": 1407,
-     "content": 1407,
-     "tabs": 0
-    },
-    "tab_panels": []
-   }
+   },
+   "status": "Active - Teachout Only"
   }
  ],
- "run": "42371822077"
+ "run": "47304645287"
 }

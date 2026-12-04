@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "built_from": {
-  "audit": "2026-12-03T06:39:07+00:00",
+  "audit": "2026-12-04T06:31:03+00:00",
   "unified_titles": 6262
  },
  "rule": {
@@ -19,15 +19,15 @@
   "twin": "a title still in MAP with the same wording once spaces and punctuation are ignored, or already under the same canonical title, or a longer form of the same wording; a noncredit title is never a twin of an industry title"
  },
  "counts": {
-  "titles": 814,
-  "credentials": 579,
-  "nothing_points": 366,
+  "titles": 816,
+  "credentials": 581,
+  "nothing_points": 368,
   "still_used": 448,
   "reviewed": 112,
-  "nothing_points_with_twin": 214,
-  "nothing_points_no_twin": 52,
-  "nothing_points_no_twin_only_local": 44,
-  "with_twin": 540
+  "nothing_points_with_twin": 215,
+  "nothing_points_no_twin": 53,
+  "nothing_points_no_twin_only_local": 45,
+  "with_twin": 541
  },
  "titles": {
   "\tFTECH 323X Fire Service In-Service Training/Command & Control - Internship/Apprenticeship": {
@@ -6547,6 +6547,29 @@
    "where": [
     "course-credit listing"
    ],
+   "twin": null,
+   "reviewed": false,
+   "only_local": true
+  },
+  "HLTH 104 - Personal Health and Wellness - Credit by Exam": {
+   "canonical": "Personal Health and Wellness",
+   "type": "CPL type not recorded",
+   "group": "",
+   "used": false,
+   "where": [],
+   "twin": {
+    "title": "HE 035: Personal Health and Hygiene",
+    "how": "already under the same title"
+   },
+   "reviewed": false,
+   "only_local": false
+  },
+  "HLTH 106 - Women's Health Education - Credit by Exam": {
+   "canonical": "Women's Health Education",
+   "type": "CPL type not recorded",
+   "group": "",
+   "used": false,
+   "where": [],
    "twin": null,
    "reviewed": false,
    "only_local": true

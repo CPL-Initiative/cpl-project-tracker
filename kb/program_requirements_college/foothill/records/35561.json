@@ -1,0 +1,418 @@
+{
+ "college": "Foothill College",
+ "control_number": "35561",
+ "shape": "certificate",
+ "title": "Humanities",
+ "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+ "source_url": "https://catalog.foothill.edu/degrees-certificates/humanities/",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 11801,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 11801,
+    "output_tokens": 2386,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 2386,
+  "output_tokens_details": {
+   "thinking_tokens": 645
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.09492,
+ "ms": 19410,
+ "seconds": 23.3,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 9,
+   "listed": 9,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 23,
+   "codes": [
+    "HUMN10",
+    "HUMN10H",
+    "HUMN11",
+    "HUMN11H",
+    "HUMN12",
+    "HUMN12H",
+    "HUMN13",
+    "HUMN14",
+    "HUMN15",
+    "HUMN17",
+    "HUMN1H",
+    "HUMN2H",
+    "HUMN5H",
+    "HUMN6H",
+    "HUMN7H",
+    "HUMN8",
+    "HUMN9",
+    "MDIA11",
+    "MDIA11H",
+    "MDIA12",
+    "MDIA12H",
+    "MDIA13",
+    "PHIL15"
+   ],
+   "flagged": [
+    "HUMN10",
+    "HUMN10H",
+    "HUMN11",
+    "HUMN11H",
+    "HUMN12",
+    "HUMN12H",
+    "HUMN13",
+    "HUMN14",
+    "HUMN15",
+    "HUMN17",
+    "HUMN1H",
+    "HUMN2H",
+    "HUMN5H",
+    "HUMN6H",
+    "HUMN7H",
+    "HUMN8",
+    "HUMN9",
+    "MDIA11",
+    "MDIA11H",
+    "MDIA12",
+    "MDIA12H",
+    "MDIA13",
+    "PHIL15"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    20.0,
+    20.0
+   ],
+   "stated": [
+    20.0,
+    20.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 3,
+   "courses": 0,
+   "count": 3,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 6,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Certificate of Achievement in Humanities",
+   "measure": "units",
+   "total_units": {
+    "min": 20,
+    "max": 20
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "contextualize knowledge",
+    "interpret and communicate meaning in both written and oral form",
+    "cultivate their capacity for personal as well as social change"
+   ],
+   "careers": [
+    "lawyers",
+    "Public Relations managers",
+    "journalists",
+    "educators",
+    "systems analysts",
+    "Foreign Service employees"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Certificate of Achievement in Humanities course list",
+    "rule": "choose_units",
+    "minimum": 20,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "HUMN 1",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "HUMN 1H",
+        "units": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "HUMN 2",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "HUMN 2H",
+        "units": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "HUMN 3",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "HUMN 3H",
+        "units": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "HUMN 4",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "HUMN 4H",
+        "units": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "HUMN 5",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "HUMN 5H",
+        "units": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "HUMN 6",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "HUMN 6H",
+        "units": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "HUMN 7",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "HUMN 7H",
+        "units": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "HUMN 8",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HUMN 9",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HUMN 10",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "HUMN 10H",
+        "units": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "HUMN 11",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "HUMN 11H",
+        "units": null,
+        "catalog_addition": true
+       },
+       {
+        "code": "MDIA 11",
+        "units": null,
+        "catalog_addition": true
+       },
+       {
+        "code": "MDIA 11H",
+        "units": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "HUMN 12",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "HUMN 12H",
+        "units": null,
+        "catalog_addition": true
+       },
+       {
+        "code": "MDIA 12",
+        "units": null,
+        "catalog_addition": true
+       },
+       {
+        "code": "MDIA 12H",
+        "units": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "HUMN 13",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "MDIA 13",
+        "units": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "HUMN 14",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HUMN 15",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "PHIL 15",
+        "units": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "HUMN 17",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "Read only the 'Certificate of Achievement in Humanities' section (Units: 20); the A.A. degree section (Major: 28, core + concentration support courses) was ignored.",
+   "Units are Foothill quarter units; 20 quarter units fits the award band '18 to fewer than 27 quarter units'.",
+   "Catalog prints honors twins as 'HUMN 3H' and 'HUMN 4H'; matched to closed-list 'HUMN 003H' and 'HUMN 004H' (catalog_addition false).",
+   "Alternatives' units are not printed on their own rows; recorded as null.",
+   "The program learning outcomes are printed once for the Humanities program as a whole (lead-in: 'Students will be able to synthesize their critical thinking, imaginative, cooperative, and emphatic abilities as whole persons in order to:'); the certificate shares them.",
+   "Careers are taken from the program description, which refers to 'This degree'; it is the program's shared description.",
+   "The block's 20-unit requirement comes from the section sentence 'completion of 20 units from the list of courses below'; no separate block total is printed in the course list."
+  ]
+ },
+ "extracted_run": "47280164555",
+ "catalog_year": "2026-2027"
+}

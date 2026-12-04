@@ -1,11 +1,11 @@
 {
  "college": "Orange Coast College",
- "programs": 328,
+ "programs": 329,
  "with_closed_list": 301,
- "found": 285,
- "extracted": 285,
+ "found": 286,
+ "extracted": 286,
  "errors": 0,
- "passed_machine_checks": 231,
+ "passed_machine_checks": 232,
  "failed": {
   "coverage": 19,
   "invented": 0,
@@ -13,10 +13,10 @@
   "repeated": 0,
   "outcomes": 8
  },
- "cost_usd_run": 0.97,
- "cost_usd_filed": 20.69,
- "cost_per_program": 0.0726,
- "extract_calls": 14,
+ "cost_usd_run": 0.11,
+ "cost_usd_filed": 20.8,
+ "cost_per_program": 0.0727,
+ "extract_calls": 1,
  "extract_failed": [],
  "not_found": [
   {
@@ -230,5 +230,5 @@
    "status": "Active - Teachout Only"
   }
  ],
- "run": "46481236800"
+ "run": "47280171486"
 }

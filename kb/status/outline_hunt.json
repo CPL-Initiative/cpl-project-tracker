@@ -2,22 +2,22 @@
  "_what": "The course outlines of record worth finding by hand, so kb/_mid_outcomes_compare.py can read the most-shared CTE M-IDs it cannot read today. Written by kb/_outline_hunt.py, read by the Commons SLOs and objectives view (commons_data.js). Sam's ask, 2026-11-23 (S711).",
  "_rule": "M-IDs only, never C-ID or CCN; CTE by the TOP manual's asterisk; credit; at least 5 districts; fewer than two districts print enough outcome text; no shell titles. Ranked by districts reached per outline needed. Each course is a member in a district with no outcome text for its M-ID yet, at a college already read where one is, nearest the M-ID's title.",
  "_sources": {
-  "members": "unified_courses_members.js generated 2026-12-03 06:34",
-  "compare": "kb/status/mid_outcomes_compare_2026-12-03.json.gz",
-  "compare_date": "2026-12-03",
+  "members": "unified_courses_members.js generated 2026-12-04 06:25",
+  "compare": "kb/status/mid_outcomes_compare_2026-12-04.json.gz",
+  "compare_date": "2026-12-04",
   "cte": "kb/coci_minted_courses.json"
  },
  "totals": {
   "listed": 50,
   "mids": 50,
-  "candidate_mids": 307,
+  "candidate_mids": 297,
   "skipped": {
    "not an M-ID": 564,
    "not CTE": 40312,
    "not credit": 1325,
    "shell title": 14,
-   "few districts": 5926,
-   "already comparable": 848
+   "few districts": 5925,
+   "already comparable": 859
   }
  },
  "courses": [
@@ -55,22 +55,6 @@
   },
   {
    "rank": 3,
-   "college": "Crafton Hills College",
-   "college_read": true,
-   "code": "FIRET 104",
-   "course_title": "Fire Apparatus and Equipment",
-   "units": 3,
-   "mid": "FIRE M1249",
-   "mid_title": "Fire Apparatus and Equipment",
-   "discipline": "Fire Technology",
-   "districts": 13,
-   "members": 13,
-   "districts_with_text": 1,
-   "class_now": "Not enough text",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 4,
    "college": "City College of San Francisco",
    "college_read": true,
    "code": "F SC 33A",
@@ -86,7 +70,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 5,
+   "rank": 4,
    "college": "College of the Redwoods",
    "college_read": true,
    "code": "AJ 170",
@@ -102,7 +86,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 6,
+   "rank": 5,
    "college": "Allan Hancock College",
    "college_read": true,
    "code": "WFT 307",
@@ -118,7 +102,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 7,
+   "rank": 6,
    "college": "Allan Hancock College",
    "college_read": true,
    "code": "ACCT 100",
@@ -134,7 +118,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 8,
+   "rank": 7,
    "college": "City College of San Francisco",
    "college_read": true,
    "code": "ACCT 52",
@@ -150,7 +134,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 9,
+   "rank": 8,
    "college": "Chabot College",
    "college_read": true,
    "code": "ADMJ 79",
@@ -166,7 +150,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 10,
+   "rank": 9,
    "college": "Las Positas College",
    "college_read": true,
    "code": "ECE 83",
@@ -182,7 +166,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 11,
+   "rank": 10,
    "college": "Allan Hancock College",
    "college_read": true,
    "code": "FT 368",
@@ -198,7 +182,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 12,
+   "rank": 11,
    "college": "Mt. San Antonio College",
    "college_read": true,
    "code": "R TV 14",
@@ -214,7 +198,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 13,
+   "rank": 12,
    "college": "Shasta College",
    "college_read": true,
    "code": "FTWP 114",
@@ -230,7 +214,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 14,
+   "rank": 13,
    "college": "Allan Hancock College",
    "college_read": true,
    "code": "WFT 310",
@@ -246,7 +230,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 15,
+   "rank": 14,
    "college": "Shasta College",
    "college_read": true,
    "code": "FIRS 149",
@@ -255,6 +239,22 @@
    "mid": "FIRE M1253",
    "mid_title": "Auto Extrication",
    "discipline": "Fire Technology",
+   "districts": 9,
+   "members": 9,
+   "districts_with_text": 1,
+   "class_now": "Not enough text",
+   "why": "one more district's outline makes this M-ID comparable"
+  },
+  {
+   "rank": 15,
+   "college": "Chabot College",
+   "college_read": true,
+   "code": "KINE 7",
+   "course_title": "Introduction to Lifetime Fitness",
+   "units": 3,
+   "mid": "KINE M1962",
+   "mid_title": "Lifetime Fitness and Weight Management",
+   "discipline": "Kinesiology",
    "districts": 9,
    "members": 9,
    "districts_with_text": 1,
@@ -295,22 +295,6 @@
   },
   {
    "rank": 18,
-   "college": "Diablo Valley College",
-   "college_read": true,
-   "code": "STMFT 126",
-   "course_title": "Advanced AutoCAD",
-   "units": 1.5,
-   "mid": "ARCH M1009",
-   "mid_title": "Advanced AutoCAD",
-   "discipline": "Architecture",
-   "districts": 8,
-   "members": 10,
-   "districts_with_text": 1,
-   "class_now": "Not enough text",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 19,
    "college": "Victor Valley College",
    "college_read": false,
    "code": "AUTO 60",
@@ -326,7 +310,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 20,
+   "rank": 19,
    "college": "Cañada College",
    "college_read": false,
    "code": "BUS. 150",
@@ -342,7 +326,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 21,
+   "rank": 20,
    "college": "Las Positas College",
    "college_read": true,
    "code": "ECE 80J",
@@ -358,7 +342,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 22,
+   "rank": 21,
    "college": "Cabrillo College",
    "college_read": true,
    "code": "CJ 108",
@@ -374,7 +358,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 23,
+   "rank": 22,
    "college": "City College of San Francisco",
    "college_read": true,
    "code": "FASH 48",
@@ -390,7 +374,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 24,
+   "rank": 23,
    "college": "Cabrillo College",
    "college_read": true,
    "code": "FT 165",
@@ -406,7 +390,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 25,
+   "rank": 24,
    "college": "City College of San Francisco",
    "college_read": true,
    "code": "F SC 34B",
@@ -422,7 +406,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 26,
+   "rank": 25,
    "college": "Cabrillo College",
    "college_read": true,
    "code": "FT 9",
@@ -438,7 +422,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 27,
+   "rank": 26,
    "college": "Saddleback College",
    "college_read": true,
    "code": "JRN 108",
@@ -454,7 +438,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 28,
+   "rank": 27,
    "college": "Orange Coast College",
    "college_read": true,
    "code": "CHT A281",
@@ -470,7 +454,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 29,
+   "rank": 28,
    "college": "Cerritos College",
    "college_read": true,
    "code": "CIS 160",
@@ -486,7 +470,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 30,
+   "rank": 29,
    "college": "Allan Hancock College",
    "college_read": true,
    "code": "VOCE 7103",
@@ -502,7 +486,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 31,
+   "rank": 30,
    "college": "Feather River College",
    "college_read": true,
    "code": "HES 136",
@@ -518,7 +502,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 32,
+   "rank": 31,
    "college": "Mt. San Antonio College",
    "college_read": true,
    "code": "VOC HTH01",
@@ -534,7 +518,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 33,
+   "rank": 32,
    "college": "Saddleback College",
    "college_read": true,
    "code": "N 238",
@@ -550,7 +534,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 34,
+   "rank": 33,
    "college": "Crafton Hills College",
    "college_read": true,
    "code": "RADIOL 112",
@@ -566,7 +550,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 35,
+   "rank": 34,
    "college": "Cerritos College",
    "college_read": true,
    "code": "SLP 105",
@@ -582,7 +566,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 36,
+   "rank": 35,
    "college": "Cypress College",
    "college_read": false,
    "code": "THEA 146 C",
@@ -598,7 +582,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 37,
+   "rank": 36,
    "college": "College of the Canyons",
    "college_read": false,
    "code": "WELD 101B",
@@ -614,7 +598,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 38,
+   "rank": 37,
    "college": "Cabrillo College",
    "college_read": true,
    "code": "W 158",
@@ -630,7 +614,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 39,
+   "rank": 38,
    "college": "College of the Desert",
    "college_read": false,
    "code": "DDP 111",
@@ -646,7 +630,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 40,
+   "rank": 39,
    "college": "Cerritos College",
    "college_read": true,
    "code": "ART 189",
@@ -662,7 +646,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 41,
+   "rank": 40,
    "college": "College of Alameda",
    "college_read": true,
    "code": "ATECH 233",
@@ -678,7 +662,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 42,
+   "rank": 41,
    "college": "Santa Ana College",
    "college_read": true,
    "code": "AUTO 200",
@@ -694,23 +678,23 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 43,
-   "college": "Cerritos College",
+   "rank": 42,
+   "college": "Contra Costa College",
    "college_read": true,
-   "code": "BCOT 131",
-   "course_title": "College Keyboarding & Document Processing",
-   "units": 3.5,
-   "mid": "BSOT M1146",
-   "mid_title": "Keyboarding and Document Production",
+   "code": "BOT 228",
+   "course_title": "Microsoft PowerPoint for Business",
+   "units": 2,
+   "mid": "BSOT M1006",
+   "mid_title": "Microsoft PowerPoint Level 2",
    "discipline": "Office Technologies",
    "districts": 7,
-   "members": 11,
+   "members": 10,
    "districts_with_text": 1,
-   "class_now": "Not enough text",
+   "class_now": "Confirmed",
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 44,
+   "rank": 43,
    "college": "Allan Hancock College",
    "college_read": true,
    "code": "BUS 363",
@@ -726,7 +710,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 45,
+   "rank": 44,
    "college": "De Anza College",
    "college_read": true,
    "code": "ACCT 67",
@@ -742,7 +726,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 46,
+   "rank": 45,
    "college": "Crafton Hills College",
    "college_read": true,
    "code": "CIS 121",
@@ -758,7 +742,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 47,
+   "rank": 46,
    "college": "Allan Hancock College",
    "college_read": true,
    "code": "COS 303",
@@ -774,7 +758,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 48,
+   "rank": 47,
    "college": "Allan Hancock College",
    "college_read": true,
    "code": "LE 427",
@@ -790,7 +774,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 49,
+   "rank": 48,
    "college": "Solano Community College",
    "college_read": true,
    "code": "CJ 070B",
@@ -806,7 +790,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 50,
+   "rank": 49,
    "college": "Lake Tahoe Community College",
    "college_read": true,
    "code": "CUL 128",
@@ -819,6 +803,22 @@
    "members": 9,
    "districts_with_text": 1,
    "class_now": "Confirmed",
+   "why": "one more district's outline makes this M-ID comparable"
+  },
+  {
+   "rank": 50,
+   "college": "Foothill College",
+   "college_read": true,
+   "code": "D H 326A",
+   "course_title": "COMMUNITY DENTAL HEALTH I",
+   "units": 2,
+   "mid": "DENT M1052",
+   "mid_title": "Community Dental Health 1",
+   "discipline": "Dental Technology",
+   "districts": 7,
+   "members": 8,
+   "districts_with_text": 1,
+   "class_now": "Not enough text",
    "why": "one more district's outline makes this M-ID comparable"
   }
  ],
