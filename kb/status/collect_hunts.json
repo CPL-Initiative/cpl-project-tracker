@@ -2,13 +2,13 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 277,
-  "frees": 49246,
+  "rows": 286,
+  "frees": 49364,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 8,
-   "courses": 49246,
+   "courses": 49364,
    "credentials": 1107,
    "other": 1376,
    "programs": 1434
@@ -74,6 +74,10 @@
     "rows": 18,
     "frees": 159
    },
+   "subject_reader_miss": {
+    "rows": 2,
+    "frees": 66
+   },
    "programs_finder_not_found": {
     "rows": 4,
     "frees": 92
@@ -81,6 +85,10 @@
    "outline_elumen_guest": {
     "rows": 1,
     "frees": 30
+   },
+   "subject_not_read": {
+    "rows": 7,
+    "frees": 52
    },
    "programs_item1_pin_untried": {
     "rows": 2,
@@ -2913,6 +2921,32 @@
    "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
   },
   {
+   "area": "subjects",
+   "id": "hunt-subjects-reader-miss-bakersfield-art",
+   "key": "hunt-subjects-reader-miss-bakersfield-art",
+   "kind": "subject_reader_miss",
+   "college": "Bakersfield College",
+   "source": "Bakersfield College 2026-2027 catalog, its subject index entry \"Art - ART\"",
+   "reason": "The reader did not take the index entry \"Art - ART\", so ART reads not_in_catalog and shows a generated title (Art) over 34 COCI courses. Teach the reader the index's \"Name - CODE\" form, then re-read the catalog; the printed title replaces the generated one (subjects-job6 note C3 (docs/notes/subjects-job6-2026-12-03.md); Sam, 2026-12-03, 2:56 PM PT, item 3).",
+   "found_on": "2026-12-03",
+   "recheck_on": "2026-12-17",
+   "owner": "Subjects area bot",
+   "examples": [
+    "ART (generated: Art)"
+   ],
+   "frees": {
+    "n": 34,
+    "what": "courses"
+   },
+   "actions": [
+    "Re-read the catalog index",
+    "Paste a URL",
+    "No source"
+   ],
+   "from": "kb/reference/area_hunt_seeds.json",
+   "examples_note": "one item"
+  },
+  {
    "kind": "outline_reread",
    "college": "Solano Community College",
    "source": "Course outlines (SLOs and objectives)",
@@ -2938,6 +2972,33 @@
     "No source"
    ],
    "key": "outline_reread|Solano Community College"
+  },
+  {
+   "area": "subjects",
+   "id": "hunt-subjects-reader-miss-marin-elumen",
+   "key": "hunt-subjects-reader-miss-marin-elumen",
+   "kind": "subject_reader_miss",
+   "college": "College of Marin",
+   "source": "College of Marin 2026-27 elumen catalog (the reader read the 2024-25 PDF)",
+   "reason": "The reader read Marin's 2024-25 PDF catalog instead of the 2026-27 elumen catalog, so ESLV, ESBS, PEN, VOCH and H ED read not_in_catalog and show generated titles over 32 COCI courses (the elumen catalog prints ESLV as English as a Second Language Noncredit). Point the reader at the elumen catalog and re-read (subjects-job6 note C3 (docs/notes/subjects-job6-2026-12-03.md); Sam, 2026-12-03, 2:56 PM PT, item 3).",
+   "found_on": "2026-12-03",
+   "recheck_on": "2026-12-17",
+   "owner": "Subjects area bot",
+   "examples": [
+    "ESLV",
+    "PEN",
+    "ESBS"
+   ],
+   "frees": {
+    "n": 32,
+    "what": "courses"
+   },
+   "actions": [
+    "Re-read from the elumen catalog",
+    "Paste a URL",
+    "No source"
+   ],
+   "from": "kb/reference/area_hunt_seeds.json"
   },
   {
    "area": "programs",
@@ -3000,6 +3061,34 @@
    ],
    "note": "Hosts from cor-slo-lightning-round-for-sky-2026-11-28.md: calbright., westhillscoalinga., compton., glendale. (+ Merced) .elumenapp.com/public/",
    "examples_note": "shell not read yet"
+  },
+  {
+   "area": "subjects",
+   "pillar": "Collect",
+   "kind": "subject_not_read",
+   "college": "West Los Angeles College",
+   "slug": "west_los_angeles",
+   "source": "West Los Angeles College catalog 2026-2027",
+   "reason": "The 2026-2027 catalog read (2026-11-20) took no heading for AVIATEK, so its title is not read. It stays counted in the Subjects to-check queue until a re-read prints its heading or a person saves a title.",
+   "found_on": "2026-12-03",
+   "recheck_on": "2026-12-17",
+   "owner": "Subjects area bot",
+   "examples": [
+    "AVIATEK"
+   ],
+   "frees": {
+    "n": 30,
+    "what": "courses"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "subject_not_read|west_los_angeles|AVIATEK",
+   "from": "kb/status/local_subject_titles.json",
+   "examples_note": "one item"
   },
   {
    "area": "programs",
@@ -3558,6 +3647,34 @@
    ],
    "pillar": "Build",
    "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
+  },
+  {
+   "area": "subjects",
+   "pillar": "Collect",
+   "kind": "subject_not_read",
+   "college": "Los Angeles City College",
+   "slug": "los_angeles_city",
+   "source": "Los Angeles City College catalog 2026-2027",
+   "reason": "The 2026-2027 catalog read (2026-11-20) took no heading for E.S.L., so its title is not read. It stays counted in the Subjects to-check queue until a re-read prints its heading or a person saves a title.",
+   "found_on": "2026-12-03",
+   "recheck_on": "2026-12-17",
+   "owner": "Subjects area bot",
+   "examples": [
+    "E.S.L."
+   ],
+   "frees": {
+    "n": 14,
+    "what": "courses"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "subject_not_read|los_angeles_city|E.S.L.",
+   "from": "kb/status/local_subject_titles.json",
+   "examples_note": "one item"
   },
   {
    "kind": "outline_reread",
@@ -5576,6 +5693,34 @@
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
   },
   {
+   "area": "subjects",
+   "pillar": "Collect",
+   "kind": "subject_not_read",
+   "college": "West Los Angeles College",
+   "slug": "west_los_angeles",
+   "source": "West Los Angeles College catalog 2026-2027",
+   "reason": "The 2026-2027 catalog read (2026-11-20) took no heading for THEATER, so its title is not read. It stays counted in the Subjects to-check queue until a re-read prints its heading or a person saves a title.",
+   "found_on": "2026-12-03",
+   "recheck_on": "2026-12-17",
+   "owner": "Subjects area bot",
+   "examples": [
+    "THEATER"
+   ],
+   "frees": {
+    "n": 3,
+    "what": "courses"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "subject_not_read|west_los_angeles|THEATER",
+   "from": "kb/status/local_subject_titles.json",
+   "examples_note": "one item"
+  },
+  {
    "area": "programs",
    "id": "hunt-programs-i1read-hancock-viticulture",
    "key": "hunt-programs-i1read-hancock-viticulture",
@@ -5720,6 +5865,34 @@
    "pillar": "Collect",
    "rank": 37,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+  },
+  {
+   "area": "subjects",
+   "pillar": "Collect",
+   "kind": "subject_not_read",
+   "college": "Los Angeles Trade-Technical College",
+   "slug": "los_angeles_trade_technical",
+   "source": "Los Angeles Trade-Technical College catalog 2026-2027",
+   "reason": "The 2026-2027 catalog read (2026-11-20) took no heading for HLTHHOC, so its title is not read. It stays counted in the Subjects to-check queue until a re-read prints its heading or a person saves a title.",
+   "found_on": "2026-12-03",
+   "recheck_on": "2026-12-17",
+   "owner": "Subjects area bot",
+   "examples": [
+    "HLTHHOC"
+   ],
+   "frees": {
+    "n": 2,
+    "what": "courses"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "subject_not_read|los_angeles_trade_technical|HLTHHOC",
+   "from": "kb/status/local_subject_titles.json",
+   "examples_note": "one item"
   },
   {
    "area": "programs",
@@ -6293,6 +6466,34 @@
    "examples_note": "one item"
   },
   {
+   "area": "subjects",
+   "pillar": "Collect",
+   "kind": "subject_not_read",
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "source": "Los Angeles Mission College catalog 2026-2027",
+   "reason": "The 2026-2027 catalog read (2026-11-20) took no heading for BIOL, so its title is not read. It stays counted in the Subjects to-check queue until a re-read prints its heading or a person saves a title.",
+   "found_on": "2026-12-03",
+   "recheck_on": "2026-12-17",
+   "owner": "Subjects area bot",
+   "examples": [
+    "BIOL"
+   ],
+   "frees": {
+    "n": 1,
+    "what": "courses"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "subject_not_read|los_angeles_mission|BIOL",
+   "from": "kb/status/local_subject_titles.json",
+   "examples_note": "one item"
+  },
+  {
    "area": "programs",
    "id": "hunt-programs-item1-los-angeles-southwest",
    "key": "programs_item1_page_not_found|los_angeles_southwest",
@@ -6319,6 +6520,62 @@
    ],
    "pillar": "Build",
    "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
+  },
+  {
+   "area": "subjects",
+   "pillar": "Collect",
+   "kind": "subject_not_read",
+   "college": "Los Angeles Trade-Technical College",
+   "slug": "los_angeles_trade_technical",
+   "source": "Los Angeles Trade-Technical College catalog 2026-2027",
+   "reason": "The 2026-2027 catalog read (2026-11-20) took no heading for DEISLTK, so its title is not read. It stays counted in the Subjects to-check queue until a re-read prints its heading or a person saves a title.",
+   "found_on": "2026-12-03",
+   "recheck_on": "2026-12-17",
+   "owner": "Subjects area bot",
+   "examples": [
+    "DEISLTK"
+   ],
+   "frees": {
+    "n": 1,
+    "what": "courses"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "subject_not_read|los_angeles_trade_technical|DEISLTK",
+   "from": "kb/status/local_subject_titles.json",
+   "examples_note": "one item"
+  },
+  {
+   "area": "subjects",
+   "pillar": "Collect",
+   "kind": "subject_not_read",
+   "college": "Los Angeles Trade-Technical College",
+   "slug": "los_angeles_trade_technical",
+   "source": "Los Angeles Trade-Technical College catalog 2026-2027",
+   "reason": "The 2026-2027 catalog read (2026-11-20) took no heading for DIESEL, so its title is not read. It stays counted in the Subjects to-check queue until a re-read prints its heading or a person saves a title.",
+   "found_on": "2026-12-03",
+   "recheck_on": "2026-12-17",
+   "owner": "Subjects area bot",
+   "examples": [
+    "DIESEL"
+   ],
+   "frees": {
+    "n": 1,
+    "what": "courses"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "subject_not_read|los_angeles_trade_technical|DIESEL",
+   "from": "kb/status/local_subject_titles.json",
+   "examples_note": "one item"
   },
   {
    "area": "programs",
