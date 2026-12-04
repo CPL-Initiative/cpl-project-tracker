@@ -66,8 +66,8 @@ night sections are in `docs/session_773_handoff.md`. Lessons: `docs/ci_merge_les
    (`foldretire`, `foldlook`, `foldstale`) now show on the Courses card; check the Priority List after the next
    Commons build.
 3. **Program requirements harvest** (`program-requirements-harvest`, NEXT (2)): before more paid reads, read why an
-   item 1 capture drops the pins it is handed (26 of 35 absent from `site_pins` at six colleges,
-   `f-item1-capture-reports-few-pins-s773n`); College of the Redwoods's 5 records held under rule A's floor; hunt rows
+   item 1 capture drops the pins it is handed (167 of 246 absent from `site_pins` at the item 1 colleges, measured on
+   #4179, most with no closed course list; `f-item1-capture-reports-few-pins-s773n`); #4179 lands the account; hunt rows
    recheck 2026-12-09; then COBIx's PR 6, PR 12, PR 16.
 4. **Commons** (`commons`): Butte's report-ID probe and objectives load through `kb/course_outline_index/.run`; CDC
    into the Commons (get Sam's words verbatim first).
