@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-05T00:16:03Z",
+ "written_at": "2026-12-05T15:04:24Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -158,8 +158,8 @@
   "coe": "The regional labor market crosswalk is committed but not yet read per college here.",
   "loaded": "The load time is a column of the live program requirements table, which this file does not carry.",
   "owners": "The gap census names the change that would move each program, not who makes it; an owner joins each ask when the asks are filed with one.",
-  "slo": "Course SLO reads are committed for 38 hosts under kb/course_outcomes/<host>/, not yet read per college here; the SLO queue's state shows where the queue holds a college.",
-  "objectives": "Course objectives are committed for 29 hosts (ccc, cccd, chabot, craftonhills, cuesta, elumen_avc, elumen_bakersfield, elumen_deanza, elumen_marin, elumen_porterville, elumen_solano, elumen_westhillslemoore, elumen_westvalley, foothill, hancockcollege, laccd, lan, laspositas, lbcc_public, mtsac_webcms, palomar, rccd, redwoods, riohondo, sac, saddleback, sdccd, shasta, siskiyous) under kb/course_outcomes/<host>/, not yet read per college here."
+  "slo": "Course SLO reads are committed for 44 hosts under kb/course_outcomes/<host>/, not yet read per college here; the SLO queue's state shows where the queue holds a college.",
+  "objectives": "Course objectives are committed for 35 hosts (ccc, cccd, chabot, craftonhills, cuesta, elumen_avc, elumen_bakersfield, elumen_deanza, elumen_marin, elumen_porterville, elumen_solano, elumen_westhillslemoore, elumen_westvalley, foothill, grok_cerro_coso_community, grok_college_of_the_desert, grok_evergreen_valley, grok_foothill, grok_lassen, grok_mt_san_jacinto, hancockcollege, laccd, lan, laspositas, lbcc_public, mtsac_webcms, palomar, rccd, redwoods, riohondo, sac, saddleback, sdccd, shasta, siskiyous) under kb/course_outcomes/<host>/, not yet read per college here."
  },
  "statewide": {
   "colleges": 118,
@@ -1307,7 +1307,9 @@
    },
    "programs_file": "kb/status/commons_data_programs/cerro_coso_community.json",
    "outcomes_file": "kb/status/commons_data_programs/cerro_coso_community.outcomes.json",
-   "outline_system": null,
+   "outline_system": [
+    "cams"
+   ],
    "objectives_printed": null,
    "read_at": "2026-11-20T12:41:05Z",
    "read_kind": "capture",
@@ -1354,7 +1356,13 @@
      "cost_usd": 4.32,
      "platform": "pdf"
     },
-    "slo_read": null,
+    "slo_read": {
+     "run": "20261205122401",
+     "at": "2026-12-05T12:24:56Z",
+     "system": "cams",
+     "source_kind": "course_outline",
+     "file": "kb/course_outcomes/grok_cerro_coso_community/read_20261205122401_p1of1.json"
+    },
     "plo_programs": 56,
     "ppm_member": null,
     "maps": {
@@ -2500,7 +2508,9 @@
    },
    "programs_file": "kb/status/commons_data_programs/college_of_the_desert.json",
    "outcomes_file": "kb/status/commons_data_programs/college_of_the_desert.outcomes.json",
-   "outline_system": null,
+   "outline_system": [
+    "pdf"
+   ],
    "objectives_printed": null,
    "read_at": "2026-11-13T11:59:31Z",
    "read_kind": "capture",
@@ -2555,7 +2565,13 @@
      "cost_usd": 28.43,
      "platform": "courseleaf"
     },
-    "slo_read": null,
+    "slo_read": {
+     "run": "20261205122401",
+     "at": "2026-12-05T12:24:56Z",
+     "system": "pdf",
+     "source_kind": "course_outline",
+     "file": "kb/course_outcomes/grok_college_of_the_desert/read_20261205122401_p1of1.json"
+    },
     "plo_programs": 306,
     "ppm_member": null,
     "maps": {
@@ -4151,7 +4167,9 @@
    },
    "programs_file": "kb/status/commons_data_programs/evergreen_valley.json",
    "outcomes_file": "kb/status/commons_data_programs/evergreen_valley.outcomes.json",
-   "outline_system": null,
+   "outline_system": [
+    "curriqunet"
+   ],
    "objectives_printed": null,
    "read_at": "2026-11-26T08:54:30Z",
    "read_kind": "capture",
@@ -4198,7 +4216,13 @@
      "cost_usd": 6.14,
      "platform": "courseleaf"
     },
-    "slo_read": null,
+    "slo_read": {
+     "run": "20261205122401",
+     "at": "2026-12-05T12:24:56Z",
+     "system": "curriqunet",
+     "source_kind": "course_outline",
+     "file": "kb/course_outcomes/grok_evergreen_valley/read_20261205122401_p1of1.json"
+    },
     "plo_programs": 88,
     "ppm_member": {
      "host": "programmap.evc.edu",
@@ -4481,11 +4505,11 @@
      "platform": "courseleaf"
     },
     "slo_read": {
-     "run": "47078468453",
-     "at": "2026-12-03T11:07:55Z",
+     "run": "20261205122401",
+     "at": "2026-12-05T12:24:56Z",
      "system": "courseleaf",
      "source_kind": "course_outline",
-     "file": "kb/course_outcomes/foothill/read_47078468453_p4of4.json"
+     "file": "kb/course_outcomes/grok_foothill/read_20261205122401_p1of1.json"
     },
     "plo_programs": 127,
     "ppm_member": {
@@ -5723,7 +5747,9 @@
    },
    "programs_file": "kb/status/commons_data_programs/lassen.json",
    "outcomes_file": "kb/status/commons_data_programs/lassen.outcomes.json",
-   "outline_system": null,
+   "outline_system": [
+    "pdf"
+   ],
    "objectives_printed": null,
    "read_at": "2026-11-28T07:48:12Z",
    "read_kind": "capture",
@@ -5771,7 +5797,13 @@
      "cost_usd": 4.54,
      "platform": "pdf"
     },
-    "slo_read": null,
+    "slo_read": {
+     "run": "20261205122401",
+     "at": "2026-12-05T12:24:56Z",
+     "system": "pdf",
+     "source_kind": "course_outline",
+     "file": "kb/course_outcomes/grok_lassen/read_20261205122401_p1of1.json"
+    },
     "plo_programs": 53,
     "ppm_member": null,
     "maps": {
@@ -7905,7 +7937,9 @@
    },
    "programs_file": "kb/status/commons_data_programs/mt_san_jacinto.json",
    "outcomes_file": "kb/status/commons_data_programs/mt_san_jacinto.outcomes.json",
-   "outline_system": null,
+   "outline_system": [
+    "pdf"
+   ],
    "objectives_printed": null,
    "read_at": "2026-11-06T11:57:46Z",
    "read_kind": "capture",
@@ -7952,7 +7986,13 @@
      "cost_usd": 9.28,
      "platform": "courseleaf"
     },
-    "slo_read": null,
+    "slo_read": {
+     "run": "20261205122401",
+     "at": "2026-12-05T12:24:56Z",
+     "system": "pdf",
+     "source_kind": "course_outline",
+     "file": "kb/course_outcomes/grok_mt_san_jacinto/read_20261205122401_p1of1.json"
+    },
     "plo_programs": 2,
     "ppm_member": null,
     "maps": {
