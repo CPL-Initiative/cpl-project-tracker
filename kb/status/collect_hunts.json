@@ -3280,7 +3280,14 @@
     {
      "key": "hunt-courses-lbcc-cor-w1-remainder",
      "source": "COR collection wave 1 (#4223, cor-wave/w1 at 2fc28d56; drop cor-collection-drops ff21ce52; dry run 47520249532)",
-     "reason": "26 remainder courses from wave 1, none loadable: 18 outline pages answer 404 and 8 answer 200 but print no SLOs or objectives. It leaves when each page is found at another address or gets a recorded reason.",
+     "reason": "18 of Long Beach City's 26 remainder courses from wave 1 have outline pages that answer 404. The 8 that answer 200 but print no SLOs or objectives are their own row, hunt-courses-lbcc-cor-w1-empty-pages. It leaves when each page is found at another address or gets a recorded reason.",
+     "owner": "The CPL queue (nightly)",
+     "recheck_on": "2026-12-06"
+    },
+    {
+     "key": "hunt-courses-lbcc-cor-w1-empty-pages",
+     "source": "COR collection wave 1 (#4223, cor-wave/w1 at 2fc28d56; drop cor-collection-drops ff21ce52; dry run 47520249532)",
+     "reason": "8 of Long Beach City's 26 remainder courses from wave 1 have outline pages that answer 200 but print no SLOs or objectives, so a 404 recheck would miss them. It leaves when each course's outcomes are found on another page or by another route, or it gets a recorded reason.",
      "owner": "The CPL queue (nightly)",
      "recheck_on": "2026-12-06"
     }
