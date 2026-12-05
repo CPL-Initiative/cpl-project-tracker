@@ -124,4 +124,4 @@ queue. Main's one open red is what #4216 (fixes-main, 39047b67) fixes: the Autom
 decision (Summit, the later of two map@rccd.edu saves) in plain words. **S777 item 1:** when #4216's `test` passes in
 full mode, post the Ready line; #4213 (cleared on 28e1eefc) merges once main is green. Not refreshed at the emergency:
 INDEX, To-Do feed, lessons. The S776 KB note should gain: "fix the generator (a hand table keyed by title), not only
-the test." The vault note is merged (CPLBrain #916). S777 takes over the post-CER check (the 08:20Z one was cancelled).
+the test." The vault note is merged (CPLBrain #916). S777 takes over the post-CER check (the 08:20Z one was canceled).
