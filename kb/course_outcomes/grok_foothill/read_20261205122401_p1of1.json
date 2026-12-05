@@ -1,0 +1,1089 @@
+{
+ "run": "20261205122401",
+ "part": 1,
+ "of": 1,
+ "slugs": "foothill",
+ "complete": true,
+ "system": "courseleaf",
+ "source_kind": "course_outline",
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "host": "https://catalog.foothill.edu/course-outlines/",
+ "wanted": 31,
+ "slice": 31,
+ "at": "2026-12-05T12:24:56Z",
+ "read_by": "grok:cobix",
+ "rows": [
+  {
+   "code": "APPT 190",
+   "title": null,
+   "control_number": null,
+   "report": "https://catalog.foothill.edu/course-outlines/APPT-190/",
+   "status": 404,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [],
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null,
+   "named_by": [
+    "foothill"
+   ],
+   "confidence": 70,
+   "flags": [
+    "control_number_absent",
+    "title_differs",
+    "page_status_404"
+   ],
+   "why_none": null,
+   "match": "code",
+   "coci_title": "PIPE FITTING WITH A CALCULATOR"
+  },
+  {
+   "code": "APSM 132",
+   "title": null,
+   "control_number": null,
+   "report": "https://catalog.foothill.edu/course-outlines/APSM-132/",
+   "status": 404,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [],
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null,
+   "named_by": [
+    "foothill"
+   ],
+   "confidence": 70,
+   "flags": [
+    "control_number_absent",
+    "title_differs",
+    "page_status_404"
+   ],
+   "why_none": null,
+   "match": "code",
+   "coci_title": "SMQ-32 INTERMEDIATE CAD DETAILING THIRD PARTY"
+  },
+  {
+   "code": "APSM 154C",
+   "title": null,
+   "control_number": null,
+   "report": "https://catalog.foothill.edu/course-outlines/APSM-154C/",
+   "status": 404,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [],
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null,
+   "named_by": [
+    "foothill"
+   ],
+   "confidence": 70,
+   "flags": [
+    "control_number_absent",
+    "title_differs",
+    "page_status_404"
+   ],
+   "why_none": null,
+   "match": "code",
+   "coci_title": "HYDRONIC HEATING"
+  },
+  {
+   "code": "APSM 155B",
+   "title": null,
+   "control_number": null,
+   "report": "https://catalog.foothill.edu/course-outlines/APSM-155B/",
+   "status": 404,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [],
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null,
+   "named_by": [
+    "foothill"
+   ],
+   "confidence": 70,
+   "flags": [
+    "control_number_absent",
+    "title_differs",
+    "page_status_404"
+   ],
+   "why_none": null,
+   "match": "code",
+   "coci_title": "AIR DISTRIBUTION & EFFICIENT DUCT DESIGN"
+  },
+  {
+   "code": "APSM 159B",
+   "title": null,
+   "control_number": null,
+   "report": "https://catalog.foothill.edu/course-outlines/APSM-159B/",
+   "status": 404,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [],
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null,
+   "named_by": [
+    "foothill"
+   ],
+   "confidence": 70,
+   "flags": [
+    "control_number_absent",
+    "title_differs",
+    "page_status_404"
+   ],
+   "why_none": null,
+   "match": "code",
+   "coci_title": "AIRFLOW & PSYCHROMETRICS FOR TAB"
+  },
+  {
+   "code": "APSM 179A",
+   "title": null,
+   "control_number": null,
+   "report": "https://catalog.foothill.edu/course-outlines/APSM-179A/",
+   "status": 404,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [],
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null,
+   "named_by": [
+    "foothill"
+   ],
+   "confidence": 70,
+   "flags": [
+    "control_number_absent",
+    "title_differs",
+    "page_status_404"
+   ],
+   "why_none": null,
+   "match": "code",
+   "coci_title": "BUILDING & CASCADING PRESSURES/AIR CHANGE TESTING"
+  },
+  {
+   "code": "ART 004J",
+   "title": null,
+   "control_number": null,
+   "report": "https://catalog.foothill.edu/course-outlines/ART-004J/",
+   "status": 404,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [],
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null,
+   "named_by": [
+    "foothill"
+   ],
+   "confidence": 70,
+   "flags": [
+    "control_number_absent",
+    "title_differs",
+    "page_status_404"
+   ],
+   "why_none": null,
+   "match": "code",
+   "coci_title": "FIGURE MODELING"
+  },
+  {
+   "code": "CHLD 91",
+   "title": null,
+   "control_number": null,
+   "report": "https://catalog.foothill.edu/course-outlines/CHLD-91/",
+   "status": 404,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [],
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null,
+   "named_by": [
+    "foothill"
+   ],
+   "confidence": 70,
+   "flags": [
+    "control_number_absent",
+    "title_differs",
+    "page_status_404"
+   ],
+   "why_none": null,
+   "match": "code",
+   "coci_title": "ADMINISTRATION & SUPERVISION: ADULT SUPERVISION & LEADERSHIP"
+  },
+  {
+   "code": "DANC 002A",
+   "title": null,
+   "control_number": null,
+   "report": "https://catalog.foothill.edu/course-outlines/DANC-002A/",
+   "status": 404,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [],
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null,
+   "named_by": [
+    "foothill"
+   ],
+   "confidence": 70,
+   "flags": [
+    "control_number_absent",
+    "title_differs",
+    "page_status_404"
+   ],
+   "why_none": null,
+   "match": "code",
+   "coci_title": "BEGINNING MODERN DANCE"
+  },
+  {
+   "code": "DANC 002B",
+   "title": null,
+   "control_number": null,
+   "report": "https://catalog.foothill.edu/course-outlines/DANC-002B/",
+   "status": 404,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [],
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null,
+   "named_by": [
+    "foothill"
+   ],
+   "confidence": 70,
+   "flags": [
+    "control_number_absent",
+    "title_differs",
+    "page_status_404"
+   ],
+   "why_none": null,
+   "match": "code",
+   "coci_title": "INTERMEDIATE MODERN DANCE"
+  },
+  {
+   "code": "DANC 003A",
+   "title": null,
+   "control_number": null,
+   "report": "https://catalog.foothill.edu/course-outlines/DANC-003A/",
+   "status": 404,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [],
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null,
+   "named_by": [
+    "foothill"
+   ],
+   "confidence": 70,
+   "flags": [
+    "control_number_absent",
+    "title_differs",
+    "page_status_404"
+   ],
+   "why_none": null,
+   "match": "code",
+   "coci_title": "BEGINNING JAZZ DANCE"
+  },
+  {
+   "code": "DANC 003B",
+   "title": null,
+   "control_number": null,
+   "report": "https://catalog.foothill.edu/course-outlines/DANC-003B/",
+   "status": 404,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [],
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null,
+   "named_by": [
+    "foothill"
+   ],
+   "confidence": 70,
+   "flags": [
+    "control_number_absent",
+    "title_differs",
+    "page_status_404"
+   ],
+   "why_none": null,
+   "match": "code",
+   "coci_title": "INTERMEDIATE JAZZ DANCE"
+  },
+  {
+   "code": "DANC 004A",
+   "title": null,
+   "control_number": null,
+   "report": "https://catalog.foothill.edu/course-outlines/DANC-004A/",
+   "status": 404,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [],
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null,
+   "named_by": [
+    "foothill"
+   ],
+   "confidence": 70,
+   "flags": [
+    "control_number_absent",
+    "title_differs",
+    "page_status_404"
+   ],
+   "why_none": null,
+   "match": "code",
+   "coci_title": "BEGINNING BALLROOM & SOCIAL DANCE"
+  },
+  {
+   "code": "DANC 004B",
+   "title": null,
+   "control_number": null,
+   "report": "https://catalog.foothill.edu/course-outlines/DANC-004B/",
+   "status": 404,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [],
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null,
+   "named_by": [
+    "foothill"
+   ],
+   "confidence": 70,
+   "flags": [
+    "control_number_absent",
+    "title_differs",
+    "page_status_404"
+   ],
+   "why_none": null,
+   "match": "code",
+   "coci_title": "INTERMEDIATE BALLROOM & SOCIAL DANCE"
+  },
+  {
+   "code": "DANC 013A",
+   "title": null,
+   "control_number": null,
+   "report": "https://catalog.foothill.edu/course-outlines/DANC-013A/",
+   "status": 404,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [],
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null,
+   "named_by": [
+    "foothill"
+   ],
+   "confidence": 70,
+   "flags": [
+    "control_number_absent",
+    "title_differs",
+    "page_status_404"
+   ],
+   "why_none": null,
+   "match": "code",
+   "coci_title": "INTRODUCTION TO CONTEMPORARY DANCE"
+  },
+  {
+   "code": "DANC 013B",
+   "title": null,
+   "control_number": null,
+   "report": "https://catalog.foothill.edu/course-outlines/DANC-013B/",
+   "status": 404,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [],
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null,
+   "named_by": [
+    "foothill"
+   ],
+   "confidence": 70,
+   "flags": [
+    "control_number_absent",
+    "title_differs",
+    "page_status_404"
+   ],
+   "why_none": null,
+   "match": "code",
+   "coci_title": "INTERMEDIATE CONTEMPORARY DANCE"
+  },
+  {
+   "code": "DANC 14",
+   "title": null,
+   "control_number": null,
+   "report": "https://catalog.foothill.edu/course-outlines/DANC-14/",
+   "status": 404,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [],
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null,
+   "named_by": [
+    "foothill"
+   ],
+   "confidence": 70,
+   "flags": [
+    "control_number_absent",
+    "title_differs",
+    "page_status_404"
+   ],
+   "why_none": null,
+   "match": "code",
+   "coci_title": "DANCE CONDITIONING"
+  },
+  {
+   "code": "HUMN 10",
+   "title": "ON THE MOVE: ARTISTIC REPRESENTATIONS OF MIGRANT EXPERIENCE",
+   "control_number": null,
+   "report": "https://catalog.foothill.edu/course-outlines/HUMN-10/",
+   "status": 200,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [
+    "Analyze how visual, literary, digital and performative arts represent the personal and collective experiences of migration, exile, and displacement across cultural and historical contexts.",
+    "Evaluate the role of art as a tool for activism, empathy, and resistance in addressing humanitarian crises, forced migration, and border politics.",
+    "Explore the representation of trauma and human displacement through artistic media, with particular emphasis on the documentary film The Human Flow as a case study in visual storytelling, migration, and global crisis.",
+    "Reflect critically on the responsibilities and limitations of artists, audiences, and scholars in engaging with stories of challenge and resilience, particularly when representing marginalized or displaced populations.",
+    "Synthesize critical thinking, imaginative, cooperative and empathetic abilities with cultural humility, in order to contextualize knowledge and make meaning.",
+    "Description",
+    "Interdisciplinary exploration of artistic expressions that frame human displacement to understand the cultural, religious, social, and political aspects of global migration and immigration from a Humanistic perspective. The course analyzes paintings, literature, music, film, examples from the digital and graphic arts, and journalism that contextualize the responses, values, and resilience in the face of humanitarian crises and evaluate human condition in these contexts."
+   ],
+   "fingerprint": "d86f9d5bb269adca62f4dbbf76552200",
+   "objectives": [
+    "Engage in critical, creative, and independent thinking while applying the lens of human condition in reviewing artistic expressions on migration.",
+    "Stimulate curiosity about intellectual and artistic life.",
+    "Acquaint to and broaden perspectives about human experiences in humanitarian crises due to displacement and immigration.",
+    "Develop an ability to contribute new perspectives to the study of migration by applying critical approaches to the analysis of various modes of cultural production in relation to the political, economic, social, and religious context of the time.",
+    "Plan, organize, and carry out research projects on artistic expressions of human mobility, as well as demonstrate the skills necessary to connect and communicate theoretical knowledge of historical works of art and culture in migration studies.",
+    "Analyze technological epoch as an instrument to generate awareness of human experiences regarding loss and resilience.",
+    "Cultivate a theoretical and practical understanding of the ways in which different visual media (including artistic practices) has been used and reproduced as tools in the fight for and represent immigration reform.",
+    "Examine case studies that exemplify the ways different groups have used their positioning within society (in regards to status, gender, sexuality) together with creative uses of media and arts in order to influence policy and public opinion.",
+    "Develop the habit of learning and responding to new ideas and challenges, thereby thinking through moral and ethical problems to examine one's own assumptions.",
+    "Improve both oral and written communication, especially through critical reading and analysis of stories from migrant art, literature, films, and media platforms."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The student will be able to:",
+   "objectives_fingerprint": "7006ad83093597eedd4aa0eb65d4b170",
+   "named_by": [
+    "foothill"
+   ],
+   "confidence": 70,
+   "flags": [
+    "control_number_absent"
+   ],
+   "why_none": null,
+   "match": "code_title",
+   "coci_title": "ON THE MOVE: ARTISTIC REPRESENTATIONS OF MIGRANT EXPERIENCE"
+  },
+  {
+   "code": "HUMN 10H",
+   "title": "HONORS ON THE MOVE: ARTISTIC REPRESENTATIONS OF MIGRANT EXPERIENCE",
+   "control_number": null,
+   "report": "https://catalog.foothill.edu/course-outlines/HUMN-10H/",
+   "status": 200,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [
+    "Students will be able to bridge their understanding about the crisis of migration and the sensisitivity to social issues related to migration as expressed by artists in various mediums.",
+    "Students will demonstrate an understanding of the cultural, historical, and political contexts shaping migration narratives and use artistic expression to explore themes of displacement, identity, resilience, and belonging.",
+    "Description",
+    "Interdisciplinary exploration of artistic expressions that frame human displacement to understand the cultural, social, and political aspects of global migration and immigration. The course analyzes literature, music, film, examples from the digital and graphic arts, multimedia journalism, and podcasts that contextualize the responses, values, and resilience in the face of humanitarian crises. The honors section offers deeper theoretical content, assignments that require higher and profound reflective analysis of the social issues around human displacement, rigorous assessment of the human condition through migration art, and an additional summative project."
+   ],
+   "fingerprint": "7b696cf9dcb6d3ebde0ed4b100ab670a",
+   "objectives": [
+    "Engage in critical, creative, and independent thinking while applying the lens of human condition in reviewing artistic expressions on migration.",
+    "Stimulate curiosity about intellectual and artistic life.",
+    "Acquaint to and broaden perspectives about human experiences in humanitarian crises due to displacement and immigration.",
+    "Develop an ability to contribute new perspectives to the study of migration by applying critical approaches to the analysis of various modes of cultural production in relation to the political, economic, social, and religious context of the time.",
+    "Plan, organize, and carry out research projects on artistic expressions of human mobility, as well as demonstrate the skills necessary to connect and communicate theoretical knowledge of historical works of art and culture in migration studies.",
+    "Analyze technological epoch as an instrument to generate awareness of human experiences regarding loss and resilience.",
+    "Cultivate a theoretical and practical understanding of the ways in which different visual media (including artistic practices) has been used and reproduced as tools in the fight for and represent immigration reform.",
+    "Examine case studies that exemplify the ways different groups have used their positioning within society (in regards to status, gender, sexuality) together with creative uses of media and arts in order to influence policy and public opinion.",
+    "Develop the habit of learning and responding to new ideas and challenges, thereby thinking through moral and ethical problems to examine one's own assumptions.",
+    "Improve both oral and written communication, especially through critical reading and analysis of stories from migrant art, literature, films, and media platforms.",
+    "Have a deeper understanding and sensitivity to various social issues related to human displacement by reading original texts by artists and social reformers (honors course objective)."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The student will be able to:",
+   "objectives_fingerprint": "212e991df83a59b8ab442ad2d5727318",
+   "named_by": [
+    "foothill"
+   ],
+   "confidence": 70,
+   "flags": [
+    "control_number_absent"
+   ],
+   "why_none": null,
+   "match": "code_title",
+   "coci_title": "HONORS ON THE MOVE: ARTISTIC REPRESENTATIONS OF MIGRANT EXPERIENCE"
+  },
+  {
+   "code": "HUMN 14",
+   "title": "THE ART OF PEACE: NARRATIVE REPRESENTATIONS OF PACIFISM",
+   "control_number": null,
+   "report": "https://catalog.foothill.edu/course-outlines/HUMN-14/",
+   "status": 200,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [
+    "Discuss how the practices of art analysis, interpretation, and evaluation, seen through a Peace Studies lens, can uniquely illuminate art that deals with Peace and War.",
+    "Explain how the ideas and processes emphasized in Peace Studies as a field, and how this overlaps with broadly Humanistic goals.",
+    "Synthesize critical thinking strategies about art and culture, and apply these strategies to a holistic analytical framework that helps students critically analyze how culture defines conflict, resolution, and pragmatism.",
+    "Synthesize critical thinking, imaginative, cooperative and empathetic abilities as whole persons in order to contextualize knowledge and make meaning.",
+    "Description",
+    "When conflict is assumed as necessary to storytelling, how does art conceptualize peaceful revolution and resistance to war? Through the examination of literature, film, performance art, and video games, this course examines the representation of non-violent movements in the popular imagination. Via the lens of major debates in peace studies, the course traces how race, ethnicity, and class disrupt the traditional narratives of war and peace."
+   ],
+   "fingerprint": "acf67808f70fb7e505609d07f02534b7",
+   "objectives": [
+    "Engage in critical thinking about representation of history, particularly peace and war",
+    "Stimulate curiosity about intellectual and artistic life",
+    "Broaden perspectives on the ideological and practical infrastructures around peace-making and war-making",
+    "Apply critical approaches to the analysis of various modes of cultural production and distribution in relation to the depiction of peace movements",
+    "Explain the relationship between capitalism, mass art, the military-industrial infrastructure",
+    "Use diverse historical periods and cultural traditions as a framework for a more complex understanding of conflict and stasis in the contemporary world",
+    "Analyze cultural production as an instrument of both social control and ideological change, and understand how this analysis is problematized by cultural production understood as a market driven commodity",
+    "Develop the habit of learning and responding to new ideas and challenges",
+    "Think through moral and ethical problems and examine one's own assumptions",
+    "Improve both oral and written communication, especially through critical reading and analysis"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The student will be able to:",
+   "objectives_fingerprint": "434c110f1262d975947c60d82d6fc9db",
+   "named_by": [
+    "foothill"
+   ],
+   "confidence": 70,
+   "flags": [
+    "control_number_absent"
+   ],
+   "why_none": null,
+   "match": "code_title",
+   "coci_title": "THE ART OF PEACE: NARRATIVE REPRESENTATIONS OF PACIFISM"
+  },
+  {
+   "code": "HUMN 17",
+   "title": "GLOBAL CONSPIRACY THEORIES, CULTS & SECRET SOCIETIES",
+   "control_number": null,
+   "report": "https://catalog.foothill.edu/course-outlines/HUMN-17/",
+   "status": 200,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [
+    "Analyze global conspiracy theories, cults, and secret societies using interdisciplinary scholarly frameworks",
+    "Compare historical and contemporary examples to identify common patterns, functions, and cultural differences",
+    "Evaluate sources and media related to conspiratorial claims for credibility, bias, and rhetorical strategy",
+    "Explain the social, political, and psychological impacts of conspiratorial belief systems",
+    "Description",
+    "This course explores the cultural, historical, and philosophical dimensions of conspiracy theories, cult movements, and secret societies throughout history. Through an interdisciplinary humanities lens, students will analyze the emergence and evolution of these phenomena, and how they reflect and impact broader anxieties, beliefs, and power structures. Topics include ancient mystery cults, medieval heresies, secret orders, and the psychological and sociological factors that sustain them. The course emphasizes critical analysis of narrative construction, myth-making, and the use of secrecy and exclusivity in shaping cultural identity and social control. Students will engage with primary and secondary sources, including folklore, literature, chronicles, film, journalistic and popular media to examine how conspiracy and secret societies have been represented and why they persist in the collective imagination. This course emphasizes analytical, interpretive, and reflective approaches to human cultural production and belief systems."
+   ],
+   "fingerprint": "375f9a25d7d9e0da45fcffb22d31eab0",
+   "objectives": [
+    "Identify and explain key historical and cultural examples of conspiracy theories, cults, and secret societies within a global humanities context.",
+    "Analyze the ways narratives of secrecy, conspiracy, and belief function within specific historical and cultural frameworks.",
+    "Evaluate primary and secondary texts, media, symbols, beliefs, and artifacts to interpret how societies construct and respond to hidden or exclusive groups.",
+    "Apply critical thinking skills to assess the ethical, political, and social implications of belief systems associated with conspiracies and secret societies.",
+    "Articulate well-supported arguments that reflect an understanding of the humanities' methods of inquiry into human belief, power structures, and cultural identity."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The student will be able to:",
+   "objectives_fingerprint": "4b50da3a7e10af0b32cb825128ca9da1",
+   "named_by": [
+    "foothill"
+   ],
+   "confidence": 70,
+   "flags": [
+    "control_number_absent"
+   ],
+   "why_none": null,
+   "match": "code_title",
+   "coci_title": "GLOBAL CONSPIRACY THEORIES, CULTS & SECRET SOCIETIES"
+  },
+  {
+   "code": "HUMN 5",
+   "title": "CULTURES, CIVILIZATIONS & IDEAS: THE MODERN WORLD",
+   "control_number": null,
+   "report": "https://catalog.foothill.edu/course-outlines/HUMN-5/",
+   "status": 200,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [
+    "Analyze the philosophical, religious, artistic, scientific, technological, political, and cultural movements worldwide that influenced and accompanied the rise of contemporary globalism from a humanistic perspective.",
+    "Develop clear, evidence-based arguments in written and/or oral form, using appropriate humanities methodologies (e.g., textual analysis, historical contextualization, comparative frameworks).",
+    "Evaluate the evolution of artistic themes, such as humanism, nature, the body, power, and identity, as they appear in diverse global contexts between approximately",
+    "CE.",
+    "Explain how stylistic and thematic differences in aesthetic representation of eras in art, such as Renaissance, Religious Reformations, Impressionism, and Realism appear in a global context.",
+    "Synthesize critical thinking, imaginative, cooperative and empathetic abilities with cultural humility, in order to contextualize knowledge and make meaning.",
+    "Description",
+    "An interdisciplinary and thematic approach to the history of human culture and ideas. Major eras covered include the Renaissance, the Age of Encounters, the Enlightenment, the Romantic period, the Industrial Revolution and the dark legacy of colonialism. Class discussions, projects and lectures address the development of worldviews, moral and ethical values and the arts in civilizations across the globe and throughout time."
+   ],
+   "fingerprint": "eb40c396e821591e7edaff522fdaea9c",
+   "objectives": [
+    "engage in critical, creative, and independent thinking.",
+    "stimulate curiosity about intellectual and artistic life.",
+    "broaden perspectives on the diversity and dilemmas of human experience and knowledge.",
+    "apply critical approaches to the analysis of various modes of cultural production in relation to the political, economic, social, and religious context of the time.",
+    "explain the relationship between art, social organization and political institutions in both Western and non-Western contexts.",
+    "use diverse historical periods and cultural traditions as a framework for a more complex understanding of the contemporary world.",
+    "analyze cultural production as both instruments of social control and ideological change.",
+    "develop the habit of learning and responding to new ideas and challenges.",
+    "think through moral and ethical problems and to examine one's own assumptions.",
+    "improve both oral and written communication, especially through critical reading and analysis."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The student will be able to:",
+   "objectives_fingerprint": "b1745696bb31d2e89fd0047b604d93c2",
+   "named_by": [
+    "foothill"
+   ],
+   "confidence": 70,
+   "flags": [
+    "control_number_absent"
+   ],
+   "why_none": null,
+   "match": "code_title",
+   "coci_title": "CULTURES, CIVILIZATIONS & IDEAS: THE MODERN WORLD"
+  },
+  {
+   "code": "HUMN 5H",
+   "title": "HONORS CULTURES, CIVILIZATIONS & IDEAS: THE MODERN WORLD",
+   "control_number": null,
+   "report": "https://catalog.foothill.edu/course-outlines/HUMN-5H/",
+   "status": 200,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [
+    "Analyze the philosophical, religious, artistic, scientific, technological, political, and cultural movements worldwide that influenced and accompanied the rise of contemporary globalism from a humanistic perspective.",
+    "Develop clear, evidence-based arguments in written and/or oral form, using appropriate humanities methodologies (e.g., textual analysis, historical contextualization, comparative frameworks).",
+    "Evaluate the evolution of artistic themes, such as humanism, nature, the body, power, and identity, as they appear in diverse global contexts between approximately",
+    "CE.",
+    "Explain how stylistic and thematic differences in aesthetic representation of eras in art, such as Renaissance, Religious Reformations, Impressionism, and Realism appear in a global context.",
+    "Synthesize critical thinking, imaginative, cooperative and empathetic abilities with cultural humility, in order to contextualize knowledge and make meaning.",
+    "Description",
+    "An interdisciplinary and thematic approach to the history of human culture and ideas. Major eras covered include but are not limited to the Renaissance, the Reformation, the Age of Encounters, the Enlightenment, the Romantic period, Realism and the Industrial Revolution, the dark legacy of colonialism, Impressionism, and Post-Impressionism. Discussion includes expansion of traditional Euro-centric viewpoints of world history. Class discussions, projects, and lectures address the development of worldviews, moral and ethical values, and the arts in civilizations across the globe and throughout time. As an honors course, this is a full seminar with advanced teaching methods focusing on major writing, reading, and research assignments, student class presentations, group discussions and interactions."
+   ],
+   "fingerprint": "d59a23064a6553e7a4f3ca9f41cb6d09",
+   "objectives": [
+    "Engage in critical, creative, and independent thinking.",
+    "Stimulate curiosity about intellectual and artistic life.",
+    "Broaden perspectives on the diversity and dilemmas of human experience and knowledge.",
+    "Apply critical approaches to the analysis of various modes of cultural production in relation to the political, economic, social, and religious context of the time.",
+    "Explain the relationship between art, social organization, and political institutions in both Western and non-Western contexts.",
+    "Use diverse historical periods and cultural traditions as a framework for a more complex understanding of the contemporary world.",
+    "Analyze cultural production as both instruments of social control and ideological change.",
+    "Develop the habit of learning and responding to new ideas and challenges.",
+    "Think through moral and ethical problems and examine one's own assumptions.",
+    "Improve both oral and written communication, especially through critical reading and analysis."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The student will be able to:",
+   "objectives_fingerprint": "5837f05b3007ad6186109a9b79b48f1f",
+   "named_by": [
+    "foothill"
+   ],
+   "confidence": 70,
+   "flags": [
+    "control_number_absent"
+   ],
+   "why_none": null,
+   "match": "code_title",
+   "coci_title": "HONORS CULTURES, CIVILIZATIONS & IDEAS: THE MODERN WORLD"
+  },
+  {
+   "code": "HUMN 6",
+   "title": "THE SHOCK OF THE NEW: FROM THE MODERN TO THE CONTEMPORARY",
+   "control_number": null,
+   "report": "https://catalog.foothill.edu/course-outlines/HUMN-6/",
+   "status": 200,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [
+    "Analyze the impact of major post World War II events such as the Cold war, civil rights and liberation movements, the rise of digital technology on artistic expression, and evaluate how artists responded to shifting political, social, and cultural conditions through diverse forms of media.",
+    "Demonstrate an understanding of how art movements like Fauvism, Cubism, Futurism, Dada, Surrealism, Abstract Expressionism, Pop Art etc. contribute to the collective memory and cultural identity in the wake of major events of the modern world such as political revolutions and decolonization movements.",
+    "Examine how 20th and early 21st century art has responded to the psychological and political challenges posed by wars, totalitarian regimes and existentialist philosophies, assessing how artists have navigated themes of freedom, identity, and moral responsibility in their art.",
+    "Synthesize critical thinking, imaginative, cooperative and empathetic abilities with cultural humility, in order to contextualize knowledge and make meaning.",
+    "Description",
+    "An interdisciplinary and thematic approach to the history of human culture and ideas. Major eras covered include: Modernity (from cubism and expressionism to jazz and film), the Soviet Union and Nazi Germany, the Atomic Age, Post-Colonialism (India, Africa, Latin America, the Middle East), Post-Modernity, and the Digital Age. Class discussions, projects, and lectures address the development of worldviews, moral and ethical values, and the arts in Asia, Europe, the Americas, and Africa throughout the 20th century and beyond."
+   ],
+   "fingerprint": "4b2e6213473ef746e471818535c3e039",
+   "objectives": [
+    "Engage in critical, creative, and independent thinking",
+    "Stimulate curiosity about intellectual and artistic life",
+    "Broaden perspectives on the diversity and dilemmas of human experience and knowledge",
+    "Apply critical approaches to the analysis of various modes of cultural production in relation to the political, economic, social, and religious context of the time",
+    "Explain the relationship between art, social organization, and political institutions in both Western and non-Western contexts",
+    "Use diverse historical periods and cultural traditions as a framework for a more complex understanding of the contemporary world",
+    "Analyze cultural production as both instruments of social control and ideological change",
+    "Develop the habit of learning and responding to new ideas and challenges",
+    "Think through moral and ethical problems and examine one's own assumptions",
+    "Improve both oral and written communication, especially through critical reading and analysis"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The student will be able to:",
+   "objectives_fingerprint": "35a36cd4d56b18592b4e683859ddc811",
+   "named_by": [
+    "foothill"
+   ],
+   "confidence": 70,
+   "flags": [
+    "control_number_absent"
+   ],
+   "why_none": null,
+   "match": "code_title",
+   "coci_title": "THE SHOCK OF THE NEW: FROM THE MODERN TO THE CONTEMPORARY"
+  },
+  {
+   "code": "HUMN 6H",
+   "title": "HONORS THE SHOCK OF THE NEW: FROM THE MODERN TO THE CONTEMPORARY",
+   "control_number": null,
+   "report": "https://catalog.foothill.edu/course-outlines/HUMN-6H/",
+   "status": 200,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [
+    "Students will be able to explain the relationship between World wars and it's impact as well as influence on modern art and expression.",
+    "Students will explain how stylistic and thematic differences in aesthetic representation between Early Modern and Modern artists reflected the shift brought on by urbanization, alienation and the rapid growth of industry and technology.",
+    "Description",
+    "An interdisciplinary and thematic approach to the history of human culture and ideas. Major eras covered include: Modernity (from cubism and expressionism to jazz and film), the Soviet Union and Nazi Germany, the Atomic Age, Post-Colonialism (India, Africa, Latin America, the Middle East), Post-Modernity, and the Digital Age. Class discussions, projects, and lectures address the development of worldviews, moral and ethical values, and the arts in Asia, Europe, the Americas, and Africa throughout the 20th century and beyond. As an honors course, this is a full seminar with advanced teaching methods focusing on major writing, reading, and research assignments, student class presentations, group discussions and interactions.​"
+   ],
+   "fingerprint": "1c8890c72ffe92d8b1aa4b72f3bff33c",
+   "objectives": [
+    "Engage in critical, creative, and independent thinking",
+    "Stimulate curiosity about intellectual and artistic life",
+    "Broaden perspectives on the diversity and dilemmas of human experience and knowledge",
+    "Apply critical approaches to the analysis of various modes of cultural production in relation to the political, economic, social, and religious context of the time",
+    "Explain the relationship between art, social organization, and political institutions in both Western and non-Western contexts",
+    "Use diverse historical periods and cultural traditions as a framework for a more complex understanding of the contemporary world",
+    "Analyze cultural production as both instruments of social control and ideological change",
+    "Develop the habit of learning and responding to new ideas and challenges",
+    "Think through moral and ethical problems and examine one's own assumptions",
+    "Improve both oral and written communication, especially through critical reading and analysis",
+    "Perform in-depth comparative analysis of various periods in the evolution of art representations through human history of the modern times (honors course objective)"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The student will be able to:",
+   "objectives_fingerprint": "68438c76c21f03adbcf4da4e1db46166",
+   "named_by": [
+    "foothill"
+   ],
+   "confidence": 70,
+   "flags": [
+    "control_number_absent"
+   ],
+   "why_none": null,
+   "match": "code_title",
+   "coci_title": "HONORS THE SHOCK OF THE NEW: FROM THE MODERN TO THE CONTEMPORARY"
+  },
+  {
+   "code": "HUMN 7",
+   "title": "GLOBAL RELIGIONS: CONTEMPORARY PRACTICES & PERSPECTIVES",
+   "control_number": null,
+   "report": "https://catalog.foothill.edu/course-outlines/HUMN-7/",
+   "status": 200,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [
+    "Analyze the contemporary expressions of religious traditions in relation to globalization, interfaith dialogue, and human rights, such as reproductive policy, gender rights, technological impact, and environmental ethics.",
+    "Compare diverse religious traditions by explaining how they influence contemporary life and thought in different social, political, and cultural circumstances around the world.",
+    "Develop clear, evidence-based arguments in written and/or oral form, using appropriate humanities methodologies (e.g., textual analysis, historical contextualization, comparative frameworks).",
+    "Synthesize critical thinking, imaginative, cooperative and empathetic abilities with cultural humility, in order to contextualize knowledge and make meaning.",
+    "Description",
+    "Interdisciplinary course that explores how religions shape our understanding of diverse topics such as human rights, war, peace, globalization and science as well as music, sport, humor, film and the visual arts. Course eschews a focus on a specific tradition (e.g., Western or Eastern religions), and instead examines the inter-relationship between religion and human meaning creation through the specific lenses of ethics, aesthetics and politics."
+   ],
+   "fingerprint": "300189e80097fa82699be8adbb66c22a",
+   "objectives": [
+    "engage in critical, creative, and independent thinking.",
+    "stimulate curiosity about the intersection of religion and culture.",
+    "broaden perspectives on how religious thought influences topics such as human rights, war, peace, globalization, etc.",
+    "apply critical approaches to the analysis of various modes of cultural production in relation to various religious practices and understanding.",
+    "explain the relationship between religion, art and social organization in both Western and non-Western contexts.",
+    "use diverse religious practices and cultural traditions as a framework for a more complex understanding of the contemporary world.",
+    "analyze cultural production as both instruments of social control and ideological change.",
+    "develop the habit of learning and responding to new ideas and challenges.",
+    "think through moral and ethical problems and to examine one's own assumptions.",
+    "improve both oral and written communication, especially through critical reading and analysis."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The student will be able to:",
+   "objectives_fingerprint": "bf9ee7a49f11d36d92dc308c7bf65a01",
+   "named_by": [
+    "foothill"
+   ],
+   "confidence": 70,
+   "flags": [
+    "control_number_absent"
+   ],
+   "why_none": null,
+   "match": "code_title",
+   "coci_title": "GLOBAL RELIGIONS: CONTEMPORARY PRACTICES & PERSPECTIVES"
+  },
+  {
+   "code": "HUMN 7H",
+   "title": "HONORS GLOBAL RELIGIONS: CONTEMPORARY PRACTICES & PERSPECTIVES",
+   "control_number": null,
+   "report": "https://catalog.foothill.edu/course-outlines/HUMN-7H/",
+   "status": 200,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [
+    "Analyze the contemporary expressions of religious traditions in relation to globalization, interfaith dialogue, and human rights, such as reproductive policy, gender rights, technological impact, and environmental ethics.",
+    "Compare diverse religious traditions by explaining how they influence contemporary life and thought in different social, political, and cultural circumstances around the world.",
+    "Develop clear, evidence-based arguments in written and/or oral form, using appropriate humanities methodologies (e.g., textual analysis, historical contextualization, comparative frameworks).",
+    "Synthesize critical thinking, imaginative, cooperative and empathetic abilities with cultural humility, in order to contextualize knowledge and make meaning.",
+    "Description",
+    "Interdisciplinary course that explores how religions shape our understanding of diverse topics, such as human rights, war, peace, globalization, and science, as well as music, sport, humor, film, and the visual arts. Course eschews a focus on a specific tradition (e.g., Western or Eastern religions), and instead examines the inter-relationship between religion and human meaning creation through the specific lenses of ethics, aesthetics, and politics. As an honors course, it is a full seminar with advanced teaching methods focusing on major writing, reading, and research assignments, student class presentations, group discussions and interactions."
+   ],
+   "fingerprint": "fdc6ae11a24a9641bb1ea590e356edbd",
+   "objectives": [
+    "Engage in critical, creative, and independent thinking",
+    "Express curiosity about the intersection of religion and culture",
+    "Broaden perspectives on how religious thought influences topics such as human rights, war, peace, globalization, etc.",
+    "Apply critical approaches to the analysis of various modes of cultural production in relation to various religious practices and understanding",
+    "Explain the relationship between religion, art, and social organization in both Western and non-Western contexts",
+    "Use diverse religious practices and cultural traditions as a framework for a more complex understanding of the contemporary world",
+    "Analyze cultural production as both instruments of social control and ideological change",
+    "Develop the habit of learning and responding to new ideas and challenges",
+    "Think through moral and ethical problems and examine one's own assumptions",
+    "Improve both oral and written communication, especially through critical reading and analysis"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The student will be able to:",
+   "objectives_fingerprint": "edf6265fb456c58e5b1ec84bfa0e1fd0",
+   "named_by": [
+    "foothill"
+   ],
+   "confidence": 70,
+   "flags": [
+    "control_number_absent"
+   ],
+   "why_none": null,
+   "match": "code_title",
+   "coci_title": "HONORS GLOBAL RELIGIONS: CONTEMPORARY PRACTICES & PERSPECTIVES"
+  },
+  {
+   "code": "HUMN 9",
+   "title": "ONCE UPON A TIME? THE IMMORTAL LURE OF FAIRY TALES",
+   "control_number": null,
+   "report": "https://catalog.foothill.edu/course-outlines/HUMN-9/",
+   "status": 200,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [
+    "Compare traditional and contemporary versions of fairy tales to understand how narratives evolve in response to shifting cultural, political, and moral contexts.",
+    "Examine how fairy tales have been adapted in literature, film, art, gaming, graphic novels and popular media, and what these adaptations reveal about contemporary cultural values.",
+    "Interpret social issues such as the roles of gender, power, morality, and identity within fairy tale narratives through interdisciplinary humanistic perspectives.",
+    "Synthesize critical thinking, imaginative, cooperative and empathetic abilities with cultural humility, in order to contextualize knowledge and make meaning.",
+    "Description",
+    "Interdisciplinary exploration of the origins, structure and function of fairy tales and their enduring influence on contemporary art, film, and gaming. Examines how the fairy tale and its multi-cultural variants dynamically give voice to the universally shared human experience. Interdisciplinary strategies are employed to trace the impact of fairy tales on science fiction, fantasy, dystopia, and horror."
+   ],
+   "fingerprint": "965cf488ba7b5908ffd9fcf2fcf4e496",
+   "objectives": [
+    "communicate varied definitions of the fairy tale and the reasons for fluidity in defining the genre in relation to global interdisciplinary scholarship",
+    "articulate personal knowledge of classic Western and major global fairy tales as foundational building blocks of learned analysis, conversation, and education",
+    "analyze fairy tale themes as reflections of cultural mores, class distinctions, gender roles, and markers of national, ancestral, and personal identity",
+    "examine fairy tales and their modern film and media adaptations with awareness and sensitivity to ethnic, gender, and sexual orientation and self-identification",
+    "identify fairy tale elements in film and gaming as universal, archetypal characters, landscapes, themes, and/or events",
+    "investigate the strategies filmmakers use to adapt fairy tales to depict and shape the contemporary human experience"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The student will be able to:",
+   "objectives_fingerprint": "d0a9877c9fd52179776775d44b50304c",
+   "named_by": [
+    "foothill"
+   ],
+   "confidence": 70,
+   "flags": [
+    "control_number_absent"
+   ],
+   "why_none": null,
+   "match": "code_title",
+   "coci_title": "ONCE UPON A TIME? THE IMMORTAL LURE OF FAIRY TALES"
+  },
+  {
+   "code": "KINS 82",
+   "title": null,
+   "control_number": null,
+   "report": "https://catalog.foothill.edu/course-outlines/KINS-82/",
+   "status": 404,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [],
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null,
+   "named_by": [
+    "foothill"
+   ],
+   "confidence": 70,
+   "flags": [
+    "control_number_absent",
+    "title_differs",
+    "page_status_404"
+   ],
+   "why_none": null,
+   "match": "code",
+   "coci_title": "APPLIED PRINCIPLES OF ADAPTIVE FITNESS"
+  },
+  {
+   "code": "KINS 84",
+   "title": null,
+   "control_number": null,
+   "report": "https://catalog.foothill.edu/course-outlines/KINS-84/",
+   "status": 404,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [],
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null,
+   "named_by": [
+    "foothill"
+   ],
+   "confidence": 70,
+   "flags": [
+    "control_number_absent",
+    "title_differs",
+    "page_status_404"
+   ],
+   "why_none": null,
+   "match": "code",
+   "coci_title": "FUNCTIONAL FITNESS & ADAPTIVE MOVEMENT"
+  },
+  {
+   "code": "PHOT 71",
+   "title": null,
+   "control_number": null,
+   "report": "https://catalog.foothill.edu/course-outlines/PHOT-71/",
+   "status": 404,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [],
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null,
+   "named_by": [
+    "foothill"
+   ],
+   "confidence": 70,
+   "flags": [
+    "control_number_absent",
+    "title_differs",
+    "page_status_404"
+   ],
+   "why_none": null,
+   "match": "code",
+   "coci_title": "THE PHOTOGRAPHIC BOOK"
+  }
+ ]
+}
