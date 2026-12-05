@@ -89,6 +89,9 @@ HELD_TITLES = {
     "Microsoft Excel 1",
     "Microsoft Word 1",
 }
+# The hunt row "exhibit title subject held from the Dec 4 filing" (kb/reference/area_hunt_seeds.json): it carries the
+# six titles with two codes and every title where a guess meets a person's saved subject.
+HELD_HUNT_ROW = "hunt-exhibits-subject-held-dec4-filing"
 PRIVATE_KIND = "exhibit_common_subjects_before"
 RULING = ("Sam approved the Exhibits production filing on 2026-12-04 at 5:03 PM PT; note 2 of 3 loads the common "
           "exhibit subjects as deltas only (Sam, Exhibits 60+, Exhibits 90+); existing subjects are compared, "
@@ -117,6 +120,22 @@ def pick_list(path=PICK_LIST):
 def catalog_subjects(path=CREDREF):
     """{title: the subject the Catalog reads from its articulations, or None}."""
     return {t["ut"]: FILL.catalog_subject(t) for t in FILL.read_js_object(path)["unified_titles"]}
+
+
+def catalog_titles(root=ROOT):
+    """Every title the Catalog knows: credential_reference_data.js, kb/unified_titles.json's targets and
+    kb/credentials.json's keys."""
+    titles = {t["ut"] for t in FILL.read_js_object(os.path.join(root, "credential_reference_data.js"))["unified_titles"]}
+    ut = json.load(open(os.path.join(root, "kb", "unified_titles.json"), encoding="utf-8"))
+    titles |= {(v or {}).get("unified_title") for v in ut.values() if isinstance(v, dict)} - {None}
+    titles |= set(json.load(open(os.path.join(root, "kb", "credentials.json"), encoding="utf-8")))
+    return titles
+
+
+def not_in_catalog(t, known):
+    """The targets the Catalog does not hold yet: written all the same (keyed by title), and listed."""
+    return [{"title": x["title"], "group_ids": x["group_ids"], "code": x["code"], "source": x["source"]}
+            for x in t["targets"] if x["title"] not in known]
 
 
 def held_titles(rows):
@@ -222,12 +241,14 @@ def plan(t, live=None, catalog=None):
             continue
         newer = [f for f, r in ((FIELD_SUBJ, cur), (FIELD_SOURCE, src)) if r is not None and is_person(r)
                  and newer_than_ruling(r)]
+        saved = (cur or {}).get("value")
         if newer:
             skipped.append(dict(x, why="a person saved this title's subject after the ruling; the newer word wins",
-                                live=public_image(cur)))
+                                file_code=x["code"], saved_code=saved, live=public_image(cur)))
             continue
         if cur is not None and x["source"] in GUESSES and is_person(cur):
-            skipped.append(dict(x, why="a person's saved subject; a guess never overwrites it", live=public_image(cur)))
+            skipped.append(dict(x, why="a person's saved subject; a guess never overwrites it", file_code=x["code"],
+                                saved_code=saved, hunt_row=HELD_HUNT_ROW, live=public_image(cur)))
             continue
         key = KEY_PREFIX + x["title"]
         rows = []
@@ -344,7 +365,8 @@ def save(p, t, cur, storage=None, run_id="", now=None, out_dir=OUT_DIR, index_pa
                "undo": "dispatch exhibit-common-subjects-load.yml with mode=undo receipt=%s (python3 "
                        "kb/_exhibit_common_subjects_load.py --undo %s)" % (os.path.basename(path), os.path.basename(path)),
                "private_before": private, "ops": _public_ops(ops), "already": p["already"], "skipped": p["skipped"],
-               "compare_existing": p["compare"], "held": t["held"], "pipe_skipped": t["pipe"], "result": "pending"}
+               "compare_existing": p["compare"], "held": t["held"], "held_hunt_row": HELD_HUNT_ROW,
+               "not_in_catalog": t.get("not_in_catalog"), "pipe_skipped": t["pipe"], "result": "pending"}
     _write_json(path, receipt)
     stamp = _iso(now)
     written, raced = set(), []
@@ -457,11 +479,16 @@ def describe(t, p, mode, out=print):
         % (len(p["ops"]), ", ".join("%s %d" % (s, by_src.get(s, 0)) for s in PRECEDENCE),
            ", ".join("%s %d" % (a, by_act.get(a, 0)) for a in ("insert", "update")), len(p["already"]),
            len(p["skipped"]), {"on": "", "preview": " (preview: nothing written)"}.get(mode, " (offline plan, no live read)")))
-    out("  held titles (%d, every row skipped): %s" % (len(t["held"]), "; ".join(
+    out("  held titles (%d, every row skipped; hunt row %s): %s" % (len(t["held"]), HELD_HUNT_ROW, "; ".join(
         "%s (%s)" % (h["title"], ", ".join(h["groups"])) for h in t["held"])))
     out("  titles with ' | ' skipped (not keys): %d" % len(t["pipe"]))
+    nic = t.get("not_in_catalog") or []
+    out("  not in the Catalog yet (written all the same, keyed by title): %d%s" % (len(nic), "".join(
+        "\n    %s (%s): %s" % (x["title"], ", ".join(x["group_ids"]), x["code"]) for x in nic)))
     for s in p["skipped"]:
-        out("  skipped: %s (%s): %s" % (s["title"], s["code"], s["why"]))
+        out("  skipped: %s: filing %s, person's saved %s: %s%s" % (
+            s["title"], s["file_code"], s["saved_code"], s["why"],
+            "; hunt row " + s["hunt_row"] if s.get("hunt_row") else ""))
     c = p["compare"]
     if c.get("compared"):
         out("  existing (never written): %d titles, %d as filed, %d differ, %d with no subject live"
@@ -473,9 +500,10 @@ def describe(t, p, mode, out=print):
 
 
 def run(mode=None, key=None, cur=None, storage=None, rows=None, pick=None, catalog=None, run_id="", now=None,
-        out_dir=OUT_DIR, index_path=None, out=print):
+        out_dir=OUT_DIR, index_path=None, known=None, out=print):
     rows = rows if rows is not None else read_csv()
     t = targets(rows, pick if pick is not None else pick_list())
+    t["not_in_catalog"] = not_in_catalog(t, known if known is not None else catalog_titles())
     live = None
     if mode in ("on", "preview"):
         if cur is None:
@@ -492,7 +520,8 @@ def run(mode=None, key=None, cur=None, storage=None, rows=None, pick=None, catal
         path = os.path.join(out_dir, "preview_%s.json" % _ts(now))
         _write_json(path, {"mode": "preview", "at": _ts(now), "run_id": run_id, "cohort": COHORT, "cutoff": CUTOFF,
                            "ops": _public_ops(p["ops"]), "already": p["already"], "skipped": p["skipped"],
-                           "compare_existing": p["compare"], "held": t["held"], "pipe_skipped": t["pipe"]})
+                           "compare_existing": p["compare"], "held": t["held"], "held_hunt_row": HELD_HUNT_ROW,
+                           "not_in_catalog": t["not_in_catalog"], "pipe_skipped": t["pipe"]})
         res["report"] = path
     if mode == "on":
         if storage is None and key:
