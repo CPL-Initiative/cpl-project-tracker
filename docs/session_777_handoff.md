@@ -117,17 +117,16 @@ take it over) and the COBIx watcher (task b4t3n75xv). No artifact watch.
 
 Opening line: *Greetings, you are SkyNumbat (Session 777), see SkyPotoroo's handoff — `docs/session_777_handoff.md` — let's keep rolling with our queue.*
 
-**EMERGENCY CHECKPOINT ADDENDUM (S776, after this handoff was written).** Context ran out. #4211 (fixes-main) has a
-second commit b4d6e8ce8: CI found three more tests hidden behind the first red step. The cert-link builder had lost 32
-links to the renames; it is fixed at the source (kb/_build_exhibit_cert_links.py reads titles through
-credential_aliases) and kb/exhibit_cert_links.json is regenerated (278 links, none lost). Two returned titles are now
-acknowledged in kb/returned_titles_acknowledged.json, and kb/credential_title_moves.json is rebuilt.
-credential_catalog_widening_test and credential_title_resolver_test are updated. CI has NOT run on that head, and the
-full shard 4 Python list was not finished locally. **S777 item 1:** watch #4211's CI on b4d6e8ce8, fix any further
-hidden red the same way, and post the Ready line once `test` passes. Not refreshed: INDEX, To-Do feed, lessons. The
-S776 KB note should gain: "fix the generator (a hand table keyed by title), not only the test." The vault note is
-merged (CPLBrain #916). Let go: the #4211 and #4212 subscriptions and the check-in trig_01AdyX8HRgv36rtgXm1Ufgog. S777
-takes over the 08:20Z post-CER check (trig_01VUYxrc98tDbDKBGwN9RbmC).
+**EMERGENCY CHECKPOINT ADDENDUM (S776, corrected after merge).** Context ran out. #4211 (fixes-main) MERGED at 07:48Z
+Dec 5 on f4fd8b3c6, the head COBIx cleared; it carries the cert-link builder fix (kb/_build_exhibit_cert_links.py reads
+titles through credential_aliases; 278 links, none lost) and the two acknowledged returned titles. Drop it from the
+queue. Main's one open red is what #4216 (fixes-main, 39047b67) fixes: the Automotive issuer call is now a recorded
+decision (Summit, the later of two map@rccd.edu saves) in plain words. **S777 item 1:** when #4216's `test` passes in
+full mode, post the Ready line (COBIx: No blockers on 39047b67; after it merges, a small PR rewords
+kb/status/exhibit.json's answer `by` as the reason: "SkyPotoroo (S776): the later of two saves by the same reviewer
+stands", since no "newer-save rule" is recorded); #4213 (cleared on 28e1eefc) merges once main is green. Not refreshed at the emergency:
+INDEX, To-Do feed, lessons. The S776 KB note should gain: "fix the generator (a hand table keyed by title), not only
+the test." The vault note is merged (CPLBrain #916). S777 takes over the post-CER check (the 08:20Z one was canceled).
 
 ## Night run (S776n), 2026-12-05
 
