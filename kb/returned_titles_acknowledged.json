@@ -27,6 +27,24 @@
    "why": "A person's saved assignment, reviewed 2026-06-02 by map@rccd.edu, names this title for the local title \"AUTO 62A: Automotive Suspension, Steering and Alignment - Credit By Exam\"; the fold kept the person's title over the merge target (kb/unclassified_fold/2026-10-18/report.json). The reviewer's reason is not recorded.",
    "acknowledged_by": "S643 (SkyLark's worker), on COBIx's finding",
    "acknowledged_at": "2026-11-12"
+  },
+  {
+   "title": "Arc and Gas Welding",
+   "moved": "kb/cred_rename_out/2026-07-08 renamed it to Arc & Gas Welding",
+   "brought_back_by": "Sam Lee, the Exhibits production filing (approved in the Exhibits chat 2026-12-04 5:03 PM PT), applied as plan exhibit-common-titles-2026-12-04 (cred-rename-apply.yml run 47472089763)",
+   "brought_back_at": "2026-12-05",
+   "why": "Sam's edit in the filing (kb/reference/exhibits_production_2026-12-04/title_changes.csv) renames 'Arc & Gas Welding' to 'Arc and Gas Welding', the title the 2026-07-08 snapshot had moved away from; kb/cred_rename_out/2026-12-05 merged it back.",
+   "acknowledged_by": "S776 (SkyPotoroo)",
+   "acknowledged_at": "2026-12-05T04:50:00Z"
+  },
+  {
+   "title": "Commercial and Industrial Wiring",
+   "moved": "kb/cred_rename_out/2026-07-08 renamed it to Commercial & Industrial Wiring",
+   "brought_back_by": "Sam Lee, the Exhibits production filing (approved in the Exhibits chat 2026-12-04 5:03 PM PT), applied as plan exhibit-common-titles-2026-12-04 (cred-rename-apply.yml run 47472089763)",
+   "brought_back_at": "2026-12-05",
+   "why": "Sam's edit in the filing (kb/reference/exhibits_production_2026-12-04/title_changes.csv) renames 'Commercial & Industrial Wiring' to 'Commercial and Industrial Wiring', the title the 2026-07-08 snapshot had moved away from; kb/cred_rename_out/2026-12-05 merged it back.",
+   "acknowledged_by": "S776 (SkyPotoroo)",
+   "acknowledged_at": "2026-12-05T04:50:00Z"
   }
  ]
 }

@@ -3,10 +3,10 @@
  "_what": "Which certifications each canonical exhibit title holds (or is aligned to), by the industry credential catalog's ids. Built by kb/_build_exhibit_cert_links.py; its docstring states the rules. Families: ASE, AP, CLEP, IB, CompTIA, Cisco, Microsoft, FAA, Autodesk, NCCER, ASME, PMI, ICC, CDPH, EMSA, AWS-Welding, Amazon.",
  "_reference_generated_at": "2026-12-05T03:24:48+00:00",
  "counts": {
-  "certs_linked": 198,
-  "titles_linked": 249,
-  "holds": 231,
-  "bundles": 32,
+  "certs_linked": 236,
+  "titles_linked": 278,
+  "holds": 260,
+  "bundles": 47,
   "aligned": 18,
   "codes_not_in_catalog": [
    "G1"
@@ -23,6 +23,125 @@
    "code": null,
    "name": "Microsoft Certified: Azure AI Fundamentals",
    "catalog_name": "Microsoft Certified: Azure AI Fundamentals",
+   "issuer": "Microsoft",
+   "family": "Microsoft"
+  },
+  "ITC0254": {
+   "code": null,
+   "name": "Microsoft Office Specialist: Excel Associate (Microsoft 365 Apps)",
+   "catalog_name": "Microsoft Office Specialist: Excel Associate (Microsoft 365 Apps)",
+   "issuer": "Microsoft",
+   "family": "Microsoft"
+  },
+  "ITC0256": {
+   "code": null,
+   "name": "Microsoft Office Specialist: Word Associate (Office 2019)",
+   "catalog_name": "Microsoft Office Specialist: Word Associate (Office 2019)",
+   "issuer": "Microsoft",
+   "family": "Microsoft"
+  },
+  "ITC0258": {
+   "code": null,
+   "name": "Microsoft Office Specialist: Outlook Associate (Office 2019)",
+   "catalog_name": "Microsoft Office Specialist: Outlook Associate (Office 2019)",
+   "issuer": "Microsoft",
+   "family": "Microsoft"
+  },
+  "ITC0260": {
+   "code": null,
+   "name": "Microsoft Office Specialist: Microsoft Excel Expert (Excel and Excel 2019)",
+   "catalog_name": "Microsoft Office Specialist: Microsoft Excel Expert (Excel and Excel 2019)",
+   "issuer": "Microsoft",
+   "family": "Microsoft"
+  },
+  "ITC0261": {
+   "code": null,
+   "name": "Microsoft Office Specialist: Microsoft Word Expert (Office 2019)",
+   "catalog_name": "Microsoft Office Specialist: Microsoft Word Expert (Office 2019)",
+   "issuer": "Microsoft",
+   "family": "Microsoft"
+  },
+  "ITC0264": {
+   "code": null,
+   "name": "Microsoft Office Specialist: PowerPoint Associate (Office 2019)",
+   "catalog_name": "Microsoft Office Specialist: PowerPoint Associate (Office 2019)",
+   "issuer": "Microsoft",
+   "family": "Microsoft"
+  },
+  "ITC0265": {
+   "code": null,
+   "name": "Microsoft Office Specialist: Access (Office 2016)",
+   "catalog_name": "Microsoft Office Specialist: Access (Office 2016)",
+   "issuer": "Microsoft",
+   "family": "Microsoft"
+  },
+  "ITC0270": {
+   "code": null,
+   "name": "Microsoft Office Specialist: Microsoft Access Expert (Access and Access 2019)",
+   "catalog_name": "Microsoft Office Specialist: Microsoft Access Expert (Access and Access 2019)",
+   "issuer": "Microsoft",
+   "family": "Microsoft"
+  },
+  "ITC0306": {
+   "code": null,
+   "name": "Microsoft Office Specialist (MOS): Microsoft Excel 2016",
+   "catalog_name": "Microsoft Office Specialist (MOS): Microsoft Excel 2016",
+   "issuer": "Microsoft",
+   "family": "Microsoft"
+  },
+  "ITC0323": {
+   "code": null,
+   "name": "Microsoft Office Specialist: Microsoft Excel 2016 Expert",
+   "catalog_name": "Microsoft Office Specialist: Microsoft Excel 2016 Expert",
+   "issuer": "Microsoft",
+   "family": "Microsoft"
+  },
+  "ITC0324": {
+   "code": null,
+   "name": "Microsoft Office Specialist: Microsoft Excel Associate (Office 2019)",
+   "catalog_name": "Microsoft Office Specialist: Microsoft Excel Associate (Office 2019)",
+   "issuer": "Microsoft",
+   "family": "Microsoft"
+  },
+  "ITC0326": {
+   "code": null,
+   "name": "Microsoft Office Specialist: Microsoft Outlook 2016",
+   "catalog_name": "Microsoft Office Specialist: Microsoft Outlook 2016",
+   "issuer": "Microsoft",
+   "family": "Microsoft"
+  },
+  "ITC0327": {
+   "code": null,
+   "name": "Microsoft Office Specialist: Microsoft PowerPoint 2016",
+   "catalog_name": "Microsoft Office Specialist: Microsoft PowerPoint 2016",
+   "issuer": "Microsoft",
+   "family": "Microsoft"
+  },
+  "ITC0328": {
+   "code": null,
+   "name": "Microsoft Office Specialist: Microsoft Word 2016",
+   "catalog_name": "Microsoft Office Specialist: Microsoft Word 2016",
+   "issuer": "Microsoft",
+   "family": "Microsoft"
+  },
+  "ITC0329": {
+   "code": null,
+   "name": "Microsoft Office Specialist: Microsoft Word 2016 Expert",
+   "catalog_name": "Microsoft Office Specialist: Microsoft Word 2016 Expert",
+   "issuer": "Microsoft",
+   "family": "Microsoft"
+  },
+  "ITC0330": {
+   "code": null,
+   "name": "Microsoft Office Specialist: PowerPoint Associate 2019",
+   "catalog_name": "Microsoft Office Specialist: PowerPoint Associate 2019",
+   "issuer": "Microsoft",
+   "family": "Microsoft"
+  },
+  "ITC0332": {
+   "code": null,
+   "name": "Microsoft Office Specialist: Word 2013 Expert",
+   "catalog_name": "Microsoft Office Specialist: Word 2013 Expert",
    "issuer": "Microsoft",
    "family": "Microsoft"
   },
@@ -96,6 +215,20 @@
    "issuer": "Amazon Web Services",
    "family": "Amazon"
   },
+  "ITC0860": {
+   "code": null,
+   "name": "AWS Certified Solutions Architect - Associate",
+   "catalog_name": "AWS Certified Solutions Architect - Associate",
+   "issuer": "Amazon Web Services",
+   "family": "Amazon"
+  },
+  "ITC0861": {
+   "code": null,
+   "name": "AWS Certified Developer - Associate",
+   "catalog_name": "AWS Certified Developer - Associate",
+   "issuer": "Amazon Web Services",
+   "family": "Amazon"
+  },
   "ITC0868": {
    "code": null,
    "name": "CCNA",
@@ -117,6 +250,13 @@
    "issuer": "Cisco",
    "family": "Cisco"
   },
+  "ITC0871": {
+   "code": null,
+   "name": "Cisco Networking Academy — Networking Essentials",
+   "catalog_name": "Cisco Networking Academy — Networking Essentials",
+   "issuer": "Cisco",
+   "family": "Cisco"
+  },
   "ITC0956": {
    "code": null,
    "name": "Microsoft Certified: Azure Administrator Associate",
@@ -128,6 +268,13 @@
    "code": null,
    "name": "Microsoft 365 Certified: Endpoint Administrator Associate",
    "catalog_name": "Microsoft 365 Certified: Endpoint Administrator Associate",
+   "issuer": "Microsoft",
+   "family": "Microsoft"
+  },
+  "ITC0958": {
+   "code": null,
+   "name": "Microsoft Certified Solutions Associate (MCSA) — Windows Server",
+   "catalog_name": "Microsoft Certified Solutions Associate (MCSA) — Windows Server",
    "issuer": "Microsoft",
    "family": "Microsoft"
   },
@@ -215,6 +362,13 @@
    "issuer": "National Center for Construction Education and Research (NCCER)",
    "family": "NCCER"
   },
+  "ITC1401": {
+   "code": null,
+   "name": "Commercial Electrician",
+   "catalog_name": "Commercial Electrician",
+   "issuer": "National Center for Construction Education and Research (NCCER)",
+   "family": "NCCER"
+  },
   "ITC1405": {
    "code": null,
    "name": "Construction Foreman",
@@ -233,6 +387,20 @@
    "code": null,
    "name": "Industrial Carpenter",
    "catalog_name": "Industrial Carpenter",
+   "issuer": "National Center for Construction Education and Research (NCCER)",
+   "family": "NCCER"
+  },
+  "ITC1427": {
+   "code": null,
+   "name": "Industrial Electrician",
+   "catalog_name": "Industrial Electrician",
+   "issuer": "National Center for Construction Education and Research (NCCER)",
+   "family": "NCCER"
+  },
+  "ITC1467": {
+   "code": null,
+   "name": "NCCER Commercial Electrician",
+   "catalog_name": "NCCER Commercial Electrician",
    "issuer": "National Center for Construction Education and Research (NCCER)",
    "family": "NCCER"
   },
@@ -313,12 +481,61 @@
    "issuer": "American Society of Mechanical Engineers International",
    "family": "ASME"
   },
+  "ITC2413": {
+   "code": null,
+   "name": "AutoCAD Certified Professional",
+   "catalog_name": "AutoCAD Certified Professional",
+   "issuer": "Autodesk, Inc.",
+   "family": "Autodesk"
+  },
+  "ITC2414": {
+   "code": null,
+   "name": "Autodesk Associate (Certified User) AutoCAD",
+   "catalog_name": "Autodesk Associate (Certified User) AutoCAD",
+   "issuer": "Autodesk, Inc.",
+   "family": "Autodesk"
+  },
   "ITC2418": {
    "code": null,
    "name": "Autodesk Certified User",
    "catalog_name": "Autodesk Certified User",
    "issuer": "Autodesk, Inc.",
    "family": "Autodesk"
+  },
+  "ITC2420": {
+   "code": null,
+   "name": "AutoCAD Certified User",
+   "catalog_name": "AutoCAD Certified User",
+   "issuer": "Autodesk, Inc.",
+   "family": "Autodesk"
+  },
+  "ITC2423": {
+   "code": null,
+   "name": "Autodesk Certified Professional in AutoCAD for Design and Drafting",
+   "catalog_name": "Autodesk Certified Professional in AutoCAD for Design and Drafting",
+   "issuer": "Autodesk, Inc.",
+   "family": "Autodesk"
+  },
+  "ITC2427": {
+   "code": null,
+   "name": "Autodesk Certified Professional in Revit for Architectural Design",
+   "catalog_name": "Autodesk Certified Professional in Revit for Architectural Design",
+   "issuer": "Autodesk, Inc.",
+   "family": "Autodesk"
+  },
+  "ITC2433": {
+   "code": null,
+   "name": "Autodesk Certified User - Revit",
+   "catalog_name": "Autodesk Certified User - Revit",
+   "issuer": "Autodesk, Inc.",
+   "family": "Autodesk"
+  },
+  "ITC3429": {
+   "code": null,
+   "name": "Certified Nurse Assistant",
+   "catalog_name": "Certified Nurse Assistant",
+   "issuer": "California Department of Public Health",
+   "family": "CDPH"
   },
   "ITC3460": {
    "code": null,
@@ -340,6 +557,27 @@
    "catalog_name": "Wildland Fire Chainsaws",
    "issuer": "National Wildfire Coordinating Group",
    "family": "NWCG"
+  },
+  "ITC4060": {
+   "code": null,
+   "name": "Aviation Airframe Mechanic",
+   "catalog_name": "Aviation Airframe Mechanic",
+   "issuer": "Federal Aviation Administration (FAA)",
+   "family": "FAA"
+  },
+  "ITC4061": {
+   "code": null,
+   "name": "Aviation Powerplant Mechanic",
+   "catalog_name": "Aviation Powerplant Mechanic",
+   "issuer": "Federal Aviation Administration (FAA)",
+   "family": "FAA"
+  },
+  "ITC4062": {
+   "code": null,
+   "name": "Mechanic (Airframe & Powerplant)",
+   "catalog_name": "Mechanic (Airframe & Powerplant)",
+   "issuer": "Federal Aviation Administration (FAA)",
+   "family": "FAA"
   },
   "ITC4075": {
    "code": null,
@@ -1363,10 +1601,31 @@
    "issuer": "Federal Aviation Administration (FAA)",
    "family": "FAA"
   },
+  "ITC7408": {
+   "code": null,
+   "name": "Certified Flight Instrument Instructor Rating",
+   "catalog_name": "Certified Flight Instrument Instructor Rating",
+   "issuer": "Federal Aviation Administration (FAA)",
+   "family": "FAA"
+  },
   "ITC7409": {
    "code": null,
    "name": "Commercial Pilot",
    "catalog_name": "Commercial Pilot",
+   "issuer": "Federal Aviation Administration (FAA)",
+   "family": "FAA"
+  },
+  "ITC7413": {
+   "code": null,
+   "name": "Commercial Pilot, Helicopter Rating",
+   "catalog_name": "Commercial Pilot, Helicopter Rating",
+   "issuer": "Federal Aviation Administration (FAA)",
+   "family": "FAA"
+  },
+  "ITC7416": {
+   "code": null,
+   "name": "Helicopter Class Rating",
+   "catalog_name": "Helicopter Class Rating",
    "issuer": "Federal Aviation Administration (FAA)",
    "family": "FAA"
   },
@@ -1402,6 +1661,13 @@
    "code": null,
    "name": "Private Pilot",
    "catalog_name": "Private Pilot",
+   "issuer": "Federal Aviation Administration (FAA)",
+   "family": "FAA"
+  },
+  "ITC7431": {
+   "code": null,
+   "name": "Private Pilot, Helicopter Rating",
+   "catalog_name": "Private Pilot, Helicopter Rating",
    "issuer": "Federal Aviation Administration (FAA)",
    "family": "FAA"
   }
@@ -2143,6 +2409,20 @@
     "ITC0858"
    ]
   },
+  "AWS Certified Developer: Associate": {
+   "relation": "holds",
+   "rule": "all",
+   "certs": [
+    "ITC0861"
+   ]
+  },
+  "AWS Certified Solutions Architect: Associate": {
+   "relation": "holds",
+   "rule": "all",
+   "certs": [
+    "ITC0860"
+   ]
+  },
   "AWS CloudOps Engineer - Associate": {
    "relation": "holds",
    "rule": "all",
@@ -2165,6 +2445,20 @@
    ]
   },
   "AWS D1.1 Structural Welder Qualification": {
+   "relation": "holds",
+   "rule": "all",
+   "certs": [
+    "ITC7186"
+   ]
+  },
+  "AWS D1.1 Structural Welding Certification: FCAW (E71T-8)": {
+   "relation": "holds",
+   "rule": "all",
+   "certs": [
+    "ITC7186"
+   ]
+  },
+  "AWS D1.1 Structural Welding Certification: SMAW (E7018)": {
    "relation": "holds",
    "rule": "all",
    "certs": [
@@ -2197,6 +2491,24 @@
    "rule": "all",
    "certs": [
     "ITC2418"
+   ]
+  },
+  "Autodesk Certified User and Professional: AutoCAD": {
+   "relation": "holds",
+   "rule": "any",
+   "certs": [
+    "ITC2414",
+    "ITC2420",
+    "ITC2413",
+    "ITC2423"
+   ]
+  },
+  "Autodesk Certified User and Professional: Revit Architecture": {
+   "relation": "holds",
+   "rule": "any",
+   "certs": [
+    "ITC2433",
+    "ITC2427"
    ]
   },
   "Automatic Transmission/Transaxle (ASE A2 Standards)": {
@@ -2542,6 +2854,13 @@
     "ITC5657"
    ]
   },
+  "Certified Nurse Assistant (CNA)": {
+   "relation": "holds",
+   "rule": "all",
+   "certs": [
+    "ITC3429"
+   ]
+  },
   "Cisco Certified Network Associate (CCNA)": {
    "relation": "holds",
    "rule": "all",
@@ -2569,6 +2888,13 @@
    "rule": "all",
    "certs": [
     "ITC0870"
+   ]
+  },
+  "Cisco Networking Academy: Networking Essentials": {
+   "relation": "holds",
+   "rule": "all",
+   "certs": [
+    "ITC0871"
    ]
   },
   "Commercial Building Inspector": {
@@ -2705,6 +3031,13 @@
     "ITC4096"
    ]
   },
+  "FAA Certified Flight Instructor: Instrument (CFII)": {
+   "relation": "holds",
+   "rule": "all",
+   "certs": [
+    "ITC7408"
+   ]
+  },
   "FAA Commercial Pilot Certificate": {
    "relation": "holds",
    "rule": "all",
@@ -2719,6 +3052,44 @@
     "ITC7405",
     "ITC7419",
     "ITC7417"
+   ]
+  },
+  "FAA Mechanic Certificate: Airframe Rating": {
+   "relation": "holds",
+   "rule": "all",
+   "certs": [
+    "ITC4060"
+   ]
+  },
+  "FAA Mechanic Certificate: Airframe and Powerplant (A&P)": {
+   "relation": "holds",
+   "rule": "all",
+   "certs": [
+    "ITC4062"
+   ]
+  },
+  "FAA Mechanic Certificate: Airframe or Powerplant Rating": {
+   "relation": "holds",
+   "rule": "any",
+   "certs": [
+    "ITC4060",
+    "ITC4061"
+   ]
+  },
+  "FAA Mechanic Certificate: Powerplant Rating": {
+   "relation": "holds",
+   "rule": "all",
+   "certs": [
+    "ITC4061"
+   ]
+  },
+  "FAA Pilot Certificate: Helicopter Rating": {
+   "relation": "holds",
+   "rule": "any",
+   "certs": [
+    "ITC7431",
+    "ITC7413",
+    "ITC7416"
    ]
   },
   "FAA Private Pilot Certificate": {
@@ -2984,6 +3355,13 @@
     "ITC4120"
    ]
   },
+  "Microsoft Certified Solutions Associate (MCSA): Windows Server": {
+   "relation": "holds",
+   "rule": "all",
+   "certs": [
+    "ITC0958"
+   ]
+  },
   "Microsoft Certified: Azure AI Fundamentals": {
    "relation": "holds",
    "rule": "all",
@@ -3032,6 +3410,101 @@
    "certs": [],
    "unresolved": [
     "Microsoft Office Specialist (names no one certification)"
+   ]
+  },
+  "Microsoft Office Specialist: Access": {
+   "relation": "holds",
+   "rule": "all",
+   "certs": [
+    "ITC0265"
+   ]
+  },
+  "Microsoft Office Specialist: Access Expert": {
+   "relation": "holds",
+   "rule": "all",
+   "certs": [
+    "ITC0270"
+   ]
+  },
+  "Microsoft Office Specialist: Excel": {
+   "relation": "holds",
+   "rule": "any",
+   "certs": [
+    "ITC0254",
+    "ITC0324",
+    "ITC0306"
+   ]
+  },
+  "Microsoft Office Specialist: Excel Expert": {
+   "relation": "holds",
+   "rule": "any",
+   "certs": [
+    "ITC0260",
+    "ITC0323"
+   ]
+  },
+  "Microsoft Office Specialist: Excel Expert and Access Expert": {
+   "relation": "holds",
+   "rule": "all",
+   "certs": [
+    "ITC0260",
+    "ITC0270"
+   ]
+  },
+  "Microsoft Office Specialist: Excel or Excel Expert": {
+   "relation": "holds",
+   "rule": "any",
+   "certs": [
+    "ITC0254",
+    "ITC0324",
+    "ITC0306",
+    "ITC0260",
+    "ITC0323"
+   ]
+  },
+  "Microsoft Office Specialist: Outlook": {
+   "relation": "holds",
+   "rule": "any",
+   "certs": [
+    "ITC0258",
+    "ITC0326"
+   ]
+  },
+  "Microsoft Office Specialist: PowerPoint": {
+   "relation": "holds",
+   "rule": "any",
+   "certs": [
+    "ITC0264",
+    "ITC0327",
+    "ITC0330"
+   ]
+  },
+  "Microsoft Office Specialist: Word": {
+   "relation": "holds",
+   "rule": "any",
+   "certs": [
+    "ITC0256",
+    "ITC0328"
+   ]
+  },
+  "Microsoft Office Specialist: Word Expert": {
+   "relation": "holds",
+   "rule": "any",
+   "certs": [
+    "ITC0261",
+    "ITC0329",
+    "ITC0332"
+   ]
+  },
+  "Microsoft Office Specialist: Word or Word Expert": {
+   "relation": "holds",
+   "rule": "any",
+   "certs": [
+    "ITC0256",
+    "ITC0328",
+    "ITC0261",
+    "ITC0329",
+    "ITC0332"
    ]
   },
   "Microsoft Technology Associate (MTA) Database Fundamentals": {
@@ -3083,6 +3556,14 @@
     "ITC1400"
    ]
   },
+  "NCCER Commercial Electrician Level 4 and Journey Level": {
+   "relation": "holds",
+   "rule": "any",
+   "certs": [
+    "ITC1401",
+    "ITC1467"
+   ]
+  },
   "NCCER Construction Foreman Management": {
    "relation": "holds",
    "rule": "all",
@@ -3109,6 +3590,13 @@
    "rule": "all",
    "certs": [
     "ITC1426"
+   ]
+  },
+  "NCCER Industrial Electrician Level 4 and Journey Level": {
+   "relation": "holds",
+   "rule": "all",
+   "certs": [
+    "ITC1427"
    ]
   },
   "NCCER Welding Level 1": {
@@ -3232,6 +3720,15 @@
    ]
   },
   "Water and Wastewater Mathematics 1": {
+   "relation": "holds",
+   "rule": "any",
+   "certs": [
+    "ITC4241",
+    "ITC4238",
+    "ITC4240"
+   ]
+  },
+  "Water and Wastewater Operator Certification": {
    "relation": "holds",
    "rule": "any",
    "certs": [
