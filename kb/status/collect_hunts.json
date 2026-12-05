@@ -2,15 +2,15 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 296,
-  "frees": 49340,
+  "rows": 298,
+  "frees": 49342,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 8,
-   "courses": 49340,
+   "courses": 49342,
    "credentials": 1107,
-   "other": 1406,
+   "other": 1409,
    "programs": 1736
   },
   "kinds": {
@@ -186,11 +186,19 @@
     "rows": 1,
     "frees": 3
    },
+   "nc_institution_no_exhibits": {
+    "rows": 1,
+    "frees": 3
+   },
    "programs_item1_loader_skip": {
     "rows": 1,
     "frees": 2
    },
    "programs_item1_other_program_page": {
+    "rows": 1,
+    "frees": 2
+   },
+   "subject_reader_miss": {
     "rows": 1,
     "frees": 2
    },
@@ -5856,6 +5864,32 @@
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
   },
   {
+   "area": "exhibits",
+   "id": "hunt-nc-standalone-institutions-map-zero",
+   "key": "hunt-nc-standalone-institutions-map-zero",
+   "kind": "nc_institution_no_exhibits",
+   "college": "Statewide",
+   "source": "Supabase chatbox_exhibits, MAP sync 2026-12-04 20:52Z (read 2026-12-05)",
+   "reason": "The standalone noncredit institutions hold no CPL exhibits in MAP: North Orange Continuing Education 0, San Diego College of Continuing Education 0, Calbright College Non-Credit 0 (Mt. San Antonio College 75, with no separate noncredit entity). Unchanged since the S119 measurement. Entering exhibits is MAP data entry, which sessions cannot write. Open question: who enters noncredit CPL in MAP for these institutions? (nc-learning-partners NEXT (4); f-standalone-nc-still-zero-2026-12-05-s775).",
+   "found_on": "2026-12-05",
+   "recheck_on": "2026-12-19",
+   "owner": "Sam (names who enters it); Exhibits rechecks the count",
+   "examples": [
+    "North Orange Continuing Education: 0 exhibits",
+    "San Diego College of Continuing Education: 0 exhibits",
+    "Calbright College Non-Credit: 0 exhibits"
+   ],
+   "frees": {
+    "n": 3,
+    "what": "institutions"
+   },
+   "actions": [
+    "Name a contact",
+    "No source"
+   ],
+   "from": "S775 (SkyQuokka), COBIx's blocker 1 on #4204"
+  },
+  {
    "area": "subjects",
    "pillar": "Collect",
    "kind": "subject_not_read",
@@ -5964,6 +5998,31 @@
     "No source"
    ],
    "key": "outline_by_hand|Chabot College"
+  },
+  {
+   "area": "subjects",
+   "id": "hunt-subjects-marin-h-ed-generated",
+   "key": "hunt-subjects-marin-h-ed-generated",
+   "kind": "subject_reader_miss",
+   "college": "College of Marin",
+   "source": "College of Marin 2026-27 eLumen catalog (program-and-course-descriptions); the state list's H ED",
+   "reason": "The state list carries H ED (2 credit courses) beside HED; the catalog prints only HED (Health Education), so H ED reads not_in_catalog with the generated title Health Education (88). Sam's 2026-12-03 decision covers only its common code. Either H ED takes HED's printed title as a second spelling, or it stays generated (COBIx's note 3 on #4202).",
+   "found_on": "2026-12-05",
+   "recheck_on": "2026-12-12",
+   "owner": "Subjects area bot",
+   "examples": [
+    "H ED (generated: Health Education, 88)"
+   ],
+   "frees": {
+    "n": 2,
+    "what": "courses"
+   },
+   "actions": [
+    "Paste a URL",
+    "No source"
+   ],
+   "from": "S775 (SkyQuokka), COBIx's note 3 on #4202",
+   "examples_note": "one item"
   },
   {
    "area": "exhibits",
