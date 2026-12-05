@@ -454,6 +454,12 @@ jobs:
       - name: Plain words for Sam (insider terms defined or gone)
         if: matrix.shard == 3
         run: python3 tests/plain_words_for_sam_test.py
+      # Exhibits production, note 2 of 3 (Sam approved the filing 2026-12-04 5:03 PM PT): the common subjects load
+      # writes the deltas alone, holds the six titles, skips a person's newer save, files the receipt with every
+      # before-image before the write, and undoes it. Pure-stdlib python.
+      - name: Exhibit common subjects load (deltas, holds, receipt, undo)
+        if: matrix.shard == 3
+        run: python3 tests/exhibit_common_subjects_load_test.py
       # One scheduled queue run at a time (COBIx relay, 2026-12-05): the lock on claude/queue-lock.
       - name: Queue run overlap guard
         if: matrix.shard == 3

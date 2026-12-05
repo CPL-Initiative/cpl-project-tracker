@@ -1,0 +1,554 @@
+#!/usr/bin/env python3
+"""Exhibits production filing, note 2 of 3: the common exhibit subjects, loaded as deltas only.
+
+Sam approved the Exhibits production filing on 2026-12-04 at 5:03 PM PT. Note 1 (the common titles) is live
+(#4206, #4208), so this file is keyed by the FINAL common title:
+kb/reference/exhibits_production_2026-12-04/common_subjects.csv, one row per exhibit group
+(group_id, title, final_subject_code, final_subject_title, source, exhibit_count).
+
+WHERE THE SUBJECT LIVES. The Common SUBJ of a credential is the kb_curation row `subj_override` (with its words in
+`subj_source`) on `_CREDENTIAL_REVIEW::<title>`, which credential_reference.js and the Exhibits List (listSubj in
+exhibits.js) read before any articulation's subject token. This loader writes those two fields and nothing else:
+no title, no discipline_override, no local subject code, no kb file that carries local codes.
+
+WHAT IS WRITTEN. Only the deltas.
+  - source "existing": never written. Preview and save compare each to the live subj_override (or, with none
+    stored, the subject the Catalog reads from the committed articulations) and list every mismatch.
+  - source "Sam", "Exhibits 60+", "Exhibits 90+": subj_override = final_subject_code and subj_source = the
+    filing's words (SOURCE_WORDS). A title with no live subject takes an INSERT. A title whose live subject
+    differs takes a guarded UPDATE whose before-image the receipt holds. A live subject equal to the filing's
+    is left as it stands.
+  - A person's save is never overwritten when it is newer than the ruling (reviewed after CUTOFF, 2026-12-05
+    01:03Z, Dec 4 5:03 PM PT): a newer word wins, and the title is skipped and listed. A guess (60+ or 90+)
+    never overwrites a person's save of any date; only Sam's own word does. A person is any reviewer_email
+    that is not a procedure cohort (`...@bot`), as kb_curation's reviewer_label reads it.
+  - The key is the title, never group_id. A title holding " | " is not a key and is skipped (all are
+    "existing"). A title the file gives two different codes in two groups is HELD whole and listed: the
+    set is detected, and refused unless it is exactly HELD_TITLES.
+  - Every written code must be in the Common Subjects Pick List (the canonical_subj4 values of
+    kb/discipline_canonical_subj4.json); the run refuses otherwise.
+
+RULE 10, ENFORCED HERE. A fresh live read of every _CREDENTIAL_REVIEW:: subj_override and subj_source row at
+write time (Range-paginated, through kb/_exhibit_subject_fill.py's reader); one cohort,
+exhibit-common-subjects-s776@bot, on every row written; the receipt under
+kb/exhibit_subject_out/production/ is written BEFORE the first write and names every row and its before-image.
+The repository is public, so a before-image keeps a cohort's reviewer_email as it is and gives a person only
+"a reviewer" and the sha256 of the address; the exact addresses go to the private cpl-receipts bucket
+(kb/_receipt_store.py, named in kb/receipts/index/) before the write, and the undo reads them back.
+
+RUN IT ON A RUNNER (Supabase is egress-blocked from the agent sandbox): exhibit-common-subjects-load.yml, a
+dispatch from main after this lands, preview by default.
+
+    python3 kb/_exhibit_common_subjects_load.py                  # the plan from the committed files, no network
+    python3 kb/_exhibit_common_subjects_load.py --save preview   # the plan against a fresh read, nothing written
+    python3 kb/_exhibit_common_subjects_load.py --save on        # write the rows
+    python3 kb/_exhibit_common_subjects_load.py --undo [RECEIPT] # put back every row the receipt wrote
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import os
+import shutil
+import sys
+import tempfile
+from collections import Counter, defaultdict
+from datetime import datetime, timezone
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _exhibit_subject_fill as FILL  # noqa: E402  (the reader, the key, the field names, the Catalog's subjOf)
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+CSV_PATH = os.path.join(HERE, "reference", "exhibits_production_2026-12-04", "common_subjects.csv")
+PICK_LIST = os.path.join(HERE, "discipline_canonical_subj4.json")
+CREDREF = os.path.join(ROOT, "credential_reference_data.js")
+OUT_DIR = os.path.join(HERE, "exhibit_subject_out", "production")
+
+KEY_PREFIX = FILL.KEY_PREFIX
+FIELD_SUBJ = FILL.FIELD_SUBJ
+FIELD_SOURCE = FILL.FIELD_SOURCE
+FIELDS = (FIELD_SUBJ, FIELD_SOURCE)
+COHORT = "exhibit-common-subjects-s776@bot"
+CUTOFF = "2026-12-05T01:03:00Z"          # Dec 4 2026 5:03 PM PT, the ruling
+EXISTING = "existing"
+SOURCE_WORDS = {
+    "Sam": "Sam, Exhibits production filing Dec 4, 2026",
+    "Exhibits 60+": "Exhibits guess at 60+",
+    "Exhibits 90+": "Exhibits guess at 90+",
+}
+GUESSES = {"Exhibits 60+", "Exhibits 90+"}
+PRECEDENCE = ("Sam", "Exhibits 90+", "Exhibits 60+")   # one title in two delta groups takes the first
+HELD_TITLES = {
+    "Blueprint Reading 1",
+    "Emergency Medical Technician",
+    "Engineering Design Graphics",
+    "Residential Electrician Journeyman Certificate",
+    "Microsoft Excel 1",
+    "Microsoft Word 1",
+}
+# The hunt row "exhibit title subject held from the Dec 4 filing" (kb/reference/area_hunt_seeds.json): it carries the
+# six titles with two codes and every title where a guess meets a person's saved subject.
+HELD_HUNT_ROW = "hunt-exhibits-subject-held-dec4-filing"
+PRIVATE_KIND = "exhibit_common_subjects_before"
+RULING = ("Sam approved the Exhibits production filing on 2026-12-04 at 5:03 PM PT; note 2 of 3 loads the common "
+          "exhibit subjects as deltas only (Sam, Exhibits 60+, Exhibits 90+); existing subjects are compared, "
+          "never written; a person's save newer than the ruling wins")
+
+
+# ── the committed inputs ────────────────────────────────────────────────────
+
+def read_csv(path=CSV_PATH):
+    """The filing's rows, a carriage return or byte-order mark stripped."""
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        text = f.read().replace("\r\n", "\n").replace("\r", "\n")
+    rows = list(csv.DictReader(text.splitlines()))
+    for r in rows:
+        for k in list(r):
+            r[k] = (r[k] or "").strip()
+    return rows
+
+
+def pick_list(path=PICK_LIST):
+    """The Common Subjects Pick List: every Common SUBJ the reference holds."""
+    doc = json.load(open(path, encoding="utf-8"))
+    return {e.get("canonical_subj4") for e in (doc.get("disciplines") or {}).values() if e and e.get("canonical_subj4")}
+
+
+def catalog_subjects(path=CREDREF):
+    """{title: the subject the Catalog reads from its articulations, or None}."""
+    return {t["ut"]: FILL.catalog_subject(t) for t in FILL.read_js_object(path)["unified_titles"]}
+
+
+def catalog_titles(root=ROOT):
+    """Every title the Catalog knows: credential_reference_data.js, kb/unified_titles.json's targets and
+    kb/credentials.json's keys."""
+    titles = {t["ut"] for t in FILL.read_js_object(os.path.join(root, "credential_reference_data.js"))["unified_titles"]}
+    ut = json.load(open(os.path.join(root, "kb", "unified_titles.json"), encoding="utf-8"))
+    titles |= {(v or {}).get("unified_title") for v in ut.values() if isinstance(v, dict)} - {None}
+    titles |= set(json.load(open(os.path.join(root, "kb", "credentials.json"), encoding="utf-8")))
+    return titles
+
+
+def not_in_catalog(t, known):
+    """The targets the Catalog does not hold yet: written all the same (keyed by title), and listed."""
+    return [{"title": x["title"], "group_ids": x["group_ids"], "code": x["code"], "source": x["source"]}
+            for x in t["targets"] if x["title"] not in known]
+
+
+def held_titles(rows):
+    """Titles the file gives two or more different codes in different groups."""
+    codes = defaultdict(set)
+    for r in rows:
+        codes[r["title"]].add(r["final_subject_code"])
+    return {t for t, c in codes.items() if len(c) > 1}
+
+
+def targets(rows, pick):
+    """The titles to write, and what is skipped. Refuses a held set other than HELD_TITLES and a code
+    outside the Pick List."""
+    held = held_titles(rows)
+    if held != HELD_TITLES:
+        raise SystemExit("REFUSING: the titles the file gives different codes are %s, not the six held titles %s"
+                         % (sorted(held), sorted(HELD_TITLES)))
+    unknown = sorted({r["source"] for r in rows} - set(SOURCE_WORDS) - {EXISTING})
+    if unknown:
+        raise SystemExit("REFUSING: unknown source(s) %s" % unknown)
+    by_title = defaultdict(list)
+    pipe, held_rows = [], []
+    for r in rows:
+        if " | " in r["title"]:
+            pipe.append(r)
+        elif r["title"] in HELD_TITLES:
+            held_rows.append(r)
+        else:
+            by_title[r["title"]].append(r)
+    out, existing = [], []
+    for title in sorted(by_title):
+        rs = by_title[title]
+        delta = [r for r in rs if r["source"] != EXISTING]
+        if not delta:
+            existing.append({"title": title, "code": rs[0]["final_subject_code"],
+                             "group_ids": [r["group_id"] for r in rs]})
+            continue
+        source = next(s for s in PRECEDENCE if any(r["source"] == s for r in delta))
+        code = delta[0]["final_subject_code"]
+        if code not in pick:
+            raise SystemExit("REFUSING: %s takes %s, which the Common Subjects Pick List does not hold" % (title, code))
+        out.append({"title": title, "code": code, "source": source, "subj_source": SOURCE_WORDS[source],
+                    "group_ids": [r["group_id"] for r in rs], "delta_rows": len(delta)})
+    held = defaultdict(list)
+    for r in held_rows:
+        held[r["title"]].append("%s=%s (%s)" % (r["group_id"], r["final_subject_code"], r["source"]))
+    return {"targets": out, "existing": existing,
+            "held": [{"title": t, "groups": held[t]} for t in sorted(held)],
+            "held_delta_rows": sum(1 for r in held_rows if r["source"] != EXISTING),
+            "pipe": [{"title": r["title"], "group_id": r["group_id"], "source": r["source"]} for r in pipe]}
+
+
+# ── who saved a row ─────────────────────────────────────────────────────────
+
+def is_person(row):
+    return not str((row or {}).get("reviewer_email") or "").endswith("@bot")
+
+
+def _when(stamp):
+    s = str(stamp or "").strip().replace("Z", "+00:00")
+    if not s:
+        return None
+    try:
+        d = datetime.fromisoformat(s)
+    except ValueError:
+        return None
+    return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
+
+
+def newer_than_ruling(row):
+    d = _when((row or {}).get("reviewed_at"))
+    return bool(d and d > _when(CUTOFF))
+
+
+def _sha(s):
+    return hashlib.sha256(str(s).encode("utf-8")).hexdigest()
+
+
+def public_image(row):
+    """A before-row as the public receipt may hold it: a person's address becomes a label and a sha256."""
+    if row is None:
+        return None
+    img = {"value": row.get("value"), "reviewed_at": row.get("reviewed_at")}
+    if is_person(row):
+        img.update(reviewer_email=None, reviewer_label="a reviewer",
+                   reviewer_sha256=_sha(row["reviewer_email"]) if row.get("reviewer_email") else None)
+    else:
+        img.update(reviewer_email=row.get("reviewer_email"), reviewer_label=row.get("reviewer_email"))
+    return img
+
+
+# ── the plan ────────────────────────────────────────────────────────────────
+
+def plan(t, live=None, catalog=None):
+    """The ops against `live` ({title: {field: row}}); `live` None plans from the committed files alone."""
+    ops, already, skipped = [], [], []
+    for x in t["targets"]:
+        lv = (live or {}).get(x["title"]) or {}
+        cur, src = lv.get(FIELD_SUBJ), lv.get(FIELD_SOURCE)
+        if cur is not None and (cur.get("value") or "") == x["code"]:
+            already.append({"title": x["title"], "code": x["code"], "source": x["source"],
+                            "saved_by": public_image(cur)["reviewer_label"]})
+            continue
+        newer = [f for f, r in ((FIELD_SUBJ, cur), (FIELD_SOURCE, src)) if r is not None and is_person(r)
+                 and newer_than_ruling(r)]
+        saved = (cur or {}).get("value")
+        if newer:
+            skipped.append(dict(x, why="a person saved this title's subject after the ruling; the newer word wins",
+                                file_code=x["code"], saved_code=saved, live=public_image(cur)))
+            continue
+        if cur is not None and x["source"] in GUESSES and is_person(cur):
+            skipped.append(dict(x, why="a person's saved subject; a guess never overwrites it", file_code=x["code"],
+                                saved_code=saved, hunt_row=HELD_HUNT_ROW, live=public_image(cur)))
+            continue
+        key = KEY_PREFIX + x["title"]
+        rows = []
+        for field, value, before in ((FIELD_SUBJ, x["code"], cur), (FIELD_SOURCE, x["subj_source"], src)):
+            rows.append({"course_id": key, "field": field, "value": value, "reviewer_email": COHORT,
+                         "action": "insert" if before is None else "update", "before": before})
+        ops.append(dict(x, action="insert" if cur is None else "update", rows=rows))
+    compare = compare_existing(t["existing"], live, catalog)
+    return {"ops": ops, "already": already, "skipped": skipped, "compare": compare}
+
+
+def compare_existing(existing, live, catalog):
+    """Every "existing" title against the live subj_override, else the Catalog's subject: never written."""
+    if live is None:
+        return {"compared": False, "titles": len(existing)}
+    same, mismatch, none = 0, [], []
+    for e in existing:
+        cur = ((live.get(e["title"]) or {}).get(FIELD_SUBJ) or {}).get("value")
+        where = "live subj_override"
+        if not cur:
+            cur, where = (catalog or {}).get(e["title"]), "the Catalog's articulations"
+        if not cur:
+            none.append({"title": e["title"], "file": e["code"]})
+        elif cur == e["code"]:
+            same += 1
+        else:
+            mismatch.append({"title": e["title"], "file": e["code"], "live": cur, "from": where})
+    return {"compared": True, "titles": len(existing), "same": same, "mismatch": mismatch, "no_subject_live": none}
+
+
+# ── the store ───────────────────────────────────────────────────────────────
+
+def _eq(v):
+    return "is.null" if v is None else "eq." + str(v)
+
+
+class Curation(FILL.Curation):
+    """The fill's kb_curation reader, with the guarded single-row PATCH and DELETE this load needs."""
+
+    def _one(self, course_id, field, guard):
+        p = {"course_id": "eq." + course_id, "field": "eq." + field}
+        for k, v in guard.items():
+            p[k] = _eq(v)
+        return p
+
+    def patch(self, course_id, field, guard, values):
+        return self._send("PATCH", self._one(course_id, field, guard), values,
+                          headers={"Prefer": "return=representation"}) or []
+
+    def delete(self, course_id, field, guard):
+        return self._send("DELETE", self._one(course_id, field, guard), headers={"Prefer": "return=representation"}) or []
+
+
+def _now(now=None):
+    return now or datetime.now(timezone.utc)
+
+
+def _ts(now=None):
+    return _now(now).strftime("%Y-%m-%dT%H-%M-%SZ")
+
+
+def _iso(now=None):
+    return _now(now).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _write_json(path, obj):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(obj, f, indent=1, ensure_ascii=False)
+        f.write("\n")
+
+
+def _store_private(images, name, storage, run_id, now, index_path=None, out=print):
+    """The exact before-addresses of a person's rows, to the private bucket, before any write."""
+    import _receipt_store as RS
+    tmp = tempfile.mkdtemp()
+    try:
+        path = os.path.join(tmp, name)
+        _write_json(path, {"kind": PRIVATE_KIND, "rows": images})
+        entry = RS.store_file(path, kind=PRIVATE_KIND, build=None, built=_now(now).strftime("%Y-%m-%d"),
+                              rows=len(images), storage=storage, run=run_id or None, index_path=index_path, log=out)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return {"name": entry["name"], "object": entry["object"], "sha256": entry["sha256"], "rows": len(images)}
+
+
+def _public_ops(ops):
+    return [dict({k: v for k, v in o.items() if k != "rows"},
+                 rows=[dict({k: v for k, v in r.items() if k != "before"}, before=public_image(r["before"]))
+                       for r in o["rows"]]) for o in ops]
+
+
+def save(p, t, cur, storage=None, run_id="", now=None, out_dir=OUT_DIR, index_path=None, out=print):
+    """Receipt first (with the private before-addresses stored), then the INSERTs, then the guarded UPDATEs."""
+    ops = p["ops"]
+    if not ops:
+        out("saved: nothing to write")
+        return {"written": 0, "raced": 0, "receipt": None}
+    ts = _ts(now)
+    path = os.path.join(out_dir, "saved_%s.json" % ts)
+    people = [{"course_id": r["course_id"], "field": r["field"], "reviewer_email": r["before"]["reviewer_email"]}
+              for o in ops for r in o["rows"] if r["before"] is not None and is_person(r["before"])
+              and r["before"].get("reviewer_email")]
+    private = None
+    if people:
+        if storage is None:
+            raise SystemExit("REFUSING: %d before-row(s) carry a person's address, and no private store was given; "
+                             "nothing is written" % len(people))
+        private = _store_private(people, "exhibit_common_subjects_before_%s.json" % ts, storage, run_id, now,
+                                 index_path=index_path, out=out)
+    receipt = {"table": "kb_curation", "mode": "save", "at": ts, "run_id": run_id, "ruling": RULING,
+               "cohort": COHORT, "cutoff": CUTOFF, "fields": list(FIELDS),
+               "csv": os.path.relpath(CSV_PATH, ROOT),
+               "undo": "dispatch exhibit-common-subjects-load.yml with mode=undo receipt=%s (python3 "
+                       "kb/_exhibit_common_subjects_load.py --undo %s)" % (os.path.basename(path), os.path.basename(path)),
+               "private_before": private, "ops": _public_ops(ops), "already": p["already"], "skipped": p["skipped"],
+               "compare_existing": p["compare"], "held": t["held"], "held_hunt_row": HELD_HUNT_ROW,
+               "not_in_catalog": t.get("not_in_catalog"), "pipe_skipped": t["pipe"], "result": "pending"}
+    _write_json(path, receipt)
+    stamp = _iso(now)
+    written, raced = set(), []
+    inserts = [r for o in ops for r in o["rows"] if r["action"] == "insert"]
+    if inserts:
+        got = cur.insert([{k: r[k] for k in ("course_id", "field", "value", "reviewer_email")} for r in inserts])
+        keys = {(g.get("course_id"), g.get("field")) for g in got}
+        for r in inserts:
+            (written.add((r["course_id"], r["field"])) if (r["course_id"], r["field"]) in keys
+             else raced.append({"course_id": r["course_id"], "field": r["field"], "why": "a row appeared since the read"}))
+    for o in ops:
+        for r in o["rows"]:
+            if r["action"] != "update":
+                continue
+            b = r["before"]
+            got = cur.patch(r["course_id"], r["field"], {"value": b.get("value"), "reviewer_email": b.get("reviewer_email")},
+                            {"value": r["value"], "reviewer_email": COHORT, "reviewed_at": stamp})
+            if got:
+                written.add((r["course_id"], r["field"]))
+            else:
+                raced.append({"course_id": r["course_id"], "field": r["field"], "why": "the row changed since the read"})
+    for o in receipt["ops"]:
+        for r in o["rows"]:
+            r["result"] = "written" if (r["course_id"], r["field"]) in written else "not written"
+    receipt.update(result="written", written=len(written), raced=raced, written_at=stamp)
+    _write_json(path, receipt)
+    out("saved: %d row(s) written as %s (%d inserted, %d updated), %d not written (changed since the read); receipt %s"
+        % (len(written), COHORT, sum(1 for r in inserts if (r["course_id"], r["field"]) in written),
+           len(written) - sum(1 for r in inserts if (r["course_id"], r["field"]) in written), len(raced),
+           os.path.relpath(path, ROOT)))
+    return {"written": len(written), "raced": len(raced), "receipt": path}
+
+
+def latest_receipt(out_dir=OUT_DIR):
+    names = sorted(n for n in os.listdir(out_dir) if n.startswith("saved_") and n.endswith(".json")) \
+        if os.path.isdir(out_dir) else []
+    if not names:
+        raise SystemExit("REFUSING: no saved_*.json receipt in %s" % out_dir)
+    return os.path.join(out_dir, names[-1])
+
+
+def undo(cur, receipt_path=None, storage=None, now=None, out_dir=OUT_DIR, index_path=None, out=print):
+    """Put back every row the receipt wrote that still stands as written; hold out a row changed since."""
+    path = receipt_path if receipt_path and os.path.isabs(receipt_path) else (
+        os.path.join(out_dir, receipt_path) if receipt_path else latest_receipt(out_dir))
+    rec = json.load(open(path, encoding="utf-8"))
+    addresses = {}
+    if rec.get("private_before"):
+        if storage is None:
+            raise SystemExit("REFUSING: the receipt's person before-rows live in the private bucket; no store given")
+        import _receipt_store as RS
+        tmp = tempfile.mkdtemp()
+        try:
+            got = RS.fetch(rec["private_before"]["name"], storage, out=tmp, index_path=index_path, log=out)
+            for r in json.load(open(got, encoding="utf-8"))["rows"]:
+                addresses[(r["course_id"], r["field"])] = r["reviewer_email"]
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    live = cur.subjects()
+    restored, held, gone = [], [], []
+    for o in rec["ops"]:
+        for r in o["rows"]:
+            if r.get("result") != "written":
+                continue
+            k = (r["course_id"], r["field"])
+            now_row = (live.get(r["course_id"][len(KEY_PREFIX):]) or {}).get(r["field"])
+            if now_row is None:
+                gone.append({"course_id": k[0], "field": k[1]})
+                continue
+            if now_row.get("value") != r["value"] or now_row.get("reviewer_email") != COHORT:
+                held.append({"course_id": k[0], "field": k[1], "why": "changed since the load",
+                             "now": public_image(now_row)})
+                continue
+            b = r.get("before")
+            guard = {"value": r["value"], "reviewer_email": COHORT}
+            if b is None:
+                res = cur.delete(k[0], k[1], guard)
+            else:
+                email = b.get("reviewer_email")
+                if email is None and b.get("reviewer_sha256"):
+                    email = addresses.get(k)
+                    if email is None or _sha(email) != b["reviewer_sha256"]:
+                        held.append({"course_id": k[0], "field": k[1], "why": "the private before-address is missing "
+                                     "or does not match the receipt's sha256"})
+                        continue
+                res = cur.patch(k[0], k[1], guard, {"value": b.get("value"), "reviewer_email": email,
+                                                    "reviewed_at": b.get("reviewed_at")})
+            if res:
+                restored.append({"course_id": k[0], "field": k[1],
+                                 "how": "deleted" if b is None else "before-image restored"})
+            else:
+                held.append({"course_id": k[0], "field": k[1], "why": "changed between the read and the undo"})
+    total = sum(1 for o in rec["ops"] for r in o["rows"] if r.get("result") == "written")
+    if len(restored) + len(held) + len(gone) != total:
+        raise SystemExit("REFUSING: the undo's counts do not add up to the receipt's %d rows" % total)
+    upath = os.path.join(out_dir, "undo_%s.json" % _ts(now))
+    _write_json(upath, {"table": "kb_curation", "mode": "undo", "at": _ts(now), "of": os.path.basename(path),
+                        "cohort": COHORT, "restored": restored, "held_out": held, "already_gone": gone})
+    out("undo: %d row(s) put back, %d held out (changed since the load), %d already gone; receipt %s"
+        % (len(restored), len(held), len(gone), os.path.relpath(upath, ROOT)))
+    return {"restored": len(restored), "held": len(held), "gone": len(gone), "receipt": upath}
+
+
+# ── the run ─────────────────────────────────────────────────────────────────
+
+def describe(t, p, mode, out=print):
+    by_src = Counter(o["source"] for o in p["ops"])
+    by_act = Counter(o["action"] for o in p["ops"])
+    out("common subjects (note 2 of 3): %d title(s) to write (%s; %s), %d already as filed, %d skipped%s"
+        % (len(p["ops"]), ", ".join("%s %d" % (s, by_src.get(s, 0)) for s in PRECEDENCE),
+           ", ".join("%s %d" % (a, by_act.get(a, 0)) for a in ("insert", "update")), len(p["already"]),
+           len(p["skipped"]), {"on": "", "preview": " (preview: nothing written)"}.get(mode, " (offline plan, no live read)")))
+    out("  held titles (%d, every row skipped; hunt row %s): %s" % (len(t["held"]), HELD_HUNT_ROW, "; ".join(
+        "%s (%s)" % (h["title"], ", ".join(h["groups"])) for h in t["held"])))
+    out("  titles with ' | ' skipped (not keys): %d" % len(t["pipe"]))
+    nic = t.get("not_in_catalog") or []
+    out("  not in the Catalog yet (written all the same, keyed by title): %d%s" % (len(nic), "".join(
+        "\n    %s (%s): %s" % (x["title"], ", ".join(x["group_ids"]), x["code"]) for x in nic)))
+    for s in p["skipped"]:
+        out("  skipped: %s: filing %s, person's saved %s: %s%s" % (
+            s["title"], s["file_code"], s["saved_code"], s["why"],
+            "; hunt row " + s["hunt_row"] if s.get("hunt_row") else ""))
+    c = p["compare"]
+    if c.get("compared"):
+        out("  existing (never written): %d titles, %d as filed, %d differ, %d with no subject live"
+            % (c["titles"], c["same"], len(c["mismatch"]), len(c["no_subject_live"])))
+        for m in c["mismatch"]:
+            out("    differs: %s: file %s, live %s (%s)" % (m["title"], m["file"], m["live"], m["from"]))
+    else:
+        out("  existing (never written): %d titles; the comparison runs against the live read" % c["titles"])
+
+
+def run(mode=None, key=None, cur=None, storage=None, rows=None, pick=None, catalog=None, run_id="", now=None,
+        out_dir=OUT_DIR, index_path=None, known=None, out=print):
+    rows = rows if rows is not None else read_csv()
+    t = targets(rows, pick if pick is not None else pick_list())
+    t["not_in_catalog"] = not_in_catalog(t, known if known is not None else catalog_titles())
+    live = None
+    if mode in ("on", "preview"):
+        if cur is None:
+            if not key:
+                sys.exit("--save needs SUPABASE_SERVICE_KEY (the fresh read and the write go through it).")
+            cur = Curation(key)
+        live = cur.subjects()
+        if catalog is None:
+            catalog = catalog_subjects()
+    p = plan(t, live, catalog)
+    describe(t, p, mode, out)
+    res = {"planned": len(p["ops"]), "rows": sum(len(o["rows"]) for o in p["ops"]), "plan": p, "targets": t}
+    if mode == "preview":
+        path = os.path.join(out_dir, "preview_%s.json" % _ts(now))
+        _write_json(path, {"mode": "preview", "at": _ts(now), "run_id": run_id, "cohort": COHORT, "cutoff": CUTOFF,
+                           "ops": _public_ops(p["ops"]), "already": p["already"], "skipped": p["skipped"],
+                           "compare_existing": p["compare"], "held": t["held"], "held_hunt_row": HELD_HUNT_ROW,
+                           "not_in_catalog": t["not_in_catalog"], "pipe_skipped": t["pipe"]})
+        res["report"] = path
+    if mode == "on":
+        if storage is None and key:
+            import _receipt_store as RS
+            storage = RS.Storage(key)
+        res.update(save(p, t, cur, storage=storage, run_id=run_id, now=now, out_dir=out_dir, index_path=index_path,
+                        out=out))
+    return res
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="load the Exhibits production filing's common subjects (deltas only)")
+    ap.add_argument("--save", choices=["on", "preview"], help="on writes the rows; preview reads live and writes none")
+    ap.add_argument("--undo", nargs="?", const="", default=None, metavar="RECEIPT",
+                    help="put back what a receipt wrote (the newest saved_*.json when none is named)")
+    ap.add_argument("--run-id", default=os.environ.get("GITHUB_RUN_ID", ""))
+    a = ap.parse_args(argv)
+    key = (os.environ.get("SUPABASE_SERVICE_KEY") or "").strip()
+    if a.undo is not None:
+        if not key:
+            sys.exit("--undo needs SUPABASE_SERVICE_KEY.")
+        import _receipt_store as RS
+        undo(Curation(key), a.undo or None, storage=RS.Storage(key))
+        return 0
+    run(a.save, key=key, run_id=a.run_id)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

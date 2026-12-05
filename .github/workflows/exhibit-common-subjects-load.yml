@@ -1,0 +1,145 @@
+name: Exhibit common subjects load (Exhibits production, note 2 of 3)
+
+# Loads the Exhibits production filing's common exhibit subjects (Sam approved the filing 2026-12-04, 5:03 PM PT)
+# into kb_curation as subj_override and subj_source on _CREDENTIAL_REVIEW::<final common title>, deltas only:
+# the "Sam", "Exhibits 60+" and "Exhibits 90+" rows of kb/reference/exhibits_production_2026-12-04/common_subjects.csv.
+# The "existing" rows are compared with the live value and listed, never written. Loader and rules:
+# kb/_exhibit_common_subjects_load.py; guard: tests/exhibit_common_subjects_load_test.py.
+#
+# workflow_dispatch only, from main, after the PR that adds it merges; no schedule.
+#   mode=preview  a fresh live read; writes kb/exhibit_subject_out/production/preview_<UTC>.json (the rows it
+#                 would write, the titles a person's newer save holds, the existing-row mismatches); writes no row.
+#   mode=on       a fresh live read; the receipt kb/exhibit_subject_out/production/saved_<UTC>.json (every row and
+#                 its before-image) is written before the first write, a person's exact before-address goes to the
+#                 private cpl-receipts bucket first (named in kb/receipts/index/), then the INSERTs and the guarded
+#                 UPDATEs under exhibit-common-subjects-s776@bot.
+#   mode=undo     receipt=<saved_<UTC>.json, or empty for the newest>: puts back every row the receipt wrote that
+#                 still stands as written (deletes an inserted row, restores an updated row's before-image) and
+#                 files undo_<UTC>.json; a row changed since the load is held out and listed.
+# Every mode commits what it wrote to main, also when the script exits 1.
+#
+# concurrency: the group cer-procedures.yml uses on main, so this load and the nightly subject fill
+# (kb/_exhibit_subject_fill.py, the other writer of these two fields) never run at once. GitHub keeps one pending
+# run per group, so dispatch this while no nightly run is waiting.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "preview (read, report, write no row), on (write the rows), or undo"
+        required: true
+        default: preview
+        type: choice
+        options: [preview, "on", undo]
+      receipt:
+        description: "undo: the receipt's file name under kb/exhibit_subject_out/production/ (empty: the newest saved_*.json)"
+        required: false
+        default: ""
+        type: string
+
+concurrency:
+  group: cer-procedures-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    environment: live-counts
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Check the inputs
+        env:
+          MODE: ${{ inputs.mode }}
+          RECEIPT: ${{ inputs.receipt }}
+          REF: ${{ github.ref }}
+        run: |
+          set -euo pipefail
+          case "$MODE" in preview|on|undo) ;; *) echo "::error::mode must be preview, on or undo"; exit 1 ;; esac
+          if [ "$MODE" != "preview" ] && [ "$REF" != "refs/heads/main" ]; then
+            echo "::error::mode=$MODE runs from main only (this run is on $REF); the load runs after the PR merges."
+            exit 1
+          fi
+          case "$RECEIPT" in
+            ''|saved_20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]T[0-9][0-9]-[0-9][0-9]-[0-9][0-9]Z.json) ;;
+            *) echo "::error::receipt must be empty or saved_<YYYY-MM-DDTHH-MM-SSZ>.json"; exit 1 ;;
+          esac
+          echo "inputs OK: $MODE ${RECEIPT:-}"
+
+      - name: Run kb/_exhibit_common_subjects_load.py
+        id: run
+        continue-on-error: true
+        env:
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          MODE: ${{ inputs.mode }}
+          RECEIPT: ${{ inputs.receipt }}
+        run: |
+          set -euo pipefail
+          if [ -z "${SUPABASE_SERVICE_KEY:-}" ]; then
+            echo "::error::SUPABASE_SERVICE_KEY not set"
+            exit 1
+          fi
+          case "$MODE" in
+            preview) python3 kb/_exhibit_common_subjects_load.py --save preview | tee load.log ;;
+            on)      python3 kb/_exhibit_common_subjects_load.py --save on | tee load.log ;;
+            undo)    python3 kb/_exhibit_common_subjects_load.py --undo "$RECEIPT" | tee load.log ;;
+          esac
+          {
+            echo "### Exhibit common subjects load ($MODE) — $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo '```'
+            cat load.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # always(): a save refused at a write still wrote its receipt, and a receipt that never reaches main cannot
+      # undo anything.
+      - name: Commit the receipt
+        if: always()
+        env:
+          MODE: ${{ inputs.mode }}
+          OUTCOME: ${{ steps.run.outcome }}
+        run: |
+          set -euo pipefail
+          OUT=kb/exhibit_subject_out/production
+          mkdir -p "$RUNNER_TEMP/keep/out" "$RUNNER_TEMP/keep/index"
+          if [ -d "$OUT" ]; then cp -r "$OUT/." "$RUNNER_TEMP/keep/out/"; fi
+          cp kb/receipts/index/exhibit_common_subjects_before_*.json "$RUNNER_TEMP/keep/index/" 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main && git reset --hard origin/main
+            mkdir -p "$OUT" kb/receipts/index
+            cp -r "$RUNNER_TEMP/keep/out/." "$OUT/"
+            cp -r "$RUNNER_TEMP/keep/index/." kb/receipts/index/
+            git add kb/exhibit_subject_out/production kb/receipts/index
+            if git diff --cached --quiet; then
+              echo "Nothing new to commit."
+              exit 0
+            fi
+            git commit -m "Exhibit common subjects load: $MODE receipt (run ${{ github.run_id }}, outcome $OUTCOME)" \
+              -m "Exhibits production, note 2 of 3 (Sam, 2026-12-04 5:03 PM PT). Undo: exhibit-common-subjects-load.yml mode=undo receipt=<the saved_<UTC>.json this run filed>."
+            if git push origin HEAD:main; then
+              echo "Pushed on attempt $attempt."
+              exit 0
+            fi
+            sleep $((attempt * 3))
+          done
+          echo "::error::The receipt could not be pushed; it is in this run's log only."
+          exit 1
+
+      - name: Fail when the script did
+        if: steps.run.outcome == 'failure'
+        run: |
+          echo "::error::kb/_exhibit_common_subjects_load.py exited non-zero; read its last lines above and the committed receipt."
+          exit 1
