@@ -1,0 +1,9433 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "rccd",
+ "load_run": "47518688988",
+ "reads": [
+  "kb/course_outcomes/rccd/read_43532407553_p1of4.json",
+  "kb/course_outcomes/rccd/read_43532407553_p2of4.json",
+  "kb/course_outcomes/rccd/read_43532407553_p3of4.json",
+  "kb/course_outcomes/rccd/read_43532407553_p4of4.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "posted": 6760,
+ "inserted": 1563,
+ "kept": 5197,
+ "skipped": 0,
+ "skipped_rows": [],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 98955,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ACC 68"
+  },
+  {
+   "id": 99155,
+   "kind": "slo",
+   "college": "Riverside City College",
+   "course_code": "BIO 19"
+  },
+  {
+   "id": 99156,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "BIO 19"
+  },
+  {
+   "id": 99157,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "BIO 19"
+  },
+  {
+   "id": 100233,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ACC 40"
+  },
+  {
+   "id": 100700,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "CRP 477C"
+  },
+  {
+   "id": 101023,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "GEG 5"
+  },
+  {
+   "id": 102839,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ADM 1"
+  },
+  {
+   "id": 102840,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ADM 1"
+  },
+  {
+   "id": 102841,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ADM 71B"
+  },
+  {
+   "id": 102842,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ADM 71B"
+  },
+  {
+   "id": 102843,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ADM 77B"
+  },
+  {
+   "id": 102844,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ADM 77B"
+  },
+  {
+   "id": 102845,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ARA 11H"
+  },
+  {
+   "id": 102846,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ARA 11H"
+  },
+  {
+   "id": 102847,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ARA 11H"
+  },
+  {
+   "id": 102848,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ARA 11H"
+  },
+  {
+   "id": 102849,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ART 15"
+  },
+  {
+   "id": 102850,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ART 15"
+  },
+  {
+   "id": 102851,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ART 30A"
+  },
+  {
+   "id": 102852,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ART 30A"
+  },
+  {
+   "id": 102853,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ART 30A"
+  },
+  {
+   "id": 102854,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ART 30A"
+  },
+  {
+   "id": 102855,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ART 35B"
+  },
+  {
+   "id": 102856,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ART 35B"
+  },
+  {
+   "id": 102857,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ART 39"
+  },
+  {
+   "id": 102858,
+   "kind": "slo",
+   "college": "Riverside City College",
+   "course_code": "ART 39"
+  },
+  {
+   "id": 102859,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ART 41B"
+  },
+  {
+   "id": 102860,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ART 41B"
+  },
+  {
+   "id": 102861,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ART 41B"
+  },
+  {
+   "id": 102862,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ART 41B"
+  },
+  {
+   "id": 102863,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ART 43B"
+  },
+  {
+   "id": 102864,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ART 43B"
+  },
+  {
+   "id": 102865,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ART 43B"
+  },
+  {
+   "id": 102866,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ART 43B"
+  },
+  {
+   "id": 102867,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ART 45"
+  },
+  {
+   "id": 102868,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ART 48B"
+  },
+  {
+   "id": 102869,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ARTH 11"
+  },
+  {
+   "id": 102870,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ARTH 11"
+  },
+  {
+   "id": 102871,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ARTH 15"
+  },
+  {
+   "id": 102872,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ARTH 15"
+  },
+  {
+   "id": 102873,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ARTH 15"
+  },
+  {
+   "id": 102874,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ARTH 15"
+  },
+  {
+   "id": 102875,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ARTH 3"
+  },
+  {
+   "id": 102876,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ARTH 3"
+  },
+  {
+   "id": 102877,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ASL 13"
+  },
+  {
+   "id": 102878,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ASL 13"
+  },
+  {
+   "id": 102879,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ASL 13"
+  },
+  {
+   "id": 102880,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ASL 13"
+  },
+  {
+   "id": 102881,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ASL 22"
+  },
+  {
+   "id": 102882,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ASL 22"
+  },
+  {
+   "id": 102883,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "AST 1A"
+  },
+  {
+   "id": 102884,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "AST 1A"
+  },
+  {
+   "id": 102885,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "BIO 10"
+  },
+  {
+   "id": 102886,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "BIO 10"
+  },
+  {
+   "id": 102887,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "BIO 21"
+  },
+  {
+   "id": 102888,
+   "kind": "objective",
+   "college": "Riverside City College",
+   "course_code": "BIO 21"
+  },
+  {
+   "id": 102889,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "BIO 21"
+  },
+  {
+   "id": 102890,
+   "kind": "slo",
+   "college": "Riverside City College",
+   "course_code": "BIO 21"
+  },
+  {
+   "id": 102891,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "BIO 31C"
+  },
+  {
+   "id": 102892,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "BIO 31C"
+  },
+  {
+   "id": 102893,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "BIO 31C"
+  },
+  {
+   "id": 102894,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "BIO 31C"
+  },
+  {
+   "id": 102895,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "BUS 10H"
+  },
+  {
+   "id": 102896,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "BUS 10H"
+  },
+  {
+   "id": 102897,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "BUS 86"
+  },
+  {
+   "id": 102898,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "BUS 86"
+  },
+  {
+   "id": 102899,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "CAT 3"
+  },
+  {
+   "id": 102900,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "CAT 3"
+  },
+  {
+   "id": 102901,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "CHE 10"
+  },
+  {
+   "id": 102902,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "CHE 10"
+  },
+  {
+   "id": 102903,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "CHI 11"
+  },
+  {
+   "id": 102904,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "CHI 11"
+  },
+  {
+   "id": 102905,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "CIS 14A"
+  },
+  {
+   "id": 102906,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "CIS 14A"
+  },
+  {
+   "id": 102907,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "CIS 26B"
+  },
+  {
+   "id": 102908,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "CIS 26B"
+  },
+  {
+   "id": 102909,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "CIS 68A"
+  },
+  {
+   "id": 102910,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "CIS 68A"
+  },
+  {
+   "id": 102911,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "CIS 80"
+  },
+  {
+   "id": 102912,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "CIS 80"
+  },
+  {
+   "id": 102913,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "CIS 837"
+  },
+  {
+   "id": 102915,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "CIS 98A"
+  },
+  {
+   "id": 102916,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "CIS 98A"
+  },
+  {
+   "id": 102917,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "CSC 17A"
+  },
+  {
+   "id": 102918,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "CSC 17A"
+  },
+  {
+   "id": 102919,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "CSC 18B"
+  },
+  {
+   "id": 102920,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "CSC 18B"
+  },
+  {
+   "id": 102921,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "CSC 18B"
+  },
+  {
+   "id": 102922,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "CSC 18B"
+  },
+  {
+   "id": 102923,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "CSC 5"
+  },
+  {
+   "id": 102924,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "CSC 5"
+  },
+  {
+   "id": 102925,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "CSC 8"
+  },
+  {
+   "id": 102926,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "CSC 8"
+  },
+  {
+   "id": 102927,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "CSC 8"
+  },
+  {
+   "id": 102928,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "CSC 8"
+  },
+  {
+   "id": 102929,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "DAN 7"
+  },
+  {
+   "id": 102930,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "DAN 7"
+  },
+  {
+   "id": 102931,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "DAN 7"
+  },
+  {
+   "id": 102932,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "DAN 7"
+  },
+  {
+   "id": 102933,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "DAN D13"
+  },
+  {
+   "id": 102934,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "DAN D13"
+  },
+  {
+   "id": 102935,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "DAN D13"
+  },
+  {
+   "id": 102936,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "DAN D13"
+  },
+  {
+   "id": 102937,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "DAN D23"
+  },
+  {
+   "id": 102938,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "DAN D23"
+  },
+  {
+   "id": 102939,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "DAN D23"
+  },
+  {
+   "id": 102940,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "DAN D23"
+  },
+  {
+   "id": 102941,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "DAN D33"
+  },
+  {
+   "id": 102942,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "DAN D33"
+  },
+  {
+   "id": 102943,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "DAN D33"
+  },
+  {
+   "id": 102944,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "DAN D33"
+  },
+  {
+   "id": 102945,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "DAN D39"
+  },
+  {
+   "id": 102946,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "DAN D39"
+  },
+  {
+   "id": 102947,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "DAN D39"
+  },
+  {
+   "id": 102948,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "DAN D39"
+  },
+  {
+   "id": 102949,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "DAN D47"
+  },
+  {
+   "id": 102950,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "DAN D47"
+  },
+  {
+   "id": 102951,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "DAN D47"
+  },
+  {
+   "id": 102952,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "DAN D47"
+  },
+  {
+   "id": 102953,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "DAN D51"
+  },
+  {
+   "id": 102954,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "DAN D51"
+  },
+  {
+   "id": 102955,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "DAN D51"
+  },
+  {
+   "id": 102956,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "DAN D51"
+  },
+  {
+   "id": 102957,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "EAR 53"
+  },
+  {
+   "id": 102958,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "EAR 53"
+  },
+  {
+   "id": 102959,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "EAR 53"
+  },
+  {
+   "id": 102960,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "EAR 53"
+  },
+  {
+   "id": 102961,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ECON 10"
+  },
+  {
+   "id": 102962,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ECON 10"
+  },
+  {
+   "id": 102963,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ECON 10"
+  },
+  {
+   "id": 102964,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ECON 10"
+  },
+  {
+   "id": 102965,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ECON 9"
+  },
+  {
+   "id": 102966,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ECON 9"
+  },
+  {
+   "id": 102967,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ELE 23"
+  },
+  {
+   "id": 102968,
+   "kind": "objective",
+   "college": "Riverside City College",
+   "course_code": "ELE 23"
+  },
+  {
+   "id": 102969,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ELE 23"
+  },
+  {
+   "id": 102970,
+   "kind": "slo",
+   "college": "Riverside City College",
+   "course_code": "ELE 23"
+  },
+  {
+   "id": 102971,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ENE 21"
+  },
+  {
+   "id": 102972,
+   "kind": "objective",
+   "college": "Riverside City College",
+   "course_code": "ENE 21"
+  },
+  {
+   "id": 102973,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ENE 21"
+  },
+  {
+   "id": 102974,
+   "kind": "slo",
+   "college": "Riverside City College",
+   "course_code": "ENE 21"
+  },
+  {
+   "id": 102975,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ENGL 17C"
+  },
+  {
+   "id": 102976,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ENGL 17C"
+  },
+  {
+   "id": 102977,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ENGL 34"
+  },
+  {
+   "id": 102978,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ENGL 34"
+  },
+  {
+   "id": 102979,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ENGL 34"
+  },
+  {
+   "id": 102980,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ENGL 34"
+  },
+  {
+   "id": 102981,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ENGL 38C"
+  },
+  {
+   "id": 102982,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ENGL 38C"
+  },
+  {
+   "id": 102983,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ENGL 38C"
+  },
+  {
+   "id": 102984,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ENGL 38C"
+  },
+  {
+   "id": 102985,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ENGL 45"
+  },
+  {
+   "id": 102986,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ENGL 45"
+  },
+  {
+   "id": 102987,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ETS 28"
+  },
+  {
+   "id": 102988,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ETS 28"
+  },
+  {
+   "id": 102989,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ETS 28"
+  },
+  {
+   "id": 102990,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ETS 28"
+  },
+  {
+   "id": 102991,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ETS 44"
+  },
+  {
+   "id": 102992,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ETS 44"
+  },
+  {
+   "id": 102993,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ETS 44"
+  },
+  {
+   "id": 102994,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ETS 44"
+  },
+  {
+   "id": 102995,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "FRE 11"
+  },
+  {
+   "id": 102996,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "FRE 11"
+  },
+  {
+   "id": 102997,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "FRE 11"
+  },
+  {
+   "id": 102998,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "FRE 11"
+  },
+  {
+   "id": 102999,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "FST 2"
+  },
+  {
+   "id": 103000,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "FST 2"
+  },
+  {
+   "id": 103001,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "FST 2"
+  },
+  {
+   "id": 103002,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "FST 2"
+  },
+  {
+   "id": 103003,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "FTV 12"
+  },
+  {
+   "id": 103004,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "FTV 12"
+  },
+  {
+   "id": 103005,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "FTV 12"
+  },
+  {
+   "id": 103006,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "FTV 12"
+  },
+  {
+   "id": 103007,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "FTV 41"
+  },
+  {
+   "id": 103008,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "FTV 41"
+  },
+  {
+   "id": 103009,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "FTV 41"
+  },
+  {
+   "id": 103010,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "FTV 41"
+  },
+  {
+   "id": 103011,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "FTV 48"
+  },
+  {
+   "id": 103012,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "FTV 48"
+  },
+  {
+   "id": 103013,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "FTV 48"
+  },
+  {
+   "id": 103014,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "FTV 48"
+  },
+  {
+   "id": 103015,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "FTV 53"
+  },
+  {
+   "id": 103016,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "FTV 53"
+  },
+  {
+   "id": 103017,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "FTV 53"
+  },
+  {
+   "id": 103018,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "FTV 53"
+  },
+  {
+   "id": 103019,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "FTV 67"
+  },
+  {
+   "id": 103020,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "FTV 67"
+  },
+  {
+   "id": 103021,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "FTV 67"
+  },
+  {
+   "id": 103022,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "FTV 67"
+  },
+  {
+   "id": 103023,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "GAM 2"
+  },
+  {
+   "id": 103024,
+   "kind": "objective",
+   "college": "Riverside City College",
+   "course_code": "GAM 2"
+  },
+  {
+   "id": 103025,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "GAM 2"
+  },
+  {
+   "id": 103026,
+   "kind": "slo",
+   "college": "Riverside City College",
+   "course_code": "GAM 2"
+  },
+  {
+   "id": 103027,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "GEO 1L"
+  },
+  {
+   "id": 103028,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "GEO 1L"
+  },
+  {
+   "id": 103029,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "GEO 1L"
+  },
+  {
+   "id": 103030,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "GEO 1L"
+  },
+  {
+   "id": 103031,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "GUI 847A"
+  },
+  {
+   "id": 103033,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "HIST 15"
+  },
+  {
+   "id": 103034,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "HIST 15"
+  },
+  {
+   "id": 103035,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "HIST 19"
+  },
+  {
+   "id": 103036,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "HIST 19"
+  },
+  {
+   "id": 103037,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "HIST 19"
+  },
+  {
+   "id": 103038,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "HIST 19"
+  },
+  {
+   "id": 103039,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "HIST 28"
+  },
+  {
+   "id": 103040,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "HIST 28"
+  },
+  {
+   "id": 103041,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "HIST 28"
+  },
+  {
+   "id": 103042,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "HIST 28"
+  },
+  {
+   "id": 103043,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "HIST 32"
+  },
+  {
+   "id": 103044,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "HIST 32"
+  },
+  {
+   "id": 103045,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "HMS 4"
+  },
+  {
+   "id": 103046,
+   "kind": "objective",
+   "college": "Riverside City College",
+   "course_code": "HMS 4"
+  },
+  {
+   "id": 103047,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "HMS 4"
+  },
+  {
+   "id": 103048,
+   "kind": "slo",
+   "college": "Riverside City College",
+   "course_code": "HMS 4"
+  },
+  {
+   "id": 103049,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "HMS 5"
+  },
+  {
+   "id": 103050,
+   "kind": "objective",
+   "college": "Riverside City College",
+   "course_code": "HMS 5"
+  },
+  {
+   "id": 103051,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "HMS 5"
+  },
+  {
+   "id": 103052,
+   "kind": "slo",
+   "college": "Riverside City College",
+   "course_code": "HMS 5"
+  },
+  {
+   "id": 103053,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "HUM 4H"
+  },
+  {
+   "id": 103054,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "HUM 9"
+  },
+  {
+   "id": 103055,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "HUM 9"
+  },
+  {
+   "id": 103056,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ITA 3"
+  },
+  {
+   "id": 103057,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ITA 3"
+  },
+  {
+   "id": 103058,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ITA 3"
+  },
+  {
+   "id": 103059,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ITA 3"
+  },
+  {
+   "id": 103060,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "JOU 20A"
+  },
+  {
+   "id": 103061,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "JOU 20A"
+  },
+  {
+   "id": 103062,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "JOU 52A"
+  },
+  {
+   "id": 103063,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "JOU 52A"
+  },
+  {
+   "id": 103064,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "JOU 52A"
+  },
+  {
+   "id": 103065,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "JOU 52A"
+  },
+  {
+   "id": 103066,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "JPN 3"
+  },
+  {
+   "id": 103067,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "JPN 3"
+  },
+  {
+   "id": 103068,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "JPN 3"
+  },
+  {
+   "id": 103069,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "JPN 3"
+  },
+  {
+   "id": 103070,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN 23"
+  },
+  {
+   "id": 103071,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN 23"
+  },
+  {
+   "id": 103072,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN 23"
+  },
+  {
+   "id": 103073,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN 23"
+  },
+  {
+   "id": 103074,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN 27"
+  },
+  {
+   "id": 103075,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN 27"
+  },
+  {
+   "id": 103076,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN 27"
+  },
+  {
+   "id": 103077,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN 27"
+  },
+  {
+   "id": 103078,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN 33"
+  },
+  {
+   "id": 103079,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN 33"
+  },
+  {
+   "id": 103080,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN 33"
+  },
+  {
+   "id": 103081,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN 33"
+  },
+  {
+   "id": 103082,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A03"
+  },
+  {
+   "id": 103083,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN A03"
+  },
+  {
+   "id": 103084,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A03"
+  },
+  {
+   "id": 103085,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN A03"
+  },
+  {
+   "id": 103086,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A12"
+  },
+  {
+   "id": 103087,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN A12"
+  },
+  {
+   "id": 103088,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A12"
+  },
+  {
+   "id": 103089,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN A12"
+  },
+  {
+   "id": 103090,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A28"
+  },
+  {
+   "id": 103091,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN A28"
+  },
+  {
+   "id": 103092,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A28"
+  },
+  {
+   "id": 103093,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN A28"
+  },
+  {
+   "id": 103094,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A31B"
+  },
+  {
+   "id": 103095,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN A31B"
+  },
+  {
+   "id": 103096,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A31B"
+  },
+  {
+   "id": 103097,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN A31B"
+  },
+  {
+   "id": 103098,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A43"
+  },
+  {
+   "id": 103099,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A43"
+  },
+  {
+   "id": 103100,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A54A"
+  },
+  {
+   "id": 103101,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN A54A"
+  },
+  {
+   "id": 103102,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A54A"
+  },
+  {
+   "id": 103103,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN A54A"
+  },
+  {
+   "id": 103104,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A57B"
+  },
+  {
+   "id": 103105,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN A57B"
+  },
+  {
+   "id": 103106,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A57B"
+  },
+  {
+   "id": 103107,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN A57B"
+  },
+  {
+   "id": 103108,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A69"
+  },
+  {
+   "id": 103109,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN A69"
+  },
+  {
+   "id": 103110,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A69"
+  },
+  {
+   "id": 103111,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN A69"
+  },
+  {
+   "id": 103112,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A77A"
+  },
+  {
+   "id": 103113,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A77A"
+  },
+  {
+   "id": 103114,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN A87"
+  },
+  {
+   "id": 103115,
+   "kind": "objective",
+   "college": "Riverside City College",
+   "course_code": "KIN A87"
+  },
+  {
+   "id": 103116,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN A87"
+  },
+  {
+   "id": 103117,
+   "kind": "slo",
+   "college": "Riverside City College",
+   "course_code": "KIN A87"
+  },
+  {
+   "id": 103118,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A89C"
+  },
+  {
+   "id": 103119,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A89C"
+  },
+  {
+   "id": 103120,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V01"
+  },
+  {
+   "id": 103121,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V01"
+  },
+  {
+   "id": 103122,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V06"
+  },
+  {
+   "id": 103123,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN V06"
+  },
+  {
+   "id": 103124,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V06"
+  },
+  {
+   "id": 103125,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN V06"
+  },
+  {
+   "id": 103126,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V10"
+  },
+  {
+   "id": 103127,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V10"
+  },
+  {
+   "id": 103128,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V18"
+  },
+  {
+   "id": 103129,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN V18"
+  },
+  {
+   "id": 103130,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V18"
+  },
+  {
+   "id": 103131,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN V18"
+  },
+  {
+   "id": 103132,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V22"
+  },
+  {
+   "id": 103133,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN V22"
+  },
+  {
+   "id": 103134,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V22"
+  },
+  {
+   "id": 103135,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN V22"
+  },
+  {
+   "id": 103136,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V26"
+  },
+  {
+   "id": 103137,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN V26"
+  },
+  {
+   "id": 103138,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V26"
+  },
+  {
+   "id": 103139,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN V26"
+  },
+  {
+   "id": 103140,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V50"
+  },
+  {
+   "id": 103141,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN V50"
+  },
+  {
+   "id": 103142,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V50"
+  },
+  {
+   "id": 103143,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN V50"
+  },
+  {
+   "id": 103144,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V55"
+  },
+  {
+   "id": 103145,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN V55"
+  },
+  {
+   "id": 103146,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V55"
+  },
+  {
+   "id": 103147,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN V55"
+  },
+  {
+   "id": 103148,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V70"
+  },
+  {
+   "id": 103149,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN V70"
+  },
+  {
+   "id": 103150,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V70"
+  },
+  {
+   "id": 103151,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN V70"
+  },
+  {
+   "id": 103152,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MAG 60"
+  },
+  {
+   "id": 103153,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "MAG 60"
+  },
+  {
+   "id": 103154,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MAG 60"
+  },
+  {
+   "id": 103155,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "MAG 60"
+  },
+  {
+   "id": 103156,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MATH C2210H"
+  },
+  {
+   "id": 103157,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MATH C2210H"
+  },
+  {
+   "id": 103158,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MIL 1"
+  },
+  {
+   "id": 103159,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MIL 1"
+  },
+  {
+   "id": 103160,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 10"
+  },
+  {
+   "id": 103161,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "MUS 10"
+  },
+  {
+   "id": 103162,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 10"
+  },
+  {
+   "id": 103163,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "MUS 10"
+  },
+  {
+   "id": 103164,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 35"
+  },
+  {
+   "id": 103165,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "MUS 35"
+  },
+  {
+   "id": 103166,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 35"
+  },
+  {
+   "id": 103167,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "MUS 35"
+  },
+  {
+   "id": 103168,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 39"
+  },
+  {
+   "id": 103169,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 39"
+  },
+  {
+   "id": 103170,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 43A"
+  },
+  {
+   "id": 103171,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "MUS 43A"
+  },
+  {
+   "id": 103172,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 43A"
+  },
+  {
+   "id": 103173,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "MUS 43A"
+  },
+  {
+   "id": 103174,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 48"
+  },
+  {
+   "id": 103175,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "MUS 48"
+  },
+  {
+   "id": 103176,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 48"
+  },
+  {
+   "id": 103177,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "MUS 48"
+  },
+  {
+   "id": 103178,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 52"
+  },
+  {
+   "id": 103179,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 52"
+  },
+  {
+   "id": 103180,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "MUS 57"
+  },
+  {
+   "id": 103181,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "MUS 57"
+  },
+  {
+   "id": 103182,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 65"
+  },
+  {
+   "id": 103183,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 65"
+  },
+  {
+   "id": 103184,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 84"
+  },
+  {
+   "id": 103185,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "MUS 84"
+  },
+  {
+   "id": 103186,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 84"
+  },
+  {
+   "id": 103187,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "MUS 84"
+  },
+  {
+   "id": 103188,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 8A"
+  },
+  {
+   "id": 103189,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "MUS 8A"
+  },
+  {
+   "id": 103190,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 8A"
+  },
+  {
+   "id": 103191,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "MUS 8A"
+  },
+  {
+   "id": 103192,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 93"
+  },
+  {
+   "id": 103193,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 93"
+  },
+  {
+   "id": 103194,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "PHI 19"
+  },
+  {
+   "id": 103195,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "PHI 19"
+  },
+  {
+   "id": 103196,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "PHO 12"
+  },
+  {
+   "id": 103197,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "PHO 12"
+  },
+  {
+   "id": 103198,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "PHO 12"
+  },
+  {
+   "id": 103199,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "PHO 12"
+  },
+  {
+   "id": 103200,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "PHO 9"
+  },
+  {
+   "id": 103201,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "PHO 9"
+  },
+  {
+   "id": 103202,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "PHO 9"
+  },
+  {
+   "id": 103203,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "PHO 9"
+  },
+  {
+   "id": 103204,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "POLS 2H"
+  },
+  {
+   "id": 103205,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "POLS 2H"
+  },
+  {
+   "id": 103206,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "POLS 2H"
+  },
+  {
+   "id": 103207,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "POLS 2H"
+  },
+  {
+   "id": 103208,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "POLS 6"
+  },
+  {
+   "id": 103209,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "POLS 6"
+  },
+  {
+   "id": 103210,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "PSYC 2H"
+  },
+  {
+   "id": 103211,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "PSYC 2H"
+  },
+  {
+   "id": 103212,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "RUS 1"
+  },
+  {
+   "id": 103213,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "RUS 1"
+  },
+  {
+   "id": 103214,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "RUS 1"
+  },
+  {
+   "id": 103215,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "RUS 1"
+  },
+  {
+   "id": 103216,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "SOC 1H"
+  },
+  {
+   "id": 103217,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "SOC 1H"
+  },
+  {
+   "id": 103218,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "SOC 25"
+  },
+  {
+   "id": 103219,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "SOC 25"
+  },
+  {
+   "id": 103220,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "SOC 25"
+  },
+  {
+   "id": 103221,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "SOC 25"
+  },
+  {
+   "id": 103222,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "SPA 2H"
+  },
+  {
+   "id": 103223,
+   "kind": "objective",
+   "college": "Riverside City College",
+   "course_code": "SPA 2H"
+  },
+  {
+   "id": 103224,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "SPA 2H"
+  },
+  {
+   "id": 103225,
+   "kind": "slo",
+   "college": "Riverside City College",
+   "course_code": "SPA 2H"
+  },
+  {
+   "id": 103226,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "THE 25"
+  },
+  {
+   "id": 103227,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "THE 25"
+  },
+  {
+   "id": 103228,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "THE 30"
+  },
+  {
+   "id": 103229,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "THE 30"
+  },
+  {
+   "id": 103230,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "THE 30"
+  },
+  {
+   "id": 103231,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "THE 30"
+  },
+  {
+   "id": 103232,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "THE 35"
+  },
+  {
+   "id": 103233,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "THE 35"
+  },
+  {
+   "id": 103234,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "THE 39"
+  },
+  {
+   "id": 103235,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "THE 39"
+  },
+  {
+   "id": 103236,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "THE 46"
+  },
+  {
+   "id": 103237,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "THE 46"
+  },
+  {
+   "id": 103238,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "THE 54"
+  },
+  {
+   "id": 103239,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "THE 54"
+  },
+  {
+   "id": 103240,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "THE 54"
+  },
+  {
+   "id": 103241,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "THE 54"
+  },
+  {
+   "id": 103242,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ACC 63"
+  },
+  {
+   "id": 103243,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ACC 63"
+  },
+  {
+   "id": 103244,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ADJ 14"
+  },
+  {
+   "id": 103245,
+   "kind": "objective",
+   "college": "Riverside City College",
+   "course_code": "ADJ 14"
+  },
+  {
+   "id": 103246,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ADJ 14"
+  },
+  {
+   "id": 103247,
+   "kind": "slo",
+   "college": "Riverside City College",
+   "course_code": "ADJ 14"
+  },
+  {
+   "id": 103248,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ADM 62"
+  },
+  {
+   "id": 103249,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ADM 62"
+  },
+  {
+   "id": 103250,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ADM 67"
+  },
+  {
+   "id": 103251,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ADM 67"
+  },
+  {
+   "id": 103252,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ADM 74A"
+  },
+  {
+   "id": 103253,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ADM 74A"
+  },
+  {
+   "id": 103254,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ADM 74A"
+  },
+  {
+   "id": 103255,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ADM 74A"
+  },
+  {
+   "id": 103256,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ARA 2"
+  },
+  {
+   "id": 103257,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ARA 2"
+  },
+  {
+   "id": 103258,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ARA 2"
+  },
+  {
+   "id": 103259,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ARA 2"
+  },
+  {
+   "id": 103260,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ART 16"
+  },
+  {
+   "id": 103261,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ART 16"
+  },
+  {
+   "id": 103262,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ART 20"
+  },
+  {
+   "id": 103263,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ART 30B"
+  },
+  {
+   "id": 103264,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ART 30B"
+  },
+  {
+   "id": 103265,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ART 30B"
+  },
+  {
+   "id": 103266,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ART 30B"
+  },
+  {
+   "id": 103267,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ART 42A"
+  },
+  {
+   "id": 103268,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ART 42A"
+  },
+  {
+   "id": 103269,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ART 44A"
+  },
+  {
+   "id": 103270,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ART 44A"
+  },
+  {
+   "id": 103271,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ART 44A"
+  },
+  {
+   "id": 103272,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ART 44A"
+  },
+  {
+   "id": 103273,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ART 46"
+  },
+  {
+   "id": 103274,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ART 46"
+  },
+  {
+   "id": 103275,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ART 49A"
+  },
+  {
+   "id": 103276,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ART 49A"
+  },
+  {
+   "id": 103277,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ART 49A"
+  },
+  {
+   "id": 103278,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ART 49A"
+  },
+  {
+   "id": 103279,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ARTH C1100H"
+  },
+  {
+   "id": 103280,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ARTH C1100H"
+  },
+  {
+   "id": 103281,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ARTH C1100H"
+  },
+  {
+   "id": 103282,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ARTH C1100H"
+  },
+  {
+   "id": 103283,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ASL 10"
+  },
+  {
+   "id": 103284,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ASL 10"
+  },
+  {
+   "id": 103285,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ASL 10"
+  },
+  {
+   "id": 103286,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ASL 10"
+  },
+  {
+   "id": 103287,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ASL 14"
+  },
+  {
+   "id": 103288,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ASL 14"
+  },
+  {
+   "id": 103289,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ASL 14"
+  },
+  {
+   "id": 103290,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ASL 14"
+  },
+  {
+   "id": 103291,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ASL 3"
+  },
+  {
+   "id": 103292,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ASL 3"
+  },
+  {
+   "id": 103293,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "AST 1AH"
+  },
+  {
+   "id": 103294,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "AST 1AH"
+  },
+  {
+   "id": 103295,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "AST 1AH"
+  },
+  {
+   "id": 103296,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "AST 1AH"
+  },
+  {
+   "id": 103297,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "BIO 14"
+  },
+  {
+   "id": 103298,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "BIO 14"
+  },
+  {
+   "id": 103299,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "BIO 3"
+  },
+  {
+   "id": 103300,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "BIO 3"
+  },
+  {
+   "id": 103301,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "BIO 31D"
+  },
+  {
+   "id": 103302,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "BIO 31D"
+  },
+  {
+   "id": 103303,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "BIO 31D"
+  },
+  {
+   "id": 103304,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "BIO 31D"
+  },
+  {
+   "id": 103305,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "BIO 40"
+  },
+  {
+   "id": 103306,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "BIO 40"
+  },
+  {
+   "id": 103307,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "BIO 40"
+  },
+  {
+   "id": 103308,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "BIO 40"
+  },
+  {
+   "id": 103309,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "BIO 60H"
+  },
+  {
+   "id": 103310,
+   "kind": "objective",
+   "college": "Riverside City College",
+   "course_code": "BIO 60H"
+  },
+  {
+   "id": 103311,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "BIO 60H"
+  },
+  {
+   "id": 103312,
+   "kind": "slo",
+   "college": "Riverside City College",
+   "course_code": "BIO 60H"
+  },
+  {
+   "id": 103313,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "BIO 85"
+  },
+  {
+   "id": 103314,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "BIO 85"
+  },
+  {
+   "id": 103315,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "BIO 85"
+  },
+  {
+   "id": 103316,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "BIO 85"
+  },
+  {
+   "id": 103317,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "BUS 40"
+  },
+  {
+   "id": 103318,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "BUS 40"
+  },
+  {
+   "id": 103319,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "BUS 40"
+  },
+  {
+   "id": 103320,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "BUS 40"
+  },
+  {
+   "id": 103321,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "BUS 48"
+  },
+  {
+   "id": 103322,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "BUS 48"
+  },
+  {
+   "id": 103323,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "BUS 48"
+  },
+  {
+   "id": 103324,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "BUS 48"
+  },
+  {
+   "id": 103325,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "BUS 82"
+  },
+  {
+   "id": 103326,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "BUS 82"
+  },
+  {
+   "id": 103327,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "CAT 30"
+  },
+  {
+   "id": 103329,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "CAT 78B"
+  },
+  {
+   "id": 103330,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "CHE 1AH"
+  },
+  {
+   "id": 103331,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "CHE 1AH"
+  },
+  {
+   "id": 103332,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "CHI 2"
+  },
+  {
+   "id": 103333,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "CHI 2"
+  },
+  {
+   "id": 103334,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "CIS 14B"
+  },
+  {
+   "id": 103335,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "CIS 14B"
+  },
+  {
+   "id": 103337,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "CIS 14B"
+  },
+  {
+   "id": 103338,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "CIS 3"
+  },
+  {
+   "id": 103339,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "CIS 3"
+  },
+  {
+   "id": 103340,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "CIS 68B"
+  },
+  {
+   "id": 103341,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "CIS 68B"
+  },
+  {
+   "id": 103342,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "CIS 72A"
+  },
+  {
+   "id": 103343,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "CIS 72A"
+  },
+  {
+   "id": 103344,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "CIS 834"
+  },
+  {
+   "id": 103346,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "CIS 838"
+  },
+  {
+   "id": 103348,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "CSC 11"
+  },
+  {
+   "id": 103349,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "CSC 11"
+  },
+  {
+   "id": 103350,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "CSC 17B"
+  },
+  {
+   "id": 103351,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "CSC 17B"
+  },
+  {
+   "id": 103352,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "CSC 17B"
+  },
+  {
+   "id": 103353,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "CSC 17B"
+  },
+  {
+   "id": 103354,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "CSC 18C"
+  },
+  {
+   "id": 103355,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "CSC 18C"
+  },
+  {
+   "id": 103356,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "CSC 18C"
+  },
+  {
+   "id": 103357,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "CSC 18C"
+  },
+  {
+   "id": 103358,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "CSC 61"
+  },
+  {
+   "id": 103359,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "CSC 61"
+  },
+  {
+   "id": 103360,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "CSC 61"
+  },
+  {
+   "id": 103361,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "CSC 61"
+  },
+  {
+   "id": 103362,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "DAN 8"
+  },
+  {
+   "id": 103363,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "DAN 8"
+  },
+  {
+   "id": 103364,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "DAN 8"
+  },
+  {
+   "id": 103365,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "DAN 8"
+  },
+  {
+   "id": 103366,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "DAN D20"
+  },
+  {
+   "id": 103367,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "DAN D20"
+  },
+  {
+   "id": 103368,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "DAN D29"
+  },
+  {
+   "id": 103369,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "DAN D29"
+  },
+  {
+   "id": 103370,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "DAN D29"
+  },
+  {
+   "id": 103371,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "DAN D29"
+  },
+  {
+   "id": 103372,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "DAN D34"
+  },
+  {
+   "id": 103373,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "DAN D34"
+  },
+  {
+   "id": 103374,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "DAN D34"
+  },
+  {
+   "id": 103375,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "DAN D34"
+  },
+  {
+   "id": 103376,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "DAN D43"
+  },
+  {
+   "id": 103377,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "DAN D43"
+  },
+  {
+   "id": 103378,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "DAN D43"
+  },
+  {
+   "id": 103379,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "DAN D43"
+  },
+  {
+   "id": 103380,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "DAN D48"
+  },
+  {
+   "id": 103381,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "DAN D48"
+  },
+  {
+   "id": 103382,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "DAN D48"
+  },
+  {
+   "id": 103383,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "DAN D48"
+  },
+  {
+   "id": 103384,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "DAN D60"
+  },
+  {
+   "id": 103385,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "DAN D60"
+  },
+  {
+   "id": 103386,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "DAN D60"
+  },
+  {
+   "id": 103387,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "DAN D60"
+  },
+  {
+   "id": 103388,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "EAR 54"
+  },
+  {
+   "id": 103389,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "EAR 54"
+  },
+  {
+   "id": 103390,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "EAR 54"
+  },
+  {
+   "id": 103391,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "EAR 54"
+  },
+  {
+   "id": 103392,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ECON 9H"
+  },
+  {
+   "id": 103393,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ECON 9H"
+  },
+  {
+   "id": 103394,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ECON 9H"
+  },
+  {
+   "id": 103395,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ECON 9H"
+  },
+  {
+   "id": 103396,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ELE 25"
+  },
+  {
+   "id": 103397,
+   "kind": "objective",
+   "college": "Riverside City College",
+   "course_code": "ELE 25"
+  },
+  {
+   "id": 103398,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ELE 25"
+  },
+  {
+   "id": 103399,
+   "kind": "slo",
+   "college": "Riverside City College",
+   "course_code": "ELE 25"
+  },
+  {
+   "id": 103400,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ENE 27"
+  },
+  {
+   "id": 103401,
+   "kind": "objective",
+   "college": "Riverside City College",
+   "course_code": "ENE 27"
+  },
+  {
+   "id": 103402,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ENE 27"
+  },
+  {
+   "id": 103403,
+   "kind": "slo",
+   "college": "Riverside City College",
+   "course_code": "ENE 27"
+  },
+  {
+   "id": 103404,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ENGL 16"
+  },
+  {
+   "id": 103405,
+   "kind": "objective",
+   "college": "Riverside City College",
+   "course_code": "ENGL 16"
+  },
+  {
+   "id": 103406,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ENGL 16"
+  },
+  {
+   "id": 103407,
+   "kind": "slo",
+   "college": "Riverside City College",
+   "course_code": "ENGL 16"
+  },
+  {
+   "id": 103408,
+   "kind": "objective",
+   "college": "Riverside City College",
+   "course_code": "ENGL 35"
+  },
+  {
+   "id": 103409,
+   "kind": "slo",
+   "college": "Riverside City College",
+   "course_code": "ENGL 35"
+  },
+  {
+   "id": 103410,
+   "kind": "objective",
+   "college": "Riverside City College",
+   "course_code": "ENGL 48"
+  },
+  {
+   "id": 103411,
+   "kind": "slo",
+   "college": "Riverside City College",
+   "course_code": "ENGL 48"
+  },
+  {
+   "id": 103412,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ETS 29"
+  },
+  {
+   "id": 103413,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ETS 29"
+  },
+  {
+   "id": 103414,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ETS 29"
+  },
+  {
+   "id": 103415,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ETS 29"
+  },
+  {
+   "id": 103416,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "FRE 2"
+  },
+  {
+   "id": 103417,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "FRE 2"
+  },
+  {
+   "id": 103418,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "FST 3"
+  },
+  {
+   "id": 103419,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "FST 3"
+  },
+  {
+   "id": 103420,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "FST 3"
+  },
+  {
+   "id": 103421,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "FST 3"
+  },
+  {
+   "id": 103422,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "FTV 42"
+  },
+  {
+   "id": 103423,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "FTV 42"
+  },
+  {
+   "id": 103424,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "FTV 42"
+  },
+  {
+   "id": 103425,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "FTV 42"
+  },
+  {
+   "id": 103426,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "FTV 51A"
+  },
+  {
+   "id": 103427,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "FTV 51A"
+  },
+  {
+   "id": 103428,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "FTV 51A"
+  },
+  {
+   "id": 103429,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "FTV 51A"
+  },
+  {
+   "id": 103430,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "FTV 64A"
+  },
+  {
+   "id": 103431,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "FTV 64A"
+  },
+  {
+   "id": 103432,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "FTV 64A"
+  },
+  {
+   "id": 103433,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "FTV 64A"
+  },
+  {
+   "id": 103434,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "FTV 68"
+  },
+  {
+   "id": 103435,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "FTV 68"
+  },
+  {
+   "id": 103436,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "FTV 68"
+  },
+  {
+   "id": 103437,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "FTV 68"
+  },
+  {
+   "id": 103438,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "GEO 3"
+  },
+  {
+   "id": 103439,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "GEO 3"
+  },
+  {
+   "id": 103440,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "GEO 3"
+  },
+  {
+   "id": 103441,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "GEO 3"
+  },
+  {
+   "id": 103442,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "GUI 847B"
+  },
+  {
+   "id": 103444,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "HIST 11"
+  },
+  {
+   "id": 103445,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "HIST 11"
+  },
+  {
+   "id": 103446,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "HIST 16"
+  },
+  {
+   "id": 103447,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "HIST 16"
+  },
+  {
+   "id": 103448,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "HIST 16"
+  },
+  {
+   "id": 103449,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "HIST 16"
+  },
+  {
+   "id": 103450,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "HIST 29"
+  },
+  {
+   "id": 103451,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "HIST 29"
+  },
+  {
+   "id": 103452,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "HIST 29"
+  },
+  {
+   "id": 103453,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "HIST 29"
+  },
+  {
+   "id": 103454,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "HIST 33"
+  },
+  {
+   "id": 103455,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "HIST 33"
+  },
+  {
+   "id": 103456,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "HIST 42"
+  },
+  {
+   "id": 103457,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "HIST 42"
+  },
+  {
+   "id": 103458,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "HIST 42"
+  },
+  {
+   "id": 103459,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "HIST 42"
+  },
+  {
+   "id": 103460,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "HMS 18"
+  },
+  {
+   "id": 103461,
+   "kind": "objective",
+   "college": "Riverside City College",
+   "course_code": "HMS 18"
+  },
+  {
+   "id": 103462,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "HMS 18"
+  },
+  {
+   "id": 103463,
+   "kind": "slo",
+   "college": "Riverside City College",
+   "course_code": "HMS 18"
+  },
+  {
+   "id": 103464,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "HMS 6"
+  },
+  {
+   "id": 103465,
+   "kind": "objective",
+   "college": "Riverside City College",
+   "course_code": "HMS 6"
+  },
+  {
+   "id": 103466,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "HMS 6"
+  },
+  {
+   "id": 103467,
+   "kind": "slo",
+   "college": "Riverside City College",
+   "course_code": "HMS 6"
+  },
+  {
+   "id": 103468,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "HMS 7"
+  },
+  {
+   "id": 103469,
+   "kind": "objective",
+   "college": "Riverside City College",
+   "course_code": "HMS 7"
+  },
+  {
+   "id": 103470,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "HMS 7"
+  },
+  {
+   "id": 103471,
+   "kind": "slo",
+   "college": "Riverside City College",
+   "course_code": "HMS 7"
+  },
+  {
+   "id": 103472,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "HUM 10H"
+  },
+  {
+   "id": 103473,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "HUM 10H"
+  },
+  {
+   "id": 103474,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ITA 1"
+  },
+  {
+   "id": 103475,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ITA 1"
+  },
+  {
+   "id": 103476,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ITA 1"
+  },
+  {
+   "id": 103477,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ITA 1"
+  },
+  {
+   "id": 103478,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "JOU 1"
+  },
+  {
+   "id": 103479,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "JOU 1"
+  },
+  {
+   "id": 103480,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "JOU 20B"
+  },
+  {
+   "id": 103481,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "JOU 20B"
+  },
+  {
+   "id": 103482,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "JOU 52B"
+  },
+  {
+   "id": 103483,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "JOU 52B"
+  },
+  {
+   "id": 103484,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "JOU 52B"
+  },
+  {
+   "id": 103485,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "JOU 52B"
+  },
+  {
+   "id": 103486,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "JPN 1"
+  },
+  {
+   "id": 103487,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "JPN 1"
+  },
+  {
+   "id": 103488,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "JPN 1"
+  },
+  {
+   "id": 103489,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "JPN 1"
+  },
+  {
+   "id": 103490,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "JPN 4"
+  },
+  {
+   "id": 103491,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "JPN 4"
+  },
+  {
+   "id": 103492,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "JPN 4"
+  },
+  {
+   "id": 103493,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "JPN 4"
+  },
+  {
+   "id": 103494,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN 16"
+  },
+  {
+   "id": 103495,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN 16"
+  },
+  {
+   "id": 103496,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN 24"
+  },
+  {
+   "id": 103497,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN 24"
+  },
+  {
+   "id": 103498,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN 24"
+  },
+  {
+   "id": 103499,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN 24"
+  },
+  {
+   "id": 103500,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN 28"
+  },
+  {
+   "id": 103501,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN 28"
+  },
+  {
+   "id": 103502,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN 28"
+  },
+  {
+   "id": 103503,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN 28"
+  },
+  {
+   "id": 103504,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN 34"
+  },
+  {
+   "id": 103505,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN 34"
+  },
+  {
+   "id": 103506,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN 34"
+  },
+  {
+   "id": 103507,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN 34"
+  },
+  {
+   "id": 103508,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN 39"
+  },
+  {
+   "id": 103509,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN 39"
+  },
+  {
+   "id": 103510,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN 39"
+  },
+  {
+   "id": 103511,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN 39"
+  },
+  {
+   "id": 103512,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A04"
+  },
+  {
+   "id": 103513,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN A04"
+  },
+  {
+   "id": 103514,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A04"
+  },
+  {
+   "id": 103515,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN A04"
+  },
+  {
+   "id": 103516,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A13"
+  },
+  {
+   "id": 103517,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN A13"
+  },
+  {
+   "id": 103518,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A13"
+  },
+  {
+   "id": 103519,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN A13"
+  },
+  {
+   "id": 103520,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A29"
+  },
+  {
+   "id": 103521,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN A29"
+  },
+  {
+   "id": 103522,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A29"
+  },
+  {
+   "id": 103523,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN A29"
+  },
+  {
+   "id": 103524,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A31C"
+  },
+  {
+   "id": 103525,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN A31C"
+  },
+  {
+   "id": 103526,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A31C"
+  },
+  {
+   "id": 103527,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN A31C"
+  },
+  {
+   "id": 103528,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A44"
+  },
+  {
+   "id": 103529,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A44"
+  },
+  {
+   "id": 103530,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A54B"
+  },
+  {
+   "id": 103531,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN A54B"
+  },
+  {
+   "id": 103532,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A54B"
+  },
+  {
+   "id": 103533,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN A54B"
+  },
+  {
+   "id": 103534,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A57C"
+  },
+  {
+   "id": 103535,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN A57C"
+  },
+  {
+   "id": 103536,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A57C"
+  },
+  {
+   "id": 103537,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN A57C"
+  },
+  {
+   "id": 103538,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A71"
+  },
+  {
+   "id": 103539,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN A71"
+  },
+  {
+   "id": 103540,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A71"
+  },
+  {
+   "id": 103541,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN A71"
+  },
+  {
+   "id": 103542,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A77B"
+  },
+  {
+   "id": 103543,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A77B"
+  },
+  {
+   "id": 103544,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN A88"
+  },
+  {
+   "id": 103545,
+   "kind": "objective",
+   "college": "Riverside City College",
+   "course_code": "KIN A88"
+  },
+  {
+   "id": 103546,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN A88"
+  },
+  {
+   "id": 103547,
+   "kind": "slo",
+   "college": "Riverside City College",
+   "course_code": "KIN A88"
+  },
+  {
+   "id": 103548,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A90A"
+  },
+  {
+   "id": 103549,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A90A"
+  },
+  {
+   "id": 103550,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V02"
+  },
+  {
+   "id": 103551,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN V02"
+  },
+  {
+   "id": 103552,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V02"
+  },
+  {
+   "id": 103553,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN V02"
+  },
+  {
+   "id": 103554,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V07"
+  },
+  {
+   "id": 103555,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN V07"
+  },
+  {
+   "id": 103556,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V07"
+  },
+  {
+   "id": 103557,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN V07"
+  },
+  {
+   "id": 103558,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V11"
+  },
+  {
+   "id": 103559,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN V11"
+  },
+  {
+   "id": 103560,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V11"
+  },
+  {
+   "id": 103561,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN V11"
+  },
+  {
+   "id": 103562,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V19"
+  },
+  {
+   "id": 103563,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN V19"
+  },
+  {
+   "id": 103564,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V19"
+  },
+  {
+   "id": 103565,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN V19"
+  },
+  {
+   "id": 103566,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V23"
+  },
+  {
+   "id": 103567,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN V23"
+  },
+  {
+   "id": 103568,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V23"
+  },
+  {
+   "id": 103569,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN V23"
+  },
+  {
+   "id": 103570,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V27"
+  },
+  {
+   "id": 103571,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN V27"
+  },
+  {
+   "id": 103572,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V27"
+  },
+  {
+   "id": 103573,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN V27"
+  },
+  {
+   "id": 103574,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V51"
+  },
+  {
+   "id": 103575,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN V51"
+  },
+  {
+   "id": 103576,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V51"
+  },
+  {
+   "id": 103577,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN V51"
+  },
+  {
+   "id": 103578,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V56"
+  },
+  {
+   "id": 103579,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN V56"
+  },
+  {
+   "id": 103580,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V56"
+  },
+  {
+   "id": 103581,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN V56"
+  },
+  {
+   "id": 103582,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V78"
+  },
+  {
+   "id": 103583,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V78"
+  },
+  {
+   "id": 103584,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MATH 23"
+  },
+  {
+   "id": 103585,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "MATH 23"
+  },
+  {
+   "id": 103586,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MATH 23"
+  },
+  {
+   "id": 103587,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "MATH 23"
+  },
+  {
+   "id": 103588,
+   "kind": "objective",
+   "college": "Riverside City College",
+   "course_code": "MATH 32"
+  },
+  {
+   "id": 103589,
+   "kind": "slo",
+   "college": "Riverside City College",
+   "course_code": "MATH 32"
+  },
+  {
+   "id": 103590,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MIL 2"
+  },
+  {
+   "id": 103591,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MIL 2"
+  },
+  {
+   "id": 103592,
+   "kind": "objective",
+   "college": "Riverside City College",
+   "course_code": "MUS 19H"
+  },
+  {
+   "id": 103593,
+   "kind": "slo",
+   "college": "Riverside City College",
+   "course_code": "MUS 19H"
+  },
+  {
+   "id": 103594,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "MUS 26"
+  },
+  {
+   "id": 103595,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "MUS 26"
+  },
+  {
+   "id": 103596,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 36"
+  },
+  {
+   "id": 103597,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "MUS 36"
+  },
+  {
+   "id": 103598,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 36"
+  },
+  {
+   "id": 103599,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "MUS 36"
+  },
+  {
+   "id": 103600,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 43B"
+  },
+  {
+   "id": 103601,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "MUS 43B"
+  },
+  {
+   "id": 103602,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 43B"
+  },
+  {
+   "id": 103603,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "MUS 43B"
+  },
+  {
+   "id": 103604,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 49"
+  },
+  {
+   "id": 103605,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "MUS 49"
+  },
+  {
+   "id": 103606,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 49"
+  },
+  {
+   "id": 103607,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "MUS 49"
+  },
+  {
+   "id": 103608,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 53"
+  },
+  {
+   "id": 103609,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 53"
+  },
+  {
+   "id": 103610,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "MUS 58"
+  },
+  {
+   "id": 103611,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "MUS 58"
+  },
+  {
+   "id": 103612,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 71"
+  },
+  {
+   "id": 103613,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 71"
+  },
+  {
+   "id": 103614,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 77"
+  },
+  {
+   "id": 103615,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 77"
+  },
+  {
+   "id": 103616,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 81"
+  },
+  {
+   "id": 103617,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 81"
+  },
+  {
+   "id": 103618,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 8B"
+  },
+  {
+   "id": 103619,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "MUS 8B"
+  },
+  {
+   "id": 103620,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 8B"
+  },
+  {
+   "id": 103621,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "MUS 8B"
+  },
+  {
+   "id": 103622,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 94"
+  },
+  {
+   "id": 103623,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "MUS 94"
+  },
+  {
+   "id": 103624,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 94"
+  },
+  {
+   "id": 103625,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "MUS 94"
+  },
+  {
+   "id": 103626,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MUS P12"
+  },
+  {
+   "id": 103627,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "MUS P12"
+  },
+  {
+   "id": 103628,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MUS P12"
+  },
+  {
+   "id": 103629,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "MUS P12"
+  },
+  {
+   "id": 103630,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MUS P44"
+  },
+  {
+   "id": 103631,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "MUS P44"
+  },
+  {
+   "id": 103632,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MUS P44"
+  },
+  {
+   "id": 103633,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "MUS P44"
+  },
+  {
+   "id": 103634,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MUS P84"
+  },
+  {
+   "id": 103635,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "MUS P84"
+  },
+  {
+   "id": 103636,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MUS P84"
+  },
+  {
+   "id": 103637,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "MUS P84"
+  },
+  {
+   "id": 103638,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "PHI 13"
+  },
+  {
+   "id": 103639,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "PHI 13"
+  },
+  {
+   "id": 103640,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "PHI 22"
+  },
+  {
+   "id": 103641,
+   "kind": "objective",
+   "college": "Riverside City College",
+   "course_code": "PHI 22"
+  },
+  {
+   "id": 103642,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "PHI 22"
+  },
+  {
+   "id": 103643,
+   "kind": "slo",
+   "college": "Riverside City College",
+   "course_code": "PHI 22"
+  },
+  {
+   "id": 103644,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "PHS 1"
+  },
+  {
+   "id": 103645,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "PHS 1"
+  },
+  {
+   "id": 103646,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "POLS 13"
+  },
+  {
+   "id": 103647,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "POLS 13"
+  },
+  {
+   "id": 103648,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "POLS 20"
+  },
+  {
+   "id": 103649,
+   "kind": "objective",
+   "college": "Riverside City College",
+   "course_code": "POLS 20"
+  },
+  {
+   "id": 103650,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "POLS 20"
+  },
+  {
+   "id": 103652,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "POLS 8"
+  },
+  {
+   "id": 103653,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "POLS 8"
+  },
+  {
+   "id": 103654,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "POLS 8"
+  },
+  {
+   "id": 103655,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "POLS 8"
+  },
+  {
+   "id": 103656,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "RUS 11"
+  },
+  {
+   "id": 103657,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "RUS 11"
+  },
+  {
+   "id": 103658,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "RUS 11"
+  },
+  {
+   "id": 103659,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "RUS 11"
+  },
+  {
+   "id": 103660,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "SOC 3"
+  },
+  {
+   "id": 103661,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "SOC 3"
+  },
+  {
+   "id": 103662,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "THE 26"
+  },
+  {
+   "id": 103663,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "THE 26"
+  },
+  {
+   "id": 103664,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "THE 36"
+  },
+  {
+   "id": 103665,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "THE 36"
+  },
+  {
+   "id": 103666,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "THE 4"
+  },
+  {
+   "id": 103667,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "THE 4"
+  },
+  {
+   "id": 103668,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "THE 48"
+  },
+  {
+   "id": 103669,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "THE 48"
+  },
+  {
+   "id": 103670,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "THE 6"
+  },
+  {
+   "id": 103671,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "THE 6"
+  },
+  {
+   "id": 103672,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ADM 68A"
+  },
+  {
+   "id": 103673,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ADM 68A"
+  },
+  {
+   "id": 103674,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ADM 68A"
+  },
+  {
+   "id": 103675,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ADM 68A"
+  },
+  {
+   "id": 103676,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ADM 70"
+  },
+  {
+   "id": 103677,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ADM 70"
+  },
+  {
+   "id": 103678,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ADM 74B"
+  },
+  {
+   "id": 103679,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ADM 74B"
+  },
+  {
+   "id": 103680,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ADM 74B"
+  },
+  {
+   "id": 103681,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ADM 74B"
+  },
+  {
+   "id": 103682,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ARA 1"
+  },
+  {
+   "id": 103683,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ARA 1"
+  },
+  {
+   "id": 103684,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ARA 3"
+  },
+  {
+   "id": 103685,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ARA 3"
+  },
+  {
+   "id": 103686,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ARA 3"
+  },
+  {
+   "id": 103687,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ARA 3"
+  },
+  {
+   "id": 103688,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ART 21"
+  },
+  {
+   "id": 103689,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ART 21"
+  },
+  {
+   "id": 103690,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ART 34"
+  },
+  {
+   "id": 103691,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ART 34"
+  },
+  {
+   "id": 103692,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ART 42B"
+  },
+  {
+   "id": 103693,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ART 42B"
+  },
+  {
+   "id": 103694,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ART 44B"
+  },
+  {
+   "id": 103695,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ART 44B"
+  },
+  {
+   "id": 103696,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ART 44B"
+  },
+  {
+   "id": 103697,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ART 44B"
+  },
+  {
+   "id": 103698,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ART 47"
+  },
+  {
+   "id": 103699,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ART 47"
+  },
+  {
+   "id": 103700,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ART 49B"
+  },
+  {
+   "id": 103701,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ART 49B"
+  },
+  {
+   "id": 103702,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ART 49B"
+  },
+  {
+   "id": 103703,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ART 49B"
+  },
+  {
+   "id": 103704,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ASL 11"
+  },
+  {
+   "id": 103705,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ASL 11"
+  },
+  {
+   "id": 103706,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ASL 11"
+  },
+  {
+   "id": 103707,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ASL 11"
+  },
+  {
+   "id": 103708,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ASL 2"
+  },
+  {
+   "id": 103709,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ASL 2"
+  },
+  {
+   "id": 103710,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ASL 4"
+  },
+  {
+   "id": 103711,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ASL 4"
+  },
+  {
+   "id": 103712,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ASL 4"
+  },
+  {
+   "id": 103713,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ASL 4"
+  },
+  {
+   "id": 103714,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "AST 1B"
+  },
+  {
+   "id": 103715,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "AST 1B"
+  },
+  {
+   "id": 103716,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "BIO 15"
+  },
+  {
+   "id": 103717,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "BIO 15"
+  },
+  {
+   "id": 103718,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "BIO 31A"
+  },
+  {
+   "id": 103719,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "BIO 31A"
+  },
+  {
+   "id": 103720,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "BIO 31A"
+  },
+  {
+   "id": 103721,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "BIO 31A"
+  },
+  {
+   "id": 103722,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "BIO 31E"
+  },
+  {
+   "id": 103723,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "BIO 31E"
+  },
+  {
+   "id": 103724,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "BIO 31E"
+  },
+  {
+   "id": 103725,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "BIO 31E"
+  },
+  {
+   "id": 103726,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "BIO 9"
+  },
+  {
+   "id": 103727,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "BIO 9"
+  },
+  {
+   "id": 103728,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "BIO 9"
+  },
+  {
+   "id": 103729,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "BIO 9"
+  },
+  {
+   "id": 103730,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "BUS 43"
+  },
+  {
+   "id": 103731,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "BUS 43"
+  },
+  {
+   "id": 103732,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "BUS 43"
+  },
+  {
+   "id": 103733,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "BUS 43"
+  },
+  {
+   "id": 103734,
+   "kind": "objective",
+   "college": "Riverside City College",
+   "course_code": "BUS 80"
+  },
+  {
+   "id": 103735,
+   "kind": "slo",
+   "college": "Riverside City College",
+   "course_code": "BUS 80"
+  },
+  {
+   "id": 103736,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "BUS 83"
+  },
+  {
+   "id": 103737,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "BUS 83"
+  },
+  {
+   "id": 103738,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "CAT 31"
+  },
+  {
+   "id": 103739,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "CAT 31"
+  },
+  {
+   "id": 103740,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "CAT 98A"
+  },
+  {
+   "id": 103741,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "CAT 98A"
+  },
+  {
+   "id": 103742,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "CIS 18B"
+  },
+  {
+   "id": 103743,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "CIS 18B"
+  },
+  {
+   "id": 103744,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "CIS 20"
+  },
+  {
+   "id": 103745,
+   "kind": "objective",
+   "college": "Riverside City College",
+   "course_code": "CIS 30E"
+  },
+  {
+   "id": 103746,
+   "kind": "slo",
+   "college": "Riverside City College",
+   "course_code": "CIS 30E"
+  },
+  {
+   "id": 103747,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "CIS 72B"
+  },
+  {
+   "id": 103748,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "CIS 72B"
+  },
+  {
+   "id": 103749,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "CIS 835"
+  },
+  {
+   "id": 103751,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "CIS 839"
+  },
+  {
+   "id": 103753,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "COMM 11"
+  },
+  {
+   "id": 103754,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "COMM 11"
+  },
+  {
+   "id": 103755,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "CSC 12"
+  },
+  {
+   "id": 103756,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "CSC 12"
+  },
+  {
+   "id": 103757,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "CSC 17C"
+  },
+  {
+   "id": 103758,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "CSC 17C"
+  },
+  {
+   "id": 103759,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "CSC 17C"
+  },
+  {
+   "id": 103760,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "CSC 17C"
+  },
+  {
+   "id": 103761,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "CSC 2"
+  },
+  {
+   "id": 103762,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "CSC 2"
+  },
+  {
+   "id": 103763,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "CSC 63"
+  },
+  {
+   "id": 103764,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "CSC 63"
+  },
+  {
+   "id": 103765,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "CSC 63"
+  },
+  {
+   "id": 103766,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "CSC 63"
+  },
+  {
+   "id": 103767,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "DAN 9"
+  },
+  {
+   "id": 103768,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "DAN 9"
+  },
+  {
+   "id": 103769,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "DAN 9"
+  },
+  {
+   "id": 103770,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "DAN 9"
+  },
+  {
+   "id": 103771,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "DAN D44"
+  },
+  {
+   "id": 103772,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "DAN D44"
+  },
+  {
+   "id": 103773,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "DAN D44"
+  },
+  {
+   "id": 103774,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "DAN D44"
+  },
+  {
+   "id": 103775,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "DAN D49"
+  },
+  {
+   "id": 103776,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "DAN D49"
+  },
+  {
+   "id": 103777,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "DAN D49"
+  },
+  {
+   "id": 103778,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "DAN D49"
+  },
+  {
+   "id": 103779,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "DAN D9"
+  },
+  {
+   "id": 103780,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "DAN D9"
+  },
+  {
+   "id": 103781,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "DAN D9"
+  },
+  {
+   "id": 103782,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "DAN D9"
+  },
+  {
+   "id": 103783,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ECON 5"
+  },
+  {
+   "id": 103784,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ECON 5"
+  },
+  {
+   "id": 103785,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ENE 30"
+  },
+  {
+   "id": 103786,
+   "kind": "objective",
+   "college": "Riverside City College",
+   "course_code": "ENE 30"
+  },
+  {
+   "id": 103787,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ENE 30"
+  },
+  {
+   "id": 103788,
+   "kind": "slo",
+   "college": "Riverside City College",
+   "course_code": "ENE 30"
+  },
+  {
+   "id": 103789,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ENGL 12"
+  },
+  {
+   "id": 103790,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ENGL 12"
+  },
+  {
+   "id": 103791,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ENGL 12"
+  },
+  {
+   "id": 103792,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ENGL 12"
+  },
+  {
+   "id": 103793,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ENGL 17A"
+  },
+  {
+   "id": 103794,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ENGL 17A"
+  },
+  {
+   "id": 103795,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ENGL 38A"
+  },
+  {
+   "id": 103796,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ENGL 38A"
+  },
+  {
+   "id": 103797,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ENGL 38A"
+  },
+  {
+   "id": 103798,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ENGL 38A"
+  },
+  {
+   "id": 103799,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "FST 1"
+  },
+  {
+   "id": 103800,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "FST 1"
+  },
+  {
+   "id": 103801,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "FST 4"
+  },
+  {
+   "id": 103802,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "FST 4"
+  },
+  {
+   "id": 103803,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "FST 4"
+  },
+  {
+   "id": 103804,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "FST 4"
+  },
+  {
+   "id": 103805,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "FTV 38A"
+  },
+  {
+   "id": 103806,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "FTV 38A"
+  },
+  {
+   "id": 103807,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "FTV 38A"
+  },
+  {
+   "id": 103808,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "FTV 38A"
+  },
+  {
+   "id": 103809,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "FTV 44A"
+  },
+  {
+   "id": 103810,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "FTV 44A"
+  },
+  {
+   "id": 103811,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "FTV 44A"
+  },
+  {
+   "id": 103812,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "FTV 44A"
+  },
+  {
+   "id": 103813,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "FTV 51B"
+  },
+  {
+   "id": 103814,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "FTV 51B"
+  },
+  {
+   "id": 103815,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "FTV 51B"
+  },
+  {
+   "id": 103816,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "FTV 51B"
+  },
+  {
+   "id": 103817,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "FTV 65"
+  },
+  {
+   "id": 103818,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "FTV 65"
+  },
+  {
+   "id": 103819,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "FTV 65"
+  },
+  {
+   "id": 103820,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "FTV 65"
+  },
+  {
+   "id": 103821,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "GEO 1"
+  },
+  {
+   "id": 103822,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "GEO 1"
+  },
+  {
+   "id": 103823,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "GEO 1"
+  },
+  {
+   "id": 103824,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "GEO 1"
+  },
+  {
+   "id": 103825,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "GUI 848"
+  },
+  {
+   "id": 103827,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "HIST 12"
+  },
+  {
+   "id": 103828,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "HIST 12"
+  },
+  {
+   "id": 103829,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "HIST 17"
+  },
+  {
+   "id": 103830,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "HIST 17"
+  },
+  {
+   "id": 103831,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "HIST 17"
+  },
+  {
+   "id": 103832,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "HIST 17"
+  },
+  {
+   "id": 103833,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "HIST 2H"
+  },
+  {
+   "id": 103834,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "HIST 2H"
+  },
+  {
+   "id": 103835,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "HIST 44"
+  },
+  {
+   "id": 103836,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "HIST 44"
+  },
+  {
+   "id": 103837,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "HIST 44"
+  },
+  {
+   "id": 103838,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "HIST 44"
+  },
+  {
+   "id": 103839,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "HMS 13"
+  },
+  {
+   "id": 103840,
+   "kind": "objective",
+   "college": "Riverside City College",
+   "course_code": "HMS 13"
+  },
+  {
+   "id": 103841,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "HMS 13"
+  },
+  {
+   "id": 103842,
+   "kind": "slo",
+   "college": "Riverside City College",
+   "course_code": "HMS 13"
+  },
+  {
+   "id": 103843,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "HMS 19"
+  },
+  {
+   "id": 103844,
+   "kind": "objective",
+   "college": "Riverside City College",
+   "course_code": "HMS 19"
+  },
+  {
+   "id": 103845,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "HMS 19"
+  },
+  {
+   "id": 103846,
+   "kind": "slo",
+   "college": "Riverside City College",
+   "course_code": "HMS 19"
+  },
+  {
+   "id": 103847,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "HUM 11"
+  },
+  {
+   "id": 103848,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "HUM 11"
+  },
+  {
+   "id": 103849,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "HUM 5H"
+  },
+  {
+   "id": 103850,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ITA 11"
+  },
+  {
+   "id": 103851,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ITA 11"
+  },
+  {
+   "id": 103852,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ITA 11"
+  },
+  {
+   "id": 103853,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ITA 11"
+  },
+  {
+   "id": 103854,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "JOU 20C"
+  },
+  {
+   "id": 103855,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "JOU 20C"
+  },
+  {
+   "id": 103856,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "JOU 52C"
+  },
+  {
+   "id": 103857,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "JOU 52C"
+  },
+  {
+   "id": 103858,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "JOU 52C"
+  },
+  {
+   "id": 103859,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "JOU 52C"
+  },
+  {
+   "id": 103860,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "JPN 11"
+  },
+  {
+   "id": 103861,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "JPN 11"
+  },
+  {
+   "id": 103862,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "JPN 11"
+  },
+  {
+   "id": 103863,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "JPN 11"
+  },
+  {
+   "id": 103864,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN 17"
+  },
+  {
+   "id": 103865,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN 17"
+  },
+  {
+   "id": 103866,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN 17"
+  },
+  {
+   "id": 103867,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN 17"
+  },
+  {
+   "id": 103868,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN 25"
+  },
+  {
+   "id": 103869,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN 25"
+  },
+  {
+   "id": 103870,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN 25"
+  },
+  {
+   "id": 103871,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN 25"
+  },
+  {
+   "id": 103872,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN 29"
+  },
+  {
+   "id": 103873,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN 29"
+  },
+  {
+   "id": 103874,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A07"
+  },
+  {
+   "id": 103875,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN A07"
+  },
+  {
+   "id": 103876,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A07"
+  },
+  {
+   "id": 103877,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN A07"
+  },
+  {
+   "id": 103878,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A20"
+  },
+  {
+   "id": 103879,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN A20"
+  },
+  {
+   "id": 103880,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A20"
+  },
+  {
+   "id": 103881,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN A20"
+  },
+  {
+   "id": 103882,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A30"
+  },
+  {
+   "id": 103883,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN A30"
+  },
+  {
+   "id": 103884,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A30"
+  },
+  {
+   "id": 103885,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN A30"
+  },
+  {
+   "id": 103886,
+   "kind": "objective",
+   "college": "Riverside City College",
+   "course_code": "KIN A40"
+  },
+  {
+   "id": 103887,
+   "kind": "slo",
+   "college": "Riverside City College",
+   "course_code": "KIN A40"
+  },
+  {
+   "id": 103888,
+   "kind": "objective",
+   "college": "Riverside City College",
+   "course_code": "KIN A46"
+  },
+  {
+   "id": 103889,
+   "kind": "slo",
+   "college": "Riverside City College",
+   "course_code": "KIN A46"
+  },
+  {
+   "id": 103890,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A55"
+  },
+  {
+   "id": 103891,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN A55"
+  },
+  {
+   "id": 103892,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A55"
+  },
+  {
+   "id": 103893,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN A55"
+  },
+  {
+   "id": 103894,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A67"
+  },
+  {
+   "id": 103895,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN A67"
+  },
+  {
+   "id": 103896,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A67"
+  },
+  {
+   "id": 103897,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN A67"
+  },
+  {
+   "id": 103898,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A77C"
+  },
+  {
+   "id": 103899,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A77C"
+  },
+  {
+   "id": 103900,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A83"
+  },
+  {
+   "id": 103901,
+   "kind": "objective",
+   "college": "Riverside City College",
+   "course_code": "KIN A83"
+  },
+  {
+   "id": 103902,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A83"
+  },
+  {
+   "id": 103903,
+   "kind": "slo",
+   "college": "Riverside City College",
+   "course_code": "KIN A83"
+  },
+  {
+   "id": 103904,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A89A"
+  },
+  {
+   "id": 103905,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A89A"
+  },
+  {
+   "id": 103906,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A90B"
+  },
+  {
+   "id": 103907,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A90B"
+  },
+  {
+   "id": 103908,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V04"
+  },
+  {
+   "id": 103909,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN V04"
+  },
+  {
+   "id": 103910,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V04"
+  },
+  {
+   "id": 103911,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN V04"
+  },
+  {
+   "id": 103912,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V08"
+  },
+  {
+   "id": 103913,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN V08"
+  },
+  {
+   "id": 103914,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V08"
+  },
+  {
+   "id": 103915,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN V08"
+  },
+  {
+   "id": 103916,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V12"
+  },
+  {
+   "id": 103917,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V12"
+  },
+  {
+   "id": 103918,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V20"
+  },
+  {
+   "id": 103919,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN V20"
+  },
+  {
+   "id": 103920,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V20"
+  },
+  {
+   "id": 103921,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN V20"
+  },
+  {
+   "id": 103922,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V24"
+  },
+  {
+   "id": 103923,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN V24"
+  },
+  {
+   "id": 103924,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V24"
+  },
+  {
+   "id": 103925,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN V24"
+  },
+  {
+   "id": 103926,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V33"
+  },
+  {
+   "id": 103927,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN V33"
+  },
+  {
+   "id": 103928,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V33"
+  },
+  {
+   "id": 103929,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN V33"
+  },
+  {
+   "id": 103930,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V52"
+  },
+  {
+   "id": 103931,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN V52"
+  },
+  {
+   "id": 103932,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V52"
+  },
+  {
+   "id": 103933,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN V52"
+  },
+  {
+   "id": 103934,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V60"
+  },
+  {
+   "id": 103935,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN V60"
+  },
+  {
+   "id": 103936,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V60"
+  },
+  {
+   "id": 103937,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN V60"
+  },
+  {
+   "id": 103938,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V82"
+  },
+  {
+   "id": 103939,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN V82"
+  },
+  {
+   "id": 103940,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V82"
+  },
+  {
+   "id": 103941,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN V82"
+  },
+  {
+   "id": 103942,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "MUS 22"
+  },
+  {
+   "id": 103943,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "MUS 22"
+  },
+  {
+   "id": 103944,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 28"
+  },
+  {
+   "id": 103945,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "MUS 28"
+  },
+  {
+   "id": 103946,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 28"
+  },
+  {
+   "id": 103947,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "MUS 28"
+  },
+  {
+   "id": 103948,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 31"
+  },
+  {
+   "id": 103949,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 31"
+  },
+  {
+   "id": 103950,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 41"
+  },
+  {
+   "id": 103951,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 41"
+  },
+  {
+   "id": 103952,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 43C"
+  },
+  {
+   "id": 103953,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "MUS 43C"
+  },
+  {
+   "id": 103954,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 43C"
+  },
+  {
+   "id": 103955,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "MUS 43C"
+  },
+  {
+   "id": 103956,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 54"
+  },
+  {
+   "id": 103957,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "MUS 54"
+  },
+  {
+   "id": 103958,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 54"
+  },
+  {
+   "id": 103959,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "MUS 54"
+  },
+  {
+   "id": 103960,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 68"
+  },
+  {
+   "id": 103961,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "MUS 68"
+  },
+  {
+   "id": 103962,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 68"
+  },
+  {
+   "id": 103963,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "MUS 68"
+  },
+  {
+   "id": 103964,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 73"
+  },
+  {
+   "id": 103965,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "MUS 73"
+  },
+  {
+   "id": 103966,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 73"
+  },
+  {
+   "id": 103967,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "MUS 73"
+  },
+  {
+   "id": 103968,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 78"
+  },
+  {
+   "id": 103969,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 78"
+  },
+  {
+   "id": 103970,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 82"
+  },
+  {
+   "id": 103971,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "MUS 82"
+  },
+  {
+   "id": 103972,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 82"
+  },
+  {
+   "id": 103973,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "MUS 82"
+  },
+  {
+   "id": 103974,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 89"
+  },
+  {
+   "id": 103975,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 89"
+  },
+  {
+   "id": 103976,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 9"
+  },
+  {
+   "id": 103977,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "MUS 9"
+  },
+  {
+   "id": 103978,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 9"
+  },
+  {
+   "id": 103979,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "MUS 9"
+  },
+  {
+   "id": 103980,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "OCE 1"
+  },
+  {
+   "id": 103981,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "OCE 1"
+  },
+  {
+   "id": 103982,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "OCE 1"
+  },
+  {
+   "id": 103983,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "OCE 1"
+  },
+  {
+   "id": 103984,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "PDS 814"
+  },
+  {
+   "id": 103986,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "PHI 14"
+  },
+  {
+   "id": 103987,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "PHI 14"
+  },
+  {
+   "id": 103988,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "PHI 14"
+  },
+  {
+   "id": 103989,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "PHI 14"
+  },
+  {
+   "id": 103990,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "PHI 36"
+  },
+  {
+   "id": 103991,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "PHI 36"
+  },
+  {
+   "id": 103992,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "PHS 5"
+  },
+  {
+   "id": 103993,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "PHS 5"
+  },
+  {
+   "id": 103994,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "PHS 5"
+  },
+  {
+   "id": 103995,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "PHS 5"
+  },
+  {
+   "id": 103996,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "PHY 4D"
+  },
+  {
+   "id": 103997,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "PHY 4D"
+  },
+  {
+   "id": 103998,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "POLS 14"
+  },
+  {
+   "id": 103999,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "POLS 14"
+  },
+  {
+   "id": 104000,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "POLS 14"
+  },
+  {
+   "id": 104001,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "POLS 14"
+  },
+  {
+   "id": 104002,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "POLS 4H"
+  },
+  {
+   "id": 104003,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "POLS 4H"
+  },
+  {
+   "id": 104004,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "RUS 2"
+  },
+  {
+   "id": 104005,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "RUS 2"
+  },
+  {
+   "id": 104006,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "RUS 2"
+  },
+  {
+   "id": 104007,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "RUS 2"
+  },
+  {
+   "id": 104008,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "THE 29"
+  },
+  {
+   "id": 104009,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "THE 29"
+  },
+  {
+   "id": 104010,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "THE 33"
+  },
+  {
+   "id": 104011,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "THE 33"
+  },
+  {
+   "id": 104012,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "THE 37"
+  },
+  {
+   "id": 104013,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "THE 37"
+  },
+  {
+   "id": 104014,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "THE 37"
+  },
+  {
+   "id": 104015,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "THE 37"
+  },
+  {
+   "id": 104016,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "THE 41"
+  },
+  {
+   "id": 104017,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "THE 41"
+  },
+  {
+   "id": 104018,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "THE 49"
+  },
+  {
+   "id": 104019,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "THE 49"
+  },
+  {
+   "id": 104020,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "THE 49"
+  },
+  {
+   "id": 104021,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "THE 49"
+  },
+  {
+   "id": 104022,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "THE 9"
+  },
+  {
+   "id": 104023,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "THE 9"
+  },
+  {
+   "id": 104024,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ADJ 25"
+  },
+  {
+   "id": 104025,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ADJ 25"
+  },
+  {
+   "id": 104026,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ADM 2C"
+  },
+  {
+   "id": 104027,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ADM 2C"
+  },
+  {
+   "id": 104028,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ADM 2C"
+  },
+  {
+   "id": 104029,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ADM 2C"
+  },
+  {
+   "id": 104030,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ADM 68B"
+  },
+  {
+   "id": 104031,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ADM 68B"
+  },
+  {
+   "id": 104032,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ADM 68B"
+  },
+  {
+   "id": 104033,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ADM 68B"
+  },
+  {
+   "id": 104034,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ADM 71A"
+  },
+  {
+   "id": 104035,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ADM 71A"
+  },
+  {
+   "id": 104036,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ADM 77A"
+  },
+  {
+   "id": 104037,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ADM 77A"
+  },
+  {
+   "id": 104038,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ARA 11"
+  },
+  {
+   "id": 104039,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ARA 11"
+  },
+  {
+   "id": 104040,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ARA 11"
+  },
+  {
+   "id": 104041,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ARA 11"
+  },
+  {
+   "id": 104042,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ARA 8"
+  },
+  {
+   "id": 104043,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ARA 8"
+  },
+  {
+   "id": 104044,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ARA 8"
+  },
+  {
+   "id": 104045,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ARA 8"
+  },
+  {
+   "id": 104046,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ARE 36"
+  },
+  {
+   "id": 104047,
+   "kind": "objective",
+   "college": "Riverside City College",
+   "course_code": "ARE 36"
+  },
+  {
+   "id": 104048,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ARE 36"
+  },
+  {
+   "id": 104049,
+   "kind": "slo",
+   "college": "Riverside City College",
+   "course_code": "ARE 36"
+  },
+  {
+   "id": 104050,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ART 28B"
+  },
+  {
+   "id": 104051,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ART 35A"
+  },
+  {
+   "id": 104052,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ART 35A"
+  },
+  {
+   "id": 104053,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ART 38"
+  },
+  {
+   "id": 104054,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ART 38"
+  },
+  {
+   "id": 104055,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ART 41A"
+  },
+  {
+   "id": 104056,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ART 41A"
+  },
+  {
+   "id": 104057,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ART 43A"
+  },
+  {
+   "id": 104058,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ART 43A"
+  },
+  {
+   "id": 104059,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ART 43A"
+  },
+  {
+   "id": 104060,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ART 43A"
+  },
+  {
+   "id": 104061,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ART 44C"
+  },
+  {
+   "id": 104062,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ART 44C"
+  },
+  {
+   "id": 104063,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ART 44C"
+  },
+  {
+   "id": 104064,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ART 44C"
+  },
+  {
+   "id": 104065,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ASL 12"
+  },
+  {
+   "id": 104066,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ASL 12"
+  },
+  {
+   "id": 104067,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ASL 12"
+  },
+  {
+   "id": 104068,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ASL 12"
+  },
+  {
+   "id": 104069,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ASL 20"
+  },
+  {
+   "id": 104070,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ASL 20"
+  },
+  {
+   "id": 104071,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ASL 20"
+  },
+  {
+   "id": 104072,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ASL 20"
+  },
+  {
+   "id": 104073,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ASL 5"
+  },
+  {
+   "id": 104074,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ASL 5"
+  },
+  {
+   "id": 104075,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ASL 5"
+  },
+  {
+   "id": 104076,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ASL 5"
+  },
+  {
+   "id": 104077,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "BIO 20"
+  },
+  {
+   "id": 104078,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "BIO 20"
+  },
+  {
+   "id": 104079,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "BIO 20"
+  },
+  {
+   "id": 104080,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "BIO 20"
+  },
+  {
+   "id": 104081,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "BIO 31B"
+  },
+  {
+   "id": 104082,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "BIO 31B"
+  },
+  {
+   "id": 104083,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "BIO 31B"
+  },
+  {
+   "id": 104084,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "BIO 31B"
+  },
+  {
+   "id": 104085,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "BIO 5"
+  },
+  {
+   "id": 104086,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "BIO 5"
+  },
+  {
+   "id": 104087,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "BIO 6"
+  },
+  {
+   "id": 104088,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "BIO 6"
+  },
+  {
+   "id": 104089,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "BIO 6"
+  },
+  {
+   "id": 104090,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "BIO 6"
+  },
+  {
+   "id": 104091,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "BIO 7"
+  },
+  {
+   "id": 104092,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "BIO 7"
+  },
+  {
+   "id": 104093,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "BUS 24"
+  },
+  {
+   "id": 104095,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "BUS 46"
+  },
+  {
+   "id": 104096,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "BUS 46"
+  },
+  {
+   "id": 104097,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "BUS 46"
+  },
+  {
+   "id": 104098,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "BUS 46"
+  },
+  {
+   "id": 104099,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "CAT 50"
+  },
+  {
+   "id": 104100,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "CAT 50"
+  },
+  {
+   "id": 104101,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "CAT 80"
+  },
+  {
+   "id": 104102,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "CAT 80"
+  },
+  {
+   "id": 104103,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "CHE 17"
+  },
+  {
+   "id": 104104,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "CHE 17"
+  },
+  {
+   "id": 104105,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "CHE 17"
+  },
+  {
+   "id": 104106,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "CHE 17"
+  },
+  {
+   "id": 104107,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "CHE 1BH"
+  },
+  {
+   "id": 104108,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "CHE 1BH"
+  },
+  {
+   "id": 104109,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "CHE 1BH"
+  },
+  {
+   "id": 104110,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "CHE 1BH"
+  },
+  {
+   "id": 104111,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "CHI 1"
+  },
+  {
+   "id": 104112,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "CHI 1"
+  },
+  {
+   "id": 104113,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "CIS 17B"
+  },
+  {
+   "id": 104114,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "CIS 17B"
+  },
+  {
+   "id": 104115,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "CIS 18C"
+  },
+  {
+   "id": 104116,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "CIS 18C"
+  },
+  {
+   "id": 104117,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "CIS 26A"
+  },
+  {
+   "id": 104118,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "CIS 26A"
+  },
+  {
+   "id": 104119,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "CIS 70A"
+  },
+  {
+   "id": 104120,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "CIS 70A"
+  },
+  {
+   "id": 104121,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "CIS 836"
+  },
+  {
+   "id": 104123,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "CSC 14A"
+  },
+  {
+   "id": 104124,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "CSC 14A"
+  },
+  {
+   "id": 104125,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "CSC 18A"
+  },
+  {
+   "id": 104126,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "CSC 18A"
+  },
+  {
+   "id": 104127,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "CSC 20"
+  },
+  {
+   "id": 104128,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "CSC 20"
+  },
+  {
+   "id": 104129,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "DAN 6H"
+  },
+  {
+   "id": 104130,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "DAN 6H"
+  },
+  {
+   "id": 104131,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "DAN D10"
+  },
+  {
+   "id": 104132,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "DAN D10"
+  },
+  {
+   "id": 104133,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "DAN D10"
+  },
+  {
+   "id": 104134,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "DAN D10"
+  },
+  {
+   "id": 104135,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "DAN D22"
+  },
+  {
+   "id": 104136,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "DAN D22"
+  },
+  {
+   "id": 104137,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "DAN D32"
+  },
+  {
+   "id": 104138,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "DAN D32"
+  },
+  {
+   "id": 104139,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "DAN D38"
+  },
+  {
+   "id": 104140,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "DAN D38"
+  },
+  {
+   "id": 104141,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "DAN D38"
+  },
+  {
+   "id": 104142,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "DAN D38"
+  },
+  {
+   "id": 104143,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "DAN D46"
+  },
+  {
+   "id": 104144,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "DAN D46"
+  },
+  {
+   "id": 104145,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "DAN D50"
+  },
+  {
+   "id": 104146,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "DAN D50"
+  },
+  {
+   "id": 104147,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "DAN D50"
+  },
+  {
+   "id": 104148,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "DAN D50"
+  },
+  {
+   "id": 104149,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "EAR 23"
+  },
+  {
+   "id": 104150,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "EAR 23"
+  },
+  {
+   "id": 104151,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ECON 6"
+  },
+  {
+   "id": 104152,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ECON 6"
+  },
+  {
+   "id": 104153,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ENE 10"
+  },
+  {
+   "id": 104154,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ENE 10"
+  },
+  {
+   "id": 104155,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ENE 35"
+  },
+  {
+   "id": 104156,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ENE 35"
+  },
+  {
+   "id": 104157,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ENGL 17B"
+  },
+  {
+   "id": 104158,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ENGL 17B"
+  },
+  {
+   "id": 104159,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ENGL 38B"
+  },
+  {
+   "id": 104160,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ENGL 38B"
+  },
+  {
+   "id": 104161,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ENGL 38B"
+  },
+  {
+   "id": 104162,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ENGL 38B"
+  },
+  {
+   "id": 104163,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ENGL 44"
+  },
+  {
+   "id": 104164,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ENGL 44"
+  },
+  {
+   "id": 104165,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ETS 15"
+  },
+  {
+   "id": 104166,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ETS 15"
+  },
+  {
+   "id": 104167,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ETS 40"
+  },
+  {
+   "id": 104168,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ETS 40"
+  },
+  {
+   "id": 104169,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ETS 40"
+  },
+  {
+   "id": 104170,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ETS 40"
+  },
+  {
+   "id": 104171,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "FRE 1"
+  },
+  {
+   "id": 104172,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "FRE 1"
+  },
+  {
+   "id": 104173,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "FST 1H"
+  },
+  {
+   "id": 104174,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "FST 1H"
+  },
+  {
+   "id": 104175,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "FST 1H"
+  },
+  {
+   "id": 104176,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "FST 1H"
+  },
+  {
+   "id": 104177,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "FST 5"
+  },
+  {
+   "id": 104178,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "FST 5"
+  },
+  {
+   "id": 104179,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "FST 5"
+  },
+  {
+   "id": 104180,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "FST 5"
+  },
+  {
+   "id": 104181,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "FTV 38B"
+  },
+  {
+   "id": 104182,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "FTV 38B"
+  },
+  {
+   "id": 104183,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "FTV 38B"
+  },
+  {
+   "id": 104184,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "FTV 38B"
+  },
+  {
+   "id": 104185,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "FTV 45A"
+  },
+  {
+   "id": 104186,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "FTV 45A"
+  },
+  {
+   "id": 104187,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "FTV 45A"
+  },
+  {
+   "id": 104188,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "FTV 45A"
+  },
+  {
+   "id": 104189,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "FTV 52"
+  },
+  {
+   "id": 104190,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "FTV 52"
+  },
+  {
+   "id": 104191,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "FTV 52"
+  },
+  {
+   "id": 104192,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "FTV 52"
+  },
+  {
+   "id": 104193,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "FTV 66"
+  },
+  {
+   "id": 104194,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "FTV 66"
+  },
+  {
+   "id": 104195,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "FTV 66"
+  },
+  {
+   "id": 104196,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "FTV 66"
+  },
+  {
+   "id": 104197,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "FTV 72"
+  },
+  {
+   "id": 104198,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "FTV 72"
+  },
+  {
+   "id": 104199,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "FTV 72"
+  },
+  {
+   "id": 104200,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "FTV 72"
+  },
+  {
+   "id": 104201,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "GEG 6"
+  },
+  {
+   "id": 104202,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "GEG 6"
+  },
+  {
+   "id": 104203,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "GEO 1B"
+  },
+  {
+   "id": 104204,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "GEO 1B"
+  },
+  {
+   "id": 104205,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "GEO 1B"
+  },
+  {
+   "id": 104206,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "GEO 1B"
+  },
+  {
+   "id": 104207,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "GUI 845"
+  },
+  {
+   "id": 104209,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "HIST 18"
+  },
+  {
+   "id": 104210,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "HIST 18"
+  },
+  {
+   "id": 104211,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "HIST 18"
+  },
+  {
+   "id": 104212,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "HIST 18"
+  },
+  {
+   "id": 104213,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "HIST 35"
+  },
+  {
+   "id": 104214,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "HIST 35"
+  },
+  {
+   "id": 104215,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "HIST 35"
+  },
+  {
+   "id": 104216,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "HIST 35"
+  },
+  {
+   "id": 104217,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "HIST 60"
+  },
+  {
+   "id": 104218,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "HIST 60"
+  },
+  {
+   "id": 104219,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "HMS 16"
+  },
+  {
+   "id": 104220,
+   "kind": "objective",
+   "college": "Riverside City College",
+   "course_code": "HMS 16"
+  },
+  {
+   "id": 104221,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "HMS 16"
+  },
+  {
+   "id": 104222,
+   "kind": "slo",
+   "college": "Riverside City College",
+   "course_code": "HMS 16"
+  },
+  {
+   "id": 104223,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "HMS 8"
+  },
+  {
+   "id": 104224,
+   "kind": "objective",
+   "college": "Riverside City College",
+   "course_code": "HMS 8"
+  },
+  {
+   "id": 104225,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "HMS 8"
+  },
+  {
+   "id": 104226,
+   "kind": "slo",
+   "college": "Riverside City College",
+   "course_code": "HMS 8"
+  },
+  {
+   "id": 104227,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "ITA 2"
+  },
+  {
+   "id": 104228,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "ITA 2"
+  },
+  {
+   "id": 104229,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "ITA 2"
+  },
+  {
+   "id": 104230,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "ITA 2"
+  },
+  {
+   "id": 104231,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "JOU 2"
+  },
+  {
+   "id": 104232,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "JOU 2"
+  },
+  {
+   "id": 104233,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "JOU 20D"
+  },
+  {
+   "id": 104234,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "JOU 20D"
+  },
+  {
+   "id": 104235,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "JOU 52D"
+  },
+  {
+   "id": 104236,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "JOU 52D"
+  },
+  {
+   "id": 104237,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "JOU 52D"
+  },
+  {
+   "id": 104238,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "JOU 52D"
+  },
+  {
+   "id": 104239,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "JPN 2"
+  },
+  {
+   "id": 104240,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "JPN 2"
+  },
+  {
+   "id": 104241,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "JPN 2"
+  },
+  {
+   "id": 104242,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "JPN 2"
+  },
+  {
+   "id": 104243,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN 18"
+  },
+  {
+   "id": 104244,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN 18"
+  },
+  {
+   "id": 104245,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN 18"
+  },
+  {
+   "id": 104246,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN 18"
+  },
+  {
+   "id": 104247,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN 26"
+  },
+  {
+   "id": 104248,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN 26"
+  },
+  {
+   "id": 104249,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN 26"
+  },
+  {
+   "id": 104250,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN 26"
+  },
+  {
+   "id": 104251,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN 6"
+  },
+  {
+   "id": 104252,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN 6"
+  },
+  {
+   "id": 104253,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN 6"
+  },
+  {
+   "id": 104254,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN 6"
+  },
+  {
+   "id": 104255,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A11"
+  },
+  {
+   "id": 104256,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN A11"
+  },
+  {
+   "id": 104257,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A11"
+  },
+  {
+   "id": 104258,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN A11"
+  },
+  {
+   "id": 104259,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A21"
+  },
+  {
+   "id": 104260,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN A21"
+  },
+  {
+   "id": 104261,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A21"
+  },
+  {
+   "id": 104262,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN A21"
+  },
+  {
+   "id": 104263,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A31A"
+  },
+  {
+   "id": 104264,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN A31A"
+  },
+  {
+   "id": 104265,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A31A"
+  },
+  {
+   "id": 104266,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN A31A"
+  },
+  {
+   "id": 104267,
+   "kind": "objective",
+   "college": "Riverside City College",
+   "course_code": "KIN A41"
+  },
+  {
+   "id": 104268,
+   "kind": "slo",
+   "college": "Riverside City College",
+   "course_code": "KIN A41"
+  },
+  {
+   "id": 104269,
+   "kind": "objective",
+   "college": "Riverside City College",
+   "course_code": "KIN A47"
+  },
+  {
+   "id": 104270,
+   "kind": "slo",
+   "college": "Riverside City College",
+   "course_code": "KIN A47"
+  },
+  {
+   "id": 104271,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A57A"
+  },
+  {
+   "id": 104272,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN A57A"
+  },
+  {
+   "id": 104273,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A57A"
+  },
+  {
+   "id": 104274,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN A57A"
+  },
+  {
+   "id": 104275,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A68"
+  },
+  {
+   "id": 104276,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN A68"
+  },
+  {
+   "id": 104277,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A68"
+  },
+  {
+   "id": 104278,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN A68"
+  },
+  {
+   "id": 104279,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN A86"
+  },
+  {
+   "id": 104280,
+   "kind": "objective",
+   "college": "Riverside City College",
+   "course_code": "KIN A86"
+  },
+  {
+   "id": 104281,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN A86"
+  },
+  {
+   "id": 104282,
+   "kind": "slo",
+   "college": "Riverside City College",
+   "course_code": "KIN A86"
+  },
+  {
+   "id": 104283,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A89B"
+  },
+  {
+   "id": 104284,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A89B"
+  },
+  {
+   "id": 104285,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A90C"
+  },
+  {
+   "id": 104286,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN A90C"
+  },
+  {
+   "id": 104287,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V05"
+  },
+  {
+   "id": 104288,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN V05"
+  },
+  {
+   "id": 104289,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V05"
+  },
+  {
+   "id": 104290,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN V05"
+  },
+  {
+   "id": 104291,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V09"
+  },
+  {
+   "id": 104292,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN V09"
+  },
+  {
+   "id": 104293,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V09"
+  },
+  {
+   "id": 104294,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN V09"
+  },
+  {
+   "id": 104295,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V14"
+  },
+  {
+   "id": 104296,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN V14"
+  },
+  {
+   "id": 104297,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V14"
+  },
+  {
+   "id": 104298,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN V14"
+  },
+  {
+   "id": 104299,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V21"
+  },
+  {
+   "id": 104300,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN V21"
+  },
+  {
+   "id": 104301,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V21"
+  },
+  {
+   "id": 104302,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN V21"
+  },
+  {
+   "id": 104303,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V25"
+  },
+  {
+   "id": 104304,
+   "kind": "objective",
+   "college": "Riverside City College",
+   "course_code": "KIN V25"
+  },
+  {
+   "id": 104305,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V25"
+  },
+  {
+   "id": 104306,
+   "kind": "slo",
+   "college": "Riverside City College",
+   "course_code": "KIN V25"
+  },
+  {
+   "id": 104307,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V34"
+  },
+  {
+   "id": 104308,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN V34"
+  },
+  {
+   "id": 104309,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V34"
+  },
+  {
+   "id": 104310,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN V34"
+  },
+  {
+   "id": 104311,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V53"
+  },
+  {
+   "id": 104312,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN V53"
+  },
+  {
+   "id": 104313,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V53"
+  },
+  {
+   "id": 104314,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN V53"
+  },
+  {
+   "id": 104315,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V61"
+  },
+  {
+   "id": 104316,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN V61"
+  },
+  {
+   "id": 104317,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V61"
+  },
+  {
+   "id": 104318,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN V61"
+  },
+  {
+   "id": 104319,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V92"
+  },
+  {
+   "id": 104320,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "KIN V92"
+  },
+  {
+   "id": 104321,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "KIN V92"
+  },
+  {
+   "id": 104322,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "KIN V92"
+  },
+  {
+   "id": 104323,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MATH 26"
+  },
+  {
+   "id": 104324,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "MATH 26"
+  },
+  {
+   "id": 104325,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MATH 26"
+  },
+  {
+   "id": 104326,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "MATH 26"
+  },
+  {
+   "id": 104327,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "MUS 1"
+  },
+  {
+   "id": 104328,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "MUS 1"
+  },
+  {
+   "id": 104329,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 12"
+  },
+  {
+   "id": 104330,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "MUS 12"
+  },
+  {
+   "id": 104331,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 12"
+  },
+  {
+   "id": 104332,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "MUS 12"
+  },
+  {
+   "id": 104333,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 33"
+  },
+  {
+   "id": 104334,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 33"
+  },
+  {
+   "id": 104335,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 38"
+  },
+  {
+   "id": 104336,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 38"
+  },
+  {
+   "id": 104337,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 42"
+  },
+  {
+   "id": 104338,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "MUS 42"
+  },
+  {
+   "id": 104339,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 42"
+  },
+  {
+   "id": 104340,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "MUS 42"
+  },
+  {
+   "id": 104341,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 44"
+  },
+  {
+   "id": 104342,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "MUS 44"
+  },
+  {
+   "id": 104343,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 44"
+  },
+  {
+   "id": 104344,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "MUS 44"
+  },
+  {
+   "id": 104345,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 50"
+  },
+  {
+   "id": 104346,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "MUS 50"
+  },
+  {
+   "id": 104347,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 50"
+  },
+  {
+   "id": 104348,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "MUS 50"
+  },
+  {
+   "id": 104349,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 55"
+  },
+  {
+   "id": 104350,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 55"
+  },
+  {
+   "id": 104351,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 61"
+  },
+  {
+   "id": 104352,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "MUS 61"
+  },
+  {
+   "id": 104353,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 61"
+  },
+  {
+   "id": 104354,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "MUS 61"
+  },
+  {
+   "id": 104355,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 69"
+  },
+  {
+   "id": 104356,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "MUS 69"
+  },
+  {
+   "id": 104357,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 69"
+  },
+  {
+   "id": 104358,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "MUS 69"
+  },
+  {
+   "id": 104359,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 79"
+  },
+  {
+   "id": 104360,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 79"
+  },
+  {
+   "id": 104361,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "MUS 83"
+  },
+  {
+   "id": 104362,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "MUS 83"
+  },
+  {
+   "id": 104363,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 89H"
+  },
+  {
+   "id": 104364,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 89H"
+  },
+  {
+   "id": 104365,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 92"
+  },
+  {
+   "id": 104366,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MUS 92"
+  },
+  {
+   "id": 104367,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "MUS P36"
+  },
+  {
+   "id": 104368,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "MUS P36"
+  },
+  {
+   "id": 104369,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "MUS P36"
+  },
+  {
+   "id": 104370,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "MUS P36"
+  },
+  {
+   "id": 104371,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "OCE 1L"
+  },
+  {
+   "id": 104372,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "OCE 1L"
+  },
+  {
+   "id": 104373,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "OCE 1L"
+  },
+  {
+   "id": 104374,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "OCE 1L"
+  },
+  {
+   "id": 104375,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "PDS 815"
+  },
+  {
+   "id": 104377,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "PHI 33"
+  },
+  {
+   "id": 104378,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "PHI 33"
+  },
+  {
+   "id": 104379,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "PHO 8"
+  },
+  {
+   "id": 104380,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "PHO 8"
+  },
+  {
+   "id": 104381,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "PHO 8"
+  },
+  {
+   "id": 104382,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "PHO 8"
+  },
+  {
+   "id": 104383,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "POLS 10"
+  },
+  {
+   "id": 104384,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "POLS 10"
+  },
+  {
+   "id": 104385,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "POLS 10"
+  },
+  {
+   "id": 104386,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "POLS 10"
+  },
+  {
+   "id": 104387,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "POLS 17"
+  },
+  {
+   "id": 104388,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "POLS 17"
+  },
+  {
+   "id": 104389,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "POLS 17"
+  },
+  {
+   "id": 104390,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "POLS 17"
+  },
+  {
+   "id": 104391,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "RUS 3"
+  },
+  {
+   "id": 104392,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "RUS 3"
+  },
+  {
+   "id": 104393,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "RUS 3"
+  },
+  {
+   "id": 104394,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "RUS 3"
+  },
+  {
+   "id": 104395,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "SPA 51"
+  },
+  {
+   "id": 104396,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "SPA 51"
+  },
+  {
+   "id": 104397,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "SPA 51"
+  },
+  {
+   "id": 104398,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "SPA 51"
+  },
+  {
+   "id": 104399,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "THE 2"
+  },
+  {
+   "id": 104400,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "THE 2"
+  },
+  {
+   "id": 104401,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "THE 34"
+  },
+  {
+   "id": 104402,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "THE 34"
+  },
+  {
+   "id": 104403,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "THE 38"
+  },
+  {
+   "id": 104404,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "THE 38"
+  },
+  {
+   "id": 104405,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "THE 38"
+  },
+  {
+   "id": 104406,
+   "kind": "slo",
+   "college": "Norco College",
+   "course_code": "THE 38"
+  },
+  {
+   "id": 104407,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "THE 44"
+  },
+  {
+   "id": 104408,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "THE 44"
+  },
+  {
+   "id": 104409,
+   "kind": "objective",
+   "college": "Moreno Valley College",
+   "course_code": "THE 5"
+  },
+  {
+   "id": 104410,
+   "kind": "slo",
+   "college": "Moreno Valley College",
+   "course_code": "THE 5"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (98955, 99155, 99156, 99157, 100233, 100700, 101023, 102839, 102840, 102841, 102842, 102843, 102844, 102845, 102846, 102847, 102848, 102849, 102850, 102851, 102852, 102853, 102854, 102855, 102856, 102857, 102858, 102859, 102860, 102861, 102862, 102863, 102864, 102865, 102866, 102867, 102868, 102869, 102870, 102871, 102872, 102873, 102874, 102875, 102876, 102877, 102878, 102879, 102880, 102881, 102882, 102883, 102884, 102885, 102886, 102887, 102888, 102889, 102890, 102891, 102892, 102893, 102894, 102895, 102896, 102897, 102898, 102899, 102900, 102901, 102902, 102903, 102904, 102905, 102906, 102907, 102908, 102909, 102910, 102911, 102912, 102913, 102915, 102916, 102917, 102918, 102919, 102920, 102921, 102922, 102923, 102924, 102925, 102926, 102927, 102928, 102929, 102930, 102931, 102932, 102933, 102934, 102935, 102936, 102937, 102938, 102939, 102940, 102941, 102942, 102943, 102944, 102945, 102946, 102947, 102948, 102949, 102950, 102951, 102952, 102953, 102954, 102955, 102956, 102957, 102958, 102959, 102960, 102961, 102962, 102963, 102964, 102965, 102966, 102967, 102968, 102969, 102970, 102971, 102972, 102973, 102974, 102975, 102976, 102977, 102978, 102979, 102980, 102981, 102982, 102983, 102984, 102985, 102986, 102987, 102988, 102989, 102990, 102991, 102992, 102993, 102994, 102995, 102996, 102997, 102998, 102999, 103000, 103001, 103002, 103003, 103004, 103005, 103006, 103007, 103008, 103009, 103010, 103011, 103012, 103013, 103014, 103015, 103016, 103017, 103018, 103019, 103020, 103021, 103022, 103023, 103024, 103025, 103026, 103027, 103028, 103029, 103030, 103031, 103033, 103034, 103035, 103036, 103037, 103038, 103039, 103040, 103041, 103042, 103043, 103044, 103045, 103046, 103047, 103048, 103049, 103050, 103051, 103052, 103053, 103054, 103055, 103056, 103057, 103058, 103059, 103060, 103061, 103062, 103063, 103064, 103065, 103066, 103067, 103068, 103069, 103070, 103071, 103072, 103073, 103074, 103075, 103076, 103077, 103078, 103079, 103080, 103081, 103082, 103083, 103084, 103085, 103086, 103087, 103088, 103089, 103090, 103091, 103092, 103093, 103094, 103095, 103096, 103097, 103098, 103099, 103100, 103101, 103102, 103103, 103104, 103105, 103106, 103107, 103108, 103109, 103110, 103111, 103112, 103113, 103114, 103115, 103116, 103117, 103118, 103119, 103120, 103121, 103122, 103123, 103124, 103125, 103126, 103127, 103128, 103129, 103130, 103131, 103132, 103133, 103134, 103135, 103136, 103137, 103138, 103139, 103140, 103141, 103142, 103143, 103144, 103145, 103146, 103147, 103148, 103149, 103150, 103151, 103152, 103153, 103154, 103155, 103156, 103157, 103158, 103159, 103160, 103161, 103162, 103163, 103164, 103165, 103166, 103167, 103168, 103169, 103170, 103171, 103172, 103173, 103174, 103175, 103176, 103177, 103178, 103179, 103180, 103181, 103182, 103183, 103184, 103185, 103186, 103187, 103188, 103189, 103190, 103191, 103192, 103193, 103194, 103195, 103196, 103197, 103198, 103199, 103200, 103201, 103202, 103203, 103204, 103205, 103206, 103207, 103208, 103209, 103210, 103211, 103212, 103213, 103214, 103215, 103216, 103217, 103218, 103219, 103220, 103221, 103222, 103223, 103224, 103225, 103226, 103227, 103228, 103229, 103230, 103231, 103232, 103233, 103234, 103235, 103236, 103237, 103238, 103239, 103240, 103241, 103242, 103243, 103244, 103245, 103246, 103247, 103248, 103249, 103250, 103251, 103252, 103253, 103254, 103255, 103256, 103257, 103258, 103259, 103260, 103261, 103262, 103263, 103264, 103265, 103266, 103267, 103268, 103269, 103270, 103271, 103272, 103273, 103274, 103275, 103276, 103277, 103278, 103279, 103280, 103281, 103282, 103283, 103284, 103285, 103286, 103287, 103288, 103289, 103290, 103291, 103292, 103293, 103294, 103295, 103296, 103297, 103298, 103299, 103300, 103301, 103302, 103303, 103304, 103305, 103306, 103307, 103308, 103309, 103310, 103311, 103312, 103313, 103314, 103315, 103316, 103317, 103318, 103319, 103320, 103321, 103322, 103323, 103324, 103325, 103326, 103327, 103329, 103330, 103331, 103332, 103333, 103334, 103335, 103337, 103338, 103339, 103340, 103341, 103342, 103343, 103344, 103346, 103348, 103349, 103350, 103351, 103352, 103353, 103354, 103355, 103356, 103357, 103358, 103359, 103360, 103361, 103362, 103363, 103364, 103365, 103366, 103367, 103368, 103369, 103370, 103371, 103372, 103373, 103374, 103375, 103376, 103377, 103378, 103379, 103380, 103381, 103382, 103383, 103384, 103385, 103386, 103387, 103388, 103389, 103390, 103391, 103392, 103393, 103394, 103395, 103396, 103397, 103398, 103399, 103400, 103401, 103402, 103403, 103404, 103405, 103406, 103407, 103408, 103409, 103410, 103411, 103412, 103413, 103414, 103415, 103416, 103417, 103418, 103419, 103420, 103421, 103422, 103423, 103424, 103425, 103426, 103427, 103428, 103429, 103430, 103431, 103432, 103433, 103434, 103435, 103436, 103437, 103438, 103439, 103440, 103441, 103442, 103444, 103445, 103446, 103447, 103448, 103449, 103450, 103451, 103452, 103453, 103454, 103455, 103456, 103457, 103458, 103459, 103460, 103461, 103462, 103463, 103464, 103465, 103466, 103467, 103468, 103469, 103470, 103471, 103472, 103473, 103474, 103475, 103476, 103477, 103478, 103479, 103480, 103481, 103482, 103483, 103484, 103485, 103486, 103487, 103488, 103489, 103490, 103491, 103492, 103493, 103494, 103495, 103496, 103497, 103498, 103499, 103500, 103501, 103502, 103503, 103504, 103505, 103506, 103507, 103508, 103509, 103510, 103511, 103512, 103513, 103514, 103515, 103516, 103517, 103518, 103519, 103520, 103521, 103522, 103523, 103524, 103525, 103526, 103527, 103528, 103529, 103530, 103531, 103532, 103533, 103534, 103535, 103536, 103537, 103538, 103539, 103540, 103541, 103542, 103543, 103544, 103545, 103546, 103547, 103548, 103549, 103550, 103551, 103552, 103553, 103554, 103555, 103556, 103557, 103558, 103559, 103560, 103561, 103562, 103563, 103564, 103565, 103566, 103567, 103568, 103569, 103570, 103571, 103572, 103573, 103574, 103575, 103576, 103577, 103578, 103579, 103580, 103581, 103582, 103583, 103584, 103585, 103586, 103587, 103588, 103589, 103590, 103591, 103592, 103593, 103594, 103595, 103596, 103597, 103598, 103599, 103600, 103601, 103602, 103603, 103604, 103605, 103606, 103607, 103608, 103609, 103610, 103611, 103612, 103613, 103614, 103615, 103616, 103617, 103618, 103619, 103620, 103621, 103622, 103623, 103624, 103625, 103626, 103627, 103628, 103629, 103630, 103631, 103632, 103633, 103634, 103635, 103636, 103637, 103638, 103639, 103640, 103641, 103642, 103643, 103644, 103645, 103646, 103647, 103648, 103649, 103650, 103652, 103653, 103654, 103655, 103656, 103657, 103658, 103659, 103660, 103661, 103662, 103663, 103664, 103665, 103666, 103667, 103668, 103669, 103670, 103671, 103672, 103673, 103674, 103675, 103676, 103677, 103678, 103679, 103680, 103681, 103682, 103683, 103684, 103685, 103686, 103687, 103688, 103689, 103690, 103691, 103692, 103693, 103694, 103695, 103696, 103697, 103698, 103699, 103700, 103701, 103702, 103703, 103704, 103705, 103706, 103707, 103708, 103709, 103710, 103711, 103712, 103713, 103714, 103715, 103716, 103717, 103718, 103719, 103720, 103721, 103722, 103723, 103724, 103725, 103726, 103727, 103728, 103729, 103730, 103731, 103732, 103733, 103734, 103735, 103736, 103737, 103738, 103739, 103740, 103741, 103742, 103743, 103744, 103745, 103746, 103747, 103748, 103749, 103751, 103753, 103754, 103755, 103756, 103757, 103758, 103759, 103760, 103761, 103762, 103763, 103764, 103765, 103766, 103767, 103768, 103769, 103770, 103771, 103772, 103773, 103774, 103775, 103776, 103777, 103778, 103779, 103780, 103781, 103782, 103783, 103784, 103785, 103786, 103787, 103788, 103789, 103790, 103791, 103792, 103793, 103794, 103795, 103796, 103797, 103798, 103799, 103800, 103801, 103802, 103803, 103804, 103805, 103806, 103807, 103808, 103809, 103810, 103811, 103812, 103813, 103814, 103815, 103816, 103817, 103818, 103819, 103820, 103821, 103822, 103823, 103824, 103825, 103827, 103828, 103829, 103830, 103831, 103832, 103833, 103834, 103835, 103836, 103837, 103838, 103839, 103840, 103841, 103842, 103843, 103844, 103845, 103846, 103847, 103848, 103849, 103850, 103851, 103852, 103853, 103854, 103855, 103856, 103857, 103858, 103859, 103860, 103861, 103862, 103863, 103864, 103865, 103866, 103867, 103868, 103869, 103870, 103871, 103872, 103873, 103874, 103875, 103876, 103877, 103878, 103879, 103880, 103881, 103882, 103883, 103884, 103885, 103886, 103887, 103888, 103889, 103890, 103891, 103892, 103893, 103894, 103895, 103896, 103897, 103898, 103899, 103900, 103901, 103902, 103903, 103904, 103905, 103906, 103907, 103908, 103909, 103910, 103911, 103912, 103913, 103914, 103915, 103916, 103917, 103918, 103919, 103920, 103921, 103922, 103923, 103924, 103925, 103926, 103927, 103928, 103929, 103930, 103931, 103932, 103933, 103934, 103935, 103936, 103937, 103938, 103939, 103940, 103941, 103942, 103943, 103944, 103945, 103946, 103947, 103948, 103949, 103950, 103951, 103952, 103953, 103954, 103955, 103956, 103957, 103958, 103959, 103960, 103961, 103962, 103963, 103964, 103965, 103966, 103967, 103968, 103969, 103970, 103971, 103972, 103973, 103974, 103975, 103976, 103977, 103978, 103979, 103980, 103981, 103982, 103983, 103984, 103986, 103987, 103988, 103989, 103990, 103991, 103992, 103993, 103994, 103995, 103996, 103997, 103998, 103999, 104000, 104001, 104002, 104003, 104004, 104005, 104006, 104007, 104008, 104009, 104010, 104011, 104012, 104013, 104014, 104015, 104016, 104017, 104018, 104019, 104020, 104021, 104022, 104023, 104024, 104025, 104026, 104027, 104028, 104029, 104030, 104031, 104032, 104033, 104034, 104035, 104036, 104037, 104038, 104039, 104040, 104041, 104042, 104043, 104044, 104045, 104046, 104047, 104048, 104049, 104050, 104051, 104052, 104053, 104054, 104055, 104056, 104057, 104058, 104059, 104060, 104061, 104062, 104063, 104064, 104065, 104066, 104067, 104068, 104069, 104070, 104071, 104072, 104073, 104074, 104075, 104076, 104077, 104078, 104079, 104080, 104081, 104082, 104083, 104084, 104085, 104086, 104087, 104088, 104089, 104090, 104091, 104092, 104093, 104095, 104096, 104097, 104098, 104099, 104100, 104101, 104102, 104103, 104104, 104105, 104106, 104107, 104108, 104109, 104110, 104111, 104112, 104113, 104114, 104115, 104116, 104117, 104118, 104119, 104120, 104121, 104123, 104124, 104125, 104126, 104127, 104128, 104129, 104130, 104131, 104132, 104133, 104134, 104135, 104136, 104137, 104138, 104139, 104140, 104141, 104142, 104143, 104144, 104145, 104146, 104147, 104148, 104149, 104150, 104151, 104152, 104153, 104154, 104155, 104156, 104157, 104158, 104159, 104160, 104161, 104162, 104163, 104164, 104165, 104166, 104167, 104168, 104169, 104170, 104171, 104172, 104173, 104174, 104175, 104176, 104177, 104178, 104179, 104180, 104181, 104182, 104183, 104184, 104185, 104186, 104187, 104188, 104189, 104190, 104191, 104192, 104193, 104194, 104195, 104196, 104197, 104198, 104199, 104200, 104201, 104202, 104203, 104204, 104205, 104206, 104207, 104209, 104210, 104211, 104212, 104213, 104214, 104215, 104216, 104217, 104218, 104219, 104220, 104221, 104222, 104223, 104224, 104225, 104226, 104227, 104228, 104229, 104230, 104231, 104232, 104233, 104234, 104235, 104236, 104237, 104238, 104239, 104240, 104241, 104242, 104243, 104244, 104245, 104246, 104247, 104248, 104249, 104250, 104251, 104252, 104253, 104254, 104255, 104256, 104257, 104258, 104259, 104260, 104261, 104262, 104263, 104264, 104265, 104266, 104267, 104268, 104269, 104270, 104271, 104272, 104273, 104274, 104275, 104276, 104277, 104278, 104279, 104280, 104281, 104282, 104283, 104284, 104285, 104286, 104287, 104288, 104289, 104290, 104291, 104292, 104293, 104294, 104295, 104296, 104297, 104298, 104299, 104300, 104301, 104302, 104303, 104304, 104305, 104306, 104307, 104308, 104309, 104310, 104311, 104312, 104313, 104314, 104315, 104316, 104317, 104318, 104319, 104320, 104321, 104322, 104323, 104324, 104325, 104326, 104327, 104328, 104329, 104330, 104331, 104332, 104333, 104334, 104335, 104336, 104337, 104338, 104339, 104340, 104341, 104342, 104343, 104344, 104345, 104346, 104347, 104348, 104349, 104350, 104351, 104352, 104353, 104354, 104355, 104356, 104357, 104358, 104359, 104360, 104361, 104362, 104363, 104364, 104365, 104366, 104367, 104368, 104369, 104370, 104371, 104372, 104373, 104374, 104375, 104377, 104378, 104379, 104380, 104381, 104382, 104383, 104384, 104385, 104386, 104387, 104388, 104389, 104390, 104391, 104392, 104393, 104394, 104395, 104396, 104397, 104398, 104399, 104400, 104401, 104402, 104403, 104404, 104405, 104406, 104407, 104408, 104409, 104410);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted.",
+ "verified_live": {
+  "by": "S776n night run (the 12:12Z firing of 2026-12-05), through the Supabase connector",
+  "before": {
+   "at": "2026-12-05T12:15Z",
+   "course_outcomes": 90193,
+   "flagged_listed_by_sister_college": 0
+  },
+  "after": {
+   "at": "2026-12-05T12:20Z",
+   "course_outcomes": 91756,
+   "flagged_listed_by_sister_college": 1556,
+   "select": "select count(*), count(*) filter (where flags::text like '%listed_by_sister_college%') from course_outcomes",
+   "flagged_by_college": {
+    "Moreno Valley College": {
+     "slo": 409,
+     "objective": 409
+    },
+    "Norco College": {
+     "slo": 339,
+     "objective": 323
+    },
+    "Riverside City College": {
+     "slo": 38,
+     "objective": 38
+    }
+   }
+  },
+  "against_the_dry_run": "The dry run filed 1,572 flagged rows; 1,556 inserted. The other 16 (SLO rows: Moreno Valley BUS 24, CAT 30, CIS 14B, CIS 834 to 839, GUI 845, 847A, 847B, 848, PDS 814, 815; Riverside City POLS 20) were kept: the college already holds the same block, unflagged, from read 38318152644.",
+  "unflagged_inserted": "7 SLO rows of read 43532407553 under the colleges the outline prints, blocks the table lacked: a second version beside read 38318152644's at BIO 19 (all three colleges) and Norco CRP 477C; a first SLO row at Norco ACC 40 and ACC 68 and Moreno Valley GEG 5. 1,556 + 7 = 1,563 inserted; 90,193 + 1,563 = 91,756.",
+  "undo": "the rollback line above (1,563 ids); course_outcomes_delete_by_flag('listed_by_sister_college') takes the 1,556 flagged rows only"
+ }
+}
