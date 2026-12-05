@@ -252,8 +252,10 @@ try:
         dry.main()
     am = json.load(open(os.path.join(dry.OUT_DIR, "alias_map.json"), encoding="utf-8"))
     applied = {e["old"] for e in am["ruled"]["applied"] if e["plan_id"] == plan["plan_id"]}
+    # Scoped to this plan: a later ruled plan holds its own entries (exhibit-common-titles-2026-12-04 holds one).
+    own_held = [h for h in am["ruled"]["held"] if h["plan_id"] == plan["plan_id"]]
     check("the dry run applies every plan entry and holds none (committed files)",
-          applied == olds and not am["ruled"]["held"], am["ruled"]["held"][:2])
+          applied == olds and not own_held, own_held[:2])
     moved = dict(am["renames"])
     moved.update(am["merges"])
     check("each entry is a rename or merge in the alias map, onto its plan title",
@@ -263,8 +265,11 @@ try:
                                                fold_issuer.family_titles(dry.FAMILIES))
     check("hold_family_folds holds no ruled rename: its target is the member's own title, never the family title",
           not held and not applied & {h["old"] for h in am["held_family"]})
+    # A later ruled plan may rename one of these titles (Sam's Exhibits production filing of 2026-12-04 turns the dash
+    # in "ASE C1 or G1 — ..." into a colon); its family tag then rides the rename, so it leaves the held set.
+    later = {e["old"] for e in am["ruled"]["applied"] if e["plan_id"] != plan["plan_id"]}
     check("Sam's folds on the titles the plan leaves alone stay held as family tags",
-          {h["old"] for h in am["held_family"]} >= {TRUCK, MASTER, OR_L3} | ANY_ONE)
+          {h["old"] for h in am["held_family"]} >= ({TRUCK, MASTER, OR_L3} | ANY_ONE) - later)
     # Sam re-pointed this one on 2026-11-17 (the overlay the 2026-11-18 apply synced): from the family title to its own
     # member title. The overlay is the record: held as a family tag while it names the family, a rename onto his title
     # once it names a member.

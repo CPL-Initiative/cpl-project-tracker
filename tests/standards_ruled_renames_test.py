@@ -68,8 +68,8 @@ check("the standards plan loads beside Sheet 181's, each id once",
       ids.count(PLAN_ID) == 1 and ids.count("sheet181-2026-11-12") == 1 and len(ids) == len(set(ids)))
 # An apply dispatched with an empty only_plan carries every committed plan, so a plan file lands only on purpose: the
 # next ruled plan adds its id here (tests/standards_2_ruled_renames_test.py checks the same list).
-check("the committed ruled plans are exactly Sheet 181's, the two standards plans and the slash-to-and plan",
-      sorted(ids) == sorted(["sheet181-2026-11-12", PLAN_ID, "standards-2-2026-11-12", "slash-to-and-2026-11-18"]), ids)
+check("the committed ruled plans are exactly Sheet 181's, the two standards plans, the slash-to-and plan and the exhibit common titles plan",
+      sorted(ids) == sorted(["sheet181-2026-11-12", PLAN_ID, "standards-2-2026-11-12", "slash-to-and-2026-11-18", "exhibit-common-titles-2026-12-04"]), ids)
 plan = next(p for p in plans if p["plan_id"] == PLAN_ID)
 check("the plan names Sam's words, the memory row and who decided",
       '"A, C as recommended"' in plan["ruling"] and "sam-ic-exhibits-go-to-cert-title-2026-11-11" in plan["ruling"]
@@ -184,7 +184,7 @@ try:
     moved = dict(am["renames"], **am["merges"])
     check("--only-plan plans exactly the four entries, apply-safe, none held",
           moved == {e["old"]: e["new"] for e in E} and set(am["renames"]) == {e["old"] for e in E if e["kind"] == "rename"}
-          and am["summary"]["apply_safe"] is True and not am["ruled"]["held"] and am["only_plan"] == PLAN_ID)
+          and am["summary"]["apply_safe"] is True and not [h for h in am["ruled"]["held"] if h["plan_id"] == PLAN_ID] and am["only_plan"] == PLAN_ID)
     check("every other rename and merge is deferred, none of the four", am["deferred"] and not {d["old"] for d in am["deferred"]} & olds)
     ip = am["issuer_preview"]
     check("the one fold group keeps the college as issuer (rule 2b), no conflict, no exception",

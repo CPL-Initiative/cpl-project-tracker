@@ -68,8 +68,8 @@ NEWS = {n for _, n in EXPECT}
 # ── 1. the frozen plan ──────────────────────────────────────────────────────────────────────────────────
 plans = ruled_renames.load()
 ids = [p["plan_id"] for p in plans]
-check("the committed ruled plans are exactly Sheet 181's, the two standards plans and the slash-to-and plan",
-      sorted(ids) == sorted(["sheet181-2026-11-12", PLAN1, PLAN_ID, "slash-to-and-2026-11-18"]), ids)
+check("the committed ruled plans are exactly Sheet 181's, the two standards plans, the slash-to-and plan and the exhibit common titles plan",
+      sorted(ids) == sorted(["sheet181-2026-11-12", PLAN1, PLAN_ID, "slash-to-and-2026-11-18", "exhibit-common-titles-2026-12-04"]), ids)
 plan = next(p for p in plans if p["plan_id"] == PLAN_ID)
 plan1 = next(p for p in plans if p["plan_id"] == PLAN1)
 check("the plan names Sam's saves, ruling A's principle and its memory row, and who carried it out",
@@ -215,9 +215,9 @@ try:
     am = json.load(open(os.path.join(work, "dry", "alias_map.json"), encoding="utf-8"))
     check("--only-plan plans exactly the seven renames, apply-safe, none held",
           am["renames"] == dict(EXPECT) and not am["merges"] and am["summary"]["apply_safe"] is True
-          and not am["ruled"]["held"] and am["only_plan"] == PLAN_ID,
+          and not [h for h in am["ruled"]["held"] if h["plan_id"] == PLAN_ID] and am["only_plan"] == PLAN_ID,
           {"renames": sorted(set(am["renames"].items()) ^ set(EXPECT))[:4], "merges": len(am["merges"]),
-           "apply_safe": am["summary"].get("apply_safe"), "held": am["ruled"]["held"][:3]})
+           "apply_safe": am["summary"].get("apply_safe"), "held": [h for h in am["ruled"]["held"] if h["plan_id"] == PLAN_ID][:3]})
     check("every other rename and merge waits, none of the seven", not {d["old"] for d in am["deferred"]} & olds)
     check("no fold group, so no issuer decision", am["issuer_preview"] == {})
     check("the eight restored titles stay held as emptied, planned nowhere",

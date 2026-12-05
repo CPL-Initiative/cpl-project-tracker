@@ -1,0 +1,49 @@
+{
+ "_about": "The Review cards (kb/exhibits_review.json, main at e3b44591) whose proposed common title is a title_today of title_changes.csv: their exhibits show that title as c, so each takes the row's final_title through the CER's own save, a `_UNCLASSIFIED::<raw>` unified_title_assignment row (kb/migrations/2026-12-05_s776_exhibit_held_card_titles.sql), which the nightly CER sync and fold carry into kb/unified_titles.json. G0032 is COBIx's step 3; the First Aid and Automotive cards are the newer exhibits Sam ruled take the final title too (2026-12-04 5:17 PM PT); the Health and Wellness card is counted under its title in Sam's file.",
+ "cards": [
+  {
+   "raw": "Adult and Pediatric First Aid/CPR/AED Certificate",
+   "exhibits": [
+    "MAPICI-AAPF-1-001"
+   ],
+   "proposed_today": "First Aid, CPR, and AED Certification",
+   "final_title": "First Aid, CPR, and AED",
+   "group_id": "G0008",
+   "card_step": "Proposed",
+   "card_why": "the classifier is unsure (0.70)"
+  },
+  {
+   "raw": "Hazardous Waste & Emergency Response",
+   "exhibits": [
+    "MAPMM-HW&E-1-001"
+   ],
+   "proposed_today": "Hazardous Waste Operations and Emergency Response",
+   "final_title": "Hazardous Waste Operations and Emergency Response (HAZWOPER)",
+   "group_id": "G0032",
+   "card_step": "Proposed",
+   "card_why": "the classifier is unsure (0.65)"
+  },
+  {
+   "raw": "Health & Wellness Military",
+   "exhibits": [
+    "MAPMM-H&WM-1-001"
+   ],
+   "proposed_today": "Personal Health and Wellness (Military)",
+   "final_title": "Personal Health and Wellness",
+   "group_id": "G0012",
+   "card_step": "Proposed",
+   "card_why": "the classifier is unsure (0.80)"
+  },
+  {
+   "raw": "Intermediate Auto MLR I & Advanced Auto MLR II (Formerly Auto MLR I & II) - Santa Ana High School",
+   "exhibits": [
+    "MAPCXH-IAMI-1-001"
+   ],
+   "proposed_today": "Automotive Maintenance & Light Repair",
+   "final_title": "Automotive Maintenance and Light Repair",
+   "group_id": "G0338",
+   "card_step": "Proposed",
+   "card_why": "the classifier is unsure (0.72)"
+  }
+ ]
+}
