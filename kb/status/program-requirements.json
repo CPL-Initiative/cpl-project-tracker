@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-04T13:37:36Z",
-  "session": 773,
-  "moniker": "SkyPotoroo",
+  "written_at": "2026-12-05T01:36:26Z",
+  "session": 775,
+  "moniker": "SkyQuokka",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_774_handoff.md",
+  "handoff": "docs/session_776_handoff.md",
   "next_step": {
-    "title": "Find why a capture drops its pins",
-    "text": "Before more paid reads, read why an item 1 capture keeps few of the page pins it is handed (167 of 246 missing at the item 1 colleges, measured on #4179; most are programs with no closed course list), and land #4179's account of every pin once its review clears. Hunt rows are rechecked on Dec 9."
+    "title": "Let the lookup take the pin",
+    "text": "The title-and-award lookup does not look at a capture's pins, so 146 pins for programs with no closed course list stay unread. The night routine owns that follow-up, with a second reader and its own self-recall test, before more item 1 paid reads. Its hunt row is rechecked on Dec 8."
   },
   "calls": [
     {
@@ -337,6 +337,10 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-05T01:36:00Z",
+      "text": "No harvest data moved in Sam's session 775. The pin follow-up stays with the night routine so the lane has one writer. Today's headline: 15,777 of 20,282 active programs have a complete record, at 118 colleges."
+    },
     {
       "at": "2026-12-04T02:45:00Z",
       "text": "The program display rebuild ran on main (run 47251765331) after the noncredit chip's second part merged (4148, 4153): 19,182 of 19,344 statements written, 162 with no live row. Cabrillo's two accounting programs both show their exam credit now."
@@ -1440,10 +1444,10 @@
   "next_run": {
     "name": "CPL Queue",
     "every_hours": 1,
-    "at": "2026-12-04T14:12:00Z"
+    "at": "2026-12-05T06:12:00Z"
   },
   "harvest": {
-    "day": "2026-12-04",
+    "day": "2026-12-05",
     "gaps": 2927,
     "parts": {
       "links": {
