@@ -89,7 +89,7 @@ check("load: an always() upload-artifact step keeps $RUNNER_TEMP/receipts/, afte
       and "${{ github.run_id }}" in LSTEPS[up[0]]["with"].get("name", ""), up and LSTEPS[up[0]])
 rcrun = LSTEPS[rc[0]]["run"] if rc else ""
 check("load: a refused push to cor-wave/<wave> pushes the receipt commit to cor-wave-receipts/<wave>-<run>",
-      'if git push -q origin "HEAD:refs/heads/cor-wave/$WAVE"; then' in rcrun
+      'if [ -z "${MERGED_PR:-}" ] && git push -q origin "HEAD:refs/heads/cor-wave/$WAVE"; then' in rcrun
       and 'fallback="cor-wave-receipts/$WAVE-$GITHUB_RUN_ID"' in rcrun
       and 'git push -q origin "HEAD:refs/heads/$fallback"' in rcrun
       and 'echo "RECEIPT_BRANCH=$fallback" >> "$GITHUB_ENV"' in rcrun)
@@ -125,11 +125,22 @@ check("load: the intake and the standing test run before the load step",
 check("load: takes only grok_ read files from head_sha, as data, before the intake runs; never checks the branch "
       "out before the load",
       "grep -E '^kb/course_outcomes/grok_[a-z0-9_]+/read_[0-9]+_p[0-9]+of[0-9]+\\.json$'" in load
-      and 'git show "$HEAD_SHA:$f" > "$f"' in load
+      and 'git show "$SRC:$f" > "$f"' in load and 'SRC="$HEAD_SHA"' in load
       and step_index("load", lambda s: "git show" in (s.get("run") or ""))
       < step_index("load", lambda s: "cor_drop_intake.py" in (s.get("run") or ""))
       and step_index("load", lambda s: "git checkout" in (s.get("run") or "")) > li_)
 check("load: the files must be the drop's", "filecmp.cmp" in load)
+check("load, merged first (Dec 3 rule): with the branch gone, the merged PR whose head was head_sha gives the merge commit "
+      "on main; refs/pull/<n>/head must name head_sha; receipts go to cor-wave-receipts/<wave>-<run>, never back to the branch",
+      'git ls-remote --exit-code --heads origin "refs/heads/cor-wave/$WAVE"' in load
+      and 'commits/$HEAD_SHA/pulls' in load and ".merged_at != null" in load
+      and 'git fetch -q --depth=1 origin "refs/pull/$number/head"' in load
+      and 'compare/$src...main' in load and 'echo "MERGED_PR=$number" >> "$GITHUB_ENV"' in load
+      and 'git checkout -q -f -B "cor-wave-receipts/$WAVE-$GITHUB_RUN_ID" "$SRC"' in load
+      and '[ -z "${MERGED_PR:-}" ] && git push -q origin "HEAD:refs/heads/cor-wave/$WAVE"' in load
+      and 'number="${MERGED_PR:-}"' in load)
+check("dry: a refused or existing pull request ends the create step green with a notice (Actions may not open PRs here)",
+      "if ! gh pr create" in dry and "::notice::No pull request opened" in dry)
 lstep = JOBS["load"]["steps"][li]
 check("load: the service key is read at the load step alone; each folder loads without --dry; the first error stops it",
       lstep.get("env", {}).get("SUPABASE_SERVICE_KEY") == "${{ secrets.SUPABASE_SERVICE_KEY }}"

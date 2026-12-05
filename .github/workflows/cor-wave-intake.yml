@@ -23,6 +23,10 @@ name: COR wave intake
 #   head_sha: kb/receipts/course_outcomes_grok_<slug>_<load run>.json, keyed by this load's GITHUB_RUN_ID (the
 #   loader's --run), a failed batch's receipt too. It adds the counts and each receipt's undo line to the pull request
 #   body and writes the cor-wave-intake status on the receipt commit. It never merges.
+#   Merge first, load from main (Sam, 2026-12-03, branch_policy's Dec 3 section): when the wave PR has already merged
+#   and cor-wave/<wave> is gone, the load finds the merged pull request whose head was head_sha (refs/pull/<n>/head must
+#   still name it), takes the read files from its merge commit on main, and pushes the receipt commit to
+#   cor-wave-receipts/<wave>-<run> on top of that commit instead (Actions may not open a PR here; COBIx opens it).
 on:
   workflow_dispatch:
     inputs:
@@ -195,8 +199,13 @@ jobs:
             echo "\`kb/receipts/course_outcomes_grok_<slug>_<load run>.json\`, keyed by the load's GITHUB_RUN_ID, each with"
             echo "its undo line below, and writes the same status on it. The workflow never merges."
           } > "$RUNNER_TEMP/body.md"
-          gh pr create -R "$GITHUB_REPOSITORY" --base main --head "$BRANCH" \
-            --title "COR wave $WAVE (data)" --body-file "$RUNNER_TEMP/body.md"
+          # Actions may not open a pull request in this repository ("GitHub Actions is not permitted to create or approve
+          # pull requests"), and the setting stays off: COBIx opens it from the pushed branch. A refusal, or a PR that
+          # already exists, ends this step green with a notice.
+          if ! gh pr create -R "$GITHUB_REPOSITORY" --base main --head "$BRANCH" \
+              --title "COR wave $WAVE (data)" --body-file "$RUNNER_TEMP/body.md"; then
+            echo "::notice::No pull request opened for $BRANCH (it exists, or Actions may not open one here). COBIx opens it from the branch."
+          fi
 
   load:
     if: inputs.mode == 'load'
@@ -230,19 +239,42 @@ jobs:
           python-version: '3.12'
 
       - name: Take the wave's read files from head_sha as data, and only those
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          git fetch -q --depth=1 origin "refs/heads/cor-wave/$WAVE"
-          got=$(git rev-parse FETCH_HEAD)
-          [ "$got" = "$HEAD_SHA" ] || { echo "cor-wave/$WAVE is at $got, not head_sha $HEAD_SHA: nothing loads"; exit 1; }
-          git ls-tree -r --name-only "$HEAD_SHA" -- kb/course_outcomes \
+          SRC="$HEAD_SHA"
+          if git ls-remote --exit-code --heads origin "refs/heads/cor-wave/$WAVE" >/dev/null; then
+            git fetch -q --depth=1 origin "refs/heads/cor-wave/$WAVE"
+            got=$(git rev-parse FETCH_HEAD)
+            [ "$got" = "$HEAD_SHA" ] || { echo "cor-wave/$WAVE is at $got, not head_sha $HEAD_SHA: nothing loads"; exit 1; }
+          else
+            # Merged first (the Dec 3 rule): the branch auto-deleted. The merged PR whose head was head_sha names the
+            # merge commit on main, and the read files come from there.
+            pr=$(gh api "repos/$GITHUB_REPOSITORY/commits/$HEAD_SHA/pulls" \
+                   --jq "[.[] | select(.head.ref == \"cor-wave/$WAVE\" and .base.ref == \"main\" and .merged_at != null)][0] | \"\(.number) \(.merge_commit_sha)\"")
+            read -r number src <<<"$pr"
+            [[ "${number:-}" =~ ^[0-9]+$ && "${src:-}" =~ ^[0-9a-f]{40}$ ]] \
+              || { echo "cor-wave/$WAVE is gone and no merged pull request from it has head $HEAD_SHA: nothing loads"; exit 1; }
+            git fetch -q --depth=1 origin "refs/pull/$number/head"
+            [ "$(git rev-parse FETCH_HEAD)" = "$HEAD_SHA" ] \
+              || { echo "pull request #$number's head is not $HEAD_SHA: nothing loads"; exit 1; }
+            on_main=$(gh api "repos/$GITHUB_REPOSITORY/compare/$src...main" --jq .status)
+            case "$on_main" in ahead|identical) ;; *) echo "merge commit $src is not on main ($on_main): nothing loads"; exit 1 ;; esac
+            git fetch -q --depth=1 origin "$src"
+            SRC="$src"
+            echo "MERGED_PR=$number" >> "$GITHUB_ENV"
+            echo "pull request #$number merged as $src on main; the read files come from there"
+          fi
+          echo "SRC=$SRC" >> "$GITHUB_ENV"
+          git ls-tree -r --name-only "$SRC" -- kb/course_outcomes \
             | grep -E '^kb/course_outcomes/grok_[a-z0-9_]+/read_[0-9]+_p[0-9]+of[0-9]+\.json$' > "$RUNNER_TEMP/reads.txt" || true
           [ -s "$RUNNER_TEMP/reads.txt" ] || { echo "head_sha holds no grok_ read file"; exit 1; }
           while read -r f; do
             mkdir -p "$(dirname "$f")"
-            git show "$HEAD_SHA:$f" > "$f"
+            git show "$SRC:$f" > "$f"
           done < "$RUNNER_TEMP/reads.txt"
-          echo "$(wc -l < "$RUNNER_TEMP/reads.txt") read file(s) taken from $HEAD_SHA; every script is main's ($GITHUB_SHA)"
+          echo "$(wc -l < "$RUNNER_TEMP/reads.txt") read file(s) taken from $SRC; every script is main's ($GITHUB_SHA)"
 
       - name: Intake check again, and the files are the drop's
         run: |
@@ -289,7 +321,11 @@ jobs:
           ls kb/receipts/course_outcomes_grok_*_"$GITHUB_RUN_ID".json >/dev/null 2>&1 || { echo "No receipt."; exit 0; }
           mkdir -p "$RUNNER_TEMP/receipts"
           cp kb/receipts/course_outcomes_grok_*_"$GITHUB_RUN_ID".json "$RUNNER_TEMP/receipts/"
-          git checkout -q -f -B "cor-wave/$WAVE" "$HEAD_SHA"
+          if [ -n "${MERGED_PR:-}" ]; then
+            git checkout -q -f -B "cor-wave-receipts/$WAVE-$GITHUB_RUN_ID" "$SRC"
+          else
+            git checkout -q -f -B "cor-wave/$WAVE" "$HEAD_SHA"
+          fi
           cp "$RUNNER_TEMP"/receipts/*.json kb/receipts/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -297,11 +333,12 @@ jobs:
           git commit -q -m "Receipts: COR wave $WAVE load (run $GITHUB_RUN_ID), receipts only, after $HEAD_SHA"
           # A plain push: if the branch moved past head_sha, it refuses. The receipt commit then goes to its own branch,
           # cor-wave-receipts/<wave>-<run>, which the PR body names, and the receipts also stay in this run's artifact.
-          if git push -q origin "HEAD:refs/heads/cor-wave/$WAVE"; then
+          # Merged first, the receipts go to their own branch: a push to cor-wave/<wave> would bring the deleted branch back.
+          if [ -z "${MERGED_PR:-}" ] && git push -q origin "HEAD:refs/heads/cor-wave/$WAVE"; then
             echo "RECEIPT_HEAD=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
           else
             fallback="cor-wave-receipts/$WAVE-$GITHUB_RUN_ID"
-            echo "the push to cor-wave/$WAVE was refused; pushing the receipt commit to $fallback"
+            echo "pushing the receipt commit to $fallback (the wave PR merged first, or the push to cor-wave/$WAVE was refused)"
             git push -q origin "HEAD:refs/heads/$fallback"
             echo "RECEIPT_BRANCH=$fallback" >> "$GITHUB_ENV"
             echo "RECEIPT_COMMIT=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
@@ -324,7 +361,8 @@ jobs:
         run: |
           set -euo pipefail
           ls "$RUNNER_TEMP"/receipts/course_outcomes_grok_*_"$GITHUB_RUN_ID".json >/dev/null 2>&1 || { echo "No receipt to report."; exit 0; }
-          number=$(gh pr list -R "$GITHUB_REPOSITORY" --head "cor-wave/$WAVE" --base main --state open \
+          number="${MERGED_PR:-}"
+          [ -n "$number" ] || number=$(gh pr list -R "$GITHUB_REPOSITORY" --head "cor-wave/$WAVE" --base main --state open \
             --json number,isCrossRepository --jq '[.[] | select(.isCrossRepository == false)][0].number // empty')
           [ -n "$number" ] || { echo "no open pull request for cor-wave/$WAVE"; exit 1; }
           python3 - "$GITHUB_RUN_ID" "$RUNNER_TEMP/receipts" > "$RUNNER_TEMP/load.md" <<'PY'
