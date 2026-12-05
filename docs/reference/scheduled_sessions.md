@@ -89,6 +89,16 @@ skip, the standing block, and ends with its own `Spend:` line and counts line. *
 
 ## At the start
 
+**Step 0, before anything else: one queue run at a time (COBIx relay, 2026-12-05).** The 1:12 AM PT run was still
+working (waiting on an approval prompt) when the 2:12 AM PT run started on the same PRs. So a firing first runs
+`python3 scripts/queue_lock.py acquire "<session name> <start time>"`. Exit 3 means another queue run is active (its
+lock is younger than 90 minutes): post nothing, change nothing, and end with the line it prints. A lock older than 90
+minutes is stale; the script takes it over and prints so, and the run says so in its first message. The run's last
+step, on every path (an early end or a failure included), is `python3 scripts/queue_lock.py release "<session name>"`.
+**A run never waits on an approval prompt:** a step that needs Sam's approval (a SQL query, for one) is skipped, its
+exact command goes in the handoff for Sam's morning, and the run finishes the rest so the lock is released. The lock is
+the branch `claude/queue-lock`, moved and never deleted.
+
 **A night run never takes the next number while a session holds the current one (Sam, 2026-12-02, 5:44 AM PT,
 relayed by COBIx).** Read what a firing can see: the open PRs, `main`'s commits since the newest handoff, and the
 `claude/s<N>-*` branches pushed since it (a firing has no `list_sessions`). Two cases:

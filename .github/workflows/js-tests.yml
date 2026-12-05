@@ -454,6 +454,10 @@ jobs:
       - name: Plain words for Sam (insider terms defined or gone)
         if: matrix.shard == 3
         run: python3 tests/plain_words_for_sam_test.py
+      # One scheduled queue run at a time (COBIx relay, 2026-12-05): the lock on claude/queue-lock.
+      - name: Queue run overlap guard
+        if: matrix.shard == 3
+        run: python3 tests/queue_lock_test.py
       # A failed live-metrics scrape turns the daily run red (S601, #2890 item 1): the
       # scrape checks HTTP 200 and logs an ::error, and the last step fails the run.
       - name: Daily scrape fails loudly
