@@ -2,9 +2,14 @@
 """Exhibits production filing, note 2 of 3: the common exhibit subjects, loaded as deltas only.
 
 Sam approved the Exhibits production filing on 2026-12-04 at 5:03 PM PT. Note 1 (the common titles) is live
-(#4206, #4208), so this file is keyed by the FINAL common title:
-kb/reference/exhibits_production_2026-12-04/common_subjects.csv, one row per exhibit group
-(group_id, title, final_subject_code, final_subject_title, source, exhibit_count).
+(#4206, #4208), so this file is keyed by the FINAL common title. The Dec 4 file,
+kb/reference/exhibits_production_2026-12-04/common_subjects.csv (2,460 groups), loaded live on 2026-12-05 (receipt
+kb/exhibit_subject_out/production/saved_2026-12-05T16-05-38Z.json) and stays as the record of that load.
+The loader now reads Sam's Dec 5 workbook (saved 8:24 AM PT):
+kb/reference/exhibits_production_2026-12-05/common_subjects.csv, one row per exhibit group (group_id, title,
+final_subject_code, final_subject_title, source, exhibit_count, fold_set; fold_set is not read). It is a superset of
+the Dec 4 file: 206 new groups (127 "Sam (accepted Exhibits guess)", 79 "Sam") and one changed code (Game Design
+Advanced, COMP to ITIS). Rows already written compare equal and are left alone.
 
 WHERE THE SUBJECT LIVES. The Common SUBJ of a credential is the kb_curation row `subj_override` (with its words in
 `subj_source`) on `_CREDENTIAL_REVIEW::<title>`, which credential_reference.js and the Exhibits List (listSubj in
@@ -14,14 +19,20 @@ no title, no discipline_override, no local subject code, no kb file that carries
 WHAT IS WRITTEN. Only the deltas.
   - source "existing": never written. Preview and save compare each to the live subj_override (or, with none
     stored, the subject the Catalog reads from the committed articulations) and list every mismatch.
-  - source "Sam", "Exhibits 60+", "Exhibits 90+": subj_override = final_subject_code and subj_source = the
+  - source "Sam", "Sam (accepted Exhibits guess)", "Exhibits 60+", "Exhibits 90+": subj_override = final_subject_code and subj_source = the
     filing's words (SOURCE_WORDS). A title with no live subject takes an INSERT. A title whose live subject
     differs takes a guarded UPDATE whose before-image the receipt holds. A live subject equal to the filing's
     is left as it stands.
-  - A person's save is never overwritten when it is newer than the ruling (reviewed after CUTOFF, 2026-12-05
-    01:03Z, Dec 4 5:03 PM PT): a newer word wins, and the title is skipped and listed. A guess (60+ or 90+)
-    never overwrites a person's save of any date; only Sam's own word does. A person is any reviewer_email
-    that is not a procedure cohort (`...@bot`), as kb_curation's reviewer_label reads it.
+  - A person's save is never overwritten when it is newer than the ruling: a newer word wins, and the title is
+    skipped and listed. The ruling is the filing that carries the title's Sam row. A "Sam" row the Dec 4 file
+    already holds (the same group_id with the same code, DEC4_CSV_PATH) is Dec 4's word: CUTOFF, 2026-12-05
+    01:03Z (Dec 4 5:03 PM PT), and the Dec 4 words. Any other "Sam" row (a new group, or Game Design Advanced,
+    whose code changed) is Dec 5's word: CUTOFF_DEC5, 2026-12-05T16:24Z (Dec 5 8:24 AM PT, Sam's workbook), and
+    the Dec 5 words. A person's save older than its cutoff yields to Sam's word.
+  - A guess (60+ or 90+) and "Sam (accepted Exhibits guess)" never overwrite a person's save of any date: Sam
+    accepted the guess without seeing a competing save, so only Sam's own typed word does. A person is any
+    reviewer_email that is not a procedure cohort (`...@bot`), as kb_curation's reviewer_label reads it.
+  - Every skipped title is listed under the one hunt row, HELD_HUNT_ROW, in the preview and the receipt.
   - The key is the title, never group_id. A title holding " | " is not a key and is skipped (all are
     "existing"). A title the file gives two different codes in two groups is HELD whole and listed: the
     set is detected, and refused unless it is exactly HELD_TITLES.
@@ -62,7 +73,8 @@ import _exhibit_subject_fill as FILL  # noqa: E402  (the reader, the key, the fi
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-CSV_PATH = os.path.join(HERE, "reference", "exhibits_production_2026-12-04", "common_subjects.csv")
+CSV_PATH = os.path.join(HERE, "reference", "exhibits_production_2026-12-05", "common_subjects.csv")
+DEC4_CSV_PATH = os.path.join(HERE, "reference", "exhibits_production_2026-12-04", "common_subjects.csv")
 PICK_LIST = os.path.join(HERE, "discipline_canonical_subj4.json")
 CREDREF = os.path.join(ROOT, "credential_reference_data.js")
 OUT_DIR = os.path.join(HERE, "exhibit_subject_out", "production")
@@ -73,14 +85,19 @@ FIELD_SOURCE = FILL.FIELD_SOURCE
 FIELDS = (FIELD_SUBJ, FIELD_SOURCE)
 COHORT = "exhibit-common-subjects-s776@bot"
 CUTOFF = "2026-12-05T01:03:00Z"          # Dec 4 2026 5:03 PM PT, the ruling
+CUTOFF_DEC5 = "2026-12-05T16:24:00Z"     # Dec 5 2026 8:24 AM PT, Sam's workbook
 EXISTING = "existing"
+ACCEPTED = "Sam (accepted Exhibits guess)"
 SOURCE_WORDS = {
     "Sam": "Sam, Exhibits production filing Dec 4, 2026",
+    ACCEPTED: "Sam accepted an Exhibits guess, Exhibits production filing Dec 5, 2026",
     "Exhibits 60+": "Exhibits guess at 60+",
     "Exhibits 90+": "Exhibits guess at 90+",
 }
-GUESSES = {"Exhibits 60+", "Exhibits 90+"}
-PRECEDENCE = ("Sam", "Exhibits 90+", "Exhibits 60+")   # one title in two delta groups takes the first
+SAM_DEC5_WORDS = "Sam, Exhibits production filing Dec 5, 2026"
+CUTOFFS = {"Dec 4": CUTOFF, "Dec 5": CUTOFF_DEC5}
+GUESSES = {"Exhibits 60+", "Exhibits 90+", ACCEPTED}   # never overwrite a person's save of any date
+PRECEDENCE = ("Sam", ACCEPTED, "Exhibits 90+", "Exhibits 60+")   # one title in two delta groups takes the first
 HELD_TITLES = {
     "Blueprint Reading 1",
     "Emergency Medical Technician",
@@ -93,9 +110,10 @@ HELD_TITLES = {
 # six titles with two codes and every title where a guess meets a person's saved subject.
 HELD_HUNT_ROW = "hunt-exhibits-subject-held-dec4-filing"
 PRIVATE_KIND = "exhibit_common_subjects_before"
-RULING = ("Sam approved the Exhibits production filing on 2026-12-04 at 5:03 PM PT; note 2 of 3 loads the common "
-          "exhibit subjects as deltas only (Sam, Exhibits 60+, Exhibits 90+); existing subjects are compared, "
-          "never written; a person's save newer than the ruling wins")
+RULING = ("Sam approved the Exhibits production filing on 2026-12-04 at 5:03 PM PT and saved the Dec 5 workbook at "
+          "8:24 AM PT; note 2 of 3 loads the common exhibit subjects as deltas only (Sam, Sam (accepted Exhibits "
+          "guess), Exhibits 60+, Exhibits 90+); existing subjects are compared, never written; a person's save "
+          "newer than Sam's ruling wins, and a guess or an accepted guess never overwrites a person's save")
 
 
 # ── the committed inputs ────────────────────────────────────────────────────
@@ -146,9 +164,26 @@ def held_titles(rows):
     return {t for t, c in codes.items() if len(c) > 1}
 
 
-def targets(rows, pick):
+def dec4_sam(path=DEC4_CSV_PATH):
+    """The Dec 4 file's "Sam" rows as (group_id, code): Sam's Dec 4 word. Any other "Sam" row is his Dec 5 word."""
+    return {(r["group_id"], r["final_subject_code"]) for r in read_csv(path) if r["source"] == "Sam"}
+
+
+def filing_of(source, delta, dec4):
+    """Which filing's ruling a target carries: "Dec 5" for an accepted guess or a Sam row the Dec 4 file does not
+    hold; "Dec 4" otherwise (a Sam row it holds, and the 60+ and 90+ guesses, which are unchanged)."""
+    if source == ACCEPTED:
+        return "Dec 5"
+    if source == "Sam" and any((r["group_id"], r["final_subject_code"]) not in dec4
+                               for r in delta if r["source"] == "Sam"):
+        return "Dec 5"
+    return "Dec 4"
+
+
+def targets(rows, pick, dec4=None):
     """The titles to write, and what is skipped. Refuses a held set other than HELD_TITLES and a code
-    outside the Pick List."""
+    outside the Pick List. `dec4` is the Dec 4 file's Sam rows (dec4_sam()), read from disk when None."""
+    dec4 = dec4_sam() if dec4 is None else dec4
     held = held_titles(rows)
     if held != HELD_TITLES:
         raise SystemExit("REFUSING: the titles the file gives different codes are %s, not the six held titles %s"
@@ -177,8 +212,10 @@ def targets(rows, pick):
         code = delta[0]["final_subject_code"]
         if code not in pick:
             raise SystemExit("REFUSING: %s takes %s, which the Common Subjects Pick List does not hold" % (title, code))
-        out.append({"title": title, "code": code, "source": source, "subj_source": SOURCE_WORDS[source],
-                    "group_ids": [r["group_id"] for r in rs], "delta_rows": len(delta)})
+        filing = filing_of(source, delta, dec4)
+        words = SAM_DEC5_WORDS if (source == "Sam" and filing == "Dec 5") else SOURCE_WORDS[source]
+        out.append({"title": title, "code": code, "source": source, "subj_source": words, "filing": filing,
+                    "cutoff": CUTOFFS[filing], "group_ids": [r["group_id"] for r in rs], "delta_rows": len(delta)})
     held = defaultdict(list)
     for r in held_rows:
         held[r["title"]].append("%s=%s (%s)" % (r["group_id"], r["final_subject_code"], r["source"]))
@@ -205,9 +242,9 @@ def _when(stamp):
     return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
 
 
-def newer_than_ruling(row):
+def newer_than_ruling(row, cutoff=CUTOFF):
     d = _when((row or {}).get("reviewed_at"))
-    return bool(d and d > _when(CUTOFF))
+    return bool(d and d > _when(cutoff))
 
 
 def _sha(s):
@@ -240,11 +277,11 @@ def plan(t, live=None, catalog=None):
                             "saved_by": public_image(cur)["reviewer_label"]})
             continue
         newer = [f for f, r in ((FIELD_SUBJ, cur), (FIELD_SOURCE, src)) if r is not None and is_person(r)
-                 and newer_than_ruling(r)]
+                 and newer_than_ruling(r, x.get("cutoff", CUTOFF))]
         saved = (cur or {}).get("value")
         if newer:
             skipped.append(dict(x, why="a person saved this title's subject after the ruling; the newer word wins",
-                                file_code=x["code"], saved_code=saved, live=public_image(cur)))
+                                file_code=x["code"], saved_code=saved, hunt_row=HELD_HUNT_ROW, live=public_image(cur)))
             continue
         if cur is not None and x["source"] in GUESSES and is_person(cur):
             skipped.append(dict(x, why="a person's saved subject; a guess never overwrites it", file_code=x["code"],
@@ -360,7 +397,7 @@ def save(p, t, cur, storage=None, run_id="", now=None, out_dir=OUT_DIR, index_pa
         private = _store_private(people, "exhibit_common_subjects_before_%s.json" % ts, storage, run_id, now,
                                  index_path=index_path, out=out)
     receipt = {"table": "kb_curation", "mode": "save", "at": ts, "run_id": run_id, "ruling": RULING,
-               "cohort": COHORT, "cutoff": CUTOFF, "fields": list(FIELDS),
+               "cohort": COHORT, "cutoff": CUTOFF, "cutoffs": CUTOFFS, "fields": list(FIELDS),
                "csv": os.path.relpath(CSV_PATH, ROOT),
                "undo": "dispatch exhibit-common-subjects-load.yml with mode=undo receipt=%s (python3 "
                        "kb/_exhibit_common_subjects_load.py --undo %s)" % (os.path.basename(path), os.path.basename(path)),
@@ -475,10 +512,13 @@ def undo(cur, receipt_path=None, storage=None, now=None, out_dir=OUT_DIR, index_
 def describe(t, p, mode, out=print):
     by_src = Counter(o["source"] for o in p["ops"])
     by_act = Counter(o["action"] for o in p["ops"])
+    by_filing = Counter(o.get("filing") for o in p["ops"] if o["source"] == "Sam")
     out("common subjects (note 2 of 3): %d title(s) to write (%s; %s), %d already as filed, %d skipped%s"
         % (len(p["ops"]), ", ".join("%s %d" % (s, by_src.get(s, 0)) for s in PRECEDENCE),
            ", ".join("%s %d" % (a, by_act.get(a, 0)) for a in ("insert", "update")), len(p["already"]),
            len(p["skipped"]), {"on": "", "preview": " (preview: nothing written)"}.get(mode, " (offline plan, no live read)")))
+    out("  Sam's word by filing: Dec 4 %d (cutoff %s), Dec 5 %d (cutoff %s)"
+        % (by_filing.get("Dec 4", 0), CUTOFF, by_filing.get("Dec 5", 0), CUTOFF_DEC5))
     out("  held titles (%d, every row skipped; hunt row %s): %s" % (len(t["held"]), HELD_HUNT_ROW, "; ".join(
         "%s (%s)" % (h["title"], ", ".join(h["groups"])) for h in t["held"])))
     out("  titles with ' | ' skipped (not keys): %d" % len(t["pipe"]))
@@ -519,7 +559,7 @@ def run(mode=None, key=None, cur=None, storage=None, rows=None, pick=None, catal
     if mode == "preview":
         path = os.path.join(out_dir, "preview_%s.json" % _ts(now))
         _write_json(path, {"mode": "preview", "at": _ts(now), "run_id": run_id, "cohort": COHORT, "cutoff": CUTOFF,
-                           "ops": _public_ops(p["ops"]), "already": p["already"], "skipped": p["skipped"],
+                           "cutoffs": CUTOFFS, "ops": _public_ops(p["ops"]), "already": p["already"], "skipped": p["skipped"],
                            "compare_existing": p["compare"], "held": t["held"], "held_hunt_row": HELD_HUNT_ROW,
                            "not_in_catalog": t["not_in_catalog"], "pipe_skipped": t["pipe"]})
         res["report"] = path

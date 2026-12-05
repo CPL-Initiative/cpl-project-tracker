@@ -1,9 +1,13 @@
 name: Exhibit common subjects load (Exhibits production, note 2 of 3)
 
-# Loads the Exhibits production filing's common exhibit subjects (Sam approved the filing 2026-12-04, 5:03 PM PT)
-# into kb_curation as subj_override and subj_source on _CREDENTIAL_REVIEW::<final common title>, deltas only:
-# the "Sam", "Exhibits 60+" and "Exhibits 90+" rows of kb/reference/exhibits_production_2026-12-04/common_subjects.csv.
-# The "existing" rows are compared with the live value and listed, never written. Loader and rules:
+# Loads the Exhibits production filing's common exhibit subjects (Sam approved the filing 2026-12-04, 5:03 PM PT;
+# his Dec 5 workbook was saved 8:24 AM PT) into kb_curation as subj_override and subj_source on
+# _CREDENTIAL_REVIEW::<final common title>, deltas only: the "Sam", "Sam (accepted Exhibits guess)", "Exhibits 60+"
+# and "Exhibits 90+" rows of kb/reference/exhibits_production_2026-12-05/common_subjects.csv. That file is a superset
+# of kb/reference/exhibits_production_2026-12-04/common_subjects.csv, which loaded live on 2026-12-05 (receipt
+# saved_2026-12-05T16-05-38Z.json) and stays as its record; rows already written compare equal and are left alone.
+# A Sam row new on Dec 5 yields to a person's save after 2026-12-05T16:24Z; an accepted guess never overwrites a
+# person's save. The "existing" rows are compared with the live value and listed, never written. Loader and rules:
 # kb/_exhibit_common_subjects_load.py; guard: tests/exhibit_common_subjects_load_test.py.
 #
 # workflow_dispatch only, from main, after the PR that adds it merges; no schedule.

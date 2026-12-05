@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """The Exhibits production filing's common subjects load, note 2 of 3 (kb/_exhibit_common_subjects_load.py).
-Sam approved the filing 2026-12-04, 5:03 PM PT.
+Sam approved the filing 2026-12-04, 5:03 PM PT; his Dec 5 workbook was saved 8:24 AM PT.
 
 What has to stay true:
-  - the committed CSV has 2,460 rows and no duplicate group_id;
-  - the plan over the committed CSV writes exactly the delta rows (Sam, Exhibits 60+, Exhibits 90+), fewer the
+  - the Dec 4 CSV (the record of the first load) has 2,460 rows and no duplicate group_id;
+  - the plan over the Dec 4 CSV writes exactly the delta rows (Sam, Exhibits 60+, Exhibits 90+), fewer the
     held titles' rows; none for an "existing" row, a held title or a " | " title; the held set is detected and
     equals the six named titles;
   - every written code is in the Common Subjects Pick List, and a code outside it is refused;
@@ -15,6 +15,13 @@ What has to stay true:
   - --undo deletes what was inserted and restores each before-image, holding out a row changed since;
   - the committed kb files that carry local subject codes are byte-identical before and after a preview;
   - the workflow is dispatch-only, preview by default, and writes only from main.
+The Dec 5 file (the loader's CSV_PATH):
+  - 2,666 rows; 453 titles to write; the held six and the 17 " | " titles as on Dec 4; unknown sources refuse;
+  - against a live state holding the Dec 4 load (rebuilt from its committed receipt), the written rows compare
+    equal and stay untouched: 206 inserts (127 accepted guesses, 79 Sam) and one guarded update, Game Design
+    Advanced, COMP to ITIS, with its before-image;
+  - a Dec 5 Sam row yields to a person's save after 2026-12-05T16:24Z and overrides one before it; a Dec 4 Sam
+    row keeps the Dec 4 cutoff; an accepted guess never overwrites a person's save of any date.
 Run from the repo root: python3 tests/exhibit_common_subjects_load_test.py
 """
 import copy
@@ -100,10 +107,10 @@ def row(title, field, value, who, when):
             "reviewed_at": when}
 
 
-# ── the committed CSV ───────────────────────────────────────────────────────
-ROWS = L.read_csv()
+# ── the Dec 4 CSV, the record of the first load ─────────────────────────────
+ROWS = L.read_csv(L.DEC4_CSV_PATH)
 PICK = L.pick_list()
-check("the committed CSV has 2,460 rows", len(ROWS) == 2460)
+check("the Dec 4 CSV has 2,460 rows", len(ROWS) == 2460)
 check("no duplicate group_id", len({r["group_id"] for r in ROWS}) == len(ROWS))
 check("no carriage return or stray space survives the read",
       not any("\r" in v or v != v.strip() for r in ROWS for v in r.values()))
@@ -283,6 +290,7 @@ check("an existing title is never written", not P4["ops"])
 # ── a preview run leaves the committed kb files byte-identical ──────────────
 WATCH = ["kb/discipline_canonical_subj4.json", "kb/reference/subject_discipline_map.json", "kb/exhibits_adoption.json",
          "credential_reference_data.js", "kb/reference/exhibits_production_2026-12-04/common_subjects.csv",
+         "kb/reference/exhibits_production_2026-12-05/common_subjects.csv",
          "kb/exhibit_subject_out/worklist.json"]
 
 
@@ -295,7 +303,8 @@ was = digest()
 with tempfile.TemporaryDirectory() as tmp:
     cur4 = FakeCuration()
     r = L.run("preview", cur=cur4, out_dir=tmp, out=lambda *_: None)
-    check("a preview plans 247 titles and writes no row", r["planned"] == 247 and not cur4.calls and not cur4.rows)
+    check("a preview reads the Dec 5 file, plans 453 titles and writes no row",
+          r["planned"] == 453 and not cur4.calls and not cur4.rows)
     check("a preview files only its report", os.listdir(tmp) == [os.path.basename(r["report"])])
 check("the kb files that carry local subject codes are byte-identical after a preview", digest() == was)
 
@@ -322,6 +331,146 @@ check("the hunt row is the Dec 4 filing hold, owned by Exhibits, rechecked 2026-
       and hunt[0]["owner"] == "Exhibits" and hunt[0]["recheck_on"] == "2026-12-12"
       and "guess" in hunt[0]["reason"] and "preview" in hunt[0]["reason"])
 check("the 16 the hunt row frees are the held titles' groups", sum(len(h["groups"]) for h in T["held"]) == 16)
+
+# ── the Dec 5 file ──────────────────────────────────────────────────────────
+check("the loader reads the Dec 5 file", L.CSV_PATH.endswith(os.path.join("exhibits_production_2026-12-05",
+                                                                           "common_subjects.csv")))
+ROWS5 = L.read_csv()
+check("the Dec 5 CSV has 2,666 rows and no duplicate group_id",
+      len(ROWS5) == 2666 and len({r["group_id"] for r in ROWS5}) == 2666)
+src5 = {}
+for r in ROWS5:
+    src5[r["source"]] = src5.get(r["source"], 0) + 1
+check("the Dec 5 sources are 2,210 existing, 234 Sam, 127 accepted guesses, 90 Exhibits 60+, 5 Exhibits 90+",
+      src5 == {"existing": 2210, "Sam": 234, L.ACCEPTED: 127, "Exhibits 60+": 90, "Exhibits 90+": 5}, src5)
+DEC4_BY_GID = {r["group_id"]: r for r in ROWS}
+NEW5 = [r for r in ROWS5 if r["group_id"] not in DEC4_BY_GID]
+check("the Dec 5 file holds every Dec 4 group and adds 206", len(ROWS5) - len(NEW5) == len(ROWS) and len(NEW5) == 206)
+T5 = L.targets(ROWS5, PICK)
+check("the Dec 5 plan has 453 titles to write", len(T5["targets"]) == 453)
+check("the Dec 5 held set is the same six", {h["title"] for h in T5["held"]} == L.HELD_TITLES
+      and sum(len(h["groups"]) for h in T5["held"]) == 16)
+check("the Dec 5 plan skips the same 17 ' | ' titles",
+      len(T5["pipe"]) == 17 and sorted(p["title"] for p in T5["pipe"]) == sorted(p["title"] for p in T["pipe"]))
+check("every Dec 5 target code is in the Pick List", all(x["code"] in PICK for x in T5["targets"]))
+by5 = {x["title"]: x for x in T5["targets"]}
+new_titles = {r["title"] for r in NEW5}
+check("the 206 new groups are 206 new titles, none of them a Dec 4 target",
+      len(new_titles) == 206 and not (new_titles & tt) and new_titles <= set(by5))
+check("the new titles are 127 accepted guesses and 79 Sam",
+      sorted(by5[t]["source"] for t in new_titles).count(L.ACCEPTED) == 127
+      and sorted(by5[t]["source"] for t in new_titles).count("Sam") == 79)
+check("a new Sam title is Dec 5's word, with the Dec 5 cutoff and words",
+      all(by5[t]["filing"] == "Dec 5" and by5[t]["cutoff"] == "2026-12-05T16:24:00Z"
+          and by5[t]["subj_source"] == "Sam, Exhibits production filing Dec 5, 2026"
+          for t in new_titles if by5[t]["source"] == "Sam"))
+check("an accepted guess carries its own words",
+      all(by5[t]["subj_source"] == "Sam accepted an Exhibits guess, Exhibits production filing Dec 5, 2026"
+          for t in new_titles if by5[t]["source"] == L.ACCEPTED))
+gda = by5["Game Design Advanced"]
+check("Game Design Advanced is Sam's Dec 5 word, ITIS",
+      gda["code"] == "ITIS" and gda["source"] == "Sam" and gda["filing"] == "Dec 5")
+dec4_targets = [x for x in T5["targets"] if x["title"] in tt]
+check("every other Dec 4 target keeps its Dec 4 code, filing, cutoff and words",
+      len(dec4_targets) == 247 and all(
+          (by5[x["title"]]["code"], by5[x["title"]]["source"], by5[x["title"]]["filing"], by5[x["title"]]["cutoff"],
+           by5[x["title"]]["subj_source"]) == (x["code"], x["source"], "Dec 4", L.CUTOFF, x["subj_source"])
+          for x in T["targets"] if x["title"] != "Game Design Advanced"))
+check("the Dec 4 file alone still yields 247 targets, all Dec 4",
+      len(L.targets(ROWS, PICK)["targets"]) == 247 and all(x["filing"] == "Dec 4" for x in T["targets"]))
+P5 = L.plan(T5, {}, {})
+check("with nothing live, the Dec 5 plan inserts 453 titles, 906 rows",
+      len(P5["ops"]) == 453 and all(o["action"] == "insert" for o in P5["ops"])
+      and sum(len(o["rows"]) for o in P5["ops"]) == 906)
+NIC5 = L.not_in_catalog(T5, L.catalog_titles())
+check("every new Dec 5 title is already known to the Catalog", [x["title"] for x in NIC5] == [x["title"] for x in NIC])
+
+# Unknown source labels still refuse.
+for label in ("Sam (typed)", "Exhibits 70+", "sam"):
+    bad = copy.deepcopy(ROWS5)
+    next(r for r in bad if r["source"] == L.ACCEPTED)["source"] = label
+    try:
+        L.targets(bad, PICK)
+        check("an unknown source %r is refused" % label, False)
+    except SystemExit as ex:
+        check("an unknown source %r is refused" % label, "unknown source" in str(ex))
+
+# ── against a live state that already holds the Dec 4 load ──────────────────
+RECEIPT4 = os.path.join(ROOT, "kb", "exhibit_subject_out", "production", "saved_2026-12-05T16-05-38Z.json")
+rec4 = json.load(open(RECEIPT4, encoding="utf-8"))
+live4 = []
+for o in rec4["ops"]:
+    for r in o["rows"]:
+        if r["result"] == "written":
+            live4.append(row(o["title"], r["field"], r["value"], L.COHORT, rec4["written_at"]))
+for x in rec4["already"]:       # the 15 the Dec 4 load found already as filed, each saved by a procedure cohort
+    live4.append(row(x["title"], "subj_override", x["code"], x["saved_by"], "2026-11-01T00:00:00+00:00"))
+check("the Dec 4 receipt rebuilds 464 written rows and 15 already as filed",
+      sum(1 for r in live4 if r["reviewer_email"] == L.COHORT) == 464 and len(rec4["already"]) == 15
+      and all(x["saved_by"].endswith("@bot") for x in rec4["already"]))
+cur5 = FakeCuration(live4)
+before5 = copy.deepcopy(cur5.rows)
+PL = L.plan(T5, cur5.subjects(), {})
+ins = [o for o in PL["ops"] if o["action"] == "insert"]
+upd = [o for o in PL["ops"] if o["action"] == "update"]
+check("against the Dec 4 load: 206 inserts, 127 accepted guesses and 79 Sam",
+      len(ins) == 206 and sum(o["source"] == L.ACCEPTED for o in ins) == 127
+      and sum(o["source"] == "Sam" for o in ins) == 79 and {o["title"] for o in ins} == new_titles)
+check("against the Dec 4 load: one update, Game Design Advanced, COMP to ITIS, its before-image the cohort's COMP",
+      [o["title"] for o in upd] == ["Game Design Advanced"]
+      and upd[0]["rows"][0]["before"]["value"] == "COMP" and upd[0]["rows"][0]["value"] == "ITIS"
+      and upd[0]["rows"][0]["before"]["reviewer_email"] == L.COHORT
+      and upd[0]["rows"][1]["value"] == "Sam, Exhibits production filing Dec 5, 2026")
+check("against the Dec 4 load: the other 246 targets compare equal, nothing skipped",
+      len(PL["already"]) == 246 and not PL["skipped"])
+with tempfile.TemporaryDirectory() as tmp:
+    res5 = L.save(PL, T5, cur5, storage=None, run_id="5", out_dir=tmp, out=lambda *_: None)
+    rec5 = json.load(open(res5["receipt"], encoding="utf-8"))
+    check("the Dec 5 save writes 414 rows (206 x 2 inserted, 2 updated), receipt naming both cutoffs",
+          res5["written"] == 414 and rec5["cutoffs"] == {"Dec 4": L.CUTOFF, "Dec 5": "2026-12-05T16:24:00Z"})
+gk = L.KEY_PREFIX + "Game Design Advanced"
+changed5 = {k for k in set(cur5.rows) | set(before5) if cur5.rows.get(k) != before5.get(k)}
+check("every row the Dec 4 load wrote stays untouched but Game Design Advanced's two",
+      all(cur5.rows[k] == v for k, v in before5.items() if k[0] != gk)
+      and {k for k in changed5 if k in before5} == {(gk, "subj_override"), (gk, "subj_source")})
+check("only subj_override and subj_source are written", {k[1] for k in changed5} == set(L.FIELDS))
+
+# ── the cutoff for a Dec 5 Sam row, and an accepted guess over a person's save ──
+s5 = next(by5[t] for t in sorted(new_titles) if by5[t]["source"] == "Sam")
+s4 = next(x for x in T5["targets"] if x["source"] == "Sam" and x["filing"] == "Dec 4")
+ag = [by5[t] for t in sorted(new_titles) if by5[t]["source"] == L.ACCEPTED][:3]
+
+
+def one(x, live_row):
+    pl = L.plan(dict(T5, targets=[x], existing=[]), FakeCuration([live_row]).subjects(), {})
+    return pl["ops"][0]["action"] if pl["ops"] else ("skipped", pl["skipped"][0])
+
+
+# A person's save between the Dec 4 ruling and Sam's Dec 5 workbook: older than his Dec 5 word.
+mid = "2026-12-05T16:00:00+00:00"
+late = "2026-12-05T16:30:00+00:00"
+check("a Dec 5 Sam row overrides a person's save before 16:24Z (here 16:00Z)",
+      one(s5, row(s5["title"], "subj_override", other(s5), person, mid)) == "update")
+got = one(s5, row(s5["title"], "subj_override", other(s5), person, late))
+check("a Dec 5 Sam row yields to a person's save after 16:24Z (here 16:30Z), skipped under the hunt row",
+      got[0] == "skipped" and "after the ruling" in got[1]["why"] and got[1]["hunt_row"] == L.HELD_HUNT_ROW
+      and got[1]["saved_code"] == other(s5))
+got = one(s4, row(s4["title"], "subj_override", other(s4), person, mid))
+check("a Dec 4 Sam row keeps the Dec 4 cutoff: a person's save at 16:00Z Dec 5 wins",
+      got[0] == "skipped" and "after the ruling" in got[1]["why"])
+for when in ("2026-10-01T00:00:00+00:00", mid, late):
+    got = one(ag[0], row(ag[0]["title"], "subj_override", other(ag[0]), person, when))
+    check("an accepted guess never overwrites a person's save at %s" % when,
+          got[0] == "skipped" and got[1]["hunt_row"] == L.HELD_HUNT_ROW and got[1]["file_code"] == ag[0]["code"])
+check("an accepted guess replaces a procedure cohort's different subject",
+      one(ag[1], row(ag[1]["title"], "subj_override", other(ag[1]), "exhibit-subject-s638@bot", late)) == "update")
+lines5 = []
+pl5 = L.plan(dict(T5, targets=[ag[2]], existing=[]),
+             FakeCuration([row(ag[2]["title"], "subj_override", other(ag[2]), person, late)]).subjects(), {})
+L.describe(dict(T5, targets=[ag[2]]), pl5, "preview", out=lines5.append)
+check("the preview lists an accepted guess held by a person's save, with both codes and the hunt row",
+      any(ag[2]["title"] in ln and ag[2]["code"] in ln and other(ag[2]) in ln and L.HELD_HUNT_ROW in ln
+          for ln in lines5))
 
 # ── the workflow ────────────────────────────────────────────────────────────
 wf = open(os.path.join(ROOT, ".github", "workflows", "exhibit-common-subjects-load.yml"), encoding="utf-8").read()
