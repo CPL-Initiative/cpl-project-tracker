@@ -93,8 +93,9 @@ ruled plan `kb/cred_rename_plans/2026-12-04_exhibit_common_titles.json`; apply r
    the 19 rows; `listCip` in `exhibits.js` reads `cip_override` first, then the derived sector (no gate, no filter);
    report, never apply, the 11 existing-value differences (G0451, G1043, G1044, G1046, G1047, G1206, G1208, G2312,
    G1905, G1924, G1925); never write TOP. A new write surface: map it in `kb/governance_surface_map.json` (Rule 10 a3).
-7. **Sam's call to surface:** *Automotive Maintenance & Light Repair*'s issuer: his saved Santiago HS against the new
-   key's Summit HS; the page shows Summit.
+7. **Sam's call to surface:** *Automotive Maintenance & Light Repair*'s issuer. Both saves are map@rccd.edu's, not
+   Sam's (live read S776): Santiago HS on the old key at 2026-07-08 21:43:03Z, Summit HS on the new key at 21:43:15Z.
+   The later save shows (Summit). Ask which school is meant.
 8. **Other lanes, unchanged since S775:** `repo-size` NEXT 2 (recheck 2026-12-11); `commons` (Butte's report-ID probe);
    `program-requirements-harvest` is the night routine's; `nc-learning-partners` NEXT (1) to (4); `common-subjects-reference` NEXT (2), the code-only titles with no recorded
    print form (Barstow ARTS, San Jose City ART, DANCE, MUSIC), waits on a person.
@@ -115,3 +116,15 @@ At sign-off S776 drops its PR subscriptions on #4210 and #4211, the 08:20Z check
 take it over) and the COBIx watcher (task b4t3n75xv). No artifact watch.
 
 Opening line: *Greetings, you are SkyNumbat (Session 777), see SkyPotoroo's handoff — `docs/session_777_handoff.md` — let's keep rolling with our queue.*
+
+**EMERGENCY CHECKPOINT ADDENDUM (S776, after this handoff was written).** Context ran out. #4211 (fixes-main) has a
+second commit b4d6e8ce8: CI found three more tests hidden behind the first red step. The cert-link builder had lost 32
+links to the renames; it is fixed at the source (kb/_build_exhibit_cert_links.py reads titles through
+credential_aliases) and kb/exhibit_cert_links.json is regenerated (278 links, none lost). Two returned titles are now
+acknowledged in kb/returned_titles_acknowledged.json, and kb/credential_title_moves.json is rebuilt.
+credential_catalog_widening_test and credential_title_resolver_test are updated. CI has NOT run on that head, and the
+full shard 4 Python list was not finished locally. **S777 item 1:** watch #4211's CI on b4d6e8ce8, fix any further
+hidden red the same way, and post the Ready line once `test` passes. Not refreshed: INDEX, To-Do feed, lessons. The
+S776 KB note should gain: "fix the generator (a hand table keyed by title), not only the test." The vault note is
+merged (CPLBrain #916). Let go: the #4211 and #4212 subscriptions and the check-in trig_01AdyX8HRgv36rtgXm1Ufgog. S777
+takes over the 08:20Z post-CER check (trig_01VUYxrc98tDbDKBGwN9RbmC).
