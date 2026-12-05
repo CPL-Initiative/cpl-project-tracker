@@ -1,7 +1,7 @@
 {
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, jobActs) over the committed files, on main after each merge. items is the list in the page's order; card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2026-12-05T03:44:19Z",
- "head": "20d78881d2ad0e1f1aec90a71cbefff3d391a367",
+ "generated_at": "2026-12-05T07:50:46Z",
+ "head": "84964cdd44ebaca728cec930207ecf34487d9574",
  "items": [
   {
    "id": "cor",
@@ -312,8 +312,8 @@
    "pillar": "Curate",
    "wave": false,
    "card": "credentials",
-   "metric": "7,272 credentials",
-   "n": 7272,
+   "metric": "7,268 credentials",
+   "n": 7268,
    "to": "#commons/card/credentials",
    "owner": "COBI",
    "recheck": "2026-12-09",
@@ -328,8 +328,8 @@
     "why": null
    },
    "sam_acted": [],
-   "prompt": "COBI, lightning round: job 10 of 14 on CPL Commons (Curate).\nJob: Industry credentials with no issuer-published skills.\nMetric: 7,272 credentials.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/card/credentials\nHow it was counted: the Credentials card: kb/reference/industry_credential_skills.json via kb/status/commons.json (221 of 7,493 with skills).\nStart with: The whole set.\nI can rule on: Little to rule on; this is collection work for issuer skills.\nHolds: Last in your Nov 20 curation order.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
-   "sweep_prompt": "COBI Credentials bot, sweep: job 10 of 14 on CPL Commons (Curate), Industry credentials with no issuer-published skills.\nState hash: 044ce1dc50fe04f2b3f9bd402c08e261839979e107fa53a5efd74632e4e21d59. If kb/status/priority_items.json carries a different hash for job skills when you start, the job moved; read the new item first.\nMetric: 7,272 credentials.\nNext need: Curate: needs action; Connect: waits on Curate.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/card/credentials\nYou may: write a packet for this job, and write a hunt row (the kb/status/collect_hunts.json row shape: college, kind, source, reason, what_is_unreachable, found_on, recheck_on, frees, owner) for each source you cannot read.\nYou may not: save a ruling or any curation, contact a college, sign in anywhere, or spend money. Each of those waits on a person.\nPacket shape (JSON): { \"job\": \"skills\", \"state_hash\": \"044ce1dc50fe04f2b3f9bd402c08e261839979e107fa53a5efd74632e4e21d59\", \"written\": <UTC time, Z>, \"bot\": \"Credentials\", \"items\": [{ \"item\": <the college, course, code or title>, \"evidence\": <a link or the quoted source>, \"proposal\": <what to load or change>, \"confidence\": <0-100> }], \"hunt_rows\": [<rows in the collect_hunts shape>], \"next_need\": <what is still open> }.\nHand the packet back; a person or a reviewed load files it.",
+   "prompt": "COBI, lightning round: job 10 of 14 on CPL Commons (Curate).\nJob: Industry credentials with no issuer-published skills.\nMetric: 7,268 credentials.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/card/credentials\nHow it was counted: the Credentials card: kb/reference/industry_credential_skills.json via kb/status/commons.json (221 of 7,489 with skills).\nStart with: The whole set.\nI can rule on: Little to rule on; this is collection work for issuer skills.\nHolds: Last in your Nov 20 curation order.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
+   "sweep_prompt": "COBI Credentials bot, sweep: job 10 of 14 on CPL Commons (Curate), Industry credentials with no issuer-published skills.\nState hash: 8877122179b5573768a97aa0f700bfdf71011d1d8ffe70b0d8a1442a2e50782b. If kb/status/priority_items.json carries a different hash for job skills when you start, the job moved; read the new item first.\nMetric: 7,268 credentials.\nNext need: Curate: needs action; Connect: waits on Curate.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/card/credentials\nYou may: write a packet for this job, and write a hunt row (the kb/status/collect_hunts.json row shape: college, kind, source, reason, what_is_unreachable, found_on, recheck_on, frees, owner) for each source you cannot read.\nYou may not: save a ruling or any curation, contact a college, sign in anywhere, or spend money. Each of those waits on a person.\nPacket shape (JSON): { \"job\": \"skills\", \"state_hash\": \"8877122179b5573768a97aa0f700bfdf71011d1d8ffe70b0d8a1442a2e50782b\", \"written\": <UTC time, Z>, \"bot\": \"Credentials\", \"items\": [{ \"item\": <the college, course, code or title>, \"evidence\": <a link or the quoted source>, \"proposal\": <what to load or change>, \"confidence\": <0-100> }], \"hunt_rows\": [<rows in the collect_hunts shape>], \"next_need\": <what is still open> }.\nHand the packet back; a person or a reviewed load files it.",
    "owner_bot": {
     "area": "Credentials",
     "id": "193e1ce6-e0b6-4a85-9564-0b6970ebd657"
@@ -340,7 +340,7 @@
      "id": "ff833fba-edf3-407b-a962-23c584262d2a"
     }
    ],
-   "state_hash": "044ce1dc50fe04f2b3f9bd402c08e261839979e107fa53a5efd74632e4e21d59",
+   "state_hash": "8877122179b5573768a97aa0f700bfdf71011d1d8ffe70b0d8a1442a2e50782b",
    "live_overlay": null
   },
   {
@@ -890,8 +890,8 @@
      "label": "Issuer-published skills",
      "metric": "industry_skills",
      "n": 221,
-     "of": 7493,
-     "value": "221 of 7493 industry credentials",
+     "of": 7489,
+     "value": "221 of 7489 industry credentials",
      "met": false
     },
     {
