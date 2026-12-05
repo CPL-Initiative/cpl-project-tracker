@@ -1313,3 +1313,17 @@ Verbatim from `docs/reference/lanes/cer-procedures.md`, compacted under the lane
 - **A sweep that proposes a move away from a person's own save asks him to repeat himself.** The 2026-11-13 Another look build held 6 cards, and every one was a title Sam had saved that afternoon: the sweep read the overlay's saved title as the current state and proposed the classifier's alternative against it. #3396 drops a move whose current title is a person's overlay save, keyed by the reviewer (a bot cohort's save still gets its card), so the sweep fell to 0 cards.
 - **The fold's revise lane needs the same test.** `_fold_unclassified.py` may supersede a human-reviewed title only with a person's row; a machine row never does. It moved 0 rows today, which is the point: the guard costs nothing until a fold tries it.
 - **The rule now lives in doctrine** (CLAUDE.md, *person-settled wins*, #3395): a person's save is terminal, keyed by raw title or record key so it survives re-id and rebuilds, and a machine reopens it only on new source evidence, never because a score or fold moved.
+
+## S775 (SkyQuokka, Sam's session, 2026-12-05): the subject fill resolves folded disciplines
+
+- **The miss:** `kb/reference/subject_discipline_map.json` names official MQ disciplines, folded alternates among them
+  (Theater Arts, Physical Education, Dietetics/Nutritional Science; 26 codes); the CSR keys the canonicals. The fill's
+  lookup missed every alternate without an error. #4200 resolves through `kb/_alias_canon.py`'s
+  `alternate_to_canonical()` when the CSR does not key the name: 4 more fills offline (three to THTR, one to FDNT), no
+  existing fill moved. KB note: `docs/kb-notes/methodology-a-reader-keyed-by-canonical-discipline-drops-folded-alternates.md`.
+- **Batch 2 was a rule fix, not a family.** Of the 368 worklist titles left, 349 have no signal at all (no college
+  course credited and no issuer family). The remaining issuers do not fit a family: UA Journeyperson votes HVAC 24
+  against PLMB 22, as IBEW does; DANTES/DSST, NCCER and IBO span disciplines. Reading what colleges credited a family's
+  titles to, before keeping the family, is the test that held (#4185 and now).
+- **The first nightly under the default had not run at checkpoint time:** run 47375828557 (2026-12-04T16:25Z) came
+  before #4184 went live at 17:30Z; the next is 2026-12-05T07:47Z, and the recount against 1,492 is owed after it.

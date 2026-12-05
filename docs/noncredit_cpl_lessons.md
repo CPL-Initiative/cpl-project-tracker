@@ -1,7 +1,7 @@
 ---
 title: Noncredit & Learning-Partner CPL — workstream lessons
 created: 2026-08-05
-updated: 2026-08-05
+updated: 2026-12-05
 tags: [lessons, noncredit, learning-partners, cpl, not-for-credit, adult-education, rop, high-school-articulation, apprenticeship]
 artifacts:
   - docs/noncredit_cpl_thinking.md
@@ -181,3 +181,10 @@ students can get credit now and which college could adopt an exhibit. The lane h
   day).
 - **MAP's public API shows its sandbox org.** CA MAP INITIATIVE COLLEGE (slug `CAMAP`) appears on two public exhibits;
   a page reading the API filters it until MAP removes it.
+
+## 2026-12-05 — SkyQuokka (S775): the four standalone noncredit institutions, re-measured
+
+- Live `chatbox_exhibits` (synced 2026-12-04 20:52Z): North Orange Continuing Education 0, San Diego College of
+  Continuing Education 0, Calbright College Non-Credit 0; Mt. San Antonio College 75, with no separate noncredit entity
+  in `map_colleges`. The gap stands. Filling it is data entry in MAP, which sessions cannot write, so it needs a named
+  person; none is named yet.

@@ -15,10 +15,11 @@ related:
 
 One per session, newest first. **Only the highest-numbered handoff is authoritative** — the rest are history.
 
-724 document(s).
+725 document(s).
 
 | N | Handoff | Created |
 |---|---|---|
+| 776 | [Session 776 handoff (from S775 SkyQuokka, 2026-12-05: the subject fill resolves folded disciplines, the header stamp wraps at 320px, Bakersfield ART named)](../session_776_handoff.md) | 2026-12-05 |
 | 775 | [Session 775 handoff (from S774 SkyBettong, 2026-12-04: Sam's four Dec 4 rulings carried out; HUMA C4 live, the nightly subject fill on, the history-rewrite workflow, CDC folded into the Commons)](../session_775_handoff.md) | 2026-12-04 |
 | 774 | [Session 774 handoff (from S773 SkyPotoroo, 2026-12-04: #4101 C-ID pattern folds merged, orphan gaps out, the 'nearly the same title' wording)](../session_774_handoff.md) | 2026-12-04 |
 | 773 | [Session 773 handoff (from S772 SkyQuokka, 2026-12-04: held Subjects codes live, noncredit chip B and C live, Sam's Teachout ruling, Ready-comment sweeps)](../session_773_handoff.md) | 2026-12-04 |

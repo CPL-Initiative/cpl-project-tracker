@@ -1124,3 +1124,13 @@ Riverside's Colleague is the only other schedule system on file; no other colleg
 - **A verbatim pasted note still meets `american_spelling`.** Put identifiers in code spans and write the prose
   American; the lint reads prose only.
 
+
+## S775 (SkyQuokka, Sam's session, 2026-12-05): the C3 reader misses
+
+- **Bakersfield ART (#4202):** Bakersfield's eLumen Courses view prints "Name - CODE", so "Art - ART" prints the title
+  and the code apart and the code-only guard dropped it. `("bakersfield", "ART")` joins `CODE_ONLY_ALLOW` in
+  `kb/_file_found_subject_titles.py`; Bakersfield names 90 of 90 codes, 0 not in catalog.
+- **Re-check a hunt row's premise before working it.** `hunt-subjects-reader-miss-marin-elumen` said Marin was read from
+  the 2024-25 PDF; the reader had read the 2026-27 eLumen catalog since 2026-11-25 (run 45630168042). The row left the
+  seeds with the Bakersfield one (160 to 158). Code-only titles with no recorded print form stay for a person: Barstow
+  ARTS, San Jose City ART, DANCE, MUSIC.
