@@ -2,7 +2,7 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 304,
+  "rows": 305,
   "frees": 50351,
   "frees_by_unit": {
    "CR rows": 31055,
@@ -10,7 +10,7 @@
    "colleges": 8,
    "courses": 50351,
    "credentials": 1107,
-   "other": 1409,
+   "other": 1425,
    "programs": 1736
   },
   "kinds": {
@@ -129,6 +129,10 @@
    "programs_named_holds": {
     "rows": 1,
     "frees": 17
+   },
+   "exhibit_subject_held_dec4_filing": {
+    "rows": 1,
+    "frees": 16
    },
    "programs_item1_pin_no_text": {
     "rows": 3,
@@ -3818,6 +3822,35 @@
    "rank": null,
    "what_is_unreachable": null,
    "note": "no owner suggested in the Programs check"
+  },
+  {
+   "area": "exhibits",
+   "id": "hunt-exhibits-subject-held-dec4-filing",
+   "key": "exhibit_subject_held_dec4_filing|hunt-exhibits-subject-held-dec4-filing",
+   "kind": "exhibit_subject_held_dec4_filing",
+   "college": "Statewide",
+   "source": "kb/reference/exhibits_production_2026-12-04/common_subjects.csv (the Exhibits production filing Sam approved 2026-12-04 5:03 PM PT); held by kb/_exhibit_common_subjects_load.py, whose preview and receipt list each held title",
+   "reason": "Exhibit title subject held from the Dec 4 filing. Two kinds: (1) six common exhibit titles carry two different Common SUBJ codes across their exhibit groups, and a title holds one subject, so the note 2 load writes no row for them; (2) a title where the filing's subject is an Exhibits 60+ or 90+ guess and a person has already saved a different subject: a guess never overwrites a person's save, so the load skips it. The count of the second kind is known only at the runner's preview (preview_<UTC>.json in kb/exhibit_subject_out/production/, which lists each with the person's saved code beside the filing's). A title leaves when it is split or given one code (kind 1), or when Exhibits accepts the person's code or loads the filing's in a follow-up (kind 2).",
+   "found_on": "2026-12-05",
+   "recheck_on": "2026-12-12",
+   "owner": "Exhibits",
+   "examples": [
+    "Blueprint Reading 1: G0451=CNST, G0452=DRAF",
+    "Emergency Medical Technician: G1026=EMST, G1027=FIRE, G1030=EMST",
+    "Engineering Design Graphics: G1043=ENGR, G1044=ENGT, G1045=ENGR, G1046=ENGR, G1047=ENGR"
+   ],
+   "frees": {
+    "n": 16,
+    "what": "exhibit groups"
+   },
+   "actions": [
+    "Split the title so each group keeps its own code, or pick one code for the title",
+    "For a guess over a person's save, keep the person's code or load the filing's in a follow-up",
+    "The note 2 load never writes a held title"
+   ],
+   "pillar": "Curate",
+   "from": "S776, Exhibits production note 2 (#4228)",
+   "what_is_unreachable": "exhibit title subject held from the Dec 4 filing"
   },
   {
    "area": "exhibits",
