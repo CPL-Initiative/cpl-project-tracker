@@ -1,15 +1,15 @@
 {
  "schema": 1,
  "_about": "The Exhibits tab's Review queue (kb/_build_exhibits_review.py): one record per title the CER procedures held, with its proposed canonical title and where that came from, its exhibits, where it is articulated and who could adopt it. Students per title are a reviewer-only read (exhibit_title_students).",
- "written_at": "2026-12-05T22:21:09Z",
+ "written_at": "2026-12-05T22:24:44Z",
  "sources": {
-  "procedures_run": "2026-12-05T22:21:02Z",
+  "procedures_run": "2026-12-05T22:24:38Z",
   "suggestions": "2026-12-04T20:56:37Z",
   "statewide": "2026-12-05T03:22:25",
   "audit": "2026-12-05T03:29:18+00:00",
   "assignments": {
    "read": "live",
-   "at": "2026-12-05T22:21:06Z",
+   "at": "2026-12-05T22:24:42Z",
    "decided": [
     "Adult and Pediatric First Aid/CPR/AED Certificate",
     "Hazardous Waste & Emergency Response",

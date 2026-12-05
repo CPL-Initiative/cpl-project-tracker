@@ -1,0 +1,693 @@
+{
+ "table": "kb_curation",
+ "mode": "save",
+ "at": "2026-12-05T22-24-41Z",
+ "run_id": "47576485845",
+ "ruling": "Sam Lee approved the Exhibits production filing on 2026-12-04 at 5:03 PM PT in the Exhibits chat: \"give this to cobix to put in production... let's get these curation booked\". Note 3 of 3, the common exhibit CIP assignments (cip_top.csv, 2,648 rows): only the 19 rows the Exhibits proposal set at 80+ are new; no TOP is part of the filing.",
+ "cohort": "exhibit-cip-s776@bot",
+ "fields": [
+  "cip_override",
+  "cip_source"
+ ],
+ "undo": "python3 kb/_exhibit_cip_fill.py --undo (one DELETE by the cohort and the two fields)",
+ "before": {
+  "_CREDENTIAL_REVIEW::Biotechnology 1": {
+   "cip_override": null,
+   "cip_source": null
+  },
+  "_CREDENTIAL_REVIEW::Carpenters Training Committee for Northern California Apprenticeship: CARP 707": {
+   "cip_override": null,
+   "cip_source": null
+  },
+  "_CREDENTIAL_REVIEW::Carpenters Training Committee for Northern California Apprenticeship: CARP 710": {
+   "cip_override": null,
+   "cip_source": null
+  },
+  "_CREDENTIAL_REVIEW::Carpenters Training Committee for Northern California Apprenticeship: CARP 713": {
+   "cip_override": null,
+   "cip_source": null
+  },
+  "_CREDENTIAL_REVIEW::Confined Space Awareness": {
+   "cip_override": null,
+   "cip_source": null
+  },
+  "_CREDENTIAL_REVIEW::CPR for Carpenters Apprentices": {
+   "cip_override": null,
+   "cip_source": null
+  },
+  "_CREDENTIAL_REVIEW::OSHA 10-hour Construction Training Course": {
+   "cip_override": null,
+   "cip_source": null
+  },
+  "_CREDENTIAL_REVIEW::Powered Industrial Truck (Forklift) Operator Certification": {
+   "cip_override": null,
+   "cip_source": null
+  },
+  "_CREDENTIAL_REVIEW::Rigging and Signaling": {
+   "cip_override": null,
+   "cip_source": null
+  },
+  "_CREDENTIAL_REVIEW::Safety Certification": {
+   "cip_override": null,
+   "cip_source": null
+  },
+  "_CREDENTIAL_REVIEW::Skid Steer Loader Operator": {
+   "cip_override": null,
+   "cip_source": null
+  },
+  "_CREDENTIAL_REVIEW::Strength of Architectural Materials 1": {
+   "cip_override": null,
+   "cip_source": null
+  },
+  "_CREDENTIAL_REVIEW::Tool and Equipment Applications": {
+   "cip_override": null,
+   "cip_source": null
+  },
+  "_CREDENTIAL_REVIEW::Traffic Control": {
+   "cip_override": null,
+   "cip_source": null
+  },
+  "_CREDENTIAL_REVIEW::Traffic Control Flagger Certification": {
+   "cip_override": null,
+   "cip_source": null
+  },
+  "_CREDENTIAL_REVIEW::Traffic Control Technician": {
+   "cip_override": null,
+   "cip_source": null
+  },
+  "_CREDENTIAL_REVIEW::Iron Workers Apprenticeship: H15": {
+   "cip_override": null,
+   "cip_source": null
+  },
+  "_CREDENTIAL_REVIEW::OSHA 10: Outreach (10-hour)": {
+   "cip_override": null,
+   "cip_source": null
+  },
+  "_CREDENTIAL_REVIEW::OSHA 30: Outreach (30-hour)": {
+   "cip_override": null,
+   "cip_source": null
+  }
+ },
+ "fills": [
+  {
+   "group_id": "G0447",
+   "title": "Biotechnology 1",
+   "cip": "15",
+   "cip_title": "Engineering/Engineering-Related Technologies/Technicians",
+   "conf": "83"
+  },
+  {
+   "group_id": "G0580",
+   "title": "Carpenters Training Committee for Northern California Apprenticeship: CARP 707",
+   "cip": "46",
+   "cip_title": "Construction Trades",
+   "conf": "83"
+  },
+  {
+   "group_id": "G0581",
+   "title": "Carpenters Training Committee for Northern California Apprenticeship: CARP 710",
+   "cip": "46",
+   "cip_title": "Construction Trades",
+   "conf": "83"
+  },
+  {
+   "group_id": "G0582",
+   "title": "Carpenters Training Committee for Northern California Apprenticeship: CARP 713",
+   "cip": "46",
+   "cip_title": "Construction Trades",
+   "conf": "83"
+  },
+  {
+   "group_id": "G0758",
+   "title": "Confined Space Awareness",
+   "cip": "43",
+   "cip_title": "Homeland Security, Law Enforcement, Firefighting and Related Protective Services",
+   "conf": "83"
+  },
+  {
+   "group_id": "G0790",
+   "title": "CPR for Carpenters Apprentices",
+   "cip": "46",
+   "cip_title": "Construction Trades",
+   "conf": "83"
+  },
+  {
+   "group_id": "G2075",
+   "title": "OSHA 10-hour Construction Training Course",
+   "cip": "46",
+   "cip_title": "Construction Trades",
+   "conf": "83"
+  },
+  {
+   "group_id": "G2182",
+   "title": "Powered Industrial Truck (Forklift) Operator Certification",
+   "cip": "46",
+   "cip_title": "Construction Trades",
+   "conf": "83"
+  },
+  {
+   "group_id": "G2329",
+   "title": "Rigging and Signaling",
+   "cip": "46",
+   "cip_title": "Construction Trades",
+   "conf": "83"
+  },
+  {
+   "group_id": "G2342",
+   "title": "Safety Certification",
+   "cip": "46",
+   "cip_title": "Construction Trades",
+   "conf": "83"
+  },
+  {
+   "group_id": "G2380",
+   "title": "Skid Steer Loader Operator",
+   "cip": "46",
+   "cip_title": "Construction Trades",
+   "conf": "83"
+  },
+  {
+   "group_id": "G2432",
+   "title": "Strength of Architectural Materials 1",
+   "cip": "04",
+   "cip_title": "Architecture and Related Services",
+   "conf": "83"
+  },
+  {
+   "group_id": "G2496",
+   "title": "Tool and Equipment Applications",
+   "cip": "46",
+   "cip_title": "Construction Trades",
+   "conf": "83"
+  },
+  {
+   "group_id": "G2501",
+   "title": "Traffic Control",
+   "cip": "46",
+   "cip_title": "Construction Trades",
+   "conf": "83"
+  },
+  {
+   "group_id": "G2502",
+   "title": "Traffic Control Flagger Certification",
+   "cip": "46",
+   "cip_title": "Construction Trades",
+   "conf": "83"
+  },
+  {
+   "group_id": "G2503",
+   "title": "Traffic Control Technician",
+   "cip": "46",
+   "cip_title": "Construction Trades",
+   "conf": "83"
+  },
+  {
+   "group_id": "G1700",
+   "title": "Iron Workers Apprenticeship: H15",
+   "cip": "46",
+   "cip_title": "Construction Trades",
+   "conf": "83"
+  },
+  {
+   "group_id": "G2074",
+   "title": "OSHA 10: Outreach (10-hour)",
+   "cip": "46",
+   "cip_title": "Construction Trades",
+   "conf": "83"
+  },
+  {
+   "group_id": "G2079",
+   "title": "OSHA 30: Outreach (30-hour)",
+   "cip": "46",
+   "cip_title": "Construction Trades",
+   "conf": "83"
+  }
+ ],
+ "rows": [
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Biotechnology 1",
+   "field": "cip_override",
+   "value": "15",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Biotechnology 1",
+   "field": "cip_source",
+   "value": "Exhibits proposal at 80+ (83), Exhibits production filing Dec 4, 2026",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Carpenters Training Committee for Northern California Apprenticeship: CARP 707",
+   "field": "cip_override",
+   "value": "46",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Carpenters Training Committee for Northern California Apprenticeship: CARP 707",
+   "field": "cip_source",
+   "value": "Exhibits proposal at 80+ (83), Exhibits production filing Dec 4, 2026",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Carpenters Training Committee for Northern California Apprenticeship: CARP 710",
+   "field": "cip_override",
+   "value": "46",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Carpenters Training Committee for Northern California Apprenticeship: CARP 710",
+   "field": "cip_source",
+   "value": "Exhibits proposal at 80+ (83), Exhibits production filing Dec 4, 2026",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Carpenters Training Committee for Northern California Apprenticeship: CARP 713",
+   "field": "cip_override",
+   "value": "46",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Carpenters Training Committee for Northern California Apprenticeship: CARP 713",
+   "field": "cip_source",
+   "value": "Exhibits proposal at 80+ (83), Exhibits production filing Dec 4, 2026",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Confined Space Awareness",
+   "field": "cip_override",
+   "value": "43",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Confined Space Awareness",
+   "field": "cip_source",
+   "value": "Exhibits proposal at 80+ (83), Exhibits production filing Dec 4, 2026",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::CPR for Carpenters Apprentices",
+   "field": "cip_override",
+   "value": "46",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::CPR for Carpenters Apprentices",
+   "field": "cip_source",
+   "value": "Exhibits proposal at 80+ (83), Exhibits production filing Dec 4, 2026",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::OSHA 10-hour Construction Training Course",
+   "field": "cip_override",
+   "value": "46",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::OSHA 10-hour Construction Training Course",
+   "field": "cip_source",
+   "value": "Exhibits proposal at 80+ (83), Exhibits production filing Dec 4, 2026",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Powered Industrial Truck (Forklift) Operator Certification",
+   "field": "cip_override",
+   "value": "46",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Powered Industrial Truck (Forklift) Operator Certification",
+   "field": "cip_source",
+   "value": "Exhibits proposal at 80+ (83), Exhibits production filing Dec 4, 2026",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Rigging and Signaling",
+   "field": "cip_override",
+   "value": "46",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Rigging and Signaling",
+   "field": "cip_source",
+   "value": "Exhibits proposal at 80+ (83), Exhibits production filing Dec 4, 2026",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Safety Certification",
+   "field": "cip_override",
+   "value": "46",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Safety Certification",
+   "field": "cip_source",
+   "value": "Exhibits proposal at 80+ (83), Exhibits production filing Dec 4, 2026",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Skid Steer Loader Operator",
+   "field": "cip_override",
+   "value": "46",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Skid Steer Loader Operator",
+   "field": "cip_source",
+   "value": "Exhibits proposal at 80+ (83), Exhibits production filing Dec 4, 2026",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Strength of Architectural Materials 1",
+   "field": "cip_override",
+   "value": "04",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Strength of Architectural Materials 1",
+   "field": "cip_source",
+   "value": "Exhibits proposal at 80+ (83), Exhibits production filing Dec 4, 2026",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Tool and Equipment Applications",
+   "field": "cip_override",
+   "value": "46",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Tool and Equipment Applications",
+   "field": "cip_source",
+   "value": "Exhibits proposal at 80+ (83), Exhibits production filing Dec 4, 2026",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Traffic Control",
+   "field": "cip_override",
+   "value": "46",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Traffic Control",
+   "field": "cip_source",
+   "value": "Exhibits proposal at 80+ (83), Exhibits production filing Dec 4, 2026",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Traffic Control Flagger Certification",
+   "field": "cip_override",
+   "value": "46",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Traffic Control Flagger Certification",
+   "field": "cip_source",
+   "value": "Exhibits proposal at 80+ (83), Exhibits production filing Dec 4, 2026",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Traffic Control Technician",
+   "field": "cip_override",
+   "value": "46",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Traffic Control Technician",
+   "field": "cip_source",
+   "value": "Exhibits proposal at 80+ (83), Exhibits production filing Dec 4, 2026",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Iron Workers Apprenticeship: H15",
+   "field": "cip_override",
+   "value": "46",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Iron Workers Apprenticeship: H15",
+   "field": "cip_source",
+   "value": "Exhibits proposal at 80+ (83), Exhibits production filing Dec 4, 2026",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::OSHA 10: Outreach (10-hour)",
+   "field": "cip_override",
+   "value": "46",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::OSHA 10: Outreach (10-hour)",
+   "field": "cip_source",
+   "value": "Exhibits proposal at 80+ (83), Exhibits production filing Dec 4, 2026",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::OSHA 30: Outreach (30-hour)",
+   "field": "cip_override",
+   "value": "46",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::OSHA 30: Outreach (30-hour)",
+   "field": "cip_source",
+   "value": "Exhibits proposal at 80+ (83), Exhibits production filing Dec 4, 2026",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  }
+ ],
+ "skip_counts": {
+  "existing CIP, never written": 2606,
+  "no CIP in the file": 23
+ },
+ "result": "written",
+ "inserted": [
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Biotechnology 1",
+   "field": "cip_override",
+   "value": "15",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Biotechnology 1",
+   "field": "cip_source",
+   "value": "Exhibits proposal at 80+ (83), Exhibits production filing Dec 4, 2026",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Carpenters Training Committee for Northern California Apprenticeship: CARP 707",
+   "field": "cip_override",
+   "value": "46",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Carpenters Training Committee for Northern California Apprenticeship: CARP 707",
+   "field": "cip_source",
+   "value": "Exhibits proposal at 80+ (83), Exhibits production filing Dec 4, 2026",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Carpenters Training Committee for Northern California Apprenticeship: CARP 710",
+   "field": "cip_override",
+   "value": "46",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Carpenters Training Committee for Northern California Apprenticeship: CARP 710",
+   "field": "cip_source",
+   "value": "Exhibits proposal at 80+ (83), Exhibits production filing Dec 4, 2026",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Carpenters Training Committee for Northern California Apprenticeship: CARP 713",
+   "field": "cip_override",
+   "value": "46",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Carpenters Training Committee for Northern California Apprenticeship: CARP 713",
+   "field": "cip_source",
+   "value": "Exhibits proposal at 80+ (83), Exhibits production filing Dec 4, 2026",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Confined Space Awareness",
+   "field": "cip_override",
+   "value": "43",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Confined Space Awareness",
+   "field": "cip_source",
+   "value": "Exhibits proposal at 80+ (83), Exhibits production filing Dec 4, 2026",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::CPR for Carpenters Apprentices",
+   "field": "cip_override",
+   "value": "46",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::CPR for Carpenters Apprentices",
+   "field": "cip_source",
+   "value": "Exhibits proposal at 80+ (83), Exhibits production filing Dec 4, 2026",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::OSHA 10-hour Construction Training Course",
+   "field": "cip_override",
+   "value": "46",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::OSHA 10-hour Construction Training Course",
+   "field": "cip_source",
+   "value": "Exhibits proposal at 80+ (83), Exhibits production filing Dec 4, 2026",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Powered Industrial Truck (Forklift) Operator Certification",
+   "field": "cip_override",
+   "value": "46",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Powered Industrial Truck (Forklift) Operator Certification",
+   "field": "cip_source",
+   "value": "Exhibits proposal at 80+ (83), Exhibits production filing Dec 4, 2026",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Rigging and Signaling",
+   "field": "cip_override",
+   "value": "46",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Rigging and Signaling",
+   "field": "cip_source",
+   "value": "Exhibits proposal at 80+ (83), Exhibits production filing Dec 4, 2026",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Safety Certification",
+   "field": "cip_override",
+   "value": "46",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Safety Certification",
+   "field": "cip_source",
+   "value": "Exhibits proposal at 80+ (83), Exhibits production filing Dec 4, 2026",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Skid Steer Loader Operator",
+   "field": "cip_override",
+   "value": "46",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Skid Steer Loader Operator",
+   "field": "cip_source",
+   "value": "Exhibits proposal at 80+ (83), Exhibits production filing Dec 4, 2026",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Strength of Architectural Materials 1",
+   "field": "cip_override",
+   "value": "04",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Strength of Architectural Materials 1",
+   "field": "cip_source",
+   "value": "Exhibits proposal at 80+ (83), Exhibits production filing Dec 4, 2026",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Tool and Equipment Applications",
+   "field": "cip_override",
+   "value": "46",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Tool and Equipment Applications",
+   "field": "cip_source",
+   "value": "Exhibits proposal at 80+ (83), Exhibits production filing Dec 4, 2026",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Traffic Control",
+   "field": "cip_override",
+   "value": "46",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Traffic Control",
+   "field": "cip_source",
+   "value": "Exhibits proposal at 80+ (83), Exhibits production filing Dec 4, 2026",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Traffic Control Flagger Certification",
+   "field": "cip_override",
+   "value": "46",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Traffic Control Flagger Certification",
+   "field": "cip_source",
+   "value": "Exhibits proposal at 80+ (83), Exhibits production filing Dec 4, 2026",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Traffic Control Technician",
+   "field": "cip_override",
+   "value": "46",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Traffic Control Technician",
+   "field": "cip_source",
+   "value": "Exhibits proposal at 80+ (83), Exhibits production filing Dec 4, 2026",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Iron Workers Apprenticeship: H15",
+   "field": "cip_override",
+   "value": "46",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Iron Workers Apprenticeship: H15",
+   "field": "cip_source",
+   "value": "Exhibits proposal at 80+ (83), Exhibits production filing Dec 4, 2026",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::OSHA 10: Outreach (10-hour)",
+   "field": "cip_override",
+   "value": "46",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::OSHA 10: Outreach (10-hour)",
+   "field": "cip_source",
+   "value": "Exhibits proposal at 80+ (83), Exhibits production filing Dec 4, 2026",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::OSHA 30: Outreach (30-hour)",
+   "field": "cip_override",
+   "value": "46",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::OSHA 30: Outreach (30-hour)",
+   "field": "cip_source",
+   "value": "Exhibits proposal at 80+ (83), Exhibits production filing Dec 4, 2026",
+   "reviewer_email": "exhibit-cip-s776@bot"
+  }
+ ],
+ "skipped_as_duplicate": [],
+ "verify_sql": "select json_agg(json_build_object('course_id', course_id, 'field', field, 'value', value) order by course_id, field) from public.kb_curation where reviewer_email = 'exhibit-cip-s776@bot';"
+}
