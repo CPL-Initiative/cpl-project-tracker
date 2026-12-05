@@ -127,3 +127,77 @@ kb/status/exhibit.json's answer `by` as the reason: "SkyPotoroo (S776): the late
 stands", since no "newer-save rule" is recorded); #4213 (cleared on 28e1eefc) merges once main is green. Not refreshed at the emergency:
 INDEX, To-Do feed, lessons. The S776 KB note should gain: "fix the generator (a hand table keyed by title), not only
 the test." The vault note is merged (CPLBrain #916). S777 takes over the post-CER check (the 08:20Z one was canceled).
+
+## Night run (S776n), 2026-12-05
+
+The CPL queue routine's 06:12Z firing. S776 had worked since handoff 776 and was no longer live, so this run is S776n:
+no moniker, no new handoff. S777 still opens with the line above.
+
+**Mode: one session.** Work due at the start: 0 programs due for a read (item 1's reads wait on the lookup taking the
+pin, `hunt-programs-i1read-pins-not-tried-s773n`, recheck 2026-12-08), 0 found pages (the finder is exhausted at the
+clean cohort), the lookup's remaining colleges not counted, 12 outline colleges on the helper's due list (2 waiting on
+an index, 10 with a gap), 3 open PRs. `main` was red, which stops every load PR, and no two lanes had 25 programs due.
+Santiago Canyon reads 705 courses left, over the 400-page line, but its offered reread would find nothing new (below).
+
+**Item 1 of this handoff is done: `main` is green.** #4211 merged as `84964cdd` (head f4fd8b3c), and `main`'s JS tests
+passed on it (run 47495907662). CI on b4d6e8ce8 had named four more reds behind the first. I ran every lint step of
+shards 2, 4 and 5 locally (201 steps) so nothing else was hidden, then fixed each at its source:
+
+- `kb/_build_it_ai_credential_catalog.py` read `ALIASES`, `industry_cer_join_check.json` and
+  `credential_engine_top50_map_check.json` by the MAP title of the day. After the apply, ten join checks read
+  unmatched, five top-50 joins dropped with no report, and seven Microsoft Office Specialist rows and AP 2-D Art and
+  Design left MAP. It now reads through `credential_aliases` (`f-hand-tables-keyed-by-title-break-on-rename-s776n`).
+- A retired key may be live again only when a rename names it (*Automotive Maintenance and Light Repair*).
+- `kb/exhibits_review.json`, `kb/exhibit_side_by_side.json` and `kb/status/commons.json` were stale after b4d6e8ce8.
+- **COBIx's blocker on my first head (9ed0b172), real:** the catalog rebuild renamed two MAP-sourced rows and the
+  cert-link hand table's cert-name side left *Cisco Networking Academy: Networking Essentials* and *MCSA: Windows
+  Server* with no cert. I had compared titles, not certs. Fixed on f4fd8b3c with a guard test; every link's cert names
+  equal b4d6e8ce8's but for the two renames (278 titles, 236 certs, 16 unresolved).
+- COBIx traced the two CareerOneStop rows gone from the catalog to the COS authority sync on `main` (90edd04cc).
+
+#4210 and #4212 merged behind it; I marked #4212 ready (cleared, green, left a draft when S776's context ran out).
+
+**Follow-ups from #4211, one small later PR** (with handoff item 1b): COBIx's note 3, ITC ids are positional
+(`kb/_build_it_ai_credential_catalog.py`), so a rebuild renumbers them; anything outside the repo that stores one
+should key on issuer and name. COBIx's note on b4d6e8ce8: assert that merged hand-table keys hold equal cert lists. The
+S776 KB note's added line ("fix the generator, not only the test") is still owed.
+
+**Course outlines (step 11).** The night's one preparation run: Reedley's 12-page trial, run 47490582811 on
+`claude/slo-reedley` (draft PR #4213): 12 of 12 pages answered HTTP 200 and all 12 parsed Student Learning Outcomes.
+The helper now reads Reedley as *read* (`parts=2`, 722 pages). The full read is the next nightly's: a host takes one
+run a night. **No full read tonight**, for a reason each:
+
+- **Santiago Canyon** (705 left): the offered reread uses `index_44253588454` on sac.curriqunet.com, which holds Santa
+  Ana's courses and names 251 of Santiago Canyon's 1,079 wanted codes. The Nov 18 read (44258693099) read those 251.
+  The census names sccollege.elumenapp.com; an eLumen guest trial is the next preparation run
+  (`f-santiago-canyon-outlines-not-on-sac-host-s776n`).
+- **Moreno Valley, Norco, Riverside City** (393, 335 and 108 left): two complete reads of rccd.curriqunet.com each
+  wanted 1,605 codes. Why courses are still without SLOs is not recorded, so a third read would be a blind rerun.
+
+**Not reached:** the lookup-takes-the-pin PR (a matcher change with its own self-recall test and a second reader),
+rereads by district, Butte's index, steps 6 to 10, and this handoff's items 3 to 7 (S777's; the 08:20Z post-CER check
+`trig_01VUYxrc98tDbDKBGwN9RbmC` is S777's to take over, and this run did not touch it).
+
+### Hunt rows (in `kb/reference/area_hunt_seeds.json`, this PR)
+
+| Row | What | Owner | Recheck |
+|---|---|---|---|
+| `hunt-courses-reedley-index-run` (rewritten) | The trial passed; the full read (722 pages) is next | The CPL queue (nightly) | 2026-12-06 |
+| `hunt-courses-santiago-canyon-outline-host` (new) | Its outlines are not on sac.curriqunet.com; eLumen guest trial next | The CPL queue (nightly) | 2026-12-06 |
+| `hunt-courses-rccd-gap-after-two-complete-reads` (new) | Three colleges still show a gap after two complete reads; find the cause before any reread | The CPL queue (nightly) | 2026-12-06 |
+
+The sandbox proxy refused four guessed curriQunet hosts for Santiago Canyon (no answer, not the sites' own); an eLumen
+or curriQunet read runs from an Actions runner.
+
+**Counts (live, 06:25Z):** `program_requirement_records` 19,267; `course_outcomes` 90,193. Neither moved this firing.
+
+**Light checkpoint.** Done: the docs lint, this section, three `cpl_memory` rows (`m-collection-s776n` and the two
+`f-` slugs above), the hunt rows, the vault note. Skipped: the lane files (no lane's state changed; the outline findings
+are in the hunt rows and memory), INDEX, the To-Do feed and lessons.
+
+**Let go.** The #4211 subscription is dropped (merged). No check-in, no artifact watch, no other subscription.
+
+Mode: single (0 programs due, 12 outline colleges due, 3 open PRs). Serving model: not measured: no get_session;
+configured: Fable 5.2. Cost: model estimate not measured + $0 paid reads; 06:13-08:20 UTC. Collected: 0/0 rows; outline
+rows 0. Substantive PRs merged: 1 (#4211; #4210 and #4212 were S776's, already cleared). Waiting on COBIx: this
+section's PR. Hunt rows added: 2 (1 rewritten).
