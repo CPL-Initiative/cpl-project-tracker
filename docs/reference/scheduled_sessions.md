@@ -89,6 +89,22 @@ skip, the standing block, and ends with its own `Spend:` line and counts line. *
 
 ## At the start
 
+**Step 0, before anything else: one queue run at a time (COBIx relay, 2026-12-05).** The 1:12 AM PT run was still
+working (waiting on an approval prompt) when the 2:12 AM PT run started on the same PRs. So a firing first runs
+`python3 scripts/queue_lock.py acquire "<lock name>"`, where the lock name is one string per firing, the session
+name and the firing's start time (`"S683n 2026-12-05T08:12Z"`): night runs share a session name, so the name alone
+would let a stuck run free the lock of the run that took it over. Exit 3 means another queue run is active (its lock is
+younger than 90 minutes): post nothing, change nothing, and end with the line it prints; a run that got exit 3 never runs
+release, since the lock is not its own. A lock older than 90
+minutes is stale; the script takes it over and prints so, and the run says so in its first message. A run that took
+the lock ends, on every path (an early end or a failure included), with `python3 scripts/queue_lock.py release "<lock name>"`,
+the same string it acquired with; release frees only a lock that name holds. A run that got exit 3 never runs release.
+**A run never waits on an approval prompt:** a step that needs Sam's approval (a SQL query, for one) is skipped, its
+exact command goes in the handoff for Sam's morning, and the run files or updates a hunt row in
+`kb/reference/area_hunt_seeds.json` with that exact command, owner Sam and a recheck date of the next day; then it
+finishes the rest so the lock is released. The lock is
+the branch `claude/queue-lock`, moved and never deleted.
+
 **A night run never takes the next number while a session holds the current one (Sam, 2026-12-02, 5:44 AM PT,
 relayed by COBIx).** Read what a firing can see: the open PRs, `main`'s commits since the newest handoff, and the
 `claude/s<N>-*` branches pushed since it (a firing has no `list_sessions`). Two cases:
