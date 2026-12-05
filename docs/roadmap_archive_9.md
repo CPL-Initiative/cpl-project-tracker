@@ -161,3 +161,19 @@ serves `kb/status/mq_view.json`. **FINDING** `f-mq-sections-still-19th-s719` (in
 ## Moved from docs/INDEX.md Update history (S774 checkpoint)
 
 - 2026-12-02 (S765 SkyPetrel, Sam's plain session, full checkpoint): #4091, #4090, #4089, #4092 (the runner's backup trigger returns NEW on UPDATE; the ASL rename re-applied and read back), #4093 merged; #4094 (Programs item 1), #4095 (Library part A), #4096 (Mt. SAC outlines) open; the noncredit pair table ready; lanes program-requirements-harvest, commons, nc-learning-partners, library; KB note on count checks; handoff `docs/session_766_handoff.md` (SkyQuoll).
+
+## Moved from lanes/cer-procedures.md (S775 checkpoint, 2026-12-05)
+
+**IN FLIGHT (S766): credential cleanup batch 1, `claude/s766-credential-cleanup-1`** (COBIx's batch): the `issuer_key` acronym collapse (227 pairs), `industry_cer_join_check` (16/8/8), retiring 23 stale `credentials.json` keys, a link checker, hunt rows H1 to H9. **Sierra's 89 ghost rows:** the plan only (`kb/receipts/chatbox_ghost_delete_2026-12-03T00-41-15Z`); the ruling is Sheet 183 card 6, Nov 12 (receipt `chatbox_ghost_delete_2026-11-12T13-37-23Z`); COBIx read its scope on Dec 2 as covering them (`r-sierra-ghost-delete-89-sam-2026-12-02`). The APPLY (`confirm_count=89`, `allow_unaliased=false`) is the conductor's after COBIx checks the plan, in a window between the 06:17, 09:17 and 12:17 UTC rebuilds.
+
+**PARKED: #3482 as issue #3524 (PR closed, branch kept):** the shared `combine_guard.js` for the tab's five writers. **DECIDED (the S679 conductor):** an untyped title takes the two-press check, never a silent pass.
+**#3472, #3515, #3520 and the Review card's two panels** (`r-exhibits-review-card-sam-2026-11-21`; `d-possible-duplicate-shares-a-word-s698`; `p-cer-procedures-left-side-by-side-stale-s683`; #3516 parked as issue #3522): verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S766 checkpoint)*.
+**Re-analysis (first run S626, 2026-11-10):** a press of the List's re-analyze box runs the checks (`kb/_exhibit_reanalysis_checks.py`), then the Jev runner (`typesafe-smoke.yml`, input `reanalysis`); Sheet 180's rulings are carried out. The record moved verbatim to `docs/cer_v2_redesign_lessons.md`, *Moved from the lane (S639)*. **NEXT:** the next request runs both.
+
+## Moved from lanes/common-subjects-reference.md (S775 checkpoint, 2026-12-05)
+
+**DONE, LIVE (#4183, S774; supabase-migrate run 47385210954): job 6 C4** (Sam, 2026-12-04 7:30 AM PT, `d-huma-counseling-move-sam-2026-12-04`: *"approved to move to Counseling/Human Services, after you check the other colleges' members for any that are true Humanities. Keep those in Humanities and list them in the PR. College local subject codes stay unchanged."*). 8 `field=discipline` Counseling rows, cohort `subjects-s774-c4@bot`, on HUMA M1001, M10AD, M10AG, M10AM, M10BH, M10BI, M10BJ, M10BK (the rest of M10AA..M10BK merge into M1001); 11 members are true Humanities or speech and stay. Live SELECT 2026-12-04T17:30Z: all 8 rows. Receipt `kb/migrations/2026-12-04_s774_huma_human_services_counseling_receipt.json`; undo: its rollback file (delete by the cohort). Local subject codes unchanged.
+
+## Moved from docs/INDEX.md Update history (S775 checkpoint)
+
+- 2026-12-03 (S766 SkyQuoll, Sam's plain session, full checkpoint): #4097, #4098 (Priority List three-pillar marks, the Kinesiology doubt page), #4099 (SkyView's college filter) merged; 7 `kb_curation` rows (`sam-rulings-s766@bot`); open #4094, #4096, #4100, #4101, #4102; lanes compacted into the new `roadmap_archive_9`; handoff 767 (SkyNumbat).

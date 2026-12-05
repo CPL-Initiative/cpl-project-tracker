@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 774,
-  "moniker": "SkyBettong",
+  "session": 775,
+  "moniker": "SkyQuokka",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_775_handoff.md",
+  "handoff": "docs/session_776_handoff.md",
   "calls": [
     {
       "title": "The noncredit subject title list",
@@ -62,13 +62,17 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-04T17:32:40Z",
+  "written_at": "2026-12-05T01:36:37Z",
   "project": "subjects",
   "next_step": {
-    "title": "Fix the reader misses at Bakersfield and Marin",
-    "text": "Read Bakersfield's catalog index entry Art - ART and Marin's 2026-27 eLumen catalog instead of the 2024-25 PDF, then refile ECONMT and Electricity's adult-education codes in Local subjects."
+    "title": "Refile ECONMT and Electricity's adult-education codes",
+    "text": "Once 4202 merges, Bakersfield's ART reads its printed title and both reader-miss hunt rows are closed. Next, refile ECONMT and Electricity's adult-education codes in Local subjects. Barstow ARTS and San Jose City ART, DANCE and MUSIC still need a person to check how each catalog prints them."
   },
   "changes": [
+    {
+      "at": "2026-12-05T01:30:00Z",
+      "text": "Bakersfield's catalog index entry Art - ART now files ART as Art, so Bakersfield reads 90 of 90 codes named (4202). The Marin hunt row leaves because the reader has used the 2026-27 eLumen catalog since Nov 25, and Sam's saves title the rest."
+    },
     {
       "at": "2026-12-04T17:30:00Z",
       "text": "Sam's ruling of Dec 4 is live (4183, run 47385210954): Allan Hancock's eight Human Services HUMA M-IDs, M1001, M10AD, M10AG, M10AM, M10BH, M10BI, M10BJ and M10BK, carry the Counseling discipline under one cohort that a single delete undoes. Eleven members of the range are true Humanities and stay; college local subject codes are unchanged."

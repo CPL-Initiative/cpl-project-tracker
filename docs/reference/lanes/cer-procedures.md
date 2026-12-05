@@ -1,7 +1,7 @@
 ---
 title: "CER procedures and the simpler CER tab — lane state"
 created: 2026-10-18
-updated: 2026-12-04
+updated: 2026-12-05
 tags: [reference, roadmap-lane, cer, exhibit-canonicalization]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -47,16 +47,15 @@ closed while the CPL types are unread, keys the second press per surface and pai
 `cpl_type_group_override` row. The build detail as it stood: `docs/exhibit_canonicalization_lessons_archive.md`,
 *Moved from the lane (S679 checkpoint)*. Tests `tests/exhibits_list_left.test.js`, `tests/left_map_build_test.py`.
 
-**PARKED: #3482 as issue #3524 (PR closed, branch kept):** the shared `combine_guard.js` for the tab's five writers. **DECIDED (the S679 conductor):** an untyped title takes the two-press check, never a silent pass.
-**#3472, #3515, #3520 and the Review card's two panels** (`r-exhibits-review-card-sam-2026-11-21`; `d-possible-duplicate-shares-a-word-s698`; `p-cer-procedures-left-side-by-side-stale-s683`; #3516 parked as issue #3522): verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S766 checkpoint)*.
+**PARKED #3482 (issue #3524) and the #3472, #3515, #3520 pointer:** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S775 checkpoint)*.
 
-**IN FLIGHT (S766): credential cleanup batch 1, `claude/s766-credential-cleanup-1`** (COBIx's batch): the `issuer_key` acronym collapse (227 pairs), `industry_cer_join_check` (16/8/8), retiring 23 stale `credentials.json` keys, a link checker, hunt rows H1 to H9. **Sierra's 89 ghost rows:** the plan only (`kb/receipts/chatbox_ghost_delete_2026-12-03T00-41-15Z`); the ruling is Sheet 183 card 6, Nov 12 (receipt `chatbox_ghost_delete_2026-11-12T13-37-23Z`); COBIx read its scope on Dec 2 as covering them (`r-sierra-ghost-delete-89-sam-2026-12-02`). The APPLY (`confirm_count=89`, `allow_unaliased=false`) is the conductor's after COBIx checks the plan, in a window between the 06:17, 09:17 and 12:17 UTC rebuilds.
+**IN FLIGHT (S766): credential cleanup batch 1 and Sierra's 89 ghost rows:** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S775 checkpoint)*.
 
 **NEXT:** (1) the pair apply: rebuild the list first if its inputs moved (`python3 kb/exhibit_blocker_rules.py`), dry run `python3 kb/_cred_rename_apply.py --pairs kb/exhibit_blocker_rules_list.json` with the runner's MAP snapshot, then the reviewed apply; then the 71 `left_map_keep` rows INSERT-only under `exhibits-rules-s683@bot` after a fresh live read. Rule 2's 4 other keeps wait until `exhibit_repoint.Index.key_of` maps every key to itself. (2) #3524 and #3522 in a plain session. (3) Read the first nightly's receipt and the leftover count once Sam's first decisions land.
 
-## The exhibit subject fill (S774, 2026-12-04)
+## The exhibit subject fill (S774, S775; 2026-12-04 to 12-05)
 
-Sam, 2026-12-04, 7:30 AM PT (`d-subject-fill-nightly-on-sam-2026-12-04`): *"601 credentials with no Common SUBJ: let the nightly fill run, and take kb/exhibit_subject_out/worklist.json in batches."* **LIVE (#4184):** `cer-procedures.yml`'s `subject_fill` defaults on, so the nightly writes; a subject already on a title never moves. Live count of `exhibit-subject-s638@bot` rows before the first nightly under the new default: 1,492 (2026-12-04T17:30Z). **LIVE (#4185), batch 1:** issuer families ICC to CBIT and IAI to CRIM in `kb/reference/issuer_family_subject.json` (15 credentials). IBEW and the Iron Workers were tried and removed: colleges credit their lineman, wireman and Level titles to CNST, HVAC and WEXP courses, so a family would hold those titles for a person. **NEXT:** (1) after the first nightly under the default, read the cohort count again and the fill's receipt; (2) the worklist's next batch (about 366 credentials remain, plus 35 IBEW and Iron Workers titles for a later batch, each fixed at its rule's source); (3) optional: a per-run ceiling on the fill and a per-receipt undo. **Held by Sam, do not act:** the 2 exhibit *Another look* cards, the 816 unused exhibit titles, the 9 held exhibit titles.
+Sam, 2026-12-04, 7:30 AM PT (`d-subject-fill-nightly-on-sam-2026-12-04`): *"601 credentials with no Common SUBJ: let the nightly fill run, and take kb/exhibit_subject_out/worklist.json in batches."* **LIVE (#4184):** `cer-procedures.yml`'s `subject_fill` defaults on, so the nightly writes; a subject already on a title never moves. Live count of `exhibit-subject-s638@bot` rows before the first nightly under the new default: 1,492 (2026-12-04T17:30Z). **LIVE (#4185), batch 1:** issuer families ICC to CBIT and IAI to CRIM in `kb/reference/issuer_family_subject.json` (15 credentials). IBEW and the Iron Workers were tried and removed: colleges credit their lineman, wireman and Level titles to CNST, HVAC and WEXP courses, so a family would hold those titles for a person. **LIVE (#4200, S775): the fill resolves folded disciplines.** `kb/_exhibit_subject_fill.py`'s `Reference` resolves a discipline through `kb/_alias_canon.py`'s `alternate_to_canonical()` when the CSR does not key it: the subject map (`kb/reference/subject_discipline_map.json`) names official MQ disciplines, folded alternates among them (Theater Arts, Physical Education, Dietetics/Nutritional Science; 26 codes), while the CSR keys the canonicals (Drama/Theater Arts, Kinesiology, Nutritional Science/Dietetics; `kb/discipline_aliases.json`, Sam 2026-09-08). Offline plan: 4 more fills (Introduction to Dramatic Arts, Musical Theater Workshop 1 and Theatre Arts to THTR; Rotations in Supervised Practice, Level A to FDNT), no existing fill moved. Guard: `tests/exhibit_subject_fill_test.py` "Fitness Folded". **Batch 2 finding (S775):** of the 368 worklist titles left, 349 have no signal (no college course credited and no issuer family), and no issuer family fits the rest: UA Journeyperson votes HVAC 24 against PLMB 22 (as IBEW does), and DANTES/DSST, NCCER and IBO span disciplines. Batch 2 was the rule fix above, not a family. **NEXT:** (1) the first nightly under the default runs 2026-12-05T07:47Z (the last run, 47375828557, was 2026-12-04T16:25Z, before #4184 went live): read the `exhibit-subject-s638@bot` count against 1,492 and the fill's receipt, and confirm the 4 folded-discipline fills landed; (2) the next batch: the 35 IBEW and Iron Workers titles, plus whatever the nightly leaves, each fixed at its rule's source; (3) optional: a per-run ceiling on the fill and a per-receipt undo. **Held by Sam, do not act:** the 2 exhibit *Another look* cards, the 816 unused exhibit titles, the 9 held exhibit titles.
 
 ## Certification naming, the fold, the subject fill and the ASE plans (S637, S638; 2026-11-11)
 
@@ -100,7 +99,7 @@ mock-up, each his words in the lessons doc (`docs/cer_v2_redesign_lessons.md`, 2
 
 **The List view** (S540, S541; live): its record moved verbatim to `docs/library_lessons.md` (*Moved from the lane, SkyFern*).
 
-**Re-analysis (first run S626, 2026-11-10):** a press of the List's re-analyze box runs the checks (`kb/_exhibit_reanalysis_checks.py`), then the Jev runner (`typesafe-smoke.yml`, input `reanalysis`); Sheet 180's rulings are carried out. The record moved verbatim to `docs/cer_v2_redesign_lessons.md`, *Moved from the lane (S639)*. **NEXT:** the next request runs both.
+**Re-analysis (S626) and its NEXT:** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S775 checkpoint)*.
 
 Sam's mock-up rulings, item by item, moved verbatim to `docs/cer_v2_redesign_lessons.md`, *Moved from the lane (SkyCloudberry)*.
 

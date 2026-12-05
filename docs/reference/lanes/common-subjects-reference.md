@@ -1,7 +1,7 @@
 ---
 title: "Common Subjects Reference (CSR) — one Common SUBJ per MQ discipline — lane state"
 created: 2026-10-19
-updated: 2026-12-04
+updated: 2026-12-05
 tags: [reference, roadmap-lane, csr, commons, subjects, mq-disciplines]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -89,9 +89,15 @@ reader hunt row with a recheck date (Sam, 2:56 PM PT, item 3).
 **Pitfall (#4149, S772, `p-test-reads-nightly-rebuilt-status-s772`):** a test that reads a file main rebuilds
 (`kb/status/local_subject_titles.json`) goes red when the generator changes; `tests/commons_card_format.test.js` F3
 builds its own fixture now.
-**NEXT:** (1) the C3 reader misses: Bakersfield's catalog index "Art - ART"; Marin read from the 2024-25 PDF, not the
-2026-27 eLumen catalog.
-**DONE, LIVE (#4183, S774; supabase-migrate run 47385210954): job 6 C4** (Sam, 2026-12-04 7:30 AM PT, `d-huma-counseling-move-sam-2026-12-04`: *"approved to move to Counseling/Human Services, after you check the other colleges' members for any that are true Humanities. Keep those in Humanities and list them in the PR. College local subject codes stay unchanged."*). 8 `field=discipline` Counseling rows, cohort `subjects-s774-c4@bot`, on HUMA M1001, M10AD, M10AG, M10AM, M10BH, M10BI, M10BJ, M10BK (the rest of M10AA..M10BK merge into M1001); 11 members are true Humanities or speech and stay. Live SELECT 2026-12-04T17:30Z: all 8 rows. Receipt `kb/migrations/2026-12-04_s774_huma_human_services_counseling_receipt.json`; undo: its rollback file (delete by the cohort). Local subject codes unchanged.
+**OPEN #4202 (S775, `claude/bakersfield-art-title`): the C3 reader misses close.** `("bakersfield", "ART")` joins
+`CODE_ONLY_ALLOW` in `kb/_file_found_subject_titles.py` (Bakersfield's eLumen Courses view prints "Name - CODE", so
+"Art - ART" prints title and code apart); Bakersfield names 90 of 90 codes (was 89), ART's 34 COCI courses show the
+printed title. Two hunt rows leave `kb/reference/area_hunt_seeds.json` (160 to 158): the Bakersfield row, and
+`hunt-subjects-reader-miss-marin-elumen`, whose premise was stale (the reader has read Marin's 2026-27 eLumen catalog
+since 2026-11-25, run 45630168042; H ED, printed only as HED, shows the generated Health Education at 88).
+**NEXT:** (1) see #4202 merge; (2) the code-only titles with no recorded print form, for a person: Barstow ARTS, San
+Jose City ART, DANCE, MUSIC.
+**DONE, LIVE (#4183, S774): job 6 C4**, the HUMA move to Counseling/Human Services: verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md (S775 checkpoint)*.
 
 **NEXT:** ECONMT and Electricity's adult-education codes, his refile in Local subjects; the Commons card's second count
 (local codes confirmed by a person) needs the confirms synced to a committed file.

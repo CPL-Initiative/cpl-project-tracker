@@ -1,7 +1,7 @@
 ---
 title: "The Commons — lessons"
 date: 2026-10-18
-updated: 2026-12-03
+updated: 2026-12-05
 tags: [lessons, commons, program-requirements, cer-procedures, skyview, common-cr-reference]
 artifacts:
   - commons_progress.js
@@ -799,3 +799,12 @@ What shipped: #4132 (`0c2240fa`): the doubt row and Courses card read Sam's ruli
 3. **"Loaded" from a receipt is not live.** SBCC read "SLOs are loaded" because a Bakersfield course was filed under it by a COCI control-number route; its live Active-program SLO count was 0. A route by control number now yields to the tenant when only the tenant's records carry the code.
 4. **Read the page before changing a check.** Main's red check expected objectives on two Long Beach City pages that print only the combined section title and no objectives list; the check was wrong, not the reader.
 5. **The merge workflow skips drafts and had no event for leaving draft.** #4134 was cleared as a draft and then sat: a session's comment is skipped and the schedule had not fired. `pull_request_target` on `ready_for_review` runs main's file on main's commit.
+
+## S775 (SkyQuokka, Sam's session, 2026-12-05): the header stamp wraps at 320px
+
+- `.cobi-utility .last-updated` carried `white-space:nowrap` and ran 13px past a 320px viewport. #4201 lets it wrap
+  inside the 760px query; `npm run a11y -- commons-data` read "page scrolls sideways by 13px" and
+  "div.last-updated right=333" before, neither after. Guard: `tests/cobi_brand.test.js`. #4203 is COBIx's comment note.
+- **An a11y finding on a ruled design is the ruling's, not the session's.** The Phase 1 Dates row-name buttons read 15px
+  against WCAG 2.2's 24px, and they shipped at 17px rows as Sam's diff drew them; his card
+  `q-phase1-row-height-target-size-s757d` holds the call, so the session left them and pointed the lane at the card.

@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 774,
-  "moniker": "SkyBettong",
+  "session": 775,
+  "moniker": "SkyQuokka",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_775_handoff.md",
+  "handoff": "docs/session_776_handoff.md",
   "calls": [
     {
       "title": "Correct seven triage titles?",
@@ -72,13 +72,17 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-04T17:32:40Z",
+  "written_at": "2026-12-05T01:36:37Z",
   "project": "exhibit",
   "next_step": {
-    "title": "Take the next worklist batch of credentials with no common subject",
-    "text": "The nightly subject fill now writes. After its first run, read the cohort count again, then take the next batch of about 366 credentials on the worklist, fixing each at its rule's source; the 35 IBEW and Iron Workers titles wait for a later batch."
+    "title": "Recount the subject fill after its first nightly",
+    "text": "The fill's first nightly with writing on runs at 07:47 UTC on Dec 5. After it runs, read the cohort count and the run's receipt. Then take the 35 IBEW and Iron Workers titles and whatever the worklist still holds, fixing each at its rule's source."
   },
   "changes": [
+    {
+      "at": "2026-12-05T01:05:00Z",
+      "text": "The subject fill now resolves folded discipline names such as Theater Arts to Drama/Theater Arts, so three theater credentials take THTR and one dietetics credential takes FDNT (4200). Of the 368 credentials left, 349 have no college course credit and no single-discipline issuer."
+    },
     {
       "at": "2026-12-04T17:16:00Z",
       "text": "Batch 1 of the worklist: the ICC and IAI issuer families give 15 credentials the CBIT and CRIM common subjects (4185). IBEW and the Iron Workers were tried and removed, since colleges credit those titles to construction, HVAC and work experience courses."

@@ -76,7 +76,7 @@ Workstream scratchpads. A dated section is appended at every checkpoint.
 | [MAP Custom Reports (3 new) — wiring, reconciliation & lessons](../map_custom_reports_lessons.md) | `map_custom_reports_lessons.md` | 2026-08-19 |  |
 | [MAP Users — lessons](../map_users_lessons.md) | `map_users_lessons.md` | 2026-08-05 |  |
 | [Mission Control + CO-Platform Strategy — lessons](../mission_control_lessons.md) | `mission_control_lessons.md` | 2026-06-29 |  |
-| [Noncredit & Learning-Partner CPL — workstream lessons](../noncredit_cpl_lessons.md) | `noncredit_cpl_lessons.md` | 2026-08-05 | 2026-08-05 |
+| [Noncredit & Learning-Partner CPL — workstream lessons](../noncredit_cpl_lessons.md) | `noncredit_cpl_lessons.md` | 2026-08-05 | 2026-12-05 |
 | [Obsidian vault hygiene — lessons](../obsidian_vault_hygiene_lessons.md) | `obsidian_vault_hygiene_lessons.md` | 2026-08-28 | 2026-08-28 |
 | [OpenClassrooms Digital Marketer → CCC CPL crosswalk — lessons](../openclassrooms_crosswalk_lessons.md) | `openclassrooms_crosswalk_lessons.md` | 2026-09-29 |  |
 | [OpenClassrooms Medical Assistant → CCC CPL crosswalk — lessons](../openclassrooms_medical_assistant_crosswalk_lessons.md) | `openclassrooms_medical_assistant_crosswalk_lessons.md` | 2026-11-03 |  |
@@ -104,7 +104,7 @@ Workstream scratchpads. A dated section is appended at every checkpoint.
 | [Team phrase & site access — workstream lessons](../team_phrase_lessons.md) | `team_phrase_lessons.md` | 2026-08-12 | 2026-08-12 |
 | [Test suite speed — lessons](../test_suite_speed_lessons.md) | `test_suite_speed_lessons.md` | 2026-08-29 | 2026-10-30 |
 | [The checkpoint's UI pass — lessons](../ui_pass_lessons.md) | `ui_pass_lessons.md` | 2026-10-09 |  |
-| [The Commons — lessons](../commons_lessons.md) | `commons_lessons.md` | 2026-10-18 | 2026-12-03 |
+| [The Commons — lessons](../commons_lessons.md) | `commons_lessons.md` | 2026-10-18 | 2026-12-05 |
 | [The Commons — lessons archive (S433 and S437 onward)](../commons_lessons_archive.md) | `commons_lessons_archive.md` | 2026-11-14 | 2026-11-14 |
 | [The communications register and the writer module — lessons](../communications_lessons.md) | `communications_lessons.md` | 2026-10-24 |  |
 | [The Library and its filer — archived lessons (2026-10-06 to 2026-10-23)](../library_lessons_archive.md) | `library_lessons_archive.md` | 2026-11-03 |  |
