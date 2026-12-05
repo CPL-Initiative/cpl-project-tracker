@@ -10,8 +10,8 @@
     "score": 48
    },
    "most courses agree": {
-    "right": 3978,
-    "asked": 4538,
+    "right": 3979,
+    "asked": 4539,
     "share": 0.877,
     "score": 88
    }
@@ -44,8 +44,8 @@
     "score": 94
    },
    "mixed": {
-    "right": 4789,
-    "asked": 5476,
+    "right": 4790,
+    "asked": 5477,
     "share": 0.875,
     "score": 87
    },
@@ -20936,13 +20936,13 @@
   "common_none": 119,
   "common_under_60": 96,
   "no_common": 473,
-  "no_title": 29,
+  "no_title": 28,
   "noncredit_common": 71,
   "noncredit_no_common": 254,
   "noncredit_no_title": 3,
   "noncredit_title_unused_condition": 1,
   "title_60_to_89": 10,
-  "title_90_plus": 7,
+  "title_90_plus": 6,
   "title_none": 10,
   "title_under_60": 2
  },
@@ -21283,27 +21283,6 @@
       "from": "noncredit_category",
       "category": "Short-term Vocational",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Short-term Vocational (4 of 5 noncredit courses, 80%)."
-     }
-    },
-    {
-     "code": "ART",
-     "title": {
-      "title": "Art",
-      "confidence": 98,
-      "from": "course_joins",
-      "why": "course joins: 21 of 30 joined courses (most courses agree, right 88% of the time); other colleges: 94 of 103 other colleges (mixed, right 88% of the time). The sources agree.",
-      "also": [],
-      "candidates": [
-       {
-        "title": "Art",
-        "confidence": 98,
-        "from": [
-         "course_joins",
-         "other_colleges"
-        ],
-        "why": "course joins: 21 of 30 joined courses (most courses agree, right 88% of the time); other colleges: 94 of 103 other colleges (mixed, right 88% of the time)."
-       }
-      ]
      }
     },
     {
