@@ -317,6 +317,12 @@ check("shipped HTML og:title carries (Alpha)", /og:title" content="[^"]*\(Alpha\
 }
 
 
+// The freshness stamp wraps in the one-column header: nowrap ran it 13px past a 320px viewport (S775).
+{
+  const m = BRAND_SRC.match(/@media \(max-width:760px\)\{[\s\S]*?\.header h1\{[^}]*\}\}/);
+  check("below 760px the header's last-updated stamp may wrap (no sideways scroll at 320px)",
+    !!m && /\.cobi-utility \.last-updated\{white-space:normal;min-width:0;\}/.test(m[0].replace(/",\s*"/g, "")));
+}
 let failed = 0;
 for (const [name, ok] of results) {
   console.log((ok ? "PASS" : "FAIL") + "  " + name);
