@@ -59,6 +59,9 @@ import urllib.request
 from collections import Counter
 from datetime import datetime, timezone
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _alias_canon import alternate_to_canonical  # noqa: E402  (the one alternate -> canonical discipline lookup)
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 CREDREF = os.path.join(ROOT, "credential_reference_data.js")
@@ -116,6 +119,7 @@ def load_inputs(root=ROOT):
         "csr": j("kb/discipline_canonical_subj4.json").get("disciplines") or {},
         "cert_links": j("kb/exhibit_cert_links.json"),
         "families": j("kb/reference/issuer_family_subject.json").get("families") or {},
+        "aliases": alternate_to_canonical(),
     }
 
 
@@ -140,8 +144,12 @@ def course_code(course):
 class Reference:
     """Local subject code -> discipline -> the Common SUBJ the reference holds."""
 
-    def __init__(self, subj_map, csr):
+    def __init__(self, subj_map, csr, aliases=None):
         self.subj_map = subj_map
+        # The map names official MQ disciplines, folded alternates among them ("Physical Education", "Theater Arts",
+        # "Dietetics/Nutritional Science"); the reference keys the canonical ("Kinesiology", "Drama/Theater Arts").
+        # kb/_alias_canon.py resolves one to the other, as every inference pass does (S775).
+        self.aliases = aliases or {}
         self.disc_subj = {d: (e or {}).get("canonical_subj4") for d, e in csr.items()}
         self.held = {s for s in self.disc_subj.values() if s}
         # The reference's own record of the local codes seen under each discipline: a code the map does not
@@ -162,6 +170,8 @@ class Reference:
         d = self.subj_map.get(c) or self.variants.get(c)
         if not d:
             return None, None
+        if d not in self.disc_subj:
+            d = self.aliases.get(d, d)
         return self.disc_subj.get(d) or None, d
 
 
@@ -246,7 +256,7 @@ def decide(title, inp, ref):
 
 def plan(inp, live=None):
     """The rows to write, the titles left, and the counts. `live` is {title: {field: row}} or None (offline)."""
-    ref = Reference(inp["subj_map"], inp["csr"])
+    ref = Reference(inp["subj_map"], inp["csr"], inp.get("aliases"))
     rows, fills, left = [], [], []
     already_live = 0
     blank_ids = set()
