@@ -10,14 +10,14 @@
  "totals": {
   "listed": 50,
   "mids": 50,
-  "candidate_mids": 297,
+  "candidate_mids": 254,
   "skipped": {
    "not an M-ID": 564,
    "not CTE": 40312,
    "not credit": 1325,
    "shell title": 14,
    "few districts": 5925,
-   "already comparable": 859
+   "already comparable": 902
   }
  },
  "courses": [
@@ -55,22 +55,6 @@
   },
   {
    "rank": 3,
-   "college": "City College of San Francisco",
-   "college_read": true,
-   "code": "F SC 33A",
-   "course_title": "Fire Inspector 1A: Duties and Administration",
-   "units": 1,
-   "mid": "FIRE M1022",
-   "mid_title": "Fire Inspector 1A: Duties and Administration",
-   "discipline": "Fire Technology",
-   "districts": 12,
-   "members": 13,
-   "districts_with_text": 1,
-   "class_now": "Not enough text",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 4,
    "college": "College of the Redwoods",
    "college_read": true,
    "code": "AJ 170",
@@ -86,7 +70,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 5,
+   "rank": 4,
    "college": "Allan Hancock College",
    "college_read": true,
    "code": "WFT 307",
@@ -102,39 +86,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 6,
-   "college": "Allan Hancock College",
-   "college_read": true,
-   "code": "ACCT 100",
-   "course_title": "Accounting for Entrepreneurs",
-   "units": 3,
-   "mid": "BUSI M1037",
-   "mid_title": "Accounting for Entrepreneurs",
-   "discipline": "Business",
-   "districts": 10,
-   "members": 11,
-   "districts_with_text": 1,
-   "class_now": "Confirmed",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 7,
-   "college": "City College of San Francisco",
-   "college_read": true,
-   "code": "ACCT 52",
-   "course_title": "Intermediate Accounting",
-   "units": 5,
-   "mid": "BUSI M1076",
-   "mid_title": "Intermediate Accounting",
-   "discipline": "Business",
-   "districts": 10,
-   "members": 14,
-   "districts_with_text": 1,
-   "class_now": "Not enough text",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 8,
+   "rank": 5,
    "college": "Chabot College",
    "college_read": true,
    "code": "ADMJ 79",
@@ -150,7 +102,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 9,
+   "rank": 6,
    "college": "Las Positas College",
    "college_read": true,
    "code": "ECE 83",
@@ -166,23 +118,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 10,
-   "college": "Allan Hancock College",
-   "college_read": true,
-   "code": "FT 368",
-   "course_title": "Rapid Intervention Crew Tactics",
-   "units": 1,
-   "mid": "FIRE M1299",
-   "mid_title": "Rapid Intervention Crew Operations",
-   "discipline": "Fire Technology",
-   "districts": 10,
-   "members": 10,
-   "districts_with_text": 1,
-   "class_now": "Not enough text",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 11,
+   "rank": 7,
    "college": "Mt. San Antonio College",
    "college_read": true,
    "code": "R TV 14",
@@ -198,43 +134,11 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 12,
-   "college": "Shasta College",
+   "rank": 8,
+   "college": "Lassen College",
    "college_read": true,
-   "code": "FTWP 114",
-   "course_title": "Wildland Fire Origin and Cause Determination FI-210",
-   "units": 1.5,
-   "mid": "FIRE M1069",
-   "mid_title": "Wildland Fire Origin and Cause Determination FI-210",
-   "discipline": "Fire Technology",
-   "districts": 9,
-   "members": 10,
-   "districts_with_text": 1,
-   "class_now": "Not enough text",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 13,
-   "college": "Allan Hancock College",
-   "college_read": true,
-   "code": "WFT 310",
-   "course_title": "Portable Pumps and Water Use S-211",
-   "units": 1.5,
-   "mid": "FIRE M1070",
-   "mid_title": "Portable Pumps and Water Use (S-211)",
-   "discipline": "Fire Technology",
-   "districts": 9,
-   "members": 10,
-   "districts_with_text": 1,
-   "class_now": "Not enough text",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 14,
-   "college": "Shasta College",
-   "college_read": true,
-   "code": "FIRS 149",
-   "course_title": "Auto Extrication",
+   "code": "FS 120",
+   "course_title": "AUTO EXTRICATION",
    "units": 0.5,
    "mid": "FIRE M1253",
    "mid_title": "Auto Extrication",
@@ -246,7 +150,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 15,
+   "rank": 9,
    "college": "Chabot College",
    "college_read": true,
    "code": "KINE 7",
@@ -262,23 +166,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 16,
-   "college": "Palomar College",
-   "college_read": true,
-   "code": "NURS 118-OB",
-   "course_title": "HEALTH CONCEPTS FOR THE CHILDBEARING FAMILY",
-   "units": 3,
-   "mid": "NRSR M1048",
-   "mid_title": "Nursing Care of the Childbearing Family",
-   "discipline": "Nursing",
-   "districts": 9,
-   "members": 13,
-   "districts_with_text": 1,
-   "class_now": "Confirmed",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 17,
+   "rank": 10,
    "college": "Napa Valley College",
    "college_read": false,
    "code": "VWT 232",
@@ -294,7 +182,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 18,
+   "rank": 11,
    "college": "Victor Valley College",
    "college_read": false,
    "code": "AUTO 60",
@@ -310,7 +198,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 19,
+   "rank": 12,
    "college": "Cañada College",
    "college_read": false,
    "code": "BUS. 150",
@@ -326,7 +214,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 20,
+   "rank": 13,
    "college": "Las Positas College",
    "college_read": true,
    "code": "ECE 80J",
@@ -342,7 +230,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 21,
+   "rank": 14,
    "college": "Cabrillo College",
    "college_read": true,
    "code": "CJ 108",
@@ -358,7 +246,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 22,
+   "rank": 15,
    "college": "City College of San Francisco",
    "college_read": true,
    "code": "FASH 48",
@@ -374,7 +262,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 23,
+   "rank": 16,
    "college": "Cabrillo College",
    "college_read": true,
    "code": "FT 165",
@@ -390,7 +278,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 24,
+   "rank": 17,
    "college": "City College of San Francisco",
    "college_read": true,
    "code": "F SC 34B",
@@ -406,7 +294,23 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 25,
+   "rank": 18,
+   "college": "College of the Redwoods",
+   "college_read": true,
+   "code": "FT 137",
+   "course_title": "Common Passenger Vehicle Rescue Technician",
+   "units": 1,
+   "mid": "FIRE M1287",
+   "mid_title": "Common Passenger Vehicle Rescue Technician",
+   "discipline": "Fire Technology",
+   "districts": 8,
+   "members": 9,
+   "districts_with_text": 1,
+   "class_now": "Not enough text",
+   "why": "one more district's outline makes this M-ID comparable"
+  },
+  {
+   "rank": 19,
    "college": "Cabrillo College",
    "college_read": true,
    "code": "FT 9",
@@ -422,23 +326,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 26,
-   "college": "Saddleback College",
-   "college_read": true,
-   "code": "JRN 108",
-   "course_title": "INTRO TO PODCASTING AND AUDIO STORYTELLING",
-   "units": 3,
-   "mid": "FMED M1115",
-   "mid_title": "Digital Storytelling in Spanish",
-   "discipline": "Media Production",
-   "districts": 8,
-   "members": 10,
-   "districts_with_text": 1,
-   "class_now": "Not enough text",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 27,
+   "rank": 20,
    "college": "Orange Coast College",
    "college_read": true,
    "code": "CHT A281",
@@ -454,7 +342,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 28,
+   "rank": 21,
    "college": "Cerritos College",
    "college_read": true,
    "code": "CIS 160",
@@ -470,23 +358,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 29,
-   "college": "Allan Hancock College",
-   "college_read": true,
-   "code": "VOCE 7103",
-   "course_title": "Introduction to the Internet",
-   "units": 0,
-   "mid": "ITIS M1401",
-   "mid_title": "Introduction to the Internet",
-   "discipline": "Computer Information Systems",
-   "districts": 8,
-   "members": 13,
-   "districts_with_text": 1,
-   "class_now": "Split",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 30,
+   "rank": 22,
    "college": "Feather River College",
    "college_read": true,
    "code": "HES 136",
@@ -502,12 +374,12 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 31,
-   "college": "Mt. San Antonio College",
+   "rank": 23,
+   "college": "Cerro Coso Community College",
    "college_read": true,
-   "code": "VOC HTH01",
+   "code": "HCRS C055",
    "course_title": "Certified Nursing Assistant",
-   "units": 0,
+   "units": 5.5,
    "mid": "NRSR M1032",
    "mid_title": "Certified Nursing Assistant (CNA)",
    "discipline": "Nursing",
@@ -518,7 +390,23 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 32,
+   "rank": 24,
+   "college": "San Joaquin Delta College",
+   "college_read": false,
+   "code": "NURSADN 2",
+   "course_title": "Introduction Medical-Surgical Nursing",
+   "units": 5,
+   "mid": "NRSR M1120",
+   "mid_title": "Introduction to Medical-Surgical Nursing 1",
+   "discipline": "Nursing",
+   "districts": 8,
+   "members": 9,
+   "districts_with_text": 1,
+   "class_now": "Not enough text",
+   "why": "one more district's outline makes this M-ID comparable"
+  },
+  {
+   "rank": 25,
    "college": "Saddleback College",
    "college_read": true,
    "code": "N 238",
@@ -534,23 +422,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 33,
-   "college": "Crafton Hills College",
-   "college_read": true,
-   "code": "RADIOL 112",
-   "course_title": "Radiographic Positioning II",
-   "units": 1,
-   "mid": "RADT M1035",
-   "mid_title": "Radiographic Positioning 2",
-   "discipline": "Radiological Technology",
-   "districts": 8,
-   "members": 8,
-   "districts_with_text": 1,
-   "class_now": "Not enough text",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 34,
+   "rank": 26,
    "college": "Cerritos College",
    "college_read": true,
    "code": "SLP 105",
@@ -566,10 +438,10 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 35,
-   "college": "Cypress College",
-   "college_read": false,
-   "code": "THEA 146 C",
+   "rank": 27,
+   "college": "Mt. San Jacinto College",
+   "college_read": true,
+   "code": "THA 124",
    "course_title": "Scenic Painting",
    "units": 3,
    "mid": "THTR M1279",
@@ -582,71 +454,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 36,
-   "college": "College of the Canyons",
-   "college_read": false,
-   "code": "WELD 101B",
-   "course_title": "Intermediate Shielded Metal Arc Welding",
-   "units": 2.5,
-   "mid": "WELD M1054",
-   "mid_title": "Intermediate Shielded Metal Arc Welding",
-   "discipline": "Welding",
-   "districts": 8,
-   "members": 10,
-   "districts_with_text": 1,
-   "class_now": "Not enough text",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 37,
-   "college": "Cabrillo College",
-   "college_read": true,
-   "code": "W 158",
-   "course_title": "Welding Fabrication",
-   "units": 2,
-   "mid": "WELD M1088",
-   "mid_title": "Welding Fabrication",
-   "discipline": "Welding",
-   "districts": 8,
-   "members": 10,
-   "districts_with_text": 1,
-   "class_now": "Not enough text",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 38,
-   "college": "College of the Desert",
-   "college_read": false,
-   "code": "DDP 111",
-   "course_title": "Advertising Design",
-   "units": 3,
-   "mid": "ARTS M1063",
-   "mid_title": "Advertising Design",
-   "discipline": "Art",
-   "districts": 7,
-   "members": 7,
-   "districts_with_text": 1,
-   "class_now": "Not enough text",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 39,
-   "college": "Cerritos College",
-   "college_read": true,
-   "code": "ART 189",
-   "course_title": "Portfolio Preparation",
-   "units": 3,
-   "mid": "ARTS M1497",
-   "mid_title": "Portfolio Preparation",
-   "discipline": "Art",
-   "districts": 7,
-   "members": 7,
-   "districts_with_text": 1,
-   "class_now": "Not enough text",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 40,
+   "rank": 28,
    "college": "College of Alameda",
    "college_read": true,
    "code": "ATECH 233",
@@ -662,7 +470,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 41,
+   "rank": 29,
    "college": "Santa Ana College",
    "college_read": true,
    "code": "AUTO 200",
@@ -678,7 +486,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 42,
+   "rank": 30,
    "college": "Contra Costa College",
    "college_read": true,
    "code": "BOT 228",
@@ -694,7 +502,23 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 43,
+   "rank": 31,
+   "college": "Gavilan College",
+   "college_read": false,
+   "code": "BOT 283",
+   "course_title": "Medical Coding",
+   "units": 3,
+   "mid": "BSOT M1107",
+   "mid_title": "Medical Coding",
+   "discipline": "Office Technologies",
+   "districts": 7,
+   "members": 9,
+   "districts_with_text": 1,
+   "class_now": "Not enough text",
+   "why": "one more district's outline makes this M-ID comparable"
+  },
+  {
+   "rank": 32,
    "college": "Allan Hancock College",
    "college_read": true,
    "code": "BUS 363",
@@ -710,7 +534,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 44,
+   "rank": 33,
    "college": "De Anza College",
    "college_read": true,
    "code": "ACCT 67",
@@ -726,7 +550,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 45,
+   "rank": 34,
    "college": "Crafton Hills College",
    "college_read": true,
    "code": "CIS 121",
@@ -742,7 +566,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 46,
+   "rank": 35,
    "college": "Allan Hancock College",
    "college_read": true,
    "code": "COS 303",
@@ -758,7 +582,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 47,
+   "rank": 36,
    "college": "Allan Hancock College",
    "college_read": true,
    "code": "LE 427",
@@ -774,23 +598,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 48,
-   "college": "Solano Community College",
-   "college_read": true,
-   "code": "CJ 070B",
-   "course_title": "Forensic Crime Scene Investigation - Advanced",
-   "units": 3,
-   "mid": "CRIM M1159",
-   "mid_title": "Forensic & Crime Scene Photography",
-   "discipline": "Administration of Justice",
-   "districts": 7,
-   "members": 10,
-   "districts_with_text": 1,
-   "class_now": "Confirmed",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 49,
+   "rank": 37,
    "college": "Lake Tahoe Community College",
    "college_read": true,
    "code": "CUL 128",
@@ -806,7 +614,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 50,
+   "rank": 38,
    "college": "Foothill College",
    "college_read": true,
    "code": "D H 326A",
@@ -817,6 +625,198 @@
    "discipline": "Dental Technology",
    "districts": 7,
    "members": 8,
+   "districts_with_text": 1,
+   "class_now": "Not enough text",
+   "why": "one more district's outline makes this M-ID comparable"
+  },
+  {
+   "rank": 39,
+   "college": "College of the Siskiyous",
+   "college_read": true,
+   "code": "EMS 9060",
+   "course_title": "EMT I Refresher Training",
+   "units": 1,
+   "mid": "EMST M1064",
+   "mid_title": "EMT-I Refresher",
+   "discipline": "Emergency Medical Technologies",
+   "districts": 7,
+   "members": 7,
+   "districts_with_text": 1,
+   "class_now": "Not enough text",
+   "why": "one more district's outline makes this M-ID comparable"
+  },
+  {
+   "rank": 40,
+   "college": "Lassen College",
+   "college_read": true,
+   "code": "GSS 75.02",
+   "course_title": "Firearm Laws & Regulations",
+   "units": 1,
+   "mid": "ENVS M1065",
+   "mid_title": "Environmental Laws and Regulations",
+   "discipline": "Environmental Technologies",
+   "districts": 7,
+   "members": 9,
+   "districts_with_text": 1,
+   "class_now": "Not enough text",
+   "why": "one more district's outline makes this M-ID comparable"
+  },
+  {
+   "rank": 41,
+   "college": "Skyline College",
+   "college_read": false,
+   "code": "HTM. 140",
+   "course_title": "Introduction to Meeting, Event and Conference Management",
+   "units": 3,
+   "mid": "FCSH M1043",
+   "mid_title": "Introduction to Meeting, Event and Conference Management",
+   "discipline": "Family and Consumer Studies/ Home Economics",
+   "districts": 7,
+   "members": 9,
+   "districts_with_text": 1,
+   "class_now": "Split",
+   "why": "one more district's outline makes this M-ID comparable"
+  },
+  {
+   "rank": 42,
+   "college": "Allan Hancock College",
+   "college_read": true,
+   "code": "FTEC 306",
+   "course_title": "Instructor 1 - Instructional Methodology",
+   "units": 2,
+   "mid": "FIRE M1011",
+   "mid_title": "Instructor 1 - Instructional Methodology",
+   "discipline": "Fire Technology",
+   "districts": 7,
+   "members": 8,
+   "districts_with_text": 1,
+   "class_now": "Not enough text",
+   "why": "one more district's outline makes this M-ID comparable"
+  },
+  {
+   "rank": 43,
+   "college": "Shasta College",
+   "college_read": true,
+   "code": "FIRS 106",
+   "course_title": "Driver/Operator 1B: Pump Operations",
+   "units": 1.5,
+   "mid": "FIRE M1045",
+   "mid_title": "Driver/Operator 1B: Pump Operations",
+   "discipline": "Fire Technology",
+   "districts": 7,
+   "members": 9,
+   "districts_with_text": 1,
+   "class_now": "Not enough text",
+   "why": "one more district's outline makes this M-ID comparable"
+  },
+  {
+   "rank": 44,
+   "college": "Cabrillo College",
+   "college_read": true,
+   "code": "FT 166",
+   "course_title": "Fire Investigation 1B",
+   "units": 2.5,
+   "mid": "FIRE M1051",
+   "mid_title": "Fire Investigation 1B",
+   "discipline": "Fire Technology",
+   "districts": 7,
+   "members": 7,
+   "districts_with_text": 1,
+   "class_now": "Not enough text",
+   "why": "one more district's outline makes this M-ID comparable"
+  },
+  {
+   "rank": 45,
+   "college": "Las Positas College",
+   "college_read": true,
+   "code": "FST 165",
+   "course_title": "ICS 300: Intermediate Incident Command System for Expanding Incidents",
+   "units": 1.5,
+   "mid": "FIRE M1141",
+   "mid_title": "ICS 300: Intermediate Incident Command System for Expanding Incidents",
+   "discipline": "Fire Technology",
+   "districts": 7,
+   "members": 7,
+   "districts_with_text": 1,
+   "class_now": "Not enough text",
+   "why": "one more district's outline makes this M-ID comparable"
+  },
+  {
+   "rank": 46,
+   "college": "Shasta College",
+   "college_read": true,
+   "code": "FIRS 188D",
+   "course_title": "Chief Fire Officer 3D: Emergency Service Delivery Responsibilities",
+   "units": 1.5,
+   "mid": "FIRE M1179",
+   "mid_title": "Chief Fire Officer 3D: Emergency Service Delivery Responsibilities",
+   "discipline": "Fire Technology",
+   "districts": 7,
+   "members": 8,
+   "districts_with_text": 1,
+   "class_now": "Not enough text",
+   "why": "one more district's outline makes this M-ID comparable"
+  },
+  {
+   "rank": 47,
+   "college": "City College of San Francisco",
+   "college_read": true,
+   "code": "F SC 125",
+   "course_title": "Incident Command System ICS 400: Advanced ICS Command and General Staff-Complex Incidents",
+   "units": 0.5,
+   "mid": "FIRE M1436",
+   "mid_title": "Incident Command System ICS 400: Advanced ICS Command and General Staff-Complex Incidents",
+   "discipline": "Fire Technology",
+   "districts": 7,
+   "members": 7,
+   "districts_with_text": 1,
+   "class_now": "Not enough text",
+   "why": "one more district's outline makes this M-ID comparable"
+  },
+  {
+   "rank": 48,
+   "college": "Crafton Hills College",
+   "college_read": true,
+   "code": "HEALTH 105",
+   "course_title": "Introduction to Holistic and Complementary Health",
+   "units": 3,
+   "mid": "HLTH M1204",
+   "mid_title": "Introduction to Holistic and Complementary Health",
+   "discipline": "Health",
+   "districts": 7,
+   "members": 8,
+   "districts_with_text": 1,
+   "class_now": "Not enough text",
+   "why": "one more district's outline makes this M-ID comparable"
+  },
+  {
+   "rank": 49,
+   "college": "Diablo Valley College",
+   "college_read": true,
+   "code": "HORT 150",
+   "course_title": "Topics in Horticulture",
+   "units": 0.3,
+   "mid": "HORT M1058",
+   "mid_title": "Topics in Horticulture",
+   "discipline": "Ornamental Horticulture",
+   "districts": 7,
+   "members": 8,
+   "districts_with_text": 1,
+   "class_now": "Not enough text",
+   "why": "one more district's outline makes this M-ID comparable"
+  },
+  {
+   "rank": 50,
+   "college": "Feather River College",
+   "college_read": true,
+   "code": "AGEH 132",
+   "course_title": "TURF GRASS MANAGEMENT",
+   "units": 3,
+   "mid": "HORT M1073",
+   "mid_title": "Turf Management",
+   "discipline": "Ornamental Horticulture",
+   "districts": 7,
+   "members": 10,
    "districts_with_text": 1,
    "class_now": "Not enough text",
    "why": "one more district's outline makes this M-ID comparable"
