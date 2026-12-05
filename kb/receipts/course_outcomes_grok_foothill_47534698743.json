@@ -1,0 +1,254 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "grok_foothill",
+ "load_run": "47534698743",
+ "reads": [
+  "kb/course_outcomes/grok_foothill/read_20261205122401_p1of1.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "posted": 22,
+ "inserted": 22,
+ "kept": 0,
+ "skipped": 20,
+ "skipped_rows": [
+  {
+   "course_code": "APPT 190",
+   "status": 404,
+   "shape": "none"
+  },
+  {
+   "course_code": "APSM 132",
+   "status": 404,
+   "shape": "none"
+  },
+  {
+   "course_code": "APSM 154C",
+   "status": 404,
+   "shape": "none"
+  },
+  {
+   "course_code": "APSM 155B",
+   "status": 404,
+   "shape": "none"
+  },
+  {
+   "course_code": "APSM 159B",
+   "status": 404,
+   "shape": "none"
+  },
+  {
+   "course_code": "APSM 179A",
+   "status": 404,
+   "shape": "none"
+  },
+  {
+   "course_code": "ART 004J",
+   "status": 404,
+   "shape": "none"
+  },
+  {
+   "course_code": "CHLD 91",
+   "status": 404,
+   "shape": "none"
+  },
+  {
+   "course_code": "DANC 002A",
+   "status": 404,
+   "shape": "none"
+  },
+  {
+   "course_code": "DANC 002B",
+   "status": 404,
+   "shape": "none"
+  },
+  {
+   "course_code": "DANC 003A",
+   "status": 404,
+   "shape": "none"
+  },
+  {
+   "course_code": "DANC 003B",
+   "status": 404,
+   "shape": "none"
+  },
+  {
+   "course_code": "DANC 004A",
+   "status": 404,
+   "shape": "none"
+  },
+  {
+   "course_code": "DANC 004B",
+   "status": 404,
+   "shape": "none"
+  },
+  {
+   "course_code": "DANC 013A",
+   "status": 404,
+   "shape": "none"
+  },
+  {
+   "course_code": "DANC 013B",
+   "status": 404,
+   "shape": "none"
+  },
+  {
+   "course_code": "DANC 14",
+   "status": 404,
+   "shape": "none"
+  },
+  {
+   "course_code": "KINS 82",
+   "status": 404,
+   "shape": "none"
+  },
+  {
+   "course_code": "KINS 84",
+   "status": 404,
+   "shape": "none"
+  },
+  {
+   "course_code": "PHOT 71",
+   "status": 404,
+   "shape": "none"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 109276,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "HUMN 10"
+  },
+  {
+   "id": 109277,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "HUMN 10"
+  },
+  {
+   "id": 109278,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "HUMN 10H"
+  },
+  {
+   "id": 109279,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "HUMN 10H"
+  },
+  {
+   "id": 109280,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "HUMN 14"
+  },
+  {
+   "id": 109281,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "HUMN 14"
+  },
+  {
+   "id": 109282,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "HUMN 17"
+  },
+  {
+   "id": 109283,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "HUMN 17"
+  },
+  {
+   "id": 109284,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "HUMN 5"
+  },
+  {
+   "id": 109285,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "HUMN 5"
+  },
+  {
+   "id": 109286,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "HUMN 5H"
+  },
+  {
+   "id": 109287,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "HUMN 5H"
+  },
+  {
+   "id": 109288,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "HUMN 6"
+  },
+  {
+   "id": 109289,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "HUMN 6"
+  },
+  {
+   "id": 109290,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "HUMN 6H"
+  },
+  {
+   "id": 109291,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "HUMN 6H"
+  },
+  {
+   "id": 109292,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "HUMN 7"
+  },
+  {
+   "id": 109293,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "HUMN 7"
+  },
+  {
+   "id": 109294,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "HUMN 7H"
+  },
+  {
+   "id": 109295,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "HUMN 7H"
+  },
+  {
+   "id": 109296,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "HUMN 9"
+  },
+  {
+   "id": 109297,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "HUMN 9"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (109276, 109277, 109278, 109279, 109280, 109281, 109282, 109283, 109284, 109285, 109286, 109287, 109288, 109289, 109290, 109291, 109292, 109293, 109294, 109295, 109296, 109297);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+}

@@ -1,0 +1,3603 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "grok_evergreen_valley",
+ "load_run": "47534698743",
+ "reads": [
+  "kb/course_outcomes/grok_evergreen_valley/read_20261205122401_p1of1.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "posted": 597,
+ "inserted": 597,
+ "kept": 0,
+ "skipped": 0,
+ "skipped_rows": [],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 108679,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ACCTG 001A"
+  },
+  {
+   "id": 108680,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ACCTG 001B"
+  },
+  {
+   "id": 108681,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "ACCTG 022"
+  },
+  {
+   "id": 108682,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ACCTG 022"
+  },
+  {
+   "id": 108683,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "ACCTG 030"
+  },
+  {
+   "id": 108684,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ACCTG 030"
+  },
+  {
+   "id": 108685,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "ACCTG 062"
+  },
+  {
+   "id": 108686,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ACCTG 062"
+  },
+  {
+   "id": 108687,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "ACCTG 063"
+  },
+  {
+   "id": 108688,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ACCTG 063"
+  },
+  {
+   "id": 108689,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "ACCTG 095"
+  },
+  {
+   "id": 108690,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ACCTG 095"
+  },
+  {
+   "id": 108691,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "ACCTG 097"
+  },
+  {
+   "id": 108692,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ACCTG 097"
+  },
+  {
+   "id": 108693,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "ACCTG 101"
+  },
+  {
+   "id": 108694,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ACCTG 101"
+  },
+  {
+   "id": 108695,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "AI 101"
+  },
+  {
+   "id": 108696,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AI 101"
+  },
+  {
+   "id": 108697,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "AI 102"
+  },
+  {
+   "id": 108698,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AI 102"
+  },
+  {
+   "id": 108699,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "AI 103"
+  },
+  {
+   "id": 108700,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AI 103"
+  },
+  {
+   "id": 108701,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "AI 104"
+  },
+  {
+   "id": 108702,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AI 104"
+  },
+  {
+   "id": 108703,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "AI 105"
+  },
+  {
+   "id": 108704,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AI 105"
+  },
+  {
+   "id": 108705,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "AI 106"
+  },
+  {
+   "id": 108706,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AI 106"
+  },
+  {
+   "id": 108707,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "AI 110"
+  },
+  {
+   "id": 108708,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AI 110"
+  },
+  {
+   "id": 108709,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "AJ 010"
+  },
+  {
+   "id": 108710,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AJ 010"
+  },
+  {
+   "id": 108711,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "AJ 011"
+  },
+  {
+   "id": 108712,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AJ 011"
+  },
+  {
+   "id": 108713,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "AJ 013"
+  },
+  {
+   "id": 108714,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AJ 013"
+  },
+  {
+   "id": 108715,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "AJ 014"
+  },
+  {
+   "id": 108716,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AJ 014"
+  },
+  {
+   "id": 108717,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "AJ 015"
+  },
+  {
+   "id": 108718,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AJ 015"
+  },
+  {
+   "id": 108719,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "AJ 019"
+  },
+  {
+   "id": 108720,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AJ 019"
+  },
+  {
+   "id": 108721,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "AJ 110"
+  },
+  {
+   "id": 108722,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AJ 110"
+  },
+  {
+   "id": 108723,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "AJ 111"
+  },
+  {
+   "id": 108724,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AJ 111"
+  },
+  {
+   "id": 108725,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "AJ 112"
+  },
+  {
+   "id": 108726,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AJ 112"
+  },
+  {
+   "id": 108727,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "AJ 113"
+  },
+  {
+   "id": 108728,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AJ 113"
+  },
+  {
+   "id": 108729,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "AJ 115"
+  },
+  {
+   "id": 108730,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AJ 115"
+  },
+  {
+   "id": 108731,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "AJ 116"
+  },
+  {
+   "id": 108732,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AJ 116"
+  },
+  {
+   "id": 108733,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "AJ 120"
+  },
+  {
+   "id": 108734,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AJ 120"
+  },
+  {
+   "id": 108735,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "AJ 123"
+  },
+  {
+   "id": 108736,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AJ 123"
+  },
+  {
+   "id": 108737,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "AJ 125"
+  },
+  {
+   "id": 108738,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AJ 125"
+  },
+  {
+   "id": 108739,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "AJ 139"
+  },
+  {
+   "id": 108740,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AJ 139"
+  },
+  {
+   "id": 108741,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ANTH 062"
+  },
+  {
+   "id": 108742,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ANTH 062L"
+  },
+  {
+   "id": 108743,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ANTH 063"
+  },
+  {
+   "id": 108744,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ANTH 064"
+  },
+  {
+   "id": 108745,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ANTH 066"
+  },
+  {
+   "id": 108746,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ANTH 090"
+  },
+  {
+   "id": 108747,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ART 012"
+  },
+  {
+   "id": 108748,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ART 013"
+  },
+  {
+   "id": 108749,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ART 014"
+  },
+  {
+   "id": 108750,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ART 024"
+  },
+  {
+   "id": 108751,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ART 025"
+  },
+  {
+   "id": 108752,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ART 026A"
+  },
+  {
+   "id": 108753,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ART 032"
+  },
+  {
+   "id": 108754,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "ART 035"
+  },
+  {
+   "id": 108755,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ART 035"
+  },
+  {
+   "id": 108756,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ART 038"
+  },
+  {
+   "id": 108757,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ART 039"
+  },
+  {
+   "id": 108758,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ART 042"
+  },
+  {
+   "id": 108759,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ART 043"
+  },
+  {
+   "id": 108760,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ART 055A"
+  },
+  {
+   "id": 108761,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ART 055B"
+  },
+  {
+   "id": 108762,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ART 055C"
+  },
+  {
+   "id": 108763,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ART 060A"
+  },
+  {
+   "id": 108764,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ART 060B"
+  },
+  {
+   "id": 108765,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ART 060C"
+  },
+  {
+   "id": 108766,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ART 062A"
+  },
+  {
+   "id": 108767,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ART 062B"
+  },
+  {
+   "id": 108768,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ART 066"
+  },
+  {
+   "id": 108769,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ART 067"
+  },
+  {
+   "id": 108770,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ART 068"
+  },
+  {
+   "id": 108771,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ART 075"
+  },
+  {
+   "id": 108772,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ART 076A"
+  },
+  {
+   "id": 108773,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ART 090"
+  },
+  {
+   "id": 108774,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ART 093"
+  },
+  {
+   "id": 108775,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ART 096"
+  },
+  {
+   "id": 108776,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ART 097"
+  },
+  {
+   "id": 108777,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "ARTH C1100"
+  },
+  {
+   "id": 108778,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ARTH C1100"
+  },
+  {
+   "id": 108779,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "ARTH C1200"
+  },
+  {
+   "id": 108780,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ARTH C1200"
+  },
+  {
+   "id": 108781,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ASTRO 010"
+  },
+  {
+   "id": 108782,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "ASTRO 010L"
+  },
+  {
+   "id": 108783,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ASTRO 010L"
+  },
+  {
+   "id": 108784,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ASTRO 014"
+  },
+  {
+   "id": 108785,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ASTRO 098"
+  },
+  {
+   "id": 108786,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 102"
+  },
+  {
+   "id": 108787,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 102"
+  },
+  {
+   "id": 108788,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 103"
+  },
+  {
+   "id": 108789,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 103"
+  },
+  {
+   "id": 108790,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 105"
+  },
+  {
+   "id": 108791,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 105"
+  },
+  {
+   "id": 108792,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 106"
+  },
+  {
+   "id": 108793,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 106"
+  },
+  {
+   "id": 108794,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 118"
+  },
+  {
+   "id": 108795,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 119"
+  },
+  {
+   "id": 108796,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 119"
+  },
+  {
+   "id": 108797,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 120"
+  },
+  {
+   "id": 108798,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 120"
+  },
+  {
+   "id": 108799,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 121"
+  },
+  {
+   "id": 108800,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 121"
+  },
+  {
+   "id": 108801,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 122"
+  },
+  {
+   "id": 108802,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 122"
+  },
+  {
+   "id": 108803,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 125"
+  },
+  {
+   "id": 108804,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 125"
+  },
+  {
+   "id": 108805,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 127"
+  },
+  {
+   "id": 108806,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 127"
+  },
+  {
+   "id": 108807,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 132A"
+  },
+  {
+   "id": 108808,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 132A"
+  },
+  {
+   "id": 108809,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 132B"
+  },
+  {
+   "id": 108810,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 132B"
+  },
+  {
+   "id": 108811,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 132C"
+  },
+  {
+   "id": 108812,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 132C"
+  },
+  {
+   "id": 108813,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 135"
+  },
+  {
+   "id": 108814,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 135"
+  },
+  {
+   "id": 108815,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 138"
+  },
+  {
+   "id": 108816,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 138"
+  },
+  {
+   "id": 108817,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 170"
+  },
+  {
+   "id": 108818,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 170"
+  },
+  {
+   "id": 108819,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 171"
+  },
+  {
+   "id": 108820,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 171"
+  },
+  {
+   "id": 108821,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 173"
+  },
+  {
+   "id": 108822,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 173"
+  },
+  {
+   "id": 108823,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 181A"
+  },
+  {
+   "id": 108824,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 181A"
+  },
+  {
+   "id": 108825,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 181B"
+  },
+  {
+   "id": 108826,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 181B"
+  },
+  {
+   "id": 108827,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 182A"
+  },
+  {
+   "id": 108828,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 182A"
+  },
+  {
+   "id": 108829,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 182B"
+  },
+  {
+   "id": 108830,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 182B"
+  },
+  {
+   "id": 108831,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 182C"
+  },
+  {
+   "id": 108832,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 182C"
+  },
+  {
+   "id": 108833,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 182D"
+  },
+  {
+   "id": 108834,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 182D"
+  },
+  {
+   "id": 108835,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 204"
+  },
+  {
+   "id": 108836,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "AUTO 204"
+  },
+  {
+   "id": 108837,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "BIOL 004A"
+  },
+  {
+   "id": 108838,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "BIOL 004A"
+  },
+  {
+   "id": 108839,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "BIOL 004B"
+  },
+  {
+   "id": 108840,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "BIOL 020"
+  },
+  {
+   "id": 108841,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "BIOL 020"
+  },
+  {
+   "id": 108842,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "BIOL 021"
+  },
+  {
+   "id": 108843,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "BIOL 061"
+  },
+  {
+   "id": 108844,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "BIOL 062"
+  },
+  {
+   "id": 108845,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "BIOL 063"
+  },
+  {
+   "id": 108846,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "BIOL 064"
+  },
+  {
+   "id": 108847,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "BIOL 065"
+  },
+  {
+   "id": 108848,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "BIOL 065"
+  },
+  {
+   "id": 108849,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "BIOL 071"
+  },
+  {
+   "id": 108850,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "BIOL 071"
+  },
+  {
+   "id": 108851,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "BIOL 072"
+  },
+  {
+   "id": 108852,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "BIOL 074"
+  },
+  {
+   "id": 108853,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "BIOL 080C"
+  },
+  {
+   "id": 108854,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "BIOL 080D"
+  },
+  {
+   "id": 108855,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "BIOL 080F"
+  },
+  {
+   "id": 108856,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "BIOL 080G"
+  },
+  {
+   "id": 108857,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "BIS 007"
+  },
+  {
+   "id": 108858,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "BIS 007"
+  },
+  {
+   "id": 108859,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "BIS 012"
+  },
+  {
+   "id": 108860,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "BIS 016"
+  },
+  {
+   "id": 108861,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "BIS 016"
+  },
+  {
+   "id": 108862,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "BIS 017"
+  },
+  {
+   "id": 108863,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "BIS 017"
+  },
+  {
+   "id": 108864,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "BIS 101"
+  },
+  {
+   "id": 108865,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "BIS 101"
+  },
+  {
+   "id": 108866,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "BIS 102"
+  },
+  {
+   "id": 108867,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "BIS 109"
+  },
+  {
+   "id": 108868,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "BIS 109"
+  },
+  {
+   "id": 108869,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "BIS 135"
+  },
+  {
+   "id": 108870,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "BIS 138"
+  },
+  {
+   "id": 108871,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "BIS 160"
+  },
+  {
+   "id": 108872,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "BIS 160"
+  },
+  {
+   "id": 108873,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "BIS 161"
+  },
+  {
+   "id": 108874,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "BIS 161"
+  },
+  {
+   "id": 108875,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "BIS 162"
+  },
+  {
+   "id": 108876,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "BIS 162"
+  },
+  {
+   "id": 108877,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "BUS 004"
+  },
+  {
+   "id": 108878,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "BUS 004"
+  },
+  {
+   "id": 108879,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "BUS 006"
+  },
+  {
+   "id": 108880,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "BUS 006"
+  },
+  {
+   "id": 108881,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "BUS 009"
+  },
+  {
+   "id": 108882,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "BUS 009"
+  },
+  {
+   "id": 108883,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "BUS 060"
+  },
+  {
+   "id": 108884,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "BUS 060"
+  },
+  {
+   "id": 108885,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "BUS 071"
+  },
+  {
+   "id": 108886,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "BUS 071"
+  },
+  {
+   "id": 108887,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "BUS 082"
+  },
+  {
+   "id": 108888,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "BUS 082"
+  },
+  {
+   "id": 108889,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "BUS 084"
+  },
+  {
+   "id": 108890,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "BUS 084"
+  },
+  {
+   "id": 108891,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "CADD 130"
+  },
+  {
+   "id": 108892,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "CADD 133"
+  },
+  {
+   "id": 108893,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "CADD 134"
+  },
+  {
+   "id": 108894,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "CADD 139"
+  },
+  {
+   "id": 108895,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "CADD 140A"
+  },
+  {
+   "id": 108896,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "CADD 140A"
+  },
+  {
+   "id": 108897,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "CADD 140B"
+  },
+  {
+   "id": 108898,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "CADD 141"
+  },
+  {
+   "id": 108899,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "CADD 142"
+  },
+  {
+   "id": 108900,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "CHEM 001A"
+  },
+  {
+   "id": 108901,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "CHEM 001A"
+  },
+  {
+   "id": 108902,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "CHEM 001B"
+  },
+  {
+   "id": 108903,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "CHEM 001B"
+  },
+  {
+   "id": 108904,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "CHEM 012A"
+  },
+  {
+   "id": 108905,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "CHEM 012A"
+  },
+  {
+   "id": 108906,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "CHEM 012B"
+  },
+  {
+   "id": 108907,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "CHEM 012B"
+  },
+  {
+   "id": 108908,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "CHEM 015"
+  },
+  {
+   "id": 108909,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "CHEM 015"
+  },
+  {
+   "id": 108910,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "CHEM 030A"
+  },
+  {
+   "id": 108911,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "CHEM 030B"
+  },
+  {
+   "id": 108912,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "CHEM 030B"
+  },
+  {
+   "id": 108913,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "CIT 010"
+  },
+  {
+   "id": 108914,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "CIT 040"
+  },
+  {
+   "id": 108915,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "CIT 041J"
+  },
+  {
+   "id": 108916,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "CIT 043A"
+  },
+  {
+   "id": 108917,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "CIT 044"
+  },
+  {
+   "id": 108918,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "CIT 130A"
+  },
+  {
+   "id": 108919,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "CIT 134A"
+  },
+  {
+   "id": 108920,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "COMM C1000"
+  },
+  {
+   "id": 108921,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "COMM C1000"
+  },
+  {
+   "id": 108922,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "COMS 010"
+  },
+  {
+   "id": 108923,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "COMS 018"
+  },
+  {
+   "id": 108924,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "COMS 035"
+  },
+  {
+   "id": 108925,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "COMS 040"
+  },
+  {
+   "id": 108926,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "COMS 045"
+  },
+  {
+   "id": 108927,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "COMSC 041"
+  },
+  {
+   "id": 108928,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "COMSC 042"
+  },
+  {
+   "id": 108929,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "COMSC 075"
+  },
+  {
+   "id": 108930,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "COMSC 075"
+  },
+  {
+   "id": 108931,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "COMSC 076"
+  },
+  {
+   "id": 108932,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "COMSC 076"
+  },
+  {
+   "id": 108933,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "COMSC 077"
+  },
+  {
+   "id": 108934,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "COMSC 080"
+  },
+  {
+   "id": 108935,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "COUNS 001"
+  },
+  {
+   "id": 108936,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "DANCE 002"
+  },
+  {
+   "id": 108937,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "DANCE 020"
+  },
+  {
+   "id": 108938,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "DANCE 021"
+  },
+  {
+   "id": 108939,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "DANCE 022"
+  },
+  {
+   "id": 108940,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "DANCE 022B"
+  },
+  {
+   "id": 108941,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "DANCE 050"
+  },
+  {
+   "id": 108942,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "DANCE 051"
+  },
+  {
+   "id": 108943,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 108944,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 108945,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "ECON C2002"
+  },
+  {
+   "id": 108946,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ECON C2002"
+  },
+  {
+   "id": 108947,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "EDIT 010"
+  },
+  {
+   "id": 108948,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "EDIT 010"
+  },
+  {
+   "id": 108949,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "EDIT 015"
+  },
+  {
+   "id": 108950,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "EDIT 022"
+  },
+  {
+   "id": 108951,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "EDIT 022"
+  },
+  {
+   "id": 108952,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "EDIT 023"
+  },
+  {
+   "id": 108953,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "EDIT 023"
+  },
+  {
+   "id": 108954,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "EDIT 025"
+  },
+  {
+   "id": 108955,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "EDIT 026"
+  },
+  {
+   "id": 108956,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "EDIT 026"
+  },
+  {
+   "id": 108957,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "EDIT 027"
+  },
+  {
+   "id": 108958,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "EDIT 027"
+  },
+  {
+   "id": 108959,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "EDIT 502"
+  },
+  {
+   "id": 108960,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "EDIT 502"
+  },
+  {
+   "id": 108961,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "EDIT 503"
+  },
+  {
+   "id": 108962,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "EDIT 503"
+  },
+  {
+   "id": 108963,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "EDIT 504"
+  },
+  {
+   "id": 108964,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "EDIT 504"
+  },
+  {
+   "id": 108965,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "EDIT 505"
+  },
+  {
+   "id": 108966,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "EDIT 505"
+  },
+  {
+   "id": 108967,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "ENGL 028"
+  },
+  {
+   "id": 108968,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ENGL 028"
+  },
+  {
+   "id": 108969,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "ENGL 032"
+  },
+  {
+   "id": 108970,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ENGL 032"
+  },
+  {
+   "id": 108971,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ENGL 052"
+  },
+  {
+   "id": 108972,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "ENGL 062"
+  },
+  {
+   "id": 108973,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ENGL 062"
+  },
+  {
+   "id": 108974,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "ENGL 072"
+  },
+  {
+   "id": 108975,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ENGL 072"
+  },
+  {
+   "id": 108976,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "ENGL 073"
+  },
+  {
+   "id": 108977,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ENGL 073"
+  },
+  {
+   "id": 108978,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "ENGL 080"
+  },
+  {
+   "id": 108979,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ENGL 080"
+  },
+  {
+   "id": 108980,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ENGL 082A"
+  },
+  {
+   "id": 108981,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "ENGL 084A"
+  },
+  {
+   "id": 108982,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ENGL 084A"
+  },
+  {
+   "id": 108983,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "ENGL 084B"
+  },
+  {
+   "id": 108984,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ENGL 084B"
+  },
+  {
+   "id": 108985,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "ENGL 086A"
+  },
+  {
+   "id": 108986,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ENGL 086A"
+  },
+  {
+   "id": 108987,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "ENGL 086B"
+  },
+  {
+   "id": 108988,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ENGL 086B"
+  },
+  {
+   "id": 108989,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 108990,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 108991,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 108992,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 108993,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "ENGL C1002"
+  },
+  {
+   "id": 108994,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ENGL C1002"
+  },
+  {
+   "id": 108995,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ENGR 010"
+  },
+  {
+   "id": 108996,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ENGR 010A"
+  },
+  {
+   "id": 108997,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "ENGR 018"
+  },
+  {
+   "id": 108998,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ENGR 018"
+  },
+  {
+   "id": 108999,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ENGR 030"
+  },
+  {
+   "id": 109000,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ENGR 050"
+  },
+  {
+   "id": 109001,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ENGR 061"
+  },
+  {
+   "id": 109002,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ENGR 066A"
+  },
+  {
+   "id": 109003,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ENGR 069"
+  },
+  {
+   "id": 109004,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ENGR 071"
+  },
+  {
+   "id": 109005,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "ENVIR 010"
+  },
+  {
+   "id": 109006,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ENVIR 010"
+  },
+  {
+   "id": 109007,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "ESL 506"
+  },
+  {
+   "id": 109008,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ESL 506"
+  },
+  {
+   "id": 109009,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ESL 511"
+  },
+  {
+   "id": 109010,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ESL 512"
+  },
+  {
+   "id": 109011,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "ESL 516"
+  },
+  {
+   "id": 109012,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ESL 516"
+  },
+  {
+   "id": 109013,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ESL 521"
+  },
+  {
+   "id": 109014,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ESL 522"
+  },
+  {
+   "id": 109015,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ETH 010"
+  },
+  {
+   "id": 109016,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ETH 011"
+  },
+  {
+   "id": 109017,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "ETH 020"
+  },
+  {
+   "id": 109018,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ETH 020"
+  },
+  {
+   "id": 109019,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ETH 022"
+  },
+  {
+   "id": 109020,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ETH 025"
+  },
+  {
+   "id": 109021,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ETH 029"
+  },
+  {
+   "id": 109022,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ETH 030"
+  },
+  {
+   "id": 109023,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ETH 035"
+  },
+  {
+   "id": 109024,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ETH 040"
+  },
+  {
+   "id": 109025,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ETH 042"
+  },
+  {
+   "id": 109026,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ETH 050"
+  },
+  {
+   "id": 109027,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ETH 056"
+  },
+  {
+   "id": 109028,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "FCS 019"
+  },
+  {
+   "id": 109029,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "FCS 070"
+  },
+  {
+   "id": 109030,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "GEOG 010"
+  },
+  {
+   "id": 109031,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "HED 010"
+  },
+  {
+   "id": 109032,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "HED 011"
+  },
+  {
+   "id": 109033,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "HIST 001"
+  },
+  {
+   "id": 109034,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "HIST 001"
+  },
+  {
+   "id": 109035,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "HIST 003A"
+  },
+  {
+   "id": 109036,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "HIST 003B"
+  },
+  {
+   "id": 109037,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "HIST 010A"
+  },
+  {
+   "id": 109038,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "HIST 010B"
+  },
+  {
+   "id": 109039,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "HIST 014"
+  },
+  {
+   "id": 109040,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "HIST 021"
+  },
+  {
+   "id": 109041,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "HIST 022"
+  },
+  {
+   "id": 109042,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "HIST 023"
+  },
+  {
+   "id": 109043,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "HIST 035"
+  },
+  {
+   "id": 109044,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "HIST 040"
+  },
+  {
+   "id": 109045,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "HIST 045"
+  },
+  {
+   "id": 109046,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "HIST 047"
+  },
+  {
+   "id": 109047,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 109048,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 109049,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "HIST C1002"
+  },
+  {
+   "id": 109050,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "HIST C1002"
+  },
+  {
+   "id": 109051,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "HUMNT 002"
+  },
+  {
+   "id": 109052,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "HUMNT 002"
+  },
+  {
+   "id": 109053,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "JOURN 010"
+  },
+  {
+   "id": 109054,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "KINS 008A"
+  },
+  {
+   "id": 109055,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "KINS 008B"
+  },
+  {
+   "id": 109056,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "KINS 009A"
+  },
+  {
+   "id": 109057,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "KINS 009B"
+  },
+  {
+   "id": 109058,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "KINS 012A"
+  },
+  {
+   "id": 109059,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "KINS 012B"
+  },
+  {
+   "id": 109060,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "KINS 022"
+  },
+  {
+   "id": 109061,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "KINS 023"
+  },
+  {
+   "id": 109062,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "KINS 025"
+  },
+  {
+   "id": 109063,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "KINS 033"
+  },
+  {
+   "id": 109064,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "KINS 033"
+  },
+  {
+   "id": 109065,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "KINS 034"
+  },
+  {
+   "id": 109066,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "KINS 037"
+  },
+  {
+   "id": 109067,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "KINS 038A"
+  },
+  {
+   "id": 109068,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "KINS 038B"
+  },
+  {
+   "id": 109069,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "KINS 039A"
+  },
+  {
+   "id": 109070,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "KINS 043"
+  },
+  {
+   "id": 109071,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "KINS 047A"
+  },
+  {
+   "id": 109072,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "KINS 047B"
+  },
+  {
+   "id": 109073,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "KINS 051A"
+  },
+  {
+   "id": 109074,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "KINS 051B"
+  },
+  {
+   "id": 109075,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "KINS 052A"
+  },
+  {
+   "id": 109076,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "KINS 052B"
+  },
+  {
+   "id": 109077,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "KINS 052C"
+  },
+  {
+   "id": 109078,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "KINS 053A"
+  },
+  {
+   "id": 109079,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "KINS 053B"
+  },
+  {
+   "id": 109080,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "KINS 054"
+  },
+  {
+   "id": 109081,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "KINS 055"
+  },
+  {
+   "id": 109082,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "KINS 056A"
+  },
+  {
+   "id": 109083,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "KINS 056B"
+  },
+  {
+   "id": 109084,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "KINS 056C"
+  },
+  {
+   "id": 109085,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "KINS 070A"
+  },
+  {
+   "id": 109086,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "LA 010"
+  },
+  {
+   "id": 109087,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "LA 010"
+  },
+  {
+   "id": 109088,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "LA 014"
+  },
+  {
+   "id": 109089,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "LA 014"
+  },
+  {
+   "id": 109090,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "LA 016"
+  },
+  {
+   "id": 109091,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "LA 016"
+  },
+  {
+   "id": 109092,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "LA 033"
+  },
+  {
+   "id": 109093,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "LA 033"
+  },
+  {
+   "id": 109094,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "LA 034"
+  },
+  {
+   "id": 109095,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "LA 034"
+  },
+  {
+   "id": 109096,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "LA 036"
+  },
+  {
+   "id": 109097,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "LA 036"
+  },
+  {
+   "id": 109098,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "LA 038"
+  },
+  {
+   "id": 109099,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "LA 038"
+  },
+  {
+   "id": 109100,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "LA 040"
+  },
+  {
+   "id": 109101,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "LA 040"
+  },
+  {
+   "id": 109102,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "LA 044"
+  },
+  {
+   "id": 109103,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "LA 044"
+  },
+  {
+   "id": 109104,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "LA 046"
+  },
+  {
+   "id": 109105,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "LA 046"
+  },
+  {
+   "id": 109106,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "LA 050"
+  },
+  {
+   "id": 109107,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "LA 050"
+  },
+  {
+   "id": 109108,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "LA 071"
+  },
+  {
+   "id": 109109,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "LA 071"
+  },
+  {
+   "id": 109110,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "LA 072"
+  },
+  {
+   "id": 109111,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "LA 072"
+  },
+  {
+   "id": 109112,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "MATH 020"
+  },
+  {
+   "id": 109113,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "MATH 020"
+  },
+  {
+   "id": 109114,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "MATH 021"
+  },
+  {
+   "id": 109115,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "MATH 021"
+  },
+  {
+   "id": 109116,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "MATH 025"
+  },
+  {
+   "id": 109117,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "MATH 025"
+  },
+  {
+   "id": 109118,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "MATH 061"
+  },
+  {
+   "id": 109119,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "MATH 061"
+  },
+  {
+   "id": 109120,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "MATH 062"
+  },
+  {
+   "id": 109121,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "MATH 066"
+  },
+  {
+   "id": 109122,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "MATH 067"
+  },
+  {
+   "id": 109123,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "MATH 070"
+  },
+  {
+   "id": 109124,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "MATH 071"
+  },
+  {
+   "id": 109125,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "MATH 072"
+  },
+  {
+   "id": 109126,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "MATH 073"
+  },
+  {
+   "id": 109127,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "MATH 078"
+  },
+  {
+   "id": 109128,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "MATH 079"
+  },
+  {
+   "id": 109129,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "MFGT 101"
+  },
+  {
+   "id": 109130,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "MFGT 102"
+  },
+  {
+   "id": 109131,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "MFGT 103"
+  },
+  {
+   "id": 109132,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "MFGT 201"
+  },
+  {
+   "id": 109133,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "MFGT 202"
+  },
+  {
+   "id": 109134,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "MFGT 203"
+  },
+  {
+   "id": 109135,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "MUSIC 010A"
+  },
+  {
+   "id": 109136,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "MUSIC 010B"
+  },
+  {
+   "id": 109137,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "MUSIC 010C"
+  },
+  {
+   "id": 109138,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "MUSIC 010D"
+  },
+  {
+   "id": 109139,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "MUSIC 011A"
+  },
+  {
+   "id": 109140,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "MUSIC 011B"
+  },
+  {
+   "id": 109141,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "MUSIC 011C"
+  },
+  {
+   "id": 109142,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "MUSIC 011D"
+  },
+  {
+   "id": 109143,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "MUSIC 020"
+  },
+  {
+   "id": 109144,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "MUSIC 020B"
+  },
+  {
+   "id": 109145,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "MUSIC 050A"
+  },
+  {
+   "id": 109146,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "MUSIC 050B"
+  },
+  {
+   "id": 109147,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "MUSIC 083"
+  },
+  {
+   "id": 109148,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "MUSIC 083"
+  },
+  {
+   "id": 109149,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "MUSIC 091"
+  },
+  {
+   "id": 109150,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "MUSIC 091"
+  },
+  {
+   "id": 109151,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "MUSIC 093"
+  },
+  {
+   "id": 109152,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "MUSIC 180"
+  },
+  {
+   "id": 109153,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "MUSIC 190"
+  },
+  {
+   "id": 109154,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "NURS 010"
+  },
+  {
+   "id": 109155,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "NURS 010"
+  },
+  {
+   "id": 109156,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "NURS 011A"
+  },
+  {
+   "id": 109157,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "NURS 011A"
+  },
+  {
+   "id": 109158,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "NURS 011B"
+  },
+  {
+   "id": 109159,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "NURS 012"
+  },
+  {
+   "id": 109160,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "NURS 012"
+  },
+  {
+   "id": 109161,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "NURS 013"
+  },
+  {
+   "id": 109162,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "NURS 014A"
+  },
+  {
+   "id": 109163,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "NURS 014B"
+  },
+  {
+   "id": 109164,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "NURS 014B"
+  },
+  {
+   "id": 109165,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "OCEAN 010"
+  },
+  {
+   "id": 109166,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "PHIL 010"
+  },
+  {
+   "id": 109167,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "PHIL 030"
+  },
+  {
+   "id": 109168,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "PHIL 040"
+  },
+  {
+   "id": 109169,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "PHIL 055"
+  },
+  {
+   "id": 109170,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "PHIL 055"
+  },
+  {
+   "id": 109171,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "PHIL 060"
+  },
+  {
+   "id": 109172,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "PHIL 060"
+  },
+  {
+   "id": 109173,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "PHIL 065"
+  },
+  {
+   "id": 109174,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "PHIL 070"
+  },
+  {
+   "id": 109175,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "PHIL 090"
+  },
+  {
+   "id": 109176,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "PHOTO 022"
+  },
+  {
+   "id": 109177,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "PHOTO 062"
+  },
+  {
+   "id": 109178,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "PHYS 001"
+  },
+  {
+   "id": 109179,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "PHYS 001"
+  },
+  {
+   "id": 109180,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "PHYS 002A"
+  },
+  {
+   "id": 109181,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "PHYS 002B"
+  },
+  {
+   "id": 109182,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "PHYS 007A"
+  },
+  {
+   "id": 109183,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "PHYS 007A"
+  },
+  {
+   "id": 109184,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "PHYS 007B"
+  },
+  {
+   "id": 109185,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "PHYS 007B"
+  },
+  {
+   "id": 109186,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "PHYS 007C"
+  },
+  {
+   "id": 109187,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "PHYS 007C"
+  },
+  {
+   "id": 109188,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "PHYSC 012"
+  },
+  {
+   "id": 109189,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "POLS C1000"
+  },
+  {
+   "id": 109190,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "POLS C1000"
+  },
+  {
+   "id": 109191,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "POLSC 002"
+  },
+  {
+   "id": 109192,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "POLSC 003"
+  },
+  {
+   "id": 109193,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "POLSC 004"
+  },
+  {
+   "id": 109194,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 109195,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 109196,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "PSYCH 012"
+  },
+  {
+   "id": 109197,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "PSYCH 018"
+  },
+  {
+   "id": 109198,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "PSYCH 018"
+  },
+  {
+   "id": 109199,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "PSYCH 020"
+  },
+  {
+   "id": 109200,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "PSYCH 025"
+  },
+  {
+   "id": 109201,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "PSYCH 026"
+  },
+  {
+   "id": 109202,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "PSYCH 027"
+  },
+  {
+   "id": 109203,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "PSYCH 028"
+  },
+  {
+   "id": 109204,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "PSYCH 028"
+  },
+  {
+   "id": 109205,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "PSYCH 030"
+  },
+  {
+   "id": 109206,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "PSYCH 030"
+  },
+  {
+   "id": 109207,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "PSYCH 052"
+  },
+  {
+   "id": 109208,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "PSYCH 052"
+  },
+  {
+   "id": 109209,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "PSYCH 053"
+  },
+  {
+   "id": 109210,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "PSYCH 053"
+  },
+  {
+   "id": 109211,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "PSYCH 054"
+  },
+  {
+   "id": 109212,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "PSYCH 054"
+  },
+  {
+   "id": 109213,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "PSYCH 055"
+  },
+  {
+   "id": 109214,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "PSYCH 055"
+  },
+  {
+   "id": 109215,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "PSYCH 060"
+  },
+  {
+   "id": 109216,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "PSYCH 092"
+  },
+  {
+   "id": 109217,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "PSYCH 096"
+  },
+  {
+   "id": 109218,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "PSYCH 099"
+  },
+  {
+   "id": 109219,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "PSYCH 100"
+  },
+  {
+   "id": 109220,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "SOC 010"
+  },
+  {
+   "id": 109221,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "SOC 011"
+  },
+  {
+   "id": 109222,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "SOC 018"
+  },
+  {
+   "id": 109223,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "SOC 019"
+  },
+  {
+   "id": 109224,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "SPAN 020A"
+  },
+  {
+   "id": 109225,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "SPAN 020A"
+  },
+  {
+   "id": 109226,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "SPAN 020B"
+  },
+  {
+   "id": 109227,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 109228,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 109229,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "THEAT 002"
+  },
+  {
+   "id": 109230,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "THEAT 003"
+  },
+  {
+   "id": 109231,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "THEAT 020"
+  },
+  {
+   "id": 109232,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "THEAT 025A"
+  },
+  {
+   "id": 109233,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "THEAT 033A"
+  },
+  {
+   "id": 109234,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "THEAT 035A"
+  },
+  {
+   "id": 109235,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "THEAT 040"
+  },
+  {
+   "id": 109236,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "THEAT 050"
+  },
+  {
+   "id": 109237,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "THEAT 051"
+  },
+  {
+   "id": 109238,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "THEAT 052"
+  },
+  {
+   "id": 109239,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "THEAT 053"
+  },
+  {
+   "id": 109240,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "THEAT 060"
+  },
+  {
+   "id": 109241,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "TI 041"
+  },
+  {
+   "id": 109242,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "TI 041"
+  },
+  {
+   "id": 109243,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "TI 042"
+  },
+  {
+   "id": 109244,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "TI 042"
+  },
+  {
+   "id": 109245,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "TI 043"
+  },
+  {
+   "id": 109246,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "TI 043"
+  },
+  {
+   "id": 109247,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "TI 044"
+  },
+  {
+   "id": 109248,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "TI 044"
+  },
+  {
+   "id": 109249,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "TI 045A"
+  },
+  {
+   "id": 109250,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "TI 045A"
+  },
+  {
+   "id": 109251,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "TI 045B"
+  },
+  {
+   "id": 109252,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "TI 045B"
+  },
+  {
+   "id": 109253,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "TI 046A"
+  },
+  {
+   "id": 109254,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "TI 046A"
+  },
+  {
+   "id": 109255,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "TI 046B"
+  },
+  {
+   "id": 109256,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "TI 046B"
+  },
+  {
+   "id": 109257,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "TI 051"
+  },
+  {
+   "id": 109258,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "TI 052"
+  },
+  {
+   "id": 109259,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "TI 053"
+  },
+  {
+   "id": 109260,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "TI 055"
+  },
+  {
+   "id": 109261,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "TI 056A"
+  },
+  {
+   "id": 109262,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "TI 056B"
+  },
+  {
+   "id": 109263,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "TI 057A"
+  },
+  {
+   "id": 109264,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "TI 057B"
+  },
+  {
+   "id": 109265,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "VIET 001B"
+  },
+  {
+   "id": 109266,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "WE 088"
+  },
+  {
+   "id": 109267,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "WOMS 010"
+  },
+  {
+   "id": 109268,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "WOMS 010"
+  },
+  {
+   "id": 109269,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "WOMS 027"
+  },
+  {
+   "id": 109270,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "WOMS 027"
+  },
+  {
+   "id": 109271,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "WWT 100"
+  },
+  {
+   "id": 109272,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "WWT 101"
+  },
+  {
+   "id": 109273,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "WWT 102"
+  },
+  {
+   "id": 109274,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "WWT 103"
+  },
+  {
+   "id": 109275,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "WWT 104"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (108679, 108680, 108681, 108682, 108683, 108684, 108685, 108686, 108687, 108688, 108689, 108690, 108691, 108692, 108693, 108694, 108695, 108696, 108697, 108698, 108699, 108700, 108701, 108702, 108703, 108704, 108705, 108706, 108707, 108708, 108709, 108710, 108711, 108712, 108713, 108714, 108715, 108716, 108717, 108718, 108719, 108720, 108721, 108722, 108723, 108724, 108725, 108726, 108727, 108728, 108729, 108730, 108731, 108732, 108733, 108734, 108735, 108736, 108737, 108738, 108739, 108740, 108741, 108742, 108743, 108744, 108745, 108746, 108747, 108748, 108749, 108750, 108751, 108752, 108753, 108754, 108755, 108756, 108757, 108758, 108759, 108760, 108761, 108762, 108763, 108764, 108765, 108766, 108767, 108768, 108769, 108770, 108771, 108772, 108773, 108774, 108775, 108776, 108777, 108778, 108779, 108780, 108781, 108782, 108783, 108784, 108785, 108786, 108787, 108788, 108789, 108790, 108791, 108792, 108793, 108794, 108795, 108796, 108797, 108798, 108799, 108800, 108801, 108802, 108803, 108804, 108805, 108806, 108807, 108808, 108809, 108810, 108811, 108812, 108813, 108814, 108815, 108816, 108817, 108818, 108819, 108820, 108821, 108822, 108823, 108824, 108825, 108826, 108827, 108828, 108829, 108830, 108831, 108832, 108833, 108834, 108835, 108836, 108837, 108838, 108839, 108840, 108841, 108842, 108843, 108844, 108845, 108846, 108847, 108848, 108849, 108850, 108851, 108852, 108853, 108854, 108855, 108856, 108857, 108858, 108859, 108860, 108861, 108862, 108863, 108864, 108865, 108866, 108867, 108868, 108869, 108870, 108871, 108872, 108873, 108874, 108875, 108876, 108877, 108878, 108879, 108880, 108881, 108882, 108883, 108884, 108885, 108886, 108887, 108888, 108889, 108890, 108891, 108892, 108893, 108894, 108895, 108896, 108897, 108898, 108899, 108900, 108901, 108902, 108903, 108904, 108905, 108906, 108907, 108908, 108909, 108910, 108911, 108912, 108913, 108914, 108915, 108916, 108917, 108918, 108919, 108920, 108921, 108922, 108923, 108924, 108925, 108926, 108927, 108928, 108929, 108930, 108931, 108932, 108933, 108934, 108935, 108936, 108937, 108938, 108939, 108940, 108941, 108942, 108943, 108944, 108945, 108946, 108947, 108948, 108949, 108950, 108951, 108952, 108953, 108954, 108955, 108956, 108957, 108958, 108959, 108960, 108961, 108962, 108963, 108964, 108965, 108966, 108967, 108968, 108969, 108970, 108971, 108972, 108973, 108974, 108975, 108976, 108977, 108978, 108979, 108980, 108981, 108982, 108983, 108984, 108985, 108986, 108987, 108988, 108989, 108990, 108991, 108992, 108993, 108994, 108995, 108996, 108997, 108998, 108999, 109000, 109001, 109002, 109003, 109004, 109005, 109006, 109007, 109008, 109009, 109010, 109011, 109012, 109013, 109014, 109015, 109016, 109017, 109018, 109019, 109020, 109021, 109022, 109023, 109024, 109025, 109026, 109027, 109028, 109029, 109030, 109031, 109032, 109033, 109034, 109035, 109036, 109037, 109038, 109039, 109040, 109041, 109042, 109043, 109044, 109045, 109046, 109047, 109048, 109049, 109050, 109051, 109052, 109053, 109054, 109055, 109056, 109057, 109058, 109059, 109060, 109061, 109062, 109063, 109064, 109065, 109066, 109067, 109068, 109069, 109070, 109071, 109072, 109073, 109074, 109075, 109076, 109077, 109078, 109079, 109080, 109081, 109082, 109083, 109084, 109085, 109086, 109087, 109088, 109089, 109090, 109091, 109092, 109093, 109094, 109095, 109096, 109097, 109098, 109099, 109100, 109101, 109102, 109103, 109104, 109105, 109106, 109107, 109108, 109109, 109110, 109111, 109112, 109113, 109114, 109115, 109116, 109117, 109118, 109119, 109120, 109121, 109122, 109123, 109124, 109125, 109126, 109127, 109128, 109129, 109130, 109131, 109132, 109133, 109134, 109135, 109136, 109137, 109138, 109139, 109140, 109141, 109142, 109143, 109144, 109145, 109146, 109147, 109148, 109149, 109150, 109151, 109152, 109153, 109154, 109155, 109156, 109157, 109158, 109159, 109160, 109161, 109162, 109163, 109164, 109165, 109166, 109167, 109168, 109169, 109170, 109171, 109172, 109173, 109174, 109175, 109176, 109177, 109178, 109179, 109180, 109181, 109182, 109183, 109184, 109185, 109186, 109187, 109188, 109189, 109190, 109191, 109192, 109193, 109194, 109195, 109196, 109197, 109198, 109199, 109200, 109201, 109202, 109203, 109204, 109205, 109206, 109207, 109208, 109209, 109210, 109211, 109212, 109213, 109214, 109215, 109216, 109217, 109218, 109219, 109220, 109221, 109222, 109223, 109224, 109225, 109226, 109227, 109228, 109229, 109230, 109231, 109232, 109233, 109234, 109235, 109236, 109237, 109238, 109239, 109240, 109241, 109242, 109243, 109244, 109245, 109246, 109247, 109248, 109249, 109250, 109251, 109252, 109253, 109254, 109255, 109256, 109257, 109258, 109259, 109260, 109261, 109262, 109263, 109264, 109265, 109266, 109267, 109268, 109269, 109270, 109271, 109272, 109273, 109274, 109275);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+}
