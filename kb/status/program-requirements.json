@@ -1428,6 +1428,13 @@
       "complete": 15777,
       "colleges": 118,
       "gaps_noted": 2163
+    },
+    {
+      "day": "2026-12-05",
+      "active": 20282,
+      "complete": 15777,
+      "colleges": 118,
+      "gaps_noted": 2163
     }
   ],
   "next_run": {

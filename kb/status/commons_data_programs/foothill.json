@@ -1,4 +1,4 @@
-{"schema":1,"college":"Foothill College","slug":"foothill","basis":"live","census_at":"2026-12-04 12:37Z","correction_rules":false,"programs":[
+{"schema":1,"college":"Foothill College","slug":"foothill","basis":"live","census_at":"2026-12-05 00:15Z","correction_rules":false,"programs":[
 {"cn":"06044","title":"Art History","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"06011","title":"Biological Sciences","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"06087","title":"Chemistry","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
