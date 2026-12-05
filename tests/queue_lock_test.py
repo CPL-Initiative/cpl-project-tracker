@@ -50,9 +50,14 @@ q.main(["x", "release", "run A"])
 check(q.read()[0] == "held" and q.read()[2] == "run C", "a stuck run whose stale lock was taken over cannot release the new holder's")
 check(q.main(["x", "release", "run C"]) == 0 and q.read()[0] == "released", "release marks the lock released")
 check(q.main(["x", "acquire", "run D"]) == 0, "after release the next run takes it")
+q.write("held", "S683n 08:12", datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=2))
+check(q.main(["x", "acquire", "S683n 09:45"]) == 0, "a firing takes a stale lock left by the same session's earlier firing")
+q.main(["x", "release", "S683n 08:12"])
+check(q.read()[0] == "held" and q.read()[2] == "S683n 09:45",
+      "the earlier firing's release leaves the later firing's lock held (one lock name per firing)")
 doc = open(os.path.join(ROOT, "docs", "reference", "scheduled_sessions.md"), encoding="utf-8").read()
 check("scripts/queue_lock.py acquire" in doc and "scripts/queue_lock.py release" in doc and "approval prompt" in doc
-      and "exit 3 never runs release" in doc and "area_hunt_seeds.json" in doc and '<session name> <start time>"' not in doc,
+      and "exit 3 never runs release" in doc and "area_hunt_seeds.json" in doc and 'acquire "<lock name>"' in doc and 'release "<lock name>"' in doc,
       "scheduled_sessions.md carries step 0: acquire first, release last, never wait on an approval prompt")
 print("queue_lock_test: %s" % ("%d failed" % len(fails) if fails else "all passed"))
 sys.exit(1 if fails else 0)
