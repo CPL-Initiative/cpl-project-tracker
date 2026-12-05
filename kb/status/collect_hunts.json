@@ -2,13 +2,13 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 298,
-  "frees": 49406,
+  "rows": 296,
+  "frees": 49340,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 8,
-   "courses": 49406,
+   "courses": 49340,
    "credentials": 1107,
    "other": 1406,
    "programs": 1736
@@ -81,10 +81,6 @@
    "programs_item1_page_not_found": {
     "rows": 18,
     "frees": 159
-   },
-   "subject_reader_miss": {
-    "rows": 2,
-    "frees": 66
    },
    "programs_finder_not_found": {
     "rows": 4,
@@ -3016,32 +3012,6 @@
    "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
   },
   {
-   "area": "subjects",
-   "id": "hunt-subjects-reader-miss-bakersfield-art",
-   "key": "hunt-subjects-reader-miss-bakersfield-art",
-   "kind": "subject_reader_miss",
-   "college": "Bakersfield College",
-   "source": "Bakersfield College 2026-2027 catalog, its subject index entry \"Art - ART\"",
-   "reason": "The reader did not take the index entry \"Art - ART\", so ART reads not_in_catalog and shows a generated title (Art) over 34 COCI courses. Teach the reader the index's \"Name - CODE\" form, then re-read the catalog; the printed title replaces the generated one (subjects-job6 note C3 (docs/notes/subjects-job6-2026-12-03.md); Sam, 2026-12-03, 2:56 PM PT, item 3).",
-   "found_on": "2026-12-03",
-   "recheck_on": "2026-12-17",
-   "owner": "Subjects area bot",
-   "examples": [
-    "ART (generated: Art)"
-   ],
-   "frees": {
-    "n": 34,
-    "what": "courses"
-   },
-   "actions": [
-    "Re-read the catalog index",
-    "Paste a URL",
-    "No source"
-   ],
-   "from": "kb/reference/area_hunt_seeds.json",
-   "examples_note": "one item"
-  },
-  {
    "kind": "outline_reread",
    "college": "Solano Community College",
    "source": "Course outlines (SLOs and objectives)",
@@ -3067,33 +3037,6 @@
     "No source"
    ],
    "key": "outline_reread|Solano Community College"
-  },
-  {
-   "area": "subjects",
-   "id": "hunt-subjects-reader-miss-marin-elumen",
-   "key": "hunt-subjects-reader-miss-marin-elumen",
-   "kind": "subject_reader_miss",
-   "college": "College of Marin",
-   "source": "College of Marin 2026-27 elumen catalog (the reader read the 2024-25 PDF)",
-   "reason": "The reader read Marin's 2024-25 PDF catalog instead of the 2026-27 elumen catalog, so ESLV, ESBS, PEN, VOCH and H ED read not_in_catalog and show generated titles over 32 COCI courses (the elumen catalog prints ESLV as English as a Second Language Noncredit). Point the reader at the elumen catalog and re-read (subjects-job6 note C3 (docs/notes/subjects-job6-2026-12-03.md); Sam, 2026-12-03, 2:56 PM PT, item 3).",
-   "found_on": "2026-12-03",
-   "recheck_on": "2026-12-17",
-   "owner": "Subjects area bot",
-   "examples": [
-    "ESLV",
-    "PEN",
-    "ESBS"
-   ],
-   "frees": {
-    "n": 32,
-    "what": "courses"
-   },
-   "actions": [
-    "Re-read from the elumen catalog",
-    "Paste a URL",
-    "No source"
-   ],
-   "from": "kb/reference/area_hunt_seeds.json"
   },
   {
    "area": "programs",
