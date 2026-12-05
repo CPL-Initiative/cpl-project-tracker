@@ -472,7 +472,7 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-06",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -486,7 +486,16 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_source|College of the Desert"
+   "key": "outline_source|College of the Desert",
+   "also": [
+    {
+     "key": "hunt-courses-desert-cor-w1-not-in-index",
+     "source": "COR collection wave 1 (#4223, cor-wave/w1 at 2fc28d56; drop cor-collection-drops ff21ce52; dry run 47520249532)",
+     "reason": "172 Active-program courses from wave 1 are not in the college's public outline index, so the wave could not read them. It leaves when each course is found in the index under another code, gets an outline by another route, or gets a recorded reason.",
+     "owner": "The CPL queue (nightly)",
+     "recheck_on": "2026-12-06"
+    }
+   ]
   },
   {
    "kind": "outline_source",
@@ -1030,7 +1039,7 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-06",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1044,7 +1053,16 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_source|Mt. San Jacinto College"
+   "key": "outline_source|Mt. San Jacinto College",
+   "also": [
+    {
+     "key": "hunt-courses-mt-san-jacinto-cor-w1-not-in-index",
+     "source": "COR collection wave 1 (#4223, cor-wave/w1 at 2fc28d56; drop cor-collection-drops ff21ce52; dry run 47520249532)",
+     "reason": "41 Active-program courses from wave 1 are not in the college's public outline index, so the wave could not read them. It leaves when each course is found in the index under another code, gets an outline by another route, or gets a recorded reason.",
+     "owner": "The CPL queue (nightly)",
+     "recheck_on": "2026-12-06"
+    }
+   ]
   },
   {
    "kind": "outline_verdict",
@@ -1815,7 +1833,7 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-06",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1829,7 +1847,16 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_source|Evergreen Valley College"
+   "key": "outline_source|Evergreen Valley College",
+   "also": [
+    {
+     "key": "hunt-courses-evergreen-valley-cor-w1-not-in-index",
+     "source": "COR collection wave 1 (#4223, cor-wave/w1 at 2fc28d56; drop cor-collection-drops ff21ce52; dry run 47520249532)",
+     "reason": "14 Active-program courses from wave 1 are not in the college's public outline index, so the wave could not read them. It leaves when each course is found in the index under another code, gets an outline by another route, or gets a recorded reason.",
+     "owner": "The CPL queue (nightly)",
+     "recheck_on": "2026-12-06"
+    }
+   ]
   },
   {
    "kind": "outline_source",
@@ -1934,7 +1961,7 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-06",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1948,7 +1975,16 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_source|Lassen College"
+   "key": "outline_source|Lassen College",
+   "also": [
+    {
+     "key": "hunt-courses-lassen-cor-w1-not-in-index",
+     "source": "COR collection wave 1 (#4223, cor-wave/w1 at 2fc28d56; drop cor-collection-drops ff21ce52; dry run 47520249532)",
+     "reason": "31 Active-program courses from wave 1 are not in the college's public outline index, so the wave could not read them. It leaves when each course is found in the index under another code, gets an outline by another route, or gets a recorded reason.",
+     "owner": "The CPL queue (nightly)",
+     "recheck_on": "2026-12-06"
+    }
+   ]
   },
   {
    "kind": "outline_reread",
@@ -2020,7 +2056,7 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-06",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2034,7 +2070,16 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_source|Cerro Coso Community College"
+   "key": "outline_source|Cerro Coso Community College",
+   "also": [
+    {
+     "key": "hunt-courses-cerro-coso-cor-w1-not-in-index",
+     "source": "COR collection wave 1 (#4223, cor-wave/w1 at 2fc28d56; drop cor-collection-drops ff21ce52; dry run 47520249532)",
+     "reason": "20 Active-program courses from wave 1 are not in the college's public outline index, so the wave could not read them. It leaves when each course is found in the index under another code, gets an outline by another route, or gets a recorded reason.",
+     "owner": "The CPL queue (nightly)",
+     "recheck_on": "2026-12-06"
+    }
+   ]
   },
   {
    "kind": "outline_source",
@@ -2604,7 +2649,7 @@
     "APSM 159B (HTTP 404)",
     "DANC 002B (HTTP 404)"
    ],
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-12-06",
    "recheck_was": "2026-12-04",
    "recheck_cause": "outcome not recorded: no newer read of this college has been filed since the faulted read of 2026-12-03, and the reader fix that read needs is COBI's",
    "owner": "COBI (reader fix)",
@@ -2619,10 +2664,10 @@
    "also": [
     {
      "key": "hunt-courses-foothill-404-pages",
-     "source": "Course outcomes reread 47078468453 (4 slices, #4111)",
-     "reason": "20 of 1,253 outline pages answer 404 after the retry with the number's zeros dropped; 1,233 answer 200. 9 are DANC or APSM courses, which may be retired. Each becomes an outline_reread row when the parts load (COBIx on #4111).",
+     "source": "COR collection wave 1 (#4223, cor-wave/w1 at 2fc28d56; drop cor-collection-drops ff21ce52; dry run 47520249532); first seen in course outcomes reread 47078468453 (#4111)",
+     "reason": "Wave 1 of the COR collection (2026-12-05) still finds 20 of its 31 Foothill remainder outlines answering 404; the first reread (47078468453, 2026-12-03) found 20 of 1,253. Several are DANC or APSM courses, which may be retired. Each becomes an outline_reread row when its page is found.",
      "owner": "The CPL queue (nightly)",
-     "recheck_on": "2026-12-04"
+     "recheck_on": "2026-12-06"
     }
    ]
   },
@@ -3212,7 +3257,7 @@
     "CONST 284 (HTTP 404)",
     "ESL 612 (HTTP 404)"
    ],
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-12-06",
    "recheck_was": "2026-12-05",
    "recheck_cause": "outcome not recorded: no newer read of this college has been filed since the faulted read of 2026-12-04, and the reader fix that read needs is COBI's",
    "owner": "COBI (reader fix)",
@@ -3231,6 +3276,13 @@
      "reason": "25 of 1,381 course pages answer 404; 1,356 answer 200. The load (2,588 rows) skipped 34 pages with no outcomes to file: these 25 and 9 pages that print none. 8 of the 25 are HSET courses and 7 carry a common course number (ANTHC 1001, BIOLC 1001, SOCIC 1000 and their H and L forms), which the public site may print at another address. Each becomes an outline reread when its page is found.",
      "owner": "The CPL queue (nightly)",
      "recheck_on": "2026-12-11"
+    },
+    {
+     "key": "hunt-courses-lbcc-cor-w1-remainder",
+     "source": "COR collection wave 1 (#4223, cor-wave/w1 at 2fc28d56; drop cor-collection-drops ff21ce52; dry run 47520249532)",
+     "reason": "26 remainder courses from wave 1, none loadable: 18 outline pages answer 404 and 8 answer 200 but print no SLOs or objectives. It leaves when each page is found at another address or gets a recorded reason.",
+     "owner": "The CPL queue (nightly)",
+     "recheck_on": "2026-12-06"
     }
    ]
   },
