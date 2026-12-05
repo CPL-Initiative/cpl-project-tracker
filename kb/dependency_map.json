@@ -4,10 +4,10 @@
   "supabase_tables": 119,
   "rpcs": 68,
   "edge_functions": 16,
-  "file_datasets": 1551,
+  "file_datasets": 1557,
   "external_services": 208,
-  "consumers": 791,
-  "workflows": 81,
+  "consumers": 793,
+  "workflows": 82,
   "data_js_files": 71,
   "tabs": 41
  },
@@ -8693,6 +8693,13 @@
      "line": 115
     },
     {
+     "id": "script:kb/_exhibit_common_subjects_load.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 67
+    },
+    {
      "id": "script:kb/_exhibit_reanalysis_checks.py",
      "kind": "script",
      "direction": "read",
@@ -11697,6 +11704,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:kb/_exhibit_common_subjects_load.py": {
+   "consumers": [
+    {
+     "id": "workflow:exhibit-common-subjects-load.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:kb/_exhibit_reanalysis_jev.py": {
    "consumers": [
     {
@@ -11920,6 +11940,13 @@
   },
   "file:kb/_mid_readiness.py": {
    "consumers": [
+    {
+     "id": "workflow:commons-data-main.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    },
     {
      "id": "workflow:daily-dashboard.yml",
      "kind": "workflow",
@@ -17401,6 +17428,13 @@
      "line": 42
     },
     {
+     "id": "script:kb/_exhibit_common_subjects_load.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 131
+    },
+    {
      "id": "script:kb/_family_tag_apply.py",
      "kind": "script",
      "direction": "read",
@@ -18106,6 +18140,13 @@
      "direction": "read",
      "how": "literal",
      "line": 282
+    },
+    {
+     "id": "script:kb/_exhibit_common_subjects_load.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 66
     },
     {
      "id": "script:kb/_exhibit_subject_fill.py",
@@ -19025,6 +19066,19 @@
    ],
    "served": false,
    "main_committers": []
+  },
+  "file:kb/exhibit_subject_out/production": {
+   "consumers": [],
+   "producers": [
+    {
+     "by": "workflow:exhibit-common-subjects-load.yml",
+     "how": "commit-to-main"
+    }
+   ],
+   "served": false,
+   "main_committers": [
+    "workflow:exhibit-common-subjects-load.yml"
+   ]
   },
   "file:kb/exhibit_subject_out/worklist.json": {
    "consumers": [
@@ -21235,6 +21289,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:kb/receipts/index": {
+   "consumers": [],
+   "producers": [
+    {
+     "by": "workflow:exhibit-common-subjects-load.yml",
+     "how": "commit-to-main"
+    }
+   ],
+   "served": false,
+   "main_committers": [
+    "workflow:exhibit-common-subjects-load.yml"
+   ]
+  },
   "file:kb/receipts/jev_ccr_title_rung_<date>_s282.json": {
    "consumers": [
     {
@@ -23353,6 +23420,19 @@
    "served": true,
    "main_committers": []
   },
+  "file:kb/reference/exhibits_production_2026-12-04/common_subjects.csv": {
+   "consumers": [
+    {
+     "id": "script:kb/_exhibit_common_subjects_load.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 65
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:kb/reference/exhibits_production_2026-12-04/title_changes.csv": {
    "consumers": [
     {
@@ -25234,6 +25314,10 @@
    ],
    "producers": [
     {
+     "by": "workflow:commons-data-main.yml",
+     "how": "commit-to-main"
+    },
+    {
      "by": "workflow:daily-dashboard.yml",
      "how": "commit-to-main"
     },
@@ -25244,6 +25328,7 @@
    ],
    "served": true,
    "main_committers": [
+    "workflow:commons-data-main.yml",
     "workflow:daily-dashboard.yml"
    ]
   },
@@ -26734,6 +26819,13 @@
      "direction": "read",
      "how": "literal",
      "line": 41
+    },
+    {
+     "id": "script:kb/_exhibit_common_subjects_load.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 129
     },
     {
      "id": "script:kb/_flag_hinky_exhibits.py",
@@ -32663,6 +32755,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:tests/exhibit_common_subjects_load_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:tests/exhibit_common_titles_plan_test.py": {
    "consumers": [
     {
@@ -36436,6 +36541,19 @@
    "main_committers": []
   },
   "file:tests/program_units_within_s740_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:tests/queue_lock_test.py": {
    "consumers": [
     {
      "id": "workflow:js-tests.yml",
@@ -44673,11 +44791,13 @@
    "name": "Commons data on main",
    "crons": [],
    "scripts": [
+    "kb/_mid_readiness.py",
     "kb/_build_commons_data_status.py",
     "kb/_collect_hunts.py",
     "scripts/build_priority_items.js"
    ],
    "adds": [
+    "kb/status/mid_readiness.json",
     "kb/status/commons_data.json",
     "kb/status/commons_data_programs",
     "kb/status/collect_hunts.json",
@@ -45299,6 +45419,21 @@
    "chain": [],
    "urls": []
   },
+  "exhibit-common-subjects-load.yml": {
+   "name": "Exhibit common subjects load (Exhibits production, note 2 of 3)",
+   "crons": [],
+   "scripts": [
+    "kb/_exhibit_common_subjects_load.py"
+   ],
+   "adds": [
+    "kb/exhibit_subject_out/production",
+    "kb/receipts/index"
+   ],
+   "push": "main",
+   "deploys": [],
+   "chain": [],
+   "urls": []
+  },
   "first-light-apply.yml": {
    "name": "First Light apply",
    "crons": [
@@ -45434,6 +45569,8 @@
     "tests/supabase_function_grants_test.py",
     "tests/refresh_button_no_secret_test.py",
     "tests/plain_words_for_sam_test.py",
+    "tests/exhibit_common_subjects_load_test.py",
+    "tests/queue_lock_test.py",
     "tests/daily_scrape_fails_loudly_test.py",
     "tests/supabase_table_grants_test.py",
     "tests/library_publishing_sql_proof.py",
