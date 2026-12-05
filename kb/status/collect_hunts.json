@@ -2,13 +2,13 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 298,
-  "frees": 49342,
+  "rows": 300,
+  "frees": 50883,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 8,
-   "courses": 49342,
+   "courses": 50883,
    "credentials": 1107,
    "other": 1409,
    "programs": 1736
@@ -25,6 +25,10 @@
    "outline_reread": {
     "rows": 27,
     "frees": 5591
+   },
+   "outline_reader_not_run": {
+    "rows": 2,
+    "frees": 1541
    },
    "outline_verdict": {
     "rows": 2,
@@ -949,6 +953,35 @@
    "key": "outline_source|Moorpark College"
   },
   {
+   "area": "courses",
+   "id": "hunt-courses-rccd-gap-after-two-complete-reads",
+   "key": "hunt-courses-rccd-gap-after-two-complete-reads",
+   "kind": "outline_reader_not_run",
+   "college": "Statewide",
+   "source": "kb/course_outcomes/rccd (reads 38318152644 and 43532407553, rccd.curriqunet.com, index 38313849383) against the live Active-program counts of 2026-12-05T00:11Z",
+   "reason": "The helper offers Moreno Valley, Norco and Riverside City a reread. Both earlier reads of the shared host are complete and each wanted 1,605 course codes (the index names 1,605 of 1,648), yet the live count still shows courses with no SLOs: Moreno Valley 393 of 992, Norco 335 of 1,080, Riverside City 108 of 1,098. Why is not recorded: the wanted list may have grown with later program loads, or these outlines print no outcomes. A third read with the cause unknown is a blind rerun, so none was dispatched. Next: compare the courses left against the read's filed rows (asked for and printed none, or never asked for), then reread or record a verdict. It leaves when the cause is recorded and the reread or verdict follows.",
+   "examples": [
+    "Moreno Valley College: SLOs on 599 of 992 Active-program courses",
+    "Norco College: 745 of 1,080",
+    "Riverside City College: 990 of 1,098"
+   ],
+   "found_on": "2026-12-05",
+   "recheck_on": "2026-12-06",
+   "owner": "The CPL queue (nightly)",
+   "frees": {
+    "n": 836,
+    "what": "courses"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S776n night run, the 06:12Z firing, 2026-12-05"
+  },
+  {
    "kind": "outline_source",
    "college": "Merced College",
    "source": "Course outlines (SLOs and objectives)",
@@ -1096,10 +1129,10 @@
    "also": [
     {
      "key": "hunt-courses-reedley-index-run",
-     "source": "Course outline index run 47301412578 (claude/slo-reedley, reedley.curriqunet.com), filed as kb/course_outline_index/index_47301412578.json",
-     "reason": "The index run of 2026-12-04 (08:52Z) filed 1,050 Active course codes, each with an outline report; 722 of the 748 course codes in Reedley's loaded records have an outline and 26 are missing from the index. The trial (12 pages) is the next preparation run, one a night, so it waits for the next nightly; Butte's index run follows it. The index sits on claude/slo-reedley with no PR yet. It leaves when the trial runs and the full read starts.",
+     "source": "Reedley's outline trial, run 47490582811 (PR #4213, claude/slo-reedley, reedley.curriqunet.com), on index run 47301412578",
+     "reason": "The 12-page trial of 2026-12-05 (06:48Z) answered HTTP 200 on 12 of 12 pages and parsed Student Learning Outcomes on all 12, so the host is proved and the helper reads the college as read. The full read (722 of the 748 wanted course codes have an outline; parts=2) is the next step. It did not start the same night: a host takes one run a night, and the trial was that run. 26 wanted codes are missing from the index. Butte's index run follows. It leaves when the full read is filed and loaded.",
      "owner": "The CPL queue (nightly)",
-     "recheck_on": "2026-12-05"
+     "recheck_on": "2026-12-06"
     }
    ]
   },
@@ -1183,6 +1216,35 @@
     "No source"
    ],
    "key": "outline_source|MiraCosta College"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-santiago-canyon-outline-host",
+   "key": "hunt-courses-santiago-canyon-outline-host",
+   "kind": "outline_reader_not_run",
+   "college": "Santiago Canyon College",
+   "source": "kb/course_outline_index/index_44253588454.json (sac.curriqunet.com) and the outline census 47053682171, which names sccollege.elumenapp.com",
+   "reason": "scripts/next_slo_colleges.py offers Santiago Canyon a reread on the sac.curriqunet.com index. That index holds Santa Ana College's courses: it names an outline for 251 of Santiago Canyon's 1,079 wanted course codes and misses 828. The read of 2026-11-18 (run 44258693099) wanted those 251 and is complete, so a reread finds nothing new; SLOs on 238 of 943 Active-program courses (live count 2026-12-05T00:11Z) is that index's ceiling. The census names an eLumen site for the college. Next: an eLumen guest trial as a preparation run, then the helper stops offering the sac reread. Not dispatched on 2026-12-05: the night's preparation run was Reedley's trial. The sandbox proxy does not reach the eLumen host, so the trial runs from a runner. It leaves when a read of the college's own outlines is filed.",
+   "examples": [
+    "missing from the index: ACA 002B, WKPR, AMW, WATR (828 codes)",
+    "the index's subjects are Santa Ana's: CJA 100, DNCE 95, FOT 45",
+    "read 44258693099: wanted 251, three parts complete"
+   ],
+   "found_on": "2026-12-05",
+   "recheck_on": "2026-12-06",
+   "owner": "The CPL queue (nightly)",
+   "frees": {
+    "n": 705,
+    "what": "courses"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S776n night run, the 06:12Z firing, 2026-12-05"
   },
   {
    "area": "credentials",
