@@ -299,3 +299,52 @@ lane is over its size and gains nothing new to ask for), INDEX, the To-Do feed, 
 **Let go.** This firing held no PR subscription, check-in or artifact watch. The queue lock is released.
 
 Mode: single (0 programs due, 0 found pages, 1 outline load owed, 1 outline host held to one run a night, 0 open PRs). Serving model: not measured: no get_session; configured: Fable 5.2, medium. Cost: ~$8 + $0 paid reads; 12:12-13:05 UTC. Collected: 1,563/0 rows; outline rows 1,563. Substantive PRs merged: 1 (#4221). Waiting on COBIx: this subsection's PR, #4222. Hunt rows added: 0 (1 rewritten).
+
+### The 13:12Z firing (S776n)
+
+It took the queue lock at 13:12Z (name `S777n 2026-12-05T13:12Z`, the 12:12Z firing's form; the run is S776n) and
+released it at the end. No session was live: the one open PR was last updated at 12:35Z and no run was in flight.
+Today's dashboard run was already good (47472581580), so none was dispatched.
+
+**Mode: one session.** Work due at the start: 0 programs due for a read, 0 found pages, the lookup's colleges not
+counted, 59 outline colleges with a gap and 1 ready for a full read and held (Reedley, 722 pages: one run a host a
+night), 1 open PR. No two lanes had 25 programs due.
+
+**#4223, the first COR wave (w1, six colleges, 4,887 rows in the dry load), is cleared and cannot land.** COBIx
+cleared head 2fc28d5678d9c569761f3c6a20753c5585088a37 at 12:35Z after checking rows against the live pages. Two causes,
+both in the wave workflow, neither in the data:
+
+1. **`test` is red on the head** (run 47520489151). The `fast` job fails at `scripts/check_generated.sh`:
+   `status: mid_readiness.json STALE`. `kb/_mid_readiness.py` counts the rows in every read file in the tree
+   (`outcomes_reads_rows` 94,254 on `main`, 99,141 with the wave's files), so a PR that adds read files must carry the
+   rebuilt file, and the dry run commits read files only. I ran `check_generated.sh` on the head in a worktree: that
+   one line is the only failure, and the rebuild changes three lines.
+2. **The load cannot run after the merge.** `mode=load` refuses unless the branch `cor-wave/w1` still sits at
+   `head_sha`; the repo deletes a merged branch (`delete_branch_on_merge` is true), and the Dec 3 rule has a wave merge
+   first and load from `main`. The workflow still carries the Nov 30 order (load on the branch, then merge).
+
+I pushed nothing to the cleared PR (the rule: never push to a cleared PR; the load also checks the exact head) and
+loaded nothing. The finding and the two ways through are on #4223 and #3358 for COBIx. Recommended: `main` builds
+`mid_readiness.json` and a PR never commits it (`mid-outcomes-compare.yml` already rebuilds it on `main`), and
+`mode=load` takes the read files from `main` at the merge commit when the branch is gone. For w1 itself, one commit by
+COBIx that only rebuilds `kb/status/mid_readiness.json` turns `test` green and keeps the clear. The PR body also names
+a repo setting only Sam can change: *Allow GitHub Actions to create and approve pull requests*, so later waves open
+their own PR.
+
+**Not reached:** Reedley's full read and Santiago Canyon's eLumen guest trial (the next nightly's), the
+lookup-takes-the-pin PR (recheck 2026-12-08), rereads by district, steps 6 to 10, items 1b and 3 to 7 above. The RCCD
+gap recount waits on the helper's next live read (it still reads 2026-12-05T00:11Z).
+
+| Hunt row | What | Owner | Recheck |
+|---|---|---|---|
+| `hunt-courses-cor-wave-w1-not-landed` (new) | #4223 cleared, `test` red on a stale status file, and the load refuses after a merge | COBIx | 2026-12-06 |
+
+**Counts:** not read live this firing (nothing was loaded); the 12:20Z figures above stand.
+
+**Light checkpoint.** Done: the docs lint, this subsection, the hunt row, the vault note. Skipped: lane files (no
+lane's state changed), INDEX, the To-Do feed, lessons, and the `cpl_memory` row (not written this firing: the finding
+is in the hunt row, on #4223 and on #3358; the next session files `f-cor-wave-w1-blocked-by-status-file-and-load-order-s776n`).
+
+**Let go.** This firing held no PR subscription, check-in or artifact watch. The queue lock is released.
+
+Mode: single (0 programs due, 0 found pages, 59 outline colleges with a gap, 1 outline host held to one run a night, 1 open PR). Serving model: not measured: no get_session; configured: Fable 5.2, medium. Cost: ~$6 + $0 paid reads; 13:12-14:05 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: #4223 @ 2fc28d5678d9c569761f3c6a20753c5585088a37 (cleared; held by a red `test`, see above) and this subsection's PR. Hunt rows added: 1.
