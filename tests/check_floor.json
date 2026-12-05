@@ -216,6 +216,7 @@
     "exhibits_review_reconcile.test.js": 50,
     "exhibits_review_card_panels.test.js": 39,
     "exhibits_same_subject.test.js": 24,
+    "exhibits_list_cip.test.js": 12,
     "exhibits_served_paths.test.js": 9,
     "exhibits_s764_followups.test.js": 26,
     "extract_closed_list_input.test.js": 25,
