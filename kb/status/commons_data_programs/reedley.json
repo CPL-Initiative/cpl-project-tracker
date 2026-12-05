@@ -1,4 +1,4 @@
-{"schema":1,"college":"Reedley College","slug":"reedley","basis":"live","census_at":"2026-12-05 00:15Z","correction_rules":false,"programs":[
+{"schema":1,"college":"Reedley College","slug":"reedley","basis":"live","census_at":"2026-12-05 23:31Z","correction_rules":false,"programs":[
 {"cn":"45755","title":"Computer Science","award":"A.S. T Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"43594","title":"Leadership Development","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
 {"cn":"43595","title":"Student Success","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]}

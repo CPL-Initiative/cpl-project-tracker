@@ -1,4 +1,4 @@
-{"schema":1,"college":"Sierra College","slug":"sierra","basis":"live","census_at":"2026-12-05 00:15Z","correction_rules":false,"programs":[
+{"schema":1,"college":"Sierra College","slug":"sierra","basis":"live","census_at":"2026-12-05 23:31Z","correction_rules":false,"programs":[
 {"cn":"10794","title":"Accounting","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"04306","title":"Administration of Justice - Corrections","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"10795","title":"Administration of Justice - Corrections","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
