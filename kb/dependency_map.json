@@ -4,9 +4,9 @@
   "supabase_tables": 119,
   "rpcs": 68,
   "edge_functions": 16,
-  "file_datasets": 1557,
+  "file_datasets": 1562,
   "external_services": 208,
-  "consumers": 793,
+  "consumers": 795,
   "workflows": 82,
   "data_js_files": 71,
   "tabs": 41
@@ -1077,7 +1077,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 5084,
+     "line": 5099,
      "tabs": [
       "exhibits"
      ]
@@ -1763,7 +1763,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 185,
+     "line": 190,
      "tabs": [
       "exhibits"
      ]
@@ -2411,7 +2411,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 218,
+     "line": 223,
      "tabs": [
       "exhibits"
      ]
@@ -5304,6 +5304,26 @@
    "served": false,
    "main_committers": []
   },
+  "file:<date>_exhibit_common_titles_delta.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_build_exhibit_common_titles_delta_plan.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 32
+    },
+    {
+     "id": "script:kb/_build_exhibit_common_titles_delta_plan.py",
+     "kind": "script",
+     "direction": "write",
+     "how": "literal",
+     "line": 32
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:<date>_sheet181.json": {
    "consumers": [
     {
@@ -6771,7 +6791,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 1464,
+     "line": 1469,
      "tabs": [
       "exhibits"
      ]
@@ -7175,7 +7195,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 4333,
+     "line": 4348,
      "tabs": [
       "exhibits"
      ]
@@ -7459,7 +7479,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 5076,
+     "line": 5091,
      "tabs": [
       "exhibits"
      ]
@@ -7552,7 +7572,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 5598,
+     "line": 5613,
      "tabs": [
       "exhibits"
      ]
@@ -8693,11 +8713,18 @@
      "line": 115
     },
     {
+     "id": "script:kb/_exhibit_cip_fill.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 87
+    },
+    {
      "id": "script:kb/_exhibit_common_subjects_load.py",
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 67
+     "line": 79
     },
     {
      "id": "script:kb/_exhibit_reanalysis_checks.py",
@@ -9550,7 +9577,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 5887,
+     "line": 5902,
      "tabs": [
       "exhibits"
      ]
@@ -9855,7 +9882,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 129,
+     "line": 134,
      "tabs": [
       "exhibits"
      ]
@@ -11704,6 +11731,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:kb/_exhibit_cip_fill.py": {
+   "consumers": [
+    {
+     "id": "workflow:cer-procedures.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:kb/_exhibit_common_subjects_load.py": {
    "consumers": [
     {
@@ -13016,7 +13056,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 216,
+     "line": 221,
      "tabs": [
       "exhibits"
      ]
@@ -13063,7 +13103,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 217,
+     "line": 222,
      "tabs": [
       "exhibits"
      ]
@@ -16750,7 +16790,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 4104,
+     "line": 4111,
      "tabs": [
       "exhibits"
      ]
@@ -16937,7 +16977,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1603,
+     "line": 1608,
      "tabs": [
       "exhibits"
      ]
@@ -16968,7 +17008,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 124,
+     "line": 129,
      "tabs": [
       "exhibits"
      ]
@@ -17309,6 +17349,13 @@
      "line": 39
     },
     {
+     "id": "script:kb/_build_exhibit_common_titles_delta_plan.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 33
+    },
+    {
      "id": "script:kb/_build_exhibit_common_titles_plan.py",
      "kind": "script",
      "direction": "read",
@@ -17432,7 +17479,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 131
+     "line": 149
     },
     {
      "id": "script:kb/_family_tag_apply.py",
@@ -18146,7 +18193,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 66
+     "line": 78
     },
     {
      "id": "script:kb/_exhibit_subject_fill.py",
@@ -18757,7 +18804,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 5108,
+     "line": 5123,
      "tabs": [
       "exhibits"
      ]
@@ -18856,7 +18903,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 132,
+     "line": 137,
      "tabs": [
       "exhibits"
      ]
@@ -18908,6 +18955,17 @@
     "workflow:daily-dashboard.yml"
    ]
   },
+  "file:kb/exhibit_cip_out": {
+   "consumers": [],
+   "producers": [
+    {
+     "by": "workflow:cer-procedures.yml",
+     "how": "commit"
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:kb/exhibit_left_map.json": {
    "consumers": [
     {
@@ -18915,7 +18973,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 5104,
+     "line": 5119,
      "tabs": [
       "exhibits"
      ]
@@ -18985,7 +19043,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 136,
+     "line": 141,
      "tabs": [
       "exhibits"
      ]
@@ -19025,7 +19083,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 4099,
+     "line": 4106,
      "tabs": [
       "exhibits"
      ]
@@ -19169,6 +19227,13 @@
      "line": 119
     },
     {
+     "id": "script:kb/_exhibit_cip_fill.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 86
+    },
+    {
      "id": "script:kb/_exhibit_subject_fill.py",
      "kind": "script",
      "direction": "read",
@@ -19254,7 +19319,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 4521,
+     "line": 4536,
      "tabs": [
       "exhibits"
      ]
@@ -19270,7 +19335,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 193,
+     "line": 198,
      "tabs": [
       "exhibits"
      ]
@@ -19438,7 +19503,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 195,
+     "line": 200,
      "tabs": [
       "exhibits"
      ]
@@ -19473,7 +19538,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 191,
+     "line": 196,
      "tabs": [
       "exhibits"
      ]
@@ -23420,27 +23485,14 @@
    "served": true,
    "main_committers": []
   },
-  "file:kb/reference/exhibits_production_2026-12-04/common_subjects.csv": {
+  "file:kb/reference/exhibits_production_2026-12-04/cip_top.csv": {
    "consumers": [
     {
-     "id": "script:kb/_exhibit_common_subjects_load.py",
+     "id": "script:kb/_exhibit_cip_fill.py",
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 65
-    }
-   ],
-   "served": false,
-   "main_committers": []
-  },
-  "file:kb/reference/exhibits_production_2026-12-04/title_changes.csv": {
-   "consumers": [
-    {
-     "id": "script:kb/_build_exhibit_common_titles_plan.py",
-     "kind": "script",
-     "direction": "read",
-     "how": "literal",
-     "line": 23
+     "line": 52
     }
    ],
    "served": false,
@@ -26825,7 +26877,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 129
+     "line": 147
     },
     {
      "id": "script:kb/_flag_hinky_exhibits.py",
@@ -30432,7 +30484,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2763,
+     "line": 2768,
      "tabs": [
       "exhibits"
      ]
@@ -32755,6 +32807,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:tests/exhibit_cip_fill_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:tests/exhibit_common_subjects_load_test.py": {
    "consumers": [
     {
@@ -32768,7 +32833,33 @@
    "served": false,
    "main_committers": []
   },
+  "file:tests/exhibit_common_titles_delta_plan_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:tests/exhibit_common_titles_plan_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:tests/exhibit_fold_sets_test.py": {
    "consumers": [
     {
      "id": "workflow:js-tests.yml",
@@ -38530,7 +38621,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2764,
+     "line": 2769,
      "tabs": [
       "exhibits"
      ]
@@ -39644,7 +39735,7 @@
      "kind": "module",
      "direction": "call",
      "how": "literal",
-     "line": 715,
+     "line": 720,
      "tabs": [
       "exhibits"
      ]
@@ -39674,7 +39765,7 @@
      "kind": "module",
      "direction": "call",
      "how": "literal",
-     "line": 601,
+     "line": 606,
      "tabs": [
       "exhibits"
      ]
@@ -41685,7 +41776,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 691,
+     "line": 696,
      "tabs": [
       "exhibits"
      ]
@@ -41700,7 +41791,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 714,
+     "line": 719,
      "tabs": [
       "exhibits"
      ]
@@ -42330,7 +42421,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 506,
+     "line": 511,
      "tabs": [
       "exhibits"
      ]
@@ -42340,7 +42431,7 @@
      "kind": "module",
      "direction": "write",
      "how": "literal",
-     "line": 849,
+     "line": 854,
      "tabs": [
       "exhibits"
      ]
@@ -42555,6 +42646,13 @@
      "direction": "read",
      "how": "literal",
      "line": 50
+    },
+    {
+     "id": "script:kb/_exhibit_cip_fill.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 192
     },
     {
      "id": "script:kb/_exhibit_subject_fill.py",
@@ -44635,6 +44733,7 @@
    "scripts": [
     "kb/_cer_procedures.py",
     "kb/_exhibit_subject_fill.py",
+    "kb/_exhibit_cip_fill.py",
     "kb/_build_exhibits_review.py",
     "kb/_sweep_exhibit_titles.py",
     "kb/_build_exhibits_related.py",
@@ -44656,7 +44755,8 @@
     "kb/exhibits_related.json",
     "kb/status/commons.json",
     "kb/status/commons_history.json",
-    "kb/exhibit_subject_out"
+    "kb/exhibit_subject_out",
+    "kb/exhibit_cip_out"
    ],
    "push": null,
    "deploys": [],
@@ -45570,6 +45670,7 @@
     "tests/refresh_button_no_secret_test.py",
     "tests/plain_words_for_sam_test.py",
     "tests/exhibit_common_subjects_load_test.py",
+    "tests/exhibit_fold_sets_test.py",
     "tests/queue_lock_test.py",
     "tests/daily_scrape_fails_loudly_test.py",
     "tests/supabase_table_grants_test.py",
@@ -45998,6 +46099,7 @@
     "tests/course_outcomes_header_fix_test.py",
     "tests/mtsac_slo_read_test.py",
     "tests/exhibit_subject_fill_test.py",
+    "tests/exhibit_cip_fill_test.py",
     "tests/course_outcomes_load_test.py",
     "tests/mtsac_webcms_convert_test.py",
     "tests/outcome_read_order_test.py",
@@ -46040,6 +46142,7 @@
     "tests/standards_ruled_renames_test.py",
     "tests/standards_2_ruled_renames_test.py",
     "tests/exhibit_common_titles_plan_test.py",
+    "tests/exhibit_common_titles_delta_plan_test.py",
     "tests/cred_rename_row_move_receipt_test.py",
     "tests/exhibit_reanalysis_checks_test.py",
     "tests/authority_codes_seed_test.py",
@@ -47018,6 +47121,7 @@
   "kb/reference/cos_certifications.json",
   "kb/reference/credential_link_checks.json",
   "kb/reference/exhibits_production_2026-12-04",
+  "kb/reference/exhibits_production_2026-12-05",
   "kb/reference/industry_cer_join_check.json",
   "kb/reference/issuer_key_merges.json",
   "kb/reference/issuer_review_groups.json",
