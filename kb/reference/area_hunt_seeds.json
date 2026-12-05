@@ -5186,15 +5186,15 @@
    "kind": "outline_reader_not_run",
    "college": null,
    "source": "kb/course_outcomes/rccd (reads 38318152644 and 43532407553, rccd.curriqunet.com, index 38313849383) against the live Active-program counts of 2026-12-05T00:11Z",
-   "reason": "Cause found (S776n, 2026-12-05 09:12Z firing; live read 09:40Z): no reread is owed. Of the courses the live count shows without SLOs, Moreno Valley 357 of 393, Norco 311 of 335 and Riverside City 31 of 108 were read with their SLOs by both complete reads (38318152644, 43532407553) and are loaded at a sister college: the district outline prints where the course is offered, and the load files a row only at those colleges (colleges_for() in kb/_course_outcomes_load.py), while the college's Active programs in COCI name the course. The rest hold SLOs at no RCCD college: 94 are not in the course index 38313849383 (35, 24 and 35; retired subject codes such as HIS, MAT and ECO where the index holds HIST and MATH), and 43 are indexed but were never asked for, because no loaded program record names them (Riverside City's 42 BAK and MATH 80x courses, Moreno Valley's FITC 30). Next, a build item: the helper stops offering a reread for a course loaded at a sister college and counts it apart from the gap; the 43 indexed courses join the wanted list (COCI's program courses beside the loaded records) and ride one read; the 94 take an alias or a verdict. It leaves when the helper and the wanted list change and that read loads.",
+   "reason": "The helper offers Moreno Valley, Norco and Riverside City a reread. Both earlier reads of the shared host are complete and each wanted 1,605 course codes (the index names 1,605 of 1,648), yet the live count still shows courses with no SLOs: Moreno Valley 393 of 992, Norco 335 of 1,080, Riverside City 108 of 1,098. Why is not recorded: the wanted list may have grown with later program loads, or these outlines print no outcomes. A third read with the cause unknown is a blind rerun, so none was dispatched. Next: compare the courses left against the read's filed rows (asked for and printed none, or never asked for), then reread or record a verdict. It leaves when the cause is recorded and the reread or verdict follows.",
    "examples": [
-    "Moreno Valley ART 15, MUS 10, KIN V02: read with SLOs, outline prints RIV only, loaded at Riverside City",
-    "Riverside City BAK 65, MATH 801: in the index, in no read (no loaded record names them)",
-    "HIS 16, MAT 1A, ECO 7: named by COCI program courses at all three colleges, not in the index"
+    "Moreno Valley College: SLOs on 599 of 992 Active-program courses",
+    "Norco College: 745 of 1,080",
+    "Riverside City College: 990 of 1,098"
    ],
    "found_on": "2026-12-05",
-   "recheck_on": "2026-12-09",
-   "owner": "Sky (Programs)",
+   "recheck_on": "2026-12-06",
+   "owner": "The CPL queue (nightly)",
    "frees": {
     "n": 836,
     "what": "courses"

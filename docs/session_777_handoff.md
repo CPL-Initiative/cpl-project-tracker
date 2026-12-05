@@ -226,7 +226,8 @@ are not in index 38313849383 (HIS 16, MAT 1A, ECO 7, where the index holds HIST 
 loaded program record names them, so no read asked (Riverside City's BAK 65, MATH 801). The build item is in the hunt
 row: the helper counts a sister-college course apart from the gap, the 43 join the wanted list, the 94 take an alias
 or a verdict. Whether a college's count should take a sister college's SLOs for a course its programs name is a
-display call for the Commons build session; nothing was loaded or changed.
+display call for the Commons build session; nothing was loaded or changed. Superseded by #4218: its sister-college load files these rows, and its version of
+`hunt-courses-rccd-gap-after-two-complete-reads` stands; this PR leaves that row as `main` has it.
 
 **Reedley's 26 wanted codes with no outline (COBIx's note 2), first sort**, in `hunt-courses-reedley-index-run`: four
 are the index's course in another printed form (ANTHRO 2, BIOLOGY 20, BIOLOGY 22, SOCIC 1000); five drop a V or carry
