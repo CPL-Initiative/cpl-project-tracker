@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-05T03:32:27Z",
+ "written_at": "2026-12-05T06:24:44Z",
  "rows": [
   {
    "key": "requirements",
@@ -129,18 +129,10 @@
     },
     {
      "n": 14,
-     "words": "renamed titles on the Exhibits review list (4 brought back, 8 dead ends, 2 dead retires); 2 unacknowledged returned titles (target 0)",
+     "words": "renamed titles on the Exhibits review list (4 brought back, 8 dead ends, 2 dead retires); 0 unacknowledged returned titles (target 0)",
      "owner": "a curator (kb/credential_title_moves.json)",
      "carry": "keep_call",
      "open": "#exhibits/renamed",
-     "error": null
-    },
-    {
-     "n": 2,
-     "words": "unacknowledged returned titles, target 0: titles back in the reference with no record of who brought each back or why; retire one, or add it to kb/returned_titles_acknowledged.json",
-     "owner": "a curator",
-     "carry": "keep_call",
-     "open": "#exhibits/renamed/unacknowledged",
      "error": null
     }
    ],
@@ -182,7 +174,7 @@
     "below_60": 235,
     "no_subject": 601,
     "review_list": 14,
-    "returned_unacknowledged": 2
+    "returned_unacknowledged": 0
    },
    "sources": [
     "kb/unified_titles.json",
@@ -363,7 +355,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-04T06:33:26Z",
+    "at": "2026-12-04T12:32:39+00:00",
     "every_hours": null
    },
    "facts": {
@@ -518,9 +510,9 @@
    ],
    "pair": [
     {
-     "n": 7493,
+     "n": 7489,
      "of": null,
-     "words": "credentials from 1,504 issuers",
+     "words": "credentials from 1,503 issuers",
      "open": "#exhibits"
     }
    ],
@@ -528,12 +520,12 @@
     "issuer-published"
    ],
    "facts": {
-    "credentials": 7493,
-    "issuers": 1504,
-    "in_map": 221,
-    "articulated": 168,
+    "credentials": 7489,
+    "issuers": 1503,
+    "in_map": 219,
+    "articulated": 171,
     "with_issuer_skills": 221,
-    "tech_giant": 568,
+    "tech_giant": 566,
     "with_ctid": 51
    },
    "machine": {
@@ -761,17 +753,9 @@
       "ref": "exhibit",
       "title": "Common Exhibit Reference",
       "n": 14,
-      "words": "renamed titles on the Exhibits review list (4 brought back, 8 dead ends, 2 dead retires); 2 unacknowledged returned titles (target 0)",
+      "words": "renamed titles on the Exhibits review list (4 brought back, 8 dead ends, 2 dead retires); 0 unacknowledged returned titles (target 0)",
       "owner": "a curator (kb/credential_title_moves.json)",
       "open": "#exhibits/renamed"
-     },
-     {
-      "ref": "exhibit",
-      "title": "Common Exhibit Reference",
-      "n": 2,
-      "words": "unacknowledged returned titles, target 0: titles back in the reference with no record of who brought each back or why; retire one, or add it to kb/returned_titles_acknowledged.json",
-      "owner": "a curator",
-      "open": "#exhibits/renamed/unacknowledged"
      }
     ]
    }

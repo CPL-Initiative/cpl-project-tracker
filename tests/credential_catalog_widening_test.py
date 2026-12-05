@@ -164,7 +164,16 @@ class Built(unittest.TestCase):
 
     def _checks(self):
         with open(os.path.join(REPO, "kb", "reference", "credential_engine_top50_map_check.json"), encoding="utf-8") as fh:
-            return json.load(fh)["checks"]
+            checks = json.load(fh)["checks"]
+        # A check keeps the MAP title a person saw; a ruled rename since is read through the one resolver, as the
+        # builder reads it (S776 renamed five of these titles and the builder had dropped their joins in silence).
+        sys.path.insert(0, os.path.join(REPO, "kb"))
+        import credential_aliases
+        now = credential_aliases.resolver(REPO)
+        for c in checks:
+            if c.get("map_title"):
+                c["map_title"] = now(c["map_title"])
+        return checks
 
     def test_the_hand_checks_in_map_come_out_in_map(self):
         checks = [c for c in self._checks() if c["verdict"] == "in_map"]
