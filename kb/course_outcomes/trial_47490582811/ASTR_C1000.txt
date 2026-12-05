@@ -1,0 +1,255 @@
+Course Outline
+ASTR C1000 - Introduction to Astronomy with Lab
+08/10/2026
+Term Effective: 2026 Fall Semester
+Course Control Number (CB00): CCC000438170
+CB03: Top Code: 191100 - Astronomy
+CIP Code
+CB04 Course Credit Status D - Credit - Degree Applicable
+CB09: Sam Code: E - Non-Occupational
+Discipline(s): Astronomy
+Formerly: ASTRO 10
+Cross Listed Courses:
+CC Approval:
+10/30/25
+Board of Trustees:
+12/15/25
+Units & Hours
+Total Units: 4.00
+Lecture Units: 3.00
+Activity Units: 0.00
+Lab Units: 1.00
+Number of Weeks: 18
+Lecture Hours Per Week: 3.00
+Activity Hours Per Week: 0.00
+Lab Hours Per Week: 3.00
+Total In Class Contact Hours: 108.00
+Total Out of Class Contact Hours: 108.00
+Total Contact Hours: 216.00
+Number of Repeats for Credit: 0
+Grading Method: Letter Grade
+Open Entry/Open Exit: No
+Eligible for CPL:
+Requisites
+Prerequisite: None
+
+
+Corequisite: None
+
+
+Limitation on Enrollment: None
+
+
+Advisory: MATH 103 ENGL C1000 or ENGL C1000H
+Course Content
+CCN Catalog Course Description
+
+This course introduces fundamental concepts of astronomy, including the Solar System, stars, supernovae, galaxies, black holes, and the expanding universe. Students learn how to study the cosmos through experiments, observations, and/or simulations and discover what the latest science reveals about the origins and fate of the universe.
+
+Course Description
+Transfer / General Education
+Degree/Transfer Status A - Transferable to both UC and CSU.
+C-ID #
+UC/CSU Transfer Course:
+Yes
+Reedley College General Education:
+Area 5: Natural Sciences
+California General Education Transfer Curriculum:
+Area 5A: Physical Sciences
+Area 5C: Laboratory Activity
+Objectives and Outcomes
+Course Objectives
+
+CCN Objectives
+At the completion of this course, the student should be able to:
+
+Apply fundamental theoretical principles and evidence-based reasoning to explain how observations and data inform our current understanding of the universe and everyday phenomena.
+Distinguish and compare the size, scale, and structure of astronomical objects.
+Describe the diverse perspectives and contributions that have shaped humanity's understanding of the universe through the field of astronomy.
+Collect, analyze, and interpret astronomical data to draw and communicate valid scientific conclusions.
+
+Local Objectives
+In the process of completing this course, students will:
+
+Student Learning Outcomes
+Upon successful completion of the course, students will be able to:
+
+Solve simple algebraic problems that apply to astronomy topics.
+Apply reasoning skills regarding the science of the universe to solve mathematical and non mathematical problems in astronomy
+Read college-level publications written on introductory astronomy topics
+Methods of Instruction
+May include but not limited to
+Lecture
+Lab
+Demonstrations
+Discussion
+Guided Practice
+Guided Research
+Media/Audiovisual
+Other No
+Other Methods
+CCN Lecture Content
+Scientific method
+Observing the sky
+History of astronomy across cultures
+Gravity, motion, and physical laws
+Light, matter, and spectra
+Telescopes
+Analysis of light
+Earth, Moon, Sun system
+The Solar System and exoplanets
+The Sun
+Stars and stellar evolution
+The Milky Way
+Galaxies
+Cosmology
+Life in the universe
+Lecture Content
+Naked eye astronomy: the motion of the Sun, Moon, and stars as seen from the Earth; seasonal changes; phases of the Moon and eclipses.
+Scientific method and history of astronomy: geocentric and heliocentric models, Copernican Revolution, and Kepler's laws.
+Physics: gravity, temperature, pressure, energy, and conservation laws.
+Light: the nature of light, the electromagnetic spectrum, the atom and spectroscopy, telescopes on Earth and in space, and the Doppler effect.
+Formation and evolution of the solar system.
+The role plate tectonics, volcanism, and magnetic fields play in shaping the surfaces, habitability, and other properties of different planetary bodies.
+Earth: internal structure, surface and atmosphere, magnetosphere, and ability to support life.
+Terrestrial planets: characteristics of the Moon, Mercury, Venus, and Mars, in comparison to Earth.
+Jovian planets: characteristics and properties of Jupiter, Saturn, Uranus, and Neptune.
+Comets, asteroids, and meteorites.
+Sun: internal structure, nuclear fusion, solar activity, heliosphere, and the limits of the solar system.
+Stars: classification of stars, Hertzsprung-Russell (HR) diagrams, main sequence, luminosity, and apparent and absolute brightness.
+Cosmology: large-scale structure, Cosmic Background Microwave Radiation (CMBR), cosmic evolution, the expanding Universe, the geometry of the Universe, the potential for life in the Universe, and the fate of the Universe.
+CCN Lab Content
+
+Lab Content will include:
+
+Measurement
+Dimensional analysis/scientific notation
+Our location in the universe
+Local observations
+Lunar motion
+Rotational motion
+Gravity and orbits
+Solar system dynamics
+The Sun
+Stellar magnitudes
+Spectroscopy
+Stellar evolution
+Galaxies
+Dark energy
+Cosmology
+Local Lab Content
+Assignments
+Required Reading
+Textbook reading assignments.
+Required Writing
+Answering prompts posed in online discussion boards and meaningfully responding to peers. 
+Other
+Lab Reports
+Sample assignments:
+Each lab activity has a data sheet with some questions. The student fills in the data and answers the questions.
+
+Computational Problem Solving
+Sample assignments:
+There are algebra problems applied to astronomy concepts.
+
+Lab questions to be completed prior to and after the lab class.
+
+Critical Thinking:
+Word problems on exams, quizzes, and homework assignments will require critical thinking skills to strategize an approach and correctly answer the word problems. 
+Methods of Evaluation/Grading
+CCN Methods of Evaluation
+
+Examples of potential methods of evaluation used to observe or measure students’ achievement of course outcomes and objectives could include but are not limited to quizzes, exams, activities, projects, research demonstrations, laboratory activities, laboratory reports, practicums, etc.
+
+Methods of evaluation are at the discretion of local faculty.
+
+ 
+
+Written Assignments
+WRITTEN ASSIGNMENTS
+Journals
+Provide examples
+Students will contribute to discussion boards in Canvas.
+READING ASSIGNMENTS
+Textbook
+Provide examples
+Selected chapter/section readings from the textbook.
+Other
+Provide examples
+Selected readings for text book.
+SKILL DEMONSTRATION
+WORK EXPERIENCE
+EXAMS/QUIZZES
+Exam(s)
+Provide examples
+Midterm exam(s) will be given throughout the term. 
+Final Exam
+Provide examples
+A final exam will be given at the end of the term. 
+OTHER
+Lab Reports
+Provide examples
+Each lab activity has a data sheet with some questions.  The student fills in the data and answers the questions.
+Texts, Other Readings, and Materials:
+Credit, degree applicable course, textbooks are college level Yes
+Credit, non-degree applicable course No
+Noncredit course No
+APA Yes
+
+Texts used by individual institutions and even individual sections will vary.
+
+Lecture:
+
+Fraknoi, A., Morrison, D., Wolf, S., et al. (2020 & Update 2024). Astronomy 2e. OER: OpenStax.
+Frank, A. (2020). Astronomy: At Play in the Cosmos. 2nd ed.: W. W. Norton and Company.
+Bennett, J., Donahue, M., Schneider, N., & Voit, M. (2022). The Essential Cosmic Perspective. 9th ed.: Pearson.
+Seeds, M., & Backman, D. (2025). Foundations of Astronomy. 15th ed.: Cengage.
+Palin, S., & Blumenthal, G. (2022). 21st Century Astronomy. 7th ed.: W. W. Norton and Company.
+
+Lab:
+
+Fraknoi, A. (2016 & Web 2021). A Compilation of Free Laboratory Activities for Astronomy 101 Courses. OER: OER Commons. Institute for the Study of Knowledge Management in Education. https://www.merlot.org/merlot/viewMaterial.htm?id=1374772
+Tuttle, S. (2016 & Web 2024). Distant Nature: Astronomy Exercises. OER: OER Commons. Institute for the Study of Knowledge Management in Education. https://oercommons.org/authoring/17181-distant-nature-astronomy-exercises
+Textbooks
+Condition
+Author Andrew Fraknoi, David Morrison, Sidney Wolff
+Title Astronomy 2e
+Edition
+City
+Publisher OpenSta
+Calendar Year 2022
+Texts and/or readings are classics or the most recent edition is over five years old. No
+Textbook Transfer Data (Admin Only)
+Manuals
+Periodicals
+Software
+Other Course Materials
+Grade Determination:
+Description/explanation: Based on the categories checked above, it is the recommendation of the department that the instructor's grading methods fall within the following departmental guidelines; however, the final method of grading is still at the discretion of the individual instructor. The instructor's syllabus must reflect the criteria by which the student's grade has been determined. (A minimum of five (5) grades must be recorded on the final roster.)
+
+If several methods to measure student achievement are used, indicate here the approximate weight or percentage each has in determining student final grades.
+
+
+
+15% Laboratory Reports
+15% Class Participation
+60% Exams
+Other, please specify:
+10% Online homework assignments, and questions prior to and after the lab classes
+
+Diversity, Equity & Inclusion
+Describe the approaches faculty may use to accommodate and engage diverse student bodies, advance equitable student outcomes, and promote the inclusion of all students. California Code of Regulations, Title 5 Section 55001.5
+In designing this astronomy course, we prioritized creating an inclusive and equitable learning environment that respects and values the diverse backgrounds, perspectives, and learning needs of all students. Here’s how these principles were integrated into the course:
+
+Students have different learning preferences and life circumstances, so the course offers various ways to engage with the material. Students are presented with content in a variety of ways, including lecture videos, interactive labs, simulations, assigned readings, independent research, and class discussions. Students have access to a zero-cost textbook, which caters to diverse learning styles and provides flexibility for those who may have time constraints or experience financial hardships. 
+
+The course is offered in multiple modalities, including in-person, hybrid, and 100% online, with 9-week and 18-week offerings. 
+Areas where these concepts are covered
+Methods of Instruction
+Assignments
+Writing Assignments
+Reading Assignments
+Grading
+OER
+Course Objectives
+Student Learning Outcomes

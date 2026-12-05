@@ -1,0 +1,221 @@
+Course Outline
+PHYS 2A - General Physics I
+05/15/2025
+Term Effective: 2025 Fall Semester
+Course Control Number (CB00): CCC000277086
+CB03: Top Code: 190200 - Physics, General
+CIP Code
+CB04 Course Credit Status D - Credit - Degree Applicable
+CB09: Sam Code: E - Non-Occupational
+Discipline(s): Physics
+Formerly:
+Cross Listed Courses:
+CC Approval:
+10/03/24
+Board of Trustees:
+11/12/24
+Units & Hours
+Total Units: 4.00
+Lecture Units: 3.00
+Activity Units: 0.00
+Lab Units: 1.00
+Number of Weeks: 18
+Lecture Hours Per Week: 3.00
+Activity Hours Per Week: 0.00
+Lab Hours Per Week: 3.00
+Total In Class Contact Hours: 108.00
+Total Out of Class Contact Hours: 108.00
+Total Contact Hours: 216.00
+Number of Repeats for Credit: 0
+Grading Method: Letter Grade
+Open Entry/Open Exit: No
+Eligible for CPL:
+Requisites
+Prerequisite: MATH 4A
+
+
+Corequisite: None
+
+
+Limitation on Enrollment: None
+
+
+Advisory: None
+Course Content
+Course Description
+The topics covered in this course include mechanics, properties of matter, heat, sound and waves. 
+
+Transfer / General Education
+Degree/Transfer Status A - Transferable to both UC and CSU.
+C-ID # PHYS 105
+Objectives and Outcomes
+Course Objectives
+
+In the process of completing this course, students will:
+
+Learn fundamental laboratory techniques.
+Experience the interaction between theory and experiment in scientific investigation.
+Learn to solve basic problems in classical mechanics.
+Study the laws of fluid mechanics.
+Learn the basic concepts of mechanical waves.
+Study the laws of thermodynamics
+Student Learning Outcomes
+Upon successful completion of the course, students will be able to:
+
+Apply algebra and trigonometry to solve physical problems in topics such as properties of matter and thermodynamics.
+Apply algebra and trigonometry to solve physical problems in topics such as mechanical waves and sound.
+Apply algebra and trigonometry to solve physical problems in topics such as Conservation of energy and momentum.
+Apply algebra and trigonometry to solve physical problems in topics such as Newton’s laws and forces.
+Apply algebra and trigonometry to solve physical problems in topics such as kinematics and vector quantities.
+Methods of Instruction
+May include but not limited to
+Lecture
+Lab
+Discussion
+Small Group
+Other(specify)
+Other Yes
+Other Methods
+Computer simulations
+Lecture Content
+
+A. The nature of physics
+ 1. Measurement systems and dimensional analysis
+ 2. Scientific thinking and the application of experimental data
+B. Kinematics
+ 1. Position, velocity and acceleration in one and two dimensions
+  a. Free fall
+  b. Projectiles
+ 2. Vectors and scalars
+  a. Addition and subtraction of vectors
+  b. Dot products
+C. Dynamics/Newton’s Laws
+ 1. Newton’s three laws of motion
+ 2. Free body diagrams and net force calculations
+ 3. Newton’s law of universal gravity
+ 4. Rotational motion
+D. Statics
+ 1. Net force calculations
+ 2. Net torque calculations
+ 3. Stress and strain
+E. Conservation of momentum and energy
+ 1. Potential and kinetic energies
+ 2. Work-Kinetic energy theorem
+ 3.Energy conservation
+ 4. Momentum conservation in one and two dimensions
+ 5. Elastic and inelastic collisions
+F. Structure and properties of matter
+ 1. Fluid statics
+  a. Archimedes’ Principle
+  b. Pascal’s Principal
+ 2. Fluid dynamics
+  a. Equation of continuity
+  b. Bernoulli’s principle
+G. Wave motion
+ 1. Oscillations
+ 2. Simple harmonic motion and circular motion
+ 3. Waves and SHM
+ 4. Sound
+H. Heat and temperature
+ 1. Temperature scales
+  a. Celsius, Fahrenheit and Kelvin scales
+  b. Heat as energy transfer
+   i. Joules and calories
+   ii. Convection, conduction and radiation
+I. Thermodynamics
+ 1. Thermal expansion
+ 2. Calorimetry
+ 3. Kinetic Theory of Gases
+
+Local Lab Content
+
+A. Measurement
+B. Constant velocity
+C. Constant acceleration
+D. Force tables and vector addition
+E. Free body diagrams
+F. Mass on the inclined plane
+G. Conservation of energy
+H. Conservation of momentum
+I. Ballistic pendulum
+J. Centripetal acceleration
+K. Archimedes’ Principle
+L. Pendulum motion
+M. Standing waves
+N. Thermal expansion
+O. Calorimetry
+P. Kinetic theory of gas simulations
+
+Assignments
+Required Reading
+Required Writing
+Other
+Critical Thinking:
+Methods of Evaluation/Grading
+Written Assignments
+WRITTEN ASSIGNMENTS
+READING ASSIGNMENTS
+Other
+Provide examples
+Textbook reading assignments
+SKILL DEMONSTRATION
+WORK EXPERIENCE
+EXAMS/QUIZZES
+OTHER
+Lab Reports
+Provide examples
+Answering post laboratory questions and data analysis.
+Texts, Other Readings, and Materials:
+Credit, degree applicable course, textbooks are college level Yes
+Credit, non-degree applicable course No
+Noncredit course No
+APA Yes
+Textbooks
+Condition
+Author Open Stax
+Title College Physics
+Edition 2
+City
+Publisher XanEdu Publishing Inc
+Calendar Year 2022
+Texts and/or readings are classics or the most recent edition is over five years old. No
+Textbook Transfer Data (Admin Only)
+Manuals
+Periodicals
+Software
+Other Course Materials
+Grade Determination:
+Description/explanation: Based on the categories checked above, it is the recommendation of the department that the instructor's grading methods fall within the following departmental guidelines; however, the final method of grading is still at the discretion of the individual instructor. The instructor's syllabus must reflect the criteria by which the student's grade has been determined. (A minimum of five (5) grades must be recorded on the final roster.)
+
+If several methods to measure student achievement are used, indicate here the approximate weight or percentage each has in determining student final grades.
+
+
+
+15% Laboratory Reports
+15% Class Participation
+65% Exams
+5% Homework
+
+Diversity, Equity & Inclusion
+Describe the approaches faculty may use to accommodate and engage diverse student bodies, advance equitable student outcomes, and promote the inclusion of all students. California Code of Regulations, Title 5 Section 55001.5
+In designing this physics course, we prioritized creating an inclusive and equitable learning environment that respects and values the diverse backgrounds, perspectives, and learning needs of all students. Here’s how these principles were integrated into the course:
+
+Students have different learning preferences and life circumstances, so the course offers various ways to engage with the material. Students have access to lecture slides they can review at their leisure and a free interactive online textbook, which caters to diverse learning styles and provides flexibility for those who may have time constraints or experience financial hardships. 
+
+We selected the free online textbook as a primary learning resource because it has been designed with active learning in mind and is available for free in multiple formats. This decision reflects our commitment to reducing financial barriers that can disproportionately affect students from underrepresented or economically disadvantaged backgrounds.
+
+The course includes hands-on labs and projects where students apply their knowledge in practical settings. Students are also given the opportunity to retake exams as a group to make up for missed exam questions, encouraging group collaboration and reflection on their learning process. This not only supports diverse learning needs but also promotes a growth mindset, ensuring that all students can learn from their mistakes and improve.
+
+We continuously assess and adapt the course to ensure it remains inclusive and equitable. Feedback from students is actively sought and incorporated into course revisions, ensuring that the course evolves in response to the needs and experiences of a diverse student body.
+
+By integrating these elements into the course design, we aim to create a learning environment that is not only inclusive and equitable but also actively anti-racist, recognizing and addressing the diverse needs of all students and promoting a culture of respect and understanding.
+
+
+Areas where these concepts are covered
+Methods of Instruction
+Assignments
+Reading Assignments
+Grading
+Textbooks
+OER
+Inclusivity
