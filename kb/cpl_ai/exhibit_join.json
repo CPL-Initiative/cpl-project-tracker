@@ -19,98 +19,98 @@
   "acsm1": {
    "kind": "exact",
    "exhibits": [
-    "ACSM Certified Personal Trainer (ACSM-CPT)"
+    "ACSM Certified Personal Trainer (CPT)"
    ],
    "reason": "ACSM-CPT, moved by the CER plan of 2026-11-06 from Personal Trainer Instructor."
   },
   "adobe1": {
    "kind": "exact",
    "exhibits": [
-    "Adobe Certified Professional — Acrobat"
+    "Adobe Certified Professional: Acrobat"
    ],
    "reason": "Adobe's Acrobat Pro professional certification; the exhibit is its only Acrobat identity."
   },
   "adobe8": {
    "kind": "exact",
    "exhibits": [
-    "Adobe Certified Professional — Visual Design (Photoshop)"
+    "Adobe Certified Professional: Visual Design (Photoshop)"
    ],
    "reason": "A college title names this exam word for word."
   },
   "ase1": {
    "kind": "exact",
    "exhibits": [
-    "ASE A1 — Engine Repair"
+    "ASE A1: Engine Repair"
    ],
    "reason": "The ASE area code agrees, and the college titles behind the exhibit name the same test."
   },
   "ase10": {
    "kind": "exact",
    "exhibits": [
-    "ASE L3 — Light Duty Hybrid/Electric Vehicle Specialist"
+    "ASE L3: Light Duty Hybrid/Electric Vehicle Specialist"
    ],
    "reason": "The ASE area code agrees, and the college titles behind the exhibit name the same test."
   },
   "ase2": {
    "kind": "exact",
    "exhibits": [
-    "ASE A2 — Automatic Transmission/Transaxle"
+    "ASE A2: Automatic Transmission/Transaxle"
    ],
    "reason": "The ASE area code agrees, and the college titles behind the exhibit name the same test."
   },
   "ase3": {
    "kind": "exact",
    "exhibits": [
-    "ASE A3 — Manual Drive Train and Axles"
+    "ASE A3: Manual Drive Train and Axles"
    ],
    "reason": "The ASE area code agrees, and the college titles behind the exhibit name the same test."
   },
   "ase4": {
    "kind": "exact",
    "exhibits": [
-    "ASE A4 — Suspension and Steering"
+    "ASE A4: Suspension and Steering"
    ],
    "reason": "The ASE area code agrees, and the college titles behind the exhibit name the same test."
   },
   "ase5": {
    "kind": "exact",
    "exhibits": [
-    "ASE A5 — Brakes"
+    "ASE A5: Brakes"
    ],
    "reason": "The ASE area code agrees, and the college titles behind the exhibit name the same test."
   },
   "ase6": {
    "kind": "exact",
    "exhibits": [
-    "ASE A6 — Electrical/Electronic Systems"
+    "ASE A6: Electrical/Electronic Systems"
    ],
    "reason": "The ASE area code agrees, and the college titles behind the exhibit name the same test."
   },
   "ase7": {
    "kind": "exact",
    "exhibits": [
-    "ASE A7 — Heating and Air Conditioning"
+    "ASE A7: Heating and Air Conditioning"
    ],
    "reason": "The ASE area code agrees, and the college titles behind the exhibit name the same test."
   },
   "ase8": {
    "kind": "exact",
    "exhibits": [
-    "ASE A8 — Engine Performance"
+    "ASE A8: Engine Performance"
    ],
    "reason": "The ASE area code agrees, and the college titles behind the exhibit name the same test."
   },
   "ase9": {
    "kind": "exact",
    "exhibits": [
-    "ASE A9 — Light Vehicle Diesel Engines"
+    "ASE A9: Light Vehicle Diesel Engines"
    ],
    "reason": "The ASE area code agrees, and the college titles behind the exhibit name the same test."
   },
   "autodesk1": {
    "kind": "exact",
    "exhibits": [
-    "Autodesk Certified User and Professional — AutoCAD"
+    "Autodesk Certified User and Professional: AutoCAD"
    ],
    "reason": "Autodesk's AutoCAD certification; the exhibit folds User and Professional."
   },
@@ -138,7 +138,7 @@
   "autodesk5": {
    "kind": "exact",
    "exhibits": [
-    "Autodesk Certified User and Professional — Revit Architecture"
+    "Autodesk Certified User and Professional: Revit Architecture"
    ],
    "reason": "Autodesk's Revit certification; the exhibit folds User and Professional."
   },
@@ -264,35 +264,35 @@
   "microsoft10": {
    "kind": "exact",
    "exhibits": [
-    "Microsoft Office Specialist — PowerPoint"
+    "Microsoft Office Specialist: PowerPoint"
    ],
    "reason": "Versions folded: the reference holds Office 2019 and Microsoft 365 Apps under one exam, as the college titles show."
   },
   "microsoft11": {
    "kind": "exact",
    "exhibits": [
-    "Microsoft Office Specialist — Word Expert"
+    "Microsoft Office Specialist: Word Expert"
    ],
    "reason": "Same exam (MO-101)."
   },
   "microsoft12": {
    "kind": "exact",
    "exhibits": [
-    "Microsoft Office Specialist — Excel Expert"
+    "Microsoft Office Specialist: Excel Expert"
    ],
    "reason": "Same exam (MO-211)."
   },
   "microsoft13": {
    "kind": "exact",
    "exhibits": [
-    "Microsoft Office Specialist — Word"
+    "Microsoft Office Specialist: Word"
    ],
    "reason": "Versions folded: the reference holds Office 2019 and Microsoft 365 Apps under one exam, as the college titles show."
   },
   "microsoft14": {
    "kind": "exact",
    "exhibits": [
-    "Microsoft Office Specialist — Excel"
+    "Microsoft Office Specialist: Excel"
    ],
    "reason": "Versions folded: the reference holds Office 2019 and Microsoft 365 Apps under one exam, as the college titles show."
   },
@@ -306,21 +306,21 @@
   "microsoft8": {
    "kind": "exact",
    "exhibits": [
-    "Microsoft Office Specialist — Word"
+    "Microsoft Office Specialist: Word"
    ],
    "reason": "Versions folded: the reference holds Office 2019 and Microsoft 365 Apps under one exam, as the college titles show."
   },
   "microsoft9": {
    "kind": "exact",
    "exhibits": [
-    "Microsoft Office Specialist — Excel"
+    "Microsoft Office Specialist: Excel"
    ],
    "reason": "Versions folded: the reference holds Office 2019 and Microsoft 365 Apps under one exam, as the college titles show."
   },
   "mssc1": {
    "kind": "related",
    "exhibits": [
-    "MSSC Certified Production Technician (CPT) — Machinist"
+    "MSSC Certified Production Technician (CPT): Machinist"
    ],
    "reason": "MSSC's CPT under a title that mixes a military machinist designation."
   },
@@ -401,7 +401,7 @@
     "strong_colleges": 105
    }
   ],
-  "ACSM Certified Personal Trainer (ACSM-CPT)": [
+  "ACSM Certified Personal Trainer (CPT)": [
    {
     "code": "acsm1",
     "title": "ACSM Certified Personal Trainer (ACSM-CPT)",
@@ -411,7 +411,7 @@
     "strong_colleges": 104
    }
   ],
-  "ASE A1 — Engine Repair": [
+  "ASE A1: Engine Repair": [
    {
     "code": "ase1",
     "title": "Automotive Service Excellence (ASE) Certification A1: Engine Repair",
@@ -421,7 +421,7 @@
     "strong_colleges": 57
    }
   ],
-  "ASE A2 — Automatic Transmission/Transaxle": [
+  "ASE A2: Automatic Transmission/Transaxle": [
    {
     "code": "ase2",
     "title": "Automotive Service Excellence (ASE) Certification A2: Automatic Transmission_Transaxle",
@@ -431,7 +431,7 @@
     "strong_colleges": 53
    }
   ],
-  "ASE A3 — Manual Drive Train and Axles": [
+  "ASE A3: Manual Drive Train and Axles": [
    {
     "code": "ase3",
     "title": "Automotive Service Excellence (ASE) Certification A3: Manual Drive Train and Axles",
@@ -441,7 +441,7 @@
     "strong_colleges": 54
    }
   ],
-  "ASE A4 — Suspension and Steering": [
+  "ASE A4: Suspension and Steering": [
    {
     "code": "ase4",
     "title": "Automotive Service Excellence (ASE) Certification A4: Suspension and Steering",
@@ -451,7 +451,7 @@
     "strong_colleges": 53
    }
   ],
-  "ASE A5 — Brakes": [
+  "ASE A5: Brakes": [
    {
     "code": "ase5",
     "title": "Automotive Service Excellence (ASE) Certification A5: Brakes",
@@ -461,7 +461,7 @@
     "strong_colleges": 56
    }
   ],
-  "ASE A6 — Electrical/Electronic Systems": [
+  "ASE A6: Electrical/Electronic Systems": [
    {
     "code": "ase6",
     "title": "Automotive Service Excellence (ASE) Certification A6: Electrical_Electronic Systems",
@@ -471,7 +471,7 @@
     "strong_colleges": 65
    }
   ],
-  "ASE A7 — Heating and Air Conditioning": [
+  "ASE A7: Heating and Air Conditioning": [
    {
     "code": "ase7",
     "title": "Automotive Service Excellence (ASE) Certification A7: Heating and Air Conditioning",
@@ -481,7 +481,7 @@
     "strong_colleges": 58
    }
   ],
-  "ASE A8 — Engine Performance": [
+  "ASE A8: Engine Performance": [
    {
     "code": "ase8",
     "title": "Automotive Service Excellence (ASE) Certification A8: Engine Performance",
@@ -491,7 +491,7 @@
     "strong_colleges": 64
    }
   ],
-  "ASE A9 — Light Vehicle Diesel Engines": [
+  "ASE A9: Light Vehicle Diesel Engines": [
    {
     "code": "ase9",
     "title": "Automotive Service Excellence (ASE) Certification A9: Light Vehicle Diesel Engines",
@@ -501,7 +501,7 @@
     "strong_colleges": 59
    }
   ],
-  "ASE L3 — Light Duty Hybrid/Electric Vehicle Specialist": [
+  "ASE L3: Light Duty Hybrid/Electric Vehicle Specialist": [
    {
     "code": "ase10",
     "title": "Automotive Service Excellence (ASE) Certification L3: Advanced Engine Performance Specialist (Light Duty Hybrid_Electric Vehicle)",
@@ -521,7 +521,7 @@
     "strong_colleges": 55
    }
   ],
-  "Adobe Certified Professional — Acrobat": [
+  "Adobe Certified Professional: Acrobat": [
    {
     "code": "adobe1",
     "title": "Adobe Certified Professional in Document Creation and Management Using Adobe Acrobat Pro",
@@ -531,7 +531,7 @@
     "strong_colleges": 33
    }
   ],
-  "Adobe Certified Professional — Visual Design (Photoshop)": [
+  "Adobe Certified Professional: Visual Design (Photoshop)": [
    {
     "code": "adobe8",
     "title": "Adobe Certified Professional in Visual Design Using Adobe Photoshop",
@@ -575,7 +575,7 @@
     "strong_colleges": 34
    }
   ],
-  "Autodesk Certified User and Professional — AutoCAD": [
+  "Autodesk Certified User and Professional: AutoCAD": [
    {
     "code": "autodesk1",
     "title": "Autodesk Certified User: AutoCAD",
@@ -585,7 +585,7 @@
     "strong_colleges": 39
    }
   ],
-  "Autodesk Certified User and Professional — Revit Architecture": [
+  "Autodesk Certified User and Professional: Revit Architecture": [
    {
     "code": "autodesk5",
     "title": "Autodesk Certified User: Revit Architecture",
@@ -745,7 +745,7 @@
     "strong_colleges": 58
    }
   ],
-  "MSSC Certified Production Technician (CPT) — Machinist": [
+  "MSSC Certified Production Technician (CPT): Machinist": [
    {
     "code": "mssc1",
     "title": "MSSC Certified Production Technician (CPT) 4.0",
@@ -775,7 +775,7 @@
     "strong_colleges": 53
    }
   ],
-  "Microsoft Office Specialist — Excel": [
+  "Microsoft Office Specialist: Excel": [
    {
     "code": "microsoft14",
     "title": "Microsoft Office Specialist: Excel Associate (Office 2019)",
@@ -793,7 +793,7 @@
     "strong_colleges": 63
    }
   ],
-  "Microsoft Office Specialist — Excel Expert": [
+  "Microsoft Office Specialist: Excel Expert": [
    {
     "code": "microsoft12",
     "title": "Microsoft Office Specialist: Excel Expert (Microsoft 365 Apps)",
@@ -803,7 +803,7 @@
     "strong_colleges": 104
    }
   ],
-  "Microsoft Office Specialist — PowerPoint": [
+  "Microsoft Office Specialist: PowerPoint": [
    {
     "code": "microsoft10",
     "title": "Microsoft Office Specialist: PowerPoint Associate (Microsoft 365 Apps)",
@@ -813,7 +813,7 @@
     "strong_colleges": 67
    }
   ],
-  "Microsoft Office Specialist — Word": [
+  "Microsoft Office Specialist: Word": [
    {
     "code": "microsoft13",
     "title": "Microsoft Office Specialist: Word Associate (Office 2019)",
@@ -831,7 +831,7 @@
     "strong_colleges": 63
    }
   ],
-  "Microsoft Office Specialist — Word Expert": [
+  "Microsoft Office Specialist: Word Expert": [
    {
     "code": "microsoft11",
     "title": "Microsoft Office Specialist: Word Expert (Microsoft 365 Apps)",

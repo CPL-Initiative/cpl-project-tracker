@@ -20,18 +20,18 @@
  },
  "counts": {
   "titles": 816,
-  "credentials": 581,
+  "credentials": 579,
   "nothing_points": 368,
   "still_used": 448,
   "reviewed": 112,
-  "nothing_points_with_twin": 215,
-  "nothing_points_no_twin": 53,
-  "nothing_points_no_twin_only_local": 45,
-  "with_twin": 541
+  "nothing_points_with_twin": 216,
+  "nothing_points_no_twin": 52,
+  "nothing_points_no_twin_only_local": 44,
+  "with_twin": 545
  },
  "titles": {
   "\tFTECH 323X Fire Service In-Service Training/Command & Control - Internship/Apprenticeship": {
-   "canonical": "Fire Service In-Service Training — Command & Control",
+   "canonical": "Fire Service In-Service Training: Command and Control",
    "type": "Portfolio Review",
    "group": "graded",
    "used": true,
@@ -62,7 +62,7 @@
    "only_local": false
   },
   " Automotive Services Excellence (A5: Brakes) Certificate": {
-   "canonical": "ASE A5 — Brakes",
+   "canonical": "ASE A5: Brakes",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -136,7 +136,7 @@
    "only_local": false
   },
   " S-130 and C-219 and S-230 and S-231 and S-270 Wildland Fire Certifications": {
-   "canonical": "NWCG Wildland Fire Certifications (S-130/S-230/S-231/S-270)",
+   "canonical": "NWCG Wildland Fire Certifications (S-130/S-230/S-231/S-270 Bundle)",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -151,7 +151,7 @@
    "only_local": false
   },
   " U.S. HOMELAND SECURITY IS-200 Basic Incident Command System (ICS)": {
-   "canonical": "FEMA IS-200 Basic Incident Command System (ICS)",
+   "canonical": "FEMA IS-200 Basic Incident Command System for Initial Response",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -273,7 +273,7 @@
    "only_local": false
   },
   "AP 2-D Art and Design ": {
-   "canonical": "AP 2-D Art and Design",
+   "canonical": "AP 2D Art and Design",
    "type": "Standardized Assessment",
    "group": "cert",
    "used": true,
@@ -289,7 +289,7 @@
    "only_local": false
   },
   "AP 2-D Art and Design - Score of 3 or higher - HISTORICAL Type 1": {
-   "canonical": "AP 2-D Art and Design",
+   "canonical": "AP 2D Art and Design",
    "type": "CPL type not recorded",
    "group": "",
    "used": false,
@@ -541,7 +541,7 @@
    "only_local": false
   },
   "AP Exam 2-D Art and Design (Score 3-5)": {
-   "canonical": "AP 2-D Art and Design",
+   "canonical": "AP 2D Art and Design",
    "type": "Standardized Assessment",
    "group": "cert",
    "used": true,
@@ -2021,7 +2021,7 @@
    "only_local": false
   },
   "Adobe Photoshop Certified Professional ": {
-   "canonical": "Adobe Certified Professional — Visual Design (Photoshop)",
+   "canonical": "Adobe Certified Professional: Visual Design (Photoshop)",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -2064,7 +2064,7 @@
    "only_local": false
   },
   "Apprenticeship Carpentry, Acoustical Installer, AS": {
-   "canonical": "Carpenters Apprenticeship — Acoustical Installer",
+   "canonical": "Carpenters Apprenticeship: Acoustical Installer",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -2079,7 +2079,7 @@
    "only_local": false
   },
   "Apprenticeship Carpentry, Acoustical Installer, CA": {
-   "canonical": "Carpenters Apprenticeship — Acoustical Installer",
+   "canonical": "Carpenters Apprenticeship: Acoustical Installer",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -2130,7 +2130,7 @@
    "only_local": false
   },
   "Apprenticeship Carpentry, Millwrighting, AS": {
-   "canonical": "Carpenters Apprenticeship — Millwright",
+   "canonical": "Carpenters Apprenticeship: Millwright",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -2145,7 +2145,7 @@
    "only_local": false
   },
   "Apprenticeship Carpentry, Millwrighting, CA": {
-   "canonical": "Carpenters Apprenticeship — Millwright",
+   "canonical": "Carpenters Apprenticeship: Millwright",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -2184,7 +2184,7 @@
    "only_local": false
   },
   "Auto Service Excellence (ACE) L1": {
-   "canonical": "ASE L1 — Advanced Engine Performance Specialist",
+   "canonical": "ASE L1: Advanced Engine Performance Specialist",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -2199,7 +2199,7 @@
    "only_local": false
   },
   "Auto Service Excellence (ASE) ASE A7": {
-   "canonical": "ASE A7 — Heating and Air Conditioning",
+   "canonical": "ASE A7: Heating and Air Conditioning",
    "type": "CPL type not recorded",
    "group": "",
    "used": false,
@@ -2212,7 +2212,7 @@
    "only_local": false
   },
   "Auto Service Excellence (ASE) ASE A7 - Active Certification awarded in the past five years": {
-   "canonical": "ASE A7 — Heating and Air Conditioning",
+   "canonical": "ASE A7: Heating and Air Conditioning",
    "type": "CPL type not recorded",
    "group": "",
    "used": false,
@@ -2241,7 +2241,7 @@
    "only_local": false
   },
   "Automotive Service Excellence (ASE) A4 Certificate Suspension & Steering ": {
-   "canonical": "ASE A4 — Suspension and Steering",
+   "canonical": "ASE A4: Suspension and Steering",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -2256,7 +2256,7 @@
    "only_local": false
   },
   "Automotive Service Excellence (ASE) A5 Certificate Brakes ": {
-   "canonical": "ASE A5 — Brakes",
+   "canonical": "ASE A5: Brakes",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -2271,7 +2271,7 @@
    "only_local": false
   },
   "Automotive Service Excellence (ASE) L3: Light Duty Hybrid/Electric Vehicle Specialist Certiication ": {
-   "canonical": "ASE L3 — Light Duty Hybrid/Electric Vehicle Specialist",
+   "canonical": "ASE L3: Light Duty Hybrid/Electric Vehicle Specialist",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -2286,14 +2286,17 @@
    "only_local": false
   },
   "Automotive Service and Introduction Industry Certification": {
-   "canonical": "Automotive Service and Introduction",
+   "canonical": "Introduction to Automotive Service",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
    "where": [
     "course-credit listing"
    ],
-   "twin": null,
+   "twin": {
+    "title": "Introduction to Automotive Service - Credit by Exam (ATEC 1 )",
+    "how": "already under the same title"
+   },
    "reviewed": false,
    "only_local": false
   },
@@ -2404,7 +2407,7 @@
    "only_local": false
   },
   "Blueprint Reading Orientation, Basic": {
-   "canonical": "Blueprint Reading",
+   "canonical": "Blueprint Reading 1",
    "type": "Standardized Assessment",
    "group": "cert",
    "used": true,
@@ -2449,7 +2452,7 @@
    "only_local": false
   },
   "Boatworks 101 Yacht Propulsion Systems": {
-   "canonical": "Boatworks 101 — Yacht Propulsion Systems",
+   "canonical": "Boatworks 101: Yacht Propulsion Systems",
    "type": "Standardized Assessment",
    "group": "cert",
    "used": true,
@@ -2509,7 +2512,7 @@
    "only_local": false
   },
   "C-190, C-290, ICS 100 and ICS 700 Wildland Fire Certifications ": {
-   "canonical": "Wildland Fire Certifications (C-190, C-290, ICS-100, ICS-700)",
+   "canonical": "NWCG Wildland Fire Certifications (S-190/S-290/ICS-100/ICS-700 Bundle)",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -3270,7 +3273,7 @@
    "only_local": false
   },
   "CLP – C CERTIFIED PROFESSIONAL PROGRAMMER ": {
-   "canonical": "CLP — C Certified Professional Programmer",
+   "canonical": "CLP: C Certified Professional Programmer",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -3334,7 +3337,7 @@
    "only_local": true
   },
   "CPP – C++ CERTIFIED PROFESSIONAL PROGRAMMER ": {
-   "canonical": "CPP — C++ Certified Professional Programmer",
+   "canonical": "CPP: C++ Certified Professional Programmer",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -3379,7 +3382,7 @@
    "only_local": false
   },
   "Cal Fire Hazardous Materials First Responder Operational Level, Decontamination ": {
-   "canonical": "Hazardous Materials First Responder Operational — Decontamination",
+   "canonical": "Hazardous Materials First Responder Operational: Decontamination",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -3745,7 +3748,7 @@
     "course-credit listing"
    ],
    "twin": {
-    "title": "Discipline Exam - DRAFT 016",
+    "title": "Blueprint Reading",
     "how": "already under the same title"
    },
    "reviewed": false,
@@ -4522,7 +4525,7 @@
    "only_local": true
   },
   "Carpenter’s Training Center CTCNC CARP 707": {
-   "canonical": "Carpenters Training Committee for Northern California Apprenticeship — CARP 707",
+   "canonical": "Carpenters Training Committee for Northern California Apprenticeship: CARP 707",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -4558,7 +4561,7 @@
    "only_local": true
   },
   "Carpenter’s Training Center CTCNC CARP 710": {
-   "canonical": "Carpenters Training Committee for Northern California Apprenticeship — CARP 710",
+   "canonical": "Carpenters Training Committee for Northern California Apprenticeship: CARP 710",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -4594,7 +4597,7 @@
    "only_local": true
   },
   "Carpenter’s Training Center CTCNC CARP 713": {
-   "canonical": "Carpenters Training Committee for Northern California Apprenticeship — CARP 713",
+   "canonical": "Carpenters Training Committee for Northern California Apprenticeship: CARP 713",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -5060,7 +5063,7 @@
    "only_local": true
   },
   "Center for Financial Training: CFTA-0025 Human Resources Management; ": {
-   "canonical": "Center for Financial Training (CFT) — Human Resources Management",
+   "canonical": "Center for Financial Training (CFT): Human Resources Management",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -5153,7 +5156,7 @@
    "only_local": false
   },
   "Computer Information Systems ": {
-   "canonical": "Computer Information Systems (Generic)",
+   "canonical": "Computer Information Systems",
    "type": "Portfolio Review and Other (mixed)",
    "group": "mixed",
    "used": true,
@@ -5198,7 +5201,7 @@
    "only_local": false
   },
   "Credit by Exam AUTO A1 Engine Repair": {
-   "canonical": "ASE A1 — Engine Repair",
+   "canonical": "ASE A1: Engine Repair",
    "type": "Credit By Exam",
    "group": "graded",
    "used": true,
@@ -5213,7 +5216,7 @@
    "only_local": false
   },
   "Credit by Exam AUTO A1 Engine Repair ": {
-   "canonical": "ASE A1 — Engine Repair",
+   "canonical": "ASE A1: Engine Repair",
    "type": "Credit By Exam",
    "group": "graded",
    "used": true,
@@ -5228,7 +5231,7 @@
    "only_local": false
   },
   "Credit by Exam AUTO A2 Automatic Transmissions": {
-   "canonical": "ASE A2 — Automatic Transmission/Transaxle",
+   "canonical": "ASE A2: Automatic Transmission/Transaxle",
    "type": "Credit By Exam",
    "group": "graded",
    "used": true,
@@ -5243,7 +5246,7 @@
    "only_local": false
   },
   "Credit by Exam AUTO A3 Manual Drivetrains": {
-   "canonical": "ASE A3 — Manual Drive Train and Axles",
+   "canonical": "ASE A3: Manual Drive Train and Axles",
    "type": "Credit By Exam",
    "group": "graded",
    "used": true,
@@ -5258,7 +5261,7 @@
    "only_local": false
   },
   "Credit by Exam AUTO A4 Suspension and Steering": {
-   "canonical": "ASE A4 — Suspension and Steering",
+   "canonical": "ASE A4: Suspension and Steering",
    "type": "Credit By Exam",
    "group": "graded",
    "used": true,
@@ -5273,7 +5276,7 @@
    "only_local": false
   },
   "Credit by Exam AUTO A5 Brakes": {
-   "canonical": "ASE A5 — Brakes",
+   "canonical": "ASE A5: Brakes",
    "type": "Credit By Exam",
    "group": "graded",
    "used": true,
@@ -5288,7 +5291,7 @@
    "only_local": false
   },
   "Credit by Exam AUTO A6 Electrical/Electronic Systems": {
-   "canonical": "ASE A6 — Electrical/Electronic Systems",
+   "canonical": "ASE A6: Electrical/Electronic Systems",
    "type": "Credit By Exam",
    "group": "graded",
    "used": true,
@@ -5303,7 +5306,7 @@
    "only_local": false
   },
   "Credit by Exam AUTO A7 Heating and Air Conditioning": {
-   "canonical": "ASE A7 — Heating and Air Conditioning",
+   "canonical": "ASE A7: Heating and Air Conditioning",
    "type": "Credit By Exam",
    "group": "graded",
    "used": true,
@@ -5318,7 +5321,7 @@
    "only_local": false
   },
   "Credit by Exam AUTO A8 Engine Performance": {
-   "canonical": "ASE A8 — Engine Performance",
+   "canonical": "ASE A8: Engine Performance",
    "type": "Credit By Exam",
    "group": "graded",
    "used": true,
@@ -5333,7 +5336,7 @@
    "only_local": false
   },
   "Credit by Exam AUTO A9 Light Vehicle Diesel Engine": {
-   "canonical": "ASE A9 — Light Vehicle Diesel Engines",
+   "canonical": "ASE A9: Light Vehicle Diesel Engines",
    "type": "Credit By Exam",
    "group": "graded",
    "used": true,
@@ -5348,19 +5351,22 @@
    "only_local": false
   },
   "Credit by Exam AUTO INTR Automotive Service and Introduction": {
-   "canonical": "Automotive Service and Introduction",
+   "canonical": "Introduction to Automotive Service",
    "type": "Credit By Exam",
    "group": "graded",
    "used": true,
    "where": [
     "course-credit listing"
    ],
-   "twin": null,
+   "twin": {
+    "title": "Introduction to Automotive Service - Credit by Exam (ATEC 1 )",
+    "how": "already under the same title"
+   },
    "reviewed": false,
    "only_local": false
   },
   "Credit by Exam AUTO L1 Advanced Engine Performance": {
-   "canonical": "ASE L1 — Advanced Engine Performance Specialist",
+   "canonical": "ASE L1: Advanced Engine Performance Specialist",
    "type": "Credit By Exam",
    "group": "graded",
    "used": true,
@@ -5375,7 +5381,7 @@
    "only_local": false
   },
   "Credit by Exam AUTO L3 Light Duty Hybrid/Electric Vehicles": {
-   "canonical": "ASE L3 — Light Duty Hybrid/Electric Vehicle Specialist",
+   "canonical": "ASE L3: Light Duty Hybrid/Electric Vehicle Specialist",
    "type": "Credit By Exam",
    "group": "graded",
    "used": true,
@@ -5676,14 +5682,17 @@
    "only_local": false
   },
   "Credit by Portfolio AJ 54 Investigative Report Writing": {
-   "canonical": "Investigative Report Writing",
+   "canonical": "Investigative report writing for public safety personnel",
    "type": "Portfolio Review",
    "group": "graded",
    "used": true,
    "where": [
     "course-credit listing"
    ],
-   "twin": null,
+   "twin": {
+    "title": "ADJUS 57 Report Writing for Public Safety Personnel",
+    "how": "already under the same title"
+   },
    "reviewed": false,
    "only_local": false
   },
@@ -5863,7 +5872,7 @@
    "only_local": false
   },
   "Elevators Training Center Orientation": {
-   "canonical": "Elevator Constructor Apprenticeship — Orientation",
+   "canonical": "Elevator Constructor Apprenticeship: Orientation",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -5875,7 +5884,7 @@
    "only_local": true
   },
   "Elevators Training Center RC100": {
-   "canonical": "Elevator Constructor Apprenticeship — RC100",
+   "canonical": "Elevator Constructor Apprenticeship: RC100",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -5887,7 +5896,7 @@
    "only_local": true
   },
   "Elevators Training Center RC200": {
-   "canonical": "Elevator Constructor Apprenticeship — RC200",
+   "canonical": "Elevator Constructor Apprenticeship: RC200",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -5899,7 +5908,7 @@
    "only_local": true
   },
   "Elevators Training Center RC300": {
-   "canonical": "Elevator Constructor Apprenticeship — RC300",
+   "canonical": "Elevator Constructor Apprenticeship: RC300",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -5911,7 +5920,7 @@
    "only_local": true
   },
   "Elevators Training Center RC400": {
-   "canonical": "Elevator Constructor Apprenticeship — RC400",
+   "canonical": "Elevator Constructor Apprenticeship: RC400",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -5923,7 +5932,7 @@
    "only_local": true
   },
   "Elevators Training Center RC500": {
-   "canonical": "Elevator Constructor Apprenticeship — RC500",
+   "canonical": "Elevator Constructor Apprenticeship: RC500",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -5935,7 +5944,7 @@
    "only_local": true
   },
   "Elevators Training Center RC600": {
-   "canonical": "Elevator Constructor Apprenticeship — RC600",
+   "canonical": "Elevator Constructor Apprenticeship: RC600",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -5947,7 +5956,7 @@
    "only_local": true
   },
   "Elevators Training Center RC700": {
-   "canonical": "Elevator Constructor Apprenticeship — RC700",
+   "canonical": "Elevator Constructor Apprenticeship: RC700",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -5959,7 +5968,7 @@
    "only_local": true
   },
   "Elevators Training Center RC800": {
-   "canonical": "Elevator Constructor Apprenticeship — RC800",
+   "canonical": "Elevator Constructor Apprenticeship: RC800",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -5981,7 +5990,7 @@
    "only_local": true
   },
   "Emergency Medical Technician ": {
-   "canonical": "EMT Certification",
+   "canonical": "Emergency Medical Technician",
    "type": "Credit By Exam and Industry Certification (mixed)",
    "group": "mixed",
    "used": true,
@@ -5997,7 +6006,7 @@
    "only_local": false
   },
   "Emergency Medical Technician (EMT) ": {
-   "canonical": "EMT Certification",
+   "canonical": "Emergency Medical Technician",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -6078,7 +6087,7 @@
     "course-credit listing"
    ],
    "twin": {
-    "title": "California Emergency Medical Technician (EMT)",
+    "title": "CA EMT Credit by Exam 2",
     "how": "already under the same title"
    },
    "reviewed": false,
@@ -6125,7 +6134,7 @@
    "only_local": false
   },
   "FTECH 324B - Fire Service In-ServiceTraining  Administration ": {
-   "canonical": "Fire Service In-Service Training — Administration",
+   "canonical": "Fire Service In-Service Training: Administration",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -6232,7 +6241,7 @@
    "only_local": false
   },
   "First Aid, CPR and AED": {
-   "canonical": "First Aid, CPR, and AED Certification",
+   "canonical": "First Aid, CPR, and AED",
    "type": "Standardized Assessment",
    "group": "cert",
    "used": true,
@@ -6241,7 +6250,7 @@
     "Common CR worklist"
    ],
    "twin": {
-    "title": "First Aid, CPR and Emergencies (KIN 235 C)",
+    "title": "Credit by Exam KINS 025 First Aid, CPR & AED",
     "how": "already under the same title"
    },
    "reviewed": false,
@@ -6284,7 +6293,7 @@
     "course-credit listing"
    ],
    "twin": {
-    "title": "California Emergency Medical Technician (EMT)",
+    "title": "CA EMT Credit by Exam 2",
     "how": "already under the same title"
    },
    "reviewed": false,
@@ -6329,7 +6338,7 @@
     "course-credit listing"
    ],
    "twin": {
-    "title": "California Emergency Medical Technician (EMT)",
+    "title": "CA EMT Credit by Exam 2",
     "how": "already under the same title"
    },
    "reviewed": false,
@@ -6490,7 +6499,7 @@
    "only_local": false
   },
   "GIST 58": {
-   "canonical": "Remote Sensing & Digital Image Processing",
+   "canonical": "Remote Sensing and Digital Image Processing",
    "type": "Portfolio Review",
    "group": "graded",
    "used": false,
@@ -6601,7 +6610,7 @@
    "only_local": false
   },
   "HORT 90E": {
-   "canonical": "Horticultural & Landscape Photography",
+   "canonical": "Horticultural and Landscape Photography",
    "type": "Portfolio Review",
    "group": "graded",
    "used": false,
@@ -6640,7 +6649,7 @@
    "only_local": false
   },
   "Hazardous Waste Removal Initial": {
-   "canonical": "Hazardous Waste Operations and Emergency Response (HAZWOPER) — Initial",
+   "canonical": "Hazardous Waste Operations and Emergency Response (HAZWOPER): Initial",
    "type": "Standardized Assessment",
    "group": "cert",
    "used": true,
@@ -6666,7 +6675,7 @@
    "only_local": false
   },
   "High School Articulation- Developmental Psychology of Children II": {
-   "canonical": "Principles & Practices of Teaching Young Children",
+   "canonical": "Principles and Practices of Teaching Young Children",
    "type": "CPL type not recorded",
    "group": "",
    "used": false,
@@ -6684,9 +6693,12 @@
    "group": "",
    "used": false,
    "where": [],
-   "twin": null,
+   "twin": {
+    "title": "BIOL 40C: Human Anatomy & Physiology III",
+    "how": "already under the same title"
+   },
    "reviewed": false,
-   "only_local": true
+   "only_local": false
   },
   "IB Biology HL - Score of 5 or higher - HISTORICAL Type 1": {
    "canonical": "IB Biology HL",
@@ -7176,7 +7188,7 @@
    "only_local": false
   },
   "ICS 300: Intermediate Incident Command System for Expanding Incidents (2019) ": {
-   "canonical": "ICS 300 — Intermediate Incident Command System",
+   "canonical": "ICS 300: Intermediate Incident Command System",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -7191,7 +7203,7 @@
    "only_local": false
   },
   "ICS 400: Advanced Incident Command System for Command and General Staff Complex Incidents (2019) ": {
-   "canonical": "ICS 400 — Advanced Incident Command System",
+   "canonical": "ICS 400: Advanced Incident Command System",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -7249,7 +7261,7 @@
    "only_local": false
   },
   "IW- Detailing ": {
-   "canonical": "Ironworker Apprenticeship — Detailing",
+   "canonical": "Ironworker Apprenticeship: Detailing",
    "type": "Credit By Exam",
    "group": "graded",
    "used": true,
@@ -7264,7 +7276,7 @@
    "only_local": false
   },
   "Industry Training Certification AUTO L3 Light Duty Hybrid/Electric Vehicles": {
-   "canonical": "ASE L3 — Light Duty Hybrid/Electric Vehicle Specialist",
+   "canonical": "ASE L3: Light Duty Hybrid/Electric Vehicle Specialist",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -7292,7 +7304,7 @@
    "only_local": false
   },
   "Industry for AJ 54": {
-   "canonical": "Investigative Report Writing",
+   "canonical": "Investigative report writing for public safety personnel",
    "type": "CPL type not recorded",
    "group": "",
    "used": false,
@@ -7383,7 +7395,7 @@
    "only_local": false
   },
   "Industry for AUTO A1": {
-   "canonical": "ASE A1 — Engine Repair",
+   "canonical": "ASE A1: Engine Repair",
    "type": "CPL type not recorded",
    "group": "",
    "used": false,
@@ -7396,7 +7408,7 @@
    "only_local": false
   },
   "Industry for AUTO A2": {
-   "canonical": "ASE A2 — Automatic Transmission/Transaxle",
+   "canonical": "ASE A2: Automatic Transmission/Transaxle",
    "type": "CPL type not recorded",
    "group": "",
    "used": false,
@@ -7409,7 +7421,7 @@
    "only_local": false
   },
   "Industry for AUTO A3": {
-   "canonical": "ASE A3 — Manual Drive Train and Axles",
+   "canonical": "ASE A3: Manual Drive Train and Axles",
    "type": "CPL type not recorded",
    "group": "",
    "used": false,
@@ -7422,7 +7434,7 @@
    "only_local": false
   },
   "Industry for AUTO A4": {
-   "canonical": "ASE A4 — Suspension and Steering",
+   "canonical": "ASE A4: Suspension and Steering",
    "type": "CPL type not recorded",
    "group": "",
    "used": false,
@@ -7435,7 +7447,7 @@
    "only_local": false
   },
   "Industry for AUTO A5": {
-   "canonical": "ASE A5 — Brakes",
+   "canonical": "ASE A5: Brakes",
    "type": "CPL type not recorded",
    "group": "",
    "used": false,
@@ -7448,7 +7460,7 @@
    "only_local": false
   },
   "Industry for AUTO A6": {
-   "canonical": "ASE A6 — Electrical/Electronic Systems",
+   "canonical": "ASE A6: Electrical/Electronic Systems",
    "type": "CPL type not recorded",
    "group": "",
    "used": false,
@@ -7461,7 +7473,7 @@
    "only_local": false
   },
   "Industry for AUTO A7": {
-   "canonical": "ASE A7 — Heating and Air Conditioning",
+   "canonical": "ASE A7: Heating and Air Conditioning",
    "type": "CPL type not recorded",
    "group": "",
    "used": false,
@@ -7474,7 +7486,7 @@
    "only_local": false
   },
   "Industry for AUTO A8": {
-   "canonical": "ASE A8 — Engine Performance",
+   "canonical": "ASE A8: Engine Performance",
    "type": "CPL type not recorded",
    "group": "",
    "used": false,
@@ -7487,7 +7499,7 @@
    "only_local": false
   },
   "Industry for AUTO A9": {
-   "canonical": "ASE A9 — Light Vehicle Diesel Engines",
+   "canonical": "ASE A9: Light Vehicle Diesel Engines",
    "type": "CPL type not recorded",
    "group": "",
    "used": false,
@@ -7526,7 +7538,7 @@
    "only_local": false
   },
   "Industry for AUTO L1": {
-   "canonical": "ASE L1 — Advanced Engine Performance Specialist",
+   "canonical": "ASE L1: Advanced Engine Performance Specialist",
    "type": "CPL type not recorded",
    "group": "",
    "used": false,
@@ -7539,7 +7551,7 @@
    "only_local": false
   },
   "Industry for AUTO L3": {
-   "canonical": "ASE L3 — Light Duty Hybrid/Electric Vehicle Specialist",
+   "canonical": "ASE L3: Light Duty Hybrid/Electric Vehicle Specialist",
    "type": "CPL type not recorded",
    "group": "",
    "used": false,
@@ -7941,7 +7953,7 @@
    "only_local": true
   },
   "Iron Workers Training Center H01": {
-   "canonical": "Iron Workers Apprenticeship — H01",
+   "canonical": "Iron Workers Apprenticeship: H01",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -7965,7 +7977,7 @@
    "only_local": true
   },
   "Iron Workers Training Center H08/H97": {
-   "canonical": "Iron Workers Apprenticeship — H08/H97",
+   "canonical": "Iron Workers Apprenticeship: H08/H97",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -7977,7 +7989,7 @@
    "only_local": true
   },
   "Iron Workers Training Center H15": {
-   "canonical": "Iron Workers Apprenticeship — H15",
+   "canonical": "Iron Workers Apprenticeship: H15",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -7989,7 +8001,7 @@
    "only_local": true
   },
   "Iron Workers Training Center H20": {
-   "canonical": "Iron Workers Apprenticeship — H20",
+   "canonical": "Iron Workers Apprenticeship: H20",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -8001,7 +8013,7 @@
    "only_local": true
   },
   "Iron Workers Training Center H25": {
-   "canonical": "Iron Workers Apprenticeship — H25",
+   "canonical": "Iron Workers Apprenticeship: H25",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -8013,7 +8025,7 @@
    "only_local": true
   },
   "Iron Workers Training Center H28": {
-   "canonical": "Iron Workers Apprenticeship — H28",
+   "canonical": "Iron Workers Apprenticeship: H28",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -8025,7 +8037,7 @@
    "only_local": true
   },
   "Iron Workers Training Center H30": {
-   "canonical": "Iron Workers Apprenticeship — H30",
+   "canonical": "Iron Workers Apprenticeship: H30",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -8037,7 +8049,7 @@
    "only_local": true
   },
   "Iron Workers Training Center H36": {
-   "canonical": "Iron Workers Apprenticeship — H36",
+   "canonical": "Iron Workers Apprenticeship: H36",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -8049,7 +8061,7 @@
    "only_local": true
   },
   "Iron Workers Training Center H40": {
-   "canonical": "Iron Workers Apprenticeship — H40",
+   "canonical": "Iron Workers Apprenticeship: H40",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -8109,7 +8121,7 @@
    "only_local": true
   },
   "Iron Workers Training Center H65/70": {
-   "canonical": "Iron Workers Apprenticeship — H65/H70",
+   "canonical": "Iron Workers Apprenticeship: H65/H70",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -8121,7 +8133,7 @@
    "only_local": true
   },
   "Iron Workers Training Center Saturday Classes": {
-   "canonical": "Iron Workers Apprenticeship — Saturday Classes",
+   "canonical": "Iron Workers Apprenticeship: Saturday Classes",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -8179,7 +8191,7 @@
    "only_local": false
   },
   "LA CITY (FCAW) D1.1 STRUCTURAL WELDING CERTIFICATION SEMI-AUTOMATIC ": {
-   "canonical": "LA City Certified Welder — AWS D1.1 FCAW",
+   "canonical": "LA City Certified Welder: AWS D1.1 FCAW",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -8292,7 +8304,7 @@
    "only_local": false
   },
   "MICROSOFT OFFICE SPECIALIST OUTLOOK CERTIFICATION ": {
-   "canonical": "Microsoft Office Specialist — Outlook",
+   "canonical": "Microsoft Office Specialist: Outlook",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -8367,7 +8379,7 @@
    "only_local": false
   },
   "Microsoft Office Specialist (MOS): Access Expert (Office 2019)": {
-   "canonical": "Microsoft Office Specialist — Access Expert",
+   "canonical": "Microsoft Office Specialist: Access Expert",
    "type": "CPL type not recorded",
    "group": "",
    "used": false,
@@ -8380,7 +8392,7 @@
    "only_local": false
   },
   "Microsoft Office Specialist (MOS): Excel Associate (Microsoft 365 Apps)": {
-   "canonical": "Microsoft Office Specialist — Excel",
+   "canonical": "Microsoft Office Specialist: Excel",
    "type": "CPL type not recorded",
    "group": "",
    "used": false,
@@ -8393,7 +8405,7 @@
    "only_local": false
   },
   "Microsoft Office Specialist (MOS): Excel Associate (Office 2019)": {
-   "canonical": "Microsoft Office Specialist — Excel",
+   "canonical": "Microsoft Office Specialist: Excel",
    "type": "CPL type not recorded",
    "group": "",
    "used": false,
@@ -8406,7 +8418,7 @@
    "only_local": false
   },
   "Microsoft Office Specialist (MOS): Excel Expert (Microsoft 365 Apps)": {
-   "canonical": "Microsoft Office Specialist — Excel Expert",
+   "canonical": "Microsoft Office Specialist: Excel Expert",
    "type": "CPL type not recorded",
    "group": "",
    "used": false,
@@ -8419,7 +8431,7 @@
    "only_local": false
   },
   "Microsoft Office Specialist (MOS): Outlook Associate (Office 2019)": {
-   "canonical": "Microsoft Office Specialist — Outlook",
+   "canonical": "Microsoft Office Specialist: Outlook",
    "type": "CPL type not recorded",
    "group": "",
    "used": false,
@@ -8432,7 +8444,7 @@
    "only_local": false
   },
   "Microsoft Office Specialist (MOS): Word Associate (Microsoft 365 Apps)": {
-   "canonical": "Microsoft Office Specialist — Word",
+   "canonical": "Microsoft Office Specialist: Word",
    "type": "CPL type not recorded",
    "group": "",
    "used": false,
@@ -8445,7 +8457,7 @@
    "only_local": false
   },
   "Microsoft Office Specialist (MOS): Word Associate (Office 2019)": {
-   "canonical": "Microsoft Office Specialist — Word",
+   "canonical": "Microsoft Office Specialist: Word",
    "type": "CPL type not recorded",
    "group": "",
    "used": false,
@@ -8458,7 +8470,7 @@
    "only_local": false
   },
   "Microsoft Office Specialist (MOS): Word Expert (Microsoft 365 Apps)": {
-   "canonical": "Microsoft Office Specialist — Word Expert",
+   "canonical": "Microsoft Office Specialist: Word Expert",
    "type": "CPL type not recorded",
    "group": "",
    "used": false,
@@ -8471,7 +8483,7 @@
    "only_local": false
   },
   "Microsoft Office Specialist (MOS): Word Expert (Office 2019)": {
-   "canonical": "Microsoft Office Specialist — Word Expert",
+   "canonical": "Microsoft Office Specialist: Word Expert",
    "type": "CPL type not recorded",
    "group": "",
    "used": false,
@@ -8558,7 +8570,7 @@
    "only_local": false
   },
   "Noncredit for ARHS 6": {
-   "canonical": "Museum & Gallery Techniques",
+   "canonical": "Museum and Gallery Techniques",
    "type": "CPL type not recorded",
    "group": "",
    "used": false,
@@ -8571,7 +8583,7 @@
    "only_local": false
   },
   "Noncredit for AUTO A1": {
-   "canonical": "Engine Repair",
+   "canonical": "Engine Diagnosis and Repair",
    "type": "CPL type not recorded",
    "group": "",
    "used": false,
@@ -8610,33 +8622,33 @@
    "only_local": true
   },
   "Noncredit for AUTO A4": {
-   "canonical": "Suspension and Steering (ASE A4 standards)",
+   "canonical": "Suspension and Steering (ASE A4 Standards)",
    "type": "CPL type not recorded",
    "group": "",
    "used": false,
    "where": [],
    "twin": {
     "title": "Noncredit Course for AUTO A4",
-    "how": "a longer form of the same wording"
+    "how": "already under the same title"
    },
    "reviewed": true,
    "only_local": false
   },
   "Noncredit for AUTO A5": {
-   "canonical": "Brakes (ASE A5 standards)",
+   "canonical": "Brakes (ASE A5 Standards)",
    "type": "CPL type not recorded",
    "group": "",
    "used": false,
    "where": [],
    "twin": {
     "title": "Noncredit Course for AUTO A5",
-    "how": "a longer form of the same wording"
+    "how": "already under the same title"
    },
    "reviewed": true,
    "only_local": false
   },
   "Noncredit for AUTO A6": {
-   "canonical": "Auto Electrical/Electronic Systems (ASE A6 standards)",
+   "canonical": "Automotive Electrical/Electronic Systems (ASE A6 Standards)",
    "type": "CPL type not recorded",
    "group": "",
    "used": false,
@@ -8649,27 +8661,27 @@
    "only_local": false
   },
   "Noncredit for AUTO A7": {
-   "canonical": "Heating and Air Conditioning (ASE A7 standards)",
+   "canonical": "Heating and Air Conditioning (ASE A7 Standards)",
    "type": "CPL type not recorded",
    "group": "",
    "used": false,
    "where": [],
    "twin": {
     "title": "Noncredit Course for AUTO A7",
-    "how": "a longer form of the same wording"
+    "how": "already under the same title"
    },
    "reviewed": true,
    "only_local": false
   },
   "Noncredit for AUTO A8": {
-   "canonical": "Engine Performance (ASE A8 standards)",
+   "canonical": "Engine Performance (ASE A8 Standards)",
    "type": "CPL type not recorded",
    "group": "",
    "used": false,
    "where": [],
    "twin": {
     "title": "Noncredit Course for AUTO A8",
-    "how": "a longer form of the same wording"
+    "how": "already under the same title"
    },
    "reviewed": true,
    "only_local": false
@@ -8805,7 +8817,7 @@
    "only_local": false
   },
   "Noncredit for CIS 100": {
-   "canonical": "AI (Artificial Intelligence) in the Workplace",
+   "canonical": "Artificial Intelligence in the Workplace",
    "type": "CPL type not recorded",
    "group": "",
    "used": false,
@@ -9169,7 +9181,7 @@
    "only_local": false
   },
   "OFADM 256 (change to BIT 250) Introduction to Microsoft Word - Military Training ": {
-   "canonical": "Microsoft Office Specialist — Word",
+   "canonical": "Microsoft Office Specialist: Word",
    "type": "Military",
    "group": "cert",
    "used": true,
@@ -9184,7 +9196,7 @@
    "only_local": false
   },
   "OSHA 10 Hour Norcal": {
-   "canonical": "OSHA 10 — Outreach (10-hour)",
+   "canonical": "OSHA 10: Outreach (10-hour)",
    "type": "Standardized Assessment",
    "group": "cert",
    "used": true,
@@ -9197,7 +9209,7 @@
    "only_local": true
   },
   "OSHA 30 Hour Norcal": {
-   "canonical": "OSHA 30 — Outreach (30-hour)",
+   "canonical": "OSHA 30: Outreach (30-hour)",
    "type": "Standardized Assessment",
    "group": "cert",
    "used": true,
@@ -9433,7 +9445,7 @@
    "only_local": false
   },
   "Portfolio ARHS 6": {
-   "canonical": "Museum & Gallery Techniques",
+   "canonical": "Museum and Gallery Techniques",
    "type": "CPL type not recorded",
    "group": "",
    "used": false,
@@ -9995,7 +10007,7 @@
    "only_local": true
   },
   "S-110, IS 700, IS 800, P-101, FI 110, ICS 300 Wildland Fire Certifications ": {
-   "canonical": "NWCG Wildland Fire Certifications (S-110 / IS-700 / IS-800 / P-101 / FI-110 / ICS-300 bundle)",
+   "canonical": "NWCG Wildland Fire Certifications (S-110 IS-700/IS-800/P-101/FI-110/ICS-300 Bundle)",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -10073,7 +10085,7 @@
    "only_local": false
   },
   "SFT Fire Inspector 1C + EXP ": {
-   "canonical": "SFT Fire Inspector 1C",
+   "canonical": "Fire Inspector 1C",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -10161,7 +10173,7 @@
    "only_local": false
   },
   "SUMMIT HIGH SCHOOL- Automotive Maintenance Light Repair 3": {
-   "canonical": "Automotive Maintenance & Light Repair",
+   "canonical": "Automotive Maintenance and Light Repair",
    "type": "Credit By Exam",
    "group": "graded",
    "used": true,
@@ -10538,7 +10550,7 @@
    "only_local": true
   },
   "UA Local 342 Plumbers/Pipefitters SHME 150": {
-   "canonical": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 150",
+   "canonical": "UA Local 342 Plumbers and Pipefitters Apprenticeship: SHME 150",
    "type": "Industry Certification",
    "group": "cert",
    "used": true,
@@ -10755,27 +10767,23 @@
    "type": "Credit By Exam and Industry Certification (mixed)",
    "group": "mixed"
   },
-  "2-D Foundations": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
   "2D CAD 1": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "2D Design": {
+  "2D Design 1": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "2D Design Beginning": {
+  "2D Foundations": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "3D Animation": {
+  "3D Animation 1": {
    "type": "Portfolio Review and Industry Certification (mixed)",
    "group": "mixed"
   },
-  "3D Animation Intermediate": {
+  "3D Animation 2": {
    "type": "Portfolio Review and Industry Certification (mixed)",
    "group": "mixed"
   },
@@ -10784,10 +10792,6 @@
    "group": "graded"
   },
   "3D Digital Modeling": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "3D Solid Modeling 1": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -10811,17 +10815,13 @@
    "type": "Industry Certification",
    "group": "cert"
   },
-  "ACSM Certified Personal Trainer (ACSM-CPT)": {
+  "ACSM Certified Personal Trainer (CPT)": {
    "type": "CPL type not recorded",
    "group": ""
   },
   "ACSM Exercise Physiologist and NSCA Certified Strength and Conditioning Specialist (CSCS)": {
    "type": "Industry Certification",
    "group": "cert"
-  },
-  "AI (Artificial Intelligence) in the Workplace": {
-   "type": "CPL type not recorded",
-   "group": ""
   },
   "AMA Content Marketing Certification": {
    "type": "CPL type not recorded",
@@ -10835,7 +10835,7 @@
    "type": "Industry Certification",
    "group": "cert"
   },
-  "AP 2-D Art and Design": {
+  "AP 2D Art and Design": {
    "type": "Credit By Exam and Standardized Assessment (mixed)",
    "group": "mixed"
   },
@@ -11019,39 +11019,39 @@
    "type": "Credit By Exam and Standardized Assessment (mixed)",
    "group": "mixed"
   },
-  "ASE A1 — Engine Repair": {
+  "ASE A1: Engine Repair": {
    "type": "Credit By Exam and Industry Certification (mixed)",
    "group": "mixed"
   },
-  "ASE A2 — Automatic Transmission/Transaxle": {
+  "ASE A2: Automatic Transmission/Transaxle": {
    "type": "Credit By Exam and Industry Certification (mixed)",
    "group": "mixed"
   },
-  "ASE A3 — Manual Drive Train and Axles": {
+  "ASE A3: Manual Drive Train and Axles": {
    "type": "Credit By Exam and Industry Certification (mixed)",
    "group": "mixed"
   },
-  "ASE A4 — Suspension and Steering": {
+  "ASE A4: Suspension and Steering": {
    "type": "Credit By Exam and Industry Certification (mixed)",
    "group": "mixed"
   },
-  "ASE A5 — Brakes": {
+  "ASE A5: Brakes": {
    "type": "Credit By Exam and Industry Certification (mixed)",
    "group": "mixed"
   },
-  "ASE A6 — Electrical/Electronic Systems": {
+  "ASE A6: Electrical/Electronic Systems": {
    "type": "Credit By Exam and Industry Certification (mixed)",
    "group": "mixed"
   },
-  "ASE A7 — Heating and Air Conditioning": {
+  "ASE A7: Heating and Air Conditioning": {
    "type": "Credit By Exam and Industry Certification (mixed)",
    "group": "mixed"
   },
-  "ASE A8 — Engine Performance": {
+  "ASE A8: Engine Performance": {
    "type": "Credit By Exam and Industry Certification (mixed)",
    "group": "mixed"
   },
-  "ASE A9 — Light Vehicle Diesel Engines": {
+  "ASE A9: Light Vehicle Diesel Engines": {
    "type": "Credit By Exam and Industry Certification (mixed)",
    "group": "mixed"
   },
@@ -11059,11 +11059,11 @@
    "type": "Credit By Exam and Industry Certification (mixed)",
    "group": "mixed"
   },
-  "ASE C1 or G1 — Service Consultant or Auto Maintenance and Light Repair": {
+  "ASE C1 or G1: Service Consultant or Auto Maintenance and Light Repair": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "ASE C1 — Service Consultant": {
+  "ASE C1: Service Consultant": {
    "type": "Industry Certification",
    "group": "cert"
   },
@@ -11159,23 +11159,23 @@
    "type": "Industry Certification",
    "group": "cert"
   },
-  "ASE F1 — Alternate Fuels (CNG Light Vehicles)": {
+  "ASE F1: Alternate Fuels (CNG Light Vehicles)": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "ASE G1 — Auto Maintenance and Light Repair": {
+  "ASE G1: Auto Maintenance and Light Repair": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "ASE L1 — Advanced Engine Performance Specialist": {
+  "ASE L1: Advanced Engine Performance Specialist": {
    "type": "Credit By Exam and Industry Certification (mixed)",
    "group": "mixed"
   },
-  "ASE L3 — Light Duty Hybrid/Electric Vehicle Specialist": {
+  "ASE L3: Light Duty Hybrid/Electric Vehicle Specialist": {
    "type": "Credit By Exam and Industry Certification (mixed)",
    "group": "mixed"
   },
-  "ASE L4 — Advanced Driver Assistance Systems (ADAS) Specialist": {
+  "ASE L4: Advanced Driver Assistance Systems (ADAS) Specialist": {
    "type": "Industry Certification",
    "group": "cert"
   },
@@ -11191,11 +11191,11 @@
    "type": "Industry Certification",
    "group": "cert"
   },
-  "ASE T8 — Preventive Maintenance Inspection": {
+  "ASE T8: Preventive Maintenance Inspection": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "ASE xEV — Electrified Vehicle Safety": {
+  "ASE xEV: Electrified Vehicle Safety": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -11207,31 +11207,31 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "ASME BPVC Section IX Pipe Welder Qualification — GMAW & FCAW": {
+  "ASME BPVC Section IX Pipe Welder Qualification: GMAW and FCAW": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "ASME BPVC Section IX Pipe Welder Qualification — GTAW": {
+  "ASME BPVC Section IX Pipe Welder Qualification: GTAW": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "ASME BPVC Section IX Pipe Welder Qualification — SMAW": {
+  "ASME BPVC Section IX Pipe Welder Qualification: SMAW": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "ASME BPVC Section IX — FCAW Welder Qualification": {
+  "ASME BPVC Section IX Welder Qualification: FCAW": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "ASME BPVC Section IX — GMAW Welder Qualification": {
+  "ASME BPVC Section IX Welder Qualification: GMAW": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "ASME BPVC Section IX — GTAW Welder Qualification": {
+  "ASME BPVC Section IX Welder Qualification: GTAW": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "ASME BPVC Section IX — SMAW Welder Qualification": {
+  "ASME BPVC Section IX Welder Qualification: SMAW": {
    "type": "Industry Certification",
    "group": "cert"
   },
@@ -11239,7 +11239,7 @@
    "type": "Credit By Exam, Portfolio Review, Industry Certification and Military (mixed)",
    "group": "mixed"
   },
-  "ASNT Level 1 — Infrared and Thermal Testing": {
+  "ASNT Level 1: Infrared and Thermal Testing": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -11247,7 +11247,7 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "AWS B2.2/B2.2M Brazing Performance Qualification": {
+  "AWS B2.2/B2.2M Brazing Performance Welder Qualification": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -11255,11 +11255,11 @@
    "type": "Industry Certification",
    "group": "cert"
   },
-  "AWS Certified Developer — Associate": {
+  "AWS Certified Developer: Associate": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "AWS Certified Solutions Architect — Associate": {
+  "AWS Certified Solutions Architect: Associate": {
    "type": "Industry Certification",
    "group": "cert"
   },
@@ -11279,11 +11279,11 @@
    "type": "Industry Certification",
    "group": "cert"
   },
-  "AWS D1.1 Structural Welding Certification — FCAW (E71T-8)": {
+  "AWS D1.1 Structural Welding Certification: FCAW (E71T-8)": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "AWS D1.1 Structural Welding Certification — SMAW (E7018)": {
+  "AWS D1.1 Structural Welding Certification: SMAW (E7018)": {
    "type": "Industry Certification",
    "group": "cert"
   },
@@ -11307,7 +11307,7 @@
    "type": "Industry Certification",
    "group": "cert"
   },
-  "AWS Welder Qualification — D1.1/D1.3/D17.1": {
+  "AWS Welder Qualification: D1.1/D1.3/D17.1": {
    "type": "Industry Certification",
    "group": "cert"
   },
@@ -11363,11 +11363,11 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Adobe Certified Professional — Acrobat": {
+  "Adobe Certified Professional: Acrobat": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "Adobe Certified Professional — Visual Design (Photoshop)": {
+  "Adobe Certified Professional: Visual Design (Photoshop)": {
    "type": "Industry Certification",
    "group": "cert"
   },
@@ -11387,11 +11387,7 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Adobe Photoshop Basics": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Adult CPR & Standard First Aid": {
+  "Adult CPR and Standard First Aid": {
    "type": "Industry Certification",
    "group": "cert"
   },
@@ -11410,10 +11406,6 @@
   "Adult Health Care 4": {
    "type": "Credit By Exam",
    "group": "graded"
-  },
-  "Adv ESL: Writing and Grammar": {
-   "type": "CPL type not recorded",
-   "group": ""
   },
   "Advanced Acoustical Ceiling Installation": {
    "type": "Portfolio Review",
@@ -11460,6 +11452,10 @@
    "group": "graded"
   },
   "Advanced Drivability and Onboard Diagnostics": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Advanced Engine Performance Specialist (ASE L1 Standards)": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -11563,10 +11559,6 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Agriculture Accounting": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
   "Agriculture Economics": {
    "type": "Credit By Exam and Portfolio Review (mixed)",
    "group": "graded"
@@ -11579,10 +11571,6 @@
    "type": "Credit By Exam and Industry Certification (mixed)",
    "group": "mixed"
   },
-  "Agriculture Safety": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
   "Agriculture Technical Literacy": {
    "type": "CPL type not recorded",
    "group": ""
@@ -11591,15 +11579,11 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Air Conditioning Fundamentals": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Air Conditioning Intermediate": {
+  "Air Conditioning 1": {
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Air Conditioning Principles": {
+  "Air Conditioning 2": {
    "type": "Credit By Exam",
    "group": "graded"
   },
@@ -11663,10 +11647,6 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Applications of 2D CAD": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
   "Applications of Digital Audio Workstations": {
    "type": "Credit By Exam",
    "group": "graded"
@@ -11699,10 +11679,6 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Apprenticeship  Chassis Lab": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
   "Apprenticeship Aerial Work Platform Initial": {
    "type": "CPL type not recorded",
    "group": ""
@@ -11728,6 +11704,10 @@
    "group": ""
   },
   "Apprenticeship Chassis": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Apprenticeship Chassis Lab": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -11815,13 +11795,13 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Arc & Gas Welding": {
-   "type": "Credit By Exam, Portfolio Review and Industry Certification (mixed)",
-   "group": "mixed"
-  },
   "Arc Welding": {
    "type": "CPL type not recorded",
    "group": ""
+  },
+  "Arc and Gas Welding": {
+   "type": "Credit By Exam, Portfolio Review and Industry Certification (mixed)",
+   "group": "mixed"
   },
   "Archaeology: An Introduction to Prehistory": {
    "type": "Credit By Exam",
@@ -11847,7 +11827,7 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Architecture and Green Design: Implementation using AutoCAD": {
+  "Architecture and Green Design: Implementation Using AutoCAD": {
    "type": "Industry Certification",
    "group": "cert"
   },
@@ -11863,11 +11843,11 @@
    "type": "Industry Certification",
    "group": "cert"
   },
-  "Army Child and Youth Services — Child Development": {
+  "Army Child and Youth Services: Child Development": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Army MOS 31B — Military Police (Skill Levels 30–40)": {
+  "Army MOS 31B: Military Police (Skill Levels 30–40)": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -11888,6 +11868,10 @@
    "group": "graded"
   },
   "Artificial Intelligence Portfolio Review": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Artificial Intelligence in the Workplace": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -11931,10 +11915,6 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Auto Electrical/Electronic Systems (ASE A6 standards)": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
   "Auto Extrication": {
    "type": "Industry Certification",
    "group": "cert"
@@ -11959,11 +11939,11 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Autodesk Certified User and Professional — AutoCAD": {
+  "Autodesk Certified User and Professional: AutoCAD": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "Autodesk Certified User and Professional — Revit Architecture": {
+  "Autodesk Certified User and Professional: Revit Architecture": {
    "type": "Industry Certification",
    "group": "cert"
   },
@@ -11975,11 +11955,11 @@
    "type": "Portfolio Review",
    "group": "graded"
   },
-  "Automatic Transmission/Transaxle (ASE A2 standards)": {
+  "Automatic Transmission/Transaxle (ASE A2 Standards)": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Automatic Transmission/Transaxle (ASE A2)": {
+  "Automatic Transmission/Transaxle (ASE A2 standards)": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -12019,6 +11999,10 @@
    "type": "Credit By Exam and Portfolio Review (mixed)",
    "group": "graded"
   },
+  "Automotive Electrical/Electronic Systems (ASE A6 Standards)": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Automotive Electronics": {
    "type": "Credit By Exam",
    "group": "graded"
@@ -12039,7 +12023,7 @@
    "type": "Industry Certification",
    "group": "cert"
   },
-  "Automotive Maintenance & Light Repair": {
+  "Automotive Maintenance and Light Repair": {
    "type": "Credit By Exam",
    "group": "graded"
   },
@@ -12071,10 +12055,6 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Automotive Service and Introduction": {
-   "type": "Credit By Exam and Industry Certification (mixed)",
-   "group": "mixed"
-  },
   "Automotive Service and Repair": {
    "type": "Credit By Exam",
    "group": "graded"
@@ -12083,13 +12063,9 @@
    "type": "Industry Certification",
    "group": "cert"
   },
-  "Automotive Suspension, Steering and Alignment": {
+  "Automotive Suspension, Steering and Alignment Systems": {
    "type": "Credit By Exam",
    "group": "graded"
-  },
-  "Automotive Suspension, Steering and Alignment Systems": {
-   "type": "CPL type not recorded",
-   "group": ""
   },
   "Automotive System": {
    "type": "CPL type not recorded",
@@ -12098,14 +12074,6 @@
   "Automotive Technology": {
    "type": "Credit By Exam",
    "group": "graded"
-  },
-  "Automotive Technology (AUTO INT)": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Automotive Technology (AUTO INTL)": {
-   "type": "CPL type not recorded",
-   "group": ""
   },
   "Automotive Technology 3A/3B": {
    "type": "Credit By Exam",
@@ -12160,10 +12128,6 @@
    "group": "cert"
   },
   "Basic Arrhythmias": {
-   "type": "Credit By Exam",
-   "group": "graded"
-  },
-  "Basic Automotive Electrical System Fundamentals": {
    "type": "Credit By Exam",
    "group": "graded"
   },
@@ -12331,7 +12295,7 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Basic Refrigeration & AC Lab": {
+  "Basic Refrigeration and AC Lab": {
    "type": "Credit By Exam",
    "group": "graded"
   },
@@ -12367,7 +12331,7 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Basic Wildland Firefighter (S-130/S-190)": {
+  "Basic Wildland Firefighter (S-130/S-190 Bundle)": {
    "type": "Industry Certification",
    "group": "cert"
   },
@@ -12407,7 +12371,7 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Behavorial Health & Cancer Awareness 2A First-Level Supervisor": {
+  "Behavioral Health and Cancer Awareness 2A First-Level Supervisor": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -12431,11 +12395,11 @@
    "type": "Industry Certification",
    "group": "cert"
   },
-  "Biology and Human Anatomy & Physiology Honors": {
+  "Biology and Human Anatomy and Physiology Honors": {
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Biology, Human Anatomy & Physiology": {
+  "Biology, Human Anatomy and Physiology": {
    "type": "Credit By Exam",
    "group": "graded"
   },
@@ -12459,13 +12423,9 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Blueprint Reading": {
-   "type": "Credit By Exam and Standardized Assessment (mixed)",
-   "group": "mixed"
-  },
   "Blueprint Reading 1": {
-   "type": "Industry Certification",
-   "group": "cert"
+   "type": "Credit By Exam, Industry Certification and Standardized Assessment (mixed)",
+   "group": "mixed"
   },
   "Blueprint Reading 2": {
    "type": "Industry Certification",
@@ -12503,7 +12463,7 @@
    "type": "Standardized Assessment",
    "group": "cert"
   },
-  "Boatworks 101 — Yacht Propulsion Systems": {
+  "Boatworks 101: Yacht Propulsion Systems": {
    "type": "Standardized Assessment",
    "group": "cert"
   },
@@ -12519,13 +12479,9 @@
    "type": "Other",
    "group": "cert"
   },
-  "Brakes (ASE A5 standards)": {
+  "Brakes (ASE A5 Standards)": {
    "type": "Credit By Exam",
    "group": "graded"
-  },
-  "Brakes (ASE A5)": {
-   "type": "CPL type not recorded",
-   "group": ""
   },
   "Brazing and Motor Technology": {
    "type": "CPL type not recorded",
@@ -12543,7 +12499,7 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Building Automation System (BAS) Certification — Manufacturer and Vendor": {
+  "Building Automation System (BAS) Certification: Manufacturer and Vendor": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -12687,7 +12643,7 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "CAD, Rendering & Animation Advanced": {
+  "CAD, Rendering and Animation Advanced": {
    "type": "Credit By Exam",
    "group": "graded"
   },
@@ -12707,11 +12663,11 @@
    "type": "Industry Certification",
    "group": "cert"
   },
-  "CAL-OSHA 30-Hour Construction Industry Training for Electrical & Electronics Technology": {
+  "CAL-OSHA 30-Hour Construction Industry Training for Electrical and Electronics Technology": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "CCDET Clean Truck-Check & HD Safety and Pollution Certifications": {
+  "CCDET Clean Truck-Check and HD Safety and Pollution Certifications": {
    "type": "Credit By Exam and Industry Certification (mixed)",
    "group": "mixed"
   },
@@ -12859,7 +12815,7 @@
    "type": "Credit By Exam and Standardized Assessment (mixed)",
    "group": "mixed"
   },
-  "CLP — C Certified Professional Programmer": {
+  "CLP: C Certified Professional Programmer": {
    "type": "Industry Certification",
    "group": "cert"
   },
@@ -12903,11 +12859,11 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "CPE — C++ Certified Entry Level Programmer": {
+  "CPE: C++ Certified Entry Level Programmer": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "CPP — C++ Certified Professional Programmer": {
+  "CPP: C++ Certified Professional Programmer": {
    "type": "Industry Certification",
    "group": "cert"
   },
@@ -12916,10 +12872,6 @@
    "group": "cert"
   },
   "CPR for Healthcare Providers": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "CPR for Healthcare Providers (BLS)": {
    "type": "Industry Certification",
    "group": "cert"
   },
@@ -12999,10 +12951,6 @@
    "type": "Industry Certification",
    "group": "cert"
   },
-  "California Residential Code Certification": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
   "California Smog Check Inspector License": {
    "type": "Industry Certification",
    "group": "cert"
@@ -13051,78 +12999,6 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Carpenters Apprenticeship — Acoustical Installer": {
-   "type": "Industry Certification",
-   "group": "cert"
-  },
-  "Carpenters Apprenticeship — Acoustical Installer Year 1": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Carpenters Apprenticeship — Acoustical Installer Year 2": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Carpenters Apprenticeship — Acoustical Installer Year 3": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Carpenters Apprenticeship — Acoustical Installer Year 4": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Carpenters Apprenticeship — Acoustical Journeyperson": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Carpenters Apprenticeship — Cabinetmaker": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Carpenters Apprenticeship — Cabinetmaker Year 1": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Carpenters Apprenticeship — Cabinetmaker Year 2": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Carpenters Apprenticeship — Cabinetmaker Year 3": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Carpenters Apprenticeship — Cabinetmaker Year 4": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Carpenters Apprenticeship — Carpenter": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Carpenters Apprenticeship — Carpenter Journeyperson": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Carpenters Apprenticeship — Carpenter Year 1": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Carpenters Apprenticeship — Carpenter Year 2": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Carpenters Apprenticeship — Carpenter Year 3": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Carpenters Apprenticeship — Carpenter Year 4": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Carpenters Apprenticeship — Drywall Applicator": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
   "Carpenters Apprenticeship — Drywall Finisher": {
    "type": "Industry Certification",
    "group": "cert"
@@ -13131,159 +13007,231 @@
    "type": "Industry Certification",
    "group": "cert"
   },
-  "Carpenters Apprenticeship — Drywall and Lather Journeyperson": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Carpenters Apprenticeship — Drywall and Lather Year 1": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Carpenters Apprenticeship — Drywall and Lather Year 2": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Carpenters Apprenticeship — Drywall and Lather Year 3": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Carpenters Apprenticeship — Drywall and Lather Year 4": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Carpenters Apprenticeship — Hardwood Floor Layer": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Carpenters Apprenticeship — Hardwood Floor Layer Journeyperson": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Carpenters Apprenticeship — Hardwood Floor Layer Level 1": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Carpenters Apprenticeship — Hardwood Floor Layer Level 2": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Carpenters Apprenticeship — Hardwood Floor Layer Level 3": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Carpenters Apprenticeship — Insulation Installer Year 1": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Carpenters Apprenticeship — Insulation Installer Year 2": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Carpenters Apprenticeship — Insulation Installer Year Journeyperson": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Carpenters Apprenticeship — Insulator": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Carpenters Apprenticeship — Millwright": {
-   "type": "Industry Certification",
-   "group": "cert"
-  },
-  "Carpenters Apprenticeship — Millwright Year 1": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Carpenters Apprenticeship — Millwright Year 2": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Carpenters Apprenticeship — Millwright Year 3": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Carpenters Apprenticeship — Millwright Year 4": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Carpenters Apprenticeship — Modular Installer": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Carpenters Apprenticeship — Modular System Installer Year 1": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Carpenters Apprenticeship — Pile Driver": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Carpenters Apprenticeship — Pile Driver Year 1": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Carpenters Apprenticeship — Pile Driver Year 2": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Carpenters Apprenticeship — Pile Driver Year 3": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Carpenters Apprenticeship — Pile Driver Year 4": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Carpenters Apprenticeship — Scaffold Erector": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Carpenters Apprenticeship — Scaffold Erector Journeyperson": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Carpenters Apprenticeship — Scaffold Erector Year 1": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Carpenters Apprenticeship — Scaffold Erector Year 2": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Carpenters Apprenticeship — Scaffold Erector Year 3": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Carpenters Apprenticeship — Scaffold Erector Year 4": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Carpenters Apprenticeship — Shingler": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Carpenters Apprenticeship — Shingler Journeyperson": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
   "Carpenters Apprenticeship — Tilt-Up": {
    "type": "Industry Certification",
    "group": "cert"
+  },
+  "Carpenters Apprenticeship: Acoustical Installer": {
+   "type": "Industry Certification",
+   "group": "cert"
+  },
+  "Carpenters Apprenticeship: Acoustical Installer Year 1": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Acoustical Installer Year 2": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Acoustical Installer Year 3": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Acoustical Installer Year 4": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Acoustical Journeyperson": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Cabinetmaker": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Cabinetmaker Year 1": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Cabinetmaker Year 2": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Cabinetmaker Year 3": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Cabinetmaker Year 4": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Carpenter": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Carpenter Journeyperson": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Carpenter Year 1": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Carpenter Year 2": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Carpenter Year 3": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Carpenter Year 4": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Drywall Applicator": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Drywall and Lather Journeyperson": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Drywall and Lather Year 1": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Drywall and Lather Year 2": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Drywall and Lather Year 3": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Drywall and Lather Year 4": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Hardwood Floor Layer": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Hardwood Floor Layer Journeyperson": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Hardwood Floor Layer Level 1": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Hardwood Floor Layer Level 2": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Hardwood Floor Layer Level 3": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Insulation Installer Year 1": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Insulation Installer Year 2": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Insulation Installer Year Journeyperson": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Insulator": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Millwright": {
+   "type": "Industry Certification",
+   "group": "cert"
+  },
+  "Carpenters Apprenticeship: Millwright Year 1": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Millwright Year 2": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Millwright Year 3": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Millwright Year 4": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Modular Installer": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Modular System Installer Year 1": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Pile Driver": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Pile Driver Year 1": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Pile Driver Year 2": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Pile Driver Year 3": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Pile Driver Year 4": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Scaffold Erector": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Scaffold Erector Journeyperson": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Scaffold Erector Year 1": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Scaffold Erector Year 2": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Scaffold Erector Year 3": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Scaffold Erector Year 4": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Shingler": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Carpenters Apprenticeship: Shingler Journeyperson": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Carpenters Training Committee for Northern California (CTCNC) — Work Experience": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "Carpenters Training Committee for Northern California Apprenticeship — CARP 707": {
+  "Carpenters Training Committee for Northern California Apprenticeship: CARP 707": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "Carpenters Training Committee for Northern California Apprenticeship — CARP 710": {
+  "Carpenters Training Committee for Northern California Apprenticeship: CARP 710": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "Carpenters Training Committee for Northern California Apprenticeship — CARP 713": {
+  "Carpenters Training Committee for Northern California Apprenticeship: CARP 713": {
    "type": "Industry Certification",
    "group": "cert"
   },
@@ -13311,23 +13259,23 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Center for Financial Training (CFT) — Human Relations": {
+  "Center for Financial Training (CFT): Human Relations": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "Center for Financial Training (CFT) — Human Resources Management": {
+  "Center for Financial Training (CFT): Human Resources Management": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "Center for Financial Training (CFT) — Management": {
+  "Center for Financial Training (CFT): Management": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "Center for Financial Training (CFT) — Marketing": {
+  "Center for Financial Training (CFT): Marketing": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "Center for Financial Training (CFT) — Supervision": {
+  "Center for Financial Training (CFT): Supervision": {
    "type": "Industry Certification",
    "group": "cert"
   },
@@ -13383,13 +13331,9 @@
    "type": "Industry Certification",
    "group": "cert"
   },
-  "Certified Nurse Assistant (CNA) Certification": {
-   "type": "Credit By Exam",
-   "group": "graded"
-  },
-  "Certified Nursing Assistant (CNA)": {
-   "type": "Industry Certification",
-   "group": "cert"
+  "Certified Nurse Assistant (CNA)": {
+   "type": "Credit By Exam and Industry Certification (mixed)",
+   "group": "mixed"
   },
   "Certified Occupational Therapy Assistant (COTA)": {
    "type": "Industry Certification",
@@ -13419,19 +13363,19 @@
    "type": "Other",
    "group": "cert"
   },
-  "Chief Fire Officer 3A — Human Resource Management": {
+  "Chief Fire Officer 3A: Human Resource Management": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "Chief Fire Officer 3B — Budget and Fiscal Responsibilities": {
+  "Chief Fire Officer 3B: Budget and Fiscal Responsibilities": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "Chief Fire Officer 3C — General Administrative Functions": {
+  "Chief Fire Officer 3C: General Administrative Functions": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "Chief Fire Officer 3D — Emergency Service Delivery Responsibilities": {
+  "Chief Fire Officer 3D: Emergency Service Delivery Responsibilities": {
    "type": "Industry Certification",
    "group": "cert"
   },
@@ -13456,8 +13400,8 @@
    "group": ""
   },
   "Child Growth and Development": {
-   "type": "CPL type not recorded",
-   "group": ""
+   "type": "Credit By Exam",
+   "group": "graded"
   },
   "Choreography": {
    "type": "Credit By Exam",
@@ -13487,7 +13431,7 @@
    "type": "Industry Certification",
    "group": "cert"
   },
-  "Cisco Networking Academy — Networking Essentials": {
+  "Cisco Networking Academy: Networking Essentials": {
    "type": "Industry Certification",
    "group": "cert"
   },
@@ -13511,7 +13455,7 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Class Piano — Beginning 2": {
+  "Class Piano: Beginning 2": {
    "type": "Credit By Exam",
    "group": "graded"
   },
@@ -13578,10 +13522,6 @@
   "Combined Processes 1": {
    "type": "CPL type not recorded",
    "group": ""
-  },
-  "Commercial & Industrial Wiring": {
-   "type": "Credit By Exam and Portfolio Review (mixed)",
-   "group": "graded"
   },
   "Commercial Baking Advanced": {
    "type": "CPL type not recorded",
@@ -13650,6 +13590,10 @@
   "Commercial and Industrial Insulation and Aerial Lift": {
    "type": "Industry Certification",
    "group": "cert"
+  },
+  "Commercial and Industrial Wiring": {
+   "type": "Credit By Exam and Portfolio Review (mixed)",
+   "group": "graded"
   },
   "Communication and Ethics In Law Enforcement": {
    "type": "CPL type not recorded",
@@ -13739,43 +13683,11 @@
    "type": "Industry Certification",
    "group": "cert"
   },
-  "Company Officer 2A — Human Resource Management": {
-   "type": "Industry Certification",
-   "group": "cert"
-  },
-  "Company Officer 2A: Human Resource Management for Company Officer": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Company Officer 2B — General Administrative Functions": {
-   "type": "Industry Certification",
-   "group": "cert"
-  },
-  "Company Officer 2B: General Administrative Functions for Company Officers": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Company Officer 2C: Fire Inspections and Investigations for Company Officers": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Company Officer 2D — All Risk Command Operations": {
-   "type": "Industry Certification",
-   "group": "cert"
-  },
-  "Company Officer 2D: All-Risk Command Operations for Company Officers": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Company Officer 2E: Wildland Incident Operations for Company Officers": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
   "Computer Accounting for Small Businesses": {
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Computer Aided Manufacturing — Mastercam": {
+  "Computer Aided Manufacturing: Mastercam": {
    "type": "Portfolio Review",
    "group": "graded"
   },
@@ -13808,10 +13720,6 @@
    "group": "cert"
   },
   "Computer Information Systems": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Computer Information Systems (Generic)": {
    "type": "Portfolio Review and Other (mixed)",
    "group": "mixed"
   },
@@ -13838,10 +13746,6 @@
   "Computer Network Fundamentals": {
    "type": "Credit By Exam",
    "group": "graded"
-  },
-  "Computer Networks": {
-   "type": "CPL type not recorded",
-   "group": ""
   },
   "Computer Simulation and Troubleshooting": {
    "type": "CPL type not recorded",
@@ -13967,7 +13871,7 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Continuing Education Units (CEU) — San Marcos": {
+  "Continuing Education Units (CEU): San Marcos": {
    "type": "Other",
    "group": "cert"
   },
@@ -14019,11 +13923,7 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Creating Accessible Documents": {
-   "type": "Credit By Exam",
-   "group": "graded"
-  },
-  "Creating Accessible Media": {
+  "Creating Accessible Materials": {
    "type": "Credit By Exam",
    "group": "graded"
   },
@@ -14039,7 +13939,11 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Creo and SolidWorks Intermediate": {
+  "Creo and SolidWorks Modeling 1": {
+   "type": "Industry Certification",
+   "group": "cert"
+  },
+  "Creo and SolidWorks Modeling 2": {
    "type": "Portfolio Review and Industry Certification (mixed)",
    "group": "mixed"
   },
@@ -14075,17 +13979,13 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Criminal Justice Academy Fire Service Conditioning & Physical Agility Development": {
+  "Criminal Justice Academy Fire Service Conditioning and Physical Agility Development": {
    "type": "CPL type not recorded",
    "group": ""
   },
   "Criminal Justice Academy Police Ethics and Leadership": {
    "type": "CPL type not recorded",
    "group": ""
-  },
-  "Criminal Justice Report Writing": {
-   "type": "Industry Certification",
-   "group": "cert"
   },
   "Criminal Justice Report Writing and Courtroom Procedures": {
    "type": "Credit By Exam",
@@ -14111,27 +14011,19 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Culinary Arts": {
-   "type": "Credit By Exam",
-   "group": "graded"
-  },
-  "Culinary Arts 201": {
-   "type": "Credit By Exam",
-   "group": "graded"
-  },
-  "Culinary Arts Intermediate": {
-   "type": "Credit By Exam",
-   "group": "graded"
-  },
-  "Culinary Arts Orientation & Techniques": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Culinary Fundamentals": {
+  "Culinary Arts 1": {
    "type": "Credit By Exam and Portfolio Review (mixed)",
    "group": "graded"
   },
-  "Culinary Fundamentals 1": {
+  "Culinary Arts 2": {
+   "type": "Credit By Exam",
+   "group": "graded"
+  },
+  "Culinary Arts 3": {
+   "type": "Credit By Exam",
+   "group": "graded"
+  },
+  "Culinary Arts Orientation and Techniques": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -14400,26 +14292,22 @@
    "group": "graded"
   },
   "Database Server Administration": {
-   "type": "Credit By Exam",
-   "group": "graded"
-  },
-  "Database Server Administration (JST Military Credit)": {
-   "type": "Military",
-   "group": "cert"
+   "type": "Credit By Exam and Military (mixed)",
+   "group": "mixed"
   },
   "Decorative Trims and Textures": {
    "type": "Portfolio Review",
    "group": "graded"
   },
-  "Defense Language Proficiency Test (DLPT) — Chinese": {
+  "Defense Language Proficiency Test (DLPT): Chinese": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Defense Language Proficiency Test (DLPT) — Russian": {
+  "Defense Language Proficiency Test (DLPT): Russian": {
    "type": "Standardized Assessment",
    "group": "cert"
   },
-  "Defense Language Proficiency Test (DLPT) — Spanish": {
+  "Defense Language Proficiency Test (DLPT): Spanish": {
    "type": "Standardized Assessment",
    "group": "cert"
   },
@@ -14487,7 +14375,7 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Diagnostic Medical Sonography — Clinical Education 4": {
+  "Diagnostic Medical Sonography: Clinical Education 4": {
    "type": "Portfolio Review",
    "group": "graded"
   },
@@ -14495,7 +14383,7 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Diesel Engine Fuel Systems & Diagnosis": {
+  "Diesel Engine Fuel Systems and Diagnosis": {
    "type": "Credit By Exam",
    "group": "graded"
   },
@@ -14563,17 +14451,17 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Digital Photography Advanced": {
+  "Digital Photography 1": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Digital Photography 2": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Digital Photography 3": {
    "type": "Credit By Exam",
    "group": "graded"
-  },
-  "Digital Photography Beginning": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Digital Photography Intermediate": {
-   "type": "CPL type not recorded",
-   "group": ""
   },
   "Digital Photography in Law Enforcement": {
    "type": "CPL type not recorded",
@@ -14643,7 +14531,7 @@
    "type": "Industry Certification",
    "group": "cert"
   },
-  "Door and Door Frames — Layout and Frame": {
+  "Door and Door Frames: Layout and Frame": {
    "type": "Portfolio Review",
    "group": "graded"
   },
@@ -14683,7 +14571,7 @@
    "type": "Industry Certification",
    "group": "cert"
   },
-  "Drywall Applications — Production Drywall Hanging": {
+  "Drywall Applications: Production Drywall Hanging": {
    "type": "Portfolio Review",
    "group": "graded"
   },
@@ -14699,30 +14587,6 @@
    "type": "Portfolio Review",
    "group": "graded"
   },
-  "ECON C2001: Principles of Microeconomics": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "ECON C2002: Principles of Macroeconomics": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "EMT Certification": {
-   "type": "Credit By Exam, Portfolio Review, Industry Certification and Military (mixed)",
-   "group": "mixed"
-  },
-  "EMT Certification — Inland Counties EMS Agency (ICEMA)": {
-   "type": "Industry Certification",
-   "group": "cert"
-  },
-  "EMT Refresher Course": {
-   "type": "Military",
-   "group": "cert"
-  },
-  "EMT-2 Certification": {
-   "type": "Industry Certification",
-   "group": "cert"
-  },
   "EPA Section 608 Refrigerant Certification": {
    "type": "Portfolio Review",
    "group": "graded"
@@ -14731,49 +14595,41 @@
    "type": "Credit By Exam and Industry Certification (mixed)",
    "group": "mixed"
   },
-  "ESCO Master Specialist — Gas Heat": {
+  "ESCO Master Specialist: Gas Heat": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "ESCO Master Specialist — Heat Pump Installer and Heat Pump Service": {
+  "ESCO Master Specialist: Heat Pump Installer and Heat Pump Service": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "ESCO Master Specialist — Light Commercial Air Conditioning": {
+  "ESCO Master Specialist: Light Commercial Air Conditioning": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "ESCO Master Specialist — Light Commercial Refrigeration": {
+  "ESCO Master Specialist: Light Commercial Refrigeration": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "ESCO Master Specialist — Principles of Electrical and Refrigeration Theory": {
+  "ESCO Master Specialist: Principles of Electrical and Refrigeration Theory": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "ESL - Comprehensive 1": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "ESL - Comprehensive 5": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "ESL - Foundations": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "ESL 108C": {
-   "type": "Credit By Exam",
-   "group": "graded"
-  },
-  "ESL Academic Reading & Writing Advanced": {
+  "ESL Academic Reading and Writing Advanced": {
    "type": "Portfolio Review",
    "group": "graded"
   },
-  "ESL Accelerated Reading and Writing Advanced": {
-   "type": "CPL type not recorded",
-   "group": ""
+  "ESL Academic Reading and Writing Intermediate": {
+   "type": "Portfolio Review",
+   "group": "graded"
+  },
+  "ESL Exploring Culture through Academic Discourse 1": {
+   "type": "Credit By Exam and Portfolio Review (mixed)",
+   "group": "graded"
+  },
+  "ESL Exploring Culture through Academic Discourse 2": {
+   "type": "Portfolio Review",
+   "group": "graded"
   },
   "ESL Grammar for Reading and Writing Beginning": {
    "type": "Credit By Exam",
@@ -14783,6 +14639,18 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
+  "ESL Intensive Reading, Writing, and Reasoning": {
+   "type": "Industry Certification",
+   "group": "cert"
+  },
+  "ESL Multiple Skills 1": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "ESL Multiple Skills 5": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "ESL Reading and Writing Beginning": {
    "type": "Credit By Exam",
    "group": "graded"
@@ -14791,7 +14659,7 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "ESL Reading and Writing Low Advanced": {
+  "ESL Writing and Grammar Advanced": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -14851,19 +14719,19 @@
    "type": "Credit By Exam, Portfolio Review and Industry Certification (mixed)",
    "group": "mixed"
   },
-  "Electrical Training Program — COMET": {
+  "Electrical Training Program: COMET": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Electrical Training Program — Electric Vehicle": {
+  "Electrical Training Program: Electric Vehicle": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Electrical/Electronic Systems (ASE A6)": {
+  "Electrical/Electronic Systems (ASE A6 Standards)": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Electrician Certificate of Proficiency — Baldwin Park Adult & Community Education": {
+  "Electrician Certificate of Proficiency: Baldwin Park Adult and Community Education": {
    "type": "Industry Certification",
    "group": "cert"
   },
@@ -14999,43 +14867,43 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Elevator Constructor Apprenticeship — Orientation": {
-   "type": "Industry Certification",
-   "group": "cert"
-  },
-  "Elevator Constructor Apprenticeship — RC100": {
-   "type": "Industry Certification",
-   "group": "cert"
-  },
-  "Elevator Constructor Apprenticeship — RC200": {
-   "type": "Industry Certification",
-   "group": "cert"
-  },
-  "Elevator Constructor Apprenticeship — RC300": {
-   "type": "Industry Certification",
-   "group": "cert"
-  },
-  "Elevator Constructor Apprenticeship — RC400": {
-   "type": "Industry Certification",
-   "group": "cert"
-  },
-  "Elevator Constructor Apprenticeship — RC500": {
-   "type": "Industry Certification",
-   "group": "cert"
-  },
-  "Elevator Constructor Apprenticeship — RC600": {
-   "type": "Industry Certification",
-   "group": "cert"
-  },
-  "Elevator Constructor Apprenticeship — RC700": {
-   "type": "Industry Certification",
-   "group": "cert"
-  },
-  "Elevator Constructor Apprenticeship — RC800": {
-   "type": "Industry Certification",
-   "group": "cert"
-  },
   "Elevator Constructor Apprenticeship — Work Experience": {
+   "type": "Industry Certification",
+   "group": "cert"
+  },
+  "Elevator Constructor Apprenticeship: Orientation": {
+   "type": "Industry Certification",
+   "group": "cert"
+  },
+  "Elevator Constructor Apprenticeship: RC100": {
+   "type": "Industry Certification",
+   "group": "cert"
+  },
+  "Elevator Constructor Apprenticeship: RC200": {
+   "type": "Industry Certification",
+   "group": "cert"
+  },
+  "Elevator Constructor Apprenticeship: RC300": {
+   "type": "Industry Certification",
+   "group": "cert"
+  },
+  "Elevator Constructor Apprenticeship: RC400": {
+   "type": "Industry Certification",
+   "group": "cert"
+  },
+  "Elevator Constructor Apprenticeship: RC500": {
+   "type": "Industry Certification",
+   "group": "cert"
+  },
+  "Elevator Constructor Apprenticeship: RC600": {
+   "type": "Industry Certification",
+   "group": "cert"
+  },
+  "Elevator Constructor Apprenticeship: RC700": {
+   "type": "Industry Certification",
+   "group": "cert"
+  },
+  "Elevator Constructor Apprenticeship: RC800": {
    "type": "Industry Certification",
    "group": "cert"
   },
@@ -15083,23 +14951,15 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Emergency Medical Responder (EMR) Certification": {
-   "type": "Credit By Exam",
-   "group": "graded"
-  },
-  "Emergency Medical Response — CPR Pro and Healthcare Provider": {
+  "Emergency Medical Response: CPR Pro and Healthcare Provider": {
    "type": "Credit By Exam and Industry Certification (mixed)",
    "group": "mixed"
   },
   "Emergency Medical Technician": {
-   "type": "Credit By Exam",
-   "group": "graded"
+   "type": "Credit By Exam, Portfolio Review, Industry Certification and Military (mixed)",
+   "group": "mixed"
   },
   "Emergency Medical Technician (EMT) Certification": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Emergency Medical Technician Basic": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -15107,13 +14967,25 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Emergency Medical Technician Preparation (EMT Prep)": {
-   "type": "CPL type not recorded",
-   "group": ""
+  "Emergency Medical Technician Refresher Course": {
+   "type": "Military",
+   "group": "cert"
   },
   "Emergency Medical Technician-Paramedic Clinical and Field": {
    "type": "CPL type not recorded",
    "group": ""
+  },
+  "Emergency Medical Technician-Paramedic-Didactic": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Emergency Medical Technician: EMT-2 Certification": {
+   "type": "Industry Certification",
+   "group": "cert"
+  },
+  "Emergency Medical Technician: Inland Counties EMS Agency (ICEMA)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "Empowering Entrepreneurs": {
    "type": "CPL type not recorded",
@@ -15127,9 +14999,9 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Engine Diagnosis & Repair": {
-   "type": "CPL type not recorded",
-   "group": ""
+  "Engine Diagnosis and Repair": {
+   "type": "Credit By Exam",
+   "group": "graded"
   },
   "Engine Management Systems and Drivability": {
    "type": "Credit By Exam",
@@ -15139,27 +15011,15 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Engine Performance (ASE A8 standards)": {
+  "Engine Performance (ASE A8 Standards)": {
    "type": "Credit By Exam",
    "group": "graded"
-  },
-  "Engine Performance (ASE A8)": {
-   "type": "CPL type not recorded",
-   "group": ""
   },
   "Engine Performance Advanced": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Engine Performance Specialist (ASE L1) Advanced": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Engine Repair": {
-   "type": "Credit By Exam",
-   "group": "graded"
-  },
-  "Engine Repair (ASE A1)": {
+  "Engine Repair (ASE A1 Standards)": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -15175,10 +15035,6 @@
    "type": "Industry Certification",
    "group": "cert"
   },
-  "Engineering & Design Advanced": {
-   "type": "Credit By Exam",
-   "group": "graded"
-  },
   "Engineering Design 2": {
    "type": "Credit By Exam",
    "group": "graded"
@@ -15191,21 +15047,9 @@
    "type": "Credit By Exam and Portfolio Review (mixed)",
    "group": "graded"
   },
-  "Engineering Design and CAD": {
+  "Engineering Design Graphics Advanced": {
    "type": "Credit By Exam",
    "group": "graded"
-  },
-  "Engineering Design and Development": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Engineering Drawing": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Engineering Graphics": {
-   "type": "CPL type not recorded",
-   "group": ""
   },
   "English Composition and Reading": {
    "type": "Credit By Exam and Portfolio Review (mixed)",
@@ -15243,7 +15087,7 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Equipment Diagnosis & Repair": {
+  "Equipment Diagnosis and Repair": {
    "type": "Credit By Exam",
    "group": "graded"
   },
@@ -15263,10 +15107,6 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Ethical Leadership in the Classroom": {
-   "type": "Industry Certification",
-   "group": "cert"
-  },
   "Evaluation of Agricultural Products": {
    "type": "Credit By Exam",
    "group": "graded"
@@ -15280,11 +15120,7 @@
    "group": "graded"
   },
   "Exercise for Fitness": {
-   "type": "Industry Certification",
-   "group": "cert"
-  },
-  "Exercise for Fitness (Military)": {
-   "type": "Military",
+   "type": "Industry Certification and Military (mixed)",
    "group": "cert"
   },
   "Exit and Electrical Security Devices": {
@@ -15294,14 +15130,6 @@
   "Exploration of Health Professions": {
    "type": "Portfolio Review and Industry Certification (mixed)",
    "group": "mixed"
-  },
-  "Exploring Culture through Academic Discourse 1": {
-   "type": "Portfolio Review",
-   "group": "graded"
-  },
-  "Exploring Culture through Academic Discourse 2": {
-   "type": "Portfolio Review",
-   "group": "graded"
   },
   "Exploring Video Field Production": {
    "type": "CPL type not recorded",
@@ -15335,7 +15163,7 @@
    "type": "Industry Certification",
    "group": "cert"
   },
-  "FAA Certified Flight Instructor — Instrument (CFII)": {
+  "FAA Certified Flight Instructor: Instrument (CFII)": {
    "type": "Industry Certification",
    "group": "cert"
   },
@@ -15351,29 +15179,29 @@
    "type": "Industry Certification",
    "group": "cert"
   },
-  "FAA Mechanic Certificate — Airframe Rating": {
+  "FAA Mechanic Certificate: Airframe Rating": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "FAA Mechanic Certificate — Airframe and Powerplant (A&P)": {
+  "FAA Mechanic Certificate: Airframe and Powerplant (A&P)": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "FAA Mechanic Certificate — Airframe or Powerplant Rating": {
+  "FAA Mechanic Certificate: Airframe or Powerplant Rating": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "FAA Mechanic Certificate — Powerplant Rating": {
+  "FAA Mechanic Certificate: Powerplant Rating": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "FAA Pilot Certificate — Helicopter Rating": {
+  "FAA Pilot Certificate: Helicopter Rating": {
    "type": "Industry Certification",
    "group": "cert"
   },
   "FAA Private Pilot Certificate": {
-   "type": "Industry Certification",
-   "group": "cert"
+   "type": "Portfolio Review and Industry Certification (mixed)",
+   "group": "mixed"
   },
   "FAA Private Pilot Ground School": {
    "type": "Industry Certification",
@@ -15395,15 +15223,11 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "FEMA IS-200 Basic Incident Command System (ICS)": {
+  "FEMA IS-200 Basic Incident Command System for Initial Response": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "FEMA IS-200 — Incident Command System for Single Resources and Initial Action Incidents": {
-   "type": "Industry Certification",
-   "group": "cert"
-  },
-  "FEMA IS-700 — Introduction to National Incident Management System (NIMS)": {
+  "FEMA IS-700 Introduction to National Incident Management System (NIMS)": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -15467,15 +15291,11 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Field Studies & Seminar 1": {
+  "Field Studies and Seminar 1": {
    "type": "Industry Certification",
    "group": "cert"
   },
   "Fieldwork Experience for the Helping Professions": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Figure Drawing": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -15551,7 +15371,7 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Fire Company Officer 2D & 2E": {
+  "Fire Company Officer 2D and 2E": {
    "type": "Industry Certification",
    "group": "cert"
   },
@@ -15559,15 +15379,15 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Fire Control 3A — Structural Fire Fighting in Acquired Structures": {
+  "Fire Control 3A: Structural Fire Fighting in Acquired Structures": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Fire Control 3B — Structural Fire Fighting in Live-fire Simulators": {
+  "Fire Control 3B: Structural Fire Fighting in Live-fire Simulators": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "Fire Control 4A — Ignitable Liquids and Gases Awareness and Operations": {
+  "Fire Control 4A: Ignitable Liquids and Gases Awareness and Operations": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -15582,10 +15402,6 @@
   "Fire Fighter Survival": {
    "type": "Industry Certification",
    "group": "cert"
-  },
-  "Fire Hydraulics": {
-   "type": "CPL type not recorded",
-   "group": ""
   },
   "Fire Hydraulics and Water Supply": {
    "type": "Credit By Exam",
@@ -15615,6 +15431,10 @@
    "type": "Credit By Exam and Industry Certification (mixed)",
    "group": "mixed"
   },
+  "Fire Inspector 2": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Fire Inspector 2A": {
    "type": "Credit By Exam and Industry Certification (mixed)",
    "group": "mixed"
@@ -15631,15 +15451,7 @@
    "type": "Credit By Exam and Industry Certification (mixed)",
    "group": "mixed"
   },
-  "Fire Inspector I": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Fire Inspector II": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Fire Inspector — California Specific": {
+  "Fire Inspector: California Specific": {
    "type": "Industry Certification",
    "group": "cert"
   },
@@ -15654,10 +15466,6 @@
   "Fire Instructor 3": {
    "type": "CPL type not recorded",
    "group": ""
-  },
-  "Fire Instructor II": {
-   "type": "Industry Certification",
-   "group": "cert"
   },
   "Fire Investigation": {
    "type": "CPL type not recorded",
@@ -15691,15 +15499,7 @@
    "type": "Industry Certification",
    "group": "cert"
   },
-  "Fire Officer 2A: Human Resource Management": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
   "Fire Officer 2C: Initial Incident Command": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Fire Officer II": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -15707,27 +15507,27 @@
    "type": "Industry Certification",
    "group": "cert"
   },
-  "Fire Officer — Company Officer 2A": {
+  "Fire Officer: Company Officer 2A": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "Fire Officer — Company Officer 2A–2E (Full Series)": {
+  "Fire Officer: Company Officer 2A–2E (Full Series)": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "Fire Officer — Company Officer 2B": {
+  "Fire Officer: Company Officer 2B": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "Fire Officer — Company Officer 2C": {
+  "Fire Officer: Company Officer 2C": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "Fire Officer — Company Officer 2D": {
+  "Fire Officer: Company Officer 2D": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "Fire Officer — Company Officer 2E": {
+  "Fire Officer: Company Officer 2E": {
    "type": "Industry Certification",
    "group": "cert"
   },
@@ -15751,10 +15551,6 @@
    "type": "Industry Certification",
    "group": "cert"
   },
-  "Fire Protect Equipment and Systems": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
   "Fire Protection Equipment and Systems": {
    "type": "Credit By Exam and Industry Certification (mixed)",
    "group": "mixed"
@@ -15771,11 +15567,11 @@
    "type": "Credit By Exam and Industry Certification (mixed)",
    "group": "mixed"
   },
-  "Fire Science Career Devopment Promotions": {
+  "Fire Science Career Development Promotions": {
    "type": "Credit By Exam and Industry Certification (mixed)",
    "group": "mixed"
   },
-  "Fire Science Tactics & Strategy": {
+  "Fire Science Tactics and Strategy": {
    "type": "Credit By Exam and Industry Certification (mixed)",
    "group": "mixed"
   },
@@ -15783,27 +15579,27 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Fire Service Conditioning & Physical Agility Development": {
+  "Fire Service Conditioning and Physical Agility Development": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Fire Service In-Service Training — Administration": {
+  "Fire Service In-Service Training: Administration": {
    "type": "Credit By Exam, Portfolio Review, Industry Certification and Other (mixed)",
    "group": "mixed"
   },
-  "Fire Service In-Service Training — Command & Control": {
+  "Fire Service In-Service Training: Command and Control": {
    "type": "Credit By Exam, Portfolio Review and Industry Certification (mixed)",
    "group": "mixed"
   },
-  "Fire Service In-Service Training — EMS": {
+  "Fire Service In-Service Training: EMS": {
    "type": "Credit By Exam and Industry Certification (mixed)",
    "group": "mixed"
   },
-  "Fire Service In-Service Training — Operations": {
+  "Fire Service In-Service Training: Operations": {
    "type": "Credit By Exam and Industry Certification (mixed)",
    "group": "mixed"
   },
-  "Fire Service In-Service Training — Special Operations": {
+  "Fire Service In-Service Training: Special Operations": {
    "type": "Credit By Exam, Portfolio Review and Industry Certification (mixed)",
    "group": "mixed"
   },
@@ -15843,11 +15639,11 @@
    "type": "Industry Certification",
    "group": "cert"
   },
-  "Firefighter 1 Academy — Advanced": {
+  "Firefighter 1 Academy: Advanced": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "Firefighter 1 — Haz Mat + WMD": {
+  "Firefighter 1: Haz Mat and WMD": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -15860,18 +15656,6 @@
    "group": "cert"
   },
   "Firefighter EMT Certificate": {
-   "type": "Industry Certification",
-   "group": "cert"
-  },
-  "Firefighter I": {
-   "type": "Industry Certification",
-   "group": "cert"
-  },
-  "Firefighter I Academy": {
-   "type": "Industry Certification",
-   "group": "cert"
-  },
-  "Firefighter II": {
    "type": "Industry Certification",
    "group": "cert"
   },
@@ -15895,11 +15679,7 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "First Aid, CPR and AED": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "First Aid, CPR, and AED Certification": {
+  "First Aid, CPR, and AED": {
    "type": "Portfolio Review and Standardized Assessment (mixed)",
    "group": "mixed"
   },
@@ -15907,7 +15687,7 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "First Receiver Operations & Decontamination for Healthcare": {
+  "First Receiver Operations and Decontamination for Healthcare": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -16139,21 +15919,9 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Fundamentals of Nursing": {
-   "type": "Credit By Exam",
-   "group": "graded"
-  },
   "Fundamentals of Nursing Laboratory": {
    "type": "Credit By Exam",
    "group": "graded"
-  },
-  "Fundamentals of Public Speaking": {
-   "type": "Industry Certification",
-   "group": "cert"
-  },
-  "Fundamentals of Public Speaking (JST Military Credit)": {
-   "type": "Military",
-   "group": "cert"
   },
   "Fundamentals of Radiologic Technology": {
    "type": "CPL type not recorded",
@@ -16231,7 +15999,7 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Garde Manger — Intermediate Professional Culinary Cookery": {
+  "Garde Manger: Intermediate Professional Culinary Cookery": {
    "type": "Industry Certification",
    "group": "cert"
   },
@@ -16271,7 +16039,7 @@
    "type": "Industry Certification",
    "group": "cert"
   },
-  "General Electrician Certification — Solar": {
+  "General Electrician Certification: Solar": {
    "type": "Portfolio Review",
    "group": "graded"
   },
@@ -16295,19 +16063,19 @@
    "type": "Credit By Exam and Portfolio Review (mixed)",
    "group": "graded"
   },
-  "Generic Credit by Exam — San Diego Miramar College": {
+  "Generic Credit by Exam: San Diego Miramar College": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Generic Credit by Exam — San Jose City College": {
+  "Generic Credit by Exam: San Jose City College": {
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Generic Military Service Credit — Madera College": {
+  "Generic Military Service Credit: Madera College": {
    "type": "Military",
    "group": "cert"
   },
-  "Generic Portfolio Review — San Bernardino Valley College (Water Supply Technology)": {
+  "Generic Portfolio Review: San Bernardino Valley College (Water Supply Technology)": {
    "type": "Portfolio Review",
    "group": "graded"
   },
@@ -16327,7 +16095,7 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Global Climate Change — Introduction to Weather and Climate": {
+  "Global Climate Change: Introduction to Weather and Climate": {
    "type": "Credit By Exam",
    "group": "graded"
   },
@@ -16347,7 +16115,7 @@
    "type": "Industry Certification",
    "group": "cert"
   },
-  "Graphic Communications 1 — Orthographic Drawings": {
+  "Graphic Communications 1: Orthographic Drawings": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -16371,11 +16139,7 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Growth and Development of the Child": {
-   "type": "Credit By Exam",
-   "group": "graded"
-  },
-  "Growth and Development — Adult and Geriatric Psychology": {
+  "Growth and Development: Adult and Geriatric Psychology": {
    "type": "Credit By Exam",
    "group": "graded"
   },
@@ -16419,11 +16183,11 @@
    "type": "Industry Certification",
    "group": "cert"
   },
-  "HTML and CSS Beginning": {
+  "HTML and CSS 1": {
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "HTML and CSS Intermediate": {
+  "HTML and CSS 2": {
    "type": "Credit By Exam",
    "group": "graded"
   },
@@ -16431,11 +16195,11 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "HVAC — Hydronics and Air Distribution": {
+  "HVAC: Hydronics and Air Distribution": {
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "HVAC — Sheet Metal": {
+  "HVAC: Sheet Metal": {
    "type": "Credit By Exam",
    "group": "graded"
   },
@@ -16495,7 +16259,7 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Hazardous Materials First Responder Operational — Decontamination": {
+  "Hazardous Materials First Responder Operational: Decontamination": {
    "type": "Industry Certification",
    "group": "cert"
   },
@@ -16511,7 +16275,7 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Hazardous Waste Operations and Emergency Response (HAZWOPER) — Initial": {
+  "Hazardous Waste Operations and Emergency Response (HAZWOPER): Initial": {
    "type": "Standardized Assessment",
    "group": "cert"
   },
@@ -16539,13 +16303,9 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Heating and Air Conditioning (ASE A7 standards)": {
+  "Heating and Air Conditioning (ASE A7 Standards)": {
    "type": "Credit By Exam",
    "group": "graded"
-  },
-  "Heating and Air Conditioning (ASE A7)": {
-   "type": "CPL type not recorded",
-   "group": ""
   },
   "Heavy Machinery Electrical Systems": {
    "type": "Credit By Exam",
@@ -16565,10 +16325,6 @@
   },
   "High-Beginning Reading and Writing": {
    "type": "Credit By Exam",
-   "group": "graded"
-  },
-  "High-Intermediate Academic Reading and Writing (ESL)": {
-   "type": "Portfolio Review",
    "group": "graded"
   },
   "High-Intermediate Grammar for Reading and Writing": {
@@ -16623,10 +16379,6 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "History of the United States to 1877": {
-   "type": "Credit By Exam and Standardized Assessment (mixed)",
-   "group": "mixed"
-  },
   "History, Trends and Issues of Nursing": {
    "type": "Credit By Exam",
    "group": "graded"
@@ -16647,7 +16399,7 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Horticultural & Landscape Photography": {
+  "Horticultural and Landscape Photography": {
    "type": "Portfolio Review",
    "group": "graded"
   },
@@ -16662,10 +16414,6 @@
   "Human Anatomy": {
    "type": "Portfolio Review, Industry Certification and Military (mixed)",
    "group": "mixed"
-  },
-  "Human Anatomy & Physiology Iii": {
-   "type": "CPL type not recorded",
-   "group": ""
   },
   "Human Anatomy and Physiology": {
    "type": "Credit By Exam",
@@ -16823,57 +16571,57 @@
    "type": "Portfolio Review",
    "group": "graded"
   },
-  "IBEW Electrician Apprenticeship — Journeyperson": {
+  "IBEW Electrician Apprenticeship: Journeyperson": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "IBEW Electrician Apprenticeship — Year 1": {
+  "IBEW Electrician Apprenticeship: Year 1": {
    "type": "Portfolio Review and Industry Certification (mixed)",
    "group": "mixed"
   },
-  "IBEW Electrician Apprenticeship — Year 2": {
+  "IBEW Electrician Apprenticeship: Year 2": {
    "type": "Portfolio Review and Industry Certification (mixed)",
    "group": "mixed"
   },
-  "IBEW Electrician Apprenticeship — Year 3": {
+  "IBEW Electrician Apprenticeship: Year 3": {
    "type": "Portfolio Review and Industry Certification (mixed)",
    "group": "mixed"
   },
-  "IBEW Electrician Apprenticeship — Year 4": {
+  "IBEW Electrician Apprenticeship: Year 4": {
    "type": "Portfolio Review and Industry Certification (mixed)",
    "group": "mixed"
   },
-  "IBEW Electrician Apprenticeship — Year 5": {
+  "IBEW Electrician Apprenticeship: Year 5": {
    "type": "Portfolio Review and Industry Certification (mixed)",
    "group": "mixed"
   },
-  "IBEW Power Lineman Apprenticeship — Journeyperson": {
+  "IBEW Power Lineman Apprenticeship: Journeyperson": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "IBEW Power Lineman Apprenticeship — Year 1": {
+  "IBEW Power Lineman Apprenticeship: Year 1": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "IBEW Power Lineman Apprenticeship — Year 2": {
+  "IBEW Power Lineman Apprenticeship: Year 2": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "IBEW Power Lineman Apprenticeship — Year 3": {
+  "IBEW Power Lineman Apprenticeship: Year 3": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "IBEW Residential Wireman Apprenticeship — Journeyperson": {
+  "IBEW Residential Wireman Apprenticeship: Journeyperson": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "IBEW Residential and Inside Wireman Apprenticeship — Journeyperson": {
+  "IBEW Residential and Inside Wireman Apprenticeship: Journeyperson": {
    "type": "CPL type not recorded",
    "group": ""
   },
   "IBEW Sound and Communication Systems Installer Apprenticeship": {
-   "type": "CPL type not recorded",
-   "group": ""
+   "type": "Portfolio Review",
+   "group": "graded"
   },
   "IBEW/NECA Electrical Apprenticeship — ELECT 110": {
    "type": "Industry Certification",
@@ -16919,19 +16667,19 @@
    "type": "Industry Certification",
    "group": "cert"
   },
-  "ICS 100 — Introduction to the Incident Command System": {
+  "ICS 100: Introduction to the Incident Command System": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "ICS 300 — Intermediate Incident Command System": {
+  "ICS 300: Intermediate Incident Command System": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "ICS 400 — Advanced Incident Command System": {
+  "ICS 400: Advanced Incident Command System": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "ICS-200": {
+  "ICS-200: Basic Incident Command System for Initial Response": {
    "type": "Industry Certification",
    "group": "cert"
   },
@@ -17015,10 +16763,6 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Information & Communication Technology Essentials": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
   "Information Research": {
    "type": "CPL type not recorded",
    "group": ""
@@ -17027,11 +16771,15 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Instructor I Instructional Methodology": {
+  "Information and Communication Technology Essentials": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Instructor II Instructional Development": {
+  "Instructor 1 Instructional Methodology": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Instructor 2 Instructional Development": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -17062,10 +16810,6 @@
   "Intelligent Transportation Systems Electrician Apprentice 1": {
    "type": "CPL type not recorded",
    "group": ""
-  },
-  "Intensive Reading, Writing, and Reasoning": {
-   "type": "Industry Certification",
-   "group": "cert"
   },
   "Interior Finish": {
    "type": "Industry Certification",
@@ -17135,15 +16879,15 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Intermediate Wildland Fire Behavior": {
-   "type": "CPL type not recorded",
-   "group": ""
+  "Intermediate Wildland Fire Behavior (S-290)": {
+   "type": "Industry Certification",
+   "group": "cert"
   },
   "International Business": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "International Master's Thesis — English": {
+  "International Master's Thesis: English": {
    "type": "Other",
    "group": "cert"
   },
@@ -17160,14 +16904,10 @@
    "group": "graded"
   },
   "Internship in Computer Science": {
-   "type": "Portfolio Review",
-   "group": "graded"
+   "type": "Portfolio Review and Industry Certification (mixed)",
+   "group": "mixed"
   },
-  "Internship in Computer Science Discussion": {
-   "type": "Industry Certification",
-   "group": "cert"
-  },
-  "Interpersonal Communication (JST Military Credit)": {
+  "Interpersonal Communication": {
    "type": "Military",
    "group": "cert"
   },
@@ -17179,23 +16919,7 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Intro to Addiction Studies: Addiction and the Community": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
   "Intro to Athletic Training and Sports Medicine": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Intro to Automotive Mechanics": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Intro to Process Technology": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Intro to Renewable Energy": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -17214,6 +16938,10 @@
   "Introduction to Acoustical Apprenticeship 2": {
    "type": "Industry Certification",
    "group": "cert"
+  },
+  "Introduction to Addiction Studies: Addiction and the Community": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Introduction to Administration of Justice": {
    "type": "Credit By Exam and Industry Certification (mixed)",
@@ -17283,13 +17011,21 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Introduction to Automotive Service": {
+  "Introduction to Automotive Mechanics": {
    "type": "CPL type not recorded",
    "group": ""
+  },
+  "Introduction to Automotive Service": {
+   "type": "Credit By Exam and Industry Certification (mixed)",
+   "group": "mixed"
   },
   "Introduction to Automotive Technology": {
    "type": "Credit By Exam and Industry Certification (mixed)",
    "group": "mixed"
+  },
+  "Introduction to Automotive Technology Lab": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Introduction to Automotive Vehicle Systems": {
    "type": "Credit By Exam",
@@ -17299,13 +17035,13 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Introduction to Baking & Pastry": {
-   "type": "Credit By Exam and Industry Certification (mixed)",
-   "group": "mixed"
-  },
   "Introduction to Baking Skills, Ingredients, and Technology": {
    "type": "Credit By Exam",
    "group": "graded"
+  },
+  "Introduction to Baking and Pastry": {
+   "type": "Credit By Exam and Industry Certification (mixed)",
+   "group": "mixed"
   },
   "Introduction to Biological Anthropology": {
    "type": "Credit By Exam",
@@ -17414,10 +17150,6 @@
   "Introduction to Corrections": {
    "type": "Credit By Exam and Industry Certification (mixed)",
    "group": "mixed"
-  },
-  "Introduction to Creo and SolidWorks": {
-   "type": "Industry Certification",
-   "group": "cert"
   },
   "Introduction to Crime": {
    "type": "CPL type not recorded",
@@ -17596,10 +17328,6 @@
    "group": ""
   },
   "Introduction to Gas Tungsten Arc Welding": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Introduction to Gas Tungsten Arc Welding (GTAW)": {
    "type": "Credit By Exam",
    "group": "graded"
   },
@@ -17655,7 +17383,7 @@
    "type": "Credit By Exam and Industry Certification (mixed)",
    "group": "mixed"
   },
-  "Introduction to Human Communication (JST Military Credit)": {
+  "Introduction to Human Communication": {
    "type": "Military",
    "group": "cert"
   },
@@ -17839,6 +17567,10 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
+  "Introduction to Process Technology": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Introduction to Professional Culinary Arts and Kitchen Operations": {
    "type": "Industry Certification",
    "group": "cert"
@@ -17878,6 +17610,10 @@
   "Introduction to Recording Arts": {
    "type": "Credit By Exam",
    "group": "graded"
+  },
+  "Introduction to Renewable Energy": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Introduction to Reporting and Newswriting": {
    "type": "Credit By Exam",
@@ -17983,7 +17719,7 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Introduction to Web Development HTML5 & CSS": {
+  "Introduction to Web Development HTML5 and CSS": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -18002,6 +17738,10 @@
   "Introduction to Western Civilization 2": {
    "type": "CPL type not recorded",
    "group": ""
+  },
+  "Introduction to Wildland Fire Behavior (S-190)": {
+   "type": "Credit By Exam and Industry Certification (mixed)",
+   "group": "mixed"
   },
   "Introduction to Working Drawings, Construction Math and Fire Stop Installation": {
    "type": "Industry Certification",
@@ -18059,55 +17799,15 @@
    "type": "Industry Certification",
    "group": "cert"
   },
-  "Investigative Report Writing": {
-   "type": "Portfolio Review",
-   "group": "graded"
-  },
-  "Investigative Report Writing for the Public Safety Professional": {
-   "type": "CPL type not recorded",
-   "group": ""
+  "Investigative report writing for public safety personnel": {
+   "type": "Credit By Exam, Portfolio Review and Industry Certification (mixed)",
+   "group": "mixed"
   },
   "IoT Fundamentals": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Iron Workers Apprenticeship — H01": {
-   "type": "Industry Certification",
-   "group": "cert"
-  },
   "Iron Workers Apprenticeship — H07/H47/H75/H77": {
-   "type": "Industry Certification",
-   "group": "cert"
-  },
-  "Iron Workers Apprenticeship — H08/H97": {
-   "type": "Industry Certification",
-   "group": "cert"
-  },
-  "Iron Workers Apprenticeship — H15": {
-   "type": "Industry Certification",
-   "group": "cert"
-  },
-  "Iron Workers Apprenticeship — H20": {
-   "type": "Industry Certification",
-   "group": "cert"
-  },
-  "Iron Workers Apprenticeship — H25": {
-   "type": "Industry Certification",
-   "group": "cert"
-  },
-  "Iron Workers Apprenticeship — H28": {
-   "type": "Industry Certification",
-   "group": "cert"
-  },
-  "Iron Workers Apprenticeship — H30": {
-   "type": "Industry Certification",
-   "group": "cert"
-  },
-  "Iron Workers Apprenticeship — H36": {
-   "type": "Industry Certification",
-   "group": "cert"
-  },
-  "Iron Workers Apprenticeship — H40": {
    "type": "Industry Certification",
    "group": "cert"
   },
@@ -18127,143 +17827,175 @@
    "type": "Industry Certification",
    "group": "cert"
   },
-  "Iron Workers Apprenticeship — H65/H70": {
-   "type": "Industry Certification",
-   "group": "cert"
-  },
-  "Iron Workers Apprenticeship — Saturday Classes": {
-   "type": "Industry Certification",
-   "group": "cert"
-  },
   "Iron Workers Apprenticeship — Work Experience": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "Ironworker Apprenticeship — Cranes": {
+  "Iron Workers Apprenticeship: H01": {
+   "type": "Industry Certification",
+   "group": "cert"
+  },
+  "Iron Workers Apprenticeship: H08/H97": {
+   "type": "Industry Certification",
+   "group": "cert"
+  },
+  "Iron Workers Apprenticeship: H15": {
+   "type": "Industry Certification",
+   "group": "cert"
+  },
+  "Iron Workers Apprenticeship: H20": {
+   "type": "Industry Certification",
+   "group": "cert"
+  },
+  "Iron Workers Apprenticeship: H25": {
+   "type": "Industry Certification",
+   "group": "cert"
+  },
+  "Iron Workers Apprenticeship: H28": {
+   "type": "Industry Certification",
+   "group": "cert"
+  },
+  "Iron Workers Apprenticeship: H30": {
+   "type": "Industry Certification",
+   "group": "cert"
+  },
+  "Iron Workers Apprenticeship: H36": {
+   "type": "Industry Certification",
+   "group": "cert"
+  },
+  "Iron Workers Apprenticeship: H40": {
+   "type": "Industry Certification",
+   "group": "cert"
+  },
+  "Iron Workers Apprenticeship: H65/H70": {
+   "type": "Industry Certification",
+   "group": "cert"
+  },
+  "Iron Workers Apprenticeship: Saturday Classes": {
+   "type": "Industry Certification",
+   "group": "cert"
+  },
+  "Ironworker Apprenticeship: Cranes": {
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Ironworker Apprenticeship — Detailing": {
+  "Ironworker Apprenticeship: Detailing": {
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Ironworker Apprenticeship — General Rigging": {
+  "Ironworker Apprenticeship: General Rigging": {
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Ironworker Apprenticeship — Ironworker History": {
+  "Ironworker Apprenticeship: Ironworker History": {
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Ironworker Apprenticeship — Journeyperson": {
+  "Ironworker Apprenticeship: Journeyperson": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Ironworker Apprenticeship — Lead Hazard": {
+  "Ironworker Apprenticeship: Lead Hazard": {
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Ironworker Apprenticeship — Level 1": {
+  "Ironworker Apprenticeship: Level 1": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Ironworker Apprenticeship — Level 2": {
+  "Ironworker Apprenticeship: Level 2": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Ironworker Apprenticeship — Level 3": {
+  "Ironworker Apprenticeship: Level 3": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Ironworker Apprenticeship — Mixed Base": {
+  "Ironworker Apprenticeship: Mixed Base": {
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Ironworker Apprenticeship — OSHA 30 and Extension Review": {
+  "Ironworker Apprenticeship: OSHA 30 and Extension Review": {
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Ironworker Apprenticeship — Post Tensioning 1": {
+  "Ironworker Apprenticeship: Post Tensioning 1": {
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Ironworker Apprenticeship — Post Tensioning 2": {
+  "Ironworker Apprenticeship: Post Tensioning 2": {
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Ironworker Apprenticeship — Reinforcing 2": {
+  "Ironworker Apprenticeship: Reinforcing, Period 1": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Ironworker Apprenticeship: Reinforcing, Period 2": {
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Ironworker Apprenticeship — Reinforcing, Period 1": {
+  "Ironworker Apprenticeship: Reinforcing, Period 3": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Ironworker Apprenticeship — Reinforcing, Period 2": {
+  "Ironworker Apprenticeship: Reinforcing, Period 4": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Ironworker Apprenticeship — Reinforcing, Period 3": {
+  "Ironworker Apprenticeship: Reinforcing, Period 5": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Ironworker Apprenticeship — Reinforcing, Period 4": {
+  "Ironworker Apprenticeship: Reinforcing, Period 6": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Ironworker Apprenticeship — Reinforcing, Period 5": {
+  "Ironworker Apprenticeship: Reinforcing, Period 7": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Ironworker Apprenticeship — Reinforcing, Period 6": {
+  "Ironworker Apprenticeship: Reinforcing, Period 8": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Ironworker Apprenticeship — Reinforcing, Period 7": {
+  "Ironworker Apprenticeship: Structural, Period 1": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Ironworker Apprenticeship — Reinforcing, Period 8": {
+  "Ironworker Apprenticeship: Structural, Period 2": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Ironworker Apprenticeship — Structural, Period 1": {
+  "Ironworker Apprenticeship: Structural, Period 3": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Ironworker Apprenticeship — Structural, Period 2": {
+  "Ironworker Apprenticeship: Structural, Period 4": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Ironworker Apprenticeship — Structural, Period 3": {
+  "Ironworker Apprenticeship: Structural, Period 5": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Ironworker Apprenticeship — Structural, Period 4": {
+  "Ironworker Apprenticeship: Structural, Period 6": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Ironworker Apprenticeship — Structural, Period 5": {
+  "Ironworker Apprenticeship: Structural, Period 7": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Ironworker Apprenticeship — Structural, Period 6": {
+  "Ironworker Apprenticeship: Structural, Period 8": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Ironworker Apprenticeship — Structural, Period 7": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Ironworker Apprenticeship — Structural, Period 8": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Ironworker Apprenticeship — Welding 1": {
+  "Ironworker Apprenticeship: Welding 1": {
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Ironworker Apprenticeship — Welding 2": {
+  "Ironworker Apprenticeship: Welding 2": {
    "type": "Credit By Exam",
    "group": "graded"
   },
@@ -18319,11 +18051,11 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "JST Military Training — Computer Applications": {
+  "JST Military Training: Computer Applications": {
    "type": "Military",
    "group": "cert"
   },
-  "JST Military Training — Introduction to Programming": {
+  "JST Military Training: Introduction to Programming": {
    "type": "Military",
    "group": "cert"
   },
@@ -18419,19 +18151,19 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "LA City Certified Welder — AWS D1.1 FCAW": {
+  "LA City Certified Welder: AWS D1.1 FCAW": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "LA City Certified Welder — AWS D1.1 FCAW-S": {
+  "LA City Certified Welder: AWS D1.1 FCAW-S": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "LA City Certified Welder — AWS D1.1 SMAW": {
+  "LA City Certified Welder: AWS D1.1 SMAW": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "LA City Certified Welder — AWS D1.8 FCAW-S": {
+  "LA City Certified Welder: AWS D1.8 FCAW-S": {
    "type": "Industry Certification",
    "group": "cert"
   },
@@ -18563,35 +18295,35 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Lifting and Bracing Safety — Lifting Awareness": {
+  "Lifting and Bracing Safety: Lifting Awareness": {
    "type": "Portfolio Review",
    "group": "graded"
+  },
+  "Light Duty Hybrid/Electric Vehicle Specialist (ASE L3 Standards)": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Light Duty Hybrid/Electric Vehicle Specialist (ASE L3 standards)": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Light Duty Hybrid/Electric Vehicle Specialist (ASE L3)": {
+  "Light Gage Welding: AWS A": {
+   "type": "Portfolio Review",
+   "group": "graded"
+  },
+  "Light Gage Welding: AWS B": {
+   "type": "Portfolio Review",
+   "group": "graded"
+  },
+  "Light Gage Welding: LAC": {
+   "type": "Portfolio Review",
+   "group": "graded"
+  },
+  "Light Vehicle Diesel Engines (ASE A9 Standards)": {
    "type": "CPL type not recorded",
    "group": ""
-  },
-  "Light Gage Welding — AWS A": {
-   "type": "Portfolio Review",
-   "group": "graded"
-  },
-  "Light Gage Welding — AWS B": {
-   "type": "Portfolio Review",
-   "group": "graded"
-  },
-  "Light Gage Welding — LAC": {
-   "type": "Portfolio Review",
-   "group": "graded"
   },
   "Light Vehicle Diesel Engines (ASE A9 standards)": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Light Vehicle Diesel Engines (ASE A9)": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -18627,7 +18359,7 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "MSSC Certified Production Technician (CPT) — Machinist": {
+  "MSSC Certified Production Technician (CPT): Machinist": {
    "type": "Credit By Exam, Portfolio Review, Industry Certification and Military (mixed)",
    "group": "mixed"
   },
@@ -18675,11 +18407,11 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Manual Drive Train and Axles (ASE A3 standards)": {
+  "Manual Drive Train and Axles (ASE A3 Standards)": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Manual Drive Train and Axles (ASE A3)": {
+  "Manual Drive Train and Axles (ASE A3 standards)": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -18799,11 +18531,11 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Mechanical Systems Design & Evaluation 1": {
+  "Mechanical Systems Design and Evaluation 1": {
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Mechanical Systems Design & Evaluation 2": {
+  "Mechanical Systems Design and Evaluation 2": {
    "type": "Credit By Exam",
    "group": "graded"
   },
@@ -18867,7 +18599,7 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Medical Surgical Nursing — Older Adult": {
+  "Medical Surgical Nursing: Older Adult": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -18947,7 +18679,7 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Microsoft Certified Solutions Associate (MCSA) — Windows Server": {
+  "Microsoft Certified Solutions Associate (MCSA): Windows Server": {
    "type": "Industry Certification",
    "group": "cert"
   },
@@ -18955,13 +18687,9 @@
    "type": "Industry Certification",
    "group": "cert"
   },
-  "Microsoft Certified: Azure Administrator Associate": {
-   "type": "Credit By Exam",
-   "group": "graded"
-  },
   "Microsoft Certified: Azure Administrator Associate (AZ-104)": {
-   "type": "Industry Certification",
-   "group": "cert"
+   "type": "Credit By Exam and Industry Certification (mixed)",
+   "group": "mixed"
   },
   "Microsoft Certified: Azure Fundamentals (AZ-900)": {
    "type": "Industry Certification",
@@ -18987,67 +18715,59 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Microsoft Excel Beginning": {
-   "type": "Credit By Exam",
-   "group": "graded"
-  },
   "Microsoft Office Specialist": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Microsoft Office Specialist (generic)": {
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Microsoft Office Specialist — Access": {
+  "Microsoft Office Specialist: Access": {
    "type": "Credit By Exam, Industry Certification and Military (mixed)",
    "group": "mixed"
   },
-  "Microsoft Office Specialist — Access Expert": {
+  "Microsoft Office Specialist: Access Expert": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "Microsoft Office Specialist — Associate": {
+  "Microsoft Office Specialist: Associate": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Microsoft Office Specialist — Excel": {
+  "Microsoft Office Specialist: Excel": {
    "type": "Credit By Exam, Industry Certification and Military (mixed)",
    "group": "mixed"
   },
-  "Microsoft Office Specialist — Excel Expert": {
+  "Microsoft Office Specialist: Excel Expert": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "Microsoft Office Specialist — Excel Expert and Access Expert (Office 2019)": {
+  "Microsoft Office Specialist: Excel Expert and Access Expert": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "Microsoft Office Specialist — Excel or Excel Expert": {
+  "Microsoft Office Specialist: Excel or Excel Expert": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Microsoft Office Specialist — Expert": {
+  "Microsoft Office Specialist: Expert": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Microsoft Office Specialist — Outlook": {
+  "Microsoft Office Specialist: Outlook": {
    "type": "Credit By Exam and Industry Certification (mixed)",
    "group": "mixed"
   },
-  "Microsoft Office Specialist — PowerPoint": {
+  "Microsoft Office Specialist: PowerPoint": {
    "type": "Credit By Exam and Industry Certification (mixed)",
    "group": "mixed"
   },
-  "Microsoft Office Specialist — Word": {
+  "Microsoft Office Specialist: Word": {
    "type": "Credit By Exam, Industry Certification and Military (mixed)",
    "group": "mixed"
   },
-  "Microsoft Office Specialist — Word Expert": {
+  "Microsoft Office Specialist: Word Expert": {
    "type": "Credit By Exam and Industry Certification (mixed)",
    "group": "mixed"
   },
-  "Microsoft Office Specialist — Word or Word Expert": {
+  "Microsoft Office Specialist: Word or Word Expert": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -19064,18 +18784,10 @@
    "group": "cert"
   },
   "Microsoft Word 1": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Microsoft Word 2": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Microsoft Word Beginning": {
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Microsoft Word Intermediate": {
+  "Microsoft Word 2": {
    "type": "Credit By Exam",
    "group": "graded"
   },
@@ -19111,19 +18823,19 @@
    "type": "Military",
    "group": "cert"
   },
-  "Military Tactical Wheeled Vehicle – Chassis (ASE MIL4)": {
+  "Military Tactical Wheeled Vehicle: Chassis (ASE MIL4)": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Military Tactical Wheeled Vehicle – Drive Train (ASE MIL3)": {
+  "Military Tactical Wheeled Vehicle: Drive Train (ASE MIL3)": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Military Tactical Wheeled Vehicle – Electrical/Electronic Systems (ASE MIL6)": {
+  "Military Tactical Wheeled Vehicle: Electrical/Electronic Systems (ASE MIL6)": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Military Tactical Wheeled Vehicle – Heating, Ventilation and Air Conditioning (ASE MIL7)": {
+  "Military Tactical Wheeled Vehicle: Heating, Ventilation and Air Conditioning (ASE MIL7)": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -19211,7 +18923,7 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Museum & Gallery Techniques": {
+  "Museum and Gallery Techniques": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -19427,10 +19139,6 @@
    "type": "Industry Certification",
    "group": "cert"
   },
-  "NCCER Welding Level 2 Certification": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
   "NCCER Welding Level 3": {
    "type": "Industry Certification",
    "group": "cert"
@@ -19443,27 +19151,23 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "NWCG S-190 — Introduction to Wildland Fire Behavior": {
+  "NWCG S-339: Division/Group Supervisor (All-Risk)": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "NWCG S-339 — Division/Group Supervisor (All-Risk)": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "NWCG Wildland Fire Certifications (S-110 / IS-700 / IS-800 / P-101 / FI-110 / ICS-300 bundle)": {
+  "NWCG Wildland Fire Certifications (S-110 IS-700/IS-800/P-101/FI-110/ICS-300 Bundle)": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "NWCG Wildland Fire Certifications (S-130 / S-219 / S-230 / S-231 / S-270 bundle)": {
+  "NWCG Wildland Fire Certifications (S-130/S-219/S-230/S-231/S-270 Bundle)": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "NWCG Wildland Fire Certifications (S-130/S-230/S-231/S-270)": {
+  "NWCG Wildland Fire Certifications (S-130/S-230/S-231/S-270 Bundle)": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "NWCG Wildland Fire Certifications (S-190 / S-290 / ICS-100 / ICS-700 bundle)": {
+  "NWCG Wildland Fire Certifications (S-190/S-290/ICS-100/ICS-700 Bundle)": {
    "type": "Industry Certification",
    "group": "cert"
   },
@@ -19483,7 +19187,7 @@
    "type": "Portfolio Review",
    "group": "graded"
   },
-  "Networking Essentials (JST Military Credit)": {
+  "Networking Essentials": {
    "type": "Military",
    "group": "cert"
   },
@@ -19531,7 +19235,7 @@
    "type": "Portfolio Review and Industry Certification (mixed)",
    "group": "mixed"
   },
-  "Nondestructive Testing Technician Apprenticeship — Journeyperson": {
+  "Nondestructive Testing Technician Apprenticeship: Journeyperson": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -19560,8 +19264,8 @@
    "group": ""
   },
   "Nursing Fundamentals": {
-   "type": "CPL type not recorded",
-   "group": ""
+   "type": "Credit By Exam",
+   "group": "graded"
   },
   "Nursing Pharmacology": {
    "type": "CPL type not recorded",
@@ -19619,7 +19323,7 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "OSHA 035 — General Industry Outreach (30-hour)": {
+  "OSHA 035: General Industry Outreach (30-hour)": {
    "type": "Industry Certification",
    "group": "cert"
   },
@@ -19627,35 +19331,31 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "OSHA 10 — Outreach (10-hour)": {
-   "type": "Standardized Assessment",
-   "group": "cert"
-  },
   "OSHA 10-hour Construction Training Course": {
    "type": "Industry Certification",
+   "group": "cert"
+  },
+  "OSHA 10: Outreach (10-hour)": {
+   "type": "Standardized Assessment",
    "group": "cert"
   },
   "OSHA 30 Card": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "OSHA 30 — Construction Industry Outreach (30-hour)": {
+  "OSHA 30: Construction Industry Outreach (30-hour)": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "OSHA 30 — General Industry": {
+  "OSHA 30: General Industry": {
    "type": "Portfolio Review and Industry Certification (mixed)",
    "group": "mixed"
   },
-  "OSHA 30 — Outreach (30-hour)": {
+  "OSHA 30: Outreach (30-hour)": {
    "type": "Standardized Assessment",
    "group": "cert"
   },
   "OSHA Safety Training": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "OSHA Safety Training (generic)": {
    "type": "Credit By Exam",
    "group": "graded"
   },
@@ -19695,7 +19395,7 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Open Water Rescuer — Basic": {
+  "Open Water Rescuer: Basic": {
    "type": "Industry Certification",
    "group": "cert"
   },
@@ -19787,7 +19487,7 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "PCAP — Certified Associate in Python Programming": {
+  "PCAP: Certified Associate in Python Programming": {
    "type": "Industry Certification",
    "group": "cert"
   },
@@ -19818,10 +19518,6 @@
   "POST Basic Academy": {
    "type": "Industry Certification",
    "group": "cert"
-  },
-  "PSYC C1000: Introduction to Psychology": {
-   "type": "CPL type not recorded",
-   "group": ""
   },
   "Painting 2": {
    "type": "CPL type not recorded",
@@ -19919,7 +19615,7 @@
    "type": "Credit By Exam, Portfolio Review and Industry Certification (mixed)",
    "group": "mixed"
   },
-  "Payroll 101 — Foundations of Payroll Certificate": {
+  "Payroll 101: Foundations of Payroll Certificate": {
    "type": "Industry Certification",
    "group": "cert"
   },
@@ -19956,11 +19652,7 @@
    "group": "graded"
   },
   "Personal Health and Wellness": {
-   "type": "Industry Certification",
-   "group": "cert"
-  },
-  "Personal Health and Wellness (Military)": {
-   "type": "Military",
+   "type": "Industry Certification and Military (mixed)",
    "group": "cert"
   },
   "Personal Trainer": {
@@ -19968,10 +19660,6 @@
    "group": ""
   },
   "Personal Training": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Personal Training Certification": {
    "type": "Industry Certification",
    "group": "cert"
   },
@@ -20147,19 +19835,19 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Plumbers and Pipefitters Welder Apprenticeship — Journeyperson": {
+  "Plumbers and Pipefitters Welder Apprenticeship: Journeyperson": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Plumbers and Pipefitters Welder Apprenticeship — Level 2": {
+  "Plumbers and Pipefitters Welder Apprenticeship: Level 2": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Plumbers and Pipefitters Welder Apprenticeship — Level 3": {
+  "Plumbers and Pipefitters Welder Apprenticeship: Level 3": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Plumbers and Pipefitters Welder Apprenticeship — Level 4": {
+  "Plumbers and Pipefitters Welder Apprenticeship: Level 4": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -20223,7 +19911,7 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Practical PC & Career Technologies": {
+  "Practical PC and Career Technologies": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -20291,13 +19979,9 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Principles & Practices of Teaching Young Children": {
+  "Principles and Practices of Teaching Young Children": {
    "type": "CPL type not recorded",
    "group": ""
-  },
-  "Principles & Procedures of the Justice System (Administration of Justice 4)": {
-   "type": "Credit By Exam",
-   "group": "graded"
   },
   "Principles and Procedures of the Criminal Justice System": {
    "type": "Credit By Exam",
@@ -20306,6 +19990,10 @@
   "Principles and Procedures of the Justice System": {
    "type": "Credit By Exam, Portfolio Review and Industry Certification (mixed)",
    "group": "mixed"
+  },
+  "Principles and Procedures of the Justice System (Administration of Justice 4)": {
+   "type": "Credit By Exam",
+   "group": "graded"
   },
   "Principles of Automotive Technology": {
    "type": "Credit By Exam",
@@ -20359,11 +20047,15 @@
    "type": "Portfolio Review",
    "group": "graded"
   },
-  "Principles of Management": {
+  "Principles of Macroeconomics": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Principles of Management Leadership": {
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Principles of Management Leadership": {
+  "Principles of Microeconomics": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -20403,19 +20095,19 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Print Reading — Digital Application Advanced": {
+  "Print Reading: Digital Application Advanced": {
    "type": "Portfolio Review",
    "group": "graded"
   },
-  "Print Reading — Digital Planning Advanced": {
+  "Print Reading: Digital Planning Advanced": {
    "type": "Portfolio Review",
    "group": "graded"
   },
-  "Print Reading — Specifications": {
+  "Print Reading: Specifications": {
    "type": "Portfolio Review",
    "group": "graded"
   },
-  "Print Reading — Symbols": {
+  "Print Reading: Symbols": {
    "type": "Portfolio Review",
    "group": "graded"
   },
@@ -20444,10 +20136,6 @@
    "group": "graded"
   },
   "Private Pilot 2 Simulation Lab": {
-   "type": "Portfolio Review",
-   "group": "graded"
-  },
-  "Private Pilot Certificate": {
    "type": "Portfolio Review",
    "group": "graded"
   },
@@ -20555,9 +20243,9 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Public Speaking (COMM C1000)": {
-   "type": "Portfolio Review",
-   "group": "graded"
+  "Public Speaking": {
+   "type": "Portfolio Review, Industry Certification and Military (mixed)",
+   "group": "mixed"
   },
   "Python Programming Fundamentals": {
    "type": "Credit By Exam",
@@ -20695,21 +20383,9 @@
    "type": "Portfolio Review",
    "group": "graded"
   },
-  "Remote Sensing & Digital Image Processing": {
+  "Remote Sensing and Digital Image Processing": {
    "type": "Portfolio Review",
    "group": "graded"
-  },
-  "Report Writing": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Report Writing for Peace Officers": {
-   "type": "Credit By Exam",
-   "group": "graded"
-  },
-  "Report Writing for Public Safety Personnel": {
-   "type": "CPL type not recorded",
-   "group": ""
   },
   "Rescue Boat Operations": {
    "type": "CPL type not recorded",
@@ -20727,7 +20403,7 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Research Methods & Statistics in Criminal Justice": {
+  "Research Methods and Statistics in Criminal Justice": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -20752,10 +20428,6 @@
    "group": "graded"
   },
   "Residential Electrical Apprenticeship": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "Residential Electrician Certification": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -20815,7 +20487,7 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Retail Operations Specialist Apprenticeship — Journeyperson": {
+  "Retail Operations Specialist Apprenticeship: Journeyperson": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -20871,39 +20543,19 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "S-130 — Firefighter Training": {
+  "S-130: Firefighter Training": {
    "type": "CPL type not recorded",
    "group": ""
-  },
-  "S-190 Introduction to Wildland Fire Behavior": {
-   "type": "Industry Certification",
-   "group": "cert"
   },
   "S-211 Portable Pumps and Water Use": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "S-290 — Intermediate Wildland Fire Behavior": {
-   "type": "Industry Certification",
-   "group": "cert"
-  },
   "S-404 Safety Officer": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "SFT Company Officer 2A": {
-   "type": "Industry Certification",
-   "group": "cert"
-  },
   "SFT Fire Inspector 1B and 1C": {
-   "type": "Industry Certification",
-   "group": "cert"
-  },
-  "SFT Fire Inspector 1C": {
-   "type": "Industry Certification",
-   "group": "cert"
-  },
-  "SFT Fire Inspector 1D": {
    "type": "Industry Certification",
    "group": "cert"
   },
@@ -20911,27 +20563,23 @@
    "type": "Industry Certification",
    "group": "cert"
   },
-  "SFT Firefighter 2": {
-   "type": "Industry Certification",
-   "group": "cert"
-  },
   "SIC Solution Summit Certification": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "SMART Sheet Metal Apprenticeship — Year 1": {
+  "SMART Sheet Metal Apprenticeship: Year 1": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "SMART Sheet Metal Apprenticeship — Year 2": {
+  "SMART Sheet Metal Apprenticeship: Year 2": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "SMART Sheet Metal Apprenticeship — Year 3": {
+  "SMART Sheet Metal Apprenticeship: Year 3": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "SMART Sheet Metal Apprenticeship — Year 4": {
+  "SMART Sheet Metal Apprenticeship: Year 4": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -21015,7 +20663,7 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Sheet Metal Air Conditioning Mechanic Apprenticeship — Journeyperson": {
+  "Sheet Metal Air Conditioning Mechanic Apprenticeship: Journeyperson": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -21023,43 +20671,43 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Sheet Metal Apprenticeship — Journeyperson": {
+  "Sheet Metal Apprenticeship: Journeyperson": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Sheet Metal Apprenticeship — Year 1": {
+  "Sheet Metal Apprenticeship: Year 1": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Sheet Metal Apprenticeship — Year 2": {
+  "Sheet Metal Apprenticeship: Year 2": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Sheet Metal Apprenticeship — Year 3": {
+  "Sheet Metal Apprenticeship: Year 3": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Sheet Metal Apprenticeship — Year 4": {
+  "Sheet Metal Apprenticeship: Year 4": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Sheet Metal Service Technician Apprenticeship — Journeyperson": {
+  "Sheet Metal Service Technician Apprenticeship: Journeyperson": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Sheet Metal Service Technician Apprenticeship — Year 1": {
+  "Sheet Metal Service Technician Apprenticeship: Year 1": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Sheet Metal Service Technician Apprenticeship — Year 2": {
+  "Sheet Metal Service Technician Apprenticeship: Year 2": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Sheet Metal Service Technician Apprenticeship — Year 3": {
+  "Sheet Metal Service Technician Apprenticeship: Year 3": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Sheet Metal Service Technician Apprenticeship — Year 4": {
+  "Sheet Metal Service Technician Apprenticeship: Year 4": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -21159,10 +20807,6 @@
    "type": "Portfolio Review",
    "group": "graded"
   },
-  "Solid Modeling, Assemblies and Two Dimensional (2D) Drawings": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
   "Solid Surface Material, Fabrication, and Installation": {
    "type": "Industry Certification",
    "group": "cert"
@@ -21175,17 +20819,21 @@
    "type": "Portfolio Review",
    "group": "graded"
   },
-  "Solidworks Advanced Solid Modeling": {
+  "SolidWorks Modeling 1": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Solidworks Intermediate Solid Modeling": {
+  "SolidWorks Modeling 2": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Sound and Communication Systems Installer Apprenticeship": {
-   "type": "Portfolio Review",
-   "group": "graded"
+  "SolidWorks Modeling 3": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "SolidWorks Modeling, Assemblies, and 2D Drawings": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Spanish": {
    "type": "Credit By Exam",
@@ -21403,10 +21051,6 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Survey of Anatomy and Physiology": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
   "Survey of Art from Prehistory to the Medieval Era": {
    "type": "Credit By Exam",
    "group": "graded"
@@ -21439,13 +21083,9 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Suspension and Steering (ASE A4 standards)": {
+  "Suspension and Steering (ASE A4 Standards)": {
    "type": "Credit By Exam",
    "group": "graded"
-  },
-  "Suspension and Steering (ASE A4)": {
-   "type": "CPL type not recorded",
-   "group": ""
   },
   "Sustainable Construction, Building Performance, and the Environment": {
    "type": "Credit By Exam",
@@ -21463,11 +21103,11 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Swiftwater & Flood Rescue Operations (NFPA 1670)": {
+  "Swiftwater Rescue Technician 1": {
    "type": "Industry Certification",
    "group": "cert"
   },
-  "Swiftwater Rescue Technician 1": {
+  "Swiftwater and Flood Rescue Operations (NFPA 1670)": {
    "type": "Industry Certification",
    "group": "cert"
   },
@@ -21515,11 +21155,11 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Tax Accounting — Business Entities": {
+  "Tax Accounting: Business Entities": {
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Tax Accounting — Individuals": {
+  "Tax Accounting: Individuals": {
    "type": "Credit By Exam",
    "group": "graded"
   },
@@ -21543,7 +21183,7 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Tech of Smartphones & Mobile": {
+  "Tech of Smartphones and Mobile": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -21579,7 +21219,7 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Test, Adjust and Balance (TAB) Technician Apprenticeship — Journeyperson": {
+  "Test, Adjust and Balance (TAB) Technician Apprenticeship: Journeyperson": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -21603,7 +21243,7 @@
    "type": "Portfolio Review",
    "group": "graded"
   },
-  "Theatre Design — Lighting": {
+  "Theatre Design: Lighting": {
    "type": "Credit By Exam",
    "group": "graded"
   },
@@ -21615,7 +21255,7 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Theatre Practicum — Technical Theatre in Production": {
+  "Theatre Practicum: Technical Theatre in Production": {
    "type": "Credit By Exam",
    "group": "graded"
   },
@@ -21643,11 +21283,11 @@
    "type": "Industry Certification",
    "group": "cert"
   },
-  "Tool and Equipment Applications — Emergency Response Procedures": {
+  "Tool and Equipment Applications: Emergency Response Procedures": {
    "type": "Portfolio Review",
    "group": "graded"
   },
-  "Tool and Equipment Applications — Fall Protection": {
+  "Tool and Equipment Applications: Fall Protection": {
    "type": "Portfolio Review",
    "group": "graded"
   },
@@ -21771,47 +21411,47 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "UA Air Conditioning and Refrigeration Apprenticeship — Year 1": {
+  "UA Air Conditioning and Refrigeration Apprenticeship: Year 1": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "UA Air Conditioning and Refrigeration Apprenticeship — Year 2": {
+  "UA Air Conditioning and Refrigeration Apprenticeship: Year 2": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "UA Air Conditioning and Refrigeration Apprenticeship — Year 3": {
+  "UA Air Conditioning and Refrigeration Apprenticeship: Year 3": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "UA Air Conditioning and Refrigeration Apprenticeship — Year 4": {
+  "UA Air Conditioning and Refrigeration Apprenticeship: Year 4": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "UA Air Conditioning and Refrigeration Apprenticeship — Year 5": {
+  "UA Air Conditioning and Refrigeration Apprenticeship: Year 5": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "UA Air Conditioning and Refrigeration Service Technician Apprenticeship — Journeyperson": {
+  "UA Air Conditioning and Refrigeration Service Technician Apprenticeship: Journeyperson": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "UA Air Conditioning and Refrigeration Technology Apprenticeship — Year 1": {
+  "UA Air Conditioning and Refrigeration Technology Apprenticeship: Year 1": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "UA Air Conditioning and Refrigeration Technology Apprenticeship — Year 2": {
+  "UA Air Conditioning and Refrigeration Technology Apprenticeship: Year 2": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "UA Air Conditioning and Refrigeration Technology Apprenticeship — Year 3": {
+  "UA Air Conditioning and Refrigeration Technology Apprenticeship: Year 3": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "UA Air Conditioning and Refrigeration Technology Apprenticeship — Year 4": {
+  "UA Air Conditioning and Refrigeration Technology Apprenticeship: Year 4": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "UA Air Conditioning and Refrigeration Technology Apprenticeship — Year 5": {
+  "UA Air Conditioning and Refrigeration Technology Apprenticeship: Year 5": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -21859,10 +21499,6 @@
    "type": "Industry Certification",
    "group": "cert"
   },
-  "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 150": {
-   "type": "Industry Certification",
-   "group": "cert"
-  },
   "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 151": {
    "type": "Industry Certification",
    "group": "cert"
@@ -21907,115 +21543,119 @@
    "type": "Industry Certification",
    "group": "cert"
   },
-  "UA Plumbers and Pipefitters Apprenticeship — Journeyperson": {
+  "UA Local 342 Plumbers and Pipefitters Apprenticeship: SHME 150": {
+   "type": "Industry Certification",
+   "group": "cert"
+  },
+  "UA Plumbers and Pipefitters Apprenticeship: Journeyperson": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "UA Plumbers and Pipefitters Apprenticeship — Level 1": {
+  "UA Plumbers and Pipefitters Apprenticeship: Level 1": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "UA Plumbers and Pipefitters Apprenticeship — Level 2": {
+  "UA Plumbers and Pipefitters Apprenticeship: Level 2": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "UA Plumbers and Pipefitters Apprenticeship — Level 3": {
+  "UA Plumbers and Pipefitters Apprenticeship: Level 3": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "UA Plumbers and Pipefitters Apprenticeship — Level 4": {
+  "UA Plumbers and Pipefitters Apprenticeship: Level 4": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "UA Plumbers and Pipefitters Apprenticeship — Year 1": {
+  "UA Plumbers and Pipefitters Apprenticeship: Year 1": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "UA Plumbing Technology Apprenticeship — Journeyperson": {
+  "UA Plumbing Technology Apprenticeship: Journeyperson": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "UA Plumbing Technology Apprenticeship — Year 1": {
+  "UA Plumbing Technology Apprenticeship: Year 1": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "UA Plumbing Technology Apprenticeship — Year 2": {
+  "UA Plumbing Technology Apprenticeship: Year 2": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "UA Plumbing Technology Apprenticeship — Year 3": {
+  "UA Plumbing Technology Apprenticeship: Year 3": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "UA Plumbing Technology Apprenticeship — Year 4": {
+  "UA Plumbing Technology Apprenticeship: Year 4": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "UA Refrigeration Service Technician Apprenticeship — Journeyperson": {
+  "UA Refrigeration Service Technician Apprenticeship: Journeyperson": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "UA Refrigeration Service Technician Apprenticeship — Level 1": {
+  "UA Refrigeration Service Technician Apprenticeship: Level 1": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "UA Refrigeration Service Technician Apprenticeship — Level 2": {
+  "UA Refrigeration Service Technician Apprenticeship: Level 2": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "UA Refrigeration Service Technician Apprenticeship — Level 3": {
+  "UA Refrigeration Service Technician Apprenticeship: Level 3": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "UA Refrigeration Service Technician Apprenticeship — Level 4": {
+  "UA Refrigeration Service Technician Apprenticeship: Level 4": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "UA Residential Plumbing Apprenticeship — Journeyperson": {
+  "UA Residential Plumbing Apprenticeship: Journeyperson": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "UA Steamfitter Apprenticeship — Journeyperson": {
+  "UA Steamfitter Apprenticeship: Journeyperson": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "UA Steamfitter Apprenticeship — Level 1": {
+  "UA Steamfitter Apprenticeship: Level 1": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "UA Steamfitter Apprenticeship — Level 2": {
+  "UA Steamfitter Apprenticeship: Level 2": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "UA Steamfitter Apprenticeship — Level 3": {
+  "UA Steamfitter Apprenticeship: Level 3": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "UA Steamfitter Apprenticeship — Level 4": {
+  "UA Steamfitter Apprenticeship: Level 4": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "UA Steamfitter and Pipefitter Apprenticeship — Year 4": {
+  "UA Steamfitter and Pipefitter Apprenticeship: Year 4": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "UA Steamfitting and Pipefitting Technology Apprenticeship — Journeyperson": {
+  "UA Steamfitting and Pipefitting Technology Apprenticeship: Journeyperson": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "UA Steamfitting and Pipefitting Technology Apprenticeship — Year 1": {
+  "UA Steamfitting and Pipefitting Technology Apprenticeship: Year 1": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "UA Steamfitting and Pipefitting Technology Apprenticeship — Year 2": {
+  "UA Steamfitting and Pipefitting Technology Apprenticeship: Year 2": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "UA Steamfitting and Pipefitting Technology Apprenticeship — Year 3": {
+  "UA Steamfitting and Pipefitting Technology Apprenticeship: Year 3": {
    "type": "CPL type not recorded",
    "group": ""
   },
-  "UA Welder Apprenticeship — Level 1": {
+  "UA Welder Apprenticeship: Level 1": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -22052,8 +21692,8 @@
    "group": ""
   },
   "United States History to 1877": {
-   "type": "CPL type not recorded",
-   "group": ""
+   "type": "Credit By Exam and Standardized Assessment (mixed)",
+   "group": "mixed"
   },
   "Unity Certified Professional: Programmer": {
    "type": "CPL type not recorded",
@@ -22091,11 +21731,11 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Veterinary Assistance & Nursing: Emergency Procedures": {
+  "Veterinary Assistance and Nursing: Animal Handling": {
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Veterinary Assistance and Nursing: Animal Handling": {
+  "Veterinary Assistance and Nursing: Emergency Procedures": {
    "type": "Credit By Exam",
    "group": "graded"
   },
@@ -22151,7 +21791,7 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Virtual Lab School — Child Development": {
+  "Virtual Lab School: Child Development": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -22423,10 +22063,6 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Welding Level 1": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
   "Welding Theory 1": {
    "type": "Other",
    "group": "cert"
@@ -22454,14 +22090,6 @@
   "Wheel Alignment, Chassis Dynamics, ADAS": {
    "type": "Credit By Exam",
    "group": "graded"
-  },
-  "Wildland Fire Behavior (S-190)": {
-   "type": "Credit By Exam",
-   "group": "graded"
-  },
-  "Wildland Fire Certifications (C-190, C-290, ICS-100, ICS-700)": {
-   "type": "Industry Certification",
-   "group": "cert"
   },
   "Wildland Fire Chainsaws (S-212)": {
    "type": "Industry Certification",
@@ -22539,7 +22167,7 @@
    "type": "Portfolio Review",
    "group": "graded"
   },
-  "Work-Based Learning — Computer Information Systems": {
+  "Work-Based Learning: Computer Information Systems": {
    "type": "Portfolio Review",
    "group": "graded"
   },
@@ -22584,10 +22212,6 @@
    "group": "cert"
   },
   "Zumba 1": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
-  "mergency Medical Technician-Paramedic-Didactic": {
    "type": "CPL type not recorded",
    "group": ""
   }
