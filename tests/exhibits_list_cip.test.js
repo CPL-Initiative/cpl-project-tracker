@@ -98,6 +98,6 @@ function read(t) {
 
   let fail = 0;
   results.forEach(([n, ok, why]) => { console.log((ok ? "ok   " : "FAIL ") + n + (ok || !why ? "" : "  -- " + why)); if (!ok) fail++; });
-  console.log("\n" + results.length + " checks, " + fail + " failed");
+  console.log("\n" + (results.length - fail) + "/" + results.length + " checks passed");
   process.exit(fail ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });
