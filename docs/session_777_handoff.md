@@ -122,6 +122,8 @@ Dec 5 on f4fd8b3c6, the head COBIx cleared; it carries the cert-link builder fix
 titles through credential_aliases; 278 links, none lost) and the two acknowledged returned titles. Drop it from the
 queue. Main's one open red is what #4216 (fixes-main, 39047b67) fixes: the Automotive issuer call is now a recorded
 decision (Summit, the later of two map@rccd.edu saves) in plain words. **S777 item 1:** when #4216's `test` passes in
-full mode, post the Ready line; #4213 (cleared on 28e1eefc) merges once main is green. Not refreshed at the emergency:
+full mode, post the Ready line (COBIx: No blockers on 39047b67; after it merges, a small PR rewords
+kb/status/exhibit.json's answer `by` as the reason: "SkyPotoroo (S776): the later of two saves by the same reviewer
+stands", since no "newer-save rule" is recorded); #4213 (cleared on 28e1eefc) merges once main is green. Not refreshed at the emergency:
 INDEX, To-Do feed, lessons. The S776 KB note should gain: "fix the generator (a hand table keyed by title), not only
 the test." The vault note is merged (CPLBrain #916). S777 takes over the post-CER check (the 08:20Z one was canceled).
