@@ -87,6 +87,20 @@ jobs:
           node-version: '20'
       - run: npm install --no-save --ignore-scripts
 
+      # The M-ID readiness count (kb/_mid_readiness.py) is built here after each merge, so a COR wave PR that adds reads
+      # never commits it (COBIx relay, 2026-12-05). It reads the noncredit categories from an .xlsx, so openpyxl, pinned
+      # as mid-outcomes-compare.yml pins it. A changed file is staged here and rides the commit below; a lost push
+      # resets to the new main, and the next merge rebuilds it.
+      - name: Install openpyxl
+        run: pip install openpyxl==3.1.5
+      - name: Rebuild the M-ID readiness count when it is behind this tree
+        run: |
+          set -euo pipefail
+          if ! python3 kb/_mid_readiness.py --check >/dev/null 2>&1; then
+            python3 kb/_mid_readiness.py >/dev/null || { echo "::error::kb/_mid_readiness.py failed"; exit 1; }
+            git add kb/status/mid_readiness.json
+          fi
+
       - name: Rebuild the Commons data from this tree and commit it when it changed
         env:
           GH_TOKEN: ${{ github.token }}

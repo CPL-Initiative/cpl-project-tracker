@@ -60,7 +60,6 @@ srun "status: held_subject_codes.json"            "python3 kb/_held_subject_code
 srun "status: noncredit_categories.json"          "python3 kb/_build_noncredit_categories.py --check"
 srun "status: noncredit_subject_titles.json"      "python3 kb/_build_noncredit_subject_titles.py --check"
 srun "status: local_subject_recommendations.json" "python3 kb/_build_local_subject_recommendations.py --check"
-srun "status: mid_readiness.json"                 "python3 kb/_mid_readiness.py --check"
 srun "status: outline_hunt.json"                  "python3 kb/_outline_hunt.py --check"
 srun "status: collected_first_listed.json"       "python3 kb/_collected_first_listed.py --check"
 srun "status: statewide_subject_codes.json"       "python3 kb/_statewide_subject_codes.py --check"
@@ -92,6 +91,10 @@ report "status: commons_data.json"   "python3 kb/_build_commons_data_status.py -
 # after each merge. A PR leaves the file as main has it; the guard at the top fails one that does not.
 report "status: collect_hunts.json"   "python3 kb/_collect_hunts.py --check" \
   "behind this tree (notice only: the main job rebuilds it after each merge; do not commit it)"
+# The M-ID readiness count is main's to build too (COBIx relay, 2026-12-05): it counts the course outcome reads, so every
+# COR wave PR that adds reads would otherwise have to commit it. commons-data-main.yml rebuilds it after each merge.
+report "status: mid_readiness.json"  "python3 kb/_mid_readiness.py --check" \
+  "behind this tree (notice only: the main job rebuilds it after each merge; a wave PR need not commit it)"
 run "re-mint blast radius"    "python3 kb/_build_remint_blast_radius.py --check"
 run "docs corpus lint"        "python3 tests/docs_audit_test.py"
 run "docs index builder"      "python3 tests/docs_index_build_test.py"
