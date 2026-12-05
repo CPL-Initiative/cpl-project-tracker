@@ -3168,12 +3168,13 @@ jobs:
           python3 tests/funding_cr_backlog_test.py
           python3 tests/funding_portal_applied_test.py
           test_group_end
-      - name: Credential renames (both standards plans, the row-move receipt, re-analysis checks)
+      - name: Credential renames (both standards plans, the exhibit common titles plan, the row-move receipt, re-analysis checks)
         if: matrix.shard == 4
         run: |
           source scripts/test_group.sh
           python3 tests/standards_ruled_renames_test.py
           python3 tests/standards_2_ruled_renames_test.py
+          python3 tests/exhibit_common_titles_plan_test.py
           python3 tests/cred_rename_row_move_receipt_test.py
           python3 tests/exhibit_reanalysis_checks_test.py
           test_group_end
