@@ -249,3 +249,52 @@ Skipped: lane files (no lane's state changed), INDEX, the To-Do feed, lessons.
 **Let go.** This firing held no subscription, check-in or artifact watch.
 
 Mode: single (0 programs due, 0 found pages, 1 outline host held to one run a night, 1 open PR). Serving model: not measured: no get_session; configured: Fable 5.2, medium. Cost: ~$12 + $0 paid reads; 09:12-10:45 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: none (#4213 @ 28e1eefc is cleared; the merge workflow holds it). Hunt rows added: 0 (2 rewritten).
+
+### The 12:12Z firing (S776n)
+
+The first firing under the queue lock (#4220): it took `claude/queue-lock` at 12:12Z and released it at the end. The
+lock name reads `S777n 2026-12-05T12:12Z`, written before this firing had read who holds the number; the run is S776n.
+No session was live (the last PR update was 11:16Z, no run in flight) and no PR was open. Today's dashboard run was
+already good (47472581580), so none was dispatched.
+
+**Mode: one session.** Work due at the start: 0 programs due for a read, 0 found pages, the lookup's colleges not
+counted, 1 outline load owed (the Riverside district's sister-college rows, #4218's load step), 1 outline host ready
+for a full read and held (Reedley, 722 pages: its trial was tonight's run on that host), 0 open PRs. No two lanes had
+25 programs due.
+
+**The sister-college rows are live (#4221, run 47518688988).** #4218 merged at 11:02Z with its load not started. This
+firing read the whole #4218 thread, ran the standing test (28 of 28) and the dry run on `main` (6,760 rows, 1,572
+flagged, the figure COBIx named), read the table (90,193 rows, 0 flagged), then pushed `kb/course_outcomes/.load`
+(`host=rccd`) on `claude/s776n-rccd-sister-load`. The load posted 6,760 and inserted 1,563; live after, `course_outcomes`
+91,756 and 1,556 rows flagged `listed_by_sister_college` (Moreno Valley 409 SLO and 409 objective, Norco 339 and 323,
+Riverside City 38 and 38). The difference from the dry run is explained row by row on the receipt's `verified_live`
+block: 16 flagged SLO rows were kept because the college already held the same block, unflagged, from October's read
+38318152644 (Moreno Valley's CIS 834 to 839 among them), and 7 inserted rows carry no flag, the November read's own
+SLO blocks under the colleges the outline prints (a second version at BIO 19 and Norco CRP 477C; a first SLO row at
+Norco ACC 40 and ACC 68 and Moreno Valley GEG 5). Undo: the receipt's `rollback` line. `test` passed; the PR is out
+of draft with its Ready line on 23794843b374f872a7c4c8fb051a296034d42b46.
+
+**For the next firing:** read the three colleges' gap from the helper once `main` has rebuilt the Commons data after
+#4221 merges; about 137 should remain (`hunt-courses-rccd-renamed-subject-codes`, recheck 2026-12-08). Two SLO
+versions at one course (BIO 19) is the table's design; whether a view shows the newer one is a Commons display check.
+
+**Standing requests read, none new:** no to-do marked done since 2026-12-04; the Library's two requested briefs and
+three revise requests and the one Exhibits-tab rule request (2026-11-19) are the ones earlier handoffs carry.
+
+**Not reached:** Reedley's full read and Santiago Canyon's eLumen guest trial (the next nightly's: one run a host and
+one preparation run a night), the lookup-takes-the-pin PR (recheck 2026-12-08), rereads by district, steps 6 to 10,
+items 1b and 3 to 7 above.
+
+| Hunt row | What changed | Owner | Recheck |
+|---|---|---|---|
+| `hunt-courses-rccd-gap-after-two-complete-reads` (rewritten) | The load is live; it stays until the live count shows the gap near 137 | The CPL queue (nightly) | 2026-12-06 |
+
+**Counts (live, 12:20Z):** `program_requirement_records` 19,267 (not moved); `course_outcomes` 91,756 (up 1,563).
+
+**Light checkpoint.** Done: the docs lint, this subsection, one `cpl_memory` row (`m-collection-s776n-3`), the hunt
+row, the vault note. Skipped: lane files (the load's state is in the hunt row, the receipt and memory; the harvest
+lane is over its size and gains nothing new to ask for), INDEX, the To-Do feed, lessons.
+
+**Let go.** This firing held no PR subscription, check-in or artifact watch. The queue lock is released.
+
+Mode: single (0 programs due, 0 found pages, 1 outline load owed, 1 outline host held to one run a night, 0 open PRs). Serving model: not measured: no get_session; configured: Fable 5.2, medium. Cost: ~$8 + $0 paid reads; 12:12-13:05 UTC. Collected: 1,563/0 rows; outline rows 1,563. Substantive PRs merged: 0. Waiting on COBIx: #4221 @ 23794843b374f872a7c4c8fb051a296034d42b46. Hunt rows added: 0 (1 rewritten).
