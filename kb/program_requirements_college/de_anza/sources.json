@@ -726,11 +726,13 @@
     "title": 1.0,
     "section": "aa",
     "section_line": "associate in arts (a.a.) degree child development",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 29,
-  "text_chars": 15804
+  "text_chars": 15804,
+  "text_truncated": false
  },
  {
   "control_number": "05996",
@@ -906,7 +908,7 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.938,
+  "coverage": 0.953,
   "codes_found": [
    "ARTS1A",
    "FTV1",
@@ -958,6 +960,7 @@
    "FTV70A",
    "FTV71J",
    "FTV74",
+   "FTV75G",
    "FTV78W",
    "FTV78X",
    "FTV92",
@@ -979,11 +982,13 @@
     "title": 1.0,
     "section": "aa",
     "section_line": "associate in arts (a.a.) degree film/tv: production",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 64,
-  "text_chars": 7042
+  "text_chars": 7042,
+  "text_truncated": false
  },
  {
   "control_number": "07091",
@@ -1052,11 +1057,13 @@
     "title": 1.0,
     "section": "aa",
     "section_line": "associate in arts (a.a.) degree environmental resource management and pollution prevention",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 16,
-  "text_chars": 5172
+  "text_chars": 5172,
+  "text_truncated": false
  },
  {
   "control_number": "07101",
@@ -1262,7 +1269,7 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.957,
+  "coverage": 1.0,
   "codes_found": [
    "ARTS10A",
    "ARTS12",
@@ -1303,6 +1310,8 @@
    "FTV72H",
    "FTV72J",
    "FTV74",
+   "FTV75G",
+   "FTV75K",
    "FTV88",
    "PHTG4",
    "PHTG57A",
@@ -1319,11 +1328,13 @@
     "title": 1.0,
     "section": "aa",
     "section_line": "associate in arts (a.a.) degree film/tv: animation",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 46,
-  "text_chars": 6048
+  "text_chars": 6048,
+  "text_truncated": false
  },
  {
   "control_number": "10108",
@@ -1912,11 +1923,13 @@
     "title": 1.0,
     "section": "as",
     "section_line": "associate in science (a.s.) degree energy management and building science",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 27,
-  "text_chars": 13022
+  "text_chars": 13022,
+  "text_truncated": false
  },
  {
   "control_number": "10416",
@@ -2298,11 +2311,13 @@
     "title": 1.0,
     "section": "coa",
     "section_line": "certificate of achievement (coa) child development",
-    "section_fit": 0.667
+    "section_fit": 0.667,
+    "exact": 0
    }
   },
   "listed": 20,
-  "text_chars": 5147
+  "text_chars": 5147,
+  "text_truncated": false
  },
  {
   "control_number": "12869",
@@ -2378,11 +2393,13 @@
     "title": 1.0,
     "section": "coa",
     "section_line": "certificate of achievement-advanced (coa-a) early intervention/special education assistant",
-    "section_fit": 0.714
+    "section_fit": 0.714,
+    "exact": 0
    }
   },
   "listed": 23,
-  "text_chars": 5528
+  "text_chars": 5528,
+  "text_truncated": false
  },
  {
   "control_number": "15516",
@@ -2561,7 +2578,7 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.991,
+  "coverage": 1.0,
   "codes_found": [
    "ADMJ1",
    "ADMJ10",
@@ -2657,6 +2674,8 @@
    "COMM17H",
    "COMM7",
    "COMM7H",
+   "ECON1",
+   "ECON1H",
    "ECON3",
    "ECON3H",
    "ECON4",
@@ -2804,11 +2823,13 @@
     "title": 1.0,
     "section": "aa",
     "section_line": "associate in arts (a.a.) degree liberal arts (social and behavioral sciences emphasis)",
-    "section_fit": 0.333
+    "section_fit": 0.333,
+    "exact": 0
    }
   },
   "listed": 232,
-  "text_chars": 16000
+  "text_chars": 16000,
+  "text_truncated": true
  },
  {
   "control_number": "15965",
@@ -2816,7 +2837,7 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.984,
+  "coverage": 0.99,
   "codes_found": [
    "AFAM11",
    "ANTH16",
@@ -2974,6 +2995,8 @@
    "FTV7",
    "FTV71J",
    "FTV74",
+   "FTV75G",
+   "FTV75K",
    "FTV8",
    "FTV88",
    "GERM1",
@@ -3139,11 +3162,13 @@
     "title": 1.0,
     "section": "aa",
     "section_line": "associate in arts (a.a.) degree liberal arts (arts and letters emphasis)",
-    "section_fit": 0.5
+    "section_fit": 0.5,
+    "exact": 0
    }
   },
   "listed": 315,
-  "text_chars": 16000
+  "text_chars": 16000,
+  "text_truncated": true
  },
  {
   "control_number": "16510",
@@ -3151,7 +3176,7 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.983,
+  "coverage": 1.0,
   "codes_found": [
    "ANTH2",
    "ANTH2H",
@@ -3178,6 +3203,8 @@
    "CIS2",
    "COMM7",
    "COMM7H",
+   "ECON1",
+   "ECON1H",
    "ECONC2001",
    "ECONC2001H",
    "ES1",
@@ -3278,11 +3305,13 @@
     "title": 1.0,
     "section": "aa",
     "section_line": "associate in arts (a.a.) degree global studies",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 116,
-  "text_chars": 16000
+  "text_chars": 16000,
+  "text_truncated": true
  },
  {
   "control_number": "16757",
@@ -3486,7 +3515,7 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.909,
+  "coverage": 1.0,
   "codes_found": [
    "ACCT1A",
    "ACCT1AH",
@@ -3507,7 +3536,9 @@
    "BUS87",
    "BUS90",
    "COMM17",
-   "COMM17H"
+   "COMM17H",
+   "ECON1",
+   "ECON1H"
   ],
   "source": {
    "url": "https://deanza.elumenapp.com/catalog/2026-2027/program/management-fall-2026",
@@ -3519,11 +3550,13 @@
     "title": 1.0,
     "section": "aa",
     "section_line": "associate in arts (a.a.) degree management",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 22,
-  "text_chars": 4661
+  "text_chars": 9470,
+  "text_truncated": false
  },
  {
   "control_number": "18850",
@@ -3629,11 +3662,13 @@
     "title": 1.0,
     "section": "coa",
     "section_line": "certificate of achievement-advanced (coa-a) environmental resource management and pollution prevention",
-    "section_fit": 0.714
+    "section_fit": 0.714,
+    "exact": 0
    }
   },
   "listed": 7,
-  "text_chars": 4554
+  "text_chars": 4554,
+  "text_truncated": false
  },
  {
   "control_number": "19523",
@@ -3693,11 +3728,13 @@
     "title": 1.0,
     "section": "coa",
     "section_line": "certificate of achievement (coa) early childhood mental health",
-    "section_fit": 0.8
+    "section_fit": 0.8,
+    "exact": 0
    }
   },
   "listed": 7,
-  "text_chars": 4294
+  "text_chars": 4294,
+  "text_truncated": false
  },
  {
   "control_number": "19531",
@@ -3727,11 +3764,13 @@
     "title": 1.0,
     "section": "coa",
     "section_line": "certificate of achievement-advanced (coa-a) energy management and building science",
-    "section_fit": 0.667
+    "section_fit": 0.667,
+    "exact": 0
    }
   },
   "listed": 9,
-  "text_chars": 4704
+  "text_chars": 4704,
+  "text_truncated": false
  },
  {
   "control_number": "19532",
@@ -3755,11 +3794,13 @@
     "title": 1.0,
     "section": "coa",
     "section_line": "certificate of achievement-advanced (coa-a) energy management and building science",
-    "section_fit": 0.667
+    "section_fit": 0.667,
+    "exact": 0
    }
   },
   "listed": 3,
-  "text_chars": 4405
+  "text_chars": 4405,
+  "text_truncated": false
  },
  {
   "control_number": "19534",
@@ -4050,7 +4091,7 @@
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
   "method": "sitemap_page",
-  "coverage": 0.938,
+  "coverage": 0.953,
   "codes_found": [
    "ARTS1A",
    "FTV1",
@@ -4102,6 +4143,7 @@
    "FTV70A",
    "FTV71J",
    "FTV74",
+   "FTV75G",
    "FTV78W",
    "FTV78X",
    "FTV92",
@@ -4123,11 +4165,13 @@
     "title": 1.0,
     "section": "coa",
     "section_line": "certificate of achievement-advanced (coa-a) film/tv: production",
-    "section_fit": 0.6
+    "section_fit": 0.6,
+    "exact": 0
    }
   },
   "listed": 64,
-  "text_chars": 7042
+  "text_chars": 7042,
+  "text_truncated": false
  },
  {
   "control_number": "23070",
@@ -4811,11 +4855,13 @@
     "title": 1.0,
     "section": "coa",
     "section_line": "certificate of achievement-advanced (coa-a) child development",
-    "section_fit": 0.5
+    "section_fit": 0.5,
+    "exact": 0
    }
   },
   "listed": 24,
-  "text_chars": 5532
+  "text_chars": 5532,
+  "text_truncated": false
  },
  {
   "control_number": "23094",
@@ -5037,12 +5083,14 @@
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
   "method": "sitemap_page",
-  "coverage": 0.968,
+  "coverage": 1.0,
   "codes_found": [
    "ANTH2",
    "ANTH2H",
    "COMM7",
    "COMM7H",
+   "ECON1",
+   "ECON1H",
    "ES1",
    "FREN1",
    "FREN2",
@@ -5111,11 +5159,13 @@
     "title": 1.0,
     "section": "coa",
     "section_line": "certificate of achievement-advanced (coa-a) global studies",
-    "section_fit": 0.5
+    "section_fit": 0.5,
+    "exact": 0
    }
   },
   "listed": 63,
-  "text_chars": 7431
+  "text_chars": 12548,
+  "text_truncated": false
  },
  {
   "control_number": "30618",
@@ -5764,7 +5814,7 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.962,
+  "coverage": 0.981,
   "codes_found": [
    "ARTS1A",
    "FTV1",
@@ -5804,6 +5854,7 @@
    "FTV65",
    "FTV6A",
    "FTV7",
+   "FTV75G",
    "FTV78W",
    "FTV78X",
    "FTV8",
@@ -5828,11 +5879,13 @@
     "title": 1.0,
     "section": "aa",
     "section_line": "associate in arts (a.a.) degree film/tv: screenwriting",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 53,
-  "text_chars": 6300
+  "text_chars": 6300,
+  "text_truncated": false
  },
  {
   "control_number": "31498",
@@ -6094,13 +6147,15 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.943,
+  "coverage": 1.0,
   "codes_found": [
    "ADMJ29",
    "ANTH2",
    "ANTH2H",
    "CETH10",
    "CETH29",
+   "ECON1",
+   "ECON1H",
    "ECONC2001",
    "ECONC2001H",
    "ES1",
@@ -6140,11 +6195,13 @@
     "title": 1.0,
     "section": "adt",
     "section_line": "associate in arts for transfer (a.a.-t.) degree political science for transfer",
-    "section_fit": 0.667
+    "section_fit": 0.667,
+    "exact": 0
    }
   },
   "listed": 35,
-  "text_chars": 13510
+  "text_chars": 13778,
+  "text_truncated": false
  },
  {
   "control_number": "32006",
@@ -6176,11 +6233,13 @@
     "title": 1.0,
     "section": "adt",
     "section_line": "associate in science for transfer (a.s.-t.) degree early childhood education for transfer",
-    "section_fit": 0.75
+    "section_fit": 0.75,
+    "exact": 0
    }
   },
   "listed": 11,
-  "text_chars": 4558
+  "text_chars": 4558,
+  "text_truncated": false
  },
  {
   "control_number": "33329",
@@ -6293,10 +6352,12 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.92,
+  "coverage": 1.0,
   "codes_found": [
    "COMM8",
    "COMM8H",
+   "ECON1",
+   "ECON1H",
    "ECONC2001",
    "ECONC2001H",
    "ENGLC1001",
@@ -6329,11 +6390,13 @@
     "title": 1.0,
     "section": "adt",
     "section_line": "associate in arts for transfer (a.a.-t.) degree journalism for transfer",
-    "section_fit": 0.5
+    "section_fit": 0.5,
+    "exact": 0
    }
   },
   "listed": 25,
-  "text_chars": 12854
+  "text_chars": 12854,
+  "text_truncated": false
  },
  {
   "control_number": "33366",
@@ -6461,7 +6524,7 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.931,
+  "coverage": 1.0,
   "codes_found": [
    "ACCT1A",
    "ACCT1AH",
@@ -6469,6 +6532,8 @@
    "ACCT1BH",
    "ACCT1C",
    "ACCT1CH",
+   "ECON1",
+   "ECON1H",
    "ECON3",
    "ECON3H",
    "ECON4",
@@ -6501,11 +6566,13 @@
     "title": 1.0,
     "section": "adt",
     "section_line": "associate in arts for transfer (a.a.-t.) degree economics for transfer",
-    "section_fit": 0.5
+    "section_fit": 0.5,
+    "exact": 0
    }
   },
   "listed": 29,
-  "text_chars": 9687
+  "text_chars": 9687,
+  "text_truncated": false
  },
  {
   "control_number": "35605",
@@ -6667,11 +6734,13 @@
     "title": 1.0,
     "section": "coa",
     "section_line": "certificate of achievement-advanced (coa-a) environmental resource management and pollution prevention",
-    "section_fit": 0.714
+    "section_fit": 0.714,
+    "exact": 0
    }
   },
   "listed": 8,
-  "text_chars": 4649
+  "text_chars": 4649,
+  "text_truncated": false
  },
  {
   "control_number": "35776",
@@ -6771,11 +6840,13 @@
     "title": 1.0,
     "section": "coa",
     "section_line": "certificate of achievement-advanced (coa-a) facility and sustainable building management",
-    "section_fit": 0.667
+    "section_fit": 0.667,
+    "exact": 0
    }
   },
   "listed": 9,
-  "text_chars": 4333
+  "text_chars": 4333,
+  "text_truncated": false
  },
  {
   "control_number": "35923",
@@ -6807,11 +6878,13 @@
     "title": 1.0,
     "section": "coa",
     "section_line": "certificate of achievement-advanced (coa-a) facility and sustainable building management",
-    "section_fit": 0.667
+    "section_fit": 0.667,
+    "exact": 0
    }
   },
   "listed": 11,
-  "text_chars": 4622
+  "text_chars": 4622,
+  "text_truncated": false
  },
  {
   "control_number": "35924",
@@ -6856,11 +6929,13 @@
     "title": 1.0,
     "section": "as",
     "section_line": "associate in science (a.s.) degree facility and sustainable building management",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 24,
-  "text_chars": 5344
+  "text_chars": 5344,
+  "text_truncated": false
  },
  {
   "control_number": "36263",
@@ -6968,7 +7043,7 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.985,
+  "coverage": 1.0,
   "codes_found": [
    "ACCT1A",
    "ACCT1AH",
@@ -7066,6 +7141,8 @@
    "CIS99",
    "COMM17",
    "COMM17H",
+   "ECON1",
+   "ECON1H",
    "ECON3",
    "ECON3H",
    "ECON4",
@@ -7109,11 +7186,13 @@
     "title": 1.0,
     "section": "aa",
     "section_line": "associate in arts (a.a.) degree liberal arts (business and computer information systems emphasis)",
-    "section_fit": 0.286
+    "section_fit": 0.286,
+    "exact": 0
    }
   },
   "listed": 130,
-  "text_chars": 16000
+  "text_chars": 16000,
+  "text_truncated": true
  },
  {
   "control_number": "36775",
@@ -7832,7 +7911,7 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.953,
+  "coverage": 1.0,
   "codes_found": [
    "ADMJ1",
    "ADMJ6",
@@ -7847,6 +7926,8 @@
    "COMM15H",
    "COMM8",
    "COMM8H",
+   "ECON1",
+   "ECON1H",
    "ECONC2001",
    "ECONC2001H",
    "ENGLC1000",
@@ -7886,11 +7967,13 @@
     "title": 1.0,
     "section": "adt",
     "section_line": "associate in arts for transfer (a.a.-t.) degree law, public policy, and society for transfer",
-    "section_fit": 0.8
+    "section_fit": 0.8,
+    "exact": 0
    }
   },
   "listed": 43,
-  "text_chars": 16000
+  "text_chars": 16000,
+  "text_truncated": true
  },
  {
   "control_number": "39415",
@@ -8468,7 +8551,7 @@
   "award": "A.S. T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.882,
+  "coverage": 1.0,
   "codes_found": [
    "ACCT1B",
    "ACCT1BH",
@@ -8476,6 +8559,8 @@
    "ACCT1CH",
    "BUS10",
    "BUS18",
+   "ECON1",
+   "ECON1H",
    "ECONC2001",
    "ECONC2001H",
    "MATH11",
@@ -8496,11 +8581,13 @@
     "title": 1.0,
     "section": "adt",
     "section_line": "associate in science for transfer (a.s.-t.) degree business administration 2.0 for transfer",
-    "section_fit": 0.667
+    "section_fit": 0.667,
+    "exact": 0
    }
   },
   "listed": 17,
-  "text_chars": 10064
+  "text_chars": 10064,
+  "text_truncated": false
  },
  {
   "control_number": "41793",
@@ -9552,10 +9639,12 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.931,
+  "coverage": 1.0,
   "codes_found": [
    "ANTH2",
    "ANTH2H",
+   "ECON1",
+   "ECON1H",
    "ECONC2001",
    "ECONC2001H",
    "FREN3",
@@ -9592,11 +9681,13 @@
     "title": 1.0,
     "section": "adt",
     "section_line": "associate in arts for transfer (a.a.-t.) degree global studies for transfer",
-    "section_fit": 0.667
+    "section_fit": 0.667,
+    "exact": 0
    }
   },
   "listed": 29,
-  "text_chars": 11280
+  "text_chars": 11548,
+  "text_truncated": false
  },
  {
   "control_number": "44377",

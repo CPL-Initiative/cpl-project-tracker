@@ -36,6 +36,8 @@ import _cred_rename_apply as app  # noqa: E402
 import _cred_rename_apply_supabase as sup  # noqa: E402
 import _cred_rename_dryrun as dry  # noqa: E402
 import _cred_rename_undo as undo  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib"))
+import rename_rewind  # noqa: E402
 import ruled_renames  # noqa: E402
 
 CHECKS = []
@@ -68,8 +70,8 @@ NEWS = {n for _, n in EXPECT}
 # ── 1. the frozen plan ──────────────────────────────────────────────────────────────────────────────────
 plans = ruled_renames.load()
 ids = [p["plan_id"] for p in plans]
-check("the committed ruled plans are exactly Sheet 181's, the two standards plans and the slash-to-and plan",
-      sorted(ids) == sorted(["sheet181-2026-11-12", PLAN1, PLAN_ID, "slash-to-and-2026-11-18"]), ids)
+check("the committed ruled plans are exactly Sheet 181's, the two standards plans, the slash-to-and plan and the exhibit common titles plan",
+      sorted(ids) == sorted(["sheet181-2026-11-12", PLAN1, PLAN_ID, "slash-to-and-2026-11-18", "exhibit-common-titles-2026-12-04"]), ids)
 plan = next(p for p in plans if p["plan_id"] == PLAN_ID)
 plan1 = next(p for p in plans if p["plan_id"] == PLAN1)
 check("the plan names Sam's saves, ruling A's principle and its memory row, and who carried it out",
@@ -170,14 +172,20 @@ try:
                     rec["unified_title"] = src
     json.dump(cr_w, open(W["credentials.json"], "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     json.dump(ut_w, open(W["unified_titles.json"], "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-    snaps = [os.path.dirname(p) for p in sorted(glob.glob(os.path.join(KB, "cred_rename_out", "*", "alias_map.json")))
-             if (lambda d: d.get("_applied_at") and (set(d.get("renames") or {}) | set(d.get("merges") or {})) & std_olds)(
-                 json.load(open(p, encoding="utf-8"))) and os.path.isfile(os.path.join(os.path.dirname(p), "undo.json"))]
+    # From the first snapshot that carried a standards entry on, every applied one: a later apply (the 2026-12-05
+    # exhibit titles: "(ASE A4 standards)" took a capital S) renames a title again, and the undo runs newest first.
+    snaps = []
+    for p in sorted(glob.glob(os.path.join(KB, "cred_rename_out", "*", "alias_map.json"))):
+        d = json.load(open(p, encoding="utf-8"))
+        if (d.get("_applied_at") and (snaps or (set(d.get("renames") or {}) | set(d.get("merges") or {})) & std_olds)
+                and os.path.isfile(os.path.join(os.path.dirname(p), "undo.json"))):
+            snaps.append(os.path.dirname(p))
     undo.CREDENTIALS, undo.UNIFIED_TITLES, undo.ARTICULATIONS = (W[n] for n in PRE_FILES)
     undo.KEY = None
     for k, s in enumerate(reversed(snaps)):
         rc = os.path.join(tmp, "receipt%d" % k)
         shutil.copytree(s, rc)
+        rename_rewind.settle(rc, W["credentials.json"], W["unified_titles.json"])
         quiet(undo.main, [rc, "--apply", "--json-only", "--force"])
     restore()
     for m in (dry, app):
@@ -215,9 +223,9 @@ try:
     am = json.load(open(os.path.join(work, "dry", "alias_map.json"), encoding="utf-8"))
     check("--only-plan plans exactly the seven renames, apply-safe, none held",
           am["renames"] == dict(EXPECT) and not am["merges"] and am["summary"]["apply_safe"] is True
-          and not am["ruled"]["held"] and am["only_plan"] == PLAN_ID,
+          and not [h for h in am["ruled"]["held"] if h["plan_id"] == PLAN_ID] and am["only_plan"] == PLAN_ID,
           {"renames": sorted(set(am["renames"].items()) ^ set(EXPECT))[:4], "merges": len(am["merges"]),
-           "apply_safe": am["summary"].get("apply_safe"), "held": am["ruled"]["held"][:3]})
+           "apply_safe": am["summary"].get("apply_safe"), "held": [h for h in am["ruled"]["held"] if h["plan_id"] == PLAN_ID][:3]})
     check("every other rename and merge waits, none of the seven", not {d["old"] for d in am["deferred"]} & olds)
     check("no fold group, so no issuer decision", am["issuer_preview"] == {})
     check("the eight restored titles stay held as emptied, planned nowhere",

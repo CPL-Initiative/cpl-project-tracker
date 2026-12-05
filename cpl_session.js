@@ -530,6 +530,27 @@
     return true;
   }
 
+  /* ── the confirm page's one call (Sam, 2026-12-04, 11:53 AM PT: "code plus a safer link") ──────────────────────
+   * The Magic Link email links to #signin-confirm?token_hash=…&type=email, a page that spends nothing on load, so a
+   * mail scanner that opens the link (Safe Links verified both of Terence's links that morning) cannot use the token
+   * up. The person's click calls this: GoTrue's verify endpoint with the token hash, which is what supabase-js
+   * auth.verifyOtp({ token_hash, type }) sends. A session that comes back is kept through adopt(), the same store
+   * and announcement as every other sign-in. Resolves {ok, status, code}; never rejects on an auth answer, only on
+   * a network failure, so the page can tell "spent or expired" from "offline". */
+  function verifyTokenHash(tokenHash, type) {
+    if (!tokenHash) return Promise.resolve({ ok: false, status: 0, code: "no_token_hash" });
+    return fetch(SUPABASE_URL + "/auth/v1/verify", {
+      method: "POST",
+      headers: { apikey: SUPABASE_ANON, "Content-Type": "application/json" },
+      body: JSON.stringify({ type: type || "email", token_hash: tokenHash })
+    }).then(function (r) {
+      return Promise.resolve(r.json ? r.json() : null).catch(function () { return null; }).then(function (j) {
+        if (r.ok && j && window.CPL_SESSION.adopt(j)) return { ok: true, status: r.status };
+        return { ok: false, status: r.status, code: (j && (j.error_code || j.code)) || "" };
+      });
+    });
+  }
+
   var timer = null;
   function tick() {
     if (sync()) announce(read());   // this tab just picked up another tab's sign-in
@@ -582,11 +603,17 @@
     viewAddress: viewAddress,
     arrival: arrival,
     consumeAuthHash: consumeAuthHash,
+    verifyTokenHash: verifyTokenHash,
     // A session minted without a magic link (the funding door, #2983): the same store, the same announcement.
     adopt: function (t) {
       if (!t || !isValidJwt(t.access_token)) return false;
       var s = { access_token: t.access_token, refresh_token: t.refresh_token || null, email: jwtEmail(t.access_token) || t.email || "",
         exp: Date.now() + (parseInt(t.expires_in || "3600", 10) * 1000) };
+      // Re-dating a session must not restart MAX_SHARED_AGE_MS: keep the caller's stamp, or the shared record's
+      // when it is the same session (same refresh token). A new sign-in carries neither and is stamped afresh.
+      var prior = readShared();
+      if (t.shared_since) s.shared_since = t.shared_since;
+      else if (prior && prior.shared_since && s.refresh_token && prior.refresh_token === s.refresh_token) s.shared_since = prior.shared_since;
       write(s);
       announce(s);
       return true;

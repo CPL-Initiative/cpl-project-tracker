@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 248,
  "with_closed_list": 243,
- "started": "2026-11-26T08:16:19Z",
+ "started": "2026-12-04T08:19:55Z",
  "elumen": {
   "catalog": "2026-2027",
   "read": "publish/content",
@@ -44,73 +44,110 @@
  "catalog_lookup": {
   "self_test": {
    "tested": 226,
-   "hits": 175,
-   "recall": 0.774,
+   "hits": 202,
+   "recall": 0.894,
    "false": 0,
    "false_off_own": 0,
    "false_no_claims": 0,
    "shared": 16,
    "false_matches": [],
    "no_claims_matches": [],
-   "searches": false,
+   "searches": true,
+   "score": 89,
+   "sample": 1.0,
    "catalog_list": null
   },
   "programs": 5,
   "by_result": {
-   "not_searched": 5
+   "found": 2,
+   "not_matched": 3
   },
-  "found": 0,
-  "found_active": 0,
-  "found_pages": 0,
-  "found_programs": [],
-  "other_programs": [
+  "found": 2,
+  "found_active": 1,
+  "found_pages": 2,
+  "found_programs": [
    {
     "control_number": "10131",
     "title": "Insurance and Coding",
     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 175 of 226 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "23075",
-    "title": "Automotive Chassis Technology",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 175 of 226 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "30957",
-    "title": "Advanced Engine Performance Technology",
-    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 175 of 226 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "39306",
-    "title": "Mandarin Translation and Interpretation",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 175 of 226 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://deanza.elumenapp.com/catalog/2026-2027/program/insurance-and-coding-fall-2022",
+    "h1": "Certificate of Achievement (COA) Insurance and Coding",
+    "page_title": "Certificate of Achievement (COA) Insurance and Coding",
+    "awards": [
+     "coa"
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "41183",
     "title": "English as a Second Language Advanced Level",
     "award": "Noncredit program",
     "status": "Approved",
-    "result": "not_searched",
-    "why": "the matcher found 175 of 226 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://deanza.elumenapp.com/catalog/2026-2027/program/english-as-a-second-language-advanced-level-fall-2026",
+    "h1": "Certificate of Competency English as a Second Language Advanced Level",
+    "page_title": "Certificate of Competency English as a Second Language Advanced Level",
+    "awards": [
+     "noncredit"
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
+   }
+  ],
+  "other_programs": [
+   {
+    "control_number": "23075",
+    "title": "Automotive Chassis Technology",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "two pages name it: https://deanza.elumenapp.com/catalog/2026-2027/program/automotive-chassis-technology-fall-2022, https://deanza.elumenapp.com/catalog/2026-2027/program/automotive-chassis-technology-fall-2025"
+   },
+   {
+    "control_number": "30957",
+    "title": "Advanced Engine Performance Technology",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "two pages name it: https://deanza.elumenapp.com/catalog/2026-2027/program/advanced-engine-performance-technology-fall-2022, https://deanza.elumenapp.com/catalog/2026-2027/program/advanced-engine-performance-technology-fall-2022v2"
+   },
+   {
+    "control_number": "39306",
+    "title": "Mandarin Translation and Interpretation",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "two pages name it: https://deanza.elumenapp.com/catalog/2026-2027/program/mandarin-translation-and-interpretation-fall-2025, https://deanza.elumenapp.com/catalog/2026-2027/program/mandarin-translation-and-interpretation-fall-2025v2"
    }
   ],
   "yields": [],
   "yield_unjudged": 0,
-  "yield_refused_passing": 0
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 206,
+   "right": 177,
+   "wrong": 0,
+   "not_found": 29,
+   "recall": 0.859,
+   "wrongs": [],
+   "not_read": 0,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [],
+   "raw_wrong": 0,
+   "oracle_errors_dropped": [],
+   "clears": true,
+   "reads": true,
+   "bar": 86,
+   "filed": 0,
+   "unfiled": {
+    "rule B": 2
+   }
+  }
  },
  "loads": 522,
- "seconds": 2168.8,
+ "seconds": 2196.4,
  "found": 242,
  "by_method": {
   "no_closed_list": 5,
@@ -189,39 +226,10 @@
  },
  "would_extract": {
   "against": "kb/program_requirements_college/de_anza",
-  "kept": 209,
+  "kept": 211,
   "kept_moved": 0,
-  "programs": 2,
+  "programs": 31,
   "list": [
-   {
-    "control_number": "31504",
-    "title": "Film/TV: Production",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://deanza.elumenapp.com/catalog/2026-2027/program/film-tv-production-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://deanza.elumenapp.com/catalog/2026-2027/program/film-tv-production-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "41327",
-    "title": "Film/TV: Animation",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://deanza.elumenapp.com/catalog/2026-2027/program/film-tv-animation-fall-2024",
-    "coverage": 1.0,
-    "was_url": "https://deanza.elumenapp.com/catalog/2026-2027/program/film-tv-animation-fall-2024",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   }
-  ],
-  "held_worse_window": [],
-  "held_no_gain": [],
-  "held_opens_on_list": [],
-  "only": [
-   "31504",
-   "41327"
-  ],
-  "not_named": [
    {
     "control_number": "05994",
     "title": "Child Development",
@@ -533,6 +541,43 @@
     "was_method": "sitemap_page"
    }
   ],
+  "held_worse_window": [],
+  "held_no_gain": [],
+  "held_opens_on_list": [],
+  "only": [
+   "05994",
+   "07090",
+   "07099",
+   "09226",
+   "10137",
+   "12827",
+   "15181",
+   "15964",
+   "15965",
+   "16510",
+   "18004",
+   "19521",
+   "19530",
+   "19531",
+   "19532",
+   "23067",
+   "23093",
+   "23097",
+   "31308",
+   "31820",
+   "32006",
+   "33338",
+   "35500",
+   "35730",
+   "35922",
+   "35923",
+   "35924",
+   "36264",
+   "39390",
+   "41792",
+   "44325"
+  ],
+  "not_named": [],
   "refused_passing": [],
   "forced_unbound": []
  },
@@ -1506,5 +1551,10 @@
    "url": "https://deanza.elumenapp.com/catalog/2026-2027/program/foundations-of-data-science-fall-2026v2"
   }
  },
- "run": "45781602148"
+ "staged_from": {
+  "run": "47296434428",
+  "proof": "text sha256 of 242 programs",
+  "pages_loaded": 0
+ },
+ "run": "47303461228"
 }

@@ -1,7 +1,7 @@
 ---
 title: "Common Subjects Reference (CSR) — one Common SUBJ per MQ discipline — lane state"
 created: 2026-10-19
-updated: 2026-12-03
+updated: 2026-12-05
 tags: [reference, roadmap-lane, csr, commons, subjects, mq-disciplines]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -89,10 +89,15 @@ reader hunt row with a recheck date (Sam, 2:56 PM PT, item 3).
 **Pitfall (#4149, S772, `p-test-reads-nightly-rebuilt-status-s772`):** a test that reads a file main rebuilds
 (`kb/status/local_subject_titles.json`) goes red when the generator changes; `tests/commons_card_format.test.js` F3
 builds its own fixture now.
-**NEXT:** (1) the C3 reader misses: Bakersfield's catalog index "Art - ART"; Marin read from the 2024-25 PDF, not the
-2026-27 eLumen catalog; (2) the C4 ruling: HUMA M10AA..M10BK, M1001 and M10BH saved as a discipline ruling
-(Counseling/Human Services), never a `validated_at` PATCH (#3447), after checking whether any other college's members
-are truly Humanities (those split).
+**OPEN #4202 (S775, `claude/bakersfield-art-title`): the C3 reader misses close.** `("bakersfield", "ART")` joins
+`CODE_ONLY_ALLOW` in `kb/_file_found_subject_titles.py` (Bakersfield's eLumen Courses view prints "Name - CODE", so
+"Art - ART" prints title and code apart); Bakersfield names 90 of 90 codes (was 89), ART's 34 COCI courses show the
+printed title. Two hunt rows leave `kb/reference/area_hunt_seeds.json` (160 to 158): the Bakersfield row, and
+`hunt-subjects-reader-miss-marin-elumen`, whose premise was stale (the reader has read Marin's 2026-27 eLumen catalog
+since 2026-11-25, run 45630168042; H ED, printed only as HED, shows the generated Health Education at 88).
+**NEXT:** (1) see #4202 merge; (2) the code-only titles with no recorded print form, for a person: Barstow ARTS, San
+Jose City ART, DANCE, MUSIC.
+**DONE, LIVE (#4183, S774): job 6 C4**, the HUMA move to Counseling/Human Services: verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md (S775 checkpoint)*.
 
 **NEXT:** ECONMT and Electricity's adult-education codes, his refile in Local subjects; the Commons card's second count
 (local codes confirmed by a person) needs the confirms synced to a committed file.
@@ -140,7 +145,7 @@ The stray-codes paragraph (S730 to S733: `r-no-mid-on-a-stray-code-sam-2026-11-2
 
 **RECORDED, not applied (#3991, S756): Sam's CTE remint intents** (`kb/cte_remint/intents_2026-11-29.json`; FCSH M1020, BIOL M1022, HLTH M1157): verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md (S766 checkpoint)*. **NEXT:** its dry run under the playbook ([`mid_lifecycle`](../mid_lifecycle.md)).
 
-**OPEN (S766): C-ID pattern folds, #4101** (head `d8888ff0`, a real conflict with main; Sam's rule 3:35 PM PT, approved 4:18 PM PT, `r-cid-pattern-fold-sam-2026-12-02`): `kb/reference/cid_pattern_folds.json`, 808 folds from 302 M-IDs, 85 M-IDs emptied (not about 101), 238 flagged for a person, labeled "Pattern-folded into <C-ID>, not C-ID approved."; Priority List jobs `foldretire` and `foldlook`. **On its next push:** the owner text reads Courses, not "Sam (curator)". Bar P: no committed bar-P rule was found; COBIx names the source of the 259. SkyView batch 1 merged as #4105 (`b50e8006`, 2026-12-03), so #4101 re-merges `main` (both touch `prototype/ccr_universe.js`) and clears COBIx's blockers of 01:27Z 2026-12-03 before it merges.
+**LIVE (S766, merged S773 2026-12-04): C-ID pattern folds, #4101** (S773 merged `main` in at `ef2e5cee`: main's Collect cards, which Sam restored Dec 3, with the three fold jobs on `courses`; COBIx carried the clear over; Sam's rule 3:35 PM PT, approved 4:18 PM PT, `r-cid-pattern-fold-sam-2026-12-02`): `kb/reference/cid_pattern_folds.json`, 808 folds from 302 M-IDs, 85 M-IDs emptied (not about 101), 238 flagged for a person, labeled "Pattern-folded into <C-ID>, not C-ID approved."; Priority List jobs `foldretire` and `foldlook`. **On its next push:** the owner text reads Courses, not "Sam (curator)". Bar P: no committed bar-P rule was found; COBIx names the source of the 259.
 **NEXT, the re-mint readiness, in order:** (1) after #4096 merges, rerun `kb/_mid_outcomes_compare.py --source live` without writing (expect ready 259 to 280, 8 needs-text to ready) and confirm `mid_readiness.json`; (2) credit M-IDs count only COCI type C members, and C-ID or CCN carriers leave the scoring (191 in 111 M-IDs); (3) Collect hunt rows for the 151 M-IDs that need outline text (American River, El Camino, Santa Rosa, Canyons, Cypress, Monterey Peninsula, then Santa Barbara, San Joaquin Delta, Southwestern, Gavilan; owner, 2026-12-09 recheck, examples); (4) HELD for Sam, as Collect hunt row `hunt-subjects-remint-evidence-bar` (owner Subjects, Sam rules; recheck 2026-12-09; examples ADS 190 X, AG-AB 104, AG-EH 132 X): the re-mint evidence records wait for him to adopt the bar; the 49 C-ID/CCN candidates are review-only.
 
 **NEXT (S749), in order:**

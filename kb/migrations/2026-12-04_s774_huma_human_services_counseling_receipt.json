@@ -1,0 +1,16 @@
+{
+ "_what": "Receipt for kb/migrations/2026-12-04_s774_huma_human_services_counseling.sql (S774): Subjects job 6 request C4, Allan Hancock's Human Services HUMA M-IDs move to the Counseling discipline.",
+ "migration": "kb/migrations/2026-12-04_s774_huma_human_services_counseling.sql",
+ "rollback": "kb/migrations/2026-12-04_s774_huma_human_services_counseling_rollback.sql",
+ "table": "public.kb_curation",
+ "declared_rows": "-- declared-rows: public.kb_curation 8",
+ "cohort": "subjects-s774-c4@bot",
+ "approval": "Sam's rulings to S774, 2026-12-04 7:30 AM PT, item 1: approved to move HUMA M10AA through M10BK (M1001, M10BH) to Counseling/Human Services after checking other colleges' members for true Humanities; keep those in Humanities; college local subject codes unchanged.",
+ "before": "no discipline row on any of the 8 keys (live read S774); each M-ID's discipline is Humanities from the builder",
+ "after": "field=discipline value Counseling on HUMA M1001, M10AD, M10AG, M10AM, M10BH, M10BI, M10BJ, M10BK",
+ "kept_in_humanities": ["HUMA M10AH", "HUMA M10AL", "HUMA M10AN", "HUMA M10AO", "HUMA M10AR", "HUMA M10AV", "HUMA M10BA", "HUMA M10BB", "HUMA M10BC", "HUMA M10BD", "HUMA M10BG"],
+ "status": "applied",
+ "applied_by": "supabase-migrate.yml run 47385210954 (success), after #4183 merged",
+ "live_check": {"at": "2026-12-04T17:30Z", "query": "the verify below", "result": "8 rows, value Counseling, reviewer_email subjects-s774-c4@bot, on all 8 declared keys"},
+ "verify": "select course_id, value, reviewer_email from public.kb_curation where reviewer_email = 'subjects-s774-c4@bot' and field = 'discipline';"
+}

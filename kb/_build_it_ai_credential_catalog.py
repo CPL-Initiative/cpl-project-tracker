@@ -908,6 +908,17 @@ def build(root=ROOT, allow_all_merges=False):
         r.setdefault("kind", "certification")
 
     # ---- MAP side ---------------------------------------------------------
+    # The hand tables here (ALIASES, the two check files) and the registries' own names were matched against MAP's
+    # titles as they read that day. A ruled rename since (S776: the dash to a colon, "AP 2-D Art and Design" to
+    # "AP 2D Art and Design") reaches them through the alias chain (kb/credential_aliases.py), the one resolver,
+    # never a second copy of a table: `earlier` holds, for a title, the titles that name it now.
+    if HERE not in sys.path:
+        sys.path.insert(0, HERE)
+    import credential_aliases
+    _now = credential_aliases.resolver(root)
+    earlier = defaultdict(list)
+    for _old, _m in sorted(credential_aliases.moves(root).items()):
+        earlier[_m["now"]].append(_old)
     catalog_issuers = {name for _p, name, _s in ISSUERS}
     map_generic, map_unmatched = [], []
     wide_by_core = defaultdict(list)
@@ -959,6 +970,11 @@ def build(root=ROOT, allow_all_merges=False):
             # an ambiguous name. An IT issuer's non-IT title (PMI's CAPM) takes
             # this path too, rather than none.
             cands = [r for r in wide_by_core.get(core(title), []) if agrees(r["issuer"], u)]
+            for e in earlier.get(title, []) if not cands else []:
+                # No row under today's title: the name it carried when the registry row was joined.
+                cands = [r for r in wide_by_core.get(core(e), []) if agrees(r["issuer"], u)]
+                if cands:
+                    break
             if len(cands) > 1:
                 named = {norm(i) for i in {u.get("issuer")} | title_issuers.get(title, set()) if i}
                 cands = [r for r in cands if norm(r["issuer"]) in named]
@@ -975,7 +991,8 @@ def build(root=ROOT, allow_all_merges=False):
                 colleges.update(loc.get("colleges", []))
                 if loc.get("u"):
                     units.append(float(loc["u"]))
-        alias = ALIASES.get((issuer, title))
+        alias = ALIASES.get((issuer, title)) or next(
+            (ALIASES[(issuer, e)] for e in earlier.get(title, []) if (issuer, e) in ALIASES), None)
         hit = (index.get((issuer, core(alias))) if alias else None) \
             or index.get((issuer, core(title))) \
             or index.get((issuer, "~" + norm(re.sub(r"^.*?\(([^)]+)\)\s*$", r"\1", title))))
@@ -1047,6 +1064,11 @@ def build(root=ROOT, allow_all_merges=False):
     check_path = os.path.join(root, "kb", "reference", "credential_engine_top50_map_check.json")
     checks = load_json(check_path).get("checks", []) if os.path.exists(check_path) else []
     ut_by_title = {u["ut"]: u for u in cer["unified_titles"]}
+    # Both hand checks name a MAP title as it read on the day a person checked it; a ruled rename since reaches it
+    # through the alias chain (_now, above). The check files keep the title the person saw.
+    def checked_title(c):
+        t = c.get("map_title")
+        return t if (t is None or t in ut_by_title) else _now(t)
     by_ctid = defaultdict(list)
     for r in rows:
         if r.get("ctid"):
@@ -1055,8 +1077,8 @@ def build(root=ROOT, allow_all_merges=False):
     for c in checks:
         for r in by_ctid.get(c["ctid"], []):
             if c.get("verdict") == "in_map":
-                u = ut_by_title.get(c.get("map_title"))
-                if u is not None and c["map_title"] not in (r.get("map") or {}).get("titles", []):
+                u = ut_by_title.get(checked_title(c))
+                if u is not None and u["ut"] not in (r.get("map") or {}).get("titles", []):
                     attach(r, u)
                     hand_joined += 1
             elif c.get("verdict") in ("related", "not_in_map") and r.get("map"):
@@ -1084,10 +1106,10 @@ def build(root=ROOT, allow_all_merges=False):
             jc_unmatched.append(f'{c["issuer"]} | {c["name"]}')
         for r in hits.values():
             if c.get("verdict") == "in_map":
-                u = ut_by_title.get(c.get("map_title"))
+                u = ut_by_title.get(checked_title(c))
                 if u is None:
                     jc_unmatched.append(f'{c["issuer"]} | {c["name"]} -> {c.get("map_title")}')
-                elif c["map_title"] not in (r.get("map") or {}).get("titles", []):
+                elif u["ut"] not in (r.get("map") or {}).get("titles", []):
                     attach(r, u)
                     jc_joined += 1
             elif c.get("verdict") == "related":

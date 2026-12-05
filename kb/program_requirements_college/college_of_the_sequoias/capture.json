@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 137,
  "with_closed_list": 137,
- "started": "2026-11-23T14:30:08Z",
+ "started": "2026-12-04T06:21:49Z",
  "scope": null,
  "sitemap": {
   "url": "https://catalog.cos.edu/sitemap.xml",
@@ -24,6 +24,18 @@
  "pages_answered": 168,
  "child_pages": 0,
  "banner_h1": "2026-2027 Academic Catalog",
+ "site_pins": {
+  "10048": {
+   "url": "https://catalog.cos.edu//areas-study/graphic-design/associate-science-graphic-design-not-for-transfer-as/",
+   "bound": false,
+   "why": "the pinned page's heading ('Associate of Science in Graphic Communication Design (AS)') does not print the program's title, or prints another award"
+  },
+  "20064": {
+   "url": "https://catalog.cos.edu//areas-study/graphic-design/certificate-achievement-graphic-design/",
+   "bound": false,
+   "why": "the pinned page's heading ('Certificate of Achievement in Graphic Communication Design') does not print the program's title, or prints another award"
+  }
+ },
  "catalog_lookup": {
   "self_test": {
    "tested": 120,
@@ -36,6 +48,8 @@
    "false_matches": [],
    "no_claims_matches": [],
    "searches": true,
+   "score": 98,
+   "sample": 1.0,
    "catalog_list": null
   },
   "programs": 0,
@@ -47,15 +61,34 @@
   "other_programs": [],
   "yields": [],
   "yield_unjudged": 0,
-  "yield_refused_passing": 0
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 108,
+   "right": 107,
+   "wrong": 0,
+   "not_found": 1,
+   "recall": 0.991,
+   "wrongs": [],
+   "not_read": 6,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [],
+   "raw_wrong": 0,
+   "oracle_errors_dropped": [],
+   "clears": true,
+   "reads": true,
+   "bar": 99,
+   "filed": 0,
+   "unfiled": {}
+  }
  },
- "loads": 178,
- "seconds": 893.4,
- "found": 126,
+ "loads": 173,
+ "seconds": 849.0,
+ "found": 127,
  "by_method": {
-  "not_found": 3,
+  "not_found": 1,
   "page_claimed": 8,
-  "sitemap_page": 126
+  "sitemap_page": 128
  },
  "shared_pages": {
   "https://catalog.cos.edu//transfer-information-requirements/": [
@@ -67,61 +100,6 @@
   ]
  },
  "not_found": [
-  {
-   "control_number": "10048",
-   "title": "Graphic Design",
-   "award": "A.S. Degree",
-   "near_miss": {
-    "url": "https://catalog.cos.edu//areas-study/graphic-design/associate-science-graphic-design-not-for-transfer-as/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.333,
-    "body": 0.333,
-    "content": 0.0,
-    "net": 3,
-    "listed": 9,
-    "why": "coarse net: the page's code tokens name 3 of 9 listed courses",
-    "error": null,
-    "chars": {
-     "body": 3949,
-     "content": 6034,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "20064",
-   "title": "Graphic Design",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "near_miss": {
-    "url": "https://catalog.cos.edu//areas-study/graphic-design/certificate-achievement-graphic-design/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 4,
-    "why": "coarse net: the page's code tokens name 0 of 4 listed courses",
-    "error": null,
-    "chars": {
-     "body": 3225,
-     "content": 5333,
-     "tabs": 0
-    },
-    "tab_panels": [],
-    "page_checks": true
-   },
-   "status": "Active"
-  },
   {
    "control_number": "42925",
    "title": "Multimedia Design",
@@ -238,8 +216,19 @@
   "against": "kb/program_requirements_college/college_of_the_sequoias",
   "kept": 120,
   "kept_moved": 0,
-  "programs": 0,
-  "list": [],
+  "programs": 1,
+  "list": [
+   {
+    "control_number": "10048",
+    "title": "Graphic Design",
+    "award": "A.S. Degree",
+    "url": "https://catalog.cos.edu//areas-study/graphic-design/associate-science-graphic-design-not-for-transfer-as/",
+    "coverage": 0.333,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   }
+  ],
   "held_worse_window": [
    {
     "control_number": "35434",
@@ -293,6 +282,10 @@
    }
   ],
   "held_opens_on_list": [],
+  "only": [
+   "10048"
+  ],
+  "not_named": [],
   "refused_passing": [],
   "forced_unbound": []
  },
@@ -392,6 +385,10 @@
   "10045": {
    "sha256": "3f311ad20b392c945c382d90c11423c7ba13d300e9e3b4de05222337595925e0",
    "url": "https://catalog.cos.edu//areas-study/dance/associate-arts-dance-not-for-transfer-aa/"
+  },
+  "10048": {
+   "sha256": "1368fbd3fee054adef8123298f392d958d951092b6cf017e23ed68ad21e88476",
+   "url": "https://catalog.cos.edu//areas-study/graphic-design/associate-science-graphic-design-not-for-transfer-as/"
   },
   "10062": {
    "sha256": "a7ebc5ae91c7ef7ea287d0f9ff2f9bafda4c959386a5a5793e7c434b38152e46",
@@ -802,5 +799,13 @@
    "url": "https://catalog.cos.edu//transfer-information-requirements/"
   }
  },
- "run": "45194676517"
+ "refused_staged": [
+  "20064"
+ ],
+ "staged_from": {
+  "run": "47280376056",
+  "proof": "text sha256 of 128 programs",
+  "pages_loaded": 0
+ },
+ "run": "47296390931"
 }

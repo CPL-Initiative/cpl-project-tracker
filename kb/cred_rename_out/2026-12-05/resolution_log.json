@@ -1,0 +1,1114 @@
+{
+  "_written_at": "2026-12-05T03:16:41Z",
+  "snapshot": "/home/runner/work/cpl-project-tracker/cpl-project-tracker/kb/cred_rename_out/2026-12-05/alias_map.json",
+  "rows": 79,
+  "failed": 0,
+  "log": [
+    {
+      "course_id": "_CREDENTIAL_REVIEW::2D CAD 1",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::2D CAD 1",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"2D CAD 1\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::2D Design 1",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::2D Design 1",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"2D Design 1\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Adobe Photoshop 1",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Adobe Photoshop 1",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Adobe Photoshop 1\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Agricultural Accounting",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Agricultural Accounting",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Agricultural Accounting\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Agricultural Safety",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Agricultural Safety",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Agricultural Safety\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Air Conditioning 1",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Air Conditioning 1",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Air Conditioning 1\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Automotive Suspension, Steering and Alignment Systems",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Automotive Suspension, Steering and Alignment Systems",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Automotive Suspension, Steering and Alignment Systems\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Basic Automotive Systems",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Basic Automotive Systems",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Basic Automotive Systems\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Blueprint Reading 1",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Blueprint Reading 1",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Blueprint Reading 1\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Brakes (ASE A5 Standards)",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Brakes (ASE A5 Standards)",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[\"National Institute for Automotive Service Excellence (ASE)\"],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"standards\",\"target\":\"Brakes (ASE A5 Standards)\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::CAL FIRE Ethical Leadership in the Classroom",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::CAL FIRE Ethical Leadership in the Classroom",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"CAL FIRE Ethical Leadership in the Classroom\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::CPR for Healthcare Providers",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::CPR for Healthcare Providers",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"CPR for Healthcare Providers\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::California Residential Code",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::California Residential Code",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"California Residential Code\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Certified Nurse Assistant (CNA)",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Certified Nurse Assistant (CNA)",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Certified Nurse Assistant (CNA)\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Child Growth and Development",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Child Growth and Development",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Child Growth and Development\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Computer Information Systems",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Computer Information Systems",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Computer Information Systems\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Computer Network Fundamentals",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Computer Network Fundamentals",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Computer Network Fundamentals\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Creating Accessible Materials",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Creating Accessible Materials",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Creating Accessible Materials\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Culinary Arts 1",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Culinary Arts 1",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Culinary Arts 1\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Database Server Administration",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Database Server Administration",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Database Server Administration\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::ESL Academic Reading and Writing Advanced",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::ESL Academic Reading and Writing Advanced",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"ESL Academic Reading and Writing Advanced\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::ESL Exploring Culture through Academic Discourse 1",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::ESL Exploring Culture through Academic Discourse 1",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"ESL Exploring Culture through Academic Discourse 1\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::ESL Multiple Skills 1",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::ESL Multiple Skills 1",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"ESL Multiple Skills 1\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Emergency Medical Responder",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Emergency Medical Responder",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Emergency Medical Responder\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Emergency Medical Technician",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Emergency Medical Technician",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Emergency Medical Technician\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Emergency Medical Technician Preparation",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Emergency Medical Technician Preparation",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Emergency Medical Technician Preparation\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Engine Diagnosis and Repair",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Engine Diagnosis and Repair",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Engine Diagnosis and Repair\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Engine Performance (ASE A8 Standards)",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Engine Performance (ASE A8 Standards)",
+        "field": "issuer_resolution",
+        "value": "{\"carried_from\":[\"2026-11-12-2@2026-11-12T05:14:50Z\"],\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[\"National Institute for Automotive Service Excellence (ASE)\"],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"standards\",\"target\":\"Engine Performance (ASE A8 Standards)\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Engineering Design Graphics",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Engineering Design Graphics",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Engineering Design Graphics\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Exercise for Fitness",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Exercise for Fitness",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Exercise for Fitness\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::FAA Private Pilot Certificate",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::FAA Private Pilot Certificate",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"FAA Private Pilot Certificate\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::FEMA IS-200 Basic Incident Command System for Initial Response",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::FEMA IS-200 Basic Incident Command System for Initial Response",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"FEMA IS-200 Basic Incident Command System for Initial Response\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Figure Drawing 1",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Figure Drawing 1",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Figure Drawing 1\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Fire Hydraulics and Water Supply",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Fire Hydraulics and Water Supply",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Fire Hydraulics and Water Supply\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Fire Inspector 1",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Fire Inspector 1",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Fire Inspector 1\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Fire Inspector 1C",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Fire Inspector 1C",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Fire Inspector 1C\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Fire Inspector 1D",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Fire Inspector 1D",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Fire Inspector 1D\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Fire Instructor 2",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Fire Instructor 2",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Fire Instructor 2\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Fire Officer 2",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Fire Officer 2",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Fire Officer 2\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Fire Officer: Company Officer 2A",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Fire Officer: Company Officer 2A",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Fire Officer: Company Officer 2A\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Fire Officer: Company Officer 2B",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Fire Officer: Company Officer 2B",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Fire Officer: Company Officer 2B\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Fire Officer: Company Officer 2C",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Fire Officer: Company Officer 2C",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Fire Officer: Company Officer 2C\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Fire Officer: Company Officer 2D",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Fire Officer: Company Officer 2D",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Fire Officer: Company Officer 2D\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Fire Officer: Company Officer 2E",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Fire Officer: Company Officer 2E",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Fire Officer: Company Officer 2E\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Fire Protection Equipment and Systems",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Fire Protection Equipment and Systems",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Fire Protection Equipment and Systems\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Firefighter 1",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Firefighter 1",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Firefighter 1\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Firefighter 1 Academy",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Firefighter 1 Academy",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Firefighter 1 Academy\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Firefighter 2",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Firefighter 2",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Firefighter 2\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::First Aid, CPR, and AED",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::First Aid, CPR, and AED",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"First Aid, CPR, and AED\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Heating and Air Conditioning (ASE A7 Standards)",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Heating and Air Conditioning (ASE A7 Standards)",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[\"National Institute for Automotive Service Excellence (ASE)\"],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"standards\",\"target\":\"Heating and Air Conditioning (ASE A7 Standards)\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Human Anatomy and Physiology 3",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Human Anatomy and Physiology 3",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Human Anatomy and Physiology 3\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::IBEW Sound and Communication Systems Installer Apprenticeship",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::IBEW Sound and Communication Systems Installer Apprenticeship",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"IBEW Sound and Communication Systems Installer Apprenticeship\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Intermediate Wildland Fire Behavior (S-290)",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Intermediate Wildland Fire Behavior (S-290)",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Intermediate Wildland Fire Behavior (S-290)\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Internship in Computer Science",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Internship in Computer Science",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Internship in Computer Science\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Introduction to Automotive Service",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Introduction to Automotive Service",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Introduction to Automotive Service\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Introduction to Automotive Technology",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Introduction to Automotive Technology",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Introduction to Automotive Technology\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Introduction to Gas Tungsten Arc Welding",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Introduction to Gas Tungsten Arc Welding",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Introduction to Gas Tungsten Arc Welding\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Introduction to Psychology",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Introduction to Psychology",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Introduction to Psychology\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Introduction to Wildland Fire Behavior (S-190)",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Introduction to Wildland Fire Behavior (S-190)",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Introduction to Wildland Fire Behavior (S-190)\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Investigative report writing for public safety personnel",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Investigative report writing for public safety personnel",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Investigative report writing for public safety personnel\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Ironworker Apprenticeship: Reinforcing, Period 2",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Ironworker Apprenticeship: Reinforcing, Period 2",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Ironworker Apprenticeship: Reinforcing, Period 2\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Microsoft Certified: Azure Administrator Associate (AZ-104)",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Microsoft Certified: Azure Administrator Associate (AZ-104)",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Microsoft Certified: Azure Administrator Associate (AZ-104)\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Microsoft Excel 1",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Microsoft Excel 1",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Microsoft Excel 1\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Microsoft Office Specialist",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Microsoft Office Specialist",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Microsoft Office Specialist\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Microsoft Word 1",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Microsoft Word 1",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Microsoft Word 1\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Microsoft Word 2",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Microsoft Word 2",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Microsoft Word 2\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::NCCER Welding Level 1",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::NCCER Welding Level 1",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"NCCER Welding Level 1\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::NCCER Welding Level 2",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::NCCER Welding Level 2",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"NCCER Welding Level 2\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::NWCG Wildland Fire Certifications (S-190/S-290/ICS-100/ICS-700 Bundle)",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::NWCG Wildland Fire Certifications (S-190/S-290/ICS-100/ICS-700 Bundle)",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"NWCG Wildland Fire Certifications (S-190/S-290/ICS-100/ICS-700 Bundle)\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Nursing Fundamentals",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Nursing Fundamentals",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Nursing Fundamentals\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::OSHA Safety Training",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::OSHA Safety Training",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"OSHA Safety Training\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Personal Health and Wellness",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Personal Health and Wellness",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Personal Health and Wellness\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Personal Training",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Personal Training",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Personal Training\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Principles of Management Leadership",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Principles of Management Leadership",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Principles of Management Leadership\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Public Speaking",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Public Speaking",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Public Speaking\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Residential Electrician Journeyman Certificate",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Residential Electrician Journeyman Certificate",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Residential Electrician Journeyman Certificate\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Survey of Human Anatomy and Physiology",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Survey of Human Anatomy and Physiology",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Survey of Human Anatomy and Physiology\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::Suspension and Steering (ASE A4 Standards)",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::Suspension and Steering (ASE A4 Standards)",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[\"National Institute for Automotive Service Excellence (ASE)\"],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"standards\",\"target\":\"Suspension and Steering (ASE A4 Standards)\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    },
+    {
+      "course_id": "_CREDENTIAL_REVIEW::United States History to 1877",
+      "field": "issuer_resolution",
+      "fold_id": "2026-12-05@2026-12-05T03:16:41Z",
+      "op": "insert",
+      "status": "ok",
+      "after_row": {
+        "course_id": "_CREDENTIAL_REVIEW::United States History to 1877",
+        "field": "issuer_resolution",
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"United States History to 1877\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41Z"
+      }
+    }
+  ]
+}

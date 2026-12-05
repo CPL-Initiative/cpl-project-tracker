@@ -1,0 +1,269 @@
+name: History rewrite
+
+# Manual dispatch only. #3476 Part 5: remove three sets of bulky files from every commit on main, then force-push
+# main. Sam's go, 2026-12-04 7:30 AM PT: "Repo-size Part 5 history rewrite: go, on a quiet night with no PRs open,
+# per docs/reference/lanes/repo-size.md." (cpl_memory d-repo-size-part5-history-rewrite-go-sam-2026-12-04). CLAUDE.md
+# Rule 5's one permitted rewrite of main: the timers paused, Sam's explicit go, every open session told to re-clone.
+# Runbook: docs/reference/lanes/repo-size.md, "Part 5 runbook". Procedure: docs/kb-notes/playbook-pii-history-purge.md.
+#
+# The three sets, one list read by both the live-file check and filter-repo: .github/history_rewrite_paths.txt
+# (the program display receipts kb/receipts/program_requirement_records_display_*, the videos and audio under
+# prototype/ by extension, and exports/unified_courses.xlsx).
+#
+# Steps, in order:
+#   1. refuse unless dispatched on main; refuse `rewrite` unless `confirm` is the exact phrase;
+#      refuse when any pull request is open or another workflow run is queued or in progress on main
+#   2. a full mirror clone; a fresh single-branch clone of main from it; git-filter-repo
+#   3. refuse when any listed path is still at main's HEAD (the rewrite never deletes a live file the site serves)
+#   4. backup: a bundle of the whole mirror, stored in the private bucket cpl-receipts under history/<run>/ in
+#      gzipped 40 MiB parts (the bucket takes 50 MB an object), then read back and compared by size and sha256.
+#      No verified bundle, no rewrite.
+#   5. filter-repo --invert-paths on the fresh clone of main only, keeping every commit (--prune-empty never), then
+#      the report: count-objects before and after, the commit count, and HEAD's tree, which must be the same object
+#      before and after (nothing at HEAD was removed)
+#   6. dry-run stops here: the report goes to the step summary and a run artifact
+#   7. rewrite: disable every active workflow with a timer (the list is recorded), re-check that no PR is open and
+#      no run is going, force-push main alone with MERGE_BOT_TOKEN (with a lease on the old head, so a commit landing
+#      mid-run refuses the push), then re-enable exactly the recorded list in an always() step.
+#
+# Whether MERGE_BOT_TOKEN may bypass main's ruleset (deletion, non_fast_forward; bypass: Integration 262318) is
+# unverified: the run says plainly whether the push was refused.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry-run backs up, rewrites a copy and reports; rewrite also force-pushes main"
+        required: true
+        default: dry-run
+        type: choice
+        options: [dry-run, rewrite]
+      confirm:
+        description: "For rewrite only: type REWRITE MAIN HISTORY"
+        required: false
+        default: ""
+        type: string
+
+# The group of every job that pushes to main, so the daily cron's commit never races this run.
+concurrency:
+  group: daily-dashboard
+  cancel-in-progress: false
+
+jobs:
+  rewrite:
+    # The service key's environment (main only).
+    environment: live-counts
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    permissions:
+      contents: read
+      pull-requests: read
+      actions: write
+    env:
+      MODE: ${{ inputs.mode }}
+      CONFIRM: ${{ inputs.confirm }}
+      REPO: ${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Refuse unless main, and rewrite only with the confirm phrase
+        run: |
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "::error::Dispatch this on main (got $GITHUB_REF)."; exit 1
+          fi
+          if [ "$MODE" = "rewrite" ] && [ "$CONFIRM" != "REWRITE MAIN HISTORY" ]; then
+            echo "::error::mode=rewrite needs confirm to be exactly: REWRITE MAIN HISTORY"; exit 1
+          fi
+          echo "mode=$MODE" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "WORK=$RUNNER_TEMP/hist" >> "$GITHUB_ENV"
+
+      - name: Refuse while a pull request is open or another run is going on main
+        run: |
+          set -o pipefail
+          prs=$(gh api "repos/$REPO/pulls?state=open&per_page=100" --paginate --jq '.[] | "#\(.number) \(.head.ref) \(.title)"')
+          runs=$(for s in queued in_progress pending waiting; do
+            gh api "repos/$REPO/actions/runs?branch=main&status=$s&per_page=100" \
+              --jq ".workflow_runs[] | select(.id != $GITHUB_RUN_ID) | \"\(.id) \(.name) \(.status)\"" \
+              || { echo "::error::could not read $s runs on main; refusing." >&2; exit 1; }; done)
+          echo "Open pull requests: $(printf '%s' "$prs" | grep -c . || true)"
+          printf '%s\n' "$prs"
+          echo "Other runs on main, queued, in progress, pending or waiting: $(printf '%s' "$runs" | grep -c . || true)"
+          printf '%s\n' "$runs"
+          if [ -n "$prs" ] || [ -n "$runs" ]; then
+            { echo "Refused: open pull requests or other runs on main."; echo '```'; printf '%s\n%s\n' "$prs" "$runs"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::Refused: close or merge every open PR and wait for every run on main to finish."; exit 1
+          fi
+
+      - name: Checkout main (the helper script and the path list)
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Free disk for the mirror, the bundle and the clone
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          df -h "$GITHUB_WORKSPACE" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Mirror clone, fresh clone of main, install git-filter-repo
+        run: |
+          set -e
+          mkdir -p "$WORK"
+          git clone --mirror "https://github.com/$REPO.git" "$WORK/mirror.git"
+          git clone --no-local --single-branch --branch main --no-tags "$WORK/mirror.git" "$WORK/main"
+          pip install --quiet git-filter-repo pyyaml
+          git -C "$WORK/main" rev-parse HEAD > "$WORK/old_head"
+          git -C "$WORK/main" rev-parse 'HEAD^{tree}' > "$WORK/old_tree"
+          echo "main's head: $(cat "$WORK/old_head")" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Refuse when a path to remove is still at main's HEAD
+        run: |
+          set -o pipefail
+          if ! python3 -I scripts/history_backup.py live-paths "$WORK/main" | tee "$WORK/live_paths.txt"; then
+            { echo "Refused: these files are still at main's HEAD; move them out of the tree first."; echo '```'; cat "$WORK/live_paths.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::Files to remove are still at main's HEAD (listed above)."; exit 1
+          fi
+
+      - name: Backup bundle of the mirror, stored in cpl-receipts
+        env:
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          set -eo pipefail
+          stamp="history/$(date -u +%Y%m%dT%H%M%SZ)_run${GITHUB_RUN_ID}_${GITHUB_RUN_ATTEMPT}"
+          echo "$stamp" > "$WORK/prefix"
+          git -C "$WORK/mirror.git" bundle create "$WORK/cpl-project-tracker.bundle" --all
+          git -C "$WORK/mirror.git" bundle verify "$WORK/cpl-project-tracker.bundle" > /dev/null
+          python3 -I scripts/history_backup.py store "$WORK/cpl-project-tracker.bundle" "$stamp" | tail -5
+          echo "bundle stored at cpl-receipts/$stamp" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Read the backup back by size and sha256 (no verified bundle, no rewrite)
+        env:
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          set -o pipefail
+          python3 -I scripts/history_backup.py verify "$WORK/cpl-project-tracker.bundle" "$(cat "$WORK/prefix")" | tee -a "$GITHUB_STEP_SUMMARY"
+          rm -f "$WORK/cpl-project-tracker.bundle"
+
+      - name: Rewrite the fresh clone of main and report before and after
+        run: |
+          set -eo pipefail
+          cd "$WORK/main"
+          R="$WORK/report.md"
+          {
+            echo "## History rewrite report ($MODE, run $GITHUB_RUN_ID)"
+            echo "Backup: cpl-receipts/$(cat "$WORK/prefix")"
+            echo "### Before"
+            echo "Full mirror:"; echo '```'; git -C "$WORK/mirror.git" count-objects -vH; echo '```'
+            echo "main: $(git rev-list --count HEAD) commits, head $(cat "$WORK/old_head")"
+            echo '```'; git count-objects -vH; echo '```'
+          } > "$R"
+          git filter-repo --force --invert-paths --paths-from-file "$GITHUB_WORKSPACE/.github/history_rewrite_paths.txt" \
+            --prune-empty never --prune-degenerate never
+          git gc --quiet --prune=now
+          git rev-parse HEAD > "$WORK/new_head"
+          new_tree=$(git rev-parse 'HEAD^{tree}')
+          {
+            echo "### After"
+            echo "main: $(git rev-list --count HEAD) commits, head $(cat "$WORK/new_head")"
+            echo '```'; git count-objects -vH; echo '```'
+            echo "HEAD's tree before: $(cat "$WORK/old_tree")"
+            echo "HEAD's tree after:  $new_tree"
+          } >> "$R"
+          before=$(git -C "$WORK/mirror.git" rev-list --count main)
+          after=$(git rev-list --count HEAD)
+          fail=0
+          if [ "$new_tree" != "$(cat "$WORK/old_tree")" ]; then
+            git fetch --quiet "$WORK/mirror.git" "refs/heads/main:refs/old/main"
+            { echo "FAIL: HEAD's tree changed:"; echo '```'; git diff --stat refs/old/main HEAD; echo '```'; } >> "$R"
+            fail=1
+          else
+            echo "PASS: HEAD's tree is the same object, so git diff --stat between the two is empty." >> "$R"
+          fi
+          if [ "$before" != "$after" ]; then echo "FAIL: commit count $before before, $after after." >> "$R"; fail=1; fi
+          cat "$R" | tee -a "$GITHUB_STEP_SUMMARY"
+          exit $fail
+
+      - name: Upload the report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: history-rewrite-report-${{ github.run_id }}
+          path: ${{ runner.temp }}/hist/report.md
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Disable every active workflow with a timer (recorded)
+        id: timers
+        if: inputs.mode == 'rewrite'
+        run: |
+          set -eo pipefail
+          gh api "repos/$REPO/actions/workflows?per_page=100" --paginate \
+            --jq '.workflows[] | select(.state == "active") | "\(.id) \(.path)"' > "$WORK/active.txt"
+          : > "$WORK/disabled.txt"
+          while read -r id path; do
+            [ -f "$path" ] || continue
+            if python3 -I -c 'import sys, yaml; d = yaml.safe_load(open(sys.argv[1])) or {}; on = d.get("on", d.get(True)) or {}; sys.exit(0 if isinstance(on, dict) and "schedule" in on else 1)' "$path"; then
+              gh api -X PUT "repos/$REPO/actions/workflows/$id/disable"
+              echo "$id $path" >> "$WORK/disabled.txt"
+            fi
+          done < "$WORK/active.txt"
+          { echo "Disabled for the push:"; echo '```'; cat "$WORK/disabled.txt"; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Force-push main alone (lease on the old head)
+        id: push
+        if: inputs.mode == 'rewrite'
+        env:
+          BOT: ${{ secrets.MERGE_BOT_TOKEN }}
+        run: |
+          set -o pipefail
+          if [ -z "$BOT" ]; then echo "::error::MERGE_BOT_TOKEN is not set; nothing was pushed."; exit 1; fi
+          prs=$(gh api "repos/$REPO/pulls?state=open&per_page=1" --jq 'length')
+          if [ "$prs" != "0" ]; then echo "::error::A pull request opened during the run; nothing was pushed."; exit 1; fi
+          going=$(for st in queued in_progress pending waiting; do
+            gh api "repos/$REPO/actions/runs?branch=main&status=$st&per_page=100" \
+              --jq ".workflow_runs[] | select(.id != $GITHUB_RUN_ID) | \"\(.id) \(.name) \(.status)\"" \
+              || { echo "::error::could not read $st runs on main; nothing was pushed." >&2; exit 1; }; done)
+          if [ -n "$going" ]; then
+            { echo "Refused at the push: other runs on main (queued, in progress, pending or waiting):"; echo '```'; printf '%s\n' "$going"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::Another run on main is queued, in progress, pending or waiting; nothing was pushed."; exit 1
+          fi
+          cd "$WORK/main"
+          old=$(cat "$WORK/old_head"); new=$(cat "$WORK/new_head")
+          auth=$(printf 'x-access-token:%s' "$BOT" | base64 -w0)
+          echo "::add-mask::$auth"
+          if git -c http.extraheader="AUTHORIZATION: basic $auth" push --force-with-lease="refs/heads/main:$old" \
+               "https://github.com/$REPO.git" "$new:refs/heads/main" 2>&1 | tee "$WORK/push.log"; then
+            echo "PUSHED: main moved from $old to $new." | tee -a "$WORK/report.md" "$GITHUB_STEP_SUMMARY"
+          else
+            echo "REFUSED: GitHub refused the force-push of main; main is unchanged at $old. The timers are re-enabled next." | tee -a "$WORK/report.md" "$GITHUB_STEP_SUMMARY"
+            { echo '```'; tail -20 "$WORK/push.log"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          live=$(git ls-remote "https://github.com/$REPO.git" refs/heads/main | cut -f1)
+          echo "main on GitHub now: $live" | tee -a "$GITHUB_STEP_SUMMARY"
+          [ "$live" = "$new" ]
+
+      - name: Re-enable exactly the recorded timers
+        if: always() && inputs.mode == 'rewrite'
+        run: |
+          [ -f "$WORK/disabled.txt" ] || { echo "Nothing was disabled."; exit 0; }
+          rc=0
+          while read -r id path; do
+            if gh api -X PUT "repos/$REPO/actions/workflows/$id/enable"; then echo "re-enabled $path"
+            else echo "::error::could not re-enable $path ($id); enable it by hand"; rc=1; fi
+          done < "$WORK/disabled.txt"
+          { echo "Re-enabled:"; echo '```'; cat "$WORK/disabled.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $rc
+
+      - name: Final report
+        if: always() && inputs.mode == 'rewrite'
+        uses: actions/upload-artifact@v7
+        with:
+          name: history-rewrite-final-${{ github.run_id }}
+          path: ${{ runner.temp }}/hist/report.md
+          if-no-files-found: ignore
+          retention-days: 90
+          overwrite: true

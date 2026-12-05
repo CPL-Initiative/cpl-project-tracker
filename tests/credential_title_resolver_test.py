@@ -288,8 +288,10 @@ check("D3 on the repo: Calculus I follows the ledger's one live title past its r
       now("Calculus I") == "Single Variable Calculus 1 Early Transcendentals" and now("Calculus I") in creds)
 three = ["Automotive Electronics", "Automotive Electrical Schematic Diagnosis", "Automotive Suspension, Steering and Alignment"]
 check("the three titles a person brought back after the 2026-07-08 snapshot read as themselves, and are reported",
-      all(now(x) == x for x in three) and all(x in ca.returned(ROOT) for x in three)
-      and not any(x in v for v in ca.load(ROOT).values() for x in three))
+      all(now(x) == x for x in three if x in creds) and all(x in ca.returned(ROOT) for x in three if x in creds)
+      and not any(x in v for v in ca.load(ROOT).values() for x in three if x in creds)
+      # A later ruled apply may move one again (2026-12-05: "... Alignment" took " Systems"); it then follows that move.
+      and all(now(x) in creds for x in three))
 import _fold_unclassified as fold  # noqa: E402
 ut = json.load(open(os.path.join(ROOT, "kb", "unified_titles.json"), encoding="utf-8"))
 asg = json.load(open(os.path.join(ROOT, "kb", "unclassified_assignments.json"), encoding="utf-8"))["assignments"]
@@ -302,7 +304,9 @@ def buckets(fn):
 
 b0, b1 = buckets(None), buckets(now)
 moved = sorted({(b0[k], b1[k]) for k in b0 if b0[k] != b1[k]})
-check("on main's data the resolver only takes stale rows to skip (no row leaves skip)", all(m == ("stale", "skip") for m in moved),
+# A rename snapshot can settle a saved assignment that named the old title (2026-12-05: conflict and supersede rows
+# whose title the exhibit-title apply then carried), so any bucket may move into skip; none may leave it.
+check("on main's data the resolver only moves rows into skip (no row leaves skip)", all(m[1] == "skip" for m in moved),
       moved)
 import _build_partner_crosswalk as pc  # noqa: E402
 check("the partner crosswalk reads a ruling's renamed title as the live credential",
@@ -314,7 +318,7 @@ for rel_path in ("kb/_build_college_offering_crosswalk.py", "kb/_build_occupatio
 ledger = json.load(open(os.path.join(ROOT, ca.RETIRES), encoding="utf-8"))["retires"]
 check("the retire ledger holds the 2026-11-12 retires a later run's report dropped",
       any(r["title"] == "Automotive Braking Systems" and r["day"] == "2026-11-12" for r in ledger)
-      and "Automotive Braking Systems" in ca.load(ROOT).get("Military Tactical Wheeled Vehicle – Drive Train (ASE MIL3)", []))
+      and "Automotive Braking Systems" in ca.load(ROOT).get(now("Military Tactical Wheeled Vehicle – Drive Train (ASE MIL3)"), []))
 src = open(os.path.join(ROOT, "kb", "_fold_unclassified.py"), encoding="utf-8").read()
 check("the fold appends each apply's retires to the ledger", "credential_aliases.append_retires(" in src)
 
@@ -369,8 +373,10 @@ check("the acknowledged file is append-only: its first three entries are the see
               for e, (_, _, raw) in zip(ack, SEED)), [e.get("title") for e in ack[:3]])
 check("every entry says who, when and why (or not recorded)",
       all((e.get(k) or "").strip() for e in ack for k in ("title", "brought_back_by", "brought_back_at", "why", "acknowledged_by", "acknowledged_at")))
-check("the seeded entries match returned() today: 3 returned, 0 unacknowledged",
-      sorted(e["title"] for e in ack[:3]) == ca.returned(ROOT) and ca.unacknowledged(ROOT) == [], ca.unacknowledged(ROOT))
+check("the seeded entries still live are returned() today, and none is unacknowledged",
+      # a seeded title a later apply moved again (2026-12-05) is no longer returned; every one still live is
+      {e["title"] for e in ack[:3] if e["title"] in creds} <= set(ca.returned(ROOT)) and ca.unacknowledged(ROOT) == [],
+      ca.unacknowledged(ROOT))
 rep = json.load(open(os.path.join(ROOT, ca.TABLE), encoding="utf-8"))["report"]
 kinds = [r["kind"] for r in rep.get("review_list") or []]
 check("the committed review list is the report's returned, dead ends and dead retires",

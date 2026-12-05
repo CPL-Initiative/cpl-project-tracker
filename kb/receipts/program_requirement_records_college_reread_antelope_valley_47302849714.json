@@ -1,0 +1,31 @@
+{
+ "college": "Antelope Valley College",
+ "reread_run": "47302849714",
+ "function": "program_requirement_records_college_reread",
+ "extracted_run": "47296165332",
+ "at": "2026-12-04T09:03:32Z",
+ "posted": 1,
+ "batches": 1,
+ "skipped": [
+  {
+   "control_number": "35818",
+   "why": "places none of its listed courses (another program's page)"
+  }
+ ],
+ "error": null,
+ "replaced": 0,
+ "absent": 0,
+ "held": 0,
+ "kept": 1,
+ "carried": 0,
+ "replaced_keys": [],
+ "absent_keys": [],
+ "held_keys": [],
+ "kept_keys": [
+  "35323"
+ ],
+ "carried_keys": [],
+ "machine_pass": 1,
+ "rollback": null,
+ "before": []
+}

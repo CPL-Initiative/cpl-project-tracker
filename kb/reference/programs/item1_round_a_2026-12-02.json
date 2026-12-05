@@ -17,18 +17,18 @@
  },
  "actions": {
   "other_college_page": 21,
-  "page_held": 100,
+  "page_held": 98,
   "pdf_page_candidate": 29,
-  "pin": 219,
+  "pin": 221,
   "weak_heading": 11
  },
- "pins": 219,
+ "pins": 221,
  "pins_sharing_a_page": 49,
  "paid_read": {
   "rate_usd": 0.0707,
-  "programs": 219,
+  "programs": 221,
   "colleges": 35,
-  "estimate_usd": 15.48,
+  "estimate_usd": 15.62,
   "cap_usd": 30.0,
   "dispatches": [
    {
@@ -81,9 +81,9 @@
    },
    {
     "college": "College of the Redwoods",
-    "only": "18226",
-    "programs": 1,
-    "estimate_usd": 0.07
+    "only": "08395,18226,30418",
+    "programs": 3,
+    "estimate_usd": 0.21
    },
    {
     "college": "College of the Sequoias",
@@ -2686,9 +2686,13 @@
    "verdict": "UNCERTAIN",
    "bar": 80,
    "flag": "item1_candidate_uncertain",
-   "action": "page_held",
-   "page_holder": "13559",
-   "why_no_pin": "the page is program 13559's filed source at the college (often a sister award): no pin, the holder named; the row is kept with its bar and flag"
+   "action": "pin",
+   "pin": {
+    "url": "https://redwoods.elumenapp.com/catalog/2026-2027/program/early-childhood-education-fall-2018",
+    "evidence": "Early Childhood Education A.S. Degree 08395: a candidate page from Sam's item 1 sort (item1-2026-12-02, confidence 80; elumen menu entry \"early childhood education\" (award kinds unstated), title similarity 1.0; page heading \"Early Childhood Education – \", title tag \"Early Childhood Education – \"; re-scored on the page).",
+    "catalog_check": "uncertain",
+    "round": "item1-2026-12-02"
+   }
   },
   {
    "college": "College of the Redwoods",
@@ -2730,9 +2734,13 @@
    "verdict": "UNCERTAIN",
    "bar": 80,
    "flag": "item1_candidate_uncertain",
-   "action": "page_held",
-   "page_holder": "30811",
-   "why_no_pin": "the page is program 30811's filed source at the college (often a sister award): no pin, the holder named; the row is kept with its bar and flag"
+   "action": "pin",
+   "pin": {
+    "url": "https://redwoods.elumenapp.com/catalog/2026-2027/program/north-coast-paramedic-summer-2019",
+    "evidence": "North Coast Paramedic A.S. Degree 30418: a candidate page from Sam's item 1 sort (item1-2026-12-02, confidence 80; elumen menu entry \"north coast paramedic\" (award kinds unstated), title similarity 1.0; page heading \"North Coast Paramedic – \", title tag \"North Coast Paramedic – \"; re-scored on the page: 80).",
+    "catalog_check": "uncertain",
+    "round": "item1-2026-12-02"
+   }
   },
   {
    "college": "College of the Sequoias",

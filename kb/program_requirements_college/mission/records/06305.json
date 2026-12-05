@@ -4,12 +4,12 @@
  "shape": "degree",
  "title": "Graphic Design",
  "award": "A.S. Degree",
- "source_url": "https://mission.elumenapp.com/catalog/24-25/program/graphic-design-ca-2026fa",
+ "source_url": "https://mission.elumenapp.com/catalog/24-25/program/graphic-design-as-2026fa",
  "record_shape": 6,
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 7683,
+  "input_tokens": 7670,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 7683,
-    "output_tokens": 3108,
+    "input_tokens": 7670,
+    "output_tokens": 2884,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,94 +30,80 @@
     "model": null
    }
   ],
-  "output_tokens": 3108,
+  "output_tokens": 2884,
   "output_tokens_details": {
-   "thinking_tokens": 1211
+   "thinking_tokens": 765
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.09289,
- "ms": 26584,
- "seconds": 27.0,
+ "cost_usd": 0.08836,
+ "ms": 22159,
+ "seconds": 22.9,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 0,
+   "placed": 28,
    "listed": 28,
-   "share": 0.0,
-   "missing": [
-    "ART31A",
-    "ART31B",
-    "ART33A",
-    "ART33B",
-    "ART34A",
-    "GDS10",
-    "GDS12",
-    "GDS15",
-    "GDS16",
-    "GDS35",
-    "GDS39A",
-    "GDS45",
-    "GDS46",
-    "GDS55A",
-    "GDS56",
-    "GDS61",
-    "GDS62",
-    "GDS64",
-    "GDS65",
-    "GDS67",
-    "GDS70",
-    "GDS72",
-    "GDS75",
-    "GDS76",
-    "GDS77",
-    "GDS80",
-    "GDS81",
-    "GDS85"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
-   "none_placed": true,
-   "pass": false
+   "none_placed": false,
+   "pass": true
   },
   "invented": {
-   "count": 0,
-   "codes": [],
-   "flagged": [],
+   "count": 6,
+   "codes": [
+    "GDS11",
+    "GDS22",
+    "GDS32",
+    "GDS69",
+    "GDS73",
+    "GDS74"
+   ],
+   "flagged": [
+    "GDS11",
+    "GDS22",
+    "GDS32",
+    "GDS69",
+    "GDS73",
+    "GDS74"
+   ],
    "pass": true
   },
   "arithmetic": {
-   "pass": false,
-   "status": "incomplete",
+   "pass": true,
+   "status": "equal",
    "computed": [
-    0.0,
-    0.0
+    33.0,
+    33.0
    ],
-   "stated": null,
-   "against": null,
-   "why": [
-    "the record names no total"
-   ]
+   "stated": [
+    33.0,
+    33.0
+   ],
+   "against": "program",
+   "why": []
   },
   "repeated": {
    "codes": [],
    "pass": true
   },
   "outcomes": {
-   "program": 0,
+   "program": 3,
    "courses": 0,
-   "count": 0,
+   "count": 3,
    "not_verbatim": [],
    "why": [],
    "heading_printed": true,
-   "heading_without_outcomes": true,
+   "heading_without_outcomes": false,
    "pass": true
   },
   "careers": {
-   "count": 0,
+   "count": 19,
    "not_verbatim": [],
    "pass": true
   },
@@ -127,22 +113,22 @@
     "the record names no degree total and no general education units"
    ]
   },
-  "pass": false
+  "pass": true
  },
  "record": {
   "program": {
-   "section_heading": "Graphic Design CA",
+   "section_heading": "Graphic Design AS",
    "measure": "units",
    "total_units": {
-    "min": null,
-    "max": null
+    "min": 33,
+    "max": 33
    },
    "open_elective_units": null,
    "degree_elective_units": {
     "min": null,
     "max": null
    },
-   "ge_pattern": null,
+   "ge_pattern": "AA/AS General Education or CalGETC",
    "degree_total": {
     "min": null,
     "max": null
@@ -152,131 +138,315 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
-   "careers": []
+   "outcomes": [
+    "Students will be proficient in creating graphic design deliverables.",
+    "Students will be proficient in current software packages used in graphic design production.",
+    "Students will produce communication materials for clients that are appropriate and effective."
+   ],
+   "careers": [
+    "graphic design",
+    "commercial art production",
+    "packaging design",
+    "visual design",
+    "interaction design",
+    "interface design",
+    "advertising",
+    "print design",
+    "web production",
+    "mobile design",
+    "marketing communication",
+    "display design",
+    "brand identity",
+    "logo design",
+    "photo editing",
+    "print publishing",
+    "web publishing",
+    "mobile and desktop application design",
+    "corporate communication"
+   ]
   },
-  "blocks": [],
-  "course_outcomes": [],
-  "missing_explained": [
+  "blocks": [
    {
-    "code": "ART 031A",
-    "why": "named only in the Graphic Design CA (certificate) section; text has no A.S. section"
+    "name": "Core Requirements - Complete All of the Following",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 30,
+     "max": 30
+    },
+    "courses": [
+     {
+      "code": "GDS035",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GDS045",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GDS061",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GDS062",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GDS064",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GDS065",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GDS070",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GDS055A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GDS067",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GDS085",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
    },
    {
-    "code": "ART 033B",
-    "why": "named only in the Graphic Design CA (certificate) section; text has no A.S. section"
-   },
-   {
-    "code": "ART 034A",
-    "why": "named only in the Graphic Design CA (certificate) section; text has no A.S. section"
-   },
-   {
-    "code": "ART031B",
-    "why": "named only in the Graphic Design CA (certificate) section; text has no A.S. section"
-   },
-   {
-    "code": "ART033A",
-    "why": "named only in the Graphic Design CA (certificate) section; text has no A.S. section"
-   },
-   {
-    "code": "GDS 039A",
-    "why": "named only in the Graphic Design CA (certificate) section; text has no A.S. section"
-   },
-   {
-    "code": "GDS 055A",
-    "why": "named only in the Graphic Design CA (certificate) section; text has no A.S. section"
-   },
-   {
-    "code": "GDS 10",
-    "why": "named only in the Graphic Design CA (certificate) section; text has no A.S. section"
-   },
-   {
-    "code": "GDS 12",
-    "why": "named only in the Graphic Design CA (certificate) section; text has no A.S. section"
-   },
-   {
-    "code": "GDS 15",
-    "why": "named only in the Graphic Design CA (certificate) section; text has no A.S. section"
-   },
-   {
-    "code": "GDS 16",
-    "why": "named only in the Graphic Design CA (certificate) section; text has no A.S. section"
-   },
-   {
-    "code": "GDS 35",
-    "why": "named only in the Graphic Design CA (certificate) section; text has no A.S. section"
-   },
-   {
-    "code": "GDS 45",
-    "why": "named only in the Graphic Design CA (certificate) section; text has no A.S. section"
-   },
-   {
-    "code": "GDS 46",
-    "why": "named only in the Graphic Design CA (certificate) section; text has no A.S. section"
-   },
-   {
-    "code": "GDS 56",
-    "why": "named only in the Graphic Design CA (certificate) section; text has no A.S. section"
-   },
-   {
-    "code": "GDS 61",
-    "why": "named only in the Graphic Design CA (certificate) section; text has no A.S. section"
-   },
-   {
-    "code": "GDS 62",
-    "why": "named only in the Graphic Design CA (certificate) section; text has no A.S. section"
-   },
-   {
-    "code": "GDS 64",
-    "why": "named only in the Graphic Design CA (certificate) section; text has no A.S. section"
-   },
-   {
-    "code": "GDS 65",
-    "why": "named only in the Graphic Design CA (certificate) section; text has no A.S. section"
-   },
-   {
-    "code": "GDS 67",
-    "why": "named only in the Graphic Design CA (certificate) section; text has no A.S. section"
-   },
-   {
-    "code": "GDS 70",
-    "why": "named only in the Graphic Design CA (certificate) section; text has no A.S. section"
-   },
-   {
-    "code": "GDS 72",
-    "why": "named only in the Graphic Design CA (certificate) section; text has no A.S. section"
-   },
-   {
-    "code": "GDS 75",
-    "why": "named only in the Graphic Design CA (certificate) section; text has no A.S. section"
-   },
-   {
-    "code": "GDS 76",
-    "why": "named only in the Graphic Design CA (certificate) section; text has no A.S. section"
-   },
-   {
-    "code": "GDS 77",
-    "why": "named only in the Graphic Design CA (certificate) section; text has no A.S. section"
-   },
-   {
-    "code": "GDS 80",
-    "why": "named only in the Graphic Design CA (certificate) section; text has no A.S. section"
-   },
-   {
-    "code": "GDS 81",
-    "why": "named only in the Graphic Design CA (certificate) section; text has no A.S. section"
-   },
-   {
-    "code": "GDS 85",
-    "why": "named only in the Graphic Design CA (certificate) section; text has no A.S. section"
+    "name": "Electives",
+    "rule": "choose_units",
+    "minimum": 3,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "ART031A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART031B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART033A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART033B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART034A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GDS010",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GDS011",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GDS012",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GDS015",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GDS016",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GDS022",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GDS032",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GDS039A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GDS046",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GDS056",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GDS067",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GDS069",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GDS072",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GDS073",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GDS074",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GDS075",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GDS076",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GDS077",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GDS080",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GDS081",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
    }
   ],
+  "course_outcomes": [],
+  "missing_explained": [],
   "notes": [
-   "The source text is the Graphic Design Certificate of Achievement (CA) page only (URL ends 'graphic-design-ca-2026fa'); it prints no A.S. Degree section, so no requirements, totals, outcomes or careers are recorded for the A.S. A reviewer should locate the A.S. page.",
-   "For reference, the CA section prints: total 33; 'Core Requirements' (Total 30, complete all): GDS035, GDS045, GDS061, GDS062, GDS064, GDS065, GDS070, GDS055A, GDS067, GDS085 (3 each); 'Elective' (Total 3, complete 3 credits) from ART031A, ART031B, ART033A, ART033B, ART034A, GDS010, GDS011, GDS012, GDS015, GDS016, GDS022, GDS032, GDS039A, GDS046, GDS056, GDS067, GDS069, GDS072, GDS073, GDS074, GDS075, GDS076, GDS077, GDS080, GDS081 (3 each). GDS011, GDS022, GDS032, GDS069, GDS073 and GDS074 are not in the closed list. GDS067 appears in both the core and the elective list.",
-   "The CA page prints a Program Outcomes list of six bullets (apparently an old and a revised set of three) and career opportunities; these were not copied because they belong to the certificate page, not an A.S. section.",
-   "Source URL path says catalog '24-25' while the record is for 2026-2027 (slug says 2026fa); the page also includes internal curriculum-change notes (courses added GDS 010, 016, 075; deleted GDS 047, GDS 084)."
+   "GDS067 (Graphic Design II) is printed both in the required core and in the Electives list; it cannot count twice, so a reviewer should check the elective listing.",
+   "The page lists 'Completion of 60 semester units' among the requirements to earn this degree; read as the standard associate degree requirement rather than a printed award total, so degree_total is left null. Reviewer may want to confirm.",
+   "Source URL path contains '24-25' while the program slug says 2026fa and the requested catalog year is 2026-2027; verify the catalog year.",
+   "Catalog prints codes without spaces and with leading zeros (e.g., GDS035); matched to closed-list codes (e.g., GDS 35).",
+   "Careers include those from the 'Career opportunities include' list plus fields named in the description ('Opportunities exist in ...'); 'advertising' appears in both and is recorded once.",
+   "Program Outcomes are printed for the program page as a whole (Graphic Design AS) and recorded for this award."
   ]
  },
- "extracted_run": "39000023893"
+ "extracted_run": "47296654382",
+ "catalog_year": "2026-2027"
 }

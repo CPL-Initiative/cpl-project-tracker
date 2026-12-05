@@ -124,6 +124,42 @@ class JoinCheck(unittest.TestCase):
         cls.cat = b.build()
         cls.checks = load("kb/reference/industry_cer_join_check.json")["checks"]
         cls.rows = cls.cat["credentials"]
+        # A check keeps the MAP title a person saw on 2026-12-02; a ruled rename since (S776: "Microsoft Office
+        # Specialist — Excel" to "...: Excel") is read through the one resolver, as the builder reads it.
+        sys.path.insert(0, os.path.join(REPO, "kb"))
+        import credential_aliases
+        now = credential_aliases.resolver(REPO)
+        for c in cls.checks:
+            if c.get("map_title"):
+                c["map_title"] = now(c["map_title"])
+
+    def test_a_renamed_check_title_still_joins(self):
+        """The failure this guards: the S776 apply renamed nine checked titles and the builder, reading the check
+        file's title as written, reported ten checks unmatched and dropped their rows from MAP."""
+        raw = load("kb/reference/industry_cer_join_check.json")["checks"]
+        live = set(load("kb/credentials.json"))
+        moved = [c for c in raw if c["verdict"] == "in_map" and c["map_title"] not in live]
+        for c, was in zip([x for x in self.checks if x["verdict"] == "in_map"],
+                          [x for x in raw if x["verdict"] == "in_map"]):
+            self.assertIn(c["map_title"], live, was)
+        self.assertEqual(self.cat["_stats"]["industry_cer_checks_unmatched"], [], moved)
+
+    def test_a_renamed_alias_key_still_joins(self):
+        """ALIASES is keyed by the MAP title of the day; a renamed key reaches its row through the chain."""
+        live = set(load("kb/credentials.json"))
+        sys.path.insert(0, os.path.join(REPO, "kb"))
+        import credential_aliases
+        now = credential_aliases.resolver(REPO)
+        by_name = {}
+        for r in self.rows:
+            by_name.setdefault((r["issuer"], b.core(r["name"])), r)
+        for (issuer, title), alias in b.ALIASES.items():
+            if title in live or now(title) not in live:
+                continue
+            r = by_name.get((issuer, b.core(alias)))
+            if r is None:
+                continue
+            self.assertIn(now(title), (r.get("map") or {}).get("titles", []), (issuer, title, alias))
 
     def rows_for(self, c):
         return [r for r in self.rows if b.issuer_key(r["issuer"]) == b.issuer_key(c["issuer"])
@@ -178,8 +214,15 @@ class RetiredKeys(unittest.TestCase):
         ret = load("kb/credentials_retired.json")
         self.assertEqual(len(ret), 23)
         creds = load("kb/credentials.json")
+        # A retired key stays out of the reference unless a ruled rename since made it a title again (S776 moved
+        # "Automotive Maintenance & Light Repair" onto "Automotive Maintenance and Light Repair"): then some earlier
+        # title names it now, and the retired record stays in the file as it was.
+        sys.path.insert(0, os.path.join(REPO, "kb"))
+        import credential_aliases
+        renamed_onto = {m["now"] for m in credential_aliases.moves(REPO).values()}
         for t, v in ret.items():
-            self.assertNotIn(t, creds)
+            if t in creds:
+                self.assertIn(t, renamed_onto, "%r is live again and no rename names it" % t)
             self.assertEqual(v["retired_on"], "2026-12-02")
             self.assertTrue(v["records"])
         reviewed = sum(1 for v in ret.values() if "map@rccd.edu" in json.dumps(v["records"]))

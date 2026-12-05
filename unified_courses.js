@@ -72,6 +72,11 @@
     sessionStorage.removeItem("cpl_sb");
     return null;
   }
+  /* ONE REFRESHER (2026-12-04). GoTrue rotates refresh tokens, and a second exchange of a rotated one revokes the
+   * whole session (a reviewer session revoked Dec 4, 8:02 AM PT: refresh_token_already_used). When the
+   * cpl_session.js keeper is on the page, it alone exchanges; this module keeps its own exchange only as the
+   * fallback for a page without the keeper. tests/session_one_refresher.test.js guards it. */
+  function keeper() { var K = window.CPL_SESSION; return K && typeof K.ensureFresh === "function" ? K : null; }
   // Exchange a refresh token for a fresh access token — no email involved.
   function refreshToken(rt) {
     return fetch(SUPABASE_URL + "/auth/v1/token?grant_type=refresh_token", {
@@ -1157,6 +1162,16 @@
       session = getSession() || session;
       if (tokenFresh(session)) return Promise.resolve(session);
       if (!session || !session.refresh_token) return Promise.resolve(null);
+      var K = keeper();
+      if (K) {
+        return Promise.resolve(K.ensureFresh()).then(function (ns) {
+          if (!ns) return null;
+          session = ns; renderAuth();
+          // Reschedule only on a dated, fresh token: an undated one would re-arm the timer at once, forever.
+          if (tokenFresh(ns)) scheduleRefresh();
+          return session;
+        });
+      }
       return refreshToken(session.refresh_token).then(function (tok) {
         var ns = persistToken(tok);
         if (!ns) return null;

@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-04T03:00:26Z",
-  "session": 772,
+  "written_at": "2026-12-05T01:36:26Z",
+  "session": 775,
   "moniker": "SkyQuokka",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_773_handoff.md",
+  "handoff": "docs/session_776_handoff.md",
   "next_step": {
-    "title": "Land the waiting paid-read records",
-    "text": "Open the second land pull request for the nine paid-read records at Mt. San Antonio, Santa Ana and San Diego City, then follow the reviewer's plan: pull requests 6, 12 and 16. Hunt rows are rechecked on Dec 9."
+    "title": "Let the lookup take the pin",
+    "text": "The title-and-award lookup does not look at a capture's pins, so 146 pins for programs with no closed course list stay unread. The night routine owns that follow-up, with a second reader and its own self-recall test, before more item 1 paid reads. Its hunt row is rechecked on Dec 8."
   },
   "calls": [
     {
@@ -337,6 +337,10 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-05T01:36:00Z",
+      "text": "No harvest data moved in Sam's session 775. The pin follow-up stays with the night routine so the lane has one writer. Today's headline: 15,777 of 20,282 active programs have a complete record, at 118 colleges."
+    },
     {
       "at": "2026-12-04T02:45:00Z",
       "text": "The program display rebuild ran on main (run 47251765331) after the noncredit chip's second part merged (4148, 4153): 19,182 of 19,344 statements written, 162 with no live row. Cabrillo's two accounting programs both show their exam credit now."
@@ -1425,19 +1429,26 @@
     {
       "day": "2026-12-04",
       "active": 20282,
-      "complete": 15763,
+      "complete": 15777,
       "colleges": 118,
-      "gaps_noted": 2162
+      "gaps_noted": 2163
+    },
+    {
+      "day": "2026-12-05",
+      "active": 20282,
+      "complete": 15777,
+      "colleges": 118,
+      "gaps_noted": 2163
     }
   ],
   "next_run": {
     "name": "CPL Queue",
     "every_hours": 1,
-    "at": "2026-12-04T06:12:00Z"
+    "at": "2026-12-05T06:12:00Z"
   },
   "harvest": {
-    "day": "2026-12-04",
-    "gaps": 2954,
+    "day": "2026-12-05",
+    "gaps": 2927,
     "parts": {
       "links": {
         "catalog": [
@@ -1458,21 +1469,21 @@
         20282
       ],
       "coci": [
-        17677,
+        17718,
         20282
       ],
       "outcomes": {
         "slo": [
-          37282,
+          38440,
           88736
         ],
         "plo": [
-          17677,
+          17718,
           20282
         ]
       },
       "careers": [
-        16709,
+        16750,
         20282
       ]
     }

@@ -4,10 +4,10 @@
   "supabase_tables": 119,
   "rpcs": 68,
   "edge_functions": 16,
-  "file_datasets": 1545,
+  "file_datasets": 1551,
   "external_services": 208,
-  "consumers": 788,
-  "workflows": 80,
+  "consumers": 791,
+  "workflows": 81,
   "data_js_files": 71,
   "tabs": 41
  },
@@ -172,7 +172,7 @@
      "kind": "module",
      "direction": "call",
      "how": "literal",
-     "line": 152,
+     "line": 177,
      "pages": [
       "CPL_Dashboard.html",
       "prototype/ccr_atlas_v1.html",
@@ -1323,7 +1323,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1915
+     "line": 1916
     },
     {
      "id": "module:admin.js",
@@ -1388,7 +1388,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1273,
+     "line": 1281,
      "tabs": [
       "csm-workspace"
      ]
@@ -1882,7 +1882,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 5359,
+     "line": 5372,
      "tabs": [
       "credential-reference"
      ]
@@ -2072,7 +2072,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 2576
+     "line": 2577
     }
    ],
    "main_committers": []
@@ -2135,7 +2135,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1597,
+     "line": 1621,
      "tabs": [
       "commons"
      ]
@@ -2168,7 +2168,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 373,
+     "line": 374,
      "tabs": [
       "csm-workspace"
      ]
@@ -2350,6 +2350,13 @@
      "direction": "read",
      "how": "url",
      "line": 397
+    },
+    {
+     "id": "workflow:history-rewrite.yml",
+     "kind": "workflow",
+     "direction": "read",
+     "how": "yaml",
+     "line": 0
     }
    ],
    "main_committers": []
@@ -2434,7 +2441,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 4514,
+     "line": 4529,
      "tabs": [
       "unified-courses"
      ]
@@ -2497,7 +2504,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 3702,
+     "line": 3717,
      "tabs": [
       "unified-courses"
      ]
@@ -2711,7 +2718,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1765,
+     "line": 1773,
      "tabs": [
       "csm-workspace"
      ]
@@ -2750,7 +2757,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1525
+     "line": 1526
     }
    ],
    "main_committers": []
@@ -2769,7 +2776,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1870
+     "line": 1871
     },
     {
      "id": "module:college_briefing.js",
@@ -3521,7 +3528,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1926
+     "line": 1927
     },
     {
      "id": "module:dashboard_filters.js",
@@ -4128,7 +4135,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 3881,
+     "line": 3894,
      "tabs": [
       "credential-reference"
      ]
@@ -4832,7 +4839,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 545,
+     "line": 566,
      "pages": [
       "fact-sheet/index.html"
      ]
@@ -4946,7 +4953,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 2240
+     "line": 2241
     }
    ],
    "main_committers": []
@@ -5156,6 +5163,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:.github/history_rewrite_paths.txt": {
+   "consumers": [
+    {
+     "id": "script:scripts/history_backup.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 28
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:.github/pages_allowlist.txt": {
    "consumers": [
     {
@@ -5259,6 +5279,26 @@
      "direction": "read",
      "how": "literal",
      "line": 52
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:<date>_exhibit_common_titles.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_build_exhibit_common_titles_plan.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 24
+    },
+    {
+     "id": "script:kb/_build_exhibit_common_titles_plan.py",
+     "kind": "script",
+     "direction": "write",
+     "how": "literal",
+     "line": 24
     }
    ],
    "served": false,
@@ -6353,7 +6393,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 2124
+     "line": 2125
     },
     {
      "id": "module:admin.js",
@@ -7315,7 +7355,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1174,
+     "line": 1198,
      "tabs": [
       "commons"
      ]
@@ -7363,7 +7403,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1294,
+     "line": 1295,
      "tabs": [
       "commons"
      ]
@@ -7558,7 +7598,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 5721,
+     "line": 5734,
      "tabs": [
       "credential-reference"
      ]
@@ -7796,7 +7836,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2515
+     "line": 2516
     },
     {
      "id": "module:college_briefing.js",
@@ -7814,7 +7854,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2433,
+     "line": 2447,
      "tabs": [
       "csm-workspace"
      ]
@@ -8009,7 +8049,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 1585
+     "line": 1586
     },
     {
      "id": "module:cpl_funding.js",
@@ -8479,7 +8519,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 5839,
+     "line": 5852,
      "tabs": [
       "credential-reference"
      ]
@@ -8664,7 +8704,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 64
+     "line": 67
     },
     {
      "id": "script:kb/_preseed_null_issuers.py",
@@ -9467,7 +9507,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 5722,
+     "line": 5735,
      "tabs": [
       "credential-reference"
      ]
@@ -9567,7 +9607,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 8515
+     "line": 8569
     },
     {
      "id": "script:kb/_program_requirements_wave.py",
@@ -9587,7 +9627,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 8591
+     "line": 8645
     },
     {
      "id": "script:kb/_program_requirements_wave.py",
@@ -12986,7 +13026,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 5460,
+     "line": 5473,
      "tabs": [
       "credential-reference"
      ]
@@ -16421,7 +16461,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 5096,
+     "line": 5109,
      "tabs": [
       "credential-reference"
      ]
@@ -17194,7 +17234,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 685,
+     "line": 698,
      "tabs": [
       "credential-reference"
      ]
@@ -17242,6 +17282,13 @@
      "line": 39
     },
     {
+     "id": "script:kb/_build_exhibit_common_titles_plan.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 25
+    },
+    {
      "id": "script:kb/_build_exhibit_repoint_list.py",
      "kind": "script",
      "direction": "read",
@@ -17267,7 +17314,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 938
+     "line": 949
     },
     {
      "id": "script:kb/_build_program_certs.py",
@@ -17908,7 +17955,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 3378,
+     "line": 3393,
      "tabs": [
       "unified-courses"
      ]
@@ -18065,7 +18112,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 67
+     "line": 70
     },
     {
      "id": "script:kb/_file_nc_subject_saves.py",
@@ -18377,7 +18424,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 630,
+     "line": 635,
      "tabs": [
       "unified-courses"
      ]
@@ -18659,7 +18706,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 688,
+     "line": 701,
      "tabs": [
       "credential-reference"
      ]
@@ -18799,7 +18846,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 68
+     "line": 71
     },
     {
      "id": "script:scripts/build_exhibits_list_preview.py",
@@ -19072,7 +19119,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 65
+     "line": 68
     },
     {
      "id": "script:scripts/build_exhibits_list_preview.py",
@@ -19703,7 +19750,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 553,
+     "line": 566,
      "tabs": [
       "credential-reference"
      ]
@@ -19740,7 +19787,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 5119,
+     "line": 5132,
      "tabs": [
       "credential-reference"
      ]
@@ -20545,7 +20592,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 9475
+     "line": 9529
     }
    ],
    "served": false,
@@ -22887,7 +22934,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 74
+     "line": 77
     },
     {
      "id": "script:kb/_join_cid_articulations.py",
@@ -23173,7 +23220,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1047
+     "line": 1064
     }
    ],
    "served": true,
@@ -23306,6 +23353,19 @@
    "served": true,
    "main_committers": []
   },
+  "file:kb/reference/exhibits_production_2026-12-04/title_changes.csv": {
+   "consumers": [
+    {
+     "id": "script:kb/_build_exhibit_common_titles_plan.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 23
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:kb/reference/handout_logos.json": {
    "consumers": [
     {
@@ -23326,7 +23386,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1073
+     "line": 1095
     }
    ],
    "served": false,
@@ -23379,7 +23439,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 69
+     "line": 72
     }
    ],
    "served": true,
@@ -23412,7 +23472,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1320
+     "line": 1342
     }
    ],
    "served": false,
@@ -23895,7 +23955,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 66
+     "line": 69
     },
     {
      "id": "script:kb/_held_subject_codes.py",
@@ -24334,7 +24394,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 982,
+     "line": 987,
      "tabs": [
       "unified-courses"
      ]
@@ -25304,7 +25364,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1488,
+     "line": 1489,
      "tabs": [
       "commons"
      ]
@@ -26407,7 +26467,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 542,
+     "line": 555,
      "tabs": [
       "credential-reference"
      ]
@@ -26443,7 +26503,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 531,
+     "line": 544,
      "tabs": [
       "credential-reference"
      ]
@@ -26502,7 +26562,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 682,
+     "line": 695,
      "tabs": [
       "credential-reference"
      ]
@@ -26959,7 +27019,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 9085
+     "line": 9139
     },
     {
      "id": "script:kb/_program_requirements_wave.py",
@@ -26979,7 +27039,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 7926
+     "line": 7980
     }
    ],
    "served": false,
@@ -27722,7 +27782,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 9342
+     "line": 9396
     }
    ],
    "served": false,
@@ -27735,7 +27795,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 8553
+     "line": 8607
     },
     {
      "id": "script:kb/_program_requirements_wave.py",
@@ -32603,6 +32663,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:tests/exhibit_common_titles_plan_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:tests/exhibit_reanalysis_checks_test.py": {
    "consumers": [
     {
@@ -33020,6 +33093,19 @@
    "main_committers": []
   },
   "file:tests/held_subject_codes_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:tests/history_rewrite_workflow_test.py": {
    "consumers": [
     {
      "id": "workflow:js-tests.yml",
@@ -36102,6 +36188,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:tests/program_requirements_pins_passed_over_s773n_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:tests/program_requirements_pins_s703_test.py": {
    "consumers": [
     {
@@ -37747,7 +37846,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 944,
+     "line": 949,
      "tabs": [
       "unified-courses"
      ]
@@ -37827,7 +37926,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 364,
+     "line": 369,
      "tabs": [
       "unified-courses"
      ]
@@ -38030,7 +38129,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 912,
+     "line": 917,
      "tabs": [
       "unified-courses"
      ]
@@ -38089,7 +38188,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 892,
+     "line": 897,
      "tabs": [
       "unified-courses"
      ]
@@ -38208,7 +38307,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1106,
+     "line": 1111,
      "tabs": [
       "unified-courses"
      ]
@@ -38323,7 +38422,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 928,
+     "line": 933,
      "tabs": [
       "unified-courses"
      ]
@@ -38561,7 +38660,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1229,
+     "line": 1244,
      "tabs": [
       "unified-courses"
      ]
@@ -38705,7 +38804,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 960,
+     "line": 965,
      "tabs": [
       "unified-courses"
      ]
@@ -39472,7 +39571,7 @@
      "kind": "module",
      "direction": "call",
      "how": "literal",
-     "line": 2029,
+     "line": 2040,
      "tabs": [
       "csm-workspace"
      ]
@@ -39487,7 +39586,7 @@
      "kind": "module",
      "direction": "call",
      "how": "literal",
-     "line": 1936,
+     "line": 1947,
      "tabs": [
       "csm-workspace"
      ]
@@ -39502,7 +39601,7 @@
      "kind": "module",
      "direction": "call",
      "how": "helper",
-     "line": 139,
+     "line": 164,
      "pages": [
       "CPL_Dashboard.html",
       "prototype/ccr_atlas_v1.html",
@@ -39519,7 +39618,7 @@
      "kind": "module",
      "direction": "call",
      "how": "helper",
-     "line": 159,
+     "line": 184,
      "pages": [
       "CPL_Dashboard.html",
       "prototype/ccr_atlas_v1.html",
@@ -39608,7 +39707,7 @@
      "kind": "module",
      "direction": "call",
      "how": "literal",
-     "line": 1950,
+     "line": 1961,
      "tabs": [
       "csm-workspace"
      ]
@@ -39636,7 +39735,7 @@
      "kind": "module",
      "direction": "call",
      "how": "literal",
-     "line": 1896,
+     "line": 1907,
      "tabs": [
       "csm-workspace"
      ]
@@ -39751,7 +39850,7 @@
      "kind": "module",
      "direction": "call",
      "how": "literal",
-     "line": 1170,
+     "line": 1178,
      "tabs": [
       "csm-workspace"
      ]
@@ -39859,7 +39958,7 @@
      "kind": "script",
      "direction": "call",
      "how": "literal",
-     "line": 9449
+     "line": 9503
     }
    ],
    "main_committers": []
@@ -39871,7 +39970,7 @@
      "kind": "script",
      "direction": "call",
      "how": "literal",
-     "line": 9583
+     "line": 9637
     }
    ],
    "main_committers": []
@@ -39926,7 +40025,7 @@
      "kind": "module",
      "direction": "call",
      "how": "literal",
-     "line": 1348,
+     "line": 1372,
      "tabs": [
       "commons"
      ]
@@ -40130,7 +40229,7 @@
      "kind": "module",
      "direction": "call",
      "how": "literal",
-     "line": 240,
+     "line": 247,
      "tabs": [
       "raci"
      ]
@@ -40233,7 +40332,7 @@
      "kind": "module",
      "direction": "write",
      "how": "literal",
-     "line": 871,
+     "line": 892,
      "pages": [
       "fact-sheet/index.html"
      ]
@@ -40505,7 +40604,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 587,
+     "line": 589,
      "pages": [
       "CPL_Dashboard.html"
      ]
@@ -40722,7 +40821,7 @@
      "kind": "module",
      "direction": "read",
      "how": "helper",
-     "line": 1041,
+     "line": 1042,
      "tabs": [
       "commons"
      ]
@@ -41546,7 +41645,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 525,
+     "line": 546,
      "pages": [
       "fact-sheet/index.html"
      ]
@@ -41556,7 +41655,7 @@
      "kind": "module",
      "direction": "write",
      "how": "literal",
-     "line": 632,
+     "line": 653,
      "pages": [
       "fact-sheet/index.html"
      ]
@@ -41855,7 +41954,7 @@
      "kind": "module",
      "direction": "read",
      "how": "helper",
-     "line": 388,
+     "line": 395,
      "tabs": [
       "raci"
      ]
@@ -41865,7 +41964,7 @@
      "kind": "module",
      "direction": "write",
      "how": "helper",
-     "line": 430,
+     "line": 437,
      "tabs": [
       "raci"
      ]
@@ -41937,7 +42036,7 @@
      "kind": "module",
      "direction": "read",
      "how": "helper",
-     "line": 389,
+     "line": 396,
      "tabs": [
       "raci"
      ]
@@ -41947,7 +42046,7 @@
      "kind": "module",
      "direction": "write",
      "how": "helper",
-     "line": 622,
+     "line": 629,
      "tabs": [
       "raci"
      ]
@@ -42093,7 +42192,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 313,
+     "line": 326,
      "tabs": [
       "credential-reference"
      ]
@@ -42103,7 +42202,7 @@
      "kind": "module",
      "direction": "write",
      "how": "literal",
-     "line": 420,
+     "line": 433,
      "tabs": [
       "credential-reference"
      ]
@@ -42184,7 +42283,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 463,
+     "line": 468,
      "tabs": [
       "unified-courses"
      ]
@@ -42194,7 +42293,7 @@
      "kind": "module",
      "direction": "write",
      "how": "literal",
-     "line": 552,
+     "line": 557,
      "tabs": [
       "unified-courses"
      ]
@@ -42344,7 +42443,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 308
+     "line": 318
     },
     {
      "id": "script:kb/_family_tag_apply.py",
@@ -42426,7 +42525,7 @@
      "kind": "module",
      "direction": "read",
      "how": "helper",
-     "line": 121,
+     "line": 128,
      "pages": [
       "CPL_Dashboard.html"
      ]
@@ -42436,7 +42535,7 @@
      "kind": "module",
      "direction": "write",
      "how": "helper",
-     "line": 324,
+     "line": 331,
      "pages": [
       "CPL_Dashboard.html"
      ]
@@ -43219,7 +43318,7 @@
      "kind": "module",
      "direction": "write",
      "how": "literal",
-     "line": 636,
+     "line": 641,
      "tabs": [
       "unified-courses"
      ]
@@ -43536,7 +43635,7 @@
      "kind": "module",
      "direction": "read",
      "how": "helper",
-     "line": 602,
+     "line": 609,
      "pages": [
       "CPL_Dashboard.html"
      ]
@@ -43546,7 +43645,7 @@
      "kind": "module",
      "direction": "write",
      "how": "literal",
-     "line": 169,
+     "line": 176,
      "pages": [
       "CPL_Dashboard.html"
      ]
@@ -43556,7 +43655,7 @@
      "kind": "module",
      "direction": "read",
      "how": "helper",
-     "line": 390,
+     "line": 397,
      "tabs": [
       "raci"
      ]
@@ -43682,7 +43781,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1326,
+     "line": 1350,
      "tabs": [
       "commons"
      ]
@@ -43884,7 +43983,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 167,
+     "line": 174,
      "tabs": [
       "team-phrases"
      ]
@@ -43894,7 +43993,7 @@
      "kind": "module",
      "direction": "write",
      "how": "literal",
-     "line": 200,
+     "line": 207,
      "tabs": [
       "team-phrases"
      ]
@@ -43909,7 +44008,7 @@
      "kind": "module",
      "direction": "read",
      "how": "helper",
-     "line": 388,
+     "line": 395,
      "tabs": [
       "raci"
      ]
@@ -43919,7 +44018,7 @@
      "kind": "module",
      "direction": "write",
      "how": "helper",
-     "line": 806,
+     "line": 813,
      "tabs": [
       "raci"
      ]
@@ -45289,6 +45388,18 @@
    "chain": [],
    "urls": []
   },
+  "history-rewrite.yml": {
+   "name": "History rewrite",
+   "crons": [],
+   "scripts": [],
+   "adds": [],
+   "push": null,
+   "deploys": [],
+   "chain": [],
+   "urls": [
+    "https://github.com/$REPO.git"
+   ]
+  },
   "js-tests.yml": {
    "name": "JS tests",
    "crons": [
@@ -45310,6 +45421,7 @@
     "tests/pages_allowlist.test.js",
     "scripts/repo_size_guard.py",
     "tests/repo_size_guard_test.py",
+    "tests/history_rewrite_workflow_test.py",
     "tests/cobix_watch_test.py",
     "tests/internal_merge_rule_test.py",
     "tests/nc_subject_saves_test.py",
@@ -45559,6 +45671,7 @@
     "tests/program_reconcile_s748_alameda_test.py",
     "tests/program_reconcile_s748_cosumnes_test.py",
     "tests/program_requirements_pins_s741_test.py",
+    "tests/program_requirements_pins_passed_over_s773n_test.py",
     "tests/program_discontinued_test.py",
     "tests/reader_page_checks_test.py",
     "tests/reader_page_checks_recall_test.py",
@@ -45789,6 +45902,7 @@
     "tests/funding_portal_applied_test.py",
     "tests/standards_ruled_renames_test.py",
     "tests/standards_2_ruled_renames_test.py",
+    "tests/exhibit_common_titles_plan_test.py",
     "tests/cred_rename_row_move_receipt_test.py",
     "tests/exhibit_reanalysis_checks_test.py",
     "tests/authority_codes_seed_test.py",
@@ -46766,6 +46880,7 @@
   "kb/reference/college_department_lists",
   "kb/reference/cos_certifications.json",
   "kb/reference/credential_link_checks.json",
+  "kb/reference/exhibits_production_2026-12-04",
   "kb/reference/industry_cer_join_check.json",
   "kb/reference/issuer_key_merges.json",
   "kb/reference/issuer_review_groups.json",

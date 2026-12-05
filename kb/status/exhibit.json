@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 747,
-  "moniker": "SkyShearwater",
+  "session": 776,
+  "moniker": "SkyPotoroo",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_748_handoff.md",
+  "handoff": "docs/session_777_handoff.md",
   "calls": [
     {
       "title": "Correct seven triage titles?",
@@ -68,17 +68,47 @@
         "at": "2026-11-18",
         "words": "They stay as printed: the eight titles that join two whole names with a slash keep the slash (his November 18 ruling, recorded on the Commons decision record in S687, #3566)."
       }
+    },
+    {
+      "title": "Which high school does Automotive Maintenance and Light Repair name?",
+      "text": "The Dec 5 title apply moved this exhibit's saved issuer to a new key that already held a row. The saved issuer said Santiago High School (map@rccd.edu, 2026-07-08 21:43:03Z); the new key's row says Summit High School (map@rccd.edu, 21:43:15Z, the later save), and the page now shows Summit.",
+      "if_no_reply": "It shows Summit High School.",
+      "view": {
+        "href": "#exhibits",
+        "text": "Open the Exhibits List"
+      },
+      "todo_id": "automotive-issuer-santiago-summit-s776"
     }
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-11-28T07:25:16Z",
+  "written_at": "2026-12-05T04:35:41Z",
   "project": "exhibit",
   "next_step": {
-    "title": "Name the held titles the Review view lists; the subject fill takes the rest",
-    "text": "The Review view lists the held titles, counted live. As the live Exhibits page read on Nov 28: 597 credentials carry no common subject code, which the nightly subject fill takes where courses and issuer families settle it, and 812 old titles no MAP exhibit uses wait to be retired or kept."
+    "title": "Get main green, then confirm the held-card titles",
+    "text": "The fix for the tests the title apply broke (4211) goes to review once its test run passes. After the 07:47 UTC run on Dec 5, confirm the four held cards carry their final titles and recount the subject fill. Then the ASE bundle title takes Sam's exact wording in its own plan."
   },
   "changes": [
+    {
+      "at": "2026-12-05T03:44:00Z",
+      "text": "The four Review-card titles that were held now carry their assigned titles in the live table (4208); the receipt was checked live, 4 of 4."
+    },
+    {
+      "at": "2026-12-05T03:18:00Z",
+      "text": "Sam's 557 common exhibit title changes became one ruled plan (4206) and were applied: 555 renamed, 1 held for the ASE bundle title, 1 done through its Review card. One of 519 saved rows could not move because the new title already had one."
+    },
+    {
+      "at": "2026-12-05T01:05:00Z",
+      "text": "The subject fill now resolves folded discipline names such as Theater Arts to Drama/Theater Arts, so three theater credentials take THTR and one dietetics credential takes FDNT (4200). Of the 368 credentials left, 349 have no college course credit and no single-discipline issuer."
+    },
+    {
+      "at": "2026-12-04T17:16:00Z",
+      "text": "Batch 1 of the worklist: the ICC and IAI issuer families give 15 credentials the CBIT and CRIM common subjects (4185). IBEW and the Iron Workers were tried and removed, since colleges credit those titles to construction, HVAC and work experience courses."
+    },
+    {
+      "at": "2026-12-04T17:03:00Z",
+      "text": "The nightly exhibit subject fill writes by default (4184), on Sam's ruling of Dec 4; 1,492 fill rows were live before its first run under the new default."
+    },
     {
       "at": "2026-11-18T23:44:00Z",
       "text": "Opened for review: a Same subject list under each Exhibits Review card's related titles, on Sam's ask of Nov 18 (PR 3528)."

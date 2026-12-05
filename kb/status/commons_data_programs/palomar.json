@@ -1,5 +1,4 @@
-{"schema":1,"college":"Palomar College","slug":"palomar","basis":"live","census_at":"2026-12-04 07:44Z","correction_rules":false,"programs":[
-{"cn":"08956","title":"Basic Police Academy","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
+{"schema":1,"college":"Palomar College","slug":"palomar","basis":"live","census_at":"2026-12-05 00:15Z","correction_rules":false,"programs":[
 {"cn":"22549","title":"Water Technology Education","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"05187","title":"Associate in Arts in Nursing","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"20796","title":"Associate in Science in Nursing","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
@@ -8,6 +7,5 @@
 {"cn":"08928","title":"Auto Computer Controls and Electronic Tune-Up","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"22525","title":"Auto Computer Controls and Electronic Tune-Up","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"22526","title":"Auto Mechanics-General","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"18730","title":"Child Development: Child and Family Services","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"36802","title":"Pre-Apprenticeship","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null}
+{"cn":"18730","title":"Child Development: Child and Family Services","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null}
 ]}

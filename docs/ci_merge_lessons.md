@@ -2,7 +2,7 @@
 title: CI and merge machinery — Decisions & Lessons
 date: 2026-12-01
 updated: 2026-12-04
-prs: [4011, 4027, 4028, 4032, 4042, 4043, 4045, 4046, 4047, 4048, 4052, 4053, 4054, 4056, 4058, 4061, 4138, 4139, 4144, 4148, 4149, 4151, 4154]
+prs: [4011, 4027, 4028, 4032, 4042, 4043, 4045, 4046, 4047, 4048, 4052, 4053, 4054, 4056, 4058, 4061, 4138, 4139, 4144, 4148, 4149, 4151, 4154, 4183, 4184, 4185, 4186, 4187, 4188, 4189, 4190]
 tags: [lessons, ci, merge, branch-policy, cobix, testing, migrations]
 artifacts:
   - .github/workflows/js-tests.yml
@@ -232,3 +232,46 @@ its receipt), #4152 (the ESL monthly pass), and the carried #4122, #4120 and #41
   hand and nothing compares it to the arrays. COBIx caught it (fixed at `63e01d71`); #4160 adds
   `tests/area_hunt_seeds_totals_test.py` so the file checks its own count and no full hunt row sits in `gaps`; it
   also surfaced 3 orphan `gaps` entries on `main` whose ids are not in `rows`.
+
+## S773 (SkyPotoroo, 2026-12-04): a shallow clone's unrelated histories, a conflict decided by a ruling, the vault merge guard
+
+- **A shallow clone refuses an old PR branch's merge as "unrelated histories".** `git merge origin/main` on #4101's
+  branch (last touched S766) failed that way in a `--depth`-limited checkout: the merge base sat below the shallow
+  boundary. `git fetch --deepen=300 origin main <branch>` found it (`50e80dee`) and the merge ran. Deepen before
+  reading "unrelated" as real; never `--allow-unrelated-histories`.
+- **A conflict whose sides are two rulings resolves to the newer ruling.** #4101 conflicted with `main` on `JOB_CARD`
+  and the bots' `cards`: the branch had the Collect bottom-bar keys (`bar/outlines`, `bar/catalogs`), and `main` had
+  the Collect cards Sam restored on Dec 3 (6:58 AM PT, `r-sbbar-views-sam-2026-12-03`). Taking `main`'s keys and
+  adding only the PR's own three fold jobs kept COBIx's clear (it carried over in one comment) and the full local
+  `npm test` passed.
+- **COBIx's non-blocking notes become their own small PRs, in a row.** #4158's note 2 became #4163 (wording), and
+  #4163's own non-blocking note became #4164 (the second key's fixture); each merged or cleared within minutes of
+  Ready. Never push them onto the cleared PR.
+- **The vault merge guard wants the comment read in a separate, earlier call.** `gh api .../merge` on a CPLBrain PR is
+  refused until that PR's issue comments and reviews were read with `--paginate` in a prior tool call within 3
+  minutes; a read in the same command does not count.
+- **A gap orphan is now a test failure.** #4162 removed the 3 `gaps` entries whose rows S763 and S765 retired, and
+  `tests/area_hunt_seeds_totals_test.py` check (4) fails any gap whose id names no row (it fails on the old file with
+  exactly those 3 ids).
+
+## S774 (SkyBettong, 2026-12-04): a loop that fails open, a family tried and removed, a fold with a fallback
+
+- **A `for` loop inside a bash command substitution fails open.** COBIx's blocker on #4190: the history-rewrite
+  workflow read the run statuses on `main` with `x=$(for s in queued in_progress ...; do gh api ...; done)`. The
+  substitution's exit status is the last pass's, so a failed read on an earlier status left `x` short and the
+  "nothing running" check passed. The fix (`2414db85`) guards each read inside the loop,
+  `gh api ... || { echo "::error::could not read $s runs on main; refusing." >&2; exit 1; }`: the `exit` leaves the
+  substitution's subshell at once with 1, the assignment takes that status, and Actions' default `bash -e` stops the
+  step. `set -e` alone does not catch it: bash does not carry it into a substitution, and the assignment takes the loop's last status.
+  Methodology note: `methodology-a-loop-in-a-command-substitution-fails-open`.
+- **Try a rule's family at its source, then read what colleges did with its titles.** Batch 1 of the 601 credentials
+  with no Common SUBJ added four issuer families; IBEW and the Iron Workers came out again because colleges credit
+  their lineman, wireman and Level titles to CNST, HVAC and WEXP courses, and one family subject would have held those
+  titles for a person. ICC (CBIT) and IAI (CRIM) stayed: 15 credentials (#4185).
+- **A fold that draws another page's figures needs its own failure word.** #4188 folded College Data Collection's
+  figures onto four Commons cards through `tiles()`; COBIx's note 3 found that a throw there emptied them silently.
+  #4189 shows "TBA (they could not be drawn)" on each card instead, the funding vocabulary's word for an unmeasured
+  figure, and check F8 breaks `tiles()` to prove it.
+- **Done means live, on the receipt.** #4183's migration receipt was written `not applied` at merge; the apply
+  (supabase-migrate run 47385210954) and the live SELECT (2026-12-04T17:30Z, 8 rows) are recorded on it at the
+  checkpoint, so the receipt, not the chat, says the rows are there.

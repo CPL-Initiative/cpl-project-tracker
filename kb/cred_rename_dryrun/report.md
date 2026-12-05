@@ -1,6 +1,6 @@
-# Credential Rename Dry-Run — 2026-12-04
+# Credential Rename Dry-Run — 2026-12-05
 
-Generated: `2026-12-04T06:31:31Z`
+Generated: `2026-12-05T03:29:42Z`
 
 **Mode B preview** — projects `unified_title_override` curator entries from `kb/credential_review_overlay.json` onto the post-rename state of the three credential-identity files (`unified_titles.json`, `credentials.json`, `coci_articulations.json`). Reports collisions + downstream impact. **Does NOT apply.** Apply is Cred-Ref PR-5b/1, manual workflow_dispatch.
 
@@ -20,7 +20,6 @@ _None._ A queued collision becomes a confirmed merge when the curator clicks **�
 
 ## Held: folds into a family title
 
-- `ASE C1 or G1 — Service Consultant or Auto Maintenance and Light Repair` (merge) into `ASE Certificate Bundles`: held: the target is a family title; these rows become family tags
 - `ASE Certification (any A1–A8)` (merge) into `ASE Certificate Bundles`: held: the target is a family title; these rows become family tags
 - `ASE Master Automobile Technician` (merge) into `ASE Certificate Bundles`: held: the target is a family title; these rows become family tags
 - `ASE Master Automobile Technician (A1–A8) or L3` (merge) into `ASE Certificate Bundles`: held: the target is a family title; these rows become family tags
@@ -49,6 +48,7 @@ _None._ A queued collision becomes a confirmed merge when the curator clicks **�
 - `ASE Bundle — T6, L2 + Cummins ISX + SP/2 HD` (merge) into `ASE Certificate Bundles`: held: the title holds no exhibit, so its saved rows stay in place and do nothing
 - `ASE Bundle — T6, T8 + Snap-on 604` (merge) into `ASE Certificate Bundles`: held: the title holds no exhibit, so its saved rows stay in place and do nothing
 - `ASE Bundle — T7, T8 + MACS/609` (merge) into `ASE Certificate Bundles`: held: the title holds no exhibit, so its saved rows stay in place and do nothing
+- `ASE C1 or G1 — Service Consultant or Auto Maintenance and Light Repair` (merge) into `ASE Certificate Bundles`: held: the title holds no exhibit, so its saved rows stay in place and do nothing
 - `ASE G1 + ALI Lift It Right Bundle` (merge) into `ASE Certificate Bundles`: held: the title holds no exhibit, so its saved rows stay in place and do nothing
 - `ASE L1 + L2 — Advanced Engine Performance and Electronic Diesel Engine Diagnosis` (merge) into `ASE Certificate Bundles`: held: the title holds no exhibit, so its saved rows stay in place and do nothing
 - `ASE Master Automobile Technician (A1–A8 + L1)` (merge) into `ASE Certificate Bundles`: held: the title holds no exhibit, so its saved rows stay in place and do nothing
@@ -64,6 +64,10 @@ _None._ A queued collision becomes a confirmed merge when the curator clicks **�
 ## Ruled on a decision sheet (kb/cred_rename_plans/)
 
 - `Beginning/Intermediate Jazz Dance` (rename) into `Beginning and Intermediate Jazz Dance`, plan slash-to-and-2026-11-18
+- `Basic CNC Machining/Mill` (rename) into `Basic CNC Machining and Mill`, plan slash-to-and-2026-11-18
+- `CNC Operator/Programmer 1` (rename) into `CNC Operator and Programmer 1`, plan slash-to-and-2026-11-18
+- `CNC Operator/Programmer 2` (rename) into `CNC Operator and Programmer 2`, plan slash-to-and-2026-11-18
+- HELD `ASE Bundle — A6 or T6 + L3` into `ASE Bundle: A6 or T6 + L3`, plan exhibit-common-titles-2026-12-04: a person saved another title for it: 'ASE Certificate Bundles: A6 or T6 + L3'
 
 ## Issuer of each folded title (preview, kb/fold_issuer.py)
 
@@ -74,7 +78,10 @@ _No folds._
 | Old unified_title | → | New unified_title | raw_titles | articulations | credentials.json |
 |---|---|---|---:|---:|---|
 | `ASE Bundle — A6 or T6 + L3` | → | `ASE Certificate Bundles: A6 or T6 + L3` | 1 | 2 | ✓ |
+| `Basic CNC Machining/Mill` | → | `Basic CNC Machining and Mill` | 1 | 0 | ✓ |
 | `Beginning/Intermediate Jazz Dance` | → | `Beginning and Intermediate Jazz Dance` | 1 | 0 | ✓ |
+| `CNC Operator/Programmer 1` | → | `CNC Operator and Programmer 1` | 1 | 0 | ✓ |
+| `CNC Operator/Programmer 2` | → | `CNC Operator and Programmer 2` | 1 | 0 | ✓ |
 
 ## Collisions (queued, non-blocking — curator decision required)
 

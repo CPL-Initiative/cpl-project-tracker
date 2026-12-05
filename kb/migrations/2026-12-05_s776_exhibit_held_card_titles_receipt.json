@@ -1,0 +1,42 @@
+{
+ "_what": "Receipt for kb/migrations/2026-12-05_s776_exhibit_held_card_titles.sql (S776): four Review cards take their final common title (Exhibits production filing, note 1 of 3).",
+ "migration": "kb/migrations/2026-12-05_s776_exhibit_held_card_titles.sql",
+ "rollback": "kb/migrations/2026-12-05_s776_exhibit_held_card_titles_rollback.sql",
+ "table": "public.kb_curation",
+ "declared_rows": "-- declared-rows: public.kb_curation 4 max",
+ "cohort": "exhibits-production-s776@bot",
+ "approval": "Sam approved the Exhibits production filing 2026-12-04 5:03 PM PT (\"give this to cobix to put in production... let's get these curation booked\"); 5:17 PM PT: the newer exhibits take the final title too. Relayed by COBIx to S776.",
+ "before": "no kb_curation row on any of the four _UNCLASSIFIED:: keys (live read S776, 2026-12-05)",
+ "after": [
+  {
+   "course_id": "_UNCLASSIFIED::Adult and Pediatric First Aid/CPR/AED Certificate",
+   "field": "unified_title_assignment",
+   "value": "First Aid, CPR, and AED"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Hazardous Waste & Emergency Response",
+   "field": "unified_title_assignment",
+   "value": "Hazardous Waste Operations and Emergency Response (HAZWOPER)"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Health & Wellness Military",
+   "field": "unified_title_assignment",
+   "value": "Personal Health and Wellness"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Intermediate Auto MLR I & Advanced Auto MLR II (Formerly Auto MLR I & II) - Santa Ana High School",
+   "field": "unified_title_assignment",
+   "value": "Automotive Maintenance and Light Repair"
+  }
+ ],
+ "order": "trigger only after cred-rename-apply.yml with only_plan=exhibit-common-titles-2026-12-04 has landed on main",
+ "status": "applied: supabase-migrate run 47474724886 succeeded on 20d78881 (#4208)",
+ "verify": "select course_id, value, reviewer_email from public.kb_curation where reviewer_email = 'exhibits-production-s776@bot' and field = 'unified_title_assignment';",
+ "verified_live": {
+  "at": "2026-12-05T03:50Z",
+  "by": "S776",
+  "query": "select course_id, value, reviewer_email from public.kb_curation where reviewer_email = 'exhibits-production-s776@bot' and field = 'unified_title_assignment';",
+  "rows": 4,
+  "result": "all four course_id/value pairs match \"after\""
+ }
+}

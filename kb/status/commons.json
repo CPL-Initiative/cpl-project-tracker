@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-04T06:33:21Z",
+ "written_at": "2026-12-05T07:22:49Z",
  "rows": [
   {
    "key": "requirements",
@@ -15,7 +15,7 @@
    "status_file": "kb/status/program-requirements.json",
    "pair": [
     {
-     "n": 15744,
+     "n": 15772,
      "of": 20282,
      "words": "complete at 118 colleges",
      "open": "#program-requirements/list"
@@ -26,14 +26,14 @@
    ],
    "issues": [
     {
-     "n": 2037,
+     "n": 2047,
      "words": "active programs whose record fails a check",
      "owner": "the college's reading procedure",
      "carry": "routine",
      "open": "#program-requirements/list/fail"
     },
     {
-     "n": 2501,
+     "n": 2463,
      "words": "active programs with no record yet",
      "owner": "the harvest",
      "carry": "routine",
@@ -55,17 +55,17 @@
    ],
    "machine": {
     "what": "the last college read",
-    "at": "2026-12-03T07:25:55Z",
+    "at": "2026-12-04T08:20:00Z",
     "every_hours": null
    },
    "facts": {
     "active": 20282,
-    "complete": 15744,
-    "failing": 2037,
-    "unread": 2501,
-    "records": 19390,
+    "complete": 15772,
+    "failing": 2047,
+    "unread": 2463,
+    "records": 19434,
     "colleges": 118,
-    "outside_active": 1609,
+    "outside_active": 1615,
     "confirmed": 33,
     "confirmed_complete": 29
    },
@@ -90,9 +90,9 @@
    "status_file": "kb/status/exhibit.json",
    "pair": [
     {
-     "n": 3232,
-     "of": 6285,
-     "words": "titles carry a review stamp, counting 23 titles MAP carries with no entry yet; 2,951 credentials, 2,554 of 3,324 records stamped",
+     "n": 3242,
+     "of": 6350,
+     "words": "titles carry a review stamp, counting 78 titles MAP carries with no entry yet; 2,863 credentials, 2,515 of 3,269 records stamped",
      "open": "#exhibits/list"
     }
    ],
@@ -102,9 +102,9 @@
    ],
    "issues": [
     {
-     "n": 9,
+     "n": 13,
      "words": "titles held for a person",
-     "owner": "a curator (the classifier is unsure 6, the classifier's title has a course code left in 3)",
+     "owner": "a curator (the classifier is unsure 9, the classifier's title has a course code left in 4)",
      "carry": "unsure",
      "open": "#exhibits/held",
      "error": null
@@ -129,7 +129,7 @@
     },
     {
      "n": 14,
-     "words": "renamed titles on the Exhibits review list (3 brought back, 9 dead ends, 2 dead retires); 0 unacknowledged returned titles (target 0)",
+     "words": "renamed titles on the Exhibits review list (4 brought back, 8 dead ends, 2 dead retires); 0 unacknowledged returned titles (target 0)",
      "owner": "a curator (kb/credential_title_moves.json)",
      "carry": "keep_call",
      "open": "#exhibits/renamed",
@@ -152,23 +152,23 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2026-12-03T06:34:02Z",
+    "at": "2026-12-05T03:23:38Z",
     "every_hours": 24
    },
    "facts": {
-    "titles": 6262,
-    "backlog": 23,
-    "stamped": 3232,
+    "titles": 6272,
+    "backlog": 78,
+    "stamped": 3242,
     "person": 1582,
-    "cohort": 1650,
-    "credentials": 2951,
+    "cohort": 1660,
+    "credentials": 2863,
     "confirmed": 1582,
-    "records": 3324,
-    "records_stamped": 2554,
-    "saved_at": "2026-12-02T05:03:51Z",
-    "fold_at": "2026-12-03T06:34:02Z",
-    "map_titles": 5469,
-    "unclassified": 23,
+    "records": 3269,
+    "records_stamped": 2515,
+    "saved_at": "2026-12-04T16:29:21Z",
+    "fold_at": "2026-12-05T03:23:38Z",
+    "map_titles": 5534,
+    "unclassified": 78,
     "left_map": 816,
     "below_80": 1117,
     "below_60": 235,
@@ -221,19 +221,11 @@
    ],
    "issues": [
     {
-     "n": 9711,
+     "n": 9710,
      "words": "common courses (cards) carry a discipline no seed has touched, capped at 0.79",
      "owner": "the Common Subjects reference",
      "carry": "no_procedure",
      "open": "#coci-lookup/list/seedless"
-    },
-    {
-     "n": 0,
-     "words": "common courses (cards) whose catalog description reads as another discipline than the one they carry (Kinesiology)",
-     "owner": "Sam (rule on each and say why; a reason marked for similar cards becomes a procedure)",
-     "carry": "unsure",
-     "open": "#coci-lookup/list/doubt",
-     "error": null
     },
     {
      "n": 3200,
@@ -271,7 +263,7 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-12-04T06:30:52+00:00",
+    "at": "2026-12-05T03:29:07+00:00",
     "every_hours": 24
    },
    "facts": {
@@ -296,7 +288,7 @@
      "blank_description": 5303,
      "discipline_title_mismatch": 948,
      "blank_discipline": 67,
-     "seed_untouched_discipline": 9711,
+     "seed_untouched_discipline": 9710,
      "top_discipline_disagreement": 1041,
      "unit_anomaly": 3200
     }
@@ -363,7 +355,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-02T03:36:27Z",
+    "at": "2026-12-04T12:32:39+00:00",
     "every_hours": null
    },
    "facts": {
@@ -482,7 +474,7 @@
    ],
    "machine": {
     "what": "the daily sync of the picks and the daily scan",
-    "at": "2026-12-04T06:24:46Z",
+    "at": "2026-12-05T03:23:34Z",
     "every_hours": 24
    },
    "facts": {
@@ -495,7 +487,7 @@
     "modal": 0,
     "shared": [],
     "missed_alignment": 0,
-    "scanned_at": "2026-12-04",
+    "scanned_at": "2026-12-05",
     "procedures_on": 6
    },
    "sources": [
@@ -518,9 +510,9 @@
    ],
    "pair": [
     {
-     "n": 7493,
+     "n": 7489,
      "of": null,
-     "words": "credentials from 1,504 issuers",
+     "words": "credentials from 1,503 issuers",
      "open": "#exhibits"
     }
    ],
@@ -528,12 +520,12 @@
     "issuer-published"
    ],
    "facts": {
-    "credentials": 7493,
-    "issuers": 1504,
-    "in_map": 221,
-    "articulated": 168,
+    "credentials": 7489,
+    "issuers": 1503,
+    "in_map": 219,
+    "articulated": 171,
     "with_issuer_skills": 221,
-    "tech_giant": 568,
+    "tech_giant": 566,
     "with_ctid": 51
    },
    "machine": {
@@ -557,9 +549,9 @@
    ],
    "pair": [
     {
-     "n": 100673,
+     "n": 103254,
      "of": null,
-     "words": "outcomes read from 46,509 courses at 60 colleges",
+     "words": "outcomes read from 47,856 courses at 61 colleges",
      "open": "#coci-lookup"
     }
    ],
@@ -567,8 +559,8 @@
     "read from the public outline"
    ],
    "facts": {
-    "outcomes": 100673,
-    "courses": 46509,
+    "outcomes": 103254,
+    "courses": 47856,
     "colleges": [
      "allan_hancock",
      "antelope_valley",
@@ -598,6 +590,7 @@
      "laney",
      "las_positas",
      "lemoore",
+     "long_beach_city",
      "los_angeles_city",
      "los_angeles_harbor",
      "los_angeles_mission",
@@ -631,11 +624,11 @@
      "west_los_angeles",
      "west_valley"
     ],
-    "reads": 112
+    "reads": 116
    },
    "machine": {
     "what": "the last outline read",
-    "at": "2026-12-03T11:07:55Z",
+    "at": "2026-12-04T07:52:00Z",
     "every_hours": null
    },
    "sources": [
@@ -679,7 +672,7 @@
      {
       "ref": "course",
       "title": "Common Course Reference",
-      "n": 9711,
+      "n": 9710,
       "words": "common courses (cards) carry a discipline no seed has touched, capped at 0.79",
       "owner": "the Common Subjects reference",
       "open": "#coci-lookup/list/seedless"
@@ -708,18 +701,10 @@
      {
       "ref": "exhibit",
       "title": "Common Exhibit Reference",
-      "n": 9,
+      "n": 13,
       "words": "titles held for a person",
-      "owner": "a curator (the classifier is unsure 6, the classifier's title has a course code left in 3)",
+      "owner": "a curator (the classifier is unsure 9, the classifier's title has a course code left in 4)",
       "open": "#exhibits/held"
-     },
-     {
-      "ref": "course",
-      "title": "Common Course Reference",
-      "n": 0,
-      "words": "common courses (cards) whose catalog description reads as another discipline than the one they carry (Kinesiology)",
-      "owner": "Sam (rule on each and say why; a reason marked for similar cards becomes a procedure)",
-      "open": "#coci-lookup/list/doubt"
      },
      {
       "ref": "cr",
@@ -768,7 +753,7 @@
       "ref": "exhibit",
       "title": "Common Exhibit Reference",
       "n": 14,
-      "words": "renamed titles on the Exhibits review list (3 brought back, 9 dead ends, 2 dead retires); 0 unacknowledged returned titles (target 0)",
+      "words": "renamed titles on the Exhibits review list (4 brought back, 8 dead ends, 2 dead retires); 0 unacknowledged returned titles (target 0)",
       "owner": "a curator (kb/credential_title_moves.json)",
       "open": "#exhibits/renamed"
      }
@@ -779,7 +764,7 @@
    {
     "ref": "requirements",
     "title": "Program Requirements",
-    "n": 2037,
+    "n": 2047,
     "words": "active programs whose record fails a check",
     "owner": "the college's reading procedure",
     "open": "#program-requirements/list/fail"
@@ -787,7 +772,7 @@
    {
     "ref": "requirements",
     "title": "Program Requirements",
-    "n": 2501,
+    "n": 2463,
     "words": "active programs with no record yet",
     "owner": "the harvest",
     "open": "#program-requirements/list/unread"
@@ -815,9 +800,9 @@
     "ref": "requirements",
     "title": "Program Requirements",
     "kind": "not_shrinking",
-    "n": 2037,
-    "was": 1697,
-    "since": "2026-11-27",
+    "n": 2047,
+    "was": 1674,
+    "since": "2026-11-28",
     "words": "active programs whose record fails a check",
     "owner": "the college's reading procedure",
     "open": "#program-requirements/list/fail"
@@ -828,7 +813,7 @@
     "kind": "not_shrinking",
     "n": 601,
     "was": 597,
-    "since": "2026-11-27",
+    "since": "2026-11-28",
     "words": "credentials with no Common SUBJ (450 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
     "owner": "Sam (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
     "open": "#exhibits/list/nosubj",
@@ -840,7 +825,7 @@
     "kind": "not_shrinking",
     "n": 5303,
     "was": 5303,
-    "since": "2026-11-27",
+    "since": "2026-11-28",
     "words": "common courses (cards) with a blank catalog description",
     "owner": "the colleges' COCI entries",
     "open": "#coci-lookup/list/nodesc"
@@ -854,8 +839,8 @@
    "procedures": [
     {
      "name": "classifier",
-     "placed": 982,
-     "untouched": 905,
+     "placed": 991,
+     "untouched": 914,
      "kept": 4,
      "renamed": 54,
      "moved": 0,
@@ -865,8 +850,8 @@
     },
     {
      "name": "brand-family",
-     "placed": 250,
-     "untouched": 243,
+     "placed": 251,
+     "untouched": 244,
      "kept": 0,
      "renamed": 2,
      "moved": 0,
@@ -889,8 +874,8 @@
      "name": "high-school-rop",
      "placed": 66,
      "untouched": 41,
-     "kept": 19,
-     "renamed": 6,
+     "kept": 20,
+     "renamed": 5,
      "moved": 0,
      "by_procedure": 0,
      "left": 0,
@@ -942,10 +927,10 @@
     }
    ],
    "total": {
-    "placed": 1513,
-    "untouched": 1375,
-    "kept": 23,
-    "renamed": 91,
+    "placed": 1523,
+    "untouched": 1385,
+    "kept": 24,
+    "renamed": 90,
     "moved": 0,
     "by_procedure": 24,
     "left": 0,
@@ -1049,10 +1034,10 @@
  "batches": [
   {
    "kind": "another-look",
-   "n": 2,
-   "of": 2,
+   "n": 6,
+   "of": 7,
    "open": "#exhibits/another-look/batch",
-   "title": "Another look at 2 exhibit titles",
+   "title": "Another look at 6 exhibit titles",
    "teaches": "Keep what works, correct what does not; each answer teaches the next nightly sweep.",
    "stop": "The batch ends when its cards are decided.",
    "rules": [
@@ -1068,14 +1053,43 @@
      ]
     },
     {
-     "id": "a08b5742f933",
-     "current": "Principles of Fire and Emergency Services Safety & Survival",
+     "id": "253b65d70237",
+     "current": "Agricultural Safety",
      "keys": [
-      "_UNCLASSIFIED::FIRETEC 9 Principles of Fire and Emergency Services Safety & Survival HSA"
+      "_UNCLASSIFIED::ASF 003: Agriculture Safety"
+     ]
+    },
+    {
+     "id": "26789e32ae92",
+     "current": "Creating Accessible Materials",
+     "keys": [
+      "_UNCLASSIFIED::Creating Accessible Documents"
+     ]
+    },
+    {
+     "id": "3d5910e9a031",
+     "current": "Creating Accessible Materials",
+     "keys": [
+      "_UNCLASSIFIED::Creating Accessible Media"
+     ]
+    },
+    {
+     "id": "08f94bf9a067",
+     "current": "ESL Multiple Skills 1",
+     "keys": [
+      "_UNCLASSIFIED::ESLN 309A"
+     ]
+    },
+    {
+     "id": "2b72851779aa",
+     "current": "Introduction to Automotive Service",
+     "keys": [
+      "_UNCLASSIFIED::Automotive Service and Introduction Industry Certification",
+      "_UNCLASSIFIED::Credit by Exam AUTO INTR Automotive Service and Introduction"
      ]
     }
    ],
-   "at": "2026-12-04T06:31:41Z"
+   "at": "2026-12-05T03:29:53Z"
   },
   {
    "kind": "job",
@@ -1090,10 +1104,10 @@
  ],
  "next_batch": {
   "kind": "another-look",
-  "n": 2,
-  "of": 2,
+  "n": 6,
+  "of": 7,
   "open": "#exhibits/another-look/batch",
-  "title": "Another look at 2 exhibit titles",
+  "title": "Another look at 6 exhibit titles",
   "teaches": "Keep what works, correct what does not; each answer teaches the next nightly sweep.",
   "stop": "The batch ends when its cards are decided.",
   "rules": [
@@ -1109,25 +1123,54 @@
     ]
    },
    {
-    "id": "a08b5742f933",
-    "current": "Principles of Fire and Emergency Services Safety & Survival",
+    "id": "253b65d70237",
+    "current": "Agricultural Safety",
     "keys": [
-     "_UNCLASSIFIED::FIRETEC 9 Principles of Fire and Emergency Services Safety & Survival HSA"
+     "_UNCLASSIFIED::ASF 003: Agriculture Safety"
+    ]
+   },
+   {
+    "id": "26789e32ae92",
+    "current": "Creating Accessible Materials",
+    "keys": [
+     "_UNCLASSIFIED::Creating Accessible Documents"
+    ]
+   },
+   {
+    "id": "3d5910e9a031",
+    "current": "Creating Accessible Materials",
+    "keys": [
+     "_UNCLASSIFIED::Creating Accessible Media"
+    ]
+   },
+   {
+    "id": "08f94bf9a067",
+    "current": "ESL Multiple Skills 1",
+    "keys": [
+     "_UNCLASSIFIED::ESLN 309A"
+    ]
+   },
+   {
+    "id": "2b72851779aa",
+    "current": "Introduction to Automotive Service",
+    "keys": [
+     "_UNCLASSIFIED::Automotive Service and Introduction Industry Certification",
+     "_UNCLASSIFIED::Credit by Exam AUTO INTR Automotive Service and Introduction"
     ]
    }
   ],
-  "at": "2026-12-04T06:31:41Z"
+  "at": "2026-12-05T03:29:53Z"
  },
  "credential_list": {
-  "of": 2951,
-  "credit": 1603,
-  "one": 1261,
-  "two5": 247,
-  "six10": 58,
-  "eleven": 37,
+  "of": 2863,
+  "credit": 1576,
+  "one": 1228,
+  "two5": 252,
+  "six10": 56,
+  "eleven": 40,
   "max": 32,
-  "lines": 4239,
-  "at": "2026-12-04T06:26:16+00:00",
+  "lines": 4228,
+  "at": "2026-12-05T03:24:48+00:00",
   "source": "credential_reference_data.js"
  },
  "membership": {

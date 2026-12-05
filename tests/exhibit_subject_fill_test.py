@@ -62,6 +62,7 @@ INP = {
         T("Person Picked"),                                                         # a person's subject already stored
         T("Cohort Picked"),                                                         # this cohort wrote it last night
         T("IB Language B HL", "International Baccalaureate", ge={"program": "IB", "areas": ["Language"]}),
+        T("Fitness Folded"),                                                        # map names a folded alternate
     ],
     "adoption": {
         "Heating and Air Conditioning": A(["AUTO G160"]),
@@ -69,16 +70,19 @@ INP = {
         "Brazing Qualification": A(["HVAC 120"]),
         "Split Credential": A(["NURS 1", "AUTO 2"]),
         "Drama Basics": A(["THEA 1"]),
+        "Fitness Folded": A(["PE 10"], ["PE 2"]),
         "Person Picked": A(["AUTO 1"]),
         "Cohort Picked": A(["AUTO 1"]),
         "Mystery Badge": A(["ZZZ 1"]),
     },
     "subj_map": {"AUTO": "Automotive Technology", "NURS": "Nursing", "HVAC": "Air Conditioning, Refrigeration, Heating",
-                 "THEA": "Theater Arts"},
+                 "THEA": "Theater Arts", "PE": "Physical Education"},
     "csr": {"Automotive Technology": {"canonical_subj4": "AUTO"}, "Nursing": {"canonical_subj4": "NRSR",
             "local_subject_variants": {"NRSG": 40, "NURS": 100}},
             "Air Conditioning, Refrigeration, Heating": {"canonical_subj4": "HVAC"}, "Welding": {"canonical_subj4": "WELD"},
-            "Theater Arts": {"canonical_subj4": None}, "Cryptozoology Badges": {"canonical_subj4": "CRYP"}},
+            "Theater Arts": {"canonical_subj4": None}, "Cryptozoology Badges": {"canonical_subj4": "CRYP"},
+            "Kinesiology": {"canonical_subj4": "KINE"}},
+    "aliases": {"Physical Education": "Kinesiology"},
     "cert_links": {"certs": {"ITC1": {"family": "AWS-Welding"}}, "links": {"Brazing Qualification": {"certs": ["ITC1"]}}},
     "families": json.load(open(os.path.join(ROOT, "kb", "reference", "issuer_family_subject.json")))["families"],
 }
@@ -157,6 +161,8 @@ check(left.get("Brazing Qualification", {}).get("why", "").startswith("held"),
 check(left.get("Split Credential", {}).get("why") == "courses split", "a 1-1 course vote fills nothing")
 check(left.get("Drama Basics", {}).get("why") == "subject not in the Common Subjects Reference" and "Theater Arts" in p["not_held"],
       "a discipline the reference holds no Common SUBJ for is skipped and listed")
+check(fill.get("Fitness Folded", {}).get("subject") == "KINE",
+      "a map discipline that is a folded alternate (Physical Education) resolves to its canonical (Kinesiology) and fills")
 m = left.get("Mystery Cryptozoology Badge", {})
 check(m.get("why") == "no signal" and m.get("suggested") == "CRYP" and "suggestion" in m.get("suggested_from", ""),
       "title words only suggest, marked as a suggestion, and never fill")
@@ -229,8 +235,8 @@ held = {e.get("canonical_subj4") for e in json.load(open(os.path.join(ROOT, "kb"
 check(fam.get("ASE", {}).get("subject") == "AUTO", "the family table says ASE is automotive")
 check(all(f["subject"] in held for f in fam.values()), "every family subject is a Common SUBJ the reference holds")
 wf = open(os.path.join(ROOT, ".github", "workflows", "cer-procedures.yml"), encoding="utf-8").read()
-check("kb/_exhibit_subject_fill.py" in wf and "SUBJECT_FILL: ${{ inputs.subject_fill || 'preview' }}" in wf,
-      "the nightly CER run carries the fill, preview unless a dispatch turns it on")
+check("kb/_exhibit_subject_fill.py" in wf and "SUBJECT_FILL: ${{ inputs.subject_fill || 'on' }}" in wf,
+      "the nightly CER run writes the fill (Sam, 2026-12-04: let the nightly fill run); a dispatch may preview")
 check("kb/exhibit_subject_out" in wf, "the nightly run commits the fill's receipts and worklist")
 wl = json.load(open(os.path.join(ROOT, "kb", "exhibit_subject_out", "worklist.json")))
 check(isinstance(wl.get("no_subject"), int) and all("why" in i for i in wl["items"]),

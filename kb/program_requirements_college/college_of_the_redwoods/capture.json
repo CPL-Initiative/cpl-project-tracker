@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 79,
  "with_closed_list": 76,
- "started": "2026-11-25T12:00:55Z",
+ "started": "2026-12-04T08:20:00Z",
  "elumen": {
   "catalog": "2026-2027",
   "read": "publish/content",
@@ -43,60 +43,90 @@
  "catalog_lookup": {
   "self_test": {
    "tested": 69,
-   "hits": 51,
-   "recall": 0.739,
+   "hits": 68,
+   "recall": 0.986,
    "false": 0,
    "false_off_own": 0,
    "false_no_claims": 0,
    "shared": 4,
    "false_matches": [],
    "no_claims_matches": [],
-   "searches": false,
+   "searches": true,
+   "score": 99,
+   "sample": 1.0,
    "catalog_list": null
   },
   "programs": 3,
   "by_result": {
-   "not_searched": 3
+   "found": 3
   },
-  "found": 0,
-  "found_active": 0,
-  "found_pages": 0,
-  "found_programs": [],
-  "other_programs": [
+  "found": 3,
+  "found_active": 3,
+  "found_pages": 3,
+  "found_programs": [
    {
     "control_number": "08395",
     "title": "Early Childhood Education",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 51 of 69 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://redwoods.elumenapp.com/catalog/2026-2027/program/early-childhood-education-fall-2018",
+    "h1": "Early Childhood Education",
+    "page_title": "Early Childhood Education",
+    "awards": [],
+    "filed": true
    },
    {
     "control_number": "18226",
     "title": "Liberal Arts: Mathematics",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 51 of 69 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://redwoods.elumenapp.com/catalog/2026-2027/program/liberal-arts-mathematics-fall-2019",
+    "h1": "Liberal Arts: Mathematics",
+    "page_title": "Liberal Arts: Mathematics",
+    "awards": [],
+    "filed": true
    },
    {
     "control_number": "30418",
     "title": "North Coast Paramedic",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 51 of 69 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://redwoods.elumenapp.com/catalog/2026-2027/program/north-coast-paramedic-summer-2019",
+    "h1": "North Coast Paramedic",
+    "page_title": "North Coast Paramedic",
+    "awards": [],
+    "filed": true
    }
   ],
+  "other_programs": [],
   "yields": [],
   "yield_unjudged": 0,
-  "yield_refused_passing": 0
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 64,
+   "right": 63,
+   "wrong": 0,
+   "not_found": 1,
+   "recall": 0.984,
+   "wrongs": [],
+   "not_read": 0,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [],
+   "raw_wrong": 0,
+   "oracle_errors_dropped": [],
+   "clears": true,
+   "reads": true,
+   "bar": 98,
+   "filed": 3,
+   "unfiled": {}
+  }
  },
  "loads": 154,
- "seconds": 639.8,
- "found": 73,
+ "seconds": 637.5,
+ "found": 76,
  "by_method": {
-  "no_closed_list": 3,
+  "catalog_lookup": 3,
   "not_found": 2,
   "page_claimed": 1,
   "sitemap_page": 73
@@ -168,39 +198,20 @@
  },
  "would_extract": {
   "against": "kb/program_requirements_college/college_of_the_redwoods",
-  "kept": 69,
+  "kept": 71,
   "kept_moved": 0,
-  "programs": 2,
+  "programs": 5,
   "list": [
    {
-    "control_number": "45557",
-    "title": "Psychiatric Technician",
-    "award": "Certificate of Achievement requiring 60+S/90+Q units",
-    "url": "https://redwoods.elumenapp.com/catalog/2026-2027/program/psychiatric-technician-ca-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://redwoods.elumenapp.com/catalog/2026-2027/program/psychiatric-technician-ca-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "45595",
-    "title": "Psychiatric Technician",
+    "control_number": "08395",
+    "title": "Early Childhood Education",
     "award": "A.S. Degree",
-    "url": "https://redwoods.elumenapp.com/catalog/2026-2027/program/psychiatric-technician-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://redwoods.elumenapp.com/catalog/2026-2027/program/psychiatric-technician-fall-2026",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   }
-  ],
-  "held_worse_window": [],
-  "held_no_gain": [],
-  "held_opens_on_list": [],
-  "only": [
-   "45557",
-   "45595"
-  ],
-  "not_named": [
+    "url": "https://redwoods.elumenapp.com/catalog/2026-2027/program/early-childhood-education-fall-2018",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
    {
     "control_number": "13559",
     "title": "Early Childhood Education",
@@ -210,6 +221,26 @@
     "was_url": "https://redwoods.elumenapp.com/catalog/2026-2027/program/early-childhood-education-fall-2018",
     "was_coverage": 0.75,
     "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "18226",
+    "title": "Liberal Arts: Mathematics",
+    "award": "A.A. Degree",
+    "url": "https://redwoods.elumenapp.com/catalog/2026-2027/program/liberal-arts-mathematics-fall-2019",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "30418",
+    "title": "North Coast Paramedic",
+    "award": "A.S. Degree",
+    "url": "https://redwoods.elumenapp.com/catalog/2026-2027/program/north-coast-paramedic-summer-2019",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
    },
    {
     "control_number": "30811",
@@ -222,6 +253,17 @@
     "was_method": "sitemap_page"
    }
   ],
+  "held_worse_window": [],
+  "held_no_gain": [],
+  "held_opens_on_list": [],
+  "only": [
+   "08395",
+   "13559",
+   "18226",
+   "30418",
+   "30811"
+  ],
+  "not_named": [],
   "refused_passing": [],
   "forced_unbound": []
  },
@@ -270,6 +312,10 @@
    "sha256": "38235edf76513f272bb0eedac15caf2b6115ae5f53b971f0a5334a132234e0e9",
    "url": "https://redwoods.elumenapp.com/catalog/2026-2027/program/lvn-or-paramedic-to-rn-career-mobility-fall-2026"
   },
+  "08395": {
+   "sha256": "c2fd56970f71aae3fd1238a13b757ef43e9c6f4e5046d071cad9b9ae33f9dd94",
+   "url": "https://redwoods.elumenapp.com/catalog/2026-2027/program/early-childhood-education-fall-2018"
+  },
   "10849": {
    "sha256": "e33701b713d5def5d35b5b88420ee94e333cbd1184c8b897f2d0a203c515479f",
    "url": "https://redwoods.elumenapp.com/catalog/2026-2027/program/basic-law-enforcement-academy-fall-2019"
@@ -285,6 +331,10 @@
   "18225": {
    "sha256": "044325f6e7865288d63f7b8ca0f0e2d2987bd380836e8e86710db8d40282fd99",
    "url": "https://redwoods.elumenapp.com/catalog/2026-2027/program/liberal-arts-science-exploration-fall-2019"
+  },
+  "18226": {
+   "sha256": "caa62fd7c3dba369f0de05e669ded4b7d5e98bdc678dab8cfd345e9464b49967",
+   "url": "https://redwoods.elumenapp.com/catalog/2026-2027/program/liberal-arts-mathematics-fall-2019"
   },
   "18227": {
    "sha256": "c0f2e2e42ad1b7fabf165d35b2e819950b104e89acf912b13e52636c04cb231a",
@@ -349,6 +399,10 @@
   "22678": {
    "sha256": "35664d4c5ada1e52e3f818473638f2b8d78fac63c0b90bc787f35515995c794b",
    "url": "https://redwoods.elumenapp.com/catalog/2026-2027/program/dental-assisting-ca-fall-2026"
+  },
+  "30418": {
+   "sha256": "590398e42c0454f9877c6e42237818fc488dfd6d8faae82153bd1116f3bd5801",
+   "url": "https://redwoods.elumenapp.com/catalog/2026-2027/program/north-coast-paramedic-summer-2019"
   },
   "30811": {
    "sha256": "6f97e6614bec71d2eb619689699d952d6a61ed059d380632e6f49086cc449699",
@@ -519,5 +573,10 @@
    "url": "https://redwoods.elumenapp.com/catalog/2026-2027/program/agriculture-business-for-transfer-fall-2026"
   }
  },
- "run": "45609110977"
+ "staged_from": {
+  "run": "47296426528",
+  "proof": "text sha256 of 76 programs",
+  "pages_loaded": 0
+ },
+ "run": "47298569630"
 }

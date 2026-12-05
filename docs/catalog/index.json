@@ -72,7 +72,7 @@
   },
   {
    "blurb": "Distilled, durable, reusable knowledge \u2014 the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).",
-   "count": 612,
+   "count": 615,
    "docs": [
     {
      "created": "2026-08-14",
@@ -615,6 +615,23 @@
      "title": "A bulk POST is one statement over the union of its keys",
      "type": "methodology",
      "updated": "2026-08-15"
+    },
+    {
+     "created": "2026-12-05",
+     "governs": [
+      "kb/cred_rename_plans/2026-12-04_exhibit_common_titles.json"
+     ],
+     "path": "docs/kb-notes/methodology-a-bulk-rename-breaks-tests-that-pin-titles.md",
+     "status": "published",
+     "tags": [
+      "methodology",
+      "testing",
+      "exhibit-canonicalization",
+      "ci"
+     ],
+     "title": "A bulk rename breaks every test that pins a title",
+     "type": "methodology",
+     "updated": "2026-12-05"
     },
     {
      "created": "2026-11-06",
@@ -2780,6 +2797,26 @@
      "updated": "2026-08-31"
     },
     {
+     "created": "2026-12-04",
+     "governs": [
+      ".github/workflows/history-rewrite.yml",
+      "tests/history_rewrite_workflow_test.py"
+     ],
+     "path": "docs/kb-notes/methodology-a-loop-in-a-command-substitution-fails-open.md",
+     "status": "published",
+     "tags": [
+      "methodology",
+      "ci",
+      "bash",
+      "github-actions",
+      "fail-closed",
+      "safety"
+     ],
+     "title": "A loop in a command substitution fails open",
+     "type": "methodology",
+     "updated": "2026-12-04"
+    },
+    {
      "created": "2026-08-15",
      "governs": [
       "admin.js",
@@ -3707,6 +3744,27 @@
      "title": "A reader fix moves rows it was not aimed at, so compare each full read row by row",
      "type": "methodology",
      "updated": "2026-11-25"
+    },
+    {
+     "created": "2026-12-05",
+     "governs": [
+      "kb/_alias_canon.py",
+      "kb/discipline_aliases.json",
+      "kb/_exhibit_subject_fill.py",
+      "kb/reference/subject_discipline_map.json",
+      "tests/exhibit_subject_fill_test.py"
+     ],
+     "path": "docs/kb-notes/methodology-a-reader-keyed-by-canonical-discipline-drops-folded-alternates.md",
+     "status": "published",
+     "tags": [
+      "methodology",
+      "disciplines",
+      "common-subjects",
+      "exhibit-subject-fill"
+     ],
+     "title": "A reader keyed by canonical discipline drops folded alternates",
+     "type": "methodology",
+     "updated": "2026-12-05"
     },
     {
      "created": "2026-11-12",
@@ -13621,7 +13679,7 @@
      ],
      "title": "Noncredit & Learning-Partner CPL \u2014 workstream lessons",
      "type": null,
-     "updated": "2026-08-05"
+     "updated": "2026-12-05"
     },
     {
      "created": "2026-08-28",
@@ -14288,7 +14346,7 @@
      ],
      "title": "The Commons \u2014 lessons",
      "type": null,
-     "updated": "2026-12-03"
+     "updated": "2026-12-05"
     },
     {
      "created": "2026-11-14",
@@ -16752,7 +16810,7 @@
      ],
      "title": "CER procedures and the simpler CER tab \u2014 lane state",
      "type": null,
-     "updated": "2026-12-03"
+     "updated": "2026-12-05"
     },
     {
      "created": "2026-09-08",
@@ -16823,7 +16881,7 @@
      ],
      "title": "Common Subjects Reference (CSR) \u2014 one Common SUBJ per MQ discipline \u2014 lane state",
      "type": null,
-     "updated": "2026-12-03"
+     "updated": "2026-12-05"
     },
     {
      "created": "2026-08-28",
@@ -17098,7 +17156,7 @@
      ],
      "title": "NC / Learning Partners \u2014 lane state",
      "type": null,
-     "updated": "2026-12-04"
+     "updated": "2026-12-05"
     },
     {
      "created": "2026-08-28",
@@ -17179,7 +17237,7 @@
      ],
      "title": "Repo size \u2014 what lives in the tree, what lives in the bucket, and the limits \u2014 lane state",
      "type": null,
-     "updated": "2026-11-21"
+     "updated": "2026-12-04"
     },
     {
      "created": "2026-08-28",
@@ -17292,7 +17350,7 @@
      ],
      "title": "The Commons \u2014 one tracking system for the common references, and a Commons dash \u2014 lane state",
      "type": null,
-     "updated": "2026-12-03"
+     "updated": "2026-12-05"
     },
     {
      "created": "2026-08-28",
@@ -17855,8 +17913,64 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 722,
+   "count": 726,
    "docs": [
+    {
+     "created": "2026-12-05",
+     "governs": [],
+     "n": 777,
+     "path": "docs/session_777_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 777 handoff (from S776 SkyPotoroo, 2026-12-05: Exhibits production note 1 of 3 applied, 557 title changes; main red until #4211)",
+     "type": null,
+     "updated": "2026-12-05"
+    },
+    {
+     "created": "2026-12-05",
+     "governs": [],
+     "n": 776,
+     "path": "docs/session_776_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 776 handoff (from S775 SkyQuokka, 2026-12-05: the subject fill resolves folded disciplines, the header stamp wraps at 320px, Bakersfield ART named)",
+     "type": null,
+     "updated": "2026-12-05"
+    },
+    {
+     "created": "2026-12-04",
+     "governs": [],
+     "n": 775,
+     "path": "docs/session_775_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 775 handoff (from S774 SkyBettong, 2026-12-04: Sam's four Dec 4 rulings carried out; HUMA C4 live, the nightly subject fill on, the history-rewrite workflow, CDC folded into the Commons)",
+     "type": null,
+     "updated": "2026-12-04"
+    },
+    {
+     "created": "2026-12-04",
+     "governs": [],
+     "n": 774,
+     "path": "docs/session_774_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 774 handoff (from S773 SkyPotoroo, 2026-12-04: #4101 C-ID pattern folds merged, orphan gaps out, the 'nearly the same title' wording)",
+     "type": null,
+     "updated": "2026-12-04"
+    },
     {
      "created": "2026-12-04",
      "governs": [],
@@ -29737,5 +29851,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1632
+ "total": 1639
 }

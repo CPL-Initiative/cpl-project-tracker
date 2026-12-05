@@ -1,7 +1,7 @@
 ---
 title: "CER procedures and the simpler CER tab — lane state"
 created: 2026-10-18
-updated: 2026-12-03
+updated: 2026-12-05
 tags: [reference, roadmap-lane, cer, exhibit-canonicalization]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -19,13 +19,35 @@ sees only the exceptions. Sam, 2026-10-18 ~02:55Z (vault braindump
 classify and complete common exhibit titles and elements as we go. I don't have enough time to curate the growing list
 and want to further automate so curation is manageable."*
 
-## The Credentials area cleanup (S766, 2026-12-02; COBIx's audit on main 24fa1204)
+## Exhibits production filing, note 1 of 3 (S776, 2026-12-05; COBIx's relay of Sam's Dec 4 5:03 PM PT approval)
 
-- **Issuer key (catalog):** `kb/_build_it_ai_credential_catalog.py` merges a CareerOneStop and a Credential Engine row of one credential by `issuer_key` (R1 trailing all-caps acronym, R2 Inc., R3 leading The, R4 & = and, R5 case and punctuation; never `issuer_agrees`, which is fuzzy). It merges only the pairs `kb/reference/issuer_key_merges.json` lists (236; COBIx measured 227); any other key match stays two rows and lands on `kb/reference/issuer_review_groups.json`, and `tests/credential_catalog_issuer_key_test.py` fails. Rewrite the list with `--write-issuer-merges` and read its diff. **DECIDED (S766 worker):** the shown issuer is the acronym-bearing or Credential Engine string, except a catalog issuer's own name (Mile2) stays.
-- **Industry/CER join check:** `kb/reference/industry_cer_join_check.json`, keyed by issuer and name (never ITC id): 16 in_map, 8 related (out of MAP, off the `not_in_map_shares_cer_title` flag), 8 person (hunt row `hunt-credentials-x1-review`).
-- **Retired keys:** the 23 `kb/credentials.json` keys no unified title maps to moved to `kb/credentials_retired.json` (records intact; 16 carry map@rccd.edu reviews). `kb/credential_review_overlay.json` and `kb/unclassified_assignments.json` still name some; untouched.
-- **Issuer links:** `kb/_check_credential_links.py` flags, never deletes (broken: NXDOMAIN, malformed, a loop, a 404/410 two days apart; unverified: 403, a challenge, 5xx, a soft 404, a first 404, a proxy refusal). Run by hand where the hosts are reachable, with `--doh`; the committed `kb/reference/credential_link_checks.json` is a seed (the cloud sandbox's proxy refused 87%). A broken link shows on the Credential Catalog as words with the date, no link.
-- **Sierra ghosts:** plan `kb/receipts/chatbox_ghost_delete_2026-12-03T00-41-15Z` (89 ghosts, 84 aliased, 5 not); the apply (confirm_count=89, allow_unaliased=false) waits on COBIx's read of the plan. Hunt rows `hunt-credentials-*` (8) sit in `kb/reference/area_hunt_seeds.json`.
+**LIVE (#4206, applied):** Sam's 557 common exhibit title changes are one ruled plan,
+`kb/cred_rename_plans/2026-12-04_exhibit_common_titles.json` (`exhibit-common-titles-2026-12-04`; CSV
+`kb/reference/exhibits_production_2026-12-04/title_changes.csv`; builder `kb/_build_exhibit_common_titles_plan.py`;
+test `tests/exhibit_common_titles_plan_test.py`). `cred-rename-apply.yml` `only_plan` run 47472089763 landed 6611823f
+(receipt `kb/cred_rename_out/2026-12-05/`; undo `kb/_cred_rename_undo.py kb/cred_rename_out/2026-12-05`): 555 applied,
+1 held (*ASE Bundle — A6 or T6 + L3*, below), G0032 done through its Review card. 1 of 519 `kb_curation` moves hit 409:
+the *Automotive Maintenance & Light Repair* issuer override (Santiago HS) against the new key's row (Summit HS); the page
+shows Summit. Which school is Sam's or COBIx's call, left as it stands (`d-automotive-issuer-left-s776`).
+**LIVE (#4208):** the 4 held Review-card titles as `_UNCLASSIFIED::` `unified_title_assignment` rows under
+`exhibits-production-s776@bot` (`kb/migrations/2026-12-05_s776_exhibit_held_card_titles.sql`; run 47474724886, verified
+live 4/4; `d-exhibit-held-cards-via-cer-assignment-s776`). #4210 records `verified_live` on the receipt.
+**IN FLIGHT (#4211, `fixes-main`):** the apply turned `main` red (9 tests pinned renamed titles or pre-apply state); the
+fix reads titles through the moves (`tests/lib/title_now.js`, `tests/lib/rename_rewind.py`;
+`d-tests-read-titles-through-moves-s776`); tests only.
+**DECIDED (Sam, Dec 4 8:12 PM PT, relayed by COBIx):** the held entry becomes exactly *ASE Bundle: A6 or T6 + L3*, not
+folded into his Nov 17 saved *ASE Certificate Bundles: A6 or T6 + L3* (no exhibit carries that one).
+**NEXT:** (1) #4211 to review when `test` passes; (2) after the 2026-12-05T07:47Z CER run, confirm the 4 assignments
+folded and the dashboard shows MAPICI-AAPF-1-001, MAPMM-HW&E-1-001 and MAPCXH-IAMI-1-001 under final titles; (3) the ASE
+plan `kb/cred_rename_plans/2026-12-05_ase_bundle_a6_t6_l3.json`: an entry field naming the one stored value it overrules
+(`"overrules": {"unified_title_override": "ASE Certificate Bundles: A6 or T6 + L3"}`), honored by
+`kb/ruled_renames.overlay()` on that exact value only, and an earlier plan's entry whose old title a later plan names
+reports done (*superseded by <plan_id>*); the two exhibits MAPCXI-ACAO-1-001 and MAPICI-ACAO-1-001 still read the dash
+title; (4) note 2 of 3, the common subjects (250 delta rows; the CSV was not uploaded to the session); (5) note 3 of 3,
+CIP (`cip_override`, 19 rows; branch `claude/exhibits-note3-cip`, a new write surface through
+`kb/governance_surface_map.json`). Specs: `docs/session_777_handoff.md`.
+
+**The Credentials area cleanup (S766):** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S776 checkpoint)*.
 
 **The classifier's HTTP 413 (2026-11-07 to #2925, S604) and the procedures report's Pages fix (#2924):** `docs/exhibit_canonicalization_lessons.md`, *Moved from the lane (S640)*. Read each nightly report's `classifier_run.answered` and `errors`.
 
@@ -36,24 +58,17 @@ rows, `left_map_decision`; a link only, nothing deleted), split and bulk, CPL ty
 cert-based guard on Move and an accepted combine. `kb/_build_left_map.py` writes `kb/exhibit_left_map.json`;
 `kb/_apply_left_map.py` carries decisions out; `excel_to_dashboard.py` leaves a removed title out.
 
-**LIVE (S679, #3477 `ed6b1162`):** `scripts/daily_build.sh` runs `kb/_apply_left_map.py --live --apply` nightly before
-the reference bake; it writes repo files only (`kb/unified_titles.json`, and a `kb/receipts/left_map_apply_<stamp>.json`
-carrying `before_left_map`), and a failure keeps yesterday's links and turns the run red after the push. The newest
-decision per title is in force; undo is a newer `keep` row, never a `git revert`. Each undecided leftover row also
-offers Rename and Combine on its canonical title. **DECIDED (the S679 conductor):** Move and Remove only on a title
-nothing uses; a used title takes Keep, Rename or Combine, and the apply holds a saved Move on a used title.
-**DECIDED (the S679 conductor, the third-round redesign):** every fold goes through one choke point (`foldWrite` for a
-single fold, `foldGate` for a save that folds many, both reading `foldLanding` along `listChainPath`); it fails
-closed while the CPL types are unread, keys the second press per surface and pair, and logs an override as a
-`cpl_type_group_override` row. The build detail as it stood: `docs/exhibit_canonicalization_lessons_archive.md`,
-*Moved from the lane (S679 checkpoint)*. Tests `tests/exhibits_list_left.test.js`, `tests/left_map_build_test.py`.
+**LIVE (S679, #3477):** the nightly applies the left-map decisions before the reference bake; the newest decision per title is in force (undo is a newer `keep` row); Move and Remove only on a title nothing uses; every fold goes through `foldWrite` or `foldGate`. Verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S776 checkpoint)*.
 
-**PARKED: #3482 as issue #3524 (PR closed, branch kept):** the shared `combine_guard.js` for the tab's five writers. **DECIDED (the S679 conductor):** an untyped title takes the two-press check, never a silent pass.
-**#3472, #3515, #3520 and the Review card's two panels** (`r-exhibits-review-card-sam-2026-11-21`; `d-possible-duplicate-shares-a-word-s698`; `p-cer-procedures-left-side-by-side-stale-s683`; #3516 parked as issue #3522): verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S766 checkpoint)*.
+**PARKED #3482 (issue #3524) and the #3472, #3515, #3520 pointer:** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S775 checkpoint)*.
 
-**IN FLIGHT (S766): credential cleanup batch 1, `claude/s766-credential-cleanup-1`** (COBIx's batch): the `issuer_key` acronym collapse (227 pairs), `industry_cer_join_check` (16/8/8), retiring 23 stale `credentials.json` keys, a link checker, hunt rows H1 to H9. **Sierra's 89 ghost rows:** the plan only (`kb/receipts/chatbox_ghost_delete_2026-12-03T00-41-15Z`); the ruling is Sheet 183 card 6, Nov 12 (receipt `chatbox_ghost_delete_2026-11-12T13-37-23Z`); COBIx read its scope on Dec 2 as covering them (`r-sierra-ghost-delete-89-sam-2026-12-02`). The APPLY (`confirm_count=89`, `allow_unaliased=false`) is the conductor's after COBIx checks the plan, in a window between the 06:17, 09:17 and 12:17 UTC rebuilds.
+**IN FLIGHT (S766): credential cleanup batch 1 and Sierra's 89 ghost rows:** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S775 checkpoint)*.
 
 **NEXT:** (1) the pair apply: rebuild the list first if its inputs moved (`python3 kb/exhibit_blocker_rules.py`), dry run `python3 kb/_cred_rename_apply.py --pairs kb/exhibit_blocker_rules_list.json` with the runner's MAP snapshot, then the reviewed apply; then the 71 `left_map_keep` rows INSERT-only under `exhibits-rules-s683@bot` after a fresh live read. Rule 2's 4 other keeps wait until `exhibit_repoint.Index.key_of` maps every key to itself. (2) #3524 and #3522 in a plain session. (3) Read the first nightly's receipt and the leftover count once Sam's first decisions land.
+
+## The exhibit subject fill (S774, S775; 2026-12-04 to 12-05)
+
+Sam, 2026-12-04, 7:30 AM PT (`d-subject-fill-nightly-on-sam-2026-12-04`): *"601 credentials with no Common SUBJ: let the nightly fill run, and take kb/exhibit_subject_out/worklist.json in batches."* **LIVE (#4184):** `cer-procedures.yml`'s `subject_fill` defaults on, so the nightly writes; a subject already on a title never moves. Live count of `exhibit-subject-s638@bot` rows before the first nightly under the new default: 1,492 (2026-12-04T17:30Z). Batch 1 (#4185), the folded-discipline fix (#4200) and the batch 2 finding: verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S776 checkpoint)*. **NEXT:** (1) the first nightly under the default runs 2026-12-05T07:47Z (the last run, 47375828557, was 2026-12-04T16:25Z, before #4184 went live): read the `exhibit-subject-s638@bot` count against 1,492 and the fill's receipt, and confirm the 4 folded-discipline fills landed; (2) the next batch: the 35 IBEW and Iron Workers titles, plus whatever the nightly leaves, each fixed at its rule's source; (3) optional: a per-run ceiling on the fill and a per-receipt undo. **Held by Sam, do not act:** the 2 exhibit *Another look* cards, the 816 unused exhibit titles, the 9 held exhibit titles.
 
 ## Certification naming, the fold, the subject fill and the ASE plans (S637, S638; 2026-11-11)
 
@@ -67,35 +82,18 @@ precedence) moved verbatim to `docs/exhibit_canonicalization_lessons.md`, *Moved
   (`docs/reference/canonical_credential_model.md`, DR-34). The ASE Military Tactical Wheeled Vehicle series MIL1 to MIL8
   carries ASE's official titles, and `ASE_SERIES_CIP` places MIL and A6/A7/T6/T7 in automotive (#3118; Sam: *"so the
   hvac mil should be in auto not hvac subj"*).
-- **A slash joining words is written "and" (Sam, in session S679, 2026-11-18):** *"I believe I replaced the / with and
-  to avoid formatting issues and should be a general rule for other titles. UA Plumbers and Pipefitters"*. The S679
-  conductor drew the line, which Sam can revise: a code slash (a code on each side, a digit or capitals: *SP/2*,
-  *CAD/CAM*) and an official name's slash (an ASE test name's pair in an ASE title, a phrase in `OFFICIAL_PHRASES`:
-  *Fire Apparatus Driver/Operator*, *Division/Group Supervisor*, *Medical/Surgical*, or one of the 18 C-ID descriptor
-  titles that print a slash) stay. On COBIx's review (#3479)
-  the conductor added two lines: a spaced slash between two whole names (either side holds "and", or both sides run
-  two words or more: *DSST A History of the Vietnam War / Civil War and Reconstruction*) is held for a person, and a
-  combine is found case-folded and whitespace squashed, against every credential and search alias.
-  `kb/slash_titles.py` holds the rule, writes the plan `kb/cred_rename_plans/2026-11-18_slash_to_and.json` (80
-  renames; 7 whole-name titles held, 0 combines; 64 code and official-name titles kept, listed in it), and its
-  `--check` (in `scripts/check_generated.sh`) fails a new word-joining slash title the plan does not cover. Test
-  `tests/slash_titles_test.py`. **NEEDS A PERSON:** the 7 held titles, listed under `held_for_a_person` in the preview.
-  **APPLIED (S679):** `cred-rename-apply.yml` run 44227947795 (`only_plan=slash-to-and-2026-11-18`, 03:09Z
-  2026-11-18, commit `64f13edc`): 80 keys, 95 local-title values, 103 articulations, `kb_curation` 81 ok, 0 failed,
-  22 no-op; receipt `kb/cred_rename_out/2026-11-18/`, undo `kb/_cred_rename_undo.py kb/cred_rename_out/2026-11-18`
-  (`--supabase-plan` for the `kb_curation` reversal). #3472's list is rebuilt on the new keys (CTCNC
-  *Drywall and Lather*); the 7 held titles stay as printed until a person answers.
+- **A slash joining words is written "and" (Sam, S679, 2026-11-18; `kb/slash_titles.py`, its `--check` in `scripts/check_generated.sh`, applied by run 44227947795):** verbatim in `docs/exhibit_canonicalization_lessons_archive.md`, *Moved from the lane (S774 checkpoint)*. **NEEDS A PERSON:** the 7 held whole-name titles (`held_for_a_person`), held by Sam.
 - **Moved verbatim to `docs/exhibit_canonicalization_lessons_archive.md`:** the CER decision-plan applier (#3118, #3120; *Moved from the lane (S678 checkpoint)*), and in *Moved from the lane (S679 checkpoint)* the fold's one issuer (#3116, `kb/fold_issuer.py`, `effective_issuer`), readers ignoring a saved row on an emptied title (**DECIDED** Sky and COBIx, 2026-11-11, #3110), the exhibit subject fill (#3119; `kb/exhibit_subject_out/worklist.json`), a person's save never returning (`d-person-saved-never-returns-s666`), the *(ASE <code> standards)* title rule, and a decided Review card staying decided (`d-exhibits-review-reads-saved-titles-s649`, `d-review-builder-anon-read-s649`). All stand.
 - **Moved verbatim to `docs/exhibit_canonicalization_lessons.md`, *Moved from the lane (S642)*:** the applier's retry-safe undo (S639, #3123; `tests/cer_decision_apply_retry_test.py`), the family live on 25 titles under `credential-family-s638@bot` (undo `credential-family-apply.yml` `mode=rollback`), Sheet 181's four rulings (all carried out; `d-sheet-181-replies-2026-11-11`) and the S639 conductor's two titles left for a person.
 - **A credential family is a field, never a fold (#3117; the write, S639)** moved verbatim to `docs/exhibit_canonicalization_lessons_archive.md`, *Moved from the lane (S648 checkpoint)*. It stands: `kb/reference/credential_families.json` declares the family, `credential-family-apply.yml` writes it under `credential-family-s638@bot` (undo `mode=rollback`), and Sam's 31 fold rows stay beside the tags.
 - **Moved verbatim to `docs/cer_v2_redesign_lessons.md`, *Moved from the lane (S647)*:** Sierra's ghost-row delete (Sheet 183 card 6) and the S642 ghost-delete DECIDED line, the S640 and S641 read-time resolution decisions (D1 to D3), and the S643 returned-titles list.
 - **The Exhibits fixes of #3223 and #3228 (S647, #3233)** moved verbatim to `docs/exhibit_canonicalization_lessons.md`, *Moved from the lane (S649 checkpoint)*, with **DECIDED** `d-exhibits-course-title-gate-s647`; all stand.
-- **The #3223 and #3228 follow-ups (S648, #3241, #3248) and Sheet 195 card 4's CVMA fix (#3275, S649)** moved verbatim to `docs/exhibit_canonicalization_lessons.md`, *Moved from the lane (S666 checkpoint)*. Their decisions stand: `d-named-credential-issuer-tag-or-half-s648`, `d-or-between-tests-coded-as-written-s648`, `d-comptia-series-is-alias-s648`, `d-official-name-source-confidence-s648`, `d-comptia-after-ase-s648`, `d-cvma-three-rows-guarded-s649`, `d-cvma-three-rows-applied-s649` (rollback in `kb/receipts/migration_s649_cvma_three_rows_43542969094.json`). Sam's card 4 answer is written to `kb/status/exhibit.json` on draft #3398 (S666; one writer). **NEXT:** the rename to *ASE Certificate Bundles: A6 or T6 + L3* rides the next rename batch for Sam's approval there, never applied by a session; the all-family view is the next Exhibits slice.
+- **The #3223 and #3228 follow-ups (S648, #3241, #3248) and Sheet 195 card 4's CVMA fix (#3275, S649)** moved verbatim to `docs/exhibit_canonicalization_lessons.md`, *Moved from the lane (S666 checkpoint)*. Their decisions stand: `d-named-credential-issuer-tag-or-half-s648`, `d-or-between-tests-coded-as-written-s648`, `d-comptia-series-is-alias-s648`, `d-official-name-source-confidence-s648`, `d-comptia-after-ase-s648`, `d-cvma-three-rows-guarded-s649`, `d-cvma-three-rows-applied-s649` (rollback in `kb/receipts/migration_s649_cvma_three_rows_43542969094.json`). Sam's card 4 answer is written to `kb/status/exhibit.json` on draft #3398 (S666; one writer). **NEXT:** the all-family view is the next Exhibits slice. The A6 or T6 + L3 title is ruled (Sam, Dec 4): *ASE Bundle: A6 or T6 + L3*, its own plan (the S776 section above).
 - **The Exhibits Review side panel (S642; #3157, #3160)** moved verbatim to `docs/cer_v2_redesign_lessons.md`, *Moved from the lane (S647 afternoon)*, with the S642 DECIDED lines `d-side-panel-folds-reuse-rename-rows-s642` and `d-alignment-line-same-issuer-s642`; all stand.
 - **DECIDED (Sam, in session S642, 2026-11-12; `sam-classifier-suggests-title-in-use-2026-11-12`, `sam-cert-title-official-name-not-mid-2026-11-12`):** the classifier proposes the title already in use (a statewide exhibit first, then the most used) before a new one; an M-ID course title fits a credit-by-exam exhibit, and an industry certification, license or training program takes its official name.
 - **Applied and standing, records in `docs/exhibit_canonicalization_lessons.md`, *Moved from the lane (S640)*:** the restore (`kb/cer_decisions_out/2026-11-11-4`, 13 rows; undo `-4` before phase 1) and Sheet 181's ruled renames (`kb/cred_rename_out/2026-11-12/`, 22 renames and 2 merges; undo `kb/_cred_rename_undo.py kb/cred_rename_out/2026-11-12`, `--supabase-plan` for the `kb_curation` reversal). No dry-run-only mode: run `kb/_cred_rename_dryrun.py --only-plan <id>` locally first.
 - **The standards folds (S640, both plans applied; receipts `kb/cred_rename_out/2026-11-12-2/` and `-3/`; undo `kb/_cred_rename_undo.py` newest first, `-3` then `-2`) and the S640 conductor's three decisions** (`d-standards-plan-four-entries-s640`, `d-rename-apply-drops-fulfilled-approvals-s640`, `d-standards-second-plan-s640`) moved verbatim to `docs/exhibit_canonicalization_lessons.md`, *Moved from the lane (S642)*. What stands: a rename apply drops the approval rows it fulfils, each before-row kept in its receipt.
-- **NEXT, in order** (the list as it stood, with its done items: `docs/exhibit_canonicalization_lessons_archive.md`, *Moved from the lane (S683 daytime checkpoint)*): the Exhibits rename batch for Sam, the ASE Certificate Bundles title in it; `series_aliases` wired into `kb/credential_aliases.py`; a deployed check of the Review fix (#3260); #3140's old-title count, dashboard job and newest-first undo guard; the Fact Sheet's categories in their own PR; the 148 ghost-row titles with no recorded rename, so no search alias; a kept fold row shown as Saved where Family set is true; the rename batch offering only titles outside the ruled plans; the 362 credentials without a subject as one batch; the hourly trigger for the fold apply; the issuer registry; H and N verification, then the trainer move (the high school part is the bullet below); a Review step for the 181 college-issued titles holding an industry-certification exhibit; then CompTIA, AWS and NCCER, a batch each (`cert_naming.FAMILIES`). Run `chatbox-ghost-delete.yml` (plan, then apply with the plan's count) whenever the nightly ghost count is above zero.
+- **NEXT, in order** (the list as it stood, with its done items: `docs/exhibit_canonicalization_lessons_archive.md`, *Moved from the lane (S683 daytime checkpoint)*): the Exhibits rename batch for Sam; `series_aliases` wired into `kb/credential_aliases.py`; a deployed check of the Review fix (#3260); #3140's old-title count, dashboard job and newest-first undo guard; the Fact Sheet's categories in their own PR; the 148 ghost-row titles with no recorded rename, so no search alias; a kept fold row shown as Saved where Family set is true; the rename batch offering only titles outside the ruled plans; the 362 credentials without a subject as one batch; the hourly trigger for the fold apply; the issuer registry; H and N verification, then the trainer move (the high school part is the bullet below); a Review step for the 181 college-issued titles holding an industry-certification exhibit; then CompTIA, AWS and NCCER, a batch each (`cert_naming.FAMILIES`). Run `chatbox-ghost-delete.yml` (plan, then apply with the plan's count) whenever the nightly ghost count is above zero.
 - **High school issuers move to trainer (Sam, 2026-11-18, the #3358 brief's title rulings; his ruling 5 of 2026-11-11, `docs/reference/canonical_credential_model.md`):** a high school articulation card folds under the existing credential, with *<HS course> (<School> HS)* as a search alias; the school is a trainer, never an issuer. **NEXT, one planned apply with receipts:** `kb/_fold_unclassified.py` stops writing the triage's high school as issuer (`issuer_adds`, `issuer_fills`, `cred_adds`; the 2026-11-19 fold added 13 and minted 5) and writes the alias; then the ~100 existing high school issuer records move to `training_agency`. Until then a new school takes an entry with no tags in `kb/reference/issuer_tags.json` (#3544).
 - **The Review card's tools (S705, #3687; `r-exhibits-review-*-sam-2026-11-22`):** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S766 checkpoint), the Review card's tools*.
 - Tests: `tests/credential_family_test.py`, `tests/credential_family_apply_test.py`,
@@ -114,7 +112,7 @@ mock-up, each his words in the lessons doc (`docs/cer_v2_redesign_lessons.md`, 2
 
 **The List view** (S540, S541; live): its record moved verbatim to `docs/library_lessons.md` (*Moved from the lane, SkyFern*).
 
-**Re-analysis (first run S626, 2026-11-10):** a press of the List's re-analyze box runs the checks (`kb/_exhibit_reanalysis_checks.py`), then the Jev runner (`typesafe-smoke.yml`, input `reanalysis`); Sheet 180's rulings are carried out. The record moved verbatim to `docs/cer_v2_redesign_lessons.md`, *Moved from the lane (S639)*. **NEXT:** the next request runs both.
+**Re-analysis (S626) and its NEXT:** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S775 checkpoint)*.
 
 Sam's mock-up rulings, item by item, moved verbatim to `docs/cer_v2_redesign_lessons.md`, *Moved from the lane (SkyCloudberry)*.
 
@@ -130,14 +128,7 @@ The review queue's builder, the students function and the buttons: `docs/exhibit
 
 Sheet 148's rulings (the Credential Catalog's name and links, the CER and EACR tabs retired) and Sheet 149's (fold, routine) are in the lessons doc.
 
-**Rules (SkyBilberry, 2026-10-31; Sam: "a link to a view of all the rules used to suggest or fold exhibit titles", and
-Sheet 149 card 2).** The tab's **Rules** view (`#exhibits/rules`, also from Another look's rule filter) lists every
-procedure with its words, who set it and the last run's tallies, Another look's rules, and the rules sent to the routine.
-Teach a rule's *Send to the routine* writes `_CER_PROCEDURE_REQUEST::<when>-<tag>` / `cer_procedure_request`; the CPL
-queue routine (step 7 of `scheduled_sessions.md`) builds the procedure off (`request` names the row; an off rule's
-lanes reach nobody), writes `cer_procedure_built` from `kb/_cer_procedures.py --try`, and applies *Turn on* or *Discard*
-(`cer_procedure_switch`) at its next firing. DR-07 maps the three fields; the rows carry no student detail.
-Guards: `tests/exhibits_rules.test.js`, `tests/cer_procedures_test.py`.
+**Rules (`#exhibits/rules`, SkyBilberry, 2026-10-31; Teach a rule's *Send to the routine*):** verbatim in `docs/exhibit_canonicalization_lessons_archive.md`, *Moved from the lane (S774 checkpoint)*. Guards: `tests/exhibits_rules.test.js`, `tests/cer_procedures_test.py`.
 
 **IB and CLEP on the AP pattern (SkyInkberry and SkyTeaberry, 2026-11-01; Sam kept both, Sheet 150 cards 1 and 2)** moved verbatim to `docs/cer_v2_redesign_lessons.md` (*Moved from the lane, SkyBeacon, 2026-11-06*).
 

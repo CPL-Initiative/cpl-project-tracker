@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-03_s771_subjects_job6_held.sql
-name=s771_subjects_job6_held
+file=kb/migrations/2026-12-05_s776_exhibit_held_card_titles.sql
+name=s776_exhibit_held_card_titles

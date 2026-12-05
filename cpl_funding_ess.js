@@ -4,9 +4,9 @@
 // funding/_build_funding_ess.py in the daily workflow; do not hand-edit.
 // Institutional aggregates only — no person-level data.
 window.CPL_FUNDING_ESS = {
- "as_of": "2026-12-04",
+ "as_of": "2026-12-05",
  "source": "credential_reference_data.js — credentials flagged statewide (ASCCC Pathways to Credit) with >= 1 local articulation",
- "n_statewide_credentials": 152,
+ "n_statewide_credentials": 149,
  "n_adopters": 72,
  "statewide_adopters": {
   "American River": true,
@@ -83,6 +83,6 @@ window.CPL_FUNDING_ESS = {
   "Woodland": true
  },
  "unmatched": {
-  "City College of San Francisco": 169
+  "City College of San Francisco": 168
  }
 };

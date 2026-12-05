@@ -9,29 +9,35 @@
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 45122,
+  "input_tokens": 45152,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
-  "output_tokens": 21688
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 22302,
+  "output_tokens_details": {
+   "thinking_tokens": 5928
+  }
  },
- "cost_usd": 0.61425,
- "ms": 82737,
- "seconds": 83.4,
+ "cost_usd": 0.62665,
+ "ms": 80876,
+ "seconds": 81.7,
  "parts": 2,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 267,
+   "placed": 268,
    "listed": 315,
-   "share": 0.848,
+   "share": 0.851,
    "missing": [
     "FTV2AWH",
     "FTV2BWH",
     "FTV2CWH",
     "FTV75G",
     "FTV75K",
-    "PHIL20B",
     "PHIL20C",
     "PHIL24",
     "PHIL30",
@@ -86,15 +92,15 @@
   "invented": {
    "count": 5,
    "codes": [
+    "F/TV4",
+    "F/TV5",
     "F/TVD2AWH",
     "F/TVD2BWH",
-    "F/TVD2CWH",
-    "F/TVD4",
-    "F/TVD5"
+    "F/TVD2CWH"
    ],
    "flagged": [
-    "F/TVD4",
-    "F/TVD5"
+    "F/TV4",
+    "F/TV5"
    ],
    "pass": false
   },
@@ -108,6 +114,62 @@
    "stated": null,
    "against": null,
    "why": [
+    "'African American Studies:' chooses units but names no minimum",
+    "'Anthropology:' chooses units but names no minimum",
+    "'Arts:' chooses units but names no minimum",
+    "'Asian American Studies:' chooses units but names no minimum",
+    "'Chicanx/Latinx Studies:' chooses units but names no minimum",
+    "'Communication Studies:' chooses units but names no minimum",
+    "'Comparative Ethnic Studies:' chooses units but names no minimum",
+    "'Dance:' chooses units but names no minimum",
+    "'English as a Second Language:' chooses units but names no minimum",
+    "'English Literature:' chooses units but names no minimum",
+    "'English Writing:' chooses units but names no minimum",
+    "'Environmental Studies:' chooses units but names no minimum",
+    "'Film and Television Production:' chooses units but names no minimum",
+    "'French:' chooses units but names no minimum",
+    "'German:' chooses units but names no minimum",
+    "'Hindi:' chooses units but names no minimum",
+    "'History:' chooses units but names no minimum",
+    "'Humanities:' chooses units but names no minimum",
+    "'Italian:' chooses units but names no minimum",
+    "'Japanese:' chooses units but names no minimum",
+    "'Journalism:' chooses units but names no minimum",
+    "'Korean:' chooses units but names no minimum",
+    "'Linguistics:' chooses units but names no minimum",
+    "'Mandarin:' chooses units but names no minimum",
+    "'Music:' chooses units but names no minimum",
+    "'Native American and Indigenous Studies:' chooses units but names no minimum",
+    "'Persian:' chooses units but names no minimum",
+    "'Philosophy:' chooses units but names no minimum",
+    "'African American Studies' chooses units but names no minimum",
+    "'Anthropology' chooses units but names no minimum",
+    "'Arts' chooses units but names no minimum",
+    "'Asian American Studies' chooses units but names no minimum",
+    "'Chicanx/Latinx Studies' chooses units but names no minimum",
+    "'Communication Studies' chooses units but names no minimum",
+    "'Comparative Ethnic Studies' chooses units but names no minimum",
+    "'Dance' chooses units but names no minimum",
+    "'English as a Second Language' chooses units but names no minimum",
+    "'English Literature' chooses units but names no minimum",
+    "'English Writing' chooses units but names no minimum",
+    "'Environmental Studies' chooses units but names no minimum",
+    "'Film and Television Production' chooses units but names no minimum",
+    "'French' chooses units but names no minimum",
+    "'German' chooses units but names no minimum",
+    "'Hindi' chooses units but names no minimum",
+    "'History' chooses units but names no minimum",
+    "'Humanities' chooses units but names no minimum",
+    "'Italian' chooses units but names no minimum",
+    "'Japanese' chooses units but names no minimum",
+    "'Journalism' chooses units but names no minimum",
+    "'Korean' chooses units but names no minimum",
+    "'Linguistics' chooses units but names no minimum",
+    "'Mandarin' chooses units but names no minimum",
+    "'Music' chooses units but names no minimum",
+    "'Native American and Indigenous Studies' chooses units but names no minimum",
+    "'Persian' chooses units but names no minimum",
+    "'Philosophy' chooses units but names no minimum",
     "the record names no total"
    ]
   },
@@ -163,13 +225,13 @@
   },
   "blocks": [
    {
-    "name": "African American Studies",
+    "name": "African American Studies:",
     "rule": "choose_units",
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": 0,
-     "max": 0
+     "min": null,
+     "max": null
     },
     "courses": [
      {
@@ -182,13 +244,13 @@
     ]
    },
    {
-    "name": "Anthropology",
+    "name": "Anthropology:",
     "rule": "choose_units",
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": 0,
-     "max": 0
+     "min": null,
+     "max": null
     },
     "courses": [
      {
@@ -201,13 +263,13 @@
     ]
    },
    {
-    "name": "Arts",
+    "name": "Arts:",
     "rule": "choose_units",
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": 0,
-     "max": 0
+     "min": null,
+     "max": null
     },
     "courses": [
      {
@@ -598,13 +660,13 @@
     ]
    },
    {
-    "name": "Asian American Studies",
+    "name": "Asian American Studies:",
     "rule": "choose_units",
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": 0,
-     "max": 0
+     "min": null,
+     "max": null
     },
     "courses": [
      {
@@ -638,13 +700,13 @@
     ]
    },
    {
-    "name": "Chicanx/Latinx Studies",
+    "name": "Chicanx/Latinx Studies:",
     "rule": "choose_units",
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": 0,
-     "max": 0
+     "min": null,
+     "max": null
     },
     "courses": [
      {
@@ -664,13 +726,13 @@
     ]
    },
    {
-    "name": "Communication Studies",
+    "name": "Communication Studies:",
     "rule": "choose_units",
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": 0,
-     "max": 0
+     "min": null,
+     "max": null
     },
     "courses": [
      {
@@ -748,13 +810,13 @@
     ]
    },
    {
-    "name": "Comparative Ethnic Studies",
+    "name": "Comparative Ethnic Studies:",
     "rule": "choose_units",
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": 0,
-     "max": 0
+     "min": null,
+     "max": null
     },
     "courses": [
      {
@@ -767,13 +829,13 @@
     ]
    },
    {
-    "name": "Dance",
+    "name": "Dance:",
     "rule": "choose_units",
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": 0,
-     "max": 0
+     "min": null,
+     "max": null
     },
     "courses": [
      {
@@ -863,13 +925,13 @@
     ]
    },
    {
-    "name": "English as a Second Language",
+    "name": "English as a Second Language:",
     "rule": "choose_units",
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": 0,
-     "max": 0
+     "min": null,
+     "max": null
     },
     "courses": [
      {
@@ -882,13 +944,13 @@
     ]
    },
    {
-    "name": "English Literature",
+    "name": "English Literature:",
     "rule": "choose_units",
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": 0,
-     "max": 0
+     "min": null,
+     "max": null
     },
     "courses": [
      {
@@ -1095,13 +1157,13 @@
     ]
    },
    {
-    "name": "English Writing",
+    "name": "English Writing:",
     "rule": "choose_units",
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": 0,
-     "max": 0
+     "min": null,
+     "max": null
     },
     "courses": [
      {
@@ -1168,38 +1230,38 @@
     ]
    },
    {
-    "name": "Environmental Studies",
+    "name": "Environmental Studies:",
     "rule": "choose_units",
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": 0,
-     "max": 0
+     "min": null,
+     "max": null
     },
     "courses": [
      {
-      "code": "E SD003.",
+      "code": "E S 3",
       "units": 4,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "E SD004.",
+      "code": "E S 4",
       "units": 4,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "E SD051A",
+      "code": "E S 51A",
       "units": 4,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "E SD051B",
+      "code": "E S 51B",
       "units": 3,
       "units_max": null,
       "alternatives": [],
@@ -1208,22 +1270,22 @@
     ]
    },
    {
-    "name": "Film and Television Production",
+    "name": "Film and Television Production:",
     "rule": "choose_units",
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": 0,
-     "max": 0
+     "min": null,
+     "max": null
     },
     "courses": [
      {
-      "code": "F/TVD001.",
+      "code": "F/TV 1",
       "units": 4,
       "units_max": null,
       "alternatives": [
        {
-        "code": "F/TVD001H",
+        "code": "F/TV 1H",
         "units": 4,
         "catalog_addition": false
        }
@@ -1231,12 +1293,12 @@
       "catalog_addition": false
      },
      {
-      "code": "F/TVD002A",
+      "code": "F/TV 2A",
       "units": 4,
       "units_max": null,
       "alternatives": [
        {
-        "code": "F/TVD02AH",
+        "code": "F/TV 2AH",
         "units": 4,
         "catalog_addition": false
        }
@@ -1244,7 +1306,7 @@
       "catalog_addition": false
      },
      {
-      "code": "F/TVD02AW",
+      "code": "F/TV 2AW",
       "units": 4.5,
       "units_max": null,
       "alternatives": [
@@ -1257,12 +1319,12 @@
       "catalog_addition": false
      },
      {
-      "code": "F/TVD002B",
+      "code": "F/TV 2B",
       "units": 4,
       "units_max": null,
       "alternatives": [
        {
-        "code": "F/TVD02BH",
+        "code": "F/TV 2BH",
         "units": 4,
         "catalog_addition": false
        }
@@ -1270,7 +1332,7 @@
       "catalog_addition": false
      },
      {
-      "code": "F/TVD02BW",
+      "code": "F/TV 2BW",
       "units": 4.5,
       "units_max": null,
       "alternatives": [
@@ -1283,12 +1345,12 @@
       "catalog_addition": false
      },
      {
-      "code": "F/TVD002C",
+      "code": "F/TV 2C",
       "units": 4,
       "units_max": null,
       "alternatives": [
        {
-        "code": "F/TVD02CH",
+        "code": "F/TV 2CH",
         "units": 4,
         "catalog_addition": false
        }
@@ -1296,7 +1358,7 @@
       "catalog_addition": false
      },
      {
-      "code": "F/TVD02CW",
+      "code": "F/TV 2CW",
       "units": 4.5,
       "units_max": null,
       "alternatives": [
@@ -1309,105 +1371,105 @@
       "catalog_addition": false
      },
      {
-      "code": "F/TVD003A",
+      "code": "F/TV 3A",
       "units": 4,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "F/TVD004.",
+      "code": "F/TV 4",
       "units": 4,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": true
      },
      {
-      "code": "F/TVD005.",
+      "code": "F/TV 5",
       "units": 4,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": true
      },
      {
-      "code": "F/TVD007.",
+      "code": "F/TV 7",
       "units": 4,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "F/TVD008.",
+      "code": "F/TV 8",
       "units": 4,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "F/TVD017H",
+      "code": "F/TV 17H",
       "units": 4,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "F/TVD020.",
+      "code": "F/TV 20",
       "units": 4,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "F/TVD041.",
+      "code": "F/TV 41",
       "units": 4,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "F/TVD042.",
+      "code": "F/TV 42",
       "units": 4,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "F/TVD043.",
+      "code": "F/TV 43",
       "units": 4,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "F/TVD066A",
+      "code": "F/TV 66A",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "F/TVD067A",
+      "code": "F/TV 67A",
       "units": 4,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "F/TVD071J",
+      "code": "F/TV 71J",
       "units": 4,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "F/TVD074.",
+      "code": "F/TV 74",
       "units": 4,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "F/TVD088.",
+      "code": "F/TV 88",
       "units": 4,
       "units_max": null,
       "alternatives": [],
@@ -1416,13 +1478,13 @@
     ]
    },
    {
-    "name": "French",
+    "name": "French:",
     "rule": "choose_units",
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": 0,
-     "max": 0
+     "min": null,
+     "max": null
     },
     "courses": [
      {
@@ -1449,13 +1511,336 @@
     ]
    },
    {
+    "name": "German:",
+    "rule": "choose_units",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": []
+   },
+   {
+    "name": "Hindi:",
+    "rule": "choose_units",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": []
+   },
+   {
+    "name": "History:",
+    "rule": "choose_units",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": []
+   },
+   {
+    "name": "Humanities:",
+    "rule": "choose_units",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": []
+   },
+   {
+    "name": "Italian:",
+    "rule": "choose_units",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": []
+   },
+   {
+    "name": "Japanese:",
+    "rule": "choose_units",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": []
+   },
+   {
+    "name": "Journalism:",
+    "rule": "choose_units",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": []
+   },
+   {
+    "name": "Korean:",
+    "rule": "choose_units",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": []
+   },
+   {
+    "name": "Linguistics:",
+    "rule": "choose_units",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": []
+   },
+   {
+    "name": "Mandarin:",
+    "rule": "choose_units",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": []
+   },
+   {
+    "name": "Music:",
+    "rule": "choose_units",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": []
+   },
+   {
+    "name": "Native American and Indigenous Studies:",
+    "rule": "choose_units",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": []
+   },
+   {
+    "name": "Persian:",
+    "rule": "choose_units",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": []
+   },
+   {
+    "name": "Philosophy:",
+    "rule": "choose_units",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": []
+   },
+   {
+    "name": "African American Studies",
+    "rule": "choose_units",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": []
+   },
+   {
+    "name": "Anthropology",
+    "rule": "choose_units",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": []
+   },
+   {
+    "name": "Arts",
+    "rule": "choose_units",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": []
+   },
+   {
+    "name": "Asian American Studies",
+    "rule": "choose_units",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": []
+   },
+   {
+    "name": "Chicanx/Latinx Studies",
+    "rule": "choose_units",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": []
+   },
+   {
+    "name": "Communication Studies",
+    "rule": "choose_units",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": []
+   },
+   {
+    "name": "Comparative Ethnic Studies",
+    "rule": "choose_units",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": []
+   },
+   {
+    "name": "Dance",
+    "rule": "choose_units",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": []
+   },
+   {
+    "name": "English as a Second Language",
+    "rule": "choose_units",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": []
+   },
+   {
+    "name": "English Literature",
+    "rule": "choose_units",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": []
+   },
+   {
+    "name": "English Writing",
+    "rule": "choose_units",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": []
+   },
+   {
+    "name": "Environmental Studies",
+    "rule": "choose_units",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": []
+   },
+   {
+    "name": "Film and Television Production",
+    "rule": "choose_units",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "F/TV 4",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "F/TV 5",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "French",
+    "rule": "choose_units",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": []
+   },
+   {
     "name": "German",
     "rule": "choose_units",
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": 0,
-     "max": 0
+     "min": null,
+     "max": null
     },
     "courses": [
      {
@@ -1494,8 +1879,8 @@
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": 0,
-     "max": 0
+     "min": null,
+     "max": null
     },
     "courses": [
      {
@@ -1527,8 +1912,8 @@
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": 0,
-     "max": 0
+     "min": null,
+     "max": null
     },
     "courses": [
      {
@@ -1578,8 +1963,8 @@
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": 0,
-     "max": 0
+     "min": null,
+     "max": null
     },
     "courses": [
      {
@@ -1692,8 +2077,8 @@
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": 0,
-     "max": 0
+     "min": null,
+     "max": null
     },
     "courses": [
      {
@@ -1725,8 +2110,8 @@
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": 0,
-     "max": 0
+     "min": null,
+     "max": null
     },
     "courses": [
      {
@@ -1779,8 +2164,8 @@
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": 0,
-     "max": 0
+     "min": null,
+     "max": null
     },
     "courses": [
      {
@@ -1826,8 +2211,8 @@
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": 0,
-     "max": 0
+     "min": null,
+     "max": null
     },
     "courses": [
      {
@@ -1866,8 +2251,8 @@
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": 0,
-     "max": 0
+     "min": null,
+     "max": null
     },
     "courses": [
      {
@@ -1885,8 +2270,8 @@
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": 0,
-     "max": 0
+     "min": null,
+     "max": null
     },
     "courses": [
      {
@@ -1939,8 +2324,8 @@
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": 0,
-     "max": 0
+     "min": null,
+     "max": null
     },
     "courses": [
      {
@@ -2238,8 +2623,8 @@
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": 0,
-     "max": 0
+     "min": null,
+     "max": null
     },
     "courses": [
      {
@@ -2278,8 +2663,8 @@
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": 0,
-     "max": 0
+     "min": null,
+     "max": null
     },
     "courses": [
      {
@@ -2297,8 +2682,8 @@
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": 0,
-     "max": 0
+     "min": null,
+     "max": null
     },
     "courses": [
      {
@@ -2364,6 +2749,13 @@
      },
      {
       "code": "PHIL 20A",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHIL 20B",
       "units": null,
       "units_max": null,
       "alternatives": [],
@@ -2376,202 +2768,204 @@
   "missing_explained": [
    {
     "code": "F TV 075G",
-    "why": "not in the text by this code; catalog prints F/TVD004. with the same title (History of Animation), recorded as a catalog addition"
+    "why": "catalog prints this title (History of Animation) as F/TV 4, recorded as catalog addition"
    },
    {
     "code": "F TV 075K",
-    "why": "not in the text by this code; catalog prints F/TVD005. with the same title (Japanese Animation), recorded as a catalog addition"
-   },
-   {
-    "code": "PHIL 020B",
-    "why": "not in the text; catalog text cut off in Philosophy list"
+    "why": "catalog prints this title (Japanese Animation) as F/TV 5, recorded as catalog addition"
    },
    {
     "code": "PHIL 020C",
-    "why": "not in the text; catalog text cut off in Philosophy list"
+    "why": "not in the text; text cut off at PHIL 20B"
    },
    {
     "code": "PHIL 24",
-    "why": "not in the text; catalog text cut off in Philosophy list"
+    "why": "not in the text; text cut off at PHIL 20B"
    },
    {
     "code": "PHIL 30",
-    "why": "not in the text; catalog text cut off in Philosophy list"
+    "why": "not in the text; text cut off at PHIL 20B"
    },
    {
     "code": "PHIL 49",
-    "why": "not in the text; catalog text cut off in Philosophy list"
+    "why": "not in the text; text cut off at PHIL 20B"
    },
    {
     "code": "PHTG 057A",
-    "why": "not in the text; catalog text cut off"
+    "why": "not in the text; text cut off"
    },
    {
     "code": "PHTG 057B",
-    "why": "not in the text; catalog text cut off"
+    "why": "not in the text; text cut off"
    },
    {
     "code": "PHTG 058A",
-    "why": "not in the text; catalog text cut off"
+    "why": "not in the text; text cut off"
    },
    {
     "code": "PHTG 058B",
-    "why": "not in the text; catalog text cut off"
+    "why": "not in the text; text cut off"
    },
    {
     "code": "PHTG 1",
-    "why": "not in the text; catalog text cut off"
+    "why": "not in the text; text cut off"
    },
    {
     "code": "PHTG 2",
-    "why": "not in the text; catalog text cut off"
+    "why": "not in the text; text cut off"
    },
    {
     "code": "PHTG 21",
-    "why": "not in the text; catalog text cut off"
+    "why": "not in the text; text cut off"
    },
    {
     "code": "PHTG 3",
-    "why": "not in the text; catalog text cut off"
+    "why": "not in the text; text cut off"
    },
    {
     "code": "PHTG 4",
-    "why": "not in the text; catalog text cut off"
+    "why": "not in the text; text cut off"
    },
    {
     "code": "PHTG 5",
-    "why": "not in the text; catalog text cut off"
+    "why": "not in the text; text cut off"
    },
    {
     "code": "PHTG 54",
-    "why": "not in the text; catalog text cut off"
+    "why": "not in the text; text cut off"
    },
    {
     "code": "PHTG 6",
-    "why": "not in the text; catalog text cut off"
+    "why": "not in the text; text cut off"
    },
    {
     "code": "PHTG 7",
-    "why": "not in the text; catalog text cut off"
+    "why": "not in the text; text cut off"
    },
    {
     "code": "RUSS 1",
-    "why": "not in the text; catalog text cut off"
+    "why": "not in the text; text cut off"
    },
    {
     "code": "RUSS 2",
-    "why": "not in the text; catalog text cut off"
+    "why": "not in the text; text cut off"
    },
    {
     "code": "RUSS 3",
-    "why": "not in the text; catalog text cut off"
+    "why": "not in the text; text cut off"
    },
    {
     "code": "SIGN 1",
-    "why": "not in the text; catalog text cut off"
+    "why": "not in the text; text cut off"
    },
    {
     "code": "SIGN 2",
-    "why": "not in the text; catalog text cut off"
+    "why": "not in the text; text cut off"
    },
    {
     "code": "SIGN 3",
-    "why": "not in the text; catalog text cut off"
+    "why": "not in the text; text cut off"
    },
    {
     "code": "SPAN 1",
-    "why": "not in the text; catalog text cut off"
+    "why": "not in the text; text cut off"
    },
    {
     "code": "SPAN 2",
-    "why": "not in the text; catalog text cut off"
+    "why": "not in the text; text cut off"
    },
    {
     "code": "SPAN 3",
-    "why": "not in the text; catalog text cut off"
+    "why": "not in the text; text cut off"
    },
    {
     "code": "SPAN 4",
-    "why": "not in the text; catalog text cut off"
+    "why": "not in the text; text cut off"
    },
    {
     "code": "SPAN 5",
-    "why": "not in the text; catalog text cut off"
+    "why": "not in the text; text cut off"
    },
    {
     "code": "SPAN 6",
-    "why": "not in the text; catalog text cut off"
+    "why": "not in the text; text cut off"
    },
    {
     "code": "THEA 020A",
-    "why": "not in the text; catalog text cut off"
+    "why": "not in the text; text cut off"
    },
    {
     "code": "THEA 020B",
-    "why": "not in the text; catalog text cut off"
+    "why": "not in the text; text cut off"
    },
    {
     "code": "THEA 020C",
-    "why": "not in the text; catalog text cut off"
+    "why": "not in the text; text cut off"
    },
    {
     "code": "THEA 1",
-    "why": "not in the text; catalog text cut off"
+    "why": "not in the text; text cut off"
    },
    {
     "code": "VIET 1",
-    "why": "not in the text; catalog text cut off"
+    "why": "not in the text; text cut off"
    },
    {
     "code": "VIET 2",
-    "why": "not in the text; catalog text cut off"
+    "why": "not in the text; text cut off"
    },
    {
     "code": "VIET 3",
-    "why": "not in the text; catalog text cut off"
+    "why": "not in the text; text cut off"
    },
    {
     "code": "VIET 4",
-    "why": "not in the text; catalog text cut off"
+    "why": "not in the text; text cut off"
    },
    {
     "code": "VIET 5",
-    "why": "not in the text; catalog text cut off"
+    "why": "not in the text; text cut off"
    },
    {
     "code": "VIET 6",
-    "why": "not in the text; catalog text cut off"
+    "why": "not in the text; text cut off"
    },
    {
     "code": "WMST 003C",
-    "why": "not in the text; catalog text cut off"
+    "why": "not in the text; text cut off"
    },
    {
     "code": "WMST 21",
-    "why": "not in the text; catalog text cut off"
+    "why": "not in the text; text cut off"
    },
    {
     "code": "WMST 49",
-    "why": "not in the text; catalog text cut off"
+    "why": "not in the text; text cut off"
    }
   ],
   "notes": [
-   "The text begins with generic Bachelor of Science degree requirements (180 quarter units, De Anza GE/Cal-GETC) that do not belong to this A.A. award; they were not used. No program description, total units, GE pattern or degree total for the A.A. is printed in the excerpt.",
-   "The 'Program Requirements' section lists courses under subject headings, each printed as '(0 Units)'. The 0 appears to be a placeholder, so stated is null. The text does not state how many units or courses the student must choose, so each subject list is recorded as choose_units with minimum null. A reviewer should check the full page for the actual requirement, such as a minimum number of units from the list.",
-   "The catalog text is cut off mid-entry at 'PHIL 20A Histo' in the Philosophy list. Any later subject lists, for example Photography, Russian, Sign Language, Spanish, Theatre, Vietnamese and Women's Studies, are not in the excerpt and were not recorded as blocks.",
-   "Honors versions are recorded as alternatives of their base course, per the catalog note that students receive credit for only one version. Cross-listed twins in different subject lists (ARTS 2F/CETH 13, ARTS 2G/ASAM 40, ARTS 3TC/WMST 3C, ASAM 20/ELIT 24, ASAM 41/HUMI 13) stay separate entries in their own blocks.",
-   "The catalog prints zero-padded closed-list codes in short form (ARTS 1A = ARTS 001A, COMMC1000 = COMM C1000, ENGLC1001 = ENGL C1001); these are treated as the same courses, not catalog additions.",
-   "Film/TV codes F/TVD004. (History of Animation) and F/TVD005. (Japanese Animation) appear to correspond to closed-list F TV 075G and F TV 075K, and F/TVD008. to FTV008. These are left to part 2 to verify.",
-   "Part 2: The catalog text is cut off mid-entry at 'PHIL 20A Histo'; PHIL 20A is recorded with null units, and any later subject blocks (likely Photography, Russian, Sign Language, Spanish, Theatre Arts, Vietnamese, Women's Studies) and any program total, outcomes or careers that may follow are not in the text. A reviewer should check the full page.",
-   "Part 2: Each subject list prints '(0 Units)'; recorded as stated 0-0 as printed, though it appears to be a placeholder rather than a real requirement.",
-   "Part 2: The text prints no rule or unit minimum for selecting from the subject lists; rule recorded as choose_units with minimum null as a best reading. No total for the major or the degree is printed.",
-   "Part 2: The text before 'Program Requirements' is the college's Bachelor of Science degree requirements (180 quarter units, De Anza GE or Cal-GETC), not this A.A. award; ge_pattern and totals were not taken from it.",
-   "Part 2: Honors versions printed as separate rows are recorded as alternatives of their non-honors course, per the note that students receive credit for only one version. F/TV 'W' versions (4.5 units) are kept as their own entries with their honors twins as alternatives.",
-   "Part 2: Film/TV and Environmental Studies codes are printed in a garbled form (e.g. 'F/TVD001.', 'E SD003.'); recorded as printed. F/TVD004. and F/TVD005. do not match closed-list codes F TV 075G / F TV 075K though titles match; possibly renumbered courses.",
-   "Read in 2 parts, because one reply could not hold the whole record."
+   "The text opens with unrelated Bachelor of Science degree requirements (likely page residue); the Liberal Arts (Arts and Letters Emphasis) A.A. requirements appear under 'Program Requirements'. No program title heading, total units, degree total, GE pattern, outcomes or careers appear in the text provided.",
+   "Each subject group prints '(0 Units)'; this looks like a placeholder, so stated is left null. The text never says how many units or courses must be chosen from the list, so each subject group is recorded as choose_units with minimum null. Reviewer should confirm the required unit count (and whether the subject groups are one pooled elective list).",
+   "The catalog text is cut off mid-list in the Philosophy section ('PHIL 20B Hi...'); later subject groups (e.g., Photography, Russian, Sign Language, Spanish, Theatre Arts, Vietnamese, Women's Studies) and any total or outcomes are not in the text.",
+   "Catalog codes omit the zero-padding used in the closed list (e.g., ARTS 1A = ARTS 001A, ELIT 10H = ELIT 010H, F/TV 2A = F TV 002A, COMMC1000 = COMM C1000); these were matched as the same courses.",
+   "Honors versions printed as separate rows are recorded as alternatives of their base course, per the note that students receive credit for only one version.",
+   "F/TVD2AWH, F/TVD2BWH and F/TVD2CWH are printed with an apparent typo ('F/TVD'); treated as F TV 2AWH/2BWH/2CWH honors twins of F/TV 2AW/2BW/2CW.",
+   "F/TV 4 'History of Animation (1900-Present)' and F/TV 5 'Japanese Animation' are not in the closed list by code; titles match closed-list F TV 075G and F TV 075K, so these appear to be renumbered courses.",
+   "F/TV 8 'Principles of Television Storytelling' (4 units) matched to closed-list FTV008 (units not stored).",
+   "Cross-listed courses appear under multiple subjects (e.g., ARTS 2G/ASAM 40, ARTS 2F/CETH 13, ASAM 41/HUMI 13, ASAM 20/ELIT 24); each is recorded in the block where printed.",
+   "Part 2: The text opens with Bachelor of Science degree requirements (180 quarter units, GE patterns) that do not belong to this A.A. award; they were not used for totals or GE pattern.",
+   "Part 2: The program title, description, totals, unit requirement and selection rule for the Arts and Letters emphasis are not in the text; total_units is null and every subject block is recorded as choose_units with minimum null. A reviewer should check the actual rule (e.g., minimum units from the list or distribution across areas).",
+   "Part 2: Every subject heading prints '(0 Units)', which looks like a placeholder; stated was left null for each block.",
+   "Part 2: The text is cut off mid-entry at 'PHIL 20B Hi'; PHIL 20B is recorded with units null, and any later subject blocks (Photography, Russian, Sign Language, Spanish, Theatre, Vietnamese, Women's Studies, etc.) and any outcomes/careers are not in the text.",
+   "Part 2: Honors versions are recorded as alternatives of the regular course per the note that students receive credit for only one version; cross-listed courses printed under different subjects (e.g., HUMI 13 / ASAM 41) are kept in their own subject blocks.",
+   "Part 2: F TV 2AWH, 2BWH and 2CWH are printed as 'F/TVD2AWH', 'F/TVD2BWH', 'F/TVD2CWH' (apparent typo) and belong as honors alternatives of F/TV 2AW, 2BW and 2CW, entries listed in part 1.",
+   "Part 2: F/TV 4 and F/TV 5 appear to be renumbered F TV 075G and F TV 075K (same titles); recorded as catalog additions.",
+   "Read in 2 parts, because one reply could not hold the whole record.",
+   "Reviewer: part 2 names blocks part 1 does not: 'African American Studies', 'Anthropology', 'Arts', 'Asian American Studies', 'Chicanx/Latinx Studies', 'Communication Studies', 'Comparative Ethnic Studies', 'Dance', 'English as a Second Language', 'English Literature', 'English Writing', 'Environmental Studies', 'Film and Television Production', 'French', 'German', 'Hindi', 'History', 'Humanities', 'Italian', 'Japanese', 'Journalism', 'Korean', 'Linguistics', 'Mandarin', 'Music', 'Native American and Indigenous Studies', 'Persian', 'Philosophy' (kept beside 'African American Studies:', 'Anthropology:', 'Arts:', 'Asian American Studies:', 'Chicanx/Latinx Studies:', 'Communication Studies:', 'Comparative Ethnic Studies:', 'Dance:', 'English as a Second Language:', 'English Literature:', 'English Writing:', 'Environmental Studies:', 'Film and Television Production:', 'French:', 'German:', 'Hindi:', 'History:', 'Humanities:', 'Italian:', 'Japanese:', 'Journalism:', 'Korean:', 'Linguistics:', 'Mandarin:', 'Music:', 'Native American and Indigenous Studies:', 'Persian:', 'Philosophy:')"
   ]
  },
- "extracted_run": 43072075772,
+ "extracted_run": "47303461228",
+ "catalog_year": "2026-2027",
  "reconciled": [
   {
    "field": "ge_units",
@@ -2585,6 +2979,5 @@
    },
    "words": "De Anza General Education (https://daweb2.deanza.edu/articulation/general-education/local-ge/2026-2027.html: De Anza Local AA/AS General Education 2026–2027: 'Complete all seven areas for a total of 29–41 quarter units.' (college page read 43062313447))"
   }
- ],
- "read_run": "43056325121"
+ ]
 }

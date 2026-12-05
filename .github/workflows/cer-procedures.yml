@@ -46,9 +46,9 @@ on:
         # run never noticed because the schedule takes the default.
         options: ["on", "preview", "off"]
       subject_fill:
-        description: "The exhibit subject fill (kb/_exhibit_subject_fill.py): on writes every credential's missing Common SUBJ under exhibit-subject-s638@bot; preview (the nightly default) lists them against a fresh read and writes no row; off plans from the committed files alone"
+        description: "The exhibit subject fill (kb/_exhibit_subject_fill.py): on (the nightly default since Sam's Dec 4 ruling) writes every credential's missing Common SUBJ under exhibit-subject-s638@bot; preview lists them against a fresh read and writes no row; off plans from the committed files alone"
         required: true
-        default: "preview"
+        default: "on"
         type: choice
         options: ["on", "preview", "off"]
 
@@ -108,7 +108,8 @@ jobs:
       # The exhibit subject fill (Sam, in session 2026-11-11: "add a check into that in our common plan and
       # procedure so we can get those fill as automatically as possible"). A credential with no Common SUBJ takes
       # its credited courses' subject (several colleges, then one), else its issuer family's; a person's subject
-      # always wins. Preview by default: a dispatch with subject_fill=on writes. Receipt before the INSERT under
+      # always wins. On by default (Sam, 2026-12-04 7:30 AM PT: "let the nightly fill run"); a dispatch with
+      # subject_fill=preview writes nothing. Receipt before the INSERT under
       # kb/exhibit_subject_out/saved/; `python3 kb/_exhibit_subject_fill.py --undo` takes the cohort back. The
       # remainder lands in kb/exhibit_subject_out/worklist.json, which the Commons status (below) counts.
       # continue-on-error: a refused read or write must not stop the Exhibits and Commons rebuilds below.
@@ -116,7 +117,7 @@ jobs:
         continue-on-error: true
         env:
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-          SUBJECT_FILL: ${{ inputs.subject_fill || 'preview' }}
+          SUBJECT_FILL: ${{ inputs.subject_fill || 'on' }}
         run: |
           set -euo pipefail
           case "$SUBJECT_FILL" in on|preview) FILL_FLAG="--save $SUBJECT_FILL";; off) FILL_FLAG="";; *) echo "subject_fill must be on, preview or off"; exit 1;; esac

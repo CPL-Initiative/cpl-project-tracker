@@ -35,6 +35,8 @@ The runner reads no SQL to find the writes; the database reports them (wrap()):
   - the declared count: after the file, pg_stat_xact_user_tables gives the rows each table had inserted, updated or
     deleted in this transaction; a declared table whose count differs, a write to a table the header does not name,
     or a backup holding fewer rows than were updated and deleted raises, and the whole file rolls back;
+  - a change, not a write-back: a declared table whose file updated rows, every one of which still stands in the table
+    exactly as its backup copy, raises (the count nets cannot see an old row written back; COBIx on #4092);
   - no drop, no truncate: a table that existed before the file and is gone after it (DROP TABLE, DROP SCHEMA), or
     whose storage was replaced (TRUNCATE, or a rewrite such as ALTER COLUMN TYPE, unless a `-- rewrites:
     <schema.table>` line names it), raises. Tables the file creates itself are its own to fill or drop.
@@ -580,7 +582,7 @@ def wrap(sql: str, rows: dict, rewrites: set, version: str, keys: dict | None = 
                "from pg_stat_xact_user_tables;")
     post.append("drop function %s();" % fn)
     check = """do $mig_check$
-declare bad text := ''; r record; nb bigint; ni bigint;
+declare bad text := ''; r record; nb bigint; ni bigint; nu bigint; nm bigint;
 begin
   for r in select b.nspname, b.relname from _mig_before b left join pg_class c on c.oid = b.relid where c.oid is null loop
     bad := bad || format('dropped %%I.%%I; ', r.nspname, r.relname);
@@ -619,6 +621,17 @@ begin
     execute format('select count(*) from %%I.%%I', r.bsch, r.btbl) into nb;
     if nb < r.changed then
       bad := bad || format('%%I.%%I backed up %%s of %%s updated or deleted rows; ', r.sch, r.tbl, nb, r.changed);
+    end if;
+    -- An UPDATE that wrote every old row back changed nothing, though n_tup_upd counts it (COBIx on #4092, S765's
+    -- ASL save): fail when the file updated rows and every backed-up UPDATE row still stands, unchanged, in the table.
+    execute format('select count(*) from %%I.%%I where _op = $1', r.bsch, r.btbl) into nu using 'UPDATE';
+    if nu > 0 then
+      execute format('select count(*) from (select to_jsonb(b) - %%L - %%L as j from %%I.%%I b where b._op = $1) b '
+                     'where not exists (select 1 from %%I.%%I l where to_jsonb(l) = b.j)', '_op', '_at',
+                     r.bsch, r.btbl, r.sch, r.tbl) into nm using 'UPDATE';
+      if nm = 0 then
+        bad := bad || format('%%I.%%I updated %%s rows and none changed (each old row was written back); ', r.sch, r.tbl, nu);
+      end if;
     end if;
     if nb = 0 then execute format('drop table %%I.%%I', r.bsch, r.btbl); end if;
   end loop;

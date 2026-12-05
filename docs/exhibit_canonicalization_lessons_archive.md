@@ -1678,3 +1678,107 @@ decisions land.
 From *Certification naming, the fold, the subject fill and the ASE plans*:
 
 - **NEXT, in order:** (0) done (S650): each saved-titles read rebuilds what the reads settled, so a title cleared in another browser tab or session reopens its card with no reload (a card decided on this page stays decided; Back reopens it), and the read also runs when the browser tab comes back into view (`tests/exhibits_review_reconcile.test.js`); (0a) done (S650): **DECIDED** the two `kb/cred_rename_dryrun/` reads publish (`alias_map.json`, `collisions.json`, each its own line in `.github/pages_allowlist.txt`; the folder stays withheld): without the alias map the Related panel turned off every fold on the deployed site, and the reviewer address in it is already public in `kb/credential_review_overlay.json`; `tests/exhibits_served_paths.test.js` fails any kb/ read in `exhibits.js` that no publish line covers; (0b) the Exhibits rename batch for Sam, the ASE Certificate Bundles title in it; (0c) `series_aliases` wired into `kb/credential_aliases.py`; (0d) no session has yet seen the Exhibits Review fix (#3260) on the deployed site (verified in tests, a local browser review and committed data only); (1) read-time resolution is built (S641, #3148, `kb/credential_aliases.py`); left for the apply side: #3140's old-title count, dashboard job and newest-first undo guard; the Fact Sheet's categories (`excel_to_dashboard.py`) want their own PR, a public count; (2) to (4) done (S641), moved verbatim to `docs/cer_v2_redesign_lessons.md`, *Moved from the lane (S648)*; (5) done (S642, #3158, #3166): the ghost rows are deleted and the sync prints the ghost count each night; run `chatbox-ghost-delete.yml` (plan, then apply with the plan's count) when it is above zero. Left: 148 of the 230 had no recorded rename (*AP U.S. History* to *AP United States History*), so their old names are no search alias; (5a) done (S642, #3168), moved verbatim to `docs/cer_v2_redesign_lessons.md`, *Moved from the lane (S648)*, with its open `cbeCard` note from COBIx; (6) the Exhibits list shows a kept fold row as "Saved" where "Family set" is true; (7) the rename batch offers only titles outside the ruled plans; (8) the 362 credentials without a subject as one batch (web search an anomaly first); (9) the hourly trigger for the fold apply; (10) the issuer registry (official name, short tag, aliases: AWS the Welding Society, ACE the Council on Education); (11) H and N verification, then the trainer move (130 titles, the 10 duplicate spellings; the *alifornia Veterinary Medical Association* rows and their `kb/credentials.json` copies were corrected by #3275, S649); (12) a Review step for the 181 college-issued titles holding an industry-certification exhibit. Then CompTIA, AWS, NCCER, a batch each (`cert_naming.FAMILIES`).
+
+## Moved from the lane (S774 checkpoint, 2026-12-04)
+
+- **A slash joining words is written "and" (Sam, in session S679, 2026-11-18):** *"I believe I replaced the / with and
+  to avoid formatting issues and should be a general rule for other titles. UA Plumbers and Pipefitters"*. The S679
+  conductor drew the line, which Sam can revise: a code slash (a code on each side, a digit or capitals: *SP/2*,
+  *CAD/CAM*) and an official name's slash (an ASE test name's pair in an ASE title, a phrase in `OFFICIAL_PHRASES`:
+  *Fire Apparatus Driver/Operator*, *Division/Group Supervisor*, *Medical/Surgical*, or one of the 18 C-ID descriptor
+  titles that print a slash) stay. On COBIx's review (#3479)
+  the conductor added two lines: a spaced slash between two whole names (either side holds "and", or both sides run
+  two words or more: *DSST A History of the Vietnam War / Civil War and Reconstruction*) is held for a person, and a
+  combine is found case-folded and whitespace squashed, against every credential and search alias.
+  `kb/slash_titles.py` holds the rule, writes the plan `kb/cred_rename_plans/2026-11-18_slash_to_and.json` (80
+  renames; 7 whole-name titles held, 0 combines; 64 code and official-name titles kept, listed in it), and its
+  `--check` (in `scripts/check_generated.sh`) fails a new word-joining slash title the plan does not cover. Test
+  `tests/slash_titles_test.py`. **NEEDS A PERSON:** the 7 held titles, listed under `held_for_a_person` in the preview.
+  **APPLIED (S679):** `cred-rename-apply.yml` run 44227947795 (`only_plan=slash-to-and-2026-11-18`, 03:09Z
+  2026-11-18, commit `64f13edc`): 80 keys, 95 local-title values, 103 articulations, `kb_curation` 81 ok, 0 failed,
+  22 no-op; receipt `kb/cred_rename_out/2026-11-18/`, undo `kb/_cred_rename_undo.py kb/cred_rename_out/2026-11-18`
+  (`--supabase-plan` for the `kb_curation` reversal). #3472's list is rebuilt on the new keys (CTCNC
+  *Drywall and Lather*); the 7 held titles stay as printed until a person answers.
+
+**Rules (SkyBilberry, 2026-10-31; Sam: "a link to a view of all the rules used to suggest or fold exhibit titles", and
+Sheet 149 card 2).** The tab's **Rules** view (`#exhibits/rules`, also from Another look's rule filter) lists every
+procedure with its words, who set it and the last run's tallies, Another look's rules, and the rules sent to the routine.
+Teach a rule's *Send to the routine* writes `_CER_PROCEDURE_REQUEST::<when>-<tag>` / `cer_procedure_request`; the CPL
+queue routine (step 7 of `scheduled_sessions.md`) builds the procedure off (`request` names the row; an off rule's
+lanes reach nobody), writes `cer_procedure_built` from `kb/_cer_procedures.py --try`, and applies *Turn on* or *Discard*
+(`cer_procedure_switch`) at its next firing. DR-07 maps the three fields; the rows carry no student detail.
+Guards: `tests/exhibits_rules.test.js`, `tests/cer_procedures_test.py`.
+
+- **Issuer key (catalog):** `kb/_build_it_ai_credential_catalog.py` merges a CareerOneStop and a Credential Engine row of one credential by `issuer_key` (R1 trailing all-caps acronym, R2 Inc., R3 leading The, R4 & = and, R5 case and punctuation; never `issuer_agrees`, which is fuzzy). It merges only the pairs `kb/reference/issuer_key_merges.json` lists (236; COBIx measured 227); any other key match stays two rows and lands on `kb/reference/issuer_review_groups.json`, and `tests/credential_catalog_issuer_key_test.py` fails. Rewrite the list with `--write-issuer-merges` and read its diff. **DECIDED (S766 worker):** the shown issuer is the acronym-bearing or Credential Engine string, except a catalog issuer's own name (Mile2) stays.
+- **Issuer links:** `kb/_check_credential_links.py` flags, never deletes (broken: NXDOMAIN, malformed, a loop, a 404/410 two days apart; unverified: 403, a challenge, 5xx, a soft 404, a first 404, a proxy refusal). Run by hand where the hosts are reachable, with `--doh`; the committed `kb/reference/credential_link_checks.json` is a seed (the cloud sandbox's proxy refused 87%). A broken link shows on the Credential Catalog as words with the date, no link.
+
+## Moved from the lessons doc (S776 compaction, 2026-12-05)
+
+### 2026-07-08 — continued 14 (Session 108, SkyPhilo): unhelpful code-titles — COCI resolution + the 🔎/✨ title lookup (#707)
+
+Sam, mid-triage: exhibits titled by a bare course code ("CD-005 — Lemoore
+High School Articulation", "Cinema 24") made him hand-search COCI — "I just
+look them up with 'CD-005 West Hills Lemoore' and it gives me the title
+'Child Development'. Can you add the Suggest or what is this feature here
+too? If you had a routine that could look these up in COCI and pre-seed,
+that would be a bonus!" Both shipped in one PR (#707), merged while he kept
+saving.
+
+**The diagnosis — three gaps in the Session-106 5c mech, one per example:**
+
+1. **Tight-hyphen codes never parsed.** `parse_course_refs`'s lead regex
+   required whitespace between subject and number, so "CD-005" yielded ZERO
+   refs — the lookup never ran. Fix: a second lead alternative for the
+   `SUBJ-NUM` no-whitespace form (subject ≥2 letters; the COCI join + the
+   sanity guard gate anything it over-matches). Shared parser
+   (`_suggest_unclassified.py`), so the 💡 worklist suggestions inherit it
+   on the next cron.
+2. **Decoration poisoned the title-sanity guard.** The guard demands the
+   text AFTER the code overlap the COCI title — right defense for the
+   MATH-31 join hazard, but "articulation Lemoore High (FA25-SU27)" and
+   "- Credit by Exam" describe the PATHWAY, not the course, so every
+   decorated raw failed it. Fix: pre-strip `_MECH_TRAIL` + term parens
+   ("(FA25-SU27)") from the raw, and filter pathway noise + the row's own
+   college/school tokens out of the remainder before the guard.
+3. **The written subject isn't always a COCI subject.** CCSF enters
+   "Cinema 24"; its COCI subject is `CINE`. Fix: a college-scoped
+   subject-PREFIX hop — when the written subject exists NOWHERE in COCI,
+   hop to the unique subject code the row's own college teaches under
+   ((CINE, 24) at CCSF); unique (code, college) resolution only, both
+   subjects named in the receipt. One-directional (written ⊇ code) so a
+   short written subject never fans out.
+
+Plus the blocker that hid gap 1: **`enrich_titles` skipped any entry with a
+staged title** — and Rule 5f had staged the bare residue "CD-005" as the
+title after stripping the school. New carve-out: a staged title that is
+still CODE-SHAPED (`_CODE_SHAPED` — subject-ish + number, no real words)
+never blocks the lookup; a resolved CCN > C-ID > COCI title strictly beats
+the code, receipted as "Code-shaped staged title “CD-005” upgraded…".
+
+**The receipts (same post-fold bake as #702's regen — safe mid-triage,
+prefill-only + the lane skips live-assigned rows): +6 titles, 1 upgrade, 0
+regressions.** CD-005 → **"Child Growth and Development"** — the authority
+ladder went ONE TIER ABOVE Sam's manual find (Lemoore's CD 5 carries C-ID
+CDEV 100; descriptor title > local catalog title). Cinema 24 → **"Basic
+Film Production"** (CINE 24, hop receipted). Bonus catches: Hanford West
+HS-005/HS-061 (Lemoore's actual `HS` Health-Science subject!) → Medical
+Terminology / Nurse Assistant Training; MUS-3 → the C-ID MUS 110 descriptor
+title; CUL 003 / HUMSR-147 mech-trail unlocks.
+
+**The in-tab affordance:** the #701 issuer-lookup pattern applied to the
+TITLE column of the missing-issuer lane — 🔎 "what is this?" opens the
+code-plus-college search from the CURRENT title input (`"CD-005" Lemoore
+College course` — Sam's exact manual flow); ✨ suggest asks Claude via the
+report proxy, click-to-fill chip into the title input (re-arms Save; never
+auto-saved; honest "no confident suggestion — try 🔎" on unknown). Distinct
+`cr-ni-tsearch`/`cr-ni-tsuggest`/`cr-ni-tsuggest-out` hooks — the first cut
+reused `.cr-ni-suggest-out` and the title column's span SHADOWED the issuer
+test's row-scoped `querySelector` (test C went 9/10). Lesson repeated:
+**two instances of one affordance pattern in the same row need disjoint
+class hooks, sharing style via the CSS selector list, never via a shared
+class.**
+
+Verifier +5 → **61 checks** (upgrades never leave a bare code; hop receipts
+name both subjects; CD-005/Cinema-24 spot checks kept PRESENCE-CONDITIONAL
+so post-fold regens — where Sam's saves drop the rows — stay green). New
+`tests/cer_title_lookup.test.js` (12); suite 145 files green.

@@ -1,29 +1,29 @@
 {
  "_about": "Snapshot-tier metrics for the public CPL Fact Sheet (fact-sheet/). Sourced from the same MAP Custom Reporting Module exhibit data as COBI's headline KPI cards, so the two never diverge. Refreshed by the daily dashboard cron.",
- "_as_of": "2026-12-04T06:24:35.441Z",
+ "_as_of": "2026-12-05T03:23:16.740Z",
  "credit_recommendations": {
-  "total": "17,630",
-  "ccc": "1,508",
-  "local": "16,122",
+  "total": "17,796",
+  "ccc": "1,518",
+  "local": "16,278",
   "by_type": [
-   "Standardized Assessment: 8,160",
-   "Industry Certification: 6,206",
+   "Standardized Assessment: 8,312",
+   "Industry Certification: 6,220",
    "Credit By Exam: 2,527",
    "Portfolio Review: 471",
    "Military: 164"
   ]
  },
  "map_exhibits": {
-  "total": "2,723",
-  "ccc": "162",
-  "local": "2,561",
+  "total": "2,692",
+  "ccc": "159",
+  "local": "2,533",
   "originating_colleges": "91"
  },
  "statewide_exhibits": {
-  "total": "162",
+  "total": "159",
   "program_areas": "12",
-  "distinct_credit_recs": "1,296",
-  "adoptions": "1,495",
+  "distinct_credit_recs": "1,300",
+  "adoptions": "1,505",
   "adopting_colleges": "69",
   "by_sector": [
    {
@@ -35,17 +35,17 @@
    },
    {
     "sector": "Welding",
-    "exhibits": 24,
-    "credit_recs": 212,
-    "adoptions": 267,
-    "could_adopt": 27
+    "exhibits": 25,
+    "credit_recs": 213,
+    "adoptions": 268,
+    "could_adopt": 21
    },
    {
     "sector": "Fire Technology",
-    "exhibits": 18,
+    "exhibits": 16,
     "credit_recs": 303,
     "adoptions": 356,
-    "could_adopt": 44
+    "could_adopt": 42
    },
    {
     "sector": "Computer Information Systems",
@@ -59,13 +59,6 @@
     "exhibits": 11,
     "credit_recs": 142,
     "adoptions": 142,
-    "could_adopt": 65
-   },
-   {
-    "sector": "Fire Technology - Wildland",
-    "exhibits": 6,
-    "credit_recs": 9,
-    "adoptions": 10,
     "could_adopt": 0
    },
    {
@@ -73,7 +66,14 @@
     "exhibits": 5,
     "credit_recs": 65,
     "adoptions": 66,
-    "could_adopt": 59
+    "could_adopt": 44
+   },
+   {
+    "sector": "Fire Technology - Wildland",
+    "exhibits": 5,
+    "credit_recs": 8,
+    "adoptions": 10,
+    "could_adopt": 0
    },
    {
     "sector": "Corrections",
@@ -92,9 +92,9 @@
    {
     "sector": "World Languages",
     "exhibits": 2,
-    "credit_recs": 19,
-    "adoptions": 57,
-    "could_adopt": 34
+    "credit_recs": 24,
+    "adoptions": 67,
+    "could_adopt": 0
    },
    {
     "sector": "Administration of Justice",
@@ -112,13 +112,13 @@
    },
    {
     "sector": "Other Statewide",
-    "exhibits": 22,
-    "credit_recs": 56,
-    "adoptions": 61,
+    "exhibits": 21,
+    "credit_recs": 55,
+    "adoptions": 60,
     "could_adopt": 0
    }
   ],
-  "could_adopt_total": 115,
+  "could_adopt_total": 113,
   "in_progress": [
    "HVAC — faculty currently meeting"
   ]
@@ -129,7 +129,7 @@
   "adopting_ccc": "69"
  },
  "veteran_sprint": {
-  "star_colleges": "74",
+  "star_colleges": "78",
   "basic_training_colleges": "93 Colleges"
  }
 }

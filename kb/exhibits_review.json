@@ -1,27 +1,27 @@
 {
  "schema": 1,
  "_about": "The Exhibits tab's Review queue (kb/_build_exhibits_review.py): one record per title the CER procedures held, with its proposed canonical title and where that came from, its exhibits, where it is articulated and who could adopt it. Students per title are a reviewer-only read (exhibit_title_students).",
- "written_at": "2026-12-04T06:31:39Z",
+ "written_at": "2026-12-05T06:19:01Z",
  "sources": {
-  "procedures_run": "2026-12-03T09:31:00Z",
-  "suggestions": "2026-12-04T06:31:30Z",
-  "statewide": "2026-12-04T06:22:57",
-  "audit": "2026-12-04T06:31:03+00:00",
+  "procedures_run": "2026-12-04T16:29:20Z",
+  "suggestions": "2026-12-04T20:56:37Z",
+  "statewide": "2026-12-05T03:22:25",
+  "audit": "2026-12-05T03:29:18+00:00",
   "assignments": {
-   "read": "live",
-   "at": "2026-12-04T06:31:35Z",
+   "read": "overlay",
+   "at": "2026-12-04T20:50:24Z",
    "decided": []
   }
  },
  "tiles": {
   "names": {
-   "n": 6262,
-   "of": 6285,
-   "waiting": 23
+   "n": 6272,
+   "of": 6350,
+   "waiting": 78
   },
   "aligned": {
-   "n": 4,
-   "of": 9
+   "n": 5,
+   "of": 13
   },
   "saved_not_folded": 0,
   "settled_since_run": 0,
@@ -31,6 +31,11 @@
   }
  },
  "review_list": [
+  {
+   "title": "Arc and Gas Welding",
+   "kind": "brought back",
+   "words": "Renamed once and back in the reference, so it reads as itself. Brought back by Sam Lee, the Exhibits production filing (approved in the Exhibits chat 2026-12-04 5:03 PM PT), applied as plan exhibit-common-titles-2026-12-04 (cred-rename-apply.yml run 47472089763) on 2026-12-05."
+  },
   {
    "title": "Automotive Electrical Schematic Diagnosis",
    "kind": "brought back",
@@ -42,19 +47,14 @@
    "words": "Renamed once and back in the reference, so it reads as itself. Brought back by the nightly fold of 2026-10-18 (kb/_fold_unclassified.py, its supersede step, run 17:47Z), from a saved assignment by map@rccd.edu on 2026-10-18."
   },
   {
-   "title": "Automotive Suspension, Steering and Alignment",
+   "title": "Commercial and Industrial Wiring",
    "kind": "brought back",
-   "words": "Renamed once and back in the reference, so it reads as itself. Brought back by the nightly fold of 2026-10-18 (kb/_fold_unclassified.py, its supersede step, run 17:47Z), from a saved assignment by map@rccd.edu on 2026-10-18."
+   "words": "Renamed once and back in the reference, so it reads as itself. Brought back by Sam Lee, the Exhibits production filing (approved in the Exhibits chat 2026-12-04 5:03 PM PT), applied as plan exhibit-common-titles-2026-12-04 (cred-rename-apply.yml run 47472089763) on 2026-12-05."
   },
   {
    "title": "Art of Graphic Design I (High School Articulation)",
    "kind": "dead end",
    "words": "Renamed to “Art of Graphic Design I”, which is no longer in the reference."
-  },
-  {
-   "title": "Automotive Maintenance and Light Repair 3",
-   "kind": "dead end",
-   "words": "Renamed to “Automotive Maintenance and Light Repair”, which is no longer in the reference."
   },
   {
    "title": "Automotive Technology (ASE A6 Electrical/Electronic Systems)",
@@ -103,17 +103,112 @@
   }
  ],
  "steps": {
-  "Proposed": 6,
-  "Wording check": 3,
+  "Proposed": 9,
+  "Wording check": 4,
   "Two issuers": 0,
   "Conflict with the reference": 0
  },
  "colleges": [
+  "Allan Hancock College",
+  "American River College",
+  "Antelope Valley College",
+  "Bakersfield College",
+  "Barstow Community College",
+  "Butte College",
+  "Cabrillo College",
+  "Cañada College",
+  "Cerritos College",
+  "Chaffey College",
+  "Citrus College",
+  "City College of San Francisco",
+  "Clovis Community College",
+  "Coalinga College",
+  "Coastline Community College",
+  "College of Alameda",
+  "College of Marin",
+  "College of San Mateo",
+  "College of the Desert",
+  "College of the Redwoods",
+  "College of the Sequoias",
+  "Columbia College",
+  "Compton College",
+  "Contra Costa College",
+  "Cosumnes River College",
+  "Crafton Hills College",
+  "Cuesta College",
+  "Cuyamaca College",
+  "Diablo Valley College",
+  "East Los Angeles College",
+  "El Camino College",
+  "Evergreen Valley College",
+  "Feather River College",
+  "Folsom Lake College",
+  "Foothill College",
+  "Fresno City College",
+  "Fullerton College",
+  "Gavilan College",
+  "Glendale Community College",
+  "Golden West College",
   "Hartnell College",
+  "Imperial Valley College",
+  "Irvine Valley College",
+  "Lake Tahoe Community College",
+  "Laney College",
   "Las Positas College",
+  "Lemoore College",
+  "Long Beach City College",
+  "Los Angeles City College",
+  "Los Angeles Harbor College",
+  "Los Angeles Mission College",
+  "Los Angeles Pierce College",
+  "Los Angeles Southwest College",
+  "Los Angeles Trade Technical College",
+  "Los Angeles Valley College",
+  "Los Medanos College",
+  "Madera College",
+  "Mendocino College",
+  "Merced College",
+  "MiraCosta College",
+  "Mission College",
+  "Modesto Junior College",
+  "Monterey Peninsula College",
+  "Moorpark College",
+  "Moreno Valley College",
+  "Mt. San Antonio College",
+  "Mt. San Jacinto College",
+  "Napa Valley College",
+  "Norco College",
+  "Ohlone College",
+  "Orange Coast College",
+  "Oxnard College",
+  "Palo Verde College",
+  "Palomar College",
+  "Pasadena City College",
+  "Porterville College",
+  "Reedley College",
   "Rio Hondo College",
+  "Riverside City College",
+  "Sacramento City College",
+  "San Bernardino Valley College",
+  "San Diego City College",
+  "San Diego Mesa College",
+  "San Diego Miramar College",
+  "San Joaquin Delta College",
+  "San Jose City College",
+  "Santa Ana College",
   "Santa Barbara City College",
-  "Southwestern College"
+  "Santa Rosa Junior College",
+  "Santiago Canyon College",
+  "Shasta College",
+  "Sierra College",
+  "Skyline College",
+  "Solano Community College",
+  "Southwestern College",
+  "Taft College",
+  "Ventura College",
+  "Victor Valley College",
+  "West Los Angeles College",
+  "Yuba College"
  ],
  "issuers": [
   "A.B. Miller High School",
@@ -487,7 +582,7 @@
   "Villa Park High School"
  ],
  "no_cr": {
-  "of": 3091,
+  "of": 3083,
   "owners_read": "2026-10-26T23:35Z",
   "rows": [
    {
@@ -857,12 +952,6 @@
     "college": "Santa Ana College"
    },
    {
-    "id": "MAPPRA-ED-1-001",
-    "title": "Engineering Drawing",
-    "type": "Portfolio Review",
-    "college": "Santa Ana College"
-   },
-   {
     "id": "MAPPRA-IATC-1-001",
     "title": "Infant and Toddler Care and Curriculum",
     "type": "Portfolio Review",
@@ -919,14 +1008,18 @@
   ]
  },
  "held": [
-  {"raw": "Adult Nursing Laboratory Military CPL", "step": "Proposed", "why": "the classifier is unsure (0.75)", "colleges": [4], "title": "Adult Nursing Laboratory", "issuer": "American Council on Education (ACE)", "from": "the classifier", "proposal_source": "classifier", "ids": ["MAPMM-ANLM-1-001"], "art": [4], "could": [], "basis": "the course ADN 221L", "same": false, "credit_recs": [["ADN 221L", "4 hours in Adult Nursing Laboratory"]], "local_courses": [[4, "ADN 221L", "Adult Nursing Laboratory", 4, "CCC000642263", "4 hours in Adult Nursing Laboratory", "Applies nursing knowledge, care, and clinical judgment using the nursing process to identify cues, prioritize interventions, and evaluate treatment outcomes in patients with a variety of medical/surgical disorders. Demonstrates safe, quality patient-centered care to diverse populations. Demonstrates individual and interprofessional therapeutic communication…"]], "subject": "Nursing", "subject_course": 0, "confidence": 0.75, "course_title_set_aside": {"title": "Adult Nursing Laboratory", "basis": "the course ADN 221L", "why": "another path, not credit by exam"}, "aligned_id": "NRSR M10IB", "course": "ADN 221L", "course_college": "Southwestern College"},
-  {"raw": "Adult Nursing Military", "step": "Proposed", "why": "the classifier is unsure (0.75)", "colleges": [4], "title": "Adult Nursing", "issuer": "American Council on Education (ACE)", "from": "the classifier", "proposal_source": "classifier", "ids": ["MAPMM-AN-1-001"], "art": [4], "could": [], "basis": "the course ADN 221", "same": false, "credit_recs": [["ADN 221", "4 hours in Adult Nursing"]], "local_courses": [[4, "ADN 221", "ADULT NURSING", 5, "CCC000376748", "4 hours in Adult Nursing", "Emphasizes the use of the nursing process to assist adult patients/clients in the promotion of wellness and treatment of illnesses. Includes nursing care of body systems and psychiatric conditions. [D; CSU]"]], "subject": "Nursing", "subject_course": 0, "confidence": 0.75, "course_title_set_aside": {"title": "ADULT NURSING", "basis": "the course ADN 221", "why": "another path, not credit by exam"}, "aligned_id": "NRSR M10IC", "course": "ADN 221", "course_college": "Southwestern College"},
-  {"raw": "Credit by Exam-- CFPL ABT 131", "step": "Wording check", "why": "the classifier's title has a course code left in", "colleges": [0], "title": "Agricultural Practices for Food Safety", "issuer": "California Community Colleges", "from": "the local course title (Hartnell College ABT 131)", "proposal_source": "course", "ids": ["MAPCXI-CBEC4-1-001"], "art": [0], "could": [], "basis": "", "same": false, "credit_recs": [["ABT 131", "1.5 hours in Agricultural Practices for Food Safety"]], "local_courses": [[0, "ABT 131", "Agricultural Practices for Food Safety", 1.5, "CCC000515667", "1.5 hours in Agricultural Practices for Food Safety", "Focuses on establishing agricultural practices as they relate to the production of farm products from a food safety standpoint. Covers the specific guidelines for some key agricultural commodities, regulating and monitoring food safety guidelines, writing standard operating procedures, employee training, and technologies to assist in production of safe…"]], "subject": "Agriculture", "subject_course": 0, "confidence": 0.45, "alternates": ["Agricultural Business and Technology (ABT 131)"]},
-  {"raw": "Credit by Exam-- CFPL ABT 134", "step": "Wording check", "why": "the classifier's title has a course code left in", "colleges": [0], "title": "Environment Effects on Food Borne Pathogens", "issuer": "California Community Colleges", "from": "the local course title (Hartnell College ABT 134)", "proposal_source": "course", "ids": ["MAPCXI-CBEC5-1-001"], "art": [0], "could": [], "basis": "", "same": false, "credit_recs": [["ABT 134", "1.5 hours in Environment Effects on Food Borne Pathogens"]], "local_courses": [[0, "ABT 134", "Environment Effects on Food Borne Pathogens", 1.5, "CCC000521265", "1.5 hours in Environment Effects on Food Borne Pathogens", "Potential environmental sources and transport mechanisms of food borne pathogens. Students will learn how to make informed decisions about the potential effects of local site conditions on food safety. Covers the role of site conditions in pathogen transport such as: livestock proximity, wildlife behavior and habitat, rainfall and irrigation runoff, soil…"]], "subject": "Agriculture", "subject_course": 0, "confidence": 0.45, "alternates": ["Agricultural Business and Technology (ABT 134)"]},
-  {"raw": "Hazardous Waste & Emergency Response", "step": "Proposed", "why": "the classifier is unsure (0.65)", "colleges": [4], "title": "Hazardous Waste Operations and Emergency Response", "issuer": "American Council on Education (ACE)", "from": "the classifier", "proposal_source": "classifier", "ids": ["MAPMM-HW&E-1-001"], "art": [4], "could": [2], "basis": "M-ID ENVS M1052", "same": true, "courses_key": "ENVS M1052", "credit_recs": [["EHMT 230", "4 hours in Safety and Emergency Response"]], "local_courses": [[4, "EHMT 230", "Safety and Emergency Response", 4, "CCC000282874", "4 hours in Safety and Emergency Response", "Emphasizes occupational health and safety “General Site Workers” requirements in accordance with California and Federal Regulations. Covers topics in hazardous waste emergency response and handling, site assessment and mitigation, site safety plans, respiratory protection and fit testing, sampling procedures, hazardous materials identification, hazard…"]], "subject": "Environmental Technologies", "subject_course": 0, "confidence": 0.65, "course_title_set_aside": {"title": "Safety and Emergency Response", "basis": "M-ID ENVS M1052", "why": "another path, not credit by exam"}, "aligned_id": "ENVS M1052", "course": "EHMT 230", "course_college": "Southwestern College"},
-  {"raw": "Health & Wellness Military", "step": "Proposed", "why": "the classifier is unsure (0.80)", "colleges": [4], "title": "Personal Health and Wellness (Military)", "issuer": "American Council on Education (ACE)", "from": "the classifier", "proposal_source": "classifier", "ids": ["MAPMM-H&WM-1-001"], "art": [4], "could": [], "basis": "", "same": false, "credit_recs": [["HLTH 101", "3 hours in PRINCIPLES OF HEALTHFUL LIVING"]], "local_courses": [[4, "HLTH 101", "PRINCIPLES OF HEALTHFUL LIVING", 3, "CCC000231960", "3 hours in PRINCIPLES OF HEALTHFUL LIVING", "Addresses contemporary public health issues and emphasizes development of holistically healthy living. Provides an overview of chronic and infectious diseases, green environment, injury prevention, chemical dependency, nutrition, body composition, fitness, psychological wellness, fertility awareness, conflict resolution, and the human genome. [D; CSU; UC]"]], "subject": "Health", "subject_course": 0, "confidence": 0.8, "under": ["Personal Health and Wellness"], "under_count": 1, "exists": true, "trainers": ["U.S. Armed Forces"]},
-  {"raw": "Industry Training Evidence for VWT 45", "step": "Wording check", "why": "the classifier's title has a course code left in", "colleges": [1], "title": "Viticulture and Winery Technology (VWT 45)", "issuer": "California Community Colleges", "from": "the classifier", "proposal_source": "classifier", "ids": ["MAPICI-ITEF15-1-001"], "art": [1], "could": [], "basis": "", "same": false, "credit_recs": [["VWT 45", "3 units in VWT 45 Food and Wine Pairing"]], "local_courses": [[1, "VWT 45", "Food and Wine Pairing", 2, "CCC000348178", "3 units in VWT 45 Food and Wine Pairing", "This course is an introduction to the art and science of food and wine pairing. Through lectures and formal tastings, students are instructed in the use of a sensory analysis model to identify components in food and wine that complement or contrast when initiating pairings. Students will participate in comprehensive palate exercises in which regional food…"]], "subject": "Culinary Arts/Food Technology", "subject_course": 0, "confidence": 0.4},
-  {"raw": "Linux Operating System and Apache Web Server - CompTIA", "step": "Proposed", "why": "the classifier is unsure (0.72)", "colleges": [4], "title": "CompTIA Linux+", "issuer": "CompTIA", "from": "the statewide exhibit in use (5 local titles, at 17 colleges)", "proposal_source": "in_use_statewide", "ids": ["MAPICI-LOSA-1-001"], "art": [4], "could": [3], "basis": "M-ID ITIS M1529", "same": true, "courses_key": "ITIS M1529", "credit_recs": [["CIS 109", "6 hours in LINUX OPERATING SYSTEM AND APACHE WEB SERVER"]], "local_courses": [[4, "CIS 109", "LINUX OPERATING SYSTEM AND APACHE WEB SERVER", 6, "CCC000143122", "6 hours in LINUX OPERATING SYSTEM AND APACHE WEB SERVER", ""]], "subject": "Computer Information Systems", "subject_course": 0, "confidence": 0.72, "in_use": {"title": "CompTIA Linux+", "locals": 5, "adopted": 17}, "name_source": {"url": "", "level": "partial"}, "course_title_set_aside": {"title": "Linux Operating System and Apache Web Server", "basis": "M-ID ITIS M1529", "why": "industry certification, not credit by exam"}, "aligned_id": "ITIS M1529", "course": "CIS 109", "course_college": "Southwestern College", "under": ["CompTIA LiNUX+", "CompTIA Linux+", "COMPTIA LINUX+", "COMPTIA LINUX+ ", "CompTIA Linux+ Certification"], "under_count": 5, "exists": true},
-  {"raw": "OSHA Hazardous Waste Operations 40-hour", "step": "Proposed", "why": "the classifier is unsure (0.82)", "colleges": [4], "title": "Hazardous Waste Operations and Emergency Response (HAZWOPER)", "issuer": "U.S. Occupational Safety and Health Administration (OSHA)", "from": "the classifier", "proposal_source": "classifier", "ids": ["MAPICI-OHWO-1-001"], "art": [4], "could": [], "basis": "", "same": false, "credit_recs": [["EHMT 230", "4 hours in Safety and Emergency Response"]], "local_courses": [[4, "EHMT 230", "Safety and Emergency Response", 4, "CCC000282874", "4 hours in Safety and Emergency Response", "Emphasizes occupational health and safety “General Site Workers” requirements in accordance with California and Federal Regulations. Covers topics in hazardous waste emergency response and handling, site assessment and mitigation, site safety plans, respiratory protection and fit testing, sampling procedures, hazardous materials identification, hazard…"]], "subject": "Environmental Technologies", "subject_course": 0, "confidence": 0.82, "under": ["HAZWOPER"], "under_count": 1, "exists": true}
+  {"raw": "Adult and Pediatric First Aid/CPR/AED Certificate", "step": "Proposed", "why": "the classifier is unsure (0.70)", "colleges": [38], "title": "First Aid, CPR, and AED Certification", "issuer": "American Heart Association (AHA) / American Red Cross", "from": "the classifier", "proposal_source": "classifier", "ids": ["MAPICI-AAPF-1-001"], "art": [38], "could": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18, 19, 20, 21, 22, 23, 25, 26, 29, 31, 34, 35, 36, 37, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 80, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 93, 96, 97, 98, 99], "basis": "C-ID KIN 101", "same": true, "courses_key": "KIN 101", "credit_recs": [["HLTH 102", "3 hours in Standard First Aid and CPR"]], "local_courses": [[38, "HLTH 102", "Standard First Aid and CPR", 3, "CCC000325111", "3 hours in Standard First Aid and CPR", "HLTH 102 covers the proper care for emergencies involving adults, children and infants. Students gain the knowledge and skills necessary in an emergency to help sustain life and minimize the consequences of injury or sudden illness until advanced medical help arrives. The course includes first aid, cardiopulmonary resuscitation (CPR), automated external…"]], "subject": "Health", "subject_course": 0, "confidence": 0.7, "needs_official_name": true, "course_title_set_aside": {"title": "First Aid, CPR and AED", "basis": "C-ID KIN 101", "why": "industry certification, not credit by exam"}, "aligned_id": "KIN 101", "course": "HLTH 102", "course_college": "Glendale Community College"},
+  {"raw": "Adult Nursing Laboratory Military CPL", "step": "Proposed", "why": "the classifier is unsure (0.75)", "colleges": [94], "title": "Adult Nursing Laboratory", "issuer": "American Council on Education (ACE)", "from": "the classifier", "proposal_source": "classifier", "ids": ["MAPMM-ANLM-1-001"], "art": [94], "could": [], "basis": "the course ADN 221L", "same": false, "credit_recs": [["ADN 221L", "4 hours in Adult Nursing Laboratory"]], "local_courses": [[94, "ADN 221L", "Adult Nursing Laboratory", 4, "CCC000642263", "4 hours in Adult Nursing Laboratory", "Applies nursing knowledge, care, and clinical judgment using the nursing process to identify cues, prioritize interventions, and evaluate treatment outcomes in patients with a variety of medical/surgical disorders. Demonstrates safe, quality patient-centered care to diverse populations. Demonstrates individual and interprofessional therapeutic communication…"]], "subject": "Nursing", "subject_course": 0, "confidence": 0.75, "course_title_set_aside": {"title": "Adult Nursing Laboratory", "basis": "the course ADN 221L", "why": "another path, not credit by exam"}, "aligned_id": "NRSR M10IB", "course": "ADN 221L", "course_college": "Southwestern College"},
+  {"raw": "Adult Nursing Military", "step": "Proposed", "why": "the classifier is unsure (0.75)", "colleges": [94], "title": "Adult Nursing", "issuer": "American Council on Education (ACE)", "from": "the classifier", "proposal_source": "classifier", "ids": ["MAPMM-AN-1-001"], "art": [94], "could": [], "basis": "the course ADN 221", "same": false, "credit_recs": [["ADN 221", "4 hours in Adult Nursing"]], "local_courses": [[94, "ADN 221", "ADULT NURSING", 5, "CCC000376748", "4 hours in Adult Nursing", "Emphasizes the use of the nursing process to assist adult patients/clients in the promotion of wellness and treatment of illnesses. Includes nursing care of body systems and psychiatric conditions. [D; CSU]"]], "subject": "Nursing", "subject_course": 0, "confidence": 0.75, "course_title_set_aside": {"title": "ADULT NURSING", "basis": "the course ADN 221", "why": "another path, not credit by exam"}, "aligned_id": "NRSR M10IC", "course": "ADN 221", "course_college": "Southwestern College"},
+  {"raw": "Credit by Exam-- CFPL ABT 131", "step": "Wording check", "why": "the classifier's title has a course code left in", "colleges": [40], "title": "Agricultural Practices for Food Safety", "issuer": "California Community Colleges", "from": "the local course title (Hartnell College ABT 131)", "proposal_source": "course", "ids": ["MAPCXI-CBEC4-1-001"], "art": [40], "could": [], "basis": "", "same": false, "credit_recs": [["ABT 131", "1.5 hours in Agricultural Practices for Food Safety"]], "local_courses": [[40, "ABT 131", "Agricultural Practices for Food Safety", 1.5, "CCC000515667", "1.5 hours in Agricultural Practices for Food Safety", "Focuses on establishing agricultural practices as they relate to the production of farm products from a food safety standpoint. Covers the specific guidelines for some key agricultural commodities, regulating and monitoring food safety guidelines, writing standard operating procedures, employee training, and technologies to assist in production of safe…"]], "subject": "Agriculture", "subject_course": 0, "confidence": 0.45, "alternates": ["Agricultural Business and Technology (ABT 131)"]},
+  {"raw": "Credit by Exam-- CFPL ABT 134", "step": "Wording check", "why": "the classifier's title has a course code left in", "colleges": [40], "title": "Environment Effects on Food Borne Pathogens", "issuer": "California Community Colleges", "from": "the local course title (Hartnell College ABT 134)", "proposal_source": "course", "ids": ["MAPCXI-CBEC5-1-001"], "art": [40], "could": [], "basis": "", "same": false, "credit_recs": [["ABT 134", "1.5 hours in Environment Effects on Food Borne Pathogens"]], "local_courses": [[40, "ABT 134", "Environment Effects on Food Borne Pathogens", 1.5, "CCC000521265", "1.5 hours in Environment Effects on Food Borne Pathogens", "Potential environmental sources and transport mechanisms of food borne pathogens. Students will learn how to make informed decisions about the potential effects of local site conditions on food safety. Covers the role of site conditions in pathogen transport such as: livestock proximity, wildlife behavior and habitat, rainfall and irrigation runoff, soil…"]], "subject": "Agriculture", "subject_course": 0, "confidence": 0.45, "alternates": ["Agricultural Business and Technology (ABT 134)"]},
+  {"raw": "GD&T Measurement Machine Technology", "step": "Proposed", "why": "the classifier is unsure (0.80)", "colleges": [85], "title": "GD&T Measurement Machine Technology", "issuer": "California Community Colleges", "from": "the classifier", "proposal_source": "classifier", "ids": ["MAPCXS-GMMT-1-001"], "art": [85], "could": [], "basis": "", "same": false, "credit_recs": [["Machine Technology (MACH) 110", "4 hours in Geometric Dimensioning and Tolerancing (GD&T) Measurement"]], "local_courses": [[85, "Machine Technology (MACH) 110", "Geometric Dimensioning and Tolerancing (GD&T) Measurement", 4, "CCC000536120", "4 hours in Geometric Dimensioning and Tolerancing (GD&T) Measurement", "Students will learn Geometric Dimensioning and Tolerancing (GD&T) symbols and interpretation, and their related application and inspection. Students will also learn practical precision measurement and instrument selection. This course helps students prepare for the GD&T Technologist certification exam. Students will use a Coordinate Measurement Machine for…"]], "subject": "Drafting/CADD", "subject_course": 0, "confidence": 0.8},
+  {"raw": "Hazardous Waste & Emergency Response", "step": "Proposed", "why": "the classifier is unsure (0.65)", "colleges": [94], "title": "Hazardous Waste Operations and Emergency Response", "issuer": "American Council on Education (ACE)", "from": "the classifier", "proposal_source": "classifier", "ids": ["MAPMM-HW&E-1-001"], "art": [94], "could": [77], "basis": "M-ID ENVS M1052", "same": true, "courses_key": "ENVS M1052", "credit_recs": [["EHMT 230", "4 hours in Safety and Emergency Response"]], "local_courses": [[94, "EHMT 230", "Safety and Emergency Response", 4, "CCC000282874", "4 hours in Safety and Emergency Response", "Emphasizes occupational health and safety “General Site Workers” requirements in accordance with California and Federal Regulations. Covers topics in hazardous waste emergency response and handling, site assessment and mitigation, site safety plans, respiratory protection and fit testing, sampling procedures, hazardous materials identification, hazard…"]], "subject": "Environmental Technologies", "subject_course": 0, "confidence": 0.65, "course_title_set_aside": {"title": "Safety and Emergency Response", "basis": "M-ID ENVS M1052", "why": "another path, not credit by exam"}, "aligned_id": "ENVS M1052", "course": "EHMT 230", "course_college": "Southwestern College"},
+  {"raw": "Health & Wellness Military", "step": "Proposed", "why": "the classifier is unsure (0.80)", "colleges": [94], "title": "Basic Military Training", "issuer": "American Council on Education (ACE)", "from": "the statewide exhibit in use (4 local titles, at 23 colleges)", "proposal_source": "in_use_statewide", "ids": ["MAPMM-H&WM-1-001"], "art": [94], "could": [1, 2, 3, 4, 5, 11, 14, 17, 21, 22, 24, 25, 27, 28, 29, 30, 32, 33, 36, 37, 42, 43, 48, 49, 50, 51, 52, 53, 54, 64, 66, 68, 70, 73, 74, 75, 77, 78, 79, 81, 82, 83, 84, 86, 89, 92, 95, 97, 98], "basis": "", "same": false, "courses_key": "teaches:Basic Military Training", "credit_recs": [["HLTH 101", "3 hours in PRINCIPLES OF HEALTHFUL LIVING"]], "local_courses": [[94, "HLTH 101", "PRINCIPLES OF HEALTHFUL LIVING", 3, "CCC000231960", "3 hours in PRINCIPLES OF HEALTHFUL LIVING", "Addresses contemporary public health issues and emphasizes development of holistically healthy living. Provides an overview of chronic and infectious diseases, green environment, injury prevention, chemical dependency, nutrition, body composition, fitness, psychological wellness, fertility awareness, conflict resolution, and the human genome. [D; CSU; UC]"]], "subject": "Health", "subject_course": 0, "confidence": 0.8, "alternates": ["Personal Health and Wellness (Military)"], "in_use": {"title": "Basic Military Training", "locals": 4, "adopted": 23}, "name_source": {"url": "", "level": "partial"}, "under": ["Basic Military Training", "Credit for Basic Military Service", "Credit for Basic Military Service - HLTH 101 + PE 101 + (PE 102 or PE 215)", "Military Basic Training"], "under_count": 4, "exists": true, "trainers": ["U.S. Armed Forces"]},
+  {"raw": "Industry Training Evidence for ENGR 50", "step": "Wording check", "why": "the classifier's title has a course code left in", "colleges": [45], "title": "Engineering (ENGR 50)", "issuer": "California Community Colleges", "from": "the classifier", "proposal_source": "classifier", "ids": ["MAPICI-ITEF16-1-001"], "art": [45], "could": [], "basis": "", "same": false, "credit_recs": [["ENGR 50", "3 units in ENGR 50 Introduction to Electronic Systems and Measurements"]], "local_courses": [[45, "ENGR 50", "Introduction to Electronic Systems and Measurements", 3, "CCC000658274", "3 units in ENGR 50 Introduction to Electronic Systems and Measurements", "Introduction to electrical and electronic systems and circuits. Overview of digital and analog electronics, semiconductor devices and software tools. Direct current and alternating current circuit analysis including Ohm's law and Kirchhoff's laws. Measurement and characterization of electronic systems, data collection, and reporting results. Comparing…"]], "subject": "Engineering", "subject_course": 0, "confidence": 0.45},
+  {"raw": "Industry Training Evidence for VWT 45", "step": "Wording check", "why": "the classifier's title has a course code left in", "colleges": [45], "title": "Viticulture and Winery Technology (VWT 45)", "issuer": "California Community Colleges", "from": "the classifier", "proposal_source": "classifier", "ids": ["MAPICI-ITEF15-1-001"], "art": [45], "could": [], "basis": "", "same": false, "credit_recs": [["VWT 45", "3 units in VWT 45 Food and Wine Pairing"]], "local_courses": [[45, "VWT 45", "Food and Wine Pairing", 2, "CCC000348178", "3 units in VWT 45 Food and Wine Pairing", "This course is an introduction to the art and science of food and wine pairing. Through lectures and formal tastings, students are instructed in the use of a sensory analysis model to identify components in food and wine that complement or contrast when initiating pairings. Students will participate in comprehensive palate exercises in which regional food…"]], "subject": "Culinary Arts/Food Technology", "subject_course": 0, "confidence": 0.4},
+  {"raw": "Intermediate Auto MLR I & Advanced Auto MLR II (Formerly Auto MLR I & II) - Santa Ana High School", "step": "Proposed", "why": "the classifier is unsure (0.72)", "colleges": [86], "title": "Automotive Maintenance & Light Repair", "issuer": "Santa Ana High School", "from": "the classifier", "proposal_source": "classifier", "ids": ["MAPCXH-IAMI-1-001"], "art": [86], "could": [], "basis": "", "same": false, "credit_recs": [["AUTO 102", "3 hours in Introduction to Automotive"]], "local_courses": [[86, "AUTO 102", "Introduction to Automotive", 3, "CCC000546577", "3 hours in Introduction to Automotive", "Introduction to the primary automotive systems used on modern vehicles. Theory, parts nomenclature, and description of system operation are emphasized. This course is intended for students seeking technical knowledge, with hands-on lab work, and future employment as an automotive service technician."]], "subject": "Automotive Technology", "subject_course": 0, "confidence": 0.72},
+  {"raw": "Linux Operating System and Apache Web Server - CompTIA", "step": "Proposed", "why": "the classifier is unsure (0.72)", "colleges": [94], "title": "CompTIA Linux+", "issuer": "CompTIA", "from": "the statewide exhibit in use (5 local titles, at 17 colleges)", "proposal_source": "in_use_statewide", "ids": ["MAPICI-LOSA-1-001"], "art": [94], "could": [87], "basis": "M-ID ITIS M1529", "same": true, "courses_key": "ITIS M1529", "credit_recs": [["CIS 109", "6 hours in LINUX OPERATING SYSTEM AND APACHE WEB SERVER"]], "local_courses": [[94, "CIS 109", "LINUX OPERATING SYSTEM AND APACHE WEB SERVER", 6, "CCC000143122", "6 hours in LINUX OPERATING SYSTEM AND APACHE WEB SERVER", ""]], "subject": "Computer Information Systems", "subject_course": 0, "confidence": 0.72, "in_use": {"title": "CompTIA Linux+", "locals": 5, "adopted": 17}, "name_source": {"url": "", "level": "partial"}, "course_title_set_aside": {"title": "Linux Operating System and Apache Web Server", "basis": "M-ID ITIS M1529", "why": "industry certification, not credit by exam"}, "aligned_id": "ITIS M1529", "course": "CIS 109", "course_college": "Southwestern College", "under": ["CompTIA LiNUX+", "CompTIA Linux+", "COMPTIA LINUX+", "COMPTIA LINUX+ ", "CompTIA Linux+ Certification"], "under_count": 5, "exists": true},
+  {"raw": "OSHA Hazardous Waste Operations 40-hour", "step": "Proposed", "why": "the classifier is unsure (0.82)", "colleges": [94], "title": "Hazardous Waste Operations and Emergency Response (HAZWOPER)", "issuer": "U.S. Occupational Safety and Health Administration (OSHA)", "from": "the classifier", "proposal_source": "classifier", "ids": ["MAPICI-OHWO-1-001"], "art": [94], "could": [], "basis": "", "same": false, "credit_recs": [["EHMT 230", "4 hours in Safety and Emergency Response"]], "local_courses": [[94, "EHMT 230", "Safety and Emergency Response", 4, "CCC000282874", "4 hours in Safety and Emergency Response", "Emphasizes occupational health and safety “General Site Workers” requirements in accordance with California and Federal Regulations. Covers topics in hazardous waste emergency response and handling, site assessment and mitigation, site safety plans, respiratory protection and fit testing, sampling procedures, hazardous materials identification, hazard…"]], "subject": "Environmental Technologies", "subject_course": 0, "confidence": 0.82, "under": ["HAZWOPER"], "under_count": 1, "exists": true}
  ]
 }

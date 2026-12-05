@@ -191,8 +191,11 @@ check("(4) ADST reads the carried save, carried from AD ST", rA and rA.get("carr
 # (5) The job 6 filing is untouched; the trigger names this file.
 check("(5) the job 6 SQL still rebuilds byte for byte", all(J6.current(rel, text(rel)) for rel in J6.outputs()))
 trig = M.parse_trigger(text("kb/migrations/.apply"))
-check("(5) kb/migrations/.apply names this file and its name",
-      trig.get("file") == H.FORWARD and trig.get("name") == H.NAME and M.check_trigger(trig) is None, trig)
+# The trigger moves on with each later migration (S774: it named this file until the next one landed), so the check
+# accepts this file, or a later-dated migration the runner accepts.
+_later = (trig.get("file") or "").rsplit("/", 1)[-1][:10] > H.FORWARD.rsplit("/", 1)[-1][:10]
+check("(5) kb/migrations/.apply names this file and its name, or a later migration",
+      ((trig.get("file") == H.FORWARD and trig.get("name") == H.NAME) or _later) and M.check_trigger(trig) is None, trig)
 check("(5) the receipt carries the rows, their md5, the cohort and no blocker",
       rec["rows"] == 3 and rec["rows_md5"] == J6.rows_md5(rows) and rec["cohort_reviewer_email"] == H.COHORT
       and rec["blockers"] == [] and sorted(k["key"] for k in rec["keys"]) == sorted(KEYS))

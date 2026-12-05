@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 11365,
-    "output_tokens": 3181,
+    "output_tokens": 3109,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,43 +30,46 @@
     "model": null
    }
   ],
-  "output_tokens": 3181,
+  "output_tokens": 3109,
   "output_tokens_details": {
-   "thinking_tokens": 1033
+   "thinking_tokens": 1008
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.10908,
- "ms": 24111,
- "seconds": 24.6,
+ "cost_usd": 0.10764,
+ "ms": 26320,
+ "seconds": 26.8,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 23,
+   "placed": 25,
    "listed": 25,
-   "share": 0.92,
-   "missing": [
-    "ECON1",
-    "ECON1H"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "ECONC2002",
+     "listed": "ECON1",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "ECONC2002H",
+     "listed": "ECON1H",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 2,
-   "codes": [
-    "ECONC2002",
-    "ECONC2002H"
-   ],
-   "flagged": [
-    "ECONC2002",
-    "ECONC2002H"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
@@ -412,7 +415,7 @@
   "missing_explained": [
    {
     "code": "ECON 1",
-    "why": "not in the text; catalog lists ECONC2002 Principles of Macroeconomics instead"
+    "why": "not in the text; catalog lists ECONC2002 Principles of Macroeconomics instead (likely common course numbering replacement)"
    },
    {
     "code": "ECON 001H",
@@ -420,17 +423,17 @@
    }
   ],
   "notes": [
-   "The text opens with generic Bachelor of Science degree requirements boilerplate that does not belong to this A.A.-T. award; it was ignored.",
-   "Units are quarter units; total_units 28-34 from 'Major Required: 28-34 Credits'; degree_total 90 from 'Total Required: 90 Units' (also Max/Min Units 90.0).",
-   "List A prints a parent total of 4-6 units with 'Complete one option'; each option recorded as its own block in option_group 'List A'.",
-   "List B restrictions: only one course from ECON D001., ECON D001H, ECON D002., ECON D002H; only one from POLI D020., PSYC D015., SOC D015., STAT C1000, STAT C1000H. The ECON note uses old codes (ECON D001/D002) while the list prints ECONC2001/ECONC2002 — reviewer should check.",
-   "ECONC2002/ECONC2002H (Macroeconomics) are not in the closed list; the closed list instead holds ECON 1 / ECON 001H, likely the predecessor codes.",
-   "Honors twins recorded as alternatives; catalog states students receive credit for only one version.",
-   "Cal-GETC and CSU-transferable electives as needed to reach at least 90 units; no elective units printed.",
-   "Program learning outcomes taken from the PSLO field, split at '**' separators."
+   "The text opens with Bachelor of Science degree requirements (180 quarter units etc.) that belong to a different section; ignored.",
+   "List A (4-6 units) is 'Complete one option'; its three options are recorded as blocks sharing option_group 'List A'.",
+   "List B restrictions: only one course from ECON D001./D001H/D002./D002H, and only one from POLI D020., PSYC D015., SOC D015., STAT C1000 or STAT C1000H. The ECON note names legacy ECON D001/D002 codes while the list prints ECONC2001/ECONC2002; reviewer should check.",
+   "Honors versions recorded as alternatives; students receive credit for only one version.",
+   "Total units recorded from 'Major Required: 28-34 Credits'; degree total 90 (quarter units) from 'Total Required: 90 Units'. Cal-GETC and CSU-transferable electives fill to at least 90 units; no GE units printed.",
+   "Closed-list codes JOUR 021A etc. and COMM 008H are treated as the same courses printed as JOUR 21A and COMM 8H.",
+   "Outcomes taken from the PSLO field, separated by '**'."
   ]
  },
- "extracted_run": 43072075772,
+ "extracted_run": "47303461228",
+ "catalog_year": "2026-2027",
  "reconciled": [
   {
    "field": "ge_units",
@@ -450,6 +453,5 @@
    "now": true,
    "words": "electives as needed to reach at least 90 units"
   }
- ],
- "read_run": "43056325121"
+ ]
 }

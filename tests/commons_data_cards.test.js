@@ -179,8 +179,10 @@ async function panel(slug) { const x = load("#collect/college/" + slug, DATA); a
   check("committed: Columbia holds no Program Pathways Mapper entry and no committed map", COL.collection.ppm_member === null && COL.collection.maps.held === 0);
 
   // ── the lazy path: the real tab loads the module the first time a panel draws, then draws the panel again ──
-  const l = load("#collect/college/columbia-college", DATA, { lazy: true });
-  await l.M.boot(); await settle();
+  // The page's own module draws the panel: #collect opens College Data Collection in the Commons bottom bar since Sam's
+  // 2026-12-04 ruling, and the bar draws this same module's panel (embed), so the lazy load is the module's either way.
+  const l = load("#commons", DATA, { lazy: true });
+  await l.w.CPL_COMMONS_DATA.boot(l.d.getElementById("commons-root"), "college/columbia-college"); await settle();
   check("lazy ⭐: the panel asks CPL_TABS for commons_data_cards.js once and draws the cards when it arrives",
     l.lazy.filter((s) => s === "commons_data_cards.js").length === 1 && !!card(l, "how") && !!card(l, "maps") && !!card(l, "sources"), JSON.stringify(l.lazy));
 

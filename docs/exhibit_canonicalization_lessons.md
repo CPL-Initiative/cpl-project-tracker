@@ -839,74 +839,9 @@ the CER reflects the re-keyed KB and surfaces them. Suite 145 green;
 fixtures for both fixes live in the session scratchpad (twin pruning 15,
 V4 fan-in 8/8, Supabase fan-in 10/10).
 
-## 2026-07-08 — continued 14 (Session 108, SkyPhilo): unhelpful code-titles — COCI resolution + the 🔎/✨ title lookup (#707)
+## 2026-07-08 — continued 14 (Session 108, SkyPhilo): moved to the archive (S776 compaction)
 
-Sam, mid-triage: exhibits titled by a bare course code ("CD-005 — Lemoore
-High School Articulation", "Cinema 24") made him hand-search COCI — "I just
-look them up with 'CD-005 West Hills Lemoore' and it gives me the title
-'Child Development'. Can you add the Suggest or what is this feature here
-too? If you had a routine that could look these up in COCI and pre-seed,
-that would be a bonus!" Both shipped in one PR (#707), merged while he kept
-saving.
-
-**The diagnosis — three gaps in the Session-106 5c mech, one per example:**
-
-1. **Tight-hyphen codes never parsed.** `parse_course_refs`'s lead regex
-   required whitespace between subject and number, so "CD-005" yielded ZERO
-   refs — the lookup never ran. Fix: a second lead alternative for the
-   `SUBJ-NUM` no-whitespace form (subject ≥2 letters; the COCI join + the
-   sanity guard gate anything it over-matches). Shared parser
-   (`_suggest_unclassified.py`), so the 💡 worklist suggestions inherit it
-   on the next cron.
-2. **Decoration poisoned the title-sanity guard.** The guard demands the
-   text AFTER the code overlap the COCI title — right defense for the
-   MATH-31 join hazard, but "articulation Lemoore High (FA25-SU27)" and
-   "- Credit by Exam" describe the PATHWAY, not the course, so every
-   decorated raw failed it. Fix: pre-strip `_MECH_TRAIL` + term parens
-   ("(FA25-SU27)") from the raw, and filter pathway noise + the row's own
-   college/school tokens out of the remainder before the guard.
-3. **The written subject isn't always a COCI subject.** CCSF enters
-   "Cinema 24"; its COCI subject is `CINE`. Fix: a college-scoped
-   subject-PREFIX hop — when the written subject exists NOWHERE in COCI,
-   hop to the unique subject code the row's own college teaches under
-   ((CINE, 24) at CCSF); unique (code, college) resolution only, both
-   subjects named in the receipt. One-directional (written ⊇ code) so a
-   short written subject never fans out.
-
-Plus the blocker that hid gap 1: **`enrich_titles` skipped any entry with a
-staged title** — and Rule 5f had staged the bare residue "CD-005" as the
-title after stripping the school. New carve-out: a staged title that is
-still CODE-SHAPED (`_CODE_SHAPED` — subject-ish + number, no real words)
-never blocks the lookup; a resolved CCN > C-ID > COCI title strictly beats
-the code, receipted as "Code-shaped staged title “CD-005” upgraded…".
-
-**The receipts (same post-fold bake as #702's regen — safe mid-triage,
-prefill-only + the lane skips live-assigned rows): +6 titles, 1 upgrade, 0
-regressions.** CD-005 → **"Child Growth and Development"** — the authority
-ladder went ONE TIER ABOVE Sam's manual find (Lemoore's CD 5 carries C-ID
-CDEV 100; descriptor title > local catalog title). Cinema 24 → **"Basic
-Film Production"** (CINE 24, hop receipted). Bonus catches: Hanford West
-HS-005/HS-061 (Lemoore's actual `HS` Health-Science subject!) → Medical
-Terminology / Nurse Assistant Training; MUS-3 → the C-ID MUS 110 descriptor
-title; CUL 003 / HUMSR-147 mech-trail unlocks.
-
-**The in-tab affordance:** the #701 issuer-lookup pattern applied to the
-TITLE column of the missing-issuer lane — 🔎 "what is this?" opens the
-code-plus-college search from the CURRENT title input (`"CD-005" Lemoore
-College course` — Sam's exact manual flow); ✨ suggest asks Claude via the
-report proxy, click-to-fill chip into the title input (re-arms Save; never
-auto-saved; honest "no confident suggestion — try 🔎" on unknown). Distinct
-`cr-ni-tsearch`/`cr-ni-tsuggest`/`cr-ni-tsuggest-out` hooks — the first cut
-reused `.cr-ni-suggest-out` and the title column's span SHADOWED the issuer
-test's row-scoped `querySelector` (test C went 9/10). Lesson repeated:
-**two instances of one affordance pattern in the same row need disjoint
-class hooks, sharing style via the CSS selector list, never via a shared
-class.**
-
-Verifier +5 → **61 checks** (upgrades never leave a bare code; hop receipts
-name both subjects; CD-005/Cinema-24 spot checks kept PRESENCE-CONDITIONAL
-so post-fold regens — where Sam's saves drop the rows — stay green). New
-`tests/cer_title_lookup.test.js` (12); suite 145 files green.
+The COCI code-title resolution and the title lookup (#707) moved verbatim to [`exhibit_canonicalization_lessons_archive.md`](exhibit_canonicalization_lessons_archive.md) on 2026-12-05.
 
 ## 2026-07-09 — continued 15 (Session 108, SkyPhilo): the HS pass lands + the bulk-CCC close-out
 
@@ -1313,3 +1248,40 @@ Verbatim from `docs/reference/lanes/cer-procedures.md`, compacted under the lane
 - **A sweep that proposes a move away from a person's own save asks him to repeat himself.** The 2026-11-13 Another look build held 6 cards, and every one was a title Sam had saved that afternoon: the sweep read the overlay's saved title as the current state and proposed the classifier's alternative against it. #3396 drops a move whose current title is a person's overlay save, keyed by the reviewer (a bot cohort's save still gets its card), so the sweep fell to 0 cards.
 - **The fold's revise lane needs the same test.** `_fold_unclassified.py` may supersede a human-reviewed title only with a person's row; a machine row never does. It moved 0 rows today, which is the point: the guard costs nothing until a fold tries it.
 - **The rule now lives in doctrine** (CLAUDE.md, *person-settled wins*, #3395): a person's save is terminal, keyed by raw title or record key so it survives re-id and rebuilds, and a machine reopens it only on new source evidence, never because a score or fold moved.
+
+## S775 (SkyQuokka, Sam's session, 2026-12-05): the subject fill resolves folded disciplines
+
+- **The miss:** `kb/reference/subject_discipline_map.json` names official MQ disciplines, folded alternates among them
+  (Theater Arts, Physical Education, Dietetics/Nutritional Science; 26 codes); the CSR keys the canonicals. The fill's
+  lookup missed every alternate without an error. #4200 resolves through `kb/_alias_canon.py`'s
+  `alternate_to_canonical()` when the CSR does not key the name: 4 more fills offline (three to THTR, one to FDNT), no
+  existing fill moved. KB note: `docs/kb-notes/methodology-a-reader-keyed-by-canonical-discipline-drops-folded-alternates.md`.
+- **Batch 2 was a rule fix, not a family.** Of the 368 worklist titles left, 349 have no signal at all (no college
+  course credited and no issuer family). The remaining issuers do not fit a family: UA Journeyperson votes HVAC 24
+  against PLMB 22, as IBEW does; DANTES/DSST, NCCER and IBO span disciplines. Reading what colleges credited a family's
+  titles to, before keeping the family, is the test that held (#4185 and now).
+- **The first nightly under the default had not run at checkpoint time:** run 47375828557 (2026-12-04T16:25Z) came
+  before #4184 went live at 17:30Z; the next is 2026-12-05T07:47Z, and the recount against 1,492 is owed after it.
+
+## S776 (SkyPotoroo, Sam's session, 2026-12-05): Exhibits production filing, note 1 of 3
+
+- **A ruled CSV becomes one plan, then one apply.** Sam's 557 title changes (COBIx's relay of his Dec 4 5:03 PM PT
+  approval) went in as `kb/cred_rename_plans/2026-12-04_exhibit_common_titles.json`, built by
+  `kb/_build_exhibit_common_titles_plan.py` from the committed CSV (#4206). The dry run named what it would hold before
+  anything moved: 555 applied, 1 held (the ASE bundle, which collided with Sam's Nov 17 saved override), 1 already done
+  through its Review card. `cred-rename-apply.yml` `only_plan` (run 47472089763) applied it as 6611823f.
+- **A rename that lands on a key with a row of its own takes a 409, and the row there wins.** 1 of 519 `kb_curation`
+  moves: the *Automotive Maintenance & Light Repair* issuer override said Santiago HS; the new key already said Summit
+  HS. The apply left it; the shown issuer is now Summit, for Sam or COBIx to settle.
+- **Held Review cards take an assignment row, not a rename.** The 4 cards still under `_UNCLASSIFIED::` received
+  `unified_title_assignment` rows through a committed migration (#4208, run 47474724886, verified live 4/4), so the
+  nightly CER run folds them like any other assignment.
+- **A bulk title apply breaks every real-data test that pins a title.** Nine tests went red on `main` after the apply:
+  they asserted a renamed title or the pre-apply state of the data. The fix (#4211) reads a title through the moves
+  (`tests/lib/title_now.js`, `tests/lib/rename_rewind.py`) instead of re-pinning the new strings. CI's lints job stops at
+  its first red step, so on the plan PR the standards tests behind `fold_unclassified` never ran: a green subset says
+  nothing about the steps after the first failure. KB note:
+  `docs/kb-notes/methodology-a-bulk-rename-breaks-tests-that-pin-titles.md`.
+- **The migration runner's write-back guard (#4205):** a backup whose UPDATE rows all stand unchanged after the write
+  rolls the file back (`scripts/supabase_migrate.py`; `tests/supabase_migrate_test.py`); the
+  `data_write_rollback` follow-up is marked done.

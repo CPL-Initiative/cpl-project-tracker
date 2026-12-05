@@ -2339,12 +2339,38 @@
   "title": "Basic Police Academy",
   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/BasicPoliceAcademy-CA",
+   "title": "Basic Police Academy - Certificate of Achievement (18 units or more)",
+   "h1": "Basic Police Academy - Certificate of Achievement (18 units or more)",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 3651,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/BasicPoliceAcademy-CA",
+    "title": "Basic Police Academy - Certificate of Achievement (18 units or more)",
+    "h1": "Basic Police Academy - Certificate of Achievement (18 units or more)",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 94
+  }
  },
  {
   "control_number": "08959",
@@ -3859,7 +3885,7 @@
   "award": "A.S. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.917,
+  "coverage": 1.0,
   "codes_found": [
    "CDEVC1000",
    "CHDV101",
@@ -3873,6 +3899,8 @@
    "CHDV115",
    "CHDV120",
    "CHDV145",
+   "CHDV150",
+   "CHDV155",
    "CHDV172",
    "CHDV180",
    "CHDV182",
@@ -3885,20 +3913,22 @@
    "EDUC172"
   ],
   "source": {
-   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ChildDevelopmentTeacher-AS-CA",
-   "title": "Child Development - A.S. Degree Major/Cert. Achievement (18 units or more)",
-   "h1": "Child Development - A.S. Degree Major/Cert. Achievement (18 units or more)",
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/ChildDevelopmentAdministration-AS-CA",
+   "title": "Child Development: Administration - Certificate Achievement (12-17 units)",
+   "h1": "Child Development: Administration - Certificate Achievement (12-17 units)",
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 0.667,
-    "section": null,
-    "section_line": null,
-    "section_fit": 0.0
+    "title": 1.0,
+    "section": "as",
+    "section_line": "child development  department - child development: administration - a.s. degree major/cert. achievement (18 units or more)",
+    "section_fit": 0.3,
+    "exact": 0
    }
   },
   "listed": 24,
-  "text_chars": 2842
+  "text_chars": 3116,
+  "text_truncated": false
  },
  {
   "control_number": "18724",
@@ -9573,12 +9603,32 @@
   "title": "Pre-Apprenticeship",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 1.0,
+  "codes_found": [
+   "NAPPRE901",
+   "NAPPRE902",
+   "NAPPRE903",
+   "NAPPRE908",
+   "NAPPRE909",
+   "NAPPRE920",
+   "NAPPRE930",
+   "NAPPRE940"
+  ],
+  "source": {
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/NoncreditPrograms/Alphabetical/Pre-Apprenticeship-CertificateCompetency",
+   "title": "Pre-Apprenticeship - Certificate of Competency (Noncredit-Hours only; no units)",
+   "h1": "Pre-Apprenticeship - Certificate of Competency (Noncredit-Hours only; no units)",
+   "text_from": "innerText",
+   "label": {
+    "award": null,
+    "title": null
+   },
+   "round": "item1-2026-12-02"
+  },
   "listed": 8,
-  "text_chars": 0
+  "text_chars": 1407,
+  "text_truncated": false
  },
  {
   "control_number": "36862",

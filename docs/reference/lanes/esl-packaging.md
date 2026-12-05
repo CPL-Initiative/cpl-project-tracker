@@ -30,6 +30,6 @@ related:
 
 ## Open
 
-**NEXT:** the next monthly pass, when `esl_monthly_pass_due` fires (after 2027-01-04).
+**NEXT:** #4165 (S773: `kb/_esl_new_identities_dryrun.py` reads transfer composition "ruled apart", item 4, 2026-09-26, not "unruled") through COBIx; then the next monthly pass, when `esl_monthly_pass_due` fires (after 2027-01-04).
 
 - **Tests:** `tests/esl_reader_and_ladder_test.py` covers the reader fixes, Sam's sets table with the L=2 row, the noncredit shift, the member vote and its tie, the identity word's precedence, and the purpose carve-out skip, with the pair that keeps the guard honest (*no carve-out was re-banded* **and** *carve-outs were seen*). `tests/esl_monthly_pass_test.py` pins the monthly split: a level or purpose word applies, Beginning by default and unruled holds are listed, his ruled-apart identities never are. The whole-corpus ladder derivation itself has no assertion yet.

@@ -15,7 +15,7 @@ related:
 
 Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).
 
-612 document(s).
+615 document(s).
 
 | Title | Type | Status | Created | Updated |
 |---|---|---|---|---|
@@ -46,6 +46,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [A bug report is evidence, not diagnosis — and the control that kills your favorite hypothesis](../kb-notes/methodology-a-bug-report-is-evidence-not-diagnosis.md) | methodology | published | 2026-09-07 | 2026-09-08 |
 | [A bulk delete's receipt reads the rows outside the session's context](../kb-notes/methodology-a-bulk-delete-receipt-reads-the-rows-outside-the-context.md) | methodology | published | 2026-10-23 | 2026-10-23 |
 | [A bulk POST is one statement over the union of its keys](../kb-notes/methodology-a-bulk-post-is-one-statement-over-the-union-of-its-keys.md) | methodology | published | 2026-08-15 | 2026-08-15 |
+| [A bulk rename breaks every test that pins a title](../kb-notes/methodology-a-bulk-rename-breaks-tests-that-pin-titles.md) | methodology | published | 2026-12-05 | 2026-12-05 |
 | [A C-ID claim in COCI is a college's word, not ASCCC's](../kb-notes/methodology-a-c-id-claim-is-a-colleges-word-not-asccc.md) | methodology | published | 2026-11-06 | 2026-11-06 |
 | [A cache breakpoint must LEAD the prompt, and what sits behind it must not move](../kb-notes/methodology-a-cache-breakpoint-must-lead-and-must-not-move.md) | methodology | published | 2026-08-23 | 2026-08-23 |
 | [A capped instruction list is a zero-sum budget, and the cap that binds is rarely the one on display](../kb-notes/methodology-a-capped-instruction-list-is-a-zero-sum-budget.md) | methodology | published | 2026-08-21 | 2026-10-26 |
@@ -157,6 +158,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [A liveness set must be able to contain what it judges — or it condemns by construction](../kb-notes/methodology-a-liveness-set-must-be-able-to-contain-what-it-judges.md) | methodology | published | 2026-09-05 | 2026-10-05 |
 | [A load id should be the content, so an unchanged load writes nothing](../kb-notes/methodology-a-load-id-should-be-the-content.md) | methodology | published | 2026-10-02 | 2026-10-02 |
 | [A locked mock's figures of record are the port's anchor test](../kb-notes/methodology-a-locked-mock-s-figures-of-record-are-the-port-s-anchor-test.md) | methodology | published | 2026-08-31 | 2026-08-31 |
+| [A loop in a command substitution fails open](../kb-notes/methodology-a-loop-in-a-command-substitution-fails-open.md) | methodology | published | 2026-12-04 | 2026-12-04 |
 | [A manager must show everything it manages, or say what it cannot see](../kb-notes/methodology-a-manager-must-show-everything-it-manages.md) | methodology | published | 2026-08-15 | 2026-08-15 |
 | [A materialized view cannot carry RLS — its suppression has no backstop](../kb-notes/methodology-a-materialized-view-cannot-carry-rls.md) | methodology | published | 2026-08-11 | 2026-08-11 |
 | [A measure everyone already clears incentivizes nothing — the same failure as one nobody can measure](../kb-notes/methodology-a-measure-everyone-clears-incentivizes-nothing.md) | methodology | published | 2026-09-01 | 2026-09-01 |
@@ -206,6 +208,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [A published asset with zero uptake is an outreach worklist, not a build backlog](../kb-notes/methodology-dormant-asset-worklist.md) | methodology | published | 2026-08-05 | 2026-08-05 |
 | [A ranking rule is a claim about where variance lives — re-derive it per corpus](../kb-notes/methodology-a-ranking-rule-is-a-claim-about-where-variance-lives.md) | methodology | internal | 2026-09-21 |  |
 | [A reader fix moves rows it was not aimed at, so compare each full read row by row](../kb-notes/methodology-a-reader-fix-moves-rows-it-was-not-aimed-at.md) | methodology | published | 2026-10-03 | 2026-11-25 |
+| [A reader keyed by canonical discipline drops folded alternates](../kb-notes/methodology-a-reader-keyed-by-canonical-discipline-drops-folded-alternates.md) | methodology | published | 2026-12-05 | 2026-12-05 |
 | [A rebuild runs the same build script, never an imitation of the runner](../kb-notes/methodology-a-rebuild-runs-the-same-build-script.md) | methodology | published | 2026-11-12 | 2026-11-12 |
 | [A receipt measures a worklist once; a lane recomputes it every build](../kb-notes/methodology-a-receipt-measures-a-worklist-once-a-lane-recomputes-it-live.md) | methodology | published | 2026-09-04 | 2026-09-04 |
 | [A receipt too large for the connector applies from the runner](../kb-notes/methodology-a-receipt-too-large-for-the-connector-applies-from-the-runner.md) | methodology | published | 2026-10-10 | 2026-11-13 |

@@ -1,14 +1,10 @@
-{"schema":1,"college":"Mission College","slug":"mission","basis":"live","census_at":"2026-12-04 07:44Z","correction_rules":false,"programs":[
+{"schema":1,"college":"Mission College","slug":"mission","basis":"live","census_at":"2026-12-05 00:15Z","correction_rules":false,"programs":[
 {"cn":"38614","title":"English for Child Care","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"40961","title":"English for Child Development","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"18068","title":"Liberal Arts: English Communication","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"18070","title":"Liberal Arts: Science, Mathematics and Quantitative Reasoning","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"18069","title":"Liberal Arts: Social and Behavioral Sciences","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"32262","title":"Physics","award":"A.S. T Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"43968","title":"Spanish","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"12248","title":"Creative Arts","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"B","bar":25,"flags":["not_in_current_catalog"]},
-{"cn":"40351","title":"Data Analyst Associate","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"B","bar":25,"flags":["not_in_current_catalog"]},
-{"cn":"06325","title":"Food Service and Restaurant Management","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"18067","title":"Liberal Arts: Arts & Humanities","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"41325","title":"Culinary Arts","award":"A.S. Degree","cause":"places_none","lever":"reader_page_assignment","url":"https://mission.elumenapp.com/catalog/24-25/program/culinary-arts-ca-2026fa"}
+{"cn":"40351","title":"Data Analyst Associate","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"B","bar":25,"flags":["not_in_current_catalog"]}
 ]}

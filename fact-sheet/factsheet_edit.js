@@ -322,12 +322,33 @@
   // Refresh a near-expired access token BEFORE a write (the StarPort fix —
   // a format-valid-but-expired JWT 401s saves silently). See
   // docs/kb-notes/methodology-refresh-token-before-write.md.
+  /* ONE REFRESHER (2026-12-04). GoTrue rotates refresh tokens, and a second exchange of a rotated one revokes the
+   * whole session (a reviewer session revoked Dec 4, 8:02 AM PT: refresh_token_already_used). When the
+   * cpl_session.js keeper is on the page, it alone exchanges; this module keeps its own exchange only as the
+   * fallback for a page without the keeper. tests/session_one_refresher.test.js guards it. */
+  function keeper() { var K = window.CPL_SESSION; return K && typeof K.ensureFresh === 'function' ? K : null; }
   function ensureFresh() {
     var s = getSession();
     if (!s) return Promise.resolve(null);
     var exp = jwtExp(s.access_token);
     if (exp && (exp * 1000 - Date.now() > 60000)) return Promise.resolve(s);
     if (!s.refresh_token) return Promise.resolve(s);
+    var K = keeper();
+    if (K) {
+      // This page dates a token by its JWT; the keeper dates it by `exp` and reads an undated session as fresh.
+      // Hand the keeper the JWT's date first, so it renews what this page judged expiring, but ONLY when the
+      // keeper's own record (after it syncs with the shared copy) holds this same, undated token. This tab's
+      // copy can be stale: a sibling tab may have rotated it, and adopting it would overwrite the rotated
+      // shared record with a consumed token (COBIx on #4192). shared_since rides along, so the cap holds.
+      if (typeof K.sync === 'function') K.sync();
+      var cur = typeof K.get === 'function' ? K.get() : null;
+      if (!s.exp && exp && cur && !cur.exp && cur.refresh_token === s.refresh_token && typeof K.adopt === 'function') {
+        K.adopt({ access_token: cur.access_token, refresh_token: cur.refresh_token, email: cur.email,
+          shared_since: cur.shared_since,
+          expires_in: String(Math.floor((exp * 1000 - Date.now()) / 1000)) });
+      }
+      return Promise.resolve(K.ensureFresh());
+    }
     return fetch(SUPABASE_URL + '/auth/v1/token?grant_type=refresh_token', {
       method: 'POST',
       headers: { apikey: SUPABASE_ANON, 'Content-Type': 'application/json' },

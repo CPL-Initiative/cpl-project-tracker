@@ -126,6 +126,15 @@ EXACT_ON_SIBLING = EXACT_ON_SIBLING + (1859,)
 # of Justice/Law Enforcement Basic Peace Officer Academy Intensive and 38458 Administration of Justice/Law Enforcement
 # Basic Peace Officer Modular Academy, and 30151 Administration of Justice on 38458's.
 EXACT_ON_SIBLING = EXACT_ON_SIBLING + (1862,)
+# S773n, the 08:12Z firing (item 1's paid reads at Laney, Antelope Valley, College of the Sequoias and Las Positas, and
+# Mission's reread, 2026-12-04) files two more of the same class, a title inside a longer title, both at Laney: 01166
+# Music on the newly filed page of 36572 Commercial Music (A.A.), and 38118 Music on 37932 Commercial Music's
+# (certificate).
+EXACT_ON_SIBLING = EXACT_ON_SIBLING + (1864,)
+# S773n, the 11:12Z firing (De Anza's, Palomar's and College of the Redwoods's item 1 reads, 2026-12-04) files one more
+# of the same class, a title inside a longer title, at College of the Redwoods: 31005 Mathematics (A.S.-T) on the
+# newly filed page of 18226 Liberal Arts: Mathematics. De Anza's and Palomar's new pages move none.
+EXACT_ON_SIBLING = EXACT_ON_SIBLING + (1865,)
 WRONG =[("coastline_community", "43057", "33014"), ("grossmont", "19823", "19608")]
 # The 2.0 degree's page Coastline's reconcile entry pins for 43057 (site_pages), where paid read 46119872022 filed it.
 COAST_PIN = ("https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/communication-studies/"

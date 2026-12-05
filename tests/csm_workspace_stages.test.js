@@ -173,6 +173,45 @@ function sample(g) {
   check("4f: no stage is stored: the source writes no stage, and the stage rule reads the snapshot and the log",
     !/stage["']?\s*:\s*stageNum|localStorage[^;]*stage/i.test(SRC) && /function stageNum\(r\) \{[\s\S]{0,700}isSent\(r, "qualify"\)/.test(SRC));
 }
+// ── 6. signed out (Terence, 2026-12-04): with no reviewer session the page cannot read csm_log, so it cannot tell
+//    stage 6 from stage 7. It shows them as one count and says the reader is signed out; signed in, nothing changes. ──
+{
+  const signedOut = "You are signed out. Sign in to see who confirmed, the people, and which colleges got the qualifying email.";
+  const paintAs = (g, reviewer) => { g.T.csm.snapshot().reviewer = reviewer; g.W._state.view = "open"; g.W._state.sel = null; g.W.paint(); };
+  const metrics = (g) => Array.prototype.map.call(g.root.querySelectorAll(".today .metric"), (b) => flat(b.querySelector(".num")) + " " + flat(b.querySelector(".lab")));
+  const g = setup(), rows = sample(g);
+  const six7 = rows.filter((r) => { const n = g.W._stageNum(r); return n === 6 || n === 7; }).length;
+  paintAs(g, false);
+  const out = metrics(g), text = flat(g.root);
+  check("6a: ⭐ signed out, with colleges carrying qualify rows, no stage 7 count renders (no \"7. Qualifies 0\")",
+    !out.some((m) => /7\. Qualifies/.test(m)) && !/7\. Qualifies/.test(text), out.join("|"));
+  check("6b: ⭐ signed out, one \"6-7. All conditions met\" count equals the colleges at stages 6 and 7",
+    six7 === 4 && out.filter((m) => /6-7\. All conditions met$/.test(m)).length === 1 && out.indexOf(six7 + " 6-7. All conditions met") >= 0 &&
+    !out.some((m) => /^\d+ 6\. /.test(m)), out.join("|"));
+  check("6c: signed out, the queue and the menu join stages 6 and 7 as well",
+    Array.prototype.map.call(g.root.querySelectorAll("#cw-queue .qgroup"), flat).indexOf("6-7. All conditions met " + six7) >= 0 &&
+    Array.prototype.map.call(g.root.querySelectorAll("#cw-queue option"), flat).filter((o) => /^6-7\. All conditions met \(\d+\)$/.test(o)).length === 1 &&
+    !Array.prototype.some.call(g.root.querySelectorAll("#cw-queue option"), (o) => /Qualifies/.test(flat(o))));
+  const line = g.root.querySelector(".signedout");
+  check("6d: ⭐ signed out, a plain line at the top of the board says so", !!line && flat(line) === signedOut &&
+    !!(line.compareDocumentPosition(g.root.querySelector(".today")) & g.window.Node.DOCUMENT_POSITION_FOLLOWING));
+  paintAs(g, true);
+  const inn = metrics(g);
+  check("6e: ⭐ signed in, the stages stay as they were: a qualify row counts its college in 7, and the line is absent",
+    inn.indexOf("1 7. Qualifies") >= 0 && inn.indexOf("3 6. Qualifying email to send") >= 0 && !inn.some((m) => /6-7/.test(m)) &&
+    !g.root.querySelector(".signedout") && flat(g.root).indexOf(signedOut) < 0, inn.join("|"));
+  // 6f: the stage 7 address, signed out, opens the joined view, not an empty list with nothing selected.
+  const q = setup("#csm-workspace/qual");
+  const arrived = q.W._state.view;   // what the address opened; sample() repaints from Every stage, so put it back
+  sample(q); q.T.csm.snapshot().reviewer = false; q.W._state.view = arrived; q.W.paint();
+  const sel = q.root.querySelector("#cw-view");
+  const picked = sel && sel.options[sel.selectedIndex] ? flat(sel.options[sel.selectedIndex]) : "";
+  check("6f: ⭐ signed out, #csm-workspace/qual opens \"6-7. All conditions met\"",
+    arrived === "qual" && q.W._state.view === "ready" && /^6-7\. All conditions met/.test(picked), q.W._state.view + " | " + picked);
+  const q2 = setup("#csm-workspace/qual");
+  sample(q2); q2.T.csm.snapshot().reviewer = true; q2.W._state.view = "qual"; q2.W.paint();
+  check("6g: signed in, #csm-workspace/qual still opens 7. Qualifies", q2.W._state.view === "qual");
+}
 // ── 5. an address saved for a retired list opens the stage that now holds its colleges ──
 {
   const was = { review: "partreview", nc: "ncreview", request: "notyet", accept: "open", follow: "open", confirmed: "emails", ncnamed: "all", nocoord: "coord" };

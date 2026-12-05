@@ -1,0 +1,76 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2026-12-05_s776_exhibit_held_card_titles.sql",
+ "name": "s776_exhibit_held_card_titles",
+ "version": "20261205034443",
+ "sha256": "89b60ff64ba469468e42241e6255e8a48741a4ea779d24969250ed129b2435db",
+ "run": "47474724886",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {
+   "public.kb_curation": 4
+  },
+  "rewrites": [],
+  "backup_tables": {
+   "public.kb_curation": "public.kb_curation_backup_m20261205034443"
+  },
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source",
+  "declared_max": {
+   "public.kb_curation": {
+    "max": 4,
+    "key": [
+     "course_id",
+     "field"
+    ],
+    "literal_rows": 4
+   }
+  },
+  "max_note": "add-only: any count from 0 to the max loads; each skipped row is named with its reason under load.skipped; rows past the max went to public.load_overflow, never the live table, and are named under load.overflow"
+ },
+ "status": 201,
+ "response": "[{\"migrate_report\":{\"max\":{\"public.kb_curation\":4},\"loaded\":{\"public.kb_curation\":4},\"skipped\":[],\"inserted\":[{\"key\":{\"field\":\"unified_title_assignment\",\"course_id\":\"_UNCLASSIFIED::Adult and Pediatric First Aid/CPR/AED Certificate\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"unified_title_assignment\",\"course_id\":\"_UNCLASSIFIED::Hazardous Waste & Emergency Response\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"unified_title_assignment\",\"course_id\":\"_UNCLASSIFIED::Health & Wellness Military\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"unified_title_assignment\",\"course_id\":\"_UNCLASSIFIED::Intermediate Auto MLR I & Advanced Auto MLR II (Formerly Auto MLR I & II) - Santa Ana High School\"},\"table\":\"public.kb_curation\"}],\"overflow\":[]}}]",
+ "load": {
+  "max": {
+   "public.kb_curation": 4
+  },
+  "loaded": {
+   "public.kb_curation": 4
+  },
+  "skipped": [],
+  "inserted": [
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Adult and Pediatric First Aid/CPR/AED Certificate"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Hazardous Waste & Emergency Response"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Health & Wellness Military"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "unified_title_assignment",
+     "course_id": "_UNCLASSIFIED::Intermediate Auto MLR I & Advanced Auto MLR II (Formerly Auto MLR I & II) - Santa Ana High School"
+    },
+    "table": "public.kb_curation"
+   }
+  ],
+  "overflow": []
+ },
+ "ledger_status": 201,
+ "ledger_response": "[]"
+}

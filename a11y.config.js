@@ -1379,9 +1379,10 @@ async function seedCommonsAse(page, theme) {
 
 // The Commons data dashboard (#3215, slice 1): opened by its address, as the Commons' first view links to it.
 async function seedCommonsData(page, theme) {
-  await page.evaluate(() => { if (!/^collect/.test(location.hash.replace(/^#/, ""))) location.hash = "collect"; });
+  /* #collect opens College Data Collection in the CPL Commons bottom bar (Sam, 2026-12-04): the list is its Colleges tab. */
+  await page.evaluate(() => { if (!/^(collect|commons\/bar\/colleges)/.test(location.hash.replace(/^#/, ""))) location.hash = "collect"; });
   if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
-  await page.waitForSelector("#commons-root .cdd-notes", { state: "attached", timeout: 60000 });
+  await page.waitForSelector("#commons-root #cmf-cview-colleges #cdd-colleges", { state: "attached", timeout: 60000 });
   await page.evaluate(() => {
     try { localStorage.setItem("cplFirstLight.seen.v1", new Date().toDateString()); } catch (e) { /* storage blocked */ }
     const x = document.querySelector(".cplfl-overlay.open #cplfl-close");

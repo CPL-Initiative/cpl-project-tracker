@@ -4,12 +4,12 @@
  "shape": "certificate",
  "title": "Early Childhood Education",
  "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
- "source_url": "https://redwoods.elumenapp.com/catalog/2026-2027/program/early-childhood-education-fall-2018",
+ "source_url": "https://redwoods.elumenapp.com/catalog/2026-2027/program/early-childhood-education-ca-fall-2019",
  "record_shape": 6,
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 7319,
+  "input_tokens": 6776,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 7319,
-    "output_tokens": 1878,
+    "input_tokens": 6776,
+    "output_tokens": 1310,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,66 +30,68 @@
     "model": null
    }
   ],
-  "output_tokens": 1878,
+  "output_tokens": 1310,
   "output_tokens_details": {
-   "thinking_tokens": 1070
+   "thinking_tokens": 415
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.06684,
- "ms": 17802,
- "seconds": 18.1,
+ "cost_usd": 0.0533,
+ "ms": 11708,
+ "seconds": 16.4,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 0,
+   "placed": 3,
    "listed": 4,
-   "share": 0.0,
+   "share": 0.75,
    "missing": [
-    "CDEVC1000",
-    "ECE1",
-    "ECE5",
-    "ECE7"
+    "CDEVC1000"
    ],
    "unexplained": [],
-   "none_placed": true,
-   "pass": false
+   "none_placed": false,
+   "pass": true
   },
   "invented": {
-   "count": 0,
-   "codes": [],
-   "flagged": [],
+   "count": 1,
+   "codes": [
+    "ECE2"
+   ],
+   "flagged": [
+    "ECE2"
+   ],
    "pass": true
   },
   "arithmetic": {
-   "pass": false,
-   "status": "incomplete",
+   "pass": true,
+   "status": "equal",
    "computed": [
-    0.0,
-    0.0
+    12.0,
+    12.0
    ],
-   "stated": null,
-   "against": null,
-   "why": [
-    "the record names no total"
-   ]
+   "stated": [
+    12.0,
+    12.0
+   ],
+   "against": "program",
+   "why": []
   },
   "repeated": {
    "codes": [],
    "pass": true
   },
   "outcomes": {
-   "program": 0,
+   "program": 5,
    "courses": 0,
-   "count": 0,
+   "count": 5,
    "not_verbatim": [],
    "why": [],
    "heading_printed": true,
-   "heading_without_outcomes": true,
+   "heading_without_outcomes": false,
    "pass": true
   },
   "careers": {
@@ -100,15 +102,15 @@
   "degree": {
    "status": "n/a"
   },
-  "pass": false
+  "pass": true
  },
  "record": {
   "program": {
-   "section_heading": "Early Childhood Education",
+   "section_heading": "Early Childhood Education, CA",
    "measure": "units",
    "total_units": {
-    "min": null,
-    "max": null
+    "min": 12,
+    "max": 12
    },
    "open_elective_units": null,
    "degree_elective_units": {
@@ -125,7 +127,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate knowledge of a variety of types of programs for young children and the history of early care and education in the United States.",
+    "Articulate an understanding of typical and atypical development of young children from birth through age eight.",
+    "Develop strategies that promote partnerships between programs, teachers, families and their communities.",
+    "Identify the components of environments and curriculums which support positive development and learning through play for all children.",
+    "Demonstrate ethical standards and professional behaviors that deepen understanding, knowledge, and commitment to the Early Childhood Education profession."
+   ],
    "careers": [
     "Child, Family, and School Social Workers",
     "Childcare Workers",
@@ -134,34 +142,63 @@
     "Preschool Teachers, Except Special Education"
    ]
   },
-  "blocks": [],
+  "blocks": [
+   {
+    "name": "Early Childhood Education CA",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 12,
+     "max": 12
+    },
+    "courses": [
+     {
+      "code": "ECE1",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ECE2",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE5",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ECE7",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
   "course_outcomes": [],
   "missing_explained": [
    {
     "code": "CDEVC1000",
-    "why": "not in the text by this code; the A.S. section lists ECE2 Child Growth and Development, and no Certificate of Achievement section is printed"
-   },
-   {
-    "code": "ECE 1",
-    "why": "named only in the A.S. Degree section; no Certificate of Achievement section in the text"
-   },
-   {
-    "code": "ECE 5",
-    "why": "named only in the A.S. Degree section; no Certificate of Achievement section in the text"
-   },
-   {
-    "code": "ECE 7",
-    "why": "named only in the A.S. Degree section; no Certificate of Achievement section in the text"
+    "why": "Code not in the text; the catalog lists ECE2 - Child Growth and Development, likely the same course under the local code."
    }
   ],
   "notes": [
-   "The requested award is a Certificate of Achievement, but the catalog text prints only an 'Early Childhood Education A.S. Degree (27.0 Credits)' section. No certificate section, total or requirement list appears, so no blocks are recorded for the certificate.",
-   "The A.S. section has a Required Core (Total 24) and Restricted Electives (Total 3). The core is ECE1, ECE2, ECE6, ECE5, ECE7, ECE9, ECE10 and ECE18, 3 units each. The restricted electives are ECE12 or ECE13, 3 units each. The A.S. total is 27. A reviewer should check whether the certificate shares these requirements.",
-   "The closed list has only 4 courses (CDEVC1000, ECE 1, ECE 5, ECE 7), which suggests the certificate differs from the 27-unit A.S. degree.",
-   "Program Learning Outcomes are printed under the A.S. Degree heading. They are not recorded for the certificate, since the text does not show that the certificate shares them.",
-   "Careers come from the program page's Career Information heading, which applies to the program as a whole.",
-   "The URL slug ('fall-2018') may point to an older program version listed under the 2026-2027 catalog."
+   "The award name given says 18 or more semester units, but the catalog prints this Certificate of Achievement as 12.0 credits (Total 12); a reviewer should check the award classification.",
+   "The catalog prints codes without a space (ECE1, ECE5, ECE7); these were matched to the closed-list entries ECE 1, ECE 5, ECE 7.",
+   "ECE2 (Child Growth and Development) is not in the closed list and is marked as a catalog addition; the closed list's CDEVC1000 has the same title and may be its common course number.",
+   "Careers were taken from the page's Career Information section (occupation titles with wage data).",
+   "The Recommended Sequence repeats the same four required courses and was not recorded as a separate block."
   ]
  },
- "extracted_run": "38979396148"
+ "extracted_run": "47298569630",
+ "catalog_year": "2026-2027"
 }

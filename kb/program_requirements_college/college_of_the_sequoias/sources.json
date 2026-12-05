@@ -968,12 +968,27 @@
   "title": "Graphic Design",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 0.333,
+  "codes_found": [
+   "ART6",
+   "ART8",
+   "ART80"
+  ],
+  "source": {
+   "url": "https://catalog.cos.edu//areas-study/graphic-design/associate-science-graphic-design-not-for-transfer-as/",
+   "title": "Associate of Science in Graphic Communication Design (AS) | College of the Sequoias Academic Catalog",
+   "h1": "2026-2027 Academic Catalog",
+   "text_from": "innerText",
+   "label": {
+    "award": null,
+    "title": null
+   },
+   "round": "item1-2026-12-02"
+  },
   "listed": 9,
-  "text_chars": 0
+  "text_chars": 3842,
+  "text_truncated": false
  },
  {
   "control_number": "10062",

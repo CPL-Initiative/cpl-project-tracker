@@ -1,7 +1,7 @@
 ---
 title: "Repo size — what lives in the tree, what lives in the bucket, and the limits — lane state"
 created: 2026-11-18
-updated: 2026-11-21
+updated: 2026-12-04
 tags: [reference, roadmap-lane, repo-size, receipts, infrastructure]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -110,15 +110,53 @@ the event value as the fallback, and log both.
 - **To finish:** after the merge, dispatch `receipt-slim.yml` with `mode=dry-run`, then `mode=apply`. The apply commits
   the removals, their entries and the shrunk exceptions list to `main` in one commit, after the gate passes.
 
+## Part 5 runbook (the history rewrite)
+
+**Sam's go (2026-12-04, 7:30 AM PT):** *"Repo-size Part 5 history rewrite: go, on a quiet night with no PRs open, per
+docs/reference/lanes/repo-size.md."* `cpl_memory` `d-repo-size-part5-history-rewrite-go-sam-2026-12-04`. Rule 5's one
+permitted rewrite of `main`. The executor is `.github/workflows/history-rewrite.yml` (dispatch only): `main`'s ruleset
+21839496 (`deletion`, `non_fast_forward`; bypass Integration 262318) stops a session's force-push. Guard:
+`tests/history_rewrite_workflow_test.py`. **LIVE (#4187, S774):** the workflow is merged and pinned in the `daily-dashboard` group. **OPEN
+#4190** (`claude/history-rewrite-notes`): COBIx's five notes on #4187 and his blocker (both run-status reads fail
+closed: a `for` loop in a command substitution reports only its last pass); it waits on CI and COBIx's re-review.
+
+- **What it removes:** `.github/history_rewrite_paths.txt`, one list for the live-file check and `filter-repo`: the
+  display receipts (`kb/receipts/program_requirement_records_display_*`, which also catches the applied records), the
+  videos and audio under `prototype/` (mp4, mov, webm, m4a, mp3, wav) and `exports/unified_courses.xlsx`. Every commit
+  stays (`--prune-empty never`); HEAD's tree must be the same object before and after.
+- **It refuses** on any open PR, any other run queued or in progress on `main`, `rewrite` without `confirm` =
+  `REWRITE MAIN HISTORY`, or any listed path still at `main`'s HEAD. **As of 2026-12-04 HEAD holds 68**: 67 videos and
+  audio under `prototype/funding_video/` and `prototype/noncredit_video/`, and `exports/unified_courses.xlsx`. NEXT 2
+  (move them out of the tree) comes first, or the run stops at that step.
+- **Backup:** a bundle of the full mirror (`refs/pull/*` included) in `cpl-receipts` under
+  `history/<UTC stamp>_run<id>_<attempt>/`, as gzipped 40 MiB parts and `manifest.json` (the bucket takes 50 MB an
+  object and gzip or JSON), read back part by part and as a whole by size and sha256 before `filter-repo` runs.
+  Restore: `python3 scripts/history_backup.py fetch <prefix> repo.bundle` on a runner with the service key, then
+  `git clone --mirror repo.bundle`.
+- **Steps:** (1) dispatch `mode=dry-run` on `main`; read the step summary and the `history-rewrite-report-<run>` artifact
+  (count-objects before and after, commit counts, the tree check). (2) On a quiet night, outside the cron rungs
+  (06:17, 09:17, 12:17 UTC; 30 minutes clear), every PR merged or closed, dispatch `mode=rewrite` with the phrase.
+  The dry-run's duration sets how wide that window must be: the run holds the `daily-dashboard` group, and a newer
+  pending run in the group cancels an older one, so a cron rung inside the window can drop. It
+  disables every active workflow with a timer (the list goes to the summary), pushes `main` alone with
+  `MERGE_BOT_TOKEN` and a lease on the old head, and re-enables exactly that list in an `always()` step. (3) After a
+  push: every session and clone re-clones (Sam's Windows clone and the vault clones included; `/coord` tells the live
+  sessions), stale `claude/*` branches are deleted on Sam's list, the tags (`catalog-files`, as of 2026-12-04) are re-pointed
+  at rewritten commits or deleted, since each still holds the old objects, and someone opens a GitHub Support request to purge
+  the cached objects behind the old pull requests. Open PRs from before are re-created, never rebased (the playbook).
+- **Unverified:** whether `MERGE_BOT_TOKEN` may bypass the ruleset (the run says *REFUSED* plainly and re-enables the
+  timers); whether the job token's `actions: write` may disable and enable workflows; the bucket upload of a
+  multi-GB bundle in parts (the dry-run proves it).
+
 ## NEXT, in order
 
 0. **Dispatch `receipt-slim.yml`** (`mode=apply`) once this lane's S695 PR merges, outside the daily cron windows
    (06:17, 09:17 and 12:17 UTC; keep 30 minutes clear): it shares the `daily-dashboard` group, and a newer pending
    run in a group cancels an older pending one. Then the workflow has nothing left to move and a later PR may remove
    it.
-1. **Part 5, the history rewrite: Sam's go.** Rule 5's one permitted main-history rewrite needs the cron paused, his
-   explicit go and every open session told to re-clone. Waits on him; not on the standing sheet as a card.
-2. The spreadsheet export and the videos out of the tree; the PR that moves them lowers `TOTAL_CAP_MB` (1,500 MB, then
+1. **Part 5, the history rewrite: go given (Sam, 2026-12-04).** The workflow is built (*Part 5 runbook*, above); it
+   runs after NEXT 2 empties HEAD of the listed files: dry-run first, then rewrite on a quiet night with no PRs open.
+2. **Recheck 2026-12-11.** The spreadsheet export and the videos out of the tree; the PR that moves them lowers `TOTAL_CAP_MB` (1,500 MB, then
    1,000 after Phase 3).
 3. Cap the timed workflows' commits (once a day), in a plain session (`d-slimming-to-plain-session-s683`: Sam's routine
    prompt of 2026-11-17 keeps conductor runs to collection; S683 left this, 4 and 5 untouched).

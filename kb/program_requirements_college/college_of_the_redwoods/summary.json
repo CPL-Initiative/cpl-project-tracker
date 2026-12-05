@@ -2,21 +2,21 @@
  "college": "College of the Redwoods",
  "programs": 79,
  "with_closed_list": 76,
- "found": 73,
- "extracted": 73,
+ "found": 76,
+ "extracted": 76,
  "errors": 0,
- "passed_machine_checks": 64,
+ "passed_machine_checks": 66,
  "failed": {
-  "coverage": 4,
+  "coverage": 5,
   "invented": 1,
-  "arithmetic": 8,
+  "arithmetic": 7,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 0.12,
- "cost_usd_filed": 5.42,
- "cost_per_program": 0.0742,
- "extract_calls": 2,
+ "cost_usd_run": 0.29,
+ "cost_usd_filed": 5.58,
+ "cost_per_program": 0.0735,
+ "extract_calls": 5,
  "extract_failed": [],
  "not_found": [
   {
@@ -56,5 +56,5 @@
    "status": "Active"
   }
  ],
- "run": "45609110977"
+ "run": "47298569630"
 }

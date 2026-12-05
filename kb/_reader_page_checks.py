@@ -452,6 +452,21 @@ def _sister_words(seg: str, words: list[str], title: str | None) -> bool:
 #   (NCCT., CT., AS., AA., AST., AAT.) is the award (CD_AWARD_CODE), read only for the program's own kind.
 PROGRAM_CODE = re.compile(r"^[a-z]{2,4}\d{3,}[a-z]?$")
 CODE_TAIL = re.compile(r"\s[-\u2013\u2014]\s*[a-z]{2,4}\d{3,}[a-z]?(?:/(?:[a-z]{2,4}\d{3,})?[a-z]?)?\s*$", re.I)
+# S773n (2026-12-04, the 11:12Z firing). San Diego CCD's curriQunet catalogs end every program heading with the
+# college after a colon: "Accounting - Associate of Science Degree: City", "... : Miramar". After a degree's award
+# the colon read as an option's (a sister program's name), so rule A refused 115 right pages at San Diego City and San
+# Diego Miramar (68 and 47) and no wrong one. The tail is the catalog's, never a program's name: it is dropped before
+# the heading is read, unless the title itself prints that word.
+SITE_TAIL = re.compile(r"\s*:\s*(city|mesa|miramar)\s*$", re.I)
+
+
+def _site_tail_off(seg: str, title: str | None) -> str:
+    m = SITE_TAIL.search(seg or "")
+    if m and m.group(1).lower() not in TOKEN.findall((title or "").lower()):
+        return seg[:m.start()]
+    return seg
+
+
 CD_AWARD_CODE = re.compile(r"(?:^|\s)(NCCT|CT|AS|AA|AST|AAT)\.[A-Z0-9]{2,}\b")
 CD_AWARD_KIND = {"ncct": "noncredit", "ct": "coa", "as": "as", "aa": "aa", "ast": "adt", "aat": "adt"}
 
@@ -461,6 +476,8 @@ def _prints_title(line: str, words: list[str], title_len: int, toc_ok: bool = Fa
     if not toc_ok and TOC_LINE.search(line):
         return False
     seg = _segment(line, words)
+    if title is not None:
+        seg = _site_tail_off(seg, title)      # rule A alone; rule D (title_printed) reads the line whole
     span = len(CODE_TAIL.sub("", ACRONYM.sub("", seg)).rstrip())   # a trailing program code and "(ADT)" add no words
     if not (all(re.search(r"\b" + re.escape(w), seg) for w in words) and span <= title_len + HEADING_SLACK):
         return False

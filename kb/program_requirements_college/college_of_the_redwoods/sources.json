@@ -452,12 +452,36 @@
   "title": "Early Childhood Education",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://redwoods.elumenapp.com/catalog/2026-2027/program/early-childhood-education-fall-2018",
+   "title": "Early Childhood Education",
+   "h1": "Early Childhood Education",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 3676,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://redwoods.elumenapp.com/catalog/2026-2027/program/early-childhood-education-fall-2018",
+    "title": "Early Childhood Education",
+    "h1": "Early Childhood Education",
+    "awards": [],
+    "award": "unprinted",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 99
+  }
  },
  {
   "control_number": "10849",
@@ -500,20 +524,22 @@
    "ECE7"
   ],
   "source": {
-   "url": "https://redwoods.elumenapp.com/catalog/2026-2027/program/early-childhood-education-fall-2018",
-   "title": "Early Childhood Education",
-   "h1": "Early Childhood Education",
+   "url": "https://redwoods.elumenapp.com/catalog/2026-2027/program/early-childhood-education-ca-fall-2019",
+   "title": "Early Childhood Education, CA",
+   "h1": "Early Childhood Education, CA",
    "text_from": "innerText",
    "label": {
-    "award": 0,
+    "award": 1,
     "title": 1.0,
-    "section": null,
-    "section_line": null,
-    "section_fit": 0.0
+    "section": "coa",
+    "section_line": "early childhood education, ca certificate of achievement (",
+    "section_fit": 0.75,
+    "exact": 1
    }
   },
   "listed": 4,
-  "text_chars": 3676
+  "text_chars": 2361,
+  "text_truncated": false
  },
  {
   "control_number": "16505",
@@ -624,12 +650,36 @@
   "title": "Liberal Arts: Mathematics",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://redwoods.elumenapp.com/catalog/2026-2027/program/liberal-arts-mathematics-fall-2019",
+   "title": "Liberal Arts: Mathematics",
+   "h1": "Liberal Arts: Mathematics",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 2399,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://redwoods.elumenapp.com/catalog/2026-2027/program/liberal-arts-mathematics-fall-2019",
+    "title": "Liberal Arts: Mathematics",
+    "h1": "Liberal Arts: Mathematics",
+    "awards": [],
+    "award": "unprinted",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 99
+  }
  },
  {
   "control_number": "18227",
@@ -1272,12 +1322,36 @@
   "title": "North Coast Paramedic",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://redwoods.elumenapp.com/catalog/2026-2027/program/north-coast-paramedic-summer-2019",
+   "title": "North Coast Paramedic",
+   "h1": "North Coast Paramedic",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 2398,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://redwoods.elumenapp.com/catalog/2026-2027/program/north-coast-paramedic-summer-2019",
+    "title": "North Coast Paramedic",
+    "h1": "North Coast Paramedic",
+    "awards": [],
+    "award": "unprinted",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 99
+  }
  },
  {
   "control_number": "30811",
@@ -1293,20 +1367,22 @@
    "HO170D"
   ],
   "source": {
-   "url": "https://redwoods.elumenapp.com/catalog/2026-2027/program/north-coast-paramedic-summer-2019",
-   "title": "North Coast Paramedic",
-   "h1": "North Coast Paramedic",
+   "url": "https://redwoods.elumenapp.com/catalog/2026-2027/program/north-coast-paramedic-ca-summer-2019",
+   "title": "North Coast Paramedic, CA",
+   "h1": "North Coast Paramedic, CA",
    "text_from": "innerText",
    "label": {
-    "award": 0,
+    "award": 1,
     "title": 1.0,
-    "section": null,
-    "section_line": null,
-    "section_fit": 0.0
+    "section": "coa",
+    "section_line": "north coast paramedic, ca certificate of achievement (",
+    "section_fit": 0.75,
+    "exact": 1
    }
   },
   "listed": 4,
-  "text_chars": 2398
+  "text_chars": 2886,
+  "text_truncated": false
  },
  {
   "control_number": "31004",

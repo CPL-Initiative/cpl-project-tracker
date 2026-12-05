@@ -2,21 +2,21 @@
  "college": "Antelope Valley College",
  "programs": 199,
  "with_closed_list": 197,
- "found": 194,
- "extracted": 195,
+ "found": 195,
+ "extracted": 196,
  "errors": 0,
- "passed_machine_checks": 179,
+ "passed_machine_checks": 181,
  "failed": {
   "coverage": 1,
   "invented": 0,
-  "arithmetic": 16,
+  "arithmetic": 15,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 2.76,
- "cost_usd_filed": 14.11,
- "cost_per_program": 0.0723,
- "extract_calls": 39,
+ "cost_usd_run": 0.09,
+ "cost_usd_filed": 14.16,
+ "cost_per_program": 0.0722,
+ "extract_calls": 1,
  "extract_failed": [],
  "not_found": [
   {
@@ -40,33 +40,6 @@
     "chars": {
      "body": 5217,
      "content": 5217,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "35323",
-   "title": "High Intermediate ESL",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://avc.elumenapp.com/catalog/2026-27/program/high-intermediate-esl-certificate-noncredit-fall-2023",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.083,
-    "body": 0.083,
-    "content": 0.083,
-    "net": 1,
-    "listed": 12,
-    "why": "coarse net: the page's code tokens name 1 of 12 listed courses",
-    "error": null,
-    "chars": {
-     "body": 5640,
-     "content": 5640,
      "tabs": 0
     },
     "tab_panels": []
@@ -102,5 +75,19 @@
    "status": "Active"
   }
  ],
- "run": "45612549421"
+ "run": "47302584683",
+ "kept_no_read": [
+  {
+   "control_number": "35818",
+   "title": "Chemistry",
+   "award": "A.S. T Degree",
+   "method": "not_found",
+   "status": "Active",
+   "why": "a candidate, lost to a program the page names more fully",
+   "lost_pages": [],
+   "passing": false,
+   "filed_source_url": "https://avc.elumenapp.com/catalog/2026-27/program/engineering-fundamentals-cert-fall-2026",
+   "filed_run": "38979725726"
+  }
+ ]
 }

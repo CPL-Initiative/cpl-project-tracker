@@ -300,17 +300,22 @@
    "GDS85"
   ],
   "source": {
-   "url": "https://mission.elumenapp.com/catalog/24-25/program/graphic-design-ca-2026fa",
-   "title": "Graphic Design CA",
-   "h1": "Graphic Design CA",
+   "url": "https://mission.elumenapp.com/catalog/24-25/program/graphic-design-as-2026fa",
+   "title": "Graphic Design AS",
+   "h1": "Graphic Design AS",
    "text_from": "innerText",
    "label": {
-    "award": 0,
-    "title": 1.0
+    "award": 1,
+    "title": 1.0,
+    "section": null,
+    "section_line": null,
+    "section_fit": 0.0,
+    "exact": 1
    }
   },
   "listed": 28,
-  "text_chars": 3698
+  "text_chars": 3626,
+  "text_truncated": false
  },
  {
   "control_number": "06308",
@@ -429,12 +434,41 @@
   "title": "Food Service and Restaurant Management",
   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
   "shape": "certificate",
-  "method": "page_claimed",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 0.462,
+  "codes_found": [
+   "FDR50",
+   "FDR51A",
+   "FDR51B",
+   "FDR54",
+   "FDR55",
+   "FDR56",
+   "FDR58",
+   "FDR59",
+   "FDR60",
+   "FDR75",
+   "FDR76",
+   "NTR15"
+  ],
+  "source": {
+   "url": "https://mission.elumenapp.com/catalog/24-25/program/food-service-and-restaurant-management-ca-2026fa",
+   "title": "Food Service and Restaurant Management CA",
+   "h1": "Food Service and Restaurant Management CA",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": null,
+    "section_line": null,
+    "section_fit": 0.0,
+    "exact": 1
+   },
+   "pinned": true,
+   "round": "blocked-catalog-120-2026-11-28"
+  },
   "listed": 26,
-  "text_chars": 0
+  "text_chars": 3155,
+  "text_truncated": false
  },
  {
   "control_number": "09807",
@@ -829,12 +863,28 @@
   "title": "Liberal Arts: Arts & Humanities",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "not_found",
+  "method": "sitemap_page",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://mission.elumenapp.com/catalog/24-25/program/liberal-arts-arts-and-humanities-aa-2025fa",
+   "title": "Liberal Arts: Arts and Humanities AA",
+   "h1": "Liberal Arts: Arts and Humanities AA",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": null,
+    "section_line": null,
+    "section_fit": 0.0,
+    "exact": 1
+   },
+   "pinned": true,
+   "round": "blocked-catalog-120-2026-11-28"
+  },
   "listed": 1,
-  "text_chars": 0
+  "text_chars": 2064,
+  "text_truncated": false
  },
  {
   "control_number": "18068",
@@ -2724,17 +2774,22 @@
    "FDR86"
   ],
   "source": {
-   "url": "https://mission.elumenapp.com/catalog/24-25/program/culinary-arts-ca-2026fa",
-   "title": "Culinary Arts CA",
-   "h1": "Culinary Arts CA",
+   "url": "https://mission.elumenapp.com/catalog/24-25/program/culinary-arts-as-2026fa",
+   "title": "Culinary Arts AS",
+   "h1": "Culinary Arts AS",
    "text_from": "innerText",
    "label": {
-    "award": 0,
-    "title": 1.0
+    "award": 1,
+    "title": 1.0,
+    "section": null,
+    "section_line": null,
+    "section_fit": 0.0,
+    "exact": 1
    }
   },
   "listed": 23,
-  "text_chars": 3301
+  "text_chars": 3657,
+  "text_truncated": false
  },
  {
   "control_number": "41332",
@@ -3355,12 +3410,38 @@
   "title": "Spanish",
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://mission.elumenapp.com/catalog/24-25/program/spanish-ca-2025fa",
+   "title": "Spanish CA",
+   "h1": "Spanish CA",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 2977,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://mission.elumenapp.com/catalog/24-25/program/spanish-ca-2025fa",
+    "title": "Spanish CA",
+    "h1": "Spanish CA",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 96
+  }
  },
  {
   "control_number": "44040",

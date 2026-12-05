@@ -1,0 +1,14 @@
+glob:kb/receipts/program_requirement_records_display_*
+glob:prototype/*.mp4
+glob:prototype/*.MP4
+glob:prototype/*.mov
+glob:prototype/*.MOV
+glob:prototype/*.webm
+glob:prototype/*.WEBM
+glob:prototype/*.m4a
+glob:prototype/*.M4A
+glob:prototype/*.mp3
+glob:prototype/*.MP3
+glob:prototype/*.wav
+glob:prototype/*.WAV
+exports/unified_courses.xlsx

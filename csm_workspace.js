@@ -362,6 +362,7 @@
       "#tab-csm-workspace .cw-fold[hidden] { display:none; }",
       // A popup sits over the page, so its ground is opaque in both themes (dark --surface is translucent glass).
       "#tab-csm-workspace .rolefield { display:grid; gap:4px; margin:6px 0; max-width:340px; font-weight:600; font-size:.88rem; }",
+      "#tab-csm-workspace .signedout { margin:0 0 8px; color:var(--cw-ink); font-size:.95rem; font-weight:600; }",
       "#tab-csm-workspace .signin { margin:0; padding:10px 14px; border-radius:8px; background:var(--cw-pill-bg); color:var(--cw-pill-fg); font-size:.92rem; }",
       "#tab-csm-workspace .grant .grant-acts { margin:8px 0 2px; }"
     ].concat(RULES).join("\n");
@@ -494,6 +495,13 @@
   // dashboard writes no email for it (issue 3010, his call 1), until he rules otherwise.
   function heldOpen(r) { return r.conds.filter(function (c) { return !c.met && !c.pending && c.kind !== "coord"; }); }
   function stageOf(r) { return STAGES[stageNum(r) - 1].id; }
+  /* SIGNED OUT, STAGES 6 AND 7 ARE ONE (Sam, 2026-12-04: Terence's board read "7. Qualifies 0" while signed out).
+     Stage 7 is read from csm_log, which only a reviewer session can read, so a signed-out board cannot tell 6 from 7;
+     it shows them as one count, "6-7. All conditions met", and says the reader is signed out. Signed in, nothing changes. */
+  function signedIn() { return !!(S && S.reviewer); }
+  function shownStage(r) { var n = stageNum(r); return n === 7 && !signedIn() ? 6 : n; }
+  function viewLabel(k) { return k === "ready" && !signedIn() ? "6-7. " + STAGES[5].label : VIEWS[k].label; }
+  function viewHidden(k) { return k === "qual" && !signedIn(); }
   function creditQualifies(r) { var n = stageNum(r); return (n === 3 || n === 4) && !r.gate.blocked && !condPending(r); }
   function missingWords(r) {
     return r.conds.filter(function (c) { return !c.met && !c.pending; }).map(function (c) { return c.words; });
@@ -678,7 +686,7 @@
   var VIEWS = { open: { g: "stage", label: "Every stage", show: "institutions, by stage", keep: function () { return true; } } };
   STAGES.forEach(function (sg) {
     VIEWS[sg.id] = { g: "stage", n: sg.n, label: sg.n + ". " + sg.label, show: "at stage " + sg.n + ": " + sg.label.charAt(0).toLowerCase() + sg.label.slice(1),
-      bulk: sg.n === 1, keep: function (r) { return stageNum(r) === sg.n; } };
+      bulk: sg.n === 1, keep: function (r) { return shownStage(r) === sg.n; } };
   });
   // A missing coordinator is the list Sam chases (issue 3010, his call 1); the held follow-up names it too (D5).
   VIEWS.coord = { g: "look", label: "Confirmed, missing the CPL Coordinator in MAP", show: "confirmed, missing the CPL Coordinator in MAP",
@@ -692,8 +700,8 @@
   var SUB_LABEL = { review: "To review", send: "To send or follow up", wait: "Waiting on the college", done: "Done" };
   function groupsOf(list) {
     var v = VIEWS[state.view] || VIEWS.open;
-    if (state.view === "open") return STAGES.map(function (sg) {
-      return ["s" + sg.n, sg.n + ". " + sg.label, list.filter(function (r) { return stageNum(r) === sg.n; })];
+    if (state.view === "open") return STAGES.filter(function (sg) { return !viewHidden(sg.id); }).map(function (sg) {
+      return ["s" + sg.n, viewLabel(sg.id), list.filter(function (r) { return shownStage(r) === sg.n; })];
     });
     if (!v.n) return [["all", v.label, list]];
     return ["review", "send", "wait", "done"].map(function (k) {
@@ -946,9 +954,9 @@
     // A decided college may leave the view (accepted, it moves on); its record stays until another is chosen.
     if (!state.sel && list.length) state.sel = list[0].key;
     var opts = GROUPS.map(function (g) {
-      return '<optgroup label="' + g.label + '">' + Object.keys(VIEWS).filter(function (k) { return VIEWS[k].g === g.id; }).map(function (k) {
+      return '<optgroup label="' + g.label + '">' + Object.keys(VIEWS).filter(function (k) { return VIEWS[k].g === g.id && !viewHidden(k); }).map(function (k) {
         // A count beside each label, so a CSM picks a queue without opening it (the walkthrough with Malone, 2026-11-09).
-        return '<option value="' + k + '"' + (k === state.view ? " selected" : "") + ">" + esc(VIEWS[k].label) + " (" + S.rows.filter(VIEWS[k].keep).length + ")</option>";
+        return '<option value="' + k + '"' + (k === state.view ? " selected" : "") + ">" + esc(viewLabel(k)) + " (" + S.rows.filter(VIEWS[k].keep).length + ")</option>";
       }).join("") + "</optgroup>";
     }).join("");
     return '<div class="pane" id="cw-queue" aria-labelledby="cw-q-h"><div class="pane-h">' +
@@ -1816,8 +1824,11 @@
       return '<button type="button" class="metric" data-view="' + view + '" aria-pressed="' + (state.view === view) + '"><span class="num">' +
         S.rows.filter(VIEWS[view].keep).length + '</span><span class="lab">' + label + "</span></button>";
     };
-    return '<div class="today" role="group" aria-label="The seven stages">' + go("notyet", "1. No confirmation") + go("partreview", "2. Confirmation to review") +
-      go("nolead", "3. No Noncredit CPL Lead") + go("ncreview", "4. Lead to review") + go("held", "5. Held") + go("ready", "6. Qualifying email to send") + go("qual", "7. Qualifies") +
+    // Signed out, stages 6 and 7 are one count and a plain line says why (shownStage).
+    var six = signedIn() ? go("ready", "6. Qualifying email to send") + go("qual", "7. Qualifies") : go("ready", viewLabel("ready"));
+    return (signedIn() ? "" : '<p class="signedout">You are signed out. Sign in to see who confirmed, the people, and which colleges got the qualifying email.</p>') +
+      '<div class="today" role="group" aria-label="The stages">' + go("notyet", "1. No confirmation") + go("partreview", "2. Confirmation to review") +
+      go("nolead", "3. No Noncredit CPL Lead") + go("ncreview", "4. Lead to review") + go("held", "5. Held") + six +
       (S.deadline ? '<p class="deadline"><span class="lab">Confirmation due</span><span class="date">' + esc(shortDate(S.deadline)) + "</span></p>" : "") + "</div>" +
       '<p class="links today-more"><button type="button" class="word" data-condx="open" aria-expanded="' + !!state.condx + '" aria-controls="cw-condx">Funding conditions explained</button></p>';
   }
@@ -2045,6 +2056,9 @@
     var f = F();
     if (!f) { el.innerHTML = '<p class="empty">Loading the Funding Follow-up Dashboard&hellip;</p>'; return; }
     S = f.snapshot();
+    // Signed out, stage 7 has no view of its own (viewHidden), so an address or a pick of it opens the joined
+    // "6-7. All conditions met" (COBIx on PR 4194). Read here, after S, since the snapshot is not there at arrive().
+    if (state.view === "qual" && !signedIn()) state.view = "ready";
     tplPush();
     if (S.reviewer && !LOG.asked) loadLog();
     if (S.reviewer && !TPLS.asked) loadTemplates();

@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 204,
  "with_closed_list": 201,
- "started": "2026-11-23T06:59:40Z",
+ "started": "2026-12-04T06:22:26Z",
  "curriqunet": {
   "catalog": 164,
   "view_prefix": "https://laspositas.curriqunet.com/catalog/iq/",
@@ -22,6 +22,10 @@
   "entries": 201,
   "stopped_at_cap": false,
   "same_title_entries": 0,
+  "group_ends": {
+   "pages": 20,
+   "lines": 24
+  },
   "entries_read": 201,
   "twin_ids": {},
   "failed_calls": 0
@@ -33,65 +37,70 @@
  "banner_h1": null,
  "catalog_lookup": {
   "self_test": {
-   "tested": 193,
-   "hits": 173,
-   "recall": 0.896,
-   "false": 1,
-   "false_off_own": 1,
-   "false_no_claims": 1,
+   "tested": 192,
+   "hits": 189,
+   "recall": 0.984,
+   "false": 0,
+   "false_off_own": 0,
+   "false_no_claims": 0,
    "shared": 2,
-   "false_matches": [
-    {
-     "control_number": "39074",
-     "title": "Occupational Safety",
-     "page": "https://laspositas.curriqunet.com/catalog/iq/102/105/169/2016/2023"
-    },
-    {
-     "control_number": "39074",
-     "title": "Occupational Safety",
-     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-     "page": "https://laspositas.curriqunet.com/catalog/iq/102/105/169/2016/2023",
-     "h1": "Occupational Safety, Certificate of Achievement (CA)"
-    }
-   ],
-   "no_claims_matches": [
+   "false_matches": [],
+   "no_claims_matches": [],
+   "searches": true,
+   "oracle_suspects": 1,
+   "oracle_suspect_matches": [
     {
      "control_number": "39074",
      "title": "Occupational Safety",
      "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-     "page": "https://laspositas.curriqunet.com/catalog/iq/102/105/169/2016/2023",
-     "h1": "Occupational Safety, Certificate of Achievement (CA)"
+     "own_page": "https://laspositas.curriqunet.com/catalog/iq/102/105/169/2016/2022",
+     "own_h1": "Occupational Safety and Health, Certificate of Achievement (CA)",
+     "found_page": "https://laspositas.curriqunet.com/catalog/iq/102/105/169/2016/2023",
+     "found_h1": "Occupational Safety, Certificate of Achievement (CA)",
+     "why": "the filed page names another program or award"
     }
    ],
-   "searches": false,
+   "score": 98,
+   "sample": 1.0,
    "catalog_list": null
   },
   "programs": 3,
   "by_result": {
-   "not_searched": 2,
+   "found": 2,
    "not_matched": 1
   },
-  "found": 0,
-  "found_active": 0,
-  "found_pages": 0,
-  "found_programs": [],
-  "other_programs": [
+  "found": 2,
+  "found_active": 2,
+  "found_pages": 2,
+  "found_programs": [
    {
     "control_number": "38875",
     "title": "Actors Conservatory",
     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 173 of 193 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/178/2099/2103",
+    "h1": "Actors Conservatory, Certificate of Achievement (CA)",
+    "page_title": "Actors Conservatory, Certificate of Achievement (CA)",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
    },
    {
     "control_number": "44894",
     "title": "Lesbian, Gay, Bisexual, Transgender, and Queer Studies",
     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 173 of 193 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
+    "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/154/1865/1868",
+    "h1": "Lesbian, Gay, Bisexual, Transgender, and Queer Studies, Certificate of Achievement (CA)",
+    "page_title": "Lesbian, Gay, Bisexual, Transgender, and Queer Studies, Certificate of Achievement (CA)",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
+   }
+  ],
+  "other_programs": [
    {
     "control_number": "45027",
     "title": "Cal-GETC",
@@ -103,13 +112,63 @@
   ],
   "yields": [],
   "yield_unjudged": 0,
-  "yield_refused_passing": 0
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 187,
+   "right": 182,
+   "wrong": 2,
+   "not_found": 3,
+   "recall": 0.973,
+   "wrongs": [
+    {
+     "control_number": "39074",
+     "title": "Occupational Safety",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "found": "https://laspositas.curriqunet.com/catalog/iq/102/105/169/2016/2023",
+     "read_from": "https://laspositas.curriqunet.com/catalog/iq/102/105/169/2016/2022"
+    },
+    {
+     "control_number": "45735",
+     "title": "AAG Automotive Technician",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "found": "https://laspositas.curriqunet.com/catalog/iq/102/105/2167/2169/2176",
+     "read_from": "https://laspositas.curriqunet.com/catalog/iq/102/105/2167/2169/2173"
+    }
+   ],
+   "not_read": 0,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [
+    {
+     "control_number": "39074",
+     "title": "Occupational Safety",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "found": "https://laspositas.curriqunet.com/catalog/iq/102/105/169/2016/2023",
+     "read_from": "https://laspositas.curriqunet.com/catalog/iq/102/105/169/2016/2022"
+    },
+    {
+     "control_number": "45735",
+     "title": "AAG Automotive Technician",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "found": "https://laspositas.curriqunet.com/catalog/iq/102/105/2167/2169/2176",
+     "read_from": "https://laspositas.curriqunet.com/catalog/iq/102/105/2167/2169/2173"
+    }
+   ],
+   "raw_wrong": 2,
+   "oracle_errors_dropped": [],
+   "clears": false,
+   "reads": true,
+   "bar": 97,
+   "filed": 2,
+   "unfiled": {}
+  }
  },
  "loads": 526,
- "seconds": 2599.9,
- "found": 195,
+ "seconds": 2439.9,
+ "found": 197,
  "by_method": {
-  "no_closed_list": 3,
+  "catalog_lookup": 2,
+  "no_closed_list": 1,
   "not_found": 3,
   "page_claimed": 3,
   "sitemap_page": 195
@@ -212,14 +271,35 @@
   "against": "kb/program_requirements_college/las_positas",
   "kept": 195,
   "kept_moved": 0,
-  "programs": 0,
-  "list": [],
+  "programs": 2,
+  "list": [
+   {
+    "control_number": "38875",
+    "title": "Actors Conservatory",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/178/2099/2103",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "44894",
+    "title": "Lesbian, Gay, Bisexual, Transgender, and Queer Studies",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/154/1865/1868",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   }
+  ],
   "held_worse_window": [],
   "held_no_gain": [],
   "held_opens_on_list": [],
   "only": [
-   "18813",
-   "36449"
+   "38875",
+   "44894"
   ],
   "not_named": [],
   "refused_passing": [],
@@ -279,7 +359,7 @@
    "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/128/1479/1487"
   },
   "01041": {
-   "sha256": "5d8e8b6ee73037903d6b821ebc4d767d690e8abdd488a25489234385a0848ddc",
+   "sha256": "bf68f55663d41e6c17d014b4ba25d69b17fa8ba1b6a31075402cc38c22f984a1",
    "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/169/2016/2021"
   },
   "01044": {
@@ -343,7 +423,7 @@
    "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/180/2119/2125"
   },
   "17764": {
-   "sha256": "f55683da143ae9d3776c0b44b897ef5ef0bcabff949768068abc0d808b3bf3b3",
+   "sha256": "087ee9cf8961a36912ef23f33bed75e655fa09ff9554becc4abf79423ae671d2",
    "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/137/1672/1676"
   },
   "18813": {
@@ -399,7 +479,7 @@
    "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/142/1737/1747"
   },
   "30415": {
-   "sha256": "151140079e986665e013a51c4c6c70b8ae149f302847149891d1c3c2feebf357",
+   "sha256": "8aca5bcdd2d96a9a03da8ea40c14fc6ec5a35637e35549c7271773011fa4b010",
    "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/140/1720/1724"
   },
   "30547": {
@@ -423,7 +503,7 @@
    "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/136/1659/1665"
   },
   "31047": {
-   "sha256": "6171a10499216f59fed6d1b66efe54fed6ce34f1cafc8d5413b18b69a5ca7b13",
+   "sha256": "ad0d3ed9f2290e271ed9e1c31562e6986e00b618bb67ca9c5f66f5b150a04962",
    "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/129/1524/1528"
   },
   "31613": {
@@ -455,15 +535,15 @@
    "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/148/1801/1805"
   },
   "32508": {
-   "sha256": "5191e4aac2060b9ebc344616596b82ca0055ab3c30268d42a66c379419c49b07",
+   "sha256": "6478bab95c9a892da075bcf934db19a8565030be31809fdf936174ac8473ac03",
    "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/120/1230/1232"
   },
   "33219": {
-   "sha256": "721217fd88d2ffabd5538ac404c13b9ac2e4fc451bf17e295f05fd58bb64dc58",
+   "sha256": "d39f37da9b5a5ac06fb18e0daab17e00de991a21e039e574f71fd9e84668c6d7",
    "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/178/2099/2107"
   },
   "33372": {
-   "sha256": "002bc3815b1c3512703cdb8cd37eac97b9af6e7508702f3553bb33c3cf22bc6d",
+   "sha256": "3f1e7b58b4fb547b02592f71d4daab353e81970c2e0f4b127f60d2a56ded698f",
    "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/152/1845/1848"
   },
   "33397": {
@@ -471,7 +551,7 @@
    "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/125/1270/1273"
   },
   "33428": {
-   "sha256": "0a6e24ee52f5159e10a6075ec423d060ce3b4c5a939dd90eb45022a880aac996",
+   "sha256": "00ea11cdeaec91488733291121753abec374a92eca0da725d4589d6293a315e4",
    "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/138/1686/1699"
   },
   "33589": {
@@ -479,7 +559,7 @@
    "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/119/738/742"
   },
   "33707": {
-   "sha256": "6f1555af4914d9a0fb90f68ab752baf82b7ead16b5fc98d4145f665ecdfa0f51",
+   "sha256": "42a6b5751ed0e5fce26dbedc8419cb8c1b9e47e27a2c204e119f0cba38ba642a",
    "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/153/1853/1861"
   },
   "33900": {
@@ -503,11 +583,11 @@
    "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/158/1905/1916"
   },
   "35992": {
-   "sha256": "3699abd1988f4d49f15082e85a75daad9ffe6fd0bddc07d2c0860e2d85860b8f",
+   "sha256": "fb175e5419b65a74de593d96829478a762eb453e78e9e6ead14a26963555cf77",
    "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/158/1905/1915"
   },
   "36227": {
-   "sha256": "a7fbdba6286244f87177a185765405af1df6ecfbbb65d1a8934feea2895b1cd6",
+   "sha256": "43d1e6ccbda92636bd8c622d3997c81066a0e5c652ae03d1113451483d6d394e",
    "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/135/1651/1656"
   },
   "36234": {
@@ -515,7 +595,7 @@
    "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/158/1905/1908"
   },
   "36235": {
-   "sha256": "beee67da700ff06c4b128d1eb1b1116e1c7b4c02381db80d860061e438c8487d",
+   "sha256": "7b27c6884b7f6b96c2dacec9d6b9069a40866d79b805ab5cb8b4ff8665375875",
    "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/178/2099/2106"
   },
   "36291": {
@@ -627,11 +707,11 @@
    "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/170/2065/2068"
   },
   "37454": {
-   "sha256": "dce82c6e3811fe2788e57eb48a30e7623cef3898cd60cc9c427e614cacaa5cfe",
+   "sha256": "f10ec70393723f5aba3d9d8ab5faf5a7f43ae5f2595f4c7fd02bb8931a4d3cfe",
    "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/134/1637/1642"
   },
   "37458": {
-   "sha256": "7044e2088362d46ba41f284c9f3941869a1a61a536ac00ed4c3da72eb44befc1",
+   "sha256": "11ea721a0d0755f46749a6386b584098a6c3140f0cbba3541557e8870d468d0b",
    "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/124/1285/1288"
   },
   "37486": {
@@ -659,7 +739,7 @@
    "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/158/1905/1911"
   },
   "37522": {
-   "sha256": "c33b04f1d119e29c524c77186122ea4cf47efe8efae3465b081d90f8ae4039b5",
+   "sha256": "e6c692bdb943ac0231dd1f223bb59e045ac5db0c6b3bb779eec739e366924b96",
    "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/137/1672/1675"
   },
   "37523": {
@@ -695,7 +775,7 @@
    "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/172/2034/2038"
   },
   "37531": {
-   "sha256": "7e78b7ed66db683649c44101f8031fae87237bacf6d4ab345a8fa8a13cef316c",
+   "sha256": "87fedefd2be5ab886c50188db249c25415e29b513819ff0219ba8316e6ab96d7",
    "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/180/2119/2129"
   },
   "37535": {
@@ -727,8 +807,12 @@
    "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/162/1948/1953"
   },
   "38873": {
-   "sha256": "edca2ff784a263f7eecc27d06d8c98ebc4afe8c28295bb46370cb312982b6fb4",
+   "sha256": "3fece9d0b207aea2b3ec367053daa74f751e33703d7cf5d1b5b5dd62fbf024f1",
    "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/177/2091/2095"
+  },
+  "38875": {
+   "sha256": "c126495e757cba2b2e6984def267117483b8eee25507f9697afcd2a7efe04c3f",
+   "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/178/2099/2103"
   },
   "38878": {
    "sha256": "21ce4eae3fdc1bb1c7a6e8c3440ea21a21c223a04796ef06917f2165ecfe12a5",
@@ -795,7 +879,7 @@
    "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/126/1372/1393"
   },
   "39063": {
-   "sha256": "b76168315b107b71bae46c91b8cf3ec392dcf544c30ee257c77585c7cd88a713",
+   "sha256": "cd27d3910885b6d299bb8f451fbefeccab65e4109a574398b9bbdcf99b386628",
    "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/128/1479/1484"
   },
   "39064": {
@@ -811,7 +895,7 @@
    "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/158/1905/1910"
   },
   "39070": {
-   "sha256": "f480e34d62d6db0dc0bbf6f1df1fb502485407527abee9366f058fede4aa9989",
+   "sha256": "a115e74b25a66dfc250d1dda673d53277f485e9399ff38366c439cae73ebf9fc",
    "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/138/1686/1700"
   },
   "39071": {
@@ -950,12 +1034,16 @@
    "sha256": "b12f0373330bbf7f9da89cf8d11e45ba98cae5baf2193c14e26791b954284dea",
    "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/119/738/743"
   },
+  "44894": {
+   "sha256": "d35732224141c90e8734fe745b784bc4dc8f58f174bcbc6bc5964d77424daa4d",
+   "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/154/1865/1868"
+  },
   "45316": {
    "sha256": "9f22408edd4b34e33454bdf5860174d097807496c6d705598c9c4a042a654703",
    "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/153/1853/1860"
   },
   "45474": {
-   "sha256": "d2a041867e18b0bd1b966af53fc7b273830faebb78241cb6510c8ed37e65de95",
+   "sha256": "4f1a9e6789c05c368ceb645c4bc5dcf0d4ab8528a943443e1bad30496449f730",
    "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/162/1948/1952"
   },
   "45574": {
@@ -999,7 +1087,7 @@
    "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/158/1905/2154"
   },
   "46334": {
-   "sha256": "3985766a2ad8e828729493440b8504973348b5066ddb1544ca201f4ed937dfac",
+   "sha256": "7e708ff7baf9abd298d04aa65a4e2ffc2496ebc52225c35be2d89f05cba0ebbe",
    "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/134/1637/1648"
   },
   "46336": {
@@ -1008,9 +1096,9 @@
   }
  },
  "staged_from": {
-  "run": "45127792228",
-  "proof": "text sha256 of 195 programs",
+  "run": "47280391274",
+  "proof": "text sha256 of 197 programs",
   "pages_loaded": 0
  },
- "run": "45787030902"
+ "run": "47296356764"
 }

@@ -7,7 +7,7 @@ WHAT THIS GUARDS:
   (2) a code fills the template in CourseLeaf's spelling (hyphens, case by the placeholder);
   (3) the scheduler offers a recorded-route college a 12-page trial over its census skip, and a route recorded after
       a queue.json verdict outranks that verdict; an older verdict still holds;
-  (4) on the committed files, Foothill and Long Beach City are offered a trial, and the reader's index for them uses
+  (4) on the committed files, Foothill and Long Beach City read as loaded (each receipt on file), and the reader's index for them uses
       the template with the CourseLeaf parser, while the Coast district's index is unchanged.
 
 Run from repo root: python3 tests/cor_route_templates_test.py
@@ -84,9 +84,12 @@ with tempfile.TemporaryDirectory() as t:
 
 # (4) The committed files.
 real = {r["college"]: r for r in N.queue()[0]}
+# Long Beach City is loaded too (receipt run 47296008734, #4166, S773n 2026-12-04): like Foothill below, the queue
+# reads it as a gap against the committed live snapshot until main's next live pull moves the counts, then done.
 r = real["Long Beach City College"]
-check("(4) Long Beach City College is offered a read of its recorded route, not skipped",
-      r["state"] in ("trial", "read", "load", "reading") and "census found no course outline" not in (r["why"] or ""), r)
+check("(4) Long Beach City College is loaded from its recorded route (receipt 47296008734), not census-skipped",
+      r["state"] in ("gap", "done") and "census found no course outline" not in (r["why"] or "")
+      and os.path.exists(os.path.join(ROOT, "kb", "receipts", "course_outcomes_lbcc_public_47296008734.json")), r)
 # Foothill is loaded (receipt run 47108269833, COBIx on #4111): the queue reads it as a gap against the committed live
 # snapshot until main's next live pull moves the counts, then done. Never a census skip.
 r = real["Foothill College"]

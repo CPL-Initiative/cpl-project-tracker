@@ -386,6 +386,11 @@ jobs:
       - name: Repo size guard tests (a temporary repo the test builds)
         if: matrix.shard == 1
         run: python3 tests/repo_size_guard_test.py
+      # The history rewrite (#3476 Part 5): dry-run default, the confirm phrase, the PR refusal, the backup read back
+      # before the push, the timers re-enabled in always(), and a push of main alone.
+      - name: History rewrite workflow keeps its safety order
+        if: matrix.shard == 2
+        run: python3 tests/history_rewrite_workflow_test.py
       # The COBIx watcher calls only `gh api -X GET search/issues` (S683, Sam's ask relayed on #3358).
       - name: COBIx watcher calls only GitHub search
         if: matrix.shard == 1
@@ -1680,6 +1685,10 @@ jobs:
       - name: Page pins S741 (American River's two windows, the site pins)
         if: matrix.shard == 1
         run: python3 tests/program_requirements_pins_s741_test.py
+      # S773n's pin account (#4179): a capture accounts for every pin it is handed, and a pin it passes over is named.
+      - name: Page pins S773n (every pin a capture is handed is accounted for)
+        if: matrix.shard == 1
+        run: python3 tests/program_requirements_pins_passed_over_s773n_test.py
       # Discontinued programs (S680; Sam, 2026-11-17 on #3480): a program's own catalog section marks it,
       # or a prior year prints it and this year does not; flagged out of the gap, never deleted. Pure stdlib.
       - name: Discontinued programs (own-section mark, out of the gap, the file is current)
@@ -3159,12 +3168,13 @@ jobs:
           python3 tests/funding_cr_backlog_test.py
           python3 tests/funding_portal_applied_test.py
           test_group_end
-      - name: Credential renames (both standards plans, the row-move receipt, re-analysis checks)
+      - name: Credential renames (both standards plans, the exhibit common titles plan, the row-move receipt, re-analysis checks)
         if: matrix.shard == 4
         run: |
           source scripts/test_group.sh
           python3 tests/standards_ruled_renames_test.py
           python3 tests/standards_2_ruled_renames_test.py
+          python3 tests/exhibit_common_titles_plan_test.py
           python3 tests/cred_rename_row_move_receipt_test.py
           python3 tests/exhibit_reanalysis_checks_test.py
           test_group_end
