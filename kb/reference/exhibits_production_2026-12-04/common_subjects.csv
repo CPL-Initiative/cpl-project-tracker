@@ -1,0 +1,2461 @@
+group_id,title,final_subject_code,final_subject_title,source,exhibit_count
+G0024,Agricultural Accounting,AGRI,Agriculture,existing,2
+G0025,Agricultural Safety,AGRI,Agriculture,existing,2
+G0026,CAL FIRE Ethical Leadership in the Classroom,FIRE,Fire Technology,existing,2
+G0027,California Residential Code,CBIT,Building Codes and Regulations,existing,2
+G0018,Certified Nurse Assistant (CNA),HLTH,Health,existing,3
+G0013,Computer Information Systems,ITIS,Computer Information Systems,existing,4
+G0029,CPR for Healthcare Providers,EMST,Emergency Medical Technologies,existing,2
+G0005,Emergency Medical Responder,EMST,Emergency Medical Technologies,existing,20
+G0031,Exercise for Fitness,KINE,Kinesiology,existing,2
+G0010,FAA Private Pilot Certificate,AVIA,Aviation,existing,5
+G0007,Fire Inspector 1C,FIRE,Fire Technology,existing,6
+G0014,Fire Inspector 1D,FIRE,Fire Technology,existing,4
+G0001,Fire Officer: Company Officer 2A,FIRE,Fire Technology,existing,5
+G0003,Fire Officer: Company Officer 2B,FIRE,Fire Technology,existing,3
+G0015,Fire Officer: Company Officer 2C,FIRE,Fire Technology,existing,4
+G0004,Fire Officer: Company Officer 2D,FIRE,Fire Technology,existing,3
+G0019,Fire Officer: Company Officer 2E,FIRE,Fire Technology,existing,3
+G0020,Fire Protection Equipment and Systems,FIRE,Fire Technology,existing,3
+G0016,Firefighter 2,FIRE,Fire Technology,existing,4
+G0032,Hazardous Waste Operations and Emergency Response (HAZWOPER),FIRE,Fire Technology,existing,2
+G0059,Human Anatomy and Physiology 3,BIOL,Biological Sciences,existing,1
+G0033,IBEW Sound and Communication Systems Installer Apprenticeship,ELEC,Electricity,existing,2
+G0060,Interpersonal Communication,COMM,Communication Studies,existing,1
+G0017,Introduction to Automotive Service,AUTO,Automotive Technology,existing,4
+G0034,Introduction to Gas Tungsten Arc Welding,WELD,Welding,existing,2
+G0061,Introduction to Human Communication,COMM,Communication Studies,existing,1
+G0002,Introduction to Wildland Fire Behavior (S-190),FIRE,Fire Technology,existing,4
+G0035,"Ironworker Apprenticeship: Reinforcing, Period 2",INDT,Industrial Technology,existing,2
+G0011,NCCER Welding Level 1,WELD,Welding,existing,5
+G0009,NCCER Welding Level 2,WELD,Welding,existing,6
+G0062,Networking Essentials,ITIS,Computer Information Systems,existing,1
+G0037,Nursing Fundamentals,NRSR,Nursing,existing,2
+G0021,OSHA Safety Training,OSHA,Industrial Safety,existing,3
+G0012,Personal Health and Wellness,HLTH,Health,existing,5
+G0022,Personal Training,KINE,Kinesiology,existing,3
+G0006,Survey of Human Anatomy and Physiology,BIOL,Biological Sciences,existing,8
+G0023,United States History to 1877,HIST,History,existing,3
+G0063,10-Key Data Entry,CBIT,Building Codes and Regulations,existing,2
+G0064,2D Foundations,ARTS,Art,existing,1
+G0065,2D CAD 1,DRAF,Drafting/CADD,existing,1
+G0066,2D Design 1,ARTS,Art,existing,1
+G0067,2D Design 1,ARTS,Art,existing,1
+G0068,3D Animation 1,MULT,Multimedia,existing,2
+G0069,3D Animation 2,MULT,Multimedia,existing,2
+G0070,3D CAD and 3D Printing,DRAF,Drafting/CADD,existing,1
+G0071,3D Digital Modeling,DRAF,Drafting/CADD,Sam,1
+G0072,SolidWorks Modeling 1,DRAF,Drafting/CADD,existing,1
+G0073,ABA Bank Management,BUSI,Business,existing,1
+G0074,Abutments,CARP,Carpentry,existing,1
+G0075,Academic Planning,COUN,Counseling,existing,1
+G0076,Academic Reading and Writing,ENGL,English,existing,2
+G0077,ACE Certified Personal Trainer,KINE,Kinesiology,Sam,1
+G0078,ACE Health Coach Certification,KINE,Kinesiology,existing,1
+G0079,Acoustical Ceilings,INDT,Industrial Technology,existing,1
+G0080,Acoustical Soffits,INDT,Industrial Technology,existing,1
+G0081,Acrylic Painting 1,ARTS,Art,existing,1
+G0082,ACSM Certified Exercise Physiologist,KINE,Kinesiology,existing,1
+G0083,ACSM Certified Personal Trainer (CPT),KINE,Kinesiology,existing,1
+G0084,ACSM Exercise Physiologist and NSCA Certified Strength and Conditioning Specialist (CSCS),KINE,Kinesiology,existing,1
+G0085,Acute Care Nursing Assistant,NRSR,Nursing,existing,1
+G0086,Acute Medical/Surgical and Nursing of the Childbearing Family,NRSR,Nursing,Sam,1
+G0087,Acute Medical/Surgical Nursing and Mental Health Nursing,NRSR,Nursing,existing,1
+G0088,Administration of Justice,CRIM,Administration of Justice,existing,2
+G0089,Administrative Professional,BSOT,Office Technologies,existing,1
+G0090,Adobe Certified Professional: Acrobat,CBIT,Building Codes and Regulations,existing,1
+G0091,Adobe Certified Professional: Visual Design (Photoshop),MULT,Multimedia,existing,2
+G0092,Adobe Illustrator 1,ARTS,Art,existing,1
+G0093,Adobe InDesign 1,ARTS,Art,existing,1
+G0094,Adobe Photoshop 1,ARTS,Art,existing,1
+G0095,Adobe Photoshop 1,ARTS,Art,Sam,1
+G0096,Adult CPR and Standard First Aid,NRSR,Nursing,Sam,1
+G0097,Adult Health Care 1,NRSR,Nursing,existing,1
+G0098,Adult Health Care 2,NRSR,Nursing,existing,1
+G0099,Adult Health Care 3,NRSR,Nursing,existing,1
+G0100,Adult Health Care 4,NRSR,Nursing,existing,1
+G0101,Adult Nursing,NRSR,Nursing,Exhibits 60+,1
+G0102,Adult Nursing Laboratory,NRSR,Nursing,Exhibits 60+,1
+G0103,ESL Writing and Grammar Advanced,ESOL,English as a Second Language,existing,1
+G0104,Advanced Acoustical Ceiling Installation,CARP,Carpentry,existing,1
+G0105,Advanced Acoustical Ceiling Layout,CARP,Carpentry,existing,1
+G0106,Advanced Agricultural Welding,WELD,Welding,existing,3
+G0107,Advanced Architecture,ARCH,Architecture,existing,1
+G0108,Advanced Automatic Finishing Tools,INDT,Industrial Technology,existing,1
+G0110,Advanced Commercial Framing,CARP,Carpentry,existing,1
+G0111,"Advanced Desserts and Pastry, Chocolate, and Sugar",CULN,Culinary Arts/Food Technology,existing,1
+G0112,Advanced Drivability and Onboard Diagnostics,AUTO,Automotive Technology,existing,1
+G0113,Advanced Firefighter Training (S-131),FIRE,Fire Technology,existing,1
+G0114,Advanced Lab Scope and Waveform Diagnosis,AUTO,Automotive Technology,existing,1
+G0115,Advanced Medical-Surgical Nursing 1,NRSR,Nursing,existing,1
+G0116,Advanced Medical-Surgical Nursing 2 Preceptorship,NRSR,Nursing,existing,1
+G0117,Advanced Placement in Nursing,NRSR,Nursing,existing,1
+G0118,Advanced Scan Tool Diagnosis,AUTO,Automotive Technology,existing,1
+G0119,Advertising for Small Business,BUSI,Business,existing,1
+G0120,Aerial Mapping and Photogrammetry,AVIA,Aviation,existing,2
+G0121,Aerospace Engineering,ENGT,Engineering Technology,existing,1
+G0122,After Effects,MULT,Multimedia,existing,2
+G0124,Agricultural Computer Applications,AGRI,Agriculture,Exhibits 60+,2
+G0125,Agricultural Practices for Food Safety,AGRI,Agriculture,Exhibits 60+,1
+G0126,Agricultural Systems,AGRI,Agriculture,existing,1
+G0127,Agricultural Welding,WELD,Welding,existing,2
+G0128,Agricultural Work Experience,AGRI,Agriculture,existing,2
+G0129,Agriculture Economics,AGRI,Agriculture,Exhibits 60+,3
+G0130,Agriculture Education Early Field Experience,AGRI,Agriculture,Exhibits 60+,2
+G0131,Agriculture Occupational Safety,OSHA,Industrial Safety,existing,2
+G0132,Agriculture Technical Literacy,AGRI,Agriculture,existing,1
+G0133,"Agriculture, Environment and Society",AGRI,Agriculture,existing,1
+G0134,Artificial Intelligence in the Workplace,ITIS,Computer Information Systems,existing,1
+G0135,Air Conditioning 1,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G0136,Air Conditioning 2,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G0137,Air Conditioning 1,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G0138,"Air, Moisture, and Thermal Barriers",INDT,Industrial Technology,existing,1
+G0139,Aircraft and Engines,AVIA,Aviation,existing,1
+G0140,Aircraft Powerplant: Reciprocating and Turbine Engines,AVIA,Aviation,existing,1
+G0141,Aircraft Powerplant: Reciprocating and Turbine Engines Lab,AVIA,Aviation,existing,1
+G0142,Airframe Structures: Primary and Secondary Systems Lab,AVIA,Aviation,existing,3
+G0143,"Alcohol, Narcotics and Drug Abuse",CRIM,Administration of Justice,existing,1
+G0144,Algebra Intermediate,MATH,Mathematics,existing,2
+G0145,AMA Content Marketing Certification,MRKT,Marketing,existing,1
+G0146,AMA Marketing Management Certification,MRKT,Marketing,existing,1
+G0147,American College English Advanced,ESOL,English as a Second Language,existing,1
+G0148,American Government and Politics,POLS,Political Science,existing,4
+G0149,American Sign Language 1,SLNA,"Sign Language, American",existing,1
+G0150,Anatomy and Physiology,BIOL,Biological Sciences,existing,5
+G0151,ANSI-Accredited Food Protection Manager Certification,CULN,Culinary Arts/Food Technology,existing,2
+G0152,AP 2D Art and Design,ARTS,Art,existing,27
+G0153,AP 3-D Art and Design,ARTS,Art,existing,25
+G0154,AP African American Studies,ETHS,Ethnic Studies,existing,10
+G0155,AP Art History,ARTH,Art History,Exhibits 90+,51
+G0156,AP Biology,BIOL,Biological Sciences,existing,46
+G0157,AP Calculus AB,MATH,Mathematics,existing,77
+G0158,AP Calculus BC,MATH,Mathematics,existing,52
+G0159,AP Chemistry,CHEM,Chemistry,existing,42
+G0160,AP Chinese Language and Culture,FLNG,Foreign Languages,existing,37
+G0161,AP Comparative Government and Politics,POLS,Political Science,existing,36
+G0162,AP Computer Science A,COMP,Computer Science,existing,30
+G0163,AP Computer Science AB,COMP,Computer Science,existing,15
+G0164,AP Computer Science Principles,COMM,Communication Studies,existing,26
+G0165,AP Drawing,ARTS,Art,existing,25
+G0166,AP English Language and Composition,ENGL,English,existing,55
+G0167,AP English Literature and Composition,ENGL,English,existing,50
+G0168,AP English Literature and Composition or AP English Language and Composition,ENGL,English,existing,4
+G0169,AP Environmental Science,BIOL,Biological Sciences,existing,36
+G0170,AP European History,HIST,History,existing,48
+G0171,AP French Language and Culture,FLNG,Foreign Languages,existing,42
+G0172,AP French Literature,FLNG,Foreign Languages,Exhibits 60+,2
+G0173,AP German Language and Culture,FLNG,Foreign Languages,existing,36
+G0174,AP Human Geography,GEOG,Geography,existing,35
+G0175,AP Italian Language and Culture,FLNG,Foreign Languages,existing,33
+G0176,AP Japanese Language and Culture,FLNG,Foreign Languages,existing,38
+G0177,AP Latin,COMM,Communication Studies,existing,36
+G0179,AP Macroeconomics,ECON,Economics,existing,41
+G0180,AP Microeconomics,ECON,Economics,existing,43
+G0181,AP Music Theory,MUSI,Music,existing,26
+G0182,AP Physics,PHYS,Physics/Astronomy,existing,4
+G0183,AP Physics 1: Algebra-Based,PHYS,Physics/Astronomy,existing,40
+G0184,AP Physics 2: Algebra-Based,PHYS,Physics/Astronomy,existing,40
+G0185,AP Physics B,PHYS,Physics/Astronomy,existing,7
+G0186,AP Physics C: Electricity and Magnetism,PHYS,Physics/Astronomy,existing,39
+G0187,AP Physics C: Mechanics,PHYS,Physics/Astronomy,existing,38
+G0188,AP Precalculus,MATH,Mathematics,existing,35
+G0189,AP Psychology,PSYC,Psychology,existing,45
+G0190,AP Russian Language and Culture,FLNG,Foreign Languages,Exhibits 60+,1
+G0191,AP Seminar,COMM,Communication Studies,existing,7
+G0192,AP Spanish Language and Culture,FLNG,Foreign Languages,existing,70
+G0193,AP Spanish Literature and Culture,FLNG,Foreign Languages,existing,51
+G0194,AP Statistics,MATH,Mathematics,existing,49
+G0195,AP United States Government and Politics,POLS,Political Science,existing,40
+G0196,AP United States History,HIST,History,existing,49
+G0197,AP World History: Modern,HIST,History,existing,68
+G0198,Apparel Construction 1,FASH,Fashion and Related Technologies,existing,1
+G0199,Apparel Construction 1 Lab,FASH,Fashion and Related Technologies,existing,1
+G0201,2D CAD 1,DRAF,Drafting/CADD,existing,1
+G0202,Applications of Digital Audio Workstations,MUSI,Music,existing,1
+G0203,Applied Accounting,BUSI,Business,existing,1
+G0204,Applied Biotechnology 1,BIOL,Biological Sciences,existing,1
+G0205,Applied Business E-Commerce,BUSI,Business,existing,1
+G0206,Applied Color Theory,FASH,Fashion and Related Technologies,existing,1
+G0208,Applied Mathematics for Pharmacology,NRSR,Nursing,existing,1
+G0209,Applied Music,MUSI,Music,existing,4
+G0216,Apprenticeship Boatworks 101 Yacht Propulsion Systems,INDT,Industrial Technology,Exhibits 60+,1
+G0219,Apprenticeship Confined Space Awareness,CNST,Construction Technology,Sam,1
+G0228,Apprenticeship Fundamentals of Construction,CNST,Construction Technology,Exhibits 60+,1
+G0235,Apprenticeship Traffic Control,CNST,Construction Technology,Exhibits 60+,1
+G0236,Apprenticeship Traffic Control Technician,CNST,Construction Technology,Exhibits 60+,1
+G0238,Arboriculture and Urban Forestry,HORT,Ornamental Horticulture,existing,1
+G0239,Arc and Gas Welding,WELD,Welding,existing,4
+G0240,Arc Welding,WELD,Welding,existing,1
+G0241,Archaeology: An Introduction to Prehistory,ANTH,Anthropology,existing,1
+G0242,Architectural Color Rendering Techniques,ARCH,Architecture,existing,1
+G0243,Architectural Design 1,ARCH,Architecture,existing,4
+G0244,Architectural Drafting for Interior Designers,INTD,Interior Design,existing,1
+G0245,Architectural Drawing 1,ARCH,Architecture,existing,2
+G0246,Architecture and Green Design: Implementation Using AutoCAD,DRAF,Drafting/CADD,existing,1
+G0247,Architecture and Green Design: Planning and Construction,DRAF,Drafting/CADD,existing,1
+G0248,Architecture and Green Design: Principles and Practices,INDT,Industrial Technology,existing,1
+G0249,Arduino Fundamentals Certification,ITIS,Computer Information Systems,existing,2
+G0250,Army Child and Youth Services: Child Development,CDEV,Child Development/Early Childhood Education,existing,1
+G0251,Army MOS 31B: Military Police (Skill Levels 30–40),CRIM,Administration of Justice,existing,1
+G0252,Art Appreciation,ARTS,Art,existing,1
+G0253,Art History,ARTH,Art History,Sam,1
+G0254,Art of Graphic Design 1,MULT,Multimedia,existing,2
+G0255,Art of the Ancient Americas,ARTH,Art History,existing,3
+G0256,Artificial Intelligence Portfolio Review,CSIS,Artificial Intelligence,existing,1
+G0257,Artificial Intelligence: Prompt Engineering and AI Systems,CSIS,Artificial Intelligence,existing,1
+G0258,Artificial Light Photography,PHOT,Photography,existing,1
+G0259,"Arts of Africa, Oceania, and Indigenous North America",ARTH,Art History,existing,4
+G0043,ASE A1: Engine Repair | Engine Repair (ASE A1 Standards),AUTO,Automotive Technology,existing,15
+G0044,ASE A2: Automatic Transmission/Transaxle | Automatic Transmission/Transaxle (ASE A2 Standards),AUTO,Automotive Technology,existing,13
+G0045,ASE A3: Manual Drive Train and Axles | Manual Drive Train and Axles (ASE A3 Standards),AUTO,Automotive Technology,existing,11
+G0041,ASE A4: Suspension and Steering | Suspension and Steering (ASE A4 Standards),AUTO,Automotive Technology,existing,13
+G0038,ASE A5: Brakes | Brakes (ASE A5 Standards),AUTO,Automotive Technology,existing,18
+G0042,ASE A6: Electrical/Electronic Systems | Electrical/Electronic Systems (ASE A6 Standards),AUTO,Automotive Technology,existing,21
+G0040,ASE A7: Heating and Air Conditioning | Heating and Air Conditioning (ASE A7 Standards),AUTO,Automotive Technology,existing,13
+G0039,ASE A8: Engine Performance | Engine Performance (ASE A8 Standards),AUTO,Automotive Technology,existing,16
+G0048,ASE A9: Light Vehicle Diesel Engines | Light Vehicle Diesel Engines (ASE A9 Standards),AUTO,Automotive Technology,existing,8
+G0260,ASE Bundle: A6 or T6 + L3,AUTO,Automotive Technology,existing,2
+G0261,ASE C1 or G1: Service Consultant or Auto Maintenance and Light Repair,AUTO,Automotive Technology,existing,2
+G0262,ASE C1: Service Consultant,AUTO,Automotive Technology,existing,1
+G0263,ASE Certificate Bundles: A1 + A6 + A8 + L1,AUTO,Automotive Technology,existing,2
+G0264,ASE Certificate Bundles: A2 + A3,AUTO,Automotive Technology,existing,2
+G0265,ASE Certificate Bundles: A2 + A3 + A6,AUTO,Automotive Technology,existing,3
+G0266,ASE Certificate Bundles: A4 + A5,AUTO,Automotive Technology,existing,1
+G0267,ASE Certificate Bundles: A4 + A5 + A6,AUTO,Automotive Technology,existing,2
+G0268,ASE Certificate Bundles: A6 + A8 + L1,AUTO,Automotive Technology,existing,2
+G0269,ASE Certificate Bundles: A8 + L1,AUTO,Automotive Technology,existing,1
+G0270,ASE Certificate Bundles: A9 + L2,AUTO,Automotive Technology,existing,1
+G0271,ASE Certificate Bundles: G1 with ALI Lift It Right,AUTO,Automotive Technology,existing,1
+G0272,ASE Certificate Bundles: L1 + L2,AUTO,Automotive Technology,existing,1
+G0273,ASE Certificate Bundles: L2 + T6 with Cummins ISX + SP/2 HD,DIES,Diesel Mechanics,existing,2
+G0274,ASE Certificate Bundles: L2 + T8 with SP/2 HD,DIES,Diesel Mechanics,existing,3
+G0275,ASE Certificate Bundles: T2 + T5 + T7 + T8 with MACS/609,DIES,Diesel Mechanics,existing,2
+G0276,ASE Certificate Bundles: T2 + T6 + T8 with Snap-on 604,DIES,Diesel Mechanics,existing,2
+G0277,ASE Certificate Bundles: T2 + T8,DIES,Diesel Mechanics,existing,4
+G0278,ASE Certificate Bundles: T3 + T4 + T5 + T8,DIES,Diesel Mechanics,existing,2
+G0279,ASE Certificate Bundles: T3 + T8 with SP/2 HD,DIES,Diesel Mechanics,existing,2
+G0280,ASE Certificate Bundles: T4 + T8 with SP/2 HD,DIES,Diesel Mechanics,existing,2
+G0281,ASE Certificate Bundles: T5 + T8,DIES,Diesel Mechanics,existing,3
+G0282,ASE Certificate Bundles: T5 + T8 with SP/2 HD,DIES,Diesel Mechanics,existing,2
+G0283,ASE Certificate Bundles: T6 + T8 with Snap-on 604,DIES,Diesel Mechanics,existing,2
+G0284,ASE Certificate Bundles: T7 + T8 with MACS/609,DIES,Diesel Mechanics,existing,2
+G0285,ASE Certification (any A1–A8),AUTO,Automotive Technology,existing,1
+G0286,ASE F1: Alternate Fuels (CNG Light Vehicles),AUTO,Automotive Technology,existing,2
+G0287,ASE G1: Auto Maintenance and Light Repair,AUTO,Automotive Technology,existing,7
+G0047,ASE L1: Advanced Engine Performance Specialist | Advanced Engine Performance Specialist (ASE L1 Standards),AUTO,Automotive Technology,existing,8
+G0046,ASE L3: Light Duty Hybrid/Electric Vehicle Specialist | Light Duty Hybrid/Electric Vehicle Specialist (ASE L3 Standards),AUTO,Automotive Technology,existing,9
+G0288,ASE L4: Advanced Driver Assistance Systems (ADAS) Specialist,AUTO,Automotive Technology,existing,1
+G0289,ASE Master Automobile Technician,AUTO,Automotive Technology,existing,2
+G0290,ASE Master Automobile Technician (A1–A8) or L3,AUTO,Automotive Technology,existing,1
+G0291,ASE Master Medium/Heavy Truck Technician (T1–T8),AUTO,Automotive Technology,existing,1
+G0292,ASE T8: Preventive Maintenance Inspection,DIES,Diesel Mechanics,existing,2
+G0293,ASE xEV: Electrified Vehicle Safety,AUTO,Automotive Technology,existing,1
+G0294,Asian Art History,ARTH,Art History,Exhibits 90+,1
+G0295,ASL Classifiers and Depicting Verbs,SLNA,"Sign Language, American",existing,1
+G0296,ASL Fingerspelling and Numbers,SLNA,"Sign Language, American",existing,1
+G0297,ASME BPVC Section IX Pipe Welder Qualification: GMAW and FCAW,WELD,Welding,existing,1
+G0298,ASME BPVC Section IX Pipe Welder Qualification: GTAW,WELD,Welding,existing,1
+G0299,ASME BPVC Section IX Pipe Welder Qualification: SMAW,WELD,Welding,existing,1
+G0300,ASME BPVC Section IX Welder Qualification: FCAW,WELD,Welding,existing,2
+G0301,ASME BPVC Section IX Welder Qualification: GMAW,WELD,Welding,existing,2
+G0302,ASME BPVC Section IX Welder Qualification: GTAW,WELD,Welding,existing,2
+G0303,ASME BPVC Section IX Welder Qualification: SMAW,WELD,Welding,existing,2
+G0304,ASME GDTP Y14.5 Certification,MACH,Machine Tool Technology,existing,8
+G0305,ASNT Level 1: Infrared and Thermal Testing,AVIA,Aviation,existing,1
+G0306,Aspects of Building and Safety,CBIT,Building Codes and Regulations,existing,1
+G0307,ASPRS GIS Certification,GEOG,Geography,existing,2
+G0308,Assembler Language Programming,COMP,Computer Science,existing,1
+G0309,Astronomy,ASTR,Astronomy,existing,1
+G0310,Athletic Fitness Development,KINE,Kinesiology,existing,1
+G0311,"Athletic Training: Injury Prevention, Evaluation and Care",KINE,Kinesiology,existing,1
+G0312,Audio Technology 1,MUSI,Music,existing,1
+G0313,Automotive Electrical/Electronic Systems (ASE A6 Standards),AUTO,Automotive Technology,existing,2
+G0314,Auto Extrication,FIRE,Fire Technology,existing,1
+G0315,AutoCAD Advanced,ARCH,Architecture,existing,3
+G0316,AutoCAD Beginning,ARCH,Architecture,Exhibits 60+,1
+G0317,Autodesk Certified Associate in CAD for Mechanical Design,ENGR,Engineering,existing,1
+G0318,Autodesk Certified Professional,ARCH,Architecture,Exhibits 60+,1
+G0319,Autodesk Certified User,ARCH,Architecture,Exhibits 60+,1
+G0320,Autodesk Certified User and Professional: AutoCAD,ARCH,Architecture,existing,1
+G0321,Autodesk Certified User and Professional: Revit Architecture,ARCH,Architecture,existing,1
+G0322,Autodesk Revit,ARCH,Architecture,existing,1
+G0323,Automatic Finishing Tools,INDT,Industrial Technology,existing,1
+G0324,Automotive Accident Reconstruction,AUTB,Auto Body Technology,existing,1
+G0325,Automotive Brake Inspection,AUTO,Automotive Technology,existing,1
+G0326,Automotive Collision Analysis,AUTB,Auto Body Technology,existing,1
+G0327,Automotive Collision Investigation,AUTB,Auto Body Technology,existing,1
+G0328,Automotive Collision Repair,AUTB,Auto Body Technology,existing,2
+G0329,Automotive Collision Repair for Non-Majors,AUTB,Auto Body Technology,existing,1
+G0330,Automotive Electrical Schematic Diagnosis,AUTO,Automotive Technology,existing,1
+G0331,Automotive Electrical Systems,AUTO,Automotive Technology,existing,1
+G0332,Automotive Electrical Systems Advanced,AUTO,Automotive Technology,existing,2
+G0333,Automotive Electronics,AUTO,Automotive Technology,existing,1
+G0334,Automotive Fuel Injection,AUTO,Automotive Technology,existing,1
+G0335,Automotive Fuel Systems,AUTO,Automotive Technology,existing,1
+G0336,"Automotive Fuel, Ignition, and Emission Control Systems",AUTO,Automotive Technology,existing,1
+G0337,Automotive Lubrication Service,AUTO,Automotive Technology,existing,1
+G0338,Automotive Maintenance and Light Repair,AUTO,Automotive Technology,existing,3
+G0339,Automotive Mechanics,AUTO,Automotive Technology,existing,1
+G0340,Automotive Principles,AUTO,Automotive Technology,existing,1
+G0341,Automotive Refinishing 1 Intermediate,AUTB,Auto Body Technology,existing,1
+G0342,Automotive Refinishing 2 Intermediate,AUTB,Auto Body Technology,existing,1
+G0343,Automotive Refinishing Applications,AUTB,Auto Body Technology,existing,1
+G0344,Automotive Refinishing Materials and Equipment,AUTB,Auto Body Technology,existing,1
+G0345,Automotive Repair Fraud,AUTB,Auto Body Technology,existing,1
+G0346,Automotive Service and Repair,AUTO,Automotive Technology,existing,1
+G0347,Automotive Specified Diagnostic and Repair,AUTO,Automotive Technology,existing,3
+G0348,"Automotive Suspension, Steering and Alignment Systems",AUTO,Automotive Technology,existing,1
+G0349,"Automotive Suspension, Steering and Alignment Systems",AUTO,Automotive Technology,existing,1
+G0350,Automotive System,AUTO,Automotive Technology,existing,1
+G0351,Introduction to Automotive Technology,AUTO,Automotive Technology,existing,1
+G0352,Introduction to Automotive Technology Lab,AUTO,Automotive Technology,existing,1
+G0353,Automotive Technology Apprenticeship,AUTO,Automotive Technology,existing,1
+G0354,Automotive Technology Internship,AUTO,Automotive Technology,existing,1
+G0355,Automotive Technology Maintenance and Light Repair (MLR),AUTO,Automotive Technology,existing,1
+G0356,Automotive Tire Service,AUTO,Automotive Technology,existing,1
+G0357,"Automotive Welding, Cutting, and Modification",WELD,Welding,existing,1
+G0358,Automotive Wheel Alignment,AUTO,Automotive Technology,existing,1
+G0359,AWS B2.2/B2.2M Brazing Performance Welder Qualification,WELD,Welding,Sam,1
+G0360,AWS Certified Cloud Practitioner,ITIS,Computer Information Systems,existing,6
+G0361,AWS Certified Developer: Associate,ITIS,Computer Information Systems,existing,1
+G0362,AWS Certified Solutions Architect: Associate,ITIS,Computer Information Systems,existing,2
+G0363,AWS CloudOps Engineer - Associate,ITIS,Computer Information Systems,existing,5
+G0364,AWS D1.1 FCAW Qualified Welder,WELD,Welding,existing,2
+G0365,AWS D1.1 SMAW Qualified Welder,WELD,Welding,existing,2
+G0366,AWS D1.1 Structural Welder Qualification,WELD,Welding,existing,1
+G0367,AWS D1.1 Structural Welding Certification: FCAW (E71T-8),WELD,Welding,existing,1
+G0368,AWS D1.1 Structural Welding Certification: SMAW (E7018),WELD,Welding,existing,1
+G0369,AWS D1.3 GMAW Qualified Welder,WELD,Welding,existing,2
+G0370,AWS D1.5 SMAW Qualified Welder,WELD,Welding,existing,2
+G0371,AWS D1.8 FCAW Qualified Welder,WELD,Welding,existing,2
+G0372,AWS D17.1 GTAW Qualified Welder,WELD,Welding,existing,2
+G0373,AWS D9.1 GMAW Qualified Welder,WELD,Welding,existing,2
+G0374,AWS Welder Qualification: D1.1/D1.3/D17.1,WELD,Welding,existing,1
+G0375,Backflow Prevention Devices,ENVS,Environmental Technologies,existing,1
+G0376,Baking and Pastry,CULN,Culinary Arts/Food Technology,existing,2
+G0377,BAR Specified Diagnostic and Level 2 Technician,AUTO,Automotive Technology,existing,1
+G0378,Barbering License (California),COSM,Cosmetology,existing,1
+G0379,Basic Arrhythmias,HLTH,Health,existing,1
+G0380,Basic Automotive Systems,AUTO,Automotive Technology,existing,1
+G0381,Basic Automotive Refinishing,AUTB,Auto Body Technology,existing,1
+G0382,Basic Automotive Systems,AUTO,Automotive Technology,existing,3
+G0383,Basic Baking and Pastry,CULN,Culinary Arts/Food Technology,existing,1
+G0384,Basic Business Communication Technology,BSOT,Office Technologies,existing,1
+G0385,Basic Commercial Framing,CARP,Carpentry,existing,1
+G0386,Basic Computer Keyboarding,CULN,Culinary Arts/Food Technology,existing,2
+G0387,Basic Construction Principles,CNST,Construction Technology,existing,1
+G0388,Basic Correctional Officer Academy,CRIM,Administration of Justice,existing,6
+G0389,Basic DC Electronics,ELET,Electronics,existing,2
+G0390,Basic DC Electronics Laboratory,ELET,Electronics,existing,1
+G0391,Basic Dental Sciences,DENT,Dental Technology,existing,1
+G0392,Basic Digital Photography,ARTS,Art,existing,2
+G0393,Basic ECG and Dysrhythmia Interpretation,HLTH,Health,existing,1
+G0394,Basic ECG Interpretation and Introduction to Cardiac Care,EMST,Emergency Medical Technologies,existing,1
+G0395,Basic Electric Arc Welding,WELD,Welding,existing,1
+G0396,Basic Electricity,ELCT,Electronic Technology,existing,1
+G0397,Basic Electricity for Airframe and Powerplant,AVIA,Aviation,existing,1
+G0398,Basic Escrow Procedures,BUSI,Business,existing,1
+G0399,Basic Film Production,FTVE,Film and Media Studies,existing,1
+G0400,Basic Food Preparation,CULN,Culinary Arts/Food Technology,existing,1
+G0402,Basic Hand Finishing,INDT,Industrial Technology,existing,1
+G0403,Basic Lathing,INDT,Industrial Technology,existing,1
+G0404,Basic Life Support (BLS) Certification,KINE,Kinesiology,existing,1
+G0405,Basic Machine Tool Operation,MACH,Machine Tool Technology,existing,1
+G0406,Basic Machining Concepts and Operations,MACH,Machine Tool Technology,existing,1
+G0408,Basic Medical Terminology,EMST,Emergency Medical Technologies,existing,2
+G0409,Basic Metal Framing,CARP,Carpentry,existing,1
+G0410,Basic Military Police,CRIM,Administration of Justice,existing,5
+G0411,Basic Military Training,KINE,Kinesiology,existing,6
+G0412,Basic Musicianship,MUSI,Music,existing,1
+G0413,Basic Pharmacology,NRSR,Nursing,existing,1
+G0414,Basic Plant Operations: Wastewater Treatment,ENVS,Environmental Technologies,existing,1
+G0415,Basic Plant Operations: Water Treatment,ENVS,Environmental Technologies,existing,1
+G0416,Basic Power Saw Safety,FIRE,Fire Technology,existing,1
+G0417,Basic Principles of Machine Technology,MACH,Machine Tool Technology,existing,1
+G0418,Basic Refrigeration and AC Lab,CDEV,Child Development/Early Childhood Education,existing,1
+G0419,Basic Refrigeration and Air Conditioning Laboratory,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G0420,Basic Refrigeration and Air Conditioning Theory,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G0421,Basic Residential Construction,CNST,Construction Technology,existing,1
+G0422,Basic Roof Framing,CARP,Carpentry,existing,1
+G0423,Basic Spreadsheet Calculations,BSOT,Office Technologies,existing,1
+G0424,Basic Stairs,CARP,Carpentry,existing,1
+G0425,Basic Wall Framing,CARP,Carpentry,existing,1
+G0426,Basic Welding for Allied Fields,WELD,Welding,existing,1
+G0427,Basic Wildland Firefighter (S-130/S-190 Bundle),FIRE,Fire Technology,existing,1
+G0428,Beam and Deck Forming,CARP,Carpentry,existing,1
+G0429,Beginning Arc Welding,WELD,Welding,existing,1
+G0430,Beginning Automotive Collision Repair 1,AUTB,Auto Body Technology,existing,1
+G0431,Beginning Automotive Collision Repair 2,AUTB,Auto Body Technology,existing,1
+G0432,Beginning Automotive Painting 1,AUTB,Auto Body Technology,existing,1
+G0433,Beginning Automotive Painting 2,AUTB,Auto Body Technology,existing,1
+G0434,Beginning Grammar for Reading and Writing,ESOL,English as a Second Language,existing,1
+G0435,Beginning Reading and Writing,ESOL,English as a Second Language,existing,2
+G0436,Beginning/Intermediate Jazz Dance,DANC,Dance,existing,2
+G0437,Behavioral Health and Cancer Awareness 2A First-Level Supervisor,FIRE,Fire Technology,existing,1
+G0438,Berry Production Intermediate,HORT,Ornamental Horticulture,existing,1
+G0439,Beverage Management,CULN,Culinary Arts/Food Technology,existing,1
+G0440,BIM and Sustainable Design Strategies 1,INDT,Industrial Technology,existing,1
+G0441,Biocom Institute Technician Certification (BioTC),BIOT,Biotechnology,existing,1
+G0442,Biodynamic Farmer Development Year Certificate,HORT,Ornamental Horticulture,existing,1
+G0443,Biodynamic Farmer Foundation Year Certificate,HORT,Ornamental Horticulture,Exhibits 60+,1
+G0444,Biology and Human Anatomy and Physiology Honors,BIOT,Biotechnology,existing,1
+G0445,"Biology, Human Anatomy and Physiology",BIOT,Biotechnology,existing,1
+G0446,Bioscience Practicum Research,BIOL,Biological Sciences,existing,1
+G0447,Biotechnology 1,BIOT,Biotechnology,existing,1
+G0448,Biotechnology Intermediate,BIOT,Biotechnology,existing,1
+G0449,Biotechnology: Cell Culture,BIOT,Biotechnology,existing,1
+G0450,Biotechnology: Quality Control,BIOT,Biotechnology,existing,1
+G0451,Blueprint Reading 1,CNST,Construction Technology,existing,2
+G0452,Blueprint Reading 1,DRAF,Drafting/CADD,existing,1
+G0453,Blueprint Reading for Electricians,ELEC,Electricity,existing,1
+G0454,Boatworks 101 Yacht Electrical Systems,INDT,Industrial Technology,existing,2
+G0455,Boatworks 101: Yacht Propulsion Systems,INDT,Industrial Technology,existing,1
+G0456,Bookkeeping,BUSI,Business,existing,1
+G0457,Bookkeeping-Accounting,BUSI,Business,existing,1
+G0458,Boot Camp Workout,KINE,Kinesiology,existing,1
+G0459,Brazing and Motor Technology,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G0460,Bridge Construction,CARP,Carpentry,existing,1
+G0461,Bridge Falsework,CARP,Carpentry,existing,1
+G0462,Broadcasting and Podcasting,JOUR,Journalism,existing,1
+G0463,Building Automation System (BAS) Certification: Manufacturer and Vendor,MANU,Manufacturing Technology,Sam,1
+G0464,Building Codes for Residential Construct,CNST,Construction Technology,existing,1
+G0465,Building Construction for Fire Protection,FIRE,Fire Technology,existing,10
+G0467,Bus Operator,TRNS,Transportation,existing,1
+G0468,Business Calculus,MATH,Mathematics,existing,1
+G0469,Business Communication,BUSI,Business,existing,5
+G0470,Business Document Production,HTEC,Health Care Ancillaries,existing,1
+G0471,Business English,BSOT,Office Technologies,existing,1
+G0472,Business Ethics Intermediate,BUSI,Business,existing,1
+G0473,Business Financial Plan,BUSI,Business,existing,1
+G0474,Business Law,BUSI,Business,existing,3
+G0475,Business Management Advanced,BUSI,Business,existing,1
+G0476,Business Mathematics,BUSI,Business,existing,2
+G0477,Business Statistics,MATH,Mathematics,existing,2
+G0478,C Programming Language Certified Associate (CLA),ITIS,Computer Information Systems,existing,1
+G0479,C++ Certified Associate Programmer (CPA),ITIS,Computer Information Systems,existing,1
+G0480,C++ Programming,COMP,Computer Science,existing,1
+G0481,C++ Programming 2,COMP,Computer Science,existing,1
+G0482,C-10 Electrical Contractor,CNST,Construction Technology,existing,1
+G0483,"C-20 Warm-Air Heating, Ventilating and Air-Conditioning Contractor",HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G0484,C-29 Masonry Contractor,CNST,Construction Technology,existing,1
+G0485,C-36 Plumbing Contractor,CNST,Construction Technology,existing,1
+G0486,C-38 Refrigeration Contractor,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G0488,C-46 Solar Contractor,CNST,Construction Technology,existing,1
+G0489,C-47 General Manufactured Housing Contractor,CNST,Construction Technology,existing,1
+G0490,C-5 Framing and Rough Carpentry Contractor,CNST,Construction Technology,existing,1
+G0491,"C-6 Cabinet, Millwork and Finish Carpentry Contractor",CNST,Construction Technology,existing,1
+G0492,C-8 Concrete Contractor,CNST,Construction Technology,existing,1
+G0493,Cabinet Installation,CARP,Carpentry,existing,1
+G0494,Cabinet Millwork and Assembly,CARP,Carpentry,existing,1
+G0495,CAD Drawing and Modeling,ARCH,Architecture,existing,1
+G0496,CAD for Fabrication,DRAF,Drafting/CADD,existing,1
+G0497,"CAD, Rendering and Animation Advanced",DRAF,Drafting/CADD,existing,1
+G0498,CAD/CAM Engineering,DRAF,Drafting/CADD,Exhibits 60+,1
+G0500,CAL FIRE Basic Firefighter Training (219-hour),FIRE,Fire Technology,Exhibits 60+,1
+G0501,CAL-OSHA 30-Hour Construction Industry Training for Electrical and Electronics Technology,ELCT,Electronic Technology,existing,1
+G0502,Calculations in Water and Wastewater Technology,BIOL,Biological Sciences,existing,2
+G0503,Calculus 1,MATH,Mathematics,existing,1
+G0504,Calculus 1 With Analytic Geometry,MATH,Mathematics,existing,1
+G0505,Calculus 2,MATH,Mathematics,existing,4
+G0506,Calculus 2 With Analytic Geometry,MATH,Mathematics,existing,1
+G0507,Calculus for Business and Social Science,MATH,Mathematics,existing,1
+G0508,Calculus-Based Physics for Scientists and Engineers: ABC,PHYS,Physics/Astronomy,existing,1
+G0509,California BAR Smog Check Inspector and Repair Technician License,AUTO,Automotive Technology,existing,2
+G0510,California Building Code Certification,CBIT,Building Codes and Regulations,Exhibits 60+,1
+G0511,California Certified Public Accountant (CPA) License,BUSI,Business,existing,1
+G0512,California Pharmacy Technician License,PHMT,Pharmacy Technology,existing,1
+G0513,California Real Estate Appraiser License,REAL,Real Estate,existing,1
+G0514,California Real Estate Broker License,REAL,Real Estate,existing,4
+G0515,California Real Estate Salesperson License,REAL,Real Estate,existing,5
+G0516,California Smog Check Inspector License,AUTO,Automotive Technology,existing,1
+G0517,California Smog Check Repair Technician License,AUTO,Automotive Technology,existing,1
+G0518,California State Bar Membership,REAL,Real Estate,existing,1
+G0519,California State Energy Regulations for Residential Buildings,CBIT,Building Codes and Regulations,existing,1
+G0520,California State Fire Officer Certification,FIRE,Fire Technology,existing,1
+G0522,California Wines,CULN,Culinary Arts/Food Technology,existing,1
+G0523,Candidate Physical Ability Test (CPAT),FIRE,Fire Technology,existing,2
+G0524,Capstone Seminar in Biomanufacturing Quality,BIOT,Biotechnology,existing,1
+G0525,Care and Prevention of Athletic Injuries,KINE,Kinesiology,existing,1
+G0526,Career Exploration in Criminal Justice,CRIM,Administration of Justice,Exhibits 60+,1
+G0527,Careers,AGRI,Agriculture,Sam,1
+G0528,Carpenters Apprenticeship: Acoustical Installer,CARP,Carpentry,Sam,1
+G0529,Carpenters Apprenticeship: Acoustical Installer Year 1,CARP,Carpentry,Sam,1
+G0530,Carpenters Apprenticeship: Acoustical Installer Year 2,CARP,Carpentry,Sam,1
+G0531,Carpenters Apprenticeship: Acoustical Installer Year 3,CARP,Carpentry,Sam,1
+G0532,Carpenters Apprenticeship: Acoustical Installer Year 4,CARP,Carpentry,Sam,1
+G0533,Carpenters Apprenticeship: Acoustical Journeyperson,CARP,Carpentry,Sam,1
+G0534,Carpenters Apprenticeship: Cabinetmaker,CARP,Carpentry,Sam,2
+G0535,Carpenters Apprenticeship: Cabinetmaker Year 1,CARP,Carpentry,Sam,1
+G0536,Carpenters Apprenticeship: Cabinetmaker Year 2,CARP,Carpentry,Sam,1
+G0537,Carpenters Apprenticeship: Cabinetmaker Year 3,CARP,Carpentry,Sam,1
+G0538,Carpenters Apprenticeship: Cabinetmaker Year 4,CARP,Carpentry,Sam,1
+G0539,Carpenters Apprenticeship: Carpenter,CARP,Carpentry,Sam,1
+G0540,Carpenters Apprenticeship: Carpenter Journeyperson,CARP,Carpentry,Sam,1
+G0541,Carpenters Apprenticeship: Carpenter Year 1,CARP,Carpentry,Sam,1
+G0542,Carpenters Apprenticeship: Carpenter Year 2,CARP,Carpentry,Sam,1
+G0543,Carpenters Apprenticeship: Carpenter Year 3,CARP,Carpentry,Sam,1
+G0544,Carpenters Apprenticeship: Carpenter Year 4,CARP,Carpentry,Sam,1
+G0545,Carpenters Apprenticeship: Drywall and Lather Journeyperson,CARP,Carpentry,Sam,1
+G0546,Carpenters Apprenticeship: Drywall and Lather Year 1,CARP,Carpentry,Sam,1
+G0547,Carpenters Apprenticeship: Drywall and Lather Year 2,CARP,Carpentry,Sam,1
+G0548,Carpenters Apprenticeship: Drywall and Lather Year 3,CARP,Carpentry,Sam,1
+G0549,Carpenters Apprenticeship: Drywall and Lather Year 4,CARP,Carpentry,Sam,1
+G0550,Carpenters Apprenticeship: Drywall Applicator,CARP,Carpentry,Sam,1
+G0551,Carpenters Apprenticeship: Hardwood Floor Layer,CARP,Carpentry,Sam,1
+G0552,Carpenters Apprenticeship: Hardwood Floor Layer Journeyperson,CARP,Carpentry,Sam,1
+G0553,Carpenters Apprenticeship: Hardwood Floor Layer Level 1,CARP,Carpentry,Sam,1
+G0554,Carpenters Apprenticeship: Hardwood Floor Layer Level 2,CARP,Carpentry,Sam,1
+G0555,Carpenters Apprenticeship: Hardwood Floor Layer Level 3,CARP,Carpentry,Sam,1
+G0556,Carpenters Apprenticeship: Insulation Installer Year 1,CARP,Carpentry,Sam,1
+G0557,Carpenters Apprenticeship: Insulation Installer Year 2,CARP,Carpentry,Sam,1
+G0558,Carpenters Apprenticeship: Insulation Installer Year Journeyperson,CARP,Carpentry,Sam,1
+G0559,Carpenters Apprenticeship: Insulator,CARP,Carpentry,Sam,1
+G0560,Carpenters Apprenticeship: Millwright,CARP,Carpentry,Sam,2
+G0561,Carpenters Apprenticeship: Millwright Year 1,CARP,Carpentry,Sam,1
+G0562,Carpenters Apprenticeship: Millwright Year 2,CARP,Carpentry,Sam,1
+G0563,Carpenters Apprenticeship: Millwright Year 3,CARP,Carpentry,Sam,1
+G0564,Carpenters Apprenticeship: Millwright Year 4,CARP,Carpentry,Sam,1
+G0565,Carpenters Apprenticeship: Modular Installer,CARP,Carpentry,Sam,2
+G0566,Carpenters Apprenticeship: Modular System Installer Year 1,CARP,Carpentry,Sam,1
+G0567,Carpenters Apprenticeship: Pile Driver,CARP,Carpentry,Sam,2
+G0568,Carpenters Apprenticeship: Pile Driver Year 1,CARP,Carpentry,Sam,1
+G0569,Carpenters Apprenticeship: Pile Driver Year 2,CARP,Carpentry,Sam,1
+G0570,Carpenters Apprenticeship: Pile Driver Year 3,CARP,Carpentry,Sam,1
+G0571,Carpenters Apprenticeship: Pile Driver Year 4,CARP,Carpentry,Sam,1
+G0572,Carpenters Apprenticeship: Scaffold Erector,CARP,Carpentry,Sam,1
+G0573,Carpenters Apprenticeship: Scaffold Erector Journeyperson,CARP,Carpentry,Sam,1
+G0574,Carpenters Apprenticeship: Scaffold Erector Year 1,CARP,Carpentry,Sam,1
+G0575,Carpenters Apprenticeship: Scaffold Erector Year 2,CARP,Carpentry,Sam,1
+G0576,Carpenters Apprenticeship: Scaffold Erector Year 3,CARP,Carpentry,Sam,1
+G0577,Carpenters Apprenticeship: Scaffold Erector Year 4,CARP,Carpentry,Sam,1
+G0578,Carpenters Apprenticeship: Shingler,CARP,Carpentry,Sam,1
+G0579,Carpenters Apprenticeship: Shingler Journeyperson,CARP,Carpentry,Sam,1
+G0580,Carpenters Training Committee for Northern California Apprenticeship: CARP 707,CARP,Carpentry,Sam,1
+G0581,Carpenters Training Committee for Northern California Apprenticeship: CARP 710,CARP,Carpentry,Sam,1
+G0582,Carpenters Training Committee for Northern California Apprenticeship: CARP 713,CARP,Carpentry,Sam,1
+G0583,Carpentry General Carpenter Journeyman Certificate,CARP,Carpentry,Sam,2
+G0584,Carpentry: General Certificate of Achievement,CARP,Carpentry,Sam,1
+G0585,Catering and Production Cooking,CULN,Culinary Arts/Food Technology,existing,1
+G0586,CCDET Clean Truck-Check and HD Safety and Pollution Certifications,DIES,Diesel Mechanics,existing,2
+G0587,CCNA Cybersecurity,ITIS,Computer Information Systems,existing,3
+G0588,Ceiling and Soffit Finishing,CNST,Construction Technology,Sam,1
+G0589,Cell and Molecular Biology,BIOL,Biological Sciences,existing,1
+G0590,Center for Financial Training (CFT): Human Relations,MGMT,Management,existing,1
+G0591,Center for Financial Training (CFT): Human Resources Management,MGMT,Management,existing,1
+G0592,Center for Financial Training (CFT): Management,BUSI,Business,existing,1
+G0593,Center for Financial Training (CFT): Marketing,MRKT,Marketing,existing,1
+G0594,Center for Financial Training (CFT): Supervision,MGMT,Management,existing,1
+G0595,Certification for Welders,WELD,Welding,existing,1
+G0596,Certified Associate in Project Management (CAPM),BUSI,Business,Sam,1
+G0600,Certified Dietary Manager (CDM),DTTC,Dietetic Technician,Sam,1
+G0601,Certified Ethical Hacker (CEH),ITIS,Computer Information Systems,existing,5
+G0604,Certified Information Security Manager (CISM),ITIS,Computer Information Systems,existing,1
+G0605,Certified Information Systems Auditor (CISA),ITIS,Computer Information Systems,existing,1
+G0606,Certified Information Systems Security Professional (CISSP),ITIS,Computer Information Systems,existing,1
+G0608,Certified Occupational Therapy Assistant (COTA),OCTA,Occupational Therapy Assisting,existing,1
+G0609,Certified Payroll Professional (CPP),BUSI,Business,existing,2
+G0610,Certified Pharmacy Technician (CPhT),PHMT,Pharmacy Technology,existing,1
+G0611,Certified SOLIDWORKS Associate (CSWA),DRAF,Drafting/CADD,existing,2
+G0612,Certified Strength and Conditioning Specialist (CSCS),KINE,Kinesiology,existing,1
+G0613,Chamber Choir,MUSI,Music,existing,1
+G0614,Chef Ann Foundation Pre-Apprenticeship,CULN,Culinary Arts/Food Technology,existing,1
+G0615,Chief Fire Officer 3A: Human Resource Management,FIRE,Fire Technology,existing,1
+G0616,Chief Fire Officer 3B: Budget and Fiscal Responsibilities,FIRE,Fire Technology,existing,1
+G0617,Chief Fire Officer 3C: General Administrative Functions,FIRE,Fire Technology,existing,1
+G0618,Chief Fire Officer 3D: Emergency Service Delivery Responsibilities,FIRE,Fire Technology,existing,1
+G0619,Child Development,CDEV,Child Development/Early Childhood Education,existing,3
+G0620,Child Development Associate (CDA) Credential,CDEV,Child Development/Early Childhood Education,existing,3
+G0621,Child Development Center Practicum,CDEV,Child Development/Early Childhood Education,existing,4
+G0622,Child Development Intermediate,CDEV,Child Development/Early Childhood Education,existing,3
+G0623,Child Family and Community,CDEV,Child Development/Early Childhood Education,existing,1
+G0624,Choreography,DANC,Dance,existing,1
+G0625,Choreography 2,DANC,Dance,existing,1
+G0626,"Cisco CCNA3/3 Enterprise Networking, Security, and Automation v7.0 (ENSA)",ITIS,Computer Information Systems,existing,1
+G0627,Cisco Certified Network Associate (CCNA),ITIS,Computer Information Systems,existing,17
+G0628,Cisco Certified Network Associate Wireless (CCNA Wireless),ITIS,Computer Information Systems,existing,1
+G0629,Cisco Certified Network Professional (CCNP) Security,ITIS,Computer Information Systems,existing,1
+G0630,Cisco IT Essentials,ITIS,Computer Information Systems,existing,1
+G0631,Cisco Networking Academy: Networking Essentials,ITIS,Computer Information Systems,Exhibits 60+,1
+G0632,Class A Contractor License,CNST,Construction Technology,existing,1
+G0633,Class B Contractor License,CNST,Construction Technology,existing,1
+G0634,Class B-2 Contractor License,CNST,Construction Technology,existing,1
+G0635,Class Piano 1,MUSI,Music,existing,2
+G0636,Class Piano 2,MUSI,Music,existing,1
+G0637,Class Piano: Beginning 2,MUSI,Music,Exhibits 60+,1
+G0638,CLEP American Government,COMM,Communication Studies,existing,54
+G0639,CLEP American Literature,COMM,Communication Studies,existing,52
+G0640,CLEP Analyzing and Interpreting Literature,ENGL,English,existing,51
+G0641,CLEP Biology,BIOL,Biological Sciences,existing,51
+G0642,CLEP Calculus,MATH,Mathematics,existing,54
+G0643,CLEP Chemistry,CHEM,Chemistry,existing,49
+G0644,CLEP College Algebra,COMM,Communication Studies,existing,49
+G0645,CLEP College Algebra-Trigonometry,COMM,Communication Studies,existing,45
+G0646,CLEP College Composition,ENGL,English,existing,5
+G0647,CLEP College Mathematics,MATH,Mathematics,existing,8
+G0648,CLEP English Literature,COMM,Communication Studies,existing,25
+G0649,CLEP Financial Accounting,COMM,Communication Studies,existing,11
+G0650,CLEP French Language,COMM,Communication Studies,existing,59
+G0651,CLEP German Language,COMM,Communication Studies,existing,60
+G0652,CLEP History of the United States 1,COMM,Communication Studies,existing,55
+G0653,CLEP History of the United States 2,COMM,Communication Studies,existing,52
+G0654,CLEP Human Growth and Development,PSYC,Psychology,existing,47
+G0655,CLEP Humanities,COMM,Communication Studies,existing,49
+G0656,CLEP Information Systems,ITIS,Computer Information Systems,existing,9
+G0657,CLEP Introduction to Educational Psychology,COMM,Communication Studies,existing,6
+G0658,CLEP Introductory Business Law,COMM,Communication Studies,existing,13
+G0659,CLEP Introductory Psychology,PSYC,Psychology,existing,50
+G0660,CLEP Introductory Sociology,SOCI,Sociology,existing,51
+G0661,CLEP Natural Sciences,COMM,Communication Studies,existing,48
+G0662,CLEP Precalculus,COMM,Communication Studies,existing,51
+G0663,CLEP Principles of Macroeconomics,ECON,Economics,existing,53
+G0664,CLEP Principles of Management,BUSI,Business,existing,13
+G0665,CLEP Principles of Marketing,BUSI,Business,existing,13
+G0666,CLEP Principles of Microeconomics,ECON,Economics,existing,50
+G0667,CLEP Social Sciences and History,ANTH,Anthropology,existing,4
+G0668,CLEP Spanish Language,FLNG,Foreign Languages,existing,61
+G0669,CLEP Spanish with Writing,COMM,Communication Studies,existing,40
+G0670,CLEP Trigonometry,COMM,Communication Studies,existing,18
+G0671,CLEP Western Civilization 1,COMM,Communication Studies,existing,61
+G0672,CLEP Western Civilization 2,COMM,Communication Studies,existing,54
+G0673,Clinical Counseling Laws and Ethics,COUN,Counseling,existing,1
+G0674,Clinical Embalming,MORT,Mortuary Science,existing,1
+G0675,Clinical Experience in Sports Medicine 1,KINE,Kinesiology,existing,1
+G0676,Clinical Nursing Skills,NRSR,Nursing,existing,1
+G0678,Clinical Skills Transition LVN to RN,NRSR,Nursing,existing,1
+G0679,Clothing Construction 1,FASH,Fashion and Related Technologies,existing,1
+G0680,Clothing Construction 2,FASH,Fashion and Related Technologies,existing,1
+G0681,Cloud Implementation and Security,ITIS,Computer Information Systems,existing,1
+G0682,CLP: C Certified Professional Programmer,ITIS,Computer Information Systems,existing,1
+G0683,CNC Lathe Programming,MACH,Machine Tool Technology,existing,1
+G0684,CNC Machine Set-Up and Operation,MANU,Manufacturing Technology,existing,1
+G0685,CNC Mill Programming,MACH,Machine Tool Technology,existing,1
+G0687,CNC Program Writing,MACH,Machine Tool Technology,Sam,1
+G0689,College Algebra,MATH,Mathematics,existing,4
+G0690,College Algebra for Liberal Arts,MATH,Mathematics,existing,1
+G0691,College and Matrix Algebra,MATH,Mathematics,existing,1
+G0692,College Mathematics,MATH,Mathematics,existing,1
+G0693,College Reading - Comprehension,READ,Reading,existing,1
+G0694,Color Field Photography,PHOT,Photography,existing,1
+G0695,Combined Processes 1,PHOT,Photography,existing,1
+G0696,Commercial and Industrial Wiring,ELET,Electronics,existing,2
+G0697,Commercial Baking Advanced,CULN,Culinary Arts/Food Technology,existing,1
+G0699,Commercial Driver's License (CDL) Permit,TRNS,Transportation,existing,1
+G0700,Commercial Electrical Apprenticeship,ELEC,Electricity,Sam,2
+G0701,Commercial Floor Framing,CARP,Carpentry,existing,1
+G0703,Commercial Pilot 1 Flight Lab,AVIA,Aviation,existing,1
+G0704,Commercial Pilot 2 Flight Lab,AVIA,Aviation,existing,1
+G0705,Commercial Pilot Ground School,AVIA,Aviation,existing,1
+G0706,Commercial Refrigeration,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G0707,Commercial Refrigeration Applications,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G0708,Commercial Refrigeration Systems,HVAC,"Air Conditioning, Refrigeration, Heating",Exhibits 60+,1
+G0709,Commercial Roof Framing,CARP,Carpentry,existing,1
+G0710,Communication and Ethics In Law Enforcement,CRIM,Administration of Justice,existing,1
+G0711,Communications in Criminal Justice,CRIM,Administration of Justice,existing,2
+G0712,Communications Systems,ELEC,Electricity,existing,1
+G0713,Community and Human Relations,CRIM,Administration of Justice,existing,1
+G0714,Community and the Justice System,CRIM,Administration of Justice,existing,13
+G0715,Community Health Worker Certificate,HLTH,Health,existing,1
+G0716,Community Health Worker Skills,HLTH,Health,existing,1
+G0717,Community Relations,CRIM,Administration of Justice,existing,1
+G0718,Community Relations for Building Personnel,CBIT,Building Codes and Regulations,existing,1
+G0719,CompTIA A+,ITIS,Computer Information Systems,existing,20
+G0720,CompTIA Certification (unspecified),ITIS,Computer Information Systems,existing,2
+G0721,CompTIA Cloud Essentials+,ITIS,Computer Information Systems,existing,3
+G0722,CompTIA Cloud+,ITIS,Computer Information Systems,existing,5
+G0723,CompTIA CySA+,ITIS,Computer Information Systems,existing,4
+G0724,CompTIA IT Fundamentals (ITF+),ITIS,Computer Information Systems,existing,2
+G0725,CompTIA Linux+,ITIS,Computer Information Systems,existing,7
+G0726,CompTIA Network+,ITIS,Computer Information Systems,existing,16
+G0727,CompTIA PenTest+,ITIS,Computer Information Systems,existing,3
+G0728,CompTIA Project+,ITIS,Computer Information Systems,existing,2
+G0729,CompTIA Security+,ITIS,Computer Information Systems,existing,11
+G0730,CompTIA Server+,ITIS,Computer Information Systems,existing,4
+G0731,CompTIA Tech+,ITIS,Computer Information Systems,existing,4
+G0732,Computer Accounting for Small Businesses,BUSI,Business,existing,1
+G0733,Computer Aided Manufacturing: Mastercam,MANU,Manufacturing Technology,existing,1
+G0734,Computer Architecture and Organization,COMP,Computer Science,existing,1
+G0735,Computer Basics,BSOT,Office Technologies,existing,2
+G0736,Computer Business Applications for Windows,ITIS,Computer Information Systems,existing,1
+G0737,Computer Concepts and Information Systems,COMP,Computer Science,existing,1
+G0738,Computer Document Processing 1,BSOT,Office Technologies,existing,1
+G0739,Computer Forensics Fundamentals,ITIS,Computer Information Systems,existing,1
+G0740,Computer Hacking Forensic Investigator (CHFI),ITIS,Computer Information Systems,existing,1
+G0741,"Computer Information Systems, Computer Concepts, Information Technology Concepts",ITIS,Computer Information Systems,existing,1
+G0742,Computer Integrated Manufacturing,ENGT,Engineering Technology,existing,3
+G0743,Computer Keyboarding,BSOT,Office Technologies,existing,7
+G0744,Computer Keyboarding Beginning,BSOT,Office Technologies,existing,1
+G0745,Computer Literacy,ITIS,Computer Information Systems,existing,3
+G0746,Computer Network Fundamentals,ITIS,Computer Information Systems,existing,2
+G0747,Computer Network Fundamentals,ITIS,Computer Information Systems,existing,1
+G0748,Computer Simulation and Troubleshooting,ELEC,Electricity,existing,1
+G0749,Computer-Aided Design and Drafting Intermediate,DRAF,Drafting/CADD,existing,1
+G0750,Computer-Aided Drafting 2,DRAF,Drafting/CADD,Exhibits 60+,1
+G0751,Computerized Accounting,BUSI,Business,existing,2
+G0752,"Concealed, Glue-Up, and Staple-Up Ceiling Systems",INDT,Industrial Technology,existing,1
+G0753,Concept Art and Design for Entertainment Media,GFCD,Graphic Arts,Sam,1
+G0754,Concepts of Criminal Law,CRIM,Administration of Justice,existing,14
+G0755,Concrete Slabs and Footings,CARP,Carpentry,existing,1
+G0756,Concurrent Support for BSTEM Mathematics,MATH,Mathematics,existing,1
+G0757,Concurrent Support for SLAM Mathematics,MATH,Mathematics,existing,1
+G0758,Confined Space Awareness,FIRE,Fire Technology,existing,1
+G0759,Confined Space Rescue Awareness,FIRE,Fire Technology,existing,1
+G0760,Confined Space Rescue Operations and Technician,FIRE,Fire Technology,existing,1
+G0761,Confined Space Rescue Technician,FIRE,Fire Technology,existing,1
+G0762,Confocal Microscopy and Research Design,BIOL,Biological Sciences,existing,1
+G0763,Construction Apprenticeship,CNST,Construction Technology,Exhibits 60+,3
+G0764,Construction Apprenticeship Readiness,CNST,Construction Technology,existing,1
+G0765,Construction Craft Laborer Apprenticeship,CNST,Construction Technology,existing,1
+G0766,Construction Documentation 1,ARCH,Architecture,existing,1
+G0767,Construction Fabrication and Welding,CNST,Construction Technology,Sam,1
+G0768,Construction Framing Essentials,CNST,Construction Technology,existing,1
+G0769,Construction Fundamentals: Principles and Practices,CNST,Construction Technology,existing,3
+G0770,Construction Fundamentals: Principles and Practices Lab,CNST,Construction Technology,existing,2
+G0771,Construction Inspection,CBIT,Building Codes and Regulations,existing,1
+G0772,Construction Inspection: International Building Code (IBC) Advanced,CBIT,Building Codes and Regulations,existing,2
+G0773,Construction Inspection: Uniform Plumbing Code (UPC) Advanced,CBIT,Building Codes and Regulations,existing,1
+G0774,Construction Trades,CNST,Construction Technology,Sam,1
+G0775,Construction Trades Pre-Apprenticeship,CNST,Construction Technology,Sam,1
+G0776,Contemporary Art: 1945–Present,ARTH,Art History,existing,3
+G0777,Continuing Education Units (CEU): San Marcos,BIOL,Biological Sciences,existing,1
+G0778,Contracting Laws and Management,CNST,Construction Technology,existing,1
+G0779,Cooperative Education: Nursing (ADN),NRSR,Nursing,existing,1
+G0780,Correctional Interviewing and Counseling,CRIM,Administration of Justice,existing,2
+G0781,Correctional Law,CRIM,Administration of Justice,existing,1
+G0782,Correctional Officer Core Course (CDCR/CPOST),CRIM,Administration of Justice,existing,2
+G0783,Corrections Firearms Training,CRIM,Administration of Justice,existing,1
+G0784,Cosmetology License,COSM,Cosmetology,existing,1
+G0785,Cost Control for Food Service Organizations,CULN,Culinary Arts/Food Technology,existing,1
+G0786,Cost Estimating,CNST,Construction Technology,existing,1
+G0787,"Counseling Skills, Law and Ethics",COUN,Counseling,existing,1
+G0788,CPE: C++ Certified Entry Level Programmer,COMP,Computer Science,existing,1
+G0789,CPP: C++ Certified Professional Programmer,ITIS,Computer Information Systems,existing,1
+G0790,CPR for Carpenters Apprentices,CARP,Carpentry,Sam,1
+G0791,Craft of the Sentence,ENGL,English,existing,2
+G0792,Creating Accessible Materials,DSPS,Disabled Student Programs and Services (DSPS),Sam,1
+G0793,Creating Accessible Materials,DSPS,Disabled Student Programs and Services (DSPS),Sam,1
+G0794,Creating an Online Business,BUSI,Business,existing,1
+G0795,Creating User-Centered Content,ITIS,Computer Information Systems,existing,1
+G0797,Creo and SolidWorks Modeling 2,DRAF,Drafting/CADD,existing,3
+G0798,Crew Resource Management,AVIA,Aviation,existing,1
+G0799,Crime and Delinquency,CRIM,Administration of Justice,existing,1
+G0800,Crime Scene Investigation,CRIM,Administration of Justice,existing,1
+G0801,Crime Scene Management and Forensic Evidence,CRIM,Administration of Justice,existing,4
+G0802,Criminal Court Process,CRIM,Administration of Justice,existing,2
+G0803,Criminal Evidence,CRIM,Administration of Justice,existing,1
+G0805,Criminal Investigation,CRIM,Administration of Justice,existing,15
+G0806,Criminal Justice Academy Fire Service Conditioning and Physical Agility Development,FIRE,Fire Technology,existing,1
+G0807,Criminal Justice Academy Police Ethics and Leadership,CRIM,Administration of Justice,existing,1
+G0808,Investigative report writing for public safety personnel,CRIM,Administration of Justice,existing,1
+G0809,Criminal Justice Report Writing and Courtroom Procedures,CRIM,Administration of Justice,existing,1
+G0810,Criminal Law,CRIM,Administration of Justice,existing,1
+G0811,Critical Reading,READ,Reading,existing,1
+G0812,Critical Reasoning and Analytic Writing,PHIL,Philosophy,existing,1
+G0813,Critical Thinking and the Nursing Process,NRSR,Nursing,existing,1
+G0814,Critical Thinking and the Nursing Process 2,NRSR,Nursing,existing,1
+G0815,CSTI Hazardous Materials First Responder Awareness and Operations (FRA/FRO) Instructor,FIRE,Fire Technology,existing,1
+G0816,Culinary Arts 1,CULN,Culinary Arts/Food Technology,existing,3
+G0817,Culinary Arts 3,CULN,Culinary Arts/Food Technology,existing,1
+G0818,Culinary Arts 2,CULN,Culinary Arts/Food Technology,existing,2
+G0819,Culinary Arts Orientation and Techniques,CULN,Culinary Arts/Food Technology,existing,1
+G0820,Culinary Arts 1,CULN,Culinary Arts/Food Technology,existing,2
+G0821,Culinary Arts 1,CULN,Culinary Arts/Food Technology,existing,1
+G0822,Culinary Graduate Advanced,CULN,Culinary Arts/Food Technology,existing,1
+G0823,Culinary Internship,CULN,Culinary Arts/Food Technology,existing,2
+G0824,Culinary Internship 2,CULN,Culinary Arts/Food Technology,existing,1
+G0825,Culinary Production and Operations,CULN,Culinary Arts/Food Technology,Exhibits 60+,1
+G0826,Cultural Anthropology,ANTH,Anthropology,existing,2
+G0827,Cultural Geography,GEOG,Geography,existing,1
+G0828,Cultural History of the Chicano,HIST,History,existing,2
+G0829,Culture and Zero Waste,ENVS,Environmental Technologies,Sam,1
+G0830,Customer Relations for the Technician,MANU,Manufacturing Technology,existing,1
+G0831,Cybersecurity Advanced,ITIS,Computer Information Systems,existing,1
+G0832,Cybersecurity Competition,ITIS,Computer Information Systems,existing,6
+G0833,"Cybersecurity Governance, Risk and Compliance (GRC) Foundations",ITIS,Computer Information Systems,existing,1
+G0834,Cybersecurity Intermediate,ITIS,Computer Information Systems,existing,1
+G0835,Cybersecurity: Ethical Hacking,ITIS,Computer Information Systems,existing,1
+G0836,Dairy Management,AGRI,Agriculture,existing,3
+G0837,"Dairy Products, Breakfast Foods, Salads, and Appetizers",CULN,Culinary Arts/Food Technology,existing,1
+G0838,Dance,DANC,Dance,Exhibits 60+,1
+G0839,Dance 3,DANC,Dance,existing,1
+G0840,Dance Rehearsal and Performance,DANC,Dance,existing,2
+G0842,Data Visualization,ITIS,Computer Information Systems,existing,1
+G0843,Database Development with SQL,COMP,Computer Science,existing,1
+G0844,Database Management Systems,ITIS,Computer Information Systems,existing,1
+G0845,Database Server Administration,COMP,Computer Science,existing,1
+G0846,Database Server Administration,COMP,Computer Science,existing,1
+G0847,DC and AC Circuit Analysis,ELET,Electronics,existing,1
+G0848,Decorative Trims and Textures,INDT,Industrial Technology,existing,1
+G0849,Defense Language Proficiency Test (DLPT): Chinese,FLNG,Foreign Languages,existing,4
+G0850,Defense Language Proficiency Test (DLPT): Russian,FLNG,Foreign Languages,Exhibits 60+,4
+G0851,Defense Language Proficiency Test (DLPT): Spanish,FLNG,Foreign Languages,existing,6
+G0852,Dental Assisting,DENT,Dental Technology,existing,1
+G0853,Dental Assisting Orientation,DENT,Dental Technology,existing,1
+G0854,Dental Board of California Certificates,DENT,Dental Technology,existing,1
+G0855,Dental Hygiene Bachelors Degree Completion,DENT,Dental Technology,existing,1
+G0856,Dental Office Procedures,DENT,Dental Technology,existing,1
+G0857,Department of Veterans Affairs Police Officer (VA POST),CRIM,Administration of Justice,existing,1
+G0858,Descriptive Geometry,CRIM,Administration of Justice,existing,1
+G0859,Design and Fabrication Practices Advanced,WELD,Welding,existing,1
+G0860,Design and Graphics,ARTS,Art,existing,2
+G0861,Design Process and Concepts,DRAF,Drafting/CADD,existing,1
+G0862,Designer and Specialty Trims,INDT,Industrial Technology,existing,1
+G0863,Desserts and Pastries,CULN,Culinary Arts/Food Technology,existing,1
+G0864,Developing a Business Plan for Entrepreneurs,BUSI,Business,existing,1
+G0865,Developmental Psychology,PSYC,Psychology,existing,1
+G0866,Developmental Psychology of Children 1,CDEV,Child Development/Early Childhood Education,existing,3
+G0867,Developmental Psychology of Children 2,CDEV,Child Development/Early Childhood Education,existing,4
+G0868,Diagnostic Medical Sonography: Clinical Education 4,SONO,Diagnostic Medical Technology,existing,1
+G0870,Diesel Engine Fuel Systems and Diagnosis,DIES,Diesel Mechanics,existing,1
+G0871,Diesel Engine Overhaul,DIES,Diesel Mechanics,existing,1
+G0872,Diesel Engine Principles,DIES,Diesel Mechanics,existing,2
+G0873,Diesel Engines,DIES,Diesel Mechanics,existing,1
+G0874,Diesel Fuel Management Systems,MULT,Multimedia,existing,1
+G0875,Differential Equations,MATH,Mathematics,existing,1
+G0876,Digital Documents (Adobe InDesign),ARTS,Art,Exhibits 60+,1
+G0877,Digital Drawing and Painting,ARTS,Art,existing,2
+G0878,Digital Electronics for Engineering,ENGT,Engineering Technology,existing,1
+G0879,Digital Fabrication for Studio Arts Beginning,ARTS,Art,existing,1
+G0880,Digital Forensics Fundamentals,ITIS,Computer Information Systems,existing,2
+G0881,Digital Illustration with Adobe,GFCD,Graphic Arts,existing,1
+G0882,Digital Imaging,PHOT,Photography,existing,1
+G0883,Digital Imaging Fundamentals,PHOT,Photography,existing,1
+G0884,Digital Media,GFCD,Graphic Arts,existing,1
+G0885,Digital Music Production and MIDI,MUSI,Music,existing,1
+G0886,Digital Photography,ARTS,Art,existing,1
+G0887,Digital Photography 3,PHOT,Photography,existing,1
+G0888,Digital Photography 1,PHOT,Photography,existing,1
+G0889,Digital Photography in Law Enforcement,PHOT,Photography,Exhibits 60+,1
+G0890,Digital Photography 2,PHOT,Photography,existing,1
+G0891,Digital Presentation Design,MULT,Multimedia,existing,1
+G0892,Digital Principles and Circuits,ELET,Electronics,existing,3
+G0893,Digital Storytelling,JOUR,Journalism,existing,1
+G0896,Digital Video 1,FMED,Media Production,existing,1
+G0897,Dining Room Service and Management,CULN,Culinary Arts/Food Technology,existing,1
+G0898,Directed Studies in Mathematics,MATH,Mathematics,existing,1
+G0899,Directory Services,COMP,Computer Science,existing,1
+G0900,Discrete Structures,COMP,Computer Science,existing,1
+G0901,Disney Advanced Studies in Hospitality Management,BUSI,Business,existing,1
+G0902,Disney Human Resource Management,MGMT,Management,existing,1
+G0903,Disney Organizational Leadership,BUSI,Business,existing,1
+G0904,Document Processing Beginning,CBIT,Building Codes and Regulations,existing,1
+G0905,Dollar General Store Manager Training,MGMT,Management,existing,1
+G0906,Domestic Violence Crisis Intervention,CRIM,Administration of Justice,existing,1
+G0907,Door and Door Frames: Layout and Frame,CARP,Carpentry,existing,1
+G0908,Doors and Door Hardware,CARP,Carpentry,existing,1
+G0909,Drafting,THTR,Drama/Theater Arts,existing,2
+G0910,Drawing,ARTS,Art,existing,1
+G0911,Driver Assist Technology,AUTO,Automotive Technology,existing,1
+G0912,Drone Coding and Piloting,AVIA,Aviation,existing,1
+G0913,Drone Photography,PHOT,Photography,existing,1
+G0914,Drugs and Human Behavior,COUN,Counseling,existing,1
+G0915,Drywall and Acoustical Ceilings,CARP,Carpentry,existing,1
+G0916,Drywall Applications: Production Drywall Hanging,CARP,Carpentry,existing,1
+G0917,Drywall Installation and Finish Trims,INDT,Industrial Technology,existing,1
+G0919,DSST A History of the Vietnam War / Civil War and Reconstruction,HIST,History,Sam,1
+G0920,DSST Art of the Western World,ARTH,Art History,Sam,3
+G0921,DSST Astronomy,ASTR,Astronomy,existing,4
+G0922,DSST Business Ethics and Society,MGMT,Management,existing,2
+G0925,DSST Criminal Justice,CRIM,Administration of Justice,existing,3
+G0926,DSST Environmental Science,HORT,Ornamental Horticulture,existing,3
+G0927,DSST Ethics in America,PHIL,Philosophy,existing,5
+G0928,DSST Foundations of Education,EDUC,Education,Sam,1
+G0929,DSST Fundamentals of College Algebra,MATH,Mathematics,existing,4
+G0930,DSST Fundamentals of Counseling,COUN,Counseling,Sam,1
+G0931,DSST Fundamentals of Cybersecurity,ITIS,Computer Information Systems,Exhibits 60+,1
+G0932,DSST General Anthropology,ANTH,Anthropology,Exhibits 60+,2
+G0934,DSST Here's to Your Health,HLTH,Health,Sam,1
+G0935,DSST History of the Soviet Union,HIST,History,Sam,1
+G0937,DSST Introduction to Business,BUSI,Business,existing,4
+G0938,DSST Introduction to Geography,GEOG,Geography,Exhibits 60+,2
+G0939,DSST Introduction to Law Enforcement,CRIM,Administration of Justice,Exhibits 60+,2
+G0940,DSST Introduction to World Religions,PHIL,Philosophy,existing,5
+G0941,DSST Lifespan Developmental Psychology,PSYC,Psychology,existing,6
+G0947,DSST Physical Geography,GEOG,Geography,Exhibits 60+,1
+G0948,DSST Principles of Advanced English Composition,ENGL,English,Exhibits 60+,1
+G0949,DSST Principles of Finance,BUSI,Business,existing,2
+G0951,DSST Principles of Public Speaking,COMM,Communication Studies,existing,4
+G0952,DSST Principles of Statistics,MATH,Mathematics,existing,4
+G0953,DSST Principles of Supervision,BUSI,Business,Exhibits 60+,3
+G0956,Ear Training,MUSI,Music,existing,1
+G0957,Early Childhood Principles and Practices,CDEV,Child Development/Early Childhood Education,existing,4
+G0958,Principles of Microeconomics,ECON,Economics,existing,2
+G0959,Principles of Macroeconomics,ECON,Economics,existing,1
+G0960,Economics of Business Ownership,ENTR,Small Business Development,Sam,1
+G0961,Education and Careers in Education Intermediate,EDUC,Education,Sam,1
+G0962,Electric Controls,ELEC,Electricity,Sam,1
+G0963,Electric Motors and Controls,ELEC,Electricity,Sam,1
+G0964,Electrical Applications,ELEC,Electricity,Sam,1
+G0965,Electrical Control of Hydraulic Systems,ELEC,Electricity,Sam,1
+G0966,Electrical Control of Pneumatic Systems,ELEC,Electricity,Sam,1
+G0967,Electrical Fundamentals,ELEC,Electricity,Sam,1
+G0968,Electrical Motors and Controls 1,ELEC,Electricity,Sam,1
+G0969,Electrical Motors and Controls 2,ELEC,Electricity,Sam,1
+G0970,Electrical Safety,ELEC,Electricity,Sam,3
+G0971,Electrical Training Program: COMET,ELEC,Electricity,Sam,1
+G0972,Electrical Training Program: Electric Vehicle,ELEC,Electricity,Sam,1
+G0973,Electrician Certificate of Proficiency: Baldwin Park Adult and Community Education,ELEC,Electricity,Sam,1
+G0974,Electricity for HVAC,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G0975,Electronic Circuits,ELEC,Electricity,Sam,1
+G0976,Electronic Music Workshop,MUSI,Music,existing,1
+G0978,Electronically Controlled Brake Systems,AUTO,Automotive Technology,existing,1
+G0979,Electronics for Engineering Technology,ENGT,Engineering Technology,existing,1
+G0980,Elementary American Sign Language 1,SLNA,"Sign Language, American",existing,4
+G0981,Elementary American Sign Language 2,SLNA,"Sign Language, American",existing,4
+G0983,Elementary Armenian 2,FLNG,Foreign Languages,Exhibits 60+,1
+G0984,Elementary Chinese 1,FLNG,Foreign Languages,existing,1
+G0985,Elementary Chinese 2,FLNG,Foreign Languages,existing,1
+G0986,Elementary French 1,FLNG,Foreign Languages,existing,6
+G0987,Elementary French 2,FLNG,Foreign Languages,existing,4
+G0988,Elementary German 1,FLNG,Foreign Languages,existing,2
+G0989,Elementary German 2,FLNG,Foreign Languages,existing,2
+G0990,Elementary Hmong 1,FLNG,Foreign Languages,Exhibits 60+,2
+G0991,Elementary Hmong 2,FLNG,Foreign Languages,Exhibits 60+,2
+G0992,Elementary Italian 1,FLNG,Foreign Languages,existing,1
+G0993,Elementary Italian 2,FLNG,Foreign Languages,existing,1
+G0994,Elementary Japanese 1,FLNG,Foreign Languages,existing,4
+G0995,Elementary Japanese 2,FLNG,Foreign Languages,existing,2
+G0996,Elementary Portuguese 1,FLNG,Foreign Languages,existing,1
+G0997,Elementary Portuguese 2,FLNG,Foreign Languages,existing,1
+G0998,Elementary Russian 1,FLNG,Foreign Languages,existing,1
+G0999,Elementary Spanish 1,FLNG,Foreign Languages,existing,14
+G1000,Elementary Spanish 2,FLNG,Foreign Languages,existing,11
+G1001,Elementary Spanish 3,FLNG,Foreign Languages,existing,1
+G1002,Elementary Statistics,MATH,Mathematics,existing,2
+G1003,Elementary Statistics with Applications for Health Care Professionals,MATH,Mathematics,existing,1
+G1004,Elementary Vietnamese 1,FLNG,Foreign Languages,existing,1
+G1005,Elements of Landscape Horticulture,HORT,Ornamental Horticulture,existing,1
+G1007,Elevator Constructor Apprenticeship: Orientation,CNST,Construction Technology,existing,1
+G1008,Elevator Constructor Apprenticeship: RC100,CNST,Construction Technology,existing,1
+G1009,Elevator Constructor Apprenticeship: RC200,CNST,Construction Technology,existing,1
+G1010,Elevator Constructor Apprenticeship: RC300,CNST,Construction Technology,existing,1
+G1011,Elevator Constructor Apprenticeship: RC400,CNST,Construction Technology,existing,1
+G1012,Elevator Constructor Apprenticeship: RC500,CNST,Construction Technology,existing,1
+G1013,Elevator Constructor Apprenticeship: RC600,ELET,Electronics,existing,1
+G1014,Elevator Constructor Apprenticeship: RC700,CNST,Construction Technology,existing,1
+G1015,Elevator Constructor Apprenticeship: RC800,CNST,Construction Technology,existing,1
+G1016,Elevators Training Center Apprenticeship Journeyperson,WEXP,Work Experience Instructors,existing,1
+G1017,Elevators Training Center Apprenticeship Level 1,WEXP,Work Experience Instructors,existing,1
+G1018,Elevators Training Center Apprenticeship Level 2,WEXP,Work Experience Instructors,existing,1
+G1019,Elevators Training Center Apprenticeship Level 3,WEXP,Work Experience Instructors,existing,1
+G1020,Elevators Training Center Apprenticeship Level 4,WEXP,Work Experience Instructors,existing,1
+G1022,Emergency Care and Safety Institute,EMST,Emergency Medical Technologies,existing,1
+G1025,Emergency Medical Response: CPR Pro and Healthcare Provider,KINE,Kinesiology,existing,2
+G1026,Emergency Medical Technician,EMST,Emergency Medical Technologies,existing,6
+G1027,Emergency Medical Technician,FIRE,Fire Technology,existing,1
+G1028,Emergency Medical Technician-Paramedic Clinical and Field,FIRE,Fire Technology,existing,1
+G1029,Empowering Entrepreneurs,BUSI,Business,existing,1
+G1030,Emergency Medical Technician,EMST,Emergency Medical Technologies,existing,35
+G1031,Emergency Medical Technician: Inland Counties EMS Agency (ICEMA),EMST,Emergency Medical Technologies,existing,1
+G1032,Emergency Medical Technician Refresher Course,EMST,Emergency Medical Technologies,existing,1
+G1033,Emergency Medical Technician: EMT-2 Certification,EMST,Emergency Medical Technologies,existing,1
+G1034,"Energy Efficient Residential, Commercial and Industrial Air Conditioning",HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G1035,Engine and Related Systems,AUTO,Automotive Technology,existing,1
+G1036,Engine Diagnosis and Repair,AUTO,Automotive Technology,existing,1
+G1037,Engine Management Systems and Drivability,AUTO,Automotive Technology,existing,1
+G1038,Engine Operation and Service,AUTO,Automotive Technology,existing,1
+G1039,Engine Performance Advanced,AUTO,Automotive Technology,existing,1
+G1040,Engine Diagnosis and Repair,AUTO,Automotive Technology,existing,1
+G1041,Engine Systems,AUTO,Automotive Technology,existing,1
+G1042,Engineering Design Graphics Advanced,ENGR,Engineering,existing,2
+G1043,Engineering Design Graphics,ENGR,Engineering,existing,1
+G1044,Engineering Design Graphics,ENGT,Engineering Technology,existing,1
+G1045,Engineering Design Graphics,ENGR,Engineering,existing,3
+G1046,Engineering Design Graphics,ENGR,Engineering,Exhibits 60+,1
+G1047,Engineering Design Graphics,ENGR,Engineering,Exhibits 60+,1
+G1048,English Composition and Reading,ENGL,English,existing,2
+G1049,Entrepreneurship,BUSI,Business,existing,1
+G1050,Entrepreneurship and Small Business (ESB) Certification,BUSI,Business,existing,2
+G1051,Entrepreneurship: Foundations and Fundamentals,BUSI,Business,existing,1
+G1052,Environment Effects on Food Borne Pathogens,CULN,Culinary Arts/Food Technology,Sam,1
+G1053,Environmental Geography,GEOG,Geography,existing,1
+G1054,Environmental Horticulture,HORT,Ornamental Horticulture,existing,1
+G1055,Environmental Science,ENVS,Environmental Technologies,Sam,1
+G1056,EPA Section 608 Refrigerant Certification,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G1057,EPA Section 608 Technician Certification,HVAC,"Air Conditioning, Refrigeration, Heating",existing,3
+G1058,Epic Games Game Design Professional Certificate,ITIS,Computer Information Systems,existing,1
+G1059,Equipment Diagnosis and Repair,AGEN,Agricultural Engineering,Sam,1
+G1060,"Equipment Operation, Configuration and Troubleshooting",AGEN,Agricultural Engineering,Sam,2
+G1062,ESCO Master Specialist: Gas Heat,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G1063,ESCO Master Specialist: Heat Pump Installer and Heat Pump Service,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G1064,ESCO Master Specialist: Light Commercial Air Conditioning,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G1065,ESCO Master Specialist: Light Commercial Refrigeration,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G1066,ESCO Master Specialist: Principles of Electrical and Refrigeration Theory,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G1067,ESL Multiple Skills 1,ESOL,English as a Second Language,existing,1
+G1068,ESL Multiple Skills 5,ESOL,English as a Second Language,existing,1
+G1069,ESL Multiple Skills 1,ESOL,English as a Second Language,existing,2
+G1070,ESL Exploring Culture through Academic Discourse 1,ESOL,English as a Second Language,existing,1
+G1071,ESL Academic Reading and Writing Advanced,ESOL,English as a Second Language,existing,1
+G1072,ESL Academic Reading and Writing Advanced,ESOL,English as a Second Language,existing,1
+G1073,ESL Academic Reading and Writing Advanced,ESOL,English as a Second Language,existing,1
+G1074,ESRI Technical Certification,GEOG,Geography,existing,2
+G1075,"Essential Baking and Meat, Poultry and Seafood Cooking Methods",CULN,Culinary Arts/Food Technology,existing,1
+G1076,Esthetician Training,COSM,Cosmetology,existing,1
+G1077,Evaluation of Agricultural Products,AGRI,Agriculture,existing,1
+G1078,Event Management,CULN,Culinary Arts/Food Technology,existing,3
+G1079,Exercise and Nutrition for Healthy Living,HLTH,Health,Sam,1
+G1080,Exit and Electrical Security Devices,CARP,Carpentry,existing,1
+G1081,Exploration of Health Professions,HLTH,Health,existing,2
+G1082,ESL Exploring Culture through Academic Discourse 1,ESOL,English as a Second Language,existing,1
+G1083,ESL Exploring Culture through Academic Discourse 2,ESOL,English as a Second Language,existing,1
+G1084,Exploring Video Field Production,FTVE,Film and Media Studies,existing,1
+G1085,Exploring Video Studio Production,FTVE,Film and Media Studies,existing,1
+G1086,Exterior Finish Details,CARP,Carpentry,existing,1
+G1087,FAA Agricultural Aircraft Operator Certificate (Part 137),AVIA,Aviation,existing,1
+G1088,FAA Certified Flight Instructor (CFI),AVIA,Aviation,existing,1
+G1089,FAA Certified Flight Instructor: Instrument (CFII),AVIA,Aviation,existing,1
+G1090,FAA Commercial Pilot Certificate,AVIA,Aviation,existing,1
+G1091,FAA Instrument Ground School,AVIA,Aviation,existing,1
+G1092,FAA Instrument Rating,AVIA,Aviation,existing,3
+G1093,FAA Mechanic Certificate: Airframe and Powerplant (A&P),AVIA,Aviation,existing,3
+G1094,FAA Mechanic Certificate: Airframe or Powerplant Rating,AVIA,Aviation,existing,1
+G1095,FAA Mechanic Certificate: Airframe Rating,AVIA,Aviation,existing,4
+G1096,FAA Mechanic Certificate: Powerplant Rating,AVIA,Aviation,existing,4
+G1097,FAA Pilot Certificate: Helicopter Rating,AVIA,Aviation,existing,1
+G1098,FAA Private Pilot Ground School,AVIA,Aviation,existing,3
+G1099,FAA Remote Pilot Certificate (Part 107),AVIA,Aviation,existing,6
+G1100,FAA Remote Pilot Certificate (Part 107) and POST Basic Certificate,AVIA,Aviation,existing,1
+G1101,Facials 1,COSM,Cosmetology,existing,1
+G1102,Facility Management for Food Safety,AGRI,Agriculture,existing,1
+G1103,Family-Child Nursing,NRSR,Nursing,existing,1
+G1104,Farm Construction and Materials,AGEN,Agricultural Engineering,Sam,1
+G1105,Fashion Analysis and Selection,FASH,Fashion and Related Technologies,existing,1
+G1106,Fashion Design and Merchandising Intermediate,FASH,Fashion and Related Technologies,existing,1
+G1107,Fashion Illustration Beginning,FASH,Fashion and Related Technologies,existing,1
+G1108,Fashion Merchandising,FASH,Fashion and Related Technologies,existing,1
+G1109,FCC Commercial Radio Operator License,MCOM,Mass Communication,Sam,2
+G1110,FCC General Radiotelephone Operator License (GROL),MCOM,Mass Communication,Sam,1
+G1111,Federal Income Tax Accounting,ACCT,Accounting,Sam,2
+G1112,Federal Law Enforcement Training (DoD),CRIM,Administration of Justice,existing,1
+G1113,FEMA IS-200 Basic Incident Command System for Initial Response,FIRE,Fire Technology,existing,1
+G1114,FEMA IS-200 Basic Incident Command System for Initial Response,FIRE,Fire Technology,existing,1
+G1115,FEMA IS-700 Introduction to National Incident Management System (NIMS),FIRE,Fire Technology,existing,1
+G1116,Fiber Optics Association Certification,ELET,Electronics,existing,4
+G1117,Field Experience for Prospective Teachers,EDUC,Education,existing,1
+G1118,Field Geography: Mountains,GEOG,Geography,existing,1
+G1119,Field Studies and Seminar 1,IDST,Interdisciplinary Studies,Sam,1
+G1121,Figure and Composition 1,ARTS,Art,existing,1
+G1122,Figure Drawing 1,ARTS,Art,existing,1
+G1123,Figure Drawing 1,ARTS,Art,existing,1
+G1124,Filing and Records Management,BUSI,Business,existing,1
+G1125,Film,FTVE,Film and Media Studies,existing,1
+G1126,Film and TV Production,FTVE,Film and Media Studies,existing,1
+G1127,Financial Accounting,BUSI,Business,existing,4
+G1128,Finish Carpentry,CNST,Construction Technology,existing,2
+G1129,Finite Mathematics,MATH,Mathematics,existing,1
+G1130,Fire Academy Conditioning,PUBS,Public Safety,existing,1
+G1131,Fire Academy Experience,FIRE,Fire Technology,existing,1
+G1132,Fire and Life Safety Educator,FIRE,Fire Technology,existing,2
+G1133,Fire Apparatus and Equipment,FIRE,Fire Technology,existing,2
+G1134,Fire Apparatus Driver/Operator 1A,FIRE,Fire Technology,existing,4
+G1135,Fire Apparatus Driver/Operator 1A and 1B,FIRE,Fire Technology,existing,1
+G1136,Fire Apparatus Driver/Operator 1B,FIRE,Fire Technology,existing,4
+G1137,Fire Apparatus Driver/Operator Tiller Truck,FIRE,Fire Technology,existing,1
+G1138,Fire Behavior and Combustion,FIRE,Fire Technology,existing,9
+G1139,Fire CDF Academy,FIRE,Fire Technology,existing,1
+G1140,Fire Company Officer 2D and 2E,FIRE,Fire Technology,existing,1
+G1141,Fire Company Officer 3,FIRE,Fire Technology,existing,1
+G1142,Fire Control 3A: Structural Fire Fighting in Acquired Structures,FIRE,Fire Technology,existing,1
+G1143,Fire Control 3B: Structural Fire Fighting in Live-fire Simulators,FIRE,Fire Technology,existing,1
+G1144,Fire Control 4A: Ignitable Liquids and Gases Awareness and Operations,FIRE,Fire Technology,existing,1
+G1145,Fire Control 6: Wildland Firefighting Essentials,FIRE,Fire Technology,existing,1
+G1146,Fire Fighter Paramedic Journeyperson Certificate,FIRE,Fire Technology,existing,1
+G1147,Fire Fighter Survival,FIRE,Fire Technology,existing,1
+G1148,Fire Hydraulics and Water Supply,FIRE,Fire Technology,Sam,1
+G1149,Fire Hydraulics and Water Supply,FIRE,Fire Technology,existing,1
+G1150,Fire Inspector,FIRE,Fire Technology,existing,2
+G1151,Fire Inspector 1,FIRE,Fire Technology,existing,9
+G1152,Fire Inspector 1A,FIRE,Fire Technology,existing,7
+G1153,Fire Inspector 1B,FIRE,Fire Technology,existing,4
+G1154,Fire Inspector 2A,FIRE,Fire Technology,existing,4
+G1155,Fire Inspector 2B,FIRE,Fire Technology,existing,3
+G1156,Fire Inspector 2C,FIRE,Fire Technology,existing,2
+G1157,Fire Inspector 2D,FIRE,Fire Technology,existing,2
+G1158,Fire Inspector 1,FIRE,Fire Technology,existing,2
+G1159,Fire Inspector 2,FIRE,Fire Technology,existing,1
+G1160,Fire Inspector: California Specific,FIRE,Fire Technology,existing,1
+G1161,Fire Instructor 1,FIRE,Fire Technology,existing,7
+G1162,Fire Instructor 2,FIRE,Fire Technology,existing,2
+G1163,Fire Instructor 3,FIRE,Fire Technology,existing,1
+G1164,Fire Instructor 2,FIRE,Fire Technology,existing,1
+G1165,Fire Investigation,FIRE,Fire Technology,existing,2
+G1166,Fire Investigation 1A,FIRE,Fire Technology,existing,2
+G1167,Fire Investigation 1B,FIRE,Fire Technology,existing,1
+G1168,Fire Investigation 1C,FIRE,Fire Technology,existing,1
+G1169,Fire Investigator,FIRE,Fire Technology,existing,2
+G1170,Fire Investigator 1A,FIRE,Fire Technology,existing,1
+G1171,Fire Management 1,FIRE,Fire Technology,existing,1
+G1172,Fire Officer 2,FIRE,Fire Technology,existing,1
+G1173,Fire Officer 2C: Initial Incident Command,FIRE,Fire Technology,existing,1
+G1174,Fire Officer 2,FIRE,Fire Technology,existing,1
+G1175,Fire Officer Journeyperson Certificate,FIRE,Fire Technology,existing,1
+G1176,Fire Officer: Company Officer 2A–2E (Full Series),FIRE,Fire Technology,existing,1
+G1177,Fire Prevention,FIRE,Fire Technology,existing,9
+G1178,Fire Prevention 1A,FIRE,Fire Technology,existing,1
+G1179,Fire Prevention 1B,FIRE,Fire Technology,existing,2
+G1180,Fire Prevention 1C,FIRE,Fire Technology,existing,1
+G1181,Fire Prevention Technology,FIRE,Fire Technology,existing,5
+G1182,Fire Protection Organization,FIRE,Fire Technology,existing,9
+G1183,Fire Protection Systems,FIRE,Fire Technology,existing,6
+G1184,Fire Science,FIRE,Fire Technology,existing,2
+G1185,Fire Science Career Development Promotions,FIRE,Fire Technology,existing,3
+G1186,Fire Science Tactics and Strategy,FIRE,Fire Technology,existing,4
+G1187,Fire Service,FIRE,Fire Technology,existing,1
+G1188,Fire Service Conditioning and Physical Agility Development,FIRE,Fire Technology,existing,1
+G1189,Fire Service In-Service Training: Administration,FIRE,Fire Technology,existing,11
+G1190,Fire Service In-Service Training: Command and Control,FIRE,Fire Technology,existing,10
+G1191,Fire Service In-Service Training: EMS,FIRE,Fire Technology,existing,8
+G1192,Fire Service In-Service Training: Operations,FIRE,Fire Technology,existing,8
+G1193,Fire Service In-Service Training: Special Operations,FIRE,Fire Technology,existing,9
+G1194,"Fire Service Knowledge, Skills, and Training",FIRE,Fire Technology,existing,1
+G1195,Fire Service Physical Fitness,FIRE,Fire Technology,existing,1
+G1196,Fire Service Strength and Conditioning,FIRE,Fire Technology,existing,1
+G1197,Fire Technology,FIRE,Fire Technology,existing,4
+G1198,Firearms and Range Application Advanced,CRIM,Administration of Justice,existing,1
+G1199,Firefighter 1,FIRE,Fire Technology,existing,13
+G1200,Firefighter 1 Academy,FIRE,Fire Technology,existing,2
+G1201,Firefighter 1 Academy Physical Training,FIRE,Fire Technology,existing,1
+G1202,Firefighter 1 Academy: Advanced,FIRE,Fire Technology,existing,1
+G1203,Firefighter 1: Haz Mat and WMD,FIRE,Fire Technology,existing,1
+G1204,Firefighter 1A,FIRE,Fire Technology,existing,1
+G1205,Firefighter EMT Certificate,FIRE,Fire Technology,existing,3
+G1206,Firefighter 1,FIRE,Fire Technology,existing,2
+G1207,Firefighter 1 Academy,FIRE,Fire Technology,existing,1
+G1208,Firefighter 2,FIRE,Fire Technology,existing,2
+G1209,Firefighter Journeyperson Certificate,FIRE,Fire Technology,existing,2
+G1210,Firefighting Tactics and Strategy,FIRE,Fire Technology,existing,3
+G1211,Firefighting Technology,FIRE,Fire Technology,existing,1
+G1212,Firestop and Fireproofing Procedures,FIRE,Fire Technology,Sam,1
+G1213,First Aid,HLTH,Health,existing,1
+G1215,First Receiver Operations and Decontamination for Healthcare,FIRE,Fire Technology,existing,1
+G1216,First Responder Awareness,FIRE,Fire Technology,existing,1
+G1217,First Responder with Healthcare Provider CPR,EMST,Emergency Medical Technologies,existing,2
+G1218,First Tuesday Real Estate Courses,REAL,Real Estate,existing,1
+G1219,Fitness,KINE,Kinesiology,existing,1
+G1220,Fitness for Life,KINE,Kinesiology,existing,1
+G1221,FIW Orientation,ELEC,Electricity,existing,1
+G1222,Flight Instructor Flight Lab,AVIA,Aviation,existing,1
+G1223,Flight Instructor Ground School,AVIA,Aviation,existing,1
+G1224,Flight Training,AVIA,Aviation,existing,1
+G1225,Floral Design Advanced,HORT,Ornamental Horticulture,existing,3
+G1226,Floral Design and Practices 1,HORT,Ornamental Horticulture,existing,1
+G1228,Fluorescence Microscopy and Specimen Prep,BIOL,Biological Sciences,existing,1
+G1229,Flux Cored Arc Welding (FCAW),WELD,Welding,existing,2
+G1230,Food Handler Card,CULN,Culinary Arts/Food Technology,existing,1
+G1231,Food Handler License,CULN,Culinary Arts/Food Technology,existing,1
+G1232,Food Preparation Intermediate,CULN,Culinary Arts/Food Technology,existing,1
+G1233,Food Safety Management,AGRI,Agriculture,existing,1
+G1234,Food Service Management Supervision,RMGT,Restaurant Management,existing,1
+G1235,Foods for Healthy Lifestyles,CULN,Culinary Arts/Food Technology,existing,1
+G1236,Forecasting Financial Statements,BUSI,Business,existing,1
+G1237,Foreman Training,INDT,Industrial Technology,existing,1
+G1240,Forklift Fundamentals,CNST,Construction Technology,existing,1
+G1241,Foundation for First Year College Success,COUN,Counseling,Sam,1
+G1242,Foundations and Flatwork (Carpentry),CARP,Carpentry,existing,1
+G1243,Foundations for Group Exercise Instruction,KINE,Kinesiology,existing,1
+G1244,Foundations for Personal Fitness Training,KINE,Kinesiology,existing,1
+G1245,Foundations of Design 1,ARCH,Architecture,Sam,1
+G1246,Foundations of Design 2,ARCH,Architecture,Sam,1
+G1247,Foundations of Nursing,NRSR,Nursing,existing,2
+G1248,Foundations of Nursing Practice,NRSR,Nursing,existing,1
+G1249,Foundations of Photography,PHOT,Photography,existing,1
+G1250,Framing Ceilings and Soffits,CARP,Carpentry,Sam,1
+G1251,Framing Curves and Arches (Carpentry),CARP,Carpentry,Sam,1
+G1252,Framing Suspended Ceilings (Carpentry),CARP,Carpentry,Sam,1
+G1253,Freeform Lathing,CARP,Carpentry,Sam,1
+G1254,French Wines,CULN,Culinary Arts/Food Technology,existing,1
+G1255,Front of House and Dining Services,CULN,Culinary Arts/Food Technology,existing,1
+G1256,Fuel Systems and Emission Controls,AUTO,Automotive Technology,existing,1
+G1257,Fundamental Payroll Certification (FPC),BUSI,Business,existing,2
+G1258,Fundamental Recording Techniques 1,FTVE,Film and Media Studies,existing,1
+G1259,Fundamental Recording Techniques 2,MUSI,Music,existing,1
+G1260,Fundamentals of Auto Mechanics,AUTO,Automotive Technology,existing,1
+G1261,Fundamentals of Baking Theory,CULN,Culinary Arts/Food Technology,existing,1
+G1262,Fundamentals of Biotechnology,BIOT,Biotechnology,Exhibits 60+,2
+G1263,Fundamentals of Business,BUSI,Business,existing,2
+G1264,Fundamentals of Computer-Aided Drafting,CRIM,Administration of Justice,existing,1
+G1265,Fundamentals of Construction,CNST,Construction Technology,existing,2
+G1266,"Fundamentals of Construction Inspection: Wood, Steel, Masonry",CBIT,Building Codes and Regulations,existing,2
+G1267,Fundamentals of Drawing,ARTS,Art,existing,2
+G1268,Fundamentals of Electricity and Electronics,ELET,Electronics,existing,2
+G1269,Fundamentals of English for Business,ENGL,English,Sam,1
+G1270,Fundamentals of Nursing Laboratory,NRSR,Nursing,existing,1
+G1271,Public Speaking,COMM,Communication Studies,existing,1
+G1272,Public Speaking,COMM,Communication Studies,existing,1
+G1273,Fundamentals of Radiologic Technology,RADT,Radiological Technology,Sam,1
+G1274,Fundamentals of Shielded Metal Arc Welding,WELD,Welding,existing,1
+G1275,Funeral Service Administration 2,MORT,Mortuary Science,existing,1
+G0049,Introduction to Athletic Training and Sports Medicine | Intro to Athletic Training and Sports Medicine,KINE,Kinesiology,existing,5
+G0054,UA Air Conditioning and Refrigeration Apprenticeship: Year 1 | UA Air Conditioning and Refrigeration Technology Apprenticeship: Year 1,HVAC,"Air Conditioning, Refrigeration, Heating",existing,2
+G0055,UA Air Conditioning and Refrigeration Apprenticeship: Year 2 | UA Air Conditioning and Refrigeration Technology Apprenticeship: Year 2,HVAC,"Air Conditioning, Refrigeration, Heating",existing,2
+G0056,UA Air Conditioning and Refrigeration Apprenticeship: Year 3 | UA Air Conditioning and Refrigeration Technology Apprenticeship: Year 3,HVAC,"Air Conditioning, Refrigeration, Heating",existing,2
+G0057,UA Air Conditioning and Refrigeration Apprenticeship: Year 4 | UA Air Conditioning and Refrigeration Technology Apprenticeship: Year 4,HVAC,"Air Conditioning, Refrigeration, Heating",existing,2
+G0058,UA Air Conditioning and Refrigeration Apprenticeship: Year 5 | UA Air Conditioning and Refrigeration Technology Apprenticeship: Year 5,HVAC,"Air Conditioning, Refrigeration, Heating",existing,2
+G1311,GIAC Certified Forensic Examiner (GCFE) or Certified Forensic Analyst (GCFA),CRIM,Administration of Justice,Sam,1
+G1313,GIS Professional Work Experience,GEOG,Geography,existing,1
+G1316,Global Music Appreciation,MUSI,Music,existing,1
+G1318,Graphic Communications 1: Orthographic Drawings,ARCH,Architecture,existing,1
+G1323,"Greenhouse, Nursery, and Garden Center Management",HORT,Ornamental Horticulture,existing,1
+G1325,Guitar 1,MUSI,Music,existing,3
+G1335,Hairstyling Services and Haircutting 2,COSM,Cosmetology,existing,1
+G1339,Haz Mat Specialist 1F: Specialized Mitigation Techniques,FIRE,Fire Technology,existing,1
+G1340,Haz Mat Technician 1A: Basic Chemistry,FIRE,Fire Technology,existing,1
+G1341,Haz Mat Technician 1B: Applied Chemistry,FIRE,Fire Technology,existing,1
+G1342,Haz Mat Technician 1C: Incident Considerations,FIRE,Fire Technology,existing,2
+G1343,Haz Mat Technician 1D: Tactical Field Operations,FIRE,Fire Technology,existing,1
+G1345,Hazardous Materials First Responder Awareness Level,FIRE,Fire Technology,existing,1
+G1346,Hazardous Materials First Responder Operational: Decontamination,BIOL,Biological Sciences,existing,2
+G1348,Hazardous Materials Technician,FIRE,Fire Technology,existing,3
+G1352,Health Science,HLTH,Health,Sam,1
+G1395,HVACR Journeyman Certificate,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G1398,I-300: Intermediate ICS,FIRE,Fire Technology,existing,1
+G1428,IBEW Electrician Apprenticeship: Journeyperson,ELEC,Electricity,Sam,5
+G1451,Industrial Technology,INDT,Industrial Technology,Sam,1
+G1457,Information and Communication Technology Essentials,ITIS,Computer Information Systems,existing,2
+G1459,Information Technology Specialist,ITIS,Computer Information Systems,existing,1
+G1467,Intelligent Transportation Systems Electrician Apprentice 1,ELEC,Electricity,Sam,1
+G1473,Intermediate Architecture,ARCH,Architecture,existing,1
+G1477,Intermediate Fire Behavior,FIRE,Fire Technology,existing,1
+G1489,Internship in Computer Science,COMP,Computer Science,existing,1
+G1490,Internship in Computer Science,COMP,Computer Science,existing,1
+G1494,Introduction to Automotive Mechanics,AUTO,Automotive Technology,existing,1
+G1496,Introduction to Renewable Energy,ENVS,Environmental Technologies,Sam,1
+G1499,Introduction to Administration of Justice,CRIM,Administration of Justice,existing,7
+G1505,Introduction to Appetizers and Baking Preparation,CULN,Culinary Arts/Food Technology,existing,1
+G1507,Introduction to Architecture,ARCH,Architecture,existing,1
+G1509,Introduction to Art History,ARTH,Art History,Exhibits 90+,1
+G1510,Introduction to Athletic Training,KINE,Kinesiology,existing,2
+G1517,"Introduction to Baking Skills, Ingredients, and Technology",CULN,Culinary Arts/Food Technology,existing,1
+G1521,Introduction to Business,BUSI,Business,existing,12
+G1529,Introduction to Community Mental Health,COUN,Counseling,existing,1
+G1532,Introduction to Computer Information Systems,ITIS,Computer Information Systems,existing,5
+G1533,Introduction to Computer Networking,ITIS,Computer Information Systems,existing,9
+G1538,Introduction to Computers,ITIS,Computer Information Systems,existing,2
+G1542,Introduction to Conventional and CNC Machining,MACH,Machine Tool Technology,existing,2
+G1543,Introduction to Corrections,CRIM,Administration of Justice,existing,14
+G1547,Introduction to Criminal Justice,CRIM,Administration of Justice,existing,13
+G1548,Introduction to Culinary Arts,CULN,Culinary Arts/Food Technology,existing,1
+G1554,Introduction to Digital Art,ARTS,Art,existing,3
+G1557,Introduction to Digital Forensics,ITIS,Computer Information Systems,existing,1
+G1559,Introduction to Digital Photography,ARTS,Art,existing,5
+G1573,Introduction to Engineering,ENGT,Engineering Technology,existing,8
+G1575,Introduction to Engineering Design,ENGT,Engineering Technology,existing,2
+G1577,Introduction to Entree Preparation and Service,CULN,Culinary Arts/Food Technology,existing,1
+G1578,Introduction to Entrepreneurship,ENTR,Small Business Development,Sam,4
+G1584,Introduction to Food Microbiology,CULN,Culinary Arts/Food Technology,Sam,1
+G1585,Introduction to Food Safety,CULN,Culinary Arts/Food Technology,Sam,1
+G1590,Introduction to Geographic Information Systems and Laboratory,GEOG,Geography,existing,4
+G1598,Introduction to Hospitality Management,CULN,Culinary Arts/Food Technology,existing,5
+G1611,Introduction to Management,MGMT,Management,Sam,2
+G1616,Introduction to Marketing,MRKT,Marketing,existing,3
+G1617,Introduction to Mass Communications,MCOM,Mass Communication,Sam,1
+G1627,Introduction to Music Technology,MUSI,Music,existing,4
+G1637,Introduction to Photojournalism,JOUR,Journalism,existing,7
+G1645,Introduction to Programming Concepts and Methodologies,ITIS,Computer Information Systems,existing,2
+G1662,Introduction to Systems and Network Cybersecurity,ITIS,Computer Information Systems,Exhibits 60+,1
+G1682,Introduction to Web Development HTML5 and CSS,ITIS,Computer Information Systems,existing,1
+G1686,Introduction to Workplace Safety,ELEC,Electricity,Sam,1
+G1694,Investigative report writing for public safety personnel,CRIM,Administration of Justice,existing,2
+G1696,IoT Fundamentals,ITIS,Computer Information Systems,existing,1
+G1713,Ironworker Apprenticeship: Journeyperson,CNST,Construction Technology,Sam,1
+G1744,"Ironworker Structural, Architectural and Ornamental 1",CNST,Construction Technology,Sam,1
+G1745,Ironworker Welding 3,CNST,Construction Technology,Sam,1
+G1786,Landscape and Turfgrass Management,HORT,Ornamental Horticulture,existing,1
+G1362,ESL Academic Reading and Writing Intermediate,ESOL,English as a Second Language,existing,1
+G1787,Landscape Design,HORT,Ornamental Horticulture,existing,3
+G1791,Landscape Irrigation Systems,HORT,Ornamental Horticulture,existing,1
+G1793,Law Enforcement,CRIM,Administration of Justice,existing,1
+G1794,Law Enforcement Intermediate,CRIM,Administration of Justice,existing,1
+G1801,Legal Aspects of Evidence,CRIM,Administration of Justice,existing,8
+G1809,Life Drawing 2,ARTS,Art,existing,1
+G1819,Lithium Ion Battery Operations,FIRE,Fire Technology,existing,1
+G1832,Manicuring and Pedicuring 1,COSM,Cosmetology,existing,1
+G1863,Medical Assisting,FTVE,Film and Media Studies,existing,2
+G1870,Medical Occupations,BIOL,Biological Sciences,existing,1
+G1876,Medical Terminology,HTEC,Health Care Ancillaries,existing,21
+G1932,Military Police Officer Basic,CRIM,Administration of Justice,existing,2
+G1940,Modern Art History,ARTH,Art History,Exhibits 90+,1
+G1944,Money Management,BUSI,Business,existing,1
+G1959,Music Production 1 and MIDI,MUSI,Music,existing,1
+G1960,Music Production 1: Digital Music Production and MIDI,MUSI,Music,existing,1
+G1961,Music Production 2 and Electronic Composition,MUSI,Music,existing,1
+G1981,Narcotics and Dangerous Drugs,CRIM,Administration of Justice,existing,1
+G1986,NATE Senior Level Efficiency Analyst (CHP-5),HVAC,"Air Conditioning, Refrigeration, Heating",existing,2
+G2009,Networking Fundamentals,ITIS,Computer Information Systems,existing,2
+G2018,Non-Residential Lighting Technician Certification,ELEC,Electricity,existing,1
+G2021,Nondestructive Testing Technician Apprenticeship: Journeyperson,RADT,Radiological Technology,existing,1
+G2027,Nursing Careers,EMST,Emergency Medical Technologies,existing,4
+G2055,Oil and Acrylic Painting: Beginning 1,ARTS,Art,existing,1
+G2061,Oral Communication Beginning,ESOL,English as a Second Language,existing,1
+G2062,Oral Communication Intermediate,ESOL,English as a Second Language,existing,1
+G2065,Organic Crop Planning and Production,HORT,Ornamental Horticulture,existing,1
+G2068,Orientation to Architecture,ARCH,Architecture,existing,1
+G2082,Painting 2,ARTS,Art,existing,1
+G2086,Paramedic Clinical Occupational Work Experience,EMST,Emergency Medical Technologies,existing,1
+G2087,Paramedic Field Internship,EMST,Emergency Medical Technologies,existing,1
+G2105,Patrol Procedures,CRIM,Administration of Justice,existing,5
+G2113,PC Operating Systems,ITIS,Computer Information Systems,Exhibits 60+,2
+G2120,Personal and Community Health Issues,CHEM,Chemistry,existing,1
+G2121,Personal and Family Financial Planning Fundamentals,BUSI,Business,existing,2
+G2124,Personal Trainer,KINE,Kinesiology,existing,1
+G2131,Philharmonic Orchestra,MUSI,Music,existing,1
+G2143,Photovoltaic NABCEP Test Preparation,ELCT,Electronic Technology,existing,1
+G2146,Piano 1,MUSI,Music,existing,2
+G2153,Pilates 1,KINE,Kinesiology,existing,1
+G2156,Plane Trigonometry,MATH,Mathematics,existing,1
+G2158,Plant Propagation,INTD,Interior Design,existing,1
+G2160,Play: Materials and Environments,CDEV,Child Development/Early Childhood Education,existing,4
+G2165,Plumbing Fundamentals,CNST,Construction Technology,existing,2
+G2170,Police Ethics and Leadership,CRIM,Administration of Justice,existing,2
+G2171,Police Organization and Administration,CRIM,Administration of Justice,existing,3
+G2172,Police Patrol Operations,CRIM,Administration of Justice,existing,1
+G2177,POST Basic Academy,CRIM,Administration of Justice,existing,19
+G2184,Practical PC and Career Technologies,ITIS,Computer Information Systems,existing,2
+G2199,Principles and Practices of Teaching Young Children,CDEV,Child Development/Early Childhood Education,existing,6
+G2202,Principles and Procedures of the Justice System,CRIM,Administration of Justice,existing,7
+G2207,Principles of Engineering Technology,ENGT,Engineering Technology,existing,2
+G2209,Principles of Fire and Emergency Services Safety and Survival,FIRE,Fire Technology,existing,6
+G2215,Principles of Management Leadership,BUSI,Business,existing,2
+G2216,Principles of Management Leadership,BUSI,Business,existing,1
+G2237,"Procurement, Purchasing and Selection",RMGT,Restaurant Management,existing,1
+G2252,Pronunciation and Fluency,ESOL,English as a Second Language,existing,1
+G2253,Pronunciation and Fluency Intermediate,ESOL,English as a Second Language,existing,1
+G2255,Property Management,REAL,Real Estate,existing,2
+G2264,Python Programming for Everyone,ITIS,Computer Information Systems,existing,1
+G2281,Recording 1,MUSI,Music,existing,1
+G2288,Red Hat Linux System Administration 2,ITIS,Computer Information Systems,Exhibits 60+,2
+G2299,Investigative report writing for public safety personnel,CRIM,Administration of Justice,existing,1
+G2300,Investigative report writing for public safety personnel,CRIM,Administration of Justice,existing,3
+G2302,Rescue Boat Operations,FIRE,Fire Technology,existing,2
+G2312,Residential Electrician Journeyman Certificate,ELEC,Electricity,existing,1
+G2313,Residential Electrician Journeyman Certificate,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G2323,Resume and Business Cards,BUSI,Business,existing,1
+G2325,Retail Operations Specialist Apprenticeship: Journeyperson,AUTB,Auto Body Technology,existing,1
+G2336,"Rotations in Supervised Practice, Level A",FDNT,Nutritional Science/Dietetics,Exhibits 90+,1
+G2344,Sanitation and Safety,CULN,Culinary Arts/Food Technology,existing,7
+G2354,Semiconductor Processing Apprenticeship Certificate,ENGR,Engineering,existing,1
+G2360,Sheet Metal Air Conditioning Mechanic Apprenticeship: Journeyperson,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G2361,Sheet Metal Air Conditioning Specialist Career Certificate,AUTB,Auto Body Technology,existing,1
+G2363,Sheet Metal Apprenticeship: Journeyperson,HVAC,"Air Conditioning, Refrigeration, Heating",existing,2
+G2364,Sheet Metal Service Technician Apprenticeship: Journeyperson,WEXP,Work Experience Instructors,existing,1
+G2386,Smog Check Inspector Training,AUTO,Automotive Technology,existing,1
+G2387,Smog Inspector - Level 1 Training,AUTO,Automotive Technology,existing,2
+G2388,SMQ-10 Basics of Architectural Sheet Metal,AUTB,Auto Body Technology,existing,2
+G2392,Social Work and Human Services Seminar,SOCI,Sociology,Sam,1
+G2407,Specialist Course Module G,FIRE,Fire Technology,existing,1
+G2409,Sports Management,KINE,Kinesiology,existing,1
+G2433,Structural Collapse Specialist 1,FIRE,Fire Technology,existing,1
+G2442,Success in Fundamental Nursing,NRSR,Nursing,existing,1
+G2443,Success in Maternal Newborn and Pediatric Nursing,NRSR,Nursing,existing,1
+G2444,Success in Psychiatric Nursing,NRSR,Nursing,existing,1
+G2448,Survey of Art from Prehistory to the Medieval Era,ARTH,Art History,existing,2
+G2449,Survey of Art: Renaissance to Contemporary,ARTH,Art History,existing,4
+G2457,Swiftwater and Flood Rescue Operations (NFPA 1670),FIRE,Fire Technology,existing,2
+G2459,Swim Fitness 1,KINE,Kinesiology,existing,1
+G2460,Swimming 1,KINE,Kinesiology,existing,1
+G2461,"Switching, Routing, and Wireless Essentials CCNA (Cisco Networking Academy)",ITIS,Computer Information Systems,existing,1
+G2463,System Administrator,ITIS,Computer Information Systems,existing,1
+G2473,Teaching Intermediate Piano,MUSI,Music,existing,1
+G2474,Tech of Smartphones and Mobile,ITIS,Computer Information Systems,existing,1
+G2477,Technical Drafting 1,THTR,Drama/Theater Arts,existing,1
+G2480,Technical Stage Production,THES,Stagecraft,existing,3
+G2483,"Test, Adjust and Balance (TAB) Technician Apprenticeship: Journeyperson",HVAC,"Air Conditioning, Refrigeration, Heating",existing,2
+G2485,Theatre Arts,THTR,Drama/Theater Arts,Exhibits 60+,2
+G2524,UA Air Conditioning and Refrigeration Service Technician Apprenticeship: Journeyperson,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G2531,UA Plumbers and Pipefitters Apprenticeship: Year 1,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G2532,UA Plumbing Technology Apprenticeship: Journeyperson,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G2537,UA Refrigeration Service Technician Apprenticeship: Journeyperson,HVAC,"Air Conditioning, Refrigeration, Heating",existing,2
+G2542,UA Residential Plumbing Apprenticeship: Journeyperson,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G2543,UA Steamfitter and Pipefitter Apprenticeship: Year 4,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G2544,UA Steamfitter Apprenticeship: Journeyperson,STMF,Steamfitting,existing,1
+G2549,UA Steamfitting and Pipefitting Technology Apprenticeship: Journeyperson,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G2553,UA Welder Apprenticeship: Level 1,STMF,Steamfitting,existing,1
+G2576,Video 1,PHOT,Photography,existing,1
+G2577,Video Editing,MULT,Multimedia,existing,2
+G2578,Video Game Design,ITIS,Computer Information Systems,existing,1
+G2579,Video Game Development,ITIS,Computer Information Systems,Exhibits 60+,1
+G2580,Video Gaming 1 / Computer Programming and Game Design,ITIS,Computer Information Systems,Exhibits 60+,1
+G2583,Virtual Business,BUSI,Business,existing,1
+G2584,Virtual Enterprise,BUSI,Business,existing,1
+G2585,Virtual Lab School: Child Development,CDEV,Child Development/Early Childhood Education,existing,1
+G1483,Intermediate Wildland Fire Behavior (S-290),FIRE,Fire Technology,existing,1
+G2589,Vocal Jazz Ensemble,MUSI,Music,existing,1
+G2590,Voice 1,MUSI,Music,existing,1
+G2596,Wall Forming,CARP,Carpentry,Exhibits 60+,1
+G2606,Water and Wastewater Mathematics 1,ENVS,Environmental Technologies,existing,2
+G2607,Water and Wastewater Operator Certification,ENVS,Environmental Technologies,existing,1
+G2613,Water Resources and Conservation,ENVS,Environmental Technologies,Exhibits 60+,1
+G2614,Water Supply,ENVS,Environmental Technologies,existing,1
+G2622,Watercolor 1,ARTS,Art,existing,1
+G2637,Weight Training 1,KINE,Kinesiology,existing,1
+G2664,Work Experience Education,WEXP,Work Experience Instructors,Sam,1
+G2673,Written Criminal Justice Communications,CRIM,Administration of Justice,existing,2
+G2677,Yoga 1,KINE,Kinesiology,existing,2
+G2679,Zumba 1,KINE,Kinesiology,existing,1
+G1278,Funeral Service Externship,MORT,Mortuary Science,existing,1
+G1279,Funeral Service Thanatology,MORT,Mortuary Science,existing,2
+G1283,Game Design Advanced,COMP,Computer Science,Sam,1
+G1284,Game Scripting,COMP,Computer Science,Sam,4
+G1285,Gang Forms and Columns,CARP,Carpentry,existing,1
+G1288,Garde Manger: Intermediate Professional Culinary Cookery,CULN,Culinary Arts/Food Technology,existing,1
+G1289,Gas Heat Transfer Systems,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G1290,Gas Metal Arc Welding (GMAW),WELD,Welding,existing,1
+G1291,Gas Tungsten Arc Welding (GTAW) Advanced,WELD,Welding,existing,1
+G1292,Gas Tungsten Arc Welding (GTAW) Intermediate,WELD,Welding,existing,1
+G1293,General Accounting,BUSI,Business,existing,1
+G1294,General Biology,BIOL,Biological Sciences,existing,1
+G1295,General Chemistry,CHEM,Chemistry,existing,1
+G1296,General Computer Literacy,COMP,Computer Science,existing,1
+G1297,General Electrician Certification,CNSM,Construction Management,existing,1
+G1298,General Electrician Certification: Solar,BIOL,Biological Sciences,existing,1
+G1299,General Logic,PHIL,Philosophy,existing,1
+G1300,General Machine Shop and Theory of Machining,MACH,Machine Tool Technology,existing,1
+G1301,General Metals,MACH,Machine Tool Technology,existing,1
+G1302,General Nutrition,CULN,Culinary Arts/Food Technology,existing,1
+G1303,General Psychology,PSYC,Psychology,existing,3
+G1304,Generic Credit by Exam: San Diego Miramar College,IDST,Interdisciplinary Studies,Sam,1
+G1305,Generic Credit by Exam: San Jose City College,IDST,Interdisciplinary Studies,Sam,1
+G1306,Generic Military Service Credit: Madera College,HLTH,Health,Sam,2
+G1307,Generic Portfolio Review: San Bernardino Valley College (Water Supply Technology),ENVS,Environmental Technologies,Exhibits 60+,1
+G1308,Geometrical Dimensioning and Tolerancing,DRAF,Drafting/CADD,existing,1
+G1309,Geriatric Health Care,NRSR,Nursing,existing,1
+G1310,GIAC Certification,ITIS,Computer Information Systems,existing,1
+G1312,GIS Professional (GISP) Certification,GEOG,Geography,existing,2
+G1314,Global Climate Change: Introduction to Weather and Climate,GEOG,Geography,existing,1
+G1315,Global Issues,GEOG,Geography,Sam,1
+G1317,Google IT Support Professional Certificate,ITIS,Computer Information Systems,existing,5
+G1321,Graphic Design Technology,MULT,Multimedia,Sam,1
+G1324,Growth and Development: Adult and Geriatric Psychology,PSYC,Psychology,existing,1
+G1326,Guitar 2,MUSI,Music,existing,1
+G1327,Guitar 3,MUSI,Music,existing,1
+G1328,Guitar 4,MUSI,Music,existing,1
+G1329,Guitar Beginning,MUSI,Music,existing,2
+G1333,H&R Block Income Tax Preparation Certificate,BUSI,Business,existing,1
+G1334,Haas Mill and Lathe Certification,MACH,Machine Tool Technology,existing,4
+G1336,Hand and Power Tools Safety,CARP,Carpentry,existing,1
+G1337,Hand Finishing Advanced,INDT,Industrial Technology,existing,1
+G1338,Hand Tools Safety Orientation,CARP,Carpentry,existing,1
+G1344,Hazardous Materials,FIRE,Fire Technology,existing,3
+G1347,Hazardous Materials Operations,FIRE,Fire Technology,existing,1
+G1350,HAZWOPER First Responder Awareness and Operations,FIRE,Fire Technology,existing,1
+G1544,Creo and SolidWorks Modeling 1,DRAF,Drafting/CADD,existing,1
+G1351,Health Education Graduation Requirement,HLTH,Health,existing,1
+G1353,Heat Pump Inverters,HVAC,"Air Conditioning, Refrigeration, Heating",Exhibits 60+,1
+G1354,Heat Pumps,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G1355,Heating Systems,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G1356,Heating Technologies,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G1357,Heavy and Medium Duty Truck Technology Apprenticeship,HMDT,Heavy Duty Equipment Mechanics,existing,1
+G1359,High Performance Electric Water Heaters,HMDT,Heavy Duty Equipment Mechanics,Sam,1
+G1365,Hip-Hop Dance,DANC,Dance,existing,1
+G1366,Historical Geology with Lab,GEOL,Earth Science,existing,1
+G1367,History of African Americans in the United States,HIST,History,existing,1
+G1368,History of Ancient Philosophy,PHIL,Philosophy,existing,1
+G1369,History of Architecture 1,ARCH,Architecture,existing,2
+G1370,History of Fashion,FASH,Fashion and Related Technologies,existing,1
+G1372,History of Modern Philosophy,PHIL,Philosophy,existing,1
+G1373,History of Western Architecture,ARCH,Architecture,existing,1
+G1376,"History, Trends and Issues of Nursing",NRSR,Nursing,existing,1
+G1377,Homeland Security Recovery,PUBS,Public Safety,existing,1
+G1379,Horsemanship,AGEQ,Equine Science,existing,1
+G1381,Hospitality Cost Control,CULN,Culinary Arts/Food Technology,existing,3
+G1382,Hospitality Supervision and Guest Relations,CULN,Culinary Arts/Food Technology,existing,2
+G1383,HTML and CSS 1,ITIS,Computer Information Systems,existing,1
+G1384,HTML and CSS 2,ITIS,Computer Information Systems,existing,1
+G1385,Human Anatomy,BIOL,Biological Sciences,existing,3
+G1387,Human Capital Management,MGMT,Management,existing,1
+G1388,Human Physiology with Lab,BIOL,Biological Sciences,existing,1
+G1389,Human Relations in Organizations,BUSI,Business,existing,2
+G1391,Human Sexuality,PSYC,Psychology,existing,1
+G1392,HVAC - Heating and Control Systems,HVAC,"Air Conditioning, Refrigeration, Heating",Exhibits 60+,1
+G1393,HVAC: Hydronics and Air Distribution,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G1394,HVAC: Sheet Metal,INDT,Industrial Technology,existing,1
+G1396,Hydraulic Fundamentals,INDT,Industrial Technology,existing,1
+G1397,Hydraulics and Pneumatics,INDT,Industrial Technology,Exhibits 60+,2
+G1399,I-CAR Estimating Certification,AUTO,Automotive Technology,Sam,2
+G1400,"I-CAR Platinum Certification (Structural, Non-Structural, Refinish, Estimating)",AUTO,Automotive Technology,Sam,2
+G1401,I-CAR Refinish Certification,AUTO,Automotive Technology,Sam,4
+G1402,I-CAR Structural Certification,AUTO,Automotive Technology,Sam,8
+G1403,IB Biology HL,BIOL,Biological Sciences,existing,27
+G1404,IB Chemistry HL,CHEM,Chemistry,existing,25
+G1405,IB Economics HL,ECON,Economics,existing,28
+G1406,IB Geography HL,GEOG,Geography,Sam,22
+G1408,IB History HL,COMM,Communication Studies,existing,41
+G1414,IB Language A: Language and Literature HL (Non-English),COMM,Communication Studies,Exhibits 60+,7
+G1415,IB Language A: Literature HL,COMM,Communication Studies,Exhibits 60+,20
+G1416,IB Language A: Literature HL (Non-English),COMM,Communication Studies,existing,8
+G1418,IB Mathematics HL,COMM,Communication Studies,existing,6
+G1419,IB Mathematics: Analysis and Approaches HL,MATH,Mathematics,existing,20
+G1420,IB Mathematics: Applications and Interpretation HL,MATH,Mathematics,existing,19
+G1421,IB Philosophy HL,PHIL,Philosophy,Exhibits 60+,1
+G1422,IB Physics HL,BIOL,Biological Sciences,existing,23
+G1423,IB Psychology HL,PSYC,Psychology,existing,24
+G1424,IB Social and Cultural Anthropology HL,ANTH,Anthropology,existing,2
+G1425,IB Theatre HL,THTR,Drama/Theater Arts,existing,22
+G1426,IB World Religions SL,PHIL,Philosophy,Exhibits 60+,1
+G1427,IBEW Electrician Apprenticeship,ELEC,Electricity,existing,1
+G1434,IBEW Power Lineman Apprenticeship: Journeyperson,CNST,Construction Technology,existing,1
+G1440,ICS 100: Introduction to the Incident Command System,FIRE,Fire Technology,existing,1
+G1441,ICS 300: Intermediate Incident Command System,FIRE,Fire Technology,existing,1
+G1442,ICS 400: Advanced Incident Command System,FIRE,Fire Technology,existing,2
+G1443,ICS-200: Basic Incident Command System for Initial Response,FIRE,Fire Technology,existing,1
+G1444,ICS-400 Advanced ICS,PUBS,Public Safety,existing,1
+G1445,Ignition Analysis and Oscilloscope Diagnosis,AUTO,Automotive Technology,existing,1
+G1446,Implications of Pathophysiology Concepts for Nurses,NRSR,Nursing,existing,1
+G1447,Incident Commander HAZMAT,FIRE,Fire Technology,existing,1
+G1448,Individual Income Taxes,ACCT,Accounting,Sam,1
+G1449,Industrial Basic Controls,ELEC,Electricity,existing,1
+G1452,Infant and Toddler Care and Curriculum,CDEV,Child Development/Early Childhood Education,Exhibits 60+,1
+G1454,Infant and Toddler Development,CDEV,Child Development/Early Childhood Education,existing,2
+G1456,Infection Control in Dentistry,DENT,Dental Technology,existing,1
+G1458,Information Research,LIBR,Library Science,existing,1
+G1460,Instructor 1 Instructional Methodology,FIRE,Fire Technology,existing,1
+G1461,Instructor 2 Instructional Development,FIRE,Fire Technology,existing,1
+G1462,Instrument Rating Flight Lab,AVIA,Aviation,existing,1
+G1463,Instrument Rating Ground School,AVIA,Aviation,existing,1
+G1464,Instrument Rating Simulation Lab,AVIA,Aviation,existing,1
+G1466,Instrumentation Devices and Systems,ELET,Electronics,existing,3
+G1468,"ESL Intensive Reading, Writing, and Reasoning",ENGL,English,existing,1
+G1472,Intermediate Arc Welding,WELD,Welding,existing,2
+G1476,Intermediate Drawing,ARTS,Art,existing,2
+G1484,International Business,BUSI,Business,existing,1
+G1485,International Master's Thesis: English,ENGL,English,existing,1
+G1491,Interview and Interrogation,CRIM,Administration of Justice,existing,1
+G1492,Interviewing and Counseling,CRIM,Administration of Justice,existing,1
+G1495,Introduction to Process Technology,PHMT,Pharmacy Technology,existing,1
+G1497,Introduction for Nursing Majors,NRSR,Nursing,existing,1
+G1498,Introduction to Accounting,BUSI,Business,existing,2
+G1500,Introduction to Adobe Photoshop,ITIS,Computer Information Systems,existing,1
+G1501,Introduction to Agriculture Business,AGRI,Agriculture,Exhibits 60+,2
+G1502,Introduction to Agriculture Education,AGRI,Agriculture,existing,2
+G1503,Introduction to American Indian Studies,ETHS,Ethnic Studies,existing,1
+G1504,Introduction to Animal Science,AGRI,Agriculture,existing,4
+G1506,Introduction to Archaeology,ANTH,Anthropology,existing,1
+G1508,Introduction to Art,ARTH,Art History,existing,1
+G1511,Introduction to AutoCAD,ARCH,Architecture,existing,1
+G1648,Introduction to Public Relations,COMM,Communication Studies,existing,1
+G1512,Introduction to Automotive Collision Repair,AUTB,Auto Body Technology,existing,1
+G1513,Introduction to Automotive Technology,AUTO,Automotive Technology,existing,8
+G1514,Introduction to Automotive Vehicle Systems,AUTO,Automotive Technology,existing,1
+G1515,Introduction to Baking,CULN,Culinary Arts/Food Technology,existing,1
+G1516,Introduction to Baking and Pastry,CULN,Culinary Arts/Food Technology,existing,2
+G1518,Introduction to Biological Anthropology,ANTH,Anthropology,existing,1
+G1519,Introduction to Biology,BIOL,Biological Sciences,existing,1
+G1520,Introduction to Biotechnology,BIOT,Biotechnology,existing,3
+G1522,Introduction to CAD/CAM,MACH,Machine Tool Technology,existing,1
+G1523,Introduction to Cameras and Composition,PHOT,Photography,existing,1
+G1524,Introduction to Chemistry,CHEM,Chemistry,existing,3
+G1525,Introduction to CNC Machining,MACH,Machine Tool Technology,existing,2
+G1527,Introduction to Commercial Baking,CULN,Culinary Arts/Food Technology,existing,1
+G1528,Introduction to Community Health Work,HLTH,Health,existing,1
+G1530,Introduction to Computer and Information Science,ITIS,Computer Information Systems,existing,1
+G1531,Introduction to Computer Hardware Systems 1,ITIS,Computer Information Systems,Exhibits 60+,1
+G1534,Introduction to Computer Programming,ITIS,Computer Information Systems,existing,1
+G1535,Introduction to Computer Science,COMP,Computer Science,existing,3
+G1536,Introduction to Computer-Aided Architectural Design,ARCH,Architecture,existing,1
+G1537,Introduction to Computer-Aided Design and Drafting,DRAF,Drafting/CADD,existing,1
+G1539,Introduction to Computers and Their Uses,ITIS,Computer Information Systems,existing,1
+G1540,Introduction to Computers and Windows,BSOT,Office Technologies,existing,1
+G1545,Introduction to Crime,CRIM,Administration of Justice,existing,1
+G1546,Introduction to Crime and Criminology,SOCI,Sociology,existing,1
+G1549,Introduction to Curriculum Early Childhood Education,CDEV,Child Development/Early Childhood Education,existing,1
+G1550,Introduction to Customer Service,BUSI,Business,existing,3
+G1551,Introduction to Dance,DANC,Dance,existing,1
+G1552,Introduction to Data Science,MATH,Mathematics,existing,1
+G1553,Introduction to Differential Equations and Linear Algebra,MATH,Mathematics,existing,1
+G1555,Introduction to Digital Film Production,FMED,Media Production,existing,3
+G1556,Introduction To Digital Filmmaking,FTVE,Film and Media Studies,existing,1
+G1558,Introduction to Digital Media Arts,MULT,Multimedia,existing,2
+G1562,Introduction to Disease and Pharmacology,HTEC,Health Care Ancillaries,existing,1
+G1563,Introduction to Drafting and CAD,DRAF,Drafting/CADD,Exhibits 60+,1
+G1565,Introduction to Drawing,ARTS,Art,existing,1
+G1566,Introduction to Drone Pilot Training,MULT,Multimedia,existing,1
+G1567,Introduction to Economics,ECON,Economics,existing,1
+G1568,Introduction to Electrical and Instrumentation Processes,ENVS,Environmental Technologies,existing,1
+G1569,Introduction to Electricity,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G1570,Introduction to Electronic Circuit and Schematic Design,DRAF,Drafting/CADD,existing,1
+G1695,Investigative report writing for public safety personnel,CRIM,Administration of Justice,existing,1
+G1572,Introduction to Engine Performance,AUTO,Automotive Technology,existing,1
+G1579,Introduction to Environmental Science,BIOL,Biological Sciences,existing,3
+G1580,Introduction to Ethics,PHIL,Philosophy,existing,1
+G1581,Introduction to Facilities Maintenance,IMNT,Industrial Maintenance,existing,1
+G1582,Introduction to Firearms,CRIM,Administration of Justice,existing,1
+G1583,Introduction to Food and Beverage Management,CULN,Culinary Arts/Food Technology,existing,3
+G1587,Introduction to Forensics,CRIM,Administration of Justice,existing,1
+G1588,Introduction to Genetics,BIOL,Biological Sciences,existing,1
+G1592,Introduction to Global Positioning Systems (GPS),GEOG,Geography,existing,2
+G1593,Introduction to Graphic Design,ARTS,Art,existing,1
+G1594,Introduction to Heavy-Duty Diesel Repair,MULT,Multimedia,existing,1
+G1595,Introduction to Hospitality,CULN,Culinary Arts/Food Technology,existing,1
+G1596,Introduction to Hospitality and Customer Service,CULN,Culinary Arts/Food Technology,existing,1
+G1597,Introduction to Hospitality and Tourism,CULN,Culinary Arts/Food Technology,existing,1
+G1599,Introduction to Hotel Management,CULN,Culinary Arts/Food Technology,existing,2
+G1600,Introduction to Hybrid and Electric Vehicle Technology,AUTO,Automotive Technology,existing,1
+G1601,Introduction to Information Assurance,ITIS,Computer Information Systems,existing,1
+G1602,Introduction to Information Systems Security,ITIS,Computer Information Systems,Exhibits 60+,2
+G1603,Introduction to Interior Design,INTD,Interior Design,existing,1
+G1604,Introduction to International Business,BUSI,Business,existing,1
+G1605,Introduction to Kinesiology,KINE,Kinesiology,existing,1
+G1607,Introduction to LiDAR Acquisition,AVIA,Aviation,existing,1
+G1608,Introduction to Literature and Composition,ENGL,English,existing,1
+G1609,Introduction to Logic,PHIL,Philosophy,existing,1
+G1610,Introduction to Logistics Management,BUSI,Business,existing,6
+G1612,Introduction to Managerial Accounting,BUSI,Business,existing,1
+G1613,Introduction to Manual Machining,MACH,Machine Tool Technology,existing,2
+G1614,Introduction to Manufacturing Engineering Technology,MANU,Manufacturing Technology,existing,1
+G1618,Introduction to Mechanical Drafting,DRAF,Drafting/CADD,existing,1
+G1621,Introduction to Mechatronics,ELEC,Electricity,existing,1
+G1623,Introduction to Medical Surgical Nursing,NRSR,Nursing,existing,1
+G1626,Introduction to Music,MUSI,Music,existing,1
+G1628,Introduction to Network Security,ITIS,Computer Information Systems,existing,1
+G1629,Introduction to Nonlinear Editing,FTVE,Film and Media Studies,existing,1
+G1630,Introduction to PACS: Programmable Automation Controllers,ELET,Electronics,existing,3
+G1631,Introduction to Painting,ARTS,Art,existing,2
+G1633,Introduction to PC Hardware,COMP,Computer Science,existing,1
+G1634,Introduction to Pharmacy Technician,PHMT,Pharmacy Technology,existing,1
+G1635,Introduction to Philosophy,PHIL,Philosophy,existing,2
+G1636,Introduction to Photography,PHOT,Photography,existing,2
+G1638,Introduction to Physical Anthropology,ANTH,Anthropology,existing,1
+G1639,Introduction to Physical Geography,GEOG,Geography,existing,1
+G1641,Introduction to Political Theory and Thought,POLS,Political Science,existing,3
+G1642,Introduction to Preventative Maintenance Inspection,DIES,Diesel Mechanics,existing,1
+G1643,Introduction to Professional Culinary Arts and Kitchen Operations,CULN,Culinary Arts/Food Technology,existing,1
+G1644,Introduction to Programmable Logic Controllers,ITIS,Computer Information Systems,existing,3
+G1646,Introduction to Project Management,ITIS,Computer Information Systems,existing,1
+G1647,Introduction to Psychology,PSYC,Psychology,existing,2
+G1649,Introduction to Purchasing and Contracting,BUSI,Business,existing,3
+G1650,Introduction to Python Programming,ITIS,Computer Information Systems,existing,1
+G1652,Introduction to Recording Arts,MUSI,Music,existing,1
+G1653,Introduction to Reporting and Newswriting,JOUR,Journalism,existing,2
+G1654,Introduction to Security,COMP,Computer Science,existing,1
+G1655,Introduction to Shielded Metal Arc Welding (SMAW),WELD,Welding,existing,1
+G1657,Introduction to Sociology,SOCI,Sociology,existing,2
+G1660,Introduction to Statistics,MATH,Mathematics,existing,2
+G1661,Introduction to Supply Chain Management,BUSI,Business,existing,1
+G1663,Introduction to the Biology of Humans,BIOL,Biological Sciences,existing,1
+G1664,Introduction to the Criminal Justice System,CRIM,Administration of Justice,existing,5
+G1665,Introduction to the Fashion Industry,FASH,Fashion and Related Technologies,existing,1
+G1666,Introduction to the Hospitality Industry,CULN,Culinary Arts/Food Technology,existing,1
+G1667,Introduction to the Linux Operating System,ITIS,Computer Information Systems,existing,1
+G1668,Introduction to Translation and Interpreting,FLNG,Foreign Languages,existing,1
+G1669,Introduction to Transportation Management,BUSI,Business,existing,3
+G1670,Introduction to UI/UX Design,MULT,Multimedia,existing,1
+G1671,Introduction to UNIX and Linux,ITIS,Computer Information Systems,existing,1
+G1672,Introduction to Veterinary Technology,AGRI,Agriculture,existing,3
+G1673,Introduction to Video Editing and Postproduction,MULT,Multimedia,existing,1
+G1674,Introduction to Video Game Design,ITIS,Computer Information Systems,existing,1
+G1675,Introduction to Videography,PHOT,Photography,existing,1
+G1676,Introduction to Visual Communication,MULT,Multimedia,existing,1
+G1781,L-180 Human Factors in the Wildland Fire Service,FIRE,Fire Technology,existing,1
+G1677,Introduction to Warehouse Management,BUSI,Business,existing,3
+G1678,Introduction to Water Resource Management,BIOL,Biological Sciences,existing,1
+G1679,Introduction to Water Systems Technology,ENVS,Environmental Technologies,existing,1
+G1680,Introduction to Watercolor Painting,ARTS,Art,existing,1
+G1681,Introduction to Web Design and Development,MULT,Multimedia,existing,1
+G1683,Introduction to Welding,WELD,Welding,existing,1
+G1687,Introductory Berry Production,HORT,Ornamental Horticulture,existing,1
+G1688,Introductory Keyboarding,BUSI,Business,existing,1
+G1689,Introductory Physics (Standardized Assessment),PHYS,Physics/Astronomy,existing,1
+G1690,Introductory Statistics for the Social and Behavioral Sciences,POLS,Political Science,existing,1
+G1691,Intuit Certified Bookkeeping Professional,BUSI,Business,existing,1
+G1692,Intuit QuickBooks Certified User,BUSI,Business,existing,1
+G1693,Intuit QuickBooks Online Certified User,BUSI,Business,existing,2
+G1697,IPC Soldering Certification,ELET,Electronics,existing,2
+G1708,Iron Workers Apprenticeship: Saturday Classes,INDT,Industrial Technology,existing,1
+G1709,Ironworker Apprenticeship: Cranes,INDT,Industrial Technology,existing,1
+G1710,Ironworker Apprenticeship: Detailing,INDT,Industrial Technology,existing,1
+G1711,Ironworker Apprenticeship: General Rigging,MANU,Manufacturing Technology,existing,1
+G1712,Ironworker Apprenticeship: Ironworker History,MANU,Manufacturing Technology,existing,1
+G1714,Ironworker Apprenticeship: Lead Hazard,MANU,Manufacturing Technology,existing,1
+G1718,Ironworker Apprenticeship: Mixed Base,ELEC,Electricity,existing,1
+G1719,Ironworker Apprenticeship: OSHA 30 and Extension Review,WELD,Welding,existing,1
+G1746,Irrigation and Drainage,AGRI,Agriculture,existing,2
+G1748,Irrigation System Design,DRAF,Drafting/CADD,existing,1
+G1751,IRS Enrolled Agent,BUSI,Business,existing,1
+G1752,IRS Volunteer Income Tax Assistance (VITA) Program - Tax Preparer,BUSI,Business,existing,1
+G1754,IT and Cybersecurity Fundamentals,ITIS,Computer Information Systems,existing,2
+G1755,IT Support Fundamentals 1,ITIS,Computer Information Systems,existing,1
+G1756,Italian Wines,CULN,Culinary Arts/Food Technology,existing,1
+G1757,Jazz and Popular Music Guitar 1,MUSI,Music,existing,1
+G1758,Jazz Ensemble,MUSI,Music,existing,1
+G1759,Joint Services Transcript (JST) Military Credit,BSOT,Office Technologies,existing,1
+G1761,"Journeyman Certificate- Apprenticeship Carpentry, Acoustical Installer",CNST,Construction Technology,existing,2
+G1763,"Journeyman Certificate- Apprenticeship Carpentry, Drywall and Lather (Interior Systems)",CNST,Construction Technology,existing,2
+G1764,"Journeyman Certificate- Apprenticeship Carpentry, Drywall Finisher",CNST,Construction Technology,existing,2
+G1765,"Journeyman Certificate- Apprenticeship Carpentry, Insulator",CNST,Construction Technology,existing,2
+G1766,"Journeyman Certificate- Apprenticeship Carpentry, Millwrighting",CNST,Construction Technology,Exhibits 60+,4
+G1767,"Journeyman Certificate- Apprenticeship Carpentry, Pile Driver",CNST,Construction Technology,existing,2
+G1768,"Journeyman Certificate- Apprenticeship Carpentry, Plastering",CNST,Construction Technology,existing,2
+G1769,"Journeyman Certificate- Apprenticeship Carpentry, Tilt-Up",CNST,Construction Technology,existing,2
+G1770,JST Military Training: Computer Applications,BUSI,Business,existing,1
+G1771,JST Military Training: Introduction to Programming,COMP,Computer Science,existing,1
+G1774,Kern County Fire Department Employment,KINE,Kinesiology,existing,1
+G1775,Kern County Fire Recruit Academy,FIRE,Fire Technology,existing,1
+G1776,Keyboard Skills,MUSI,Music,existing,1
+G1779,Keyboarding Beginning,BSOT,Office Technologies,existing,1
+G1780,Keyboarding Intermediate,BUSI,Business,existing,1
+G1784,LA City Certified Welder: AWS D1.1 SMAW,WELD,Welding,existing,2
+G1795,Leadership,BUSI,Business,existing,1
+G1798,Leadership in Agriculture B,AGRI,Agriculture,existing,2
+G1799,LEED Green Associate,INTD,Interior Design,existing,1
+G1800,Legal Aspects of Emergency Services,FIRE,Fire Technology,existing,1
+G1802,Legal Aspects of Real Estate,BUSI,Business,existing,3
+G1803,Legal Procedures,CTRP,Court Reporting,existing,1
+G1804,Licensed Clinical Social Worker (LCSW),COUN,Counseling,existing,1
+G1805,Licensed Marriage and Family Therapist (LMFT),COUN,Counseling,existing,1
+G1806,Licensed Professional Clinical Counselor (LPCC),COUN,Counseling,existing,1
+G1808,Licensed Vocational Nurse (LVN) License,NRSR,Nursing,existing,3
+G1810,Life in the Universe,ASTR,Astronomy,existing,1
+G1811,Life in the Universe Laboratory,ASTR,Astronomy,existing,1
+G1812,Lifting and Bracing Safety: Lifting Awareness,CARP,Carpentry,existing,1
+G1815,Light Gage Welding: LAC,WELD,Welding,existing,1
+G1816,Line Cook Experience,CULN,Culinary Arts/Food Technology,existing,1
+G1817,Linear Algebra,MATH,Mathematics,existing,3
+G1818,Literacy Development in Children,FCSH,Family and Consumer Studies/ Home Economics,existing,1
+G1820,Live Concert Sound,MUSI,Music,existing,1
+G1821,Low Angle Rope Rescue,FIRE,Fire Technology,existing,1
+G1822,Low Angle Rope Rescue Operational,FIRE,Fire Technology,existing,1
+G1823,LPIC-1 Linux Administrator,ITIS,Computer Information Systems,existing,1
+G1824,LVN License,NRSR,Nursing,existing,1
+G1825,Mach Tool Technology Lab Advanced,MACH,Machine Tool Technology,existing,1
+G1826,Machine Shop Calculations,MACH,Machine Tool Technology,existing,1
+G1827,Machine Trades Print Reading,MACH,Machine Tool Technology,existing,1
+G1829,Major Collision Analysis and Structural Repair,AUTB,Auto Body Technology,existing,1
+G1831,Managerial Accounting,BUSI,Business,existing,3
+G1833,"Manual and Automatic Transmissions, Transaxles and Drive Trains",AUTO,Automotive Technology,existing,1
+G1834,Manual Transmissions and Transaxles,AUTO,Automotive Technology,existing,1
+G1835,Manufacturer CAD Certification,MACH,Machine Tool Technology,existing,3
+G1836,Manufacturing Print Reading,MACH,Machine Tool Technology,existing,1
+G1837,Map Interpretation and Analysis,GEOG,Geography,existing,1
+G1838,Marketing Principles,BUSI,Business,existing,3
+G1839,Marketing Strategies,MRKT,Marketing,existing,1
+G1842,Maternal and Newborn Health Care,NRSR,Nursing,existing,1
+G1847,Math for Land Surveyors and Drafters,MATH,Mathematics,existing,1
+G1848,Mathematics for Elementary School Teachers,MATH,Mathematics,existing,1
+G1849,Mathematics Preparation,BSOT,Office Technologies,existing,1
+G1850,McDonald's Business Leadership Practices,MGMT,Management,existing,1
+G1851,McDonald's Business Management,MGMT,Management,existing,1
+G1852,McDonald's General Manager Business Leader Capstone,BUSI,Business,existing,1
+G1853,McDonald's Mid-Management Development Advanced Curriculum,MGMT,Management,existing,1
+G1854,McDonald's Mid-Management Foundations Curriculum,BUSI,Business,existing,1
+G1855,McDonald's Operations Supervisor MDP,MGMT,Management,existing,1
+G1856,Mechanical and Electrical Systems for Collision Repair Technicians,AUTB,Auto Body Technology,existing,1
+G1864,Medical Assisting Administrative Procedures,HTEC,Health Care Ancillaries,existing,1
+G1865,Medical Assisting Clinical Procedures,HTEC,Health Care Ancillaries,existing,1
+G1866,Medical Assisting Laboratory Procedures,HTEC,Health Care Ancillaries,existing,1
+G1867,Medical Assisting Practicum,HTEC,Health Care Ancillaries,Exhibits 60+,1
+G1894,Microsoft Access Beginning,BSOT,Office Technologies,existing,1
+G1895,Microsoft Certified Solutions Associate (MCSA): Windows Server,ITIS,Computer Information Systems,existing,1
+G1896,Microsoft Certified: Azure Administrator Associate (AZ-104),ITIS,Computer Information Systems,existing,1
+G1897,Microsoft Certified: Azure Administrator Associate (AZ-104),ITIS,Computer Information Systems,existing,1
+G1898,Microsoft Certified: Azure AI Fundamentals,ITIS,Computer Information Systems,existing,1
+G1899,Microsoft Certified: Azure Fundamentals (AZ-900),ITIS,Computer Information Systems,existing,1
+G1900,Microsoft Certified: Endpoint Administrator Associate (MD-102),ITIS,Computer Information Systems,existing,1
+G1901,Microsoft Certified: Microsoft 365 Administrator Expert,ITIS,Computer Information Systems,existing,1
+G1902,Microsoft Certified: Power BI Data Analyst Associate,ITIS,Computer Information Systems,existing,1
+G1903,Microsoft Excel 1,ITIS,Computer Information Systems,existing,1
+G1904,Microsoft Excel 2,ITIS,Computer Information Systems,existing,1
+G1905,Microsoft Excel 1,BSOT,Office Technologies,existing,1
+G1906,Microsoft Office Specialist: Access,BSOT,Office Technologies,existing,3
+G1907,Microsoft Office Specialist: Access Expert,BSOT,Office Technologies,existing,2
+G1908,Microsoft Office Specialist: Associate,ITIS,Computer Information Systems,existing,1
+G1909,Microsoft Office Specialist: Excel,BSOT,Office Technologies,existing,8
+G1910,Microsoft Office Specialist: Excel Expert,BSOT,Office Technologies,existing,4
+G1911,Microsoft Office Specialist: Excel Expert and Access Expert,ITIS,Computer Information Systems,existing,1
+G1912,Microsoft Office Specialist: Excel or Excel Expert,BUSI,Business,existing,1
+G1913,Microsoft Office Specialist: Expert,ITIS,Computer Information Systems,existing,1
+G1914,Microsoft Office Specialist: Outlook,BSOT,Office Technologies,existing,4
+G1915,Microsoft Office Specialist: PowerPoint,BSOT,Office Technologies,existing,5
+G1916,Microsoft Office Specialist: Word,BSOT,Office Technologies,existing,8
+G1917,Microsoft Office Specialist: Word Expert,BSOT,Office Technologies,existing,3
+G1918,Microsoft Office Specialist: Word or Word Expert,BUSI,Business,existing,1
+G1919,Microsoft PowerPoint Beginning,BSOT,Office Technologies,existing,1
+G1920,Microsoft Publisher Comprehensive,BSOT,Office Technologies,Exhibits 60+,1
+G1921,Microsoft Technology Associate (MTA) Database Fundamentals,BSOT,Office Technologies,existing,1
+G1922,Microsoft Word 1,BSOT,Office Technologies,existing,1
+G1923,Microsoft Word 2,BSOT,Office Technologies,existing,1
+G1924,Microsoft Word 1,BUSI,Business,existing,1
+G1925,Microsoft Word 2,BSOT,Office Technologies,existing,1
+G1868,Medical Core,HTEC,Health Care Ancillaries,existing,5
+G1869,Medical Insurance Billing and Coding,HTEC,Health Care Ancillaries,existing,1
+G1872,Medical Surgical Nursing Beginning,NRSR,Nursing,existing,2
+G1874,Medical Surgical Nursing Laboratory Beginning,NRSR,Nursing,existing,1
+G1875,Medical Surgical Nursing: Older Adult,NRSR,Nursing,existing,1
+G1879,Medical-Surgical Nursing Laboratory Intermediate,NRSR,Nursing,existing,1
+G1880,Medical/Surgical Nursing and Pediatric Nursing Advanced,NRSR,Nursing,existing,1
+G1881,Mental Health Nursing,NRSR,Nursing,existing,3
+G1882,"Menu Planning, Purchasing, and Inventory",CULN,Culinary Arts/Food Technology,existing,1
+G1883,Emergency Medical Technician-Paramedic-Didactic,FIRE,Fire Technology,existing,1
+G1885,Metal Framing Advanced,INDT,Industrial Technology,existing,1
+G1886,Metal Pan and Security Systems,INDT,Industrial Technology,existing,1
+G1891,Mexican Mariachi and Banda Ensemble,MUSI,Music,existing,1
+G1892,Microbiology,BIOL,Biological Sciences,existing,1
+G1893,Microcomputer Application Software,ITIS,Computer Information Systems,existing,2
+G1926,Microwave Communications,ELEC,Electricity,existing,1
+G1927,MIG Welding (GMAW/FCAW),WELD,Welding,existing,1
+G1928,Military Basic Training (Health credit),KINE,Kinesiology,existing,1
+G1929,Military Basic Training (Kinesiology credit),KINE,Kinesiology,existing,1
+G1930,Military Police Advanced Leader Course,CRIM,Administration of Justice,existing,2
+G1931,Military Police Investigations (MPI),CRIM,Administration of Justice,existing,1
+G1933,Military Police Senior Leader Course (SLC),CRIM,Administration of Justice,existing,1
+G1934,Military Recruit Training (Basic Training),KINE,Kinesiology,existing,1
+G1935,Military Tactical Wheeled Vehicle: Chassis (ASE MIL4),AUTO,Automotive Technology,existing,1
+G1936,Military Tactical Wheeled Vehicle: Drive Train (ASE MIL3),AUTO,Automotive Technology,existing,1
+G1937,Military Tactical Wheeled Vehicle: Electrical/Electronic Systems (ASE MIL6),AUTO,Automotive Technology,existing,1
+G1938,"Military Tactical Wheeled Vehicle: Heating, Ventilation and Air Conditioning (ASE MIL7)",AUTO,Automotive Technology,existing,1
+G1943,Molding and Trims,CARP,Carpentry,existing,1
+G1945,Motion Graphics,MULT,Multimedia,existing,1
+G1946,Motion Picture Performance Production,THTR,Drama/Theater Arts,existing,1
+G1947,"Motors, Controls and Controllers",ELET,Electronics,existing,1
+G1948,MSSC Certified Production Technician (CPT): Machinist,MACH,Machine Tool Technology,existing,12
+G1949,Multi-Craft Core Curriculum (MC3) Pre-Apprenticeship,CNST,Construction Technology,existing,2
+G1950,Multimedia Reporting for Journalists,JOUR,Journalism,existing,1
+G1951,Multivariable Calculus,MATH,Mathematics,existing,4
+G1953,Music Appreciation,MUSI,Music,existing,1
+G1954,Music Fundamentals,MUSI,Music,existing,4
+G1965,Music Teachers' Association of California Certificate of Merit,MUSI,Music,existing,1
+G1966,Music Technology Recording Arts Internship,MUSI,Music,existing,1
+G1980,Narcotics,CRIM,Administration of Justice,existing,1
+G1982,Narcotics and Vice Control,CRIM,Administration of Justice,existing,1
+G1983,NASM Certified Personal Trainer (NASM-CPT),KINE,Kinesiology,existing,1
+G1984,NATE Ground Source Heat Pump Loop Installer,HVAC,"Air Conditioning, Refrigeration, Heating",Exhibits 60+,1
+G1985,NATE HVAC Performance Verifier,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G1987,NCCER Certification (unspecified),CNST,Construction Technology,Exhibits 60+,1
+G1988,NCCER Certification Bundle (10 Certificates),CNST,Construction Technology,existing,1
+G2008,Network Security,ITIS,Computer Information Systems,existing,1
+G2010,Networking with Windows Server,ITIS,Computer Information Systems,existing,1
+G2016,NIMS ICS All-Hazards Incident Commander (ICT3),FIRE,Fire Technology,existing,1
+G2017,No-Start Diagnosis,AUTO,Automotive Technology,existing,1
+G2019,Non-Structural Collision Repair and Welding,AUTB,Auto Body Technology,existing,1
+G2022,Nurse Assistant Training,HLTH,Health,existing,1
+G2023,Nursing Apprenticeship Program,NRSR,Nursing,existing,1
+G2026,Nursing Care of the Childbearing Family and Newborn,NRSR,Nursing,existing,1
+G2028,Nursing Pharmacology,NRSR,Nursing,existing,1
+G2034,Nursing Process: Fundamentals,NRSR,Nursing,existing,3
+G2035,Nursing Process: Geriatrics,NRSR,Nursing,existing,2
+G2036,Nursing Process: Maternal-Child,NRSR,Nursing,existing,2
+G2037,Nursing Process: Mental Health,NRSR,Nursing,existing,2
+G2038,Nursing Process: Pharmacology,NRSR,Nursing,existing,3
+G2039,Nursing Skills / Clinical Simulation Laboratory Advanced,NRSR,Nursing,existing,1
+G2040,Nursing Skills and Clinical Simulation Laboratory Beginning,NRSR,Nursing,existing,1
+G2041,Nursing Skills Clinical Simulation Laboratory Intermediate,NRSR,Nursing,existing,1
+G2042,NWCG S-339: Division/Group Supervisor (All-Risk),FIRE,Fire Technology,existing,1
+G2047,Observation and Assessment in Early Childhood,CDEV,Child Development/Early Childhood Education,existing,1
+G2048,Observation and Issues in Child Development,CDEV,Child Development/Early Childhood Education,existing,1
+G2049,Obstetrical Patients and the Newborn,NRSR,Nursing,existing,1
+G2050,Occupational Safety and Health,AUTO,Automotive Technology,existing,1
+G2052,Occupational Safety and Health for Emergency Services,FIRE,Fire Technology,existing,3
+G2054,Office Keyboarding 1,MUSI,Music,existing,1
+G2056,Open Water Rescuer: Basic,FIRE,Fire Technology,existing,1
+G2057,Operating Systems - Linux,ITIS,Computer Information Systems,existing,1
+G2059,Oracle Database PL/SQL Developer Certified Professional (1Z0-149),ITIS,Computer Information Systems,existing,1
+G2060,Oracle Database SQL Certified Associate (1Z0-071),ITIS,Computer Information Systems,existing,1
+G2063,Oral Radiology,DENT,Dental Technology,existing,2
+G2064,Ordinary Differential Equations,MATH,Mathematics,existing,1
+G2066,Organization of Food,CULN,Culinary Arts/Food Technology,existing,1
+G2015,News Reporting and Editing for Publication,JOUR,Journalism,existing,1
+G2067,Organizational Management and Leadership,BUSI,Business,existing,1
+G2071,Original Equipment Manufacturer (OEM) Certification,AUTO,Automotive Technology,existing,1
+G2072,OSHA 035: General Industry Outreach (30-hour),OSHA,Industrial Safety,existing,1
+G2075,OSHA 10-hour Construction Training Course,CNST,Construction Technology,existing,1
+G2077,OSHA 30: Construction Industry Outreach (30-hour),OSHA,Industrial Safety,existing,2
+G2078,OSHA 30: General Industry,ELET,Electronics,existing,3
+G2080,Oxyacetylene Welding,WELD,Welding,existing,1
+G2081,P.C. 832 Arrest and Control Certification,CRIM,Administration of Justice,existing,1
+G2083,Panelized Roofing,CARP,Carpentry,existing,1
+G2084,Paralegal Computers in the Law Office,LEGL,Law,existing,1
+G2085,Paramedic Certification,EMST,Emergency Medical Technologies,existing,1
+G2088,Paramedic Journeyperson Certificate,EMST,Emergency Medical Technologies,existing,1
+G2091,Paramedic License,EMST,Emergency Medical Technologies,existing,12
+G2094,Paramedicine,EMST,Emergency Medical Technologies,existing,1
+G2095,Passenger Services and Safety,AVIA,Aviation,existing,1
+G2096,Passive Solar Design and Construction,CNSM,Construction Management,existing,1
+G2097,Pathophysiology for Nursing,NRSR,Nursing,existing,1
+G2098,Patient Care in Imaging Technology,RADT,Radiological Technology,existing,1
+G2099,Patient Care Intermediate,HTEC,Health Care Ancillaries,existing,7
+G2100,Patient-Centered Care 1 and Family-Centered Care of Children,NRSR,Nursing,existing,1
+G2106,Payroll 101: Foundations of Payroll Certificate,BUSI,Business,existing,1
+G2107,Payroll Accounting,BUSI,Business,existing,1
+G2108,Payroll and Business Tax Accounting,BUSI,Business,existing,1
+G2109,Payroll Tax Accounting with Accounting Software,BUSI,Business,existing,1
+G2110,PC 832 Arrest and Firearms Training,CRIM,Administration of Justice,existing,1
+G2111,PC Hardware,COMP,Computer Science,existing,1
+G2112,PC Maintenance and Troubleshooting,ITIS,Computer Information Systems,existing,1
+G2043,NWCG Wildland Fire Certifications (S-110 IS-700/IS-800/P-101/FI-110/ICS-300 Bundle),FIRE,Fire Technology,existing,1
+G2044,NWCG Wildland Fire Certifications (S-130/S-219/S-230/S-231/S-270 Bundle),FIRE,Fire Technology,existing,1
+G2045,NWCG Wildland Fire Certifications (S-130/S-230/S-231/S-270 Bundle),FIRE,Fire Technology,existing,1
+G2046,NWCG Wildland Fire Certifications (S-190/S-290/ICS-100/ICS-700 Bundle),FIRE,Fire Technology,existing,1
+G2114,PC Troubleshooting,ITIS,Computer Information Systems,existing,1
+G2115,PCAP: Certified Associate in Python Programming,COMP,Computer Science,existing,2
+G2116,Pediatric Health Care,NRSR,Nursing,existing,1
+G2117,Pediatric Nursing,NRSR,Nursing,existing,1
+G2118,Permaculture Design Certificate (PDC),HORT,Ornamental Horticulture,existing,1
+G2119,Personal and Community Health,HLTH,Health,existing,1
+G2122,Personal Computer Servicing,ITIS,Computer Information Systems,existing,1
+G2123,Personal Finance,BUSI,Business,existing,1
+G2125,Personalized Coaching for Academic Reading and Writing,ENGL,English,existing,1
+G2127,Pharmacology,DENT,Dental Technology,existing,1
+G2129,Pharmacy Technology Apprenticeship,PHMT,Pharmacy Technology,existing,1
+G2130,Phase One Certified Professional (POCP),PHOT,Photography,existing,1
+G2132,Photo Editing: Lightroom,PHOT,Photography,existing,1
+G2133,Photographic Lighting,ARTS,Art,existing,1
+G2134,Photography Alternative Processes Beginning,PHOT,Photography,existing,1
+G2135,Photography Beginning,PHOT,Photography,existing,1
+G2137,Photoshop Advanced,PHOT,Photography,Exhibits 60+,1
+G2138,Photoshop Beginning,PHOT,Photography,existing,3
+G2139,Photoshop for Photographers,PHOT,Photography,Exhibits 60+,1
+G2144,Physical Geography,GEOG,Geography,existing,1
+G2145,Physical Geography Laboratory,GEOG,Geography,existing,1
+G2147,Piano 2,MUSI,Music,existing,1
+G2148,Piano Beginning,MUSI,Music,existing,2
+G2149,Piano Intermediate,MUSI,Music,existing,2
+G2154,Pipe and Tube Welding,WELD,Welding,existing,1
+G2155,Pipe Welding,WELD,Welding,existing,1
+G2157,Planets and the Solar System with Lab,ASTR,Astronomy,existing,1
+G2159,Plastic Laminates,CARP,Carpentry,existing,1
+G2166,PMI Agile Certified Practitioner (PMI-ACP),ITIS,Computer Information Systems,existing,1
+G2167,PMI Professional in Business Analysis (PMI-PBA),ITIS,Computer Information Systems,existing,1
+G2168,PMI Risk Management Professional (PMI-RMP),ITIS,Computer Information Systems,existing,1
+G2169,Pneumatics Fundamentals,INDT,Industrial Technology,existing,1
+G2173,Police Work Experience,CRIM,Administration of Justice,existing,1
+G2174,Portfolio Management Professional (PfMP),ITIS,Computer Information Systems,existing,1
+G2175,Portfolio Production Studio,GFCD,Graphic Arts,existing,1
+G2176,Portrait Photography,PHOT,Photography,Exhibits 60+,1
+G2178,Post Tensioning 3,INDT,Industrial Technology,existing,1
+G2179,Poultry Science,AGRI,Agriculture,existing,3
+G2180,Poured-in-Place Wall Forms,CARP,Carpentry,existing,1
+G2181,Power Tools Safety Orientation,CARP,Carpentry,existing,1
+G2182,Powered Industrial Truck (Forklift) Operator Certification,CNST,Construction Technology,existing,1
+G2183,Powertrains: Modifications for Performance,AUTO,Automotive Technology,existing,1
+G2185,Pre-General Chemistry,CHEM,Chemistry,existing,3
+G2186,Precalculus,MATH,Mathematics,existing,1
+G2187,Precalculus Algebra,MATH,Mathematics,existing,1
+G2188,Precalculus Algebra and Trigonometry,MATH,Mathematics,existing,1
+G2189,Precalculus and Trigonometry,MATH,Mathematics,existing,1
+G2190,Precision Measurements,AUTO,Automotive Technology,existing,1
+G2191,Precision Nutrition Certification,KINE,Kinesiology,existing,1
+G2192,Prefab and Sound Panels,INDT,Industrial Technology,existing,1
+G2194,Preparation for Veterinary Surgical and Dental Assistance,AGRI,Agriculture,existing,1
+G2195,Preparing for Careers in Physical Therapy,PTAS,Physical Therapy Assisting,existing,1
+G2196,Preparing for Employment Opportunities,AUTO,Automotive Technology,existing,1
+G2197,"Preproduction for Video, Photography, and Media",PHOT,Photography,existing,1
+G2200,Principles and Procedures of the Justice System (Administration of Justice 4),CRIM,Administration of Justice,existing,1
+G2201,Principles and Procedures of the Criminal Justice System,CRIM,Administration of Justice,existing,1
+G2203,Principles of Automotive Technology,AUTO,Automotive Technology,existing,1
+G2204,Principles of Caregiving: Older Adults and Their Care,OLAD,Older Adults: Noncredit,existing,1
+G2210,Principles of Floral Art and Design,HORT,Ornamental Horticulture,existing,3
+G2211,Principles of Horticulture,HORT,Ornamental Horticulture,existing,1
+G2212,Principles of HVAC,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G2213,Principles of Infant and Toddler Caregiving,CDEV,Child Development/Early Childhood Education,existing,1
+G2218,Principles of Radiation Protection,RADT,Radiological Technology,existing,1
+G2219,Principles of Radiographic Imaging,RADT,Radiological Technology,existing,2
+G2220,Principles of Real Estate Appraising,REAL,Real Estate,existing,1
+G2221,Principles of Supervision,BUSI,Business,existing,1
+G2222,Print Reading and Computations for Workers,WELD,Welding,existing,1
+G2224,Print Reading and Sketching,CRIM,Administration of Justice,existing,1
+G2225,Print Reading: Digital Application Advanced,INDT,Industrial Technology,existing,1
+G2226,Print Reading: Digital Planning Advanced,CARP,Carpentry,existing,1
+G2227,Print Reading: Specifications,CARP,Carpentry,existing,1
+G2228,Print Reading: Symbols,CARP,Carpentry,existing,1
+G2229,Printmaking Beginning,ARTS,Art,existing,1
+G2236,Probation and Parole,CRIM,Administration of Justice,existing,3
+G2238,Producing and Directing,MULT,Multimedia,existing,1
+G2239,Professional Fire Service Experience,FIRE,Fire Technology,existing,1
+G2241,Professional Selling,MRKT,Marketing,existing,1
+G2242,Profiling Terrorism,CRIM,Administration of Justice,existing,2
+G2243,Program Management Professional (PgMP),ITIS,Computer Information Systems,existing,1
+G2244,Programmable Logic Controllers,MANU,Manufacturing Technology,existing,2
+G2245,Programmable Logic Controllers Advanced,MANU,Manufacturing Technology,Exhibits 60+,1
+G2246,Programming Concepts and Methodology 1,COMP,Computer Science,existing,1
+G2247,Programming Concepts and Methodology 1 (C++),COMP,Computer Science,existing,1
+G2248,Programming Fundamentals: Java,COMP,Computer Science,existing,1
+G2249,Programming in Python,COMP,Computer Science,existing,1
+G2251,Project Management Professional (PMP),ITIS,Computer Information Systems,existing,1
+G2254,Proofreading and Text-Editing Skills,BSOT,Office Technologies,existing,1
+G2256,Introduction to Psychology,PSYC,Psychology,existing,2
+G2257,Psychiatric Health Care,NRSR,Nursing,existing,1
+G2258,Psychological Aspects of Health Care,NRSR,Nursing,existing,1
+G2265,Python Programming Fundamentals,COMP,Computer Science,existing,1
+G2266,Quality Improvement Associate Certification (CQIA),BIOT,Biotechnology,existing,1
+G2267,Quality Management Principles,BUSI,Business,existing,1
+G2268,QuickBooks,BUSI,Business,existing,3
+G2269,QuickBooks Accounting,BUSI,Business,existing,1
+G2270,QuickBooks Online,BUSI,Business,existing,1
+G2271,Radiation Physics,RADT,Radiological Technology,existing,1
+G2273,Reading Comprehension,ENGL,English,existing,1
+G2274,Real Estate Appraisal,REAL,Real Estate,existing,1
+G2275,Real Estate Appraiser Trainee License,REAL,Real Estate,existing,1
+G2276,Real Estate Economics,REAL,Real Estate,existing,2
+G2277,Real Estate Finance,REAL,Real Estate,existing,3
+G2278,Real Estate Practice,REAL,Real Estate,existing,3
+G2279,Real Estate Principles,REAL,Real Estate,existing,5
+G2280,Real Estate Principles and Practices,REAL,Real Estate,existing,1
+G2285,Red Hat Certified System Administrator (RHCSA),ITIS,Computer Information Systems,existing,2
+G2290,Refrigeration and Air Conditioning Control Systems,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G2291,Refrigeration Principles,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G2292,Refrigeration Service,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G2293,Registered Dental Assistant (RDA) License,DENT,Dental Technology,existing,1
+G2294,Registered Dental Hygienist (RDH) License,DENT,Dental Technology,existing,1
+G2295,Rehearsal and Performance in Production,THTR,Drama/Theater Arts,existing,1
+G2296,Reinforcing 1,WELD,Welding,existing,1
+G2297,Remote Pilot Ground School for small Unmanned Aircraft Systems (sUAS),AVIA,Aviation,existing,1
+G2305,Rescue Systems 3: Structural Collapse Technician,FIRE,Fire Technology,existing,1
+G2306,Research Methods and Statistics in Criminal Justice,CRIM,Administration of Justice,Exhibits 60+,1
+G2310,Residential Construction Front End,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G2311,Residential Electrical Apprenticeship,CNST,Construction Technology,existing,1
+G2314,Residential Framing,CNSM,Construction Management,existing,1
+G2317,Residential Wiring,CNST,Construction Technology,existing,2
+G2318,Resources and Services for Older Adults,OLAD,Older Adults: Noncredit,existing,1
+G2319,Restaurant Experience,CULN,Culinary Arts/Food Technology,existing,1
+G2320,Restaurant Management,CULN,Culinary Arts/Food Technology,existing,1
+G2321,Restaurant Math,CULN,Culinary Arts/Food Technology,Exhibits 60+,1
+G2322,Restaurant Service and Catering 2,CULN,Culinary Arts/Food Technology,existing,2
+G2326,Reverse Engineering 1,DRAF,Drafting/CADD,existing,1
+G2328,Rigging,CNST,Construction Technology,existing,4
+G2329,Rigging and Signaling,CNST,Construction Technology,existing,1
+G2332,Role Transition to RN,NRSR,Nursing,existing,1
+G2333,Roof Framing Advanced,CARP,Carpentry,existing,1
+G2334,Rope Rescue Operations,FIRE,Fire Technology,existing,1
+G2335,Rope Rescue Technician,FIRE,Fire Technology,existing,1
+G2337,Routing and Switching Essentials,ITIS,Computer Information Systems,existing,1
+G2338,S-130: Firefighter Training,FIRE,Fire Technology,existing,1
+G2339,S-211 Portable Pumps and Water Use,FIRE,Fire Technology,existing,1
+G2341,S-404 Safety Officer,FIRE,Fire Technology,existing,1
+G2342,Safety Certification,CNST,Construction Technology,existing,1
+G2343,Sanitation,CULN,Culinary Arts/Food Technology,existing,1
+G2345,"Sanitation, Safety, and Equipment Management",CULN,Culinary Arts/Food Technology,existing,1
+G2346,Scaffold Safety,CARP,Carpentry,existing,1
+G2348,Self Defense,KINE,Kinesiology,existing,3
+G2349,Self-Defense for Law Enforcement,CRIM,Administration of Justice,existing,1
+G2355,Server Systems,ITIS,Computer Information Systems,existing,1
+G2356,ServSafe Food Protection Manager Certification,CULN,Culinary Arts/Food Technology,existing,5
+G2357,Sewing Beginning,FASH,Fashion and Related Technologies,existing,1
+G2359,SFT Fire Officer or Company Officer or Fire Inspector,FIRE,Fire Technology,existing,1
+G2362,Sheet Metal and Installation 1,INDT,Industrial Technology,existing,1
+G2369,Shielded Metal Arc Welding (SMAW),WELD,Welding,existing,2
+G2370,Shielded Metal Arc Welding Beginning,WELD,Welding,existing,1
+G2371,Shielded Metal Arc Welding Intermediate,WELD,Welding,existing,2
+G2372,Showcase and Loose Store Fixtures,CARP,Carpentry,existing,1
+G2373,SIC Solution Summit Certification,MANU,Manufacturing Technology,existing,1
+G2374,Single Camera Production,THTR,Drama/Theater Arts,existing,1
+G2377,Site Preparation and Layout,CNST,Construction Technology,existing,1
+G2378,"Site Work, Curb and Gutter",CARP,Carpentry,existing,1
+G2380,Skid Steer Loader Operator,CNST,Construction Technology,existing,1
+G2381,Skills Certificate (Generic),BSOT,Office Technologies,existing,1
+G2382,Small Business Accounting,BUSI,Business,existing,1
+G2383,Small Business Management,BUSI,Business,existing,1
+G2384,Small Business Ownership and Management,ENTR,Small Business Development,existing,4
+G2385,Small Engine Repair and Maintenance,AUTO,Automotive Technology,Exhibits 60+,1
+G2389,Social and Human Services Apprenticeship,COUN,Counseling,existing,1
+G2390,Social Equity and the Criminal Justice System,CRIM,Administration of Justice,existing,1
+G2391,Social Media and Self-Promotion,MULT,Multimedia,existing,1
+G2393,Solar Installer Level 1,CNST,Construction Technology,existing,1
+G2399,Spanish,FLNG,Foreign Languages,existing,1
+G2400,Spanish and English Linguistics Analysis,FLNG,Foreign Languages,existing,1
+G2403,Spanish Grammar and Composition,FLNG,Foreign Languages,existing,1
+G2404,Spanish Literature for Bilinguals,FLNG,Foreign Languages,existing,1
+G2405,Spanish Wines,CULN,Culinary Arts/Food Technology,existing,1
+G2408,Specialized Forms and Rigging,CARP,Carpentry,existing,1
+G2410,Spreadsheet Software,ITIS,Computer Information Systems,existing,1
+G2411,Spreadsheets,BSOT,Office Technologies,existing,1
+G2413,Stage Costuming,THTR,Drama/Theater Arts,existing,1
+G2414,Stagecraft,THTR,Drama/Theater Arts,existing,1
+G2415,Stagecraft Beginning,THES,Stagecraft,existing,1
+G2416,Stair Trim,CARP,Carpentry,existing,1
+G2417,Stairs Advanced,CARP,Carpentry,existing,1
+G2418,Stairs and Ramp Forming,CARP,Carpentry,existing,1
+G2419,Standard Acoustical Grids,INDT,Industrial Technology,existing,1
+G2421,Standards and Training for Corrections (STC) / Board of Parole Hearings,CRIM,Administration of Justice,existing,1
+G2422,Stars and Galaxies,ASTR,Astronomy,existing,1
+G2423,Starting and Operating a New Small Business,BUSI,Business,existing,1
+G2424,Starting and Operating an E-commerce Business,BUSI,Business,existing,1
+G2425,STEM Field Teaching Experience,EDUC,Education,existing,1
+G2426,Strategies and Tactics,FIRE,Fire Technology,existing,1
+G2431,Strength and Conditioning for Performance,KINE,Kinesiology,existing,1
+G2432,Strength of Architectural Materials 1,ARCH,Architecture,existing,1
+G2435,Structures Analysis - Timber,ARCH,Architecture,existing,1
+G2436,Studies in Music Composition,MUSI,Music,existing,1
+G2437,Studio Photography Techniques 1,PHOT,Photography,Exhibits 60+,1
+G2438,Studio Portrait Photography,PHOT,Photography,existing,1
+G2261,Public Safety Personnel First Aid,EMST,Emergency Medical Technologies,existing,1
+G2263,Public Speaking,COMM,Communication Studies,existing,1
+G2439,Substance Abuse,CRIM,Administration of Justice,existing,2
+G2440,Substance Use Disorder Counselor Certification (CCAPP/CADTP),COUN,Counseling,existing,1
+G2445,Supervision In Agriculture Equipment Operation,AGRI,Agriculture,Exhibits 60+,1
+G2446,Supply Chain Management,BUSI,Business,existing,3
+G2447,Surface Mount Assembly and Rework Advanced,ELEC,Electricity,existing,1
+G2450,Survey of Digital Fabrication for Studio Arts,ARTS,Art,existing,1
+G2451,Suspended Ceilings,INDT,Industrial Technology,existing,1
+G2452,Suspension and Four Wheel Alignment,AUTO,Automotive Technology,existing,1
+G2453,"Sustainable Construction, Building Performance, and the Environment",BIOL,Biological Sciences,existing,1
+G2454,Sustainable Gardening for Landscapes (Horticulture),HORT,Ornamental Horticulture,existing,1
+G2456,Sustainable Production Systems,AGRI,Agriculture,existing,1
+G2458,Swiftwater Rescue Technician 1,FIRE,Fire Technology,existing,1
+G2462,Symbolic Logic,PHIL,Philosophy,existing,1
+G2464,System Analysis and Regulations,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G2465,Systems Analysis and Design,ITIS,Computer Information Systems,existing,1
+G2466,Systems and Network Administration,ITIS,Computer Information Systems,existing,2
+G2467,Tax Accounting: Business Entities,BUSI,Business,existing,2
+G2468,Tax Accounting: Individuals,BUSI,Business,existing,2
+G2469,"Taxation of Corporations, Partnerships, Estates and Trusts",BUSI,Business,existing,1
+G2471,Teaching as a Profession,EDUC,Education,existing,1
+G2472,Teaching Beginning Piano,MUSI,Music,existing,1
+G2475,Technical Computer Applications,AUTO,Automotive Technology,existing,1
+G2476,Technical Computer Literacy,COMP,Computer Science,existing,1
+G2478,Technical Drawing,DRAF,Drafting/CADD,existing,1
+G2479,Technical Measurements,ELEC,Electricity,existing,2
+G2481,Technical Theatre in Production,THTR,Drama/Theater Arts,existing,1
+G2482,Ten-Key Calculations,BSOT,Office Technologies,existing,1
+G2484,Textiles,FASH,Fashion and Related Technologies,existing,1
+G2486,Theatre Design: Lighting,THTR,Drama/Theater Arts,existing,1
+G2487,Theatre History: 1700-Present,THTR,Drama/Theater Arts,existing,1
+G2488,Theatre History: Ancient to 1700,THTR,Drama/Theater Arts,existing,1
+G2489,Theatre Practicum: Technical Theatre in Production,THTR,Drama/Theater Arts,existing,1
+G2490,Theatrical Makeup,THTR,Drama/Theater Arts,existing,1
+G2491,Theory and Practice of Microscopy,BIOL,Biological Sciences,existing,1
+G2492,Theory of Food Principles,CULN,Culinary Arts/Food Technology,existing,1
+G2301,Investigative report writing for public safety personnel,CRIM,Administration of Justice,existing,1
+G2493,TIG Welding (GTAW),WELD,Welding,existing,1
+G2494,Tilt-Up Introduction,CARP,Carpentry,existing,1
+G2495,Tilt-Up Panel Construction,CARP,Carpentry,existing,1
+G2496,Tool and Equipment Applications,CNST,Construction Technology,existing,1
+G2497,Tool and Equipment Applications: Emergency Response Procedures,CARP,Carpentry,existing,1
+G2498,Tool and Equipment Applications: Fall Protection,CARP,Carpentry,existing,1
+G2499,Tour Ensemble,THTR,Drama/Theater Arts,existing,1
+G2500,Tractor Operations,AGRI,Agriculture,existing,1
+G2501,Traffic Control,CNST,Construction Technology,existing,1
+G2502,Traffic Control Flagger Certification,CNST,Construction Technology,existing,1
+G2503,Traffic Control Technician,CNST,Construction Technology,existing,1
+G2504,Training Instructor 1A,FIRE,Fire Technology,existing,1
+G2505,Transit Level and Laser,CARP,Carpentry,existing,1
+G2506,Transition in Nursing,NRSR,Nursing,existing,1
+G2507,Transition in Nursing Laboratory,NRSR,Nursing,existing,1
+G2508,Transition LVN to RN,NRSR,Nursing,existing,1
+G2509,Transport and Supply,BUSI,Business,existing,1
+G2511,Transportation Security Administration Training (HLS-1),PUBS,Public Safety,existing,1
+G2512,Trauma Nursing Core Course (TNCC),EMST,Emergency Medical Technologies,existing,1
+G2513,Trench Rescue,FIRE,Fire Technology,existing,1
+G2514,Trigonometry,MATH,Mathematics,existing,4
+G2515,Trigonometry or Higher Mathematics,MACH,Machine Tool Technology,existing,9
+G2516,Troubleshooting Techniques,ELET,Electronics,existing,3
+G2518,TV News Field Report,FTVE,Film and Media Studies,existing,1
+G2519,Two-Dimensional Design,ARTS,Art,existing,1
+G2520,Two-Dimensional Design and Color,ARTS,Art,existing,1
+G2330,Robert Presley Institute of Criminal Investigation (ICI),CRIM,Administration of Justice,existing,1
+G2521,Two-Dimensional Design Beginning,ARTS,Art,existing,1
+G2523,U.S. Army Civilian Police Academy,CRIM,Administration of Justice,existing,1
+G2525,UA Local 342 Plumbers and Pipefitters Apprenticeship: SHME 150,WELD,Welding,existing,1
+G2554,UAV/UAS Basic,AVIA,Aviation,existing,1
+G2555,Ultrasonic Scaling,HLTH,Health,existing,1
+G2556,Understanding Infant Development,CDEV,Child Development/Early Childhood Education,existing,1
+G2558,Understanding Toddler Development,CDEV,Child Development/Early Childhood Education,existing,1
+G2340,Intermediate Wildland Fire Behavior (S-290),FIRE,Fire Technology,existing,1
+G2559,United States History from 1865,HIST,History,existing,1
+G2560,United States History since 1865,HIST,History,existing,1
+G2561,Unity Certified Professional: Programmer,ITIS,Computer Information Systems,existing,1
+G2562,Universal Design for Learning,EDUC,Education,existing,1
+G2564,UNIX and Linux Systems and Programming,COMP,Computer Science,existing,1
+G2568,"Vegetables, Legumes, and Other Starches",CULN,Culinary Arts/Food Technology,existing,1
+G2569,Ventilation and Air Conditioning Systems,HVAC,"Air Conditioning, Refrigeration, Heating",Exhibits 60+,1
+G2570,Veterinary Assistance and Nursing: Emergency Procedures,AGRI,Agriculture,existing,1
+G2571,Veterinary Assistance and Nursing: Animal Handling,AGRI,Agriculture,existing,1
+G2572,"Veterinary Equipment, Operation, Instrumentation and Safety",AGRI,Agriculture,existing,1
+G2573,Veterinary Laboratory Procedures,AGRI,Agriculture,existing,1
+G2574,Veterinary Medical Office Procedures,AGRI,Agriculture,existing,1
+G2581,Vietnamese Language,FLNG,Foreign Languages,existing,1
+G2582,Violence in America,CRIM,Administration of Justice,existing,1
+G2587,Visual Merchandising,FASH,Fashion and Related Technologies,existing,1
+G2588,Visual Storytelling,PHOT,Photography,existing,1
+G2595,Wall and Column Forms / Cutting and Burning (Carpentry),CARP,Carpentry,existing,1
+G2597,Wall Forming (Carpentry),CARP,Carpentry,existing,1
+G2598,Warehouse Management and Material Handling,BUSI,Business,existing,1
+G2599,Wastewater Collection Systems,ENVS,Environmental Technologies,existing,1
+G2610,Water Distribution Operator Grade D2,BIOL,Biological Sciences,existing,1
+G2611,"Water Distribution Operator Grade D2, D3, D4, or D5",ENVS,Environmental Technologies,existing,1
+G2612,Water Distribution Systems,ENVS,Environmental Technologies,existing,1
+G2617,Water Treatment Facilities,CARP,Carpentry,existing,1
+G2618,Water Treatment Operator Grade T2,BIOL,Biological Sciences,existing,1
+G2619,Water Treatment Operator Grade T3 / Distribution Grade D3,BIOL,Biological Sciences,existing,1
+G2623,Watercolor Painting,ARTS,Art,existing,1
+G2624,Waterworks Mathematics,ENVS,Environmental Technologies,existing,1
+G2625,Waterworks Mathematics Advanced,ENVS,Environmental Technologies,existing,1
+G2626,Web Design,ARTS,Art,existing,1
+G2627,Web Design and Development Intermediate,MULT,Multimedia,existing,1
+G2628,Web Design with WordPress,MULT,Multimedia,existing,1
+G2631,Web Page Development and Publishing,ITIS,Computer Information Systems,existing,1
+G2632,Web Programming - JavaScript,ITIS,Computer Information Systems,existing,1
+G2633,Web Publishing 1,ITIS,Computer Information Systems,existing,1
+G2634,Web-Based Animation with Adobe Animate,ITIS,Computer Information Systems,existing,1
+G2636,Website Development Using CMS,ITIS,Computer Information Systems,existing,1
+G2638,Welding Advanced,WELD,Welding,existing,1
+G2639,Welding Certification,WELD,Welding,existing,1
+G2640,Welding Design and Fabrication,WELD,Welding,existing,1
+G2641,Welding for HVAC/R,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G2644,Western Civilization 2,HIST,History,existing,1
+G2645,Wet Wall Finishes (Carpentry),INDT,Industrial Technology,existing,1
+G2646,"Wheel Alignment, Chassis Dynamics, ADAS",AUTO,Automotive Technology,existing,1
+G2658,Windows Server Network Infrastructure,COMP,Computer Science,existing,1
+G2659,Windows Server OS,COMP,Computer Science,existing,1
+G2660,"Wine, Beverage, and Food Pairing Concepts",RMGT,Restaurant Management,existing,1
+G2661,Women's Health Education,HLTH,Health,existing,1
+G2662,Word Processing Intermediate,BSOT,Office Technologies,existing,1
+G2394,Solid and Stone Surfaces,CARP,Carpentry,existing,1
+G2395,"SolidWorks Modeling, Assemblies, and 2D Drawings",DRAF,Drafting/CADD,existing,1
+G2396,SolidWorks 1,DRAF,Drafting/CADD,existing,2
+G2397,SolidWorks Modeling 3,DRAF,Drafting/CADD,Sam,1
+G2398,SolidWorks Modeling 2,DRAF,Drafting/CADD,Sam,1
+G2665,Work-Based Learning,BSOT,Office Technologies,existing,1
+G2666,Work-Based Learning: Computer Information Systems,BSOT,Office Technologies,existing,1
+G2667,Workplace Effectiveness,AGRI,Agriculture,existing,2
+G2668,Workplace Preparation and Internship,CBIT,Building Codes and Regulations,existing,1
+G2669,World Prehistory,ANTH,Anthropology,existing,1
+G2670,World Regional Geography,GEOG,Geography,existing,2
+G2671,World Religions,PHIL,Philosophy,existing,1
+G2406,Speaking and Listening Fluency for Academic and Professional Purposes,ESOL,English as a Second Language,existing,1
+G2672,Writing for Criminal Justice,CRIM,Administration of Justice,existing,1
+G2676,WSET Level 4 Diploma in Wines,CULN,Culinary Arts/Food Technology,existing,1
+G2678,Yoga Teacher Certification,KINE,Kinesiology,existing,1
+G1330,Guts and Butts Workout 1,KINE,Kinesiology,existing,1
+G1331,Guts and Butts Workout 2,KINE,Kinesiology,existing,1
+G1332,Guts and Butts Workout 3,KINE,Kinesiology,existing,1
+G1360,High-Beginning Grammar for Reading and Writing,ESOL,English as a Second Language,existing,1
+G1361,High-Beginning Reading and Writing,ESOL,English as a Second Language,existing,1
+G1363,High-Intermediate Grammar for Reading and Writing,ESOL,English as a Second Language,existing,1
+G1364,High-Intermediate Reading and Writing,ESOL,English as a Second Language,existing,1
+G1390,Human Resources Management,BUSI,Business,existing,3
+G1410,IB Language A1 HL (Non-English),COMM,Communication Studies,existing,2
+G1417,IB Language B HL,COMM,Communication Studies,Exhibits 60+,9
+G1429,IBEW Electrician Apprenticeship: Year 1,ELEC,Electricity,existing,5
+G1430,IBEW Electrician Apprenticeship: Year 2,ELEC,Electricity,existing,5
+G1431,IBEW Electrician Apprenticeship: Year 3,ELEC,Electricity,existing,5
+G1432,IBEW Electrician Apprenticeship: Year 4,ELEC,Electricity,existing,5
+G1433,IBEW Electrician Apprenticeship: Year 5,ELEC,Electricity,existing,5
+G1438,IBEW Residential and Inside Wireman Apprenticeship: Journeyperson,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G1439,IBEW Residential Wireman Apprenticeship: Journeyperson,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G1469,Intermediate American Sign Language,SLNA,"Sign Language, American",existing,1
+G1470,Intermediate American Sign Language 1,SLNA,"Sign Language, American",existing,2
+G1471,Intermediate American Sign Language 2,SLNA,"Sign Language, American",existing,3
+G1474,Intermediate Automotive Collision Repair 1,AUTB,Auto Body Technology,existing,1
+G1475,Intermediate Automotive Collision Repair 2,AUTB,Auto Body Technology,existing,1
+G1478,Intermediate Grammar for Reading and Writing,ESOL,English as a Second Language,existing,1
+G1479,Intermediate Medical-Surgical Nursing 1,NRSR,Nursing,existing,1
+G1480,Intermediate Reading and Writing,ESOL,English as a Second Language,existing,1
+G1481,Intermediate Spanish 1,FLNG,Foreign Languages,existing,7
+G1482,Intermediate Spanish 2,FLNG,Foreign Languages,existing,1
+G1589,Introduction to Geographic Information Systems,GEOG,Geography,existing,1
+G1715,Ironworker Apprenticeship: Level 1,WEXP,Work Experience Instructors,existing,1
+G1716,Ironworker Apprenticeship: Level 2,WEXP,Work Experience Instructors,existing,1
+G1717,Ironworker Apprenticeship: Level 3,WEXP,Work Experience Instructors,existing,1
+G1773,Juvenile Procedures,CRIM,Administration of Justice,existing,4
+G1778,Keyboarding 2,BUSI,Business,existing,1
+G1941,Modern Dance Techniques 1,DANC,Dance,existing,2
+G1942,Modern Dance Techniques 2,DANC,Dance,existing,2
+G1967,Music Theory 1,MUSI,Music,existing,8
+G1976,Musicianship 1,MUSI,Music,existing,3
+G2013,News Production 3,JOUR,Journalism,existing,1
+G2025,Nursing Care of the Childbearing Family,NRSR,Nursing,existing,1
+G2069,Orientation to Health Care,BIOL,Biological Sciences,existing,5
+G2070,Orientation to Health Careers,BIOL,Biological Sciences,existing,2
+G2089,Paramedic Laboratory 1,EMST,Emergency Medical Technologies,existing,1
+G2090,Paramedic Laboratory 2,EMST,Emergency Medical Technologies,existing,1
+G2092,Paramedic Theory 1,EMST,Emergency Medical Technologies,existing,1
+G2093,Paramedic Theory 2,EMST,Emergency Medical Technologies,existing,1
+G2102,Patient-Centered Care 2 and Maternal Newborn and Mental Health Nursing: 30-UO,NRSR,Nursing,existing,1
+G2104,Patient-Centered Care 3 and Transition to Professional Practice: 30-UO,NRSR,Nursing,existing,1
+G2161,Plumbers and Pipefitters Welder Apprenticeship: Journeyperson,STMF,Steamfitting,existing,1
+G2162,Plumbers and Pipefitters Welder Apprenticeship: Level 2,STMF,Steamfitting,existing,1
+G2163,Plumbers and Pipefitters Welder Apprenticeship: Level 3,STMF,Steamfitting,existing,1
+G2164,Plumbers and Pipefitters Welder Apprenticeship: Level 4,STMF,Steamfitting,existing,1
+G2287,Red Hat Linux Administration I,ITIS,Computer Information Systems,Exhibits 60+,2
+G2365,Sheet Metal Service Technician Apprenticeship: Year 1,WEXP,Work Experience Instructors,existing,1
+G2366,Sheet Metal Service Technician Apprenticeship: Year 2,WEXP,Work Experience Instructors,existing,1
+G2367,Sheet Metal Service Technician Apprenticeship: Year 3,WEXP,Work Experience Instructors,existing,1
+G2368,Sheet Metal Service Technician Apprenticeship: Year 4,WEXP,Work Experience Instructors,existing,1
+G2375,Single Variable Calculus 1 Early Transcendentals,MATH,Mathematics,existing,5
+G2376,Single Variable Calculus 2 Early Transcendentals,MATH,Mathematics,existing,1
+G2441,Success in Advanced Medical/Surgical Nursing,NRSR,Nursing,existing,1
+G2526,UA Plumbers and Pipefitters Apprenticeship: Journeyperson,PLMB,Plumbing,Exhibits 60+,3
+G2527,UA Plumbers and Pipefitters Apprenticeship: Level 1,PLMB,Plumbing,existing,1
+G2528,UA Plumbers and Pipefitters Apprenticeship: Level 2,PLMB,Plumbing,existing,2
+G2529,UA Plumbers and Pipefitters Apprenticeship: Level 3,PLMB,Plumbing,existing,2
+G2530,UA Plumbers and Pipefitters Apprenticeship: Level 4,PLMB,Plumbing,existing,1
+G2533,UA Plumbing Technology Apprenticeship: Year 1,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G2534,UA Plumbing Technology Apprenticeship: Year 2,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G2535,UA Plumbing Technology Apprenticeship: Year 3,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G2536,UA Plumbing Technology Apprenticeship: Year 4,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G2538,UA Refrigeration Service Technician Apprenticeship: Level 1,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G2539,UA Refrigeration Service Technician Apprenticeship: Level 2,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G2540,UA Refrigeration Service Technician Apprenticeship: Level 3,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G2541,UA Refrigeration Service Technician Apprenticeship: Level 4,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G2545,UA Steamfitter Apprenticeship: Level 1,STMF,Steamfitting,existing,1
+G2546,UA Steamfitter Apprenticeship: Level 2,STMF,Steamfitting,existing,1
+G2547,UA Steamfitter Apprenticeship: Level 3,STMF,Steamfitting,existing,1
+G2548,UA Steamfitter Apprenticeship: Level 4,STMF,Steamfitting,existing,1
+G2550,UA Steamfitting and Pipefitting Technology Apprenticeship: Year 1,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G2551,UA Steamfitting and Pipefitting Technology Apprenticeship: Year 2,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G2552,UA Steamfitting and Pipefitting Technology Apprenticeship: Year 3,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G2600,Wastewater Treatment and Disposal 1,ENVS,Environmental Technologies,existing,1
+G2601,Wastewater Treatment and Disposal 2,ENVS,Environmental Technologies,existing,1
+G2602,"Wastewater Treatment Plant Operator Certificate, Grade 2 or Higher",ENVS,Environmental Technologies,existing,1
+G2603,"Wastewater Treatment Plant Operator Certificate, Grade 4 or Higher",ENVS,Environmental Technologies,existing,1
+G2608,Water Distribution Operator 1,ENVS,Environmental Technologies,existing,2
+G2609,Water Distribution Operator 2,ENVS,Environmental Technologies,existing,2
+G2615,Water Treatment 1,ENVS,Environmental Technologies,existing,1
+G2616,Water Treatment 2,ENVS,Environmental Technologies,existing,1
+G2620,Water Treatment Plant Operation Processes 1,ENVS,Environmental Technologies,existing,1
+G2621,Water Treatment Plant Operation Processes 2,ENVS,Environmental Technologies,existing,1
+G1276,Funeral Service Ethics and Laws 1,MORT,Mortuary Science,existing,1
+G1277,Funeral Service Ethics and Laws 2,MORT,Mortuary Science,existing,1
+G1280,Game Audio Production 1,MUSI,Music,existing,1
+G1281,Game Audio Production 2,MUSI,Music,existing,1
+G1286,Garde Manger,CULN,Culinary Arts/Food Technology,existing,1
+G1287,Garde Manger 2,CULN,Culinary Arts/Food Technology,existing,1
+G1319,Graphic Design 1,GFCD,Graphic Arts,existing,3
+G1349,Hazardous Waste Operations and Emergency Response (HAZWOPER): Initial,CNST,Construction Technology,existing,1
+G1374,History of World Civilizations 1,HIST,History,existing,1
+G1375,History of World Civilizations 2,HIST,History,existing,1
+G1386,Human Anatomy and Physiology,HTEC,Health Care Ancillaries,existing,1
+G1409,IB Language A1 HL,COMM,Communication Studies,existing,3
+G1411,IB Language A2 HL,COMM,Communication Studies,existing,3
+G1412,IB Language A2 HL (Non-English),COMM,Communication Studies,existing,1
+G1435,IBEW Power Lineman Apprenticeship: Year 1,CNST,Construction Technology,existing,1
+G1436,IBEW Power Lineman Apprenticeship: Year 2,CNST,Construction Technology,existing,1
+G1437,IBEW Power Lineman Apprenticeship: Year 3,CNST,Construction Technology,existing,1
+G1453,Infant and Toddler Care Practicum,CDEV,Child Development/Early Childhood Education,existing,1
+G1455,Infant and Toddler Practicum,CDEV,Child Development/Early Childhood Education,existing,1
+G1615,Introduction to Mapping and Geographic Information Systems,GEOG,Geography,existing,1
+G1684,Introduction to Western Civilization 1,HIST,History,existing,1
+G1685,Introduction to Western Civilization 2,HIST,History,existing,1
+G1698,Iron Workers Apprenticeship: H01,INDT,Industrial Technology,existing,1
+G1699,Iron Workers Apprenticeship: H08/H97,INDT,Industrial Technology,existing,1
+G1700,Iron Workers Apprenticeship: H15,CNST,Construction Technology,existing,1
+G1701,Iron Workers Apprenticeship: H20,MACH,Machine Tool Technology,existing,1
+G1702,Iron Workers Apprenticeship: H25,MACH,Machine Tool Technology,existing,1
+G1703,Iron Workers Apprenticeship: H28,WELD,Welding,existing,1
+G1704,Iron Workers Apprenticeship: H30,WELD,Welding,existing,1
+G1705,Iron Workers Apprenticeship: H36,WELD,Welding,existing,1
+G1706,Iron Workers Apprenticeship: H40,ELEC,Electricity,existing,1
+G1707,Iron Workers Apprenticeship: H65/H70,INDT,Industrial Technology,existing,1
+G1720,Ironworker Apprenticeship: Post Tensioning 1,INDT,Industrial Technology,existing,1
+G1721,Ironworker Apprenticeship: Post Tensioning 2,INDT,Industrial Technology,existing,1
+G1722,"Ironworker Apprenticeship: Reinforcing, Period 1",INDT,Industrial Technology,Exhibits 60+,1
+G1723,"Ironworker Apprenticeship: Reinforcing, Period 3",INDT,Industrial Technology,Exhibits 60+,1
+G1737,Ironworker Apprenticeship: Welding 1,WELD,Welding,Exhibits 60+,1
+G1738,Ironworker Apprenticeship: Welding 2,WELD,Welding,existing,1
+G1762,"Journeyman Certificate- Apprenticeship Carpentry, Drywall and Lather",CNST,Construction Technology,existing,2
+G1772,Juvenile Law and Procedures,CRIM,Administration of Justice,existing,2
+G1777,Keyboarding 1,BUSI,Business,existing,1
+G1782,LA City Certified Welder: AWS D1.1 FCAW,WELD,Welding,existing,2
+G1783,LA City Certified Welder: AWS D1.1 FCAW-S,WELD,Welding,existing,1
+G1785,LA City Certified Welder: AWS D1.8 FCAW-S,WELD,Welding,existing,1
+G1796,Leadership for the Vocational Nurse,NRSR,Nursing,existing,1
+G1797,Leadership for the Vocational Nurse Lab,NRSR,Nursing,existing,1
+G1813,Light Gage Welding: AWS A,WELD,Welding,existing,1
+G1814,Light Gage Welding: AWS B,WELD,Welding,existing,1
+G1840,Maternal and Child Health Nursing,NRSR,Nursing,existing,1
+G1841,Maternal and Child Health Nursing Lab,NRSR,Nursing,existing,1
+G2566,Using Microsoft Windows,BSOT,Office Technologies,existing,2
+G1843,Maternal and Newborn Nursing Care,NRSR,Nursing,existing,1
+G1844,Maternal-Newborn Nursing,NRSR,Nursing,existing,1
+G1871,Medical Surgical Nursing Advanced,NRSR,Nursing,existing,1
+G1873,Medical Surgical Nursing Lab Advanced,NRSR,Nursing,existing,1
+G1877,Medical-Surgical Nursing 2 Intermediate,NRSR,Nursing,existing,1
+G1878,Medical-Surgical Nursing Intermediate,NRSR,Nursing,existing,1
+G1887,Mexican Folklorico 1,DANC,Dance,existing,1
+G1888,Mexican Folklorico 2,DANC,Dance,existing,1
+G1889,Mexican Folklorico 3,DANC,Dance,existing,1
+G1890,Mexican Folklorico 4,DANC,Dance,existing,1
+G1955,Music Keyboards 1,MUSI,Music,existing,2
+G1956,Music Keyboards 2,MUSI,Music,existing,1
+G1957,Music Keyboards 3,MUSI,Music,existing,1
+G1958,Music Keyboards 4,MUSI,Music,existing,1
+G1962,Music Skills 1,MUSI,Music,existing,1
+G1963,Music Skills 2,MUSI,Music,existing,1
+G1964,Music Skills 3,MUSI,Music,existing,1
+G1968,Music Theory 2,MUSI,Music,existing,2
+G1969,Music Theory 3,MUSI,Music,existing,2
+G1970,Music Theory 4,MUSI,Music,existing,1
+G1971,Music Theory and Musicianship 1,MUSI,Music,existing,1
+G1972,Music Theory and Musicianship 2,MUSI,Music,existing,1
+G1973,Music Theory and Musicianship 3,MUSI,Music,existing,2
+G1974,Music Theory and Musicianship 4,MUSI,Music,existing,1
+G1977,Musicianship 2,MUSI,Music,existing,1
+G1978,Musicianship 3,MUSI,Music,existing,1
+G1979,Musicianship 4,MUSI,Music,existing,1
+G1990,NCCER Commercial Electrician Level 1,HVAC,"Air Conditioning, Refrigeration, Heating",Exhibits 60+,1
+G1991,NCCER Commercial Electrician Level 2,HVAC,"Air Conditioning, Refrigeration, Heating",Exhibits 60+,1
+G1992,NCCER Commercial Electrician Level 3,HVAC,"Air Conditioning, Refrigeration, Heating",Exhibits 60+,1
+G1997,NCCER HVACR Level 1,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G1998,NCCER HVACR Level 2,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G1999,NCCER HVACR Level 3,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G2000,NCCER HVACR Level 4,HVAC,"Air Conditioning, Refrigeration, Heating",existing,1
+G2006,NCCER Welding Level 3,WELD,Welding,existing,1
+G2007,NCCER Welding Level 4,WELD,Welding,existing,1
+G2011,News Production 1,JOUR,Journalism,existing,1
+G2012,News Production 2,JOUR,Journalism,existing,1
+G2014,News Production 4,JOUR,Journalism,existing,1
+G2020,Non-Structural Plan Review,CBIT,Building Codes and Regulations,existing,2
+G2024,Nursing Care of Children and Families,NRSR,Nursing,existing,1
+G2029,Nursing Process 1,NRSR,Nursing,existing,1
+G2030,Nursing Process 2,NRSR,Nursing,existing,1
+G2031,Nursing Process 3,NRSR,Nursing,existing,1
+G2032,Nursing Process 4,NRSR,Nursing,existing,1
+G2033,Nursing Process Advanced Medical-Surgical,NRSR,Nursing,Exhibits 60+,1
+G2073,OSHA 10 Card,CNST,Construction Technology,existing,2
+G2074,OSHA 10: Outreach (10-hour),CNST,Construction Technology,existing,1
+G2076,OSHA 30 Card,CNST,Construction Technology,existing,2
+G2079,OSHA 30: Outreach (30-hour),CNST,Construction Technology,existing,1
+G2101,Patient-Centered Care 2 and Maternal Newborn and Mental Health Nursing,NRSR,Nursing,existing,1
+G2103,Patient-Centered Care 3 and Transition to Professional Practice,NRSR,Nursing,existing,1
+G2140,Photoshop for Photography 1,PHOT,Photography,existing,1
+G2141,Photoshop for Photography 2,PHOT,Photography,existing,1
+G2142,Photoshop for Photography 3,PHOT,Photography,existing,1
+G2150,Piano Technology 1,MUSI,Music,existing,1
+G2151,Piano Technology 2,MUSI,Music,existing,1
+G2152,Piano Technology 3,MUSI,Music,existing,1
+G2205,Principles of Emergency Services,FIRE,Fire Technology,existing,6
+G2208,Principles of Fire and Emergency Services,FIRE,Fire Technology,existing,2
+G2230,Private Pilot 1 Flight Lab,AVIA,Aviation,existing,1
+G2231,Private Pilot 1 Ground School,AVIA,Aviation,existing,1
+G2232,Private Pilot 1 Simulation Lab,AVIA,Aviation,existing,1
+G2233,Private Pilot 2 Flight Lab,AVIA,Aviation,existing,1
+G2234,Private Pilot 2 Ground School,AVIA,Aviation,existing,1
+G2235,Private Pilot 2 Simulation Lab,AVIA,Aviation,existing,1
+G2250,Programming With Visual BASIC,COMP,Computer Science,existing,1
+G2282,Recording Arts Workshop 1,MUSI,Music,existing,1
+G2283,Recording Arts Workshop 2,MUSI,Music,existing,1
+G2284,Recording Arts Workshop 3,MUSI,Music,existing,1
+G2286,Red Hat Linux Administration 1,ITIS,Computer Information Systems,existing,2
+G2303,Rescue Systems 1,FIRE,Fire Technology,existing,2
+G2304,Rescue Systems 2,FIRE,Fire Technology,existing,1
+G2647,NWCG Wildland Fire Certifications (S-190/S-290/ICS-100/ICS-700 Bundle),FIRE,Fire Technology,existing,1
+G2648,Wildland Fire Chainsaws (S-212),FIRE,Fire Technology,existing,2
+G2649,Wildland Fire Control,FIRE,Fire Technology,existing,2
+G2650,Wildland Fire ICS/NWCG Certification Bundle,FIRE,Fire Technology,existing,3
+G2651,"Wildland Fire Investigation, Prevention, and Public Information",FIRE,Fire Technology,existing,1
+G2652,"Wildland Fire Logistics, Finance, and Planning",FIRE,Fire Technology,existing,1
+G2653,Wildland Fire Operations,FIRE,Fire Technology,existing,1
+G2654,Wildland Fire Refresher Training (RT-130),FIRE,Fire Technology,existing,1
+G2655,Wildland Fire Technology,FIRE,Fire Technology,Exhibits 60+,1
+G2656,Wildland Fire-Basics,FIRE,Fire Technology,existing,1
+G2657,Wildland Firefighter Safety and Survival,FIRE,Fire Technology,existing,1
+G2352,Semiconductor Devices,ELET,Electronics,existing,1
+G2353,Semiconductor Devices Lab,ELET,Electronics,existing,1
+G2358,SFT Fire Inspector 1B and 1C,FIRE,Fire Technology,existing,1
+G2401,Spanish for Heritage Speakers 1,FLNG,Foreign Languages,existing,3
+G2402,Spanish for Heritage Speakers 2,FLNG,Foreign Languages,existing,4
+G2420,"Standard First Aid, CPR, and AED",KINE,Kinesiology,existing,2
+G2427,Street Dance 1,DANC,Dance,existing,1
+G2428,Street Dance 2,DANC,Dance,existing,1
+G2429,Street Dance 3,DANC,Dance,existing,1
+G2430,Street Dance 4,DANC,Dance,existing,1
+G2434,Structural Plan Review,CBIT,Building Codes and Regulations,existing,1
+G2586,Visual Basic Programming 1,ITIS,Computer Information Systems,existing,1
+G2591,Voice Development 1,MUSI,Music,existing,1
+G2592,Voice Development 2,MUSI,Music,existing,1
+G2593,Voice Technique 1,MUSI,Music,existing,1
+G2594,Voice Technique 2,MUSI,Music,existing,1
+G2604,Wastewater Treatment Plant Operator Grade 1,BIOL,Biological Sciences,existing,1
+G2605,Wastewater Treatment Plant Operator Grade 2,BIOL,Biological Sciences,existing,1
+G2642,Welding Theory 1,WELD,Welding,existing,1
+G2643,Welding Theory 2,WELD,Welding,existing,1
+G2674,WSET Level 2 Award in Wines,CULN,Culinary Arts/Food Technology,existing,1
+G2675,WSET Level 3 Award in Wines,CULN,Culinary Arts/Food Technology,existing,1
