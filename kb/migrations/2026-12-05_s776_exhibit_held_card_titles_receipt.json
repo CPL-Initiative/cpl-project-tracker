@@ -30,6 +30,13 @@
   }
  ],
  "order": "trigger only after cred-rename-apply.yml with only_plan=exhibit-common-titles-2026-12-04 has landed on main",
- "status": "triggered: kb/migrations/.apply names this file (after cred-rename-apply run 47472089763 landed as 6611823f and daily-dashboard run 47472581580 as 6f77f425)",
- "verify": "select course_id, value, reviewer_email from public.kb_curation where reviewer_email = 'exhibits-production-s776@bot' and field = 'unified_title_assignment';"
+ "status": "applied: supabase-migrate run 47474724886 succeeded on 20d78881 (#4208)",
+ "verify": "select course_id, value, reviewer_email from public.kb_curation where reviewer_email = 'exhibits-production-s776@bot' and field = 'unified_title_assignment';",
+ "verified_live": {
+  "at": "2026-12-05T03:50Z",
+  "by": "S776",
+  "query": "select course_id, value, reviewer_email from public.kb_curation where reviewer_email = 'exhibits-production-s776@bot' and field = 'unified_title_assignment';",
+  "rows": 4,
+  "result": "all four course_id/value pairs match \"after\""
+ }
 }
