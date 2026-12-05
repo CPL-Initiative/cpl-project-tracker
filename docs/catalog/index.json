@@ -72,7 +72,7 @@
   },
   {
    "blurb": "Distilled, durable, reusable knowledge \u2014 the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).",
-   "count": 614,
+   "count": 615,
    "docs": [
     {
      "created": "2026-08-14",
@@ -615,6 +615,23 @@
      "title": "A bulk POST is one statement over the union of its keys",
      "type": "methodology",
      "updated": "2026-08-15"
+    },
+    {
+     "created": "2026-12-05",
+     "governs": [
+      "kb/cred_rename_plans/2026-12-04_exhibit_common_titles.json"
+     ],
+     "path": "docs/kb-notes/methodology-a-bulk-rename-breaks-tests-that-pin-titles.md",
+     "status": "published",
+     "tags": [
+      "methodology",
+      "testing",
+      "exhibit-canonicalization",
+      "ci"
+     ],
+     "title": "A bulk rename breaks every test that pins a title",
+     "type": "methodology",
+     "updated": "2026-12-05"
     },
     {
      "created": "2026-11-06",
@@ -17896,8 +17913,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 725,
+   "count": 726,
    "docs": [
+    {
+     "created": "2026-12-05",
+     "governs": [],
+     "n": 777,
+     "path": "docs/session_777_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 777 handoff (from S776 SkyPotoroo, 2026-12-05: Exhibits production note 1 of 3 applied, 557 title changes; main red until #4211)",
+     "type": null,
+     "updated": "2026-12-05"
+    },
     {
      "created": "2026-12-05",
      "governs": [],
@@ -29820,5 +29851,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1637
+ "total": 1639
 }
