@@ -98,7 +98,9 @@ minutes is stale; the script takes it over and prints so, and the run says so in
 the lock ends, on every path (an early end or a failure included), with `python3 scripts/queue_lock.py release "<session
 name>"`, the same name it acquired with; release frees only a lock that name holds. A run that got exit 3 never runs release.
 **A run never waits on an approval prompt:** a step that needs Sam's approval (a SQL query, for one) is skipped, its
-exact command goes in the handoff for Sam's morning, and the run finishes the rest so the lock is released. The lock is
+exact command goes in the handoff for Sam's morning, and the run files or updates a hunt row in
+`kb/reference/area_hunt_seeds.json` with that exact command, owner Sam and a recheck date of the next day; then it
+finishes the rest so the lock is released. The lock is
 the branch `claude/queue-lock`, moved and never deleted.
 
 **A night run never takes the next number while a session holds the current one (Sam, 2026-12-02, 5:44 AM PT,
