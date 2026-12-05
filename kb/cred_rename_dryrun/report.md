@@ -1,6 +1,6 @@
 # Credential Rename Dry-Run — 2026-12-05
 
-Generated: `2026-12-05T03:29:42Z`
+Generated: `2026-12-05T22:35:00Z`
 
 **Mode B preview** — projects `unified_title_override` curator entries from `kb/credential_review_overlay.json` onto the post-rename state of the three credential-identity files (`unified_titles.json`, `credentials.json`, `coci_articulations.json`). Reports collisions + downstream impact. **Does NOT apply.** Apply is Cred-Ref PR-5b/1, manual workflow_dispatch.
 
@@ -67,6 +67,11 @@ _None._ A queued collision becomes a confirmed merge when the curator clicks **�
 - `Basic CNC Machining/Mill` (rename) into `Basic CNC Machining and Mill`, plan slash-to-and-2026-11-18
 - `CNC Operator/Programmer 1` (rename) into `CNC Operator and Programmer 1`, plan slash-to-and-2026-11-18
 - `CNC Operator/Programmer 2` (rename) into `CNC Operator and Programmer 2`, plan slash-to-and-2026-11-18
+- `Certified SOLIDWORKS Associate (CSWA)` (rename) into `Certified SolidWorks Associate (CSWA)`, plan exhibit-common-titles-2026-12-05
+- `Investigative report writing for public safety personnel` (rename) into `Investigative Report Writing for Public Safety Personnel`, plan exhibit-common-titles-2026-12-05
+- `Programming Concepts and Methodology 1 (C++)` (rename) into `Programming Concepts and Methodology (C++)`, plan exhibit-common-titles-2026-12-05
+- `Remote Pilot Ground School for small Unmanned Aircraft Systems (sUAS)` (rename) into `Remote Pilot Ground School for Small Unmanned Aircraft Systems (sUAS)`, plan exhibit-common-titles-2026-12-05
+- `United States History since 1865` (rename) into `United States History Since 1865`, plan exhibit-common-titles-2026-12-05
 - HELD `ASE Bundle — A6 or T6 + L3` into `ASE Bundle: A6 or T6 + L3`, plan exhibit-common-titles-2026-12-04: a person saved another title for it: 'ASE Certificate Bundles: A6 or T6 + L3'
 
 ## Issuer of each folded title (preview, kb/fold_issuer.py)
@@ -77,11 +82,11 @@ _No folds._
 
 | Old unified_title | → | New unified_title | raw_titles | articulations | credentials.json |
 |---|---|---|---:|---:|---|
-| `ASE Bundle — A6 or T6 + L3` | → | `ASE Certificate Bundles: A6 or T6 + L3` | 1 | 2 | ✓ |
-| `Basic CNC Machining/Mill` | → | `Basic CNC Machining and Mill` | 1 | 0 | ✓ |
-| `Beginning/Intermediate Jazz Dance` | → | `Beginning and Intermediate Jazz Dance` | 1 | 0 | ✓ |
-| `CNC Operator/Programmer 1` | → | `CNC Operator and Programmer 1` | 1 | 0 | ✓ |
-| `CNC Operator/Programmer 2` | → | `CNC Operator and Programmer 2` | 1 | 0 | ✓ |
+| `Certified SOLIDWORKS Associate (CSWA)` | → | `Certified SolidWorks Associate (CSWA)` | 2 | 0 | ✓ |
+| `Investigative report writing for public safety personnel` | → | `Investigative Report Writing for Public Safety Personnel` | 10 | 2 | ✓ |
+| `Programming Concepts and Methodology 1 (C++)` | → | `Programming Concepts and Methodology (C++)` | 1 | 1 | ✓ |
+| `Remote Pilot Ground School for small Unmanned Aircraft Systems (sUAS)` | → | `Remote Pilot Ground School for Small Unmanned Aircraft Systems (sUAS)` | 1 | 1 | ✓ |
+| `United States History since 1865` | → | `United States History Since 1865` | 1 | 0 | ✓ |
 
 ## Collisions (queued, non-blocking — curator decision required)
 

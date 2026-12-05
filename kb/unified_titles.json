@@ -691,7 +691,7 @@
     "_notes": "Course number only."
   },
   "ADM JUS 14 CBE": {
-    "unified_title": "Investigative report writing for public safety personnel",
+    "unified_title": "Investigative Report Writing for Public Safety Personnel",
     "confidence_title": 0.45,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -9640,7 +9640,7 @@
     "_notes": "AJ 6 commonly Criminal Investigation."
   },
   "Administration of Justice 68-Industry Certification": {
-    "unified_title": "Investigative report writing for public safety personnel",
+    "unified_title": "Investigative Report Writing for Public Safety Personnel",
     "confidence_title": 0.45,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -22206,7 +22206,7 @@
     "_notes": "Generic digital forensics training; issuer not specified."
   },
   "Credit by Portfolio AJ 54 Investigative Report Writing": {
-    "unified_title": "Investigative report writing for public safety personnel",
+    "unified_title": "Investigative Report Writing for Public Safety Personnel",
     "confidence_title": 0.82,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -25939,7 +25939,7 @@
     "_notes": "Reedley FLGHT 101 course; likely private pilot ground but credential identity weak—local course portfolio review."
   },
   "FLGHT 104": {
-    "unified_title": "Remote Pilot Ground School for small Unmanned Aircraft Systems (sUAS)",
+    "unified_title": "Remote Pilot Ground School for Small Unmanned Aircraft Systems (sUAS)",
     "confidence_title": 0.35,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -38894,7 +38894,7 @@
     "_notes": null
   },
   "Programming Concepts and Methodology I (C++)": {
-    "unified_title": "Programming Concepts and Methodology 1 (C++)",
+    "unified_title": "Programming Concepts and Methodology (C++)",
     "confidence_title": 0.9,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
@@ -56255,7 +56255,7 @@
     }
   },
   "SOLIDWORKS Design Associate (CSWA) Certificate": {
-    "unified_title": "Certified SOLIDWORKS Associate (CSWA)",
+    "unified_title": "Certified SolidWorks Associate (CSWA)",
     "confidence_title": 1.0,
     "classified_at": "2026-10-18",
     "classified_by": "curator (CER unclassified-triage)",
@@ -56583,7 +56583,7 @@
     "reviewed_by": "cer-procedure-classifier@bot"
   },
   "ADJUS 57 Report Writing for Public Safety Personnel": {
-    "unified_title": "Investigative report writing for public safety personnel",
+    "unified_title": "Investigative Report Writing for Public Safety Personnel",
     "confidence_title": 1.0,
     "classified_at": "2026-10-21",
     "classified_by": "curator (CER unclassified-triage)",
@@ -59156,7 +59156,7 @@
     "reviewed_by": "slee@cccco.edu"
   },
   "Discipline Exam - ADM JUS 014": {
-    "unified_title": "Investigative report writing for public safety personnel",
+    "unified_title": "Investigative Report Writing for Public Safety Personnel",
     "confidence_title": 1.0,
     "classified_at": "2026-10-31",
     "classified_by": "curator (CER unclassified-triage)",
@@ -61086,7 +61086,7 @@
     "reviewed_by": "slee@cccco.edu"
   },
   "Report Writing for Law Enforcement": {
-    "unified_title": "Investigative report writing for public safety personnel",
+    "unified_title": "Investigative Report Writing for Public Safety Personnel",
     "confidence_title": 1.0,
     "classified_at": "2026-10-31",
     "classified_by": "curator (CER unclassified-triage)",
@@ -61790,7 +61790,7 @@
     "reviewed_by": "cer-procedure-classifier@bot"
   },
   "Solidworks Design Associate (CSWA) Certification": {
-    "unified_title": "Certified SOLIDWORKS Associate (CSWA)",
+    "unified_title": "Certified SolidWorks Associate (CSWA)",
     "confidence_title": 1.0,
     "classified_at": "2026-11-05",
     "classified_by": "curator (CER unclassified-triage)",
@@ -61894,7 +61894,7 @@
     "reviewed_by": "slee@cccco.edu"
   },
   "Industry for AJ 54": {
-    "unified_title": "Investigative report writing for public safety personnel",
+    "unified_title": "Investigative Report Writing for Public Safety Personnel",
     "confidence_title": 1.0,
     "classified_at": "2026-11-06",
     "classified_by": "curator (CER unclassified-triage)",
@@ -62416,7 +62416,7 @@
     "reviewed_by": "slee@cccco.edu"
   },
   "Report Writing": {
-    "unified_title": "Investigative report writing for public safety personnel",
+    "unified_title": "Investigative Report Writing for Public Safety Personnel",
     "confidence_title": 1.0,
     "classified_at": "2026-11-11",
     "classified_by": "curator (CER unclassified-triage)",
@@ -63366,7 +63366,7 @@
     "reviewed_by": "slee@cccco.edu"
   },
   "Industry Training Evidence for AJ 54": {
-    "unified_title": "Investigative report writing for public safety personnel",
+    "unified_title": "Investigative Report Writing for Public Safety Personnel",
     "confidence_title": 1.0,
     "classified_at": "2026-11-13",
     "classified_by": "curator (CER unclassified-triage)",
@@ -67067,7 +67067,7 @@
     "reviewed_by": "cer-procedure-classifier@bot"
   },
   "Credit by Exam HISTC1002-United States History Since 1865": {
-    "unified_title": "United States History since 1865",
+    "unified_title": "United States History Since 1865",
     "confidence_title": 1.0,
     "classified_at": "2026-11-20",
     "classified_by": "curator (CER unclassified-triage)",
@@ -67474,7 +67474,7 @@
     "reviewed_by": "slee@cccco.edu"
   },
   "High School Articulation (Tri Valley ROP)- Criminal Justice Academy (AJ 54)": {
-    "unified_title": "Investigative report writing for public safety personnel",
+    "unified_title": "Investigative Report Writing for Public Safety Personnel",
     "confidence_title": 1.0,
     "classified_at": "2026-11-22",
     "classified_by": "curator (CER unclassified-triage)",

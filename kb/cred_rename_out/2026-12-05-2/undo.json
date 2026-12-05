@@ -1,0 +1,315 @@
+{
+  "groups": {
+    "Certified SolidWorks Associate (CSWA)": [
+      "Certified SOLIDWORKS Associate (CSWA)"
+    ],
+    "Investigative Report Writing for Public Safety Personnel": [
+      "Investigative report writing for public safety personnel"
+    ],
+    "Programming Concepts and Methodology (C++)": [
+      "Programming Concepts and Methodology 1 (C++)"
+    ],
+    "Remote Pilot Ground School for Small Unmanned Aircraft Systems (sUAS)": [
+      "Remote Pilot Ground School for small Unmanned Aircraft Systems (sUAS)"
+    ],
+    "United States History Since 1865": [
+      "United States History since 1865"
+    ]
+  },
+  "_about": "Every value kb/_cred_rename_apply.py changed in this apply, before and after. kb/_cred_rename_undo.py reverses it. A key absent before (a rename's new title) or after (a folded or renamed-away title) is null.",
+  "_applied_at": "2026-12-05T22:35:00Z",
+  "credentials": {
+    "Certified SOLIDWORKS Associate (CSWA)": {
+      "before": [
+        {
+          "issuing_agency": "Dassault Systèmes",
+          "training_agency": null,
+          "confidence_issuer": 1.0,
+          "confidence_trainer": 0.9,
+          "classified_at": "2026-10-18",
+          "classified_by": "curator (CER unclassified-triage)",
+          "reviewed_at": "2026-10-18T17:37:29.85451+00:00",
+          "reviewed_by": "cer-procedure-classifier@bot"
+        }
+      ],
+      "after": null
+    },
+    "Certified SolidWorks Associate (CSWA)": {
+      "before": null,
+      "after": [
+        {
+          "issuing_agency": "Dassault Systèmes",
+          "training_agency": null,
+          "confidence_issuer": 1.0,
+          "confidence_trainer": 0.9,
+          "classified_at": "2026-10-18",
+          "classified_by": "curator (CER unclassified-triage)",
+          "reviewed_at": "2026-10-18T17:37:29.85451+00:00",
+          "reviewed_by": "cer-procedure-classifier@bot"
+        }
+      ]
+    },
+    "Investigative Report Writing for Public Safety Personnel": {
+      "before": null,
+      "after": [
+        {
+          "issuing_agency": "California Commission on Peace Officer Standards and Training (POST)",
+          "training_agency": null,
+          "confidence_issuer": 1.0,
+          "confidence_trainer": 0.7,
+          "classified_at": "2026-05-20",
+          "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
+          "reviewed_at": "2026-07-08T16:45:09.995812+00:00",
+          "reviewed_by": "map@rccd.edu",
+          "_notes": "Local CCSF course; subject unknown from title."
+        },
+        {
+          "issuing_agency": "California Community Colleges",
+          "training_agency": null,
+          "confidence_issuer": 1.0,
+          "confidence_trainer": 0.9,
+          "classified_at": "2026-05-20",
+          "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
+          "reviewed_at": "2026-07-08T23:56:48.302981+00:00",
+          "reviewed_by": "map@rccd.edu",
+          "_notes": "Local portfolio review for college course."
+        },
+        {
+          "issuing_agency": "Tri-Valley Regional Occupational Program (ROP)",
+          "training_agency": null,
+          "confidence_issuer": 1.0,
+          "confidence_trainer": 0.9,
+          "classified_at": "2026-11-22",
+          "classified_by": "curator (CER unclassified-triage)",
+          "reviewed_at": "2026-11-22T20:45:28.983992+00:00",
+          "reviewed_by": "slee@cccco.edu"
+        }
+      ]
+    },
+    "Investigative report writing for public safety personnel": {
+      "before": [
+        {
+          "issuing_agency": "California Commission on Peace Officer Standards and Training (POST)",
+          "training_agency": null,
+          "confidence_issuer": 1.0,
+          "confidence_trainer": 0.7,
+          "classified_at": "2026-05-20",
+          "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
+          "reviewed_at": "2026-07-08T16:45:09.995812+00:00",
+          "reviewed_by": "map@rccd.edu",
+          "_notes": "Local CCSF course; subject unknown from title."
+        },
+        {
+          "issuing_agency": "California Community Colleges",
+          "training_agency": null,
+          "confidence_issuer": 1.0,
+          "confidence_trainer": 0.9,
+          "classified_at": "2026-05-20",
+          "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
+          "reviewed_at": "2026-07-08T23:56:48.302981+00:00",
+          "reviewed_by": "map@rccd.edu",
+          "_notes": "Local portfolio review for college course."
+        },
+        {
+          "issuing_agency": "Tri-Valley Regional Occupational Program (ROP)",
+          "training_agency": null,
+          "confidence_issuer": 1.0,
+          "confidence_trainer": 0.9,
+          "classified_at": "2026-11-22",
+          "classified_by": "curator (CER unclassified-triage)",
+          "reviewed_at": "2026-11-22T20:45:28.983992+00:00",
+          "reviewed_by": "slee@cccco.edu"
+        }
+      ],
+      "after": null
+    },
+    "Programming Concepts and Methodology (C++)": {
+      "before": null,
+      "after": [
+        {
+          "issuing_agency": "California Community Colleges",
+          "training_agency": null,
+          "confidence_issuer": 1.0,
+          "confidence_trainer": 0.9,
+          "classified_at": "2026-05-20",
+          "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
+          "reviewed_at": "2026-07-09T00:13:56.007304+00:00",
+          "reviewed_by": "ccc-bulk-s108@bot",
+          "_notes": null
+        }
+      ]
+    },
+    "Programming Concepts and Methodology 1 (C++)": {
+      "before": [
+        {
+          "issuing_agency": "California Community Colleges",
+          "training_agency": null,
+          "confidence_issuer": 1.0,
+          "confidence_trainer": 0.9,
+          "classified_at": "2026-05-20",
+          "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
+          "reviewed_at": "2026-07-09T00:13:56.007304+00:00",
+          "reviewed_by": "ccc-bulk-s108@bot",
+          "_notes": null
+        }
+      ],
+      "after": null
+    },
+    "Remote Pilot Ground School for Small Unmanned Aircraft Systems (sUAS)": {
+      "before": null,
+      "after": [
+        {
+          "issuing_agency": "Federal Aviation Administration (FAA)",
+          "training_agency": null,
+          "confidence_issuer": 1.0,
+          "confidence_trainer": 0.3,
+          "classified_at": "2026-05-20",
+          "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
+          "reviewed_at": "2026-07-08T23:14:25.155991+00:00",
+          "reviewed_by": "map@rccd.edu",
+          "_notes": "Local course code only; no descriptive title provided."
+        }
+      ]
+    },
+    "Remote Pilot Ground School for small Unmanned Aircraft Systems (sUAS)": {
+      "before": [
+        {
+          "issuing_agency": "Federal Aviation Administration (FAA)",
+          "training_agency": null,
+          "confidence_issuer": 1.0,
+          "confidence_trainer": 0.3,
+          "classified_at": "2026-05-20",
+          "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
+          "reviewed_at": "2026-07-08T23:14:25.155991+00:00",
+          "reviewed_by": "map@rccd.edu",
+          "_notes": "Local course code only; no descriptive title provided."
+        }
+      ],
+      "after": null
+    },
+    "United States History Since 1865": {
+      "before": null,
+      "after": [
+        {
+          "issuing_agency": "California Community Colleges",
+          "training_agency": null,
+          "confidence_issuer": 1.0,
+          "confidence_trainer": 0.9,
+          "classified_at": "2026-11-20",
+          "classified_by": "curator (CER unclassified-triage)",
+          "reviewed_at": "2026-11-20T16:27:02.447689+00:00",
+          "reviewed_by": "cer-procedure-classifier@bot"
+        }
+      ]
+    },
+    "United States History since 1865": {
+      "before": [
+        {
+          "issuing_agency": "California Community Colleges",
+          "training_agency": null,
+          "confidence_issuer": 1.0,
+          "confidence_trainer": 0.9,
+          "classified_at": "2026-11-20",
+          "classified_by": "curator (CER unclassified-triage)",
+          "reviewed_at": "2026-11-20T16:27:02.447689+00:00",
+          "reviewed_by": "cer-procedure-classifier@bot"
+        }
+      ],
+      "after": null
+    }
+  },
+  "unified_titles": {
+    "ADM JUS 14 CBE": {
+      "before": "Investigative report writing for public safety personnel",
+      "after": "Investigative Report Writing for Public Safety Personnel"
+    },
+    "Administration of Justice 68-Industry Certification": {
+      "before": "Investigative report writing for public safety personnel",
+      "after": "Investigative Report Writing for Public Safety Personnel"
+    },
+    "Credit by Portfolio AJ 54 Investigative Report Writing": {
+      "before": "Investigative report writing for public safety personnel",
+      "after": "Investigative Report Writing for Public Safety Personnel"
+    },
+    "FLGHT 104": {
+      "before": "Remote Pilot Ground School for small Unmanned Aircraft Systems (sUAS)",
+      "after": "Remote Pilot Ground School for Small Unmanned Aircraft Systems (sUAS)"
+    },
+    "Programming Concepts and Methodology I (C++)": {
+      "before": "Programming Concepts and Methodology 1 (C++)",
+      "after": "Programming Concepts and Methodology (C++)"
+    },
+    "SOLIDWORKS Design Associate (CSWA) Certificate": {
+      "before": "Certified SOLIDWORKS Associate (CSWA)",
+      "after": "Certified SolidWorks Associate (CSWA)"
+    },
+    "ADJUS 57 Report Writing for Public Safety Personnel": {
+      "before": "Investigative report writing for public safety personnel",
+      "after": "Investigative Report Writing for Public Safety Personnel"
+    },
+    "Discipline Exam - ADM JUS 014": {
+      "before": "Investigative report writing for public safety personnel",
+      "after": "Investigative Report Writing for Public Safety Personnel"
+    },
+    "Report Writing for Law Enforcement": {
+      "before": "Investigative report writing for public safety personnel",
+      "after": "Investigative Report Writing for Public Safety Personnel"
+    },
+    "Solidworks Design Associate (CSWA) Certification": {
+      "before": "Certified SOLIDWORKS Associate (CSWA)",
+      "after": "Certified SolidWorks Associate (CSWA)"
+    },
+    "Industry for AJ 54": {
+      "before": "Investigative report writing for public safety personnel",
+      "after": "Investigative Report Writing for Public Safety Personnel"
+    },
+    "Report Writing": {
+      "before": "Investigative report writing for public safety personnel",
+      "after": "Investigative Report Writing for Public Safety Personnel"
+    },
+    "Industry Training Evidence for AJ 54": {
+      "before": "Investigative report writing for public safety personnel",
+      "after": "Investigative Report Writing for Public Safety Personnel"
+    },
+    "Credit by Exam HISTC1002-United States History Since 1865": {
+      "before": "United States History since 1865",
+      "after": "United States History Since 1865"
+    },
+    "High School Articulation (Tri Valley ROP)- Criminal Justice Academy (AJ 54)": {
+      "before": "Investigative report writing for public safety personnel",
+      "after": "Investigative Report Writing for Public Safety Personnel"
+    }
+  },
+  "unified_titles_left_map_from": {},
+  "articulations": [
+    {
+      "course_id": "CRIM M1275",
+      "exhibit_id": "MAPPRP-CBPA-1-001",
+      "exhibit_title": "Credit by Portfolio AJ 54 Investigative Report Writing",
+      "before": "Investigative report writing for public safety personnel",
+      "after": "Investigative Report Writing for Public Safety Personnel"
+    },
+    {
+      "course_id": "CRIM M11DU",
+      "exhibit_id": "MAPICI-AOJ6-1-001",
+      "exhibit_title": "Administration of Justice 68-Industry Certification",
+      "before": "Investigative report writing for public safety personnel",
+      "after": "Investigative Report Writing for Public Safety Personnel"
+    },
+    {
+      "course_id": "COMP 122",
+      "exhibit_id": "MAPCXS-PCAM-1-001",
+      "exhibit_title": "Programming Concepts and Methodology I (C++)",
+      "before": "Programming Concepts and Methodology 1 (C++)",
+      "after": "Programming Concepts and Methodology (C++)"
+    },
+    {
+      "course_id": "AVIA M1010",
+      "exhibit_id": "MAPPRI-F116-1-001",
+      "exhibit_title": "FLGHT 104",
+      "before": "Remote Pilot Ground School for small Unmanned Aircraft Systems (sUAS)",
+      "after": "Remote Pilot Ground School for Small Unmanned Aircraft Systems (sUAS)"
+    }
+  ],
+  "fold_id": "2026-12-05-2@2026-12-05T22:35:00Z"
+}

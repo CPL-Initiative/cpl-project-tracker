@@ -1,0 +1,233 @@
+{
+  "alias_map_snapshot": "/home/runner/work/cpl-project-tracker/cpl-project-tracker/kb/cred_rename_out/2026-12-05-2/alias_map.json",
+  "renames_processed": 5,
+  "merges_processed": 0,
+  "_state": "filed",
+  "_applied_at": "2026-12-05T22:35:08Z",
+  "ok": 11,
+  "fail": 0,
+  "no_op": 0,
+  "carried": 0,
+  "log": [
+    {
+      "old_ut": "Certified SOLIDWORKS Associate (CSWA)",
+      "new_ut": "Certified SolidWorks Associate (CSWA)",
+      "kind": "rename",
+      "field": "subj_override",
+      "before_row": {
+        "value": "DRAF",
+        "reviewer_email": "exhibit-subject-s638@bot",
+        "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+        "validated_at": null,
+        "validated_by": null
+      },
+      "old_course_id": "_CREDENTIAL_REVIEW::Certified SOLIDWORKS Associate (CSWA)",
+      "new_course_id": "_CREDENTIAL_REVIEW::Certified SolidWorks Associate (CSWA)",
+      "op": "patch",
+      "filed": "landed",
+      "status": "ok",
+      "rows_affected": 1,
+      "echo_status": "ok"
+    },
+    {
+      "old_ut": "Certified SOLIDWORKS Associate (CSWA)",
+      "new_ut": "Certified SolidWorks Associate (CSWA)",
+      "kind": "rename",
+      "field": "subj_source",
+      "before_row": {
+        "value": "courses, several colleges",
+        "reviewer_email": "exhibit-subject-s638@bot",
+        "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+        "validated_at": null,
+        "validated_by": null
+      },
+      "old_course_id": "_CREDENTIAL_REVIEW::Certified SOLIDWORKS Associate (CSWA)",
+      "new_course_id": "_CREDENTIAL_REVIEW::Certified SolidWorks Associate (CSWA)",
+      "op": "patch",
+      "filed": "landed",
+      "status": "ok",
+      "rows_affected": 1,
+      "echo_status": "ok"
+    },
+    {
+      "old_ut": "Investigative report writing for public safety personnel",
+      "new_ut": "Investigative Report Writing for Public Safety Personnel",
+      "kind": "rename",
+      "field": "issuer_resolution",
+      "before_row": {
+        "value": "{\"decided_at\":\"2026-11-27T22:07:42.444984+00:00\",\"dropped\":[],\"fold_id\":\"2026-12-05@2026-12-05T03:16:41Z\",\"kept_additional\":[],\"read_at\":\"2026-12-05T03:16:38Z\",\"rule\":\"additive\",\"target\":\"Investigative report writing for public safety personnel\",\"v\":1,\"winner\":null}",
+        "reviewer_email": "cred-fold-s638@bot",
+        "reviewed_at": "2026-12-05T03:16:41+00:00",
+        "validated_at": null,
+        "validated_by": null
+      },
+      "old_course_id": "_CREDENTIAL_REVIEW::Investigative report writing for public safety personnel",
+      "new_course_id": "_CREDENTIAL_REVIEW::Investigative Report Writing for Public Safety Personnel",
+      "op": "patch",
+      "filed": "landed",
+      "status": "ok",
+      "rows_affected": 1,
+      "echo_status": "ok"
+    },
+    {
+      "old_ut": "Investigative report writing for public safety personnel",
+      "new_ut": "Investigative Report Writing for Public Safety Personnel",
+      "kind": "rename",
+      "field": "issuing_agency_additional_override",
+      "before_row": {
+        "value": "California Commission on Peace Officer Standards and Training (POST)",
+        "reviewer_email": "map@rccd.edu",
+        "reviewed_at": "2026-07-08T23:56:48.299563+00:00",
+        "validated_at": null,
+        "validated_by": null
+      },
+      "old_course_id": "_CREDENTIAL_REVIEW::Investigative report writing for public safety personnel",
+      "new_course_id": "_CREDENTIAL_REVIEW::Investigative Report Writing for Public Safety Personnel",
+      "op": "patch",
+      "filed": "landed",
+      "status": "ok",
+      "rows_affected": 1,
+      "echo_status": "ok"
+    },
+    {
+      "old_ut": "Investigative report writing for public safety personnel",
+      "new_ut": "Investigative Report Writing for Public Safety Personnel",
+      "kind": "rename",
+      "field": "issuing_agency_override",
+      "before_row": {
+        "value": "California Commission on Peace Officer Standards and Training (POST)",
+        "reviewer_email": "map@rccd.edu",
+        "reviewed_at": "2026-07-08T16:45:09.993247+00:00",
+        "validated_at": null,
+        "validated_by": null
+      },
+      "old_course_id": "_CREDENTIAL_REVIEW::Investigative report writing for public safety personnel",
+      "new_course_id": "_CREDENTIAL_REVIEW::Investigative Report Writing for Public Safety Personnel",
+      "op": "patch",
+      "filed": "landed",
+      "status": "ok",
+      "rows_affected": 1,
+      "echo_status": "ok"
+    },
+    {
+      "old_ut": "Investigative report writing for public safety personnel",
+      "new_ut": "Investigative Report Writing for Public Safety Personnel",
+      "kind": "rename",
+      "field": "subj_override",
+      "before_row": {
+        "value": "CRIM",
+        "reviewer_email": "exhibit-subject-s638@bot",
+        "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+        "validated_at": null,
+        "validated_by": null
+      },
+      "old_course_id": "_CREDENTIAL_REVIEW::Investigative report writing for public safety personnel",
+      "new_course_id": "_CREDENTIAL_REVIEW::Investigative Report Writing for Public Safety Personnel",
+      "op": "patch",
+      "filed": "landed",
+      "status": "ok",
+      "rows_affected": 1,
+      "echo_status": "ok"
+    },
+    {
+      "old_ut": "Investigative report writing for public safety personnel",
+      "new_ut": "Investigative Report Writing for Public Safety Personnel",
+      "kind": "rename",
+      "field": "subj_source",
+      "before_row": {
+        "value": "courses, one college",
+        "reviewer_email": "exhibit-subject-s638@bot",
+        "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+        "validated_at": null,
+        "validated_by": null
+      },
+      "old_course_id": "_CREDENTIAL_REVIEW::Investigative report writing for public safety personnel",
+      "new_course_id": "_CREDENTIAL_REVIEW::Investigative Report Writing for Public Safety Personnel",
+      "op": "patch",
+      "filed": "landed",
+      "status": "ok",
+      "rows_affected": 1,
+      "echo_status": "ok"
+    },
+    {
+      "old_ut": "Programming Concepts and Methodology 1 (C++)",
+      "new_ut": "Programming Concepts and Methodology (C++)",
+      "kind": "rename",
+      "field": "issuing_agency_override",
+      "before_row": {
+        "value": "California Community Colleges",
+        "reviewer_email": "ccc-bulk-s108@bot",
+        "reviewed_at": "2026-07-09T00:13:56.007304+00:00",
+        "validated_at": null,
+        "validated_by": null
+      },
+      "old_course_id": "_CREDENTIAL_REVIEW::Programming Concepts and Methodology 1 (C++)",
+      "new_course_id": "_CREDENTIAL_REVIEW::Programming Concepts and Methodology (C++)",
+      "op": "patch",
+      "filed": "landed",
+      "status": "ok",
+      "rows_affected": 1,
+      "echo_status": "ok"
+    },
+    {
+      "old_ut": "Remote Pilot Ground School for small Unmanned Aircraft Systems (sUAS)",
+      "new_ut": "Remote Pilot Ground School for Small Unmanned Aircraft Systems (sUAS)",
+      "kind": "rename",
+      "field": "issuing_agency_override",
+      "before_row": {
+        "value": "Federal Aviation Administration (FAA)",
+        "reviewer_email": "map@rccd.edu",
+        "reviewed_at": "2026-07-08T23:14:25.155485+00:00",
+        "validated_at": null,
+        "validated_by": null
+      },
+      "old_course_id": "_CREDENTIAL_REVIEW::Remote Pilot Ground School for small Unmanned Aircraft Systems (sUAS)",
+      "new_course_id": "_CREDENTIAL_REVIEW::Remote Pilot Ground School for Small Unmanned Aircraft Systems (sUAS)",
+      "op": "patch",
+      "filed": "landed",
+      "status": "ok",
+      "rows_affected": 1,
+      "echo_status": "ok"
+    },
+    {
+      "old_ut": "United States History since 1865",
+      "new_ut": "United States History Since 1865",
+      "kind": "rename",
+      "field": "subj_override",
+      "before_row": {
+        "value": "HIST",
+        "reviewer_email": "exhibit-subject-s638@bot",
+        "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+        "validated_at": null,
+        "validated_by": null
+      },
+      "old_course_id": "_CREDENTIAL_REVIEW::United States History since 1865",
+      "new_course_id": "_CREDENTIAL_REVIEW::United States History Since 1865",
+      "op": "patch",
+      "filed": "landed",
+      "status": "ok",
+      "rows_affected": 1,
+      "echo_status": "ok"
+    },
+    {
+      "old_ut": "United States History since 1865",
+      "new_ut": "United States History Since 1865",
+      "kind": "rename",
+      "field": "subj_source",
+      "before_row": {
+        "value": "courses, one college",
+        "reviewer_email": "exhibit-subject-s638@bot",
+        "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+        "validated_at": null,
+        "validated_by": null
+      },
+      "old_course_id": "_CREDENTIAL_REVIEW::United States History since 1865",
+      "new_course_id": "_CREDENTIAL_REVIEW::United States History Since 1865",
+      "op": "patch",
+      "filed": "landed",
+      "status": "ok",
+      "rows_affected": 1,
+      "echo_status": "ok"
+    }
+  ]
+}

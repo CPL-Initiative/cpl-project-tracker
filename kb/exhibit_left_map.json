@@ -5682,7 +5682,7 @@
    "only_local": false
   },
   "Credit by Portfolio AJ 54 Investigative Report Writing": {
-   "canonical": "Investigative report writing for public safety personnel",
+   "canonical": "Investigative Report Writing for Public Safety Personnel",
    "type": "Portfolio Review",
    "group": "graded",
    "used": true,
@@ -7304,7 +7304,7 @@
    "only_local": false
   },
   "Industry for AJ 54": {
-   "canonical": "Investigative report writing for public safety personnel",
+   "canonical": "Investigative Report Writing for Public Safety Personnel",
    "type": "CPL type not recorded",
    "group": "",
    "used": false,
@@ -13347,7 +13347,7 @@
    "type": "Industry Certification",
    "group": "cert"
   },
-  "Certified SOLIDWORKS Associate (CSWA)": {
+  "Certified SolidWorks Associate (CSWA)": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -17799,7 +17799,7 @@
    "type": "Industry Certification",
    "group": "cert"
   },
-  "Investigative report writing for public safety personnel": {
+  "Investigative Report Writing for Public Safety Personnel": {
    "type": "Credit By Exam, Portfolio Review and Industry Certification (mixed)",
    "group": "mixed"
   },
@@ -20179,11 +20179,11 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Programming Concepts and Methodology 1": {
+  "Programming Concepts and Methodology (C++)": {
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Programming Concepts and Methodology 1 (C++)": {
+  "Programming Concepts and Methodology 1": {
    "type": "Credit By Exam",
    "group": "graded"
   },
@@ -20379,7 +20379,7 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
-  "Remote Pilot Ground School for small Unmanned Aircraft Systems (sUAS)": {
+  "Remote Pilot Ground School for Small Unmanned Aircraft Systems (sUAS)": {
    "type": "Portfolio Review",
    "group": "graded"
   },
@@ -21683,13 +21683,13 @@
    "type": "Credit By Exam",
    "group": "graded"
   },
+  "United States History Since 1865": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "United States History from 1865": {
    "type": "Credit By Exam",
    "group": "graded"
-  },
-  "United States History since 1865": {
-   "type": "CPL type not recorded",
-   "group": ""
   },
   "United States History to 1877": {
    "type": "Credit By Exam and Standardized Assessment (mixed)",
