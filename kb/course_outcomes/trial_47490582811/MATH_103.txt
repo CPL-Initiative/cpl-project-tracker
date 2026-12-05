@@ -1,0 +1,210 @@
+Course Outline
+MATH 103 - Intermediate Algebra for STEM
+11/22/2024
+Term Effective: 2025 Fall Semester
+Course Control Number (CB00): CCC000452074
+CB03: Top Code: 170100 - Mathematics, General
+CIP Code
+CB04 Course Credit Status D - Credit - Degree Applicable
+CB09: Sam Code: E - Non-Occupational
+Discipline(s): Mathematics
+Formerly:
+Cross Listed Courses:
+CC Approval:
+10/13/24
+Board of Trustees:
+11/12/24
+Units & Hours
+Total Units: 5.00
+Lecture Units: 5.00
+Activity Units: 0.00
+Lab Units: 0.00
+Number of Weeks: 18
+Lecture Hours Per Week: 5.00
+Activity Hours Per Week: 0.00
+Lab Hours Per Week: 0.00
+Total In Class Contact Hours: 90.00
+Total Out of Class Contact Hours: 180.00
+Total Contact Hours: 270.00
+Number of Repeats for Credit: 0
+Grading Method: Letter Grade
+Open Entry/Open Exit: No
+Eligible for CPL:
+Requisites
+Prerequisite: MATH 201
+
+
+Corequisite: None
+
+
+Limitation on Enrollment: None
+
+
+Advisory: None
+Course Content
+Course Description
+Intermediate Algebra for STEM is the study of topics that include linear equations and inequalities, exponents and polynomials, quadratic equations, graphs of linear equations, systems of equations, quadratic and rational equations, factoring polynomials, radical equations and expressions, complex numbers, exponential and logarithmic functions. STEM stands for Science, Technology, Engineering, and Mathematics. This class is intended for students entering the STEM Pathway.
+Transfer / General Education
+Degree/Transfer Status C - Not transferable
+C-ID #
+Objectives and Outcomes
+Course Objectives
+
+In the process of completing this course, students will:
+
+Simplify polynomials, rational expressions, radical expressions, and rational exponents.
+Solve linear, rational, radical, rational exponent, and quadratic equations.
+Write the equation of a line.
+Graph linear and quadratic equations.
+Solve systems of linear equations in two variables.
+Perform arithmetic operations on polynomial, radical, and rational expressions.
+Evaluate and factor polynomials.
+Apply properties of radicals, complex numbers, exponents, and logarithms.
+Student Learning Outcomes
+Upon successful completion of the course, students will be able to:
+
+Apply properties of radicals, exponents, and logarithms.
+Solve and graph linear and quadratic equations.
+Simplify, evaluate, and perform arithmetic operations on expressions.
+Methods of Instruction
+May include but not limited to
+Lecture
+Demonstrations
+Discussion
+Guided Practice
+Media/Audiovisual
+Small Group
+Other No
+Other Methods
+Lecture Content
+
+1. Linear Equations and Inequalities
+
+Solve linear equations and inequalities
+Graph linear equations and inequalities
+Write the equation of a line
+Solve a system of linear equations in two variables
+
+2. Polynomials
+
+Arithmetic operations of polynomials
+Simplify polynomials
+Evaluate polynomials
+Factoring polynomials
+
+3. Radical Expressions and Equations
+
+Arithmetic operations of radical expressions
+Simplify radical expressions
+Properties of radical expressions
+Solve radical equations
+Complex numbers
+
+4. Rational Expressions and Equations
+
+Arithmetic operations of rational expressions
+Simplify rational expressions
+Solve rational equations
+
+5. Rational Exponents
+
+Simplify rational exponents
+Properties of rational exponents
+Solve rational exponent equations
+
+6. Quadratic Equations
+
+Solve quadratic equations
+Graph quadratic equations
+
+7. Exponential and Logarithmic Functions
+
+Properties of exponents
+Properties of logarithms
+Local Lab Content
+
+None.
+
+Assignments
+Required Reading
+Required Writing
+Other
+Computational Problem Solving
+Critical Thinking:
+Methods of Evaluation/Grading
+Written Assignments
+WRITTEN ASSIGNMENTS
+READING ASSIGNMENTS
+SKILL DEMONSTRATION
+WORK EXPERIENCE
+EXAMS/QUIZZES
+OTHER
+Texts, Other Readings, and Materials:
+Credit, degree applicable course, textbooks are college level Yes
+Credit, non-degree applicable course No
+Noncredit course No
+APA Yes
+Textbooks
+Condition
+Author Martin-Gay, E.
+Title Beginning and Intermediate Algebra
+Edition 7th
+City
+Publisher Pearson
+Calendar Year 2023
+Texts and/or readings are classics or the most recent edition is over five years old. No
+Textbook Transfer Data (Admin Only)
+Condition
+Author Marecek, L.
+Title Intermediate Algebra
+Edition 2nd
+City
+Publisher Openstax
+Calendar Year 2020
+Texts and/or readings are classics or the most recent edition is over five years old. No
+Textbook Transfer Data (Admin Only)
+Condition
+Author Lial, M., Hornsby, J., McGinnis, T., Daniels, C.
+Title Intermediate Algebra
+Edition 14th
+City
+Publisher Pearson Education
+Calendar Year 2024
+Texts and/or readings are classics or the most recent edition is over five years old. No
+Textbook Transfer Data (Admin Only)
+Manuals
+Periodicals
+Software
+Other Course Materials
+Required No
+Supplemental No
+Condition and
+Description
+online course management system such as MyMathLab (Pearson) that delivers course homework (and/or quizzes) grades assignments and offers students assistance with problems is recommended.  
+Grade Determination:
+Description/explanation: Based on the categories checked above, it is the recommendation of the department that the instructor's grading methods fall within the following departmental guidelines; however, the final method of grading is still at the discretion of the individual instructor. The instructor's syllabus must reflect the criteria by which the student's grade has been determined. (A minimum of five (5) grades must be recorded on the final roster.)
+
+If several methods to measure student achievement are used, indicate here the approximate weight or percentage each has in determining student final grades.
+
+
+
+At least 70% Test
+At most 30% Homework
+
+Diversity, Equity & Inclusion
+Describe the approaches faculty may use to accommodate and engage diverse student bodies, advance equitable student outcomes, and promote the inclusion of all students. California Code of Regulations, Title 5 Section 55001.5
+The math department has implemented several strategies to address diversity, equity, inclusion, and anti-racism in our curriculum and program.
+ 
+AB705 Implementation – the math department has continued its implementation of AB705 by offering only transfer-level math courses to students. Most sections have an embedded tutor to support students in and out of the classroom.
+ 
+Zero Textbook Cost (ZTC) courses – the math department has an increasing number of faculty in the department offering ZTC courses to alleviate the cost burden of textbooks and publisher homework systems. In Spring 2023, 38% (24 sections) of sections offered had zero textbook cost for students. These sections span almost all courses offered by the math department, including our entire calculus sequence (Math 3A, 4A, 5A, 5B, 6, and 17), Math 10A, Math 11, Math 45, and our support courses. 
+ 
+Alternative Assessment Practices – Several math faculty have been exploring more equitable grading practices such as standards-based grading, flexible deadlines, and alternative assessments to better support and more accurately assess student learning. Some faculty have also attended a summer class in alternative assessment practices.
+ 
+Professional Development – math department faculty have continued to seek professional development to improve our instruction. Instructors have attended the Online Teaching Conference, the Culturally Responsive Teaching Conference, Video Assessment Training, and Online Accessibility Training.
+
+Areas where these concepts are covered
+Grading
+OER
+Low-Cost Textbooks
+Other:
