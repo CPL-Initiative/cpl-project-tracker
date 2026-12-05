@@ -67,6 +67,85 @@ check(sum(1 for v in shared.values() if v > 1) == 29, "29 final titles are share
 check(all(e["kind"] == "merge" for e in plan["entries"] if shared[e["new"]] > 1),
       "every row on a shared final title is a merge")
 
+# ── Once the plan has run on main (cred-rename-apply.yml, only_plan): the live outcome and the real receipt ──
+# The chain below simulates the apply over the pre-apply files; after the apply main holds the post-apply files, and
+# the pre-apply side-by-side cannot be rebuilt from them (the Exhibits adoption keys come from statewide_data.js, and
+# a merge folds keys). So the test then checks what landed: every applied title_today is gone as a c, each final holds
+# at least the file's count, the raw keys stand, and the receipt's own undo puts every old title back.
+import glob  # noqa: E402
+RECEIPT = None
+for _p in sorted(glob.glob(os.path.join(KB, "cred_rename_out", "*", "alias_map.json"))):
+    _d = load(_p)
+    if _d.get("_applied_at") and _d.get("only_plan") == PLAN_ID:
+        RECEIPT = os.path.dirname(_p)
+if RECEIPT:
+    am = load(os.path.join(RECEIPT, "alias_map.json"))
+    moved = dict(am.get("renames") or {}, **(am.get("merges") or {}))
+    held_r = {e["old"] for e in am["ruled"]["held"] if e["plan_id"] == PLAN_ID}
+    check(all(moved.get(t) == f for t, f in m.items() if t in moved) and len(moved) + len(held_r) + 1 == len(m)
+          and G0032_OLD not in moved,
+          "the receipt moves every row onto its final title but the held ones and G0032 (%d moved, held %s)"
+          % (len(moved), sorted(held_r)))
+    now = load(os.path.join(KB, "exhibit_side_by_side.json"))["exhibits"]
+    ca = collections.Counter(v["c"] for v in now.values())
+    ut = load(os.path.join(KB, "unified_titles.json"))
+    # A Review card's exhibit reads its card's title until the nightly CER folds the card's assignment
+    # (kb/migrations/2026-12-05_s776_exhibit_held_card_titles.sql); then it leaves this allowance by itself.
+    pending = {i for h in load(os.path.join(KB, "exhibits_review.json"))["held"]
+               if h["raw"] in {c["raw"] for c in CARDS} and h["raw"] not in ut for i in h.get("ids") or []}
+    left = sorted(k for k, v in now.items() if v["c"] in m and v["c"] not in held_r and k not in pending)
+    check(not left, "live: every applied title_today is gone as a c (Review cards waiting on the fold: %s): %s"
+          % (sorted(pending), left[:5]))
+    short = sorted(f for f in set(moved.values())
+                   if ca[f] < sum(int(r["exhibit_count"]) for r in rows if r["final_title"] == f and r["title_today"] in moved))
+    check(not short, "live: each final title holds at least the file's count of the titles moved onto it: %s" % short[:5])
+    for olds, fin in ((("2D Design", "2D Design Beginning"), "2D Design 1"), (("Adobe Photoshop Basics",), "Adobe Photoshop 1")):
+        check(not any(ca[o] for o in olds) and ca[fin] >= 1, "live: %s collapse into %r" % (" and ".join(map(repr, olds)), fin))
+    for t in GAINED:
+        check(not ca[t] or all(k in pending for k, v in now.items() if v["c"] == t),
+              "live: %r: every exhibit, the newer one included, takes %r (or waits on its Review card)" % (t, m[t]))
+    undo_doc = load(os.path.join(RECEIPT, "undo.json"))
+    check(all(r in ut for r in undo_doc["unified_titles"]), "live: the raw-title keys the apply touched are all still keys")
+    check(all(now[k]["l"] for k in now), "live: every exhibit keeps its local title l")
+    # The rollback: the real receipt's undo over copies of the three files puts every moved title back.
+    tmp_u = tempfile.mkdtemp(prefix="s776_undo_")
+    import _cred_rename_undo as UNDO  # noqa: E402
+    real_u = (UNDO.CREDENTIALS, UNDO.UNIFIED_TITLES, UNDO.ARTICULATIONS, UNDO.KEY)
+    try:
+        for n in ("credentials.json", "unified_titles.json", "coci_articulations.json"):
+            shutil.copy(os.path.join(KB, n), os.path.join(tmp_u, n))
+        UNDO.CREDENTIALS, UNDO.UNIFIED_TITLES, UNDO.ARTICULATIONS = (os.path.join(tmp_u, n) for n in
+                                                                    ("credentials.json", "unified_titles.json", "coci_articulations.json"))
+        UNDO.KEY = None
+        rc = os.path.join(tmp_u, "receipt")
+        shutil.copytree(RECEIPT, rc)
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            UNDO.main([rc, "--apply", "--json-only", "--force"])
+        # A group the nightly changed since the apply (2026-12-05: Sam's saved second issuer, ASE, appended to the four
+        # merged "(ASE A# Standards)" titles) is named DRIFT and stays folded under --force; the rest goes back.
+        import re  # noqa: E402
+        drift = set(re.findall(r"DRIFT \S+: (.+?) (?:its fold group drifted|changed since the apply)", buf.getvalue()))
+        cr_back = load(os.path.join(tmp_u, "credentials.json"))
+        missing = sorted(t for t in moved if t not in cr_back and t not in drift)
+        check(not missing and len(drift) < 0.1 * len(undo_doc["unified_titles"]),
+              "the receipt's undo puts every moved title back as a credential (%d named as drifted since): %s"
+              % (len(drift), missing[:5]))
+        ut_back = load(os.path.join(tmp_u, "unified_titles.json"))
+        # Rows the nightly changed since the apply stay as they are (--force); every other goes back to its before.
+        same = {r: v for r, v in undo_doc["unified_titles"].items() if (ut.get(r) or {}).get("unified_title") == v["after"]}
+        wrong = sorted(r for r, v in same.items()
+                       if r not in drift and (ut_back.get(r) or {}).get("unified_title") != v["before"])
+        check(len(same) >= 0.9 * len(undo_doc["unified_titles"]) and not wrong,
+              "the receipt's undo puts each raw title's prior common title back (%d of %d unchanged since): %s"
+              % (len(same), len(undo_doc["unified_titles"]), wrong[:5]))
+    finally:
+        UNDO.CREDENTIALS, UNDO.UNIFIED_TITLES, UNDO.ARTICULATIONS, UNDO.KEY = real_u
+        shutil.rmtree(tmp_u, ignore_errors=True)
+    print("exhibit_common_titles_plan_test.py (applied on main, %s): %s" % (
+        os.path.basename(RECEIPT), "%d failed" % len(fails) if fails else "all passed"))
+    sys.exit(1 if fails else 0)
+
 before = load(os.path.join(KB, "exhibit_side_by_side.json"))["exhibits"]
 cb = collections.Counter(v["c"] for v in before.values())
 live = {t: cb[t] for t in m}

@@ -4,9 +4,9 @@
   "supabase_tables": 119,
   "rpcs": 68,
   "edge_functions": 16,
-  "file_datasets": 1548,
+  "file_datasets": 1551,
   "external_services": 208,
-  "consumers": 790,
+  "consumers": 791,
   "workflows": 81,
   "data_js_files": 71,
   "tabs": 41
@@ -5284,6 +5284,26 @@
    "served": false,
    "main_committers": []
   },
+  "file:<date>_exhibit_common_titles.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_build_exhibit_common_titles_plan.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 24
+    },
+    {
+     "id": "script:kb/_build_exhibit_common_titles_plan.py",
+     "kind": "script",
+     "direction": "write",
+     "how": "literal",
+     "line": 24
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:<date>_sheet181.json": {
    "consumers": [
     {
@@ -8684,7 +8704,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 64
+     "line": 67
     },
     {
      "id": "script:kb/_preseed_null_issuers.py",
@@ -17262,6 +17282,13 @@
      "line": 39
     },
     {
+     "id": "script:kb/_build_exhibit_common_titles_plan.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 25
+    },
+    {
      "id": "script:kb/_build_exhibit_repoint_list.py",
      "kind": "script",
      "direction": "read",
@@ -17287,7 +17314,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 938
+     "line": 949
     },
     {
      "id": "script:kb/_build_program_certs.py",
@@ -18085,7 +18112,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 67
+     "line": 70
     },
     {
      "id": "script:kb/_file_nc_subject_saves.py",
@@ -18819,7 +18846,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 68
+     "line": 71
     },
     {
      "id": "script:scripts/build_exhibits_list_preview.py",
@@ -19092,7 +19119,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 65
+     "line": 68
     },
     {
      "id": "script:scripts/build_exhibits_list_preview.py",
@@ -22907,7 +22934,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 74
+     "line": 77
     },
     {
      "id": "script:kb/_join_cid_articulations.py",
@@ -23193,7 +23220,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1047
+     "line": 1064
     }
    ],
    "served": true,
@@ -23326,6 +23353,19 @@
    "served": true,
    "main_committers": []
   },
+  "file:kb/reference/exhibits_production_2026-12-04/title_changes.csv": {
+   "consumers": [
+    {
+     "id": "script:kb/_build_exhibit_common_titles_plan.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 23
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:kb/reference/handout_logos.json": {
    "consumers": [
     {
@@ -23346,7 +23386,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1073
+     "line": 1095
     }
    ],
    "served": false,
@@ -23399,7 +23439,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 69
+     "line": 72
     }
    ],
    "served": true,
@@ -23432,7 +23472,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1320
+     "line": 1342
     }
    ],
    "served": false,
@@ -23915,7 +23955,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 66
+     "line": 69
     },
     {
      "id": "script:kb/_held_subject_codes.py",
@@ -32623,6 +32663,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:tests/exhibit_common_titles_plan_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:tests/exhibit_reanalysis_checks_test.py": {
    "consumers": [
     {
@@ -40551,7 +40604,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 587,
+     "line": 589,
      "pages": [
       "CPL_Dashboard.html"
      ]
@@ -42390,7 +42443,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 308
+     "line": 318
     },
     {
      "id": "script:kb/_family_tag_apply.py",
@@ -45849,6 +45902,7 @@
     "tests/funding_portal_applied_test.py",
     "tests/standards_ruled_renames_test.py",
     "tests/standards_2_ruled_renames_test.py",
+    "tests/exhibit_common_titles_plan_test.py",
     "tests/cred_rename_row_move_receipt_test.py",
     "tests/exhibit_reanalysis_checks_test.py",
     "tests/authority_codes_seed_test.py",
@@ -46826,6 +46880,7 @@
   "kb/reference/college_department_lists",
   "kb/reference/cos_certifications.json",
   "kb/reference/credential_link_checks.json",
+  "kb/reference/exhibits_production_2026-12-04",
   "kb/reference/industry_cer_join_check.json",
   "kb/reference/issuer_key_merges.json",
   "kb/reference/issuer_review_groups.json",

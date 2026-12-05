@@ -48,7 +48,8 @@ const synthRow = {
       local: [{ subj: "EMS", num: "161", t: "Emergency Medical Technician Refresher", u: 1.5, colleges: ["Palo Verde College"] }] },
   ],
 };
-const emt = byUt["EMT Certification"];
+// Read through the title moves: a ruled rename (S776) made it "Emergency Medical Technician".
+const emt = byUt[require("./lib/title_now")()("EMT Certification")];
 const fixtureRows = emt ? [synthRow, emt] : [synthRow];
 
 const html = `<!DOCTYPE html><html><head></head><body>

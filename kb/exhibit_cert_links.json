@@ -3,10 +3,10 @@
  "_what": "Which certifications each canonical exhibit title holds (or is aligned to), by the industry credential catalog's ids. Built by kb/_build_exhibit_cert_links.py; its docstring states the rules. Families: ASE, AP, CLEP, IB, CompTIA, Cisco, Microsoft, FAA, Autodesk, NCCER, ASME, PMI, ICC, CDPH, EMSA, AWS-Welding, Amazon.",
  "_reference_generated_at": "2026-12-05T03:24:48+00:00",
  "counts": {
-  "certs_linked": 198,
-  "titles_linked": 249,
-  "holds": 231,
-  "bundles": 32,
+  "certs_linked": 236,
+  "titles_linked": 278,
+  "holds": 260,
+  "bundles": 47,
   "aligned": 18,
   "codes_not_in_catalog": [
    "G1"
@@ -14,8 +14,8 @@
  },
  "catalog_duplicates": {
   "S5": [
-   "ITC4126",
-   "ITC4128"
+   "ITC4124",
+   "ITC4126"
   ]
  },
  "certs": {
@@ -26,1382 +26,1648 @@
    "issuer": "Microsoft",
    "family": "Microsoft"
   },
-  "ITC0389": {
+  "ITC0254": {
+   "code": null,
+   "name": "Microsoft Office Specialist: Excel Associate (Microsoft 365 Apps)",
+   "catalog_name": "Microsoft Office Specialist: Excel Associate (Microsoft 365 Apps)",
+   "issuer": "Microsoft",
+   "family": "Microsoft"
+  },
+  "ITC0256": {
+   "code": null,
+   "name": "Microsoft Office Specialist: Word Associate (Office 2019)",
+   "catalog_name": "Microsoft Office Specialist: Word Associate (Office 2019)",
+   "issuer": "Microsoft",
+   "family": "Microsoft"
+  },
+  "ITC0258": {
+   "code": null,
+   "name": "Microsoft Office Specialist: Outlook Associate (Office 2019)",
+   "catalog_name": "Microsoft Office Specialist: Outlook Associate (Office 2019)",
+   "issuer": "Microsoft",
+   "family": "Microsoft"
+  },
+  "ITC0261": {
+   "code": null,
+   "name": "Microsoft Office Specialist: Microsoft Excel Expert (Excel and Excel 2019)",
+   "catalog_name": "Microsoft Office Specialist: Microsoft Excel Expert (Excel and Excel 2019)",
+   "issuer": "Microsoft",
+   "family": "Microsoft"
+  },
+  "ITC0262": {
+   "code": null,
+   "name": "Microsoft Office Specialist: Microsoft Word Expert (Office 2019)",
+   "catalog_name": "Microsoft Office Specialist: Microsoft Word Expert (Office 2019)",
+   "issuer": "Microsoft",
+   "family": "Microsoft"
+  },
+  "ITC0265": {
+   "code": null,
+   "name": "Microsoft Office Specialist: PowerPoint Associate (Office 2019)",
+   "catalog_name": "Microsoft Office Specialist: PowerPoint Associate (Office 2019)",
+   "issuer": "Microsoft",
+   "family": "Microsoft"
+  },
+  "ITC0266": {
+   "code": null,
+   "name": "Microsoft Office Specialist: Access (Office 2016)",
+   "catalog_name": "Microsoft Office Specialist: Access (Office 2016)",
+   "issuer": "Microsoft",
+   "family": "Microsoft"
+  },
+  "ITC0270": {
+   "code": null,
+   "name": "Microsoft Office Specialist: Microsoft Access Expert (Access and Access 2019)",
+   "catalog_name": "Microsoft Office Specialist: Microsoft Access Expert (Access and Access 2019)",
+   "issuer": "Microsoft",
+   "family": "Microsoft"
+  },
+  "ITC0306": {
+   "code": null,
+   "name": "Microsoft Office Specialist (MOS): Microsoft Excel 2016",
+   "catalog_name": "Microsoft Office Specialist (MOS): Microsoft Excel 2016",
+   "issuer": "Microsoft",
+   "family": "Microsoft"
+  },
+  "ITC0322": {
+   "code": null,
+   "name": "Microsoft Office Specialist: Microsoft Excel 2016 Expert",
+   "catalog_name": "Microsoft Office Specialist: Microsoft Excel 2016 Expert",
+   "issuer": "Microsoft",
+   "family": "Microsoft"
+  },
+  "ITC0323": {
+   "code": null,
+   "name": "Microsoft Office Specialist: Microsoft Excel Associate (Office 2019)",
+   "catalog_name": "Microsoft Office Specialist: Microsoft Excel Associate (Office 2019)",
+   "issuer": "Microsoft",
+   "family": "Microsoft"
+  },
+  "ITC0325": {
+   "code": null,
+   "name": "Microsoft Office Specialist: Microsoft Outlook 2016",
+   "catalog_name": "Microsoft Office Specialist: Microsoft Outlook 2016",
+   "issuer": "Microsoft",
+   "family": "Microsoft"
+  },
+  "ITC0326": {
+   "code": null,
+   "name": "Microsoft Office Specialist: Microsoft PowerPoint 2016",
+   "catalog_name": "Microsoft Office Specialist: Microsoft PowerPoint 2016",
+   "issuer": "Microsoft",
+   "family": "Microsoft"
+  },
+  "ITC0327": {
+   "code": null,
+   "name": "Microsoft Office Specialist: Microsoft Word 2016",
+   "catalog_name": "Microsoft Office Specialist: Microsoft Word 2016",
+   "issuer": "Microsoft",
+   "family": "Microsoft"
+  },
+  "ITC0328": {
+   "code": null,
+   "name": "Microsoft Office Specialist: Microsoft Word 2016 Expert",
+   "catalog_name": "Microsoft Office Specialist: Microsoft Word 2016 Expert",
+   "issuer": "Microsoft",
+   "family": "Microsoft"
+  },
+  "ITC0329": {
+   "code": null,
+   "name": "Microsoft Office Specialist: PowerPoint Associate 2019",
+   "catalog_name": "Microsoft Office Specialist: PowerPoint Associate 2019",
+   "issuer": "Microsoft",
+   "family": "Microsoft"
+  },
+  "ITC0331": {
+   "code": null,
+   "name": "Microsoft Office Specialist: Word 2013 Expert",
+   "catalog_name": "Microsoft Office Specialist: Word 2013 Expert",
+   "issuer": "Microsoft",
+   "family": "Microsoft"
+  },
+  "ITC0387": {
    "code": null,
    "name": "CompTIA Project+",
    "catalog_name": "CompTIA Project+",
    "issuer": "CompTIA",
    "family": "CompTIA"
   },
-  "ITC0562": {
+  "ITC0560": {
    "code": null,
    "name": "Real Estate Broker License",
    "catalog_name": "Real Estate Broker License",
    "issuer": "California Department of Real Estate",
    "family": "DRE"
   },
-  "ITC0563": {
+  "ITC0561": {
    "code": null,
    "name": "Real Estate Salesperson",
    "catalog_name": "Real Estate Salesperson",
    "issuer": "California Department of Real Estate",
    "family": "DRE"
   },
-  "ITC0574": {
+  "ITC0572": {
    "code": null,
    "name": "CLEP Principles of Marketing",
    "catalog_name": "CLEP Principles of Marketing",
    "issuer": "College Board",
    "family": "CLEP"
   },
-  "ITC0575": {
+  "ITC0573": {
    "code": null,
    "name": "CLEP Financial Accounting",
    "catalog_name": "CLEP Financial Accounting",
    "issuer": "College Board",
    "family": "CLEP"
   },
-  "ITC0696": {
+  "ITC0694": {
    "code": null,
    "name": "Intuit Certified Bookkeeping Professional",
    "catalog_name": "Intuit Certified Bookkeeping Professional",
    "issuer": "Intuit, Inc.",
    "family": "Intuit"
   },
-  "ITC0774": {
+  "ITC0771": {
    "code": null,
    "name": "Certified Associate in Project Management (CAPM)",
    "catalog_name": "Certified Associate in Project Management (CAPM)",
    "issuer": "PMI",
    "family": "PMI"
   },
-  "ITC0775": {
+  "ITC0772": {
    "code": null,
    "name": "Project Management Professional",
    "catalog_name": "Project Management Professional",
    "issuer": "PMI",
    "family": "PMI"
   },
-  "ITC0858": {
+  "ITC0855": {
    "code": null,
    "name": "AWS Certified Cloud Practitioner",
    "catalog_name": "AWS Certified Cloud Practitioner",
    "issuer": "Amazon Web Services",
    "family": "Amazon"
   },
-  "ITC0859": {
+  "ITC0856": {
    "code": null,
    "name": "AWS Certified CloudOps Engineer - Associate",
    "catalog_name": "AWS Certified CloudOps Engineer - Associate",
    "issuer": "Amazon Web Services",
    "family": "Amazon"
   },
-  "ITC0868": {
+  "ITC0857": {
+   "code": null,
+   "name": "AWS Certified Solutions Architect - Associate",
+   "catalog_name": "AWS Certified Solutions Architect - Associate",
+   "issuer": "Amazon Web Services",
+   "family": "Amazon"
+  },
+  "ITC0858": {
+   "code": null,
+   "name": "AWS Certified Developer - Associate",
+   "catalog_name": "AWS Certified Developer - Associate",
+   "issuer": "Amazon Web Services",
+   "family": "Amazon"
+  },
+  "ITC0865": {
    "code": null,
    "name": "CCNA",
    "catalog_name": "CCNA",
    "issuer": "Cisco",
    "family": "Cisco"
   },
-  "ITC0869": {
+  "ITC0866": {
    "code": null,
    "name": "Cisco Certified Network Associate Wireless (CCNA Wireless)",
    "catalog_name": "Cisco Certified Network Associate Wireless (CCNA Wireless)",
    "issuer": "Cisco",
    "family": "Cisco"
   },
-  "ITC0870": {
+  "ITC0867": {
    "code": null,
    "name": "Cisco IT Essentials",
    "catalog_name": "Cisco IT Essentials",
    "issuer": "Cisco",
    "family": "Cisco"
   },
-  "ITC0956": {
+  "ITC0868": {
+   "code": null,
+   "name": "Cisco Networking Academy: Networking Essentials",
+   "catalog_name": "Cisco Networking Academy: Networking Essentials",
+   "issuer": "Cisco",
+   "family": "Cisco"
+  },
+  "ITC0953": {
    "code": null,
    "name": "Microsoft Certified: Azure Administrator Associate",
    "catalog_name": "Microsoft Certified: Azure Administrator Associate",
    "issuer": "Microsoft",
    "family": "Microsoft"
   },
-  "ITC0957": {
+  "ITC0954": {
    "code": null,
    "name": "Microsoft 365 Certified: Endpoint Administrator Associate",
    "catalog_name": "Microsoft 365 Certified: Endpoint Administrator Associate",
    "issuer": "Microsoft",
    "family": "Microsoft"
   },
-  "ITC0959": {
+  "ITC0955": {
+   "code": null,
+   "name": "Microsoft Certified Solutions Associate (MCSA): Windows Server",
+   "catalog_name": "Microsoft Certified Solutions Associate (MCSA): Windows Server",
+   "issuer": "Microsoft",
+   "family": "Microsoft"
+  },
+  "ITC0956": {
    "code": null,
    "name": "Microsoft Certified: Azure Fundamentals",
    "catalog_name": "Microsoft Certified: Azure Fundamentals",
    "issuer": "Microsoft",
    "family": "Microsoft"
   },
-  "ITC0991": {
+  "ITC0988": {
    "code": null,
    "name": "Microsoft Certified: Microsoft 365 Administrator Expert",
    "catalog_name": "Microsoft Certified: Microsoft 365 Administrator Expert",
    "issuer": "Microsoft",
    "family": "Microsoft"
   },
-  "ITC1054": {
+  "ITC1051": {
    "code": null,
    "name": "CompTIA A+ Certification",
    "catalog_name": "CompTIA A+ Certification",
    "issuer": "CompTIA",
    "family": "CompTIA"
   },
-  "ITC1055": {
+  "ITC1052": {
    "code": null,
    "name": "CompTIA Network+",
    "catalog_name": "CompTIA Network+",
    "issuer": "CompTIA",
    "family": "CompTIA"
   },
-  "ITC1056": {
+  "ITC1053": {
    "code": null,
    "name": "CompTIA Linux+",
    "catalog_name": "CompTIA Linux+",
    "issuer": "CompTIA",
    "family": "CompTIA"
   },
-  "ITC1057": {
+  "ITC1054": {
    "code": null,
    "name": "CompTIA Server+",
    "catalog_name": "CompTIA Server+",
    "issuer": "CompTIA",
    "family": "CompTIA"
   },
-  "ITC1058": {
+  "ITC1055": {
    "code": null,
    "name": "CompTIA Tech+",
    "catalog_name": "CompTIA Tech+",
    "issuer": "CompTIA",
    "family": "CompTIA"
   },
-  "ITC1059": {
+  "ITC1056": {
    "code": null,
    "name": "CompTIA Cloud+",
    "catalog_name": "CompTIA Cloud+",
    "issuer": "CompTIA",
    "family": "CompTIA"
   },
-  "ITC1060": {
+  "ITC1057": {
    "code": null,
    "name": "CompTIA Cloud Essentials",
    "catalog_name": "CompTIA Cloud Essentials",
    "issuer": "CompTIA",
    "family": "CompTIA"
   },
-  "ITC1369": {
+  "ITC1366": {
    "code": null,
    "name": "Commercial Building Inspector",
    "catalog_name": "Commercial Building Inspector",
    "issuer": "International Code Council",
    "family": "ICC"
   },
-  "ITC1376": {
+  "ITC1373": {
    "code": null,
    "name": "Residential Building Inspector",
    "catalog_name": "Residential Building Inspector",
    "issuer": "International Code Council",
    "family": "ICC"
   },
-  "ITC1400": {
+  "ITC1397": {
    "code": null,
    "name": "Commercial Carpenter",
    "catalog_name": "Commercial Carpenter",
    "issuer": "National Center for Construction Education and Research (NCCER)",
    "family": "NCCER"
   },
-  "ITC1405": {
+  "ITC1398": {
+   "code": null,
+   "name": "Commercial Electrician",
+   "catalog_name": "Commercial Electrician",
+   "issuer": "National Center for Construction Education and Research (NCCER)",
+   "family": "NCCER"
+  },
+  "ITC1402": {
    "code": null,
    "name": "Construction Foreman",
    "catalog_name": "Construction Foreman",
    "issuer": "National Center for Construction Education and Research (NCCER)",
    "family": "NCCER"
   },
-  "ITC1406": {
+  "ITC1403": {
    "code": null,
    "name": "Construction Superintendant Certification",
    "catalog_name": "Construction Superintendant Certification",
    "issuer": "National Center for Construction Education and Research (NCCER)",
    "family": "NCCER"
   },
-  "ITC1426": {
+  "ITC1423": {
    "code": null,
    "name": "Industrial Carpenter",
    "catalog_name": "Industrial Carpenter",
    "issuer": "National Center for Construction Education and Research (NCCER)",
    "family": "NCCER"
   },
-  "ITC1468": {
+  "ITC1424": {
+   "code": null,
+   "name": "Industrial Electrician",
+   "catalog_name": "Industrial Electrician",
+   "issuer": "National Center for Construction Education and Research (NCCER)",
+   "family": "NCCER"
+  },
+  "ITC1464": {
+   "code": null,
+   "name": "NCCER Commercial Electrician",
+   "catalog_name": "NCCER Commercial Electrician",
+   "issuer": "National Center for Construction Education and Research (NCCER)",
+   "family": "NCCER"
+  },
+  "ITC1465": {
    "code": null,
    "name": "NCCER Core Credential",
    "catalog_name": "NCCER Core Credential",
    "issuer": "National Center for Construction Education and Research (NCCER)",
    "family": "NCCER"
   },
-  "ITC1596": {
+  "ITC1593": {
    "code": null,
    "name": "CCNP Security Certification",
    "catalog_name": "CCNP Security Certification",
    "issuer": "Cisco",
    "family": "Cisco"
   },
-  "ITC1598": {
+  "ITC1595": {
    "code": null,
    "name": "Cisco Certified Network Professional (CCNP) Security",
    "catalog_name": "Cisco Certified Network Professional (CCNP) Security",
    "issuer": "Cisco",
    "family": "Cisco"
   },
-  "ITC1658": {
+  "ITC1655": {
    "code": null,
    "name": "CompTIA Security+",
    "catalog_name": "CompTIA Security+",
    "issuer": "CompTIA",
    "family": "CompTIA"
   },
-  "ITC1659": {
+  "ITC1656": {
    "code": null,
    "name": "CompTIA PenTest+",
    "catalog_name": "CompTIA PenTest+",
    "issuer": "CompTIA",
    "family": "CompTIA"
   },
-  "ITC1660": {
+  "ITC1657": {
    "code": null,
    "name": "CompTIA Cybersecurity Analyst",
    "catalog_name": "CompTIA Cybersecurity Analyst",
    "issuer": "CompTIA",
    "family": "CompTIA"
   },
-  "ITC1916": {
+  "ITC1913": {
    "code": null,
    "name": "Microsoft Technology Associate (MTA) Database Fundamentals",
    "catalog_name": "Microsoft Technology Associate (MTA) Database Fundamentals",
    "issuer": "Microsoft",
    "family": "Microsoft"
   },
-  "ITC1931": {
+  "ITC1928": {
    "code": null,
    "name": "Microsoft Certified: Power BI Data Analyst Associate",
    "catalog_name": "Microsoft Certified: Power BI Data Analyst Associate",
    "issuer": "Microsoft",
    "family": "Microsoft"
   },
-  "ITC2184": {
+  "ITC2181": {
    "code": null,
    "name": "GDTP (Y14.5) Geometric Dimensioning & Tolerancing Professional Certification - 2009 Technologist Level",
    "catalog_name": "GDTP (Y14.5) Geometric Dimensioning & Tolerancing Professional Certification - 2009 Technologist Level",
    "issuer": "American Society of Mechanical Engineers International",
    "family": "ASME"
   },
-  "ITC2187": {
+  "ITC2184": {
    "code": null,
    "name": "GDTP (Y14.5) Geometric Dimensioning & Tolerancing Professional Certification - 2009 Senior Level",
    "catalog_name": "GDTP (Y14.5) Geometric Dimensioning & Tolerancing Professional Certification - 2009 Senior Level",
    "issuer": "American Society of Mechanical Engineers International",
    "family": "ASME"
   },
-  "ITC2189": {
+  "ITC2186": {
    "code": null,
    "name": "Geometric Dimensioning & Tolerancing Professional - Technologist",
    "catalog_name": "Geometric Dimensioning & Tolerancing Professional - Technologist",
    "issuer": "American Society of Mechanical Engineers International",
    "family": "ASME"
   },
-  "ITC2418": {
+  "ITC2410": {
+   "code": null,
+   "name": "AutoCAD Certified Professional",
+   "catalog_name": "AutoCAD Certified Professional",
+   "issuer": "Autodesk, Inc.",
+   "family": "Autodesk"
+  },
+  "ITC2411": {
+   "code": null,
+   "name": "Autodesk Associate (Certified User) AutoCAD",
+   "catalog_name": "Autodesk Associate (Certified User) AutoCAD",
+   "issuer": "Autodesk, Inc.",
+   "family": "Autodesk"
+  },
+  "ITC2415": {
    "code": null,
    "name": "Autodesk Certified User",
    "catalog_name": "Autodesk Certified User",
    "issuer": "Autodesk, Inc.",
    "family": "Autodesk"
   },
-  "ITC3460": {
+  "ITC2417": {
+   "code": null,
+   "name": "AutoCAD Certified User",
+   "catalog_name": "AutoCAD Certified User",
+   "issuer": "Autodesk, Inc.",
+   "family": "Autodesk"
+  },
+  "ITC2420": {
+   "code": null,
+   "name": "Autodesk Certified Professional in AutoCAD for Design and Drafting",
+   "catalog_name": "Autodesk Certified Professional in AutoCAD for Design and Drafting",
+   "issuer": "Autodesk, Inc.",
+   "family": "Autodesk"
+  },
+  "ITC2424": {
+   "code": null,
+   "name": "Autodesk Certified Professional in Revit for Architectural Design",
+   "catalog_name": "Autodesk Certified Professional in Revit for Architectural Design",
+   "issuer": "Autodesk, Inc.",
+   "family": "Autodesk"
+  },
+  "ITC2430": {
+   "code": null,
+   "name": "Autodesk Certified User - Revit",
+   "catalog_name": "Autodesk Certified User - Revit",
+   "issuer": "Autodesk, Inc.",
+   "family": "Autodesk"
+  },
+  "ITC3426": {
+   "code": null,
+   "name": "Certified Nurse Assistant",
+   "catalog_name": "Certified Nurse Assistant",
+   "issuer": "California Department of Public Health",
+   "family": "CDPH"
+  },
+  "ITC3457": {
    "code": null,
    "name": "Paramedic License (EMT-P)",
    "catalog_name": "Paramedic License (EMT-P)",
    "issuer": "California Emergency Medical Services Authority",
    "family": "EMSA"
   },
-  "ITC3462": {
+  "ITC3459": {
    "code": null,
    "name": "Emergency Medical Technician (EMT)",
    "catalog_name": "Emergency Medical Technician (EMT)",
    "issuer": "California Emergency Medical Services Authority",
    "family": "EMSA"
   },
-  "ITC3990": {
+  "ITC3987": {
    "code": null,
    "name": "Wildland Fire Chainsaws",
    "catalog_name": "Wildland Fire Chainsaws",
    "issuer": "National Wildfire Coordinating Group",
    "family": "NWCG"
   },
-  "ITC4075": {
+  "ITC4057": {
+   "code": null,
+   "name": "Aviation Airframe Mechanic",
+   "catalog_name": "Aviation Airframe Mechanic",
+   "issuer": "Federal Aviation Administration (FAA)",
+   "family": "FAA"
+  },
+  "ITC4058": {
+   "code": null,
+   "name": "Aviation Powerplant Mechanic",
+   "catalog_name": "Aviation Powerplant Mechanic",
+   "issuer": "Federal Aviation Administration (FAA)",
+   "family": "FAA"
+  },
+  "ITC4059": {
+   "code": null,
+   "name": "Mechanic (Airframe & Powerplant)",
+   "catalog_name": "Mechanic (Airframe & Powerplant)",
+   "issuer": "Federal Aviation Administration (FAA)",
+   "family": "FAA"
+  },
+  "ITC4072": {
    "code": null,
    "name": "NCCER HVAC, Level 1",
    "catalog_name": "NCCER HVAC, Level 1",
    "issuer": "National Center for Construction Education and Research (NCCER)",
    "family": "NCCER"
   },
-  "ITC4086": {
+  "ITC4084": {
    "code": "MIL3",
    "name": "Military Tactical Wheeled Vehicle – Drive Train",
    "catalog_name": "ASE Military Tactical Wheeled Vehicle Certification - MIL3 Drive Train",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4087": {
+  "ITC4085": {
    "code": "MIL4",
    "name": "Military Tactical Wheeled Vehicle – Chassis",
    "catalog_name": "ASE Military Tactical Wheeled Vehicle Certification - MIL4 Chassis",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4089": {
+  "ITC4087": {
    "code": "MIL6",
    "name": "Military Tactical Wheeled Vehicle – Electrical/Electronic Systems",
    "catalog_name": "ASE Military Tactical Wheeled Vehicle Certification - MIL6 Electrical/ Electronic Systems",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4090": {
+  "ITC4088": {
    "code": "MIL7",
    "name": "Military Tactical Wheeled Vehicle – Heating, Ventilation and Air Conditioning",
    "catalog_name": "ASE Military Tactical Wheeled Vehicle Certification - MIL7 Heating, Ventilation & Air Conditioning (HVAC)",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4092": {
+  "ITC4090": {
    "code": "L4",
    "name": "Advanced Driver Assistance Systems Specialist",
    "catalog_name": "Advanced Driver Assistance Systems (ADAS) Specialist Certification - L4",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4093": {
+  "ITC4091": {
    "code": "L1",
    "name": "Advanced Engine Performance Specialist",
    "catalog_name": "Advanced Engine Performance Specialist Certification - L1",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4094": {
+  "ITC4092": {
    "code": "F1",
    "name": "Alternate Fuels",
    "catalog_name": "Alternate Fuels Certification - F1 Compressed Natural Gas Vehicle",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4096": {
+  "ITC4094": {
    "code": "A1",
    "name": "Engine Repair",
    "catalog_name": "Automobile & Light Truck Certification - A1 Engine Repair",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4097": {
+  "ITC4095": {
    "code": "A2",
    "name": "Automatic Transmission/Transaxle",
    "catalog_name": "Automobile & Light Truck Certification - A2 Automatic Transmission/Transaxle",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4098": {
+  "ITC4096": {
    "code": "A3",
    "name": "Manual Drive Train and Axles",
    "catalog_name": "Automobile & Light Truck Certification - A3 Manual Drive Train & Axles",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4099": {
+  "ITC4097": {
    "code": "A5",
    "name": "Brakes",
    "catalog_name": "Automobile & Light Truck Certification - A5 Brakes",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4100": {
+  "ITC4098": {
    "code": "A6",
    "name": "Electrical/Electronic Systems",
    "catalog_name": "Automobile & Light Truck Certification - A6 Electrical/Electronic Systems",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4101": {
+  "ITC4099": {
    "code": "A7",
    "name": "Heating and Air Conditioning",
    "catalog_name": "Automobile & Light Truck Certification - A7 Heating & Air Conditioning",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4102": {
+  "ITC4100": {
    "code": "A8",
    "name": "Engine Performance",
    "catalog_name": "Automobile & Light Truck Certification - A8 Engine Performance",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4103": {
+  "ITC4101": {
    "code": "A9",
    "name": "Light Vehicle Diesel Engines",
    "catalog_name": "Automobile & Light Truck Certification - A9 Light Vehicle Diesel Engines",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4104": {
+  "ITC4102": {
    "code": "C1",
    "name": "Automobile Service Consultant",
    "catalog_name": "Automobile Service Consultant Certification - C1",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4109": {
+  "ITC4107": {
    "code": "L2",
    "name": "Electronic Diesel Engine Diagnosis Specialist",
    "catalog_name": "Electronic Diesel Engine Diagnosis Specialist Certification - L2",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4110": {
+  "ITC4108": {
    "code": "L3",
    "name": "Light Duty Hybrid/Electric Vehicle Specialist",
    "catalog_name": "Light Duty Hybrid/Electric Vehicle Specialist Certification - L3",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4111": {
+  "ITC4109": {
    "code": "T1",
    "name": "Gasoline Engines",
    "catalog_name": "Medium-Heavy Truck Certification - T1 Gasoline Engines",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4112": {
+  "ITC4110": {
    "code": "T2",
    "name": "Diesel Engines",
    "catalog_name": "Medium-Heavy Truck Certification - T2 Diesel Engines",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4113": {
+  "ITC4111": {
    "code": "T3",
    "name": "Drive Train",
    "catalog_name": "Medium-Heavy Truck Certification - T3 Drive Train",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4114": {
+  "ITC4112": {
    "code": "T4",
    "name": "Brakes",
    "catalog_name": "Medium-Heavy Truck Certification - T4 Brakes",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4115": {
+  "ITC4113": {
    "code": "T5",
    "name": "Suspension and Steering",
    "catalog_name": "Medium-Heavy Truck Certification - T5 Suspension & Steering",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4116": {
+  "ITC4114": {
    "code": "T6",
    "name": "Electrical/Electronic Systems",
    "catalog_name": "Medium-Heavy Truck Certification - T6 Electrical/Electronic Systems",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4117": {
+  "ITC4115": {
    "code": "T7",
    "name": "Heating, Ventilation and Air Conditioning",
    "catalog_name": "Medium-Heavy Truck Certification - T7 Heating, Ventilation & Air Conditioning (HVAC)",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4118": {
+  "ITC4116": {
    "code": "T8",
    "name": "Preventive Maintenance Inspection",
    "catalog_name": "Medium-Heavy Truck Certification - T8 Preventive Maintenance Inspection",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4120": {
+  "ITC4118": {
    "code": "P1",
    "name": "Medium/Heavy Truck Parts Specialist",
    "catalog_name": "Parts Specialist Certification - P1 Medium-Heavy Truck Parts Specialist",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4141": {
+  "ITC4139": {
    "code": "A4",
    "name": "Suspension and Steering",
    "catalog_name": "Automobile & Light Truck Certification - A4 Suspension & Steering",
    "issuer": "National Institute for Automotive Service Excellence",
    "family": "ASE"
   },
-  "ITC4238": {
+  "ITC4235": {
    "code": null,
    "name": "Distribution System Operator",
    "catalog_name": "Distribution System Operator",
    "issuer": "California State Water Resources Control Board",
    "family": "SWRCB"
   },
-  "ITC4240": {
+  "ITC4237": {
    "code": null,
    "name": "Wastewater Treatment Plant Operator",
    "catalog_name": "Wastewater Treatment Plant Operator",
    "issuer": "California State Water Resources Control Board",
    "family": "SWRCB"
   },
-  "ITC4241": {
+  "ITC4238": {
    "code": null,
    "name": "Water Treatment Operator",
    "catalog_name": "Water Treatment Operator",
    "issuer": "California State Water Resources Control Board",
    "family": "SWRCB"
   },
-  "ITC5179": {
+  "ITC5175": {
    "code": null,
    "name": "AP Calculus BC",
    "catalog_name": "AP Calculus BC",
    "issuer": "College Board",
    "family": "AP"
   },
-  "ITC5180": {
+  "ITC5176": {
    "code": null,
    "name": "AP Biology",
    "catalog_name": "AP Biology",
    "issuer": "College Board",
    "family": "AP"
   },
-  "ITC5181": {
+  "ITC5177": {
    "code": null,
    "name": "AP Art History",
    "catalog_name": "AP Art History",
    "issuer": "College Board",
    "family": "AP"
   },
-  "ITC5182": {
+  "ITC5178": {
    "code": null,
    "name": "AP Calculus AB",
    "catalog_name": "AP Calculus AB",
    "issuer": "College Board",
    "family": "AP"
   },
-  "ITC5183": {
+  "ITC5179": {
    "code": null,
    "name": "AP Spanish Language and Culture",
    "catalog_name": "AP Spanish Language and Culture",
    "issuer": "College Board",
    "family": "AP"
   },
-  "ITC5184": {
+  "ITC5180": {
    "code": null,
    "name": "AP Chemistry",
    "catalog_name": "AP Chemistry",
    "issuer": "College Board",
    "family": "AP"
   },
-  "ITC5185": {
+  "ITC5181": {
    "code": null,
    "name": "AP Macroeconomics",
    "catalog_name": "AP Macroeconomics",
    "issuer": "College Board",
    "family": "AP"
   },
-  "ITC5186": {
+  "ITC5182": {
    "code": null,
    "name": "AP Microeconomics",
    "catalog_name": "AP Microeconomics",
    "issuer": "College Board",
    "family": "AP"
   },
-  "ITC5187": {
+  "ITC5183": {
    "code": null,
    "name": "AP United States History",
    "catalog_name": "AP United States History",
    "issuer": "College Board",
    "family": "AP"
   },
-  "ITC5188": {
+  "ITC5184": {
    "code": null,
    "name": "AP World History: Modern",
    "catalog_name": "AP World History: Modern",
    "issuer": "College Board",
    "family": "AP"
   },
-  "ITC5189": {
+  "ITC5185": {
    "code": null,
    "name": "AP English Language and Composition",
    "catalog_name": "AP English Language and Composition",
    "issuer": "College Board",
    "family": "AP"
   },
-  "ITC5191": {
+  "ITC5187": {
    "code": null,
    "name": "AP Drawing",
    "catalog_name": "AP Drawing",
    "issuer": "College Board",
    "family": "AP"
   },
-  "ITC5192": {
+  "ITC5188": {
    "code": null,
    "name": "AP European History",
    "catalog_name": "AP European History",
    "issuer": "College Board",
    "family": "AP"
   },
-  "ITC5193": {
+  "ITC5189": {
    "code": null,
    "name": "AP Physics C: Mechanics",
    "catalog_name": "AP Physics C: Mechanics",
    "issuer": "College Board",
    "family": "AP"
   },
-  "ITC5194": {
+  "ITC5190": {
    "code": null,
    "name": "AP English Literature and Composition",
    "catalog_name": "AP English Literature and Composition",
    "issuer": "College Board",
    "family": "AP"
   },
-  "ITC5195": {
+  "ITC5191": {
    "code": null,
    "name": "AP Human Geography",
    "catalog_name": "AP Human Geography",
    "issuer": "College Board",
    "family": "AP"
   },
-  "ITC5196": {
+  "ITC5192": {
    "code": null,
    "name": "AP Music Theory",
    "catalog_name": "AP Music Theory",
    "issuer": "College Board",
    "family": "AP"
   },
-  "ITC5197": {
+  "ITC5193": {
    "code": null,
    "name": "AP Physics 1: Algebra-Based",
    "catalog_name": "AP Physics 1: Algebra-Based",
    "issuer": "College Board",
    "family": "AP"
   },
-  "ITC5198": {
+  "ITC5194": {
    "code": null,
    "name": "AP Physics 2: Algebra-Based",
    "catalog_name": "AP Physics 2: Algebra-Based",
    "issuer": "College Board",
    "family": "AP"
   },
-  "ITC5199": {
+  "ITC5195": {
    "code": null,
    "name": "AP Psychology",
    "catalog_name": "AP Psychology",
    "issuer": "College Board",
    "family": "AP"
   },
-  "ITC5200": {
+  "ITC5196": {
    "code": null,
    "name": "AP 3-D Art and Design",
    "catalog_name": "AP 3-D Art and Design",
    "issuer": "College Board",
    "family": "AP"
   },
-  "ITC5201": {
+  "ITC5197": {
    "code": null,
    "name": "AP Environmental Science",
    "catalog_name": "AP Environmental Science",
    "issuer": "College Board",
    "family": "AP"
   },
-  "ITC5202": {
+  "ITC5198": {
    "code": null,
    "name": "AP Statistics",
    "catalog_name": "AP Statistics",
    "issuer": "College Board",
    "family": "AP"
   },
-  "ITC5203": {
+  "ITC5199": {
    "code": null,
    "name": "AP Computer Science A",
    "catalog_name": "AP Computer Science A",
    "issuer": "College Board",
    "family": "AP"
   },
-  "ITC5204": {
+  "ITC5200": {
    "code": null,
    "name": "AP Physics C: Electricity and Magnetism",
    "catalog_name": "AP Physics C: Electricity and Magnetism",
    "issuer": "College Board",
    "family": "AP"
   },
-  "ITC5205": {
+  "ITC5201": {
    "code": null,
    "name": "AP Spanish Literature and Culture",
    "catalog_name": "AP Spanish Literature and Culture",
    "issuer": "College Board",
    "family": "AP"
   },
-  "ITC5206": {
+  "ITC5202": {
    "code": null,
    "name": "AP United States Government and Politics",
    "catalog_name": "AP United States Government and Politics",
    "issuer": "College Board",
    "family": "AP"
   },
-  "ITC5207": {
+  "ITC5203": {
    "code": null,
    "name": "AP Comparative Government and Politics",
    "catalog_name": "AP Comparative Government and Politics",
    "issuer": "College Board",
    "family": "AP"
   },
-  "ITC5208": {
+  "ITC5204": {
    "code": null,
    "name": "AP French Language and Culture",
    "catalog_name": "AP French Language and Culture",
    "issuer": "College Board",
    "family": "AP"
   },
-  "ITC5209": {
+  "ITC5205": {
    "code": null,
    "name": "AP Precalculus",
    "catalog_name": "AP Precalculus",
    "issuer": "College Board",
    "family": "AP"
   },
-  "ITC5210": {
+  "ITC5206": {
    "code": null,
    "name": "CLEP Calculus",
    "catalog_name": "CLEP Calculus",
    "issuer": "College Board",
    "family": "CLEP"
   },
-  "ITC5211": {
+  "ITC5207": {
    "code": null,
    "name": "CLEP College Algebra",
    "catalog_name": "CLEP College Algebra",
    "issuer": "College Board",
    "family": "CLEP"
   },
-  "ITC5212": {
+  "ITC5208": {
    "code": null,
    "name": "CLEP College Mathematics",
    "catalog_name": "CLEP College Mathematics",
    "issuer": "College Board",
    "family": "CLEP"
   },
-  "ITC5213": {
+  "ITC5209": {
    "code": null,
    "name": "CLEP Information Systems",
    "catalog_name": "CLEP Information Systems",
    "issuer": "College Board",
    "family": "CLEP"
   },
-  "ITC5214": {
+  "ITC5210": {
    "code": null,
    "name": "CLEP Introductory Sociology",
    "catalog_name": "CLEP Introductory Sociology",
    "issuer": "College Board",
    "family": "CLEP"
   },
-  "ITC5215": {
+  "ITC5211": {
    "code": null,
    "name": "CLEP Principles of Macroeconomics",
    "catalog_name": "CLEP Principles of Macroeconomics",
    "issuer": "College Board",
    "family": "CLEP"
   },
-  "ITC5216": {
+  "ITC5212": {
    "code": null,
    "name": "CLEP Principles of Management",
    "catalog_name": "CLEP Principles of Management",
    "issuer": "College Board",
    "family": "CLEP"
   },
-  "ITC5217": {
+  "ITC5213": {
    "code": null,
    "name": "AP Chinese Language and Culture",
    "catalog_name": "AP Chinese Language and Culture",
    "issuer": "College Board",
    "family": "AP"
   },
-  "ITC5218": {
+  "ITC5214": {
    "code": null,
    "name": "AP Japanese Language and Culture",
    "catalog_name": "AP Japanese Language and Culture",
    "issuer": "College Board",
    "family": "AP"
   },
-  "ITC5219": {
+  "ITC5215": {
    "code": null,
    "name": "CLEP History of the United States 1",
    "catalog_name": "CLEP History of the United States 1",
    "issuer": "College Board",
    "family": "CLEP"
   },
-  "ITC5220": {
+  "ITC5216": {
    "code": null,
    "name": "CLEP History of the United States 2",
    "catalog_name": "CLEP History of the United States 2",
    "issuer": "College Board",
    "family": "CLEP"
   },
-  "ITC5221": {
+  "ITC5217": {
    "code": null,
    "name": "CLEP Principles of Microeconomics",
    "catalog_name": "CLEP Principles of Microeconomics",
    "issuer": "College Board",
    "family": "CLEP"
   },
-  "ITC5222": {
+  "ITC5218": {
    "code": null,
    "name": "CLEP Spanish Language",
    "catalog_name": "CLEP Spanish Language",
    "issuer": "College Board",
    "family": "CLEP"
   },
-  "ITC5223": {
+  "ITC5219": {
    "code": null,
    "name": "AP Italian Language and Culture",
    "catalog_name": "AP Italian Language and Culture",
    "issuer": "College Board",
    "family": "AP"
   },
-  "ITC5224": {
+  "ITC5220": {
    "code": null,
    "name": "AP Physics B",
    "catalog_name": "AP Physics B",
    "issuer": "College Board",
    "family": "AP"
   },
-  "ITC5225": {
+  "ITC5221": {
    "code": null,
    "name": "AP Computer Science AB",
    "catalog_name": "AP Computer Science AB",
    "issuer": "College Board",
    "family": "AP"
   },
-  "ITC5226": {
+  "ITC5222": {
    "code": null,
    "name": "CLEP Analyzing and Interpreting Literature",
    "catalog_name": "CLEP Analyzing and Interpreting Literature",
    "issuer": "College Board",
    "family": "CLEP"
   },
-  "ITC5227": {
+  "ITC5223": {
    "code": null,
    "name": "CLEP Biology",
    "catalog_name": "CLEP Biology",
    "issuer": "College Board",
    "family": "CLEP"
   },
-  "ITC5228": {
+  "ITC5224": {
    "code": null,
    "name": "CLEP Chemistry",
    "catalog_name": "CLEP Chemistry",
    "issuer": "College Board",
    "family": "CLEP"
   },
-  "ITC5229": {
+  "ITC5225": {
    "code": null,
    "name": "CLEP College Composition",
    "catalog_name": "CLEP College Composition",
    "issuer": "College Board",
    "family": "CLEP"
   },
-  "ITC5230": {
+  "ITC5226": {
    "code": null,
    "name": "CLEP Human Growth and Development",
    "catalog_name": "CLEP Human Growth and Development",
    "issuer": "College Board",
    "family": "CLEP"
   },
-  "ITC5231": {
+  "ITC5227": {
    "code": null,
    "name": "CLEP Humanities",
    "catalog_name": "CLEP Humanities",
    "issuer": "College Board",
    "family": "CLEP"
   },
-  "ITC5232": {
+  "ITC5228": {
    "code": null,
    "name": "CLEP Introductory Psychology",
    "catalog_name": "CLEP Introductory Psychology",
    "issuer": "College Board",
    "family": "CLEP"
   },
-  "ITC5233": {
+  "ITC5229": {
    "code": null,
    "name": "CLEP Precalculus",
    "catalog_name": "CLEP Precalculus",
    "issuer": "College Board",
    "family": "CLEP"
   },
-  "ITC5234": {
+  "ITC5230": {
    "code": null,
    "name": "CLEP Trigonometry",
    "catalog_name": "CLEP Trigonometry",
    "issuer": "College Board",
    "family": "CLEP"
   },
-  "ITC5235": {
+  "ITC5231": {
    "code": null,
    "name": "CLEP Western Civilization 1",
    "catalog_name": "CLEP Western Civilization 1",
    "issuer": "College Board",
    "family": "CLEP"
   },
-  "ITC5236": {
+  "ITC5232": {
    "code": null,
    "name": "CLEP Western Civilization 2",
    "catalog_name": "CLEP Western Civilization 2",
    "issuer": "College Board",
    "family": "CLEP"
   },
-  "ITC5237": {
+  "ITC5233": {
    "code": null,
    "name": "AP African American Studies",
    "catalog_name": "AP African American Studies",
    "issuer": "College Board",
    "family": "AP"
   },
-  "ITC5238": {
+  "ITC5234": {
    "code": null,
    "name": "AP Computer Science Principles",
    "catalog_name": "AP Computer Science Principles",
    "issuer": "College Board",
    "family": "AP"
   },
-  "ITC5239": {
+  "ITC5235": {
    "code": null,
    "name": "AP German Language and Culture",
    "catalog_name": "AP German Language and Culture",
    "issuer": "College Board",
    "family": "AP"
   },
-  "ITC5240": {
+  "ITC5236": {
    "code": null,
    "name": "AP Latin",
    "catalog_name": "AP Latin",
    "issuer": "College Board",
    "family": "AP"
   },
-  "ITC5241": {
+  "ITC5237": {
    "code": null,
    "name": "AP Seminar",
    "catalog_name": "AP Seminar",
    "issuer": "College Board",
    "family": "AP"
   },
-  "ITC5242": {
+  "ITC5238": {
    "code": null,
    "name": "CLEP American Government",
    "catalog_name": "CLEP American Government",
    "issuer": "College Board",
    "family": "CLEP"
   },
-  "ITC5243": {
+  "ITC5239": {
    "code": null,
    "name": "CLEP American Literature",
    "catalog_name": "CLEP American Literature",
    "issuer": "College Board",
    "family": "CLEP"
   },
-  "ITC5244": {
+  "ITC5240": {
    "code": null,
    "name": "CLEP College Algebra-Trigonometry",
    "catalog_name": "CLEP College Algebra-Trigonometry",
    "issuer": "College Board",
    "family": "CLEP"
   },
-  "ITC5245": {
+  "ITC5241": {
    "code": null,
    "name": "CLEP English Literature",
    "catalog_name": "CLEP English Literature",
    "issuer": "College Board",
    "family": "CLEP"
   },
-  "ITC5246": {
+  "ITC5242": {
    "code": null,
    "name": "CLEP French Language",
    "catalog_name": "CLEP French Language",
    "issuer": "College Board",
    "family": "CLEP"
   },
-  "ITC5247": {
+  "ITC5243": {
    "code": null,
    "name": "CLEP German Language",
    "catalog_name": "CLEP German Language",
    "issuer": "College Board",
    "family": "CLEP"
   },
-  "ITC5248": {
+  "ITC5244": {
    "code": null,
    "name": "CLEP Introduction to Educational Psychology",
    "catalog_name": "CLEP Introduction to Educational Psychology",
    "issuer": "College Board",
    "family": "CLEP"
   },
-  "ITC5249": {
+  "ITC5245": {
    "code": null,
    "name": "CLEP Introductory Business Law",
    "catalog_name": "CLEP Introductory Business Law",
    "issuer": "College Board",
    "family": "CLEP"
   },
-  "ITC5250": {
+  "ITC5246": {
    "code": null,
    "name": "CLEP Natural Sciences",
    "catalog_name": "CLEP Natural Sciences",
    "issuer": "College Board",
    "family": "CLEP"
   },
-  "ITC5251": {
+  "ITC5247": {
    "code": null,
    "name": "CLEP Spanish with Writing",
    "catalog_name": "CLEP Spanish with Writing",
    "issuer": "College Board",
    "family": "CLEP"
   },
-  "ITC5252": {
+  "ITC5248": {
    "code": null,
    "name": "AP French Literature",
    "catalog_name": "AP French Literature",
    "issuer": "College Board",
    "family": "AP"
   },
-  "ITC5253": {
+  "ITC5249": {
    "code": null,
    "name": "AP Latin Literature",
    "catalog_name": "AP Latin Literature",
    "issuer": "College Board",
    "family": "AP"
   },
-  "ITC5257": {
+  "ITC5253": {
    "code": null,
    "name": "CLEP Social Sciences and History",
    "catalog_name": "CLEP Social Sciences and History",
    "issuer": "College Board",
    "family": "CLEP"
   },
-  "ITC5653": {
+  "ITC5649": {
    "code": null,
    "name": "Crime Scene Certification",
    "catalog_name": "Crime Scene Certification",
    "issuer": "International Association for Identification (IAI)",
    "family": "IAI"
   },
-  "ITC5654": {
+  "ITC5650": {
    "code": null,
    "name": "Footwear Certification",
    "catalog_name": "Footwear Certification",
    "issuer": "International Association for Identification (IAI)",
    "family": "IAI"
   },
-  "ITC5657": {
+  "ITC5653": {
    "code": null,
    "name": "Latent Print Certification",
    "catalog_name": "Latent Print Certification",
    "issuer": "International Association for Identification (IAI)",
    "family": "IAI"
   },
-  "ITC5659": {
+  "ITC5655": {
    "code": null,
    "name": "Bloodstain Pattern Examiner Certification",
    "catalog_name": "Bloodstain Pattern Examiner Certification",
    "issuer": "International Association for Identification (IAI)",
    "family": "IAI"
   },
-  "ITC5661": {
+  "ITC5657": {
    "code": null,
    "name": "Forensic Photography & Imaging Certification",
    "catalog_name": "Forensic Photography & Imaging Certification",
    "issuer": "International Association for Identification (IAI)",
    "family": "IAI"
   },
-  "ITC5695": {
+  "ITC5691": {
    "code": null,
    "name": "IB Biology HL",
    "catalog_name": "IB Biology HL",
    "issuer": "International Baccalaureate Organization (IBO)",
    "family": "IB"
   },
-  "ITC5696": {
+  "ITC5692": {
    "code": null,
    "name": "IB Chemistry HL",
    "catalog_name": "IB Chemistry HL",
    "issuer": "International Baccalaureate Organization (IBO)",
    "family": "IB"
   },
-  "ITC5697": {
+  "ITC5693": {
    "code": null,
    "name": "IB Economics HL",
    "catalog_name": "IB Economics HL",
    "issuer": "International Baccalaureate Organization (IBO)",
    "family": "IB"
   },
-  "ITC5698": {
+  "ITC5694": {
    "code": null,
    "name": "IB History HL",
    "catalog_name": "IB History HL",
    "issuer": "International Baccalaureate Organization (IBO)",
    "family": "IB"
   },
-  "ITC5699": {
+  "ITC5695": {
    "code": null,
    "name": "IB Physics HL",
    "catalog_name": "IB Physics HL",
    "issuer": "International Baccalaureate Organization (IBO)",
    "family": "IB"
   },
-  "ITC5700": {
+  "ITC5696": {
    "code": null,
    "name": "IB Psychology HL",
    "catalog_name": "IB Psychology HL",
    "issuer": "International Baccalaureate Organization (IBO)",
    "family": "IB"
   },
-  "ITC5701": {
+  "ITC5697": {
    "code": null,
    "name": "IB Theatre HL",
    "catalog_name": "IB Theatre HL",
    "issuer": "International Baccalaureate Organization (IBO)",
    "family": "IB"
   },
-  "ITC5702": {
+  "ITC5698": {
    "code": null,
    "name": "IB Geography HL",
    "catalog_name": "IB Geography HL",
    "issuer": "International Baccalaureate Organization (IBO)",
    "family": "IB"
   },
-  "ITC5703": {
+  "ITC5699": {
    "code": null,
    "name": "IB Language A1 HL",
    "catalog_name": "IB Language A1 HL",
    "issuer": "International Baccalaureate Organization (IBO)",
    "family": "IB"
   },
-  "ITC5704": {
+  "ITC5700": {
    "code": null,
    "name": "IB Language A2 HL",
    "catalog_name": "IB Language A2 HL",
    "issuer": "International Baccalaureate Organization (IBO)",
    "family": "IB"
   },
-  "ITC5705": {
+  "ITC5701": {
    "code": null,
    "name": "IB Language A: Literature HL",
    "catalog_name": "IB Language A: Literature HL",
    "issuer": "International Baccalaureate Organization (IBO)",
    "family": "IB"
   },
-  "ITC5706": {
+  "ITC5702": {
    "code": null,
    "name": "IB Mathematics HL",
    "catalog_name": "IB Mathematics HL",
    "issuer": "International Baccalaureate Organization (IBO)",
    "family": "IB"
   },
-  "ITC5730": {
+  "ITC5726": {
    "code": null,
    "name": "IB Global Politics HL",
    "catalog_name": "IB Global Politics HL",
    "issuer": "International Baccalaureate Organization (IBO)",
    "family": "IB"
   },
-  "ITC5737": {
+  "ITC5733": {
    "code": null,
    "name": "IB Language A: Language and Literature HL",
    "catalog_name": "IB Language A: Language and Literature HL",
    "issuer": "International Baccalaureate Organization (IBO)",
    "family": "IB"
   },
-  "ITC5740": {
+  "ITC5736": {
    "code": null,
    "name": "IB Language B HL",
    "catalog_name": "IB Language B HL",
    "issuer": "International Baccalaureate Organization (IBO)",
    "family": "IB"
   },
-  "ITC5748": {
+  "ITC5744": {
    "code": null,
    "name": "IB Mathematics: Analysis and Approaches HL",
    "catalog_name": "IB Mathematics: Analysis and Approaches HL",
    "issuer": "International Baccalaureate Organization (IBO)",
    "family": "IB"
   },
-  "ITC5750": {
+  "ITC5746": {
    "code": null,
    "name": "IB Mathematics: Applications and Interpretation HL",
    "catalog_name": "IB Mathematics: Applications and Interpretation HL",
    "issuer": "International Baccalaureate Organization (IBO)",
    "family": "IB"
   },
-  "ITC5754": {
+  "ITC5750": {
    "code": null,
    "name": "IB Philosophy HL",
    "catalog_name": "IB Philosophy HL",
    "issuer": "International Baccalaureate Organization (IBO)",
    "family": "IB"
   },
-  "ITC5758": {
+  "ITC5754": {
    "code": null,
    "name": "IB Social and Cultural Anthropology HL",
    "catalog_name": "IB Social and Cultural Anthropology HL",
    "issuer": "International Baccalaureate Organization (IBO)",
    "family": "IB"
   },
-  "ITC5763": {
+  "ITC5759": {
    "code": null,
    "name": "IB World Religions SL",
    "catalog_name": "IB World Religions SL",
    "issuer": "International Baccalaureate Organization (IBO)",
    "family": "IB"
   },
-  "ITC5809": {
+  "ITC5805": {
    "code": null,
    "name": "Building Plans Examiner",
    "catalog_name": "Building Plans Examiner",
    "issuer": "International Code Council",
    "family": "ICC"
   },
-  "ITC5810": {
+  "ITC5806": {
    "code": null,
    "name": "Certified Building Official",
    "catalog_name": "Certified Building Official",
    "issuer": "International Code Council",
    "family": "ICC"
   },
-  "ITC5824": {
+  "ITC5820": {
    "code": null,
    "name": "Commercial Mechanical Inspector",
    "catalog_name": "Commercial Mechanical Inspector",
    "issuer": "International Code Council",
    "family": "ICC"
   },
-  "ITC5834": {
+  "ITC5830": {
    "code": null,
    "name": "Mechanical Plans Examiner",
    "catalog_name": "Mechanical Plans Examiner",
    "issuer": "International Code Council",
    "family": "ICC"
   },
-  "ITC5843": {
+  "ITC5839": {
    "code": null,
    "name": "Residential Mechanical Inspector",
    "catalog_name": "Residential Mechanical Inspector",
    "issuer": "International Code Council",
    "family": "ICC"
   },
-  "ITC5844": {
+  "ITC5840": {
    "code": null,
    "name": "Residential Plans Examiner",
    "catalog_name": "Residential Plans Examiner",
    "issuer": "International Code Council",
    "family": "ICC"
   },
-  "ITC5968": {
+  "ITC5964": {
    "code": null,
    "name": "Intuit QuickBooks Certified User",
    "catalog_name": "Intuit QuickBooks Certified User",
    "issuer": "Intuit, Inc.",
    "family": "Intuit"
   },
-  "ITC6447": {
+  "ITC6443": {
    "code": null,
    "name": "PMI Professional in Business Analysis",
    "catalog_name": "PMI Professional in Business Analysis",
    "issuer": "PMI",
    "family": "PMI"
   },
-  "ITC6448": {
+  "ITC6444": {
    "code": null,
    "name": "PMI Agile Certified Practitioner",
    "catalog_name": "PMI Agile Certified Practitioner",
    "issuer": "PMI",
    "family": "PMI"
   },
-  "ITC6449": {
+  "ITC6445": {
    "code": null,
    "name": "PMI Risk Management Professional",
    "catalog_name": "PMI Risk Management Professional",
    "issuer": "PMI",
    "family": "PMI"
   },
-  "ITC7186": {
+  "ITC7182": {
    "code": null,
    "name": "AWS D1.1 Structural Steel",
    "catalog_name": "AWS D1.1 Structural Steel",
    "issuer": "American Welding Society",
    "family": "AWS-Welding"
   },
-  "ITC7187": {
+  "ITC7183": {
    "code": null,
    "name": "AWS D9.1 Sheet Metal Welding",
    "catalog_name": "AWS D9.1 Sheet Metal Welding",
    "issuer": "American Welding Society",
    "family": "AWS-Welding"
   },
-  "ITC7217": {
+  "ITC7213": {
    "code": null,
    "name": "Level 1 - Welding",
    "catalog_name": "Level 1 - Welding",
    "issuer": "National Center for Construction Education and Research (NCCER)",
    "family": "NCCER"
   },
-  "ITC7405": {
+  "ITC7401": {
    "code": null,
    "name": "Airplane Instrument Rating",
    "catalog_name": "Airplane Instrument Rating",
    "issuer": "Federal Aviation Administration (FAA)",
    "family": "FAA"
   },
-  "ITC7409": {
+  "ITC7404": {
+   "code": null,
+   "name": "Certified Flight Instrument Instructor Rating",
+   "catalog_name": "Certified Flight Instrument Instructor Rating",
+   "issuer": "Federal Aviation Administration (FAA)",
+   "family": "FAA"
+  },
+  "ITC7405": {
    "code": null,
    "name": "Commercial Pilot",
    "catalog_name": "Commercial Pilot",
    "issuer": "Federal Aviation Administration (FAA)",
    "family": "FAA"
   },
-  "ITC7417": {
+  "ITC7409": {
+   "code": null,
+   "name": "Commercial Pilot, Helicopter Rating",
+   "catalog_name": "Commercial Pilot, Helicopter Rating",
+   "issuer": "Federal Aviation Administration (FAA)",
+   "family": "FAA"
+  },
+  "ITC7412": {
+   "code": null,
+   "name": "Helicopter Class Rating",
+   "catalog_name": "Helicopter Class Rating",
+   "issuer": "Federal Aviation Administration (FAA)",
+   "family": "FAA"
+  },
+  "ITC7413": {
    "code": null,
    "name": "Instrument - Powered-lift Rating",
    "catalog_name": "Instrument - Powered-lift Rating",
    "issuer": "Federal Aviation Administration (FAA)",
    "family": "FAA"
   },
-  "ITC7419": {
+  "ITC7415": {
    "code": null,
    "name": "Instrument-Helicopter Rating",
    "catalog_name": "Instrument-Helicopter Rating",
    "issuer": "Federal Aviation Administration (FAA)",
    "family": "FAA"
   },
-  "ITC7425": {
+  "ITC7421": {
    "code": null,
    "name": "Remote Pilot Certificate",
    "catalog_name": "Remote Pilot Certificate",
    "issuer": "Federal Aviation Administration (FAA)",
    "family": "FAA"
   },
-  "ITC7427": {
+  "ITC7423": {
    "code": null,
    "name": "Drone Pilot Certification",
    "catalog_name": "Drone Pilot Certification",
    "issuer": "Federal Aviation Administration (FAA)",
    "family": "FAA"
   },
-  "ITC7430": {
+  "ITC7424": {
    "code": null,
    "name": "Private Pilot",
    "catalog_name": "Private Pilot",
+   "issuer": "Federal Aviation Administration (FAA)",
+   "family": "FAA"
+  },
+  "ITC7427": {
+   "code": null,
+   "name": "Private Pilot, Helicopter Rating",
+   "catalog_name": "Private Pilot, Helicopter Rating",
    "issuer": "Federal Aviation Administration (FAA)",
    "family": "FAA"
   }
@@ -1419,204 +1685,204 @@
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5200"
+    "ITC5196"
    ]
   },
   "AP African American Studies": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5237"
+    "ITC5233"
    ]
   },
   "AP Art History": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5181"
+    "ITC5177"
    ]
   },
   "AP Biology": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5180"
+    "ITC5176"
    ]
   },
   "AP Calculus AB": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5182"
+    "ITC5178"
    ]
   },
   "AP Calculus BC": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5179"
+    "ITC5175"
    ]
   },
   "AP Chemistry": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5184"
+    "ITC5180"
    ]
   },
   "AP Chinese Language and Culture": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5217"
+    "ITC5213"
    ]
   },
   "AP Comparative Government and Politics": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5207"
+    "ITC5203"
    ]
   },
   "AP Computer Science A": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5203"
+    "ITC5199"
    ]
   },
   "AP Computer Science AB": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5225"
+    "ITC5221"
    ]
   },
   "AP Computer Science Principles": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5238"
+    "ITC5234"
    ]
   },
   "AP Drawing": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5191"
+    "ITC5187"
    ]
   },
   "AP English Language and Composition": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5189"
+    "ITC5185"
    ]
   },
   "AP English Literature and Composition": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5194"
+    "ITC5190"
    ]
   },
   "AP English Literature and Composition or AP English Language and Composition": {
    "relation": "holds",
    "rule": "any",
    "certs": [
-    "ITC5194",
-    "ITC5189"
+    "ITC5190",
+    "ITC5185"
    ]
   },
   "AP Environmental Science": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5201"
+    "ITC5197"
    ]
   },
   "AP European History": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5192"
+    "ITC5188"
    ]
   },
   "AP French Language and Culture": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5208"
+    "ITC5204"
    ]
   },
   "AP French Literature": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5252"
+    "ITC5248"
    ]
   },
   "AP German Language and Culture": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5239"
+    "ITC5235"
    ]
   },
   "AP Human Geography": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5195"
+    "ITC5191"
    ]
   },
   "AP Italian Language and Culture": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5223"
+    "ITC5219"
    ]
   },
   "AP Japanese Language and Culture": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5218"
+    "ITC5214"
    ]
   },
   "AP Latin": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5240"
+    "ITC5236"
    ]
   },
   "AP Latin Literature": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5253"
+    "ITC5249"
    ]
   },
   "AP Macroeconomics": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5185"
+    "ITC5181"
    ]
   },
   "AP Microeconomics": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5186"
+    "ITC5182"
    ]
   },
   "AP Music Theory": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5196"
+    "ITC5192"
    ]
   },
   "AP Physics": {
@@ -1631,49 +1897,49 @@
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5197"
+    "ITC5193"
    ]
   },
   "AP Physics 2: Algebra-Based": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5198"
+    "ITC5194"
    ]
   },
   "AP Physics B": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5224"
+    "ITC5220"
    ]
   },
   "AP Physics C: Electricity and Magnetism": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5204"
+    "ITC5200"
    ]
   },
   "AP Physics C: Mechanics": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5193"
+    "ITC5189"
    ]
   },
   "AP Precalculus": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5209"
+    "ITC5205"
    ]
   },
   "AP Psychology": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5199"
+    "ITC5195"
    ]
   },
   "AP Russian Language and Culture": {
@@ -1688,128 +1954,128 @@
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5241"
+    "ITC5237"
    ]
   },
   "AP Spanish Language and Culture": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5183"
+    "ITC5179"
    ]
   },
   "AP Spanish Literature and Culture": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5205"
+    "ITC5201"
    ]
   },
   "AP Statistics": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5202"
+    "ITC5198"
    ]
   },
   "AP United States Government and Politics": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5206"
+    "ITC5202"
    ]
   },
   "AP United States History": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5187"
+    "ITC5183"
    ]
   },
   "AP World History: Modern": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5188"
+    "ITC5184"
    ]
   },
   "ASE A1: Engine Repair": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4096"
+    "ITC4094"
    ]
   },
   "ASE A2: Automatic Transmission/Transaxle": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4097"
+    "ITC4095"
    ]
   },
   "ASE A3: Manual Drive Train and Axles": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4098"
+    "ITC4096"
    ]
   },
   "ASE A4: Suspension and Steering": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4141"
+    "ITC4139"
    ]
   },
   "ASE A5: Brakes": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4099"
+    "ITC4097"
    ]
   },
   "ASE A6: Electrical/Electronic Systems": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4100"
+    "ITC4098"
    ]
   },
   "ASE A7: Heating and Air Conditioning": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4101"
+    "ITC4099"
    ]
   },
   "ASE A8: Engine Performance": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4102"
+    "ITC4100"
    ]
   },
   "ASE A9: Light Vehicle Diesel Engines": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4103"
+    "ITC4101"
    ]
   },
   "ASE Bundle — A6 or T6 + L3": {
    "relation": "holds",
    "rule": "any",
    "certs": [
-    "ITC4100",
-    "ITC4116",
-    "ITC4110"
+    "ITC4098",
+    "ITC4114",
+    "ITC4108"
    ]
   },
   "ASE C1 or G1: Service Consultant or Auto Maintenance and Light Repair": {
    "relation": "holds",
    "rule": "any",
    "certs": [
-    "ITC4104"
+    "ITC4102"
    ],
    "unresolved": [
     "G1 (an ASE test the catalog does not list)",
@@ -1820,76 +2086,76 @@
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4104"
+    "ITC4102"
    ]
   },
   "ASE Certificate Bundles: A1 + A6 + A8 + L1": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4096",
+    "ITC4094",
+    "ITC4098",
     "ITC4100",
-    "ITC4102",
-    "ITC4093"
+    "ITC4091"
    ]
   },
   "ASE Certificate Bundles: A2 + A3": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4097",
-    "ITC4098"
+    "ITC4095",
+    "ITC4096"
    ]
   },
   "ASE Certificate Bundles: A2 + A3 + A6": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4097",
-    "ITC4098",
-    "ITC4100"
+    "ITC4095",
+    "ITC4096",
+    "ITC4098"
    ]
   },
   "ASE Certificate Bundles: A4 + A5": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4141",
-    "ITC4099"
+    "ITC4139",
+    "ITC4097"
    ]
   },
   "ASE Certificate Bundles: A4 + A5 + A6": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4141",
-    "ITC4099",
-    "ITC4100"
+    "ITC4139",
+    "ITC4097",
+    "ITC4098"
    ]
   },
   "ASE Certificate Bundles: A6 + A8 + L1": {
    "relation": "holds",
    "rule": "all",
    "certs": [
+    "ITC4098",
     "ITC4100",
-    "ITC4102",
-    "ITC4093"
+    "ITC4091"
    ]
   },
   "ASE Certificate Bundles: A8 + L1": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4102",
-    "ITC4093"
+    "ITC4100",
+    "ITC4091"
    ]
   },
   "ASE Certificate Bundles: A9 + L2": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4103",
-    "ITC4109"
+    "ITC4101",
+    "ITC4107"
    ]
   },
   "ASE Certificate Bundles: G1 with ALI Lift It Right": {
@@ -1904,16 +2170,16 @@
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4093",
-    "ITC4109"
+    "ITC4091",
+    "ITC4107"
    ]
   },
   "ASE Certificate Bundles: L2 + T6 with Cummins ISX + SP/2 HD": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4109",
-    "ITC4116"
+    "ITC4107",
+    "ITC4114"
    ],
    "unresolved": [
     "SP/2 HD"
@@ -1923,114 +2189,114 @@
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4109",
-    "ITC4118"
+    "ITC4107",
+    "ITC4116"
    ]
   },
   "ASE Certificate Bundles: T2 + T5 + T7 + T8 with MACS/609": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4112",
+    "ITC4110",
+    "ITC4113",
     "ITC4115",
-    "ITC4117",
-    "ITC4118"
+    "ITC4116"
    ]
   },
   "ASE Certificate Bundles: T2 + T6 + T8 with Snap-on 604": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4112",
-    "ITC4116",
-    "ITC4118"
+    "ITC4110",
+    "ITC4114",
+    "ITC4116"
    ]
   },
   "ASE Certificate Bundles: T2 + T8": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4112",
-    "ITC4118"
+    "ITC4110",
+    "ITC4116"
    ]
   },
   "ASE Certificate Bundles: T3 + T4 + T5 + T8": {
    "relation": "holds",
    "rule": "all",
    "certs": [
+    "ITC4111",
+    "ITC4112",
     "ITC4113",
-    "ITC4114",
-    "ITC4115",
-    "ITC4118"
+    "ITC4116"
    ]
   },
   "ASE Certificate Bundles: T3 + T8 with SP/2 HD": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4113",
-    "ITC4118"
+    "ITC4111",
+    "ITC4116"
    ]
   },
   "ASE Certificate Bundles: T4 + T8 with SP/2 HD": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4114",
-    "ITC4118"
+    "ITC4112",
+    "ITC4116"
    ]
   },
   "ASE Certificate Bundles: T5 + T8": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4115",
-    "ITC4118"
+    "ITC4113",
+    "ITC4116"
    ]
   },
   "ASE Certificate Bundles: T5 + T8 with SP/2 HD": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4115",
-    "ITC4118"
+    "ITC4113",
+    "ITC4116"
    ]
   },
   "ASE Certificate Bundles: T6 + T8 with Snap-on 604": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4116",
-    "ITC4118"
+    "ITC4114",
+    "ITC4116"
    ]
   },
   "ASE Certificate Bundles: T7 + T8 with MACS/609": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4117",
-    "ITC4118"
+    "ITC4115",
+    "ITC4116"
    ]
   },
   "ASE Certification (any A1–A8)": {
    "relation": "holds",
    "rule": "any",
    "certs": [
+    "ITC4094",
+    "ITC4095",
     "ITC4096",
+    "ITC4139",
     "ITC4097",
     "ITC4098",
-    "ITC4141",
     "ITC4099",
-    "ITC4100",
-    "ITC4101",
-    "ITC4102"
+    "ITC4100"
    ]
   },
   "ASE F1: Alternate Fuels (CNG Light Vehicles)": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4094"
+    "ITC4092"
    ],
    "unresolved": [
     "CNG Light Vehicles"
@@ -2048,21 +2314,21 @@
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4093"
+    "ITC4091"
    ]
   },
   "ASE L3: Light Duty Hybrid/Electric Vehicle Specialist": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4110"
+    "ITC4108"
    ]
   },
   "ASE L4: Advanced Driver Assistance Systems (ADAS) Specialist": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4092"
+    "ITC4090"
    ],
    "unresolved": [
     "ADAS",
@@ -2081,15 +2347,15 @@
    "relation": "holds",
    "rule": "any",
    "certs": [
+    "ITC4094",
+    "ITC4095",
     "ITC4096",
+    "ITC4139",
     "ITC4097",
     "ITC4098",
-    "ITC4141",
     "ITC4099",
     "ITC4100",
-    "ITC4101",
-    "ITC4102",
-    "ITC4110"
+    "ITC4108"
    ],
    "unresolved": [
     "Master Automobile Technician"
@@ -2099,14 +2365,14 @@
    "relation": "holds",
    "rule": "all",
    "certs": [
+    "ITC4109",
+    "ITC4110",
     "ITC4111",
     "ITC4112",
     "ITC4113",
     "ITC4114",
     "ITC4115",
-    "ITC4116",
-    "ITC4117",
-    "ITC4118"
+    "ITC4116"
    ],
    "unresolved": [
     "Master Medium/Heavy Truck Technician"
@@ -2116,7 +2382,7 @@
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4118"
+    "ITC4116"
    ]
   },
   "ASE xEV: Electrified Vehicle Safety": {
@@ -2131,465 +2397,525 @@
    "relation": "holds",
    "rule": "any",
    "certs": [
-    "ITC2189",
-    "ITC2184",
-    "ITC2187"
+    "ITC2186",
+    "ITC2181",
+    "ITC2184"
    ]
   },
   "AWS Certified Cloud Practitioner": {
    "relation": "holds",
    "rule": "all",
    "certs": [
+    "ITC0855"
+   ]
+  },
+  "AWS Certified Developer: Associate": {
+   "relation": "holds",
+   "rule": "all",
+   "certs": [
     "ITC0858"
+   ]
+  },
+  "AWS Certified Solutions Architect: Associate": {
+   "relation": "holds",
+   "rule": "all",
+   "certs": [
+    "ITC0857"
    ]
   },
   "AWS CloudOps Engineer - Associate": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC0859"
+    "ITC0856"
    ]
   },
   "AWS D1.1 FCAW Qualified Welder": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC7186"
+    "ITC7182"
    ]
   },
   "AWS D1.1 SMAW Qualified Welder": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC7186"
+    "ITC7182"
    ]
   },
   "AWS D1.1 Structural Welder Qualification": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC7186"
+    "ITC7182"
+   ]
+  },
+  "AWS D1.1 Structural Welding Certification: FCAW (E71T-8)": {
+   "relation": "holds",
+   "rule": "all",
+   "certs": [
+    "ITC7182"
+   ]
+  },
+  "AWS D1.1 Structural Welding Certification: SMAW (E7018)": {
+   "relation": "holds",
+   "rule": "all",
+   "certs": [
+    "ITC7182"
    ]
   },
   "AWS D9.1 GMAW Qualified Welder": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC7187"
+    "ITC7183"
    ]
   },
   "Advanced Engine Performance Specialist (ASE L1 Standards)": {
    "relation": "aligned",
    "rule": "all",
    "certs": [
-    "ITC4093"
+    "ITC4091"
    ]
   },
   "Advanced Engine Performance Specialist (ASE L1 standards)": {
    "relation": "aligned",
    "rule": "all",
    "certs": [
-    "ITC4093"
+    "ITC4091"
    ]
   },
   "Autodesk Certified User": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC2418"
+    "ITC2415"
+   ]
+  },
+  "Autodesk Certified User and Professional: AutoCAD": {
+   "relation": "holds",
+   "rule": "any",
+   "certs": [
+    "ITC2411",
+    "ITC2417",
+    "ITC2410",
+    "ITC2420"
+   ]
+  },
+  "Autodesk Certified User and Professional: Revit Architecture": {
+   "relation": "holds",
+   "rule": "any",
+   "certs": [
+    "ITC2430",
+    "ITC2424"
    ]
   },
   "Automatic Transmission/Transaxle (ASE A2 Standards)": {
    "relation": "aligned",
    "rule": "all",
    "certs": [
-    "ITC4097"
+    "ITC4095"
    ]
   },
   "Automatic Transmission/Transaxle (ASE A2 standards)": {
    "relation": "aligned",
    "rule": "all",
    "certs": [
-    "ITC4097"
+    "ITC4095"
    ]
   },
   "Automotive Electrical/Electronic Systems (ASE A6 Standards)": {
    "relation": "aligned",
    "rule": "all",
    "certs": [
-    "ITC4100"
+    "ITC4098"
    ]
   },
   "Brakes (ASE A5 Standards)": {
    "relation": "aligned",
    "rule": "all",
    "certs": [
-    "ITC4099"
+    "ITC4097"
    ]
   },
   "Building Plans Examiner": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5809"
+    "ITC5805"
    ]
   },
   "CLEP American Government": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5242"
+    "ITC5238"
    ]
   },
   "CLEP American Literature": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5243"
+    "ITC5239"
    ]
   },
   "CLEP Analyzing and Interpreting Literature": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5226"
+    "ITC5222"
    ]
   },
   "CLEP Biology": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5227"
+    "ITC5223"
    ]
   },
   "CLEP Calculus": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5210"
+    "ITC5206"
    ]
   },
   "CLEP Chemistry": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5228"
+    "ITC5224"
    ]
   },
   "CLEP College Algebra": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5211"
+    "ITC5207"
    ]
   },
   "CLEP College Algebra-Trigonometry": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5244"
+    "ITC5240"
    ]
   },
   "CLEP College Composition": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5229"
+    "ITC5225"
    ]
   },
   "CLEP College Mathematics": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5212"
+    "ITC5208"
    ]
   },
   "CLEP English Literature": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5245"
+    "ITC5241"
    ]
   },
   "CLEP Financial Accounting": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC0575"
+    "ITC0573"
    ]
   },
   "CLEP French Language": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5246"
+    "ITC5242"
    ]
   },
   "CLEP German Language": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5247"
+    "ITC5243"
    ]
   },
   "CLEP History of the United States 1": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5219"
+    "ITC5215"
    ]
   },
   "CLEP History of the United States 2": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5220"
+    "ITC5216"
    ]
   },
   "CLEP Human Growth and Development": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5230"
+    "ITC5226"
    ]
   },
   "CLEP Humanities": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5231"
+    "ITC5227"
    ]
   },
   "CLEP Information Systems": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5213"
+    "ITC5209"
    ]
   },
   "CLEP Introduction to Educational Psychology": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5248"
+    "ITC5244"
    ]
   },
   "CLEP Introductory Business Law": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5249"
+    "ITC5245"
    ]
   },
   "CLEP Introductory Psychology": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5232"
+    "ITC5228"
    ]
   },
   "CLEP Introductory Sociology": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5214"
+    "ITC5210"
    ]
   },
   "CLEP Natural Sciences": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5250"
+    "ITC5246"
    ]
   },
   "CLEP Precalculus": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5233"
+    "ITC5229"
    ]
   },
   "CLEP Principles of Macroeconomics": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5215"
+    "ITC5211"
    ]
   },
   "CLEP Principles of Management": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5216"
+    "ITC5212"
    ]
   },
   "CLEP Principles of Marketing": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC0574"
+    "ITC0572"
    ]
   },
   "CLEP Principles of Microeconomics": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5221"
+    "ITC5217"
    ]
   },
   "CLEP Social Sciences and History": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5257"
+    "ITC5253"
    ]
   },
   "CLEP Spanish Language": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5222"
+    "ITC5218"
    ]
   },
   "CLEP Spanish with Writing": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5251"
+    "ITC5247"
    ]
   },
   "CLEP Trigonometry": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5234"
+    "ITC5230"
    ]
   },
   "CLEP Western Civilization 1": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5235"
+    "ITC5231"
    ]
   },
   "CLEP Western Civilization 2": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5236"
+    "ITC5232"
    ]
   },
   "California Real Estate Broker License": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC0562"
+    "ITC0560"
    ]
   },
   "California Real Estate Salesperson License": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC0563"
+    "ITC0561"
    ]
   },
   "Certified Associate in Project Management (CAPM)": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC0774"
+    "ITC0771"
    ]
   },
   "Certified Bloodstain Pattern Analyst (CBPA)": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5659"
+    "ITC5655"
    ]
   },
   "Certified Building Official": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5810"
+    "ITC5806"
    ]
   },
   "Certified Crime Scene Investigator (CCSI)": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5653"
+    "ITC5649"
    ]
   },
   "Certified Footwear Examiner (CFE)": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5654"
+    "ITC5650"
    ]
   },
   "Certified Forensic Photographer (CFP)": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5661"
+    "ITC5657"
    ]
   },
   "Certified Latent Print Examiner (CLPE)": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5657"
+    "ITC5653"
+   ]
+  },
+  "Certified Nurse Assistant (CNA)": {
+   "relation": "holds",
+   "rule": "all",
+   "certs": [
+    "ITC3426"
    ]
   },
   "Cisco Certified Network Associate (CCNA)": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC0868"
+    "ITC0865"
    ]
   },
   "Cisco Certified Network Associate Wireless (CCNA Wireless)": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC0869"
+    "ITC0866"
    ]
   },
   "Cisco Certified Network Professional (CCNP) Security": {
    "relation": "holds",
    "rule": "any",
    "certs": [
-    "ITC1598",
-    "ITC1596"
+    "ITC1595",
+    "ITC1593"
    ]
   },
   "Cisco IT Essentials": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC0870"
+    "ITC0867"
+   ]
+  },
+  "Cisco Networking Academy: Networking Essentials": {
+   "relation": "holds",
+   "rule": "all",
+   "certs": [
+    "ITC0868"
    ]
   },
   "Commercial Building Inspector": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC1369"
+    "ITC1366"
    ]
   },
   "Commercial Mechanical Inspector": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5824"
+    "ITC5820"
    ]
   },
   "CompTIA A+": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC1054"
+    "ITC1051"
    ]
   },
   "CompTIA Certification (unspecified)": {
@@ -2604,128 +2930,173 @@
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC1060"
+    "ITC1057"
    ]
   },
   "CompTIA Cloud+": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC1059"
+    "ITC1056"
    ]
   },
   "CompTIA CySA+": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC1660"
+    "ITC1657"
    ]
   },
   "CompTIA IT Fundamentals (ITF+)": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC1058"
+    "ITC1055"
    ]
   },
   "CompTIA Linux+": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC1056"
+    "ITC1053"
    ]
   },
   "CompTIA Network+": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC1055"
+    "ITC1052"
    ]
   },
   "CompTIA PenTest+": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC1659"
+    "ITC1656"
    ]
   },
   "CompTIA Project+": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC0389"
+    "ITC0387"
    ]
   },
   "CompTIA Security+": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC1658"
+    "ITC1655"
    ]
   },
   "CompTIA Server+": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC1057"
+    "ITC1054"
    ]
   },
   "CompTIA Tech+": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC1058"
+    "ITC1055"
    ]
   },
   "Electrical/Electronic Systems (ASE A6 Standards)": {
    "relation": "aligned",
    "rule": "all",
    "certs": [
-    "ITC4100"
+    "ITC4098"
    ]
   },
   "Emergency Medical Technician (EMT) Certification": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC3462"
+    "ITC3459"
    ]
   },
   "Engine Performance (ASE A8 Standards)": {
    "relation": "aligned",
    "rule": "all",
    "certs": [
-    "ITC4102"
+    "ITC4100"
    ]
   },
   "Engine Repair (ASE A1 Standards)": {
    "relation": "aligned",
    "rule": "all",
    "certs": [
-    "ITC4096"
+    "ITC4094"
+   ]
+  },
+  "FAA Certified Flight Instructor: Instrument (CFII)": {
+   "relation": "holds",
+   "rule": "all",
+   "certs": [
+    "ITC7404"
    ]
   },
   "FAA Commercial Pilot Certificate": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC7409"
+    "ITC7405"
    ]
   },
   "FAA Instrument Rating": {
    "relation": "holds",
    "rule": "any",
    "certs": [
-    "ITC7405",
-    "ITC7419",
-    "ITC7417"
+    "ITC7401",
+    "ITC7415",
+    "ITC7413"
+   ]
+  },
+  "FAA Mechanic Certificate: Airframe Rating": {
+   "relation": "holds",
+   "rule": "all",
+   "certs": [
+    "ITC4057"
+   ]
+  },
+  "FAA Mechanic Certificate: Airframe and Powerplant (A&P)": {
+   "relation": "holds",
+   "rule": "all",
+   "certs": [
+    "ITC4059"
+   ]
+  },
+  "FAA Mechanic Certificate: Airframe or Powerplant Rating": {
+   "relation": "holds",
+   "rule": "any",
+   "certs": [
+    "ITC4057",
+    "ITC4058"
+   ]
+  },
+  "FAA Mechanic Certificate: Powerplant Rating": {
+   "relation": "holds",
+   "rule": "all",
+   "certs": [
+    "ITC4058"
+   ]
+  },
+  "FAA Pilot Certificate: Helicopter Rating": {
+   "relation": "holds",
+   "rule": "any",
+   "certs": [
+    "ITC7427",
+    "ITC7409",
+    "ITC7412"
    ]
   },
   "FAA Private Pilot Certificate": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC7430"
+    "ITC7424"
    ],
    "unresolved": [
     "Private Pilot Certificate (not in the catalog)"
@@ -2735,253 +3106,260 @@
    "relation": "holds",
    "rule": "any",
    "certs": [
-    "ITC7425",
-    "ITC7427"
+    "ITC7421",
+    "ITC7423"
    ]
   },
   "Heating and Air Conditioning (ASE A7 Standards)": {
    "relation": "aligned",
    "rule": "all",
    "certs": [
-    "ITC4101"
+    "ITC4099"
    ]
   },
   "IB Biology HL": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5695"
+    "ITC5691"
    ]
   },
   "IB Chemistry HL": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5696"
+    "ITC5692"
    ]
   },
   "IB Economics HL": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5697"
+    "ITC5693"
    ]
   },
   "IB Geography HL": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5702"
+    "ITC5698"
    ]
   },
   "IB Global Politics HL": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5730"
+    "ITC5726"
    ]
   },
   "IB History HL": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5698"
+    "ITC5694"
    ]
   },
   "IB Language A1 HL": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5703"
+    "ITC5699"
    ]
   },
   "IB Language A1 HL (Non-English)": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5703"
+    "ITC5699"
    ]
   },
   "IB Language A2 HL": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5704"
+    "ITC5700"
    ]
   },
   "IB Language A2 HL (Non-English)": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5704"
+    "ITC5700"
    ]
   },
   "IB Language A: Language and Literature HL": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5737"
+    "ITC5733"
    ]
   },
   "IB Language A: Language and Literature HL (Non-English)": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5737"
+    "ITC5733"
    ]
   },
   "IB Language A: Literature HL": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5705"
+    "ITC5701"
    ]
   },
   "IB Language A: Literature HL (Non-English)": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5705"
+    "ITC5701"
    ]
   },
   "IB Language B HL": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5740"
+    "ITC5736"
    ]
   },
   "IB Mathematics HL": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5706"
+    "ITC5702"
    ]
   },
   "IB Mathematics: Analysis and Approaches HL": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5748"
+    "ITC5744"
    ]
   },
   "IB Mathematics: Applications and Interpretation HL": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5750"
+    "ITC5746"
    ]
   },
   "IB Philosophy HL": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5754"
+    "ITC5750"
    ]
   },
   "IB Physics HL": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5699"
+    "ITC5695"
    ]
   },
   "IB Psychology HL": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5700"
+    "ITC5696"
    ]
   },
   "IB Social and Cultural Anthropology HL": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5758"
+    "ITC5754"
    ]
   },
   "IB Theatre HL": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5701"
+    "ITC5697"
    ]
   },
   "IB World Religions SL": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5763"
+    "ITC5759"
    ]
   },
   "Intuit Certified Bookkeeping Professional": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC0696"
+    "ITC0694"
    ]
   },
   "Intuit QuickBooks Certified User": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5968"
+    "ITC5964"
    ]
   },
   "Light Duty Hybrid/Electric Vehicle Specialist (ASE L3 Standards)": {
    "relation": "aligned",
    "rule": "all",
    "certs": [
-    "ITC4110"
+    "ITC4108"
    ]
   },
   "Light Duty Hybrid/Electric Vehicle Specialist (ASE L3 standards)": {
    "relation": "aligned",
    "rule": "all",
    "certs": [
-    "ITC4110"
+    "ITC4108"
    ]
   },
   "Light Vehicle Diesel Engines (ASE A9 Standards)": {
    "relation": "aligned",
    "rule": "all",
    "certs": [
-    "ITC4103"
+    "ITC4101"
    ]
   },
   "Light Vehicle Diesel Engines (ASE A9 standards)": {
    "relation": "aligned",
    "rule": "all",
    "certs": [
-    "ITC4103"
+    "ITC4101"
    ]
   },
   "Manual Drive Train and Axles (ASE A3 Standards)": {
    "relation": "aligned",
    "rule": "all",
    "certs": [
-    "ITC4098"
+    "ITC4096"
    ]
   },
   "Manual Drive Train and Axles (ASE A3 standards)": {
    "relation": "aligned",
    "rule": "all",
    "certs": [
-    "ITC4098"
+    "ITC4096"
    ]
   },
   "Mechanical Plans Examiner": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5834"
+    "ITC5830"
    ]
   },
   "Medium/Heavy Truck Parts Specialist (ASE P1 standards)": {
    "relation": "aligned",
    "rule": "all",
    "certs": [
-    "ITC4120"
+    "ITC4118"
+   ]
+  },
+  "Microsoft Certified Solutions Associate (MCSA): Windows Server": {
+   "relation": "holds",
+   "rule": "all",
+   "certs": [
+    "ITC0955"
    ]
   },
   "Microsoft Certified: Azure AI Fundamentals": {
@@ -2995,35 +3373,35 @@
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC0956"
+    "ITC0953"
    ]
   },
   "Microsoft Certified: Azure Fundamentals (AZ-900)": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC0959"
+    "ITC0956"
    ]
   },
   "Microsoft Certified: Endpoint Administrator Associate (MD-102)": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC0957"
+    "ITC0954"
    ]
   },
   "Microsoft Certified: Microsoft 365 Administrator Expert": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC0991"
+    "ITC0988"
    ]
   },
   "Microsoft Certified: Power BI Data Analyst Associate": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC1931"
+    "ITC1928"
    ]
   },
   "Microsoft Office Specialist": {
@@ -3034,217 +3412,336 @@
     "Microsoft Office Specialist (names no one certification)"
    ]
   },
+  "Microsoft Office Specialist: Access": {
+   "relation": "holds",
+   "rule": "all",
+   "certs": [
+    "ITC0266"
+   ]
+  },
+  "Microsoft Office Specialist: Access Expert": {
+   "relation": "holds",
+   "rule": "all",
+   "certs": [
+    "ITC0270"
+   ]
+  },
+  "Microsoft Office Specialist: Excel": {
+   "relation": "holds",
+   "rule": "any",
+   "certs": [
+    "ITC0254",
+    "ITC0323",
+    "ITC0306"
+   ]
+  },
+  "Microsoft Office Specialist: Excel Expert": {
+   "relation": "holds",
+   "rule": "any",
+   "certs": [
+    "ITC0261",
+    "ITC0322"
+   ]
+  },
+  "Microsoft Office Specialist: Excel Expert and Access Expert": {
+   "relation": "holds",
+   "rule": "all",
+   "certs": [
+    "ITC0261",
+    "ITC0270"
+   ]
+  },
+  "Microsoft Office Specialist: Excel or Excel Expert": {
+   "relation": "holds",
+   "rule": "any",
+   "certs": [
+    "ITC0254",
+    "ITC0323",
+    "ITC0306",
+    "ITC0261",
+    "ITC0322"
+   ]
+  },
+  "Microsoft Office Specialist: Outlook": {
+   "relation": "holds",
+   "rule": "any",
+   "certs": [
+    "ITC0258",
+    "ITC0325"
+   ]
+  },
+  "Microsoft Office Specialist: PowerPoint": {
+   "relation": "holds",
+   "rule": "any",
+   "certs": [
+    "ITC0265",
+    "ITC0326",
+    "ITC0329"
+   ]
+  },
+  "Microsoft Office Specialist: Word": {
+   "relation": "holds",
+   "rule": "any",
+   "certs": [
+    "ITC0256",
+    "ITC0327"
+   ]
+  },
+  "Microsoft Office Specialist: Word Expert": {
+   "relation": "holds",
+   "rule": "any",
+   "certs": [
+    "ITC0262",
+    "ITC0328",
+    "ITC0331"
+   ]
+  },
+  "Microsoft Office Specialist: Word or Word Expert": {
+   "relation": "holds",
+   "rule": "any",
+   "certs": [
+    "ITC0256",
+    "ITC0327",
+    "ITC0262",
+    "ITC0328",
+    "ITC0331"
+   ]
+  },
   "Microsoft Technology Associate (MTA) Database Fundamentals": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC1916"
+    "ITC1913"
    ]
   },
   "Military Tactical Wheeled Vehicle: Chassis (ASE MIL4)": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4087"
+    "ITC4085"
    ]
   },
   "Military Tactical Wheeled Vehicle: Drive Train (ASE MIL3)": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4086"
+    "ITC4084"
    ]
   },
   "Military Tactical Wheeled Vehicle: Electrical/Electronic Systems (ASE MIL6)": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4089"
+    "ITC4087"
    ]
   },
   "Military Tactical Wheeled Vehicle: Heating, Ventilation and Air Conditioning (ASE MIL7)": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4090"
+    "ITC4088"
    ]
   },
   "NCCER CORE Curriculum - Introduction to Basic Construction Skills": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC1468"
+    "ITC1465"
    ]
   },
   "NCCER Commercial Carpenter Journey Level": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC1400"
+    "ITC1397"
+   ]
+  },
+  "NCCER Commercial Electrician Level 4 and Journey Level": {
+   "relation": "holds",
+   "rule": "any",
+   "certs": [
+    "ITC1398",
+    "ITC1464"
    ]
   },
   "NCCER Construction Foreman Management": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC1405"
+    "ITC1402"
    ]
   },
   "NCCER Construction Superintendent Management": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC1406"
+    "ITC1403"
    ]
   },
   "NCCER HVACR Level 1": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4075"
+    "ITC4072"
    ]
   },
   "NCCER Industrial Carpenter Journey Level": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC1426"
+    "ITC1423"
+   ]
+  },
+  "NCCER Industrial Electrician Level 4 and Journey Level": {
+   "relation": "holds",
+   "rule": "all",
+   "certs": [
+    "ITC1424"
    ]
   },
   "NCCER Welding Level 1": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC7217"
+    "ITC7213"
    ]
   },
   "PMI Agile Certified Practitioner (PMI-ACP)": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC6448"
+    "ITC6444"
    ]
   },
   "PMI Professional in Business Analysis (PMI-PBA)": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC6447"
+    "ITC6443"
    ]
   },
   "PMI Risk Management Professional (PMI-RMP)": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC6449"
+    "ITC6445"
    ]
   },
   "Paramedic License": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC3460"
+    "ITC3457"
    ]
   },
   "Project Management Professional (PMP)": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC0775"
+    "ITC0772"
    ]
   },
   "Residential Building Inspector": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC1376"
+    "ITC1373"
    ]
   },
   "Residential Mechanical Inspector": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5843"
+    "ITC5839"
    ]
   },
   "Residential Plans Examiner": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC5844"
+    "ITC5840"
    ]
   },
   "Suspension and Steering (ASE A4 Standards)": {
    "relation": "aligned",
    "rule": "all",
    "certs": [
-    "ITC4141"
+    "ITC4139"
    ]
   },
   "Water Distribution Operator 2": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4238"
+    "ITC4235"
    ]
   },
   "Water Distribution Operator Grade D2": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4238"
+    "ITC4235"
    ]
   },
   "Water Distribution Operator Grade D2, D3, D4, or D5": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4238"
+    "ITC4235"
    ]
   },
   "Water Treatment 1": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4241"
+    "ITC4238"
    ]
   },
   "Water Treatment 2": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4241"
+    "ITC4238"
    ]
   },
   "Water Treatment Operator Grade T2": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4241"
+    "ITC4238"
    ]
   },
   "Water Treatment Operator Grade T3 / Distribution Grade D3": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC4241",
-    "ITC4238"
+    "ITC4238",
+    "ITC4235"
    ]
   },
   "Water and Wastewater Mathematics 1": {
    "relation": "holds",
    "rule": "any",
    "certs": [
-    "ITC4241",
     "ITC4238",
-    "ITC4240"
+    "ITC4235",
+    "ITC4237"
+   ]
+  },
+  "Water and Wastewater Operator Certification": {
+   "relation": "holds",
+   "rule": "any",
+   "certs": [
+    "ITC4238",
+    "ITC4235",
+    "ITC4237"
    ]
   },
   "Wildland Fire Chainsaws (S-212)": {
    "relation": "holds",
    "rule": "all",
    "certs": [
-    "ITC3990"
+    "ITC3987"
    ]
   }
  }

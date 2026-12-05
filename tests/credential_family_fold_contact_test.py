@@ -56,7 +56,9 @@ def pre_apply(into, plan_olds):
     snaps = []
     for path in sorted(glob.glob(os.path.join(ROOT, "kb", "cred_rename_out", "*", "alias_map.json"))):
         d = json.load(open(path, encoding="utf-8"))
-        if (d.get("_applied_at") and (set(d.get("renames") or {}) | set(d.get("merges") or {})) & plan_olds
+        # Every applied snapshot from the first that carried a plan entry on: a later apply (the 2026-12-05 exhibit
+        # titles) renames a saved fold's title again, and the undo runs newest first to reach the state before the plan.
+        if (d.get("_applied_at") and (snaps or (set(d.get("renames") or {}) | set(d.get("merges") or {})) & plan_olds)
                 and os.path.isfile(os.path.join(os.path.dirname(path), "undo.json"))):
             snaps.append(os.path.dirname(path))
     real_u = (undo.CREDENTIALS, undo.UNIFIED_TITLES, undo.ARTICULATIONS, undo.KEY)

@@ -66,7 +66,13 @@ const TYPES = { schema: 1, titles: {}, canonicals: {} };
 RELATED.titles.concat([["Firefighter 2"]]).forEach(function (t) { TYPES.canonicals[t[0]] = { type: "Industry Certification", group: "cert" }; });
 const REAL_SW_SRC = fs.readFileSync("fact-sheet/statewide_recs.js", "utf8");
 const REAL_STATEWIDE = JSON.parse(REAL_SW_SRC.slice(REAL_SW_SRC.indexOf("{"), REAL_SW_SRC.lastIndexOf("}") + 1));
-function realCard(raw) { return MEASURED.held.find(function (h) { return h.raw === raw; }); }
+// A pinned card's title is read through the title moves, as the review builder re-proposes it after a ruled rename
+// (S776: "Carpenters Apprenticeship — Carpenter" took a colon); the real related and statewide files carry the new one.
+const nowTitle = require("./lib/title_now")();
+function realCard(raw) {
+  const h = MEASURED.held.find(function (x) { return x.raw === raw; });
+  return h && Object.assign({}, h, { title: nowTitle(h.title) });
+}
 const STATEWIDE = { "Firefighter 1": [{ t: "3 hours in Fire Protection Organization", id: "MAPICI-FF1-1-001" }], "Firefighter 1A": [{ t: "3 hours", id: "MAPICI-FF1A-1-001" }] };
 
 function load(opts) {
@@ -309,7 +315,7 @@ async function tickBox(t, title) { const c = cb(t.d, title); c.checked = true; c
   t = await real("Nor Cal Carpenters Training Carpenter Apprenticeship Year 1");
   check("real data: a card whose own title is statewide says so and names no sibling",
     txt(t.d.querySelector(".exh-align")) === "This is a statewide exhibit." && !/Cabinetmaker/.test(txt(t.d.querySelector(".exh-align")))
-    && t.d.getElementById("exh-rel-target").value === "Carpenters Apprenticeship — Carpenter", txt(t.d.querySelector(".exh-align")));
+    && t.d.getElementById("exh-rel-target").value === nowTitle("Carpenters Apprenticeship — Carpenter"), txt(t.d.querySelector(".exh-align")));
   } else { for (let i = 0; i < 1; i++) check("real data: skipped, its card is no longer held (carpenters)", true); }
   if (realCard(REAL_RAWS[2]) && realCard(REAL_RAWS[3])) {
   t = await real("NorCal Valley Sheet Metal Apprenticeship Journeyperson");

@@ -1,0 +1,263 @@
+Course Outline
+CHEM 10 - Elementary Chemistry
+10/28/2022
+Term Effective: 2021 Fall Semester
+Course Control Number (CB00): CCC000514111
+CB03: Top Code: 190500 - Chemistry, General
+CIP Code
+CB04 Course Credit Status D - Credit - Degree Applicable
+CB09: Sam Code: E - Non-Occupational
+Discipline(s): Chemistry
+Formerly:
+Cross Listed Courses:
+CC Approval:
+09/24/20
+Board of Trustees:
+11/10/20
+Units & Hours
+Total Units: 4.00
+Lecture Units: 3.00
+Activity Units: 0.00
+Lab Units: 0.00
+Number of Weeks: 18
+Lecture Hours Per Week: 3.00
+Activity Hours Per Week: 0.00
+Lab Hours Per Week: 3.00
+Total In Class Contact Hours: 108.00
+Total Out of Class Contact Hours: 108.00
+Total Contact Hours: 216.00
+Number of Repeats for Credit: 0
+Grading Method: Pass/No Pass Option
+Open Entry/Open Exit: No
+Eligible for CPL:
+Requisites
+Prerequisite: None
+
+
+Corequisite: None
+
+
+Limitation on Enrollment: None
+
+
+Advisory: MATH 103 ENGL C1000 and ENGL C1000H or
+Course Content
+Course Description
+This is a one-semester elementary class for students who have never taken high school chemistry. The course will give students a basic background in matter, energy, chemical reactions, measurements, formula writing, nomenclature, chemical calculations, gas laws, bonding, solutions, net-ionic equations, acid-base theory, pH, oxidation-reduction reactions and equilibrium. This course is recommended for applied science and non-science majors or for students preparing to take Chemistry 1A.
+Transfer / General Education
+Degree/Transfer Status A - Transferable to both UC and CSU.
+C-ID # CHEM 101
+UC/CSU Transfer Course:
+Yes
+Reedley College General Education:
+Area 5: Natural Sciences
+California General Education Transfer Curriculum:
+Area 5A: Physical Sciences
+Area 5C: Laboratory Activity
+Objectives and Outcomes
+Course Objectives
+
+In the process of completing this course, students will:
+
+Demonstrate safe use of the laboratory equipment, such as an analytical balance, glassware and thermometers, while conducting laboratory experiments.
+Balance chemical equations, and use both the molecular and net ionic forms of the equation and stoichiometry to predict quantities of products from given reactant amounts.
+Write the names of ionic and molecular compounds given the chemical formula.
+Identify molecular and ionic compounds and the specific bonding types that occur in these compounds.
+Apply the definition of acids and bases to the understanding of pH and acid related problems.
+Describe covalently bonded compounds using Lewis structures.
+Use dimensional analysis to convert from the English to the metric system for measurements that are common to chemistry such as mass, volume, formula weights, density, linear measurements and temperature.
+Identify molecular and ionic compounds.
+Identify the names and symbols of the elements on the periodic table and use these to derive inorganic chemical formulas and balanced chemical equations.
+Demonstrate the use of the ideal gas law and combined gas law to calculate quantities for all the variables in an equation, such as pressure, volume, moles and temperature.
+Use the periodic table to predict properties of the elements and to obtain information for chemical calculations.
+Set up and balance chemical equations.
+Complete mole and mass calculations using the stoichiometry in balanced equations.
+Student Learning Outcomes
+Upon successful completion of the course, students will be able to:
+
+Demonstrate a working knowledge of the periodic table in such ways as deriving inorganic chemical formulas and balanced chemical equations.
+Write the name of inorganic and molecular compounds from the formulas.
+Use dimensional analysis and stoichiometry to solve for an unknown parameter of density, volume, mass, pressure, temperature, molar mass and concentration.
+Apply the definition of acids and bases and explain the concept of pH.
+Apply basic safety procedures in the chemical laboratory and demonstrate laboratory skills in the use of analytical balances, following experimental procedures and the proper handling of glassware.
+Methods of Instruction
+May include but not limited to
+Demonstrations
+Discussion
+Guided Practice
+Guided Writing
+Media/Audiovisual
+Other No
+Other Methods
+Lecture Content
+
+A. An Introduction to Chemistry
+ 1.   History
+ 2.   Relationship with other Sciences
+ 3.   The Scientific Method
+
+B. Standards for Measurement
+ 1.   Mass and Weight
+ 2.   Significant Figures
+ 3.   Rounding Off
+ 4.   Scientific Notation
+ 5.   The Metric System 
+ 6.   Dimensional Analysis
+ 7.   Temperature and Volume Measurements
+
+C. Classification of Matter
+ 1.  Physical States of Matter, Substances and Mixtures
+ 2.  Names and Symbols of the Important Elements
+ 3.  Metals, non-Metals and Metalloids
+ 4.  Compounds 
+
+D.  Properties of Matter
+ 1.  Physical and Chemical Properties of Matter
+ 2.  Conservation of Mass.
+ 3.  Heat and Conservation of Energy
+
+E. Early Atomic Theory and Structure
+ 1.  Dalton’s Atomic Theory
+ 2.  Discovery of Ions
+ 3.  Subatomic Particles
+ 4.  Relationship between Atomic Number and Atomic Mass
+
+F. Nomenclature of Inorganic Compounds
+ 1.  Common Names and Systematic Names
+ 2.  Binary and Ternary Compounds, Salts, Acids and Bases
+
+G. Quantitative Composition of Compounds
+ 1 The Mole Concept, and Molar Mass of Compounds
+ 2.  Percent Composition
+ 3.  Empirical Formula versus Molecular Formula
+
+H. Chemical Equations.
+ 1.  Writing and Balancing Chemical Equation.
+ 2.  Types of Chemical Equations
+ 3.  Heat: Endothermic and Exothermic Reactions
+
+I. Calculations from Chemical Equations
+ 1. Introduction to Stoichiometry: the Mole-Mass Ratio Method
+ 2. Limiting Reactant and Yield Calculations.
+
+J. Chemical Bonds: The Formation of Compounds from Atoms
+ 1.  The Ionic Bond: Transfer from Electrons from one Atom to another
+ 2.  The Covalent Bond: Sharing of Electrons
+ 3.  Electro-negativity
+ 4.  Drawing Lewis Structures
+
+K.  The Gaseous State of Matter
+ 1.  General Properties of Gases
+ 2.  The Laws of Boyle, Charles, and Gay-Lussac
+ 3.  Standard Temperature and Pressure
+ 4.  Avogadro’s Law
+
+L.  Water and the Properties of Liquids
+ 1.  The structure of the Water Molecule
+ 2.  The Hydrogen Bond 
+
+M.  Solutions.
+ 1.  Types and General Properties of Solutions
+ 2.  Factors related to Solubility
+ 3.  Concentration Calculations
+
+N.  Chemical Equilibrium
+ 1.  Rates of Reactions
+ 2.  The Principle of Le Chatelier
+ 3.  Effect of Catalysts, Temperature, and Pressure on Chemical Equilibrium
+
+Local Lab Content
+
+A. Introduction to safety. safety agreement and safety quiz.
+B. Instrumental measurements.
+C. Physical properties and chemical properties of matter.
+D. Families of elements.
+E. Naming molecular and ionic compounds.
+F. Empirical formulas of compounds.
+G. Analysis of alum, a salt used as styptic.
+H. Precipitating calcium phosphate
+I. Molecular models, working with the molecular modeling box and understanding covalent bonding.
+J. Analysis of salt water.
+K. Generating hydrogen gas, an alternative fuel.
+L. Analysis of vinegar.
+M. Electrical conductivity of aqueous solutions.
+
+Assignments
+Required Reading
+Required Writing
+Other
+Critical Thinking:
+Methods of Evaluation/Grading
+Written Assignments
+WRITTEN ASSIGNMENTS
+READING ASSIGNMENTS
+Textbook
+Provide examples
+Reading assignments from textbook
+SKILL DEMONSTRATION
+WORK EXPERIENCE
+EXAMS/QUIZZES
+OTHER
+Lab Reports
+Provide examples
+Observing physical and chemical changes
+Texts, Other Readings, and Materials:
+Credit, degree applicable course, textbooks are college level Yes
+Credit, non-degree applicable course No
+Noncredit course No
+APA Yes
+Textbooks
+Condition
+Author Tro, N
+Title Introductory Chemistry
+Edition 6th
+City New York
+Publisher Pearson
+Calendar Year 2018
+Texts and/or readings are classics or the most recent edition is over five years old. No
+Textbook Transfer Data (Admin Only)
+Condition
+Author Zumdahl, S. Z., DeCoste, D. J.
+Title Introductory Chemistry: A Foundation
+Edition 9th
+City
+Publisher Cegage
+Calendar Year 2019
+Texts and/or readings are classics or the most recent edition is over five years old. No
+Textbook Transfer Data (Admin Only)
+Condition
+Author Peters, Cracolice
+Title Introductory Chemistry, An Active Learning Approach
+Edition 7th
+City
+Publisher Brooks/Cole
+Calendar Year 2021
+Texts and/or readings are classics or the most recent edition is over five years old. No
+Textbook Transfer Data (Admin Only)
+Manuals
+Recommended No
+Supplemental No
+Condition
+Author Corwin
+Title Introductory Chemistry: Concepts and Connections, Laboratory Manual, 6th ed.
+Year 2018
+Publisher Pearson
+Periodicals
+Software
+Other Course Materials
+Grade Determination:
+Description/explanation: Based on the categories checked above, it is the recommendation of the department that the instructor's grading methods fall within the following departmental guidelines; however, the final method of grading is still at the discretion of the individual instructor. The instructor's syllabus must reflect the criteria by which the student's grade has been determined. (A minimum of five (5) grades must be recorded on the final roster.)
+
+If several methods to measure student achievement are used, indicate here the approximate weight or percentage each has in determining student final grades.
+
+
+
+20% Final Exam
+12.5% Laboratory Exams
+12.5% Laboratory Reports
+45% Exams
+10% Homework reading and problems
+
+Diversity, Equity & Inclusion
+Describe the approaches faculty may use to accommodate and engage diverse student bodies, advance equitable student outcomes, and promote the inclusion of all students. California Code of Regulations, Title 5 Section 55001.5
+Areas where these concepts are covered

@@ -1,0 +1,280 @@
+Course Outline
+ENGR 10 - Introduction to Engineering
+11/22/2024
+Term Effective: 2025 Fall Semester
+Course Control Number (CB00): CCC000604379
+CB03: Top Code: 090100 - Engineering, General (requires Calculus) (Transfer)
+CIP Code
+CB04 Course Credit Status D - Credit - Degree Applicable
+CB09: Sam Code: E - Non-Occupational
+Discipline(s): Engineering
+Formerly:
+Cross Listed Courses:
+CC Approval:
+09/26/24
+09/26/24
+09/02/24
+09/26/24
+Board of Trustees:
+11/12/24
+Units & Hours
+Total Units: 2.00
+Lecture Units: 1.00
+Activity Units: 0.00
+Lab Units: 0.00
+Number of Weeks: 18
+Lecture Hours Per Week: 1.00
+Activity Hours Per Week: 0.00
+Lab Hours Per Week: 3.00
+Total In Class Contact Hours: 72.00
+Total Out of Class Contact Hours: 36.00
+Total Contact Hours: 108.00
+Number of Repeats for Credit: 0
+Grading Method: Pass/No Pass Option
+Open Entry/Open Exit: No
+Eligible for CPL:
+Requisites
+Prerequisite: None
+
+
+Corequisite: None
+
+
+Limitation on Enrollment: None
+
+
+Advisory: None
+Course Content
+Course Description
+This course is an introduction to the engineering profession for students interested in a career in engineering or technology. Topics include the branches of engineering, the functions of an engineer, and the industries in which engineers work. Students will also investigate engineering education pathways and explore effective strategies for reaching their full academic potential. Other topics include an introduction to the methods and tools of engineering problem-solving and design, preparing resumes for engineering employment, the interface of the engineer with society, and engineering ethics. 
+
+Transfer / General Education
+Degree/Transfer Status A - Transferable to both UC and CSU.
+C-ID # ENGR 110
+UC/CSU Transfer Course:
+Yes
+Objectives and Outcomes
+Course Objectives
+
+In the process of completing this course, students will:
+
+describe the role of engineers in society and classify the various branches of engineering, the functions of an engineer, and the industries in which they work.
+identify and describe academic pathways to bachelor's degrees.
+develop and apply effective strategies to succeed academically.
+discuss the standards of engineering ethics and apply ethical standards towards engineering case studies.
+demonstrate knowledge of effective practices for research, writing technical documents, and making oral presentations.
+analyze engineering problems using the engineering design process.
+demonstrate teamwork skills while applying the engineering design process toward meeting an engineering challenge.
+develop a resume for an engineering internship.
+Student Learning Outcomes
+Upon successful completion of the course, students will be able to:
+
+examine academic pathways and strategies to achieve their educational goals.
+analyze issues using the guidelines of engineering ethics.
+apply engineering teamwork skills and the engineering design process towards meeting an engineering design challenge
+discuss the duties, responsibilities, area of expertise, and sub-disciplines of engineering professionals.
+research and find technical information and assess reliability of sources.
+identify elements of and obtain information from engineering drawings.
+Methods of Instruction
+May include but not limited to
+Lecture
+Lab
+Discussion
+Guest Presenters
+Media/Audiovisual
+Small Group
+Other(specify)
+Other Yes
+Other Methods
+Hands-on Group Design Projects
+Lecture Content
+
+1. The Engineering Profession
+    a. Role of engineers
+    b. Fields of engineering
+    c. Sub-disciplines in engineering fields
+2. Engineering Education
+    a. Educational planning
+    b. Determining required courses for transfer to a university engineering program
+    c. Setting a plan of study
+    d. Undergraduate research opportunities
+    e. Scholarship opportunities
+3. Engineering Skills
+    a. The engineering design process
+    b. Problem-solving methods
+    c. Critical thinking
+    d. Research
+    e. Design evaluation and analysis
+    f. Teamwork 
+    g. Project planning
+    h. Technical communication (writing and presentations)
+     i. Engineering drawings
+4. Professional Ethics
+     a. Standards of ethics
+     b. Case studies
+
+ 
+
+ 
+
+ 
+
+A. An Overview of the Engineering Profession
+1. Role of engineers in society
+2. Comparison of engineering, science, and technology
+3. History of engineering
+4. Branches of engineering
+5. Engineering functions
+6. Industries which employ engineers
+7. Job outlook for engineers
+B. The Engineering Career
+1. Academic success
+2. Engineering curriculum and educational pathways
+a. Determining required courses for transfer to a university engineering program
+b. Preparing for upper-division coursework
+c. Setting a transfer-preparation plan of study
+3. Career planning
+4. Engineering internships
+a. Finding engineering internships
+b. Preparing a resume 
+5. Modern engineering tools and practices
+C. Engineering Design
+1. The design process
+2. Problem solving methods
+3. Engineering fundamentals
+4. Case studies in engineering design
+5. Group design projects
+D. Project Management
+1. Engineering teams
+2. Defining tasks
+3. Organizing personnel
+4. Project oral presentations
+5. Project written documentation
+E. Professionalism and Engineering Ethics
+1. Professional engineering licenses
+2. Standards of ethics
+3. Case studies in engineering ethics
+4. Case studies in engineering failures
+5.  Diversity in Engineering
+
+Local Lab Content
+
+Lab activities will involve hands-on projects to support the above-listed lecture content. These activities may include:
+
+Labs devoted to certain engineering disciplines:
+
+Mechanical Engineering
+Electrical Engineering
+Computer Engineering
+Civil Engineering
+
+Labs devoted to using the Engineering Design Process, including, but not limited to:
+
+Robotics
+The Central California Engineering Design Challenge
+
+Preparing and analyzing resumes
+Mock Job Interviews
+
+Assignments
+Required Reading
+Reading from the textbook and participation in class discussions and presentations regarding the material
+Required Writing
+Research report on the Grand Challenges of Engineering
+Other
+Critical Thinking:
+Methods of Evaluation/Grading
+Written Assignments Substantial writing assignments are NOT required (less than 25% of grade).
+WRITTEN ASSIGNMENTS
+Other
+Provide examples
+Research report on the Grand Challenges of Engineering
+READING ASSIGNMENTS
+Textbook
+Provide examples
+Read Sections 2.2 (The Engineering Design Process) and 2.3 (Case Study: Human-Powered Helicopter)
+Answer the following:
+State the eight steps of the engineering design process.  When possible, use your own words to make it more understandable.
+What were the requirements for a helicopter to win the Sikorsky Prize?
+Which component of the University of Maryland’s Human Powered Helicopter accounted for the largest portion of the weight?
+How close to winning the Sikorsky Prize did the University of Maryland team get?
+SKILL DEMONSTRATION
+Presentations
+Provide examples
+Short presentations based on textbook readings.
+Group presentations on a discipline of engineering.
+
+WORK EXPERIENCE
+EXAMS/QUIZZES
+OTHER
+Projects
+Provide examples
+Group design projects
+Research
+Provide examples
+Researching one of the Grand Challenges of Engineering
+Texts, Other Readings, and Materials:
+Credit, degree applicable course, textbooks are college level Yes
+Credit, non-degree applicable course No
+Noncredit course No
+APA Yes
+Textbooks
+Condition or
+Author Landis, Raymond
+Title Studying Engineering: A Road Map to a Rewarding Career
+Edition 5
+City
+Publisher Discovery Press
+Calendar Year 2019
+Texts and/or readings are classics or the most recent edition is over five years old. No
+Textbook Transfer Data (Admin Only)
+Condition
+Author Jensen, James
+Title A User's Guide to Engineering
+Edition ISBN: 9780136080541
+City
+Publisher Pearson
+Calendar Year 2021
+Texts and/or readings are classics or the most recent edition is over five years old. No
+Textbook Transfer Data (Admin Only)
+Condition
+Author Saeed Moaveni
+Title Engineering Fundamentals An Introduction to Engineering
+Edition 7
+City
+Publisher Cengage Learning
+Calendar Year 2022
+Texts and/or readings are classics or the most recent edition is over five years old. No
+Textbook Transfer Data (Admin Only)
+Manuals
+Periodicals
+Software
+Other Course Materials
+Grade Determination:
+Description/explanation: Based on the categories checked above, it is the recommendation of the department that the instructor's grading methods fall within the following departmental guidelines; however, the final method of grading is still at the discretion of the individual instructor. The instructor's syllabus must reflect the criteria by which the student's grade has been determined. (A minimum of five (5) grades must be recorded on the final roster.)
+
+If several methods to measure student achievement are used, indicate here the approximate weight or percentage each has in determining student final grades.
+
+
+
+50% Individual Assignments
+40% Group Projects and Lab Activities
+10% Final Exam
+
+Diversity, Equity & Inclusion
+Describe the approaches faculty may use to accommodate and engage diverse student bodies, advance equitable student outcomes, and promote the inclusion of all students. California Code of Regulations, Title 5 Section 55001.5
+In designing this engineering course, we prioritized creating an inclusive and equitable learning environment that respects and values the diverse backgrounds, perspectives, and learning needs of all students. Here’s how these principles were integrated into the course:
+
+Students can learn a lot from the instructor and from each other.  So, the class meetings are designed to be interactive, with students actively applying techniques and collaborating with the instructor and other students as they learn together about the field of engineering.
+
+Copies of the textbook are available for checkout from the library. This decision reflects our commitment to reducing financial barriers that can disproportionately affect students from underrepresented or economically disadvantaged backgrounds.
+
+We continuously assess and adapt the course to ensure it remains inclusive and equitable. Feedback from students is actively sought and incorporated into course revisions, ensuring that the course evolves in response to the needs and experiences of a diverse student body.
+
+By integrating these elements into the course design, we aim to create a learning environment that is not only inclusive and equitable but also actively anti-racist, recognizing and addressing the diverse needs of all students and promoting a culture of respect and understanding.
+Areas where these concepts are covered
+Methods of Instruction
+Assignments
+Reading Assignments
+Grading
+Low-Cost Textbooks

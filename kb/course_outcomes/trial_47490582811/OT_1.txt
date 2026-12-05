@@ -1,0 +1,199 @@
+Course Outline
+OT 1 - Computer Basics
+04/04/2024
+Term Effective: 2024 Fall Semester
+Course Control Number (CB00): CCC000102328
+CB03: Top Code: 051400 - Office Technology/Office Computer Applications
+CIP Code
+CB04 Course Credit Status D - Credit - Degree Applicable
+CB09: Sam Code: D - Possibly Occupational
+Discipline(s): Office Technology
+Formerly:
+Cross Listed Courses:
+CC Approval:
+02/22/24
+Board of Trustees:
+04/02/24
+Units & Hours
+Total Units: 1.50
+Lecture Units: 1.50
+Activity Units: 0.00
+Lab Units: 0.00
+Number of Weeks: 18
+Lecture Hours Per Week: 1.50
+Activity Hours Per Week: 0.00
+Lab Hours Per Week: 0.50
+Total In Class Contact Hours: 36.00
+Total Out of Class Contact Hours: 54.00
+Total Contact Hours: 90.00
+Number of Repeats for Credit: 0
+Grading Method: Pass/No Pass Option
+Open Entry/Open Exit: No
+Eligible for CPL: Yes
+Requisites
+Prerequisite: None
+
+
+Corequisite: None
+
+
+Limitation on Enrollment: None
+
+
+Advisory: None
+Course Content
+Course Description
+This course provides students with an introduction to basic computer skills for the office worker. It introduces computer hardware and software, including the use of a mouse and a keyboard, as well as an introduction to the windows operating system. Word processing and spreadsheet software will be introduced. Students will access the Internet and perform basic searches. This course is not open to students with credit in Information Systems 15 or 12. 
+Transfer / General Education
+Degree/Transfer Status B - Transferable to CSU only.
+C-ID # BSOT 105
+Objectives and Outcomes
+Course Objectives
+
+In the process of completing this course, students will:
+
+develop a basic understanding of computer hardware and software
+practice opening, modifying, and saving files
+complete lab assignments in Microsoft Word and Excel
+search the Internet for assigned research
+open and use an email account
+discover the history and explore the future of computer technology
+Student Learning Outcomes
+Upon successful completion of the course, students will be able to:
+
+differentiate between hardware and software and proficiently use Windows operating system to access applications
+proficiently use a word processing application to edit and/or create a document
+proficiently use a spreadsheet application to edit and/or create a spreadsheet
+navigate and utilize the Internet for research, manage, and use email for professional communication, including composing, formatting, and sending professional emails
+Methods of Instruction
+May include but not limited to
+Lecture
+Lab
+Demonstrations
+Discussion
+Guided Practice
+Media/Audiovisual
+Other No
+Other Methods
+Lecture Content
+
+A. The system unit
+
+B. Application software
+
+1. Word processing
+2. Spreadsheet
+
+C. System software
+
+D. Input and output methods and devices
+
+E. Secondary storage methods and devices
+
+F. Introduction to connectivity
+
+G. Internet and Email
+
+H. Historical and future computer technology
+
+Local Lab Content
+
+I . Computer Basics
+A. Define computer and identify the four basic computing functions
+B. Identify the different types of computers
+C. Describe hardware devices and their uses
+D . Identify types of software and their uses
+E. Identify save computing practices
+F. The past and future
+I I . Microsoft Word
+A. Create a new document and insert text
+B. Insert and format graphics
+C. Insert and modify text boxes and shapes
+D . Preview and print a document
+E. Change document and paragraph layout
+F. Create and modify lists
+G . Set and modify tab stops
+H. Insert a SmartArt graphic
+I I I . Microsoft Excel
+A. Create, save, and navigate an Excel workbook
+B. Enter data in a worksheet
+C. Construct and copy formulas and use the SUM function
+D . Format cells with merge & center and cell styles
+E. Chart data to create a column chart and insert Sparklines
+F. Print, display formulas, and close Excel
+G . Check spelling in a worksheet
+H. Enter data by range
+I . Construct formulas for mathematical operations
+J . Edit values in a worksheet
+K. Format a worksheet
+IV. Internet Explorer
+A. Start Internet Explorer and identify screen elements
+B. Navigate the internet
+C. Create and manage favorites
+D . Search the internet
+E. Save and print web pages
+V. Email
+A. Explore the email application window
+B. Inbox, outbox, sent items
+C. To, CC, subject, threads
+D . Formatting professional email messages
+
+Assignments
+Required Reading
+Required Writing
+Other
+Critical Thinking:
+Methods of Evaluation/Grading
+Written Assignments
+WRITTEN ASSIGNMENTS
+READING ASSIGNMENTS
+Other
+Provide examples
+Textbook reading as assigned.
+SKILL DEMONSTRATION
+Other
+Provide examples
+Open a document in Word.
+Edit the document.
+Save the document in a different location.
+WORK EXPERIENCE
+EXAMS/QUIZZES
+OTHER
+Texts, Other Readings, and Materials:
+Credit, degree applicable course, textbooks are college level Yes
+Credit, non-degree applicable course No
+Noncredit course No
+APA Yes
+Textbooks
+Condition
+Author O'Leary, Timothy, & O'Leary, Linda, & O'Leary, Daniel
+Title Computing Essentials 2023: Making IT Work For You
+Edition
+City New York
+Publisher McGraw-Hill
+Calendar Year 2023
+Texts and/or readings are classics or the most recent edition is over five years old. No
+Textbook Transfer Data (Admin Only)
+Manuals
+Periodicals
+Software
+Other Course Materials
+Grade Determination:
+Description/explanation: Based on the categories checked above, it is the recommendation of the department that the instructor's grading methods fall within the following departmental guidelines; however, the final method of grading is still at the discretion of the individual instructor. The instructor's syllabus must reflect the criteria by which the student's grade has been determined. (A minimum of five (5) grades must be recorded on the final roster.)
+
+If several methods to measure student achievement are used, indicate here the approximate weight or percentage each has in determining student final grades.
+
+
+
+40% Project(s)
+50% Exams
+10% Homework
+
+Diversity, Equity & Inclusion
+Describe the approaches faculty may use to accommodate and engage diverse student bodies, advance equitable student outcomes, and promote the inclusion of all students. California Code of Regulations, Title 5 Section 55001.5
+Diverse student learning needs are considered and addressed throughout the duration of the course. Materials and classroom activities are inclusive and respectful of diversity: socioeconomic status, gender identity, sexuality, disability, age, ethnicity, race, nationality, religion, and culture.
+Areas where these concepts are covered
+Methods of Instruction
+Assignments
+Grading
+Low-Cost Textbooks

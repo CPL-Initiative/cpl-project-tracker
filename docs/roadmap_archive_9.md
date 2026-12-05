@@ -177,3 +177,30 @@ serves `kb/status/mq_view.json`. **FINDING** `f-mq-sections-still-19th-s719` (in
 ## Moved from docs/INDEX.md Update history (S775 checkpoint)
 
 - 2026-12-03 (S766 SkyQuoll, Sam's plain session, full checkpoint): #4097, #4098 (Priority List three-pillar marks, the Kinesiology doubt page), #4099 (SkyView's college filter) merged; 7 `kb_curation` rows (`sam-rulings-s766@bot`); open #4094, #4096, #4100, #4101, #4102; lanes compacted into the new `roadmap_archive_9`; handoff 767 (SkyNumbat).
+
+## Moved from lanes/cer-procedures.md (S776 checkpoint, 2026-12-05)
+
+## The Credentials area cleanup (S766, 2026-12-02; COBIx's audit on main 24fa1204)
+
+- **Issuer key (catalog) and issuer links (S766):** `issuer_key` merges only the pairs in `kb/reference/issuer_key_merges.json`; `kb/_check_credential_links.py` flags, never deletes. Verbatim in `docs/exhibit_canonicalization_lessons_archive.md`, *Moved from the lane (S774 checkpoint)*.
+- **Industry/CER join check:** `kb/reference/industry_cer_join_check.json`, keyed by issuer and name (never ITC id): 16 in_map, 8 related (out of MAP, off the `not_in_map_shares_cer_title` flag), 8 person (hunt row `hunt-credentials-x1-review`).
+- **Retired keys:** the 23 `kb/credentials.json` keys no unified title maps to moved to `kb/credentials_retired.json` (records intact; 16 carry map@rccd.edu reviews). `kb/credential_review_overlay.json` and `kb/unclassified_assignments.json` still name some; untouched.
+- **Sierra ghosts:** plan `kb/receipts/chatbox_ghost_delete_2026-12-03T00-41-15Z` (89 ghosts, 84 aliased, 5 not); the apply (confirm_count=89, allow_unaliased=false) waits on COBIx's read of the plan. Hunt rows `hunt-credentials-*` (8) sit in `kb/reference/area_hunt_seeds.json`.
+
+**LIVE (S679, #3477 `ed6b1162`):** `scripts/daily_build.sh` runs `kb/_apply_left_map.py --live --apply` nightly before
+the reference bake; it writes repo files only (`kb/unified_titles.json`, and a `kb/receipts/left_map_apply_<stamp>.json`
+carrying `before_left_map`), and a failure keeps yesterday's links and turns the run red after the push. The newest
+decision per title is in force; undo is a newer `keep` row, never a `git revert`. Each undecided leftover row also
+offers Rename and Combine on its canonical title. **DECIDED (the S679 conductor):** Move and Remove only on a title
+nothing uses; a used title takes Keep, Rename or Combine, and the apply holds a saved Move on a used title.
+**DECIDED (the S679 conductor, the third-round redesign):** every fold goes through one choke point (`foldWrite` for a
+single fold, `foldGate` for a save that folds many, both reading `foldLanding` along `listChainPath`); it fails
+closed while the CPL types are unread, keys the second press per surface and pair, and logs an override as a
+`cpl_type_group_override` row. The build detail as it stood: `docs/exhibit_canonicalization_lessons_archive.md`,
+*Moved from the lane (S679 checkpoint)*. Tests `tests/exhibits_list_left.test.js`, `tests/left_map_build_test.py`.
+
+**LIVE (#4185), batch 1:** issuer families ICC to CBIT and IAI to CRIM in `kb/reference/issuer_family_subject.json` (15 credentials). IBEW and the Iron Workers were tried and removed: colleges credit their lineman, wireman and Level titles to CNST, HVAC and WEXP courses, so a family would hold those titles for a person. **LIVE (#4200, S775): the fill resolves folded disciplines.** `kb/_exhibit_subject_fill.py`'s `Reference` resolves a discipline through `kb/_alias_canon.py`'s `alternate_to_canonical()` when the CSR does not key it: the subject map (`kb/reference/subject_discipline_map.json`) names official MQ disciplines, folded alternates among them (Theater Arts, Physical Education, Dietetics/Nutritional Science; 26 codes), while the CSR keys the canonicals (Drama/Theater Arts, Kinesiology, Nutritional Science/Dietetics; `kb/discipline_aliases.json`, Sam 2026-09-08). Offline plan: 4 more fills (Introduction to Dramatic Arts, Musical Theater Workshop 1 and Theatre Arts to THTR; Rotations in Supervised Practice, Level A to FDNT), no existing fill moved. Guard: `tests/exhibit_subject_fill_test.py` "Fitness Folded". **Batch 2 finding (S775):** of the 368 worklist titles left, 349 have no signal (no college course credited and no issuer family), and no issuer family fits the rest: UA Journeyperson votes HVAC 24 against PLMB 22 (as IBEW does), and DANTES/DSST, NCCER and IBO span disciplines. Batch 2 was the rule fix above, not a family.
+
+## Moved from docs/INDEX.md Update history (S776 checkpoint)
+
+- 2026-12-03 (S767 SkyNumbat, checkpointed by S768 SkyBilby, light): #4108 (the false Citrus copies of College of the Desert courses) and #4105 (SkyView batch 1) merged; S766's checkpoint #4103 carried with COBIx's nine items fixed (the re-mint hold as a hunt row, the 4:23 PM attribution, the memory dump, S766's rulings in `sam_rulings.md`); handoff 768.

@@ -1,3 +1,4 @@
-catalog=long_beach_city
-parts=4
-run=2026-12-04T06:35Z S773n Long Beach City full read: trial 47111209599 parsed 12 of 12 pages
+index=kb/course_outline_index/index_47301412578.json
+slugs=reedley
+trial=12
+run=2026-12-05T06:47Z S776n Reedley trial: index 47301412578 names 722 of its 748 wanted course codes; host unproven, 12 pages first

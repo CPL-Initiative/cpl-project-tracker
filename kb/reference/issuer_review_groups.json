@@ -17,8 +17,8 @@
     "Legal Nurse Consultant Certified"
    ],
    "ids": [
-    "ITC2753",
-    "ITC2754"
+    "ITC2750",
+    "ITC2751"
    ]
   }
  ],
@@ -28,7 +28,7 @@
    "name": "Administrative Medical Assistant",
    "rows": [
     {
-     "id": "ITC3042",
+     "id": "ITC3039",
      "issuer": "American Education",
      "sources": [
       "Credential Engine"
@@ -36,7 +36,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC3044",
+     "id": "ITC3041",
      "issuer": "American Education Certification Association",
      "sources": [
       "CareerOneStop"
@@ -49,7 +49,7 @@
    "name": "Advanced Certified Engineer",
    "rows": [
     {
-     "id": "ITC6701",
+     "id": "ITC6697",
      "issuer": "The SCO Group",
      "sources": [
       "CareerOneStop"
@@ -57,7 +57,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6892",
+     "id": "ITC6888",
      "issuer": "Xinuos",
      "sources": [
       "CareerOneStop"
@@ -70,7 +70,7 @@
    "name": "Advanced Certified Pharmacy Technician",
    "rows": [
     {
-     "id": "ITC3776",
+     "id": "ITC3773",
      "issuer": "National Pharmacy Technician Association",
      "sources": [
       "CareerOneStop"
@@ -78,7 +78,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC3816",
+     "id": "ITC3813",
      "issuer": "Pharmacy Technician Certification Board",
      "sources": [
       "CareerOneStop"
@@ -91,7 +91,7 @@
    "name": "Andrology Laboratory Scientist",
    "rows": [
     {
-     "id": "ITC2639",
+     "id": "ITC2636",
      "issuer": "AAB - Board of Registry",
      "sources": [
       "CareerOneStop"
@@ -99,7 +99,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC2729",
+     "id": "ITC2726",
      "issuer": "American Association of Bioanalysts",
      "sources": [
       "CareerOneStop"
@@ -112,7 +112,7 @@
    "name": "Associate Certified Entomologist (ACE)",
    "rows": [
     {
-     "id": "ITC5426",
+     "id": "ITC5422",
      "issuer": "Entomological Society of America (ESA)",
      "sources": [
       "Credential Engine"
@@ -120,7 +120,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC5427",
+     "id": "ITC5423",
      "issuer": "Entomological Society of America Certification Corporation",
      "sources": [
       "CareerOneStop"
@@ -133,7 +133,70 @@
    "name": "Avid Certified Operator: Pro Tools | Music",
    "rows": [
     {
-     "id": "ITC2206",
+     "id": "ITC2203",
+     "issuer": "Avid Technology, Inc.",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC4757",
+     "issuer": "Avid",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Avid Certified Support Representative: Avid VENUE | S6L",
+   "rows": [
+    {
+     "id": "ITC2208",
+     "issuer": "Avid Technology, Inc.",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC4758",
+     "issuer": "Avid",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Avid Certified Support Representative: MediaCentral | Asset Management",
+   "rows": [
+    {
+     "id": "ITC2214",
+     "issuer": "Avid Technology, Inc.",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC4759",
+     "issuer": "Avid",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Avid Certified Support Representative: Pro Tools",
+   "rows": [
+    {
+     "id": "ITC2215",
      "issuer": "Avid Technology, Inc.",
      "sources": [
       "CareerOneStop"
@@ -151,10 +214,10 @@
    ]
   },
   {
-   "name": "Avid Certified Support Representative: Avid VENUE | S6L",
+   "name": "Avid Certified System Administrator: Avid NEXIS",
    "rows": [
     {
-     "id": "ITC2211",
+     "id": "ITC2216",
      "issuer": "Avid Technology, Inc.",
      "sources": [
       "CareerOneStop"
@@ -172,10 +235,10 @@
    ]
   },
   {
-   "name": "Avid Certified Support Representative: MediaCentral | Asset Management",
+   "name": "Avid Certified System Administrator: MediaCentral",
    "rows": [
     {
-     "id": "ITC2217",
+     "id": "ITC2218",
      "issuer": "Avid Technology, Inc.",
      "sources": [
       "CareerOneStop"
@@ -193,10 +256,10 @@
    ]
   },
   {
-   "name": "Avid Certified Support Representative: Pro Tools",
+   "name": "Avid Certified User: Avid VENUE | S6L",
    "rows": [
     {
-     "id": "ITC2218",
+     "id": "ITC2220",
      "issuer": "Avid Technology, Inc.",
      "sources": [
       "CareerOneStop"
@@ -214,10 +277,10 @@
    ]
   },
   {
-   "name": "Avid Certified System Administrator: Avid NEXIS",
+   "name": "Avid Certified User: Sibelius",
    "rows": [
     {
-     "id": "ITC2219",
+     "id": "ITC2225",
      "issuer": "Avid Technology, Inc.",
      "sources": [
       "CareerOneStop"
@@ -235,10 +298,10 @@
    ]
   },
   {
-   "name": "Avid Certified System Administrator: MediaCentral",
+   "name": "Avid Certified User: iNEWS",
    "rows": [
     {
-     "id": "ITC2221",
+     "id": "ITC2227",
      "issuer": "Avid Technology, Inc.",
      "sources": [
       "CareerOneStop"
@@ -256,73 +319,10 @@
    ]
   },
   {
-   "name": "Avid Certified User: Avid VENUE | S6L",
-   "rows": [
-    {
-     "id": "ITC2223",
-     "issuer": "Avid Technology, Inc.",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC4766",
-     "issuer": "Avid",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Avid Certified User: Sibelius",
-   "rows": [
-    {
-     "id": "ITC2228",
-     "issuer": "Avid Technology, Inc.",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC4767",
-     "issuer": "Avid",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Avid Certified User: iNEWS",
-   "rows": [
-    {
-     "id": "ITC2230",
-     "issuer": "Avid Technology, Inc.",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC4768",
-     "issuer": "Avid",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
    "name": "Birth Doula Certification",
    "rows": [
     {
-     "id": "ITC2144",
+     "id": "ITC2141",
      "issuer": "International Childbirth Education Association",
      "sources": [
       "CareerOneStop"
@@ -330,7 +330,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC5298",
+     "id": "ITC5294",
      "issuer": "DONA International",
      "sources": [
       "CareerOneStop"
@@ -338,7 +338,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC5300",
+     "id": "ITC5296",
      "issuer": "DONA International Birth Doula",
      "sources": [
       "Credential Engine"
@@ -351,7 +351,7 @@
    "name": "Bloodborne Pathogen Prevention Certification",
    "rows": [
     {
-     "id": "ITC2059",
+     "id": "ITC2056",
      "issuer": "American Education",
      "sources": [
       "Credential Engine"
@@ -359,7 +359,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC2060",
+     "id": "ITC2057",
      "issuer": "American Education Certification Association",
      "sources": [
       "CareerOneStop"
@@ -372,7 +372,7 @@
    "name": "Board Certification in Family Law Trial Law",
    "rows": [
     {
-     "id": "ITC6184",
+     "id": "ITC6180",
      "issuer": "National Board of Trial Advocacy",
      "sources": [
       "CareerOneStop"
@@ -380,7 +380,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6186",
+     "id": "ITC6182",
      "issuer": "National Board of Trial Advocacy Board",
      "sources": [
       "Credential Engine"
@@ -393,7 +393,7 @@
    "name": "Boom Truck Crane",
    "rows": [
     {
-     "id": "ITC1398",
+     "id": "ITC1395",
      "issuer": "National Center for Construction Education and Research",
      "sources": [
       "CareerOneStop"
@@ -401,7 +401,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC2334",
+     "id": "ITC2331",
      "issuer": "Operating Engineers Certification Program",
      "sources": [
       "CareerOneStop"
@@ -414,7 +414,7 @@
    "name": "Building Commissioning Professional Certification",
    "rows": [
     {
-     "id": "ITC2178",
+     "id": "ITC2175",
      "issuer": "American Society of Heating, Refrigerating and Air-Conditioning Engineers",
      "sources": [
       "CareerOneStop"
@@ -422,7 +422,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC4389",
+     "id": "ITC4386",
      "issuer": "ASHRAE",
      "sources": [
       "CareerOneStop"
@@ -435,7 +435,7 @@
    "name": "C-101 Certified Industry 4.0 Associate I - Basic Operations",
    "rows": [
     {
-     "id": "ITC2578",
+     "id": "ITC2575",
      "issuer": "SACA",
      "sources": [
       "Credential Engine"
@@ -443,7 +443,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC2605",
+     "id": "ITC2602",
      "issuer": "Smart Automation",
      "sources": [
       "Credential Engine"
@@ -456,7 +456,7 @@
    "name": "CEDIA Electronic Systems Certified Designer",
    "rows": [
     {
-     "id": "ITC4867",
+     "id": "ITC4864",
      "issuer": "CEDIA",
      "sources": [
       "Credential Engine"
@@ -464,7 +464,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC7470",
+     "id": "ITC7466",
      "issuer": "Custom Electronic Design and Installation Association",
      "sources": [
       "CareerOneStop"
@@ -477,8 +477,29 @@
    "name": "Certification in Critical Care Medicine",
    "rows": [
     {
-     "id": "ITC3123",
+     "id": "ITC3120",
      "issuer": "American Osteopathic Board of Anesthesiology",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC3140",
+     "issuer": "American Osteopathic Board of Internal Medicine",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Certification in Geriatric Medicine",
+   "rows": [
+    {
+     "id": "ITC3131",
+     "issuer": "American Osteopathic Board of Family Physicians",
      "sources": [
       "CareerOneStop"
      ],
@@ -495,31 +516,10 @@
    ]
   },
   {
-   "name": "Certification in Geriatric Medicine",
-   "rows": [
-    {
-     "id": "ITC3134",
-     "issuer": "American Osteopathic Board of Family Physicians",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC3146",
-     "issuer": "American Osteopathic Board of Internal Medicine",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
    "name": "Certification in Hospice and Palliative Medicine",
    "rows": [
     {
-     "id": "ITC2979",
+     "id": "ITC2976",
      "issuer": "American Board of Psychiatry and Neurology (ABPN)",
      "sources": [
       "CareerOneStop",
@@ -528,7 +528,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC3148",
+     "id": "ITC3145",
      "issuer": "American Osteopathic Board of Internal Medicine",
      "sources": [
       "CareerOneStop"
@@ -541,7 +541,7 @@
    "name": "Certification in Neurology",
    "rows": [
     {
-     "id": "ITC2980",
+     "id": "ITC2977",
      "issuer": "American Board of Psychiatry and Neurology (ABPN)",
      "sources": [
       "CareerOneStop",
@@ -550,7 +550,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC3159",
+     "id": "ITC3156",
      "issuer": "American Osteopathic Board of Neurology and Psychiatry",
      "sources": [
       "CareerOneStop"
@@ -563,7 +563,7 @@
    "name": "Certification in Orthopedic Manual Therapy",
    "rows": [
     {
-     "id": "ITC3566",
+     "id": "ITC3563",
      "issuer": "International Academy of Orthopedic Medicine (IAOM)",
      "sources": [
       "Credential Engine"
@@ -571,7 +571,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC3567",
+     "id": "ITC3564",
      "issuer": "International Academy of Orthopedic Medicine - US",
      "sources": [
       "CareerOneStop"
@@ -584,7 +584,7 @@
    "name": "Certification in Physical Medicine & Rehabilitation",
    "rows": [
     {
-     "id": "ITC2920",
+     "id": "ITC2917",
      "issuer": "American Board of Physical Medicine & Rehabilitation",
      "sources": [
       "CareerOneStop"
@@ -592,7 +592,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC3186",
+     "id": "ITC3183",
      "issuer": "American Osteopathic Board of Physical Medicine and Rehabilitation",
      "sources": [
       "CareerOneStop"
@@ -605,7 +605,7 @@
    "name": "Certification in Sleep Medicine",
    "rows": [
     {
-     "id": "ITC2988",
+     "id": "ITC2985",
      "issuer": "American Board of Psychiatry and Neurology, Inc.",
      "sources": [
       "CareerOneStop"
@@ -613,7 +613,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC3135",
+     "id": "ITC3132",
      "issuer": "American Osteopathic Board of Family Physicians",
      "sources": [
       "CareerOneStop"
@@ -626,7 +626,7 @@
    "name": "Certification in Sports Medicine",
    "rows": [
     {
-     "id": "ITC3121",
+     "id": "ITC3118",
      "issuer": "American Osteopathic Academy of Sports Medicine",
      "sources": [
       "CareerOneStop"
@@ -634,7 +634,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC3136",
+     "id": "ITC3133",
      "issuer": "American Osteopathic Board of Family Physicians",
      "sources": [
       "CareerOneStop"
@@ -647,7 +647,7 @@
    "name": "Certification of Achievement-Alliance Management",
    "rows": [
     {
-     "id": "ITC4747",
+     "id": "ITC4744",
      "issuer": "Association of Strategic Alliance Professionals",
      "sources": [
       "CareerOneStop"
@@ -655,7 +655,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC7261",
+     "id": "ITC7257",
      "issuer": "Association of Social Work Boards (ASWB)",
      "sources": [
       "Credential Engine"
@@ -668,7 +668,7 @@
    "name": "Certified Additive Manufacturing Fundamentals",
    "rows": [
     {
-     "id": "ITC2371",
+     "id": "ITC2368",
      "issuer": "Society of Manufacturing Engineers",
      "sources": [
       "CareerOneStop"
@@ -676,7 +676,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6544",
+     "id": "ITC6540",
      "issuer": "SME",
      "sources": [
       "Credential Engine"
@@ -689,7 +689,7 @@
    "name": "Certified Additive Manufacturing Technician",
    "rows": [
     {
-     "id": "ITC2372",
+     "id": "ITC2369",
      "issuer": "Society of Manufacturing Engineers",
      "sources": [
       "CareerOneStop"
@@ -697,7 +697,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6545",
+     "id": "ITC6541",
      "issuer": "SME",
      "sources": [
       "Credential Engine"
@@ -710,7 +710,7 @@
    "name": "Certified Ambulatory Perianesthesia Nurse",
    "rows": [
     {
-     "id": "ITC2917",
+     "id": "ITC2914",
      "issuer": "American Board of Perianesthesia Nursing",
      "sources": [
       "Credential Engine"
@@ -718,7 +718,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC2918",
+     "id": "ITC2915",
      "issuer": "American Board of Perianesthesia Nursing Certification, Inc.",
      "sources": [
       "CareerOneStop"
@@ -731,7 +731,7 @@
    "name": "Certified Anti-Money Laundering Specialist",
    "rows": [
     {
-     "id": "ITC0582",
+     "id": "ITC0580",
      "issuer": "Conference of State Bank Supervisors",
      "sources": [
       "CareerOneStop"
@@ -739,7 +739,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC4717",
+     "id": "ITC4714",
      "issuer": "Association of Certified Anti-Money Laundering Specialists",
      "sources": [
       "CareerOneStop"
@@ -752,7 +752,7 @@
    "name": "Certified Associate Constructor",
    "rows": [
     {
-     "id": "ITC4600",
+     "id": "ITC4597",
      "issuer": "American Institute of Constructors",
      "sources": [
       "CareerOneStop"
@@ -760,7 +760,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC4602",
+     "id": "ITC4599",
      "issuer": "American Institute of Constructors Constructor Certification Commission",
      "sources": [
       "CareerOneStop"
@@ -773,7 +773,7 @@
    "name": "Certified Aviation Manager",
    "rows": [
     {
-     "id": "ITC7436",
+     "id": "ITC7432",
      "issuer": "National Business Aviation Association",
      "sources": [
       "CareerOneStop"
@@ -781,7 +781,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC7437",
+     "id": "ITC7433",
      "issuer": "National Business Aviation Association (NBAA) NBAA's",
      "sources": [
       "Credential Engine"
@@ -794,7 +794,7 @@
    "name": "Certified BMC Professional",
    "rows": [
     {
-     "id": "ITC4773",
+     "id": "ITC4770",
      "issuer": "BMC Software, Inc",
      "sources": [
       "Credential Engine"
@@ -802,7 +802,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC4778",
+     "id": "ITC4775",
      "issuer": "BMC Software, Inc.",
      "sources": [
       "CareerOneStop"
@@ -815,7 +815,7 @@
    "name": "Certified Bearing Specialist",
    "rows": [
     {
-     "id": "ITC4783",
+     "id": "ITC4780",
      "issuer": "Bearing Specialists Association",
      "sources": [
       "CareerOneStop"
@@ -823,7 +823,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC4784",
+     "id": "ITC4781",
      "issuer": "Bearing Specialists Association BSA's",
      "sources": [
       "Credential Engine"
@@ -836,7 +836,7 @@
    "name": "Certified Brain Injury Specialist",
    "rows": [
     {
-     "id": "ITC4356",
+     "id": "ITC4353",
      "issuer": "&#8203;Academy of Certified Brain Injury Specialists",
      "sources": [
       "CareerOneStop"
@@ -844,7 +844,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC4405",
+     "id": "ITC4402",
      "issuer": "Academy of",
      "sources": [
       "Credential Engine"
@@ -857,7 +857,7 @@
    "name": "Certified Brand Manager",
    "rows": [
     {
-     "id": "ITC0530",
+     "id": "ITC0528",
      "issuer": "Association of International Product Marketing Managers (AIPMM)",
      "sources": [
       "Credential Engine"
@@ -865,7 +865,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC0532",
+     "id": "ITC0530",
      "issuer": "Association of International Product Marketing and Management",
      "sources": [
       "CareerOneStop"
@@ -878,7 +878,7 @@
    "name": "Certified Breakfast Attendant",
    "rows": [
     {
-     "id": "ITC2068",
+     "id": "ITC2065",
      "issuer": "American Hotel & Lodging Educational Institute",
      "sources": [
       "Credential Engine"
@@ -886,7 +886,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC2072",
+     "id": "ITC2069",
      "issuer": "American Hotel and Lodging Association Educational Institute",
      "sources": [
       "CareerOneStop"
@@ -899,7 +899,7 @@
    "name": "Certified Cement Physical Tester",
    "rows": [
     {
-     "id": "ITC4521",
+     "id": "ITC4518",
      "issuer": "American Concrete Institute (ACI)",
      "sources": [
       "Credential Engine"
@@ -907,7 +907,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC4530",
+     "id": "ITC4527",
      "issuer": "American Concrete Institute International",
      "sources": [
       "CareerOneStop"
@@ -920,7 +920,7 @@
    "name": "Certified Clinical Medical Assistant",
    "rows": [
     {
-     "id": "ITC3356",
+     "id": "ITC3353",
      "issuer": "Bell-Brown Medical Institute",
      "sources": [
       "Credential Engine"
@@ -928,7 +928,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC3771",
+     "id": "ITC3768",
      "issuer": "National Performance Specialists",
      "sources": [
       "CareerOneStop"
@@ -941,7 +941,7 @@
    "name": "Certified Clinical Transplant Coordinator",
    "rows": [
     {
-     "id": "ITC4480",
+     "id": "ITC4477",
      "issuer": "American Board for Transplant",
      "sources": [
       "Credential Engine"
@@ -949,7 +949,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC4481",
+     "id": "ITC4478",
      "issuer": "American Board for Transplant Certification",
      "sources": [
       "CareerOneStop"
@@ -962,7 +962,7 @@
    "name": "Certified Clinical Transplant Nurse",
    "rows": [
     {
-     "id": "ITC2775",
+     "id": "ITC2772",
      "issuer": "American Board for Transplant Certification",
      "sources": [
       "CareerOneStop"
@@ -970,7 +970,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC3807",
+     "id": "ITC3804",
      "issuer": "Organization for Transplant Professionals",
      "sources": [
       "CareerOneStop"
@@ -983,7 +983,7 @@
    "name": "Certified Community Transit Supervisor",
    "rows": [
     {
-     "id": "ITC0576",
+     "id": "ITC0574",
      "issuer": "Community Transportation Association (CTAA)",
      "sources": [
       "Credential Engine"
@@ -991,7 +991,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC0578",
+     "id": "ITC0576",
      "issuer": "Community Transportation Association of America",
      "sources": [
       "CareerOneStop"
@@ -1004,7 +1004,7 @@
    "name": "Certified Continence Care Nurse",
    "rows": [
     {
-     "id": "ITC3885",
+     "id": "ITC3882",
      "issuer": "Wound, Ostomy, Continence Nursing Certification Board",
      "sources": [
       "CareerOneStop"
@@ -1012,7 +1012,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC3896",
+     "id": "ITC3893",
      "issuer": "Wound, Ostomy, and Continence Nurses Certification Board (WOCNCB)",
      "sources": [
       "Credential Engine"
@@ -1025,7 +1025,7 @@
    "name": "Certified Data Scientist - Associate/Practitioner",
    "rows": [
     {
-     "id": "ITC1995",
+     "id": "ITC1992",
      "issuer": "ICCP",
      "sources": [
       "CareerOneStop"
@@ -1033,7 +1033,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC5598",
+     "id": "ITC5594",
      "issuer": "Institute for",
      "sources": [
       "Credential Engine"
@@ -1046,7 +1046,7 @@
    "name": "Certified Defense All-Source Analysis",
    "rows": [
     {
-     "id": "ITC5315",
+     "id": "ITC5311",
      "issuer": "Defense Intelligence Agency PMO",
      "sources": [
       "CareerOneStop"
@@ -1054,7 +1054,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6730",
+     "id": "ITC6726",
      "issuer": "Under Secretary of Defense for Intelligence",
      "sources": [
       "CareerOneStop"
@@ -1067,7 +1067,7 @@
    "name": "Certified Dental Technician - Ceramics",
    "rows": [
     {
-     "id": "ITC3676",
+     "id": "ITC3673",
      "issuer": "National Board for",
      "sources": [
       "Credential Engine"
@@ -1075,7 +1075,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC3678",
+     "id": "ITC3675",
      "issuer": "National Board for Certification in Dental Laboratory Technology",
      "sources": [
       "CareerOneStop"
@@ -1088,7 +1088,7 @@
    "name": "Certified Dialysis - Licensed Vocational Nurse",
    "rows": [
     {
-     "id": "ITC3787",
+     "id": "ITC3784",
      "issuer": "Nephrology Nursing",
      "sources": [
       "Credential Engine"
@@ -1096,7 +1096,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC3791",
+     "id": "ITC3788",
      "issuer": "Nephrology Nursing Certification Commission",
      "sources": [
       "CareerOneStop"
@@ -1109,7 +1109,7 @@
    "name": "Certified Dietary Manager",
    "rows": [
     {
-     "id": "ITC1542",
+     "id": "ITC1539",
      "issuer": "Association of Nutrition and Food Service Professionals",
      "sources": [
       "CareerOneStop"
@@ -1117,7 +1117,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC5143",
+     "id": "ITC5139",
      "issuer": "Certifying Board for Dietary Managers",
      "sources": [
       "CareerOneStop",
@@ -1131,7 +1131,7 @@
    "name": "Certified E-Commerce Consultant",
    "rows": [
     {
-     "id": "ITC0466",
+     "id": "ITC0464",
      "issuer": "American Academy of Financial Management",
      "sources": [
       "CareerOneStop"
@@ -1139,7 +1139,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC5604",
+     "id": "ITC5600",
      "issuer": "Institute of Certified E-Commerce Consultants",
      "sources": [
       "CareerOneStop"
@@ -1152,7 +1152,691 @@
    "name": "Certified EKG Technician",
    "rows": [
     {
+     "id": "ITC3609",
+     "issuer": "MedCA Certifications",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC3769",
+     "issuer": "National Performance Specialists",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Certified Electronics Systems Associate",
+   "rows": [
+    {
+     "id": "ITC2247",
+     "issuer": "International Society of Certified Electronics Technicians",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC5923",
+     "issuer": "International Society of",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Certified Emergency Nurse",
+   "rows": [
+    {
+     "id": "ITC3360",
+     "issuer": "Board of",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC3361",
+     "issuer": "Board of Certification for Emergency Nursing",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Certified Examinations Manager",
+   "rows": [
+    {
+     "id": "ITC0588",
+     "issuer": "Conference of State Bank Supervisors",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC0603",
+     "issuer": "Conference of State Bank Supervisors Objectives:",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Certified Financial Planner",
+   "rows": [
+    {
+     "id": "ITC0570",
+     "issuer": "Certified Financial Planner Board of Standards, Inc.",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC0624",
+     "issuer": "Financial Planning Standards Board Ltd",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Certified Forensic Interviewer",
+   "rows": [
+    {
+     "id": "ITC3664",
+     "issuer": "National Association of Forensic Counselors (NAFC)",
+     "sources": [
+      "CareerOneStop",
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC5676",
+     "issuer": "International Association of Interviewers",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Certified GeoExchange Designer",
+   "rows": [
+    {
+     "id": "ITC4217",
+     "issuer": "Association of Energy Engineers",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC5893",
+     "issuer": "International Ground Source Heat Pump Association",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Certified Group Exercise Instructor",
+   "rows": [
+    {
+     "id": "ITC6996",
+     "issuer": "American College of Sports Medicine",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC7141",
+     "issuer": "National Council for Certified Personal Trainers",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC7176",
+     "issuer": "World Instructor Training Schools",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Certified Group Fitness Instructor",
+   "rows": [
+    {
+     "id": "ITC7041",
+     "issuer": "Athletics and Fitness Association of America",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC7121",
+     "issuer": "National Academy of Sports Medicine",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Certified HVAC Designer",
+   "rows": [
+    {
+     "id": "ITC4020",
+     "issuer": "ASHRAE",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC4027",
+     "issuer": "American Society of Heating, Refrigerating and Air-Conditioning Engineers",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Certified Hemodialysis Technician",
+   "rows": [
+    {
+     "id": "ITC3375",
+     "issuer": "Board of Nephrology Examiners Technology Nursing (BONENT)",
+     "sources": [
+      "CareerOneStop",
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC3428",
+     "issuer": "California Department of Public Health",
+     "sources": [
+      "Credential Engine (California licenses)"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Certified Hospice and Palliative Licensed Nurse",
+   "rows": [
+    {
+     "id": "ITC3549",
+     "issuer": "Hospice and Palliative Nurses Association",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC3763",
+     "issuer": "National Hospice and Palliative Nurses Association (HPNA)",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Certified Indoor Cycling Instructor",
+   "rows": [
+    {
+     "id": "ITC6239",
+     "issuer": "National Council for Certified Personal Trainers",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC7101",
+     "issuer": "International Sports Sciences Association",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Certified Installer",
+   "rows": [
+    {
+     "id": "ITC4351",
+     "issuer": "Water Quality Association",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC6471",
+     "issuer": "Polymeric Exterior Products Association",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Certified International Project Manager",
+   "rows": [
+    {
+     "id": "ITC0480",
+     "issuer": "American Academy of Project Management",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC5601",
+     "issuer": "Institute of Certified E-Commerce Consultants",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Certified International Trade Professional",
+   "rows": [
+    {
+     "id": "ITC5952",
+     "issuer": "International Trade",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC5959",
+     "issuer": "International Trade Certification",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Certified Jail Officer",
+   "rows": [
+    {
+     "id": "ITC3985",
+     "issuer": "National Sheriffs' Association (NSA)",
+     "sources": [
+      "CareerOneStop",
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC4604",
+     "issuer": "American Jail Association",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Certified Kitchen Cook",
+   "rows": [
+    {
+     "id": "ITC1534",
+     "issuer": "American Hotel & Lodging Educational Institute",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC1535",
+     "issuer": "American Hotel and Lodging Association Educational Institute",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Certified Kubernetes Administrator",
+   "rows": [
+    {
+     "id": "ITC1148",
+     "issuer": "Linux Foundation",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC1154",
+     "issuer": "Linux Professional Institute",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Certified Maintenance & Reliability Professional",
+   "rows": [
+    {
+     "id": "ITC6579",
+     "issuer": "Society for Maintenance & Reliability Professionals",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC6581",
+     "issuer": "Society for Maintenance and Reliability Professionals Certifying Organization",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Certified Maintenance & Reliability Technician",
+   "rows": [
+    {
+     "id": "ITC6580",
+     "issuer": "Society for Maintenance & Reliability Professionals",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC6582",
+     "issuer": "Society for Maintenance and Reliability Professionals Certifying Organization",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Certified Manufacturing Associate",
+   "rows": [
+    {
+     "id": "ITC2370",
+     "issuer": "Society of Manufacturing Engineers",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC6542",
+     "issuer": "SME",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Certified Mapping Scientist, Remote Sensing (ASPRS)",
+   "rows": [
+    {
+     "id": "ITC3298",
+     "issuer": "American Society for Photogrammetry and Remote Sensing - Imaging & Geospatial Information Society",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC4660",
+     "issuer": "American Society for Photogrammetry and Remote Sensing (ASPRS)",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Certified Medical Dosimetrist",
+   "rows": [
+    {
+     "id": "ITC3611",
+     "issuer": "Medical Dosimetrist",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
      "id": "ITC3612",
+     "issuer": "Medical Dosimetrist Certification Board",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Certified Meeting Professional",
+   "rows": [
+    {
+     "id": "ITC5442",
+     "issuer": "Events Industry Council",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC6033",
+     "issuer": "Meeting Professionals International",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Certified Nurse Assistant",
+   "rows": [
+    {
+     "id": "ITC3218",
+     "issuer": "American Red Cross",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC3426",
+     "issuer": "California Department of Public Health",
+     "sources": [
+      "Credential Engine (California licenses)",
+      "MAP"
+     ],
+     "map_status": "articulated"
+    }
+   ]
+  },
+  {
+   "name": "Certified Orthotic Fitter",
+   "rows": [
+    {
+     "id": "ITC4465",
+     "issuer": "American Board for",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC4469",
+     "issuer": "American Board for Certification in Orthotics, Prosthetics and Pedorthics, Inc.",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Certified Orthotic and Prosthetic Assistant",
+   "rows": [
+    {
+     "id": "ITC4466",
+     "issuer": "American Board for",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC4470",
+     "issuer": "American Board for Certification in Orthotics, Prosthetics and Pedorthics, Inc.",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Certified Personal Trainer",
+   "rows": [
+    {
+     "id": "ITC6989",
+     "issuer": "ACTION",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC6998",
+     "issuer": "American College of Sports Medicine",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC7122",
+     "issuer": "National Academy of Sports Medicine",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC7139",
+     "issuer": "National Association of Sports Medicine",
+     "sources": [
+      "Credential Engine",
+      "MAP"
+     ],
+     "map_status": "articulated"
+    },
+    {
+     "id": "ITC7142",
+     "issuer": "National Council for Certified Personal Trainers",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC7168",
+     "issuer": "National Federation of Professional Trainers",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Certified Pharmacy Technician",
+   "rows": [
+    {
+     "id": "ITC3757",
+     "issuer": "National Healthcareer Association",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC3814",
+     "issuer": "Pharmacy Technician Certification Board",
+     "sources": [
+      "CareerOneStop",
+      "MAP"
+     ],
+     "map_status": "exhibit, not yet articulated"
+    }
+   ]
+  },
+  {
+   "name": "Certified Phlebotomy Technician",
+   "rows": [
+    {
+     "id": "ITC3307",
+     "issuer": "American Society of Phlebotomy Technicians",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC3610",
      "issuer": "MedCA Certifications",
      "sources": [
       "CareerOneStop"
@@ -1170,694 +1854,10 @@
    ]
   },
   {
-   "name": "Certified Electronics Systems Associate",
-   "rows": [
-    {
-     "id": "ITC2250",
-     "issuer": "International Society of Certified Electronics Technicians",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC5927",
-     "issuer": "International Society of",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Certified Emergency Nurse",
-   "rows": [
-    {
-     "id": "ITC3363",
-     "issuer": "Board of",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC3364",
-     "issuer": "Board of Certification for Emergency Nursing",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Certified Examinations Manager",
-   "rows": [
-    {
-     "id": "ITC0590",
-     "issuer": "Conference of State Bank Supervisors",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC0605",
-     "issuer": "Conference of State Bank Supervisors Objectives:",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Certified Financial Planner",
-   "rows": [
-    {
-     "id": "ITC0572",
-     "issuer": "Certified Financial Planner Board of Standards, Inc.",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC0626",
-     "issuer": "Financial Planning Standards Board Ltd",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Certified Forensic Interviewer",
-   "rows": [
-    {
-     "id": "ITC3667",
-     "issuer": "National Association of Forensic Counselors (NAFC)",
-     "sources": [
-      "CareerOneStop",
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC5680",
-     "issuer": "International Association of Interviewers",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Certified GeoExchange Designer",
-   "rows": [
-    {
-     "id": "ITC4220",
-     "issuer": "Association of Energy Engineers",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC5897",
-     "issuer": "International Ground Source Heat Pump Association",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Certified Group Exercise Instructor",
-   "rows": [
-    {
-     "id": "ITC7000",
-     "issuer": "American College of Sports Medicine",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC7145",
-     "issuer": "National Council for Certified Personal Trainers",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC7180",
-     "issuer": "World Instructor Training Schools",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Certified Group Fitness Instructor",
-   "rows": [
-    {
-     "id": "ITC7045",
-     "issuer": "Athletics and Fitness Association of America",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC7125",
-     "issuer": "National Academy of Sports Medicine",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Certified HVAC Designer",
-   "rows": [
-    {
-     "id": "ITC4023",
-     "issuer": "ASHRAE",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC4030",
-     "issuer": "American Society of Heating, Refrigerating and Air-Conditioning Engineers",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Certified Hemodialysis Technician",
-   "rows": [
-    {
-     "id": "ITC3378",
-     "issuer": "Board of Nephrology Examiners Technology Nursing (BONENT)",
-     "sources": [
-      "CareerOneStop",
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC3431",
-     "issuer": "California Department of Public Health",
-     "sources": [
-      "Credential Engine (California licenses)"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Certified Hospice and Palliative Licensed Nurse",
-   "rows": [
-    {
-     "id": "ITC3552",
-     "issuer": "Hospice and Palliative Nurses Association",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC3766",
-     "issuer": "National Hospice and Palliative Nurses Association (HPNA)",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Certified Indoor Cycling Instructor",
-   "rows": [
-    {
-     "id": "ITC6243",
-     "issuer": "National Council for Certified Personal Trainers",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC7105",
-     "issuer": "International Sports Sciences Association",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Certified Installer",
-   "rows": [
-    {
-     "id": "ITC4354",
-     "issuer": "Water Quality Association",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC6475",
-     "issuer": "Polymeric Exterior Products Association",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Certified International Project Manager",
-   "rows": [
-    {
-     "id": "ITC0482",
-     "issuer": "American Academy of Project Management",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC5605",
-     "issuer": "Institute of Certified E-Commerce Consultants",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Certified International Trade Professional",
-   "rows": [
-    {
-     "id": "ITC5956",
-     "issuer": "International Trade",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC5963",
-     "issuer": "International Trade Certification",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Certified Jail Officer",
-   "rows": [
-    {
-     "id": "ITC3988",
-     "issuer": "National Sheriffs' Association (NSA)",
-     "sources": [
-      "CareerOneStop",
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC4607",
-     "issuer": "American Jail Association",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Certified Kitchen Cook",
-   "rows": [
-    {
-     "id": "ITC1537",
-     "issuer": "American Hotel & Lodging Educational Institute",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC1538",
-     "issuer": "American Hotel and Lodging Association Educational Institute",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Certified Kubernetes Administrator",
-   "rows": [
-    {
-     "id": "ITC1151",
-     "issuer": "Linux Foundation",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC1157",
-     "issuer": "Linux Professional Institute",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Certified Maintenance & Reliability Professional",
-   "rows": [
-    {
-     "id": "ITC6583",
-     "issuer": "Society for Maintenance & Reliability Professionals",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC6585",
-     "issuer": "Society for Maintenance and Reliability Professionals Certifying Organization",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Certified Maintenance & Reliability Technician",
-   "rows": [
-    {
-     "id": "ITC6584",
-     "issuer": "Society for Maintenance & Reliability Professionals",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC6586",
-     "issuer": "Society for Maintenance and Reliability Professionals Certifying Organization",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Certified Manufacturing Associate",
-   "rows": [
-    {
-     "id": "ITC2373",
-     "issuer": "Society of Manufacturing Engineers",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC6546",
-     "issuer": "SME",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Certified Mapping Scientist, Remote Sensing (ASPRS)",
-   "rows": [
-    {
-     "id": "ITC3301",
-     "issuer": "American Society for Photogrammetry and Remote Sensing - Imaging & Geospatial Information Society",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC4663",
-     "issuer": "American Society for Photogrammetry and Remote Sensing (ASPRS)",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Certified Medical Dosimetrist",
-   "rows": [
-    {
-     "id": "ITC3614",
-     "issuer": "Medical Dosimetrist",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC3615",
-     "issuer": "Medical Dosimetrist Certification Board",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Certified Meeting Professional",
-   "rows": [
-    {
-     "id": "ITC5446",
-     "issuer": "Events Industry Council",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC6037",
-     "issuer": "Meeting Professionals International",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Certified Nurse Assistant",
-   "rows": [
-    {
-     "id": "ITC3221",
-     "issuer": "American Red Cross",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC3429",
-     "issuer": "California Department of Public Health",
-     "sources": [
-      "Credential Engine (California licenses)",
-      "MAP"
-     ],
-     "map_status": "articulated"
-    }
-   ]
-  },
-  {
-   "name": "Certified Orthotic Fitter",
-   "rows": [
-    {
-     "id": "ITC4468",
-     "issuer": "American Board for",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC4472",
-     "issuer": "American Board for Certification in Orthotics, Prosthetics and Pedorthics, Inc.",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Certified Orthotic and Prosthetic Assistant",
-   "rows": [
-    {
-     "id": "ITC4469",
-     "issuer": "American Board for",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC4473",
-     "issuer": "American Board for Certification in Orthotics, Prosthetics and Pedorthics, Inc.",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Certified Personal Trainer",
-   "rows": [
-    {
-     "id": "ITC6993",
-     "issuer": "ACTION",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC7002",
-     "issuer": "American College of Sports Medicine",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC7126",
-     "issuer": "National Academy of Sports Medicine",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC7143",
-     "issuer": "National Association of Sports Medicine",
-     "sources": [
-      "Credential Engine",
-      "MAP"
-     ],
-     "map_status": "articulated"
-    },
-    {
-     "id": "ITC7146",
-     "issuer": "National Council for Certified Personal Trainers",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC7172",
-     "issuer": "National Federation of Professional Trainers",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Certified Pharmacy Technician",
-   "rows": [
-    {
-     "id": "ITC3760",
-     "issuer": "National Healthcareer Association",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC3817",
-     "issuer": "Pharmacy Technician Certification Board",
-     "sources": [
-      "CareerOneStop",
-      "MAP"
-     ],
-     "map_status": "exhibit, not yet articulated"
-    }
-   ]
-  },
-  {
-   "name": "Certified Phlebotomy Technician",
-   "rows": [
-    {
-     "id": "ITC3310",
-     "issuer": "American Society of Phlebotomy Technicians",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC3613",
-     "issuer": "MedCA Certifications",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC3775",
-     "issuer": "National Performance Specialists",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
    "name": "Certified Photogrammetrist (ASPRS)",
    "rows": [
     {
-     "id": "ITC3303",
+     "id": "ITC3300",
      "issuer": "American Society for Photogrammetry and Remote Sensing - Imaging & Geospatial Information Society",
      "sources": [
       "CareerOneStop"
@@ -1865,7 +1865,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC4664",
+     "id": "ITC4661",
      "issuer": "American Society for Photogrammetry and Remote Sensing (ASPRS)",
      "sources": [
       "Credential Engine"
@@ -1878,7 +1878,7 @@
    "name": "Certified Post-Installed Adhesive Anchor Installation Inspector",
    "rows": [
     {
-     "id": "ITC4522",
+     "id": "ITC4519",
      "issuer": "American Concrete Institute (ACI)",
      "sources": [
       "Credential Engine"
@@ -1886,7 +1886,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC4532",
+     "id": "ITC4529",
      "issuer": "American Concrete Institute International",
      "sources": [
       "CareerOneStop"
@@ -1899,7 +1899,7 @@
    "name": "Certified Postpartum Doula",
    "rows": [
     {
-     "id": "ITC5175",
+     "id": "ITC5171",
      "issuer": "Childbirth and Postpartum Professional Association",
      "sources": [
       "CareerOneStop"
@@ -1907,7 +1907,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC5299",
+     "id": "ITC5295",
      "issuer": "DONA International",
      "sources": [
       "CareerOneStop"
@@ -1920,7 +1920,7 @@
    "name": "Certified Pre-Award Research Administrator",
    "rows": [
     {
-     "id": "ITC6513",
+     "id": "ITC6509",
      "issuer": "Research Administrators",
      "sources": [
       "Credential Engine"
@@ -1928,7 +1928,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6515",
+     "id": "ITC6511",
      "issuer": "Research Administrators Certification Council",
      "sources": [
       "CareerOneStop"
@@ -1941,7 +1941,7 @@
    "name": "Certified Procurement Transplant Coordinator",
    "rows": [
     {
-     "id": "ITC4482",
+     "id": "ITC4479",
      "issuer": "American Board for Transplant Certification",
      "sources": [
       "CareerOneStop"
@@ -1949,7 +1949,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6442",
+     "id": "ITC6438",
      "issuer": "Organization for Transplant Professionals",
      "sources": [
       "CareerOneStop"
@@ -1962,7 +1962,7 @@
    "name": "Certified Professional Chemist",
    "rows": [
     {
-     "id": "ITC2276",
+     "id": "ITC2273",
      "issuer": "National Certification Commission in Chemistry and Chemical Engineering",
      "sources": [
       "CareerOneStop"
@@ -1970,7 +1970,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6057",
+     "id": "ITC6053",
      "issuer": "National",
      "sources": [
       "Credential Engine"
@@ -1983,7 +1983,7 @@
    "name": "Certified Professional Constructor",
    "rows": [
     {
-     "id": "ITC4601",
+     "id": "ITC4598",
      "issuer": "American Institute of Constructors",
      "sources": [
       "CareerOneStop"
@@ -1991,7 +1991,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC4603",
+     "id": "ITC4600",
      "issuer": "American Institute of Constructors Constructor Certification Commission",
      "sources": [
       "CareerOneStop"
@@ -2004,7 +2004,7 @@
    "name": "Certified Professional Logistician",
    "rows": [
     {
-     "id": "ITC0691",
+     "id": "ITC0689",
      "issuer": "International Society of Logistics",
      "sources": [
       "CareerOneStop"
@@ -2012,7 +2012,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC0799",
+     "id": "ITC0796",
      "issuer": "SOLE -",
      "sources": [
       "Credential Engine"
@@ -2025,7 +2025,7 @@
    "name": "Certified Professional Purchasing Consultant",
    "rows": [
     {
-     "id": "ITC4631",
+     "id": "ITC4628",
      "issuer": "American Purchasing Society",
      "sources": [
       "CareerOneStop"
@@ -2033,7 +2033,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC4635",
+     "id": "ITC4632",
      "issuer": "American Purchasing Society (APS) Applicants for the",
      "sources": [
       "Credential Engine"
@@ -2046,7 +2046,7 @@
    "name": "Certified Professional Wetcleaner",
    "rows": [
     {
-     "id": "ITC5329",
+     "id": "ITC5325",
      "issuer": "Dry-cleaning and Laundry Institute International (DLI)",
      "sources": [
       "Credential Engine"
@@ -2054,7 +2054,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC5333",
+     "id": "ITC5329",
      "issuer": "Drycleaning & Laundry Institute",
      "sources": [
       "CareerOneStop"
@@ -2067,7 +2067,7 @@
    "name": "Certified Project Risk Manager",
    "rows": [
     {
-     "id": "ITC0486",
+     "id": "ITC0484",
      "issuer": "American Academy of Project Management",
      "sources": [
       "CareerOneStop"
@@ -2075,7 +2075,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC5606",
+     "id": "ITC5602",
      "issuer": "Institute of Certified E-Commerce Consultants",
      "sources": [
       "CareerOneStop"
@@ -2088,7 +2088,7 @@
    "name": "Certified Protection Officer",
    "rows": [
     {
-     "id": "ITC2154",
+     "id": "ITC2151",
      "issuer": "Law and Public Safety Education Network",
      "sources": [
       "CareerOneStop"
@@ -2096,7 +2096,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC5886",
+     "id": "ITC5882",
      "issuer": "International Foundation for Protection Officers",
      "sources": [
       "CareerOneStop"
@@ -2109,7 +2109,7 @@
    "name": "Certified Radiology Nurse",
    "rows": [
     {
-     "id": "ITC3327",
+     "id": "ITC3324",
      "issuer": "Association for Radiologic and Imaging Nursing",
      "sources": [
       "CareerOneStop"
@@ -2117,7 +2117,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC3841",
+     "id": "ITC3838",
      "issuer": "Radiologic Nursing Certification Board",
      "sources": [
       "CareerOneStop"
@@ -2130,7 +2130,7 @@
    "name": "Certified Relocation and Transition Specialist",
    "rows": [
     {
-     "id": "ITC6058",
+     "id": "ITC6054",
      "issuer": "National",
      "sources": [
       "Credential Engine"
@@ -2138,7 +2138,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6195",
+     "id": "ITC6191",
      "issuer": "National Certification Board for Alzheimer Care",
      "sources": [
       "CareerOneStop"
@@ -2151,7 +2151,7 @@
    "name": "Certified Residential Energy Auditor",
    "rows": [
     {
-     "id": "ITC5335",
+     "id": "ITC5331",
      "issuer": "ESCO",
      "sources": [
       "Credential Engine"
@@ -2159,7 +2159,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC5348",
+     "id": "ITC5344",
      "issuer": "ESCO Group",
      "sources": [
       "CareerOneStop"
@@ -2172,7 +2172,7 @@
    "name": "Certified SOLIDWORKS Advanced Professional Sheet Metal",
    "rows": [
     {
-     "id": "ITC2468",
+     "id": "ITC2465",
      "issuer": "Dassault Systems/Solidworks Corporation",
      "sources": [
       "Credential Engine"
@@ -2180,7 +2180,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC2586",
+     "id": "ITC2583",
      "issuer": "SOLIDWORKS",
      "sources": [
       "CareerOneStop"
@@ -2193,7 +2193,7 @@
    "name": "Certified SOLIDWORKS Associate",
    "rows": [
     {
-     "id": "ITC2469",
+     "id": "ITC2466",
      "issuer": "Dassault Systems/Solidworks Corporation",
      "sources": [
       "Credential Engine"
@@ -2201,7 +2201,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC2588",
+     "id": "ITC2585",
      "issuer": "SOLIDWORKS",
      "sources": [
       "CareerOneStop"
@@ -2214,7 +2214,7 @@
    "name": "Certified SOLIDWORKS Expert - Simulation",
    "rows": [
     {
-     "id": "ITC2471",
+     "id": "ITC2468",
      "issuer": "Dassault Systems/Solidworks Corporation",
      "sources": [
       "Credential Engine"
@@ -2222,7 +2222,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC2592",
+     "id": "ITC2589",
      "issuer": "SOLIDWORKS",
      "sources": [
       "CareerOneStop"
@@ -2235,7 +2235,7 @@
    "name": "Certified Service Manager",
    "rows": [
     {
-     "id": "ITC5399",
+     "id": "ITC5395",
      "issuer": "ETA International",
      "sources": [
       "CareerOneStop"
@@ -2243,7 +2243,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6255",
+     "id": "ITC6251",
      "issuer": "National Electronics Service Dealers Association, Inc.",
      "sources": [
       "CareerOneStop"
@@ -2251,7 +2251,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6497",
+     "id": "ITC6493",
      "issuer": "Professional Service Association",
      "sources": [
       "CareerOneStop"
@@ -2264,7 +2264,7 @@
    "name": "Certified Surgical Assistant",
    "rows": [
     {
-     "id": "ITC4509",
+     "id": "ITC4506",
      "issuer": "American Board of Surgical Assistants",
      "sources": [
       "CareerOneStop"
@@ -2272,7 +2272,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6230",
+     "id": "ITC6226",
      "issuer": "National Commission for the Certification of Surgical Assistants",
      "sources": [
       "CareerOneStop"
@@ -2285,7 +2285,7 @@
    "name": "Certified TestStand Developer",
    "rows": [
     {
-     "id": "ITC6047",
+     "id": "ITC6043",
      "issuer": "NI - National Instruments",
      "sources": [
       "Credential Engine"
@@ -2293,7 +2293,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6309",
+     "id": "ITC6305",
      "issuer": "National Instruments Corporation",
      "sources": [
       "CareerOneStop"
@@ -2306,7 +2306,7 @@
    "name": "Certified Transplant Preservationist",
    "rows": [
     {
-     "id": "ITC4483",
+     "id": "ITC4480",
      "issuer": "American Board for Transplant Certification",
      "sources": [
       "CareerOneStop"
@@ -2314,7 +2314,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6443",
+     "id": "ITC6439",
      "issuer": "Organization for Transplant Professionals",
      "sources": [
       "CareerOneStop"
@@ -2327,7 +2327,7 @@
    "name": "Certified Turnaround Analyst",
    "rows": [
     {
-     "id": "ITC4715",
+     "id": "ITC4712",
      "issuer": "Association of",
      "sources": [
       "Credential Engine"
@@ -2335,7 +2335,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC4720",
+     "id": "ITC4717",
      "issuer": "Association of Certified Turnaround Professionals, Inc.",
      "sources": [
       "CareerOneStop"
@@ -2348,7 +2348,7 @@
    "name": "Certified Web Administrator Associate",
    "rows": [
     {
-     "id": "ITC6861",
+     "id": "ITC6857",
      "issuer": "WebProfessionals.org",
      "sources": [
       "Credential Engine"
@@ -2356,7 +2356,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6870",
+     "id": "ITC6866",
      "issuer": "World Organization of Webmasters",
      "sources": [
       "CareerOneStop"
@@ -2369,7 +2369,7 @@
    "name": "Certified Web Associate Webmaster",
    "rows": [
     {
-     "id": "ITC6862",
+     "id": "ITC6858",
      "issuer": "WebProfessionals.org",
      "sources": [
       "Credential Engine"
@@ -2377,7 +2377,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6871",
+     "id": "ITC6867",
      "issuer": "World Organization of Webmasters",
      "sources": [
       "CareerOneStop"
@@ -2390,7 +2390,7 @@
    "name": "Certified Wedding Planner",
    "rows": [
     {
-     "id": "ITC4451",
+     "id": "ITC4448",
      "issuer": "American Association of",
      "sources": [
       "Credential Engine"
@@ -2398,7 +2398,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC4456",
+     "id": "ITC4453",
      "issuer": "American Association of Certified Wedding Planners",
      "sources": [
       "CareerOneStop"
@@ -2411,7 +2411,7 @@
    "name": "Certified Yoga Instructor",
    "rows": [
     {
-     "id": "ITC6244",
+     "id": "ITC6240",
      "issuer": "National Council for Certified Personal Trainers",
      "sources": [
       "CareerOneStop"
@@ -2419,7 +2419,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC7110",
+     "id": "ITC7106",
      "issuer": "International Sports Sciences Association",
      "sources": [
       "CareerOneStop"
@@ -2432,7 +2432,7 @@
    "name": "Certified in Entity and Intangible Valuations",
    "rows": [
     {
-     "id": "ITC0527",
+     "id": "ITC0525",
      "issuer": "Association of International Certified Professional Accountants",
      "sources": [
       "CareerOneStop"
@@ -2440,7 +2440,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC4684",
+     "id": "ITC4681",
      "issuer": "American Society of Appraisers",
      "sources": [
       "CareerOneStop"
@@ -2453,7 +2453,7 @@
    "name": "Certified in Pipeline Engineering Principles",
    "rows": [
     {
-     "id": "ITC5166",
+     "id": "ITC5162",
      "issuer": "Certivation GmbH",
      "sources": [
       "CareerOneStop"
@@ -2461,7 +2461,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6506",
+     "id": "ITC6502",
      "issuer": "ROSEN",
      "sources": [
       "CareerOneStop"
@@ -2474,7 +2474,7 @@
    "name": "Chartered Realty Investor",
    "rows": [
     {
-     "id": "ITC0715",
+     "id": "ITC0713",
      "issuer": "Mortgage Bankers Association of America",
      "sources": [
       "CareerOneStop"
@@ -2482,7 +2482,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC5169",
+     "id": "ITC5165",
      "issuer": "Chartered Realty Investors Society",
      "sources": [
       "CareerOneStop"
@@ -2503,7 +2503,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC0396",
+     "id": "ITC0394",
      "issuer": "NetApp",
      "sources": [
       "CareerOneStop"
@@ -2516,7 +2516,7 @@
    "name": "Combustion Appliance Zone Certification",
    "rows": [
     {
-     "id": "ITC5336",
+     "id": "ITC5332",
      "issuer": "ESCO",
      "sources": [
       "Credential Engine"
@@ -2524,7 +2524,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC5352",
+     "id": "ITC5348",
      "issuer": "ESCO Group",
      "sources": [
       "CareerOneStop"
@@ -2537,7 +2537,7 @@
    "name": "CompTIA Network+",
    "rows": [
     {
-     "id": "ITC1055",
+     "id": "ITC1052",
      "issuer": "CompTIA",
      "sources": [
       "CareerOneStop",
@@ -2547,7 +2547,7 @@
      "map_status": "articulated"
     },
     {
-     "id": "ITC6060",
+     "id": "ITC6056",
      "issuer": "National Able Network, Inc",
      "sources": [
       "Credential Engine"
@@ -2560,7 +2560,7 @@
    "name": "Concrete Laboratory Testing Technician - Level 1",
    "rows": [
     {
-     "id": "ITC3032",
+     "id": "ITC3029",
      "issuer": "American Concrete Institute (ACI)",
      "sources": [
       "Credential Engine"
@@ -2568,7 +2568,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC3033",
+     "id": "ITC3030",
      "issuer": "American Concrete Institute International",
      "sources": [
       "CareerOneStop"
@@ -2581,7 +2581,7 @@
    "name": "Corrosion and Materials Professional",
    "rows": [
     {
-     "id": "ITC4199",
+     "id": "ITC4196",
      "issuer": "American Petroleum Institute",
      "sources": [
       "CareerOneStop"
@@ -2589,7 +2589,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC4209",
+     "id": "ITC4206",
      "issuer": "American Petroleum Institute API 571 Corrosion and Materials Professional",
      "sources": [
       "Credential Engine"
@@ -2602,7 +2602,7 @@
    "name": "Customer Service Representative Certification",
    "rows": [
     {
-     "id": "ITC2260",
+     "id": "ITC2257",
      "issuer": "International Society of Certified Electronics Technicians",
      "sources": [
       "CareerOneStop"
@@ -2610,7 +2610,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC5928",
+     "id": "ITC5924",
      "issuer": "International Society of",
      "sources": [
       "Credential Engine"
@@ -2623,7 +2623,7 @@
    "name": "Defense Language Proficiency Test",
    "rows": [
     {
-     "id": "ITC5316",
+     "id": "ITC5312",
      "issuer": "Defense Intelligence Agency PMO",
      "sources": [
       "CareerOneStop"
@@ -2631,7 +2631,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC5318",
+     "id": "ITC5314",
      "issuer": "Defense Language Institute",
      "sources": [
       "CareerOneStop"
@@ -2644,7 +2644,7 @@
    "name": "Dependent Navigation Systems",
    "rows": [
     {
-     "id": "ITC4400",
+     "id": "ITC4397",
      "issuer": "ASTM International",
      "sources": [
       "CareerOneStop"
@@ -2652,7 +2652,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC4434",
+     "id": "ITC4431",
      "issuer": "Advancing Strandards Transforming Markets (ASTM) International",
      "sources": [
       "Credential Engine"
@@ -2665,7 +2665,7 @@
    "name": "EKG Technician",
    "rows": [
     {
-     "id": "ITC3046",
+     "id": "ITC3043",
      "issuer": "American Education Certification Association",
      "sources": [
       "CareerOneStop"
@@ -2673,7 +2673,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC3215",
+     "id": "ITC3212",
      "issuer": "American Phlebotomy Association",
      "sources": [
       "CareerOneStop"
@@ -2707,7 +2707,7 @@
    "name": "Emergency Police Dispatcher - Q Certification",
    "rows": [
     {
-     "id": "ITC3946",
+     "id": "ITC3943",
      "issuer": "International Academies of Emergency Dispatch",
      "sources": [
       "CareerOneStop"
@@ -2715,7 +2715,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC3949",
+     "id": "ITC3946",
      "issuer": "International Academy of Emergency Dispatch",
      "sources": [
       "Credential Engine"
@@ -2728,7 +2728,7 @@
    "name": "GDTP (Y14.5) Geometric Dimensioning & Tolerancing Professional Certification - 2009 Technologist Level",
    "rows": [
     {
-     "id": "ITC2184",
+     "id": "ITC2181",
      "issuer": "American Society of Mechanical Engineers (ASME)",
      "sources": [
       "Credential Engine"
@@ -2736,7 +2736,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC2188",
+     "id": "ITC2185",
      "issuer": "American Society of Mechanical Engineers International",
      "sources": [
       "CareerOneStop"
@@ -2749,7 +2749,7 @@
    "name": "Geographic Information Systems Professional",
    "rows": [
     {
-     "id": "ITC5521",
+     "id": "ITC5517",
      "issuer": "GIS",
      "sources": [
       "Credential Engine"
@@ -2757,7 +2757,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC5522",
+     "id": "ITC5518",
      "issuer": "GIS Certification Institute",
      "sources": [
       "CareerOneStop"
@@ -2770,7 +2770,7 @@
    "name": "Geriatric Medicine",
    "rows": [
     {
-     "id": "ITC2833",
+     "id": "ITC2830",
      "issuer": "American Board of Internal Medicine",
      "sources": [
       "CareerOneStop"
@@ -2778,7 +2778,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC2946",
+     "id": "ITC2943",
      "issuer": "American Board of Physician Specialties",
      "sources": [
       "CareerOneStop"
@@ -2791,7 +2791,7 @@
    "name": "Green Awareness Certification",
    "rows": [
     {
-     "id": "ITC5337",
+     "id": "ITC5333",
      "issuer": "ESCO",
      "sources": [
       "Credential Engine"
@@ -2799,7 +2799,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC5357",
+     "id": "ITC5353",
      "issuer": "ESCO Group",
      "sources": [
       "CareerOneStop"
@@ -2812,7 +2812,7 @@
    "name": "Group Exercise Instructor",
    "rows": [
     {
-     "id": "ITC6994",
+     "id": "ITC6990",
      "issuer": "Aerobics and Fitness Association of America",
      "sources": [
       "CareerOneStop"
@@ -2820,7 +2820,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC7082",
+     "id": "ITC7078",
      "issuer": "International Sports Conditioning Association",
      "sources": [
       "CareerOneStop"
@@ -2828,7 +2828,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC7115",
+     "id": "ITC7111",
      "issuer": "International Sports Sciences Association",
      "sources": [
       "CareerOneStop"
@@ -2836,7 +2836,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC7133",
+     "id": "ITC7129",
      "issuer": "National Aerobics & Fitness Trainers Association",
      "sources": [
       "CareerOneStop"
@@ -2844,7 +2844,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC7166",
+     "id": "ITC7162",
      "issuer": "National Exercise and Sports Trainers Association",
      "sources": [
       "CareerOneStop"
@@ -2857,7 +2857,7 @@
    "name": "HDI Desktop Advanced Support Technician",
    "rows": [
     {
-     "id": "ITC5556",
+     "id": "ITC5552",
      "issuer": "HDI",
      "sources": [
       "CareerOneStop"
@@ -2865,7 +2865,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6709",
+     "id": "ITC6705",
      "issuer": "ThinkHDI",
      "sources": [
       "Credential Engine"
@@ -2878,7 +2878,7 @@
    "name": "HDI Support Center Manager",
    "rows": [
     {
-     "id": "ITC5561",
+     "id": "ITC5557",
      "issuer": "HDI",
      "sources": [
       "CareerOneStop"
@@ -2886,7 +2886,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6710",
+     "id": "ITC6706",
      "issuer": "ThinkHDI",
      "sources": [
       "Credential Engine"
@@ -2899,7 +2899,7 @@
    "name": "HDI Support Center Team Lead",
    "rows": [
     {
-     "id": "ITC5562",
+     "id": "ITC5558",
      "issuer": "HDI",
      "sources": [
       "CareerOneStop"
@@ -2907,7 +2907,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6711",
+     "id": "ITC6707",
      "issuer": "ThinkHDI",
      "sources": [
       "Credential Engine"
@@ -2920,7 +2920,7 @@
    "name": "Healthcare Facility Design Professional",
    "rows": [
     {
-     "id": "ITC2180",
+     "id": "ITC2177",
      "issuer": "American Society of Heating, Refrigerating and Air-Conditioning Engineers",
      "sources": [
       "CareerOneStop"
@@ -2928,7 +2928,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC4392",
+     "id": "ITC4389",
      "issuer": "ASHRAE",
      "sources": [
       "CareerOneStop"
@@ -2941,7 +2941,7 @@
    "name": "Hospice and Palliative Medicine",
    "rows": [
     {
-     "id": "ITC2801",
+     "id": "ITC2798",
      "issuer": "American Board of Emergency Medicine",
      "sources": [
       "CareerOneStop"
@@ -2949,7 +2949,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC2835",
+     "id": "ITC2832",
      "issuer": "American Board of Internal Medicine",
      "sources": [
       "CareerOneStop"
@@ -2957,7 +2957,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC2996",
+     "id": "ITC2993",
      "issuer": "American Board of Radiology",
      "sources": [
       "CareerOneStop"
@@ -2965,7 +2965,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC3202",
+     "id": "ITC3199",
      "issuer": "American Osteopathic Board of Surgery",
      "sources": [
       "CareerOneStop"
@@ -2978,7 +2978,7 @@
    "name": "Industrial Hygiene Specialist",
    "rows": [
     {
-     "id": "ITC2158",
+     "id": "ITC2155",
      "issuer": "Mid Atlantic OSHA Training Institute Education Center",
      "sources": [
       "CareerOneStop"
@@ -2986,7 +2986,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC2159",
+     "id": "ITC2156",
      "issuer": "Mid-Atlantic OTI Education Center",
      "sources": [
       "CareerOneStop"
@@ -2999,7 +2999,7 @@
    "name": "Industrial Safety and Health Specialist",
    "rows": [
     {
-     "id": "ITC2536",
+     "id": "ITC2533",
      "issuer": "Mid Atlantic OSHA Training Institute Education Center",
      "sources": [
       "CareerOneStop"
@@ -3007,7 +3007,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC2538",
+     "id": "ITC2535",
      "issuer": "Mid-Atlantic OTI Education Center",
      "sources": [
       "CareerOneStop"
@@ -3020,7 +3020,7 @@
    "name": "Intelligence Fundamentals Professional Certification",
    "rows": [
     {
-     "id": "ITC3998",
+     "id": "ITC3995",
      "issuer": "Under Secretary of Defense for Intelligence and Security",
      "sources": [
       "CareerOneStop"
@@ -3028,7 +3028,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC5322",
+     "id": "ITC5318",
      "issuer": "Department of Defense",
      "sources": [
       "CareerOneStop"
@@ -3036,7 +3036,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6734",
+     "id": "ITC6730",
      "issuer": "Under Secretary of Defense for Intelligence",
      "sources": [
       "CareerOneStop"
@@ -3049,7 +3049,7 @@
    "name": "Intelligence Planner Certification Program",
    "rows": [
     {
-     "id": "ITC5317",
+     "id": "ITC5313",
      "issuer": "Defense Intelligence Agency PMO",
      "sources": [
       "CareerOneStop"
@@ -3057,7 +3057,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC5323",
+     "id": "ITC5319",
      "issuer": "Department of Defense",
      "sources": [
       "CareerOneStop"
@@ -3070,7 +3070,7 @@
    "name": "KCS Principles",
    "rows": [
     {
-     "id": "ITC5565",
+     "id": "ITC5561",
      "issuer": "HDI",
      "sources": [
       "CareerOneStop"
@@ -3078,7 +3078,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6712",
+     "id": "ITC6708",
      "issuer": "ThinkHDI",
      "sources": [
       "Credential Engine"
@@ -3089,6 +3089,1480 @@
   },
   {
    "name": "Lattice Boom Crane",
+   "rows": [
+    {
+     "id": "ITC2262",
+     "issuer": "International Union of Operating Engineers",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC2332",
+     "issuer": "Operating Engineers Certification Program",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Legal Nurse Consultant Certified",
+   "rows": [
+    {
+     "id": "ITC2750",
+     "issuer": "American Association of Legal Nurse Consultants (AALNC)",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC2751",
+     "issuer": "American Association of Legal Nurse Consultants (Certification Board)",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Light Commercial Air Conditioning Certification",
+   "rows": [
+    {
+     "id": "ITC4044",
+     "issuer": "ESCO",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC4047",
+     "issuer": "ESCO Group",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Management Level II Supervisor",
+   "rows": [
+    {
+     "id": "ITC2232",
+     "issuer": "Emergency Vehicle Technician Certification Commission, Inc",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC2243",
+     "issuer": "Emergency Vehicle Technician Certification Commission, Inc.",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Master Addictions Counselor",
+   "rows": [
+    {
+     "id": "ITC3663",
+     "issuer": "National Association of Forensic Counselors",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC3690",
+     "issuer": "National Board for Certified Counselors, Inc. (NBCC)",
+     "sources": [
+      "CareerOneStop",
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Master Certified Remodeler",
+   "rows": [
+    {
+     "id": "ITC6131",
+     "issuer": "National Association of the Remodeling Industry",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC6133",
+     "issuer": "National Association of the Remodeling Industry (NARI) NARI Master",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Master Personal Trainer Certification",
+   "rows": [
+    {
+     "id": "ITC7023",
+     "issuer": "American Fitness Professionals and Associates",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC7059",
+     "issuer": "International Fitness Professionals Association",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Master Project Manager",
+   "rows": [
+    {
+     "id": "ITC0473",
+     "issuer": "American Academy of Financial Management",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC0485",
+     "issuer": "American Academy of Project Management",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC5603",
+     "issuer": "Institute of Certified E-Commerce Consultants",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Master Quality Manager",
+   "rows": [
+    {
+     "id": "ITC0486",
+     "issuer": "American Academy of Project Management",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC5604",
+     "issuer": "Institute of Certified E-Commerce Consultants",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Master Specialist Hands On Demand-Controlled Ventilation Set-up and Commissioning",
+   "rows": [
+    {
+     "id": "ITC5334",
+     "issuer": "ESCO",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC5364",
+     "issuer": "ESCO Group",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Master Specialist Hands On Residential Air Conditioning",
+   "rows": [
+    {
+     "id": "ITC4045",
+     "issuer": "ESCO",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC4051",
+     "issuer": "ESCO Group",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Master Specialist Hands On Residential Heat Gain and Heat Loss Calculation",
+   "rows": [
+    {
+     "id": "ITC5335",
+     "issuer": "ESCO",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC5372",
+     "issuer": "ESCO Group",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Master Specialist Hands On System Charging and Start-up",
+   "rows": [
+    {
+     "id": "ITC5336",
+     "issuer": "ESCO",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC5375",
+     "issuer": "ESCO Group",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Medical Assistant Certification",
+   "rows": [
+    {
+     "id": "ITC3044",
+     "issuer": "American Education Certification Association",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC3088",
+     "issuer": "American Medical Certification Association",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Medical Laboratory Assistant",
+   "rows": [
+    {
+     "id": "ITC3099",
+     "issuer": "American Medical Technologists",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC3213",
+     "issuer": "American Phlebotomy Association",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC3264",
+     "issuer": "American Society for Clinical Pathology",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Medical Laboratory Scientist",
+   "rows": [
+    {
+     "id": "ITC3100",
+     "issuer": "American Medical Technologists",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC3265",
+     "issuer": "American Society for Clinical Pathology",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Medical Laboratory Technician",
+   "rows": [
+    {
+     "id": "ITC3266",
+     "issuer": "American Society for Clinical Pathology",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC3449",
+     "issuer": "California Department of Public Health",
+     "sources": [
+      "Credential Engine (California licenses)"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Medical-Surgical Nursing",
+   "rows": [
+    {
+     "id": "ITC2646",
+     "issuer": "ANA Enterprise",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC3108",
+     "issuer": "American Nurses Association (ANA)",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Microsoft Certified: Azure Data Fundamentals",
+   "rows": [
+    {
+     "id": "ITC1923",
+     "issuer": "Microsoft",
+     "sources": [
+      "issuer site",
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC1969",
+     "issuer": "Certiport",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Mobile Crane Inspector",
+   "rows": [
+    {
+     "id": "ITC5279",
+     "issuer": "Crane Institute of America",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC6214",
+     "issuer": "National Commission for the Certification of Crane Operators",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Molecular Diagnostics Technologist",
+   "rows": [
+    {
+     "id": "ITC3102",
+     "issuer": "American Medical Technologists",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC4356",
+     "issuer": "AAB - Board of Registry",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC4482",
+     "issuer": "American Board of Bioanalysis (AAB)",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "NAFC Core X System",
+   "rows": [
+    {
+     "id": "ITC7130",
+     "issuer": "National Association for Fitness",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC7131",
+     "issuer": "National Association for Fitness Certification",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "National Chief Mate Unlimited OC or NC",
+   "rows": [
+    {
+     "id": "ITC6758",
+     "issuer": "United States Coast Guard National Maritime Center",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC6840",
+     "issuer": "United States Coast Guard National Maritime Center Chief Mate",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "National Green Infrastructure Certified Practitioner",
+   "rows": [
+    {
+     "id": "ITC5426",
+     "issuer": "EnviroCert International, Inc",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC5433",
+     "issuer": "EnviroCert International, Inc.",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "National Opticianry Competency Certification",
+   "rows": [
+    {
+     "id": "ITC2868",
+     "issuer": "American Board of Opticianry National Contact Lens Examiners (ABO-NCLE)",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC2872",
+     "issuer": "American Board of Opticianry and the National Contact Lens Examiners",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Nurse Practitioner",
+   "rows": [
+    {
+     "id": "ITC3413",
+     "issuer": "California Department of Consumer Affairs",
+     "sources": [
+      "Credential Engine (California licenses)"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC3649",
+     "issuer": "National Association of Directors of Nursing Administration in Long Term Care",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Ophthalmology",
+   "rows": [
+    {
+     "id": "ITC2867",
+     "issuer": "American Board of Ophthalmology",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC2945",
+     "issuer": "American Board of Physician Specialties",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Overhead Crane",
+   "rows": [
+    {
+     "id": "ITC2263",
+     "issuer": "International Union of Operating Engineers",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC2333",
+     "issuer": "Operating Engineers Certification Program",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Pain Medicine",
+   "rows": [
+    {
+     "id": "ITC2801",
+     "issuer": "American Board of Emergency Medicine",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC2990",
+     "issuer": "American Board of Psychiatry and Neurology, Inc.",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Patient Care Technician",
+   "rows": [
+    {
+     "id": "ITC3047",
+     "issuer": "American Education Certification Association",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC3103",
+     "issuer": "American Medical Technologists",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC3214",
+     "issuer": "American Phlebotomy Association",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC3310",
+     "issuer": "American Society of Phlebotomy Technicians",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC3638",
+     "issuer": "National Association for Health Professionals",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Patient Care Technician Certification",
+   "rows": [
+    {
+     "id": "ITC3081",
+     "issuer": "American Medical",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC3092",
+     "issuer": "American Medical Certification Association",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Pelvic Muscle Dysfunction Biofeedback Entry Level Certification",
+   "rows": [
+    {
+     "id": "ITC4784",
+     "issuer": "Biofeedback",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC4789",
+     "issuer": "Biofeedback Certification International Alliance",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Personal Trainer Certification",
+   "rows": [
+    {
+     "id": "ITC7025",
+     "issuer": "American Fitness Professionals and Associates",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC7114",
+     "issuer": "International Sports Sciences Association",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC7146",
+     "issuer": "National Council on Strength and Fitness (NCSF)",
+     "sources": [
+      "CareerOneStop",
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC7150",
+     "issuer": "National Exercise Trainers Association",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Phlebotomy Technician",
+   "rows": [
+    {
+     "id": "ITC3040",
+     "issuer": "American Education",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC3048",
+     "issuer": "American Education Certification Association",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC3215",
+     "issuer": "American Phlebotomy Association",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC3268",
+     "issuer": "American Society for Clinical Pathology",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Physician Assistant - Certified",
+   "rows": [
+    {
+     "id": "ITC3742",
+     "issuer": "National Commission on Certification of Physician Assistants",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC6227",
+     "issuer": "National Commission on",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Post Rehab Conditioning Specialist",
+   "rows": [
+    {
+     "id": "ITC2679",
+     "issuer": "American Academy of Health, Fitness, & Rehabilitation Professionals",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC3821",
+     "issuer": "PostRehab (American Academy of Health, Fitness and Rehabilitation Professionals)",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Professional Drafter or Digital Design Instructor",
+   "rows": [
+    {
+     "id": "ITC7438",
+     "issuer": "American Design Drafting Association",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC7447",
+     "issuer": "American Design Drafting Association/American Digital Design Association",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Professional Software Developer Certification",
+   "rows": [
+    {
+     "id": "ITC1334",
+     "issuer": "Institute of Electrical and Electronics Engineers",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC7348",
+     "issuer": "IEEE Computer Society",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Professional Traffic Operations Engineer",
+   "rows": [
+    {
+     "id": "ITC0839",
+     "issuer": "Transportation Professional",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC0840",
+     "issuer": "Transportation Professional Certification Board, Inc.",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Psychiatry",
+   "rows": [
+    {
+     "id": "ITC2947",
+     "issuer": "American Board of Physician Specialties",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC2979",
+     "issuer": "American Board of Psychiatry and Neurology (ABPN)",
+     "sources": [
+      "CareerOneStop",
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Public Power Customer Service Manager",
+   "rows": [
+    {
+     "id": "ITC4436",
+     "issuer": "America Public Power Association (APPA)",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC4621",
+     "issuer": "American Public Power Association",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Qualified Elevator Inspector",
+   "rows": [
+    {
+     "id": "ITC1391",
+     "issuer": "National Association of Elevator Contractors",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC6040",
+     "issuer": "NAESA International",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Qualified Stormwater Manager",
+   "rows": [
+    {
+     "id": "ITC5427",
+     "issuer": "EnviroCert International, Inc",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC5434",
+     "issuer": "EnviroCert International, Inc.",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Radio Communication Systems",
+   "rows": [
+    {
+     "id": "ITC4399",
+     "issuer": "ASTM International",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC4432",
+     "issuer": "Advancing Strandards Transforming Markets (ASTM) International",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Radon Mitigation Specialist",
+   "rows": [
+    {
+     "id": "ITC2546",
+     "issuer": "National Radon Safety Board",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC6322",
+     "issuer": "National Radon Proficiency Program",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Registered Diagnostic Cardiac Sonographer",
+   "rows": [
+    {
+     "id": "ITC3219",
+     "issuer": "American Registry for Diagnostic Medical Sonography",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC3242",
+     "issuer": "American Registry of Diagnostic Medical Sonography (ARDMS)",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Registered Diagnostic Cardiac Sonographer - Adult Echocardiography",
+   "rows": [
+    {
+     "id": "ITC3220",
+     "issuer": "American Registry for Diagnostic Medical Sonography",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC3243",
+     "issuer": "American Registry of Diagnostic Medical Sonography (ARDMS)",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Registered Diagnostic Medical Sonographer - Breast",
+   "rows": [
+    {
+     "id": "ITC3224",
+     "issuer": "American Registry for Diagnostic Medical Sonography",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC3244",
+     "issuer": "American Registry of Diagnostic Medical Sonography (ARDMS)",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Registered Medical Assistant",
+   "rows": [
+    {
+     "id": "ITC3105",
+     "issuer": "American Medical Technologists",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC3216",
+     "issuer": "American Phlebotomy Association",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Registered Polysomnographic Technologist",
+   "rows": [
+    {
+     "id": "ITC2230",
+     "issuer": "Board of Polysomnographic Technologists",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC5009",
+     "issuer": "California Department of Consumer Affairs",
+     "sources": [
+      "Credential Engine (California licenses)"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Residential & Light Commercial Hydronic Heat Certification",
+   "rows": [
+    {
+     "id": "ITC5337",
+     "issuer": "ESCO",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC5380",
+     "issuer": "ESCO Group",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Residential and Light Commercial Low Pressure Hydronic Heat Certification",
+   "rows": [
+    {
+     "id": "ITC5338",
+     "issuer": "ESCO",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC5382",
+     "issuer": "ESCO Group",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "S/P2 - Safety & Pollution Prevention",
+   "rows": [
+    {
+     "id": "ITC2574",
+     "issuer": "S/P2",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC2599",
+     "issuer": "Safety and Pollution Prevention",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "SAFE Mortgage Loan Originator",
+   "rows": [
+    {
+     "id": "ITC6362",
+     "issuer": "Nationwide Multistate Licensing System & Registry",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC6363",
+     "issuer": "Nationwide Multistate Licensing System & Registry See website for more information",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "School Bus Endorsement",
+   "rows": [
+    {
+     "id": "ITC2484",
+     "issuer": "Federal Motor Carrier Safety Administration",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC2486",
+     "issuer": "Federal Motor Carrier Safety Administration No one may operate a type",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Section 609 EPA Certification",
+   "rows": [
+    {
+     "id": "ITC5339",
+     "issuer": "ESCO",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC5383",
+     "issuer": "ESCO Group",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Seller Representative Specialist",
+   "rows": [
+    {
+     "id": "ITC0783",
+     "issuer": "Real Estate Business Institute",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC0785",
+     "issuer": "Realtors Land Institute",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "ServSafe Food Protection Manager Certification",
+   "rows": [
+    {
+     "id": "ITC1575",
+     "issuer": "National Restaurant Association",
+     "sources": [
+      "Credential Engine",
+      "MAP"
+     ],
+     "map_status": "articulated"
+    },
+    {
+     "id": "ITC1582",
+     "issuer": "National Restaurant Association Educational Foundation",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Sleep Medicine",
+   "rows": [
+    {
+     "id": "ITC2841",
+     "issuer": "American Board of Internal Medicine",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC4504",
+     "issuer": "American Board of Otolaryngology",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "SpaceTEC Composites Certification",
+   "rows": [
+    {
+     "id": "ITC6612",
+     "issuer": "SpaceTEC",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC6614",
+     "issuer": "SpaceTEC Partners, Inc.",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Sports Nutrition Specialist",
+   "rows": [
+    {
+     "id": "ITC7075",
+     "issuer": "International Fitness Professionals Association (IFPA)",
+     "sources": [
+      "CareerOneStop",
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC7167",
+     "issuer": "National Exercise and Sports Trainers Association",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Standards Professional Certification",
+   "rows": [
+    {
+     "id": "ITC6537",
+     "issuer": "SES - The Society for Standards Professionals",
+     "sources": [
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC6700",
+     "issuer": "The Society for Standards Professionals",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Strength and Conditioning Certification",
+   "rows": [
+    {
+     "id": "ITC7030",
+     "issuer": "American Fitness Professionals and Associates",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC7116",
+     "issuer": "International Sports Sciences Association",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Subspecialty Certification in Advanced Heart Failure & Transplant Cardiology",
+   "rows": [
+    {
+     "id": "ITC3134",
+     "issuer": "American Osteopathic Board of Family Physicians",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC3153",
+     "issuer": "American Osteopathic Board of Internal Medicine",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Subspecialty Certification in Interventional Cardiology",
+   "rows": [
+    {
+     "id": "ITC3135",
+     "issuer": "American Osteopathic Board of Family Physicians",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC3155",
+     "issuer": "American Osteopathic Board of Internal Medicine (AOBIM)",
+     "sources": [
+      "CareerOneStop",
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Telescopic Boom Crane",
+   "rows": [
+    {
+     "id": "ITC2266",
+     "issuer": "International Union of Operating Engineers (IUOE)",
+     "sources": [
+      "CareerOneStop",
+      "Credential Engine"
+     ],
+     "map_status": "not in MAP"
+    },
+    {
+     "id": "ITC2334",
+     "issuer": "Operating Engineers Certification Program",
+     "sources": [
+      "CareerOneStop"
+     ],
+     "map_status": "not in MAP"
+    }
+   ]
+  },
+  {
+   "name": "Tower Crane",
    "rows": [
     {
      "id": "ITC2265",
@@ -3109,403 +4583,7 @@
    ]
   },
   {
-   "name": "Legal Nurse Consultant Certified",
-   "rows": [
-    {
-     "id": "ITC2753",
-     "issuer": "American Association of Legal Nurse Consultants (AALNC)",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC2754",
-     "issuer": "American Association of Legal Nurse Consultants (Certification Board)",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Light Commercial Air Conditioning Certification",
-   "rows": [
-    {
-     "id": "ITC4047",
-     "issuer": "ESCO",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC4050",
-     "issuer": "ESCO Group",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Management Level II Supervisor",
-   "rows": [
-    {
-     "id": "ITC2235",
-     "issuer": "Emergency Vehicle Technician Certification Commission, Inc",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC2246",
-     "issuer": "Emergency Vehicle Technician Certification Commission, Inc.",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Master Addictions Counselor",
-   "rows": [
-    {
-     "id": "ITC3666",
-     "issuer": "National Association of Forensic Counselors",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC3693",
-     "issuer": "National Board for Certified Counselors, Inc. (NBCC)",
-     "sources": [
-      "CareerOneStop",
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Master Certified Remodeler",
-   "rows": [
-    {
-     "id": "ITC6135",
-     "issuer": "National Association of the Remodeling Industry",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC6137",
-     "issuer": "National Association of the Remodeling Industry (NARI) NARI Master",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Master Personal Trainer Certification",
-   "rows": [
-    {
-     "id": "ITC7027",
-     "issuer": "American Fitness Professionals and Associates",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC7063",
-     "issuer": "International Fitness Professionals Association",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Master Project Manager",
-   "rows": [
-    {
-     "id": "ITC0475",
-     "issuer": "American Academy of Financial Management",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC0487",
-     "issuer": "American Academy of Project Management",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC5607",
-     "issuer": "Institute of Certified E-Commerce Consultants",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Master Quality Manager",
-   "rows": [
-    {
-     "id": "ITC0488",
-     "issuer": "American Academy of Project Management",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC5608",
-     "issuer": "Institute of Certified E-Commerce Consultants",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Master Specialist Hands On Demand-Controlled Ventilation Set-up and Commissioning",
-   "rows": [
-    {
-     "id": "ITC5338",
-     "issuer": "ESCO",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC5368",
-     "issuer": "ESCO Group",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Master Specialist Hands On Residential Air Conditioning",
-   "rows": [
-    {
-     "id": "ITC4048",
-     "issuer": "ESCO",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC4054",
-     "issuer": "ESCO Group",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Master Specialist Hands On Residential Heat Gain and Heat Loss Calculation",
-   "rows": [
-    {
-     "id": "ITC5339",
-     "issuer": "ESCO",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC5376",
-     "issuer": "ESCO Group",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Master Specialist Hands On System Charging and Start-up",
-   "rows": [
-    {
-     "id": "ITC5340",
-     "issuer": "ESCO",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC5379",
-     "issuer": "ESCO Group",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Medical Assistant Certification",
-   "rows": [
-    {
-     "id": "ITC3047",
-     "issuer": "American Education Certification Association",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC3091",
-     "issuer": "American Medical Certification Association",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Medical Laboratory Assistant",
-   "rows": [
-    {
-     "id": "ITC3102",
-     "issuer": "American Medical Technologists",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC3216",
-     "issuer": "American Phlebotomy Association",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC3267",
-     "issuer": "American Society for Clinical Pathology",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Medical Laboratory Scientist",
-   "rows": [
-    {
-     "id": "ITC3103",
-     "issuer": "American Medical Technologists",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC3268",
-     "issuer": "American Society for Clinical Pathology",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Medical Laboratory Technician",
-   "rows": [
-    {
-     "id": "ITC3269",
-     "issuer": "American Society for Clinical Pathology",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC3452",
-     "issuer": "California Department of Public Health",
-     "sources": [
-      "Credential Engine (California licenses)"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Medical-Surgical Nursing",
-   "rows": [
-    {
-     "id": "ITC2649",
-     "issuer": "ANA Enterprise",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC3111",
-     "issuer": "American Nurses Association (ANA)",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Microsoft Certified: Azure Data Fundamentals",
-   "rows": [
-    {
-     "id": "ITC1926",
-     "issuer": "Microsoft",
-     "sources": [
-      "issuer site",
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC1972",
-     "issuer": "Certiport",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Mobile Crane Inspector",
+   "name": "Tower Crane Inspector",
    "rows": [
     {
      "id": "ITC5283",
@@ -3516,1085 +4594,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6218",
-     "issuer": "National Commission for the Certification of Crane Operators",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Molecular Diagnostics Technologist",
-   "rows": [
-    {
-     "id": "ITC3105",
-     "issuer": "American Medical Technologists",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC4359",
-     "issuer": "AAB - Board of Registry",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC4485",
-     "issuer": "American Board of Bioanalysis (AAB)",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "NAFC Core X System",
-   "rows": [
-    {
-     "id": "ITC7134",
-     "issuer": "National Association for Fitness",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC7135",
-     "issuer": "National Association for Fitness Certification",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "National Chief Mate Unlimited OC or NC",
-   "rows": [
-    {
-     "id": "ITC6762",
-     "issuer": "United States Coast Guard National Maritime Center",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC6844",
-     "issuer": "United States Coast Guard National Maritime Center Chief Mate",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "National Green Infrastructure Certified Practitioner",
-   "rows": [
-    {
-     "id": "ITC5430",
-     "issuer": "EnviroCert International, Inc",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC5437",
-     "issuer": "EnviroCert International, Inc.",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "National Opticianry Competency Certification",
-   "rows": [
-    {
-     "id": "ITC2871",
-     "issuer": "American Board of Opticianry National Contact Lens Examiners (ABO-NCLE)",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC2875",
-     "issuer": "American Board of Opticianry and the National Contact Lens Examiners",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Nurse Practitioner",
-   "rows": [
-    {
-     "id": "ITC3416",
-     "issuer": "California Department of Consumer Affairs",
-     "sources": [
-      "Credential Engine (California licenses)"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC3652",
-     "issuer": "National Association of Directors of Nursing Administration in Long Term Care",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Ophthalmology",
-   "rows": [
-    {
-     "id": "ITC2870",
-     "issuer": "American Board of Ophthalmology",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC2948",
-     "issuer": "American Board of Physician Specialties",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Overhead Crane",
-   "rows": [
-    {
-     "id": "ITC2266",
-     "issuer": "International Union of Operating Engineers",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC2336",
-     "issuer": "Operating Engineers Certification Program",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Pain Medicine",
-   "rows": [
-    {
-     "id": "ITC2804",
-     "issuer": "American Board of Emergency Medicine",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC2993",
-     "issuer": "American Board of Psychiatry and Neurology, Inc.",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Patient Care Technician",
-   "rows": [
-    {
-     "id": "ITC3050",
-     "issuer": "American Education Certification Association",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC3106",
-     "issuer": "American Medical Technologists",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC3217",
-     "issuer": "American Phlebotomy Association",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC3313",
-     "issuer": "American Society of Phlebotomy Technicians",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC3641",
-     "issuer": "National Association for Health Professionals",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Patient Care Technician Certification",
-   "rows": [
-    {
-     "id": "ITC3084",
-     "issuer": "American Medical",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC3095",
-     "issuer": "American Medical Certification Association",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Pelvic Muscle Dysfunction Biofeedback Entry Level Certification",
-   "rows": [
-    {
-     "id": "ITC4787",
-     "issuer": "Biofeedback",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC4792",
-     "issuer": "Biofeedback Certification International Alliance",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Personal Trainer Certification",
-   "rows": [
-    {
-     "id": "ITC7029",
-     "issuer": "American Fitness Professionals and Associates",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC7118",
-     "issuer": "International Sports Sciences Association",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC7150",
-     "issuer": "National Council on Strength and Fitness (NCSF)",
-     "sources": [
-      "CareerOneStop",
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC7154",
-     "issuer": "National Exercise Trainers Association",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Phlebotomy Technician",
-   "rows": [
-    {
-     "id": "ITC3043",
-     "issuer": "American Education",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC3051",
-     "issuer": "American Education Certification Association",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC3218",
-     "issuer": "American Phlebotomy Association",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC3271",
-     "issuer": "American Society for Clinical Pathology",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Physician Assistant - Certified",
-   "rows": [
-    {
-     "id": "ITC3745",
-     "issuer": "National Commission on Certification of Physician Assistants",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC6231",
-     "issuer": "National Commission on",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Post Rehab Conditioning Specialist",
-   "rows": [
-    {
-     "id": "ITC2682",
-     "issuer": "American Academy of Health, Fitness, & Rehabilitation Professionals",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC3824",
-     "issuer": "PostRehab (American Academy of Health, Fitness and Rehabilitation Professionals)",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Professional Drafter or Digital Design Instructor",
-   "rows": [
-    {
-     "id": "ITC7442",
-     "issuer": "American Design Drafting Association",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC7451",
-     "issuer": "American Design Drafting Association/American Digital Design Association",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Professional Software Developer Certification",
-   "rows": [
-    {
-     "id": "ITC1337",
-     "issuer": "Institute of Electrical and Electronics Engineers",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC7352",
-     "issuer": "IEEE Computer Society",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Professional Traffic Operations Engineer",
-   "rows": [
-    {
-     "id": "ITC0842",
-     "issuer": "Transportation Professional",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC0843",
-     "issuer": "Transportation Professional Certification Board, Inc.",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Psychiatry",
-   "rows": [
-    {
-     "id": "ITC2950",
-     "issuer": "American Board of Physician Specialties",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC2982",
-     "issuer": "American Board of Psychiatry and Neurology (ABPN)",
-     "sources": [
-      "CareerOneStop",
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Public Power Customer Service Manager",
-   "rows": [
-    {
-     "id": "ITC4439",
-     "issuer": "America Public Power Association (APPA)",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC4624",
-     "issuer": "American Public Power Association",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Qualified Elevator Inspector",
-   "rows": [
-    {
-     "id": "ITC1394",
-     "issuer": "National Association of Elevator Contractors",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC6044",
-     "issuer": "NAESA International",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Qualified Stormwater Manager",
-   "rows": [
-    {
-     "id": "ITC5431",
-     "issuer": "EnviroCert International, Inc",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC5438",
-     "issuer": "EnviroCert International, Inc.",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Radio Communication Systems",
-   "rows": [
-    {
-     "id": "ITC4402",
-     "issuer": "ASTM International",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC4435",
-     "issuer": "Advancing Strandards Transforming Markets (ASTM) International",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Radon Mitigation Specialist",
-   "rows": [
-    {
-     "id": "ITC2549",
-     "issuer": "National Radon Safety Board",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC6326",
-     "issuer": "National Radon Proficiency Program",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Registered Diagnostic Cardiac Sonographer",
-   "rows": [
-    {
-     "id": "ITC3222",
-     "issuer": "American Registry for Diagnostic Medical Sonography",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC3245",
-     "issuer": "American Registry of Diagnostic Medical Sonography (ARDMS)",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Registered Diagnostic Cardiac Sonographer - Adult Echocardiography",
-   "rows": [
-    {
-     "id": "ITC3223",
-     "issuer": "American Registry for Diagnostic Medical Sonography",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC3246",
-     "issuer": "American Registry of Diagnostic Medical Sonography (ARDMS)",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Registered Diagnostic Medical Sonographer - Breast",
-   "rows": [
-    {
-     "id": "ITC3227",
-     "issuer": "American Registry for Diagnostic Medical Sonography",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC3247",
-     "issuer": "American Registry of Diagnostic Medical Sonography (ARDMS)",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Registered Medical Assistant",
-   "rows": [
-    {
-     "id": "ITC3108",
-     "issuer": "American Medical Technologists",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC3219",
-     "issuer": "American Phlebotomy Association",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Registered Polysomnographic Technologist",
-   "rows": [
-    {
-     "id": "ITC2233",
-     "issuer": "Board of Polysomnographic Technologists",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC5013",
-     "issuer": "California Department of Consumer Affairs",
-     "sources": [
-      "Credential Engine (California licenses)"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Residential & Light Commercial Hydronic Heat Certification",
-   "rows": [
-    {
-     "id": "ITC5341",
-     "issuer": "ESCO",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC5384",
-     "issuer": "ESCO Group",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Residential and Light Commercial Low Pressure Hydronic Heat Certification",
-   "rows": [
-    {
-     "id": "ITC5342",
-     "issuer": "ESCO",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC5386",
-     "issuer": "ESCO Group",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "S/P2 - Safety & Pollution Prevention",
-   "rows": [
-    {
-     "id": "ITC2577",
-     "issuer": "S/P2",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC2602",
-     "issuer": "Safety and Pollution Prevention",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "SAFE Mortgage Loan Originator",
-   "rows": [
-    {
-     "id": "ITC6366",
-     "issuer": "Nationwide Multistate Licensing System & Registry",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC6367",
-     "issuer": "Nationwide Multistate Licensing System & Registry See website for more information",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "School Bus Endorsement",
-   "rows": [
-    {
-     "id": "ITC2487",
-     "issuer": "Federal Motor Carrier Safety Administration",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC2489",
-     "issuer": "Federal Motor Carrier Safety Administration No one may operate a type",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Section 609 EPA Certification",
-   "rows": [
-    {
-     "id": "ITC5343",
-     "issuer": "ESCO",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC5387",
-     "issuer": "ESCO Group",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Seller Representative Specialist",
-   "rows": [
-    {
-     "id": "ITC0786",
-     "issuer": "Real Estate Business Institute",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC0788",
-     "issuer": "Realtors Land Institute",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "ServSafe Food Protection Manager Certification",
-   "rows": [
-    {
-     "id": "ITC1578",
-     "issuer": "National Restaurant Association",
-     "sources": [
-      "Credential Engine",
-      "MAP"
-     ],
-     "map_status": "articulated"
-    },
-    {
-     "id": "ITC1585",
-     "issuer": "National Restaurant Association Educational Foundation",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Sleep Medicine",
-   "rows": [
-    {
-     "id": "ITC2844",
-     "issuer": "American Board of Internal Medicine",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC4507",
-     "issuer": "American Board of Otolaryngology",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "SpaceTEC Composites Certification",
-   "rows": [
-    {
-     "id": "ITC6616",
-     "issuer": "SpaceTEC",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC6618",
-     "issuer": "SpaceTEC Partners, Inc.",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Sports Nutrition Specialist",
-   "rows": [
-    {
-     "id": "ITC7079",
-     "issuer": "International Fitness Professionals Association (IFPA)",
-     "sources": [
-      "CareerOneStop",
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC7171",
-     "issuer": "National Exercise and Sports Trainers Association",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Standards Professional Certification",
-   "rows": [
-    {
-     "id": "ITC6541",
-     "issuer": "SES - The Society for Standards Professionals",
-     "sources": [
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC6704",
-     "issuer": "The Society for Standards Professionals",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Strength and Conditioning Certification",
-   "rows": [
-    {
-     "id": "ITC7034",
-     "issuer": "American Fitness Professionals and Associates",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC7120",
-     "issuer": "International Sports Sciences Association",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Subspecialty Certification in Advanced Heart Failure & Transplant Cardiology",
-   "rows": [
-    {
-     "id": "ITC3137",
-     "issuer": "American Osteopathic Board of Family Physicians",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC3156",
-     "issuer": "American Osteopathic Board of Internal Medicine",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Subspecialty Certification in Interventional Cardiology",
-   "rows": [
-    {
-     "id": "ITC3138",
-     "issuer": "American Osteopathic Board of Family Physicians",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC3158",
-     "issuer": "American Osteopathic Board of Internal Medicine (AOBIM)",
-     "sources": [
-      "CareerOneStop",
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Telescopic Boom Crane",
-   "rows": [
-    {
-     "id": "ITC2269",
-     "issuer": "International Union of Operating Engineers (IUOE)",
-     "sources": [
-      "CareerOneStop",
-      "Credential Engine"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC2337",
-     "issuer": "Operating Engineers Certification Program",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Tower Crane",
-   "rows": [
-    {
-     "id": "ITC2268",
-     "issuer": "International Union of Operating Engineers",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC2338",
-     "issuer": "Operating Engineers Certification Program",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    }
-   ]
-  },
-  {
-   "name": "Tower Crane Inspector",
-   "rows": [
-    {
-     "id": "ITC5287",
-     "issuer": "Crane Institute of America",
-     "sources": [
-      "CareerOneStop"
-     ],
-     "map_status": "not in MAP"
-    },
-    {
-     "id": "ITC6228",
+     "id": "ITC6224",
      "issuer": "National Commission for the Certification of Crane Operators",
      "sources": [
       "CareerOneStop"
@@ -4607,7 +4607,7 @@
    "name": "UA Energy Auditor",
    "rows": [
     {
-     "id": "ITC6270",
+     "id": "ITC6266",
      "issuer": "National Inspection Testing Certification (NITC)",
      "sources": [
       "Credential Engine"
@@ -4615,7 +4615,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6281",
+     "id": "ITC6277",
      "issuer": "National Inspection, Testing and Certification Corporation",
      "sources": [
       "CareerOneStop"
@@ -4628,7 +4628,7 @@
    "name": "Universal R-410A Certification",
    "rows": [
     {
-     "id": "ITC5344",
+     "id": "ITC5340",
      "issuer": "ESCO",
      "sources": [
       "Credential Engine"
@@ -4636,7 +4636,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC5389",
+     "id": "ITC5385",
      "issuer": "ESCO Group",
      "sources": [
       "CareerOneStop"
@@ -4649,7 +4649,7 @@
    "name": "WOW Certified Professional Web Developer",
    "rows": [
     {
-     "id": "ITC6865",
+     "id": "ITC6861",
      "issuer": "WebProfessionals.org WOW",
      "sources": [
       "Credential Engine"
@@ -4657,7 +4657,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6878",
+     "id": "ITC6874",
      "issuer": "World Organization of Webmasters",
      "sources": [
       "CareerOneStop"
@@ -4670,7 +4670,7 @@
    "name": "WOW Certified Web Consultant",
    "rows": [
     {
-     "id": "ITC6864",
+     "id": "ITC6860",
      "issuer": "WebProfessionals.org Small Business",
      "sources": [
       "Credential Engine"
@@ -4678,7 +4678,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6881",
+     "id": "ITC6877",
      "issuer": "World Organization of Webmasters",
      "sources": [
       "CareerOneStop"
@@ -4691,7 +4691,7 @@
    "name": "WOW Certified Web Developer Apprentice",
    "rows": [
     {
-     "id": "ITC6863",
+     "id": "ITC6859",
      "issuer": "WebProfessionals.org",
      "sources": [
       "Credential Engine"
@@ -4699,7 +4699,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC6883",
+     "id": "ITC6879",
      "issuer": "World Organization of Webmasters",
      "sources": [
       "CareerOneStop"
@@ -4712,7 +4712,7 @@
    "name": "Yoga Instructor",
    "rows": [
     {
-     "id": "ITC7073",
+     "id": "ITC7069",
      "issuer": "International Fitness Professionals Association",
      "sources": [
       "CareerOneStop"
@@ -4720,7 +4720,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC7100",
+     "id": "ITC7096",
      "issuer": "International Sports Conditioning Association",
      "sources": [
       "CareerOneStop"
@@ -4733,7 +4733,7 @@
    "name": "Youth Fitness Specialist Certification",
    "rows": [
     {
-     "id": "ITC7020",
+     "id": "ITC7016",
      "issuer": "American Council on Exercise",
      "sources": [
       "CareerOneStop"
@@ -4741,7 +4741,7 @@
      "map_status": "not in MAP"
     },
     {
-     "id": "ITC7037",
+     "id": "ITC7033",
      "issuer": "American Fitness Professionals and Associates",
      "sources": [
       "CareerOneStop"

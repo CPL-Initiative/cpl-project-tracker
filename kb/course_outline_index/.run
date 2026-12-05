@@ -1,7 +1,7 @@
-run=2026-11-22T11:21Z S703 San Diego College of Continuing Education index (the press-Search route)
+run=2026-12-04T09:05Z S773n Reedley College index (no course index for reedley.curriqunet.com names it)
 discover=
-index=https://sdccd.curriqunet.com/
-slugs=san_diego_of_continuing_education
-report=^All Fields$
+index=https://reedley.curriqunet.com/
+slugs=reedley
+report=
 status=
 client=

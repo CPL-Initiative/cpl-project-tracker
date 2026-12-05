@@ -64,7 +64,9 @@ check("members within a group share ONE family key (ordinal rule held — no I/I
   fg.every((g) => new Set(g.members.map((m) => famKey(m.t))).size === 1));
 
 // The motivating cluster: EMT Certification.
-const emt = fg.find((g) => g.credential === "EMT Certification");
+// Read through the title moves: a ruled rename (S776) made it "Emergency Medical Technician".
+const EMT = require("./lib/title_now")()("EMT Certification");
+const emt = fg.find((g) => g.credential === EMT);
 check("EMT Certification family group surfaced", !!emt);
 if (emt) {
   check("EMT group folds >= 5 near-duplicate M-IDs", emt.members.length >= 5);

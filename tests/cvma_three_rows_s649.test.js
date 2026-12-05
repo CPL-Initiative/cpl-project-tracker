@@ -78,8 +78,10 @@ Object.entries(cr).forEach(([t, recs]) => (Array.isArray(recs) ? recs : []).forE
 check("(11) no record in kb/credentials.json carries the misspelling", typo.length === 0, typo.join("; "));
 check("(12) Water Treatment Facilities carries no CVMA issuer",
   !(cr["Water Treatment Facilities"] || []).some((r) => /Veterinary Medical Association|CVMA/.test(r.issuing_agency || "")));
+// Read through the title moves: a ruled rename (S776) turned the "&" into "and".
+const nowTitle = require("./lib/title_now")(ROOT);
 ["Veterinary Assistance & Nursing: Emergency Procedures", "Veterinary Equipment, Operation, Instrumentation and Safety"]
-  .forEach((t) => check("(13) " + t + " carries the right spelling once",
+  .map(nowTitle).forEach((t) => check("(13) " + t + " carries the right spelling once",
     (cr[t] || []).filter((r) => r.issuing_agency === "California Veterinary Medical Association (CVMA)").length === 1));
 
 const failed = results.filter((r) => !r[1]);
