@@ -83,4 +83,5 @@ be built; (4) item ① of the value÷effort list above, the four standalone nonc
 (S602, COBIx #2891). **Re-measured live S775** (`chatbox_exhibits`, synced 2026-12-04 20:52Z): North Orange Continuing
 Education 0, San Diego College of Continuing Education 0, Calbright College Non-Credit 0; Mt. San Antonio College 75,
 with no separate noncredit entity in `map_colleges`. Populating them is data entry in MAP, which no session can write,
-so it waits on a person; no owner is named yet (`f-standalone-nc-still-zero-2026-12-05-s775`).
+so it waits on a person; the hunt row `hunt-nc-standalone-institutions-map-zero` asks who enters it (owner Sam, recheck
+2026-12-19; `f-standalone-nc-still-zero-2026-12-05-s775`).

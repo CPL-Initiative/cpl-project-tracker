@@ -67,7 +67,7 @@ seeds, 160 to 158), #4203 (comment-only, COBIx's note 2 on #4201). #4189 and #41
 2. **See #4202 and #4203 through.** Once #4202 merges, `common-subjects-reference` NEXT (1) is closed; its (2), the
    code-only titles with no recorded print form (Barstow ARTS, San Jose City ART, DANCE, MUSIC), is a person's.
    COBIx's note 3 on #4202: Marin `H ED` (2 credit courses) stays `not_in_catalog` with a generated title, and no hunt
-   row names it now; the catalog prints only `HED`. A small follow-up gives it a hunt row or the catalog's title.
+   row names it now; the catalog prints only `HED`. Its hunt row is `hunt-subjects-marin-h-ed-generated` (recheck 2026-12-12).
 3. **`repo-size` NEXT 2 (recheck 2026-12-11):** move the videos, audio and `exports/unified_courses.xlsx` out of the
    tree, then `history-rewrite.yml` dry-run, then the rewrite on a quiet night with no PRs open.
 4. **`commons`:** Butte's report-ID probe through `kb/course_outline_index/.run`; the migration runner's backup check;
@@ -77,7 +77,8 @@ seeds, 160 to 158), #4203 (comment-only, COBIx's note 2 on #4201). #4189 and #41
    Stay out while the routine works it.
 6. **`nc-learning-partners`:** (1) the listing, on Sam's press; (2) the CAEP inventory into the Commons; (3) the thin
    credentials; (4) the four standalone noncredit institutions, still at zero in MAP on 2026-12-05 (North Orange, San
-   Diego Continuing, Calbright; Mt. San Antonio 75): data entry in MAP, waiting on a named person.
+   Diego Continuing, Calbright; Mt. San Antonio 75): data entry in MAP; hunt row
+   `hunt-nc-standalone-institutions-map-zero` asks who enters it (owner Sam, recheck 2026-12-19).
 
 ## Patterns that worked
 
@@ -94,7 +95,8 @@ stop: fix it first under `fixes-main`. One writer per lane: the night routine ho
 
 `p-reader-resolves-folded-disciplines-s775`, `f-bakersfield-art-code-only-allow-s775`,
 `f-marin-reader-miss-premise-stale-s775`, `f-standalone-nc-still-zero-2026-12-05-s775`,
-`d-pin-follow-up-left-to-night-run-s775`.
+`d-pin-follow-up-left-to-night-run-s775`. Receipt with ROLLBACK and VERIFY lines:
+`kb/receipts/cpl_memory_s775_rows_2026-12-05.sql` (verified live: 5 rows, proposed, 1 create each).
 
 ## Let go
 

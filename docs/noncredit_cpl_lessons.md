@@ -187,4 +187,4 @@ students can get credit now and which college could adopt an exhibit. The lane h
 - Live `chatbox_exhibits` (synced 2026-12-04 20:52Z): North Orange Continuing Education 0, San Diego College of
   Continuing Education 0, Calbright College Non-Credit 0; Mt. San Antonio College 75, with no separate noncredit entity
   in `map_colleges`. The gap stands. Filling it is data entry in MAP, which sessions cannot write, so it needs a named
-  person; none is named yet.
+  person; the hunt row `hunt-nc-standalone-institutions-map-zero` asks who (recheck 2026-12-19).
