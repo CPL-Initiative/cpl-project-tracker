@@ -2636,22 +2636,22 @@
   {
    "kind": "outline_read_fault",
    "college": "Foothill College",
-   "source": "Course outlines, read run 47078468453",
-   "reason": "its newest read (run 47078468453) shows a read fault, 20 pages not HTTP 200: look at the read; it is not ranked lower",
-   "found_on": "2026-12-03",
+   "source": "Course outlines, read run 20261205122401",
+   "reason": "its newest read (run 20261205122401) shows a read fault, no pages read: look at the read; it is not ranked lower",
+   "found_on": "2026-12-05",
    "frees": {
     "n": 97,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py reread_gains() over the filed reads and load receipts",
    "examples": [
-    "APSM 154C (HTTP 404)",
-    "APSM 159B (HTTP 404)",
-    "DANC 002B (HTTP 404)"
+    "APPT 190 (HTTP 404)",
+    "APSM 132 (HTTP 404)",
+    "APSM 154C (HTTP 404)"
    ],
-   "recheck_on": "2026-12-06",
-   "recheck_was": "2026-12-04",
-   "recheck_cause": "outcome not recorded: no newer read of this college has been filed since the faulted read of 2026-12-03, and the reader fix that read needs is COBI's",
+   "recheck_on": "2026-12-09",
+   "recheck_was": "2026-12-06",
+   "recheck_cause": "outcome not recorded: no newer read of this college has been filed since the faulted read of 2026-12-05, and the reader fix that read needs is COBI's",
    "owner": "COBI (reader fix)",
    "pillar": "Build",
    "actions": [
