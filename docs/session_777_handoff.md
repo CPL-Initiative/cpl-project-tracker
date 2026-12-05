@@ -299,3 +299,18 @@ lane is over its size and gains nothing new to ask for), INDEX, the To-Do feed, 
 **Let go.** This firing held no PR subscription, check-in or artifact watch. The queue lock is released.
 
 Mode: single (0 programs due, 0 found pages, 1 outline load owed, 1 outline host held to one run a night, 0 open PRs). Serving model: not measured: no get_session; configured: Fable 5.2, medium. Cost: ~$8 + $0 paid reads; 12:12-13:05 UTC. Collected: 1,563/0 rows; outline rows 1,563. Substantive PRs merged: 1 (#4221). Waiting on COBIx: this subsection's PR, #4222. Hunt rows added: 0 (1 rewritten).
+
+## COR wave 1 load (S776), 2026-12-05
+
+#4223 (COR wave w1) merged at 15:02Z on head `daa02825`. The merge deleted `cor-wave/w1`, so the load waited for #4226 (merge first, load from main), which merged at 15:10Z. Load run [47534698743](https://github.com/CPL-Initiative/cpl-project-tracker/actions/runs/47534698743) (mode=load, wave=w1, head_sha=`daa02825f25e478e3e7bb31e7f1c455deb3575a7`) succeeded and inserted 4,887 rows, the dry run's counts exactly:
+
+| College | Inserted | Skipped | Ids |
+|---|---|---|---|
+| College of the Desert | 1,988 | 0 | 104411–106398 |
+| Lassen College | 620 | 0 | 106399–107018 |
+| Mt. San Jacinto College | 1,252 | 208 | 107019–108270 |
+| Cerro Coso Community College | 408 | 0 | 108271–108678 |
+| Evergreen Valley College | 597 | 0 | 108679–109275 |
+| Foothill College | 22 | 20 | 109276–109297 |
+
+The receipts are on `cor-wave-receipts/w1-47534698743` (commit `fa258735`), `kb/receipts/course_outcomes_grok_<slug>_47534698743.json`, each with its undo line; that branch needs its receipts-only PR. The live SELECT, `select college, count(*) from public.course_outcomes where id between 104411 and 109297 group by college`, returned the six counts above. The remainder courses are hunt rows (#4225, #4227).
