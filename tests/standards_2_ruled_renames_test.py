@@ -36,6 +36,8 @@ import _cred_rename_apply as app  # noqa: E402
 import _cred_rename_apply_supabase as sup  # noqa: E402
 import _cred_rename_dryrun as dry  # noqa: E402
 import _cred_rename_undo as undo  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib"))
+import rename_rewind  # noqa: E402
 import ruled_renames  # noqa: E402
 
 CHECKS = []
@@ -170,14 +172,20 @@ try:
                     rec["unified_title"] = src
     json.dump(cr_w, open(W["credentials.json"], "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     json.dump(ut_w, open(W["unified_titles.json"], "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-    snaps = [os.path.dirname(p) for p in sorted(glob.glob(os.path.join(KB, "cred_rename_out", "*", "alias_map.json")))
-             if (lambda d: d.get("_applied_at") and (set(d.get("renames") or {}) | set(d.get("merges") or {})) & std_olds)(
-                 json.load(open(p, encoding="utf-8"))) and os.path.isfile(os.path.join(os.path.dirname(p), "undo.json"))]
+    # From the first snapshot that carried a standards entry on, every applied one: a later apply (the 2026-12-05
+    # exhibit titles: "(ASE A4 standards)" took a capital S) renames a title again, and the undo runs newest first.
+    snaps = []
+    for p in sorted(glob.glob(os.path.join(KB, "cred_rename_out", "*", "alias_map.json"))):
+        d = json.load(open(p, encoding="utf-8"))
+        if (d.get("_applied_at") and (snaps or (set(d.get("renames") or {}) | set(d.get("merges") or {})) & std_olds)
+                and os.path.isfile(os.path.join(os.path.dirname(p), "undo.json"))):
+            snaps.append(os.path.dirname(p))
     undo.CREDENTIALS, undo.UNIFIED_TITLES, undo.ARTICULATIONS = (W[n] for n in PRE_FILES)
     undo.KEY = None
     for k, s in enumerate(reversed(snaps)):
         rc = os.path.join(tmp, "receipt%d" % k)
         shutil.copytree(s, rc)
+        rename_rewind.settle(rc, W["credentials.json"], W["unified_titles.json"])
         quiet(undo.main, [rc, "--apply", "--json-only", "--force"])
     restore()
     for m in (dry, app):

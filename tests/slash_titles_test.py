@@ -166,7 +166,11 @@ def test_committed():
     # credentials by design, so the combine checks read the entries still waiting to run.
     pending = [e for e in plan["entries"] if e["old"] in creds]
     check(not any(e["new"] in creds for e in pending), "an entry's target is already a credential (a combine)")
-    check(all(e["new"] in creds for e in plan["entries"] if e["old"] not in creds),
+    # A later ruled plan may rename an applied target again (S776's exhibit titles: "Adv ESL: Writing and Grammar"),
+    # so the target is read through the alias chain, as every id-keyed read is.
+    import credential_aliases
+    now = credential_aliases.resolver(ROOT)
+    check(all(now(e["new"]) in creds for e in plan["entries"] if e["old"] not in creds),
           "an applied entry's target is not a credential")
     check(all(st.and_form(e["old"]) == e["new"] for e in plan["entries"]), "an entry disagrees with the rule")
     # Measured on origin/main 82a3dad7 merged in, 2026-11-18: 151 slash titles, 80 word joins planned, 7 whole-name

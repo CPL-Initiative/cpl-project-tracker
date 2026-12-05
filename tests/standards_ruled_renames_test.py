@@ -38,6 +38,8 @@ import _cred_rename_dryrun as dry  # noqa: E402
 import _cred_rename_undo as undo  # noqa: E402
 import fold_issuer  # noqa: E402
 import ruled_renames  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib"))
+import rename_rewind  # noqa: E402
 
 CHECKS = []
 
@@ -141,7 +143,9 @@ def pre_apply(into):
     snaps = []
     for path in sorted(glob.glob(os.path.join(KB, "cred_rename_out", "*", "alias_map.json"))):
         doc = json.load(open(path, encoding="utf-8"))
-        if (doc.get("_applied_at") and (set(doc.get("renames") or {}) | set(doc.get("merges") or {})) & STD_OLDS
+        # From the first snapshot that carried an entry on, every applied one: a later apply (the 2026-12-05 exhibit
+        # titles: "(ASE A5 standards)" took a capital S) renames a title again, and the undo runs newest first.
+        if (doc.get("_applied_at") and (snaps or (set(doc.get("renames") or {}) | set(doc.get("merges") or {})) & STD_OLDS)
                 and os.path.isfile(os.path.join(os.path.dirname(path), "undo.json"))):
             snaps.append(os.path.dirname(path))
     undo.CREDENTIALS, undo.UNIFIED_TITLES, undo.ARTICULATIONS = (os.path.join(into, n) for n in PRE_FILES)
@@ -149,6 +153,7 @@ def pre_apply(into):
     for k, s in enumerate(reversed(snaps)):
         rc = os.path.join(into, "receipt%d" % k)
         shutil.copytree(s, rc)
+        rename_rewind.settle(rc, undo.CREDENTIALS, undo.UNIFIED_TITLES)
         with contextlib.redirect_stdout(io.StringIO()):
             undo.main([rc, "--apply", "--json-only", "--force"])
     restore()

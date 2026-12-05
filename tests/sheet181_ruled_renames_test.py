@@ -226,7 +226,10 @@ def pre_apply(into):
     for path in sorted(glob.glob(os.path.join(KB, "cred_rename_out", "*", "alias_map.json"))):
         doc = json.load(open(path, encoding="utf-8"))
         moved_ = set(doc.get("renames") or {}) | set(doc.get("merges") or {})
-        if doc.get("_applied_at") and moved_ & olds and os.path.isfile(os.path.join(os.path.dirname(path), "undo.json")):
+        # Every applied snapshot from the first that carried a plan entry on: a later apply (the 2026-12-05 exhibit
+        # titles) may rename a title again, and an undo must run newest first to reach the state before the plan.
+        if (doc.get("_applied_at") and (snaps or moved_ & olds)
+                and os.path.isfile(os.path.join(os.path.dirname(path), "undo.json"))):
             snaps.append(os.path.dirname(path))
     undo.CREDENTIALS, undo.UNIFIED_TITLES, undo.ARTICULATIONS = (os.path.join(into, n) for n in PRE_FILES)
     undo.KEY = None
