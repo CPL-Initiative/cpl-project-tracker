@@ -349,18 +349,31 @@ def build():
                           "issuer": ASE_ISSUER, "family": "ASE"}
         return c["id"]
 
+    # The hand tables are keyed by the titles they were checked against; a ruled rename since (S776: the dash to a colon,
+    # "Microsoft Office Specialist — Excel" to "...: Excel") reaches them through the alias chain, never a second copy.
+    sys.path.insert(0, str(ROOT / "kb"))
+    import credential_aliases
+    now = credential_aliases.resolver(str(ROOT))
+    was = {}
+    for k in list(VENDOR) + list(FAA) + list(HAND_TITLE):
+        if now(k) != k:
+            was.setdefault(now(k), k)
+
     for r in rows:
         ut = r.get("ut") or ""
-        if ut in VENDOR or ut in FAA or ut in HAND_TITLE:
-            if ut in HAND_TITLE:
-                issuer = HAND_TITLE[ut]
-                rule, wanted = HAND[issuer][1][ut]
+        key = ut if (ut in VENDOR or ut in FAA or ut in HAND_TITLE) else was.get(ut, ut)
+        if key in VENDOR or key in FAA or key in HAND_TITLE:
+            if key in HAND_TITLE:
+                issuer = HAND_TITLE[key]
+                rule, wanted = HAND[issuer][1][key]
             else:
-                rule, wanted = VENDOR[ut] if ut in VENDOR else FAA[ut]
-                issuer = FAA_ISSUER if ut in FAA else next(v for v in VENDOR_ISSUERS if ut.startswith(v))
+                rule, wanted = VENDOR[key] if key in VENDOR else FAA[key]
+                issuer = FAA_ISSUER if key in FAA else next(v for v in VENDOR_ISSUERS if key.startswith(v))
             ids, unresolved = [], []
             for name in wanted:
-                c = vendor.get((issuer, name))
+                # The cert-name side is a MAP title too where the catalog row came from MAP: a ruled rename moves
+                # the row's name with the title (S776: "... — Networking Essentials" to "...: Networking Essentials").
+                c = vendor.get((issuer, name)) or vendor.get((issuer, now(name)))
                 if c:
                     certs[c["id"]] = {"code": None, "name": c["name"], "catalog_name": c["name"],
                                       "issuer": HAND[issuer][0][-1] if issuer in HAND else issuer,

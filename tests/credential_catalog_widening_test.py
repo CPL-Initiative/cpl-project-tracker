@@ -32,6 +32,20 @@ REPO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, os.path.join(REPO, "kb"))
 import _build_it_ai_credential_catalog as b  # noqa: E402
 import _build_exhibit_cert_links as lk  # noqa: E402
+import credential_aliases  # noqa: E402
+
+_NOW = credential_aliases.resolver(REPO)
+
+
+class _Links(dict):
+    """kb/exhibit_cert_links.json's links, keyed by today's credential titles. A pinned title a ruled rename moved
+    (S776: "Microsoft Office Specialist — Excel" took a colon) is read through the alias chain on a lookup; membership
+    (`in`) stays literal, so an assertNotIn still means the literal title holds no link."""
+    def __missing__(self, key):
+        now = _NOW(key)
+        if now != key and dict.__contains__(self, now):
+            return dict.__getitem__(self, now)
+        raise KeyError(key)
 
 
 class FieldCip(unittest.TestCase):
@@ -150,7 +164,16 @@ class Built(unittest.TestCase):
 
     def _checks(self):
         with open(os.path.join(REPO, "kb", "reference", "credential_engine_top50_map_check.json"), encoding="utf-8") as fh:
-            return json.load(fh)["checks"]
+            checks = json.load(fh)["checks"]
+        # A check keeps the MAP title a person saw; a ruled rename since is read through the one resolver, as the
+        # builder reads it (S776 renamed five of these titles and the builder had dropped their joins in silence).
+        sys.path.insert(0, os.path.join(REPO, "kb"))
+        import credential_aliases
+        now = credential_aliases.resolver(REPO)
+        for c in checks:
+            if c.get("map_title"):
+                c["map_title"] = now(c["map_title"])
+        return checks
 
     def test_the_hand_checks_in_map_come_out_in_map(self):
         checks = [c for c in self._checks() if c["verdict"] == "in_map"]
@@ -185,7 +208,7 @@ class Exams(unittest.TestCase):
         with open(os.path.join(REPO, "kb", "it_ai_credential_catalog.json"), encoding="utf-8") as fh:
             cls.rows = {r["name"]: r for r in json.load(fh)["credentials"] if r.get("kind") == "exam"}
         with open(os.path.join(REPO, "kb", "exhibit_cert_links.json"), encoding="utf-8") as fh:
-            cls.links = json.load(fh)["links"]
+            cls.links = _Links(json.load(fh)["links"])
 
     def test_every_official_exam_is_a_row_with_its_status(self):
         for fam in b.official_exam_lists():
@@ -206,6 +229,15 @@ class Exams(unittest.TestCase):
             self.assertIn(name, (self.rows[name].get("map") or {}).get("titles", []), name)
             self.assertEqual(self.links[name]["certs"], [self.rows[name]["id"]], name)
 
+    def test_a_renamed_cert_name_still_resolves(self):
+        """The failure this guards (COBIx on #4211): the catalog rebuild moved two MAP-sourced rows to their renamed
+        titles and the hand table's cert-name side, matched exactly, left both links with no cert."""
+        for title in ("Cisco Networking Academy: Networking Essentials",
+                      "Microsoft Certified Solutions Associate (MCSA): Windows Server"):
+            link = self.links[_NOW(title)]
+            self.assertEqual(len(link["certs"]), 1, title)
+            self.assertFalse(link.get("unresolved"), title)
+
     def test_two_exams_any_and_no_exam_unresolved(self):
         two = self.links["AP English Literature and Composition or AP English Language and Composition"]
         self.assertEqual((two["rule"], len(two["certs"])), ("any", 2))
@@ -222,7 +254,7 @@ class VendorCerts(unittest.TestCase):
     def setUpClass(cls):
         with open(os.path.join(REPO, "kb", "exhibit_cert_links.json"), encoding="utf-8") as fh:
             d = json.load(fh)
-        cls.links, cls.certs = d["links"], d["certs"]
+        cls.links, cls.certs = _Links(d["links"]), d["certs"]
 
     def test_every_named_cert_is_in_the_catalog(self):
         for title, (rule, names) in lk.VENDOR.items():
@@ -259,7 +291,7 @@ class FaaCerts(unittest.TestCase):
     def setUpClass(cls):
         with open(os.path.join(REPO, "kb", "exhibit_cert_links.json"), encoding="utf-8") as fh:
             d = json.load(fh)
-        cls.links, cls.certs = d["links"], d["certs"]
+        cls.links, cls.certs = _Links(d["links"]), d["certs"]
 
     def test_every_named_cert_is_in_the_catalog(self):
         for title, (rule, names) in lk.FAA.items():
@@ -292,7 +324,7 @@ class HandFamilies(unittest.TestCase):
     def setUpClass(cls):
         with open(os.path.join(REPO, "kb", "exhibit_cert_links.json"), encoding="utf-8") as fh:
             d = json.load(fh)
-        cls.links, cls.certs = d["links"], d["certs"]
+        cls.links, cls.certs = _Links(d["links"]), d["certs"]
 
     def test_every_named_cert_is_in_the_catalog(self):
         for fam, (_, table) in lk.HAND.items():

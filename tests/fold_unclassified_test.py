@@ -96,6 +96,9 @@ def point_at(kb, outdir):
     fu.ART_PATH = os.path.join(kb, "coci_articulations.json")
     fu.OUTDIR = outdir
     fu.PANEL_PATH = os.path.join(kb, "credential_review_overlay.json")
+    # The alias resolver and the retires ledger read kb/cred_rename_out under ROOT: the fixture's own root, so a real
+    # applied rename (S776's "Engine Repair" merge) never resolves a fixture title, and a run never writes the repo.
+    fu.ROOT = os.path.dirname(kb)
 
 
 def run(flag):
