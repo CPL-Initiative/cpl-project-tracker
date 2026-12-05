@@ -5215,11 +5215,11 @@
    "kind": "outline_code_not_matched",
    "college": null,
    "source": "Live coci_program_courses against course_outcomes for the Riverside district's three colleges, read 2026-12-05T10:30Z; index kb/course_outline_index/index_38313849383.json (2026-10-12)",
-   "reason": "About 137 Active-program courses stay without SLOs after the sister-college load (#4218). Two kinds. The state's program course list still prints subject codes the district renamed, so the code never meets the outline's: HIS 16 where the outline prints HIST 16, MAT 1A and MATH, ECO 7 and ECON. And the Oct 12 course index holds no outline for some codes: BAK 65 to 884, FIT C30 and its family, DAN D26, AHS 1, MATH 801 to 804. Next: count each kind after the load is live; match a renamed code only where the course title agrees, with a self-recall test; run the index again for the codes it lacks. It leaves when each code has a match, an outline or a recorded reason.",
+   "reason": "About 137 Active-program courses stay without SLOs after the sister-college load (#4218), in two kinds. Not in the course index, 94: the state's program course list still prints subject codes the district renamed, so the code never meets the outline's (HIS 16 where the outline prints HIST 16, MAT 1A and MATH, ECO 7 and ECON), and a few have no outline at all (AHS 1). Indexed but never asked for, 43: the Oct 12 index 38313849383 keys them (BAK 65 to 884, FIT C30, DAN D26, MATH 801 to 804), but no loaded program record names them, so no read asked. Next: the 43 join the wanted list and ride one read; for the 94, match a renamed code only where the course title agrees, with a self-recall test, or record a verdict. It leaves when each code has SLOs loaded, a match or a recorded reason.",
    "examples": [
     "HIS 16 (state list) and HIST 16 (outline), at all three colleges",
     "MAT 1A, MAT 1B, MAT 11, MAT 25; ECO 7, ECO 8",
-    "Riverside City: BAK 65 to BAK 884, no outline in the Oct 12 index"
+    "Riverside City: BAK 65 to BAK 884, in the Oct 12 index, never asked for by a read"
    ],
    "found_on": "2026-12-05",
    "recheck_on": "2026-12-08",
