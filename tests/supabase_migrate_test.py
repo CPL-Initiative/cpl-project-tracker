@@ -332,6 +332,16 @@ else:
         "commits: a guarded UPDATE changes the live row (the backup trigger returns NEW on UPDATE), and backs up the old",
         lambda db: cnt(db, "select title from c where subj = 'MATH'") == "y"
         and cnt(db, "select _op || ' ' || title from c_backup_m20261201120000") == "UPDATE x")
+    # COBIx on #4092: n_tup_upd counts an UPDATE that writes the old row back, so the count nets pass it. The runner
+    # now fails a file whose updated rows all still stand unchanged; an UPDATE where some rows already held the value
+    # (an idempotent set) still commits, since at least one row changed.
+    e = run("-- declared-rows: public.c 1\nupdate c set title = 'x' where subj = 'MATH';", False,
+            "rolls back: an UPDATE whose every row was written back unchanged",
+            lambda db: cnt(db, "select to_regclass('c_backup_m20261201120000')") == "")
+    check("updated 1 rows and none changed" in e, "the refusal names the table and says no updated row changed")
+    run("-- declared-rows: public.t 2\nupdate t set v = 2 where id in (1, 2);", True,
+        "commits: an UPDATE where one row already held the value and one changed",
+        lambda db: cnt(db, "select count(*) from t where v = 2") == "2")
     run("-- declared-rows: public.t 5\ninsert into t select g, g from generate_series(11, 15) g;", True,
         "commits: an insert-only file; its empty backup table is dropped",
         lambda db: cnt(db, "select to_regclass('t_backup_m20261201120000')") == "")

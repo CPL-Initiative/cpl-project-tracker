@@ -86,10 +86,13 @@ database reports them.
 guarded UPDATE (#4090) wrote the old row back while the count net counted the row and the receipt read applied. A count
 cannot see an UPDATE that changes nothing, so a guarded UPDATE's receipt is checked by reading the row back.
 
-### Follow-ups (open)
+### Follow-ups
 
-- **After an UPDATE file, fail when a backup row still equals its live row** (COBIx's non-blocking note on #4092): the
-  old row written back is the case the count nets cannot see.
+- **Done (S776): after an UPDATE file, fail when no updated row changed** (COBIx's non-blocking note on #4092): the old
+  row written back is the case the count nets cannot see. `wrap()` now counts the backup's `UPDATE` rows that no longer
+  stand unchanged in the table, and rolls the file back when that count is 0. A session pick: *at least one changed*,
+  the second form COBIx offered, because an idempotent `set` legitimately rewrites some rows that already held the
+  value. Guard: `tests/supabase_migrate_test.py`.
 
 ## An add-only load declares a maximum (Sam, 2026-12-01)
 
