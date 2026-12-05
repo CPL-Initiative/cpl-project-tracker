@@ -1,0 +1,6094 @@
+{
+ "table": "kb_curation",
+ "mode": "save",
+ "at": "2026-12-05T16-40-49Z",
+ "run_id": "47543022176",
+ "ruling": "Sam, in session 2026-11-11: fill the exhibits' missing subject as automatically as possible; a complete canonical ecosystem is a good one, even if imperfect; ASE MIL7 is automotive, not HVAC. Rule decided by SkyTamarind (Session 638): courses at several colleges, then one college, then the issuer family; title words, TOP and CIP never decide",
+ "rule": "A credential with no Common SUBJ takes the subject of the courses colleges credit for it (over half of them, several colleges first, then one), else its issuer family's; title words, TOP and CIP never decide; a family or certification link that names another subject holds it for a person; a subject already on the title always wins.",
+ "cohort": "exhibit-subject-s638@bot",
+ "undo": "python3 kb/_exhibit_subject_fill.py --undo (one DELETE by the cohort)",
+ "fills": [
+  {
+   "title": "Academic Planning",
+   "subject": "COUN",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Adobe Illustrator 1",
+   "subject": "ARTS",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Adobe InDesign 1",
+   "subject": "ARTS",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Advanced Engine Performance Specialist (ASE L1 Standards)",
+   "subject": "AUTO",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Arboriculture and Urban Forestry",
+   "subject": "HORT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Artificial Intelligence Portfolio Review",
+   "subject": "CSIS",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Artificial Light Photography",
+   "subject": "PHOT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Automatic Transmission/Transaxle (ASE A2 Standards)",
+   "subject": "AUTO",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Automotive Electrical/Electronic Systems (ASE A6 Standards)",
+   "subject": "AUTO",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 2
+  },
+  {
+   "title": "Basic Medical Terminology",
+   "subject": "EMST",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 2
+  },
+  {
+   "title": "Beginning Grammar for Reading and Writing",
+   "subject": "ESOL",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Beginning/Intermediate Jazz Dance",
+   "subject": "DANC",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 2
+  },
+  {
+   "title": "Building Plans Examiner",
+   "subject": "CBIT",
+   "rung": "c",
+   "source": "issuer family",
+   "exhibits": 1
+  },
+  {
+   "title": "Business Mathematics",
+   "subject": "BUSI",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 2
+  },
+  {
+   "title": "Certified Bloodstain Pattern Analyst (CBPA)",
+   "subject": "CRIM",
+   "rung": "c",
+   "source": "issuer family",
+   "exhibits": 1
+  },
+  {
+   "title": "Certified Building Official",
+   "subject": "CBIT",
+   "rung": "c",
+   "source": "issuer family",
+   "exhibits": 1
+  },
+  {
+   "title": "Certified Crime Scene Investigator (CCSI)",
+   "subject": "CRIM",
+   "rung": "c",
+   "source": "issuer family",
+   "exhibits": 1
+  },
+  {
+   "title": "Certified Footwear Examiner (CFE)",
+   "subject": "CRIM",
+   "rung": "c",
+   "source": "issuer family",
+   "exhibits": 1
+  },
+  {
+   "title": "Certified Forensic Photographer (CFP)",
+   "subject": "CRIM",
+   "rung": "c",
+   "source": "issuer family",
+   "exhibits": 1
+  },
+  {
+   "title": "Certified Information Security Manager (CISM)",
+   "subject": "ITIS",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Certified Information Systems Auditor (CISA)",
+   "subject": "ITIS",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Certified Latent Print Examiner (CLPE)",
+   "subject": "CRIM",
+   "rung": "c",
+   "source": "issuer family",
+   "exhibits": 1
+  },
+  {
+   "title": "Chamber Choir",
+   "subject": "MUSI",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Cisco CCNA3/3 Enterprise Networking, Security, and Automation v7.0 (ENSA)",
+   "subject": "ITIS",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Color Field Photography",
+   "subject": "PHOT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Commercial Building Inspector",
+   "subject": "CBIT",
+   "rung": "c",
+   "source": "issuer family",
+   "exhibits": 1
+  },
+  {
+   "title": "Commercial Mechanical Inspector",
+   "subject": "CBIT",
+   "rung": "c",
+   "source": "issuer family",
+   "exhibits": 1
+  },
+  {
+   "title": "Community Health Worker Certificate",
+   "subject": "HLTH",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Criminal Justice Academy Fire Service Conditioning and Physical Agility Development",
+   "subject": "FIRE",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Criminal Justice Academy Police Ethics and Leadership",
+   "subject": "CRIM",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Cybersecurity: Ethical Hacking",
+   "subject": "ITIS",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Dance 3",
+   "subject": "DANC",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Developmental Psychology of Children 1",
+   "subject": "CDEV",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 3
+  },
+  {
+   "title": "Developmental Psychology of Children 2",
+   "subject": "CDEV",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 4
+  },
+  {
+   "title": "Digital Imaging",
+   "subject": "PHOT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Digital Photography 1",
+   "subject": "PHOT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Digital Photography 2",
+   "subject": "PHOT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "ESL Multiple Skills 1",
+   "subject": "ESOL",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 3
+  },
+  {
+   "title": "ESL Multiple Skills 5",
+   "subject": "ESOL",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Early Childhood Principles and Practices",
+   "subject": "CDEV",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 4
+  },
+  {
+   "title": "Electrical/Electronic Systems (ASE A6 Standards)",
+   "subject": "AUTO",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Elevators Training Center Apprenticeship Journeyperson",
+   "subject": "WEXP",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Elevators Training Center Apprenticeship Level 1",
+   "subject": "WEXP",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Elevators Training Center Apprenticeship Level 2",
+   "subject": "WEXP",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Elevators Training Center Apprenticeship Level 3",
+   "subject": "WEXP",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Elevators Training Center Apprenticeship Level 4",
+   "subject": "WEXP",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Engine Repair (ASE A1 Standards)",
+   "subject": "AUTO",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Facility Management for Food Safety",
+   "subject": "AGRI",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Fire Service Conditioning and Physical Agility Development",
+   "subject": "FIRE",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Food Safety Management",
+   "subject": "AGRI",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Greenhouse, Nursery, and Garden Center Management",
+   "subject": "HORT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Guts and Butts Workout 1",
+   "subject": "KINE",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Guts and Butts Workout 2",
+   "subject": "KINE",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Guts and Butts Workout 3",
+   "subject": "KINE",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "IB Mathematics: Analysis and Approaches HL",
+   "subject": "MATH",
+   "rung": "a",
+   "source": "courses, several colleges",
+   "exhibits": 20
+  },
+  {
+   "title": "IB Mathematics: Applications and Interpretation HL",
+   "subject": "MATH",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 20
+  },
+  {
+   "title": "IB Social and Cultural Anthropology HL",
+   "subject": "ANTH",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 2
+  },
+  {
+   "title": "IBEW Residential Wireman Apprenticeship: Journeyperson",
+   "subject": "HVAC",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "IBEW Residential and Inside Wireman Apprenticeship: Journeyperson",
+   "subject": "HVAC",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Intermediate Grammar for Reading and Writing",
+   "subject": "ESOL",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Intermediate Reading and Writing",
+   "subject": "ESOL",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Intro to Athletic Training and Sports Medicine",
+   "subject": "KINE",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Introduction to Athletic Training",
+   "subject": "KINE",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 2
+  },
+  {
+   "title": "Introduction to Athletic Training and Sports Medicine",
+   "subject": "KINE",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 4
+  },
+  {
+   "title": "Introduction to Automotive Technology Lab",
+   "subject": "AUTO",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Introduction to Dance",
+   "subject": "DANC",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Introduction to Digital Forensics",
+   "subject": "ITIS",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Introduction to Dramatic Arts",
+   "subject": "THTR",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Introduction to Photography",
+   "subject": "PHOT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 2
+  },
+  {
+   "title": "Introduction to Videography",
+   "subject": "PHOT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Introduction to Western Civilization 1",
+   "subject": "HIST",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Introduction to Western Civilization 2",
+   "subject": "HIST",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Ironworker Apprenticeship: Level 1",
+   "subject": "WEXP",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Ironworker Apprenticeship: Level 2",
+   "subject": "WEXP",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Ironworker Apprenticeship: Level 3",
+   "subject": "WEXP",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Jazz Ensemble",
+   "subject": "MUSI",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Landscape Irrigation Systems",
+   "subject": "HORT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Landscape and Turfgrass Management",
+   "subject": "HORT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Light Duty Hybrid/Electric Vehicle Specialist (ASE L3 Standards)",
+   "subject": "AUTO",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Light Vehicle Diesel Engines (ASE A9 Standards)",
+   "subject": "AUTO",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Manual Drive Train and Axles (ASE A3 Standards)",
+   "subject": "AUTO",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Mechanical Plans Examiner",
+   "subject": "CBIT",
+   "rung": "c",
+   "source": "issuer family",
+   "exhibits": 1
+  },
+  {
+   "title": "Medical Occupations",
+   "subject": "BIOL",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Microcomputer Application Software",
+   "subject": "ITIS",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 2
+  },
+  {
+   "title": "Microsoft Office Specialist: Associate",
+   "subject": "ITIS",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Microsoft Office Specialist: Expert",
+   "subject": "ITIS",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Military Tactical Wheeled Vehicle: Chassis (ASE MIL4)",
+   "subject": "AUTO",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Military Tactical Wheeled Vehicle: Drive Train (ASE MIL3)",
+   "subject": "AUTO",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Military Tactical Wheeled Vehicle: Electrical/Electronic Systems (ASE MIL6)",
+   "subject": "AUTO",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Military Tactical Wheeled Vehicle: Heating, Ventilation and Air Conditioning (ASE MIL7)",
+   "subject": "AUTO",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Musical Theater Workshop 1",
+   "subject": "THTR",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Networking Fundamentals",
+   "subject": "ITIS",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 2
+  },
+  {
+   "title": "News Production 1",
+   "subject": "JOUR",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "News Production 2",
+   "subject": "JOUR",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "News Production 3",
+   "subject": "JOUR",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "News Production 4",
+   "subject": "JOUR",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "News Reporting and Editing for Publication",
+   "subject": "JOUR",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Nondestructive Testing Technician Apprenticeship: Journeyperson",
+   "subject": "RADT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Nursing Careers",
+   "subject": "EMST",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 4
+  },
+  {
+   "title": "Organizational Management and Leadership",
+   "subject": "BUSI",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Orientation to Health Care",
+   "subject": "BIOL",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 5
+  },
+  {
+   "title": "Orientation to Health Careers",
+   "subject": "BIOL",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 2
+  },
+  {
+   "title": "Paramedic Clinical Occupational Work Experience",
+   "subject": "EMST",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Paramedic Field Internship",
+   "subject": "EMST",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Paramedic Laboratory 1",
+   "subject": "EMST",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Paramedic Laboratory 2",
+   "subject": "EMST",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Paramedic Theory 1",
+   "subject": "EMST",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Paramedic Theory 2",
+   "subject": "EMST",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Personal Trainer",
+   "subject": "KINE",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Philharmonic Orchestra",
+   "subject": "MUSI",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Pilates 1",
+   "subject": "KINE",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Play: Materials and Environments",
+   "subject": "CDEV",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 4
+  },
+  {
+   "title": "Plumbers and Pipefitters Welder Apprenticeship: Journeyperson",
+   "subject": "STMF",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Plumbers and Pipefitters Welder Apprenticeship: Level 2",
+   "subject": "STMF",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Plumbers and Pipefitters Welder Apprenticeship: Level 3",
+   "subject": "STMF",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Plumbers and Pipefitters Welder Apprenticeship: Level 4",
+   "subject": "STMF",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Police Patrol Operations",
+   "subject": "CRIM",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Practical PC and Career Technologies",
+   "subject": "ITIS",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 2
+  },
+  {
+   "title": "Principles and Practices of Teaching Young Children",
+   "subject": "CDEV",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 6
+  },
+  {
+   "title": "Principles of Caregiving: Older Adults and Their Care",
+   "subject": "OLAD",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Principles of Fire and Emergency Services Safety & Survival",
+   "subject": "FIRE",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Residential Building Inspector",
+   "subject": "CBIT",
+   "rung": "c",
+   "source": "issuer family",
+   "exhibits": 1
+  },
+  {
+   "title": "Residential Mechanical Inspector",
+   "subject": "CBIT",
+   "rung": "c",
+   "source": "issuer family",
+   "exhibits": 1
+  },
+  {
+   "title": "Residential Plans Examiner",
+   "subject": "CBIT",
+   "rung": "c",
+   "source": "issuer family",
+   "exhibits": 1
+  },
+  {
+   "title": "Resources and Services for Older Adults",
+   "subject": "OLAD",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Retail Operations Specialist Apprenticeship: Journeyperson",
+   "subject": "AUTB",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Semiconductor Processing Apprenticeship Certificate",
+   "subject": "ENGR",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Sheet Metal Air Conditioning Mechanic Apprenticeship: Journeyperson",
+   "subject": "HVAC",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Sheet Metal Air Conditioning Specialist Career Certificate",
+   "subject": "AUTB",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Sheet Metal Apprenticeship: Journeyperson",
+   "subject": "HVAC",
+   "rung": "a",
+   "source": "courses, several colleges",
+   "exhibits": 2
+  },
+  {
+   "title": "Sheet Metal Apprenticeship: Year 1",
+   "subject": "WEXP",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Sheet Metal Apprenticeship: Year 2",
+   "subject": "WEXP",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Sheet Metal Apprenticeship: Year 3",
+   "subject": "WEXP",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Sheet Metal Apprenticeship: Year 4",
+   "subject": "WEXP",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Sheet Metal Service Technician Apprenticeship: Journeyperson",
+   "subject": "WEXP",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Sheet Metal Service Technician Apprenticeship: Year 1",
+   "subject": "WEXP",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Sheet Metal Service Technician Apprenticeship: Year 2",
+   "subject": "WEXP",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Sheet Metal Service Technician Apprenticeship: Year 3",
+   "subject": "WEXP",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Sheet Metal Service Technician Apprenticeship: Year 4",
+   "subject": "WEXP",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Smog Check Inspector Training",
+   "subject": "AUTO",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Spanish Literature for Bilinguals",
+   "subject": "FLNG",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Spring Vineyard Operations",
+   "subject": "AGPR",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Success in Advanced Medical/Surgical Nursing",
+   "subject": "NRSR",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Success in Fundamental Nursing",
+   "subject": "NRSR",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Success in Maternal Newborn and Pediatric Nursing",
+   "subject": "NRSR",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Success in Psychiatric Nursing",
+   "subject": "NRSR",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Swim Fitness 1",
+   "subject": "KINE",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Swimming 1",
+   "subject": "KINE",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Switching, Routing, and Wireless Essentials CCNA (Cisco Networking Academy)",
+   "subject": "ITIS",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Tech of Smartphones and Mobile",
+   "subject": "ITIS",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Test, Adjust and Balance (TAB) Technician Apprenticeship: Journeyperson",
+   "subject": "HVAC",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 2
+  },
+  {
+   "title": "UA Air Conditioning and Refrigeration Apprenticeship: Year 1",
+   "subject": "HVAC",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "UA Air Conditioning and Refrigeration Apprenticeship: Year 2",
+   "subject": "HVAC",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "UA Air Conditioning and Refrigeration Apprenticeship: Year 3",
+   "subject": "HVAC",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "UA Air Conditioning and Refrigeration Apprenticeship: Year 4",
+   "subject": "HVAC",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "UA Air Conditioning and Refrigeration Apprenticeship: Year 5",
+   "subject": "HVAC",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "UA Air Conditioning and Refrigeration Service Technician Apprenticeship: Journeyperson",
+   "subject": "HVAC",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "UA Air Conditioning and Refrigeration Technology Apprenticeship: Year 1",
+   "subject": "HVAC",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "UA Air Conditioning and Refrigeration Technology Apprenticeship: Year 2",
+   "subject": "HVAC",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "UA Air Conditioning and Refrigeration Technology Apprenticeship: Year 3",
+   "subject": "HVAC",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "UA Air Conditioning and Refrigeration Technology Apprenticeship: Year 4",
+   "subject": "HVAC",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "UA Air Conditioning and Refrigeration Technology Apprenticeship: Year 5",
+   "subject": "HVAC",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "UA Plumbers and Pipefitters Apprenticeship: Level 1",
+   "subject": "PLMB",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "UA Plumbers and Pipefitters Apprenticeship: Level 2",
+   "subject": "PLMB",
+   "rung": "a",
+   "source": "courses, several colleges",
+   "exhibits": 2
+  },
+  {
+   "title": "UA Plumbers and Pipefitters Apprenticeship: Level 3",
+   "subject": "PLMB",
+   "rung": "a",
+   "source": "courses, several colleges",
+   "exhibits": 2
+  },
+  {
+   "title": "UA Plumbers and Pipefitters Apprenticeship: Level 4",
+   "subject": "PLMB",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "UA Plumbers and Pipefitters Apprenticeship: Year 1",
+   "subject": "HVAC",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "UA Plumbing Technology Apprenticeship: Journeyperson",
+   "subject": "HVAC",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "UA Plumbing Technology Apprenticeship: Year 1",
+   "subject": "HVAC",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "UA Plumbing Technology Apprenticeship: Year 2",
+   "subject": "HVAC",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "UA Plumbing Technology Apprenticeship: Year 3",
+   "subject": "HVAC",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "UA Plumbing Technology Apprenticeship: Year 4",
+   "subject": "HVAC",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "UA Refrigeration Service Technician Apprenticeship: Journeyperson",
+   "subject": "HVAC",
+   "rung": "a",
+   "source": "courses, several colleges",
+   "exhibits": 2
+  },
+  {
+   "title": "UA Refrigeration Service Technician Apprenticeship: Level 1",
+   "subject": "HVAC",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "UA Refrigeration Service Technician Apprenticeship: Level 2",
+   "subject": "HVAC",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "UA Refrigeration Service Technician Apprenticeship: Level 3",
+   "subject": "HVAC",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "UA Refrigeration Service Technician Apprenticeship: Level 4",
+   "subject": "HVAC",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "UA Residential Plumbing Apprenticeship: Journeyperson",
+   "subject": "HVAC",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "UA Steamfitter Apprenticeship: Journeyperson",
+   "subject": "STMF",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "UA Steamfitter Apprenticeship: Level 1",
+   "subject": "STMF",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "UA Steamfitter Apprenticeship: Level 2",
+   "subject": "STMF",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "UA Steamfitter Apprenticeship: Level 3",
+   "subject": "STMF",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "UA Steamfitter Apprenticeship: Level 4",
+   "subject": "STMF",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "UA Steamfitter and Pipefitter Apprenticeship: Year 4",
+   "subject": "HVAC",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "UA Steamfitting and Pipefitting Technology Apprenticeship: Journeyperson",
+   "subject": "HVAC",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "UA Steamfitting and Pipefitting Technology Apprenticeship: Year 1",
+   "subject": "HVAC",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "UA Steamfitting and Pipefitting Technology Apprenticeship: Year 2",
+   "subject": "HVAC",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "UA Steamfitting and Pipefitting Technology Apprenticeship: Year 3",
+   "subject": "HVAC",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "UA Welder Apprenticeship: Level 1",
+   "subject": "STMF",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "United States History since 1865",
+   "subject": "HIST",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Vocal Jazz Ensemble",
+   "subject": "MUSI",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Web Programming - JavaScript",
+   "subject": "ITIS",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Weight Training 1",
+   "subject": "KINE",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Winery Operations 2",
+   "subject": "AGPR",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Yoga 1",
+   "subject": "KINE",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 2
+  },
+  {
+   "title": "Zumba 1",
+   "subject": "KINE",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  }
+ ],
+ "rows": [
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Academic Planning",
+   "field": "subj_override",
+   "value": "COUN",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Academic Planning",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Adobe Illustrator 1",
+   "field": "subj_override",
+   "value": "ARTS",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Adobe Illustrator 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Adobe InDesign 1",
+   "field": "subj_override",
+   "value": "ARTS",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Adobe InDesign 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Advanced Engine Performance Specialist (ASE L1 Standards)",
+   "field": "subj_override",
+   "value": "AUTO",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Advanced Engine Performance Specialist (ASE L1 Standards)",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Arboriculture and Urban Forestry",
+   "field": "subj_override",
+   "value": "HORT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Arboriculture and Urban Forestry",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Artificial Intelligence Portfolio Review",
+   "field": "subj_override",
+   "value": "CSIS",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Artificial Intelligence Portfolio Review",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Artificial Light Photography",
+   "field": "subj_override",
+   "value": "PHOT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Artificial Light Photography",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Automatic Transmission/Transaxle (ASE A2 Standards)",
+   "field": "subj_override",
+   "value": "AUTO",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Automatic Transmission/Transaxle (ASE A2 Standards)",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Automotive Electrical/Electronic Systems (ASE A6 Standards)",
+   "field": "subj_override",
+   "value": "AUTO",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Automotive Electrical/Electronic Systems (ASE A6 Standards)",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Basic Medical Terminology",
+   "field": "subj_override",
+   "value": "EMST",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Basic Medical Terminology",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Beginning Grammar for Reading and Writing",
+   "field": "subj_override",
+   "value": "ESOL",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Beginning Grammar for Reading and Writing",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Beginning/Intermediate Jazz Dance",
+   "field": "subj_override",
+   "value": "DANC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Beginning/Intermediate Jazz Dance",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Building Plans Examiner",
+   "field": "subj_override",
+   "value": "CBIT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Building Plans Examiner",
+   "field": "subj_source",
+   "value": "issuer family",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Business Mathematics",
+   "field": "subj_override",
+   "value": "BUSI",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Business Mathematics",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Certified Bloodstain Pattern Analyst (CBPA)",
+   "field": "subj_override",
+   "value": "CRIM",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Certified Bloodstain Pattern Analyst (CBPA)",
+   "field": "subj_source",
+   "value": "issuer family",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Certified Building Official",
+   "field": "subj_override",
+   "value": "CBIT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Certified Building Official",
+   "field": "subj_source",
+   "value": "issuer family",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Certified Crime Scene Investigator (CCSI)",
+   "field": "subj_override",
+   "value": "CRIM",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Certified Crime Scene Investigator (CCSI)",
+   "field": "subj_source",
+   "value": "issuer family",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Certified Footwear Examiner (CFE)",
+   "field": "subj_override",
+   "value": "CRIM",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Certified Footwear Examiner (CFE)",
+   "field": "subj_source",
+   "value": "issuer family",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Certified Forensic Photographer (CFP)",
+   "field": "subj_override",
+   "value": "CRIM",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Certified Forensic Photographer (CFP)",
+   "field": "subj_source",
+   "value": "issuer family",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Certified Information Security Manager (CISM)",
+   "field": "subj_override",
+   "value": "ITIS",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Certified Information Security Manager (CISM)",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Certified Information Systems Auditor (CISA)",
+   "field": "subj_override",
+   "value": "ITIS",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Certified Information Systems Auditor (CISA)",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Certified Latent Print Examiner (CLPE)",
+   "field": "subj_override",
+   "value": "CRIM",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Certified Latent Print Examiner (CLPE)",
+   "field": "subj_source",
+   "value": "issuer family",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Chamber Choir",
+   "field": "subj_override",
+   "value": "MUSI",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Chamber Choir",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Cisco CCNA3/3 Enterprise Networking, Security, and Automation v7.0 (ENSA)",
+   "field": "subj_override",
+   "value": "ITIS",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Cisco CCNA3/3 Enterprise Networking, Security, and Automation v7.0 (ENSA)",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Color Field Photography",
+   "field": "subj_override",
+   "value": "PHOT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Color Field Photography",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Commercial Building Inspector",
+   "field": "subj_override",
+   "value": "CBIT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Commercial Building Inspector",
+   "field": "subj_source",
+   "value": "issuer family",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Commercial Mechanical Inspector",
+   "field": "subj_override",
+   "value": "CBIT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Commercial Mechanical Inspector",
+   "field": "subj_source",
+   "value": "issuer family",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Community Health Worker Certificate",
+   "field": "subj_override",
+   "value": "HLTH",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Community Health Worker Certificate",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Criminal Justice Academy Fire Service Conditioning and Physical Agility Development",
+   "field": "subj_override",
+   "value": "FIRE",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Criminal Justice Academy Fire Service Conditioning and Physical Agility Development",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Criminal Justice Academy Police Ethics and Leadership",
+   "field": "subj_override",
+   "value": "CRIM",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Criminal Justice Academy Police Ethics and Leadership",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Cybersecurity: Ethical Hacking",
+   "field": "subj_override",
+   "value": "ITIS",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Cybersecurity: Ethical Hacking",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Dance 3",
+   "field": "subj_override",
+   "value": "DANC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Dance 3",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Developmental Psychology of Children 1",
+   "field": "subj_override",
+   "value": "CDEV",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Developmental Psychology of Children 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Developmental Psychology of Children 2",
+   "field": "subj_override",
+   "value": "CDEV",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Developmental Psychology of Children 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Digital Imaging",
+   "field": "subj_override",
+   "value": "PHOT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Digital Imaging",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Digital Photography 1",
+   "field": "subj_override",
+   "value": "PHOT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Digital Photography 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Digital Photography 2",
+   "field": "subj_override",
+   "value": "PHOT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Digital Photography 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::ESL Multiple Skills 1",
+   "field": "subj_override",
+   "value": "ESOL",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::ESL Multiple Skills 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::ESL Multiple Skills 5",
+   "field": "subj_override",
+   "value": "ESOL",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::ESL Multiple Skills 5",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Early Childhood Principles and Practices",
+   "field": "subj_override",
+   "value": "CDEV",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Early Childhood Principles and Practices",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electrical/Electronic Systems (ASE A6 Standards)",
+   "field": "subj_override",
+   "value": "AUTO",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electrical/Electronic Systems (ASE A6 Standards)",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Elevators Training Center Apprenticeship Journeyperson",
+   "field": "subj_override",
+   "value": "WEXP",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Elevators Training Center Apprenticeship Journeyperson",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Elevators Training Center Apprenticeship Level 1",
+   "field": "subj_override",
+   "value": "WEXP",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Elevators Training Center Apprenticeship Level 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Elevators Training Center Apprenticeship Level 2",
+   "field": "subj_override",
+   "value": "WEXP",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Elevators Training Center Apprenticeship Level 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Elevators Training Center Apprenticeship Level 3",
+   "field": "subj_override",
+   "value": "WEXP",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Elevators Training Center Apprenticeship Level 3",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Elevators Training Center Apprenticeship Level 4",
+   "field": "subj_override",
+   "value": "WEXP",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Elevators Training Center Apprenticeship Level 4",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Engine Repair (ASE A1 Standards)",
+   "field": "subj_override",
+   "value": "AUTO",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Engine Repair (ASE A1 Standards)",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Facility Management for Food Safety",
+   "field": "subj_override",
+   "value": "AGRI",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Facility Management for Food Safety",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Fire Service Conditioning and Physical Agility Development",
+   "field": "subj_override",
+   "value": "FIRE",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Fire Service Conditioning and Physical Agility Development",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Food Safety Management",
+   "field": "subj_override",
+   "value": "AGRI",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Food Safety Management",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Greenhouse, Nursery, and Garden Center Management",
+   "field": "subj_override",
+   "value": "HORT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Greenhouse, Nursery, and Garden Center Management",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Guts and Butts Workout 1",
+   "field": "subj_override",
+   "value": "KINE",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Guts and Butts Workout 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Guts and Butts Workout 2",
+   "field": "subj_override",
+   "value": "KINE",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Guts and Butts Workout 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Guts and Butts Workout 3",
+   "field": "subj_override",
+   "value": "KINE",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Guts and Butts Workout 3",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::IB Mathematics: Analysis and Approaches HL",
+   "field": "subj_override",
+   "value": "MATH",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::IB Mathematics: Analysis and Approaches HL",
+   "field": "subj_source",
+   "value": "courses, several colleges",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::IB Mathematics: Applications and Interpretation HL",
+   "field": "subj_override",
+   "value": "MATH",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::IB Mathematics: Applications and Interpretation HL",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::IB Social and Cultural Anthropology HL",
+   "field": "subj_override",
+   "value": "ANTH",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::IB Social and Cultural Anthropology HL",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::IBEW Residential Wireman Apprenticeship: Journeyperson",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::IBEW Residential Wireman Apprenticeship: Journeyperson",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::IBEW Residential and Inside Wireman Apprenticeship: Journeyperson",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::IBEW Residential and Inside Wireman Apprenticeship: Journeyperson",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Intermediate Grammar for Reading and Writing",
+   "field": "subj_override",
+   "value": "ESOL",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Intermediate Grammar for Reading and Writing",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Intermediate Reading and Writing",
+   "field": "subj_override",
+   "value": "ESOL",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Intermediate Reading and Writing",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Intro to Athletic Training and Sports Medicine",
+   "field": "subj_override",
+   "value": "KINE",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Intro to Athletic Training and Sports Medicine",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Athletic Training",
+   "field": "subj_override",
+   "value": "KINE",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Athletic Training",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Athletic Training and Sports Medicine",
+   "field": "subj_override",
+   "value": "KINE",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Athletic Training and Sports Medicine",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Automotive Technology Lab",
+   "field": "subj_override",
+   "value": "AUTO",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Automotive Technology Lab",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Dance",
+   "field": "subj_override",
+   "value": "DANC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Dance",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Digital Forensics",
+   "field": "subj_override",
+   "value": "ITIS",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Digital Forensics",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Dramatic Arts",
+   "field": "subj_override",
+   "value": "THTR",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Dramatic Arts",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Photography",
+   "field": "subj_override",
+   "value": "PHOT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Photography",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Videography",
+   "field": "subj_override",
+   "value": "PHOT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Videography",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Western Civilization 1",
+   "field": "subj_override",
+   "value": "HIST",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Western Civilization 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Western Civilization 2",
+   "field": "subj_override",
+   "value": "HIST",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Western Civilization 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Ironworker Apprenticeship: Level 1",
+   "field": "subj_override",
+   "value": "WEXP",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Ironworker Apprenticeship: Level 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Ironworker Apprenticeship: Level 2",
+   "field": "subj_override",
+   "value": "WEXP",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Ironworker Apprenticeship: Level 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Ironworker Apprenticeship: Level 3",
+   "field": "subj_override",
+   "value": "WEXP",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Ironworker Apprenticeship: Level 3",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Jazz Ensemble",
+   "field": "subj_override",
+   "value": "MUSI",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Jazz Ensemble",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Landscape Irrigation Systems",
+   "field": "subj_override",
+   "value": "HORT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Landscape Irrigation Systems",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Landscape and Turfgrass Management",
+   "field": "subj_override",
+   "value": "HORT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Landscape and Turfgrass Management",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Light Duty Hybrid/Electric Vehicle Specialist (ASE L3 Standards)",
+   "field": "subj_override",
+   "value": "AUTO",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Light Duty Hybrid/Electric Vehicle Specialist (ASE L3 Standards)",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Light Vehicle Diesel Engines (ASE A9 Standards)",
+   "field": "subj_override",
+   "value": "AUTO",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Light Vehicle Diesel Engines (ASE A9 Standards)",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Manual Drive Train and Axles (ASE A3 Standards)",
+   "field": "subj_override",
+   "value": "AUTO",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Manual Drive Train and Axles (ASE A3 Standards)",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Mechanical Plans Examiner",
+   "field": "subj_override",
+   "value": "CBIT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Mechanical Plans Examiner",
+   "field": "subj_source",
+   "value": "issuer family",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Medical Occupations",
+   "field": "subj_override",
+   "value": "BIOL",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Medical Occupations",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Microcomputer Application Software",
+   "field": "subj_override",
+   "value": "ITIS",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Microcomputer Application Software",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Microsoft Office Specialist: Associate",
+   "field": "subj_override",
+   "value": "ITIS",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Microsoft Office Specialist: Associate",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Microsoft Office Specialist: Expert",
+   "field": "subj_override",
+   "value": "ITIS",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Microsoft Office Specialist: Expert",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Military Tactical Wheeled Vehicle: Chassis (ASE MIL4)",
+   "field": "subj_override",
+   "value": "AUTO",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Military Tactical Wheeled Vehicle: Chassis (ASE MIL4)",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Military Tactical Wheeled Vehicle: Drive Train (ASE MIL3)",
+   "field": "subj_override",
+   "value": "AUTO",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Military Tactical Wheeled Vehicle: Drive Train (ASE MIL3)",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Military Tactical Wheeled Vehicle: Electrical/Electronic Systems (ASE MIL6)",
+   "field": "subj_override",
+   "value": "AUTO",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Military Tactical Wheeled Vehicle: Electrical/Electronic Systems (ASE MIL6)",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Military Tactical Wheeled Vehicle: Heating, Ventilation and Air Conditioning (ASE MIL7)",
+   "field": "subj_override",
+   "value": "AUTO",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Military Tactical Wheeled Vehicle: Heating, Ventilation and Air Conditioning (ASE MIL7)",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Musical Theater Workshop 1",
+   "field": "subj_override",
+   "value": "THTR",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Musical Theater Workshop 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Networking Fundamentals",
+   "field": "subj_override",
+   "value": "ITIS",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Networking Fundamentals",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::News Production 1",
+   "field": "subj_override",
+   "value": "JOUR",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::News Production 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::News Production 2",
+   "field": "subj_override",
+   "value": "JOUR",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::News Production 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::News Production 3",
+   "field": "subj_override",
+   "value": "JOUR",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::News Production 3",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::News Production 4",
+   "field": "subj_override",
+   "value": "JOUR",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::News Production 4",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::News Reporting and Editing for Publication",
+   "field": "subj_override",
+   "value": "JOUR",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::News Reporting and Editing for Publication",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Nondestructive Testing Technician Apprenticeship: Journeyperson",
+   "field": "subj_override",
+   "value": "RADT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Nondestructive Testing Technician Apprenticeship: Journeyperson",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Nursing Careers",
+   "field": "subj_override",
+   "value": "EMST",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Nursing Careers",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Organizational Management and Leadership",
+   "field": "subj_override",
+   "value": "BUSI",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Organizational Management and Leadership",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Orientation to Health Care",
+   "field": "subj_override",
+   "value": "BIOL",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Orientation to Health Care",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Orientation to Health Careers",
+   "field": "subj_override",
+   "value": "BIOL",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Orientation to Health Careers",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Paramedic Clinical Occupational Work Experience",
+   "field": "subj_override",
+   "value": "EMST",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Paramedic Clinical Occupational Work Experience",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Paramedic Field Internship",
+   "field": "subj_override",
+   "value": "EMST",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Paramedic Field Internship",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Paramedic Laboratory 1",
+   "field": "subj_override",
+   "value": "EMST",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Paramedic Laboratory 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Paramedic Laboratory 2",
+   "field": "subj_override",
+   "value": "EMST",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Paramedic Laboratory 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Paramedic Theory 1",
+   "field": "subj_override",
+   "value": "EMST",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Paramedic Theory 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Paramedic Theory 2",
+   "field": "subj_override",
+   "value": "EMST",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Paramedic Theory 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Personal Trainer",
+   "field": "subj_override",
+   "value": "KINE",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Personal Trainer",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Philharmonic Orchestra",
+   "field": "subj_override",
+   "value": "MUSI",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Philharmonic Orchestra",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Pilates 1",
+   "field": "subj_override",
+   "value": "KINE",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Pilates 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Play: Materials and Environments",
+   "field": "subj_override",
+   "value": "CDEV",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Play: Materials and Environments",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Plumbers and Pipefitters Welder Apprenticeship: Journeyperson",
+   "field": "subj_override",
+   "value": "STMF",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Plumbers and Pipefitters Welder Apprenticeship: Journeyperson",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Plumbers and Pipefitters Welder Apprenticeship: Level 2",
+   "field": "subj_override",
+   "value": "STMF",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Plumbers and Pipefitters Welder Apprenticeship: Level 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Plumbers and Pipefitters Welder Apprenticeship: Level 3",
+   "field": "subj_override",
+   "value": "STMF",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Plumbers and Pipefitters Welder Apprenticeship: Level 3",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Plumbers and Pipefitters Welder Apprenticeship: Level 4",
+   "field": "subj_override",
+   "value": "STMF",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Plumbers and Pipefitters Welder Apprenticeship: Level 4",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Police Patrol Operations",
+   "field": "subj_override",
+   "value": "CRIM",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Police Patrol Operations",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Practical PC and Career Technologies",
+   "field": "subj_override",
+   "value": "ITIS",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Practical PC and Career Technologies",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Principles and Practices of Teaching Young Children",
+   "field": "subj_override",
+   "value": "CDEV",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Principles and Practices of Teaching Young Children",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Principles of Caregiving: Older Adults and Their Care",
+   "field": "subj_override",
+   "value": "OLAD",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Principles of Caregiving: Older Adults and Their Care",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Principles of Fire and Emergency Services Safety & Survival",
+   "field": "subj_override",
+   "value": "FIRE",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Principles of Fire and Emergency Services Safety & Survival",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Residential Building Inspector",
+   "field": "subj_override",
+   "value": "CBIT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Residential Building Inspector",
+   "field": "subj_source",
+   "value": "issuer family",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Residential Mechanical Inspector",
+   "field": "subj_override",
+   "value": "CBIT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Residential Mechanical Inspector",
+   "field": "subj_source",
+   "value": "issuer family",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Residential Plans Examiner",
+   "field": "subj_override",
+   "value": "CBIT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Residential Plans Examiner",
+   "field": "subj_source",
+   "value": "issuer family",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Resources and Services for Older Adults",
+   "field": "subj_override",
+   "value": "OLAD",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Resources and Services for Older Adults",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Retail Operations Specialist Apprenticeship: Journeyperson",
+   "field": "subj_override",
+   "value": "AUTB",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Retail Operations Specialist Apprenticeship: Journeyperson",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Semiconductor Processing Apprenticeship Certificate",
+   "field": "subj_override",
+   "value": "ENGR",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Semiconductor Processing Apprenticeship Certificate",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Air Conditioning Mechanic Apprenticeship: Journeyperson",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Air Conditioning Mechanic Apprenticeship: Journeyperson",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Air Conditioning Specialist Career Certificate",
+   "field": "subj_override",
+   "value": "AUTB",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Air Conditioning Specialist Career Certificate",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Apprenticeship: Journeyperson",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Apprenticeship: Journeyperson",
+   "field": "subj_source",
+   "value": "courses, several colleges",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Apprenticeship: Year 1",
+   "field": "subj_override",
+   "value": "WEXP",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Apprenticeship: Year 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Apprenticeship: Year 2",
+   "field": "subj_override",
+   "value": "WEXP",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Apprenticeship: Year 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Apprenticeship: Year 3",
+   "field": "subj_override",
+   "value": "WEXP",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Apprenticeship: Year 3",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Apprenticeship: Year 4",
+   "field": "subj_override",
+   "value": "WEXP",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Apprenticeship: Year 4",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Service Technician Apprenticeship: Journeyperson",
+   "field": "subj_override",
+   "value": "WEXP",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Service Technician Apprenticeship: Journeyperson",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Service Technician Apprenticeship: Year 1",
+   "field": "subj_override",
+   "value": "WEXP",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Service Technician Apprenticeship: Year 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Service Technician Apprenticeship: Year 2",
+   "field": "subj_override",
+   "value": "WEXP",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Service Technician Apprenticeship: Year 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Service Technician Apprenticeship: Year 3",
+   "field": "subj_override",
+   "value": "WEXP",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Service Technician Apprenticeship: Year 3",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Service Technician Apprenticeship: Year 4",
+   "field": "subj_override",
+   "value": "WEXP",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Service Technician Apprenticeship: Year 4",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Smog Check Inspector Training",
+   "field": "subj_override",
+   "value": "AUTO",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Smog Check Inspector Training",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Spanish Literature for Bilinguals",
+   "field": "subj_override",
+   "value": "FLNG",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Spanish Literature for Bilinguals",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Spring Vineyard Operations",
+   "field": "subj_override",
+   "value": "AGPR",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Spring Vineyard Operations",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Success in Advanced Medical/Surgical Nursing",
+   "field": "subj_override",
+   "value": "NRSR",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Success in Advanced Medical/Surgical Nursing",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Success in Fundamental Nursing",
+   "field": "subj_override",
+   "value": "NRSR",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Success in Fundamental Nursing",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Success in Maternal Newborn and Pediatric Nursing",
+   "field": "subj_override",
+   "value": "NRSR",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Success in Maternal Newborn and Pediatric Nursing",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Success in Psychiatric Nursing",
+   "field": "subj_override",
+   "value": "NRSR",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Success in Psychiatric Nursing",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Swim Fitness 1",
+   "field": "subj_override",
+   "value": "KINE",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Swim Fitness 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Swimming 1",
+   "field": "subj_override",
+   "value": "KINE",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Swimming 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Switching, Routing, and Wireless Essentials CCNA (Cisco Networking Academy)",
+   "field": "subj_override",
+   "value": "ITIS",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Switching, Routing, and Wireless Essentials CCNA (Cisco Networking Academy)",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Tech of Smartphones and Mobile",
+   "field": "subj_override",
+   "value": "ITIS",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Tech of Smartphones and Mobile",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Test, Adjust and Balance (TAB) Technician Apprenticeship: Journeyperson",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Test, Adjust and Balance (TAB) Technician Apprenticeship: Journeyperson",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Air Conditioning and Refrigeration Apprenticeship: Year 1",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Air Conditioning and Refrigeration Apprenticeship: Year 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Air Conditioning and Refrigeration Apprenticeship: Year 2",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Air Conditioning and Refrigeration Apprenticeship: Year 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Air Conditioning and Refrigeration Apprenticeship: Year 3",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Air Conditioning and Refrigeration Apprenticeship: Year 3",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Air Conditioning and Refrigeration Apprenticeship: Year 4",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Air Conditioning and Refrigeration Apprenticeship: Year 4",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Air Conditioning and Refrigeration Apprenticeship: Year 5",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Air Conditioning and Refrigeration Apprenticeship: Year 5",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Air Conditioning and Refrigeration Service Technician Apprenticeship: Journeyperson",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Air Conditioning and Refrigeration Service Technician Apprenticeship: Journeyperson",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Air Conditioning and Refrigeration Technology Apprenticeship: Year 1",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Air Conditioning and Refrigeration Technology Apprenticeship: Year 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Air Conditioning and Refrigeration Technology Apprenticeship: Year 2",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Air Conditioning and Refrigeration Technology Apprenticeship: Year 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Air Conditioning and Refrigeration Technology Apprenticeship: Year 3",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Air Conditioning and Refrigeration Technology Apprenticeship: Year 3",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Air Conditioning and Refrigeration Technology Apprenticeship: Year 4",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Air Conditioning and Refrigeration Technology Apprenticeship: Year 4",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Air Conditioning and Refrigeration Technology Apprenticeship: Year 5",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Air Conditioning and Refrigeration Technology Apprenticeship: Year 5",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Plumbers and Pipefitters Apprenticeship: Level 1",
+   "field": "subj_override",
+   "value": "PLMB",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Plumbers and Pipefitters Apprenticeship: Level 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Plumbers and Pipefitters Apprenticeship: Level 2",
+   "field": "subj_override",
+   "value": "PLMB",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Plumbers and Pipefitters Apprenticeship: Level 2",
+   "field": "subj_source",
+   "value": "courses, several colleges",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Plumbers and Pipefitters Apprenticeship: Level 3",
+   "field": "subj_override",
+   "value": "PLMB",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Plumbers and Pipefitters Apprenticeship: Level 3",
+   "field": "subj_source",
+   "value": "courses, several colleges",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Plumbers and Pipefitters Apprenticeship: Level 4",
+   "field": "subj_override",
+   "value": "PLMB",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Plumbers and Pipefitters Apprenticeship: Level 4",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Plumbers and Pipefitters Apprenticeship: Year 1",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Plumbers and Pipefitters Apprenticeship: Year 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Plumbing Technology Apprenticeship: Journeyperson",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Plumbing Technology Apprenticeship: Journeyperson",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Plumbing Technology Apprenticeship: Year 1",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Plumbing Technology Apprenticeship: Year 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Plumbing Technology Apprenticeship: Year 2",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Plumbing Technology Apprenticeship: Year 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Plumbing Technology Apprenticeship: Year 3",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Plumbing Technology Apprenticeship: Year 3",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Plumbing Technology Apprenticeship: Year 4",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Plumbing Technology Apprenticeship: Year 4",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Refrigeration Service Technician Apprenticeship: Journeyperson",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Refrigeration Service Technician Apprenticeship: Journeyperson",
+   "field": "subj_source",
+   "value": "courses, several colleges",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Refrigeration Service Technician Apprenticeship: Level 1",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Refrigeration Service Technician Apprenticeship: Level 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Refrigeration Service Technician Apprenticeship: Level 2",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Refrigeration Service Technician Apprenticeship: Level 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Refrigeration Service Technician Apprenticeship: Level 3",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Refrigeration Service Technician Apprenticeship: Level 3",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Refrigeration Service Technician Apprenticeship: Level 4",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Refrigeration Service Technician Apprenticeship: Level 4",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Residential Plumbing Apprenticeship: Journeyperson",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Residential Plumbing Apprenticeship: Journeyperson",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Steamfitter Apprenticeship: Journeyperson",
+   "field": "subj_override",
+   "value": "STMF",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Steamfitter Apprenticeship: Journeyperson",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Steamfitter Apprenticeship: Level 1",
+   "field": "subj_override",
+   "value": "STMF",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Steamfitter Apprenticeship: Level 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Steamfitter Apprenticeship: Level 2",
+   "field": "subj_override",
+   "value": "STMF",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Steamfitter Apprenticeship: Level 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Steamfitter Apprenticeship: Level 3",
+   "field": "subj_override",
+   "value": "STMF",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Steamfitter Apprenticeship: Level 3",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Steamfitter Apprenticeship: Level 4",
+   "field": "subj_override",
+   "value": "STMF",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Steamfitter Apprenticeship: Level 4",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Steamfitter and Pipefitter Apprenticeship: Year 4",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Steamfitter and Pipefitter Apprenticeship: Year 4",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Steamfitting and Pipefitting Technology Apprenticeship: Journeyperson",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Steamfitting and Pipefitting Technology Apprenticeship: Journeyperson",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Steamfitting and Pipefitting Technology Apprenticeship: Year 1",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Steamfitting and Pipefitting Technology Apprenticeship: Year 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Steamfitting and Pipefitting Technology Apprenticeship: Year 2",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Steamfitting and Pipefitting Technology Apprenticeship: Year 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Steamfitting and Pipefitting Technology Apprenticeship: Year 3",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Steamfitting and Pipefitting Technology Apprenticeship: Year 3",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Welder Apprenticeship: Level 1",
+   "field": "subj_override",
+   "value": "STMF",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Welder Apprenticeship: Level 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::United States History since 1865",
+   "field": "subj_override",
+   "value": "HIST",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::United States History since 1865",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Vocal Jazz Ensemble",
+   "field": "subj_override",
+   "value": "MUSI",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Vocal Jazz Ensemble",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Web Programming - JavaScript",
+   "field": "subj_override",
+   "value": "ITIS",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Web Programming - JavaScript",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Weight Training 1",
+   "field": "subj_override",
+   "value": "KINE",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Weight Training 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Winery Operations 2",
+   "field": "subj_override",
+   "value": "AGPR",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Winery Operations 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Yoga 1",
+   "field": "subj_override",
+   "value": "KINE",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Yoga 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Zumba 1",
+   "field": "subj_override",
+   "value": "KINE",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Zumba 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  }
+ ],
+ "result": "written",
+ "inserted": [
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Academic Planning",
+   "field": "subj_override",
+   "value": "COUN",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Academic Planning",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Adobe Illustrator 1",
+   "field": "subj_override",
+   "value": "ARTS",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Adobe Illustrator 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Adobe InDesign 1",
+   "field": "subj_override",
+   "value": "ARTS",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Adobe InDesign 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Advanced Engine Performance Specialist (ASE L1 Standards)",
+   "field": "subj_override",
+   "value": "AUTO",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Advanced Engine Performance Specialist (ASE L1 Standards)",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Arboriculture and Urban Forestry",
+   "field": "subj_override",
+   "value": "HORT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Arboriculture and Urban Forestry",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Artificial Intelligence Portfolio Review",
+   "field": "subj_override",
+   "value": "CSIS",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Artificial Intelligence Portfolio Review",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Artificial Light Photography",
+   "field": "subj_override",
+   "value": "PHOT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Artificial Light Photography",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Automatic Transmission/Transaxle (ASE A2 Standards)",
+   "field": "subj_override",
+   "value": "AUTO",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Automatic Transmission/Transaxle (ASE A2 Standards)",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Automotive Electrical/Electronic Systems (ASE A6 Standards)",
+   "field": "subj_override",
+   "value": "AUTO",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Automotive Electrical/Electronic Systems (ASE A6 Standards)",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Basic Medical Terminology",
+   "field": "subj_override",
+   "value": "EMST",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Basic Medical Terminology",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Beginning Grammar for Reading and Writing",
+   "field": "subj_override",
+   "value": "ESOL",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Beginning Grammar for Reading and Writing",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Beginning/Intermediate Jazz Dance",
+   "field": "subj_override",
+   "value": "DANC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Beginning/Intermediate Jazz Dance",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Building Plans Examiner",
+   "field": "subj_override",
+   "value": "CBIT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Building Plans Examiner",
+   "field": "subj_source",
+   "value": "issuer family",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Business Mathematics",
+   "field": "subj_override",
+   "value": "BUSI",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Business Mathematics",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Certified Bloodstain Pattern Analyst (CBPA)",
+   "field": "subj_override",
+   "value": "CRIM",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Certified Bloodstain Pattern Analyst (CBPA)",
+   "field": "subj_source",
+   "value": "issuer family",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Certified Building Official",
+   "field": "subj_override",
+   "value": "CBIT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Certified Building Official",
+   "field": "subj_source",
+   "value": "issuer family",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Certified Crime Scene Investigator (CCSI)",
+   "field": "subj_override",
+   "value": "CRIM",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Certified Crime Scene Investigator (CCSI)",
+   "field": "subj_source",
+   "value": "issuer family",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Certified Footwear Examiner (CFE)",
+   "field": "subj_override",
+   "value": "CRIM",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Certified Footwear Examiner (CFE)",
+   "field": "subj_source",
+   "value": "issuer family",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Certified Forensic Photographer (CFP)",
+   "field": "subj_override",
+   "value": "CRIM",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Certified Forensic Photographer (CFP)",
+   "field": "subj_source",
+   "value": "issuer family",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Certified Information Security Manager (CISM)",
+   "field": "subj_override",
+   "value": "ITIS",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Certified Information Security Manager (CISM)",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Certified Information Systems Auditor (CISA)",
+   "field": "subj_override",
+   "value": "ITIS",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Certified Information Systems Auditor (CISA)",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Certified Latent Print Examiner (CLPE)",
+   "field": "subj_override",
+   "value": "CRIM",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Certified Latent Print Examiner (CLPE)",
+   "field": "subj_source",
+   "value": "issuer family",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Chamber Choir",
+   "field": "subj_override",
+   "value": "MUSI",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Chamber Choir",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Cisco CCNA3/3 Enterprise Networking, Security, and Automation v7.0 (ENSA)",
+   "field": "subj_override",
+   "value": "ITIS",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Cisco CCNA3/3 Enterprise Networking, Security, and Automation v7.0 (ENSA)",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Color Field Photography",
+   "field": "subj_override",
+   "value": "PHOT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Color Field Photography",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Commercial Building Inspector",
+   "field": "subj_override",
+   "value": "CBIT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Commercial Building Inspector",
+   "field": "subj_source",
+   "value": "issuer family",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Commercial Mechanical Inspector",
+   "field": "subj_override",
+   "value": "CBIT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Commercial Mechanical Inspector",
+   "field": "subj_source",
+   "value": "issuer family",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Community Health Worker Certificate",
+   "field": "subj_override",
+   "value": "HLTH",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Community Health Worker Certificate",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Criminal Justice Academy Fire Service Conditioning and Physical Agility Development",
+   "field": "subj_override",
+   "value": "FIRE",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Criminal Justice Academy Fire Service Conditioning and Physical Agility Development",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Criminal Justice Academy Police Ethics and Leadership",
+   "field": "subj_override",
+   "value": "CRIM",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Criminal Justice Academy Police Ethics and Leadership",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Cybersecurity: Ethical Hacking",
+   "field": "subj_override",
+   "value": "ITIS",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Cybersecurity: Ethical Hacking",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Dance 3",
+   "field": "subj_override",
+   "value": "DANC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Dance 3",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Developmental Psychology of Children 1",
+   "field": "subj_override",
+   "value": "CDEV",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Developmental Psychology of Children 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Developmental Psychology of Children 2",
+   "field": "subj_override",
+   "value": "CDEV",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Developmental Psychology of Children 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Digital Imaging",
+   "field": "subj_override",
+   "value": "PHOT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Digital Imaging",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Digital Photography 1",
+   "field": "subj_override",
+   "value": "PHOT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Digital Photography 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Digital Photography 2",
+   "field": "subj_override",
+   "value": "PHOT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Digital Photography 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::ESL Multiple Skills 1",
+   "field": "subj_override",
+   "value": "ESOL",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::ESL Multiple Skills 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::ESL Multiple Skills 5",
+   "field": "subj_override",
+   "value": "ESOL",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::ESL Multiple Skills 5",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Early Childhood Principles and Practices",
+   "field": "subj_override",
+   "value": "CDEV",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Early Childhood Principles and Practices",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electrical/Electronic Systems (ASE A6 Standards)",
+   "field": "subj_override",
+   "value": "AUTO",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Electrical/Electronic Systems (ASE A6 Standards)",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Elevators Training Center Apprenticeship Journeyperson",
+   "field": "subj_override",
+   "value": "WEXP",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Elevators Training Center Apprenticeship Journeyperson",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Elevators Training Center Apprenticeship Level 1",
+   "field": "subj_override",
+   "value": "WEXP",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Elevators Training Center Apprenticeship Level 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Elevators Training Center Apprenticeship Level 2",
+   "field": "subj_override",
+   "value": "WEXP",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Elevators Training Center Apprenticeship Level 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Elevators Training Center Apprenticeship Level 3",
+   "field": "subj_override",
+   "value": "WEXP",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Elevators Training Center Apprenticeship Level 3",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Elevators Training Center Apprenticeship Level 4",
+   "field": "subj_override",
+   "value": "WEXP",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Elevators Training Center Apprenticeship Level 4",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Engine Repair (ASE A1 Standards)",
+   "field": "subj_override",
+   "value": "AUTO",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Engine Repair (ASE A1 Standards)",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Facility Management for Food Safety",
+   "field": "subj_override",
+   "value": "AGRI",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Facility Management for Food Safety",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Fire Service Conditioning and Physical Agility Development",
+   "field": "subj_override",
+   "value": "FIRE",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Fire Service Conditioning and Physical Agility Development",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Food Safety Management",
+   "field": "subj_override",
+   "value": "AGRI",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Food Safety Management",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Greenhouse, Nursery, and Garden Center Management",
+   "field": "subj_override",
+   "value": "HORT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Greenhouse, Nursery, and Garden Center Management",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Guts and Butts Workout 1",
+   "field": "subj_override",
+   "value": "KINE",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Guts and Butts Workout 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Guts and Butts Workout 2",
+   "field": "subj_override",
+   "value": "KINE",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Guts and Butts Workout 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Guts and Butts Workout 3",
+   "field": "subj_override",
+   "value": "KINE",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Guts and Butts Workout 3",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::IB Mathematics: Analysis and Approaches HL",
+   "field": "subj_override",
+   "value": "MATH",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::IB Mathematics: Analysis and Approaches HL",
+   "field": "subj_source",
+   "value": "courses, several colleges",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::IB Mathematics: Applications and Interpretation HL",
+   "field": "subj_override",
+   "value": "MATH",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::IB Mathematics: Applications and Interpretation HL",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::IB Social and Cultural Anthropology HL",
+   "field": "subj_override",
+   "value": "ANTH",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::IB Social and Cultural Anthropology HL",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::IBEW Residential Wireman Apprenticeship: Journeyperson",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::IBEW Residential Wireman Apprenticeship: Journeyperson",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::IBEW Residential and Inside Wireman Apprenticeship: Journeyperson",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::IBEW Residential and Inside Wireman Apprenticeship: Journeyperson",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Intermediate Grammar for Reading and Writing",
+   "field": "subj_override",
+   "value": "ESOL",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Intermediate Grammar for Reading and Writing",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Intermediate Reading and Writing",
+   "field": "subj_override",
+   "value": "ESOL",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Intermediate Reading and Writing",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Intro to Athletic Training and Sports Medicine",
+   "field": "subj_override",
+   "value": "KINE",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Intro to Athletic Training and Sports Medicine",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Athletic Training",
+   "field": "subj_override",
+   "value": "KINE",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Athletic Training",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Athletic Training and Sports Medicine",
+   "field": "subj_override",
+   "value": "KINE",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Athletic Training and Sports Medicine",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Automotive Technology Lab",
+   "field": "subj_override",
+   "value": "AUTO",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Automotive Technology Lab",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Dance",
+   "field": "subj_override",
+   "value": "DANC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Dance",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Digital Forensics",
+   "field": "subj_override",
+   "value": "ITIS",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Digital Forensics",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Dramatic Arts",
+   "field": "subj_override",
+   "value": "THTR",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Dramatic Arts",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Photography",
+   "field": "subj_override",
+   "value": "PHOT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Photography",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Videography",
+   "field": "subj_override",
+   "value": "PHOT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Videography",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Western Civilization 1",
+   "field": "subj_override",
+   "value": "HIST",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Western Civilization 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Western Civilization 2",
+   "field": "subj_override",
+   "value": "HIST",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Introduction to Western Civilization 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Ironworker Apprenticeship: Level 1",
+   "field": "subj_override",
+   "value": "WEXP",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Ironworker Apprenticeship: Level 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Ironworker Apprenticeship: Level 2",
+   "field": "subj_override",
+   "value": "WEXP",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Ironworker Apprenticeship: Level 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Ironworker Apprenticeship: Level 3",
+   "field": "subj_override",
+   "value": "WEXP",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Ironworker Apprenticeship: Level 3",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Jazz Ensemble",
+   "field": "subj_override",
+   "value": "MUSI",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Jazz Ensemble",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Landscape Irrigation Systems",
+   "field": "subj_override",
+   "value": "HORT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Landscape Irrigation Systems",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Landscape and Turfgrass Management",
+   "field": "subj_override",
+   "value": "HORT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Landscape and Turfgrass Management",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Light Duty Hybrid/Electric Vehicle Specialist (ASE L3 Standards)",
+   "field": "subj_override",
+   "value": "AUTO",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Light Duty Hybrid/Electric Vehicle Specialist (ASE L3 Standards)",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Light Vehicle Diesel Engines (ASE A9 Standards)",
+   "field": "subj_override",
+   "value": "AUTO",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Light Vehicle Diesel Engines (ASE A9 Standards)",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Manual Drive Train and Axles (ASE A3 Standards)",
+   "field": "subj_override",
+   "value": "AUTO",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Manual Drive Train and Axles (ASE A3 Standards)",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Mechanical Plans Examiner",
+   "field": "subj_override",
+   "value": "CBIT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Mechanical Plans Examiner",
+   "field": "subj_source",
+   "value": "issuer family",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Medical Occupations",
+   "field": "subj_override",
+   "value": "BIOL",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Medical Occupations",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Microcomputer Application Software",
+   "field": "subj_override",
+   "value": "ITIS",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Microcomputer Application Software",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Microsoft Office Specialist: Associate",
+   "field": "subj_override",
+   "value": "ITIS",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Microsoft Office Specialist: Associate",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Microsoft Office Specialist: Expert",
+   "field": "subj_override",
+   "value": "ITIS",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Microsoft Office Specialist: Expert",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Military Tactical Wheeled Vehicle: Chassis (ASE MIL4)",
+   "field": "subj_override",
+   "value": "AUTO",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Military Tactical Wheeled Vehicle: Chassis (ASE MIL4)",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Military Tactical Wheeled Vehicle: Drive Train (ASE MIL3)",
+   "field": "subj_override",
+   "value": "AUTO",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Military Tactical Wheeled Vehicle: Drive Train (ASE MIL3)",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Military Tactical Wheeled Vehicle: Electrical/Electronic Systems (ASE MIL6)",
+   "field": "subj_override",
+   "value": "AUTO",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Military Tactical Wheeled Vehicle: Electrical/Electronic Systems (ASE MIL6)",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Military Tactical Wheeled Vehicle: Heating, Ventilation and Air Conditioning (ASE MIL7)",
+   "field": "subj_override",
+   "value": "AUTO",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Military Tactical Wheeled Vehicle: Heating, Ventilation and Air Conditioning (ASE MIL7)",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Musical Theater Workshop 1",
+   "field": "subj_override",
+   "value": "THTR",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Musical Theater Workshop 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Networking Fundamentals",
+   "field": "subj_override",
+   "value": "ITIS",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Networking Fundamentals",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::News Production 1",
+   "field": "subj_override",
+   "value": "JOUR",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::News Production 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::News Production 2",
+   "field": "subj_override",
+   "value": "JOUR",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::News Production 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::News Production 3",
+   "field": "subj_override",
+   "value": "JOUR",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::News Production 3",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::News Production 4",
+   "field": "subj_override",
+   "value": "JOUR",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::News Production 4",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::News Reporting and Editing for Publication",
+   "field": "subj_override",
+   "value": "JOUR",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::News Reporting and Editing for Publication",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Nondestructive Testing Technician Apprenticeship: Journeyperson",
+   "field": "subj_override",
+   "value": "RADT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Nondestructive Testing Technician Apprenticeship: Journeyperson",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Nursing Careers",
+   "field": "subj_override",
+   "value": "EMST",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Nursing Careers",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Organizational Management and Leadership",
+   "field": "subj_override",
+   "value": "BUSI",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Organizational Management and Leadership",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Orientation to Health Care",
+   "field": "subj_override",
+   "value": "BIOL",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Orientation to Health Care",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Orientation to Health Careers",
+   "field": "subj_override",
+   "value": "BIOL",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Orientation to Health Careers",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Paramedic Clinical Occupational Work Experience",
+   "field": "subj_override",
+   "value": "EMST",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Paramedic Clinical Occupational Work Experience",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Paramedic Field Internship",
+   "field": "subj_override",
+   "value": "EMST",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Paramedic Field Internship",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Paramedic Laboratory 1",
+   "field": "subj_override",
+   "value": "EMST",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Paramedic Laboratory 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Paramedic Laboratory 2",
+   "field": "subj_override",
+   "value": "EMST",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Paramedic Laboratory 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Paramedic Theory 1",
+   "field": "subj_override",
+   "value": "EMST",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Paramedic Theory 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Paramedic Theory 2",
+   "field": "subj_override",
+   "value": "EMST",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Paramedic Theory 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Personal Trainer",
+   "field": "subj_override",
+   "value": "KINE",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Personal Trainer",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Philharmonic Orchestra",
+   "field": "subj_override",
+   "value": "MUSI",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Philharmonic Orchestra",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Pilates 1",
+   "field": "subj_override",
+   "value": "KINE",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Pilates 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Play: Materials and Environments",
+   "field": "subj_override",
+   "value": "CDEV",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Play: Materials and Environments",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Plumbers and Pipefitters Welder Apprenticeship: Journeyperson",
+   "field": "subj_override",
+   "value": "STMF",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Plumbers and Pipefitters Welder Apprenticeship: Journeyperson",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Plumbers and Pipefitters Welder Apprenticeship: Level 2",
+   "field": "subj_override",
+   "value": "STMF",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Plumbers and Pipefitters Welder Apprenticeship: Level 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Plumbers and Pipefitters Welder Apprenticeship: Level 3",
+   "field": "subj_override",
+   "value": "STMF",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Plumbers and Pipefitters Welder Apprenticeship: Level 3",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Plumbers and Pipefitters Welder Apprenticeship: Level 4",
+   "field": "subj_override",
+   "value": "STMF",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Plumbers and Pipefitters Welder Apprenticeship: Level 4",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Police Patrol Operations",
+   "field": "subj_override",
+   "value": "CRIM",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Police Patrol Operations",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Practical PC and Career Technologies",
+   "field": "subj_override",
+   "value": "ITIS",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Practical PC and Career Technologies",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Principles and Practices of Teaching Young Children",
+   "field": "subj_override",
+   "value": "CDEV",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Principles and Practices of Teaching Young Children",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Principles of Caregiving: Older Adults and Their Care",
+   "field": "subj_override",
+   "value": "OLAD",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Principles of Caregiving: Older Adults and Their Care",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Principles of Fire and Emergency Services Safety & Survival",
+   "field": "subj_override",
+   "value": "FIRE",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Principles of Fire and Emergency Services Safety & Survival",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Residential Building Inspector",
+   "field": "subj_override",
+   "value": "CBIT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Residential Building Inspector",
+   "field": "subj_source",
+   "value": "issuer family",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Residential Mechanical Inspector",
+   "field": "subj_override",
+   "value": "CBIT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Residential Mechanical Inspector",
+   "field": "subj_source",
+   "value": "issuer family",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Residential Plans Examiner",
+   "field": "subj_override",
+   "value": "CBIT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Residential Plans Examiner",
+   "field": "subj_source",
+   "value": "issuer family",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Resources and Services for Older Adults",
+   "field": "subj_override",
+   "value": "OLAD",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Resources and Services for Older Adults",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Retail Operations Specialist Apprenticeship: Journeyperson",
+   "field": "subj_override",
+   "value": "AUTB",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Retail Operations Specialist Apprenticeship: Journeyperson",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Semiconductor Processing Apprenticeship Certificate",
+   "field": "subj_override",
+   "value": "ENGR",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Semiconductor Processing Apprenticeship Certificate",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Air Conditioning Mechanic Apprenticeship: Journeyperson",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Air Conditioning Mechanic Apprenticeship: Journeyperson",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Air Conditioning Specialist Career Certificate",
+   "field": "subj_override",
+   "value": "AUTB",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Air Conditioning Specialist Career Certificate",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Apprenticeship: Journeyperson",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Apprenticeship: Journeyperson",
+   "field": "subj_source",
+   "value": "courses, several colleges",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Apprenticeship: Year 1",
+   "field": "subj_override",
+   "value": "WEXP",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Apprenticeship: Year 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Apprenticeship: Year 2",
+   "field": "subj_override",
+   "value": "WEXP",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Apprenticeship: Year 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Apprenticeship: Year 3",
+   "field": "subj_override",
+   "value": "WEXP",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Apprenticeship: Year 3",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Apprenticeship: Year 4",
+   "field": "subj_override",
+   "value": "WEXP",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Apprenticeship: Year 4",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Service Technician Apprenticeship: Journeyperson",
+   "field": "subj_override",
+   "value": "WEXP",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Service Technician Apprenticeship: Journeyperson",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Service Technician Apprenticeship: Year 1",
+   "field": "subj_override",
+   "value": "WEXP",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Service Technician Apprenticeship: Year 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Service Technician Apprenticeship: Year 2",
+   "field": "subj_override",
+   "value": "WEXP",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Service Technician Apprenticeship: Year 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Service Technician Apprenticeship: Year 3",
+   "field": "subj_override",
+   "value": "WEXP",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Service Technician Apprenticeship: Year 3",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Service Technician Apprenticeship: Year 4",
+   "field": "subj_override",
+   "value": "WEXP",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Service Technician Apprenticeship: Year 4",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Smog Check Inspector Training",
+   "field": "subj_override",
+   "value": "AUTO",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Smog Check Inspector Training",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Spanish Literature for Bilinguals",
+   "field": "subj_override",
+   "value": "FLNG",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Spanish Literature for Bilinguals",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Spring Vineyard Operations",
+   "field": "subj_override",
+   "value": "AGPR",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Spring Vineyard Operations",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Success in Advanced Medical/Surgical Nursing",
+   "field": "subj_override",
+   "value": "NRSR",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Success in Advanced Medical/Surgical Nursing",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Success in Fundamental Nursing",
+   "field": "subj_override",
+   "value": "NRSR",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Success in Fundamental Nursing",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Success in Maternal Newborn and Pediatric Nursing",
+   "field": "subj_override",
+   "value": "NRSR",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Success in Maternal Newborn and Pediatric Nursing",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Success in Psychiatric Nursing",
+   "field": "subj_override",
+   "value": "NRSR",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Success in Psychiatric Nursing",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Swim Fitness 1",
+   "field": "subj_override",
+   "value": "KINE",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Swim Fitness 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Swimming 1",
+   "field": "subj_override",
+   "value": "KINE",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Swimming 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Switching, Routing, and Wireless Essentials CCNA (Cisco Networking Academy)",
+   "field": "subj_override",
+   "value": "ITIS",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Switching, Routing, and Wireless Essentials CCNA (Cisco Networking Academy)",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Tech of Smartphones and Mobile",
+   "field": "subj_override",
+   "value": "ITIS",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Tech of Smartphones and Mobile",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Test, Adjust and Balance (TAB) Technician Apprenticeship: Journeyperson",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Test, Adjust and Balance (TAB) Technician Apprenticeship: Journeyperson",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Air Conditioning and Refrigeration Apprenticeship: Year 1",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Air Conditioning and Refrigeration Apprenticeship: Year 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Air Conditioning and Refrigeration Apprenticeship: Year 2",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Air Conditioning and Refrigeration Apprenticeship: Year 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Air Conditioning and Refrigeration Apprenticeship: Year 3",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Air Conditioning and Refrigeration Apprenticeship: Year 3",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Air Conditioning and Refrigeration Apprenticeship: Year 4",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Air Conditioning and Refrigeration Apprenticeship: Year 4",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Air Conditioning and Refrigeration Apprenticeship: Year 5",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Air Conditioning and Refrigeration Apprenticeship: Year 5",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Air Conditioning and Refrigeration Service Technician Apprenticeship: Journeyperson",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Air Conditioning and Refrigeration Service Technician Apprenticeship: Journeyperson",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Air Conditioning and Refrigeration Technology Apprenticeship: Year 1",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Air Conditioning and Refrigeration Technology Apprenticeship: Year 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Air Conditioning and Refrigeration Technology Apprenticeship: Year 2",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Air Conditioning and Refrigeration Technology Apprenticeship: Year 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Air Conditioning and Refrigeration Technology Apprenticeship: Year 3",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Air Conditioning and Refrigeration Technology Apprenticeship: Year 3",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Air Conditioning and Refrigeration Technology Apprenticeship: Year 4",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Air Conditioning and Refrigeration Technology Apprenticeship: Year 4",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Air Conditioning and Refrigeration Technology Apprenticeship: Year 5",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Air Conditioning and Refrigeration Technology Apprenticeship: Year 5",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Plumbers and Pipefitters Apprenticeship: Level 1",
+   "field": "subj_override",
+   "value": "PLMB",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Plumbers and Pipefitters Apprenticeship: Level 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Plumbers and Pipefitters Apprenticeship: Level 2",
+   "field": "subj_override",
+   "value": "PLMB",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Plumbers and Pipefitters Apprenticeship: Level 2",
+   "field": "subj_source",
+   "value": "courses, several colleges",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Plumbers and Pipefitters Apprenticeship: Level 3",
+   "field": "subj_override",
+   "value": "PLMB",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Plumbers and Pipefitters Apprenticeship: Level 3",
+   "field": "subj_source",
+   "value": "courses, several colleges",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Plumbers and Pipefitters Apprenticeship: Level 4",
+   "field": "subj_override",
+   "value": "PLMB",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Plumbers and Pipefitters Apprenticeship: Level 4",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Plumbers and Pipefitters Apprenticeship: Year 1",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Plumbers and Pipefitters Apprenticeship: Year 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Plumbing Technology Apprenticeship: Journeyperson",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Plumbing Technology Apprenticeship: Journeyperson",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Plumbing Technology Apprenticeship: Year 1",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Plumbing Technology Apprenticeship: Year 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Plumbing Technology Apprenticeship: Year 2",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Plumbing Technology Apprenticeship: Year 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Plumbing Technology Apprenticeship: Year 3",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Plumbing Technology Apprenticeship: Year 3",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Plumbing Technology Apprenticeship: Year 4",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Plumbing Technology Apprenticeship: Year 4",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Refrigeration Service Technician Apprenticeship: Journeyperson",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Refrigeration Service Technician Apprenticeship: Journeyperson",
+   "field": "subj_source",
+   "value": "courses, several colleges",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Refrigeration Service Technician Apprenticeship: Level 1",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Refrigeration Service Technician Apprenticeship: Level 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Refrigeration Service Technician Apprenticeship: Level 2",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Refrigeration Service Technician Apprenticeship: Level 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Refrigeration Service Technician Apprenticeship: Level 3",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Refrigeration Service Technician Apprenticeship: Level 3",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Refrigeration Service Technician Apprenticeship: Level 4",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Refrigeration Service Technician Apprenticeship: Level 4",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Residential Plumbing Apprenticeship: Journeyperson",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Residential Plumbing Apprenticeship: Journeyperson",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Steamfitter Apprenticeship: Journeyperson",
+   "field": "subj_override",
+   "value": "STMF",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Steamfitter Apprenticeship: Journeyperson",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Steamfitter Apprenticeship: Level 1",
+   "field": "subj_override",
+   "value": "STMF",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Steamfitter Apprenticeship: Level 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Steamfitter Apprenticeship: Level 2",
+   "field": "subj_override",
+   "value": "STMF",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Steamfitter Apprenticeship: Level 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Steamfitter Apprenticeship: Level 3",
+   "field": "subj_override",
+   "value": "STMF",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Steamfitter Apprenticeship: Level 3",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Steamfitter Apprenticeship: Level 4",
+   "field": "subj_override",
+   "value": "STMF",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Steamfitter Apprenticeship: Level 4",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Steamfitter and Pipefitter Apprenticeship: Year 4",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Steamfitter and Pipefitter Apprenticeship: Year 4",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Steamfitting and Pipefitting Technology Apprenticeship: Journeyperson",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Steamfitting and Pipefitting Technology Apprenticeship: Journeyperson",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Steamfitting and Pipefitting Technology Apprenticeship: Year 1",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Steamfitting and Pipefitting Technology Apprenticeship: Year 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Steamfitting and Pipefitting Technology Apprenticeship: Year 2",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Steamfitting and Pipefitting Technology Apprenticeship: Year 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Steamfitting and Pipefitting Technology Apprenticeship: Year 3",
+   "field": "subj_override",
+   "value": "HVAC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Steamfitting and Pipefitting Technology Apprenticeship: Year 3",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Welder Apprenticeship: Level 1",
+   "field": "subj_override",
+   "value": "STMF",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::UA Welder Apprenticeship: Level 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::United States History since 1865",
+   "field": "subj_override",
+   "value": "HIST",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::United States History since 1865",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Vocal Jazz Ensemble",
+   "field": "subj_override",
+   "value": "MUSI",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Vocal Jazz Ensemble",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Web Programming - JavaScript",
+   "field": "subj_override",
+   "value": "ITIS",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Web Programming - JavaScript",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Weight Training 1",
+   "field": "subj_override",
+   "value": "KINE",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Weight Training 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Winery Operations 2",
+   "field": "subj_override",
+   "value": "AGPR",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Winery Operations 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Yoga 1",
+   "field": "subj_override",
+   "value": "KINE",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Yoga 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Zumba 1",
+   "field": "subj_override",
+   "value": "KINE",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Zumba 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  }
+ ],
+ "skipped_as_duplicate": []
+}

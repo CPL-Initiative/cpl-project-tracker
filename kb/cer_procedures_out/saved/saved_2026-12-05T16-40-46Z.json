@@ -1,0 +1,1699 @@
+{
+ "table": "kb_curation",
+ "mode": "save",
+ "at": "2026-12-05T16-40-46Z",
+ "run_id": "47543022176",
+ "ruling": "Open Asks Sheet 94 card 2 (Sam, 2026-10-18, 'save'): a result the classifier is sure of saves under its procedure, reversible by procedure",
+ "procedures_hash": "75e72fb99f8c",
+ "cohorts": [
+  "cer-procedure-brand-family@bot",
+  "cer-procedure-classifier@bot"
+ ],
+ "held_live": [],
+ "rows": [
+  {
+   "course_id": "_UNCLASSIFIED::AP Calculus BC\n(with AB Subscore",
+   "field": "unified_title_assignment",
+   "value": "AP Calculus AB",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Calculus BC\n(with AB Subscore",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Calculus BC, Score of 3-4",
+   "field": "unified_title_assignment",
+   "value": "AP Calculus BC",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Calculus BC, Score of 3-4",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Calculus BC, Score of 5",
+   "field": "unified_title_assignment",
+   "value": "AP Calculus BC",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Calculus BC, Score of 5",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Chemistry, Score of 3",
+   "field": "unified_title_assignment",
+   "value": "AP Chemistry",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Chemistry, Score of 3",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Chemistry, Score of 3-4",
+   "field": "unified_title_assignment",
+   "value": "AP Chemistry",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Chemistry, Score of 3-4",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Chemistry, Score of 4-5",
+   "field": "unified_title_assignment",
+   "value": "AP Chemistry",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Chemistry, Score of 4-5",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Chemistry, Score of 5",
+   "field": "unified_title_assignment",
+   "value": "AP Chemistry",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Chemistry, Score of 5",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Economics Macroeconomics",
+   "field": "unified_title_assignment",
+   "value": "AP Macroeconomics",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Economics Macroeconomics",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Economics Microeconomics",
+   "field": "unified_title_assignment",
+   "value": "AP Microeconomics",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Economics Microeconomics",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Economics: Macroeconomics",
+   "field": "unified_title_assignment",
+   "value": "AP Macroeconomics",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Economics: Macroeconomics",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Economics: Microeconomics",
+   "field": "unified_title_assignment",
+   "value": "AP Microeconomics",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Economics: Microeconomics",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP English: Literature and Composition",
+   "field": "unified_title_assignment",
+   "value": "AP English Literature and Composition",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP English: Literature and Composition",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Geography- Human",
+   "field": "unified_title_assignment",
+   "value": "AP Human Geography",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Geography- Human",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Government & Politics: Comparative",
+   "field": "unified_title_assignment",
+   "value": "AP Comparative Government and Politics",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Government & Politics: Comparative",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Government & Politics: U.S.",
+   "field": "unified_title_assignment",
+   "value": "AP United States Government and Politics",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Government & Politics: U.S.",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP History: European, Area 3",
+   "field": "unified_title_assignment",
+   "value": "AP European History",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP History: European, Area 3",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP History: European, Area 4",
+   "field": "unified_title_assignment",
+   "value": "AP European History",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP History: European, Area 4",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP History: Modern World",
+   "field": "unified_title_assignment",
+   "value": "AP World History: Modern",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP History: Modern World",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP History: U.S.",
+   "field": "unified_title_assignment",
+   "value": "AP United States History",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP History: U.S.",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP History: US",
+   "field": "unified_title_assignment",
+   "value": "AP United States History",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP History: US",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP History: World",
+   "field": "unified_title_assignment",
+   "value": "AP World History: Modern",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP History: World",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP History: World- Modern",
+   "field": "unified_title_assignment",
+   "value": "AP World History: Modern",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP History: World- Modern",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Japanese Language and Culture, Score of 3-4",
+   "field": "unified_title_assignment",
+   "value": "AP Japanese Language and Culture",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Japanese Language and Culture, Score of 3-4",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Japanese Language and Culture, Score of 5",
+   "field": "unified_title_assignment",
+   "value": "AP Japanese Language and Culture",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Japanese Language and Culture, Score of 5",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Music Theory, Score of 3",
+   "field": "unified_title_assignment",
+   "value": "AP Music Theory",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Music Theory, Score of 3",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Music Theory, Score of 4-5",
+   "field": "unified_title_assignment",
+   "value": "AP Music Theory",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Music Theory, Score of 4-5",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Physics C Electric. & Magnetism",
+   "field": "unified_title_assignment",
+   "value": "AP Physics C: Electricity and Magnetism",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Physics C Electric. & Magnetism",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Physics C- Electricity and Magnetism",
+   "field": "unified_title_assignment",
+   "value": "AP Physics C: Electricity and Magnetism",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Physics C- Electricity and Magnetism",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Physics C- Mechanics",
+   "field": "unified_title_assignment",
+   "value": "AP Physics C: Mechanics",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Physics C- Mechanics",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Automotive Service Excellence (ASE) A3",
+   "field": "unified_title_assignment",
+   "value": "Manual Drive Train and Axles (ASE A3 Standards)",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Automotive Service Excellence (ASE) A3",
+   "field": "issuing_agency_assignment",
+   "value": "National Institute for Automotive Service Excellence (ASE)",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Automotive Service Excellence ASE (G1)",
+   "field": "unified_title_assignment",
+   "value": "Auto Maintenance and Light Repair (ASE G1)",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Automotive Service Excellence ASE (G1)",
+   "field": "issuing_agency_assignment",
+   "value": "National Institute for Automotive Service Excellence (ASE)",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::CLEP Spanish with Writing Level II- Effective fall 2019",
+   "field": "unified_title_assignment",
+   "value": "CLEP Spanish with Writing",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::CLEP Spanish with Writing Level II- Effective fall 2019",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::California Department of Insurance Life Agent",
+   "field": "unified_title_assignment",
+   "value": "California Life Agent License",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::California Department of Insurance Life Agent",
+   "field": "issuing_agency_assignment",
+   "value": "California Department of Insurance (CDI)",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::FINRA Securities Industry Essentials (SIE) Exam",
+   "field": "unified_title_assignment",
+   "value": "FINRA Securities Industry Essentials (SIE)",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::FINRA Securities Industry Essentials (SIE) Exam",
+   "field": "issuing_agency_assignment",
+   "value": "Financial Industry Regulatory Authority (FINRA)",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::FINRA Series 6 – Investment Company and Variable Contracts Products Representative Exam",
+   "field": "unified_title_assignment",
+   "value": "FINRA Series 6: Investment Company and Variable Contracts Products Representative",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::FINRA Series 6 – Investment Company and Variable Contracts Products Representative Exam",
+   "field": "issuing_agency_assignment",
+   "value": "Financial Industry Regulatory Authority (FINRA)",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Biology",
+   "field": "unified_title_assignment",
+   "value": "IB Biology HL",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Biology",
+   "field": "issuing_agency_assignment",
+   "value": "International Baccalaureate Organization (IBO)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Chemistry",
+   "field": "unified_title_assignment",
+   "value": "IB Chemistry HL",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Chemistry",
+   "field": "issuing_agency_assignment",
+   "value": "International Baccalaureate Organization (IBO)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Economics",
+   "field": "unified_title_assignment",
+   "value": "IB Economics HL",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Economics",
+   "field": "issuing_agency_assignment",
+   "value": "International Baccalaureate Organization (IBO)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Geography",
+   "field": "unified_title_assignment",
+   "value": "IB Geography HL",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Geography",
+   "field": "issuing_agency_assignment",
+   "value": "International Baccalaureate Organization (IBO)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB History, any region, Area 3",
+   "field": "unified_title_assignment",
+   "value": "IB History HL",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB History, any region, Area 3",
+   "field": "issuing_agency_assignment",
+   "value": "International Baccalaureate Organization (IBO)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB History, any region,  Area 4",
+   "field": "unified_title_assignment",
+   "value": "IB History HL",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB History, any region,  Area 4",
+   "field": "issuing_agency_assignment",
+   "value": "International Baccalaureate Organization (IBO)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB History- any Region Area 3",
+   "field": "unified_title_assignment",
+   "value": "IB History HL",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB History- any Region Area 3",
+   "field": "issuing_agency_assignment",
+   "value": "International Baccalaureate Organization (IBO)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB History- any Region Area 4",
+   "field": "unified_title_assignment",
+   "value": "IB History HL",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB History- any Region Area 4",
+   "field": "issuing_agency_assignment",
+   "value": "International Baccalaureate Organization (IBO)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Language A – Language & Literature (any language except English)",
+   "field": "unified_title_assignment",
+   "value": "IB Language A: Language and Literature HL (Non-English)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Language A – Language & Literature (any language except English)",
+   "field": "issuing_agency_assignment",
+   "value": "International Baccalaureate Organization (IBO)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Language A – Literature (any language except English)",
+   "field": "unified_title_assignment",
+   "value": "IB Language A: Literature HL (Non-English)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Language A – Literature (any language except English)",
+   "field": "issuing_agency_assignment",
+   "value": "International Baccalaureate Organization (IBO)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Language A- Language and Literature- any language except English",
+   "field": "unified_title_assignment",
+   "value": "IB Language A: Language and Literature HL (Non-English)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Language A- Language and Literature- any language except English",
+   "field": "issuing_agency_assignment",
+   "value": "International Baccalaureate Organization (IBO)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Language A- Literature\n(any language except English",
+   "field": "unified_title_assignment",
+   "value": "IB Language A: Literature HL (Non-English)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Language A- Literature\n(any language except English",
+   "field": "issuing_agency_assignment",
+   "value": "International Baccalaureate Organization (IBO)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Language A1- Literature- any language",
+   "field": "unified_title_assignment",
+   "value": "IB Language A1 HL",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Language A1- Literature- any language",
+   "field": "issuing_agency_assignment",
+   "value": "International Baccalaureate Organization (IBO)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Language A1- any language",
+   "field": "unified_title_assignment",
+   "value": "IB Language A1 HL",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Language A1- any language",
+   "field": "issuing_agency_assignment",
+   "value": "International Baccalaureate Organization (IBO)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Language A2 Language and Literature- any language",
+   "field": "unified_title_assignment",
+   "value": "IB Language A: Language and Literature HL",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Language A2 Language and Literature- any language",
+   "field": "issuing_agency_assignment",
+   "value": "International Baccalaureate Organization (IBO)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Language A2- any language",
+   "field": "unified_title_assignment",
+   "value": "IB Language A2 HL",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Language A2- any language",
+   "field": "issuing_agency_assignment",
+   "value": "International Baccalaureate Organization (IBO)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Language B- any language",
+   "field": "unified_title_assignment",
+   "value": "IB Language B HL",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Language B- any language",
+   "field": "issuing_agency_assignment",
+   "value": "International Baccalaureate Organization (IBO)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Mathematics",
+   "field": "unified_title_assignment",
+   "value": "IB Mathematics HL",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Mathematics",
+   "field": "issuing_agency_assignment",
+   "value": "International Baccalaureate Organization (IBO)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Mathematics: Analysis and Approaches",
+   "field": "unified_title_assignment",
+   "value": "IB Mathematics: Analysis and Approaches HL",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Mathematics: Analysis and Approaches",
+   "field": "issuing_agency_assignment",
+   "value": "International Baccalaureate Organization (IBO)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Physics",
+   "field": "unified_title_assignment",
+   "value": "IB Physics HL",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Physics",
+   "field": "issuing_agency_assignment",
+   "value": "International Baccalaureate Organization (IBO)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Psychology",
+   "field": "unified_title_assignment",
+   "value": "IB Psychology HL",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Psychology",
+   "field": "issuing_agency_assignment",
+   "value": "International Baccalaureate Organization (IBO)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Theater",
+   "field": "unified_title_assignment",
+   "value": "IB Theatre HL",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Theater",
+   "field": "issuing_agency_assignment",
+   "value": "International Baccalaureate Organization (IBO)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Theatre",
+   "field": "unified_title_assignment",
+   "value": "IB Theatre HL",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Theatre",
+   "field": "issuing_agency_assignment",
+   "value": "International Baccalaureate Organization (IBO)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Pediatric Advanced Life Support (PALS)",
+   "field": "unified_title_assignment",
+   "value": "Pediatric Advanced Life Support (PALS)",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Pediatric Advanced Life Support (PALS)",
+   "field": "issuing_agency_assignment",
+   "value": "American Heart Association (AHA)",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::State Firefighter 2 Certificate",
+   "field": "unified_title_assignment",
+   "value": "Firefighter 2",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::State Firefighter 2 Certificate",
+   "field": "issuing_agency_assignment",
+   "value": "California State Fire Training (SFT)",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  }
+ ],
+ "result": "written",
+ "inserted": [
+  {
+   "course_id": "_UNCLASSIFIED::AP Calculus BC\n(with AB Subscore",
+   "field": "unified_title_assignment",
+   "value": "AP Calculus AB",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Calculus BC\n(with AB Subscore",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Calculus BC, Score of 3-4",
+   "field": "unified_title_assignment",
+   "value": "AP Calculus BC",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Calculus BC, Score of 3-4",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Calculus BC, Score of 5",
+   "field": "unified_title_assignment",
+   "value": "AP Calculus BC",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Calculus BC, Score of 5",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Chemistry, Score of 3",
+   "field": "unified_title_assignment",
+   "value": "AP Chemistry",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Chemistry, Score of 3",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Chemistry, Score of 3-4",
+   "field": "unified_title_assignment",
+   "value": "AP Chemistry",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Chemistry, Score of 3-4",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Chemistry, Score of 4-5",
+   "field": "unified_title_assignment",
+   "value": "AP Chemistry",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Chemistry, Score of 4-5",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Chemistry, Score of 5",
+   "field": "unified_title_assignment",
+   "value": "AP Chemistry",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Chemistry, Score of 5",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Economics Macroeconomics",
+   "field": "unified_title_assignment",
+   "value": "AP Macroeconomics",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Economics Macroeconomics",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Economics Microeconomics",
+   "field": "unified_title_assignment",
+   "value": "AP Microeconomics",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Economics Microeconomics",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Economics: Macroeconomics",
+   "field": "unified_title_assignment",
+   "value": "AP Macroeconomics",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Economics: Macroeconomics",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Economics: Microeconomics",
+   "field": "unified_title_assignment",
+   "value": "AP Microeconomics",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Economics: Microeconomics",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP English: Literature and Composition",
+   "field": "unified_title_assignment",
+   "value": "AP English Literature and Composition",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP English: Literature and Composition",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Geography- Human",
+   "field": "unified_title_assignment",
+   "value": "AP Human Geography",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Geography- Human",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Government & Politics: Comparative",
+   "field": "unified_title_assignment",
+   "value": "AP Comparative Government and Politics",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Government & Politics: Comparative",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Government & Politics: U.S.",
+   "field": "unified_title_assignment",
+   "value": "AP United States Government and Politics",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Government & Politics: U.S.",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP History: European, Area 3",
+   "field": "unified_title_assignment",
+   "value": "AP European History",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP History: European, Area 3",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP History: European, Area 4",
+   "field": "unified_title_assignment",
+   "value": "AP European History",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP History: European, Area 4",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP History: Modern World",
+   "field": "unified_title_assignment",
+   "value": "AP World History: Modern",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP History: Modern World",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP History: U.S.",
+   "field": "unified_title_assignment",
+   "value": "AP United States History",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP History: U.S.",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP History: US",
+   "field": "unified_title_assignment",
+   "value": "AP United States History",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP History: US",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP History: World",
+   "field": "unified_title_assignment",
+   "value": "AP World History: Modern",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP History: World",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP History: World- Modern",
+   "field": "unified_title_assignment",
+   "value": "AP World History: Modern",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP History: World- Modern",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Japanese Language and Culture, Score of 3-4",
+   "field": "unified_title_assignment",
+   "value": "AP Japanese Language and Culture",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Japanese Language and Culture, Score of 3-4",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Japanese Language and Culture, Score of 5",
+   "field": "unified_title_assignment",
+   "value": "AP Japanese Language and Culture",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Japanese Language and Culture, Score of 5",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Music Theory, Score of 3",
+   "field": "unified_title_assignment",
+   "value": "AP Music Theory",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Music Theory, Score of 3",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Music Theory, Score of 4-5",
+   "field": "unified_title_assignment",
+   "value": "AP Music Theory",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Music Theory, Score of 4-5",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Physics C Electric. & Magnetism",
+   "field": "unified_title_assignment",
+   "value": "AP Physics C: Electricity and Magnetism",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Physics C Electric. & Magnetism",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Physics C- Electricity and Magnetism",
+   "field": "unified_title_assignment",
+   "value": "AP Physics C: Electricity and Magnetism",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Physics C- Electricity and Magnetism",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Physics C- Mechanics",
+   "field": "unified_title_assignment",
+   "value": "AP Physics C: Mechanics",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::AP Physics C- Mechanics",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Automotive Service Excellence (ASE) A3",
+   "field": "unified_title_assignment",
+   "value": "Manual Drive Train and Axles (ASE A3 Standards)",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Automotive Service Excellence (ASE) A3",
+   "field": "issuing_agency_assignment",
+   "value": "National Institute for Automotive Service Excellence (ASE)",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Automotive Service Excellence ASE (G1)",
+   "field": "unified_title_assignment",
+   "value": "Auto Maintenance and Light Repair (ASE G1)",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Automotive Service Excellence ASE (G1)",
+   "field": "issuing_agency_assignment",
+   "value": "National Institute for Automotive Service Excellence (ASE)",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::CLEP Spanish with Writing Level II- Effective fall 2019",
+   "field": "unified_title_assignment",
+   "value": "CLEP Spanish with Writing",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::CLEP Spanish with Writing Level II- Effective fall 2019",
+   "field": "issuing_agency_assignment",
+   "value": "College Board",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::California Department of Insurance Life Agent",
+   "field": "unified_title_assignment",
+   "value": "California Life Agent License",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::California Department of Insurance Life Agent",
+   "field": "issuing_agency_assignment",
+   "value": "California Department of Insurance (CDI)",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::FINRA Securities Industry Essentials (SIE) Exam",
+   "field": "unified_title_assignment",
+   "value": "FINRA Securities Industry Essentials (SIE)",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::FINRA Securities Industry Essentials (SIE) Exam",
+   "field": "issuing_agency_assignment",
+   "value": "Financial Industry Regulatory Authority (FINRA)",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::FINRA Series 6 – Investment Company and Variable Contracts Products Representative Exam",
+   "field": "unified_title_assignment",
+   "value": "FINRA Series 6: Investment Company and Variable Contracts Products Representative",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::FINRA Series 6 – Investment Company and Variable Contracts Products Representative Exam",
+   "field": "issuing_agency_assignment",
+   "value": "Financial Industry Regulatory Authority (FINRA)",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Biology",
+   "field": "unified_title_assignment",
+   "value": "IB Biology HL",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Biology",
+   "field": "issuing_agency_assignment",
+   "value": "International Baccalaureate Organization (IBO)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Chemistry",
+   "field": "unified_title_assignment",
+   "value": "IB Chemistry HL",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Chemistry",
+   "field": "issuing_agency_assignment",
+   "value": "International Baccalaureate Organization (IBO)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Economics",
+   "field": "unified_title_assignment",
+   "value": "IB Economics HL",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Economics",
+   "field": "issuing_agency_assignment",
+   "value": "International Baccalaureate Organization (IBO)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Geography",
+   "field": "unified_title_assignment",
+   "value": "IB Geography HL",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Geography",
+   "field": "issuing_agency_assignment",
+   "value": "International Baccalaureate Organization (IBO)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB History, any region, Area 3",
+   "field": "unified_title_assignment",
+   "value": "IB History HL",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB History, any region, Area 3",
+   "field": "issuing_agency_assignment",
+   "value": "International Baccalaureate Organization (IBO)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB History, any region,  Area 4",
+   "field": "unified_title_assignment",
+   "value": "IB History HL",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB History, any region,  Area 4",
+   "field": "issuing_agency_assignment",
+   "value": "International Baccalaureate Organization (IBO)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB History- any Region Area 3",
+   "field": "unified_title_assignment",
+   "value": "IB History HL",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB History- any Region Area 3",
+   "field": "issuing_agency_assignment",
+   "value": "International Baccalaureate Organization (IBO)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB History- any Region Area 4",
+   "field": "unified_title_assignment",
+   "value": "IB History HL",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB History- any Region Area 4",
+   "field": "issuing_agency_assignment",
+   "value": "International Baccalaureate Organization (IBO)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Language A – Language & Literature (any language except English)",
+   "field": "unified_title_assignment",
+   "value": "IB Language A: Language and Literature HL (Non-English)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Language A – Language & Literature (any language except English)",
+   "field": "issuing_agency_assignment",
+   "value": "International Baccalaureate Organization (IBO)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Language A – Literature (any language except English)",
+   "field": "unified_title_assignment",
+   "value": "IB Language A: Literature HL (Non-English)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Language A – Literature (any language except English)",
+   "field": "issuing_agency_assignment",
+   "value": "International Baccalaureate Organization (IBO)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Language A- Language and Literature- any language except English",
+   "field": "unified_title_assignment",
+   "value": "IB Language A: Language and Literature HL (Non-English)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Language A- Language and Literature- any language except English",
+   "field": "issuing_agency_assignment",
+   "value": "International Baccalaureate Organization (IBO)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Language A- Literature\n(any language except English",
+   "field": "unified_title_assignment",
+   "value": "IB Language A: Literature HL (Non-English)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Language A- Literature\n(any language except English",
+   "field": "issuing_agency_assignment",
+   "value": "International Baccalaureate Organization (IBO)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Language A1- Literature- any language",
+   "field": "unified_title_assignment",
+   "value": "IB Language A1 HL",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Language A1- Literature- any language",
+   "field": "issuing_agency_assignment",
+   "value": "International Baccalaureate Organization (IBO)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Language A1- any language",
+   "field": "unified_title_assignment",
+   "value": "IB Language A1 HL",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Language A1- any language",
+   "field": "issuing_agency_assignment",
+   "value": "International Baccalaureate Organization (IBO)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Language A2 Language and Literature- any language",
+   "field": "unified_title_assignment",
+   "value": "IB Language A: Language and Literature HL",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Language A2 Language and Literature- any language",
+   "field": "issuing_agency_assignment",
+   "value": "International Baccalaureate Organization (IBO)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Language A2- any language",
+   "field": "unified_title_assignment",
+   "value": "IB Language A2 HL",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Language A2- any language",
+   "field": "issuing_agency_assignment",
+   "value": "International Baccalaureate Organization (IBO)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Language B- any language",
+   "field": "unified_title_assignment",
+   "value": "IB Language B HL",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Language B- any language",
+   "field": "issuing_agency_assignment",
+   "value": "International Baccalaureate Organization (IBO)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Mathematics",
+   "field": "unified_title_assignment",
+   "value": "IB Mathematics HL",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Mathematics",
+   "field": "issuing_agency_assignment",
+   "value": "International Baccalaureate Organization (IBO)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Mathematics: Analysis and Approaches",
+   "field": "unified_title_assignment",
+   "value": "IB Mathematics: Analysis and Approaches HL",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Mathematics: Analysis and Approaches",
+   "field": "issuing_agency_assignment",
+   "value": "International Baccalaureate Organization (IBO)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Physics",
+   "field": "unified_title_assignment",
+   "value": "IB Physics HL",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Physics",
+   "field": "issuing_agency_assignment",
+   "value": "International Baccalaureate Organization (IBO)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Psychology",
+   "field": "unified_title_assignment",
+   "value": "IB Psychology HL",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Psychology",
+   "field": "issuing_agency_assignment",
+   "value": "International Baccalaureate Organization (IBO)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Theater",
+   "field": "unified_title_assignment",
+   "value": "IB Theatre HL",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Theater",
+   "field": "issuing_agency_assignment",
+   "value": "International Baccalaureate Organization (IBO)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Theatre",
+   "field": "unified_title_assignment",
+   "value": "IB Theatre HL",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::IB Theatre",
+   "field": "issuing_agency_assignment",
+   "value": "International Baccalaureate Organization (IBO)",
+   "reviewer_email": "cer-procedure-brand-family@bot",
+   "procedure": "brand-family"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Pediatric Advanced Life Support (PALS)",
+   "field": "unified_title_assignment",
+   "value": "Pediatric Advanced Life Support (PALS)",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Pediatric Advanced Life Support (PALS)",
+   "field": "issuing_agency_assignment",
+   "value": "American Heart Association (AHA)",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::State Firefighter 2 Certificate",
+   "field": "unified_title_assignment",
+   "value": "Firefighter 2",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::State Firefighter 2 Certificate",
+   "field": "issuing_agency_assignment",
+   "value": "California State Fire Training (SFT)",
+   "reviewer_email": "cer-procedure-classifier@bot",
+   "procedure": "classifier"
+  }
+ ],
+ "skipped_as_duplicate": []
+}

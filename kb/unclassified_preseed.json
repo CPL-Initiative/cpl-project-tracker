@@ -1,14 +1,246 @@
 {
  "_about": "Pre-fills for the CER's unclassified titles, written each night by kb/_cer_procedures.py from the procedures in kb/cer_procedures.json and the classifier. credential_reference.js pre-fills each row. A pre-fill no reason holds is also saved to kb_curation under its procedure's cohort (Open Asks Sheet 94 card 2, 2026-10-18); a held one waits for the curator's Save. Rows with a saved assignment are never here.",
- "_generated_at": "2026-12-04T16:29:20Z",
- "_queue_count": 23,
+ "_generated_at": "2026-12-05T16:40:44Z",
+ "_queue_count": 78,
  "_counts": {
-  "staged": 19,
-  "needs_you": 13,
+  "staged": 74,
+  "needs_you": 18,
   "not_yet_asked": 0
  },
  "_residual": [],
  "staged": {
+  "AP Calculus BC\n(with AB Subscore": {
+   "title": "AP Calculus AB",
+   "issuer": "College Board",
+   "confidence": 0.95,
+   "via": "ap",
+   "note": "College Board's official AP exam name, read from the title.",
+   "procedure": "brand-family"
+  },
+  "AP Calculus BC, Score of 3-4": {
+   "title": "AP Calculus BC",
+   "issuer": "College Board",
+   "confidence": 0.95,
+   "via": "ap",
+   "note": "College Board's official AP exam name, read from the title.",
+   "procedure": "brand-family"
+  },
+  "AP Calculus BC, Score of 5": {
+   "title": "AP Calculus BC",
+   "issuer": "College Board",
+   "confidence": 0.95,
+   "via": "ap",
+   "note": "College Board's official AP exam name, read from the title.",
+   "procedure": "brand-family"
+  },
+  "AP Chemistry, Score of 3": {
+   "title": "AP Chemistry",
+   "issuer": "College Board",
+   "confidence": 0.95,
+   "via": "ap",
+   "note": "College Board's official AP exam name, read from the title.",
+   "procedure": "brand-family"
+  },
+  "AP Chemistry, Score of 3-4": {
+   "title": "AP Chemistry",
+   "issuer": "College Board",
+   "confidence": 0.95,
+   "via": "ap",
+   "note": "College Board's official AP exam name, read from the title.",
+   "procedure": "brand-family"
+  },
+  "AP Chemistry, Score of 4-5": {
+   "title": "AP Chemistry",
+   "issuer": "College Board",
+   "confidence": 0.95,
+   "via": "ap",
+   "note": "College Board's official AP exam name, read from the title.",
+   "procedure": "brand-family"
+  },
+  "AP Chemistry, Score of 5": {
+   "title": "AP Chemistry",
+   "issuer": "College Board",
+   "confidence": 0.95,
+   "via": "ap",
+   "note": "College Board's official AP exam name, read from the title.",
+   "procedure": "brand-family"
+  },
+  "AP Economics Macroeconomics": {
+   "title": "AP Macroeconomics",
+   "issuer": "College Board",
+   "confidence": 0.95,
+   "via": "ap",
+   "note": "College Board's official AP exam name, read from the title.",
+   "procedure": "brand-family"
+  },
+  "AP Economics Microeconomics": {
+   "title": "AP Microeconomics",
+   "issuer": "College Board",
+   "confidence": 0.95,
+   "via": "ap",
+   "note": "College Board's official AP exam name, read from the title.",
+   "procedure": "brand-family"
+  },
+  "AP Economics: Macroeconomics": {
+   "title": "AP Macroeconomics",
+   "issuer": "College Board",
+   "confidence": 0.95,
+   "via": "ap",
+   "note": "College Board's official AP exam name, read from the title.",
+   "procedure": "brand-family"
+  },
+  "AP Economics: Microeconomics": {
+   "title": "AP Microeconomics",
+   "issuer": "College Board",
+   "confidence": 0.95,
+   "via": "ap",
+   "note": "College Board's official AP exam name, read from the title.",
+   "procedure": "brand-family"
+  },
+  "AP English: Literature and Composition": {
+   "title": "AP English Literature and Composition",
+   "issuer": "College Board",
+   "confidence": 0.95,
+   "via": "ap",
+   "note": "College Board's official AP exam name, read from the title.",
+   "procedure": "brand-family"
+  },
+  "AP Geography- Human": {
+   "title": "AP Human Geography",
+   "issuer": "College Board",
+   "confidence": 0.95,
+   "via": "ap",
+   "note": "College Board's official AP exam name, read from the title.",
+   "procedure": "brand-family"
+  },
+  "AP Government & Politics: Comparative": {
+   "title": "AP Comparative Government and Politics",
+   "issuer": "College Board",
+   "confidence": 0.95,
+   "via": "ap",
+   "note": "College Board's official AP exam name, read from the title.",
+   "procedure": "brand-family"
+  },
+  "AP Government & Politics: U.S.": {
+   "title": "AP United States Government and Politics",
+   "issuer": "College Board",
+   "confidence": 0.95,
+   "via": "ap",
+   "note": "College Board's official AP exam name, read from the title.",
+   "procedure": "brand-family"
+  },
+  "AP History: European, Area 3": {
+   "title": "AP European History",
+   "issuer": "College Board",
+   "confidence": 0.95,
+   "via": "ap",
+   "note": "College Board's official AP exam name, read from the title.",
+   "procedure": "brand-family"
+  },
+  "AP History: European, Area 4": {
+   "title": "AP European History",
+   "issuer": "College Board",
+   "confidence": 0.95,
+   "via": "ap",
+   "note": "College Board's official AP exam name, read from the title.",
+   "procedure": "brand-family"
+  },
+  "AP History: Modern World": {
+   "title": "AP World History: Modern",
+   "issuer": "College Board",
+   "confidence": 0.95,
+   "via": "ap",
+   "note": "College Board's official AP exam name, read from the title.",
+   "procedure": "brand-family"
+  },
+  "AP History: U.S.": {
+   "title": "AP United States History",
+   "issuer": "College Board",
+   "confidence": 0.95,
+   "via": "ap",
+   "note": "College Board's official AP exam name, read from the title.",
+   "procedure": "brand-family"
+  },
+  "AP History: US": {
+   "title": "AP United States History",
+   "issuer": "College Board",
+   "confidence": 0.95,
+   "via": "ap",
+   "note": "College Board's official AP exam name, read from the title.",
+   "procedure": "brand-family"
+  },
+  "AP History: World": {
+   "title": "AP World History: Modern",
+   "issuer": "College Board",
+   "confidence": 0.95,
+   "via": "ap",
+   "note": "College Board's official AP exam name, read from the title.",
+   "procedure": "brand-family"
+  },
+  "AP History: World- Modern": {
+   "title": "AP World History: Modern",
+   "issuer": "College Board",
+   "confidence": 0.95,
+   "via": "ap",
+   "note": "College Board's official AP exam name, read from the title.",
+   "procedure": "brand-family"
+  },
+  "AP Japanese Language and Culture, Score of 3-4": {
+   "title": "AP Japanese Language and Culture",
+   "issuer": "College Board",
+   "confidence": 0.95,
+   "via": "ap",
+   "note": "College Board's official AP exam name, read from the title.",
+   "procedure": "brand-family"
+  },
+  "AP Japanese Language and Culture, Score of 5": {
+   "title": "AP Japanese Language and Culture",
+   "issuer": "College Board",
+   "confidence": 0.95,
+   "via": "ap",
+   "note": "College Board's official AP exam name, read from the title.",
+   "procedure": "brand-family"
+  },
+  "AP Music Theory, Score of 3": {
+   "title": "AP Music Theory",
+   "issuer": "College Board",
+   "confidence": 0.95,
+   "via": "ap",
+   "note": "College Board's official AP exam name, read from the title.",
+   "procedure": "brand-family"
+  },
+  "AP Music Theory, Score of 4-5": {
+   "title": "AP Music Theory",
+   "issuer": "College Board",
+   "confidence": 0.95,
+   "via": "ap",
+   "note": "College Board's official AP exam name, read from the title.",
+   "procedure": "brand-family"
+  },
+  "AP Physics C Electric. & Magnetism": {
+   "title": "AP Physics C: Electricity and Magnetism",
+   "issuer": "College Board",
+   "confidence": 0.95,
+   "via": "ap",
+   "note": "College Board's official AP exam name, read from the title.",
+   "procedure": "brand-family"
+  },
+  "AP Physics C- Electricity and Magnetism": {
+   "title": "AP Physics C: Electricity and Magnetism",
+   "issuer": "College Board",
+   "confidence": 0.95,
+   "via": "ap",
+   "note": "College Board's official AP exam name, read from the title.",
+   "procedure": "brand-family"
+  },
+  "AP Physics C- Mechanics": {
+   "title": "AP Physics C: Mechanics",
+   "issuer": "College Board",
+   "confidence": 0.95,
+   "via": "ap",
+   "note": "College Board's official AP exam name, read from the title.",
+   "procedure": "brand-family"
+  },
   "Adult Nursing Laboratory Military CPL": {
    "title": "Adult Nursing Laboratory",
    "issuer": "American Council on Education (ACE)",
@@ -41,7 +273,7 @@
    "trainer": "U.S. Armed Forces"
   },
   "Adult and Pediatric First Aid/CPR/AED Certificate": {
-   "title": "First Aid, CPR, and AED Certification",
+   "title": "First Aid, CPR, and AED",
    "issuer": "American Heart Association (AHA) / American Red Cross",
    "via": "classifier",
    "confidence": 0.7,
@@ -53,80 +285,105 @@
     "Rule 7"
    ]
   },
-  "Advanced CNC Machining": {
-   "title": "CNC Machining Advanced",
-   "issuer": "California Community Colleges",
+  "Automotive Service Excellence (ASE) A3": {
+   "title": "Manual Drive Train and Axles (ASE A3 Standards)",
+   "issuer": "National Institute for Automotive Service Excellence (ASE)",
    "via": "classifier",
-   "confidence": 0.85,
-   "note": "Accepted the cx hint and moved the leading level word to the end. No CCN or C-ID identity could be verified, so this is the college's course title.",
+   "confidence": 0.9,
+   "note": "",
    "procedure": "classifier",
    "rests_on": [
-    "course-identity",
-    "level-words-last",
-    "Rule 5c"
+    "ase-paren",
+    "brand-family",
+    "Rule 6",
+    "Rule 8b"
    ]
   },
-  "Basic CNC Lathe": {
-   "title": "Basic CNC Lathe",
-   "issuer": "California Community Colleges",
+  "Automotive Service Excellence ASE (G1)": {
+   "title": "Auto Maintenance and Light Repair (ASE G1)",
+   "issuer": "National Institute for Automotive Service Excellence (ASE)",
    "via": "classifier",
-   "confidence": 0.85,
-   "note": "Accepted the cx hint, which is the college course title from San Jose City College.",
+   "confidence": 0.9,
+   "note": "",
    "procedure": "classifier",
    "rests_on": [
-    "course-identity",
-    "Rule 5c"
+    "ase-paren",
+    "brand-family",
+    "Rule 6",
+    "Rule 8b"
    ]
   },
-  "Basic CNC Machining/Mill": {
-   "title": "Basic CNC Machining/Mill",
-   "issuer": "California Community Colleges",
+  "CLEP Spanish with Writing Level II- Effective fall 2019": {
+   "title": "CLEP Spanish with Writing",
+   "issuer": "College Board",
+   "confidence": 0.95,
+   "via": "clep",
+   "note": "College Board's CLEP exam name, levels folded in, read from the title.",
+   "procedure": "brand-family"
+  },
+  "California Department of Insurance Life Agent": {
+   "title": "California Life Agent License",
+   "issuer": "California Department of Insurance (CDI)",
    "via": "classifier",
    "confidence": 0.85,
-   "note": "Accepted the cx hint, which is the college course title from San Jose City College.",
+   "note": "",
    "procedure": "classifier",
    "rests_on": [
-    "course-identity",
-    "Rule 5c"
+    "Rule 1",
+    "Rule 6",
+    "issuer-issues-the-card"
    ]
   },
-  "CNC Operator/Programmer I": {
-   "title": "CNC Operator/Programmer 1",
-   "issuer": "California Community Colleges",
+  "California Department of Insurance Variable Life and Annuity": {
+   "title": "California Variable Life and Variable Annuity Agent License",
+   "issuer": "California Department of Insurance (CDI)",
    "via": "classifier",
-   "confidence": 0.85,
-   "note": "Mended the cx hint by changing the Roman numeral I to 1.",
+   "confidence": 0.8,
+   "note": "Named for CDI's Variable Life and Variable Annuity Agent license; wording expanded from the raw title.",
    "procedure": "classifier",
    "rests_on": [
-    "course-identity",
-    "arabic-level-numerals",
-    "Rule 5c"
+    "Rule 1",
+    "Rule 6",
+    "issuer-issues-the-card"
    ]
   },
-  "CNC Operator/Programmer II": {
-   "title": "CNC Operator/Programmer 2",
-   "issuer": "California Community Colleges",
+  "FINRA Securities Industry Essentials (SIE) Exam": {
+   "title": "FINRA Securities Industry Essentials (SIE)",
+   "issuer": "Financial Industry Regulatory Authority (FINRA)",
    "via": "classifier",
-   "confidence": 0.85,
-   "note": "Mended the cx hint by changing the Roman numeral II to 2.",
+   "confidence": 0.93,
+   "note": "",
    "procedure": "classifier",
    "rests_on": [
-    "course-identity",
-    "arabic-level-numerals",
-    "Rule 5c"
+    "Rule 1",
+    "Rule 6",
+    "mechanism-collapses"
    ]
   },
-  "CNC Programming": {
-   "title": "CNC Programming",
-   "issuer": "California Community Colleges",
+  "FINRA Series 6 – Investment Company and Variable Contracts Products Representative Exam": {
+   "title": "FINRA Series 6: Investment Company and Variable Contracts Products Representative",
+   "issuer": "Financial Industry Regulatory Authority (FINRA)",
    "via": "classifier",
-   "confidence": 0.85,
-   "note": "Accepted the cx hint. Not joined to the house family Introduction to CNC Programming, because the scope is not confirmed to be the introductory course.",
+   "confidence": 0.92,
+   "note": "",
    "procedure": "classifier",
    "rests_on": [
-    "course-identity",
-    "mechanism-collapses",
-    "Rule 5c"
+    "Rule 1",
+    "Rule 6",
+    "Rule 8b"
+   ]
+  },
+  "FINRA Series 63 – Uniform Securities State Law Examination": {
+   "title": "Series 63: Uniform Securities Agent State Law Examination",
+   "issuer": "North American Securities Administrators Association (NASAA)",
+   "via": "classifier",
+   "confidence": 0.75,
+   "note": "Series 63 is NASAA's exam, which FINRA administers. NASAA is used as issuer; a reviewer may prefer FINRA.",
+   "procedure": "classifier",
+   "rests_on": [
+    "Rule 6",
+    "Rule 8b",
+    "issuer-issues-the-card"
    ]
   },
   "GD&T Measurement Machine Technology": {
@@ -157,7 +414,7 @@
    "trainer": "U.S. Armed Forces"
   },
   "Health & Wellness Military": {
-   "title": "Personal Health and Wellness (Military)",
+   "title": "Personal Health and Wellness",
    "issuer": "American Council on Education (ACE)",
    "via": "classifier",
    "confidence": 0.8,
@@ -170,8 +427,204 @@
    ],
    "trainer": "U.S. Armed Forces"
   },
+  "Hyundai Express Technician": {
+   "title": "Hyundai Express Technician",
+   "issuer": "Hyundai Motor America",
+   "via": "classifier",
+   "confidence": 0.75,
+   "note": "OEM technician certification; the issuer is taken as Hyundai Motor America's technical training program.",
+   "procedure": "classifier",
+   "rests_on": [
+    "Rule 6",
+    "issuer-issues-the-card"
+   ]
+  },
+  "IB Biology": {
+   "title": "IB Biology HL",
+   "issuer": "International Baccalaureate Organization (IBO)",
+   "confidence": 0.95,
+   "via": "ib",
+   "note": "IB's own Diploma Programme subject and level, read from the title.",
+   "procedure": "brand-family"
+  },
+  "IB Chemistry": {
+   "title": "IB Chemistry HL",
+   "issuer": "International Baccalaureate Organization (IBO)",
+   "confidence": 0.95,
+   "via": "ib",
+   "note": "IB's own Diploma Programme subject and level, read from the title.",
+   "procedure": "brand-family"
+  },
+  "IB Economics": {
+   "title": "IB Economics HL",
+   "issuer": "International Baccalaureate Organization (IBO)",
+   "confidence": 0.95,
+   "via": "ib",
+   "note": "IB's own Diploma Programme subject and level, read from the title.",
+   "procedure": "brand-family"
+  },
+  "IB Geography": {
+   "title": "IB Geography HL",
+   "issuer": "International Baccalaureate Organization (IBO)",
+   "confidence": 0.95,
+   "via": "ib",
+   "note": "IB's own Diploma Programme subject and level, read from the title.",
+   "procedure": "brand-family"
+  },
+  "IB History, any region, Area 3": {
+   "title": "IB History HL",
+   "issuer": "International Baccalaureate Organization (IBO)",
+   "confidence": 0.95,
+   "via": "ib",
+   "note": "IB's own Diploma Programme subject and level, read from the title.",
+   "procedure": "brand-family"
+  },
+  "IB History, any region,  Area 4": {
+   "title": "IB History HL",
+   "issuer": "International Baccalaureate Organization (IBO)",
+   "confidence": 0.95,
+   "via": "ib",
+   "note": "IB's own Diploma Programme subject and level, read from the title.",
+   "procedure": "brand-family"
+  },
+  "IB History- any Region Area 3": {
+   "title": "IB History HL",
+   "issuer": "International Baccalaureate Organization (IBO)",
+   "confidence": 0.95,
+   "via": "ib",
+   "note": "IB's own Diploma Programme subject and level, read from the title.",
+   "procedure": "brand-family"
+  },
+  "IB History- any Region Area 4": {
+   "title": "IB History HL",
+   "issuer": "International Baccalaureate Organization (IBO)",
+   "confidence": 0.95,
+   "via": "ib",
+   "note": "IB's own Diploma Programme subject and level, read from the title.",
+   "procedure": "brand-family"
+  },
+  "IB Language A – Language & Literature (any language except English)": {
+   "title": "IB Language A: Language and Literature HL (Non-English)",
+   "issuer": "International Baccalaureate Organization (IBO)",
+   "confidence": 0.95,
+   "via": "ib",
+   "note": "IB's own Diploma Programme subject and level, read from the title.",
+   "procedure": "brand-family"
+  },
+  "IB Language A – Literature (any language except English)": {
+   "title": "IB Language A: Literature HL (Non-English)",
+   "issuer": "International Baccalaureate Organization (IBO)",
+   "confidence": 0.95,
+   "via": "ib",
+   "note": "IB's own Diploma Programme subject and level, read from the title.",
+   "procedure": "brand-family"
+  },
+  "IB Language A- Language and Literature- any language except English": {
+   "title": "IB Language A: Language and Literature HL (Non-English)",
+   "issuer": "International Baccalaureate Organization (IBO)",
+   "confidence": 0.95,
+   "via": "ib",
+   "note": "IB's own Diploma Programme subject and level, read from the title.",
+   "procedure": "brand-family"
+  },
+  "IB Language A- Literature\n(any language except English": {
+   "title": "IB Language A: Literature HL (Non-English)",
+   "issuer": "International Baccalaureate Organization (IBO)",
+   "confidence": 0.95,
+   "via": "ib",
+   "note": "IB's own Diploma Programme subject and level, read from the title.",
+   "procedure": "brand-family"
+  },
+  "IB Language A1- Literature- any language": {
+   "title": "IB Language A1 HL",
+   "issuer": "International Baccalaureate Organization (IBO)",
+   "confidence": 0.95,
+   "via": "ib",
+   "note": "IB's own Diploma Programme subject and level, read from the title.",
+   "procedure": "brand-family"
+  },
+  "IB Language A1- any language": {
+   "title": "IB Language A1 HL",
+   "issuer": "International Baccalaureate Organization (IBO)",
+   "confidence": 0.95,
+   "via": "ib",
+   "note": "IB's own Diploma Programme subject and level, read from the title.",
+   "procedure": "brand-family"
+  },
+  "IB Language A2 Language and Literature- any language": {
+   "title": "IB Language A: Language and Literature HL",
+   "issuer": "International Baccalaureate Organization (IBO)",
+   "confidence": 0.95,
+   "via": "ib",
+   "note": "IB's own Diploma Programme subject and level, read from the title.",
+   "procedure": "brand-family"
+  },
+  "IB Language A2- any language": {
+   "title": "IB Language A2 HL",
+   "issuer": "International Baccalaureate Organization (IBO)",
+   "confidence": 0.95,
+   "via": "ib",
+   "note": "IB's own Diploma Programme subject and level, read from the title.",
+   "procedure": "brand-family"
+  },
+  "IB Language B- any language": {
+   "title": "IB Language B HL",
+   "issuer": "International Baccalaureate Organization (IBO)",
+   "confidence": 0.95,
+   "via": "ib",
+   "note": "IB's own Diploma Programme subject and level, read from the title.",
+   "procedure": "brand-family"
+  },
+  "IB Mathematics": {
+   "title": "IB Mathematics HL",
+   "issuer": "International Baccalaureate Organization (IBO)",
+   "confidence": 0.95,
+   "via": "ib",
+   "note": "IB's own Diploma Programme subject and level, read from the title.",
+   "procedure": "brand-family"
+  },
+  "IB Mathematics: Analysis and Approaches": {
+   "title": "IB Mathematics: Analysis and Approaches HL",
+   "issuer": "International Baccalaureate Organization (IBO)",
+   "confidence": 0.95,
+   "via": "ib",
+   "note": "IB's own Diploma Programme subject and level, read from the title.",
+   "procedure": "brand-family"
+  },
+  "IB Physics": {
+   "title": "IB Physics HL",
+   "issuer": "International Baccalaureate Organization (IBO)",
+   "confidence": 0.95,
+   "via": "ib",
+   "note": "IB's own Diploma Programme subject and level, read from the title.",
+   "procedure": "brand-family"
+  },
+  "IB Psychology": {
+   "title": "IB Psychology HL",
+   "issuer": "International Baccalaureate Organization (IBO)",
+   "confidence": 0.95,
+   "via": "ib",
+   "note": "IB's own Diploma Programme subject and level, read from the title.",
+   "procedure": "brand-family"
+  },
+  "IB Theater": {
+   "title": "IB Theatre HL",
+   "issuer": "International Baccalaureate Organization (IBO)",
+   "confidence": 0.95,
+   "via": "ib",
+   "note": "IB's own Diploma Programme subject and level, read from the title.",
+   "procedure": "brand-family"
+  },
+  "IB Theatre": {
+   "title": "IB Theatre HL",
+   "issuer": "International Baccalaureate Organization (IBO)",
+   "confidence": 0.95,
+   "via": "ib",
+   "note": "IB's own Diploma Programme subject and level, read from the title.",
+   "procedure": "brand-family"
+  },
   "Intermediate Auto MLR I & Advanced Auto MLR II (Formerly Auto MLR I & II) - Santa Ana High School": {
-   "title": "Automotive Maintenance & Light Repair",
+   "title": "Automotive Maintenance and Light Repair",
    "issuer": "Santa Ana High School",
    "via": "classifier",
    "confidence": 0.72,
@@ -185,25 +638,19 @@
    ],
    "trainer": "Santa Ana High School"
   },
-  "Intro CAD/CAM": {
-   "title": "Introduction to CAD/CAM",
-   "issuer": "California Community Colleges",
-   "via": "family",
-   "confidence": 0.8,
-   "note": "Matched the existing house family 'Introduction to CAD/CAM'; issuer from the curated credential KB.",
-   "procedure": "brand-family"
-  },
-  "Introduction to Digital Media": {
-   "title": "Introduction to Digital Media",
-   "issuer": "California Community Colleges",
+  "KIA University Certification Service Technician Maintenance": {
+   "title": "Kia Service Technician: Maintenance",
+   "issuer": "Kia America",
    "via": "classifier",
-   "confidence": 0.85,
-   "note": "Accepted the cx hint, which is the Cabrillo course title. Not joined to Introduction to Digital Media Arts, because that may be a different course.",
+   "confidence": 0.7,
+   "note": "OEM certification delivered through Kia University; the exact official level name is uncertain.",
    "procedure": "classifier",
    "rests_on": [
-    "course-identity",
-    "Rule 5c"
-   ]
+    "Rule 1",
+    "Rule 6",
+    "Rule 7"
+   ],
+   "trainer": "Kia University"
   },
   "Linux Operating System and Apache Web Server - CompTIA": {
    "title": "CompTIA Linux+",
@@ -232,29 +679,43 @@
     "Rule 1"
    ]
   },
-  "Portfolio Evidence for VWT 32": {
-   "title": "Spring Vineyard Operations",
-   "issuer": "California Community Colleges",
+  "Pediatric Advanced Life Support (PALS)": {
+   "title": "Pediatric Advanced Life Support (PALS)",
+   "issuer": "American Heart Association (AHA)",
    "via": "classifier",
-   "confidence": 0.85,
-   "note": "Used the catalog hint, which is the Las Positas course title for VWT 32. Set aside the cx hint 'Evidence for VWT 32' because it is a strip artifact.",
+   "confidence": 0.92,
+   "note": "",
    "procedure": "classifier",
    "rests_on": [
-    "course-identity",
-    "Rule 5c"
+    "Rule 6",
+    "issuer-issues-the-card"
    ]
   },
-  "Portfolio Evidence for VWT 42": {
-   "title": "Winery Operations 2",
-   "issuer": "California Community Colleges",
+  "State Firefighter 2 Certificate": {
+   "title": "Firefighter 2",
+   "issuer": "California State Fire Training (SFT)",
    "via": "classifier",
-   "confidence": 0.85,
-   "note": "Used the catalog hint, the course title for VWT 42, with an Arabic numeral. Set aside the cx hint because it is a strip artifact.",
+   "confidence": 0.9,
+   "note": "",
    "procedure": "classifier",
    "rests_on": [
-    "course-identity",
+    "brand-family",
+    "Rule 4",
+    "arabic-level-numerals"
+   ]
+  },
+  "WST 235 Advanced Water Treatment Operator - CA-NV American Waterworks Association Advanced Water Treatment Operator Grade III Level Certification": {
+   "title": "Water Treatment Operator Grade 3 Advanced",
+   "issuer": "California-Nevada Section, American Water Works Association (CA-NV AWWA)",
+   "via": "classifier",
+   "confidence": 0.8,
+   "note": "The hs-lane hint was set aside: it kept the issuer phrasing in the title and named CCC as issuer, but this is an industry certification that CA-NV AWWA issues. Course code WST 235 stripped; Grade III rendered as Grade 3.",
+   "procedure": "classifier",
+   "rests_on": [
+    "Rule 1",
+    "issuer-issues-the-card",
     "arabic-level-numerals",
-    "Rule 5c"
+    "mechanism-collapses"
    ]
   }
  }

@@ -7942,6 +7942,25 @@
    "hints": "4f53cda18c",
    "asked": "2026-10-23"
   },
+  "Automotive Service Excellence (ASE) A3": {
+   "raw_title": "Automotive Service Excellence (ASE) A3",
+   "unified_title": "Manual Drive Train and Axles (ASE A3)",
+   "issuing_agency": "National Institute for Automotive Service Excellence (ASE)",
+   "training_agency": null,
+   "confidence_title": 0.9,
+   "confidence_issuer": 0.97,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "ase-paren",
+    "brand-family",
+    "Rule 6",
+    "Rule 8b"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "4f53cda18c",
+   "asked": "2026-12-05"
+  },
   "Automotive Service Excellence (ASE) A4 and A5": {
    "raw_title": "Automotive Service Excellence (ASE) A4 and A5",
    "unified_title": "ASE Bundle — A4, A5",
@@ -8166,6 +8185,25 @@
    "_notes": "The A1 code alone identifies the ASE Engine Repair cert, so this row joins the house family.",
    "rules": "575c290d755b",
    "asked": "2026-10-18"
+  },
+  "Automotive Service Excellence ASE (G1)": {
+   "raw_title": "Automotive Service Excellence ASE (G1)",
+   "unified_title": "Auto Maintenance and Light Repair (ASE G1)",
+   "issuing_agency": "National Institute for Automotive Service Excellence (ASE)",
+   "training_agency": null,
+   "confidence_title": 0.9,
+   "confidence_issuer": 0.97,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "ase-paren",
+    "brand-family",
+    "Rule 6",
+    "Rule 8b"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "4f53cda18c",
+   "asked": "2026-12-05"
   },
   "Automotive Service Excellence F1 - Alternate Fuels": {
    "raw_title": "Automotive Service Excellence F1 - Alternate Fuels",
@@ -10934,6 +10972,42 @@
    "rules": "e9d6bb7f8641",
    "hints": "4f53cda18c",
    "asked": "2026-10-31"
+  },
+  "California Department of Insurance Life Agent": {
+   "raw_title": "California Department of Insurance Life Agent",
+   "unified_title": "California Life Agent License",
+   "issuing_agency": "California Department of Insurance (CDI)",
+   "training_agency": null,
+   "confidence_title": 0.85,
+   "confidence_issuer": 0.95,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "Rule 1",
+    "Rule 6",
+    "issuer-issues-the-card"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "4f53cda18c",
+   "asked": "2026-12-05"
+  },
+  "California Department of Insurance Variable Life and Annuity": {
+   "raw_title": "California Department of Insurance Variable Life and Annuity",
+   "unified_title": "California Variable Life and Variable Annuity Agent License",
+   "issuing_agency": "California Department of Insurance (CDI)",
+   "training_agency": null,
+   "confidence_title": 0.8,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "Rule 1",
+    "Rule 6",
+    "issuer-issues-the-card"
+   ],
+   "_notes": "Named for CDI's Variable Life and Variable Annuity Agent license; wording expanded from the raw title.",
+   "rules": "75e72fb99f8c",
+   "hints": "4f53cda18c",
+   "asked": "2026-12-05"
   },
   "California EMT Certificate and American Heart Association BLS Providers card": {
    "raw_title": "California EMT Certificate and American Heart Association BLS Providers card",
@@ -15560,6 +15634,60 @@
    "hints": "4f53cda18c",
    "asked": "2026-10-31"
   },
+  "FINRA Securities Industry Essentials (SIE) Exam": {
+   "raw_title": "FINRA Securities Industry Essentials (SIE) Exam",
+   "unified_title": "FINRA Securities Industry Essentials (SIE)",
+   "issuing_agency": "Financial Industry Regulatory Authority (FINRA)",
+   "training_agency": null,
+   "confidence_title": 0.93,
+   "confidence_issuer": 0.95,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "Rule 1",
+    "Rule 6",
+    "mechanism-collapses"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "4f53cda18c",
+   "asked": "2026-12-05"
+  },
+  "FINRA Series 6 – Investment Company and Variable Contracts Products Representative Exam": {
+   "raw_title": "FINRA Series 6 – Investment Company and Variable Contracts Products Representative Exam",
+   "unified_title": "FINRA Series 6: Investment Company and Variable Contracts Products Representative",
+   "issuing_agency": "Financial Industry Regulatory Authority (FINRA)",
+   "training_agency": null,
+   "confidence_title": 0.92,
+   "confidence_issuer": 0.95,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "Rule 1",
+    "Rule 6",
+    "Rule 8b"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "4f53cda18c",
+   "asked": "2026-12-05"
+  },
+  "FINRA Series 63 – Uniform Securities State Law Examination": {
+   "raw_title": "FINRA Series 63 – Uniform Securities State Law Examination",
+   "unified_title": "Series 63: Uniform Securities Agent State Law Examination",
+   "issuing_agency": "North American Securities Administrators Association (NASAA)",
+   "training_agency": null,
+   "confidence_title": 0.85,
+   "confidence_issuer": 0.75,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "Rule 6",
+    "Rule 8b",
+    "issuer-issues-the-card"
+   ],
+   "_notes": "Series 63 is NASAA's exam, which FINRA administers. NASAA is used as issuer; a reviewer may prefer FINRA.",
+   "rules": "75e72fb99f8c",
+   "hints": "4f53cda18c",
+   "asked": "2026-12-05"
+  },
   "FIRE 33 -Fire Protection Organization and System": {
    "raw_title": "FIRE 33 -Fire Protection Organization and System",
    "unified_title": "Fire Protection Organization",
@@ -18243,6 +18371,23 @@
    "rules": "575c290d755b",
    "hints": "de8982e47b",
    "asked": "2026-10-30"
+  },
+  "Hyundai Express Technician": {
+   "raw_title": "Hyundai Express Technician",
+   "unified_title": "Hyundai Express Technician",
+   "issuing_agency": "Hyundai Motor America",
+   "training_agency": null,
+   "confidence_title": 0.85,
+   "confidence_issuer": 0.75,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "Rule 6",
+    "issuer-issues-the-card"
+   ],
+   "_notes": "OEM technician certification; the issuer is taken as Hyundai Motor America's technical training program.",
+   "rules": "75e72fb99f8c",
+   "hints": "4f53cda18c",
+   "asked": "2026-12-05"
   },
   "IB Biology (HL)": {
    "raw_title": "IB Biology (HL)",
@@ -23299,6 +23444,24 @@
    "hints": "4f53cda18c",
    "asked": "2026-10-31"
   },
+  "KIA University Certification Service Technician Maintenance": {
+   "raw_title": "KIA University Certification Service Technician Maintenance",
+   "unified_title": "Kia Service Technician: Maintenance",
+   "issuing_agency": "Kia America",
+   "training_agency": "Kia University",
+   "confidence_title": 0.7,
+   "confidence_issuer": 0.75,
+   "confidence_trainer": 0.7,
+   "procedures": [
+    "Rule 1",
+    "Rule 6",
+    "Rule 7"
+   ],
+   "_notes": "OEM certification delivered through Kia University; the exact official level name is uncertain.",
+   "rules": "75e72fb99f8c",
+   "hints": "4f53cda18c",
+   "asked": "2026-12-05"
+  },
   "Keyboarding I - Credit by Exam (BUS-145)": {
    "raw_title": "Keyboarding I - Credit by Exam (BUS-145)",
    "unified_title": "Keyboarding 1",
@@ -28021,6 +28184,23 @@
    "rules": "575c290d755b",
    "asked": "2026-10-18"
   },
+  "Pediatric Advanced Life Support (PALS)": {
+   "raw_title": "Pediatric Advanced Life Support (PALS)",
+   "unified_title": "Pediatric Advanced Life Support (PALS)",
+   "issuing_agency": "American Heart Association (AHA)",
+   "training_agency": null,
+   "confidence_title": 0.95,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "Rule 6",
+    "issuer-issues-the-card"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "8c98a9dd4c",
+   "asked": "2026-12-05"
+  },
   "Pediatric Nursing - Credit by Exam (NURS 234 )": {
    "raw_title": "Pediatric Nursing - Credit by Exam (NURS 234 )",
    "unified_title": "Pediatric Nursing",
@@ -31772,6 +31952,24 @@
    "hints": "4f53cda18c",
    "asked": "2026-11-11"
   },
+  "State Firefighter 2 Certificate": {
+   "raw_title": "State Firefighter 2 Certificate",
+   "unified_title": "Firefighter 2",
+   "issuing_agency": "California State Fire Training (SFT)",
+   "training_agency": null,
+   "confidence_title": 0.9,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "brand-family",
+    "Rule 4",
+    "arabic-level-numerals"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "4f53cda18c",
+   "asked": "2026-12-05"
+  },
   "State or County EMT Certification": {
    "raw_title": "State or County EMT Certification",
    "unified_title": "EMT Certification",
@@ -32408,6 +32606,25 @@
    "rules": "575c290d755b",
    "hints": "375c476a38",
    "asked": "2026-10-18"
+  },
+  "WST 235 Advanced Water Treatment Operator - CA-NV American Waterworks Association Advanced Water Treatment Operator Grade III Level Certification": {
+   "raw_title": "WST 235 Advanced Water Treatment Operator - CA-NV American Waterworks Association Advanced Water Treatment Operator Grade III Level Certification",
+   "unified_title": "Advanced Water Treatment Operator Grade 3",
+   "issuing_agency": "California-Nevada Section, American Water Works Association (CA-NV AWWA)",
+   "training_agency": null,
+   "confidence_title": 0.8,
+   "confidence_issuer": 0.88,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "Rule 1",
+    "issuer-issues-the-card",
+    "arabic-level-numerals",
+    "mechanism-collapses"
+   ],
+   "_notes": "The hs-lane hint was set aside: it kept the issuer phrasing in the title and named CCC as issuer, but this is an industry certification that CA-NV AWWA issues. Course code WST 235 stripped; Grade III rendered as Grade 3.",
+   "rules": "75e72fb99f8c",
+   "hints": "cb57286eea",
+   "asked": "2026-12-05"
   },
   "Watercolor I": {
    "raw_title": "Watercolor I",

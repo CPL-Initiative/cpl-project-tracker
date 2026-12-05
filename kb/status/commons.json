@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-05T07:22:49Z",
+ "written_at": "2026-12-05T16:41:04Z",
  "rows": [
   {
    "key": "requirements",
@@ -102,16 +102,16 @@
    ],
    "issues": [
     {
-     "n": 13,
+     "n": 18,
      "words": "titles held for a person",
-     "owner": "a curator (the classifier is unsure 9, the classifier's title has a course code left in 4)",
+     "owner": "a curator (the classifier is unsure 14, the classifier's title has a course code left in 4)",
      "carry": "unsure",
      "open": "#exhibits/held",
      "error": null
     },
     {
-     "n": 601,
-     "words": "credentials with no Common SUBJ (450 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
+     "n": 231,
+     "words": "credentials with no Common SUBJ (252 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
      "owner": "Sam (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
      "recheck_on": "2026-12-09",
      "carry": "routine",
@@ -152,7 +152,7 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2026-12-05T03:23:38Z",
+    "at": "2026-12-05T16:40:46Z",
     "every_hours": 24
    },
    "facts": {
@@ -165,14 +165,14 @@
     "confirmed": 1582,
     "records": 3269,
     "records_stamped": 2515,
-    "saved_at": "2026-12-04T16:29:21Z",
+    "saved_at": "2026-12-05T16:40:46Z",
     "fold_at": "2026-12-05T03:23:38Z",
     "map_titles": 5534,
     "unclassified": 78,
     "left_map": 816,
     "below_80": 1117,
     "below_60": 235,
-    "no_subject": 601,
+    "no_subject": 231,
     "review_list": 14,
     "returned_unacknowledged": 0
    },
@@ -355,7 +355,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-04T12:32:39+00:00",
+    "at": "2026-12-04T06:33:26Z",
     "every_hours": null
    },
    "facts": {
@@ -551,7 +551,7 @@
     {
      "n": 103254,
      "of": null,
-     "words": "outcomes read from 47,856 courses at 61 colleges",
+     "words": "outcomes read from 50,400 courses at 66 colleges",
      "open": "#coci-lookup"
     }
    ],
@@ -560,7 +560,7 @@
    ],
    "facts": {
     "outcomes": 103254,
-    "courses": 47856,
+    "courses": 50400,
     "colleges": [
      "allan_hancock",
      "antelope_valley",
@@ -568,11 +568,13 @@
      "berkeley_city",
      "cabrillo",
      "cerritos",
+     "cerro_coso_community",
      "chabot",
      "city_of_san_francisco",
      "coastline_community",
      "college_of_alameda",
      "college_of_marin",
+     "college_of_the_desert",
      "college_of_the_redwoods",
      "college_of_the_siskiyous",
      "columbia",
@@ -582,6 +584,7 @@
      "de_anza",
      "diablo_valley",
      "east_los_angeles",
+     "evergreen_valley",
      "feather_river",
      "foothill",
      "golden_west",
@@ -589,6 +592,7 @@
      "lake_tahoe_community",
      "laney",
      "las_positas",
+     "lassen",
      "lemoore",
      "long_beach_city",
      "los_angeles_city",
@@ -604,6 +608,7 @@
      "modesto_junior",
      "moreno_valley",
      "mt_san_antonio",
+     "mt_san_jacinto",
      "napa_valley",
      "norco",
      "orange_coast",
@@ -624,11 +629,11 @@
      "west_los_angeles",
      "west_valley"
     ],
-    "reads": 116
+    "reads": 122
    },
    "machine": {
     "what": "the last outline read",
-    "at": "2026-12-04T07:52:00Z",
+    "at": "2026-12-05T12:24:56Z",
     "every_hours": null
    },
    "sources": [
@@ -701,9 +706,9 @@
      {
       "ref": "exhibit",
       "title": "Common Exhibit Reference",
-      "n": 13,
+      "n": 18,
       "words": "titles held for a person",
-      "owner": "a curator (the classifier is unsure 9, the classifier's title has a course code left in 4)",
+      "owner": "a curator (the classifier is unsure 14, the classifier's title has a course code left in 4)",
       "open": "#exhibits/held"
      },
      {
@@ -780,8 +785,8 @@
    {
     "ref": "exhibit",
     "title": "Common Exhibit Reference",
-    "n": 601,
-    "words": "credentials with no Common SUBJ (450 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
+    "n": 231,
+    "words": "credentials with no Common SUBJ (252 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
     "owner": "Sam (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
     "open": "#exhibits/list/nosubj",
     "recheck_on": "2026-12-09"
@@ -808,18 +813,6 @@
     "open": "#program-requirements/list/fail"
    },
    {
-    "ref": "exhibit",
-    "title": "Common Exhibit Reference",
-    "kind": "not_shrinking",
-    "n": 601,
-    "was": 597,
-    "since": "2026-11-28",
-    "words": "credentials with no Common SUBJ (450 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
-    "owner": "Sam (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
-    "open": "#exhibits/list/nosubj",
-    "recheck_on": "2026-12-09"
-   },
-   {
     "ref": "course",
     "title": "Common Course Reference",
     "kind": "not_shrinking",
@@ -839,24 +832,24 @@
    "procedures": [
     {
      "name": "classifier",
-     "placed": 991,
+     "placed": 998,
      "untouched": 914,
      "kept": 4,
      "renamed": 54,
      "moved": 0,
      "by_procedure": 19,
-     "left": 0,
+     "left": 7,
      "looked": 58
     },
     {
      "name": "brand-family",
-     "placed": 251,
+     "placed": 304,
      "untouched": 244,
      "kept": 0,
      "renamed": 2,
      "moved": 0,
      "by_procedure": 5,
-     "left": 0,
+     "left": 53,
      "looked": 2
     },
     {
@@ -927,13 +920,13 @@
     }
    ],
    "total": {
-    "placed": 1523,
+    "placed": 1583,
     "untouched": 1385,
     "kept": 24,
     "renamed": 90,
     "moved": 0,
     "by_procedure": 24,
-    "left": 0,
+    "left": 60,
     "looked": 114
    }
   },

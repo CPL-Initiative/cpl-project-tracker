@@ -1,12 +1,12 @@
 {
  "_about": "The CER procedures run (kb/_cer_procedures.py): what each procedure settled and held, and the titles that need a person. A pre-fill no reason holds saves under its procedure (Open Asks Sheet 94 card 2); a held one pre-fills the tab and waits for a person.",
- "_generated_at": "2026-12-04T16:29:20Z",
+ "_generated_at": "2026-12-05T16:40:44Z",
  "procedures_hash": "75e72fb99f8c",
- "queue": 23,
+ "queue": 78,
  "saved_not_folded": 0,
- "waiting": 23,
- "proposed": 19,
- "needs_you_count": 13,
+ "waiting": 78,
+ "proposed": 74,
+ "needs_you_count": 18,
  "not_yet_asked": 0,
  "fold_held": 0,
  "procedures": [
@@ -21,12 +21,28 @@
     "words": "it would be helpful to have a procedure that pre-seeds the common exhibit titles and issuing agencies -- all the APs should be an easy win, right?",
     "skill": "Rule 5d"
    },
-   "settled": 1,
+   "settled": 56,
    "held": 4,
    "sample": [
     [
-     "Intro CAD/CAM",
-     "Introduction to CAD/CAM"
+     "AP Calculus BC\n(with AB Subscore",
+     "AP Calculus AB"
+    ],
+    [
+     "AP Calculus BC, Score of 3-4",
+     "AP Calculus BC"
+    ],
+    [
+     "AP Calculus BC, Score of 5",
+     "AP Calculus BC"
+    ],
+    [
+     "AP Chemistry, Score of 3",
+     "AP Chemistry"
+    ],
+    [
+     "AP Chemistry, Score of 3-4",
+     "AP Chemistry"
     ]
    ]
   },
@@ -116,7 +132,7 @@
     "words": "Sam's Cx procedure: CCN title, then C-ID, then the course's own title",
     "skill": "Rule 5c"
    },
-   "settled": 9,
+   "settled": 0,
    "held": 5,
    "sample": []
   },
@@ -147,8 +163,8 @@
     "skill": null,
     "also": "Open Asks Sheet 39 card 2 (2026-10-05): the OSHA issuer's name across the CER"
    },
-   "settled": 0,
-   "held": 1,
+   "settled": 2,
+   "held": 5,
    "sample": []
   },
   {
@@ -177,7 +193,7 @@
     "words": "level words move to the end of the title",
     "skill": "Rule 5g"
    },
-   "settled": 1,
+   "settled": 0,
    "held": 0,
    "sample": []
   },
@@ -192,7 +208,7 @@
     "words": "Auto exhibits are most often aligned with ASE cert titles and I started adding those to later exhibit titles in parens after the title",
     "skill": "Rule 5h"
    },
-   "settled": 0,
+   "settled": 2,
    "held": 0,
    "sample": []
   },
@@ -207,8 +223,8 @@
     "words": "Many exhibits use I, II, III and I skipped adjusting some of those to 1,2,3 for consistency.",
     "skill": "Rule 5h"
    },
-   "settled": 3,
-   "held": 0,
+   "settled": 1,
+   "held": 1,
    "sample": []
   },
   {
@@ -238,7 +254,7 @@
     "skill": "Rule 8c"
    },
    "settled": 1,
-   "held": 2,
+   "held": 3,
    "sample": []
   },
   {
@@ -266,28 +282,28 @@
     "date": "2026-10-18",
     "words": "have you classify and complete common exhibit titles"
    },
-   "settled": 9,
-   "held": 13,
+   "settled": 7,
+   "held": 18,
    "sample": [
     [
-     "Advanced CNC Machining",
-     "CNC Machining Advanced"
+     "Automotive Service Excellence (ASE) A3",
+     "Manual Drive Train and Axles (ASE A3 Standards)"
     ],
     [
-     "Basic CNC Lathe",
-     "Basic CNC Lathe"
+     "Automotive Service Excellence ASE (G1)",
+     "Auto Maintenance and Light Repair (ASE G1)"
     ],
     [
-     "Basic CNC Machining/Mill",
-     "Basic CNC Machining/Mill"
+     "California Department of Insurance Life Agent",
+     "California Life Agent License"
     ],
     [
-     "CNC Operator/Programmer I",
-     "CNC Operator/Programmer 1"
+     "FINRA Securities Industry Essentials (SIE) Exam",
+     "FINRA Securities Industry Essentials (SIE)"
     ],
     [
-     "CNC Operator/Programmer II",
-     "CNC Operator/Programmer 2"
+     "FINRA Series 6 – Investment Company and Variable Contracts Products Representative Exam",
+     "FINRA Series 6: Investment Company and Variable Contracts Products Representative"
     ]
    ]
   }
@@ -296,15 +312,15 @@
   "calls": 1,
   "answered": 1,
   "errors": [],
-  "cost_usd": 0.45,
+  "cost_usd": 0.44,
   "spend": {
-   "estimate_usd": 5.87,
+   "estimate_usd": 5.79,
    "limit_usd": 40.0,
    "calls_priced": 1,
-   "asked": 13,
+   "asked": 12,
    "remaining": 0,
    "ceiling_usd": 40.0,
-   "charge_usd": 0.45308,
+   "charge_usd": 0.44411,
    "in_flight_usd": 0.0,
    "stopped": false,
    "sent": 1,
@@ -342,13 +358,26 @@
    "raw_title": "Adult and Pediatric First Aid/CPR/AED Certificate",
    "why": "the classifier is unsure (0.70)",
    "proposal": {
-    "title": "First Aid, CPR, and AED Certification",
+    "title": "First Aid, CPR, and AED",
     "issuer": "American Heart Association (AHA) / American Red Cross",
     "confidence": 0.7,
     "note": "Joined to the house First Aid/CPR/AED family. The adult-and-pediatric wording matches Red Cross's course name, and faculty may split it out if the pediatric scope matters. The issuer follows the house family; the raw title does not name an issuer."
    },
    "colleges": [
     "Glendale Community College"
+   ]
+  },
+  {
+   "raw_title": "California Department of Insurance Variable Life and Annuity",
+   "why": "the classifier is unsure (0.80)",
+   "proposal": {
+    "title": "California Variable Life and Variable Annuity Agent License",
+    "issuer": "California Department of Insurance (CDI)",
+    "confidence": 0.8,
+    "note": "Named for CDI's Variable Life and Variable Annuity Agent license; wording expanded from the raw title."
+   },
+   "colleges": [
+    "Los Angeles Pierce College"
    ]
   },
   {
@@ -375,6 +404,19 @@
    },
    "colleges": [
     "Hartnell College"
+   ]
+  },
+  {
+   "raw_title": "FINRA Series 63 – Uniform Securities State Law Examination",
+   "why": "the classifier is unsure (0.75)",
+   "proposal": {
+    "title": "Series 63: Uniform Securities Agent State Law Examination",
+    "issuer": "North American Securities Administrators Association (NASAA)",
+    "confidence": 0.75,
+    "note": "Series 63 is NASAA's exam, which FINRA administers. NASAA is used as issuer; a reviewer may prefer FINRA."
+   },
+   "colleges": [
+    "Los Angeles Pierce College"
    ]
   },
   {
@@ -407,13 +449,26 @@
    "raw_title": "Health & Wellness Military",
    "why": "the classifier is unsure (0.80)",
    "proposal": {
-    "title": "Personal Health and Wellness (Military)",
+    "title": "Personal Health and Wellness",
     "issuer": "American Council on Education (ACE)",
     "confidence": 0.8,
     "note": "Joins the existing house family for military health and wellness credit. ACE is used as the JST evaluator and the branch is unknown."
    },
    "colleges": [
     "Southwestern College"
+   ]
+  },
+  {
+   "raw_title": "Hyundai Express Technician",
+   "why": "the classifier is unsure (0.75)",
+   "proposal": {
+    "title": "Hyundai Express Technician",
+    "issuer": "Hyundai Motor America",
+    "confidence": 0.75,
+    "note": "OEM technician certification; the issuer is taken as Hyundai Motor America's technical training program."
+   },
+   "colleges": [
+    "Los Angeles Pierce College"
    ]
   },
   {
@@ -446,13 +501,26 @@
    "raw_title": "Intermediate Auto MLR I & Advanced Auto MLR II (Formerly Auto MLR I & II) - Santa Ana High School",
    "why": "the classifier is unsure (0.72)",
    "proposal": {
-    "title": "Automotive Maintenance & Light Repair",
+    "title": "Automotive Maintenance and Light Repair",
     "issuer": "Santa Ana High School",
     "confidence": 0.72,
     "note": "Set aside the cx hint, which kept the school name and the course levels. Santa Ana High School is the named trainer, so it becomes the issuer and the trainer. The two-course MLR bundle joins the existing house family Automotive Maintenance & Light Repair, which is already used by other high schools."
    },
    "colleges": [
     "Santa Ana College"
+   ]
+  },
+  {
+   "raw_title": "KIA University Certification Service Technician Maintenance",
+   "why": "the classifier is unsure (0.70)",
+   "proposal": {
+    "title": "Kia Service Technician: Maintenance",
+    "issuer": "Kia America",
+    "confidence": 0.7,
+    "note": "OEM certification delivered through Kia University; the exact official level name is uncertain."
+   },
+   "colleges": [
+    "Los Angeles Pierce College"
    ]
   },
   {
@@ -479,6 +547,19 @@
    },
    "colleges": [
     "Southwestern College"
+   ]
+  },
+  {
+   "raw_title": "WST 235 Advanced Water Treatment Operator - CA-NV American Waterworks Association Advanced Water Treatment Operator Grade III Level Certification",
+   "why": "the classifier is unsure (0.80)",
+   "proposal": {
+    "title": "Water Treatment Operator Grade 3 Advanced",
+    "issuer": "California-Nevada Section, American Water Works Association (CA-NV AWWA)",
+    "confidence": 0.8,
+    "note": "The hs-lane hint was set aside: it kept the issuer phrasing in the title and named CCC as issuer, but this is an industry certification that CA-NV AWWA issues. Course code WST 235 stripped; Grade III rendered as Grade 3."
+   },
+   "colleges": [
+    "San Bernardino Valley College"
    ]
   }
  ]

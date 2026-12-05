@@ -2,56 +2,27 @@
  "schema": 1,
  "_about": "Credentials with no Common SUBJ after the subject fill (kb/_exhibit_subject_fill.py), each with why, and a suggested subject from its title words where one exists. A suggestion is never a decision: title words were wrong on ASE MIL7 (Sam, 2026-11-11). The Commons' Exhibit card counts `no_subject`.",
  "rule": "A credential with no Common SUBJ takes the subject of the courses colleges credit for it (over half of them, several colleges first, then one), else its issuer family's; title words, TOP and CIP never decide; a family or certification link that names another subject holds it for a person; a subject already on the title always wins.",
- "written_at": "2026-12-04T16:29:23Z",
- "mode": "preview",
+ "written_at": "2026-12-05T16:40:49Z",
+ "mode": "on",
  "live_read": true,
  "by_rung": {
   "courses, several colleges": 5,
-  "courses, one college": 228,
-  "issuer family": 0
+  "courses, one college": 178,
+  "issuer family": 13
  },
- "written": 0,
- "not_yet_written": 233,
- "no_subject": 601,
- "left": 368,
- "left_exhibits": 450,
- "suggested": 58,
- "not_held": [
-  "Theater Arts"
- ],
+ "written": 196,
+ "not_yet_written": 0,
+ "no_subject": 231,
+ "left": 231,
+ "left_exhibits": 252,
+ "suggested": 31,
+ "not_held": [],
  "items": [
-  {
-   "title": "3D Digital Modeling",
-   "why": "no signal",
-   "issuer": "Corona-Norco Unified School District",
-   "exhibits": [
-    "MAPCxH-3DMH-1-001"
-   ],
-   "suggested": "MAKR",
-   "suggested_from": "title words (a suggestion, never a decision)"
-  },
   {
    "title": "AAG Industry Recognized Training",
    "why": "no signal",
    "issuer": "Automotive Apprenticeship Group (AAG)",
    "exhibits": []
-  },
-  {
-   "title": "ACE Certified Personal Trainer",
-   "why": "no signal",
-   "issuer": "American Council on Exercise (ACE)",
-   "exhibits": [
-    "MAPICI-ACOE-1-001"
-   ]
-  },
-  {
-   "title": "AP French Literature",
-   "why": "no signal",
-   "issuer": "College Board",
-   "exhibits": [
-    "MAPSAS-AFL2-1-001",
-    "MAPSAS-AFL7-1-001"
-   ]
   },
   {
    "title": "AP Latin Literature",
@@ -64,57 +35,10 @@
    ]
   },
   {
-   "title": "AP Russian Language and Culture",
-   "why": "no signal",
-   "issuer": "College Board",
-   "exhibits": [
-    "MAPSAS-ARL&-1-001"
-   ]
-  },
-  {
-   "title": "AWS B2.2/B2.2M Brazing Performance Qualification",
-   "why": "held: the issuer family or a certification link names another subject",
-   "issuer": "American Welding Society (AWS)",
-   "exhibits": [
-    "MAPICI-AWSB-1-001"
-   ],
-   "courses": "HVAC",
-   "family": [
-    "WELD"
-   ],
-   "votes": {
-    "HVAC": 1
-   }
-  },
-  {
-   "title": "Acute Medical/Surgical and Nursing of the Childbearing Family",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCXS-RAMA-1-001"
-   ]
-  },
-  {
    "title": "Adobe Illustrator 2",
    "why": "no signal",
    "issuer": "California Community Colleges",
    "exhibits": []
-  },
-  {
-   "title": "Adobe Photoshop Basics",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCXS-G3AP-1-001"
-   ]
-  },
-  {
-   "title": "Adult CPR & Standard First Aid",
-   "why": "no signal",
-   "issuer": "American Red Cross / American Heart Association (varies)",
-   "exhibits": [
-    "MAPICI-HFA-1-001"
-   ]
   },
   {
    "title": "Advanced CAD Modeling and Applications",
@@ -124,14 +48,6 @@
     "MAPCXH-CJU--1-001",
     "MAPCXH-D-1-001",
     "MAPCXH-RCHS-1-001"
-   ]
-  },
-  {
-   "title": "Agricultural Safety",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCXS-N1AS-1-001"
    ]
   },
   {
@@ -156,14 +72,6 @@
    "issuer": "California Community Colleges",
    "exhibits": [
     "MAPCXS-G1AG-1-001"
-   ]
-  },
-  {
-   "title": "Apprenticeship  Chassis Lab",
-   "why": "no signal",
-   "issuer": "",
-   "exhibits": [
-    "MAPICA-ITEF3-1-001"
    ]
   },
   {
@@ -209,14 +117,6 @@
    ]
   },
   {
-   "title": "Apprenticeship Boatworks 101 Yacht Propulsion Systems",
-   "why": "no signal",
-   "issuer": "",
-   "exhibits": [
-    "MAPICA-ATEF1-1-001"
-   ]
-  },
-  {
    "title": "Apprenticeship Chassis",
    "why": "no signal",
    "issuer": "",
@@ -225,19 +125,19 @@
    ]
   },
   {
+   "title": "Apprenticeship Chassis Lab",
+   "why": "no signal",
+   "issuer": "",
+   "exhibits": [
+    "MAPICA-ITEF3-1-001"
+   ]
+  },
+  {
    "title": "Apprenticeship Concrete Techniques",
    "why": "no signal",
    "issuer": "",
    "exhibits": [
     "MAPICA-ATEF10-1-001"
-   ]
-  },
-  {
-   "title": "Apprenticeship Confined Space Awareness",
-   "why": "no signal",
-   "issuer": "",
-   "exhibits": [
-    "MAPICA-ATEF13-1-001"
    ]
   },
   {
@@ -306,14 +206,6 @@
    ]
   },
   {
-   "title": "Apprenticeship Fundamentals of Construction",
-   "why": "no signal",
-   "issuer": "",
-   "exhibits": [
-    "MAPICA-ATEF4-1-001"
-   ]
-  },
-  {
    "title": "Apprenticeship Hazardous Waste Removal Initial",
    "why": "no signal",
    "issuer": "",
@@ -362,22 +254,6 @@
    ]
   },
   {
-   "title": "Apprenticeship Traffic Control",
-   "why": "no signal",
-   "issuer": "",
-   "exhibits": [
-    "MAPICA-ATEF16-1-001"
-   ]
-  },
-  {
-   "title": "Apprenticeship Traffic Control Technician",
-   "why": "no signal",
-   "issuer": "",
-   "exhibits": [
-    "MAPICA-ATEF19-1-001"
-   ]
-  },
-  {
    "title": "Apprenticeship Work Experience",
    "why": "no signal",
    "issuer": "California Community Colleges",
@@ -388,43 +264,19 @@
    "suggested_from": "title words (a suggestion, never a decision)"
   },
   {
-   "title": "Art History",
+   "title": "Basic CNC Lathe",
    "why": "no signal",
    "issuer": "California Community Colleges",
    "exhibits": [
-    "MAPPRN-CCAH-1-001"
+    "MAPCXS-BCL-1-001"
    ]
   },
   {
-   "title": "Asian Art History",
+   "title": "Basic CNC Machining/Mill",
    "why": "no signal",
    "issuer": "California Community Colleges",
    "exhibits": [
-    "MAPCXS-EFA8-1-001"
-   ]
-  },
-  {
-   "title": "AutoCAD Beginning",
-   "why": "no signal",
-   "issuer": "Autodesk",
-   "exhibits": [
-    "MAPPRP-AI-1-001"
-   ]
-  },
-  {
-   "title": "Autodesk Certified Professional",
-   "why": "no signal",
-   "issuer": "Autodesk",
-   "exhibits": [
-    "MAPICI-ACP(-1-001"
-   ]
-  },
-  {
-   "title": "Autodesk Certified User",
-   "why": "no signal",
-   "issuer": "Autodesk",
-   "exhibits": [
-    "MAPICI-ACU(-1-001"
+    "MAPCXS-BCM-1-001"
    ]
   },
   {
@@ -446,22 +298,6 @@
    "suggested_from": "title words (a suggestion, never a decision)"
   },
   {
-   "title": "Building Automation System (BAS) Certification — Manufacturer and Vendor",
-   "why": "no signal",
-   "issuer": "Johnson Controls Training Institute",
-   "exhibits": [
-    "MAPICI-MSBA-1-001"
-   ]
-  },
-  {
-   "title": "Building Plans Examiner",
-   "why": "no signal",
-   "issuer": "International Code Council",
-   "exhibits": [
-    "MAPICI-BPE-1-001"
-   ]
-  },
-  {
    "title": "C-4 Boiler, Hot Water Heating and Steam Fitting Contractor",
    "why": "no signal",
    "issuer": "Contractors State License Board (CSLB)",
@@ -472,14 +308,6 @@
    "suggested_from": "title words (a suggestion, never a decision)"
   },
   {
-   "title": "CAD/CAM Engineering",
-   "why": "no signal",
-   "issuer": "Lake Elsinore Unified School District (LEUSD)",
-   "exhibits": [
-    "MAPCxH-CEH-1-001"
-   ]
-  },
-  {
    "title": "CAD/CAM Engineering Advanced",
    "why": "no signal",
    "issuer": "Lake Elsinore Unified School District (LEUSD)",
@@ -488,11 +316,11 @@
    ]
   },
   {
-   "title": "CAL FIRE Basic Firefighter Training (219-hour)",
+   "title": "CNC Machining Advanced",
    "why": "no signal",
-   "issuer": "California Department of Forestry and Fire Protection (CAL FIRE)",
+   "issuer": "California Community Colleges",
    "exhibits": [
-    "MAPICI-CFBF-1-001"
+    "MAPCXS-ACM-1-001"
    ]
   },
   {
@@ -501,6 +329,30 @@
    "issuer": "California Community Colleges",
    "exhibits": [
     "MAPCXN-CO-1-001"
+   ]
+  },
+  {
+   "title": "CNC Operator/Programmer 1",
+   "why": "no signal",
+   "issuer": "California Community Colleges",
+   "exhibits": [
+    "MAPCXS-COI-1-001"
+   ]
+  },
+  {
+   "title": "CNC Operator/Programmer 2",
+   "why": "no signal",
+   "issuer": "California Community Colleges",
+   "exhibits": [
+    "MAPCXS-COI1-1-001"
+   ]
+  },
+  {
+   "title": "CNC Programming",
+   "why": "no signal",
+   "issuer": "California Community Colleges",
+   "exhibits": [
+    "MAPCXS-CP1-1-001"
    ]
   },
   {
@@ -514,183 +366,11 @@
    "suggested_from": "title words (a suggestion, never a decision)"
   },
   {
-   "title": "California Building Code Certification",
-   "why": "no signal",
-   "issuer": "International Code Council (ICC)",
-   "exhibits": [
-    "MAPICI-CBCC-1-001"
-   ]
-  },
-  {
-   "title": "California Residential Code Certification",
-   "why": "no signal",
-   "issuer": "International Code Council (ICC)",
-   "exhibits": [
-    "MAPICI-CRCC-1-001"
-   ]
-  },
-  {
-   "title": "Career Exploration in Criminal Justice",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCXS-AJ0-10-1-001"
-   ],
-   "suggested": "CRIM",
-   "suggested_from": "title words (a suggestion, never a decision)"
-  },
-  {
-   "title": "Careers",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPPRI-AP-1-001"
-   ]
-  },
-  {
-   "title": "Carpenters Apprenticeship — Hardwood Floor Layer Level 2",
-   "why": "courses split",
-   "issuer": "Carpenters Training Committee for Northern California (CTCNC)",
-   "exhibits": [
-    "MAPICA-NCCT42-1-001"
-   ],
-   "votes": {
-    "CNST": 1,
-    "WEXP": 1
-   }
-  },
-  {
-   "title": "Carpentry: General Certificate of Achievement",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPICA-CGCO-1-001"
-   ],
-   "suggested": "CARP",
-   "suggested_from": "title words (a suggestion, never a decision)"
-  },
-  {
-   "title": "Certified Bloodstain Pattern Analyst (CBPA)",
-   "why": "no signal",
-   "issuer": "International Association for Identification (IAI)",
-   "exhibits": [
-    "MAPICI-CBPA-1-001"
-   ]
-  },
-  {
-   "title": "Certified Building Official",
-   "why": "no signal",
-   "issuer": "International Code Council (ICC)",
-   "exhibits": [
-    "MAPICI-CBO(-1-001"
-   ]
-  },
-  {
-   "title": "Certified Crime Scene Investigator (CCSI)",
-   "why": "no signal",
-   "issuer": "International Association for Identification (IAI)",
-   "exhibits": [
-    "MAPICI-CCSI-1-001"
-   ]
-  },
-  {
-   "title": "Certified Footwear Examiner (CFE)",
-   "why": "no signal",
-   "issuer": "International Association for Identification (IAI)",
-   "exhibits": [
-    "MAPICI-CFE(-1-001"
-   ]
-  },
-  {
-   "title": "Certified Forensic Photographer (CFP)",
-   "why": "no signal",
-   "issuer": "International Association for Identification (IAI)",
-   "exhibits": [
-    "MAPICI-CFP(-1-001"
-   ]
-  },
-  {
-   "title": "Certified Latent Print Examiner (CLPE)",
-   "why": "no signal",
-   "issuer": "International Association for Identification (IAI)",
-   "exhibits": [
-    "MAPICI-CLPE-1-001"
-   ]
-  },
-  {
-   "title": "Certified Nursing Assistant (CNA)",
-   "why": "no signal",
-   "issuer": "California Department of Public Health (CDPH)",
-   "exhibits": [
-    "MAPICI-CNA(-1-001"
-   ]
-  },
-  {
-   "title": "Class Piano — Beginning 2",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCXS-CP-B-1-001"
-   ],
-   "suggested": "PTUN",
-   "suggested_from": "title words (a suggestion, never a decision)"
-  },
-  {
    "title": "Clinical Psychology Doctorate",
    "why": "no signal",
    "issuer": "Graduate Level Institution of Higher Education",
    "exhibits": [
     "MAPICI-CPP2-1-001"
-   ]
-  },
-  {
-   "title": "Commercial Building Inspector",
-   "why": "no signal",
-   "issuer": "International Code Council",
-   "exhibits": [
-    "MAPICI-CBI1-1-001"
-   ]
-  },
-  {
-   "title": "Commercial Mechanical Inspector",
-   "why": "no signal",
-   "issuer": "International Code Council (ICC)",
-   "exhibits": [
-    "MAPICI-CMI-1-001"
-   ]
-  },
-  {
-   "title": "Commercial Refrigeration Systems",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCXS-ICRS-1-001"
-   ]
-  },
-  {
-   "title": "Computer-Aided Drafting 2",
-   "why": "no signal",
-   "issuer": "Corona-Norco Unified School District (CNUSD)",
-   "exhibits": [
-    "MAPCxH-CAD2-1-001"
-   ]
-  },
-  {
-   "title": "Concept Art and Design for Entertainment Media",
-   "why": "no signal",
-   "issuer": "Corona-Norco Unified School District",
-   "exhibits": [
-    "MAPCxH-CAH-1-001"
-   ]
-  },
-  {
-   "title": "Construction Apprenticeship",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPICA-CA2U-1-001",
-    "MAPICA-CA4U-1-001",
-    "MAPICA-CA6U-1-001"
    ]
   },
   {
@@ -718,22 +398,6 @@
    "suggested_from": "title words (a suggestion, never a decision)"
   },
   {
-   "title": "Culinary Production and Operations",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCXA-C0-1-001"
-   ]
-  },
-  {
-   "title": "Culture and Zero Waste",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCXS-S2CA-1-001"
-   ]
-  },
-  {
    "title": "DSLR and Lighting for Professional Production 1 Beginning",
    "why": "no signal",
    "issuer": "California Community Colleges",
@@ -746,24 +410,6 @@
    "exhibits": [
     "MAPSAS-DAHO-1-001",
     "MAPSAS-DAHO1-1-001"
-   ]
-  },
-  {
-   "title": "DSST A History of the Vietnam War / Civil War and Reconstruction",
-   "why": "no signal",
-   "issuer": "Defense Activity for Non-Traditional Education Support (DANTES)",
-   "exhibits": [
-    "MAPSAS-DTCW-1-001"
-   ]
-  },
-  {
-   "title": "DSST Art of the Western World",
-   "why": "no signal",
-   "issuer": "Defense Activity for Non-Traditional Education Support (DANTES)",
-   "exhibits": [
-    "MAPSAS-D:AO-1-001",
-    "MAPSAS-DAOT-1-001",
-    "MAPSAS-DAOT1-1-001"
    ]
   },
   {
@@ -785,41 +431,6 @@
    ]
   },
   {
-   "title": "DSST Foundations of Education",
-   "why": "no signal",
-   "issuer": "Defense Activity for Non-Traditional Education Support (DANTES)",
-   "exhibits": [
-    "MAPSAS-DFOE-1-001"
-   ]
-  },
-  {
-   "title": "DSST Fundamentals of Counseling",
-   "why": "no signal",
-   "issuer": "Defense Activity for Non-Traditional Education Support (DANTES)",
-   "exhibits": [
-    "MAPSAS-DFOC1-1-001"
-   ]
-  },
-  {
-   "title": "DSST Fundamentals of Cybersecurity",
-   "why": "no signal",
-   "issuer": "Defense Activity for Non-Traditional Education Support (DANTES)",
-   "exhibits": [
-    "MAPSAS-DFOC2-1-001"
-   ]
-  },
-  {
-   "title": "DSST General Anthropology",
-   "why": "no signal",
-   "issuer": "Defense Activity for Non-Traditional Education Support (DANTES)",
-   "exhibits": [
-    "MAPSAS-DGA-1-001",
-    "MAPSAS-DGA1-1-001"
-   ],
-   "suggested": "ANTH",
-   "suggested_from": "title words (a suggestion, never a decision)"
-  },
-  {
    "title": "DSST Health and Human Development",
    "why": "no signal",
    "issuer": "Defense Activity for Non-Traditional Education Support (DANTES)",
@@ -830,48 +441,12 @@
    ]
   },
   {
-   "title": "DSST Here's to Your Health",
-   "why": "no signal",
-   "issuer": "Defense Activity for Non-Traditional Education Support (DANTES)",
-   "exhibits": [
-    "MAPSAS-DHTY-1-001"
-   ]
-  },
-  {
-   "title": "DSST History of the Soviet Union",
-   "why": "no signal",
-   "issuer": "Defense Activity for Non-Traditional Education Support (DANTES)",
-   "exhibits": [
-    "MAPSAS-DHOT-1-001"
-   ]
-  },
-  {
    "title": "DSST Human Resource Management",
    "why": "no signal",
    "issuer": "Defense Activity for Non-Traditional Education Support (DANTES)",
    "exhibits": [
     "MAPSAS-DE-H-1-001",
     "MAPSAS-DHRM-1-001"
-   ]
-  },
-  {
-   "title": "DSST Introduction to Geography",
-   "why": "no signal",
-   "issuer": "Defense Activity for Non-Traditional Education Support (DANTES)",
-   "exhibits": [
-    "MAPSAS-DHG-1-001",
-    "MAPSAS-DITG-1-001"
-   ],
-   "suggested": "GEOG",
-   "suggested_from": "title words (a suggestion, never a decision)"
-  },
-  {
-   "title": "DSST Introduction to Law Enforcement",
-   "why": "no signal",
-   "issuer": "Defense Activity for Non-Traditional Education Support (DANTES)",
-   "exhibits": [
-    "MAPSAS-D:IT1-1-001",
-    "MAPSAS-DITL-1-001"
    ]
   },
   {
@@ -923,22 +498,6 @@
    "suggested_from": "title words (a suggestion, never a decision)"
   },
   {
-   "title": "DSST Physical Geography",
-   "why": "no signal",
-   "issuer": "Defense Activity for Non-Traditional Education Support (DANTES)",
-   "exhibits": [
-    "MAPSAS-DPG-1-001"
-   ]
-  },
-  {
-   "title": "DSST Principles of Advanced English Composition",
-   "why": "no signal",
-   "issuer": "Defense Activity for Non-Traditional Education Support (DANTES)",
-   "exhibits": [
-    "MAPSAS-DPOA-1-001"
-   ]
-  },
-  {
    "title": "DSST Principles of Physical Science 1",
    "why": "no signal",
    "issuer": "Defense Activity for Non-Traditional Education Support (DANTES)",
@@ -946,20 +505,6 @@
     "MAPSAS-D:PO-1-001",
     "MAPSAS-DPOP-1-001"
    ]
-  },
-  {
-   "title": "DSST Principles of Supervision",
-   "why": "courses split",
-   "issuer": "Defense Activity for Non-Traditional Education Support (DANTES)",
-   "exhibits": [
-    "MAPSAS-DB5P-1-001",
-    "MAPSAS-DB5P1-1-001",
-    "MAPSAS-DPOS1-1-001"
-   ],
-   "votes": {
-    "BUSI": 1,
-    "MGMT": 1
-   }
   },
   {
    "title": "DSST Substance Abuse",
@@ -980,14 +525,6 @@
    "suggested_from": "title words (a suggestion, never a decision)"
   },
   {
-   "title": "Dance",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPPRN-CCD-1-001"
-   ]
-  },
-  {
    "title": "Darkroom 1",
    "why": "no signal",
    "issuer": "California Community Colleges",
@@ -996,40 +533,11 @@
    ]
   },
   {
-   "title": "Defense Language Proficiency Test (DLPT) — Russian",
-   "why": "no signal",
-   "issuer": "Defense Language Institute (DLI)",
-   "exhibits": [
-    "MAPSAM-RDLP-1-001",
-    "MAPSAM-RDLP1-1-001",
-    "MAPSAM-RDLP4-1-001",
-    "MAPSAM-RDLP5-1-001"
-   ]
-  },
-  {
    "title": "Diesel Electrical and Electronic Systems",
    "why": "no signal",
    "issuer": "California Community Colleges",
    "exhibits": [
     "MAPCXS-CBED4-1-001"
-   ]
-  },
-  {
-   "title": "Digital Documents (Adobe InDesign)",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCXS-G3DD-1-001"
-   ],
-   "suggested": "MAKR",
-   "suggested_from": "title words (a suggestion, never a decision)"
-  },
-  {
-   "title": "Digital Photography in Law Enforcement",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPICI-LEAT-1-001"
    ]
   },
   {
@@ -1051,32 +559,6 @@
    ]
   },
   {
-   "title": "Electric Motors and Controls",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCXS-E0EM-1-001"
-   ]
-  },
-  {
-   "title": "Electrical Fundamentals",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCXS-M0EF-1-001"
-   ]
-  },
-  {
-   "title": "Electronic Circuits",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCXS-E0EC-1-001"
-   ],
-   "suggested": "ELCT",
-   "suggested_from": "title words (a suggestion, never a decision)"
-  },
-  {
    "title": "Electronic Surveillance and Tracking",
    "why": "no signal",
    "issuer": "Federal Law Enforcement Training Centers (FLETC)",
@@ -1090,14 +572,6 @@
    "issuer": "California Community Colleges",
    "exhibits": [
     "MAPCXS-A1BA1-1-001"
-   ]
-  },
-  {
-   "title": "Elementary Armenian 2",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCXS-A2HA1-1-001"
    ]
   },
   {
@@ -1147,22 +621,6 @@
    "suggested_from": "title words (a suggestion, never a decision)"
   },
   {
-   "title": "Engineering Drawing",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPPRA-ED-1-001"
-   ]
-  },
-  {
-   "title": "Engineering Graphics",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCXS-DE-E-1-001"
-   ]
-  },
-  {
    "title": "English as a Second Language",
    "why": "no signal",
    "issuer": "California Community Colleges",
@@ -1176,14 +634,6 @@
    "issuer": "California Community Colleges",
    "exhibits": [
     "MAPCXA-SW&H2-1-001"
-   ]
-  },
-  {
-   "title": "Fire Hydraulics",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPICI-F3-F1-1-001"
    ]
   },
   {
@@ -1221,53 +671,6 @@
    ]
   },
   {
-   "title": "Foundations of Design 1",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCXS-ED1-2-1-001"
-   ]
-  },
-  {
-   "title": "Foundations of Design 2",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCXS-E1-F-1-001"
-   ]
-  },
-  {
-   "title": "Fundamentals of Biotechnology",
-   "why": "courses split",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCXH-BF-1-001",
-    "MAPCXS-B0FO-1-001"
-   ],
-   "votes": {
-    "BIOL": 1,
-    "BIOT": 1
-   },
-   "suggested": "BIOT",
-   "suggested_from": "title words (a suggestion, never a decision)"
-  },
-  {
-   "title": "Fundamentals of Radiologic Technology",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCxS-FORT-1-001"
-   ]
-  },
-  {
-   "title": "GIAC Certified Forensic Examiner (GCFE) or Certified Forensic Analyst (GCFA)",
-   "why": "no signal",
-   "issuer": "Global Information Assurance Certification (GIAC)",
-   "exhibits": [
-    "MAPICI-SCFF-1-001"
-   ]
-  },
-  {
    "title": "Game Design",
    "why": "no signal",
    "issuer": "Corona-Norco Unified School District",
@@ -1275,65 +678,6 @@
     "MAPCxH-GDH-1-001",
     "MAPCxH-GDPH-1-001",
     "MAPCxH-VG1P1-1-001"
-   ]
-  },
-  {
-   "title": "Game Design Advanced",
-   "why": "no signal",
-   "issuer": "Colton-Redlands-Yucaipa ROP",
-   "exhibits": [
-    "MAPCxH-VGD2-1-001"
-   ]
-  },
-  {
-   "title": "Game Scripting",
-   "why": "no signal",
-   "issuer": "Riverside Unified School District",
-   "exhibits": [
-    "MAPCxH-DGDH-1-001",
-    "MAPCxH-GSH-1-001",
-    "MAPCxH-RIGS-1-001",
-    "MAPCxH-VG2G-1-001"
-   ]
-  },
-  {
-   "title": "Generic Credit by Exam — San Diego Miramar College",
-   "why": "courses split",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCBES-CBEM-1-001"
-   ],
-   "votes": {
-    "FIRE": 9,
-    "CRIM": 3,
-    "CDEV": 13,
-    "BSOT": 7,
-    "AUTO": 7,
-    "BIOL": 2,
-    "BUSI": 2,
-    "EMST": 1,
-    "AVIA": 1,
-    "PARA": 1
-   },
-   "suggested": "CDSC",
-   "suggested_from": "title words (a suggestion, never a decision)"
-  },
-  {
-   "title": "Generic Credit by Exam — San Jose City College",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCXS-C1CB-1-001"
-   ],
-   "suggested": "CDSC",
-   "suggested_from": "title words (a suggestion, never a decision)"
-  },
-  {
-   "title": "Graphic Design Technology",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCXS-G1GD-1-001"
    ]
   },
   {
@@ -1355,38 +699,6 @@
    "suggested_from": "title words (a suggestion, never a decision)"
   },
   {
-   "title": "HVAC - Heating and Control Systems",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCXS-IH-H-1-001"
-   ]
-  },
-  {
-   "title": "Health Science",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCXN-NACO2-1-001"
-   ]
-  },
-  {
-   "title": "Heat Pump Inverters",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCXN-HPI-1-001"
-   ]
-  },
-  {
-   "title": "High Performance Electric Water Heaters",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCXN-EWH-1-001"
-   ]
-  },
-  {
    "title": "History of Games",
    "why": "no signal",
    "issuer": "Corona-Norco Unified School District",
@@ -1404,18 +716,12 @@
    ]
   },
   {
-   "title": "Horticultural & Landscape Photography",
+   "title": "Horticultural and Landscape Photography",
    "why": "no signal",
    "issuer": "California Community Colleges",
    "exhibits": [
     "MAPPRA-H9-1-001"
    ]
-  },
-  {
-   "title": "Human Anatomy and Physiology 3",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": []
   },
   {
    "title": "IB Global Politics HL",
@@ -1452,81 +758,6 @@
     "MAPSAS-ILAL39-1-001",
     "MAPSAS-ILAL42-1-001",
     "MAPSAS-ILAL7-1-001"
-   ]
-  },
-  {
-   "title": "IB Language A: Language and Literature HL (Non-English)",
-   "why": "credited to a GE area",
-   "issuer": "International Baccalaureate Organization (IBO)",
-   "exhibits": [
-    "MAPSAS-ILA-4-1-001",
-    "MAPSAS-ILAL1-1-001",
-    "MAPSAS-ILAL26-1-001",
-    "MAPSAS-ILAL28-1-001",
-    "MAPSAS-ILAL41-1-001",
-    "MAPSAS-ILAL5-1-001",
-    "MAPSAS-ILAL9-1-001"
-   ]
-  },
-  {
-   "title": "IB Language A: Literature HL",
-   "why": "credited to a GE area",
-   "issuer": "International Baccalaureate Organization (IBO)",
-   "exhibits": [
-    "MAPSAH-ILAL-1-001",
-    "MAPSAS-I:LA-1-001",
-    "MAPSAS-IEL(-1-001",
-    "MAPSAS-IELA6-1-001",
-    "MAPSAS-ILA-1-1-001",
-    "MAPSAS-ILAL10-1-001",
-    "MAPSAS-ILAL12-1-001",
-    "MAPSAS-ILAL14-1-001",
-    "MAPSAS-ILAL16-1-001",
-    "MAPSAS-ILAL18-1-001",
-    "MAPSAS-ILAL2-1-001",
-    "MAPSAS-ILAL21-1-001",
-    "MAPSAS-ILAL23-1-001",
-    "MAPSAS-ILAL30-1-001",
-    "MAPSAS-ILAL32-1-001",
-    "MAPSAS-ILAL35-1-001",
-    "MAPSAS-ILAL36-1-001",
-    "MAPSAS-ILAL38-1-001",
-    "MAPSAS-ILAL43-1-001",
-    "MAPSAS-ILAL6-1-001"
-   ]
-  },
-  {
-   "title": "IB Language B HL",
-   "why": "credited to a GE area",
-   "issuer": "International Baccalaureate Organization (IBO)",
-   "exhibits": [
-    "MAPSAH-ILB(-1-001",
-    "MAPSAH-ILB(1-1-001",
-    "MAPSAS-IEBH2-1-001",
-    "MAPSAS-ILB(-1-001",
-    "MAPSAS-ILB(1-1-001",
-    "MAPSAS-ILB--1-001",
-    "MAPSAS-ILB-1-1-001",
-    "MAPSAS-ILB-2-1-001",
-    "MAPSAS-ILB1-1-001"
-   ]
-  },
-  {
-   "title": "IB Philosophy HL",
-   "why": "no signal",
-   "issuer": "International Baccalaureate Organization (IBO)",
-   "exhibits": [
-    "MAPSAS-IPH12-1-001"
-   ],
-   "suggested": "PHIL",
-   "suggested_from": "title words (a suggestion, never a decision)"
-  },
-  {
-   "title": "IB World Religions SL",
-   "why": "no signal",
-   "issuer": "International Baccalaureate Organization (IBO)",
-   "exhibits": [
-    "MAPSAS-IWRH-1-001"
    ]
   },
   {
@@ -1606,22 +837,6 @@
    ]
   },
   {
-   "title": "Industrial Technology",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCXS-DE-I1-1-001"
-   ]
-  },
-  {
-   "title": "Infant and Toddler Care and Curriculum",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPPRA-IATC-1-001"
-   ]
-  },
-  {
    "title": "Instrumentation and Process Control",
    "why": "no signal",
    "issuer": "California Community Colleges",
@@ -1656,27 +871,11 @@
    ]
   },
   {
-   "title": "Intro to Addiction Studies: Addiction and the Community",
+   "title": "Introduction to Addiction Studies: Addiction and the Community",
    "why": "no signal",
    "issuer": "California Consortium of Addiction Programs and Professionals (CCAPP)",
    "exhibits": [
     "MAPICI-ATSC-1-001"
-   ]
-  },
-  {
-   "title": "Intro to Renewable Energy",
-   "why": "no signal",
-   "issuer": "Local High School",
-   "exhibits": [
-    "MAPCXH-RES-1-001"
-   ]
-  },
-  {
-   "title": "Introduction to Art History",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCXS-EFA1-1-001"
    ]
   },
   {
@@ -1688,14 +887,6 @@
    ]
   },
   {
-   "title": "Introduction to Computer Hardware Systems 1",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCxS-ITCH-1-001"
-   ]
-  },
-  {
    "title": "Introduction to Construction",
    "why": "no signal",
    "issuer": "San Bernardino City Unified School District",
@@ -1704,6 +895,14 @@
     "MAPCxH-CT1&-1-001",
     "MAPCxH-CT1H-1-001",
     "MAPCxH-RCTL-1-001"
+   ]
+  },
+  {
+   "title": "Introduction to Digital Media",
+   "why": "no signal",
+   "issuer": "California Community Colleges",
+   "exhibits": [
+    "MAPCXN-ITDM-1-001"
    ]
   },
   {
@@ -1721,27 +920,6 @@
    "exhibits": [
     "MAPCxS-ITDA-1-001"
    ]
-  },
-  {
-   "title": "Introduction to Drafting and CAD",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCXS-I0IT-1-001"
-   ],
-   "suggested": "DRAF",
-   "suggested_from": "title words (a suggestion, never a decision)"
-  },
-  {
-   "title": "Introduction to Dramatic Arts",
-   "why": "subject not in the Common Subjects Reference",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCXS-EFT1-1-001"
-   ],
-   "discipline_not_held": "Theater Arts",
-   "suggested": "THTR",
-   "suggested_from": "title words (a suggestion, never a decision)"
   },
   {
    "title": "Introduction to Electronics",
@@ -1795,19 +973,6 @@
    "exhibits": [
     "MAPPRS-G1-1-001"
    ]
-  },
-  {
-   "title": "Introduction to Information Systems Security",
-   "why": "courses split",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCXS-C0IT-1-001",
-    "MAPICS-CITI-1-001"
-   ],
-   "votes": {
-    "ITIS": 1,
-    "ROBO": 1
-   }
   },
   {
    "title": "Introduction to Legal Research and Terminology",
@@ -1903,55 +1068,13 @@
    ]
   },
   {
-   "title": "Introduction to Systems and Network Cybersecurity",
-   "why": "no signal",
-   "issuer": "Local High School",
-   "exhibits": [
-    "MAPCXH-C1IT-1-001"
-   ],
-   "suggested": "UASY",
-   "suggested_from": "title words (a suggestion, never a decision)"
-  },
-  {
-   "title": "Introduction to Workplace Safety",
-   "why": "no signal",
-   "issuer": "Inland Empire Electrical Training Center",
-   "exhibits": [
-    "MAPICI-IIEE-1-001"
-   ]
-  },
-  {
    "title": "Iron Workers Apprenticeship — Work Experience",
    "why": "no signal",
    "issuer": "International Association of Bridge, Structural, Ornamental and Reinforcing Iron Workers",
    "exhibits": []
   },
   {
-   "title": "Ironworker Apprenticeship — Reinforcing, Period 1",
-   "why": "no signal",
-   "issuer": "International Association of Bridge, Structural, Ornamental and Reinforcing Iron Workers",
-   "exhibits": [
-    "MAPICA-RA4P-1-001"
-   ]
-  },
-  {
-   "title": "Ironworker Apprenticeship — Reinforcing, Period 2",
-   "why": "no signal",
-   "issuer": "International Association of Bridge, Structural, Ornamental and Reinforcing Iron Workers",
-   "exhibits": [
-    "MAPICA-RA4P1-1-001"
-   ]
-  },
-  {
-   "title": "Ironworker Apprenticeship — Reinforcing, Period 3",
-   "why": "no signal",
-   "issuer": "International Association of Bridge, Structural, Ornamental and Reinforcing Iron Workers",
-   "exhibits": [
-    "MAPICA-RA4P2-1-001"
-   ]
-  },
-  {
-   "title": "Ironworker Apprenticeship — Reinforcing, Period 4",
+   "title": "Ironworker Apprenticeship: Reinforcing, Period 4",
    "why": "no signal",
    "issuer": "International Association of Bridge, Structural, Ornamental and Reinforcing Iron Workers",
    "exhibits": [
@@ -1959,7 +1082,7 @@
    ]
   },
   {
-   "title": "Ironworker Apprenticeship — Reinforcing, Period 5",
+   "title": "Ironworker Apprenticeship: Reinforcing, Period 5",
    "why": "no signal",
    "issuer": "International Association of Bridge, Structural, Ornamental and Reinforcing Iron Workers",
    "exhibits": [
@@ -1967,7 +1090,7 @@
    ]
   },
   {
-   "title": "Ironworker Apprenticeship — Reinforcing, Period 6",
+   "title": "Ironworker Apprenticeship: Reinforcing, Period 6",
    "why": "no signal",
    "issuer": "International Association of Bridge, Structural, Ornamental and Reinforcing Iron Workers",
    "exhibits": [
@@ -1975,7 +1098,7 @@
    ]
   },
   {
-   "title": "Ironworker Apprenticeship — Reinforcing, Period 7",
+   "title": "Ironworker Apprenticeship: Reinforcing, Period 7",
    "why": "no signal",
    "issuer": "International Association of Bridge, Structural, Ornamental and Reinforcing Iron Workers",
    "exhibits": [
@@ -1983,7 +1106,7 @@
    ]
   },
   {
-   "title": "Ironworker Apprenticeship — Reinforcing, Period 8",
+   "title": "Ironworker Apprenticeship: Reinforcing, Period 8",
    "why": "no signal",
    "issuer": "International Association of Bridge, Structural, Ornamental and Reinforcing Iron Workers",
    "exhibits": [
@@ -1991,7 +1114,7 @@
    ]
   },
   {
-   "title": "Ironworker Apprenticeship — Structural, Period 1",
+   "title": "Ironworker Apprenticeship: Structural, Period 1",
    "why": "no signal",
    "issuer": "International Association of Bridge, Structural, Ornamental and Reinforcing Iron Workers",
    "exhibits": [
@@ -1999,7 +1122,7 @@
    ]
   },
   {
-   "title": "Ironworker Apprenticeship — Structural, Period 2",
+   "title": "Ironworker Apprenticeship: Structural, Period 2",
    "why": "no signal",
    "issuer": "International Association of Bridge, Structural, Ornamental and Reinforcing Iron Workers",
    "exhibits": [
@@ -2007,7 +1130,7 @@
    ]
   },
   {
-   "title": "Ironworker Apprenticeship — Structural, Period 3",
+   "title": "Ironworker Apprenticeship: Structural, Period 3",
    "why": "no signal",
    "issuer": "International Association of Bridge, Structural, Ornamental and Reinforcing Iron Workers",
    "exhibits": [
@@ -2015,7 +1138,7 @@
    ]
   },
   {
-   "title": "Ironworker Apprenticeship — Structural, Period 4",
+   "title": "Ironworker Apprenticeship: Structural, Period 4",
    "why": "no signal",
    "issuer": "International Association of Bridge, Structural, Ornamental and Reinforcing Iron Workers",
    "exhibits": [
@@ -2023,7 +1146,7 @@
    ]
   },
   {
-   "title": "Ironworker Apprenticeship — Structural, Period 5",
+   "title": "Ironworker Apprenticeship: Structural, Period 5",
    "why": "no signal",
    "issuer": "International Association of Bridge, Structural, Ornamental and Reinforcing Iron Workers",
    "exhibits": [
@@ -2031,7 +1154,7 @@
    ]
   },
   {
-   "title": "Ironworker Apprenticeship — Structural, Period 6",
+   "title": "Ironworker Apprenticeship: Structural, Period 6",
    "why": "no signal",
    "issuer": "International Association of Bridge, Structural, Ornamental and Reinforcing Iron Workers",
    "exhibits": [
@@ -2039,7 +1162,7 @@
    ]
   },
   {
-   "title": "Ironworker Apprenticeship — Structural, Period 7",
+   "title": "Ironworker Apprenticeship: Structural, Period 7",
    "why": "no signal",
    "issuer": "International Association of Bridge, Structural, Ornamental and Reinforcing Iron Workers",
    "exhibits": [
@@ -2047,22 +1170,12 @@
    ]
   },
   {
-   "title": "Ironworker Apprenticeship — Structural, Period 8",
+   "title": "Ironworker Apprenticeship: Structural, Period 8",
    "why": "no signal",
    "issuer": "International Association of Bridge, Structural, Ornamental and Reinforcing Iron Workers",
    "exhibits": [
     "MAPICA-SA4P7-1-001"
    ]
-  },
-  {
-   "title": "Ironworker Apprenticeship — Welding 1",
-   "why": "no signal",
-   "issuer": "International Association of Bridge, Structural, Ornamental and Reinforcing Iron Workers",
-   "exhibits": [
-    "MAPCXA-IWI-1-001"
-   ],
-   "suggested": "WELD",
-   "suggested_from": "title words (a suggestion, never a decision)"
   },
   {
    "title": "Ironworker Architectural 2",
@@ -2105,26 +1218,6 @@
    ]
   },
   {
-   "title": "Ironworker Structural, Architectural and Ornamental 1",
-   "why": "no signal",
-   "issuer": "International Association of Bridge, Structural, Ornamental and Reinforcing Iron Workers",
-   "exhibits": [
-    "MAPCXA-SAOI-1-001"
-   ],
-   "suggested": "HORT",
-   "suggested_from": "title words (a suggestion, never a decision)"
-  },
-  {
-   "title": "Ironworker Welding 3",
-   "why": "no signal",
-   "issuer": "International Association of Bridge, Structural, Ornamental and Reinforcing Iron Workers",
-   "exhibits": [
-    "MAPCXA-IWI1-1-001"
-   ],
-   "suggested": "WELD",
-   "suggested_from": "title words (a suggestion, never a decision)"
-  },
-  {
    "title": "Journal of Arts and Literature",
    "why": "courses split",
    "issuer": "California Community Colleges",
@@ -2136,19 +1229,6 @@
     "COMM": 1,
     "ENGL": 1
    }
-  },
-  {
-   "title": "Journeyman Certificate- Apprenticeship Carpentry, Millwrighting",
-   "why": "no signal",
-   "issuer": "Southwest Carpenter And Affiliated Trade J.A.T.C.",
-   "exhibits": [
-    "MAPICA-ACMA-1-001",
-    "MAPICA-ACMC-1-001",
-    "MAPICA-JCAC1-1-001",
-    "MAPICA-JCAC2-1-001"
-   ],
-   "suggested": "CARP",
-   "suggested_from": "title words (a suggestion, never a decision)"
   },
   {
    "title": "Landscape Design: Perspective Sketching",
@@ -2229,14 +1309,6 @@
    ]
   },
   {
-   "title": "Mechanical Plans Examiner",
-   "why": "no signal",
-   "issuer": "International Code Council (ICC)",
-   "exhibits": [
-    "MAPICI-MPE-1-001"
-   ]
-  },
-  {
    "title": "Mechatronics 1",
    "why": "no signal",
    "issuer": "Colton-Redlands-Yucaipa ROP",
@@ -2253,14 +1325,6 @@
    ]
   },
   {
-   "title": "Medical Assisting Practicum",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPICI-M3MA-1-001"
-   ]
-  },
-  {
    "title": "Metal Building Erection 1 / Foreman Training",
    "why": "no signal",
    "issuer": "International Association of Bridge, Structural, Ornamental and Reinforcing Iron Workers",
@@ -2269,37 +1333,12 @@
    ]
   },
   {
-   "title": "Modern Art History",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCXS-EFA7-1-001"
-   ]
-  },
-  {
-   "title": "Museum & Gallery Techniques",
+   "title": "Museum and Gallery Techniques",
    "why": "no signal",
    "issuer": "California Community Colleges",
    "exhibits": [
     "MAPCXN-NFA6-1-001",
     "MAPCXS-PA6-1-001"
-   ]
-  },
-  {
-   "title": "Musical Theater Workshop 1",
-   "why": "subject not in the Common Subjects Reference",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCXS-T2-M-1-001"
-   ],
-   "discipline_not_held": "Theater Arts"
-  },
-  {
-   "title": "NATE Ground Source Heat Pump Loop Installer",
-   "why": "no signal",
-   "issuer": "North American Technician Excellence (NATE)",
-   "exhibits": [
-    "MAPICI-NGSH-1-001"
    ]
   },
   {
@@ -2311,43 +1350,11 @@
    ]
   },
   {
-   "title": "NCCER Certification (unspecified)",
-   "why": "no signal",
-   "issuer": "National Center for Construction Education and Research (NCCER)",
-   "exhibits": [
-    "MAPICI-NCFC-1-001"
-   ]
-  },
-  {
    "title": "NCCER Commercial Carpenter Journey Level",
    "why": "no signal",
    "issuer": "NCCER",
    "exhibits": [
     "MAPICI-NCCJ-1-001"
-   ]
-  },
-  {
-   "title": "NCCER Commercial Electrician Level 1",
-   "why": "no signal",
-   "issuer": "NCCER",
-   "exhibits": [
-    "MAPICI-NCEL-1-001"
-   ]
-  },
-  {
-   "title": "NCCER Commercial Electrician Level 2",
-   "why": "no signal",
-   "issuer": "NCCER",
-   "exhibits": [
-    "MAPICI-NCEL1-1-001"
-   ]
-  },
-  {
-   "title": "NCCER Commercial Electrician Level 3",
-   "why": "no signal",
-   "issuer": "NCCER",
-   "exhibits": [
-    "MAPICI-NCEL2-1-001"
    ]
   },
   {
@@ -2415,23 +1422,6 @@
    ]
   },
   {
-   "title": "Nursing Process Advanced Medical-Surgical",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPPRA-N2PA-1-001"
-   ]
-  },
-  {
-   "title": "OSHA Safety Training",
-   "why": "no signal",
-   "issuer": "U.S. Occupational Safety and Health Administration (OSHA)",
-   "exhibits": [
-    "MAPICI-C1IC-1-001",
-    "MAPICI-OC1-1-001"
-   ]
-  },
-  {
    "title": "Occupational Safety and Health Administration (OSHA) Standards for General Industry",
    "why": "no signal",
    "issuer": "Lake Elsinore Unified School District",
@@ -2456,34 +1446,6 @@
    "exhibits": [
     "MAPCxS-OAAL-1-001"
    ]
-  },
-  {
-   "title": "PC Operating Systems",
-   "why": "courses split",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCXN-POS-1-001",
-    "MAPPRA-POS(-1-001"
-   ],
-   "votes": {
-    "COMP": 1,
-    "ITIS": 1
-   },
-   "suggested": "UASY",
-   "suggested_from": "title words (a suggestion, never a decision)"
-  },
-  {
-   "title": "Personal Training",
-   "why": "courses split",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCXS-EFK6-1-001",
-    "MAPICI-H3PT-1-001"
-   ],
-   "votes": {
-    "HLTH": 1,
-    "KINE": 1
-   }
   },
   {
    "title": "Pest Control Adviser (PCA) License",
@@ -2521,30 +1483,6 @@
    "issuer": "California Community Colleges",
    "exhibits": [
     "MAPPRS-P2-1-001"
-   ]
-  },
-  {
-   "title": "Photoshop Advanced",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCXS-G3AP1-1-001"
-   ]
-  },
-  {
-   "title": "Photoshop for Photographers",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPPRS-P6-1-001"
-   ]
-  },
-  {
-   "title": "Portrait Photography",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCBEN-PP-1-001"
    ]
   },
   {
@@ -2596,14 +1534,6 @@
    ]
   },
   {
-   "title": "Programmable Logic Controllers Advanced",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCXS-E0AP-1-001"
-   ]
-  },
-  {
    "title": "Public Health Career Experience Internship",
    "why": "no signal",
    "issuer": "California Community Colleges",
@@ -2640,32 +1570,6 @@
    ]
   },
   {
-   "title": "Red Hat Linux Administration I",
-   "why": "courses split",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPICI-ITEF8-1-001",
-    "MAPICI-ITEF9-1-001"
-   ],
-   "votes": {
-    "COMP": 1,
-    "ITIS": 1
-   }
-  },
-  {
-   "title": "Red Hat Linux System Administration 2",
-   "why": "courses split",
-   "issuer": "",
-   "exhibits": [
-    "MAPICI-ITEF10-1-001",
-    "MAPICI-ITEF11-1-001"
-   ],
-   "votes": {
-    "ITIS": 1,
-    "COMP": 1
-   }
-  },
-  {
    "title": "Refrigerant Usage Certification and R-410A Safety",
    "why": "no signal",
    "issuer": "California Community Colleges",
@@ -2674,7 +1578,7 @@
    ]
   },
   {
-   "title": "Remote Sensing & Digital Image Processing",
+   "title": "Remote Sensing and Digital Image Processing",
    "why": "no signal",
    "issuer": "California Community Colleges",
    "exhibits": [
@@ -2682,24 +1586,6 @@
    ],
    "suggested": "MAKR",
    "suggested_from": "title words (a suggestion, never a decision)"
-  },
-  {
-   "title": "Research Methods & Statistics in Criminal Justice",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCXS-AJ3--1-001"
-   ],
-   "suggested": "CRIM",
-   "suggested_from": "title words (a suggestion, never a decision)"
-  },
-  {
-   "title": "Residential Building Inspector",
-   "why": "no signal",
-   "issuer": "International Code Council",
-   "exhibits": [
-    "MAPICI-RBI-1-001"
-   ]
   },
   {
    "title": "Residential Construction 1",
@@ -2716,32 +1602,6 @@
    "exhibits": [
     "MAPCXH-RC2-1-001"
    ]
-  },
-  {
-   "title": "Residential Mechanical Inspector",
-   "why": "no signal",
-   "issuer": "International Code Council (ICC)",
-   "exhibits": [
-    "MAPICI-RMI-1-001"
-   ]
-  },
-  {
-   "title": "Residential Plans Examiner",
-   "why": "no signal",
-   "issuer": "International Code Council",
-   "exhibits": [
-    "MAPICI-RPE-1-001"
-   ]
-  },
-  {
-   "title": "Restaurant Math",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCXS-C0RM-1-001"
-   ],
-   "suggested": "RMGT",
-   "suggested_from": "title words (a suggestion, never a decision)"
   },
   {
    "title": "Resume Review (Work Experience)",
@@ -2802,53 +1662,11 @@
    ]
   },
   {
-   "title": "Small Engine Repair and Maintenance",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCXS-ASER-1-001"
-   ],
-   "suggested": "SMEN",
-   "suggested_from": "title words (a suggestion, never a decision)"
-  },
-  {
-   "title": "Social Work and Human Services Seminar",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCXA-SW&H1-1-001"
-   ]
-  },
-  {
-   "title": "Solidworks Advanced Solid Modeling",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPPRA-SASM-1-001"
-   ]
-  },
-  {
-   "title": "Solidworks Intermediate Solid Modeling",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPPRA-SISM-1-001"
-   ]
-  },
-  {
    "title": "Sprinkler Fitter Apprenticeship",
    "why": "no signal",
    "issuer": "United Association (UA)",
    "exhibits": [
     "MAPCXA-SFA-1-001"
-   ]
-  },
-  {
-   "title": "Studio Photography Techniques 1",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPPRS-P73-1-001"
    ]
   },
   {
@@ -2866,18 +1684,6 @@
    "exhibits": [
     "MAPPRS-CTT3-1-001"
    ]
-  },
-  {
-   "title": "Theatre Arts",
-   "why": "subject not in the Common Subjects Reference",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPPRA-TAPR-1-001",
-    "MAPPRN-CCTA-1-001"
-   ],
-   "discipline_not_held": "Theater Arts",
-   "suggested": "THTR",
-   "suggested_from": "title words (a suggestion, never a decision)"
   },
   {
    "title": "Transportation Management",
@@ -3024,25 +1830,6 @@
    "exhibits": []
   },
   {
-   "title": "UA Plumbers and Pipefitters Apprenticeship — Journeyperson",
-   "why": "courses split",
-   "issuer": "United Association (UA)",
-   "exhibits": [
-    "MAPICA-PPJ-1-001",
-    "MAPICA-UL4P3-1-001",
-    "MAPICA-UL6P-1-001"
-   ],
-   "votes": {
-    "STMF": 4,
-    "PLMB": 22,
-    "WEXP": 2,
-    "HVAC": 24,
-    "AUTB": 1
-   },
-   "suggested": "PLMB",
-   "suggested_from": "title words (a suggestion, never a decision)"
-  },
-  {
    "title": "Understanding Street and Prison Gangs",
    "why": "no signal",
    "issuer": "California Community Colleges",
@@ -3077,14 +1864,6 @@
    "suggested_from": "title words (a suggestion, never a decision)"
   },
   {
-   "title": "Ventilation and Air Conditioning Systems",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCXS-IH-V-1-001"
-   ]
-  },
-  {
    "title": "Veterinary Physiology, Anatomy, and Terminology",
    "why": "no signal",
    "issuer": "California Community Colleges",
@@ -3092,42 +1871,6 @@
     "MAPCXH-AVPA-1-001"
    ],
    "suggested": "VETT",
-   "suggested_from": "title words (a suggestion, never a decision)"
-  },
-  {
-   "title": "Video Game Development",
-   "why": "no signal",
-   "issuer": "Riverside Unified School District (RUSD)",
-   "exhibits": [
-    "MAPCxH-VGDH-1-001"
-   ]
-  },
-  {
-   "title": "Video Gaming 1 / Computer Programming and Game Design",
-   "why": "no signal",
-   "issuer": "Moreno Valley Unified School District (MVUSD)",
-   "exhibits": [
-    "MAPCxH-VG1P-1-001"
-   ]
-  },
-  {
-   "title": "Wall Forming",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPICA-CCFC-1-001"
-   ],
-   "suggested": "CARP",
-   "suggested_from": "title words (a suggestion, never a decision)"
-  },
-  {
-   "title": "Water Resources and Conservation",
-   "why": "no signal",
-   "issuer": "Sonoma-Marin Saving Water Partnership (QWEL)",
-   "exhibits": [
-    "MAPICI-QWEL-1-001"
-   ],
-   "suggested": "ENVR",
    "suggested_from": "title words (a suggestion, never a decision)"
   },
   {
@@ -3159,28 +1902,12 @@
    ]
   },
   {
-   "title": "Wildland Fire Technology",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPICI-WFT-1-001"
-   ]
-  },
-  {
    "title": "Work Experience",
    "why": "no signal",
    "issuer": "California Community Colleges",
    "exhibits": [
     "MAPICA-F1WE-1-001",
     "MAPOH-WEHS-1-001"
-   ]
-  },
-  {
-   "title": "Work Experience Education",
-   "why": "no signal",
-   "issuer": "California Community Colleges",
-   "exhibits": [
-    "MAPCXA-SW&H-1-001"
    ]
   }
  ]
