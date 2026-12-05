@@ -34,12 +34,23 @@ env = {"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": 
 os.environ.update(env)
 check(q.main(["x", "acquire", "run A"]) == 0 and q.read()[0] == "held", "acquire takes a free lock")
 check(q.main(["x", "acquire", "run B"]) == 3, "a second run within 90 minutes ends with exit 3")
+q.main(["x", "release", "run B"])
+check(q.read()[0] == "held" and q.read()[2] == "run A", "a run that lost the lock cannot release it: A still holds it")
+stale_tip = q.tip()
+q.write("held", "run A2", datetime.datetime.now(datetime.timezone.utc))
+try:
+    q.write("held", "run Z", datetime.datetime.now(datetime.timezone.utc), lease=stale_tip)
+    raced = False
+except subprocess.CalledProcessError:
+    raced = True
+check(raced and q.read()[2] == "run A2", "a take on a tip that moved since the read is rejected (force-with-lease)")
 q.write("held", "run A", datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=2))
 check(q.main(["x", "acquire", "run C"]) == 0 and q.read()[2] == "run C", "a 2-hour-old lock is taken over")
 check(q.main(["x", "release", "run C"]) == 0 and q.read()[0] == "released", "release marks the lock released")
 check(q.main(["x", "acquire", "run D"]) == 0, "after release the next run takes it")
 doc = open(os.path.join(ROOT, "docs", "reference", "scheduled_sessions.md"), encoding="utf-8").read()
-check("scripts/queue_lock.py acquire" in doc and "scripts/queue_lock.py release" in doc and "approval prompt" in doc,
+check("scripts/queue_lock.py acquire" in doc and "scripts/queue_lock.py release" in doc and "approval prompt" in doc
+      and "exit 3 never runs release" in doc and '<session name> <start time>"' not in doc,
       "scheduled_sessions.md carries step 0: acquire first, release last, never wait on an approval prompt")
 print("queue_lock_test: %s" % ("%d failed" % len(fails) if fails else "all passed"))
 sys.exit(1 if fails else 0)
