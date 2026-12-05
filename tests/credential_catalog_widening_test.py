@@ -229,6 +229,15 @@ class Exams(unittest.TestCase):
             self.assertIn(name, (self.rows[name].get("map") or {}).get("titles", []), name)
             self.assertEqual(self.links[name]["certs"], [self.rows[name]["id"]], name)
 
+    def test_a_renamed_cert_name_still_resolves(self):
+        """The failure this guards (COBIx on #4211): the catalog rebuild moved two MAP-sourced rows to their renamed
+        titles and the hand table's cert-name side, matched exactly, left both links with no cert."""
+        for title in ("Cisco Networking Academy: Networking Essentials",
+                      "Microsoft Certified Solutions Associate (MCSA): Windows Server"):
+            link = self.links[_NOW(title)]
+            self.assertEqual(len(link["certs"]), 1, title)
+            self.assertFalse(link.get("unresolved"), title)
+
     def test_two_exams_any_and_no_exam_unresolved(self):
         two = self.links["AP English Literature and Composition or AP English Language and Composition"]
         self.assertEqual((two["rule"], len(two["certs"])), ("any", 2))

@@ -371,7 +371,9 @@ def build():
                 issuer = FAA_ISSUER if key in FAA else next(v for v in VENDOR_ISSUERS if key.startswith(v))
             ids, unresolved = [], []
             for name in wanted:
-                c = vendor.get((issuer, name))
+                # The cert-name side is a MAP title too where the catalog row came from MAP: a ruled rename moves
+                # the row's name with the title (S776: "... — Networking Essentials" to "...: Networking Essentials").
+                c = vendor.get((issuer, name)) or vendor.get((issuer, now(name)))
                 if c:
                     certs[c["id"]] = {"code": None, "name": c["name"], "catalog_name": c["name"],
                                       "issuer": HAND[issuer][0][-1] if issuer in HAND else issuer,
