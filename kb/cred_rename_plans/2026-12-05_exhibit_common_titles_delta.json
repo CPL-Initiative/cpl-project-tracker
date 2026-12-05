@@ -1,0 +1,39 @@
+{
+ "_about": "A frozen plan of the common exhibit title changes Sam settled on 2026-12-05 (Exhibits delta, note 1 of 3), read by kb/ruled_renames.py in the rename dry run and the apply (cred-rename-apply.yml, only_plan=exhibit-common-titles-2026-12-05). Built by kb/_build_exhibit_common_titles_delta_plan.py from kb/reference/exhibits_production_2026-12-04/title_changes.csv and kb/reference/exhibits_production_2026-12-05/title_changes.csv; append-only. Nothing here writes kb_curation.",
+ "plan_id": "exhibit-common-titles-2026-12-05",
+ "ruling": "Sam Lee marked OK on 317 items on 2026-12-05 in his round 5 workbook (saved 8:24 AM PT, after asking the Exhibits bot at 8:23 AM PT to read his OK column). Ten of them change a title: eight capitalization fixes, one brand spelling (SolidWorks) and one edited near-duplicate title (Programming Concepts and Methodology (C++)). Source files: Exhibits production-2026-12-05.",
+ "decided_by": "Sam Lee (marked OK in his round 5 workbook)",
+ "decided_at": "2026-12-05T16:24:00Z",
+ "entries": [
+  {
+   "old": "Certified SOLIDWORKS Associate (CSWA)",
+   "new": "Certified SolidWorks Associate (CSWA)",
+   "kind": "rename",
+   "why": "Sam edit, new row G0611 (Exhibits production filing, 2026-12-05)"
+  },
+  {
+   "old": "Investigative report writing for public safety personnel",
+   "new": "Investigative Report Writing for Public Safety Personnel",
+   "kind": "rename",
+   "why": "Sam edit, reworded G0808, G1694, G2299, G2300, G1695, G2301 (Exhibits production filing, 2026-12-05)"
+  },
+  {
+   "old": "Programming Concepts and Methodology 1 (C++)",
+   "new": "Programming Concepts and Methodology (C++)",
+   "kind": "rename",
+   "why": "Sam edit, new row G2247 (Exhibits production filing, 2026-12-05)"
+  },
+  {
+   "old": "Remote Pilot Ground School for small Unmanned Aircraft Systems (sUAS)",
+   "new": "Remote Pilot Ground School for Small Unmanned Aircraft Systems (sUAS)",
+   "kind": "rename",
+   "why": "Sam edit, new row G2297 (Exhibits production filing, 2026-12-05)"
+  },
+  {
+   "old": "United States History since 1865",
+   "new": "United States History Since 1865",
+   "kind": "rename",
+   "why": "Sam edit, new row G2560 (Exhibits production filing, 2026-12-05)"
+  }
+ ]
+}

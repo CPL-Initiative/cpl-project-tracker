@@ -70,8 +70,9 @@ NEWS = {n for _, n in EXPECT}
 # ── 1. the frozen plan ──────────────────────────────────────────────────────────────────────────────────
 plans = ruled_renames.load()
 ids = [p["plan_id"] for p in plans]
-check("the committed ruled plans are exactly Sheet 181's, the two standards plans, the slash-to-and plan and the exhibit common titles plan",
-      sorted(ids) == sorted(["sheet181-2026-11-12", PLAN1, PLAN_ID, "slash-to-and-2026-11-18", "exhibit-common-titles-2026-12-04"]), ids)
+check("the committed ruled plans are exactly Sheet 181's, the two standards plans, the slash-to-and plan and the two exhibit common titles plans",
+      sorted(ids) == sorted(["sheet181-2026-11-12", PLAN1, PLAN_ID, "slash-to-and-2026-11-18", "exhibit-common-titles-2026-12-04",
+                       "exhibit-common-titles-2026-12-05"]), ids)
 plan = next(p for p in plans if p["plan_id"] == PLAN_ID)
 plan1 = next(p for p in plans if p["plan_id"] == PLAN1)
 check("the plan names Sam's saves, ruling A's principle and its memory row, and who carried it out",
