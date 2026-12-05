@@ -163,8 +163,8 @@
       // and the row count drops by one without hiding the figure — and hiding
       // it was the alternative, which the 2026-09-04 note rules out: the stamp
       // says how fresh the numbers are, and that is data a reader acts on.
-      // It still wraps on its own below the breakpoint, because the cluster is
-      // flex-wrap:wrap and it is last.
+      // It drops to its own line below the breakpoint, because the cluster is
+      // flex-wrap:wrap and it is last; the 760px query lets its text wrap too.
       ".cobi-utility .last-updated{order:9;font-size:.7rem!important;",
       "color:var(--text-muted,#5C5C55)!important;margin:0!important;font-weight:400;white-space:nowrap;}",
       // ── About popover ──
