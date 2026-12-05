@@ -211,6 +211,8 @@
       "@media (max-width:760px){.header{grid-template-columns:minmax(0,1fr);}",
       ".cobi-brand{grid-column:1;justify-self:stretch;}",
       ".cobi-utility{grid-column:1;justify-self:stretch;justify-content:flex-start;}",
+      // The stamp wraps here: nowrap ran it 13px past a 320px viewport (S775, `npm run a11y -- commons-data`).
+      ".cobi-utility .last-updated{white-space:normal;min-width:0;}",
       ".header h1{font-size:1.35rem;}}",
       // ── the live-session banner (DR-26) ──
       // A strip above the header, not inside it: the header is a three-column
