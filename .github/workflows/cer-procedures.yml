@@ -51,6 +51,12 @@ on:
         default: "on"
         type: choice
         options: ["on", "preview", "off"]
+      cip_fill:
+        description: "The Exhibits production filing's common exhibit CIP (kb/_exhibit_cip_fill.py, note 3 of 3): on writes the 19 new cip_override rows under exhibit-cip-s776@bot; preview lists them against a fresh read and writes no row; off (the nightly) skips the step"
+        required: true
+        default: "preview"
+        type: choice
+        options: ["on", "preview", "off"]
 
 concurrency:
   group: cer-procedures-${{ github.ref }}
@@ -130,6 +136,28 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
+      # The Exhibits production filing, note 3 of 3 (Sam, 2026-12-04 5:03 PM PT): the 19 common exhibits the Exhibits
+      # proposal set a CIP sector for at 80+ store it as cip_override beside subj_override. A one-time load: off on the
+      # schedule, preview by default on a dispatch, on only when a dispatch asks. Never an existing CIP, never TOP.
+      # Receipt with before-images under kb/exhibit_cip_out/saved/ before the INSERT; `python3 kb/_exhibit_cip_fill.py
+      # --undo` takes the cohort back. continue-on-error, as the subject fill above.
+      - name: Store the filing's common exhibit CIP
+        if: ${{ (inputs.cip_fill || 'off') != 'off' }}
+        continue-on-error: true
+        env:
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          CIP_FILL: ${{ inputs.cip_fill || 'off' }}
+        run: |
+          set -euo pipefail
+          case "$CIP_FILL" in on|preview) ;; *) echo "cip_fill must be on, preview or off"; exit 1;; esac
+          python3 kb/_exhibit_cip_fill.py --save "$CIP_FILL" | tee exhibit_cip_fill.log
+          {
+            echo "### Exhibit CIP (filing note 3) — $(date -u +%Y-%m-%d)"
+            echo '```'
+            cat exhibit_cip_fill.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
       # The Exhibits tab's Review queue reads this run's held titles (kb/_build_exhibits_review.py). --live reads
       # the saved title assignments with the public anon key the tab uses, since this run syncs no overlay; a card
       # decided since the daily's sync stays decided (#3223, S649). No secret: the builder writes no row.
@@ -186,6 +214,7 @@ jobs:
           git add kb/status/commons.json 2>/dev/null || true
           git add kb/status/commons_history.json 2>/dev/null || true
           git add kb/exhibit_subject_out 2>/dev/null || true
+          git add kb/exhibit_cip_out 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0

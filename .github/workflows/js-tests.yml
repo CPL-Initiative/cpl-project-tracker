@@ -3020,6 +3020,11 @@ jobs:
       - name: Exhibit subject fill (rungs, hold, receipt, undo)
         if: matrix.shard == 3
         run: python3 tests/exhibit_subject_fill_test.py
+      # The Exhibits production filing, note 3 of 3 (Sam, 2026-12-04): exactly the 19 "Exhibits 80+" rows store a
+      # CIP sector; never an existing CIP, a TOP or a " | " title; receipt before the write, undo by the cohort.
+      - name: Exhibit CIP fill (the 19, skips, receipt, undo)
+        if: matrix.shard == 3
+        run: python3 tests/exhibit_cip_fill_test.py
       # The course outcomes load (S374): one row per college the outline names, the
       # fingerprint checked, a receipt that rolls back, and the insert-only function
       # as the only write. Pure-stdlib python.

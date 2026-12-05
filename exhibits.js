@@ -102,6 +102,11 @@
   var FIELD_CRED_TRAINER = "training_agency_override";
   var FIELD_CRED_SITES = "training_sites_override";
   var FIELD_CRED_SUBJ = "subj_override";       // the Common SUBJ the Catalog's editor or the subject fill stored
+  // The CIP sector(s) a stored filing set, beside subj_override (Exhibits production filing, note 3 of 3, Sam
+  // 2026-12-04 5:03 PM PT; kb/_exhibit_cip_fill.py): two-digit codes joined by "; ", and the words that say where
+  // they came from. Read before the sector kb/exhibits_adoption.json derives; a hint, never a gate or a filter.
+  var FIELD_CRED_CIP = "cip_override";
+  var FIELD_CRED_CIP_SOURCE = "cip_source";
   // The List view (Sam, 2026-11-01): a title edited there saves the rename field the reference already reads
   // (credential_reference.js: display-only until the daily dry-run projects it and the reviewed apply re-keys).
   var FIELD_CRED_TITLE = "unified_title_override";
@@ -3496,7 +3501,7 @@
     var PAGE = 1000, key = anonKey();
     var url = SUPABASE_URL + "/rest/v1/kb_curation?select=course_id,field,value,reviewed_at,{who}"
       + "&course_id=like." + encodeURIComponent(CRED_PREFIX) + "%25"
-      + "&field=in.(" + [FIELD_CRED_ISSUER, FIELD_CRED_TRAINER, FIELD_CRED_SITES, FIELD_CRED_TITLE, FIELD_LIST_FLAG, FIELD_LIST_GROUP, FIELD_MERGE_CONFIRM, FIELD_FOLD_RESOLUTION, FIELD_CRED_SUBJ, FIELD_REVIEWED_MARKER, FIELD_CRED_FAMILY].join(",") + ")"
+      + "&field=in.(" + [FIELD_CRED_ISSUER, FIELD_CRED_TRAINER, FIELD_CRED_SITES, FIELD_CRED_TITLE, FIELD_LIST_FLAG, FIELD_LIST_GROUP, FIELD_MERGE_CONFIRM, FIELD_FOLD_RESOLUTION, FIELD_CRED_SUBJ, FIELD_REVIEWED_MARKER, FIELD_CRED_CIP, FIELD_CRED_CIP_SOURCE, FIELD_CRED_FAMILY].join(",") + ")"
       + "&order=course_id.asc,field.asc";
     var out = [], st = { W: curationWho() };
     function page(from) {
@@ -3521,6 +3526,8 @@
         else if (row.field === FIELD_MERGE_CONFIRM) o.merge = row.value || "";
         else if (row.field === FIELD_CRED_SUBJ) o.subj = row.value || "";
         else if (row.field === FIELD_CRED_FAMILY) o.family = row.value || "";
+        else if (row.field === FIELD_CRED_CIP) o.cip = row.value || "";
+        else if (row.field === FIELD_CRED_CIP_SOURCE) o.cipSource = row.value || "";
         liveStamp(o, row.field, row.value, row.reviewer_email, row.reviewed_at);
       });
       resolveFoldIssuers(m);
@@ -4309,12 +4316,20 @@
     rest.sort(function (a, b) { return counts[b] - counts[a] || order.indexOf(a) - order.indexOf(b); });
     return [best].concat(rest).join(", ");
   }
+  /* The CIP family: a stored cip_override on _CREDENTIAL_REVIEW::<title> first (sector codes joined by "; ", each
+     named from cip_sectors), else the sector kb/exhibits_adoption.json derives from TOP. */
   function listCip(r) {
+    var names = (state.cs.adopt && state.cs.adopt.cip_sectors) || {};
+    var stored = String(((state.cs.overlay || {})[r.ut] || {}).cip || "").trim();
+    if (stored) {
+      return stored.split(/\s*;\s*/).filter(Boolean).map(function (c) { return c + (names[c] ? " " + names[c] : ""); }).join("; ");
+    }
     var ad = credAdopt(r);
     if (!ad || !ad.s) return "";
-    var name = ((state.cs.adopt && state.cs.adopt.cip_sectors) || {})[ad.s];
+    var name = names[ad.s];
     return ad.s + (name ? " " + name : "");
   }
+  function listCipStored(r) { return String(((state.cs.overlay || {})[r.ut] || {}).cip || "").trim() !== ""; }
   function listTitle(r) {
     var o = state.cs.overlay[r.ut] || {};
     return o.title ? o.title : credName(r);
@@ -4805,7 +4820,7 @@
       if (name === "Common SUBJ" && listSubj(r)) box.appendChild(word("Show every credential under " + listSubj(r).split(",")[0], function () { listFilterBy(listColIndex("Common SUBJ"), listSubj(r).split(",")[0]); }));
     } else if (name === "CIP family (from TOP)") {
       if (!listCip(r)) line("No CIP family read.");
-      else { line("Read from TOP, so a hint, never a determination."); box.appendChild(word("Show every credential in " + listCip(r), function () { listFilterBy(listColIndex("CIP family (from TOP)"), listCip(r)); })); }
+      else { line(listCipStored(r) ? "Stored" + (((state.cs.overlay || {})[r.ut] || {}).cipSource ? " (" + state.cs.overlay[r.ut].cipSource + ")" : "") + ", so a hint, never a determination." : "Read from TOP, so a hint, never a determination."); box.appendChild(word("Show every credential in " + listCip(r), function () { listFilterBy(listColIndex("CIP family (from TOP)"), listCip(r)); })); }
     } else if (name === "Colleges") {
       var a = ad.a || {}, c = ad.c || {};
       if (Object.keys(a).length) {
