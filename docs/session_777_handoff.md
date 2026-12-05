@@ -202,3 +202,50 @@ Mode: single (0 programs due, 12 outline colleges due, 3 open PRs). Serving mode
 configured: Fable 5.2. Cost: model estimate not measured + $0 paid reads; 06:13-08:20 UTC. Collected: 0/0 rows; outline
 rows 0. Substantive PRs merged: 1 (#4211; #4210 and #4212 were S776's, already cleared). Waiting on COBIx: this
 section's PR. Hunt rows added: 2 (1 rewritten).
+
+### The 09:12Z firing (S776n)
+
+S776n was no longer live (its last PR merged at 08:22Z, no run in flight), so this firing adds to the section above.
+Today (UTC) already had a successful `daily-dashboard.yml` run (47472581580), so none was dispatched.
+
+**Mode: one session.** Work due at the start: 0 programs due for a read, 0 found pages, the lookup's colleges not
+counted, 1 outline host ready for a full read (Reedley, 722 pages, held: its trial was tonight's run on that host),
+1 open PR. No two lanes had 25 programs due and no host with 400 pages could take a run tonight.
+
+**#4213 (Reedley's index and trial) is out of draft, cleared and green.** COBIx cleared b97d5203 at 06:52Z; the PR
+conflicted with `main` on `kb/course_outcomes/.run`, so CI had not run. One merge of `main` keeping the PR's four
+lines (28e1eefc, COBIx's note 1); `test` passed; the merge commit started no outline read (the gate skipped). Ready
+comment posted on 28e1eefc; the merge workflow lands it. The full read (parts=2) is the next nightly's, on a new branch.
+
+**The RCCD gap has its cause; no reread is owed** (`f-rccd-outline-gap-is-sister-college-rows-s776n`, live read
+09:40Z). Of the courses the live count shows without SLOs, Moreno Valley 357 of 393, Norco 311 of 335 and Riverside
+City 31 of 108 were read with SLOs by both complete reads and are loaded at a sister college: the district outline
+prints where a course is offered, and `colleges_for()` in `kb/_course_outcomes_load.py` files a row only there (ART 15
+at Riverside City, named by Moreno Valley's Active programs in COCI). The other 137 hold SLOs at no RCCD college: 94
+are not in index 38313849383 (HIS 16, MAT 1A, ECO 7, where the index holds HIST and MATH), and 43 are indexed but no
+loaded program record names them, so no read asked (Riverside City's BAK 65, MATH 801). The build item is in the hunt
+row: the helper counts a sister-college course apart from the gap, the 43 join the wanted list, the 94 take an alias
+or a verdict. Whether a college's count should take a sister college's SLOs for a course its programs name is a
+display call for the Commons build session; nothing was loaded or changed.
+
+**Reedley's 26 wanted codes with no outline (COBIx's note 2), first sort**, in `hunt-courses-reedley-index-run`: four
+are the index's course in another printed form (ANTHRO 2, BIOLOGY 20, BIOLOGY 22, SOCIC 1000); five drop a V or carry
+a renamed subject (IS 19V, SURV 19V, WLF 19V, NR 19V, NR 36), to confirm by title; seven predate common course
+numbering or a rename (ENGL 1B, 1BH, 2, 2H, MATH 5A, 5B, ART 2); ten have no Active outline in the index.
+
+**Not reached:** Santiago Canyon's eLumen guest trial (tonight's one preparation run was Reedley's), the
+lookup-takes-the-pin PR (recheck 2026-12-08), rereads by district, steps 6 to 10, items 1b and 3 to 7 above.
+
+| Hunt row | What changed | Owner | Recheck |
+|---|---|---|---|
+| `hunt-courses-rccd-gap-after-two-complete-reads` (rewritten) | Cause recorded; helper and wanted-list build item | Sky (Programs) | 2026-12-09 |
+| `hunt-courses-reedley-index-run` (added to) | The 26 codes sorted; #4213 out of draft | The CPL queue (nightly) | 2026-12-06 |
+
+**Counts (live, 10:29Z):** `program_requirement_records` 19,267; `course_outcomes` 90,193. Neither moved this firing.
+
+**Light checkpoint.** Done: the docs lint, this subsection, one `cpl_memory` row, the two hunt rows, the vault note.
+Skipped: lane files (no lane's state changed), INDEX, the To-Do feed, lessons.
+
+**Let go.** This firing held no subscription, check-in or artifact watch.
+
+Mode: single (0 programs due, 0 found pages, 1 outline host held to one run a night, 1 open PR). Serving model: not measured: no get_session; configured: Fable 5.2, medium. Cost: ~$12 + $0 paid reads; 09:12-10:45 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: none (#4213 @ 28e1eefc is cleared; the merge workflow holds it). Hunt rows added: 0 (2 rewritten).
