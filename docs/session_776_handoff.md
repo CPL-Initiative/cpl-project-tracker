@@ -66,6 +66,8 @@ seeds, 160 to 158), #4203 (comment-only, COBIx's note 2 on #4201). #4189 and #41
    signal; no issuer family fits UA, DANTES/DSST, NCCER or IBO). Optional: a per-run ceiling and a per-receipt undo.
 2. **See #4202 and #4203 through.** Once #4202 merges, `common-subjects-reference` NEXT (1) is closed; its (2), the
    code-only titles with no recorded print form (Barstow ARTS, San Jose City ART, DANCE, MUSIC), is a person's.
+   COBIx's note 3 on #4202: Marin `H ED` (2 credit courses) stays `not_in_catalog` with a generated title, and no hunt
+   row names it now; the catalog prints only `HED`. A small follow-up gives it a hunt row or the catalog's title.
 3. **`repo-size` NEXT 2 (recheck 2026-12-11):** move the videos, audio and `exports/unified_courses.xlsx` out of the
    tree, then `history-rewrite.yml` dry-run, then the rewrite on a quiet night with no PRs open.
 4. **`commons`:** Butte's report-ID probe through `kb/course_outline_index/.run`; the migration runner's backup check;
