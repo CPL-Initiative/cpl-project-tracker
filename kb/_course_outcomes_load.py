@@ -396,6 +396,29 @@ def colleges_for(host: str, row: dict, names: dict) -> list[str]:
     return named
 
 
+# One district, one course record (chatbox/build_program_courses.py: the Riverside district's programs list their
+# sister colleges' courses, and coci_program_courses.course_college names the owner). An integrated outline that
+# prints its colleges under College: was kept for those colleges alone, so a Moreno Valley or Norco program that
+# lists a Riverside City course showed no outcomes for it: on 2026-12-05, 717 of the district's 836 Active-program
+# courses without SLOs had them on file at the sister college (S776n). The same outline now also loads for each
+# college whose loaded program records name the course, under SISTER_LISTED and SISTER_CONFIDENCE (Sam, 2026-12-01,
+# "Load, don't hold": a flag and a 0-100 confidence, so one filter on the flag removes the batch). A college whose
+# records do not name the course still gets no row.
+SISTER_LISTED = "listed_by_sister_college"
+# The text is the district outline's own, as printed; the one doubt is that the outline names another college.
+SISTER_CONFIDENCE = 90
+
+
+def sister_listed(host: str, row: dict, names: dict) -> list[str]:
+    """The colleges whose loaded records name a course its integrated outline prints for a sister college only."""
+    codes = OFFERED_AT.get(host) or {}
+    printed = [codes[c] for c in row.get("offered_at") or [] if c in codes]
+    if not printed:
+        return []
+    named = [names.setdefault(slug, college_of(slug)) for slug in row.get("named_by") or []]
+    return [c for c in dict.fromkeys(named) if c and c not in printed]
+
+
 def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]:
     """One row per college and course; a course whose outline printed no outcomes is
     skipped with its reason. A course read as groups (SDCCD) gives one row per group,
@@ -406,7 +429,7 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
     ROWS_IN.update(rows=0)
     LABEL_CLEANED.update(colon=0, scans=0, part=0, placeholder=0, note=0, rows=0)
 
-    def add(college, r, block, d, kind="slo"):
+    def add(college, r, block, d, kind="slo", sister=False):
         if host in LABEL_CLEAN_HOSTS:
             cleaned = label_clean(block)
             if cleaned is None:
@@ -439,6 +462,10 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
         if college_from_file(r) and not r.get("named_by"):
             flags = list(rows[-1].get("flags") or [])
             rows[-1]["flags"] = flags + ([NOT_IN_RECORDS] if NOT_IN_RECORDS not in flags else [])
+        if sister:
+            flags = list(rows[-1].get("flags") or [])
+            rows[-1].update(confidence=SISTER_CONFIDENCE,
+                            flags=flags + ([SISTER_LISTED] if SISTER_LISTED not in flags else []))
 
     def add_objectives(colleges, r, d):
         """The course objectives a page printed (Sam, 2026-11-02), one row per college beside its SLOs; a read
@@ -452,6 +479,9 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
                  "maps_to": None, "shape": "list" if len(items) > 1 else "paragraph", "fingerprint": fingerprint(items)}
         for college in colleges:
             add(college, r, block, d, kind="objective")
+        if r.get("shape") != "groups":
+            for college in sister_listed(host, r, names):
+                add(college, r, block, d, kind="objective", sister=True)
 
     for path in paths:
         d = json.load(open(path))
@@ -521,6 +551,8 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
                 raise SystemExit("%s: the filed fingerprint does not match its outcomes" % r.get("code"))
             for college in colleges_for(host, r, names):
                 add(college, r, r, d)
+            for college in sister_listed(host, r, names):
+                add(college, r, r, d, sister=True)
     return rows, skipped
 
 

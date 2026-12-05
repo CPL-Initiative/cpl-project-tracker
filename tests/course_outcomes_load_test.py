@@ -37,13 +37,42 @@ def _():
     rows, skipped = load.rows_from([TRIAL], "rccd")
     rows = [r for r in rows if r["kind"] == "slo"]
     trial = json.load(open(TRIAL))["rows"]
+    sister = [r for r in rows if load.SISTER_LISTED in (r.get("flags") or [])]
+    rows = [r for r in rows if r not in sister]
     want = sum(len(r["offered_at"]) for r in trial)
     assert len(rows) == want and not skipped, (len(rows), want, skipped)
+    assert not any(r.get("flags") or "confidence" in r for r in rows), "a row its own outline names carries no flag"
     by = {(r["college"], r["course_code"]): r for r in rows}
     cis = [r for r in trial if r["code"] == "CIS 11"][0]
     for college in ("Riverside City College", "Moreno Valley College", "Norco College"):
         assert by[(college, "CIS 11")]["outcomes"] == cis["outcomes"], college
     assert ("Moreno Valley College", "ACC 19") not in by, "ACC 19's outline names RIV and NOR only"
+    assert not [r for r in sister if r["course_code"] == "ACC 19"], "and Moreno Valley's records do not name it"
+
+
+@check("GUARD: a district course loads for the sister college whose records name it, flagged and scored: ARA 1's outline "
+       "names RIV and NOR, Moreno Valley's records list it, so Moreno Valley gets the same SLOs and objectives under "
+       "listed_by_sister_college at confidence 90; a college that neither offers nor lists a course gets no row (S776n)")
+def _():
+    rows, skipped = load.rows_from([TRIAL], "rccd")
+    trial = {r["code"]: r for r in json.load(open(TRIAL))["rows"]}
+    sister = [r for r in rows if load.SISTER_LISTED in (r.get("flags") or [])]
+    assert {(r["college"], r["course_code"], r["kind"]) for r in sister} == {
+        ("Moreno Valley College", "ARA 1", "slo"), ("Moreno Valley College", "ARA 1", "objective")}, sister
+    assert all(r["confidence"] == load.SISTER_CONFIDENCE == 90 and r["flags"] == ["listed_by_sister_college"] for r in sister)
+    slo = [r for r in sister if r["kind"] == "slo"][0]
+    own = [r for r in rows if r["course_code"] == "ARA 1" and r["kind"] == "slo" and r["college"] == "Riverside City College"][0]
+    assert slo["outcomes"] == own["outcomes"] == trial["ARA 1"]["outcomes"] and slo["fingerprint"] == own["fingerprint"]
+    assert slo["source_url"] == own["source_url"] and "flags" not in own and "confidence" not in own
+    # The control: the flag is not a misfiled one, so the row counts as loaded; and one filter removes the batch.
+    sys.path.insert(0, os.path.join(ROOT, "kb"))
+    import loaded_outranks_notes as LO
+    assert LO.counts_toward_loaded(slo["flags"]) and load.SISTER_LISTED not in LO.MISFILED_FLAGS
+    # A single-college host (no OFFERED_AT entry) and an outline that prints no college never take the flag.
+    assert load.sister_listed("foothill", {"offered_at": ["RIV"], "named_by": ["moreno_valley"]}, {}) == []
+    assert load.sister_listed("rccd", {"offered_at": [], "named_by": ["moreno_valley"]}, {}) == []
+    assert load.sister_listed("rccd", {"offered_at": ["RIV"], "named_by": ["riverside_city"]}, {}) == []
+    assert load.sister_listed("rccd", {"offered_at": ["RIV"], "named_by": ["norco", "riverside_city"]}, {}) == ["Norco College"]
 
 
 SD_TRIAL = os.path.join(ROOT, "kb", "course_outcomes", "trial_38350787486", "read.json")
@@ -69,7 +98,7 @@ def _():
 def _():
     rows, _ = load.rows_from([TRIAL], "rccd")
     trial = {r["code"]: r for r in json.load(open(TRIAL))["rows"]}
-    obj = [r for r in rows if r["kind"] == "objective"]
+    obj = [r for r in rows if r["kind"] == "objective" and load.SISTER_LISTED not in (r.get("flags") or [])]
     assert len(obj) == sum(len(r["offered_at"]) for r in trial.values() if r.get("objectives")), len(obj)
     acc = [r for r in obj if r["course_code"] == "ACC 19"]
     assert {r["college"] for r in acc} == {"Riverside City College", "Norco College"}
