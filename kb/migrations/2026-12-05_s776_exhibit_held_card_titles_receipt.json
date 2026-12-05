@@ -30,6 +30,6 @@
   }
  ],
  "order": "trigger only after cred-rename-apply.yml with only_plan=exhibit-common-titles-2026-12-04 has landed on main",
- "status": "pending: not yet in kb/migrations/.apply",
+ "status": "triggered: kb/migrations/.apply names this file (after cred-rename-apply run 47472089763 landed as 6611823f and daily-dashboard run 47472581580 as 6f77f425)",
  "verify": "select course_id, value, reviewer_email from public.kb_curation where reviewer_email = 'exhibits-production-s776@bot' and field = 'unified_title_assignment';"
 }
