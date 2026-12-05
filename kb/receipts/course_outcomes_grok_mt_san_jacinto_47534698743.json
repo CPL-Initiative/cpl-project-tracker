@@ -1,0 +1,8585 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "grok_mt_san_jacinto",
+ "load_run": "47534698743",
+ "reads": [
+  "kb/course_outcomes/grok_mt_san_jacinto/read_20261205122401_p1of1.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "posted": 1252,
+ "inserted": 1252,
+ "kept": 0,
+ "skipped": 208,
+ "skipped_rows": [
+  {
+   "course_code": "ACCT 776",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "AH 549",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "AJ 299",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "AJ 549",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "ANTH 107",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "ANTH 510",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "ART 100",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "ART 104",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "ART 104H",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "ART 115",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "ART 116",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "ART 120",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "ART 122",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "ART 170",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "ART 299",
+   "status": 200,
+   "shape": "none",
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "why": "every filed line holds no letter (a bare number)"
+  },
+  {
+   "course_code": "ART 299",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "ASTR 111",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "AUD 549",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "BIOL 100",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "BIOL 100H",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "BIOL 125",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "BIOL 125H",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "BIOL 131",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "BIOL 131H",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "CDE 125",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "CDE 125H",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "CHEM 100",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "CHEM 101",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "CHEM 101H",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "COMM 108",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "COMM 108H",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "COMM 120",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "COMM 160",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "COMM 201",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "COMM 549",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "CSCR 100",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "CSIS 211",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "CUL 700",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "CWE 549",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "DAN 123A",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "DAN 123B",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "DAN 126A",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "DAN 126B",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "DAN 201",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "DAN 214",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "DIG 110",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "DIG 181",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "DIG 299",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "DIG 549",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "ED 138",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "EMS 501",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "ENGR 121",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "ENGR 122",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "ENGR 124",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "ENGR 125",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "ENGR 155",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "ENGR 164",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "ENGR 180",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "ENGR 181",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "ENGR 182",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "ENGR 299",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ENGR 549",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "ENGR 565",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "ENGR 566",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "ENGR 567",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "ETHS 103",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "ETHS 103H",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "FIRE 107",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "FIRE 109",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "FIRE 549",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "FREN 101",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "FREN 102",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "GEOG 101",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "GEOG 102",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "GEOG 103",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "GEOG 104",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "GEOG 105",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "GEOG 106",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "GEOG 107",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "GEOG 108",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "GEOG 111",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "GEOG 549",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "GEOL 100",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "GEOL 103",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "GEOL 105",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "GEOL 106",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "GEOL 109",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "GEOL 111",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "HIST 118",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "HIST 120",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "HIST 120H",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "HIST 154",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "LEG 503",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "LEG 505",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "LEG 512",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "LEG 524",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "LEG 534",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "LEG 549",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "MA 773",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "MA 776",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "MGT 549",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "MUS 103",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "MUS 104",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "MUS 151",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "MUS 175",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "MUS 176",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "MUS 201",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "MUS 203",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "MUS 212",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "MUS 253",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "MUS 254",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "MUS 277",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "MUS 278",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "NURS 194",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "NURS 238",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "NURS 244",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "NURS 248",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PE 112",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PE 112A",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PE 113",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PE 114A",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PE 114B",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PE 114C",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PE 116",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PE 126",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PE 133",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PE 134",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PE 137",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PEIC 139A",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PEIC 139B",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PEIC 140",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PEIC 140A",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PEIC 140B",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PEIC 141A",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PEIC 141B",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PEIC 141C",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PEIC 141D",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PEIC 142A",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PEIC 142B",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PEIC 143A",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PEIC 143B",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PEIC 143C",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PEIC 143D",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PEIC 144A",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PEIC 144B",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PEIC 145",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PEIC 145A",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PEIC 145B",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PEIC 146",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PEIC 146A",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PEIC 146B",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PEIC 147",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PEIC 147A",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PEIC 147B",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PEIC 148",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PEIC 148A",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PEIC 148B",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PHIL 101",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PHIL 101H",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PHIL 103",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PHIL 105",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PHIL 112",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PHOT 125",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PHOT 299",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "PHY 100",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PHY 101",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PHY 102",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PS 103",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PS 103H",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PS 105",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PS 105H",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PSYC 102",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PSYC 103",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "PSYC 103H",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "RE 101",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "RE 502",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "RE 504",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "RE 505",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "RE 506",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "RE 544",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "RE 549",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "SJS 101",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "SJS 101H",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "SPAN 101",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "SPAN 102",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "THA 101",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "THA 101H",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "THA 102",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "THA 112",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "THA 117",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "THA 120",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "THA 201",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "THA 216",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "WATR 500",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "WATR 505",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "WATR 507",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "WATR 509",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "WATR 520",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "WATR 522",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "WATR 525",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "WATR 526",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "WATR 530",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "WATR 533",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "WATR 537",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "WATR 549",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "WATR 740",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "WATR 790",
+   "status": 200,
+   "shape": "none"
+  },
+  {
+   "course_code": "WATR 795",
+   "status": 200,
+   "shape": "none"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 107019,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ACCT 124"
+  },
+  {
+   "id": 107020,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ACCT 124"
+  },
+  {
+   "id": 107021,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ACCT 124H"
+  },
+  {
+   "id": 107022,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ACCT 124H"
+  },
+  {
+   "id": 107023,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ACCT 125"
+  },
+  {
+   "id": 107024,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ACCT 125"
+  },
+  {
+   "id": 107025,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ACCT 125H"
+  },
+  {
+   "id": 107026,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ACCT 125H"
+  },
+  {
+   "id": 107027,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ACCT 626"
+  },
+  {
+   "id": 107028,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ACCT 626"
+  },
+  {
+   "id": 107029,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ACCT 628"
+  },
+  {
+   "id": 107030,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ACCT 628"
+  },
+  {
+   "id": 107031,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ACCT 740"
+  },
+  {
+   "id": 107032,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ACCT 740"
+  },
+  {
+   "id": 107033,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ACCT 776"
+  },
+  {
+   "id": 107034,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ACCT 777"
+  },
+  {
+   "id": 107035,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ACCT 777"
+  },
+  {
+   "id": 107036,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AH 105"
+  },
+  {
+   "id": 107037,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AH 105"
+  },
+  {
+   "id": 107038,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AH 549"
+  },
+  {
+   "id": 107039,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AJ 101"
+  },
+  {
+   "id": 107040,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AJ 101"
+  },
+  {
+   "id": 107041,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AJ 101H"
+  },
+  {
+   "id": 107042,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AJ 101H"
+  },
+  {
+   "id": 107043,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AJ 102"
+  },
+  {
+   "id": 107044,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AJ 102"
+  },
+  {
+   "id": 107045,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AJ 102H"
+  },
+  {
+   "id": 107046,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AJ 102H"
+  },
+  {
+   "id": 107047,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AJ 103"
+  },
+  {
+   "id": 107048,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AJ 103"
+  },
+  {
+   "id": 107049,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AJ 105"
+  },
+  {
+   "id": 107050,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AJ 105"
+  },
+  {
+   "id": 107051,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AJ 106"
+  },
+  {
+   "id": 107052,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AJ 106"
+  },
+  {
+   "id": 107053,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AJ 108"
+  },
+  {
+   "id": 107054,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AJ 108"
+  },
+  {
+   "id": 107055,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AJ 111"
+  },
+  {
+   "id": 107056,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AJ 111"
+  },
+  {
+   "id": 107057,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AJ 112"
+  },
+  {
+   "id": 107058,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AJ 112"
+  },
+  {
+   "id": 107059,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AJ 118"
+  },
+  {
+   "id": 107060,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AJ 118"
+  },
+  {
+   "id": 107061,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AJ 124"
+  },
+  {
+   "id": 107062,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AJ 124"
+  },
+  {
+   "id": 107063,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AJ 507"
+  },
+  {
+   "id": 107064,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AJ 507"
+  },
+  {
+   "id": 107065,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AJ 517"
+  },
+  {
+   "id": 107066,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AJ 517"
+  },
+  {
+   "id": 107067,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AJ 549"
+  },
+  {
+   "id": 107068,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AJ 598"
+  },
+  {
+   "id": 107069,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AJ 598"
+  },
+  {
+   "id": 107070,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ANAT 101"
+  },
+  {
+   "id": 107071,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ANAT 101"
+  },
+  {
+   "id": 107072,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ANAT 102"
+  },
+  {
+   "id": 107073,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ANAT 102"
+  },
+  {
+   "id": 107074,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ANTH 102"
+  },
+  {
+   "id": 107075,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ANTH 102"
+  },
+  {
+   "id": 107076,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ANTH 102H"
+  },
+  {
+   "id": 107077,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ANTH 102H"
+  },
+  {
+   "id": 107078,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ANTH 104"
+  },
+  {
+   "id": 107079,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ANTH 104"
+  },
+  {
+   "id": 107080,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ANTH 104H"
+  },
+  {
+   "id": 107081,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ANTH 104H"
+  },
+  {
+   "id": 107082,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ANTH 107"
+  },
+  {
+   "id": 107083,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ANTH 115"
+  },
+  {
+   "id": 107084,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ANTH 115"
+  },
+  {
+   "id": 107085,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ANTH 115H"
+  },
+  {
+   "id": 107086,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ANTH 115H"
+  },
+  {
+   "id": 107087,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 121"
+  },
+  {
+   "id": 107088,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 121"
+  },
+  {
+   "id": 107089,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ANTH 125"
+  },
+  {
+   "id": 107090,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ANTH 125"
+  },
+  {
+   "id": 107091,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ANTH 125H"
+  },
+  {
+   "id": 107092,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ANTH 125H"
+  },
+  {
+   "id": 107093,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ANTH 145"
+  },
+  {
+   "id": 107094,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ANTH 145"
+  },
+  {
+   "id": 107095,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ANTH 145H"
+  },
+  {
+   "id": 107096,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ANTH 145H"
+  },
+  {
+   "id": 107097,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ANTH 201"
+  },
+  {
+   "id": 107098,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ANTH 201"
+  },
+  {
+   "id": 107099,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ANTH 510"
+  },
+  {
+   "id": 107100,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ANTH 520"
+  },
+  {
+   "id": 107101,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ANTH 520"
+  },
+  {
+   "id": 107102,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ANTH 530"
+  },
+  {
+   "id": 107103,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ANTH 530"
+  },
+  {
+   "id": 107104,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ANTH C1001"
+  },
+  {
+   "id": 107105,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ANTH C1001"
+  },
+  {
+   "id": 107106,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ANTH C1001H"
+  },
+  {
+   "id": 107107,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ANTH C1001H"
+  },
+  {
+   "id": 107108,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ANTH C1001L"
+  },
+  {
+   "id": 107109,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ANTH C1001L"
+  },
+  {
+   "id": 107110,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ART 100"
+  },
+  {
+   "id": 107111,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ART 103"
+  },
+  {
+   "id": 107112,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ART 103"
+  },
+  {
+   "id": 107113,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ART 103H"
+  },
+  {
+   "id": 107114,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ART 103H"
+  },
+  {
+   "id": 107115,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ART 104"
+  },
+  {
+   "id": 107116,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ART 104H"
+  },
+  {
+   "id": 107117,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ART 108"
+  },
+  {
+   "id": 107118,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ART 108"
+  },
+  {
+   "id": 107119,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ART 109"
+  },
+  {
+   "id": 107120,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ART 109"
+  },
+  {
+   "id": 107121,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ART 112"
+  },
+  {
+   "id": 107122,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ART 112"
+  },
+  {
+   "id": 107123,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ART 115"
+  },
+  {
+   "id": 107124,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ART 116"
+  },
+  {
+   "id": 107125,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ART 120"
+  },
+  {
+   "id": 107126,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ART 121"
+  },
+  {
+   "id": 107127,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ART 121"
+  },
+  {
+   "id": 107128,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ART 122"
+  },
+  {
+   "id": 107129,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ART 131"
+  },
+  {
+   "id": 107130,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ART 131"
+  },
+  {
+   "id": 107131,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ART 141"
+  },
+  {
+   "id": 107132,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ART 141"
+  },
+  {
+   "id": 107133,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ART 151"
+  },
+  {
+   "id": 107134,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ART 151"
+  },
+  {
+   "id": 107135,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ART 160"
+  },
+  {
+   "id": 107136,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ART 160"
+  },
+  {
+   "id": 107137,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ART 170"
+  },
+  {
+   "id": 107138,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ART 519"
+  },
+  {
+   "id": 107139,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ART 519"
+  },
+  {
+   "id": 107140,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ARTH C1100"
+  },
+  {
+   "id": 107141,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ARTH C1100"
+  },
+  {
+   "id": 107142,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ARTH C1100H"
+  },
+  {
+   "id": 107143,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ARTH C1100H"
+  },
+  {
+   "id": 107144,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ARTH C1200"
+  },
+  {
+   "id": 107145,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ARTH C1200"
+  },
+  {
+   "id": 107146,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ARTH C1200H"
+  },
+  {
+   "id": 107147,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ARTH C1200H"
+  },
+  {
+   "id": 107148,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ASL 101"
+  },
+  {
+   "id": 107149,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ASL 101"
+  },
+  {
+   "id": 107150,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ASL 110"
+  },
+  {
+   "id": 107151,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ASL 110"
+  },
+  {
+   "id": 107152,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ASL 201"
+  },
+  {
+   "id": 107153,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ASL 201"
+  },
+  {
+   "id": 107154,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ASL 202"
+  },
+  {
+   "id": 107155,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ASL 202"
+  },
+  {
+   "id": 107156,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ASTR 111"
+  },
+  {
+   "id": 107157,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ASTR C1000"
+  },
+  {
+   "id": 107158,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ASTR C1000"
+  },
+  {
+   "id": 107159,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AUD 140"
+  },
+  {
+   "id": 107160,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AUD 140"
+  },
+  {
+   "id": 107161,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AUD 141"
+  },
+  {
+   "id": 107162,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AUD 141"
+  },
+  {
+   "id": 107163,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AUD 142"
+  },
+  {
+   "id": 107164,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AUD 142"
+  },
+  {
+   "id": 107165,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AUD 143"
+  },
+  {
+   "id": 107166,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AUD 143"
+  },
+  {
+   "id": 107167,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AUD 145"
+  },
+  {
+   "id": 107168,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AUD 145"
+  },
+  {
+   "id": 107169,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AUD 546"
+  },
+  {
+   "id": 107170,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AUD 546"
+  },
+  {
+   "id": 107171,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AUD 549"
+  },
+  {
+   "id": 107172,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AUME 700"
+  },
+  {
+   "id": 107173,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AUME 700"
+  },
+  {
+   "id": 107174,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AUME 770"
+  },
+  {
+   "id": 107175,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AUME 770"
+  },
+  {
+   "id": 107176,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AUME 771"
+  },
+  {
+   "id": 107177,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AUME 771"
+  },
+  {
+   "id": 107178,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AUME 780"
+  },
+  {
+   "id": 107179,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AUME 780"
+  },
+  {
+   "id": 107180,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AUME 790"
+  },
+  {
+   "id": 107181,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "AUME 790"
+  },
+  {
+   "id": 107182,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BADM 103"
+  },
+  {
+   "id": 107183,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BADM 103"
+  },
+  {
+   "id": 107184,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BADM 103H"
+  },
+  {
+   "id": 107185,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BADM 103H"
+  },
+  {
+   "id": 107186,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BADM 104"
+  },
+  {
+   "id": 107187,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BADM 104"
+  },
+  {
+   "id": 107188,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BADM 104H"
+  },
+  {
+   "id": 107189,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BADM 104H"
+  },
+  {
+   "id": 107190,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BADM 201"
+  },
+  {
+   "id": 107191,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BADM 201"
+  },
+  {
+   "id": 107192,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BADM 505"
+  },
+  {
+   "id": 107193,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BADM 505"
+  },
+  {
+   "id": 107194,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BADM 530"
+  },
+  {
+   "id": 107195,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BADM 530"
+  },
+  {
+   "id": 107196,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BADM 545"
+  },
+  {
+   "id": 107197,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BADM 545"
+  },
+  {
+   "id": 107198,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BADM 720"
+  },
+  {
+   "id": 107199,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BADM 720"
+  },
+  {
+   "id": 107200,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BADM 730"
+  },
+  {
+   "id": 107201,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BADM 730"
+  },
+  {
+   "id": 107202,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BIOL 100"
+  },
+  {
+   "id": 107203,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BIOL 100H"
+  },
+  {
+   "id": 107204,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BIOL 117"
+  },
+  {
+   "id": 107205,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BIOL 117"
+  },
+  {
+   "id": 107206,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BIOL 125"
+  },
+  {
+   "id": 107207,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BIOL 125H"
+  },
+  {
+   "id": 107208,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BIOL 128"
+  },
+  {
+   "id": 107209,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BIOL 128"
+  },
+  {
+   "id": 107210,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 128H"
+  },
+  {
+   "id": 107211,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 128H"
+  },
+  {
+   "id": 107212,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BIOL 130"
+  },
+  {
+   "id": 107213,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BIOL 130"
+  },
+  {
+   "id": 107214,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BIOL 131"
+  },
+  {
+   "id": 107215,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BIOL 131H"
+  },
+  {
+   "id": 107216,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BIOL 134"
+  },
+  {
+   "id": 107217,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BIOL 134"
+  },
+  {
+   "id": 107218,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BIOL 140"
+  },
+  {
+   "id": 107219,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BIOL 140"
+  },
+  {
+   "id": 107220,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BIOL 144"
+  },
+  {
+   "id": 107221,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BIOL 144"
+  },
+  {
+   "id": 107222,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BIOL 144H"
+  },
+  {
+   "id": 107223,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BIOL 144H"
+  },
+  {
+   "id": 107224,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BIOL 146"
+  },
+  {
+   "id": 107225,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BIOL 146"
+  },
+  {
+   "id": 107226,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BIOL 150"
+  },
+  {
+   "id": 107227,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BIOL 150"
+  },
+  {
+   "id": 107228,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BIOL 150H"
+  },
+  {
+   "id": 107229,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BIOL 150H"
+  },
+  {
+   "id": 107230,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BIOL 151"
+  },
+  {
+   "id": 107231,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BIOL 151"
+  },
+  {
+   "id": 107232,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BIOL 151H"
+  },
+  {
+   "id": 107233,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BIOL 151H"
+  },
+  {
+   "id": 107234,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BIOL C1000"
+  },
+  {
+   "id": 107235,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BIOL C1000"
+  },
+  {
+   "id": 107236,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BIOL C1000H"
+  },
+  {
+   "id": 107237,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BIOL C1000H"
+  },
+  {
+   "id": 107238,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CAPP 523"
+  },
+  {
+   "id": 107239,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CAPP 523"
+  },
+  {
+   "id": 107240,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CDE 101"
+  },
+  {
+   "id": 107241,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CDE 101"
+  },
+  {
+   "id": 107242,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CDE 103"
+  },
+  {
+   "id": 107243,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CDE 103"
+  },
+  {
+   "id": 107244,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CDE 111"
+  },
+  {
+   "id": 107245,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CDE 111"
+  },
+  {
+   "id": 107246,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CDE 118"
+  },
+  {
+   "id": 107247,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CDE 118"
+  },
+  {
+   "id": 107248,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CDE 119"
+  },
+  {
+   "id": 107249,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CDE 119"
+  },
+  {
+   "id": 107250,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CDE 120"
+  },
+  {
+   "id": 107251,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CDE 120"
+  },
+  {
+   "id": 107252,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CDE 125"
+  },
+  {
+   "id": 107253,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CDE 125H"
+  },
+  {
+   "id": 107254,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CDE 140"
+  },
+  {
+   "id": 107255,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CDE 140"
+  },
+  {
+   "id": 107256,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CDE 143"
+  },
+  {
+   "id": 107257,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CDE 143"
+  },
+  {
+   "id": 107258,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CDE 147"
+  },
+  {
+   "id": 107259,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CDE 147"
+  },
+  {
+   "id": 107260,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CDE 148"
+  },
+  {
+   "id": 107261,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CDE 148"
+  },
+  {
+   "id": 107262,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CDE 544"
+  },
+  {
+   "id": 107263,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CDE 544"
+  },
+  {
+   "id": 107264,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CDEV C1000"
+  },
+  {
+   "id": 107265,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CDEV C1000"
+  },
+  {
+   "id": 107266,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CHEM 100"
+  },
+  {
+   "id": 107267,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CHEM 101"
+  },
+  {
+   "id": 107268,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CHEM 101H"
+  },
+  {
+   "id": 107269,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CHEM 102"
+  },
+  {
+   "id": 107270,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CHEM 102"
+  },
+  {
+   "id": 107271,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CHEM 107"
+  },
+  {
+   "id": 107272,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CHEM 107"
+  },
+  {
+   "id": 107273,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CHEM 112"
+  },
+  {
+   "id": 107274,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CHEM 112"
+  },
+  {
+   "id": 107275,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CHEM 113"
+  },
+  {
+   "id": 107276,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CHEM 113"
+  },
+  {
+   "id": 107277,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "COMM 104"
+  },
+  {
+   "id": 107278,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "COMM 104"
+  },
+  {
+   "id": 107279,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "COMM 106"
+  },
+  {
+   "id": 107280,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "COMM 106"
+  },
+  {
+   "id": 107281,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "COMM 108"
+  },
+  {
+   "id": 107282,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "COMM 108H"
+  },
+  {
+   "id": 107283,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "COMM 111"
+  },
+  {
+   "id": 107284,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "COMM 111"
+  },
+  {
+   "id": 107285,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "THA 113"
+  },
+  {
+   "id": 107286,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "THA 113"
+  },
+  {
+   "id": 107287,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "COMM 115"
+  },
+  {
+   "id": 107288,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "COMM 115"
+  },
+  {
+   "id": 107289,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "COMM 117"
+  },
+  {
+   "id": 107290,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "COMM 117"
+  },
+  {
+   "id": 107291,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "COMM 120"
+  },
+  {
+   "id": 107292,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "COMM 150"
+  },
+  {
+   "id": 107293,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "COMM 150"
+  },
+  {
+   "id": 107294,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "COMM 160"
+  },
+  {
+   "id": 107295,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "COMM 201"
+  },
+  {
+   "id": 107296,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "COMM 516"
+  },
+  {
+   "id": 107297,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "COMM 516"
+  },
+  {
+   "id": 107298,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "COMM 549"
+  },
+  {
+   "id": 107299,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "COMM C1000"
+  },
+  {
+   "id": 107300,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "COMM C1000"
+  },
+  {
+   "id": 107301,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "COMM C1000H"
+  },
+  {
+   "id": 107302,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "COMM C1000H"
+  },
+  {
+   "id": 107303,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "COMM C1004"
+  },
+  {
+   "id": 107304,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "COMM C1004"
+  },
+  {
+   "id": 107305,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "COMM C1004H"
+  },
+  {
+   "id": 107306,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "COMM C1004H"
+  },
+  {
+   "id": 107307,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CORR 101"
+  },
+  {
+   "id": 107308,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CORR 101"
+  },
+  {
+   "id": 107309,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSCR 100"
+  },
+  {
+   "id": 107310,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 101"
+  },
+  {
+   "id": 107311,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 101"
+  },
+  {
+   "id": 107312,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 103"
+  },
+  {
+   "id": 107313,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 103"
+  },
+  {
+   "id": 107314,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 111B"
+  },
+  {
+   "id": 107315,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 111B"
+  },
+  {
+   "id": 107316,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 113A"
+  },
+  {
+   "id": 107317,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 113A"
+  },
+  {
+   "id": 107318,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 113B"
+  },
+  {
+   "id": 107319,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 113B"
+  },
+  {
+   "id": 107320,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 113C"
+  },
+  {
+   "id": 107321,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 113C"
+  },
+  {
+   "id": 107322,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 115A"
+  },
+  {
+   "id": 107323,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 115A"
+  },
+  {
+   "id": 107324,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 116E"
+  },
+  {
+   "id": 107325,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 116E"
+  },
+  {
+   "id": 107326,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 118B"
+  },
+  {
+   "id": 107327,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 118B"
+  },
+  {
+   "id": 107328,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 123A"
+  },
+  {
+   "id": 107329,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 123A"
+  },
+  {
+   "id": 107330,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 123B"
+  },
+  {
+   "id": 107331,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 123B"
+  },
+  {
+   "id": 107332,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 126E"
+  },
+  {
+   "id": 107333,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 126E"
+  },
+  {
+   "id": 107334,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 160"
+  },
+  {
+   "id": 107335,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 160"
+  },
+  {
+   "id": 107336,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 164"
+  },
+  {
+   "id": 107337,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 164"
+  },
+  {
+   "id": 107338,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 201"
+  },
+  {
+   "id": 107339,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 201"
+  },
+  {
+   "id": 107340,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 202"
+  },
+  {
+   "id": 107341,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 202"
+  },
+  {
+   "id": 107342,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 211"
+  },
+  {
+   "id": 107343,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 213"
+  },
+  {
+   "id": 107344,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 213"
+  },
+  {
+   "id": 107345,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 501"
+  },
+  {
+   "id": 107346,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 501"
+  },
+  {
+   "id": 107347,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 502"
+  },
+  {
+   "id": 107348,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 502"
+  },
+  {
+   "id": 107349,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 503"
+  },
+  {
+   "id": 107350,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 503"
+  },
+  {
+   "id": 107351,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 504"
+  },
+  {
+   "id": 107352,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 504"
+  },
+  {
+   "id": 107353,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 514A"
+  },
+  {
+   "id": 107354,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 514A"
+  },
+  {
+   "id": 107355,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 523"
+  },
+  {
+   "id": 107356,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 523"
+  },
+  {
+   "id": 107357,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 525"
+  },
+  {
+   "id": 107358,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 525"
+  },
+  {
+   "id": 107359,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 580"
+  },
+  {
+   "id": 107360,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 580"
+  },
+  {
+   "id": 107361,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 581"
+  },
+  {
+   "id": 107362,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 581"
+  },
+  {
+   "id": 107363,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 592"
+  },
+  {
+   "id": 107364,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 592"
+  },
+  {
+   "id": 107365,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 594"
+  },
+  {
+   "id": 107366,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 594"
+  },
+  {
+   "id": 107367,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 786"
+  },
+  {
+   "id": 107368,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 786"
+  },
+  {
+   "id": 107369,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 791"
+  },
+  {
+   "id": 107370,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CSIS 791"
+  },
+  {
+   "id": 107371,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CUL 110"
+  },
+  {
+   "id": 107372,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CUL 110"
+  },
+  {
+   "id": 107373,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CUL 120"
+  },
+  {
+   "id": 107374,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CUL 120"
+  },
+  {
+   "id": 107375,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CUL 150"
+  },
+  {
+   "id": 107376,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CUL 150"
+  },
+  {
+   "id": 107377,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CUL 500"
+  },
+  {
+   "id": 107378,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CUL 500"
+  },
+  {
+   "id": 107379,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CUL 700"
+  },
+  {
+   "id": 107380,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CUL 705"
+  },
+  {
+   "id": 107381,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CUL 705"
+  },
+  {
+   "id": 107382,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CUL 710"
+  },
+  {
+   "id": 107383,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CUL 710"
+  },
+  {
+   "id": 107384,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CUL 750"
+  },
+  {
+   "id": 107385,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CUL 750"
+  },
+  {
+   "id": 107386,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CWE 549"
+  },
+  {
+   "id": 107387,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 151"
+  },
+  {
+   "id": 107388,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 151"
+  },
+  {
+   "id": 107389,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "THA 108"
+  },
+  {
+   "id": 107390,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "THA 108"
+  },
+  {
+   "id": 107391,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 115"
+  },
+  {
+   "id": 107392,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 115"
+  },
+  {
+   "id": 107393,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 120"
+  },
+  {
+   "id": 107394,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 120"
+  },
+  {
+   "id": 107395,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 121A"
+  },
+  {
+   "id": 107396,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 121A"
+  },
+  {
+   "id": 107397,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 121B"
+  },
+  {
+   "id": 107398,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 121B"
+  },
+  {
+   "id": 107399,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 121C"
+  },
+  {
+   "id": 107400,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 121C"
+  },
+  {
+   "id": 107401,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 121D"
+  },
+  {
+   "id": 107402,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 121D"
+  },
+  {
+   "id": 107403,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 122A"
+  },
+  {
+   "id": 107404,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 122A"
+  },
+  {
+   "id": 107405,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 122B"
+  },
+  {
+   "id": 107406,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 122B"
+  },
+  {
+   "id": 107407,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 123A"
+  },
+  {
+   "id": 107408,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 123B"
+  },
+  {
+   "id": 107409,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 124"
+  },
+  {
+   "id": 107410,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 124"
+  },
+  {
+   "id": 107411,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 125"
+  },
+  {
+   "id": 107412,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 125"
+  },
+  {
+   "id": 107413,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 126A"
+  },
+  {
+   "id": 107414,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 126B"
+  },
+  {
+   "id": 107415,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 127A"
+  },
+  {
+   "id": 107416,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 127A"
+  },
+  {
+   "id": 107417,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 127B"
+  },
+  {
+   "id": 107418,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 127B"
+  },
+  {
+   "id": 107419,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 129"
+  },
+  {
+   "id": 107420,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 129"
+  },
+  {
+   "id": 107421,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 131A"
+  },
+  {
+   "id": 107422,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 131A"
+  },
+  {
+   "id": 107423,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 131B"
+  },
+  {
+   "id": 107424,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 131B"
+  },
+  {
+   "id": 107425,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 133"
+  },
+  {
+   "id": 107426,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 133"
+  },
+  {
+   "id": 107427,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 135A"
+  },
+  {
+   "id": 107428,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 135A"
+  },
+  {
+   "id": 107429,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 135B"
+  },
+  {
+   "id": 107430,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 135B"
+  },
+  {
+   "id": 107431,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 201"
+  },
+  {
+   "id": 107432,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 212"
+  },
+  {
+   "id": 107433,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 212"
+  },
+  {
+   "id": 107434,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 213"
+  },
+  {
+   "id": 107435,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 213"
+  },
+  {
+   "id": 107436,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 214"
+  },
+  {
+   "id": 107437,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 216"
+  },
+  {
+   "id": 107438,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 216"
+  },
+  {
+   "id": 107439,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 225"
+  },
+  {
+   "id": 107440,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 225"
+  },
+  {
+   "id": 107441,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DES 104"
+  },
+  {
+   "id": 107442,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DES 104"
+  },
+  {
+   "id": 107443,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DES 112"
+  },
+  {
+   "id": 107444,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DES 112"
+  },
+  {
+   "id": 107445,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DES 115"
+  },
+  {
+   "id": 107446,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DES 115"
+  },
+  {
+   "id": 107447,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DES 123"
+  },
+  {
+   "id": 107448,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DES 123"
+  },
+  {
+   "id": 107449,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DES 151"
+  },
+  {
+   "id": 107450,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DES 151"
+  },
+  {
+   "id": 107451,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DIG 110"
+  },
+  {
+   "id": 107452,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DIG 181"
+  },
+  {
+   "id": 107453,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DIG 190"
+  },
+  {
+   "id": 107454,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DIG 190"
+  },
+  {
+   "id": 107455,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DIG 549"
+  },
+  {
+   "id": 107456,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DIG 551"
+  },
+  {
+   "id": 107457,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DIG 551"
+  },
+  {
+   "id": 107458,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DIG 552"
+  },
+  {
+   "id": 107459,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DIG 552"
+  },
+  {
+   "id": 107460,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DIG 553"
+  },
+  {
+   "id": 107461,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DIG 553"
+  },
+  {
+   "id": 107462,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DIG 554"
+  },
+  {
+   "id": 107463,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DIG 554"
+  },
+  {
+   "id": 107464,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DIG 555"
+  },
+  {
+   "id": 107465,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DIG 555"
+  },
+  {
+   "id": 107466,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DIG 570"
+  },
+  {
+   "id": 107467,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DIG 570"
+  },
+  {
+   "id": 107468,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DIG 580"
+  },
+  {
+   "id": 107469,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DIG 580"
+  },
+  {
+   "id": 107470,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DIG 582"
+  },
+  {
+   "id": 107471,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DIG 582"
+  },
+  {
+   "id": 107472,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DIG 592"
+  },
+  {
+   "id": 107473,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DIG 592"
+  },
+  {
+   "id": 107474,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DIG 593"
+  },
+  {
+   "id": 107475,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DIG 593"
+  },
+  {
+   "id": 107476,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DIG 595"
+  },
+  {
+   "id": 107477,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DIG 595"
+  },
+  {
+   "id": 107478,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DIG 598"
+  },
+  {
+   "id": 107479,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DIG 598"
+  },
+  {
+   "id": 107480,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DMS 500"
+  },
+  {
+   "id": 107481,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DMS 500"
+  },
+  {
+   "id": 107482,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DMS 501"
+  },
+  {
+   "id": 107483,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DMS 501"
+  },
+  {
+   "id": 107484,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DMS 502"
+  },
+  {
+   "id": 107485,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DMS 502"
+  },
+  {
+   "id": 107486,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DMS 503"
+  },
+  {
+   "id": 107487,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DMS 503"
+  },
+  {
+   "id": 107488,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DMS 504"
+  },
+  {
+   "id": 107489,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DMS 504"
+  },
+  {
+   "id": 107490,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DMS 510"
+  },
+  {
+   "id": 107491,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DMS 510"
+  },
+  {
+   "id": 107492,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DMS 514"
+  },
+  {
+   "id": 107493,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DMS 514"
+  },
+  {
+   "id": 107494,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DMS 520"
+  },
+  {
+   "id": 107495,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DMS 520"
+  },
+  {
+   "id": 107496,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DMS 522"
+  },
+  {
+   "id": 107497,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DMS 522"
+  },
+  {
+   "id": 107498,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DMS 524"
+  },
+  {
+   "id": 107499,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DMS 524"
+  },
+  {
+   "id": 107500,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DMS 525"
+  },
+  {
+   "id": 107501,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DMS 525"
+  },
+  {
+   "id": 107502,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DMS 530"
+  },
+  {
+   "id": 107503,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DMS 530"
+  },
+  {
+   "id": 107504,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DMS 532"
+  },
+  {
+   "id": 107505,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DMS 532"
+  },
+  {
+   "id": 107506,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DMS 534"
+  },
+  {
+   "id": 107507,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DMS 534"
+  },
+  {
+   "id": 107508,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DMS 535"
+  },
+  {
+   "id": 107509,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DMS 535"
+  },
+  {
+   "id": 107510,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DMS 538"
+  },
+  {
+   "id": 107511,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DMS 538"
+  },
+  {
+   "id": 107512,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DMS 540"
+  },
+  {
+   "id": 107513,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DMS 540"
+  },
+  {
+   "id": 107514,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 107515,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 107516,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ECON C2001H"
+  },
+  {
+   "id": 107517,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ECON C2001H"
+  },
+  {
+   "id": 107518,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ECON C2002"
+  },
+  {
+   "id": 107519,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ECON C2002"
+  },
+  {
+   "id": 107520,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ECON C2002H"
+  },
+  {
+   "id": 107521,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ECON C2002H"
+  },
+  {
+   "id": 107522,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ED 132"
+  },
+  {
+   "id": 107523,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ED 132"
+  },
+  {
+   "id": 107524,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 132H"
+  },
+  {
+   "id": 107525,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 132H"
+  },
+  {
+   "id": 107526,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ED 138"
+  },
+  {
+   "id": 107527,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "EMS 501"
+  },
+  {
+   "id": 107528,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENGL 111"
+  },
+  {
+   "id": 107529,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENGL 111"
+  },
+  {
+   "id": 107530,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENGL 130"
+  },
+  {
+   "id": 107531,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENGL 130"
+  },
+  {
+   "id": 107532,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 107533,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 107534,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENGL C1000H"
+  },
+  {
+   "id": 107535,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENGL C1000H"
+  },
+  {
+   "id": 107536,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 107537,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 107538,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENGL C1001H"
+  },
+  {
+   "id": 107539,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENGL C1001H"
+  },
+  {
+   "id": 107540,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENGL C1002"
+  },
+  {
+   "id": 107541,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENGL C1002"
+  },
+  {
+   "id": 107542,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENGL C1002H"
+  },
+  {
+   "id": 107543,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENGL C1002H"
+  },
+  {
+   "id": 107544,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENGR 120"
+  },
+  {
+   "id": 107545,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENGR 120"
+  },
+  {
+   "id": 107546,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENGR 121"
+  },
+  {
+   "id": 107547,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENGR 122"
+  },
+  {
+   "id": 107548,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENGR 124"
+  },
+  {
+   "id": 107549,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENGR 125"
+  },
+  {
+   "id": 107550,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENGR 154"
+  },
+  {
+   "id": 107551,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENGR 154"
+  },
+  {
+   "id": 107552,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENGR 155"
+  },
+  {
+   "id": 107553,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENGR 164"
+  },
+  {
+   "id": 107554,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENGR 180"
+  },
+  {
+   "id": 107555,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENGR 181"
+  },
+  {
+   "id": 107556,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENGR 182"
+  },
+  {
+   "id": 107557,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENGR 183"
+  },
+  {
+   "id": 107558,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENGR 183"
+  },
+  {
+   "id": 107559,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENGR 184"
+  },
+  {
+   "id": 107560,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENGR 184"
+  },
+  {
+   "id": 107561,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENGR 185"
+  },
+  {
+   "id": 107562,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENGR 185"
+  },
+  {
+   "id": 107563,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENGR 505"
+  },
+  {
+   "id": 107564,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENGR 505"
+  },
+  {
+   "id": 107565,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENGR 549"
+  },
+  {
+   "id": 107566,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENGR 565"
+  },
+  {
+   "id": 107567,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENGR 566"
+  },
+  {
+   "id": 107568,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENGR 567"
+  },
+  {
+   "id": 107569,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENGR 756"
+  },
+  {
+   "id": 107570,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENGR 756"
+  },
+  {
+   "id": 107571,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENVS 100"
+  },
+  {
+   "id": 107572,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENVS 100"
+  },
+  {
+   "id": 107573,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENVS 100H"
+  },
+  {
+   "id": 107574,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENVS 100H"
+  },
+  {
+   "id": 107575,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENVS 101"
+  },
+  {
+   "id": 107576,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENVS 101"
+  },
+  {
+   "id": 107577,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENVS 101H"
+  },
+  {
+   "id": 107578,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENVS 101H"
+  },
+  {
+   "id": 107579,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENVS 102"
+  },
+  {
+   "id": 107580,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENVS 102"
+  },
+  {
+   "id": 107581,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENVS 102H"
+  },
+  {
+   "id": 107582,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENVS 102H"
+  },
+  {
+   "id": 107583,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ETHS 101"
+  },
+  {
+   "id": 107584,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ETHS 101"
+  },
+  {
+   "id": 107585,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ETHS 103"
+  },
+  {
+   "id": 107586,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ETHS 103H"
+  },
+  {
+   "id": 107587,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ETHS 104"
+  },
+  {
+   "id": 107588,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ETHS 104"
+  },
+  {
+   "id": 107589,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ETHS 112"
+  },
+  {
+   "id": 107590,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ETHS 112"
+  },
+  {
+   "id": 107591,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ETHS 113"
+  },
+  {
+   "id": 107592,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ETHS 113"
+  },
+  {
+   "id": 107593,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ETHS 113H"
+  },
+  {
+   "id": 107594,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ETHS 113H"
+  },
+  {
+   "id": 107595,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ETHS 160"
+  },
+  {
+   "id": 107596,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ETHS 160"
+  },
+  {
+   "id": 107597,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 160H"
+  },
+  {
+   "id": 107598,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 160H"
+  },
+  {
+   "id": 107599,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ETHS 240"
+  },
+  {
+   "id": 107600,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ETHS 240"
+  },
+  {
+   "id": 107601,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 240H"
+  },
+  {
+   "id": 107602,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 240H"
+  },
+  {
+   "id": 107603,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ETHS 275"
+  },
+  {
+   "id": 107604,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ETHS 275"
+  },
+  {
+   "id": 107605,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 275H"
+  },
+  {
+   "id": 107606,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 275H"
+  },
+  {
+   "id": 107607,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ETHS 280"
+  },
+  {
+   "id": 107608,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ETHS 280"
+  },
+  {
+   "id": 107609,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 280H"
+  },
+  {
+   "id": 107610,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 280H"
+  },
+  {
+   "id": 107611,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "FIRE 107"
+  },
+  {
+   "id": 107612,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "FIRE 109"
+  },
+  {
+   "id": 107613,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "FIRE 501"
+  },
+  {
+   "id": 107614,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "FIRE 501"
+  },
+  {
+   "id": 107615,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "FIRE 502"
+  },
+  {
+   "id": 107616,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "FIRE 502"
+  },
+  {
+   "id": 107617,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "FIRE 506"
+  },
+  {
+   "id": 107618,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "FIRE 506"
+  },
+  {
+   "id": 107619,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "FIRE 508"
+  },
+  {
+   "id": 107620,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "FIRE 508"
+  },
+  {
+   "id": 107621,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "FIRE 515"
+  },
+  {
+   "id": 107622,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "FIRE 515"
+  },
+  {
+   "id": 107623,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "FIRE 521"
+  },
+  {
+   "id": 107624,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "FIRE 521"
+  },
+  {
+   "id": 107625,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "FIRE 522"
+  },
+  {
+   "id": 107626,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "FIRE 522"
+  },
+  {
+   "id": 107627,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "FIRE 549"
+  },
+  {
+   "id": 107628,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "FREN 101"
+  },
+  {
+   "id": 107629,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "FREN 102"
+  },
+  {
+   "id": 107630,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GEOG 101"
+  },
+  {
+   "id": 107631,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GEOG 102"
+  },
+  {
+   "id": 107632,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GEOG 103"
+  },
+  {
+   "id": 107633,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GEOG 104"
+  },
+  {
+   "id": 107634,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GEOG 105"
+  },
+  {
+   "id": 107635,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GEOG 106"
+  },
+  {
+   "id": 107636,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GEOG 107"
+  },
+  {
+   "id": 107637,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GEOG 108"
+  },
+  {
+   "id": 107638,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GEOG 111"
+  },
+  {
+   "id": 107639,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GEOG 115"
+  },
+  {
+   "id": 107640,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GEOG 115"
+  },
+  {
+   "id": 107641,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GEOG 549"
+  },
+  {
+   "id": 107642,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GEOL 100"
+  },
+  {
+   "id": 107643,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GEOL 103"
+  },
+  {
+   "id": 107644,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GEOL 105"
+  },
+  {
+   "id": 107645,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GEOL 106"
+  },
+  {
+   "id": 107646,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GEOL 109"
+  },
+  {
+   "id": 107647,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GEOL 111"
+  },
+  {
+   "id": 107648,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GERO 501"
+  },
+  {
+   "id": 107649,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GERO 501"
+  },
+  {
+   "id": 107650,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GERO 502"
+  },
+  {
+   "id": 107651,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GERO 502"
+  },
+  {
+   "id": 107652,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GERO 503"
+  },
+  {
+   "id": 107653,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GERO 503"
+  },
+  {
+   "id": 107654,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GERO 504"
+  },
+  {
+   "id": 107655,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GERO 504"
+  },
+  {
+   "id": 107656,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GERO 510"
+  },
+  {
+   "id": 107657,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GERO 510"
+  },
+  {
+   "id": 107658,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GERO 511"
+  },
+  {
+   "id": 107659,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GERO 511"
+  },
+  {
+   "id": 107660,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GERO 520"
+  },
+  {
+   "id": 107661,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GERO 520"
+  },
+  {
+   "id": 107662,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GERO 521"
+  },
+  {
+   "id": 107663,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GERO 521"
+  },
+  {
+   "id": 107664,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GERO 530"
+  },
+  {
+   "id": 107665,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GERO 530"
+  },
+  {
+   "id": 107666,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GERO 531"
+  },
+  {
+   "id": 107667,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GERO 531"
+  },
+  {
+   "id": 107668,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GERO 550"
+  },
+  {
+   "id": 107669,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GERO 550"
+  },
+  {
+   "id": 107670,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GIS 520"
+  },
+  {
+   "id": 107671,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GIS 520"
+  },
+  {
+   "id": 107672,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GIS 525"
+  },
+  {
+   "id": 107673,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GIS 525"
+  },
+  {
+   "id": 107674,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GIS 540"
+  },
+  {
+   "id": 107675,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GIS 540"
+  },
+  {
+   "id": 107676,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GIS 550"
+  },
+  {
+   "id": 107677,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GIS 550"
+  },
+  {
+   "id": 107678,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GIS 551"
+  },
+  {
+   "id": 107679,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GIS 551"
+  },
+  {
+   "id": 107680,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GIS 552"
+  },
+  {
+   "id": 107681,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GIS 552"
+  },
+  {
+   "id": 107682,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GIS 582"
+  },
+  {
+   "id": 107683,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GIS 582"
+  },
+  {
+   "id": 107684,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GIS 583"
+  },
+  {
+   "id": 107685,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GIS 583"
+  },
+  {
+   "id": 107686,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GIS 584"
+  },
+  {
+   "id": 107687,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GIS 584"
+  },
+  {
+   "id": 107688,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GIS 585"
+  },
+  {
+   "id": 107689,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GIS 585"
+  },
+  {
+   "id": 107690,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GIS 586"
+  },
+  {
+   "id": 107691,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "GIS 586"
+  },
+  {
+   "id": 107692,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HEP 201"
+  },
+  {
+   "id": 107693,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HEP 201"
+  },
+  {
+   "id": 107694,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HEP 202"
+  },
+  {
+   "id": 107695,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HEP 202"
+  },
+  {
+   "id": 107696,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HEP 203"
+  },
+  {
+   "id": 107697,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HEP 203"
+  },
+  {
+   "id": 107698,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 101"
+  },
+  {
+   "id": 107699,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 101"
+  },
+  {
+   "id": 107700,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 101H"
+  },
+  {
+   "id": 107701,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 101H"
+  },
+  {
+   "id": 107702,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 102"
+  },
+  {
+   "id": 107703,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 102"
+  },
+  {
+   "id": 107704,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 102H"
+  },
+  {
+   "id": 107705,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 102H"
+  },
+  {
+   "id": 107706,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 103"
+  },
+  {
+   "id": 107707,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 103"
+  },
+  {
+   "id": 107708,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 103H"
+  },
+  {
+   "id": 107709,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 103H"
+  },
+  {
+   "id": 107710,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 104"
+  },
+  {
+   "id": 107711,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 104"
+  },
+  {
+   "id": 107712,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 104H"
+  },
+  {
+   "id": 107713,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 104H"
+  },
+  {
+   "id": 107714,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 106"
+  },
+  {
+   "id": 107715,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 106"
+  },
+  {
+   "id": 107716,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 106H"
+  },
+  {
+   "id": 107717,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 106H"
+  },
+  {
+   "id": 107718,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 107"
+  },
+  {
+   "id": 107719,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 107"
+  },
+  {
+   "id": 107720,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 107H"
+  },
+  {
+   "id": 107721,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 107H"
+  },
+  {
+   "id": 107722,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 108"
+  },
+  {
+   "id": 107723,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 108"
+  },
+  {
+   "id": 107724,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 108H"
+  },
+  {
+   "id": 107725,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 108H"
+  },
+  {
+   "id": 107726,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 115"
+  },
+  {
+   "id": 107727,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 115"
+  },
+  {
+   "id": 107728,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 115H"
+  },
+  {
+   "id": 107729,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 115H"
+  },
+  {
+   "id": 107730,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 117"
+  },
+  {
+   "id": 107731,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 117"
+  },
+  {
+   "id": 107732,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 117H"
+  },
+  {
+   "id": 107733,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 117H"
+  },
+  {
+   "id": 107734,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 118"
+  },
+  {
+   "id": 107735,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 120"
+  },
+  {
+   "id": 107736,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 120H"
+  },
+  {
+   "id": 107737,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 121"
+  },
+  {
+   "id": 107738,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 121"
+  },
+  {
+   "id": 107739,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 124"
+  },
+  {
+   "id": 107740,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 124"
+  },
+  {
+   "id": 107741,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 124H"
+  },
+  {
+   "id": 107742,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 124H"
+  },
+  {
+   "id": 107743,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 125"
+  },
+  {
+   "id": 107744,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 125"
+  },
+  {
+   "id": 107745,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BIOL 128"
+  },
+  {
+   "id": 107746,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BIOL 128"
+  },
+  {
+   "id": 107747,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "THA 136"
+  },
+  {
+   "id": 107748,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "THA 136"
+  },
+  {
+   "id": 107749,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 140"
+  },
+  {
+   "id": 107750,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 140"
+  },
+  {
+   "id": 107751,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 140H"
+  },
+  {
+   "id": 107752,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 140H"
+  },
+  {
+   "id": 107753,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 141"
+  },
+  {
+   "id": 107754,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 141"
+  },
+  {
+   "id": 107755,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 142"
+  },
+  {
+   "id": 107756,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 142"
+  },
+  {
+   "id": 107757,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 151"
+  },
+  {
+   "id": 107758,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 151"
+  },
+  {
+   "id": 107759,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 154"
+  },
+  {
+   "id": 107760,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ETHS 160"
+  },
+  {
+   "id": 107761,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ETHS 160"
+  },
+  {
+   "id": 107762,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 160H"
+  },
+  {
+   "id": 107763,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 160H"
+  },
+  {
+   "id": 107764,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 107765,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 107766,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST C1002"
+  },
+  {
+   "id": 107767,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST C1002"
+  },
+  {
+   "id": 107768,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST C1002H"
+  },
+  {
+   "id": 107769,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST C1002H"
+  },
+  {
+   "id": 107770,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HS 120"
+  },
+  {
+   "id": 107771,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HS 120"
+  },
+  {
+   "id": 107772,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HS 121"
+  },
+  {
+   "id": 107773,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HS 121"
+  },
+  {
+   "id": 107774,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HS 122"
+  },
+  {
+   "id": 107775,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HS 122"
+  },
+  {
+   "id": 107776,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HS 123"
+  },
+  {
+   "id": 107777,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HS 123"
+  },
+  {
+   "id": 107778,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "JOUR 110"
+  },
+  {
+   "id": 107779,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "JOUR 110"
+  },
+  {
+   "id": 107780,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "COMM 111"
+  },
+  {
+   "id": 107781,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "COMM 111"
+  },
+  {
+   "id": 107782,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "JOUR 130"
+  },
+  {
+   "id": 107783,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "JOUR 130"
+  },
+  {
+   "id": 107784,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "JOUR 131"
+  },
+  {
+   "id": 107785,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "JOUR 131"
+  },
+  {
+   "id": 107786,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "COMM 150"
+  },
+  {
+   "id": 107787,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "COMM 150"
+  },
+  {
+   "id": 107788,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LEG 503"
+  },
+  {
+   "id": 107789,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LEG 505"
+  },
+  {
+   "id": 107790,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LEG 507"
+  },
+  {
+   "id": 107791,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LEG 507"
+  },
+  {
+   "id": 107792,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LEG 512"
+  },
+  {
+   "id": 107793,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LEG 524"
+  },
+  {
+   "id": 107794,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LEG 534"
+  },
+  {
+   "id": 107795,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LEG 549"
+  },
+  {
+   "id": 107796,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 131"
+  },
+  {
+   "id": 107797,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 131"
+  },
+  {
+   "id": 107798,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 131H"
+  },
+  {
+   "id": 107799,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 131H"
+  },
+  {
+   "id": 107800,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ED 132"
+  },
+  {
+   "id": 107801,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ED 132"
+  },
+  {
+   "id": 107802,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 132H"
+  },
+  {
+   "id": 107803,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 132H"
+  },
+  {
+   "id": 107804,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 205"
+  },
+  {
+   "id": 107805,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 205"
+  },
+  {
+   "id": 107806,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 205H"
+  },
+  {
+   "id": 107807,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 205H"
+  },
+  {
+   "id": 107808,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 207"
+  },
+  {
+   "id": 107809,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 207"
+  },
+  {
+   "id": 107810,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 207H"
+  },
+  {
+   "id": 107811,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 207H"
+  },
+  {
+   "id": 107812,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 208"
+  },
+  {
+   "id": 107813,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 208"
+  },
+  {
+   "id": 107814,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 208H"
+  },
+  {
+   "id": 107815,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 208H"
+  },
+  {
+   "id": 107816,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 225"
+  },
+  {
+   "id": 107817,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 225"
+  },
+  {
+   "id": 107818,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 225H"
+  },
+  {
+   "id": 107819,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 225H"
+  },
+  {
+   "id": 107820,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 230"
+  },
+  {
+   "id": 107821,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 230"
+  },
+  {
+   "id": 107822,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 230H"
+  },
+  {
+   "id": 107823,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 230H"
+  },
+  {
+   "id": 107824,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 231"
+  },
+  {
+   "id": 107825,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 231"
+  },
+  {
+   "id": 107826,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 231H"
+  },
+  {
+   "id": 107827,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 231H"
+  },
+  {
+   "id": 107828,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ETHS 240"
+  },
+  {
+   "id": 107829,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ETHS 240"
+  },
+  {
+   "id": 107830,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 240H"
+  },
+  {
+   "id": 107831,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 240H"
+  },
+  {
+   "id": 107832,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 255"
+  },
+  {
+   "id": 107833,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 255"
+  },
+  {
+   "id": 107834,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 255H"
+  },
+  {
+   "id": 107835,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 255H"
+  },
+  {
+   "id": 107836,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 260"
+  },
+  {
+   "id": 107837,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 260"
+  },
+  {
+   "id": 107838,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 260H"
+  },
+  {
+   "id": 107839,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 260H"
+  },
+  {
+   "id": 107840,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ETHS 275"
+  },
+  {
+   "id": 107841,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ETHS 275"
+  },
+  {
+   "id": 107842,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 275H"
+  },
+  {
+   "id": 107843,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 275H"
+  },
+  {
+   "id": 107844,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ETHS 280"
+  },
+  {
+   "id": 107845,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ETHS 280"
+  },
+  {
+   "id": 107846,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 280H"
+  },
+  {
+   "id": 107847,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 280H"
+  },
+  {
+   "id": 107848,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LOGI 710"
+  },
+  {
+   "id": 107849,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LOGI 710"
+  },
+  {
+   "id": 107850,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LOGI 711"
+  },
+  {
+   "id": 107851,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LOGI 711"
+  },
+  {
+   "id": 107852,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LOGI 712"
+  },
+  {
+   "id": 107853,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LOGI 712"
+  },
+  {
+   "id": 107854,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LOGI 713"
+  },
+  {
+   "id": 107855,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LOGI 713"
+  },
+  {
+   "id": 107856,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MA 122"
+  },
+  {
+   "id": 107857,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MA 122"
+  },
+  {
+   "id": 107858,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MA 772"
+  },
+  {
+   "id": 107859,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MA 772"
+  },
+  {
+   "id": 107860,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MA 773"
+  },
+  {
+   "id": 107861,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MA 775"
+  },
+  {
+   "id": 107862,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MA 775"
+  },
+  {
+   "id": 107863,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MA 776"
+  },
+  {
+   "id": 107864,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MA 777"
+  },
+  {
+   "id": 107865,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MA 777"
+  },
+  {
+   "id": 107866,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MATH 105"
+  },
+  {
+   "id": 107867,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MATH 105"
+  },
+  {
+   "id": 107868,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MATH 110"
+  },
+  {
+   "id": 107869,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MATH 110"
+  },
+  {
+   "id": 107870,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MATH 115"
+  },
+  {
+   "id": 107871,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MATH 115"
+  },
+  {
+   "id": 107872,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MATH 135"
+  },
+  {
+   "id": 107873,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MATH 135"
+  },
+  {
+   "id": 107874,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MATH 155"
+  },
+  {
+   "id": 107875,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MATH 155"
+  },
+  {
+   "id": 107876,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MATH 213"
+  },
+  {
+   "id": 107877,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MATH 213"
+  },
+  {
+   "id": 107878,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MATH 215"
+  },
+  {
+   "id": 107879,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MATH 215"
+  },
+  {
+   "id": 107880,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MATH 218"
+  },
+  {
+   "id": 107881,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MATH 218"
+  },
+  {
+   "id": 107882,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MATH C2210"
+  },
+  {
+   "id": 107883,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MATH C2210"
+  },
+  {
+   "id": 107884,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MATH C2210H"
+  },
+  {
+   "id": 107885,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MATH C2210H"
+  },
+  {
+   "id": 107886,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MATH C2220"
+  },
+  {
+   "id": 107887,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MATH C2220"
+  },
+  {
+   "id": 107888,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MATH C2220H"
+  },
+  {
+   "id": 107889,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MATH C2220H"
+  },
+  {
+   "id": 107890,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MGT 500"
+  },
+  {
+   "id": 107891,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MGT 500"
+  },
+  {
+   "id": 107892,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENGR 505"
+  },
+  {
+   "id": 107893,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ENGR 505"
+  },
+  {
+   "id": 107894,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MGT 520"
+  },
+  {
+   "id": 107895,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MGT 520"
+  },
+  {
+   "id": 107896,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MGT 549"
+  },
+  {
+   "id": 107897,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MGT 760"
+  },
+  {
+   "id": 107898,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MGT 760"
+  },
+  {
+   "id": 107899,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MLT 701"
+  },
+  {
+   "id": 107900,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MLT 701"
+  },
+  {
+   "id": 107901,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MLT 702"
+  },
+  {
+   "id": 107902,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MLT 702"
+  },
+  {
+   "id": 107903,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MUS 100"
+  },
+  {
+   "id": 107904,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MUS 100"
+  },
+  {
+   "id": 107905,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MUS 100H"
+  },
+  {
+   "id": 107906,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MUS 100H"
+  },
+  {
+   "id": 107907,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MUS 101"
+  },
+  {
+   "id": 107908,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MUS 101"
+  },
+  {
+   "id": 107909,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MUS 103"
+  },
+  {
+   "id": 107910,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MUS 104"
+  },
+  {
+   "id": 107911,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MUS 106"
+  },
+  {
+   "id": 107912,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MUS 106"
+  },
+  {
+   "id": 107913,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MUS 107"
+  },
+  {
+   "id": 107914,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MUS 107"
+  },
+  {
+   "id": 107915,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MUS 107H"
+  },
+  {
+   "id": 107916,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MUS 107H"
+  },
+  {
+   "id": 107917,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MUS 108"
+  },
+  {
+   "id": 107918,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MUS 108"
+  },
+  {
+   "id": 107919,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MUS 108H"
+  },
+  {
+   "id": 107920,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MUS 108H"
+  },
+  {
+   "id": 107921,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MUS 109"
+  },
+  {
+   "id": 107922,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MUS 109"
+  },
+  {
+   "id": 107923,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MUS 111"
+  },
+  {
+   "id": 107924,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MUS 111"
+  },
+  {
+   "id": 107925,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MUS 112"
+  },
+  {
+   "id": 107926,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MUS 112"
+  },
+  {
+   "id": 107927,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MUS 147"
+  },
+  {
+   "id": 107928,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MUS 147"
+  },
+  {
+   "id": 107929,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MUS 151"
+  },
+  {
+   "id": 107930,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MUS 175"
+  },
+  {
+   "id": 107931,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MUS 176"
+  },
+  {
+   "id": 107932,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MUS 201"
+  },
+  {
+   "id": 107933,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MUS 203"
+  },
+  {
+   "id": 107934,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MUS 205"
+  },
+  {
+   "id": 107935,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MUS 205"
+  },
+  {
+   "id": 107936,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MUS 210"
+  },
+  {
+   "id": 107937,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MUS 210"
+  },
+  {
+   "id": 107938,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MUS 212"
+  },
+  {
+   "id": 107939,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MUS 216"
+  },
+  {
+   "id": 107940,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MUS 216"
+  },
+  {
+   "id": 107941,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MUS 253"
+  },
+  {
+   "id": 107942,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MUS 254"
+  },
+  {
+   "id": 107943,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MUS 277"
+  },
+  {
+   "id": 107944,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MUS 278"
+  },
+  {
+   "id": 107945,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "NURS 194"
+  },
+  {
+   "id": 107946,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "NURS 238"
+  },
+  {
+   "id": 107947,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "NURS 244"
+  },
+  {
+   "id": 107948,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "NURS 248"
+  },
+  {
+   "id": 107949,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "NURS 501"
+  },
+  {
+   "id": 107950,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "NURS 501"
+  },
+  {
+   "id": 107951,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "NURS 502"
+  },
+  {
+   "id": 107952,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "NURS 502"
+  },
+  {
+   "id": 107953,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "NURS 503"
+  },
+  {
+   "id": 107954,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "NURS 503"
+  },
+  {
+   "id": 107955,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "NURS 504"
+  },
+  {
+   "id": 107956,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "NURS 504"
+  },
+  {
+   "id": 107957,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "NURS 505"
+  },
+  {
+   "id": 107958,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "NURS 505"
+  },
+  {
+   "id": 107959,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "NURS 506"
+  },
+  {
+   "id": 107960,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "NURS 506"
+  },
+  {
+   "id": 107961,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "NURS 507"
+  },
+  {
+   "id": 107962,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "NURS 507"
+  },
+  {
+   "id": 107963,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "NURS 508"
+  },
+  {
+   "id": 107964,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "NURS 508"
+  },
+  {
+   "id": 107965,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "NURS 509"
+  },
+  {
+   "id": 107966,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "NURS 509"
+  },
+  {
+   "id": 107967,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "NURS 510"
+  },
+  {
+   "id": 107968,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "NURS 510"
+  },
+  {
+   "id": 107969,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "NURS 571"
+  },
+  {
+   "id": 107970,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "NURS 571"
+  },
+  {
+   "id": 107971,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "NURS 572"
+  },
+  {
+   "id": 107972,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "NURS 572"
+  },
+  {
+   "id": 107973,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "NURS 573"
+  },
+  {
+   "id": 107974,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "NURS 573"
+  },
+  {
+   "id": 107975,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "NURS 574"
+  },
+  {
+   "id": 107976,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "NURS 574"
+  },
+  {
+   "id": 107977,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "NUTR 100"
+  },
+  {
+   "id": 107978,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "NUTR 100"
+  },
+  {
+   "id": 107979,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "NUTR 100H"
+  },
+  {
+   "id": 107980,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "NUTR 100H"
+  },
+  {
+   "id": 107981,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "NUTR 101"
+  },
+  {
+   "id": 107982,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "NUTR 101"
+  },
+  {
+   "id": 107983,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "NUTR 101H"
+  },
+  {
+   "id": 107984,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "NUTR 101H"
+  },
+  {
+   "id": 107985,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PE 106"
+  },
+  {
+   "id": 107986,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PE 106"
+  },
+  {
+   "id": 107987,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PE 110"
+  },
+  {
+   "id": 107988,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PE 110"
+  },
+  {
+   "id": 107989,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PE 112"
+  },
+  {
+   "id": 107990,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PE 112A"
+  },
+  {
+   "id": 107991,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PE 113"
+  },
+  {
+   "id": 107992,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PE 114A"
+  },
+  {
+   "id": 107993,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PE 114B"
+  },
+  {
+   "id": 107994,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PE 114C"
+  },
+  {
+   "id": 107995,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PE 115"
+  },
+  {
+   "id": 107996,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PE 115"
+  },
+  {
+   "id": 107997,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PE 116"
+  },
+  {
+   "id": 107998,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PE 119"
+  },
+  {
+   "id": 107999,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PE 119"
+  },
+  {
+   "id": 108000,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PE 119B"
+  },
+  {
+   "id": 108001,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PE 119B"
+  },
+  {
+   "id": 108002,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PE 120"
+  },
+  {
+   "id": 108003,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PE 120"
+  },
+  {
+   "id": 108004,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PE 126"
+  },
+  {
+   "id": 108005,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PE 132"
+  },
+  {
+   "id": 108006,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PE 132"
+  },
+  {
+   "id": 108007,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PE 132B"
+  },
+  {
+   "id": 108008,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PE 132B"
+  },
+  {
+   "id": 108009,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PE 133"
+  },
+  {
+   "id": 108010,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PE 134"
+  },
+  {
+   "id": 108011,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PE 137"
+  },
+  {
+   "id": 108012,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PE 183"
+  },
+  {
+   "id": 108013,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PE 183"
+  },
+  {
+   "id": 108014,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PE 195"
+  },
+  {
+   "id": 108015,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PE 195"
+  },
+  {
+   "id": 108016,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PEIC 139"
+  },
+  {
+   "id": 108017,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PEIC 139"
+  },
+  {
+   "id": 108018,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PEIC 139A"
+  },
+  {
+   "id": 108019,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PEIC 139B"
+  },
+  {
+   "id": 108020,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PEIC 140"
+  },
+  {
+   "id": 108021,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PEIC 140A"
+  },
+  {
+   "id": 108022,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PEIC 140B"
+  },
+  {
+   "id": 108023,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PEIC 141A"
+  },
+  {
+   "id": 108024,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PEIC 141B"
+  },
+  {
+   "id": 108025,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PEIC 141C"
+  },
+  {
+   "id": 108026,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PEIC 141D"
+  },
+  {
+   "id": 108027,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PEIC 142"
+  },
+  {
+   "id": 108028,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PEIC 142"
+  },
+  {
+   "id": 108029,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PEIC 142A"
+  },
+  {
+   "id": 108030,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PEIC 142B"
+  },
+  {
+   "id": 108031,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PEIC 143A"
+  },
+  {
+   "id": 108032,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PEIC 143B"
+  },
+  {
+   "id": 108033,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PEIC 143C"
+  },
+  {
+   "id": 108034,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PEIC 143D"
+  },
+  {
+   "id": 108035,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PEIC 144"
+  },
+  {
+   "id": 108036,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PEIC 144"
+  },
+  {
+   "id": 108037,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PEIC 144A"
+  },
+  {
+   "id": 108038,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PEIC 144B"
+  },
+  {
+   "id": 108039,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PEIC 145"
+  },
+  {
+   "id": 108040,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PEIC 145A"
+  },
+  {
+   "id": 108041,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PEIC 145B"
+  },
+  {
+   "id": 108042,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PEIC 146"
+  },
+  {
+   "id": 108043,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PEIC 146A"
+  },
+  {
+   "id": 108044,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PEIC 146B"
+  },
+  {
+   "id": 108045,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PEIC 147"
+  },
+  {
+   "id": 108046,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PEIC 147A"
+  },
+  {
+   "id": 108047,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PEIC 147B"
+  },
+  {
+   "id": 108048,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PEIC 148"
+  },
+  {
+   "id": 108049,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PEIC 148A"
+  },
+  {
+   "id": 108050,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PEIC 148B"
+  },
+  {
+   "id": 108051,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PEIC 150"
+  },
+  {
+   "id": 108052,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PEIC 150"
+  },
+  {
+   "id": 108053,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PEIC 150A"
+  },
+  {
+   "id": 108054,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PEIC 150A"
+  },
+  {
+   "id": 108055,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PEIC 150B"
+  },
+  {
+   "id": 108056,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PEIC 150B"
+  },
+  {
+   "id": 108057,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PHIL 101"
+  },
+  {
+   "id": 108058,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PHIL 101H"
+  },
+  {
+   "id": 108059,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PHIL 103"
+  },
+  {
+   "id": 108060,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PHIL 105"
+  },
+  {
+   "id": 108061,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PHIL 109"
+  },
+  {
+   "id": 108062,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PHIL 109"
+  },
+  {
+   "id": 108063,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PHIL 110"
+  },
+  {
+   "id": 108064,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PHIL 110"
+  },
+  {
+   "id": 108065,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PHIL 112"
+  },
+  {
+   "id": 108066,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PHOT 125"
+  },
+  {
+   "id": 108067,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PHOT 524"
+  },
+  {
+   "id": 108068,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PHOT 524"
+  },
+  {
+   "id": 108069,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PHOT 525"
+  },
+  {
+   "id": 108070,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PHOT 525"
+  },
+  {
+   "id": 108071,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PHOT 530"
+  },
+  {
+   "id": 108072,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PHOT 530"
+  },
+  {
+   "id": 108073,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PHOT 790"
+  },
+  {
+   "id": 108074,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PHOT 790"
+  },
+  {
+   "id": 108075,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PHOT 791"
+  },
+  {
+   "id": 108076,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PHOT 791"
+  },
+  {
+   "id": 108077,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PHY 100"
+  },
+  {
+   "id": 108078,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PHY 101"
+  },
+  {
+   "id": 108079,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PHY 102"
+  },
+  {
+   "id": 108080,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PHY 201"
+  },
+  {
+   "id": 108081,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PHY 201"
+  },
+  {
+   "id": 108082,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PHY 202"
+  },
+  {
+   "id": 108083,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PHY 202"
+  },
+  {
+   "id": 108084,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PHY 203"
+  },
+  {
+   "id": 108085,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PHY 203"
+  },
+  {
+   "id": 108086,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "POLS C1000"
+  },
+  {
+   "id": 108087,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "POLS C1000"
+  },
+  {
+   "id": 108088,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "POLS C1000H"
+  },
+  {
+   "id": 108089,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "POLS C1000H"
+  },
+  {
+   "id": 108090,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PS 102"
+  },
+  {
+   "id": 108091,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PS 102"
+  },
+  {
+   "id": 108092,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PS 102H"
+  },
+  {
+   "id": 108093,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PS 102H"
+  },
+  {
+   "id": 108094,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PS 103"
+  },
+  {
+   "id": 108095,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PS 103H"
+  },
+  {
+   "id": 108096,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PS 105"
+  },
+  {
+   "id": 108097,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PS 105H"
+  },
+  {
+   "id": 108098,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PS 106"
+  },
+  {
+   "id": 108099,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PS 106"
+  },
+  {
+   "id": 108100,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PS 106H"
+  },
+  {
+   "id": 108101,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PS 106H"
+  },
+  {
+   "id": 108102,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PS 120"
+  },
+  {
+   "id": 108103,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PS 120"
+  },
+  {
+   "id": 108104,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PS 120H"
+  },
+  {
+   "id": 108105,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PS 120H"
+  },
+  {
+   "id": 108106,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PSYC 102"
+  },
+  {
+   "id": 108107,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PSYC 103"
+  },
+  {
+   "id": 108108,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PSYC 103H"
+  },
+  {
+   "id": 108109,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PSYC 104"
+  },
+  {
+   "id": 108110,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PSYC 104"
+  },
+  {
+   "id": 108111,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PSYC 104H"
+  },
+  {
+   "id": 108112,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PSYC 104H"
+  },
+  {
+   "id": 108113,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SOCI 105"
+  },
+  {
+   "id": 108114,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SOCI 105"
+  },
+  {
+   "id": 108115,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SOCI 105H"
+  },
+  {
+   "id": 108116,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SOCI 105H"
+  },
+  {
+   "id": 108117,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PSYC 107"
+  },
+  {
+   "id": 108118,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PSYC 107"
+  },
+  {
+   "id": 108119,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PSYC 107H"
+  },
+  {
+   "id": 108120,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PSYC 107H"
+  },
+  {
+   "id": 108121,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PSYC 108"
+  },
+  {
+   "id": 108122,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PSYC 108"
+  },
+  {
+   "id": 108123,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PSYC 108H"
+  },
+  {
+   "id": 108124,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PSYC 108H"
+  },
+  {
+   "id": 108125,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PSYC 112"
+  },
+  {
+   "id": 108126,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PSYC 112"
+  },
+  {
+   "id": 108127,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SOCI 121"
+  },
+  {
+   "id": 108128,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SOCI 121"
+  },
+  {
+   "id": 108129,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PSYC 124"
+  },
+  {
+   "id": 108130,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PSYC 124"
+  },
+  {
+   "id": 108131,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PSYC 124H"
+  },
+  {
+   "id": 108132,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PSYC 124H"
+  },
+  {
+   "id": 108133,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 108134,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 108135,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PSYC C1000H"
+  },
+  {
+   "id": 108136,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PSYC C1000H"
+  },
+  {
+   "id": 108137,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "RAD 510"
+  },
+  {
+   "id": 108138,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "RAD 510"
+  },
+  {
+   "id": 108139,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "RAD 515"
+  },
+  {
+   "id": 108140,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "RAD 515"
+  },
+  {
+   "id": 108141,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "RAD 520"
+  },
+  {
+   "id": 108142,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "RAD 520"
+  },
+  {
+   "id": 108143,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "RAD 525"
+  },
+  {
+   "id": 108144,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "RAD 525"
+  },
+  {
+   "id": 108145,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "RAD 530"
+  },
+  {
+   "id": 108146,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "RAD 530"
+  },
+  {
+   "id": 108147,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "RAD 535"
+  },
+  {
+   "id": 108148,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "RAD 535"
+  },
+  {
+   "id": 108149,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "RAD 540"
+  },
+  {
+   "id": 108150,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "RAD 540"
+  },
+  {
+   "id": 108151,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "RAD 645"
+  },
+  {
+   "id": 108152,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "RAD 645"
+  },
+  {
+   "id": 108153,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "RAD 650"
+  },
+  {
+   "id": 108154,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "RAD 650"
+  },
+  {
+   "id": 108155,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "RAD 655"
+  },
+  {
+   "id": 108156,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "RAD 655"
+  },
+  {
+   "id": 108157,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "RAD 660"
+  },
+  {
+   "id": 108158,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "RAD 660"
+  },
+  {
+   "id": 108159,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "RAD 665"
+  },
+  {
+   "id": 108160,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "RAD 665"
+  },
+  {
+   "id": 108161,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "RAD 670"
+  },
+  {
+   "id": 108162,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "RAD 670"
+  },
+  {
+   "id": 108163,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "RE 101"
+  },
+  {
+   "id": 108164,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "RE 502"
+  },
+  {
+   "id": 108165,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "RE 504"
+  },
+  {
+   "id": 108166,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "RE 505"
+  },
+  {
+   "id": 108167,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "RE 506"
+  },
+  {
+   "id": 108168,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "RE 544"
+  },
+  {
+   "id": 108169,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "RE 549"
+  },
+  {
+   "id": 108170,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "RE 707"
+  },
+  {
+   "id": 108171,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "RE 707"
+  },
+  {
+   "id": 108172,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SJS 101"
+  },
+  {
+   "id": 108173,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SJS 101H"
+  },
+  {
+   "id": 108174,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SJS 130"
+  },
+  {
+   "id": 108175,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SJS 130"
+  },
+  {
+   "id": 108176,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SOCI 102"
+  },
+  {
+   "id": 108177,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SOCI 102"
+  },
+  {
+   "id": 108178,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SOCI 103"
+  },
+  {
+   "id": 108179,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SOCI 103"
+  },
+  {
+   "id": 108180,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SOCI 105"
+  },
+  {
+   "id": 108181,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SOCI 105"
+  },
+  {
+   "id": 108182,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SOCI 105H"
+  },
+  {
+   "id": 108183,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SOCI 105H"
+  },
+  {
+   "id": 108184,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SOCI 106"
+  },
+  {
+   "id": 108185,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SOCI 106"
+  },
+  {
+   "id": 108186,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SOCI 108"
+  },
+  {
+   "id": 108187,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SOCI 108"
+  },
+  {
+   "id": 108188,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SOCI 110"
+  },
+  {
+   "id": 108189,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SOCI 110"
+  },
+  {
+   "id": 108190,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PSYC 112"
+  },
+  {
+   "id": 108191,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PSYC 112"
+  },
+  {
+   "id": 108192,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SOCI 115"
+  },
+  {
+   "id": 108193,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SOCI 115"
+  },
+  {
+   "id": 108194,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SOCI 121"
+  },
+  {
+   "id": 108195,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SOCI 121"
+  },
+  {
+   "id": 108196,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SOCI 125"
+  },
+  {
+   "id": 108197,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SOCI 125"
+  },
+  {
+   "id": 108198,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SOCI C1000"
+  },
+  {
+   "id": 108199,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SOCI C1000"
+  },
+  {
+   "id": 108200,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SOCI C1000H"
+  },
+  {
+   "id": 108201,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SOCI C1000H"
+  },
+  {
+   "id": 108202,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SPAN 101"
+  },
+  {
+   "id": 108203,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SPAN 102"
+  },
+  {
+   "id": 108204,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SPAN 201"
+  },
+  {
+   "id": 108205,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SPAN 201"
+  },
+  {
+   "id": 108206,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SPAN 202"
+  },
+  {
+   "id": 108207,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SPAN 202"
+  },
+  {
+   "id": 108208,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SPAN 203"
+  },
+  {
+   "id": 108209,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SPAN 203"
+  },
+  {
+   "id": 108210,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SPAN 204"
+  },
+  {
+   "id": 108211,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SPAN 204"
+  },
+  {
+   "id": 108212,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 108213,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 108214,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "STAT C1000H"
+  },
+  {
+   "id": 108215,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "STAT C1000H"
+  },
+  {
+   "id": 108216,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "THA 101"
+  },
+  {
+   "id": 108217,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "THA 101H"
+  },
+  {
+   "id": 108218,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "THA 102"
+  },
+  {
+   "id": 108219,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "THA 108"
+  },
+  {
+   "id": 108220,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "THA 108"
+  },
+  {
+   "id": 108221,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "THA 110"
+  },
+  {
+   "id": 108222,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "THA 110"
+  },
+  {
+   "id": 108223,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "THA 111"
+  },
+  {
+   "id": 108224,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "THA 111"
+  },
+  {
+   "id": 108225,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "THA 112"
+  },
+  {
+   "id": 108226,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "THA 113"
+  },
+  {
+   "id": 108227,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "THA 113"
+  },
+  {
+   "id": 108228,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "THA 117"
+  },
+  {
+   "id": 108229,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "THA 118"
+  },
+  {
+   "id": 108230,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "THA 118"
+  },
+  {
+   "id": 108231,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "THA 120"
+  },
+  {
+   "id": 108232,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "THA 121"
+  },
+  {
+   "id": 108233,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "THA 121"
+  },
+  {
+   "id": 108234,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "THA 122"
+  },
+  {
+   "id": 108235,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "THA 122"
+  },
+  {
+   "id": 108236,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "THA 135"
+  },
+  {
+   "id": 108237,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "THA 135"
+  },
+  {
+   "id": 108238,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "THA 136"
+  },
+  {
+   "id": 108239,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "THA 136"
+  },
+  {
+   "id": 108240,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "THA 137"
+  },
+  {
+   "id": 108241,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "THA 137"
+  },
+  {
+   "id": 108242,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "THA 137H"
+  },
+  {
+   "id": 108243,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "THA 137H"
+  },
+  {
+   "id": 108244,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "THA 201"
+  },
+  {
+   "id": 108245,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "THA 216"
+  },
+  {
+   "id": 108246,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "WATR 500"
+  },
+  {
+   "id": 108247,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "WATR 503"
+  },
+  {
+   "id": 108248,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "WATR 503"
+  },
+  {
+   "id": 108249,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "WATR 505"
+  },
+  {
+   "id": 108250,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "WATR 507"
+  },
+  {
+   "id": 108251,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "WATR 509"
+  },
+  {
+   "id": 108252,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "WATR 520"
+  },
+  {
+   "id": 108253,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "WATR 522"
+  },
+  {
+   "id": 108254,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "WATR 525"
+  },
+  {
+   "id": 108255,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "WATR 526"
+  },
+  {
+   "id": 108256,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "WATR 530"
+  },
+  {
+   "id": 108257,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "WATR 533"
+  },
+  {
+   "id": 108258,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "WATR 537"
+  },
+  {
+   "id": 108259,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "WATR 549"
+  },
+  {
+   "id": 108260,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "WATR 740"
+  },
+  {
+   "id": 108261,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "WATR 790"
+  },
+  {
+   "id": 108262,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "WATR 795"
+  },
+  {
+   "id": 108263,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "WELD 700"
+  },
+  {
+   "id": 108264,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "WELD 700"
+  },
+  {
+   "id": 108265,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "WELD 701"
+  },
+  {
+   "id": 108266,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "WELD 701"
+  },
+  {
+   "id": 108267,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "WELD 702"
+  },
+  {
+   "id": 108268,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "WELD 702"
+  },
+  {
+   "id": 108269,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "WELD 703"
+  },
+  {
+   "id": 108270,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "WELD 703"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (107019, 107020, 107021, 107022, 107023, 107024, 107025, 107026, 107027, 107028, 107029, 107030, 107031, 107032, 107033, 107034, 107035, 107036, 107037, 107038, 107039, 107040, 107041, 107042, 107043, 107044, 107045, 107046, 107047, 107048, 107049, 107050, 107051, 107052, 107053, 107054, 107055, 107056, 107057, 107058, 107059, 107060, 107061, 107062, 107063, 107064, 107065, 107066, 107067, 107068, 107069, 107070, 107071, 107072, 107073, 107074, 107075, 107076, 107077, 107078, 107079, 107080, 107081, 107082, 107083, 107084, 107085, 107086, 107087, 107088, 107089, 107090, 107091, 107092, 107093, 107094, 107095, 107096, 107097, 107098, 107099, 107100, 107101, 107102, 107103, 107104, 107105, 107106, 107107, 107108, 107109, 107110, 107111, 107112, 107113, 107114, 107115, 107116, 107117, 107118, 107119, 107120, 107121, 107122, 107123, 107124, 107125, 107126, 107127, 107128, 107129, 107130, 107131, 107132, 107133, 107134, 107135, 107136, 107137, 107138, 107139, 107140, 107141, 107142, 107143, 107144, 107145, 107146, 107147, 107148, 107149, 107150, 107151, 107152, 107153, 107154, 107155, 107156, 107157, 107158, 107159, 107160, 107161, 107162, 107163, 107164, 107165, 107166, 107167, 107168, 107169, 107170, 107171, 107172, 107173, 107174, 107175, 107176, 107177, 107178, 107179, 107180, 107181, 107182, 107183, 107184, 107185, 107186, 107187, 107188, 107189, 107190, 107191, 107192, 107193, 107194, 107195, 107196, 107197, 107198, 107199, 107200, 107201, 107202, 107203, 107204, 107205, 107206, 107207, 107208, 107209, 107210, 107211, 107212, 107213, 107214, 107215, 107216, 107217, 107218, 107219, 107220, 107221, 107222, 107223, 107224, 107225, 107226, 107227, 107228, 107229, 107230, 107231, 107232, 107233, 107234, 107235, 107236, 107237, 107238, 107239, 107240, 107241, 107242, 107243, 107244, 107245, 107246, 107247, 107248, 107249, 107250, 107251, 107252, 107253, 107254, 107255, 107256, 107257, 107258, 107259, 107260, 107261, 107262, 107263, 107264, 107265, 107266, 107267, 107268, 107269, 107270, 107271, 107272, 107273, 107274, 107275, 107276, 107277, 107278, 107279, 107280, 107281, 107282, 107283, 107284, 107285, 107286, 107287, 107288, 107289, 107290, 107291, 107292, 107293, 107294, 107295, 107296, 107297, 107298, 107299, 107300, 107301, 107302, 107303, 107304, 107305, 107306, 107307, 107308, 107309, 107310, 107311, 107312, 107313, 107314, 107315, 107316, 107317, 107318, 107319, 107320, 107321, 107322, 107323, 107324, 107325, 107326, 107327, 107328, 107329, 107330, 107331, 107332, 107333, 107334, 107335, 107336, 107337, 107338, 107339, 107340, 107341, 107342, 107343, 107344, 107345, 107346, 107347, 107348, 107349, 107350, 107351, 107352, 107353, 107354, 107355, 107356, 107357, 107358, 107359, 107360, 107361, 107362, 107363, 107364, 107365, 107366, 107367, 107368, 107369, 107370, 107371, 107372, 107373, 107374, 107375, 107376, 107377, 107378, 107379, 107380, 107381, 107382, 107383, 107384, 107385, 107386, 107387, 107388, 107389, 107390, 107391, 107392, 107393, 107394, 107395, 107396, 107397, 107398, 107399, 107400, 107401, 107402, 107403, 107404, 107405, 107406, 107407, 107408, 107409, 107410, 107411, 107412, 107413, 107414, 107415, 107416, 107417, 107418, 107419, 107420, 107421, 107422, 107423, 107424, 107425, 107426, 107427, 107428, 107429, 107430, 107431, 107432, 107433, 107434, 107435, 107436, 107437, 107438, 107439, 107440, 107441, 107442, 107443, 107444, 107445, 107446, 107447, 107448, 107449, 107450, 107451, 107452, 107453, 107454, 107455, 107456, 107457, 107458, 107459, 107460, 107461, 107462, 107463, 107464, 107465, 107466, 107467, 107468, 107469, 107470, 107471, 107472, 107473, 107474, 107475, 107476, 107477, 107478, 107479, 107480, 107481, 107482, 107483, 107484, 107485, 107486, 107487, 107488, 107489, 107490, 107491, 107492, 107493, 107494, 107495, 107496, 107497, 107498, 107499, 107500, 107501, 107502, 107503, 107504, 107505, 107506, 107507, 107508, 107509, 107510, 107511, 107512, 107513, 107514, 107515, 107516, 107517, 107518, 107519, 107520, 107521, 107522, 107523, 107524, 107525, 107526, 107527, 107528, 107529, 107530, 107531, 107532, 107533, 107534, 107535, 107536, 107537, 107538, 107539, 107540, 107541, 107542, 107543, 107544, 107545, 107546, 107547, 107548, 107549, 107550, 107551, 107552, 107553, 107554, 107555, 107556, 107557, 107558, 107559, 107560, 107561, 107562, 107563, 107564, 107565, 107566, 107567, 107568, 107569, 107570, 107571, 107572, 107573, 107574, 107575, 107576, 107577, 107578, 107579, 107580, 107581, 107582, 107583, 107584, 107585, 107586, 107587, 107588, 107589, 107590, 107591, 107592, 107593, 107594, 107595, 107596, 107597, 107598, 107599, 107600, 107601, 107602, 107603, 107604, 107605, 107606, 107607, 107608, 107609, 107610, 107611, 107612, 107613, 107614, 107615, 107616, 107617, 107618, 107619, 107620, 107621, 107622, 107623, 107624, 107625, 107626, 107627, 107628, 107629, 107630, 107631, 107632, 107633, 107634, 107635, 107636, 107637, 107638, 107639, 107640, 107641, 107642, 107643, 107644, 107645, 107646, 107647, 107648, 107649, 107650, 107651, 107652, 107653, 107654, 107655, 107656, 107657, 107658, 107659, 107660, 107661, 107662, 107663, 107664, 107665, 107666, 107667, 107668, 107669, 107670, 107671, 107672, 107673, 107674, 107675, 107676, 107677, 107678, 107679, 107680, 107681, 107682, 107683, 107684, 107685, 107686, 107687, 107688, 107689, 107690, 107691, 107692, 107693, 107694, 107695, 107696, 107697, 107698, 107699, 107700, 107701, 107702, 107703, 107704, 107705, 107706, 107707, 107708, 107709, 107710, 107711, 107712, 107713, 107714, 107715, 107716, 107717, 107718, 107719, 107720, 107721, 107722, 107723, 107724, 107725, 107726, 107727, 107728, 107729, 107730, 107731, 107732, 107733, 107734, 107735, 107736, 107737, 107738, 107739, 107740, 107741, 107742, 107743, 107744, 107745, 107746, 107747, 107748, 107749, 107750, 107751, 107752, 107753, 107754, 107755, 107756, 107757, 107758, 107759, 107760, 107761, 107762, 107763, 107764, 107765, 107766, 107767, 107768, 107769, 107770, 107771, 107772, 107773, 107774, 107775, 107776, 107777, 107778, 107779, 107780, 107781, 107782, 107783, 107784, 107785, 107786, 107787, 107788, 107789, 107790, 107791, 107792, 107793, 107794, 107795, 107796, 107797, 107798, 107799, 107800, 107801, 107802, 107803, 107804, 107805, 107806, 107807, 107808, 107809, 107810, 107811, 107812, 107813, 107814, 107815, 107816, 107817, 107818, 107819, 107820, 107821, 107822, 107823, 107824, 107825, 107826, 107827, 107828, 107829, 107830, 107831, 107832, 107833, 107834, 107835, 107836, 107837, 107838, 107839, 107840, 107841, 107842, 107843, 107844, 107845, 107846, 107847, 107848, 107849, 107850, 107851, 107852, 107853, 107854, 107855, 107856, 107857, 107858, 107859, 107860, 107861, 107862, 107863, 107864, 107865, 107866, 107867, 107868, 107869, 107870, 107871, 107872, 107873, 107874, 107875, 107876, 107877, 107878, 107879, 107880, 107881, 107882, 107883, 107884, 107885, 107886, 107887, 107888, 107889, 107890, 107891, 107892, 107893, 107894, 107895, 107896, 107897, 107898, 107899, 107900, 107901, 107902, 107903, 107904, 107905, 107906, 107907, 107908, 107909, 107910, 107911, 107912, 107913, 107914, 107915, 107916, 107917, 107918, 107919, 107920, 107921, 107922, 107923, 107924, 107925, 107926, 107927, 107928, 107929, 107930, 107931, 107932, 107933, 107934, 107935, 107936, 107937, 107938, 107939, 107940, 107941, 107942, 107943, 107944, 107945, 107946, 107947, 107948, 107949, 107950, 107951, 107952, 107953, 107954, 107955, 107956, 107957, 107958, 107959, 107960, 107961, 107962, 107963, 107964, 107965, 107966, 107967, 107968, 107969, 107970, 107971, 107972, 107973, 107974, 107975, 107976, 107977, 107978, 107979, 107980, 107981, 107982, 107983, 107984, 107985, 107986, 107987, 107988, 107989, 107990, 107991, 107992, 107993, 107994, 107995, 107996, 107997, 107998, 107999, 108000, 108001, 108002, 108003, 108004, 108005, 108006, 108007, 108008, 108009, 108010, 108011, 108012, 108013, 108014, 108015, 108016, 108017, 108018, 108019, 108020, 108021, 108022, 108023, 108024, 108025, 108026, 108027, 108028, 108029, 108030, 108031, 108032, 108033, 108034, 108035, 108036, 108037, 108038, 108039, 108040, 108041, 108042, 108043, 108044, 108045, 108046, 108047, 108048, 108049, 108050, 108051, 108052, 108053, 108054, 108055, 108056, 108057, 108058, 108059, 108060, 108061, 108062, 108063, 108064, 108065, 108066, 108067, 108068, 108069, 108070, 108071, 108072, 108073, 108074, 108075, 108076, 108077, 108078, 108079, 108080, 108081, 108082, 108083, 108084, 108085, 108086, 108087, 108088, 108089, 108090, 108091, 108092, 108093, 108094, 108095, 108096, 108097, 108098, 108099, 108100, 108101, 108102, 108103, 108104, 108105, 108106, 108107, 108108, 108109, 108110, 108111, 108112, 108113, 108114, 108115, 108116, 108117, 108118, 108119, 108120, 108121, 108122, 108123, 108124, 108125, 108126, 108127, 108128, 108129, 108130, 108131, 108132, 108133, 108134, 108135, 108136, 108137, 108138, 108139, 108140, 108141, 108142, 108143, 108144, 108145, 108146, 108147, 108148, 108149, 108150, 108151, 108152, 108153, 108154, 108155, 108156, 108157, 108158, 108159, 108160, 108161, 108162, 108163, 108164, 108165, 108166, 108167, 108168, 108169, 108170, 108171, 108172, 108173, 108174, 108175, 108176, 108177, 108178, 108179, 108180, 108181, 108182, 108183, 108184, 108185, 108186, 108187, 108188, 108189, 108190, 108191, 108192, 108193, 108194, 108195, 108196, 108197, 108198, 108199, 108200, 108201, 108202, 108203, 108204, 108205, 108206, 108207, 108208, 108209, 108210, 108211, 108212, 108213, 108214, 108215, 108216, 108217, 108218, 108219, 108220, 108221, 108222, 108223, 108224, 108225, 108226, 108227, 108228, 108229, 108230, 108231, 108232, 108233, 108234, 108235, 108236, 108237, 108238, 108239, 108240, 108241, 108242, 108243, 108244, 108245, 108246, 108247, 108248, 108249, 108250, 108251, 108252, 108253, 108254, 108255, 108256, 108257, 108258, 108259, 108260, 108261, 108262, 108263, 108264, 108265, 108266, 108267, 108268, 108269, 108270);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+}
