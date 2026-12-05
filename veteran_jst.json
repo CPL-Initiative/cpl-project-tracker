@@ -1,14 +1,14 @@
 {
-  "scraped_at": "2026-12-04T20:50:04.497327+00:00",
+  "scraped_at": "2026-12-05T03:23:17.167726+00:00",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "star_threshold": 0.75,
   "statewide": {
     "vets": 34565,
-    "jst": 33197,
-    "star_colleges": 77
+    "jst": 33270,
+    "star_colleges": 78
   },
-  "computed_star_colleges": 77,
+  "computed_star_colleges": 78,
   "colleges": {
     "Los Angeles Pierce College": {
       "vets": 286,
@@ -42,7 +42,7 @@
     },
     "Moreno Valley College": {
       "vets": 938,
-      "jst": 1089,
+      "jst": 1090,
       "star": true
     },
     "San Diego Miramar College": {
@@ -132,8 +132,8 @@
     },
     "Modesto Junior College": {
       "vets": 223,
-      "jst": 158,
-      "star": false
+      "jst": 170,
+      "star": true
     },
     "Santa Ana College": {
       "vets": 392,
@@ -415,15 +415,15 @@
       "jst": 26,
       "star": false
     },
-    "American River College": {
-      "vets": 311,
-      "jst": 64,
-      "star": false
-    },
     "College of Alameda": {
       "vets": 21,
       "jst": 30,
       "star": true
+    },
+    "American River College": {
+      "vets": 311,
+      "jst": 57,
+      "star": false
     },
     "Compton College": {
       "vets": 45,
@@ -437,7 +437,7 @@
     },
     "Los Medanos College": {
       "vets": 154,
-      "jst": 231,
+      "jst": 263,
       "star": true
     },
     "Cañada College": {
@@ -482,7 +482,7 @@
     },
     "Contra Costa College": {
       "vets": 36,
-      "jst": 1,
+      "jst": 17,
       "star": false
     },
     "MiraCosta College": {
@@ -532,7 +532,7 @@
     },
     "Yuba College": {
       "vets": 78,
-      "jst": 36,
+      "jst": 55,
       "star": false
     },
     "College of the Siskiyous": {

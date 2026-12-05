@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-04T20:58:42Z",
+ "written_at": "2026-12-05T03:32:27Z",
  "rows": [
   {
    "key": "requirements",
@@ -91,8 +91,8 @@
    "pair": [
     {
      "n": 3242,
-     "of": 6287,
-     "words": "titles carry a review stamp, counting 15 titles MAP carries with no entry yet; 2,960 credentials, 2,563 of 3,333 records stamped",
+     "of": 6350,
+     "words": "titles carry a review stamp, counting 78 titles MAP carries with no entry yet; 2,863 credentials, 2,515 of 3,269 records stamped",
      "open": "#exhibits/list"
     }
    ],
@@ -129,10 +129,18 @@
     },
     {
      "n": 14,
-     "words": "renamed titles on the Exhibits review list (3 brought back, 9 dead ends, 2 dead retires); 0 unacknowledged returned titles (target 0)",
+     "words": "renamed titles on the Exhibits review list (4 brought back, 8 dead ends, 2 dead retires); 2 unacknowledged returned titles (target 0)",
      "owner": "a curator (kb/credential_title_moves.json)",
      "carry": "keep_call",
      "open": "#exhibits/renamed",
+     "error": null
+    },
+    {
+     "n": 2,
+     "words": "unacknowledged returned titles, target 0: titles back in the reference with no record of who brought each back or why; retire one, or add it to kb/returned_titles_acknowledged.json",
+     "owner": "a curator",
+     "carry": "keep_call",
+     "open": "#exhibits/renamed/unacknowledged",
      "error": null
     }
    ],
@@ -152,29 +160,29 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2026-12-04T20:50:25Z",
+    "at": "2026-12-05T03:23:38Z",
     "every_hours": 24
    },
    "facts": {
     "titles": 6272,
-    "backlog": 15,
+    "backlog": 78,
     "stamped": 3242,
     "person": 1582,
     "cohort": 1660,
-    "credentials": 2960,
+    "credentials": 2863,
     "confirmed": 1582,
-    "records": 3333,
-    "records_stamped": 2563,
+    "records": 3269,
+    "records_stamped": 2515,
     "saved_at": "2026-12-04T16:29:21Z",
-    "fold_at": "2026-12-04T20:50:25Z",
-    "map_titles": 5471,
-    "unclassified": 15,
+    "fold_at": "2026-12-05T03:23:38Z",
+    "map_titles": 5534,
+    "unclassified": 78,
     "left_map": 816,
     "below_80": 1117,
     "below_60": 235,
     "no_subject": 601,
     "review_list": 14,
-    "returned_unacknowledged": 0
+    "returned_unacknowledged": 2
    },
    "sources": [
     "kb/unified_titles.json",
@@ -263,7 +271,7 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-12-04T20:55:59+00:00",
+    "at": "2026-12-05T03:29:07+00:00",
     "every_hours": 24
    },
    "facts": {
@@ -474,7 +482,7 @@
    ],
    "machine": {
     "what": "the daily sync of the picks and the daily scan",
-    "at": "2026-12-04T20:50:21Z",
+    "at": "2026-12-05T03:23:34Z",
     "every_hours": 24
    },
    "facts": {
@@ -487,7 +495,7 @@
     "modal": 0,
     "shared": [],
     "missed_alignment": 0,
-    "scanned_at": "2026-12-04",
+    "scanned_at": "2026-12-05",
     "procedures_on": 6
    },
    "sources": [
@@ -753,9 +761,17 @@
       "ref": "exhibit",
       "title": "Common Exhibit Reference",
       "n": 14,
-      "words": "renamed titles on the Exhibits review list (3 brought back, 9 dead ends, 2 dead retires); 0 unacknowledged returned titles (target 0)",
+      "words": "renamed titles on the Exhibits review list (4 brought back, 8 dead ends, 2 dead retires); 2 unacknowledged returned titles (target 0)",
       "owner": "a curator (kb/credential_title_moves.json)",
       "open": "#exhibits/renamed"
+     },
+     {
+      "ref": "exhibit",
+      "title": "Common Exhibit Reference",
+      "n": 2,
+      "words": "unacknowledged returned titles, target 0: titles back in the reference with no record of who brought each back or why; retire one, or add it to kb/returned_titles_acknowledged.json",
+      "owner": "a curator",
+      "open": "#exhibits/renamed/unacknowledged"
      }
     ]
    }
@@ -801,8 +817,8 @@
     "title": "Program Requirements",
     "kind": "not_shrinking",
     "n": 2047,
-    "was": 1697,
-    "since": "2026-11-27",
+    "was": 1674,
+    "since": "2026-11-28",
     "words": "active programs whose record fails a check",
     "owner": "the college's reading procedure",
     "open": "#program-requirements/list/fail"
@@ -813,7 +829,7 @@
     "kind": "not_shrinking",
     "n": 601,
     "was": 597,
-    "since": "2026-11-27",
+    "since": "2026-11-28",
     "words": "credentials with no Common SUBJ (450 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
     "owner": "Sam (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
     "open": "#exhibits/list/nosubj",
@@ -825,7 +841,7 @@
     "kind": "not_shrinking",
     "n": 5303,
     "was": 5303,
-    "since": "2026-11-27",
+    "since": "2026-11-28",
     "words": "common courses (cards) with a blank catalog description",
     "owner": "the colleges' COCI entries",
     "open": "#coci-lookup/list/nodesc"
@@ -874,8 +890,8 @@
      "name": "high-school-rop",
      "placed": 66,
      "untouched": 41,
-     "kept": 19,
-     "renamed": 6,
+     "kept": 20,
+     "renamed": 5,
      "moved": 0,
      "by_procedure": 0,
      "left": 0,
@@ -929,8 +945,8 @@
    "total": {
     "placed": 1523,
     "untouched": 1385,
-    "kept": 23,
-    "renamed": 91,
+    "kept": 24,
+    "renamed": 90,
     "moved": 0,
     "by_procedure": 24,
     "left": 0,
@@ -1034,10 +1050,10 @@
  "batches": [
   {
    "kind": "another-look",
-   "n": 2,
-   "of": 2,
+   "n": 6,
+   "of": 7,
    "open": "#exhibits/another-look/batch",
-   "title": "Another look at 2 exhibit titles",
+   "title": "Another look at 6 exhibit titles",
    "teaches": "Keep what works, correct what does not; each answer teaches the next nightly sweep.",
    "stop": "The batch ends when its cards are decided.",
    "rules": [
@@ -1053,14 +1069,43 @@
      ]
     },
     {
-     "id": "a08b5742f933",
-     "current": "Principles of Fire and Emergency Services Safety & Survival",
+     "id": "253b65d70237",
+     "current": "Agricultural Safety",
      "keys": [
-      "_UNCLASSIFIED::FIRETEC 9 Principles of Fire and Emergency Services Safety & Survival HSA"
+      "_UNCLASSIFIED::ASF 003: Agriculture Safety"
+     ]
+    },
+    {
+     "id": "26789e32ae92",
+     "current": "Creating Accessible Materials",
+     "keys": [
+      "_UNCLASSIFIED::Creating Accessible Documents"
+     ]
+    },
+    {
+     "id": "3d5910e9a031",
+     "current": "Creating Accessible Materials",
+     "keys": [
+      "_UNCLASSIFIED::Creating Accessible Media"
+     ]
+    },
+    {
+     "id": "08f94bf9a067",
+     "current": "ESL Multiple Skills 1",
+     "keys": [
+      "_UNCLASSIFIED::ESLN 309A"
+     ]
+    },
+    {
+     "id": "2b72851779aa",
+     "current": "Introduction to Automotive Service",
+     "keys": [
+      "_UNCLASSIFIED::Automotive Service and Introduction Industry Certification",
+      "_UNCLASSIFIED::Credit by Exam AUTO INTR Automotive Service and Introduction"
      ]
     }
    ],
-   "at": "2026-12-04T20:56:48Z"
+   "at": "2026-12-05T03:29:53Z"
   },
   {
    "kind": "job",
@@ -1075,10 +1120,10 @@
  ],
  "next_batch": {
   "kind": "another-look",
-  "n": 2,
-  "of": 2,
+  "n": 6,
+  "of": 7,
   "open": "#exhibits/another-look/batch",
-  "title": "Another look at 2 exhibit titles",
+  "title": "Another look at 6 exhibit titles",
   "teaches": "Keep what works, correct what does not; each answer teaches the next nightly sweep.",
   "stop": "The batch ends when its cards are decided.",
   "rules": [
@@ -1094,25 +1139,54 @@
     ]
    },
    {
-    "id": "a08b5742f933",
-    "current": "Principles of Fire and Emergency Services Safety & Survival",
+    "id": "253b65d70237",
+    "current": "Agricultural Safety",
     "keys": [
-     "_UNCLASSIFIED::FIRETEC 9 Principles of Fire and Emergency Services Safety & Survival HSA"
+     "_UNCLASSIFIED::ASF 003: Agriculture Safety"
+    ]
+   },
+   {
+    "id": "26789e32ae92",
+    "current": "Creating Accessible Materials",
+    "keys": [
+     "_UNCLASSIFIED::Creating Accessible Documents"
+    ]
+   },
+   {
+    "id": "3d5910e9a031",
+    "current": "Creating Accessible Materials",
+    "keys": [
+     "_UNCLASSIFIED::Creating Accessible Media"
+    ]
+   },
+   {
+    "id": "08f94bf9a067",
+    "current": "ESL Multiple Skills 1",
+    "keys": [
+     "_UNCLASSIFIED::ESLN 309A"
+    ]
+   },
+   {
+    "id": "2b72851779aa",
+    "current": "Introduction to Automotive Service",
+    "keys": [
+     "_UNCLASSIFIED::Automotive Service and Introduction Industry Certification",
+     "_UNCLASSIFIED::Credit by Exam AUTO INTR Automotive Service and Introduction"
     ]
    }
   ],
-  "at": "2026-12-04T20:56:48Z"
+  "at": "2026-12-05T03:29:53Z"
  },
  "credential_list": {
-  "of": 2960,
-  "credit": 1603,
-  "one": 1261,
-  "two5": 247,
-  "six10": 58,
-  "eleven": 37,
+  "of": 2863,
+  "credit": 1576,
+  "one": 1228,
+  "two5": 252,
+  "six10": 56,
+  "eleven": 40,
   "max": 32,
-  "lines": 4239,
-  "at": "2026-12-04T20:51:38+00:00",
+  "lines": 4228,
+  "at": "2026-12-05T03:24:48+00:00",
   "source": "credential_reference_data.js"
  },
  "membership": {
