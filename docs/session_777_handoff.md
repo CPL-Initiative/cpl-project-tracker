@@ -272,10 +272,11 @@ block: 16 flagged SLO rows were kept because the college already held the same b
 38318152644 (Moreno Valley's CIS 834 to 839 among them), and 7 inserted rows carry no flag, the November read's own
 SLO blocks under the colleges the outline prints (a second version at BIO 19 and Norco CRP 477C; a first SLO row at
 Norco ACC 40 and ACC 68 and Moreno Valley GEG 5). Undo: the receipt's `rollback` line. `test` passed; the PR is out
-of draft with its Ready line on 23794843b374f872a7c4c8fb051a296034d42b46.
+of draft with its Ready line on 23794843b374f872a7c4c8fb051a296034d42b46. COBIx cleared that head and the merge
+workflow landed it at 12:32Z (`640612da`); `main` rebuilt the Commons data behind it (run 47520172165).
 
-**For the next firing:** read the three colleges' gap from the helper once `main` has rebuilt the Commons data after
-#4221 merges; about 137 should remain (`hunt-courses-rccd-renamed-subject-codes`, recheck 2026-12-08). Two SLO
+**For the next firing:** read the three colleges' gap from the helper once its live count is newer than the load
+(it still reads 2026-12-05T00:11Z after the rebuild: the live read runs once a day); about 137 should remain (`hunt-courses-rccd-renamed-subject-codes`, recheck 2026-12-08). Two SLO
 versions at one course (BIO 19) is the table's design; whether a view shows the newer one is a Commons display check.
 
 **Standing requests read, none new:** no to-do marked done since 2026-12-04; the Library's two requested briefs and
@@ -297,4 +298,4 @@ lane is over its size and gains nothing new to ask for), INDEX, the To-Do feed, 
 
 **Let go.** This firing held no PR subscription, check-in or artifact watch. The queue lock is released.
 
-Mode: single (0 programs due, 0 found pages, 1 outline load owed, 1 outline host held to one run a night, 0 open PRs). Serving model: not measured: no get_session; configured: Fable 5.2, medium. Cost: ~$8 + $0 paid reads; 12:12-13:05 UTC. Collected: 1,563/0 rows; outline rows 1,563. Substantive PRs merged: 0. Waiting on COBIx: #4221 @ 23794843b374f872a7c4c8fb051a296034d42b46. Hunt rows added: 0 (1 rewritten).
+Mode: single (0 programs due, 0 found pages, 1 outline load owed, 1 outline host held to one run a night, 0 open PRs). Serving model: not measured: no get_session; configured: Fable 5.2, medium. Cost: ~$8 + $0 paid reads; 12:12-13:05 UTC. Collected: 1,563/0 rows; outline rows 1,563. Substantive PRs merged: 1 (#4221). Waiting on COBIx: this subsection's PR, #4222. Hunt rows added: 0 (1 rewritten).
