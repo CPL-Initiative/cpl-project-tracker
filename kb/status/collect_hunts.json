@@ -2,7 +2,7 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 300,
+  "rows": 301,
   "frees": 50883,
   "frees_by_unit": {
    "CR rows": 31055,
@@ -26,21 +26,21 @@
     "rows": 27,
     "frees": 5591
    },
-   "outline_reader_not_run": {
-    "rows": 2,
-    "frees": 1541
-   },
    "outline_verdict": {
     "rows": 2,
     "frees": 1122
    },
-   "outline_index": {
-    "rows": 2,
-    "frees": 1375
+   "outline_reader_not_run": {
+    "rows": 3,
+    "frees": 2152
    },
    "credentials_review": {
     "rows": 8,
     "frees": 1517
+   },
+   "outline_index": {
+    "rows": 1,
+    "frees": 627
    },
    "programs_lookup_held": {
     "rows": 1,
@@ -61,6 +61,10 @@
    "programs_item1_pin_untried": {
     "rows": 2,
     "frees": 175
+   },
+   "outline_code_not_matched": {
+    "rows": 1,
+    "frees": 137
    },
    "programs_reader_fault": {
     "rows": 1,
@@ -953,35 +957,6 @@
    "key": "outline_source|Moorpark College"
   },
   {
-   "area": "courses",
-   "id": "hunt-courses-rccd-gap-after-two-complete-reads",
-   "key": "hunt-courses-rccd-gap-after-two-complete-reads",
-   "kind": "outline_reader_not_run",
-   "college": "Statewide",
-   "source": "kb/course_outcomes/rccd (reads 38318152644 and 43532407553, rccd.curriqunet.com, index 38313849383) against the live Active-program counts of 2026-12-05T00:11Z",
-   "reason": "The helper offers Moreno Valley, Norco and Riverside City a reread. Both earlier reads of the shared host are complete and each wanted 1,605 course codes (the index names 1,605 of 1,648), yet the live count still shows courses with no SLOs: Moreno Valley 393 of 992, Norco 335 of 1,080, Riverside City 108 of 1,098. Why is not recorded: the wanted list may have grown with later program loads, or these outlines print no outcomes. A third read with the cause unknown is a blind rerun, so none was dispatched. Next: compare the courses left against the read's filed rows (asked for and printed none, or never asked for), then reread or record a verdict. It leaves when the cause is recorded and the reread or verdict follows.",
-   "examples": [
-    "Moreno Valley College: SLOs on 599 of 992 Active-program courses",
-    "Norco College: 745 of 1,080",
-    "Riverside City College: 990 of 1,098"
-   ],
-   "found_on": "2026-12-05",
-   "recheck_on": "2026-12-06",
-   "owner": "The CPL queue (nightly)",
-   "frees": {
-    "n": 836,
-    "what": "courses"
-   },
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "pillar": "Collect",
-   "from": "S776n night run, the 06:12Z firing, 2026-12-05"
-  },
-  {
    "kind": "outline_source",
    "college": "Merced College",
    "source": "Course outlines (SLOs and objectives)",
@@ -1101,40 +1076,33 @@
    "key": "outline_verdict|Chaffey College"
   },
   {
-   "kind": "outline_index",
+   "area": "courses",
+   "id": "hunt-courses-reedley-index-run",
+   "key": "hunt-courses-reedley-index-run",
+   "kind": "outline_reader_not_run",
    "college": "Reedley College",
-   "source": "Course outlines, https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3100",
-   "reason": "no course index for reedley.curriqunet.com names it; the read loads what its outlines print",
-   "found_on": "2026-12-03",
+   "source": "Reedley's outline trial, run 47490582811 (PR #4213, claude/slo-reedley, reedley.curriqunet.com), on index run 47301412578",
+   "reason": "The 12-page trial of 2026-12-05 (06:48Z) answered HTTP 200 on 12 of 12 pages and parsed Student Learning Outcomes on all 12, so the host is proved and the helper reads the college as read. The full read (722 of the 748 wanted course codes have an outline; parts=2) is the next step. It did not start the same night: a host takes one run a night, and the trial was that run. 26 wanted codes are missing from the index. Butte's index run follows. It leaves when the full read is filed and loaded. First sort of the 26 (S776n, 09:12Z firing), for the full-read PR: four are the index's own course in another printed form (ANTHRO 2 is ANTH 2, BIOLOGY 20 and 22 are BIOL 20 and 22, SOCIC 1000 is SOCI C1000); five drop a V or carry a renamed subject (IS 19V, SURV 19V, WLF 19V to IS 19, SURV 19, WLF 19; NR 19V to FOR 19, NR 36 to FOR 36), each to confirm by title; ENGL 1B, 1BH, 2, 2H and MATH 5A, 5B predate the common course numbers (ENGL C1001 to C1003, MATH C2210) and need the catalog's crosswalk; ART 2 may be ARTH 2; ENGR 40, FLGHT 113, HLTH 314 to 316, MATH 11C, MATH C2220, NR 34, NR 305 and NR 359 have no Active outline in the index. PR #4213 is out of draft on 28e1eefc, cleared by COBIx.",
+   "examples": [
+    "trial 47490582811: 12 of 12 pages HTTP 200, 12 parsed",
+    "722 of 748 wanted course codes have an outline; 26 missing",
+    "Butte College: 69 articulations, index next"
+   ],
+   "found_on": "2026-12-04",
+   "recheck_on": "2026-12-06",
+   "owner": "The CPL queue (nightly)",
    "frees": {
     "n": 748,
     "what": "courses"
    },
-   "from": "scripts/next_slo_colleges.py, its index step",
-   "recheck_on": "2026-12-04",
-   "owner": "COBI (the nightly SLO read)",
-   "pillar": "Collect",
-   "examples": [
-    "ACCTG 304A",
-    "ACCTG 31",
-    "ACCTG 331"
-   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_index|Reedley College",
-   "also": [
-    {
-     "key": "hunt-courses-reedley-index-run",
-     "source": "Reedley's outline trial, run 47490582811 (PR #4213, claude/slo-reedley, reedley.curriqunet.com), on index run 47301412578",
-     "reason": "The 12-page trial of 2026-12-05 (06:48Z) answered HTTP 200 on 12 of 12 pages and parsed Student Learning Outcomes on all 12, so the host is proved and the helper reads the college as read. The full read (722 of the 748 wanted course codes have an outline; parts=2) is the next step. It did not start the same night: a host takes one run a night, and the trial was that run. 26 wanted codes are missing from the index. Butte's index run follows. It leaves when the full read is filed and loaded.",
-     "owner": "The CPL queue (nightly)",
-     "recheck_on": "2026-12-06"
-    }
-   ]
+   "pillar": "Collect",
+   "from": "S776n night run, the 06:12Z firing, 2026-12-05 (first filed by S773n, 2026-12-04)"
   },
   {
    "kind": "outline_source",
@@ -1273,6 +1241,35 @@
    ],
    "pillar": "Collect",
    "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-rccd-gap-after-two-complete-reads",
+   "key": "hunt-courses-rccd-gap-after-two-complete-reads",
+   "kind": "outline_reader_not_run",
+   "college": "Statewide",
+   "source": "kb/course_outcomes/rccd (read 43532407553, rccd.curriqunet.com) against live coci_program_courses and course_outcomes, read 2026-12-05T10:30Z; PR #4218",
+   "reason": "The cause is recorded. The district keeps one course record: Moreno Valley, Norco and Riverside City programs list each other's courses (coci_program_courses.course_college names the owner), and the loader kept each outline only for the colleges it prints under College:. Of the 836 Active-program courses with no SLOs (Moreno Valley 393, Norco 335, Riverside City 108), 699 have their SLOs on file at a sister college (357, 311, 31). Read 43532407553 read 1,605 outlines, every page HTTP 200 and parsed, so no reread is needed. PR #4218 has the loader also file a course for the college whose loaded records list it, flagged listed_by_sister_college at confidence 90; its dry run adds 1,572 rows (802 SLO, 770 objective). Next: after #4218 merges, a load branch writes kb/course_outcomes/.load (host=rccd) and one live count goes on the receipt. It leaves when that load is live.",
+   "examples": [
+    "ADM 68A: the outline prints RIV; Moreno Valley and Norco programs list it",
+    "ART 15: the outline prints RIV; Moreno Valley and Norco programs list it",
+    "ACC 63 at Norco: the course is Moreno Valley's"
+   ],
+   "found_on": "2026-12-05",
+   "recheck_on": "2026-12-06",
+   "owner": "The CPL queue (nightly)",
+   "frees": {
+    "n": 699,
+    "what": "courses"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S776n night run, the 10:12Z firing, 2026-12-05 (first filed by the 06:12Z firing)"
   },
   {
    "kind": "outline_source",
@@ -2335,6 +2332,35 @@
    ],
    "pillar": "Build",
    "from": "S773n night run, 2026-12-04 (docs/session_773_handoff.md, Night run (S773n))"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-rccd-renamed-subject-codes",
+   "key": "hunt-courses-rccd-renamed-subject-codes",
+   "kind": "outline_code_not_matched",
+   "college": "Statewide",
+   "source": "Live coci_program_courses against course_outcomes for the Riverside district's three colleges, read 2026-12-05T10:30Z; index kb/course_outline_index/index_38313849383.json (2026-10-12)",
+   "reason": "About 137 Active-program courses stay without SLOs after the sister-college load (#4218), in two kinds. Not in the course index, 94: the state's program course list still prints subject codes the district renamed, so the code never meets the outline's (HIS 16 where the outline prints HIST 16, MAT 1A and MATH, ECO 7 and ECON), and a few have no outline at all (AHS 1). Indexed but never asked for, 43: the Oct 12 index 38313849383 keys them (BAK 65 to 884, FIT C30, DAN D26, MATH 801 to 804), but no loaded program record names them, so no read asked. Next: the 43 join the wanted list and ride one read; for the 94, match a renamed code only where the course title agrees, with a self-recall test, or record a verdict. It leaves when each code has SLOs loaded, a match or a recorded reason.",
+   "examples": [
+    "HIS 16 (state list) and HIST 16 (outline), at all three colleges",
+    "MAT 1A, MAT 1B, MAT 11, MAT 25; ECO 7, ECO 8",
+    "Riverside City: BAK 65 to BAK 884, in the Oct 12 index, never asked for by a read"
+   ],
+   "found_on": "2026-12-05",
+   "recheck_on": "2026-12-08",
+   "owner": "COBI (Courses)",
+   "frees": {
+    "n": 137,
+    "what": "courses"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S776n night run, the 10:12Z firing, 2026-12-05"
   },
   {
    "area": "programs",
