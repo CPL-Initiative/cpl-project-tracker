@@ -425,6 +425,7 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
     for the college its title names."""
     names: dict[str, str] = {}
     rows, skipped, seen = [], [], set()
+    later: list[tuple] = []   # sister-college rows, added after every printed row (below)
     DROPPED.update(lines=0, rows=0)
     ROWS_IN.update(rows=0)
     LABEL_CLEANED.update(colon=0, scans=0, part=0, placeholder=0, note=0, rows=0)
@@ -481,7 +482,7 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
             add(college, r, block, d, kind="objective")
         if r.get("shape") != "groups":
             for college in sister_listed(host, r, names):
-                add(college, r, block, d, kind="objective", sister=True)
+                later.append((college, r, block, d, "objective"))
 
     for path in paths:
         d = json.load(open(path))
@@ -552,7 +553,14 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
             for college in colleges_for(host, r, names):
                 add(college, r, r, d)
             for college in sister_listed(host, r, names):
-                add(college, r, r, d, sister=True)
+                later.append((college, r, r, d, "slo"))
+    # The sister rows go in last, after every slice's own rows, and never where the college already has its own row
+    # for the course and kind: a flagged row must not stand in for one the outline prints for that college, or the
+    # flag's delete would take a real row (the second reader's finding on #4218).
+    own = {(x["college"], x["course_code"], x["kind"]) for x in rows}
+    for college, r, block, d, kind in later:
+        if (college, r["code"], kind) not in own:
+            add(college, r, block, d, kind=kind, sister=True)
     return rows, skipped
 
 

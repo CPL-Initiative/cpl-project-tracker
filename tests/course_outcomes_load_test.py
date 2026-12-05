@@ -68,6 +68,25 @@ def _():
     sys.path.insert(0, os.path.join(ROOT, "kb"))
     import loaded_outranks_notes as LO
     assert LO.counts_toward_loaded(slo["flags"]) and load.SISTER_LISTED not in LO.MISFILED_FLAGS
+    # A sister row never stands in for the college's own: slice 1 prints RIV and Moreno Valley's records name ARA 1,
+    # slice 2's outline prints MOV. Moreno Valley keeps its own unflagged rows, whichever slice comes first.
+    one = json.load(open(TRIAL))
+    one["rows"] = [dict(r, offered_at=["RIV"]) for r in one["rows"] if r["code"] == "ARA 1"]
+    two = json.load(open(TRIAL))
+    two["rows"] = [dict(r, offered_at=["MOV"]) for r in two["rows"] if r["code"] == "ARA 1"]
+    files = []
+    for part in (one, two):
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+            json.dump(part, f)
+        files.append(f.name)
+    for order in (files, files[::-1]):
+        got, _ = load.rows_from(order, "rccd")
+        mov = [r for r in got if r["college"] == "Moreno Valley College"]
+        assert len(mov) == 2 and not any(r.get("flags") for r in mov), [(r["kind"], r.get("flags")) for r in mov]
+        nor = [r for r in got if r["college"] == "Norco College"]
+        assert len(nor) == 2 and all(r["flags"] == [load.SISTER_LISTED] for r in nor), nor
+    for f in files:
+        os.unlink(f)
     # A single-college host (no OFFERED_AT entry) and an outline that prints no college never take the flag.
     assert load.sister_listed("foothill", {"offered_at": ["RIV"], "named_by": ["moreno_valley"]}, {}) == []
     assert load.sister_listed("rccd", {"offered_at": [], "named_by": ["moreno_valley"]}, {}) == []
