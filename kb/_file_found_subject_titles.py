@@ -58,6 +58,9 @@ def code_key(s):
 # filer rule: a heading that is only its code is still skipped everywhere else, unless rule=="schedule".
 CODE_ONLY_ALLOW = frozenset({
     ("american_river", "ENERGY"),
+    # Bakersfield's eLumen Courses view prints every subject "Name - CODE" (its found file's note), so "Art - ART" names
+    # the code and the title apart (hunt-subjects-reader-miss-bakersfield-art; Sam, 2026-12-03, 2:56 PM PT, item 3).
+    ("bakersfield", "ART"),
     ("columbia", "MEDIA"),
     ("cosumnes_river", "HMONG"),
     ("fresno_city", "HMONG"),
