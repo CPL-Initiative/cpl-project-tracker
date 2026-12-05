@@ -46,6 +46,11 @@ reports done (*superseded by <plan_id>*); the two exhibits MAPCXI-ACAO-1-001 and
 title; (4) note 2 of 3, the common subjects (250 delta rows; the CSV was not uploaded to the session); (5) note 3 of 3,
 CIP (`cip_override`, 19 rows; branch `claude/exhibits-note3-cip`, a new write surface through
 `kb/governance_surface_map.json`). Specs: `docs/session_777_handoff.md`.
+**REFERENCE (Dec 5 delta, note 3 of 3):** `kb/reference/exhibits_production_2026-12-05/never_reflag_pairs.csv` lists the
+look-alike titles the Exhibits bot does not flag again (34 rows, one per flagged group, about 17 pairs); nothing reads it
+and nothing writes from it. On 30 rows the Exhibits bot removed the flag itself after Sam named only Micro and
+Macroeconomics, and the status says so; Sam kept the last four (two pairs) separate. `fold_sets.csv` beside it (39 sets,
+89 groups) is read by `tests/exhibit_fold_sets_test.py` only; the six sets with two subjects stay held.
 
 **The Credentials area cleanup (S766):** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S776 checkpoint)*.
 

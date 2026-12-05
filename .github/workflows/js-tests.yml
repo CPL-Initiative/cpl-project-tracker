@@ -460,6 +460,11 @@ jobs:
       - name: Exhibit common subjects load (deltas, holds, receipt, undo)
         if: matrix.shard == 3
         run: python3 tests/exhibit_common_subjects_load_test.py
+      # Exhibits delta, note 3 of 3 (COBIx, 2026-12-05): the 39 fold sets share one final title in the title and
+      # subject files, and only the six held titles carry two subjects. Reference files only. Pure-stdlib python.
+      - name: Exhibit fold sets (one title per set, six held)
+        if: matrix.shard == 3
+        run: python3 tests/exhibit_fold_sets_test.py
       # One scheduled queue run at a time (COBIx relay, 2026-12-05): the lock on claude/queue-lock.
       - name: Queue run overlap guard
         if: matrix.shard == 3
