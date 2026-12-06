@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-06T12:09:44Z",
+ "written_at": "2026-12-06T12:55:45Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -171,7 +171,7 @@
   "passing": 19606,
   "gap": 2729,
   "with_gap": 116,
-  "cost_usd": 1370.54,
+  "cost_usd": 1370.51,
   "passed_at_read": 16826,
   "cost_receipts": 118,
   "spent_usd": 1289.26,
@@ -4951,9 +4951,9 @@
     "courseleaf"
    ],
    "objectives_printed": null,
-   "read_at": "2026-11-29T06:50:14Z",
+   "read_at": "2026-12-02T06:26:13Z",
    "read_kind": "capture",
-   "cost_usd": 9.03,
+   "cost_usd": 9.0,
    "passed_at_read": 114,
    "slo_queue": null,
    "scout": null,
@@ -4963,7 +4963,7 @@
     "why": "machine checks only; no spot-check yet"
    },
    "listed_closed": 152,
-   "found": 137,
+   "found": 136,
    "extracted": 141,
    "errors": 0,
    "failed_checks": {
@@ -4979,8 +4979,8 @@
    "capture_root": "https://catalog.cccd.edu/golden-west/",
    "catalog_now": null,
    "catalog_checks": null,
-   "read_seconds": 1047.3,
-   "run": "46235193055",
+   "read_seconds": 1043.8,
+   "run": "47648641736",
    "levers": {
     "program_course_file_check": 25,
     "reader_page_search": 13,
@@ -4992,9 +4992,9 @@
      "models": {
       "claude-opus-5-5": 141
      },
-     "run": "46235193055",
-     "at": "2026-11-29T06:50:14Z",
-     "cost_usd": 9.03,
+     "run": "47648641736",
+     "at": "2026-12-02T06:26:13Z",
+     "cost_usd": 9.0,
      "platform": "courseleaf"
     },
     "slo_read": {
