@@ -91,6 +91,10 @@ FOUR MORE TOP-LEVEL KEYS (S647, #3215 and #3220), the contract with the view's l
                   {"source", "flag": "internal", "connected", "total", "by_status": {...},
                    "rows": [{"api", "holder", "needed", "status", "claimed", "priority", "evidence",
                              "evidence_cited", "evidence_missing", "note"}]}
+  "catalog_coverage"  the catalog data items collected of those needed, four fields pooled statewide (Sam,
+                2026-12-06: "pool every item statewide"), from "live" and the live gap census (CENSUS), one row per
+                college weakest first; kb/_catalog_coverage.py holds the rule and the shape. The Commons card
+                Colleges and catalogs leads with it.
 
 THE CAUSE SIDECARS (S649, #3229: COBIx's item 1, Sam's "make sure any card that has what looks like a link opens up
 to something"). Beside the file, one small file per harvested college, PROGRAMS_DIR/<slug>.json, so a cause in the
@@ -1312,6 +1316,14 @@ def build(root: str, live_path: str | None = None, previous: dict | None = None,
     statewide["slo_waiting"] = sum(
         1 for c in colleges if c["slo_queue"] and LO.nothing_loaded(
             *((((lcol.get(str(c["id"])) or {}).get("outcomes") or {}).get(k)) for k in ("slo_courses_on_active", "objective_courses_on_active"))))
+    # Catalog data collected, every item statewide pooled (Sam, 2026-12-06: "pool every item statewide"): the four
+    # fields per college from the live block and the live gap census, weakest first (kb/_catalog_coverage.py).
+    import _catalog_coverage as CC  # noqa: E402
+    craw = _maybe(census_path if census_path and os.path.isabs(census_path) else os.path.join(root, census_path or CENSUS))
+    craw = craw if craw and craw.get("basis") == "live" else None
+    catalog_coverage = CC.block(CC.rows_from(colleges, live, craw, resolve), CC.coci_only(root),
+                                connected=statewide["harvested"], colleges=statewide["colleges"],
+                                read_at=live.get("read_at"), census_at=(craw or {}).get("written_at"))
     written_at = iso_now()
     import _cor_still_needed as COR  # noqa: E402  (COR still needed, S755: every college by what its COR needs)
     cor_needed = COR.status(root, colleges, live, outcomes, today=written_at[:10])
@@ -1333,6 +1345,7 @@ def build(root: str, live_path: str | None = None, previous: dict | None = None,
                          "collected_with_gaps": (census.get("collected_with_gaps") or {}).get("programs", 0),
                          "discontinued": (census.get("discontinued") or {}).get("programs", 0)},
         "census_live": census_card,
+        "catalog_coverage": catalog_coverage,
         "unmatched": unmatched,
         "colleges": colleges,
         "live": live,

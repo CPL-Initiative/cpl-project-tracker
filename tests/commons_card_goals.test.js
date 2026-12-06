@@ -148,8 +148,12 @@ const goalLine = (x, k, metric) => x.d.querySelector('.cmf-card[data-key="' + k 
   /* ── (G8) College Data Collection folded in ── */
   const col = cardOf(x, "colleges"), CD = J("kb/status/commons_data.json");
   check("(G8) no College Data Collection card; its checks sit on Colleges and catalogs", !cardOf(x, "cdc") && !!col.querySelector('.cmf-check[data-ref="cdc-catalogs"]') && !!col.querySelector('.cmf-check[data-ref="cdc-outlines"]'));
-  const sw = CD.statewide || {};
-  check("(G8) the Colleges headline is the catalogs collected, from the statewide file", sw.harvested == null || txt(col.querySelector(".cmf-big")) === sw.harvested.toLocaleString("en-US") + " of " + sw.colleges.toLocaleString("en-US"),
+  const sw = CD.statewide || {}, cv = CD.catalog_coverage && CD.catalog_coverage.basis === "live" ? CD.catalog_coverage.statewide : null;
+  /* Since Sam's 2026-12-06 ruling ("pool every item statewide") the headline is the catalog data items collected
+     (tests/commons_catalog_coverage.test.js); without that block it is the catalogs collected, as before. */
+  check("(G8) the Colleges headline is the catalog data collected, else the catalogs collected, from the statewide file",
+    cv ? txt(col.querySelector(".cmf-big")) === cv.collected.toLocaleString("en-US") + " of " + cv.needed.toLocaleString("en-US")
+      : sw.harvested == null || txt(col.querySelector(".cmf-big")) === sw.harvested.toLocaleString("en-US") + " of " + sw.colleges.toLocaleString("en-US"),
     txt(col.querySelector(".cmf-big")));
 
   /* ── (G9) a measured figure opens what it counts ── */
