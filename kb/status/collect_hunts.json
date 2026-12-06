@@ -2,7 +2,7 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 304,
+  "rows": 305,
   "frees": 47537,
   "frees_by_unit": {
    "CR rows": 31055,
@@ -11,7 +11,7 @@
    "courses": 47537,
    "credentials": 1107,
    "other": 1425,
-   "programs": 1736
+   "programs": 1925
   },
   "kinds": {
    "cr_map_cr_id": {
@@ -53,6 +53,10 @@
    "programs_old_edition": {
     "rows": 2,
     "frees": 235
+   },
+   "programs_filed_not_live": {
+    "rows": 1,
+    "frees": 189
    },
    "programs_no_current_catalog": {
     "rows": 1,
@@ -2120,6 +2124,33 @@
     "No source"
    ],
    "key": "outline_reread|Santa Ana College"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-job4-item2-filed-not-live",
+   "key": "hunt-programs-job4-item2-filed-not-live",
+   "kind": "programs_filed_not_live",
+   "college": "Statewide",
+   "source": "The committed record files on main (kb/program_requirements_college/<college>/records/<control number>.json) against public.program_requirement_records",
+   "reason": "Sam said yes on 2026-12-02 (7:22 AM PT, relayed by COBIx; handoff 764, item 3d) to loading the Active programs that hold a committed record file and no live row, at low confidence with a flag, add-only with a stated maximum. No loader and no pull request exist yet. Counted on 2026-12-06 at 08:23Z by college: main holds 19,440 record files and the live table 19,267 rows; the files exceed the rows by 189 at 50 colleges, and the rows exceed the files at Glendale (15) and Los Angeles City (1). That is a floor by counts: it does not yet separate Active programs, the College of the Desert records behind its robots hold, or Crafton Hills's 26 found-page records with no load receipt. Next: build the list from main and live by control number, then one add-only pull request with its maximum, a receipt with the undo and one live SELECT, Sam's saved keys skipped and named.",
+   "examples": [
+    "College of the Desert: 358 record files, 330 live rows",
+    "Crafton Hills College: 102 record files, 76 live rows",
+    "Long Beach City College: 368 record files, 349 live rows"
+   ],
+   "found_on": "2026-12-06",
+   "owner": "The CPL queue (nightly)",
+   "recheck_on": "2026-12-07",
+   "frees": {
+    "n": 189,
+    "what": "programs (a floor by counts)"
+   },
+   "actions": [
+    "No source"
+   ],
+   "leaves_when": "the add-only load is live and its receipt names the rows",
+   "pillar": "Build",
+   "from": "S776n night run, the 08:12Z firing of 2026-12-06 (COBIx's brief of 2026-12-05, section 5, program lane item 2; f-committed-records-exceed-live-by-189-s776n)"
   },
   {
    "area": "programs",
@@ -5003,7 +5034,7 @@
    "kind": "mid_compare_wait",
    "college": "Statewide",
    "source": "The nightly M-ID outcomes compare (mid-outcomes-compare.yml), on the Mt. SAC objective reads",
-   "reason": "The Mt. SAC objective reads (#4096) loaded on 2026-12-06 (run 47627038398, #4243: 2,086 objective rows live, ids 110742 to 112827). They are newer than mid_outcomes_compare_2026-12-02, so kb/status/mid_readiness.json holds 6 AED M-IDs (ELEC M9001, M9003, M9005, M9007, M9009, IDST M9053) until the compare runs on them. The compare reads the live table, so the next nightly compare (mid-outcomes-compare.yml) is the first that can read them.",
+   "reason": "The Mt. SAC objective reads (#4096) loaded on 2026-12-06 (run 47627038398, #4243: 2,086 objective rows live, ids 110742 to 112827). They are newer than mid_outcomes_compare_2026-12-02, so kb/status/mid_readiness.json holds 6 AED M-IDs (ELEC M9001, M9003, M9005, M9007, M9009, IDST M9053) until the compare runs on them. The compare reads the live table, so the next nightly compare (mid-outcomes-compare.yml) is the first that can read them. A compare ran at 08:19Z on 2026-12-06 (run 47627262831, started by the load run) and rewrote kb/status/mid_readiness.json; whether it read the new rows for all six M-IDs is not checked yet, and the recheck does that.",
    "examples": [
     "ELEC M9001",
     "ELEC M9003",
