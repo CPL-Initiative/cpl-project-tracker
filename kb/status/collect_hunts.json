@@ -10,8 +10,8 @@
    "colleges": 6,
    "courses": 47545,
    "credentials": 1107,
-   "other": 2736,
-   "programs": 1813
+   "other": 2709,
+   "programs": 1849
   },
   "kinds": {
    "cr_map_cr_id": {
@@ -92,7 +92,7 @@
    },
    "programs_filed_not_live": {
     "rows": 3,
-    "frees": 76
+    "frees": 85
    },
    "programs_item1_page_not_found": {
     "rows": 18,
@@ -3090,6 +3090,33 @@
    ]
   },
   {
+   "area": "programs",
+   "id": "hunt-programs-job4-item2-filed-not-live",
+   "key": "hunt-programs-job4-item2-filed-not-live",
+   "kind": "programs_filed_not_live",
+   "college": "Statewide",
+   "source": "The committed record files on main (kb/program_requirements_college/<college>/records/<control number>.json) against public.program_requirement_records",
+   "reason": "Sam said yes on 2026-12-02 (7:22 AM PT, relayed by COBIx; handoff 764, item 3d) to loading the programs still offered (Active, Active - Teachout Only, Approved; Sam, 2026-12-06 5:14 AM PT: \"Active\" in his yes means a program the college still offers, not the COCI status; inactive or historical programs do not load) that hold a committed record file and no live row, at low confidence with a flag, add-only with a stated maximum. The workflow's own step=load is that loader: it inserts a record with no live row and never touches a row already there. Loaded so far: 49 at four colleges on 2026-12-06 (the 09:12Z firing, #4246; 30 Active, 17 Active - Teachout Only, 2 Approved, the keep-or-remove question is with Sam) and 23 Active at 14 colleges (the 10:12Z firing, receipt kb/receipts/program_requirement_records_filed_not_live_active_s776n_2026-12-06.json; 19,316 to 19,339 live). Every college is now listed by control number: the other 43 colleges hold 82 record files with no live row, and the receipt names each by class. Still filed and not live, and why: (a) 11 Active records at six colleges whose load would also post a non-Active record, because step=load takes no status filter (Clovis 42839; Lassen 43938; Los Angeles Southwest 02877 19186 24277 33868; Ohlone 37693; San Diego Mesa 31695; Shasta 18146 18147 18152); (b) 1 Active record absent from its college's newest capture that places none of its listed courses (Monterey Peninsula 40936); (c) 18 non-Active records, 14 Active - Teachout Only and 4 Approved, outside Sam's yes (Calbright Credit 44719; Clovis 33496; Coalinga 07610; Contra Costa 33756; Lassen 09316 17742 31178 44495; Los Angeles Southwest 18903; Mendocino 36788; Mt. San Jacinto 04404 04405 08688; Ohlone 22195; San Diego Mesa 18270; Shasta 39382; Solano 06541 20992); (d) Los Angeles Valley 8 (3 Active, 5 Teachout) and College of the Desert 28 (23 Active, 5 Approved; behind its robots hold, not decided here). The 29 records the loader itself leaves out have their own rows (hunt-programs-filed-not-live-places-none, hunt-programs-filed-not-live-error-records). The option is built: #4249 gives step=load an only= input that posts the control numbers it is handed and refuses a key it cannot post (a second reader's verdict: merge and apply; COBIx: No blockers on a3f32678). The 11 records of (a) load by six dispatches listed on hunt-programs-load-dispatch-refused-s776n; (b) Monterey Peninsula 40936 stays held: the college's fresh capture of 2026-12-06 reads it not_found, and COBIx's note 4 on #4252 keeps it out of the load until its filed record is shown to place its courses. Next after those: Los Angeles Valley's 3 Active records. Update, the 12:12Z firing of 2026-12-06: class (a)'s 11 Active records are live (the only= loads, receipt kb/receipts/program_requirement_records_only_loads_s776n_2026-12-06.json; 19,339 to 19,352 with Saddleback 38813 and San Jose City 22225). Update, S776 of 2026-12-06 (Sam's ruling of 5:14 AM PT, relayed by COBIx): the Active-only filter of COBIx's note 3 on #4246 is dropped; every filed-not-live load takes Active, Active - Teachout Only and Approved. The 19 non-Active records #4246 loaded stay. Class (c)'s 18 (14 Active - Teachout Only, 4 Approved) are live by twelve add-only only= loads (receipt kb/receipts/program_requirement_records_filed_not_live_all_statuses_s776_2026-12-06.json; 19,355 to 19,373). Next: Los Angeles Valley's 8 (3 Active, 5 Teachout, one load) and College of the Desert's 28 once its robots hold lifts, every status together.",
+   "examples": [
+    "Loaded 2026-12-06 by S776, the status filter dropped: Lassen 09316 17742 44495 (Approved) and 31178 (Teachout); Mt. San Jacinto 04404 04405 08688 (Teachout); Calbright Credit 44719 (Approved)",
+    "Next, all statuses in one load: Los Angeles Valley 8 (3 Active, 5 Teachout)",
+    "Loaded 2026-12-06, the 10:12Z firing: Sacramento City 30620 40117 42373 46086, Santiago Canyon 18117 18118 37073, Santa Monica 45012 Biotechnology"
+   ],
+   "found_on": "2026-12-06",
+   "owner": "The CPL queue (nightly)",
+   "recheck_on": "2026-12-08",
+   "frees": {
+    "n": 36,
+    "what": "Programs still offered (Active, Active - Teachout Only, Approved), filed and not live: Los Angeles Valley 8, College of the Desert 28 (robots hold); Monterey Peninsula 40936 stays held by COBIx's note 4 on #4252"
+   },
+   "actions": [
+    "No source"
+   ],
+   "leaves_when": "each still-offered record (Active, Active - Teachout Only, Approved) is live with its receipt, or carries a recorded reason",
+   "pillar": "Build",
+   "from": "S776n night run, the 08:12Z firing of 2026-12-06 (COBIx's brief of 2026-12-05, section 5, program lane item 2; f-committed-records-exceed-live-by-189-s776n)"
+  },
+  {
    "kind": "outline_reread",
    "college": "West Los Angeles College",
    "source": "Course outlines (SLOs and objectives)",
@@ -3458,33 +3485,6 @@
    "rank": 1,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
    "note": "credentials: Apprenticeship  Chassis Lab; Apprenticeship Aerial Work Platform Initial; Apprenticeship Asphalt Paving Techniques; Apprenticeship Blueprint Reading Orientation, Basic; Apprenticeship Boatworks 101 Yacht Craftsmanship Lab; Apprenticeship Boatworks 101 Yacht Electrical Systems; Apprenticeship Boatworks 101 Yacht Propulsion Systems; Apprenticeship Chassis; Apprenticeship Concrete Techniques; Apprenticeship Confined Space Awareness; Apprenticeship Electrical; Apprenticeship Electrical Lab; Apprenticeship Emissions; Apprenticeship Emissions Lab; Apprenticeship Engines Lab; Apprenticeship First Aid, CPR and AED; Apprenticeship Flagging Certification; Apprenticeship Forklift Orientation Initial; Apprenticeship Fundamentals of Construction; Apprenticeship Hazardous Waste Removal Initial; Apprenticeship OSHA 10 Hour; Apprenticeship OSHA 30 Hour; Apprenticeship Rigging and Signaling; Apprenticeship Safety Certification; Apprenticeship Skid Steer Loader Orientation Initial; Apprenticeship Traffic Control; Apprenticeship Traffic Control Technician"
-  },
-  {
-   "area": "programs",
-   "id": "hunt-programs-job4-item2-filed-not-live",
-   "key": "hunt-programs-job4-item2-filed-not-live",
-   "kind": "programs_filed_not_live",
-   "college": "Statewide",
-   "source": "The committed record files on main (kb/program_requirements_college/<college>/records/<control number>.json) against public.program_requirement_records",
-   "reason": "Sam said yes on 2026-12-02 (7:22 AM PT, relayed by COBIx; handoff 764, item 3d) to loading the Active programs that hold a committed record file and no live row, at low confidence with a flag, add-only with a stated maximum. The workflow's own step=load is that loader: it inserts a record with no live row and never touches a row already there. Loaded so far: 49 at four colleges on 2026-12-06 (the 09:12Z firing, #4246; 30 Active, 17 Active - Teachout Only, 2 Approved, the keep-or-remove question is with Sam) and 23 Active at 14 colleges (the 10:12Z firing, receipt kb/receipts/program_requirement_records_filed_not_live_active_s776n_2026-12-06.json; 19,316 to 19,339 live). Every college is now listed by control number: the other 43 colleges hold 82 record files with no live row, and the receipt names each by class. Still filed and not live, and why: (a) 11 Active records at six colleges whose load would also post a non-Active record, because step=load takes no status filter (Clovis 42839; Lassen 43938; Los Angeles Southwest 02877 19186 24277 33868; Ohlone 37693; San Diego Mesa 31695; Shasta 18146 18147 18152); (b) 1 Active record absent from its college's newest capture that places none of its listed courses (Monterey Peninsula 40936); (c) 18 non-Active records, 14 Active - Teachout Only and 4 Approved, outside Sam's yes (Calbright Credit 44719; Clovis 33496; Coalinga 07610; Contra Costa 33756; Lassen 09316 17742 31178 44495; Los Angeles Southwest 18903; Mendocino 36788; Mt. San Jacinto 04404 04405 08688; Ohlone 22195; San Diego Mesa 18270; Shasta 39382; Solano 06541 20992); (d) Los Angeles Valley 8 (3 Active, 5 Teachout) and College of the Desert 28 (23 Active, 5 Approved; behind its robots hold, not decided here). The 29 records the loader itself leaves out have their own rows (hunt-programs-filed-not-live-places-none, hunt-programs-filed-not-live-error-records). The option is built: #4249 gives step=load an only= input that posts the control numbers it is handed and refuses a key it cannot post (a second reader's verdict: merge and apply; COBIx: No blockers on a3f32678). The 11 records of (a) load by six dispatches listed on hunt-programs-load-dispatch-refused-s776n; (b) Monterey Peninsula 40936 stays held: the college's fresh capture of 2026-12-06 reads it not_found, and COBIx's note 4 on #4252 keeps it out of the load until its filed record is shown to place its courses. Next after those: Los Angeles Valley's 3 Active records. Update, the 12:12Z firing of 2026-12-06: class (a)'s 11 Active records are live (the only= loads, receipt kb/receipts/program_requirement_records_only_loads_s776n_2026-12-06.json; 19,339 to 19,352 with Saddleback 38813 and San Jose City 22225).",
-   "examples": [
-    "Held, Active beside a non-Active record: Los Angeles Southwest 02877 19186 24277 33868 (18903 is Teachout); Shasta 18146 18147 18152 (39382 is Teachout)",
-    "Not Active, listed and not loaded: Lassen 09316 17742 44495 (Approved), Mt. San Jacinto 04404 04405 08688 (Teachout), Calbright 44719 (Approved)",
-    "Loaded 2026-12-06, the 10:12Z firing: Sacramento City 30620 40117 42373 46086, Santiago Canyon 18117 18118 37073, Santa Monica 45012 Biotechnology"
-   ],
-   "found_on": "2026-12-06",
-   "owner": "The CPL queue (nightly)",
-   "recheck_on": "2026-12-08",
-   "frees": {
-    "n": 27,
-    "what": "Active programs filed and not live (1 at Monterey Peninsula, 3 at Los Angeles Valley, 23 at College of the Desert); 28 non-Active are listed beside them"
-   },
-   "actions": [
-    "No source"
-   ],
-   "leaves_when": "each Active record is live with its receipt, or carries a recorded reason",
-   "pillar": "Build",
-   "from": "S776n night run, the 08:12Z firing of 2026-12-06 (COBIx's brief of 2026-12-05, section 5, program lane item 2; f-committed-records-exceed-live-by-189-s776n)"
   },
   {
    "kind": "outline_reread",
