@@ -467,6 +467,7 @@
     "commons_sidebar_acted.test.js": 21,
     "priority_owner_recheck.test.js": 15,
     "cid_pattern_folds.test.js": 12,
+    "foldretire_rulings.test.js": 16,
     "ccr_skyview_fold_read.test.js": 8,
     "priority_items.test.js": 39,
     "commons_subjects_mq.test.js": 60,

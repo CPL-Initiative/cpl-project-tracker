@@ -35,6 +35,7 @@ const SCRIPTS = ["commons_progress.js", "commons_program_records.js", "commons_h
 const LIVE_OVERLAY = {
   held: "the Subjects saves read live (commons_subjects.js liveFigures over kb_curation): the held codes a save released since the build leave the count",
   titles: "the Subjects saves read live (commons_subjects.js liveFigures over kb_curation): a title saved since the build leaves the count",
+  foldretire: "the retire-or-keep rulings in kb/reference/foldretire_rulings.json, and any newer kb_curation field cid_pattern_fold_retire rows read live (Range-paged): a ruled M-ID leaves the count",
   doubt: "the rulings read live (kb_curation, field ccr_procedure_request, Range-paged): a card ruled on since the build leaves the count",
   owed: "the rulings read live (kb_curation, field ccr_procedure_request, Range-paged): a card whose ruling is found leaves the count",
   exhibit: "the held exhibit title saves read live (heldLive, Range-paged): a title named since the build leaves the count",
