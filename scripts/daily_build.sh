@@ -14,8 +14,8 @@
 # A value a block writes to $GITHUB_ENV reaches the steps after this one, as before; no block read another
 # block's $GITHUB_ENV value in the same run, and none wrote $GITHUB_OUTPUT or $GITHUB_PATH.
 #
-# The three network fetches whose result does not derive from main can be skipped on the second pass:
-# DAILY_REUSE_CUSTOM_REPORT, DAILY_REUSE_SCRAPE and DAILY_REUSE_VETERAN set to 1 (the commit step decides;
+# The four network fetches whose result does not derive from main can be skipped on the second pass:
+# DAILY_REUSE_CUSTOM_REPORT, DAILY_REUSE_SCRAPE, DAILY_REUSE_VETERAN and DAILY_REUSE_FEED set to 1 (the commit step decides;
 # see its comments). Not here: the node docx install (its own step, before this one) and the SkyView shard
 # upload (its own step, after the push lands, cut from the tree that was pushed).
 set -e
@@ -110,6 +110,20 @@ if [ "${DAILY_REUSE_VETERAN:-}" = 1 ]; then
 else
 step "Fetch MIL/JST veteran data" <<'STEP'
 python3 fetch_veteran_jst.py || echo "veteran-jst fetch failed (non-fatal; prior artifact kept)"
+STEP
+fi
+
+# ── Step 2c: Fetch the MAP dashboard feed, every field (dash source fix 1) ──
+# The same public potential-savings API, kept whole: the ALL COLLEGES row and
+# every college row with all 29 fields, so the population units (military,
+# workforce, apprentice) the Worker's live_metrics.json drops are kept. Writes
+# dashboard_feed_snapshot.json and upserts map_dashboard_feed_daily (skipped,
+# logged, until the table exists). Soft-fails: the prior file is kept.
+if [ "${DAILY_REUSE_FEED:-}" = 1 ]; then
+  reused "Fetch the MAP dashboard feed"
+else
+step "Fetch the MAP dashboard feed" SUPABASE_SERVICE_KEY <<'STEP'
+python3 fetch_dashboard_feed.py || echo "dashboard-feed fetch failed (non-fatal; prior artifact kept)"
 STEP
 fi
 

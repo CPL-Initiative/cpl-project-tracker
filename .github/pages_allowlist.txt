@@ -100,6 +100,7 @@ withhold kb/reference/item1_hunt_rows_2026-12-02.json
 withhold kb/reference/item1_round_b_2026-12-02.json
 withhold kb/reference/exhibits_production_2026-12-04
 withhold kb/reference/exhibits_production_2026-12-05
+withhold kb/reference/feed_population_units_rounded_history.json
 # The pinned Citrus / Desert false rows (S767): build_ccr_atlas.py embeds the list; no page fetches it.
 withhold kb/reference/coci_false_college_rows.json
 withhold kb/reference/subjects_job6_2026-12-03.csv
@@ -329,6 +330,7 @@ publish credential_reference.js
 publish credential_reference_data.js
 publish csm_workspace.js
 publish csr_local_subjects.js
+publish? dashboard_feed_snapshot.json
 publish dashboard_filters.js
 publish documents
 publish docx.min.js

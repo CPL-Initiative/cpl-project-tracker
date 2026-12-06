@@ -291,6 +291,9 @@ jobs:
             # no PII — same counts shown on the public MAP dashboard). Guarded:
             # absent until the first successful fetch_veteran_jst.py run.
             git add veteran_jst.json 2>/dev/null || true
+            # The MAP dashboard feed, every field (fetch_dashboard_feed.py, dash source fix 1).
+            # Guarded: absent until the first successful fetch.
+            git add dashboard_feed_snapshot.json 2>/dev/null || true
             # Workplan Goals Phase 1 PR-4: daily-cached Supabase snapshot
             # (graceful-degradation fallback for Supabase outages)
             git add kb/workplan_goals_snapshot.json 2>/dev/null || true
@@ -337,19 +340,23 @@ jobs:
           # DAILY_PUSH_BACKOFF is its one hook.
           #
           # daily_rebuild: reset the tree to the new origin/main, reinstall its requirements, and run ITS
-          # scripts/daily_build.sh. The three fetches whose result is not derived from main are reused:
+          # scripts/daily_build.sh. The four fetches whose result is not derived from main are reused:
           # CustomReport_latest.json is untracked, so the reset keeps today's copy; the scrape's
-          # live_metrics.json and the MIL/JST fetch's veteran_jst.json are put back from this run's commit,
-          # unless another writer changed main's copy since the run checked out, and then that fetch runs
-          # again. The scrape's /tmp files and its download go first, so a second pass never reads the first's.
+          # live_metrics.json, the MIL/JST fetch's veteran_jst.json and the feed's dashboard_feed_snapshot.json
+          # are put back from this run's commit, unless another writer changed main's copy since the run
+          # checked out, and then that fetch runs again. The scrape's /tmp files and its download go first, so a second pass never reads the first's.
           daily_rebuild() {   # called in an `if`, where -e is off: every command carries its own `|| return 1`
             local new base keep f var
             new=$(git rev-parse origin/main) || return 1
             base=$(git merge-base HEAD "$new") || return 1
             keep=$(mktemp -d) || return 1
-            export DAILY_REUSE_CUSTOM_REPORT=1 DAILY_REUSE_SCRAPE= DAILY_REUSE_VETERAN=
-            for f in live_metrics.json veteran_jst.json; do
-              case "$f" in live_metrics.json) var=DAILY_REUSE_SCRAPE ;; *) var=DAILY_REUSE_VETERAN ;; esac
+            export DAILY_REUSE_CUSTOM_REPORT=1 DAILY_REUSE_SCRAPE= DAILY_REUSE_VETERAN= DAILY_REUSE_FEED=
+            for f in live_metrics.json veteran_jst.json dashboard_feed_snapshot.json; do
+              case "$f" in
+                live_metrics.json) var=DAILY_REUSE_SCRAPE ;;
+                dashboard_feed_snapshot.json) var=DAILY_REUSE_FEED ;;
+                *) var=DAILY_REUSE_VETERAN ;;
+              esac
               if git diff --quiet "$base" "$new" -- "$f" && git cat-file -e "HEAD:$f" 2>/dev/null; then
                 git show "HEAD:$f" > "$keep/$f" || return 1
                 export "$var=1"
@@ -360,6 +367,7 @@ jobs:
             git reset --hard "$new" || return 1
             if [ "$DAILY_REUSE_SCRAPE" = 1 ]; then cp "$keep/live_metrics.json" live_metrics.json || return 1; fi
             if [ "$DAILY_REUSE_VETERAN" = 1 ]; then cp "$keep/veteran_jst.json" veteran_jst.json || return 1; fi
+            if [ "$DAILY_REUSE_FEED" = 1 ]; then cp "$keep/dashboard_feed_snapshot.json" dashboard_feed_snapshot.json || return 1; fi
             rm -rf "$keep" /tmp/metrics_status /tmp/scrape_detail live_metrics_new.json
             pip install -r requirements.txt || return 1
             bash scripts/daily_build.sh || return 1
