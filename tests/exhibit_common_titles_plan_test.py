@@ -96,8 +96,18 @@ if RECEIPT:
     left = sorted(k for k, v in now.items() if v["c"] in m and v["c"] not in held_r and k not in pending)
     check(not left, "live: every applied title_today is gone as a c (Review cards waiting on the fold: %s): %s"
           % (sorted(pending), left[:5]))
-    short = sorted(f for f in set(moved.values())
-                   if ca[f] < sum(int(r["exhibit_count"]) for r in rows if r["final_title"] == f and r["title_today"] in moved))
+    # A later plan may rename a final title again (the Dec 5 delta capitalized "Investigative report writing for
+    # public safety personnel"), so each final is read through the applied renames to the title it carries today
+    # (kb/credential_aliases.py, d-tests-read-titles-through-moves-s776), and the file's counts add up per today's title.
+    sys.path.insert(0, KB)
+    import credential_aliases  # noqa: E402
+    now_of = credential_aliases.resolver(ROOT)
+    today = {f: now_of(f) for f in set(moved.values())}
+    want = collections.Counter()
+    for r in rows:
+        if r["title_today"] in moved and r["final_title"] in today:
+            want[today[r["final_title"]]] += int(r["exhibit_count"])
+    short = sorted(f for f in set(moved.values()) if ca[today[f]] < want[today[f]])
     check(not short, "live: each final title holds at least the file's count of the titles moved onto it: %s" % short[:5])
     for olds, fin in ((("2D Design", "2D Design Beginning"), "2D Design 1"), (("Adobe Photoshop Basics",), "Adobe Photoshop 1")):
         check(not any(ca[o] for o in olds) and ca[fin] >= 1, "live: %s collapse into %r" % (" and ".join(map(repr, olds)), fin))
