@@ -56,11 +56,13 @@ dispatch from main after this lands, preview by default.
     python3 kb/_exhibit_common_subjects_load.py --undo [RECEIPT] # put back every row the receipt wrote
 
 THE DEC 6 CORRECTIONS FILING (Sam, 2026-12-06 7:33 AM PT, "ok as built"):
-kb/reference/exhibits_production_2026-12-06/subject_corrections.csv, 84 titles, each a guarded UPDATE written only
-while the live subj_override equals the row's current_code, under exhibit-subject-corrections-s776@bot with
-subj_source "Sam, Exhibits subject corrections Dec 6, 2026". It overwrites a person's save (Sam ruled on every row);
-the undo restores each before-image, value and reviewer_email. Same receipts, same undo (it reads the cohort from
-the receipt). See run_corrections().
+kb/reference/exhibits_production_2026-12-06/subject_corrections.csv, 84 titles, under
+exhibit-subject-corrections-s776@bot with subj_source "Sam, Exhibits subject corrections Dec 6, 2026". The guard reads
+the effective subject (the stored subj_override, else the Catalog's): a guarded UPDATE where the stored row is
+current_code, an INSERT where no row is stored and the Catalog reads current_code (a pin insert where it already
+reads new_code). It overwrites a person's save (Sam ruled on every row); the undo restores each before-image, value
+and reviewer_email, and deletes each inserted row. Same receipts, same undo (it reads the cohort from the receipt).
+See run_corrections().
 
     python3 kb/_exhibit_common_subjects_load.py --filing corrections_2026-12-06 [--save preview|on]
 """
@@ -452,8 +454,8 @@ def save(p, t, cur, storage=None, run_id="", now=None, out_dir=OUT_DIR, index_pa
     written, raced = set(), []
     if header is not None:
         # The corrections filing writes each title as a pair, subj_override first: its subj_source (Sam's words) is
-        # written only when the guarded subj_override update landed, so no title carries the words beside an
-        # unchanged code.
+        # written only when the subj_override write landed (the guarded UPDATE matched, or the INSERT found no row
+        # since the read), so no title carries the words beside an unchanged code.
         for o in ops:
             first = True
             for r in o["rows"]:
@@ -582,11 +584,19 @@ def undo(cur, receipt_path=None, storage=None, now=None, out_dir=OUT_DIR, index_
 # loads left (receipt saved_2026-12-06T14-47-52Z.json); it is not a reload. One row per title: group_id, title,
 # current_code, new_code, reason, source_item, live_source, overwrites_person_save. The key is the title.
 #
-# Each row is a guarded UPDATE: written only while the live subj_override is current_code. A title whose live
-# value moved, or that holds no subj_override row, is skipped and listed (title, expected, live); no INSERT of a
-# subj_override, no other code. This filing is the one exception to "a guess never overwrites a person's save":
-# Sam ruled on every row, the 79 that overwrite a person's save included. The before-image of both fields (value,
-# reviewer_email, reviewed_at) is kept, so the undo restores a person's save exactly.
+# The guard reads the title's EFFECTIVE subject, the one the Catalog and the Exhibits List show: the stored
+# subj_override, else the Catalog's subject from its articulations (catalog_subjects()). 59 of the 84 titles hold no
+# stored row; their subject on screen is the Catalog's (COBIx, on run 47673513709's preview).
+#   - stored subj_override == current_code: a guarded UPDATE of both fields, before-images kept ("update");
+#   - stored subj_override == new_code: listed as "already", not written;
+#   - no stored row, Catalog subject == current_code: an INSERT of subj_override and subj_source ("insert");
+#   - no stored row, Catalog subject == new_code: an INSERT all the same, so the subject is pinned ("pin insert");
+#   - anything else (a stored value that moved, or a Catalog subject that is neither code): skipped and listed
+#     (title, expected, live); no other code is ever written.
+# An inserted row's before-image is null, so the undo deletes it. This filing is the one exception to "a guess never
+# overwrites a person's save": Sam ruled on every row, the 79 that overwrite a person's save included. The
+# before-image of every updated field (value, reviewer_email, reviewed_at) is kept, so the undo restores a person's
+# save exactly.
 
 CORR_FILING = "corrections_2026-12-06"
 CORR_CSV_PATH = os.path.join(HERE, "reference", "exhibits_production_2026-12-06", "subject_corrections.csv")
@@ -595,6 +605,9 @@ CORR_WORDS = "Sam, Exhibits subject corrections Dec 6, 2026"
 CORR_COLUMNS = ["group_id", "title", "current_code", "new_code", "reason", "source_item", "live_source",
                 "overwrites_person_save"]
 CORR_ROWS = 84
+# The declared ceiling (Rule 10): the save refuses, writing nothing, a plan of more rows than this. The expected
+# write is 24 updates, 56 inserts and 3 pin inserts: 83 titles, two fields each.
+CORR_MAX_ROWS = 166
 # Held by Sam, not in the filing: the run refuses if any appears.
 CORR_HELD = {
     "Blueprint Reading 1",
@@ -606,8 +619,10 @@ CORR_HELD = {
     "CLEP Natural Sciences",
 }
 CORR_RULING = ("Sam approved the Exhibits subject corrections filing on 2026-12-06 at 7:33 AM PT (\"ok as built\"); "
-               "it corrects the live Dec 5 subjects load, one guarded UPDATE per title, written only while the live "
-               "subj_override equals current_code; Sam ruled on every row, so it overwrites a person's save")
+               "it corrects the live Dec 5 subjects load, one guarded write per title, written only while the "
+               "effective subject (the stored subj_override, else the Catalog's) equals current_code: an UPDATE of a "
+               "stored row, an INSERT where none is stored (a pin insert where the Catalog already reads new_code); "
+               "Sam ruled on every row, so it overwrites a person's save")
 
 
 def current_pick_list():
@@ -646,46 +661,86 @@ def read_corrections(path=CORR_CSV_PATH, pick=None):
     return rows
 
 
-def corr_plan(rows, live=None):
-    """The guarded UPDATEs against `live` ({title: {field: row}}); `live` None plans from the file alone."""
-    ops, skipped = [], []
+CORR_ACTIONS = ("update", "insert", "pin insert")
+
+
+def corr_plan(rows, live=None, catalog=None):
+    """The guarded writes against `live` ({title: {field: row}}) and `catalog` ({title: the Catalog's subject}, read
+    for a title with no stored subj_override); `live` None plans from the file alone."""
+    ops, skipped, already = [], [], []
     for r in rows:
         title = r["title"]
         x = {"title": title, "group_ids": [r["group_id"]], "current_code": r["current_code"], "code": r["new_code"],
              "source": CORR_FILING, "subj_source": CORR_WORDS, "live_source": r["live_source"],
              "overwrites_person_save": r["overwrites_person_save"]}
-        if live is None:   # offline: the two rows each title is planned to take, before-images unread
-            ops.append(dict(x, action="update", rows=[
+        if live is None:   # offline: the two rows each title is planned to take, actions and before-images unread
+            ops.append(dict(x, action="planned", rows=[
                 {"course_id": KEY_PREFIX + title, "field": f, "value": v, "reviewer_email": CORR_COHORT,
-                 "action": "update", "before": None} for f, v in ((FIELD_SUBJ, r["new_code"]), (FIELD_SOURCE, CORR_WORDS))]))
+                 "action": "planned", "before": None} for f, v in ((FIELD_SUBJ, r["new_code"]), (FIELD_SOURCE, CORR_WORDS))]))
             continue
         lv = live.get(title) or {}
         cur, src = lv.get(FIELD_SUBJ), lv.get(FIELD_SOURCE)
-        if cur is None:
-            skipped.append({"title": title, "expected": r["current_code"], "live": None,
-                            "why": "no live subj_override row; a correction never inserts one"})
-            continue
-        if (cur.get("value") or "") != r["current_code"]:
-            skipped.append({"title": title, "expected": r["current_code"], "live": cur.get("value"),
-                            "why": "the live subj_override moved since the filing; the row is left as it stands",
-                            "live_row": public_image(cur)})
-            continue
+        if cur is not None:
+            stored = cur.get("value") or ""
+            if stored == r["new_code"]:
+                already.append({"title": title, "code": r["new_code"], "live": stored, "from": "stored subj_override",
+                                "saved_by": public_image(cur)["reviewer_label"]})
+                continue
+            if stored != r["current_code"]:
+                skipped.append({"title": title, "expected": r["current_code"], "live": stored,
+                                "from": "stored subj_override",
+                                "why": "the stored subj_override is neither current_code nor new_code; the row is "
+                                       "left as it stands", "live_row": public_image(cur)})
+                continue
+            action = "update"
+        else:
+            shown = (catalog or {}).get(title)
+            if shown == r["current_code"]:
+                action = "insert"
+            elif shown == r["new_code"]:
+                action = "pin insert"
+            else:
+                skipped.append({"title": title, "expected": r["current_code"], "live": shown,
+                                "from": "the Catalog's articulations (no stored subj_override)",
+                                "why": "no stored subj_override, and the Catalog's subject is neither current_code "
+                                       "nor new_code; nothing is written"})
+                continue
         key = KEY_PREFIX + title
         out = []
         for field, value, before in ((FIELD_SUBJ, r["new_code"], cur), (FIELD_SOURCE, CORR_WORDS, src)):
             out.append({"course_id": key, "field": field, "value": value, "reviewer_email": CORR_COHORT,
                         "action": "insert" if before is None else "update", "before": before})
-        ops.append(dict(x, action="update", rows=out))
-    return {"ops": ops, "skipped": skipped, "already": [], "compare": {"compared": False, "titles": 0}}
+        ops.append(dict(x, action=action, rows=out))
+    return {"ops": ops, "skipped": skipped, "already": already, "compare": {"compared": False, "titles": 0}}
+
+
+def corr_counts(rows, p):
+    """The summary's categories: updates, inserts, pin inserts, already, skipped, titles written, rows."""
+    acts = Counter(o["action"] for o in p["ops"])
+    return {"titles": len(rows), "update": acts.get("update", 0), "insert": acts.get("insert", 0),
+            "pin insert": acts.get("pin insert", 0), "planned": acts.get("planned", 0),
+            "already": len(p["already"]), "skipped": len(p["skipped"]),
+            "titles written": len(p["ops"]), "rows": sum(len(o["rows"]) for o in p["ops"])}
 
 
 def corr_describe(rows, p, mode, out=print):
-    n_rows = sum(len(o["rows"]) for o in p["ops"])
-    acts = Counter(r["action"] for o in p["ops"] for r in o["rows"])
-    out("subject corrections (%s): %d title(s) in the file, %d update(s), %d row(s) (%d update, %d insert of a "
-        "missing subj_source), %d skipped%s"
-        % (CORR_FILING, len(rows), len(p["ops"]), n_rows, acts.get("update", 0), acts.get("insert", 0),
-           len(p["skipped"]), {"on": "", "preview": " (preview: nothing written)"}.get(mode, " (offline plan, no live read)")))
+    c = corr_counts(rows, p)
+    if c["planned"]:   # offline: no live read, so no title is sorted into a category yet
+        out("subject corrections (%s): %d title(s) in the file, %d planned (the live read sorts each into update, "
+            "insert, pin insert, already or skipped), at most %d row(s) (offline plan, no live read)"
+            % (CORR_FILING, c["titles"], c["planned"], c["rows"]))
+    else:
+        out("subject corrections (%s): %d title(s) in the file: %d update(s), %d insert(s), %d pin insert(s), "
+            "%d already, %d skipped; %d title(s) written, %d row(s)%s"
+            % (CORR_FILING, c["titles"], c["update"], c["insert"], c["pin insert"], c["already"], c["skipped"],
+               c["titles written"], c["rows"], {"on": "", "preview": " (preview: nothing written)"}.get(mode, "")))
+        acts = Counter(r["action"] for o in p["ops"] for r in o["rows"])
+        out("  rows by write: %d update, %d insert" % (acts.get("update", 0), acts.get("insert", 0)))
+    for a in p["already"]:
+        out("  already: %s: stored %s" % (a["title"], a["live"]))
+    for o in p["ops"]:
+        if o["action"] == "pin insert":
+            out("  pin insert: %s: the Catalog already reads %s; the stored row pins it" % (o["title"], o["code"]))
     out("  live source: %s; overwrites a person's save: %s"
         % (", ".join("%s %d" % kv for kv in sorted(Counter(r["live_source"] for r in rows).items())),
            ", ".join("%s %d" % kv for kv in sorted(Counter(r["overwrites_person_save"] for r in rows).items()))))
@@ -694,8 +749,8 @@ def corr_describe(rows, p, mode, out=print):
         out("  skipped: %s: expected %s, live %s: %s" % (s["title"], s["expected"], s["live"], s["why"]))
 
 
-def run_corrections(mode=None, key=None, cur=None, storage=None, rows=None, pick=None, run_id="", now=None,
-                    out_dir=OUT_DIR, index_path=None, out=print):
+def run_corrections(mode=None, key=None, cur=None, storage=None, rows=None, pick=None, catalog=None, run_id="",
+                    now=None, out_dir=OUT_DIR, index_path=None, out=print):
     rows = rows if rows is not None else read_corrections(pick=pick)
     pick = pick if pick is not None else current_pick_list()
     missing = sorted({r["new_code"] for r in rows if r["new_code"] not in pick})
@@ -708,16 +763,23 @@ def run_corrections(mode=None, key=None, cur=None, storage=None, rows=None, pick
                 sys.exit("--save needs SUPABASE_SERVICE_KEY (the fresh read and the write go through it).")
             cur = Curation(key)
         live = cur.subjects()
-    p = corr_plan(rows, live)
+        if catalog is None:
+            catalog = catalog_subjects()
+    p = corr_plan(rows, live, catalog)
     corr_describe(rows, p, mode, out)
-    res = {"planned": len(p["ops"]), "rows": sum(len(o["rows"]) for o in p["ops"]), "plan": p}
+    counts = corr_counts(rows, p)
+    res = {"planned": len(p["ops"]), "rows": counts["rows"], "counts": counts, "plan": p}
     header = {"filing": CORR_FILING, "ruling": CORR_RULING, "csv": os.path.relpath(CORR_CSV_PATH, ROOT),
-              "corrects": "saved_2026-12-06T14-47-52Z.json", "held_not_in_file": sorted(CORR_HELD)}
+              "corrects": "saved_2026-12-06T14-47-52Z.json", "held_not_in_file": sorted(CORR_HELD),
+              "max_rows": CORR_MAX_ROWS, "counts": counts, "already": p["already"]}
     if mode == "preview":
         path = os.path.join(out_dir, "preview_%s.json" % _ts(now))
         _write_json(path, dict({"mode": "preview", "at": _ts(now), "run_id": run_id, "cohort": CORR_COHORT}, **header,
                                ops=_public_ops(p["ops"]), skipped=p["skipped"]))
         res["report"] = path
+    if mode == "on" and counts["rows"] > CORR_MAX_ROWS:
+        raise SystemExit("REFUSING: the corrections plan writes %d rows, more than the %d declared; nothing is written"
+                         % (counts["rows"], CORR_MAX_ROWS))
     if mode == "on":
         if storage is None and key:
             import _receipt_store as RS
