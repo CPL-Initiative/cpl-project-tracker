@@ -1,4 +1,4 @@
-{"schema":1,"college":"City College of San Francisco","slug":"city_of_san_francisco","basis":"live","census_at":"2026-12-06 06:34Z","correction_rules":true,"programs":[
+{"schema":1,"college":"City College of San Francisco","slug":"city_of_san_francisco","basis":"live","census_at":"2026-12-06 11:54Z","correction_rules":true,"programs":[
 {"cn":"24451","title":"Advanced Word Processing","award":null,"cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"31405","title":"Automotive Engine Performance and Drivability","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"19584","title":"Automotive Mechanic","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
@@ -43,7 +43,6 @@
 {"cn":"37993","title":"Unit Coordinator (Hospital)/Ward Clerk","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"24407","title":"VESL - Construction Workers","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"12910","title":"Web Site Administration","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"17954","title":"Liberal Arts and Sciences Emphasis in Science and Mathematics","award":"A.S. Degree","cause":"not_loaded","lever":"reconcile_then_load","url":"https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=206"},
 {"cn":"37561","title":"Accounting Assistant & Core Skills","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
 {"cn":"24120","title":"Administrative Assistant","award":null,"cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"D","bar":20,"flags":["coci_only_not_in_catalog"]},
 {"cn":"05447","title":"Administrative Support","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"A","bar":10,"flags":["likely_discontinued"],"college_can_correct":true},

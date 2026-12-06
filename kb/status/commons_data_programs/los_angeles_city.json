@@ -1,4 +1,4 @@
-{"schema":1,"college":"Los Angeles City College","slug":"los_angeles_city","basis":"live","census_at":"2026-12-06 06:34Z","correction_rules":true,"programs":[
+{"schema":1,"college":"Los Angeles City College","slug":"los_angeles_city","basis":"live","census_at":"2026-12-06 11:54Z","correction_rules":true,"programs":[
 {"cn":"38651","title":"DIGITAL PROSTHETIC DENTISTRY","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"41271","title":"LAW AND ETHICS IN BUSINESS","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"44630","title":"Community Health Worker","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null},

@@ -1395,7 +1395,8 @@
    }
   },
   "listed": 4,
-  "text_chars": 3381
+  "text_chars": 3381,
+  "text_truncated": false
  },
  {
   "control_number": "22228",
