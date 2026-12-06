@@ -559,7 +559,8 @@ def map_rows(ds: dict, contract: dict, view_name: str, extra_needed=(),
 
 # ── Student surrogate key ──────────────────────────────────────────────────
 
-def assign_student_keys(ds: dict, rows: list, index: dict) -> tuple[list, dict]:
+def assign_student_keys(ds: dict, rows: list, index: dict,
+                        key_column: str = STUDENT_KEY_COLUMN) -> tuple[list, dict]:
     """Replace the hashed StudentMAPID with a dense surrogate 1..N.
 
     The surrogate is assigned by sorted hash, so it is deterministic for a given
@@ -572,8 +573,12 @@ def assign_student_keys(ds: dict, rows: list, index: dict) -> tuple[list, dict]:
     That is also why the incoming keys do NOT have to line up with the current
     table's 1..42,346, which came from a different pipeline (Access tblStudentKey)
     and cannot be joined to a hash in either direction.
+
+    key_column (2026-12-06, dash source fix 2): Student Aggregated Values names
+    its id "MAP Internal StudentID"; kb/_sync_map_dash_reports.py passes that
+    name so both tables take their surrogate from this one function.
     """
-    hcol = index[STUDENT_KEY_COLUMN]
+    hcol = index[key_column]
     raw_values = [(_clean(r[hcol]) if hcol < len(r) else None)
                   for r in rows_of(ds)]
     distinct = sorted({h for h in raw_values if h})
@@ -1014,6 +1019,7 @@ def main() -> int:
               "and the run exits 1 at the end.")
 
     if args.dry_run:
+        dash_reports(report, st_rows, None, dry_run=True)
         print("\n--dry-run: nothing written.")
         return ace_exit(0, ace_fatal)
 
@@ -1066,6 +1072,7 @@ def main() -> int:
               f"map_data_loads {rb['id']} at {rb['loaded_at']}")
         print(f"   {rb['note']}")
         print("\nLive is current.")
+        dash_reports(report, st_rows, key)
         return ace_exit(store_ace_crs(ace_crs, key, cr_rows), ace_fatal)
     cr, st, stu = rep.get("cr_unit", {}), rep.get("student", {}), rep.get("students", {})
     print(f"   map_college_cr_unit   {cr.get('was'):,} -> {cr.get('now'):,}")
@@ -1075,7 +1082,24 @@ def main() -> int:
     for w in rep.get("warnings") or []:
         print(f"   ⚠️  {w}")
     print("\nLive is current.")
+    dash_reports(report, st_rows, key)
     return ace_exit(store_ace_crs(ace_crs, key, cr_rows), ace_fatal)
+
+
+def dash_reports(report: list, st_rows: list, key: str | None, dry_run: bool = False) -> None:
+    """Dash source fix 2 (Sam, 2026-12-06): Credit Distribution and Student Aggregated
+    Values from this same pull into their own reviewer-only tables, and the dash
+    snapshot beside the feed. After the promotion, so map_student_credit is current;
+    kb/_sync_map_dash_reports.py logs and skips every failure, so it never fails the load."""
+    import _sync_map_dash_reports as dash
+    # This module's own namespace, read at call time, so dash calls the same
+    # _request / insert this run uses (and a test's stand-ins), whatever name
+    # this file was loaded under.
+    dash.sync = type("_ThisLoad", (), {"__getattr__": lambda _s, n: globals()[n]})()
+    try:
+        dash.run(report, st_rows, key, dry_run=dry_run)
+    except Exception as e:  # run() catches its own; this is the last net
+        print(f"::warning::dash reports: {type(e).__name__}: {e}. The MAP load is unaffected.")
 
 
 def ace_exit(rc: int, ace_fatal: str | None) -> int:
