@@ -78,6 +78,23 @@ try:
           and plain["records"] == 4, "a load with no only= posts every row, and its receipt is as before")
     check(C.only_keys(" 00001, 00001 ,,00002 ") == ["00001", "00002"] and C.only_keys("") == [] and C.only_keys(None) == [],
           "only_keys reads each name once, in order, and reads empty as no filter")
+
+    # The command line reaches the filter (the second reader's finding on #4249): a main() that dropped only=
+    # would post every committed record at the college with every check above still passing.
+    del posted[:]
+    real_rpc, had_key = C._rpc, os.environ.get("SUPABASE_SERVICE_KEY")
+    C._rpc = lambda path, body, key: post(body)
+    os.environ["SUPABASE_SERVICE_KEY"] = "test"
+    try:
+        cli = C.main(["load", "--college", "Test College", "--run", "38000000005", "--only", "00002"])
+    finally:
+        C._rpc = real_rpc
+        if had_key is None:
+            del os.environ["SUPABASE_SERVICE_KEY"]
+        else:
+            os.environ["SUPABASE_SERVICE_KEY"] = had_key
+    check(cli == 0 and [r["control_number"] for b in posted for r in b["p_rows"]] == ["00002"],
+          "the script's load step hands --only to the load: the command line posts the named key alone")
 finally:
     C.load_rows, C.RECEIPTS = real
 
