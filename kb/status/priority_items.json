@@ -1,7 +1,7 @@
 {
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, jobActs) over the committed files, on main after each merge. items is the list in the page's order; card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2026-12-06T11:14:47Z",
- "head": "5a6399ad228803ce3466bcd06dfd9dda6881b738",
+ "generated_at": "2026-12-06T11:57:13Z",
+ "head": "5be50c33f80e09d475db5e05a2561fb6d0b0d511",
  "items": [
   {
    "id": "cor",
@@ -120,8 +120,8 @@
    "pillar": "Collect",
    "wave": false,
    "card": "programs",
-   "metric": "1,629 of 19,569 Active programs",
-   "n": 1629,
+   "metric": "1,597 of 19,569 Active programs",
+   "n": 1597,
    "to": "#program-requirements/list",
    "owner": "COBI",
    "recheck": "2026-12-09",
@@ -136,14 +136,14 @@
     "why": null
    },
    "sam_acted": [],
-   "prompt": "COBI, lightning round: job 4 of 14 on CPL Commons (Collect).\nJob: Active programs not collected yet.\nMetric: 1,629 of 19,569 Active programs.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#program-requirements/list\nHow it was counted: the Programs card: kb/status/program-requirements.json through commons_program_records.js; 17,940 of 19,569 collected (complete, or with a gap noted), the 713 found only on the CO curriculum inventory left out.\nStart with: The whole list; rank by the M-ID cards each unblocks (your Nov 20 work order).\nI can rule on: Mostly machine work. You rule only on pins and paid extracts.\nHolds: A paid extract waits on your go.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
-   "sweep_prompt": "COBI Programs bot, sweep: job 4 of 14 on CPL Commons (Collect), Active programs not collected yet.\nState hash: c0b0c9119aa400398e985f8ddd978ce2f5af75e7fe519b434a03aa395eb78050. If kb/status/priority_items.json carries a different hash for job programs when you start, the job moved; read the new item first.\nMetric: 1,629 of 19,569 Active programs.\nNext need: Collect: needs action; Curate: waits on Collect; Connect: waits on Collect.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#program-requirements/list\nYou may: write a packet for this job, and write a hunt row (the kb/status/collect_hunts.json row shape: college, kind, source, reason, what_is_unreachable, found_on, recheck_on, frees, owner) for each source you cannot read.\nYou may not: save a ruling or any curation, contact a college, sign in anywhere, or spend money. Each of those waits on a person.\nPacket shape (JSON): { \"job\": \"programs\", \"state_hash\": \"c0b0c9119aa400398e985f8ddd978ce2f5af75e7fe519b434a03aa395eb78050\", \"written\": <UTC time, Z>, \"bot\": \"Programs\", \"items\": [{ \"item\": <the college, course, code or title>, \"evidence\": <a link or the quoted source>, \"proposal\": <what to load or change>, \"confidence\": <0-100> }], \"hunt_rows\": [<rows in the collect_hunts shape>], \"next_need\": <what is still open> }.\nHand the packet back; a person or a reviewed load files it.",
+   "prompt": "COBI, lightning round: job 4 of 14 on CPL Commons (Collect).\nJob: Active programs not collected yet.\nMetric: 1,597 of 19,569 Active programs.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#program-requirements/list\nHow it was counted: the Programs card: kb/status/program-requirements.json through commons_program_records.js; 17,972 of 19,569 collected (complete, or with a gap noted), the 713 found only on the CO curriculum inventory left out.\nStart with: The whole list; rank by the M-ID cards each unblocks (your Nov 20 work order).\nI can rule on: Mostly machine work. You rule only on pins and paid extracts.\nHolds: A paid extract waits on your go.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
+   "sweep_prompt": "COBI Programs bot, sweep: job 4 of 14 on CPL Commons (Collect), Active programs not collected yet.\nState hash: 8a60b80656fedc51f9cde5b44213f250a50ef354acc1c5dce1ce295890e0019e. If kb/status/priority_items.json carries a different hash for job programs when you start, the job moved; read the new item first.\nMetric: 1,597 of 19,569 Active programs.\nNext need: Collect: needs action; Curate: waits on Collect; Connect: waits on Collect.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#program-requirements/list\nYou may: write a packet for this job, and write a hunt row (the kb/status/collect_hunts.json row shape: college, kind, source, reason, what_is_unreachable, found_on, recheck_on, frees, owner) for each source you cannot read.\nYou may not: save a ruling or any curation, contact a college, sign in anywhere, or spend money. Each of those waits on a person.\nPacket shape (JSON): { \"job\": \"programs\", \"state_hash\": \"8a60b80656fedc51f9cde5b44213f250a50ef354acc1c5dce1ce295890e0019e\", \"written\": <UTC time, Z>, \"bot\": \"Programs\", \"items\": [{ \"item\": <the college, course, code or title>, \"evidence\": <a link or the quoted source>, \"proposal\": <what to load or change>, \"confidence\": <0-100> }], \"hunt_rows\": [<rows in the collect_hunts shape>], \"next_need\": <what is still open> }.\nHand the packet back; a person or a reviewed load files it.",
    "owner_bot": {
     "area": "Programs",
     "id": "445013ca-40b6-4029-b430-82a2336a24ea"
    },
    "assist_bots": [],
-   "state_hash": "c0b0c9119aa400398e985f8ddd978ce2f5af75e7fe519b434a03aa395eb78050",
+   "state_hash": "8a60b80656fedc51f9cde5b44213f250a50ef354acc1c5dce1ce295890e0019e",
    "live_overlay": null
   },
   {
@@ -564,17 +564,17 @@
     {
      "label": "Complete or collected with a named gap",
      "metric": "programs_collected",
-     "n": 17940,
+     "n": 17972,
      "of": 19569,
-     "value": "17940 of 19569 Active programs in current catalogs",
+     "value": "17972 of 19569 Active programs in current catalogs",
      "met": false
     },
     {
      "label": "Neither yet",
      "metric": "programs_neither",
-     "n": 1629,
+     "n": 1597,
      "of": 19569,
-     "value": "1629 of 19569 Active programs in current catalogs",
+     "value": "1597 of 19569 Active programs in current catalogs",
      "met": false
     },
     {
@@ -617,17 +617,17 @@
     {
      "label": "SLOs loaded",
      "metric": "slo_courses",
-     "n": 41205,
+     "n": 41868,
      "of": 88736,
-     "value": "41205 of 88736 courses in Active programs",
+     "value": "41868 of 88736 courses in Active programs",
      "met": false
     },
     {
      "label": "Objectives loaded",
      "metric": "objective_courses",
-     "n": 33532,
+     "n": 35544,
      "of": 88736,
-     "value": "33532 of 88736 courses in Active programs",
+     "value": "35544 of 88736 courses in Active programs",
      "met": false
     },
     {
