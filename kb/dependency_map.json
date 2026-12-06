@@ -4,7 +4,7 @@
   "supabase_tables": 119,
   "rpcs": 68,
   "edge_functions": 16,
-  "file_datasets": 1562,
+  "file_datasets": 1563,
   "external_services": 208,
   "consumers": 795,
   "workflows": 82,
@@ -36293,6 +36293,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:tests/program_requirements_load_only_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:tests/program_requirements_named_gaps_s703_test.py": {
    "consumers": [
     {
@@ -45741,6 +45754,7 @@
     "tests/program_requirements_rulings_2026_11_17_test.py",
     "tests/reconcile_reader_gaps_test.py",
     "tests/program_requirements_college_test.py",
+    "tests/program_requirements_load_only_test.py",
     "tests/program_requirements_prior_read_test.py",
     "tests/program_requirements_year_renumbers_test.py",
     "tests/program_requirements_extract_halt_test.py",
