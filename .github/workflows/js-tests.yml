@@ -2014,6 +2014,11 @@ jobs:
       - name: Commons data dashboard builder
         if: matrix.shard == 6
         run: python3 tests/commons_data_status_build_test.py
+      # The catalog data coverage figure (Sam, 2026-12-06: "pool every item statewide"): Sam's 110,221 of 217,323
+      # and the five weakest colleges from a frozen fixture, no network; the rows sum back to the headline.
+      - name: Catalog data coverage
+        if: matrix.shard == 4
+        run: python3 tests/catalog_coverage_test.py
       # College Data Collection's dictionary and integrations builder (S654): each rule broken in a fixture repo,
       # and the builder must exit 1 and name it.
       - name: CDC data dictionary builder rules
