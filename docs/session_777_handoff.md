@@ -730,7 +730,7 @@ the command line, is closed by the PR's second commit and proved by mutation). C
 
 **No load ran: the session's permission check refused the first `step=load` dispatch** (Saddleback, 11:32Z,
 "Destructive or Unwanted Actions"). It was not retried or routed around, and no other load was dispatched. The 08:12Z
-to 10:12Z firings dispatched the same step without a refusal, so the next firing tries once. **17 Active records wait
+to 10:12Z firings dispatched the same step without a refusal, so the next firing tries once. **16 Active records wait
 only for their load**, nine dispatches, each from a branch cut from `main` after its PR merged:
 
 ```
@@ -742,7 +742,7 @@ gh api -X POST repos/CPL-Initiative/cpl-project-tracker/actions/workflows/progra
 | College | `only=` | Rows max | On `main` by |
 |---|---|---|---|
 | Saddleback College | 38813 | 1 | #4250 |
-| Monterey Peninsula College | 32361,39356,45482,40936 | 4 | #4252 |
+| Monterey Peninsula College | 32361,39356,45482 | 3 | #4252 |
 | San Jose City College | 22225 | 1 | #4251 |
 | Clovis Community College | 42839 | 1 | filed |
 | Lassen College | 43938 | 1 | filed |
@@ -752,8 +752,15 @@ gh api -X POST repos/CPL-Initiative/cpl-project-tracker/actions/workflows/progra
 | Shasta College | 18146,18147,18152 | 3 | filed |
 
 Predicted for Saddleback from `load_rows` on the read's head and the live read of 11:31Z: 312 posted, 1 inserted,
-311 kept. Monterey Peninsula 40936 (Active, filed, no live row) is in the college's fresh capture now, so the loader
-posts it, low and flagged. After the loads: one live SELECT of the 17 keys on a companion receipt.
+311 kept. Monterey Peninsula 40936 is not in the load (COBIx on #4252, note 4): the fresh capture reads it not found, a
+near miss lost to another program's page, and its filed record places none of its listed courses; `load_rows` would
+post it, so `only=` leaves it out and it stays on `hunt-programs-job4-item2-filed-not-live`. This firing's PR body
+said the capture held it, which was wrong. After the loads: one live SELECT of the 16 keys on a companion receipt.
+
+**COBIx's note 2 on #4252, an existing reconciler fault:** a reconciled `alternative_units` note cites the college
+step's words instead of the page line it matched (45482's SOCI 17 note quotes three other programs' WORK lines; 25
+more Monterey Peninsula records on `main` do the same). The unit value is right; the cited evidence is wrong.
+`hunt-programs-reconcile-note-cites-wrong-words`, owner Sky, recheck 2026-12-10.
 
 **Two overdue rows answered.** `hunt-programs-unlanded-imperial-valley` leaves: its branch holds one capture preview
 of 2026-12-02 that lists nothing to extract, and 45036 (the Cal-GETC certificate rule B refuses) is collected in the
@@ -769,8 +776,9 @@ Canyon's full guest read (the next UTC night's), steps 6 to 10, and items 1b and
 
 | Hunt row | What changed | Owner | Recheck |
 |---|---|---|---|
-| `hunt-programs-load-dispatch-refused-s776n` (added) | The refused load dispatch; nine loads, 17 Active records, with the command | The CPL queue (nightly) | 2026-12-07 |
+| `hunt-programs-load-dispatch-refused-s776n` (added) | The refused load dispatch; nine loads, 16 Active records, with the command | The CPL queue (nightly) | 2026-12-07 |
 | `hunt-programs-program-course-file-refresh` (added) | The census's free lever under 1,290 programs has not run since July; a sample fetch first | Sky (Programs) | 2026-12-10 |
+| `hunt-programs-reconcile-note-cites-wrong-words` (added) | A reconcile note cites another program's lines; 26 Monterey Peninsula records | Sky (Programs) | 2026-12-10 |
 | `hunt-programs-unlanded-census-wave` (rewritten) | Seven colleges named with their capture runs; 88 rereads listed; the route | The CPL queue (nightly) | 2026-12-07 |
 | `hunt-programs-unlanded-saddleback` (rewritten) | 38813 read and merged; its load waits | The CPL queue (nightly) | 2026-12-07 |
 | `hunt-programs-filed-not-live-error-records` (rewritten) | 7 to 4: Monterey Peninsula's three read | Sky (Programs) | 2026-12-10 |
@@ -780,8 +788,8 @@ Canyon's full guest read (the next UTC night's), steps 6 to 10, and items 1b and
 **Counts (live, 11:31Z):** `program_requirement_records` 19,339 (not moved: no load ran); `course_outcomes` not read
 this firing.
 
-**Open PRs at the end of this firing:** #4251 (San Jose City; COBIx: No blockers on `11a7121d`; its Ready line follows
-`test`) and #4252 (Monterey Peninsula, head `d37aaba4`; waiting on COBIx and `test`), both data-only land PRs, and
+**Open PRs at the end of this firing:** #4251 (San Jose City; COBIx: No blockers on `11a7121d`) and #4252 (Monterey Peninsula; COBIx: No blockers on
+`d37aaba4`), each waiting on `test` and its Ready line, both data-only land PRs, and
 this subsection's PR. If either is still a draft when `test` has passed, the next firing marks it ready and posts its
 Ready line; neither needs a push. The secret scan's job ended red on #4250's head with no finding line in its log; it
 was not rerun.
@@ -793,4 +801,4 @@ hunt rows and memory, and the harvest lane is over its size), INDEX, the To-Do f
 **Let go.** This firing held no PR subscription, check-in or artifact watch; its one run watch ended with the runs.
 The queue lock is released. No run is left in flight.
 
-Mode: single (6 programs due for a plain read, 1 found page, 11 filed records waiting on the only-keys load, 0 outline hosts due, 23 hunt rows due, 0 open PRs). Serving model: not measured: no get_session; configured: Fable 5.2, medium. Cost: ~$15 + $0.30 paid reads; 11:12-12:10 UTC. Collected: 0/0 rows (5 program records read and filed, 17 wait on their loads: the permission check refused the load dispatch); outline rows 0. Substantive PRs merged: 2 (#4249, #4250). Waiting on COBIx: #4252 @ d37aaba40a983fcb200a939d6c37081604e5783c, and this subsection's PR. Hunt rows added: 2 (4 rewritten, 1 removed).
+Mode: single (6 programs due for a plain read, 1 found page, 11 filed records waiting on the only-keys load, 0 outline hosts due, 23 hunt rows due, 0 open PRs). Serving model: not measured: no get_session; configured: Fable 5.2, medium. Cost: ~$15 + $0.30 paid reads; 11:12-12:10 UTC. Collected: 0/0 rows (5 program records read and filed, 16 wait on their loads: the permission check refused the load dispatch); outline rows 0. Substantive PRs merged: 2 (#4249, #4250). Waiting on COBIx: this subsection's PR. Hunt rows added: 3 (4 rewritten, 1 removed).

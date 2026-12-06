@@ -11,7 +11,7 @@
   },
   "summary": {
     "files": 1657,
-    "bytes": 19133177,
+    "bytes": 19135547,
     "over_budget": 9,
     "handoff_max": 777,
     "always_loaded_files": 1,
@@ -51,7 +51,7 @@
       },
       "handoff": {
         "files": 726,
-        "bytes": 5906019,
+        "bytes": 5908389,
         "over": 1
       }
     },
@@ -62,7 +62,7 @@
     },
     "vault": {
       "files": 32935,
-      "bytes": 1803899846,
+      "bytes": 1803904697,
       "heavy_bytes": 1346163078,
       "heavy_share": 0.746,
       "ignore_filters": [
@@ -294,13 +294,13 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 65098,
+        "bytes": 67468,
         "limit": 60000,
         "lane": "handoff",
-        "over_by": 5098,
-        "ratio": 1.08
+        "over_by": 7468,
+        "ratio": 1.12
       },
-      "message": "65,098 B is 1.1× the handoff budget (60,000 B) — candidate for compaction",
+      "message": "67,468 B is 1.1× the handoff budget (60,000 B) — candidate for compaction",
       "path": "docs/session_777_handoff.md"
     },
     {
