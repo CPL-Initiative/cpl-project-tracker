@@ -11,7 +11,7 @@
   },
   "summary": {
     "files": 1657,
-    "bytes": 19142591,
+    "bytes": 19144037,
     "over_budget": 9,
     "handoff_max": 777,
     "always_loaded_files": 1,
@@ -51,19 +51,18 @@
       },
       "handoff": {
         "files": 726,
-        "bytes": 5915433,
+        "bytes": 5916879,
         "over": 1
       }
     },
     "by_rule": {
       "oversized_doc": 9,
       "kb_note_dialect": 1,
-      "vault_heavy_path": 105,
-      "checkpoint_overdue": 1
+      "vault_heavy_path": 105
     },
     "vault": {
-      "files": 32946,
-      "bytes": 1803957061,
+      "files": 32948,
+      "bytes": 1804127253,
       "heavy_bytes": 1346171928,
       "heavy_share": 0.746,
       "ignore_filters": [
@@ -295,13 +294,13 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 74512,
+        "bytes": 75958,
         "limit": 60000,
         "lane": "handoff",
-        "over_by": 14512,
-        "ratio": 1.24
+        "over_by": 15958,
+        "ratio": 1.27
       },
-      "message": "74,512 B is 1.2× the handoff budget (60,000 B) — candidate for compaction",
+      "message": "75,958 B is 1.3× the handoff budget (60,000 B) — candidate for compaction",
       "path": "docs/session_777_handoff.md"
     },
     {
@@ -1353,17 +1352,6 @@
         "kind": "file"
       },
       "message": "2,014,560 B single file inside the vault"
-    },
-    {
-      "rule": "checkpoint_overdue",
-      "fixable": false,
-      "path": "docs/session_777_handoff.md",
-      "detail": {
-        "commits_since": 8,
-        "budget": 6,
-        "handoff": "session_777_handoff.md"
-      },
-      "message": "8 commit(s) have landed since `docs/session_777_handoff.md` was last written (budget 6), which is Rule 9's trigger. Run `/checkpoint`: improvising one from memory is how nine of its thirteen artifacts go missing."
     }
   ]
 }
