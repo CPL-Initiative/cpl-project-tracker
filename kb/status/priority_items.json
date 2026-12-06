@@ -1,7 +1,7 @@
 {
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, jobActs) over the committed files, on main after each merge. items is the list in the page's order; card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2026-12-06T22:30:42Z",
- "head": "eedc868797be1f24d815bab80610182729be7388",
+ "generated_at": "2026-12-06T23:15:46Z",
+ "head": "8ac719407dcddf0e92424084c4f155143f652bb2",
  "items": [
   {
    "id": "cor",
@@ -458,8 +458,8 @@
    "pillar": "Connect",
    "wave": false,
    "card": "interconnect",
-   "metric": "1 college (Pasadena, CourseLeaf CIM)",
-   "n": 1,
+   "metric": "3 colleges (Pasadena City College, CourseLeaf CIM; Citrus College, CourseLeaf CIM; Gavilan College, CurrIQunet)",
+   "n": 3,
    "to": "#collect/integrations",
    "owner": "Sam (asks the college for access)",
    "recheck": "2026-12-09",
@@ -474,8 +474,8 @@
     "why": "No ruling; Sam's part is a hand-over or a request: Sam (asks the college for access)."
    },
    "sam_acted": [],
-   "prompt": "COBI, lightning round: job 14 of 14 on CPL Commons (Connect).\nJob: A curriculum system behind sign-ins.\nMetric: 1 college (Pasadena, CourseLeaf CIM).\nView: https://cpl-initiative.github.io/cpl-project-tracker/#collect/integrations\nHow it was counted: the Interconnectivity card's list of what blocks a reader, a fixed line in commons_front.js, not read from data.\nStart with: Pasadena City College, CourseLeaf CIM.\nI can rule on: Ask the college for access or an export, or leave it.\nHolds: The count is written by hand, not read from data.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
-   "sweep_prompt": "COBI Connect bot, sweep: job 14 of 14 on CPL Commons (Connect), A curriculum system behind sign-ins.\nState hash: e277ceff2372cbb0b2edc5776fac64448c88c295cdb904fdd1fe90b2cd160ca5. If kb/status/priority_items.json carries a different hash for job signin when you start, the job moved; read the new item first.\nMetric: 1 college (Pasadena, CourseLeaf CIM).\nNext need: Connect: needs action.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#collect/integrations\nYou may: write a packet for this job, and write a hunt row (the kb/status/collect_hunts.json row shape: college, kind, source, reason, what_is_unreachable, found_on, recheck_on, frees, owner) for each source you cannot read.\nYou may not: save a ruling or any curation, contact a college, sign in anywhere, or spend money. Each of those waits on a person.\nPacket shape (JSON): { \"job\": \"signin\", \"state_hash\": \"e277ceff2372cbb0b2edc5776fac64448c88c295cdb904fdd1fe90b2cd160ca5\", \"written\": <UTC time, Z>, \"bot\": \"Connect\", \"items\": [{ \"item\": <the college, course, code or title>, \"evidence\": <a link or the quoted source>, \"proposal\": <what to load or change>, \"confidence\": <0-100> }], \"hunt_rows\": [<rows in the collect_hunts shape>], \"next_need\": <what is still open> }.\nHand the packet back; a person or a reviewed load files it.",
+   "prompt": "COBI, lightning round: job 14 of 14 on CPL Commons (Connect).\nJob: A curriculum system behind sign-ins.\nMetric: 3 colleges (Pasadena City College, CourseLeaf CIM; Citrus College, CourseLeaf CIM; Gavilan College, CurrIQunet).\nView: https://cpl-initiative.github.io/cpl-project-tracker/#collect/integrations\nHow it was counted: the Interconnectivity card's blocked list: kb/status/commons_data.json cor_needed, the rows of its Behind a sign-in group the course outline census recorded as a sign-in (kb/_cor_still_needed.py).\nStart with: Pasadena City College, CourseLeaf CIM.\nI can rule on: Ask the college for access or an export, or leave it.\nHolds: A college leaves the list when the census reads its system, or when its outlines arrive another way.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
+   "sweep_prompt": "COBI Connect bot, sweep: job 14 of 14 on CPL Commons (Connect), A curriculum system behind sign-ins.\nState hash: 4eaf8d0bb93c062e75c47da33bae517006a38a48ceeca0b93009c99c560da354. If kb/status/priority_items.json carries a different hash for job signin when you start, the job moved; read the new item first.\nMetric: 3 colleges (Pasadena City College, CourseLeaf CIM; Citrus College, CourseLeaf CIM; Gavilan College, CurrIQunet).\nNext need: Connect: needs action.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#collect/integrations\nYou may: write a packet for this job, and write a hunt row (the kb/status/collect_hunts.json row shape: college, kind, source, reason, what_is_unreachable, found_on, recheck_on, frees, owner) for each source you cannot read.\nYou may not: save a ruling or any curation, contact a college, sign in anywhere, or spend money. Each of those waits on a person.\nPacket shape (JSON): { \"job\": \"signin\", \"state_hash\": \"4eaf8d0bb93c062e75c47da33bae517006a38a48ceeca0b93009c99c560da354\", \"written\": <UTC time, Z>, \"bot\": \"Connect\", \"items\": [{ \"item\": <the college, course, code or title>, \"evidence\": <a link or the quoted source>, \"proposal\": <what to load or change>, \"confidence\": <0-100> }], \"hunt_rows\": [<rows in the collect_hunts shape>], \"next_need\": <what is still open> }.\nHand the packet back; a person or a reviewed load files it.",
    "owner_bot": {
     "area": "Connect",
     "id": "aa21ed13-4759-4eab-9777-d1294c4e4a9a"
@@ -486,7 +486,7 @@
      "id": "443424f4-5f22-4634-ab4f-f050d97d910b"
     }
    ],
-   "state_hash": "e277ceff2372cbb0b2edc5776fac64448c88c295cdb904fdd1fe90b2cd160ca5",
+   "state_hash": "4eaf8d0bb93c062e75c47da33bae517006a38a48ceeca0b93009c99c560da354",
    "live_overlay": null
   }
  ],
