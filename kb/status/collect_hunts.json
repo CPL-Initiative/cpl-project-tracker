@@ -2,7 +2,7 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 305,
+  "rows": 306,
   "frees": 47537,
   "frees_by_unit": {
    "CR rows": 31055,
@@ -11,7 +11,7 @@
    "courses": 47537,
    "credentials": 1107,
    "other": 1425,
-   "programs": 1925
+   "programs": 1876
   },
   "kinds": {
    "cr_map_cr_id": {
@@ -54,10 +54,6 @@
     "rows": 2,
     "frees": 235
    },
-   "programs_filed_not_live": {
-    "rows": 1,
-    "frees": 189
-   },
    "programs_no_current_catalog": {
     "rows": 1,
     "frees": 189
@@ -77,6 +73,10 @@
    "programs_lookup_off": {
     "rows": 1,
     "frees": 121
+   },
+   "programs_filed_not_live": {
+    "rows": 2,
+    "frees": 140
    },
    "programs_item1_page_held": {
     "rows": 1,
@@ -2127,33 +2127,6 @@
   },
   {
    "area": "programs",
-   "id": "hunt-programs-job4-item2-filed-not-live",
-   "key": "hunt-programs-job4-item2-filed-not-live",
-   "kind": "programs_filed_not_live",
-   "college": "Statewide",
-   "source": "The committed record files on main (kb/program_requirements_college/<college>/records/<control number>.json) against public.program_requirement_records",
-   "reason": "Sam said yes on 2026-12-02 (7:22 AM PT, relayed by COBIx; handoff 764, item 3d) to loading the Active programs that hold a committed record file and no live row, at low confidence with a flag, add-only with a stated maximum. No loader and no pull request exist yet. Counted on 2026-12-06 at 08:23Z by college: main holds 19,440 record files and the live table 19,267 rows; the files exceed the rows by 189 at 50 colleges, and the rows exceed the files at Glendale (15) and Los Angeles City (1). That is a floor by counts: it does not yet separate Active programs, the College of the Desert records behind its robots hold, or Crafton Hills's 26 found-page records with no load receipt. Next: build the list from main and live by control number, then one add-only pull request with its maximum, a receipt with the undo and one live SELECT, Sam's saved keys skipped and named.",
-   "examples": [
-    "College of the Desert: 358 record files, 330 live rows",
-    "Crafton Hills College: 102 record files, 76 live rows",
-    "Long Beach City College: 368 record files, 349 live rows"
-   ],
-   "found_on": "2026-12-06",
-   "owner": "The CPL queue (nightly)",
-   "recheck_on": "2026-12-07",
-   "frees": {
-    "n": 189,
-    "what": "programs (a floor by counts)"
-   },
-   "actions": [
-    "No source"
-   ],
-   "leaves_when": "the add-only load is live and its receipt names the rows",
-   "pillar": "Build",
-   "from": "S776n night run, the 08:12Z firing of 2026-12-06 (COBIx's brief of 2026-12-05, section 5, program lane item 2; f-committed-records-exceed-live-by-189-s776n)"
-  },
-  {
-   "area": "programs",
    "id": "hunt-programs-b",
    "kind": "programs_no_current_catalog",
    "college": "Statewide",
@@ -2393,6 +2366,33 @@
    "rank": null,
    "what_is_unreachable": null,
    "note": "suggested owner in the Programs check: Sky fix 4b (routed, not landed)"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-job4-item2-filed-not-live",
+   "key": "hunt-programs-job4-item2-filed-not-live",
+   "kind": "programs_filed_not_live",
+   "college": "Statewide",
+   "source": "The committed record files on main (kb/program_requirements_college/<college>/records/<control number>.json) against public.program_requirement_records",
+   "reason": "Sam said yes on 2026-12-02 (7:22 AM PT, relayed by COBIx; handoff 764, item 3d) to loading the Active programs that hold a committed record file and no live row, at low confidence with a flag, add-only with a stated maximum. No new loader is needed: the workflow's own step=load is add-only (it inserts a record with no live row and never touches a row already there), and the gates that once held these records were lifted on 2026-11-28 with no load after. The S776n 09:12Z firing of 2026-12-06 listed seven colleges by control number against live (108 record files with no live row; counts and sums checked against the live table) and ran kb/_program_requirements_college.py load_rows on main: it posts 85 and leaves out 23 as 'places none of its listed courses (another program's page)' (hunt-programs-filed-not-live-places-none). 49 are loaded and live at four colleges, each receipt equal to the dry run: Crafton Hills 26 (run 47632637561, confidence 35 to 60), Long Beach City 13 (47632643053, 9 to 10), Cosumnes River 9 (47632648496, 10), MiraCosta 1 (47632653902, 9); program_requirement_records 19,267 to 19,316. By the state's status the 49 are 30 Active, 17 Active - Teachout Only and 2 Approved; the college-wide load takes no status filter. Still filed and not live: College of the Desert 28 (23 Active, 5 Approved) and Los Angeles Valley 8 (3 Active, 5 Teachout), none of them in the college's newest capture; Desert sits behind its robots hold, so whether its October records load is not decided here. The other 43 colleges (81 by count at 08:23Z) are not yet listed by control number. Next: list those 43 colleges the same way, run load_rows for each, and dispatch step=load on one branch from main for each college whose dry run posts new rows.",
+   "examples": [
+    "College of the Desert: 28 record files with no live row, e.g. 04356 General Drafting, 07913 Mass Communication, 07926 Culinary Management (run 39056007346; not in capture 43421133593)",
+    "Los Angeles Valley College: 8, e.g. 02967 Spanish, 17625 Media Arts - Post-Production, 17627 Media Arts - Screenwriting",
+    "Loaded 2026-12-06: Crafton Hills 04825 Business Administration, Long Beach City 43802, Cosumnes River 07320 School Foodservice Specialist"
+   ],
+   "found_on": "2026-12-06",
+   "owner": "The CPL queue (nightly)",
+   "recheck_on": "2026-12-07",
+   "frees": {
+    "n": 117,
+    "what": "programs (36 listed at two colleges, about 81 by count at 43 colleges)"
+   },
+   "actions": [
+    "No source"
+   ],
+   "leaves_when": "the add-only load is live and its receipt names the rows",
+   "pillar": "Build",
+   "from": "S776n night run, the 08:12Z firing of 2026-12-06 (COBIx's brief of 2026-12-05, section 5, program lane item 2; f-committed-records-exceed-live-by-189-s776n)"
   },
   {
    "kind": "outline_reread",
@@ -3582,6 +3582,33 @@
    ],
    "pillar": "Build",
    "from": "COBIx on #4148 (PR B of the noncredit mirror chip), 2026-12-03"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-filed-not-live-places-none",
+   "key": "hunt-programs-filed-not-live-places-none",
+   "kind": "programs_filed_not_live",
+   "college": "Statewide",
+   "source": "kb/_program_requirements_college.py load_rows on main (f5186bde), against the committed record files with no live row",
+   "reason": "23 committed records with no live row are left out of every load by the rule 'places none of its listed courses (another program's page)': Saddleback 10, MiraCosta 7, Long Beach City 6. Sam's yes of 2026-12-02 (handoff 764, item 3d) says the places-none records get hunt rows, owner Sky, and load anyway; the loader's rule still refuses them, and the hard-rule list is Sam's. The one opened looks like a wrong page: Saddleback 04054 Retailing and Selling (A.S.) is filed from the page pgrm_bus_comm_skills_ca, and the newest capture finds no page naming the program. Next: read three of the 23 pages by hand; where the page is another program's, the record needs a read of its own page, not a load.",
+   "examples": [
+    "Saddleback 04054 Retailing and Selling, A.S.: https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_bus_comm_skills_ca",
+    "Saddleback: 12298 22844 22845 22895 22896 22897 22899 36224 36225; MiraCosta: 05143 07862 15183 22006 36144 36171 46055",
+    "Long Beach City: 08835 11314 12778 12779 20751 20888"
+   ],
+   "found_on": "2026-12-06",
+   "owner": "COBI (Programs)",
+   "recheck_on": "2026-12-10",
+   "frees": {
+    "n": 23,
+    "what": "programs"
+   },
+   "actions": [
+    "No source"
+   ],
+   "leaves_when": "each of the 23 has a record read from its own page and loaded, or a recorded reason",
+   "pillar": "Build",
+   "from": "S776n night run, the 09:12Z firing of 2026-12-06 (handoff 764, item 3d)"
   },
   {
    "area": "programs",
@@ -8737,14 +8764,14 @@
    "kind": "programs_unlanded_branch",
    "college": "Saddleback College",
    "source": "Branch of the S763n night run",
-   "reason": "a filed capture with no land PR (capture 46824695902, claude/s763n-finder-saddleback). Read on 2026-12-04 (the S773n 11:12Z firing): 311 of its 312 found programs keep their filed records and one is listed to read, 38813 Home Health Aide (a noncredit program with no closed course list), which the title-and-award lookup found at its own page, headed 'HOME HEALTH AIDE - Certificate of Completion (Noncredit)'; 13 more no-closed-list programs matched no page read. Not sent: the branch is two days behind main and Saddleback's repeat window is checked before its next read (f-saddleback-repeat-window-s731). Next: a fresh free capture on a branch from main, then the paid read of 38813 (estimate $0.10), then step=load. It leaves when 38813 is read and landed, or a capture no longer lists it",
+   "reason": "a filed capture with no land PR (capture 46824695902, claude/s763n-finder-saddleback). Read on 2026-12-04 (the S773n 11:12Z firing): 311 of its 312 found programs keep their filed records and one is listed to read, 38813 Home Health Aide (a noncredit program with no closed course list), which the title-and-award lookup found at its own page, headed 'HOME HEALTH AIDE - Certificate of Completion (Noncredit)'; 13 more no-closed-list programs matched no page read. Not sent: the branch is two days behind main and Saddleback's repeat window is checked before its next read (f-saddleback-repeat-window-s731). Next: a fresh free capture on a branch from main, then the paid read of 38813 (estimate $0.10), then step=load. It leaves when 38813 is read and landed, or a capture no longer lists it. The S776n 09:12Z firing of 2026-12-06 started that fresh free capture on a branch from main (run 47632338349, claude/s776n-finder-saddleback, extract 0); the college's last capture took about two hours, so a later firing reads it, then the paid read of 38813",
    "examples": [
     "38813 Home Health Aide, Noncredit program: https://saddleback.curriqunet.com/catalog/iq/catalog_programs_noncredit_AtoZ/pgrm_home_health",
     "not matched by the lookup: 04090 Consumer Services (A.S., Approved), 04091 Human Development (A.A.), 04111 Social Sciences"
    ],
    "found_on": "2026-12-02",
    "owner": "The CPL queue (nightly)",
-   "recheck_on": "2026-12-06",
+   "recheck_on": "2026-12-07",
    "frees": {
     "n": 0,
     "what": "programs (not counted)"
@@ -8765,13 +8792,14 @@
    "kind": "programs_read_failed",
    "college": "Santa Monica College",
    "source": "catalog.smc.edu/current/catalog.pdf",
-   "reason": "run 46824485307 failed: the catalog PDF timed out (ETIMEDOUT); run the read again",
+   "reason": "run 46824485307 (2026-12-02) failed: the catalog PDF timed out (ETIMEDOUT). The S776n 09:12Z firing of 2026-12-06 started a free capture again from an Actions runner on a branch from main (run 47632336668, claude/s776n-capture-santamonica, extract 0). The next firing reads its filed account: a whole read goes on to the priced extraction under the $40 estimate; a second timeout is recorded here with both runs.",
    "examples": [
-    "run 46824485307"
+    "run 46824485307 (ETIMEDOUT, 2026-12-02)",
+    "run 47632336668 (free capture, started 2026-12-06)"
    ],
    "found_on": "2026-12-02",
    "owner": "The CPL queue (nightly)",
-   "recheck_on": "2026-12-03",
+   "recheck_on": "2026-12-07",
    "frees": {
     "n": 0,
     "what": "programs (not counted)"
@@ -8783,8 +8811,7 @@
     "No source"
    ],
    "pillar": "Collect",
-   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky",
-   "examples_note": "one item"
+   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
   },
   {
    "area": "skyview",
