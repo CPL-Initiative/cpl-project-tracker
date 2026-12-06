@@ -1,4 +1,4 @@
-{"schema":1,"college":"Long Beach City College","slug":"long_beach_city","basis":"live","census_at":"2026-12-06 06:34Z","correction_rules":false,"programs":[
+{"schema":1,"college":"Long Beach City College","slug":"long_beach_city","basis":"live","census_at":"2026-12-06 11:54Z","correction_rules":false,"programs":[
 {"cn":"15514","title":"Customer Support","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"35952","title":"Reading Skills for ESL Students-Level 2","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"35950","title":"Reading Skills for ESL Students-Level 3","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
@@ -6,6 +6,5 @@
 {"cn":"02684","title":"Family and Consumer Studies","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"20941","title":"Family and Consumer Studies","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"02696","title":"Physical Sciences","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"11314","title":"Medical Assisting: Administrative Option","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"places_none","lever":"reader_page_assignment","url":"https://lbcc-public.courseleaf.com//degrees-certificates/medical-assisting-program/medical-assisting-administrative-clinical-certificate-achievement/"},
-{"cn":"43802","title":"Trauma Studies","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"places_none","lever":"reader_page_assignment","url":"https://lbcc-public.courseleaf.com//degrees-certificates/trauma-studies/"}
+{"cn":"11314","title":"Medical Assisting: Administrative Option","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"places_none","lever":"reader_page_assignment","url":"https://lbcc-public.courseleaf.com//degrees-certificates/medical-assisting-program/medical-assisting-administrative-clinical-certificate-achievement/"}
 ]}

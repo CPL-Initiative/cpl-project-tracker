@@ -1,4 +1,4 @@
-{"schema":1,"college":"Los Angeles Mission College","slug":"los_angeles_mission","basis":"live","census_at":"2026-12-06 06:34Z","correction_rules":false,"programs":[
+{"schema":1,"college":"Los Angeles Mission College","slug":"los_angeles_mission","basis":"live","census_at":"2026-12-06 11:54Z","correction_rules":false,"programs":[
 {"cn":"35616","title":"Accounting","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"07069","title":"Administration of Justice","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"03359","title":"Child Development","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
@@ -21,6 +21,5 @@
 {"cn":"42632","title":"Foundational ESL and Computer Skills","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"18463","title":"General Studies: Arts and Humanities","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"42634","title":"High-Beginning Level ESL","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"43167","title":"Intermediate Level ESL","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"41447","title":"Academic Readiness, Bilingual GED Preparation","award":"Noncredit program","cause":"places_none","lever":"reader_page_assignment","url":"https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=45"}
+{"cn":"43167","title":"Intermediate Level ESL","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null}
 ]}
