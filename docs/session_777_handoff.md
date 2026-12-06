@@ -573,3 +573,110 @@ in the hunt rows and memory, and the harvest lane is over its size), INDEX, the 
 47632336668 (Santa Monica) and 47632338349 (Saddleback) are left running for the next firing.
 
 Mode: single (0 programs due, 0 found pages, 0 outline hosts due, 49 filed records loaded, 2 free captures started, 25 hunt rows due, 0 open PRs). Serving model: not measured: no get_session; configured: Fable 5.2, medium. Cost: ~$10 + $0 paid reads; 09:12-09:50 UTC. Collected: 49/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: this subsection's PR (the four receipts ride on it). Hunt rows added: 1 (3 rewritten).
+
+### The 10:12Z firing (S776n, 2026-12-06)
+
+The start found one open PR (#4246, last updated 09:33Z, cleared and green), no session live, today's dashboard
+run good (47616895927) and the queue lock released by the 09:12Z firing. This firing took the lock as
+`S776n 2026-12-06T10:12Z`, typed after the handoff was read, and released it at the end.
+
+**`main` was red, and #4246 could not land behind it.** `main`'s `test` had failed since #4243 merged at 08:29Z (runs
+47628117939 and 47629041077, lints shard 4): `tests/mtsac_webcms_convert_test.py` pinned
+`hunt-courses-mid-compare-mtsac`'s recheck date at 2026-12-09 and #4243 moved the row to 2026-12-07. The merge
+workflow left #4246 alone for that reason from 09:38Z. **#4247 (`fixes-main`)** reads the recheck as a date; COBIx
+cleared `c594abda`, its full-mode `test` passed, and the workflow merged it at 10:37Z (`f1ba4dfa`). **For every
+firing:** a test that pins a hunt row's recheck date fails at that row's next recheck; this PR loosens the one other
+pinned date in that file (COBIx's note 2 on #4247).
+
+**Mode: one session.** Work due at the start: 82 filed program records with no live row at 43 colleges (53 the
+loader posts), 2 reread programs to keep-better (Santa Monica), 0 found pages, the lookup's colleges not counted, 0
+outline hosts due (tonight's one full read and one preparation run are done), 29 hunt rows at or past their recheck
+date, 1 open PR. The filed records are one lane and each load is one runner dispatch, so no worker was needed.
+
+**23 more filed program records are live: `program_requirement_records` 19,316 to 19,339** (Sam's yes of
+2026-12-02, handoff 764 item 3d; COBIx's note 3 on #4246: Active only). Every college is now listed by control
+number. One live SELECT of count and sum per college and `control_number % 8`, set against the same figures from
+`main`'s record files, resolved every differing bucket one way: the other 43 colleges hold **82** record files with
+no live row (81 by count at 08:23Z; Mt. San Antonio has 2 files with no row and 1 row with no file, 43729). The
+loader's dry run on `main` posts 53 and leaves out 29. By the state's status the 53 are 35 Active, 14 Active -
+Teachout Only and 4 Approved. `step=load` takes no status filter, so this firing loaded only the 14 colleges whose
+load posts Active programs alone, on `claude/s776n-filed-not-live-active`; each receipt equals its dry run:
+
+| College | Run | Inserted | Kept | Left out by the loader |
+|---|---|---|---|---|
+| Chaffey | 47638312319 | 1 | 191 | 0 |
+| City College of San Francisco | 47638314262 | 1 | 316 | 0 |
+| Cuyamaca | 47638316180 | 1 | 179 | 0 |
+| East Los Angeles | 47638318228 | 2 | 134 | 0 |
+| Los Angeles Harbor | 47638320152 | 1 | 109 | 0 |
+| Los Angeles Mission | 47638321966 | 2 | 125 | 0 |
+| Los Angeles Pierce | 47638324270 | 1 | 186 | 1 |
+| Los Angeles Trade-Technical | 47638326533 | 1 | 167 | 0 |
+| North Orange Continuing Education | 47638328878 | 3 | 78 | 1 |
+| Sacramento City | 47638331024 | 4 | 200 | 0 |
+| San Diego College of Continuing Education | 47638333508 | 1 | 99 | 0 |
+| Santa Monica | 47638335936 | 1 | 230 | 0 |
+| Santiago Canyon | 47638338423 | 3 | 219 | 0 |
+| West Los Angeles | 47638340756 | 1 | 202 | 0 |
+
+The live read (10:28Z) shows all 23 present with `checked` false and confidence 9 to 33; no person's save was
+touched. Undo: the rollback line of each receipt. The companion receipt
+`kb/receipts/program_requirement_records_filed_not_live_active_s776n_2026-12-06.json` names all 82 control numbers
+by class and carries the live read.
+
+**Still filed and not live at the 43 colleges, each named in the receipt:**
+
+- **11 Active records at six colleges whose load would also post a non-Active record** (Clovis 1, Lassen 1, Los
+  Angeles Southwest 4, Ohlone 1, San Diego Mesa 1, Shasta 3). They need an option on `step=load` that posts only the
+  control numbers it is handed. That changes a load, so it takes a test and a second reader: the next plain session
+  or a firing with the room for it.
+- **1 Active record absent from its college's newest capture that places none of its listed courses** (Monterey
+  Peninsula 40936).
+- **18 non-Active records, listed and not loaded:** 14 Active - Teachout Only and 4 Approved (Calbright 44719;
+  Lassen 09316, 17742, 44495).
+- **29 the loader leaves out:** 22 as places-none (now 45 with the 09:12Z firing's 23,
+  `hunt-programs-filed-not-live-places-none`), 6 files that hold an extraction error and 1 read from a refused tab
+  (`hunt-programs-filed-not-live-error-records`, new).
+
+Los Angeles Valley's 8 and College of the Desert's 28 stand as the 09:12Z subsection left them.
+
+**Santa Monica's reread found nothing better, and its row leaves.** Free capture 47632336668 read the catalog PDF
+whole from a runner (472 pages, HTTP 200), so the Dec 2 timeout did not repeat. The priced read 47633705206 ($0.14,
+`only=19605,21026`) reread the two programs the capture listed; both already hold live rows from run 44739378155.
+Keep-better, with the live read of 10:20Z: 19605 kept as filed by the extraction's own guard, 21026 restored (the
+reread covers 59% of the state's list against the filed record's 100%). Nothing lands from
+`claude/s776n-capture-santamonica`; the branch holds only the fresh capture and is not opened as a PR.
+`hunt-programs-santa-monica-pdf` is removed. Santa Monica 45012 (Biotechnology) loaded tonight from its filed record.
+
+**The compare read Mt. San Antonio's objectives.** Compare run 47627262831 (08:19Z) read the new rows:
+`kb/status/mid_readiness.json` reads `outcomes_current` true with 0 stale M-IDs, and ELEC M9001, M9003, M9005,
+M9007, M9009 and IDST M9053 read ready. `hunt-courses-mid-compare-mtsac` is removed and the test that named it reads
+its absence.
+
+**Saddleback's free capture (47632338349) was still running at the end**, left behind on purpose
+(`d-orphan-run-is-not-a-live-session-s768n`); `hunt-programs-unlanded-saddleback` keeps its recheck of 2026-12-07.
+
+**Not reached this firing** (each keeps its hunt row and its date): the 26 other hunt rows at or past their recheck
+date, the only-these-keys option on `step=load`, the lookup-takes-the-pin PR (recheck 2026-12-08), why the due list
+reads 0 programs with 2,342 gaps, the census's `next_wave`, rereads by district, COR wave 1's receipts-only PR and
+wave 2, Santiago Canyon's full guest read (the next UTC night's), steps 6 to 10 (no to-do was marked done since
+2026-12-05; the Library holds only its standing requests), and items 1b and 3 to 7 above.
+
+| Hunt row | What changed | Owner | Recheck |
+|---|---|---|---|
+| `hunt-programs-job4-item2-filed-not-live` (rewritten) | Every college listed; 23 Active loaded at 14 colleges; 12 Active held, 18 non-Active listed | The CPL queue (nightly) | 2026-12-08 |
+| `hunt-programs-filed-not-live-places-none` (rewritten) | 23 to 45 records | Sky (Programs) | 2026-12-10 |
+| `hunt-programs-filed-not-live-error-records` (added) | 7 files with no live row that are not records (6 extraction errors, 1 refused tab) | Sky (Programs) | 2026-12-10 |
+| `hunt-programs-santa-monica-pdf` (removed) | The PDF read whole; the reread kept both filed records | | |
+| `hunt-courses-mid-compare-mtsac` (removed) | The compare read the six M-IDs | | |
+
+**Counts (live, 10:28Z):** `program_requirement_records` 19,339 (up 23); `course_outcomes` 100,173 (not moved).
+
+**Light checkpoint.** Done: the docs lint, this subsection, two `cpl_memory` rows (`m-collection-s776n-8`,
+`p-test-pinning-a-hunt-recheck-date-turns-main-red-s776n`), the hunt rows, the vault note. Skipped: lane files (the
+load's state is in the hunt rows and memory, and the harvest lane is over its size), INDEX, the To-Do feed, lessons.
+
+**Let go.** This firing held no PR subscription, check-in or artifact watch. The queue lock is released. Run
+47632338349 (Saddleback) is left running for the next firing.
+
+Mode: single (82 filed records with no live row at 43 colleges, 2 reread programs to keep-better, 0 found pages, 0 outline hosts due, 29 hunt rows due, 1 open PR). Serving model: not measured: no get_session; configured: Fable 5.2, medium. Cost: ~$14 + $0 paid reads (the 09:12Z firing's $0.14 Santa Monica read was kept-better here); 10:12-11:15 UTC. Collected: 23/0 rows; outline rows 0. Substantive PRs merged: 2 (#4247, #4246). Waiting on COBIx: this subsection's PR (the 14 receipts ride on it). Hunt rows added: 1 (2 rewritten, 2 removed).
