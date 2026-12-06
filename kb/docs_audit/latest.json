@@ -11,7 +11,7 @@
   },
   "summary": {
     "files": 1657,
-    "bytes": 19135547,
+    "bytes": 19144037,
     "over_budget": 9,
     "handoff_max": 777,
     "always_loaded_files": 1,
@@ -51,7 +51,7 @@
       },
       "handoff": {
         "files": 726,
-        "bytes": 5908389,
+        "bytes": 5916879,
         "over": 1
       }
     },
@@ -61,9 +61,9 @@
       "vault_heavy_path": 105
     },
     "vault": {
-      "files": 32935,
-      "bytes": 1803904697,
-      "heavy_bytes": 1346163078,
+      "files": 32948,
+      "bytes": 1804127253,
+      "heavy_bytes": 1346171928,
       "heavy_share": 0.746,
       "ignore_filters": [
         "cpl-project-tracker/kb/program_requirements_college",
@@ -294,13 +294,13 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 67468,
+        "bytes": 75958,
         "limit": 60000,
         "lane": "handoff",
-        "over_by": 7468,
-        "ratio": 1.12
+        "over_by": 15958,
+        "ratio": 1.27
       },
-      "message": "67,468 B is 1.1× the handoff budget (60,000 B) — candidate for compaction",
+      "message": "75,958 B is 1.3× the handoff budget (60,000 B) — candidate for compaction",
       "path": "docs/session_777_handoff.md"
     },
     {
@@ -308,10 +308,10 @@
       "fixable": false,
       "path": "kb/program_requirements_college",
       "detail": {
-        "bytes": 163492902,
+        "bytes": 163503665,
         "kind": "dir"
       },
-      "message": "directory totals 163,492,902 B inside the vault"
+      "message": "directory totals 163,503,665 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -388,10 +388,10 @@
       "fixable": false,
       "path": "tests",
       "detail": {
-        "bytes": 20980226,
+        "bytes": 20985927,
         "kind": "dir"
       },
-      "message": "directory totals 20,980,226 B inside the vault"
+      "message": "directory totals 20,985,927 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -448,10 +448,10 @@
       "fixable": false,
       "path": "kb/status/commons_data_programs",
       "detail": {
-        "bytes": 10105035,
+        "bytes": 10097421,
         "kind": "dir"
       },
-      "message": "directory totals 10,105,035 B inside the vault"
+      "message": "directory totals 10,097,421 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",

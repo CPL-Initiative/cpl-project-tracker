@@ -1,0 +1,29 @@
+{
+ "what": "Golden West College: 25 unchecked program rows replaced by their rereads from the 2026-2027 catalog (census-wave capture 46824492895, read 47648641736, keep-better on #4254, merged 8f28c65b)",
+ "by": "S776n night run, the 12:12Z firing of 2026-12-06",
+ "branch": "claude/s776n-rereadload-goldenwest (cut from main after #4254 merged)",
+ "reread_run": "47651147562",
+ "extracted_run": "47648641736",
+ "declared_max": 25,
+ "replaced": 25,
+ "inserted": 0,
+ "receipt": "kb/receipts/program_requirement_records_college_reread_golden_west_47651147562.json",
+ "undo": "the rollback line of that receipt, with its before array (restores each of the 25 rows to its prior record and run where the row still holds run 47648641736)",
+ "people_saves": "none in reach: the college holds 0 checked rows (live reads of 12:28Z and 12:47Z)",
+ "held": {
+  "19380": "not posted: keep-better held it (live row at run 38748828247, main at 39688079435); hunt-programs-goldenwest-19380-live-run-differs"
+ },
+ "loader_skipped": {
+  "18418": "places none of its listed courses (another program's page); not of this run",
+  "18419": "places none of its listed courses (another program's page); not of this run"
+ },
+ "live_select": {
+  "sql": "select (select count(*) from program_requirement_records) total, count(*) gw_rows, count(*) filter (where extracted_run::text='47648641736') at_reread_run, count(*) filter (where extracted_run::text='47648641736' and checked) checked_n, (19380's extracted_run) from program_requirement_records where college='Golden West College'",
+  "read_at": "2026-12-06T12:47:58Z",
+  "total": 19352,
+  "golden_west_rows": 139,
+  "at_reread_run": 25,
+  "checked": 0,
+  "run_19380": "38748828247"
+ }
+}

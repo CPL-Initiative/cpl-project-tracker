@@ -1,0 +1,175 @@
+{
+ "what": "Eight add-only loads of committed Active program records with no live row, each posting only the control numbers it was handed (step=load with only=, #4249): Saddleback 38813 (read, #4250), San Jose City 22225 (read, #4251) and the 11 filed Active records at six colleges whose college-wide load would also post a non-Active record (Sam's yes of 2026-12-02, 7:22 AM PT, relayed by COBIx; handoff 764, item 3d; COBIx on #4246, note 3: Active only)",
+ "by": "S776n night run, the 12:12Z firing of 2026-12-06",
+ "branch": "claude/relaxed-pasteur-tvn6fv",
+ "main": "35805dd5cc81cdf37571532c2b754dfea336954b",
+ "declared_max": 13,
+ "inserted": 13,
+ "loads": [
+  {
+   "college": "Clovis Community College",
+   "run": "47648269206",
+   "only": [
+    "42839"
+   ],
+   "posted": 1,
+   "inserted": 1,
+   "kept": 0,
+   "inserted_keys": [
+    "42839"
+   ],
+   "receipt": "kb/receipts/program_requirement_records_college_clovis_community_47648269206.json"
+  },
+  {
+   "college": "Lassen College",
+   "run": "47648273772",
+   "only": [
+    "43938"
+   ],
+   "posted": 1,
+   "inserted": 1,
+   "kept": 0,
+   "inserted_keys": [
+    "43938"
+   ],
+   "receipt": "kb/receipts/program_requirement_records_college_lassen_47648273772.json"
+  },
+  {
+   "college": "Los Angeles Southwest College",
+   "run": "47648278616",
+   "only": [
+    "02877",
+    "19186",
+    "24277",
+    "33868"
+   ],
+   "posted": 4,
+   "inserted": 4,
+   "kept": 0,
+   "inserted_keys": [
+    "02877",
+    "19186",
+    "24277",
+    "33868"
+   ],
+   "receipt": "kb/receipts/program_requirement_records_college_los_angeles_southwest_47648278616.json"
+  },
+  {
+   "college": "Ohlone College",
+   "run": "47648283547",
+   "only": [
+    "37693"
+   ],
+   "posted": 1,
+   "inserted": 1,
+   "kept": 0,
+   "inserted_keys": [
+    "37693"
+   ],
+   "receipt": "kb/receipts/program_requirement_records_college_ohlone_47648283547.json"
+  },
+  {
+   "college": "Saddleback College",
+   "run": "47648231480",
+   "only": [
+    "38813"
+   ],
+   "posted": 1,
+   "inserted": 1,
+   "kept": 0,
+   "inserted_keys": [
+    "38813"
+   ],
+   "receipt": "kb/receipts/program_requirement_records_college_saddleback_47648231480.json"
+  },
+  {
+   "college": "San Diego Mesa College",
+   "run": "47648288075",
+   "only": [
+    "31695"
+   ],
+   "posted": 1,
+   "inserted": 1,
+   "kept": 0,
+   "inserted_keys": [
+    "31695"
+   ],
+   "receipt": "kb/receipts/program_requirement_records_college_san_diego_mesa_47648288075.json"
+  },
+  {
+   "college": "San Jose City College",
+   "run": "47648264485",
+   "only": [
+    "22225"
+   ],
+   "posted": 1,
+   "inserted": 1,
+   "kept": 0,
+   "inserted_keys": [
+    "22225"
+   ],
+   "receipt": "kb/receipts/program_requirement_records_college_san_jose_city_47648264485.json"
+  },
+  {
+   "college": "Shasta College",
+   "run": "47648293154",
+   "only": [
+    "18146",
+    "18147",
+    "18152"
+   ],
+   "posted": 3,
+   "inserted": 3,
+   "kept": 0,
+   "inserted_keys": [
+    "18146",
+    "18147",
+    "18152"
+   ],
+   "receipt": "kb/receipts/program_requirement_records_college_shasta_47648293154.json"
+  }
+ ],
+ "undo": "run the rollback line of each of the 8 receipts above (each deletes its own inserted_keys where checked = false)",
+ "people_saves": "none touched: add-only; the 13 rows read checked = false after the loads",
+ "not_loaded": {
+  "Monterey Peninsula College": {
+   "only": [
+    "32361",
+    "39356",
+    "45482"
+   ],
+   "why": "its records are on #4252, not yet on main; the load follows the merge (3 rows max)"
+  }
+ },
+ "live_select": {
+  "before": {
+   "sql": "select count(*) from program_requirement_records; the 16 (college, control_number) keys of the nine loads",
+   "read_at": "2026-12-06T12:14:57Z",
+   "total": 19339,
+   "present": 0
+  },
+  "after": {
+   "sql": "select (select count(*) from program_requirement_records) total, count(*) present, count(*) filter (where checked) checked_n, min and max of (checks->'confidence_bar'->>'value')::int over the 13 inserted (college, control_number) keys",
+   "read_at": "2026-12-06T12:28:05Z",
+   "total": 19352,
+   "present": 13,
+   "checked": 0,
+   "confidence": "9 to 67",
+   "by_key": {
+    "Clovis Community College 42839": 10,
+    "Lassen College 43938": 10,
+    "Los Angeles Southwest College 02877": 10,
+    "Los Angeles Southwest College 19186": 10,
+    "Los Angeles Southwest College 24277": 10,
+    "Los Angeles Southwest College 33868": 10,
+    "Ohlone College 37693": 10,
+    "Saddleback College 38813": 60,
+    "San Diego Mesa College 31695": 9,
+    "San Jose City College 22225": 67,
+    "Shasta College 18146": 9,
+    "Shasta College 18147": 10,
+    "Shasta College 18152": 10
+   }
+  }
+ }
+}
