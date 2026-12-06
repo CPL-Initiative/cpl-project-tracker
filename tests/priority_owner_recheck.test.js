@@ -56,7 +56,7 @@ async function settle() { for (let i = 0; i < 40; i++) await tick(); }
   const M = {
     cdc: { catalogs: { stuck: 2, stuckList: [{ name: "A College" }] }, outlines: { stuck: 4, stuckList: [{ name: "A" }, { name: "B" }, { name: "C" }, { name: "D" }] },
       top: { n: 3, key: "x", what: "a fix" } },
-    colleges: { cor: { none: 22 } }, programs: { unread: 5, active: 10, complete: 3, gap: 1 },
+    colleges: { cor: { none: 22, signin: [{ college: "P College", system: "CourseLeaf CIM", access: "sign_in" }] } }, programs: { unread: 5, active: 10, complete: 3, gap: 1 },
     localTitles: { untitled: 3, notInCatalog: 1, notRead: 1 }, exhibits: { noSubject: 600 }, building: { industry: 10, skillsCreds: 4 },
     heldCodes: { held: 5, codes: 2, first: { code: "X", college: "Y College" } },
     hunts: { rows: 218, frees: 10, due: 86, first: { college: "A College", reason: "a reason" }, next: "2999-01-03" },

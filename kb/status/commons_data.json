@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-06T18:13:05Z",
+ "written_at": "2026-12-06T22:30:35Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -23724,8 +23724,7 @@
       "link": false,
       "system": "CurrIQunet",
       "gap": 623,
-      "url": "https://butte.curriqunet.com/Catalog/",
-      "note": "Its outline report prints objectives under an Objectives heading and no SLOs."
+      "url": "https://butte.curriqunet.com/Catalog/"
      }
     ],
     "count": 1,

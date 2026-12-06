@@ -4441,8 +4441,93 @@ def _suppress_small(v, floor=COHORT_SUPPRESS_BELOW):
     return f"<{floor}" if 1 <= n < floor else n
 
 
+# ── Default credit on the College Activity card (dash source fix 2, 2026-12-06) ──
+# kb/_sync_map_dash_reports.py writes map_dash_student_totals_daily in the nightly
+# Custom Report load (04:57 UTC), before this run. The chip says a college has JST
+# students and no default credit at all: nothing applied on its Default Credit /
+# Credit for Basic Military Service rows and no default_credit_units. KPI HOLD: a
+# row older than DEFAULT_CREDIT_MAX_AGE_DAYS, or one whose default_credit_units is
+# missing, gives the college no field, so no chip. The statewide KPI tiles never
+# carry it.
+DASH_TOTALS_TABLE = "map_dash_student_totals_daily"
+DEFAULT_CREDIT_MAX_AGE_DAYS = 2
+
+
+def _college_key(name):
+    return " ".join(str(name or "").split()).casefold()
+
+
+def fetch_dash_student_totals():
+    """The newest load_date's rows of map_dash_student_totals_daily, or None.
+
+    Service key, read-only, soft: no key, no table yet or any error gives None and
+    the card renders as before. DASH_TOTALS_FILE (a JSON list) stands in for tests."""
+    path = os.environ.get("DASH_TOTALS_FILE")
+    if path:
+        try:
+            with open(path, encoding="utf-8") as f:
+                return json.load(f)
+        except (OSError, ValueError) as e:
+            print(f"  default credit: {path} not read ({e})")
+            return None
+    key = os.environ.get("SUPABASE_SERVICE_KEY")
+    if not key:
+        return None
+    base = os.environ.get("SUPABASE_URL", "https://hvuwhnbuahrtptokpqfh.supabase.co").rstrip("/")
+    hdr = {"apikey": key, "Authorization": f"Bearer {key}", "Accept": "application/json"}
+
+    def get(q):
+        req = urllib.request.Request(f"{base}/rest/v1/{DASH_TOTALS_TABLE}?{q}", headers=hdr)
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.loads(r.read() or b"[]")
+    try:
+        head = get("select=load_date&order=load_date.desc&limit=1")
+        if not head:
+            return None
+        return get("select=load_date,college_id,college,jst_students,default_credit_status,"
+                   "default_credit_units,default_credit_applied_units,no_default_credit"
+                   f"&load_date=eq.{head[0]['load_date']}&limit=1000")
+    except Exception as e:
+        print(f"  default credit: {DASH_TOTALS_TABLE} not read ({type(e).__name__}); no chip tonight")
+        return None
+
+
+def default_credit_by_name(rows, today):
+    """{college key: row} for the College Activity chip, holding back what is stale or missing."""
+    out = {}
+    if not rows:
+        return out
+    for r in rows:
+        if not isinstance(r, dict) or not r.get("college") or r.get("college_id") in (0, None):
+            continue
+        try:
+            age = (today - datetime.strptime(str(r.get("load_date"))[:10], "%Y-%m-%d").date()).days
+        except ValueError:
+            continue
+        if age < 0 or age > DEFAULT_CREDIT_MAX_AGE_DAYS:
+            continue
+        dcu = r.get("default_credit_units")
+        if isinstance(dcu, bool) or not isinstance(dcu, (int, float)):
+            continue
+        out[_college_key(r["college"])] = r
+    print(f"  default credit: {len(out)} colleges from {DASH_TOTALS_TABLE}")
+    return out
+
+
+def _default_credit_fields(r):
+    """The record's default-credit fields; none at all when the KPI hold applies."""
+    if not r:
+        return {}
+    return {
+        "default_credit_status": r.get("default_credit_status"),
+        "default_credit_units":  r.get("default_credit_units"),
+        "no_default_credit":     r.get("no_default_credit") is True,
+    }
+
+
 def render_college_activity_card(live_data, last_activity=None, military_students=None,
-                                 exhibit_tables=None, kpi_params=None, veteran_jst=None):
+                                 exhibit_tables=None, kpi_params=None, veteran_jst=None,
+                                 default_credit=None):
     """Render the full-width College Activity card — rich single-table layout.
 
     Emits:
@@ -4510,6 +4595,8 @@ def render_college_activity_card(live_data, last_activity=None, military_student
             }
         college_discipline_detail = exhibit_tables.get("college_discipline_detail", {})
 
+    dc = default_credit or {}
+
     def _record(c, tier_name):
         name = c.get("college", "") if isinstance(c, dict) else str(c)
         if not isinstance(c, dict):
@@ -4563,6 +4650,7 @@ def render_college_activity_card(live_data, last_activity=None, military_student
             "jst":                jst,
             "vstar":              vstar,
             "jst_rate":           jst_rate,
+            **_default_credit_fields(dc.get(_college_key(name))),
         }
 
     all_data = (
@@ -13319,6 +13407,7 @@ def main():
         exhibit_tables=exhibit_tables,
         kpi_params=kpi_params,
         veteran_jst=veteran_jst,
+        default_credit=default_credit_by_name(fetch_dash_student_totals(), _now_pt().date()),
     )
 
     # ── Vision 2030 progress: the tab's figures, once (vision_2030_goals) ──
