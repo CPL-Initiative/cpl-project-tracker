@@ -144,6 +144,19 @@
         </tr>`;
       }
 
+      // Default credit (dash source fix 2, Sam 2026-12-06): a college with JST
+      // students and no default credit at all — nothing applied on its Default
+      // Credit / Basic Military Service rows and no default_credit_units — gets a
+      // word chip. KPI HOLD: no chip unless default_credit_units is a number (the
+      // generator leaves the fields off a stale or missing row). Placeholder
+      // wording; Clarity finalizes the words and style.
+      function defaultCreditChip(row) {
+        if (row.no_default_credit !== true || typeof row.default_credit_units !== 'number') return '';
+        return ' <span class="ca-no-default-credit" title="JST students here, and no default credit set up in MAP"'
+          + ' style="color:var(--text-muted);border:1px solid var(--border);border-radius:2px;padding:0 0.2rem;'
+          + 'font-size:0.55rem;margin-left:0.3rem;white-space:nowrap;">No default credit set up</span>';
+      }
+
       // ── Render data rows ───────────────────────────────────────
       function renderTable() {
         tableBody.innerHTML = '';
@@ -179,7 +192,7 @@
               <span style="color:${tc};font-weight:700;border:1px solid ${tc};border-radius:2px;padding:0.02rem 0.2rem;font-size:0.55rem;text-transform:uppercase;letter-spacing:0.3px;">${row.tier}</span>
             </td>
             <td style="padding:0.2rem 0.2rem;text-align:center;font-size:0.7rem;">${star}</td>
-            <td style="padding:0.2rem 0.3rem;font-size:0.68rem;color:${nc};white-space:nowrap;">${row.college}</td>
+            <td style="padding:0.2rem 0.3rem;font-size:0.68rem;color:${nc};white-space:nowrap;">${row.college}${defaultCreditChip(row)}</td>
             <td style="padding:0.2rem 0.3rem;font-size:0.6rem;color:${MUTED};max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${row.district}">${row.district}</td>
             <td style="padding:0.2rem 0.3rem;font-size:0.67rem;color:var(--text-body);text-align:right;">${fmtN(row.students)}</td>
             ${vetsJstTd}

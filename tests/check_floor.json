@@ -94,6 +94,7 @@
     "coci_list_kept.test.js": 14,
     "coci_list_topics.test.js": 7,
     "college_activity.test.js": 7,
+    "college_activity_default_credit.test.js": 12,
     "college_activity_jst.test.js": 18,
     "college_briefing.test.js": 246,
     "college_briefing_auth.test.js": 26,
@@ -478,6 +479,7 @@
     "commons_cards_checks.test.js": 14,
     "commons_cards_live_figures.test.js": 23,
     "commons_cor_still_needed.test.js": 17,
+    "commons_cor_source_rulings.test.js": 30,
     "csr_local_subjects_move.test.js": 22
   }
 }

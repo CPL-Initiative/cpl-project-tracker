@@ -40,7 +40,8 @@ const LIVE_OVERLAY = {
   foldlook: "the fold-or-keep rulings in kb/reference/foldlook_rulings.json, and any newer kb_curation field cid_pattern_fold_look rows read live (Range-paged): a ruled course leaves the count",
   exhibit: "the held exhibit title saves read live (heldLive, Range-paged): a title named since the build leaves the count",
   hunt: "the hand-overs read live (rpc commons_handover_summary): a course handed over since the build leaves the count",
-  terms: "the hand-overs read live (rpc commons_handover_summary): a term report handed over leaves the count"
+  terms: "the hand-overs read live (rpc commons_handover_summary): a term report handed over leaves the count",
+  cor: "Sam's hunt-or-ask rulings read live (kb_curation, field cor_source_ruling, course_id COR:<slug>, Range-paged) over kb/reference/cor_source_rulings.json: a ruling filed since the build moves a college between await your ruling, COBI keeps hunting and you'll ask, and never leaves the count; a hand-over or a load clears a row"
 };
 
 /* The SHA-256 of the fields that say whether a job moved: its metric, count, pillar states, Sam's acts and recheck
@@ -50,10 +51,13 @@ function stateHash(it) {
   return crypto.createHash("sha256").update(s, "utf8").digest("hex");
 }
 
-/* A job needs a ruling from Sam when its work is his curation (a Curate job he owns) or an open decision. */
+/* A job needs a ruling from Sam when its work is his curation (a Curate job he owns), an open decision, or a Collect job
+   whose colleges he rules on one by one (RULING_JOBS: cor, his hunt-or-ask call per college with no COR source found;
+   COBIx's seven-PR note, item 4, 2026-12-06). */
+const RULING_JOBS = { cor: true };
 function needsSam(it) {
   const owner = String(it.owner || "");
-  const ruling = /^decision-/.test(it.key) || (it.pillar === "Curate" && /^Sam\b/.test(owner));
+  const ruling = /^decision-/.test(it.key) || RULING_JOBS[it.key] === true || (it.pillar === "Curate" && /^Sam\b/.test(owner));
   if (ruling) return { ruling: true, why: "A person's curation: " + String(it.rule || "the decision itself").replace(/\.$/, "") + "." };
   if (/^Sam\b/.test(owner)) return { ruling: false, why: "No ruling; Sam's part is a hand-over or a request: " + owner + "." };
   return { ruling: false, why: null };

@@ -142,7 +142,8 @@ const count = (hay, needle) => hay.split(needle).length - 1;
   const heldRank = (x) => x.d.querySelector('#cmf-jobs-list > li[data-job="exhibit"]');
   check("(C) ⭐ the Exhibit titles card holds no held check", !heldCheck(f));
   check("(C) ⭐ with the saves in kb_curation it is work for no one: no Jobs list row", !heldRank(f));
-  const live = f.calls.filter((c) => c[0].indexOf("/rest/v1/kb_curation") >= 0);
+  /* The held titles' read only: the cor job's hunt-or-ask rulings are a read of their own (field cor_source_ruling). */
+  const live = f.calls.filter((c) => c[0].indexOf("/rest/v1/kb_curation") >= 0 && c[0].indexOf("field=eq.cor_source_ruling") < 0);
   check("(C) the read is Range-paged and read-only, in chunks of 40", live.length === Math.ceil(HELD.length / 40)
     && live.every((c) => c[1] && c[1].headers && c[1].headers.Range === "0-999" && c[1].headers["Range-Unit"] === "items" && !c[1].method));
   const off = load("#commons", { liveFails: true });

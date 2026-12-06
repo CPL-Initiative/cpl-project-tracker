@@ -21,10 +21,14 @@ name: Exhibit common subjects load (Exhibits production, note 2 of 3)
 #                 still stands as written (deletes an inserted row, restores an updated row's before-image) and
 #                 files undo_<UTC>.json; a row changed since the load is held out and listed.
 #   filing=corrections_2026-12-06  (with mode=preview or on) Sam's Dec 6 subject corrections (approved 7:33 AM PT,
-#                 "ok as built"): kb/reference/exhibits_production_2026-12-06/subject_corrections.csv, 84 titles, each
-#                 a guarded UPDATE of subj_override and subj_source written only while the live subj_override equals
-#                 the row's current_code, under exhibit-subject-corrections-s776@bot; it overwrites a person's save
-#                 (Sam ruled on every row) and keeps both fields' before-image. Same receipts; mode=undo needs no
+#                 "ok as built"): kb/reference/exhibits_production_2026-12-06/subject_corrections.csv, 84 titles,
+#                 under exhibit-subject-corrections-s776@bot. The guard reads the effective subject: the stored
+#                 subj_override, else the Catalog's subject from its articulations. A stored subj_override equal to
+#                 current_code takes a guarded UPDATE of subj_override and subj_source; a title with no stored row
+#                 whose Catalog subject is current_code takes an INSERT of both (a "pin insert" when the Catalog
+#                 subject is already new_code); a stored new_code is "already" and not written; any other value is
+#                 skipped and listed. It overwrites a person's save (Sam ruled on every row) and keeps every
+#                 before-image (null for an insert, so the undo deletes it). Same receipts; mode=undo needs no
 #                 filing (the receipt names its cohort).
 # Every mode commits what it wrote to main, also when the script exits 1.
 #

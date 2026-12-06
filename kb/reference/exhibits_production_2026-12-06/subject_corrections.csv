@@ -41,13 +41,13 @@ G0909,Drafting,THTR,DRAF,clear misfit: Drafting is filed as Drama/Theater,1,exis
 G0926,DSST Environmental Science,HORT,BIOL,clear misfit: DSST Environmental Science is filed as Horticulture,1,existing,yes
 G1264,Fundamentals of Computer-Aided Drafting,CRIM,DRAF,clear misfit: Computer-Aided Drafting is filed as Administration of Justice,1,existing,yes
 G1297,General Electrician Certification,CNSM,ELEC,clear misfit: General Electrician is filed as Construction Management,1,existing,yes
-G1298,General Electrician Certification: Solar,BIOL,ELEC,clear misfit: General Electrician: Solar is filed as Biological Sciences,1,existing,yes
+G1298,General Electrician Certification: Solar,ENVS,ELEC,clear misfit: General Electrician: Solar is filed as Biological Sciences,1,existing,yes
 G1400,"I-CAR Platinum Certification (Structural, Non-Structural, Refinish, Estimating)",AUTO,AUTB,clear misfit: I-CAR is collision repair,1,Sam,yes
 G1422,IB Physics HL,BIOL,PHYS,clear misfit: IB Physics HL is filed as Biology,1,existing,yes
 G1566,Introduction to Drone Pilot Training,MULT,UASY,clear misfit: Drone Pilot Training is filed as Multimedia; UASY is the MQ Uncrewed Aircraft discipline; also Introduction to Drone Pilot Training to Uncrewed Aircraft System (UAS) Technology (UASY).,1,existing,yes
 G1774,Kern County Fire Department Employment,KINE,FIRE,clear misfit: Kern County Fire Dept Employment is filed as Kinesiology,1,existing,yes
 G1849,Mathematics Preparation,BSOT,MATH,clear misfit: Mathematics Preparation is filed as Office Technologies,1,existing,yes
-G2054,Office Keyboarding 1,MUSI,BSOT,clear misfit: Office Keyboarding 1 is filed as Music,1,existing,yes
+G2054,Office Keyboarding 1,MUS,BSOT,clear misfit: Office Keyboarding 1 is filed as Music,1,existing,yes
 G2158,Plant Propagation,INTD,HORT,clear misfit: Plant Propagation is filed as Interior Design,1,existing,yes
 G2314,Residential Framing,CNSM,CARP,clear misfit: Residential Framing is filed as Construction Management,1,existing,yes
 G2361,Sheet Metal Air Conditioning Specialist Career Certificate,AUTB,HVAC,clear misfit: Sheet Metal AC Specialist is filed as Auto Body,1,existing,yes
