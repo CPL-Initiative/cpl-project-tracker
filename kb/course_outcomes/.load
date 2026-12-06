@@ -1,2 +1,2 @@
-host=reedley
-run=2026-12-06T07:21Z S776n: Reedley full read 47617130972 (722 of 722 pages HTTP 200, all with SLOs and objectives; dry run 1,444 rows, 0 skipped; 0 Reedley rows live before; insert-only)
+host=mtsac_webcms
+run=2026-12-06T08:35Z S776n: Mt. San Antonio WebCMS extract, read 20261202215206 (3 parts; dry run 2,086 objective rows, 60,655 items, 1 skipped: outline 42543; 0 objective rows and 1,073 SLO rows live before; insert-only)
