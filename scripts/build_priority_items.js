@@ -35,11 +35,13 @@ const SCRIPTS = ["commons_progress.js", "commons_program_records.js", "commons_h
 const LIVE_OVERLAY = {
   held: "the Subjects saves read live (commons_subjects.js liveFigures over kb_curation): the held codes a save released since the build leave the count",
   titles: "the Subjects saves read live (commons_subjects.js liveFigures over kb_curation): a title saved since the build leaves the count",
+  foldretire: "the retire-or-keep rulings in kb/reference/foldretire_rulings.json, and any newer kb_curation field cid_pattern_fold_retire rows read live (Range-paged): a ruled M-ID leaves the count",
   doubt: "the rulings read live (kb_curation, field ccr_procedure_request, Range-paged): a card ruled on since the build leaves the count",
   owed: "the rulings read live (kb_curation, field ccr_procedure_request, Range-paged): a card whose ruling is found leaves the count",
   foldlook: "the fold-or-keep rulings in kb/reference/foldlook_rulings.json, and any newer kb_curation field cid_pattern_fold_look rows read live (Range-paged): a ruled course leaves the count",
   exhibit: "the held exhibit title saves read live (heldLive, Range-paged): a title named since the build leaves the count",
   hunt: "the hand-overs read live (rpc commons_handover_summary): a course handed over since the build leaves the count",
+  nosubj: "the exhibit subject saves read live (kb_curation field subj_override, Range-paged) and Sam's rulings in kb/reference/nosubj_subject_rulings.json: a credential whose subject is now on file leaves the count; a ruling that is not yet loaded is annotated and does not drop the count",
   terms: "the hand-overs read live (rpc commons_handover_summary): a term report handed over leaves the count",
   cor: "Sam's hunt-or-ask rulings read live (kb_curation, field cor_source_ruling, course_id COR:<slug>, Range-paged) over kb/reference/cor_source_rulings.json: a ruling filed since the build moves a college between await your ruling, COBI keeps hunting and you'll ask, and never leaves the count; a hand-over or a load clears a row"
 };

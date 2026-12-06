@@ -1568,10 +1568,13 @@
       counted: "kb/exhibits_review.json's held titles, less each one saved since (read live, Range-paged)",
       first: L && L.first ? "“" + L.first + "”." : "The first title on the view.", rule: "The unified title for each held exhibit title.",
       holds: "A title in conflict with the reference waits in its own list." });
-    if (E.noSubject > 0) add({ key: "nosubj", pillar: "Curate", n: E.noSubject, to: "#exhibits/list/nosubj",
-      metric: plural(E.noSubject, "credential", "credentials"),
-      counted: "the Exhibit titles card: kb/status/commons.json's no-subject count",
-      first: "The whole filter.", rule: "The subject code per credential, after the nightly fill takes what courses and issuer families settle.",
+    var NS = nosubjFigures(M);
+    if (NS.n > 0) add({ key: "nosubj", pillar: "Curate", n: NS.n, to: "#exhibits/list/nosubj",
+      metric: nosubjMetric(NS),
+      counted: "the Exhibit titles card: kb/status/commons.json's no-subject count (kb/exhibit_subject_out/worklist.json)" + (M.nosubj ? ", with your rulings in kb/reference/nosubj_subject_rulings.json, less each credential whose subject was loaded since (read live)" : ""),
+      first: NS.x == null ? "The whole filter." : NS.x > 0 ? (NS.unruled.length ? NS.unruled.slice(0, 3).map(function (t) { return "“" + t + "”"; }).join("; ") + "." : "The whole filter.")
+        : "No new card: every credential left has your ruling; the work is a load or a worklist rebuild.",
+      rule: "The subject code per credential, after the nightly fill takes what courses and issuer families settle.",
       holds: "Comes after subject codes and local titles in your Nov 20 curation order." });
     var skillsLeft = B.industry != null && B.skillsCreds != null ? B.industry - B.skillsCreds : null;
     if (skillsLeft > 0) add({ key: "skills", pillar: "Curate", n: skillsLeft, to: "#commons/card/credentials", name: "Industry credentials with no issuer-published skills",
@@ -1582,11 +1585,15 @@
        left with no member is retired by a person, never deleted; a strong or likely fold a person flagged waits for a
        look. A fold is not a C-ID approval. */
     var FO = M.folds;
-    if (FO && FO.emptied.length) add({ key: "foldretire", pillar: "Curate", n: FO.emptied.length, to: "#coci-lookup/courses",
+    /* A ruled M-ID leaves the count (foldretireSplit); the job stays at 0 with Sam's acts until the fold file is rebuilt. */
+    var FR = FO && FO.emptied.length ? foldretireSplit(FO, M.foldretire || null) : null;
+    if (FR) add({ key: "foldretire", pillar: "Curate", n: FR.open.length, to: "#coci-lookup/courses",
       name: "M-IDs the C-ID pattern folds emptied", recheck: "2026-12-09",
-      metric: plural(FO.emptied.length, "M-ID", "M-IDs") + " with no member left, to retire",
-      counted: "kb/reference/cid_pattern_folds.json emptied_mids (kb/_build_cid_pattern_folds.py over unified_courses_members.js as of " + (FO.asOf || "its build") + "): " + fmt(FO.folded) + " courses folded from " + fmt(FO.shrunk) + " M-IDs",
-      first: FO.emptied.slice(0, 3).map(function (x) { return x.mid + " " + x.title; }).join("; ") + ".",
+      metric: plural(FR.open.length, "M-ID", "M-IDs") + " with no member left, to retire"
+        + (FR.ruled.length ? "; Sam acted on " + fmt(FR.ruled.length) + " more: " + FR.ruled.map(function (x) { return x.mid + " " + actDay(x.r.date || x.r.at); }).join(", ") : ""),
+      counted: "kb/reference/cid_pattern_folds.json emptied_mids (kb/_build_cid_pattern_folds.py over unified_courses_members.js as of " + (FO.asOf || "its build") + "): " + fmt(FO.folded) + " courses folded from " + fmt(FO.shrunk) + " M-IDs; kb/reference/foldretire_rulings.json, less each M-ID a person ruled on since (read live)",
+      first: FR.open.length ? FR.open.slice(0, 3).map(function (x) { return x.mid + " " + x.title; }).join("; ") + "."
+        : "No M-ID left to rule on; the fold file's next build takes the ruled ones off.",
       rule: "Per M-ID: retire it, or say why it stays. Each of its courses now sits in a C-ID group as pattern-folded, not C-ID approved.",
       holds: "Nothing is deleted. A retirement goes through the re-mint playbook." });
     /* A ruled course leaves the count (foldlookSplit); the job stays at 0 with Sam's acts until the fold file is rebuilt. */
@@ -2495,6 +2502,49 @@
     M.doubtN = ids.length;
   }
 
+  /* ── foldretire: Sam's retire-or-keep rulings on the M-IDs the pattern folds emptied (fold-jobs spec, pull request 1) ──
+     kb/reference/foldretire_rulings.json, then kb_curation field cid_pattern_fold_retire under _CID_FOLD_RETIRE::<mid>
+     read live. A ruled M-ID leaves the count the way a doubt ruling does; the fold file stays the inventory (foldsOf's
+     emptied list is never edited), so a ruled M-ID waits there until the fold file is rebuilt. */
+  var FOLDRETIRE = { file: "kb/reference/foldretire_rulings.json", field: "cid_pattern_fold_retire", prefix: "_CID_FOLD_RETIRE::",
+    words: ["retire", "keep"], keyOf: function (r) { return r.item_key || r.mid || null; }, data: null, ready: null };
+  function foldretireRead() {
+    FOLDRETIRE.data = null;
+    FOLDRETIRE.ready = foldRulingsFile(FOLDRETIRE).then(function (D) { FOLDRETIRE.data = D; return D; });
+    return FOLDRETIRE.ready;
+  }
+  /* The file's rulings, then the live ones on top; each answer redraws the Priority List. A failed live read keeps the file. */
+  function foldretireLive(M) {
+    return (FOLDRETIRE.ready || Promise.resolve(null)).then(function (D) {
+      if (!D) return null;
+      M.foldretire = D; redrawJobs(M);
+      return foldRulingsLive(FOLDRETIRE, D).then(function (L) { FOLDRETIRE.data = M.foldretire = L; redrawJobs(M); return L; },
+        function (e) { M.foldretireLiveError = String(e && e.message || e); return D; });
+    });
+  }
+  /* The emptied M-IDs split into those still open and those Sam ruled on, each ruled one with its standing ruling. */
+  function foldretireSplit(FO, D) {
+    var open = [], ruled = [];
+    (FO.emptied || []).forEach(function (x) {
+      if (foldRuled(FOLDRETIRE, D, x.mid)) ruled.push({ mid: x.mid, title: x.title, r: D.by[x.mid] }); else open.push(x);
+    });
+    return { open: open, ruled: ruled };
+  }
+  function foldretireWhat(r, mid) {
+    var w = String(r.words || "").trim().replace(/\.$/, "");
+    return r.ruling === "retire" ? "retired " + mid : "kept " + mid + (w ? " (" + w.charAt(0).toLowerCase() + w.slice(1) + ")" : "");
+  }
+  /* The job's acts: every standing retire or keep ruling, on or off the emptied list, newest first in jobActs. */
+  function foldretireActs() {
+    var D = FOLDRETIRE.data, out = [];
+    if (!D) return out;
+    Object.keys(D.by).forEach(function (k) {
+      var r = D.by[k];
+      if (FOLDRETIRE.words.indexOf(r.ruling) >= 0) out.push({ id: k, date: String(r.date || r.at || "").slice(0, 10), what: foldretireWhat(r, k) });
+    });
+    return out;
+  }
+
   /* ── Sam's rulings, shown where he ruled (PR C1; Sam, 2026-12-01: the Priority List did not show that he ruled on a
      card or on items inside it, and he does not want to re-open settled calls) ──
      One reader. kb_curation holds every filed ruling; kb/reference/rulings_waiting.json holds the approvals no load has
@@ -2732,7 +2782,9 @@
     if (it.key === "cor") corActs().forEach(function (a) { out.push(a); });
     if (it.key === "foldlook") foldlookActs().forEach(function (a) { out.push(a); });
     if (it.key === "doubt" && NOW.M) doubtActsAll(NOW.M).forEach(function (a) { out.push(a); });
+    if (it.key === "nosubj") nosubjActs().forEach(function (a) { out.push(a); });
     if (it.key === "exhibit" && NOW.M) exhibitActs(NOW.M).forEach(function (a) { out.push(a); });
+    if (it.key === "foldretire") foldretireActs().forEach(function (a) { out.push(a); });
     return out.sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
   }
   /* The doubt job's acts: every ruling kb/ccr_doubt.json already filed (settled), then each one read live that the file
@@ -2821,11 +2873,89 @@
     cdc: "A hand-over takes its item off Jobs at once; a college’s state here changes when a session loads what was handed over, at the next build."
   };
   function copyOf(o) { var x = {}; for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) x[k] = o[k]; return x; }
+  /* ── Sam's subject rulings on credentials with no common subject (the nosubj job; Exhibits' spec of 2026-12-06) ──
+     kb/reference/nosubj_subject_rulings.json holds each ruling (assign a subject, or accept an Exhibits guess), one per
+     credential title; kb/exhibit_subject_out/worklist.json lists the credentials the count n holds. A ruling alone never
+     drops n: a ruled credential still on the worklist moves from "await your ruling" to "you assigned a subject" or "you
+     accepted an Exhibits guess". A loaded subject clears it: a kb_curation subj_override under
+     _CREDENTIAL_REVIEW::<title>, newer than the worklist's build, read live (Range-paged, chunks of 40 titles, through the
+     anon key the page holds). A failed live read keeps the files' figures. Read-only. */
+  var NOSUBJ = { rulings: "kb/reference/nosubj_subject_rulings.json", worklist: "kb/exhibit_subject_out/worklist.json",
+    url: "https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/kb_curation", field: "subj_override", prefix: "_CREDENTIAL_REVIEW::",
+    page: 1000, chunk: 40, data: null };
+  function nosubjOf(R, W) {
+    var rulings = ((R && R.rulings) || []).filter(function (r) { return r && r.title && (r.ruling === "assign_subject" || r.ruling === "accept_exhibits_guess"); });
+    var by = {};
+    rulings.forEach(function (r) { var o = by[r.title]; if (!o || String(r.at || r.date) >= String(o.at || o.date)) by[r.title] = r; });
+    var titles = W && Array.isArray(W.items) ? W.items.map(function (x) { return x && x.title; }).filter(Boolean) : null;
+    return { by: by, rulings: rulings, titles: titles, builtAt: (W && W.written_at) || null, loaded: [] };
+  }
+  function nosubjLoad() {
+    var r = readJson(NOSUBJ.rulings).then(null, function () { return null; });
+    var w = readJson(NOSUBJ.worklist).then(null, function () { return null; });
+    return Promise.all([r, w]).then(function (x) { NOSUBJ.data = x[0] ? nosubjOf(x[0], x[1]) : null; return NOSUBJ.data; });
+  }
+  /* The worklist titles whose subject is now on file: a non-empty subj_override saved after the worklist was built. */
+  function nosubjLive(D) {
+    if (!D || !D.titles || !D.titles.length) return Promise.resolve(D);
+    var key = anonKey();
+    if (!key) return Promise.reject(new Error("COBI could not be reached from this page"));
+    var chunks = [];
+    for (var i = 0; i < D.titles.length; i += NOSUBJ.chunk) chunks.push(D.titles.slice(i, i + NOSUBJ.chunk));
+    function page(url, from, acc) {
+      return fetch(url, { headers: { "apikey": key, "Range-Unit": "items", "Range": from + "-" + (from + NOSUBJ.page - 1) } })
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(function (rows) { rows = rows || []; acc = acc.concat(rows); return rows.length < NOSUBJ.page ? acc : page(url, from + NOSUBJ.page, acc); });
+    }
+    return Promise.all(chunks.map(function (c) {
+      var q = c.map(function (t) { var id = NOSUBJ.prefix + t; return encodeURIComponent('"' + id.replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '"'); });
+      return page(NOSUBJ.url + "?select=course_id,field,value,reviewed_at&field=eq." + NOSUBJ.field + "&course_id=in.(" + q.join(",") + ")&order=course_id.asc", 0, []);
+    })).then(function (parts) { return nosubjApply(D, [].concat.apply([], parts)); });
+  }
+  function nosubjApply(D, rows) {
+    var built = Date.parse(D.builtAt || "") || 0, on = {};
+    (rows || []).forEach(function (r) {
+      var id = String(r && r.course_id || ""), v = String(r && r.value || "").trim(), t = Date.parse(r && r.reviewed_at || "");
+      if (r.field !== NOSUBJ.field || id.indexOf(NOSUBJ.prefix) !== 0 || !v) return;
+      if (built && !(t > built)) return;   /* a save the worklist build already saw is not a new load */
+      on[id.slice(NOSUBJ.prefix.length)] = true;
+    });
+    D.loaded = (D.titles || []).filter(function (t) { return on[t]; });
+    return D;
+  }
+  /* The job's figures: n is the no-subject count less each credential loaded since; of those still counted, Y were
+     assigned a subject, Z had an Exhibits guess accepted, and X await a ruling (n = X + Y + Z). */
+  function nosubjFigures(M) {
+    var E = M.exhibits || {}, D = M.nosubj, base = E.noSubject || 0;
+    if (!D) return { n: base, x: null, y: 0, z: 0, unruled: [] };
+    var gone = {}; (D.loaded || []).forEach(function (t) { gone[t] = true; });
+    var n = Math.max(0, base - (D.loaded || []).length), left = (D.titles || []).filter(function (t) { return !gone[t]; });
+    var y = 0, z = 0, unruled = [];
+    left.forEach(function (t) { var r = D.by[t]; if (!r) unruled.push(t); else if (r.ruling === "assign_subject") y++; else z++; });
+    return { n: n, x: Math.max(0, n - y - z), y: y, z: z, unruled: unruled };
+  }
+  function nosubjMetric(f) {
+    var head = plural(f.n, "credential", "credentials");
+    if (f.x == null) return head;
+    var parts = [fmt(f.x) + " await your ruling"];
+    if (f.y) parts.push(fmt(f.y) + " you assigned a subject");
+    if (f.z) parts.push(fmt(f.z) + " you accepted an Exhibits guess");
+    return head + ": " + parts.join(", ") + "; a loaded subject clears a row";
+  }
+  /* The nosubj job's acts: every ruling in the file, on its own date, including those whose credential already left. */
+  function nosubjActs() {
+    var D = NOSUBJ.data;
+    return ((D && D.rulings) || []).map(function (r) {
+      return { date: String(r.date || r.at || "").slice(0, 10),
+        what: (r.ruling === "assign_subject" ? "assigned " + r.code + " to “" : "accepted the Exhibits guess " + r.code + " for “") + r.title + "”" };
+    });
+  }
   /* The Exhibit titles card's figures with the live held read on top. held is the titles still held (the status file's
      count until the read answers); fresh is the saves since the fold's last report, each one a person's stamp. */
   function exhibitsNow(M) {
     var E = copyOf(M.exhibits), L = M.heldLive;
     E.held = L ? L.open : (M.held && M.held.n) || 0;
+    if (M.nosubj && M.nosubj.loaded && M.nosubj.loaded.length && E.noSubject != null) E.noSubject = Math.max(0, E.noSubject - M.nosubj.loaded.length);   /* a loaded subject leaves the card's count too */
     E.fresh = 0;
     if (L && L.saved && L.saved.length && E.stamped != null) {
       var fold = Date.parse(E.foldAt || "") || 0;
@@ -4439,6 +4569,7 @@
     /* The curation series and the spend are their own reads too: either missing reads TBA where it is used. */
     var history = readJson(FILES.history).then(null, function () { return null; });
     var spend = readJson(FILES.spend).then(null, function () { return null; });
+    var nosubjRead = nosubjLoad();   /* Sam's subject rulings on no-subject credentials and the worklist they rule on */
     var doubt = readJson(FILES.doubt).then(null, function () { return null; });
     var integ = readJson(FILES.integ).then(null, function () { return null; });
     var bots = readJson(FILES.bots).then(null, function () { return null; });   /* the Priority List's area bots; none read, the COBI chat line */
@@ -4446,6 +4577,7 @@
     foldlookRead();   /* Sam's fold-or-keep rulings on the flagged folds; liveReads puts them and the live saves on the list */
     var goals = readJson(FILES.goals).then(null, function () { return null; });   /* each card's 100 percent means line (Sam, 2026-12-02) */
     var folds = readJson(FILES.folds).then(null, function () { return null; });   /* the C-ID/CCN pattern folds (Sam, 2026-12-02) */
+    foldretireRead();   /* Sam's retire-or-keep rulings on the emptied M-IDs; liveReads puts them and the live saves on the list */
     /* Sam's rulings not yet filed (PR C1): read before the model, so the first draw already leaves them out; the live
        read then marks each applied or waiting and the counts draw again. */
     RULED.promise = null;
@@ -4470,6 +4602,13 @@
       M.integ = r[9] && Array.isArray(r[9].integrations) ? r[9] : null;
       M.goals = r[13] && r[13].cards ? r[13] : null;
       M.cdcWritten = r[1] && r[1].written_at || null;   /* the Collect bar's "as of" */
+      /* The nosubj job reads Sam's rulings from the first draw the build makes, then the live loads on top. */
+      nosubjRead.then(function (D) {
+        if (!D) return null;
+        M.nosubj = D; redrawJobs(M);
+        return nosubjLive(D).then(function () { redrawJobs(M); redrawCards(M, ["exhibit"]); },
+          function (e) { M.nosubjLiveError = String(e && e.message || e); });
+      });
       M.folds = foldsOf(r[14]);
       M.foldsNotApplied = r[7] && r[7].folds_not_applied || null;   /* kb/_mid_readiness.py: folds whose course left its M-ID */
       if (r[10] && Array.isArray(r[10].bots)) BOTS = { scheme: botScheme(r[10].scheme), bots: r[10].bots };
@@ -4507,6 +4646,7 @@
       if (F) { M.crLive = F; redrawCards(M, ["cr"]); }
       return F;
     }, function (e) { M.crLiveError = String(e && e.message || e); return null; });
+    foldretireLive(M);   /* the foldretire rulings: the file, then kb_curation on top; each redraws the list */
     var doubt = doubtLive(M).then(function (D) {
       if (!D) return null;
       var was = M.doubtN;
@@ -5150,6 +5290,9 @@
   window.CPL_COMMONS_FRONT.foldlook = { FOLDLOOK: FOLDLOOK, key: foldlookKey, split: foldlookSplit, acts: foldlookActs, live: foldlookLive, read: foldlookRead,
     merge: foldRulingsMerge, fileOf: foldRulingsFile, liveOf: foldRulingsLive };
   window.CPL_COMMONS_FRONT.jobCard = jobCard;
+  window.CPL_COMMONS_FRONT.nosubj = { NOSUBJ: NOSUBJ, of: nosubjOf, apply: nosubjApply, figures: nosubjFigures, metric: nosubjMetric, acts: nosubjActs, load: nosubjLoad, live: nosubjLive };
   window.CPL_COMMONS_FRONT.PILLARS = PILLARS;
+  window.CPL_COMMONS_FRONT.foldretire = { FOLDRETIRE: FOLDRETIRE, split: foldretireSplit, acts: foldretireActs, live: foldretireLive, read: foldretireRead,
+    merge: foldRulingsMerge, fileOf: foldRulingsFile, liveOf: foldRulingsLive };
   window.CPL_COMMONS_FRONT.SITE = SITE;
 })();

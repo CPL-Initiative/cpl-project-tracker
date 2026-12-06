@@ -1,0 +1,700 @@
+{
+ "_what": "kb/exhibit_subject_out/worklist.json as committed at 24fb2d888 (written 2026-12-05T22:24:41Z, 2:24 PM PT Dec 5), trimmed to what the nosubj job reads: no_subject and each item title. The fixture for tests/commons_nosubj_subject_rulings.test.js, the 231-credential worklist the backfill counts were taken on.",
+ "written_at": "2026-12-05T22:24:41Z",
+ "no_subject": 231,
+ "items": [
+  {
+   "title": "AAG Industry Recognized Training"
+  },
+  {
+   "title": "AP Latin Literature"
+  },
+  {
+   "title": "Adobe Illustrator 2"
+  },
+  {
+   "title": "Advanced CAD Modeling and Applications"
+  },
+  {
+   "title": "Agricultural and Industrial Technical Skills"
+  },
+  {
+   "title": "Applications in Crime Analysis"
+  },
+  {
+   "title": "Applied Graphic Design 1"
+  },
+  {
+   "title": "Apprenticeship Aerial Work Platform Initial"
+  },
+  {
+   "title": "Apprenticeship Asphalt Paving Techniques"
+  },
+  {
+   "title": "Apprenticeship Blueprint Reading Orientation, Basic"
+  },
+  {
+   "title": "Apprenticeship Boatworks 101 Yacht Craftsmanship Lab"
+  },
+  {
+   "title": "Apprenticeship Boatworks 101 Yacht Electrical Systems"
+  },
+  {
+   "title": "Apprenticeship Chassis"
+  },
+  {
+   "title": "Apprenticeship Chassis Lab"
+  },
+  {
+   "title": "Apprenticeship Concrete Techniques"
+  },
+  {
+   "title": "Apprenticeship Electrical"
+  },
+  {
+   "title": "Apprenticeship Electrical Lab"
+  },
+  {
+   "title": "Apprenticeship Emissions"
+  },
+  {
+   "title": "Apprenticeship Emissions Lab"
+  },
+  {
+   "title": "Apprenticeship Engines Lab"
+  },
+  {
+   "title": "Apprenticeship First Aid, CPR and AED"
+  },
+  {
+   "title": "Apprenticeship Flagging Certification"
+  },
+  {
+   "title": "Apprenticeship Forklift Orientation Initial"
+  },
+  {
+   "title": "Apprenticeship Hazardous Waste Removal Initial"
+  },
+  {
+   "title": "Apprenticeship OSHA 10 Hour"
+  },
+  {
+   "title": "Apprenticeship OSHA 30 Hour"
+  },
+  {
+   "title": "Apprenticeship Rigging and Signaling"
+  },
+  {
+   "title": "Apprenticeship Safety Certification"
+  },
+  {
+   "title": "Apprenticeship Skid Steer Loader Orientation Initial"
+  },
+  {
+   "title": "Apprenticeship Work Experience"
+  },
+  {
+   "title": "Basic CNC Lathe"
+  },
+  {
+   "title": "Basic CNC Machining/Mill"
+  },
+  {
+   "title": "Basic Frame Scaffold"
+  },
+  {
+   "title": "Basic Mechanical Blueprint Reading"
+  },
+  {
+   "title": "C-4 Boiler, Hot Water Heating and Steam Fitting Contractor"
+  },
+  {
+   "title": "CAD/CAM Engineering Advanced"
+  },
+  {
+   "title": "CNC Machining Advanced"
+  },
+  {
+   "title": "CNC Operation"
+  },
+  {
+   "title": "CNC Operator/Programmer 1"
+  },
+  {
+   "title": "CNC Operator/Programmer 2"
+  },
+  {
+   "title": "CNC Programming"
+  },
+  {
+   "title": "CNPS Certified Field Botanist"
+  },
+  {
+   "title": "Clinical Psychology Doctorate"
+  },
+  {
+   "title": "Construction Industry Certification"
+  },
+  {
+   "title": "Creative Process and Solutions"
+  },
+  {
+   "title": "Criminal Intelligence and Data Analysis"
+  },
+  {
+   "title": "DSLR and Lighting for Professional Production 1 Beginning"
+  },
+  {
+   "title": "DSST A History of the Vietnam War"
+  },
+  {
+   "title": "DSST Business Mathematics"
+  },
+  {
+   "title": "DSST Computing and Information Technology"
+  },
+  {
+   "title": "DSST Health and Human Development"
+  },
+  {
+   "title": "DSST Human Resource Management"
+  },
+  {
+   "title": "DSST Management Information Systems"
+  },
+  {
+   "title": "DSST Math for Liberal Arts"
+  },
+  {
+   "title": "DSST Money and Banking"
+  },
+  {
+   "title": "DSST Organizational Behavior"
+  },
+  {
+   "title": "DSST Personal Finance"
+  },
+  {
+   "title": "DSST Principles of Physical Science 1"
+  },
+  {
+   "title": "DSST Substance Abuse"
+  },
+  {
+   "title": "DSST Technical Writing"
+  },
+  {
+   "title": "Darkroom 1"
+  },
+  {
+   "title": "Diesel Electrical and Electronic Systems"
+  },
+  {
+   "title": "Digital Systems and Computer Logic 1"
+  },
+  {
+   "title": "Digital Techniques"
+  },
+  {
+   "title": "Electronic Surveillance and Tracking"
+  },
+  {
+   "title": "Elementary Armenian 1"
+  },
+  {
+   "title": "Elements of Plant Science"
+  },
+  {
+   "title": "Elevator Constructor Apprenticeship \u2014 Work Experience"
+  },
+  {
+   "title": "Eligibility and Case Management"
+  },
+  {
+   "title": "Emergency Management Experience (Lower Division)"
+  },
+  {
+   "title": "Emergency Management Experience (Upper Division)"
+  },
+  {
+   "title": "Emergency Medical Technician (EMT) Certification"
+  },
+  {
+   "title": "English as a Second Language"
+  },
+  {
+   "title": "Fieldwork Experience for the Helping Professions"
+  },
+  {
+   "title": "First Aid, Cardiopulmonary Resuscitation (CPR) and Basic Emergency Care"
+  },
+  {
+   "title": "Fluid Power"
+  },
+  {
+   "title": "Forensic Photography"
+  },
+  {
+   "title": "Forensic Science Advanced"
+  },
+  {
+   "title": "Game Design"
+  },
+  {
+   "title": "Graphic Design for Multimedia"
+  },
+  {
+   "title": "Graphics in Motion Introduction to Animation"
+  },
+  {
+   "title": "History of Games"
+  },
+  {
+   "title": "Homicide Investigation"
+  },
+  {
+   "title": "Horticultural and Landscape Photography"
+  },
+  {
+   "title": "IB Global Politics HL"
+  },
+  {
+   "title": "IB Language A: Language and Literature HL"
+  },
+  {
+   "title": "IBEW/NECA Electrical Apprenticeship \u2014 ELECT 110"
+  },
+  {
+   "title": "IBEW/NECA Electrical Apprenticeship \u2014 ELECT 120"
+  },
+  {
+   "title": "IBEW/NECA Electrical Apprenticeship \u2014 ELECT 121"
+  },
+  {
+   "title": "IBEW/NECA Electrical Apprenticeship \u2014 ELECT 130"
+  },
+  {
+   "title": "IBEW/NECA Electrical Apprenticeship \u2014 ELECT 131"
+  },
+  {
+   "title": "IBEW/NECA Electrical Apprenticeship \u2014 ELECT 140"
+  },
+  {
+   "title": "IBEW/NECA Electrical Apprenticeship \u2014 ELECT 141"
+  },
+  {
+   "title": "IBEW/NECA Electrical Apprenticeship \u2014 ELECT 150"
+  },
+  {
+   "title": "IBEW/NECA Electrical Apprenticeship \u2014 ELECT 151"
+  },
+  {
+   "title": "IBEW/NECA Electrical Apprenticeship \u2014 Work Experience"
+  },
+  {
+   "title": "ISA Certified Arborist"
+  },
+  {
+   "title": "Industrial Power Transmission"
+  },
+  {
+   "title": "Instrumentation and Process Control"
+  },
+  {
+   "title": "Internetworking and TCP/IP"
+  },
+  {
+   "title": "Internship and Work Experience"
+  },
+  {
+   "title": "Internship in Computer Network Systems Engineering"
+  },
+  {
+   "title": "Introduction to Addiction Studies: Addiction and the Community"
+  },
+  {
+   "title": "Introduction to CNC Programming"
+  },
+  {
+   "title": "Introduction to Construction"
+  },
+  {
+   "title": "Introduction to Digital Media"
+  },
+  {
+   "title": "Introduction to Digital Video Production"
+  },
+  {
+   "title": "Introduction to Direct and Alternating Current Circuits"
+  },
+  {
+   "title": "Introduction to Electronics"
+  },
+  {
+   "title": "Introduction to Energy Surveying"
+  },
+  {
+   "title": "Introduction to Engineering Design and Graphics"
+  },
+  {
+   "title": "Introduction to Engineering and Architectural Design"
+  },
+  {
+   "title": "Introduction to Forensic Science"
+  },
+  {
+   "title": "Introduction to Geospatial Technology"
+  },
+  {
+   "title": "Introduction to Legal Research and Terminology"
+  },
+  {
+   "title": "Introduction to Mechanical Principles"
+  },
+  {
+   "title": "Introduction to Medical Assisting"
+  },
+  {
+   "title": "Introduction to Microprocessors and Interfacing"
+  },
+  {
+   "title": "Introduction to Multimedia Computer Applications"
+  },
+  {
+   "title": "Introduction to Paralegal Studies"
+  },
+  {
+   "title": "Introduction to Plant Science (with Laboratory)"
+  },
+  {
+   "title": "Introduction to Radiologic Technology"
+  },
+  {
+   "title": "Introduction to Social Work and Human Services"
+  },
+  {
+   "title": "Introduction to Soil Science"
+  },
+  {
+   "title": "Introduction to Spanish English Translation"
+  },
+  {
+   "title": "Iron Workers Apprenticeship \u2014 Work Experience"
+  },
+  {
+   "title": "Ironworker Apprenticeship: Reinforcing, Period 4"
+  },
+  {
+   "title": "Ironworker Apprenticeship: Reinforcing, Period 5"
+  },
+  {
+   "title": "Ironworker Apprenticeship: Reinforcing, Period 6"
+  },
+  {
+   "title": "Ironworker Apprenticeship: Reinforcing, Period 7"
+  },
+  {
+   "title": "Ironworker Apprenticeship: Reinforcing, Period 8"
+  },
+  {
+   "title": "Ironworker Apprenticeship: Structural, Period 1"
+  },
+  {
+   "title": "Ironworker Apprenticeship: Structural, Period 2"
+  },
+  {
+   "title": "Ironworker Apprenticeship: Structural, Period 3"
+  },
+  {
+   "title": "Ironworker Apprenticeship: Structural, Period 4"
+  },
+  {
+   "title": "Ironworker Apprenticeship: Structural, Period 5"
+  },
+  {
+   "title": "Ironworker Apprenticeship: Structural, Period 6"
+  },
+  {
+   "title": "Ironworker Apprenticeship: Structural, Period 7"
+  },
+  {
+   "title": "Ironworker Apprenticeship: Structural, Period 8"
+  },
+  {
+   "title": "Ironworker Architectural 2"
+  },
+  {
+   "title": "Ironworker Architectural 3"
+  },
+  {
+   "title": "Ironworker Structural Precast Concrete"
+  },
+  {
+   "title": "Ironworker Structural Steel 1"
+  },
+  {
+   "title": "Ironworker Structural Steel 2"
+  },
+  {
+   "title": "Journal of Arts and Literature"
+  },
+  {
+   "title": "Landscape Design: Perspective Sketching"
+  },
+  {
+   "title": "Landscape Design: Planting"
+  },
+  {
+   "title": "Landscaping with Edibles"
+  },
+  {
+   "title": "LiUNA Laborers' Construction Apprenticeship"
+  },
+  {
+   "title": "Licensed Vocation Nurse (LVN) Certification"
+  },
+  {
+   "title": "Maker Innovation"
+  },
+  {
+   "title": "Marine Technology Apprenticeship Work Experience"
+  },
+  {
+   "title": "Math for Construction Trades"
+  },
+  {
+   "title": "Math for Engineering Technology"
+  },
+  {
+   "title": "Mechanical Design 1"
+  },
+  {
+   "title": "Mechatronics 1"
+  },
+  {
+   "title": "Mechatronics 2"
+  },
+  {
+   "title": "Metal Building Erection 1 / Foreman Training"
+  },
+  {
+   "title": "Museum and Gallery Techniques"
+  },
+  {
+   "title": "NCCER CORE Curriculum - Introduction to Basic Construction Skills"
+  },
+  {
+   "title": "NCCER Commercial Carpenter Journey Level"
+  },
+  {
+   "title": "NCCER Commercial Electrician Level 4 and Journey Level"
+  },
+  {
+   "title": "NCCER Construction Foreman Management"
+  },
+  {
+   "title": "NCCER Construction Superintendent Management"
+  },
+  {
+   "title": "NCCER Industrial Carpenter Journey Level"
+  },
+  {
+   "title": "NCCER Industrial Electrician Level 1"
+  },
+  {
+   "title": "NCCER Industrial Electrician Level 2"
+  },
+  {
+   "title": "NCCER Industrial Electrician Level 3"
+  },
+  {
+   "title": "NCCER Industrial Electrician Level 4 and Journey Level"
+  },
+  {
+   "title": "Occupational Safety and Health Administration (OSHA) Standards for General Industry"
+  },
+  {
+   "title": "Offender Profiling in Criminal Investigations"
+  },
+  {
+   "title": "Operational Amplifiers and Linear Integrated Circuits"
+  },
+  {
+   "title": "Pest Control Adviser (PCA) License"
+  },
+  {
+   "title": "Pharmacology and Pharmacy Calculations"
+  },
+  {
+   "title": "Photography (PHOT 5 \u2014 local)"
+  },
+  {
+   "title": "Photography (PHOT 6A \u2014 local)"
+  },
+  {
+   "title": "Photojournalism"
+  },
+  {
+   "title": "Prevention and Care of Athletic Injuries Lab"
+  },
+  {
+   "title": "Principles of Engineering"
+  },
+  {
+   "title": "Principles of Investigation"
+  },
+  {
+   "title": "Print Reading and Shop Practice"
+  },
+  {
+   "title": "Professional Internship Education"
+  },
+  {
+   "title": "Public Health Career Experience Internship"
+  },
+  {
+   "title": "Public Safety Leadership and Administration Experience"
+  },
+  {
+   "title": "Public Safety: Emergency Medical Response"
+  },
+  {
+   "title": "Radiographic Positioning 1A"
+  },
+  {
+   "title": "Refrigerant Usage Certification and R-410A Safety"
+  },
+  {
+   "title": "Remote Sensing and Digital Image Processing"
+  },
+  {
+   "title": "Residential Construction 1"
+  },
+  {
+   "title": "Residential Construction 2"
+  },
+  {
+   "title": "Resume Review (Work Experience)"
+  },
+  {
+   "title": "Revit 1-Architectural Drafting"
+  },
+  {
+   "title": "Robotics for Manufacturing"
+  },
+  {
+   "title": "Scripting for Security Management"
+  },
+  {
+   "title": "Semiconductor Circuits"
+  },
+  {
+   "title": "Semiconductor Circuits 2"
+  },
+  {
+   "title": "Sketchup for Landscape Designers"
+  },
+  {
+   "title": "Sprinkler Fitter Apprenticeship"
+  },
+  {
+   "title": "Sustainable Materials Management and Zero Waste in Business"
+  },
+  {
+   "title": "Teacher Training Practicum"
+  },
+  {
+   "title": "Transportation Management"
+  },
+  {
+   "title": "Typography"
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship Work Experience"
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship \u2014 SHME 100"
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship \u2014 SHME 101"
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship \u2014 SHME 110"
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship \u2014 SHME 111"
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship \u2014 SHME 120"
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship \u2014 SHME 121"
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship \u2014 SHME 130"
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship \u2014 SHME 131"
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship \u2014 SHME 140"
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship \u2014 SHME 141"
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship \u2014 SMTEC 100"
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship \u2014 SMTEC 101"
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship \u2014 SMTEC 110"
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship \u2014 SMTEC 111"
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship \u2014 SMTEC 120"
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship \u2014 SMTEC 121"
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship \u2014 SMTEC 130"
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship \u2014 SMTEC 131"
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship \u2014 SMTEC 140"
+  },
+  {
+   "title": "Understanding Street and Prison Gangs"
+  },
+  {
+   "title": "University of California Master Gardener Certification"
+  },
+  {
+   "title": "User Experience Design Tools and Applications"
+  },
+  {
+   "title": "Vector Graphics"
+  },
+  {
+   "title": "Veterinary Physiology, Anatomy, and Terminology"
+  },
+  {
+   "title": "Web Graphics"
+  },
+  {
+   "title": "Web Graphics and Animation"
+  },
+  {
+   "title": "Website Design"
+  },
+  {
+   "title": "Work Experience"
+  }
+ ]
+}

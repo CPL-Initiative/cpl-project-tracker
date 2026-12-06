@@ -156,8 +156,11 @@ const cardActed = (x, k) => { const c = card(x, k); return c && c.querySelector(
     await x.M.boot(); await settle();
     const ej = job(x, "exhibit"), ec = cardActed(x, "exhibit");
     check("(A4) ⭐ a held exhibit title saved 12-3-26 marks its list item and the Exhibit titles card",
-      (!ej || lead(ej.querySelector(".cmf-job-acted")).indexOf("Sam acted on this 12-3-26:") === 0)
-        && lead(ec).indexOf("Sam acted on this 12-3-26:") === 0, (ej ? lead(ej.querySelector(".cmf-job-acted")) : "no exhibit job") + " / " + lead(ec));
+      (!ej || /^Sam acted on this \d+-\d+-26:/.test(lead(ej.querySelector(".cmf-job-acted"))))
+        /* A row on the card and the card lead with the card's newest act; since the nosubj rulings (Dec 4 and 5) sit on the same card, the save is one of its
+           acts rather than always the newest. */
+        && /^Sam acted on this \d+-\d+-26:/.test(lead(ec))
+        && x.w.CPL_COMMONS_FRONT.cardActs("exhibit").some((a) => a.date === "2026-12-03" && /^named /.test(a.what)), (ej ? lead(ej.querySelector(".cmf-job-acted")) : "no exhibit job") + " / " + lead(ec));
     guard(x, "with an exhibit save");
   }
 
