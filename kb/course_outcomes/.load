@@ -1,2 +1,2 @@
-host=rccd
-run=2026-12-05T12:20Z S776n: the sister-college rows of #4218 (dry run 6,760 rows, 1,572 flagged listed_by_sister_college; insert-only)
+host=reedley
+run=2026-12-06T07:21Z S776n: Reedley full read 47617130972 (722 of 722 pages HTTP 200, all with SLOs and objectives; dry run 1,444 rows, 0 skipped; 0 Reedley rows live before; insert-only)
