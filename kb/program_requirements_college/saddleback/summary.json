@@ -2,21 +2,21 @@
  "college": "Saddleback College",
  "programs": 367,
  "with_closed_list": 353,
- "found": 311,
- "extracted": 321,
+ "found": 312,
+ "extracted": 322,
  "errors": 0,
  "passed_machine_checks": 282,
  "failed": {
-  "coverage": 10,
+  "coverage": 11,
   "invented": 0,
   "arithmetic": 39,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 0.0,
- "cost_usd_filed": 25.88,
- "cost_per_program": 0.0806,
- "extract_calls": null,
+ "cost_usd_run": 0.04,
+ "cost_usd_filed": 25.92,
+ "cost_per_program": 0.0805,
+ "extract_calls": 1,
  "extract_failed": [],
  "not_found": [
   {
@@ -102,8 +102,8 @@
     "why": "a candidate, lost to a program the page names more fully",
     "error": null,
     "chars": {
-     "body": 24324,
-     "content": 24324,
+     "body": 24464,
+     "content": 24464,
      "tabs": 0
     },
     "tab_panels": [],
@@ -140,8 +140,8 @@
     "why": "coarse net: the page's code tokens name 0 of 15 listed courses",
     "error": null,
     "chars": {
-     "body": 6054,
-     "content": 6054,
+     "body": 6124,
+     "content": 6124,
      "tabs": 0
     },
     "tab_panels": [],
@@ -381,5 +381,91 @@
    "status": "Active"
   }
  ],
- "run": "45606980427"
+ "run": "47644108865",
+ "kept_no_read": [
+  {
+   "control_number": "04054",
+   "title": "Retailing and Selling",
+   "award": "A.S. Degree",
+   "method": "not_found",
+   "status": "Active",
+   "why": "no page read names the program",
+   "lost_pages": [],
+   "passing": false,
+   "filed_source_url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_bus_comm_skills_ca",
+   "filed_run": "38843470509"
+  },
+  {
+   "control_number": "22844",
+   "title": "Retailing and Selling",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "method": "not_found",
+   "status": "Active",
+   "why": "no page read names the program",
+   "lost_pages": [],
+   "passing": false,
+   "filed_source_url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_new_media_ca",
+   "filed_run": "38843470509"
+  },
+  {
+   "control_number": "22895",
+   "title": "SCHOOL AGE CARE AND RECREATION",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "method": "not_found",
+   "status": "Active",
+   "why": "no page read names the program",
+   "lost_pages": [],
+   "passing": false,
+   "filed_source_url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm-calgetc-ca",
+   "filed_run": "38843470509"
+  },
+  {
+   "control_number": "22896",
+   "title": "Early Childhood Master Teacher",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "method": "not_found",
+   "status": "Active",
+   "why": "a candidate, lost to a program the page names more fully",
+   "lost_pages": [],
+   "passing": false,
+   "filed_source_url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm-calgetc-ca",
+   "filed_run": "38843470509"
+  },
+  {
+   "control_number": "22897",
+   "title": "Site Supervisor",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "method": "not_found",
+   "status": "Active",
+   "why": "no page read names the program",
+   "lost_pages": [],
+   "passing": false,
+   "filed_source_url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm-calgetc-ca",
+   "filed_run": "38843470509"
+  },
+  {
+   "control_number": "36224",
+   "title": "Business Information Worker I",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "method": "not_found",
+   "status": "Active",
+   "why": "no page read names the program",
+   "lost_pages": [],
+   "passing": false,
+   "filed_source_url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_banking_AS",
+   "filed_run": "38843470509"
+  },
+  {
+   "control_number": "36225",
+   "title": "Business Information Worker II",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "method": "not_found",
+   "status": "Active",
+   "why": "no page read names the program",
+   "lost_pages": [],
+   "passing": false,
+   "filed_source_url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/Pgrm_Admin_Asst_AS",
+   "filed_run": "38843470509"
+  }
+ ]
 }

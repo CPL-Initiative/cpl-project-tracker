@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 367,
  "with_closed_list": 353,
- "started": "2026-11-25T11:46:19Z",
+ "started": "2026-12-06T09:18:52Z",
  "curriqunet": {
   "catalog": 4420,
   "view_prefix": "https://saddleback.curriqunet.com/catalog/iq/",
@@ -23,6 +23,10 @@
   "entries": 574,
   "stopped_at_cap": false,
   "same_title_entries": 262,
+  "group_ends": {
+   "pages": 151,
+   "lines": 294
+  },
   "entries_read": 312,
   "twin_ids": {
    "48219": [
@@ -831,6 +835,8 @@
    "false_matches": [],
    "no_claims_matches": [],
    "searches": true,
+   "score": 87,
+   "sample": 1.0,
    "catalog_list": null
   },
   "programs": 14,
@@ -852,7 +858,8 @@
     "page_title": "HOME HEALTH AIDE - Certificate of Completion (Noncredit)",
     "awards": [
      "noncredit"
-    ]
+    ],
+    "filed": true
    }
   ],
   "other_programs": [
@@ -968,13 +975,33 @@
   ],
   "yields": [],
   "yield_unjudged": 0,
-  "yield_refused_passing": 0
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 282,
+   "right": 238,
+   "wrong": 0,
+   "not_found": 44,
+   "recall": 0.844,
+   "wrongs": [],
+   "not_read": 0,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [],
+   "raw_wrong": 0,
+   "oracle_errors_dropped": [],
+   "clears": true,
+   "reads": true,
+   "bar": 84,
+   "filed": 1,
+   "unfiled": {}
+  }
  },
  "loads": 1661,
- "seconds": 7630.3,
- "found": 311,
+ "seconds": 7815.4,
+ "found": 312,
  "by_method": {
-  "no_closed_list": 14,
+  "catalog_lookup": 1,
+  "no_closed_list": 13,
   "not_found": 23,
   "page_claimed": 19,
   "sitemap_page": 311
@@ -1073,8 +1100,8 @@
     "why": "a candidate, lost to a program the page names more fully",
     "error": null,
     "chars": {
-     "body": 24324,
-     "content": 24324,
+     "body": 24464,
+     "content": 24464,
      "tabs": 0
     },
     "tab_panels": [],
@@ -1111,8 +1138,8 @@
     "why": "coarse net: the page's code tokens name 0 of 15 listed courses",
     "error": null,
     "chars": {
-     "body": 6054,
-     "content": 6054,
+     "body": 6124,
+     "content": 6124,
      "tabs": 0
     },
     "tab_panels": [],
@@ -1584,11 +1611,26 @@
   "against": "kb/program_requirements_college/saddleback",
   "kept": 311,
   "kept_moved": 0,
-  "programs": 0,
-  "list": [],
+  "programs": 1,
+  "list": [
+   {
+    "control_number": "38813",
+    "title": "Home Health Aide",
+    "award": "Noncredit program",
+    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_noncredit_AtoZ/pgrm_home_health",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   }
+  ],
   "held_worse_window": [],
   "held_no_gain": [],
   "held_opens_on_list": [],
+  "only": [
+   "38813"
+  ],
+  "not_named": [],
   "refused_passing": [],
   "forced_unbound": []
  },
@@ -1598,15 +1640,15 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_par_as"
   },
   "04046": {
-   "sha256": "051675334dc114c3573b0ca1cf67ed70a95791a52836c47ceab832a901508dc2",
+   "sha256": "2b79ac22bcee2e40e95348fff50385f0e8a21ee68d5d9848d55ca78ba36890a3",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_sus_hort_as"
   },
   "04047": {
-   "sha256": "c7fbdc1b71b8adbd1504dce455dfa627e36b95a0f6a159fe86480b9ce52ba444",
+   "sha256": "cda11fe1975f7f9d19188fc9c747520c21846a878ff7e6a02f173cef57bd2482",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/Pgrm_Arch_AS"
   },
   "04048": {
-   "sha256": "c62f1d890f656aa3f4da9b74befd94f454bda6dee719a57e654f95dc2062d998",
+   "sha256": "4061fae84c47e93b087e8296bda6266b4da2da07eff1f49f226922277c3e2e53",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_int_design_lev1_CA"
   },
   "04049": {
@@ -1614,27 +1656,27 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm-accounting-as"
   },
   "04053": {
-   "sha256": "d4f42d3b1f4db01264c3fa1b52695b946d13ffa8cf399152e32905235bc8e9c5",
+   "sha256": "bf2fb85b15ba604c2efa2e649dcdde2241c810489e67d38d6af6535f79742417",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_mktg_as"
   },
   "04055": {
-   "sha256": "01955edb8c8d8d211efd2e21b0b7c5cbcdc819f1ade2908b20added167e8c034",
+   "sha256": "679adfd4612dce16b347d0d17fc3abbcf3fc0447cede74a34839870e61f90cfe",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_glob_bus_as"
   },
   "04058": {
-   "sha256": "90fd7c7df01e6b11c4b78cdc5afe79e2b7b06322c62d35b5e5da00343e3e7a91",
+   "sha256": "1535281a6575b47902daf37b8cd8f00e8c03ccb2f8fd57816f7a9152a1e38714",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_journ_med_as"
   },
   "04059": {
-   "sha256": "5d7c56a9796b27274388d4c9529a64d9f400511bdeda23e4814e7dace7209020",
+   "sha256": "6e4e2bb02209da0e81b2c3744b80aa9177fdc6c6f4654e52b79f46346e6bda6c",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_comp_sci_AS"
   },
   "04060": {
-   "sha256": "4f86dbedc9acaeb4ccd52421c3bbe3ef5b204aa0c462059e91215d3503979a8c",
+   "sha256": "3d88502283f78d95d6eeae244c510cd4d1a7009478b5e0be742f68f9b068eede",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_kines_aa"
   },
   "04061": {
-   "sha256": "794b07e7b0098ecb492b7d3ee32c1e3adb09c86b4a1f9681c64521e33e7bfaec",
+   "sha256": "0772fe836dfe73740a14346210ef9a15a7e4230274deedf924fdd876cdaaf6da",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_engr_as"
   },
   "04062": {
@@ -1642,7 +1684,7 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_gen_elect_as"
   },
   "04064": {
-   "sha256": "8aca8cbb7dda6e67aac6344e2725ca98e4cdbd1c57ea6d9ea55bb8244481e46b",
+   "sha256": "f11bc98ba97be73cdf2b8fc03ef951e26a44d14c7493e44c9b336bafa27c19f2",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_graphic_comm_as"
   },
   "04066": {
@@ -1650,11 +1692,11 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_gen_auto_as"
   },
   "04069": {
-   "sha256": "3ff140db7cdfeecff4d0d5b969e053189b2759e08492c246f504336040adba91",
+   "sha256": "2c7078c79dcba84a3a29306af690ad8b93f086e5a0ebe494f51c750dfff2ff40",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_drafting_as"
   },
   "04072": {
-   "sha256": "a578822cc171f4218943148bbc91967c5ec2976ea3e301289d13587797592bee",
+   "sha256": "f8a9e1e6ea6bacb91e86486591bfc55c2f9a68764e364c69f3b6d4240fa2c92c",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_studio_arts_aa"
   },
   "04073": {
@@ -1666,7 +1708,7 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_tapa_aa"
   },
   "04075": {
-   "sha256": "1d06884f31a614744731bc500a0756a01e40f1a4bcc45dc93ad9327940202aa0",
+   "sha256": "72f4556e87c44cce85f68be126f23d3888a9cb9fd4ac78bcb7d5969bd8cf92ef",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_graphic_des_as"
   },
   "04076": {
@@ -1682,39 +1724,39 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_ger_aa"
   },
   "04080": {
-   "sha256": "9b4721adf03ab42f52841b68686d7492d89712b938896a09ab14c1aa6d656962",
+   "sha256": "45feaa39bdca9925c1ce0366977d09b2b896827d7f51778e1fcc94c2232b322e",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_span_aa"
   },
   "04082": {
-   "sha256": "55a3dd469e0195347cebe0029ce7e00c19a0b686b7dec28577e6d2bc95a98fb1",
+   "sha256": "146f3e690095de034b22a6bf57729ef7d4a6dd5708e0c8f275ecc8a41c0cc850",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_rn_as"
   },
   "04089": {
-   "sha256": "f34f0a8deed42a72757811a9e3ca8a5862e2e473047020137513e7a4203472f5",
+   "sha256": "b1c2ad93f8180d76c847a4e10e1c732c39045c6794c9ac703f6badd1e0c94857",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_fashion_as"
   },
   "04094": {
-   "sha256": "b052506f3fc64e73b66eb72f52120827bd4ebc2d6e90e6c11bad30981a372106",
+   "sha256": "ac412432b3dd3408ccf5c3b5016d668448dc9ff6e153fd8a0c36f37fa492c199",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_intro_culinary_AS"
   },
   "04096": {
-   "sha256": "73228fee3836d17e20d63116eba5472672f63739c9dc80cb109b3e4e16b1af90",
+   "sha256": "4ddae221cce4e663b26ff50c9ecc0afa184d0d9ebeddde71eb8c5fd0169080de",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_eng_lit_aa"
   },
   "04099": {
-   "sha256": "30ebcac0a2e6435dfd43a39bf6fe376806d0e5ef09dd23e7d866c3c206216791",
+   "sha256": "b1231dee78c1c03379c920587939c5b4150e775a83dd4aca7c428f1550c6d80d",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_phil_aa"
   },
   "04100": {
-   "sha256": "5ab267cc0f33c90ca1386283ccbfdd69cfc511c8eb3b5a5b4c20fb83c3dc39b8",
+   "sha256": "11273b03931627913bfee472d732680e4ca7ad2ef981448954d4d4dd1b383347",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_math_aa"
   },
   "04102": {
-   "sha256": "f775bd8aa0d604a9c85a7f268977df057e12f09fff54196f82cd9336778b26f5",
+   "sha256": "5c9ad8d6331e8156ffb3db49a6a65bc23d8972342fc842b069f8e2965d15aeac",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_env_studies_aa"
   },
   "04103": {
-   "sha256": "627b0534938a4fe8a5ccf06ab7e66cfa80891c690d71e2cadfc70685e906ac6b",
+   "sha256": "67d401ba3e4e8ec12f3acfd0064539b06d0fdaed0c0b5472c2dc7f338f878e7d",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_phys_as"
   },
   "04104": {
@@ -1722,31 +1764,31 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_chem_as"
   },
   "04107": {
-   "sha256": "b32335315139a0a2bab3134b0946bc0c397e633661bea250024a40d60f29d9c0",
+   "sha256": "9ccc0bc7f4f07021d8c5a51c74174b38647feeeeec67d495460d8ce2d7a58926",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_hsg_as"
   },
   "04112": {
-   "sha256": "0b3770bf5f15d9af3635b6e70d74690121183a336a42cbfed161d1867f3a6837",
+   "sha256": "89d672d9535c5b0a0bcaf75fb9834291b49eeeabc9ee7d5f6a09e91bbe6533ee",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_gender_aa"
   },
   "04113": {
-   "sha256": "8aea9c333274c752db151af1ef6289ac8398263ac7cf5d21a871ba3e5444eb21",
+   "sha256": "66a976155d007b2c8bbace8d16f0cf9bc00e5f8964657259be80efb5786faad8",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/Pgrm_Anthro_AA"
   },
   "04114": {
-   "sha256": "e2cd235c97b959771d38671aab7c26b04927c4ca01c066ec332fa46525d2ccef",
+   "sha256": "74f288505bb652d52bbf3efee9f5ee1ec2cf94d85d5ef997aea3e62410a6a779",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_econ_aa"
   },
   "04115": {
-   "sha256": "2cada6290263e95c76ebee1353afab2854c318f4d777eb5830b604a095058a2c",
+   "sha256": "6fdb5bc5e776139b7d2cfbe3dac21b2c8ff1517504acd7738c658878eaed3fd4",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_hist_aa"
   },
   "04116": {
-   "sha256": "dca4749cfce144f6fc609e21cccc5ae4bcf0a7257d480e8c6bf47c74374cfd6c",
+   "sha256": "b82284de6c7769c1f29d29a74063fea4b83eb0741cf3a95a3b01e6c97b1904dd",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_geog_aa"
   },
   "04119": {
-   "sha256": "a3b5d8e1a084ad86ef268b015894d081d6a9ecc514974dbff9b4fb6cf50ff16f",
+   "sha256": "b53b0303e304dd2306d3b377811298b33dc20b01f0001e735bfea3abb91f9e40",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_adv_culinary_AS"
   },
   "04121": {
@@ -1762,11 +1804,11 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_sus_land_as"
   },
   "09774": {
-   "sha256": "ff27481eaf2b1652b8325ee02b55aebc8acb015d95c8cb1b6e4d2a4d890f06ac",
+   "sha256": "ef2c4a8477049cd44cd4668ebdbb3a391b9ad4627b750017dbc2212540235a79",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_ecol_restor_ca"
   },
   "09780": {
-   "sha256": "8fb549dcd9cefcbb9687dcbc238f7ba649e11f562bd8a59a345f5473c3817874",
+   "sha256": "c44d6b4db5c4696398c199c596b32ea1d0bf66f5c9db2771980dc1bb51595271",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_biology_as"
   },
   "09781": {
@@ -1774,15 +1816,15 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm-comp-acct-spclst-as"
   },
   "09783": {
-   "sha256": "0c86f1d3c5d0aea1e69e069d638e784610fa9569174ee42e7816cd0dacca5e4e",
+   "sha256": "836aa70306b8bf94a0bd7b063393ed6f5a68aa0e2dbbac5d414d9fd6ffcfe0cb",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_bus_mgmt_as"
   },
   "09787": {
-   "sha256": "7c54ce6ba8e4372dd27cb2a040cea6b33a763406f84a66b731e0260b8638c095",
+   "sha256": "fa7635ee987e9457bf4ef4214dafabc551cadac596d7fd1f943a0a7a7fa6f9ab",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_bus_leadership_as"
   },
   "09788": {
-   "sha256": "217bb341c13b1a0658777f321d6e1f59383fe1cd5ff3f0b6f9c3910c203c1292",
+   "sha256": "2dbaa606a14e68a6b9bf1420100ecef73e4c4f82d177179dd2f00cd869507d4c",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_entrep_as"
   },
   "09824": {
@@ -1798,19 +1840,19 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_re_as"
   },
   "09827": {
-   "sha256": "c4309490ee2a056ce5f7b6935645621482f679c01ca127d05f387a6770488548",
+   "sha256": "75c68de973993040089e5459e38befb92d58f63a4be6d18654244455b8dfb02a",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/Pgrm_Admin_Asst_AS"
   },
   "09832": {
-   "sha256": "7a140ec7f2c50353e74c2f84d82f515e5bea602c8b960dd84e747165939c963b",
+   "sha256": "e3981b6c8d2c1c055771d9dba2213cc1d158f8adc4a426de95a023b2fdb2c149",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_soft_as"
   },
   "09833": {
-   "sha256": "2805b8634e30558046cc6a8e7bc5a638386584b828f4e114115fd8dbe1c3eb71",
+   "sha256": "fbe939479d65916604644c0b7924ace38b718006d5ba7d347e71473a14d5bbce",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_net_admin_as"
   },
   "09835": {
-   "sha256": "43b6a4a067a66080ba1b95adcbcc8fb671318480eb5e592361273addff501a7b",
+   "sha256": "715f5cad822c63e45d6b4850cf7d3c59f4f1077a1bfc38efcabab777b34e416d",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/Pgrm_AppDev_AS"
   },
   "09842": {
@@ -1838,7 +1880,7 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/Pgrm_ConstrInsp_AS"
   },
   "09852": {
-   "sha256": "5c18acf0a4a1c72f4db900da8daff7243a3947f91e5b984d314962ce3a64f7b6",
+   "sha256": "4fab17bf4ee41c54b3ee89aa22a70b9b35bdf6436da345820f3da01aa5cb425f",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_com_graphics_as"
   },
   "09857": {
@@ -1846,31 +1888,31 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/Pgrm_SL_AS"
   },
   "09858": {
-   "sha256": "166eb209ade8e98e1a0efe3f061d8ed812086a15ba4de03c7b60a17d584a6ac7",
+   "sha256": "cfc7d55e8db98dfc02331ce313a7c1e9a8a99d9e697ab4455f820b1f85d6ec3c",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_int_design_lev2_CA"
   },
   "09859": {
-   "sha256": "3ea916a549e215029ed7c53c57a9076a6cd44efde7857a3123865794450c8ec0",
+   "sha256": "0cc3c7b9c517e26d131bed198e1fa804010c74aff87a71983caf4b4e9f0044d8",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_int_des_as"
   },
   "09863": {
-   "sha256": "78a7d24cdec45e539ac11ee828b0b7c60f7769962887061a7622c6b6d0b06ae5",
+   "sha256": "744ac0333f0bb4bd36c8d624980711e7f021fb33c35879ae6dce5250959c44fc",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_fash_merch_as"
   },
   "09866": {
-   "sha256": "613f9914ebac9a2a151488b9b22998c8444b5ecf2b1dd2df5c3188d58e7ae7a6",
+   "sha256": "0a842797b93b458c5c18a763232f6c696ca3fbb15000c5c389f9e3af58991e87",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_fash_disp_as"
   },
   "09869": {
-   "sha256": "235a439c16972bbbd92e31f4c23ef52186d26ac6d1c28e7fc86c48d31e28873e",
+   "sha256": "6965ceb91cf59a6f9463f38a9dc7e3fba0f5627916d32fe62439a0cc216ae74f",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_catering_AS"
   },
   "09870": {
-   "sha256": "fc198b792a075c4300a04c856be0df06d26730721d4b36eaedfe15629d05cf58",
+   "sha256": "1f8ee3bedc8614b89a2f226341a42e0cff796089d83cda1bee2362206ea95e6a",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm-nutrition-as"
   },
   "09871": {
-   "sha256": "d9e1adc5555de111f16ccace08d5054a5b783a1d63ab0a02da8d9fb63cd8262d",
+   "sha256": "e1285e7a42edf1834552a06c9226daca7258e182208205bd9c34b0209cc2a15a",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/Pgrm_Astronomy_AS"
   },
   "09872": {
@@ -1886,15 +1928,15 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_fcs_as"
   },
   "11957": {
-   "sha256": "0da52804617c744162cffc129d41ef34c7520e59751415ea7340873506a21c33",
+   "sha256": "bcd3b3676588624e04672a41a081104148ad0e8819892d983af17759364cd593",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_illus_aa"
   },
   "11959": {
-   "sha256": "60ba18e52b927beeb97ee47357783889b6d9e7532c5b6ab7edcf2d79a78b9b91",
+   "sha256": "4f77539b22777efe5ff2fd593be0a8ca844cc1db1d30460857ceb16e76885434",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_com_maint_as"
   },
   "12147": {
-   "sha256": "0c0d853bd40845988a22ed412c5b59081ee242f37512bfa6f328432cb734d663",
+   "sha256": "ca433d7d70aa3ee63e92f2cfb9f0434b94aaf504c62fab36dcd61def5ef5a8d3",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/dance_pgrm_aa"
   },
   "12349": {
@@ -1902,7 +1944,7 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_e-com_as"
   },
   "12350": {
-   "sha256": "25a121403a52d551e69087c98c28797c13ef35f6d461c5aa512bcffc9a0b2e70",
+   "sha256": "249bc713323061a4cfb56754071955aec44f7cf36963ce47afe6f096d84e0f40",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_web_as"
   },
   "12351": {
@@ -1910,23 +1952,23 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_web_des_as"
   },
   "17830": {
-   "sha256": "14f3cdcc559eaede6a838c8cbcf1c21e6394f3017eae02ee4d71e09795d63624",
+   "sha256": "49189b00b557a9a710dd999ce12cc3a43763d1ac8038ccd3220b6eb96380db3e",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/Pgrm_Adv_Mfg_AS"
   },
   "17990": {
-   "sha256": "2c4c57590417eff799e46dd54446d8345cd60bbc9aff6ddb22a1404a949c1873",
+   "sha256": "044bd61c42bbaf82973432510caf9e06b9e4debac8a34eb6314ad67f14ff42b7",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_hs_as"
   },
   "18210": {
-   "sha256": "40905ec7831332421540fbfa6b517c590cabf5df655c04f2307bea3fa3479905",
+   "sha256": "cc5afd4bd9211d694bbc71f1405d25033baba4b4483daa4e1a2ea99ac5237179",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_gen_stud_arts_aa"
   },
   "18211": {
-   "sha256": "e2c59912d928a5dc82e487e9d0ffc0f52c3d5375b65c2ef87a374a5946eae254",
+   "sha256": "487af5439b404d0cbd1d881abbf58e88ab8b872e11858ec9612aef33029553ff",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_gen_stud_nat_aa"
   },
   "18212": {
-   "sha256": "37e28c6d4fe03d83ccd4740da56039a9f2233159344e988915e4acc1e66961e7",
+   "sha256": "73446e0ca17e3445a4af0dee0156a090b1d1401a27c9a9387ddc433ac204930d",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_gen_stud_sbs_aa"
   },
   "18213": {
@@ -1946,7 +1988,7 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_men_health_as"
   },
   "19551": {
-   "sha256": "50b197c84ad862249d4eae78ed421696b183a2f2c5b94271e72130d8eb671cc5",
+   "sha256": "dcd298c4f36b1f24bd8bd156054209e9109f0b6a5c845f420041ad01242d02a1",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_med_lab_as"
   },
   "19552": {
@@ -1954,7 +1996,7 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_men_health_ca"
   },
   "22837": {
-   "sha256": "08f7238700f98a83e3b8dae5dcb479e7459563541b7dd6b74a87c9f34faddc8a",
+   "sha256": "ee97294e40e2568f6a40206f29c08700c7a5e8e1c07487d678991a8cf2d7eec6",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_sus_hort_ca"
   },
   "22838": {
@@ -1962,7 +2004,7 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_sus_land_ca"
   },
   "22839": {
-   "sha256": "52d5b9cf63da5d422f882d9bd2e756c829badb3872e134cc2b399c3ef9db9fdd",
+   "sha256": "0ddbdd233311f656aea14d9fe3a3eb0321b667199cb91762689d79398aab1e21",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/Pgrm_Arch_CA"
   },
   "22840": {
@@ -1974,19 +2016,19 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm-comp-acct-spclst-ca"
   },
   "22842": {
-   "sha256": "8040c91f252276a29c87ee38ede73deb588f306fce5621af0b4fa5b5929cc3df",
+   "sha256": "7ed9934cb67797f19cc0ecd65e617d358fca864ab37941611b5bca46e99e305a",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_bus_leadership_ca"
   },
   "22843": {
-   "sha256": "ad273db32dfdc7baab39a901d5dd403988390e25db53e60869fa799d92af9ac3",
+   "sha256": "65cf711486d16592911161bf5aa9103f3afa4f08cbaeaebaf0f66160952024d8",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_entrep_ca"
   },
   "22846": {
-   "sha256": "8bd32b6d4bd12e260304c90775fbcbdd19c3c419f27b213ce81306f43b3531c1",
+   "sha256": "a3e96aab9efd5f6327f2f9eaf01638cfcf91a31f63cbc97a8ec45aad312c9469",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_glob_bus_ca"
   },
   "22847": {
-   "sha256": "d814afb4d0690fab9ea380b53d0dc6cc8a579998c88b965dcfed62b508bebd1e",
+   "sha256": "62642aaa5aa48a54e55009fd4a94793be8112f9c452f9ffec40ce9b845e7e6fe",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_mktg_ca"
   },
   "22848": {
@@ -1998,11 +2040,11 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_re_esc_ca"
   },
   "22851": {
-   "sha256": "ff3ec9d3a1bfa111ab480d6c7ffbcc013d6acc8d623005273ae84b50cca7b84b",
+   "sha256": "cbef57f21f5bd8c87e1edca8e4b7690c196041ac9a52dda2a3b533da1f3c69aa",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/Pgrm_Admin_Asst_CA"
   },
   "22852": {
-   "sha256": "5b45ddea2408646264b079a4b89a099b343a1b3ec5e1ac7dc06b99929ea162eb",
+   "sha256": "2694d6c266a8c078447bf615eb85bb187bdaa5d3323c5409c864b69beda32903",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_digital_media_ca"
   },
   "22853": {
@@ -2010,23 +2052,23 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_web_des_ca"
   },
   "22854": {
-   "sha256": "53d16c441a849ea08ba3a3a86526422e28c389ccdeb1c0fbf088c023316ede2d",
+   "sha256": "d374471f04007e1b97c2f0639c4bb9b567105848be59e81c9e7c2978682c0e2d",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_com_graphics_ca"
   },
   "22855": {
-   "sha256": "0ef4db5926a4a6fc83f4b9f445fef719f645a71688584f41c80761f2b9b25f74",
+   "sha256": "383749ae48631a1a24e6f795c5a3cb36d137dff4b5da99ca894bffe95c6d1159",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_soft_ca"
   },
   "22856": {
-   "sha256": "7322fcc6a1469edc25b4f834584bac89c8ee2e10da6b54d10fd72d1619994f32",
+   "sha256": "8ad98e90792fcb94bea185fd4b9dacda51198fe5d42194e2f7f6f1024b69e3df",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/Pgrm_AppDev_CA"
   },
   "22858": {
-   "sha256": "eb1901e98ad2f2a0e0717ede2f4ccf2e7eb32b2874325282c6f6e803e7edc93a",
+   "sha256": "f035dbcc2a67f70ef59a49532497f85e0c49a7c188351e33c7edd3e35671ef9a",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_net_admin_ca"
   },
   "22859": {
-   "sha256": "5b3fcf9442ca3f5f31bcf491ebaf0865576b72e33f567c2bbbe5e7a6c81e3565",
+   "sha256": "cac1e6db44810d037adc6273f0af1f74dce9987fc4d53f7642d852f2809c483c",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_web_ca"
   },
   "22860": {
@@ -2050,11 +2092,11 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_gen_elec_ca"
   },
   "22868": {
-   "sha256": "0b3c9ca32263f4b61f53a7707c365b2af62909eb8f5c05cfae6ca9992364c44a",
+   "sha256": "27aba256765ae89a21f459957c7b7dfaa91da113044603b71b9a3fffd90d8707",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_com_maint_ca"
   },
   "22869": {
-   "sha256": "a87af7d0cb79dcee2ca86743258a402e37a356034823f2f3e753bb13b43ff5e8",
+   "sha256": "1138efbd9f1f0afb53025ae990d0bf8c05298eac1990951cb1279065a670b538",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_graphic_comm_ca"
   },
   "22870": {
@@ -2074,11 +2116,11 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_gen_auto_ca"
   },
   "22874": {
-   "sha256": "624ef34d2d517fd0fffeb5d1997209e97266834dc917e312e8677493f6c3661c",
+   "sha256": "4d793b30f9187811542d7782008b504bc5f33c0221c314707fc5d3340e5264e4",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_drafting_ca"
   },
   "22875": {
-   "sha256": "9607e2d4954fce37aaa8948d4c8d7c2c7ca8fe453ad74a3bd1ba2a1de114913a",
+   "sha256": "b8fe1bf78bc62ffcda6fa1d36bc090d0c80d47caacd5496a9990ba2743346a8f",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/Pgrm_Adv_Mfg_CA"
   },
   "22876": {
@@ -2086,11 +2128,11 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/Pgrm_ConstInsp_CA"
   },
   "22879": {
-   "sha256": "535748ca5b18f9daaa3b5bab2dbc7d87eadfb6bb220a39bb76c24619fe1816ec",
+   "sha256": "6b73b4ee6f35096049ae93237a97026c11ba89d2d55433f326b6a9eafd19370c",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_graphic_des_ca"
   },
   "22880": {
-   "sha256": "68f5dbb7907d121756a00cf280fa1e9f3381825a58fcdd25dff7710520d01087",
+   "sha256": "bb35e2602c27f6f8252672bdee938ac1b4e8804cbef4c80a1acb6bdddfdfb8a4",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_illus_ca"
   },
   "22881": {
@@ -2106,7 +2148,7 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/Pgrm_AMS_CA"
   },
   "22884": {
-   "sha256": "82a9b4ece29e4270113af6a0cd50f66b9042ec2d856e0c3d5c00c216cff24030",
+   "sha256": "e9cd4ce9886b789f87d4e2bd84f9fcf10b943cdc0ca47861ee25fcd89ed3f66f",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_rn_ca"
   },
   "22886": {
@@ -2118,23 +2160,23 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_fcs_ca"
   },
   "22889": {
-   "sha256": "dad612387daa47603de8e32e7e5ab7773f5a63835a3ad57f1f07cf72429c0c5d",
+   "sha256": "cc994d24b582315e2410adac7e813bb9812f0d402651743b1bfca06566f2af4f",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_int_design_lev3_CA"
   },
   "22890": {
-   "sha256": "8dc9e2653af17af0d91fd7bb550ce7b9f21c93892c8b134a819c6487b86ee737",
+   "sha256": "0a0226b51eb8263fc113fdfd3b32ac12f94ae79239fd8466cc8e8f6f7bedd585",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/Pgrm_AFDAM_CA"
   },
   "22891": {
-   "sha256": "956b59dc5e82f3cc36d7a5f0db6c18eeb8077346ee150d57725b0d57aa01df94",
+   "sha256": "f46d0a9d93cd83f5db2357fbff5c008105305c7e39394bc5758d0dec5ff59270",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_fashion_ca"
   },
   "22893": {
-   "sha256": "db5b542a158067d047a877258a24f3c87ffb045d2b15d5a8ebed81150bde3efd",
+   "sha256": "016cf04705fc9dc344312bef08c7fa0b11acbb6bef6de1926e19d8133c6b1ce5",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_fash_merch_ca"
   },
   "22894": {
-   "sha256": "77264606385fad88704d7366a084e5be98be4eb20926404a83939feae7915ee3",
+   "sha256": "e49593b1962b21b3fa009139474551c7d26f68a3b01f7e977fcb5c79fd96a161",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_vis_ca"
   },
   "22898": {
@@ -2142,23 +2184,23 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_early_teach_ca"
   },
   "22901": {
-   "sha256": "363c964cad9fc0bc0ae90a2dae2dd827e8b39a0a238a70d608a8e2ef040aa6b8",
+   "sha256": "d9a9e95345a36a8d27ccd13bbc34a63bd66048c2c6bced6a4fa97e665264fa62",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm-nutrition-ca"
   },
   "22902": {
-   "sha256": "3735ed9b99bbcb73c5055b26a0038778957b99effc24cb89ca6fd6d1ce78fe88",
+   "sha256": "38354d1b3ec3d5665b5accfb1b507db8c539c05ef71ddcf12db46bdf799b6c64",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_catering_CA"
   },
   "22903": {
-   "sha256": "c2e92a9dbd8dfd7267a3fd2d933ffae16d199d4437229ca6dc719573aaef22a9",
+   "sha256": "d8bba64892d05f4f52cb924b4daaa3f39550d923f98ccc8dc055a2856f1864d8",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_adv_culinary_CA"
   },
   "22904": {
-   "sha256": "593fb4233e199722d92071cbd28de5ae2c60e94b4c10978a1018a2c316960100",
+   "sha256": "260eca2f07305f1f9b74a7942c735c2c8a172794af32b26f65caa0337a8a3c16",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_intro_culinary_CA"
   },
   "22909": {
-   "sha256": "efe9280dcd98b889bb3e611843e1148ebc6eb96bc447a2728730f154184b0819",
+   "sha256": "fa8a41ab5dadd9dd479cacdf84dee23f6fe1b10c470d9d3e3d5b7273998c7eca",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_hsg_ca"
   },
   "22912": {
@@ -2170,11 +2212,11 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_trav_ca"
   },
   "22933": {
-   "sha256": "1dabab6bd32ae1c75b57c7a7fee1a1219c308ab4b2f79d9ae4affee04e518973",
+   "sha256": "8e9b60bb529ec4f66e94e58d4db36516b9b3a26ddd0c1adbb69873dec054f7eb",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_med_lab_ca"
   },
   "24442": {
-   "sha256": "29020e901cd5f861009675049a1595c30292367383963cfea0877d205b2d449c",
+   "sha256": "9f6cb493cfbb36a5cd7d6613cf05f93a57b2f248b112142fe8a5e6da35a617ff",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_noncredit_AtoZ/pgrm_nc_ESL_Int"
   },
   "24444": {
@@ -2182,23 +2224,23 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_noncredit_AtoZ/pgrm_nc_ESL_Adv"
   },
   "24452": {
-   "sha256": "06f477975c68ee20e78c980e4791e849fcad1f3f92d9f9a837107536fc9cbcb9",
+   "sha256": "3ceb8d75d4f8958922af8bf22118f478062d174e68205e0332ccc5d46b575ed5",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_noncredit_AtoZ/pgrm_nc_ESL_Beg"
   },
   "30206": {
-   "sha256": "4b88681326b1f0c27a358b494714cbe6ce003d776ee00a033085015cf1b232d4",
+   "sha256": "ab93402e91def2aac7116060178c5f094e13dc350903630e6fe30d22a610b9fe",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_ctvr_as"
   },
   "30207": {
-   "sha256": "8ada55a04667fee4b21f35f82a4b3c01cdb767498f35d26e107e35169e966ad8",
+   "sha256": "96ec736a1fe92d5c53f77d745083296938f48caf20ef2390a2f9712b1e8c760e",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_ctvr_ca"
   },
   "30570": {
-   "sha256": "4cb37797d7ae2c85cafff5fe55b3ae62171aaa7f51668e0a89daa16368a78f94",
+   "sha256": "a3a0e92a1108497d2fe9d5cf381adb01d903ba6a4d907f92cfe2798189d93b7e",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/Pgrm_Aging_CA"
   },
   "30689": {
-   "sha256": "46794d6971a845b0343dc8c3dfefd728576d1e0a1739f36e3fc4ebddd54792ec",
+   "sha256": "2a35de46c9dc8cac9373f2b06b869e71d4cb4f33fd5557bf87caaefbc929519b",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_soci_aat"
   },
   "30712": {
@@ -2222,11 +2264,11 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_early_child_ast"
   },
   "31469": {
-   "sha256": "eacf802356a6a778b0c9a25d72eb9504dfef409908dd2b2512a774302176f84e",
+   "sha256": "0f5fef79adb697746525e35c9bc924ee5772562bce3f1566c0d48d461e510201",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_comm_studies_2_AAT"
   },
   "32064": {
-   "sha256": "7036d1202868a7a88897c6a54c260285b726d19e1598f68f64d61dee7d66c5da",
+   "sha256": "71675b2d77a9472191333a906b0356b7956dbb336d394de84de9d40e52d45612",
    "url": "https://saddleback.curriqunet.com/catalog/iq/45445/cat_aat_aat/48705"
   },
   "32065": {
@@ -2234,11 +2276,11 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_eng_aat"
   },
   "32066": {
-   "sha256": "cead092a506ee3f9de08ce370d0eecf04e4cd64deb4693d61515e9b2da9b65d3",
+   "sha256": "769a8163c749cdc02d6ff6b5364f7835c5b38d6e2d007cfb1f38005a2d550ca0",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_hist_aat"
   },
   "32072": {
-   "sha256": "1e86bd0257bd9f5b8589b858bbf412a476613be8698c4771ad3efd19e00680e3",
+   "sha256": "a18e819b86b97c86602a9d55ba8513406958cd90e6f5aa6d89f237c2424ff506",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_geol_ast"
   },
   "32123": {
@@ -2246,11 +2288,11 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/Pgrm_AFVS_AS"
   },
   "32167": {
-   "sha256": "ba98a987dc4ede31b3b75e6ff8fc3d365f3bd0e8e457a47dd65079f788474cfd",
+   "sha256": "8b1e608faf8b9527c67341af06010df65f22e1042c12a1f3dc7642a47d49911e",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_geog_aat"
   },
   "32192": {
-   "sha256": "11645b21d3de7b8d199785e1292a2ac6d15ca713368fadfe657db0a07e8c0417",
+   "sha256": "2bb27437a61c2490afd208dfe3b90af2d1a7f8a9d77acf4e383bab2be709852d",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_phys_ast"
   },
   "32307": {
@@ -2258,11 +2300,11 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_ta_aat"
   },
   "32331": {
-   "sha256": "a2e96db537496059a18037fc26a1c524803748230d7ba5ceb2bc4eb1c73eb072",
+   "sha256": "4db729a0121533113a473d5f137245be5427afddf9015e7da775aeddad562b8e",
    "url": "https://saddleback.curriqunet.com/catalog/iq/45445/cat_aat_aat/48695"
   },
   "32376": {
-   "sha256": "058f73dcde781d2df99fc59f9b00de5adb58c2453030a79db867f22c26328070",
+   "sha256": "56b4a5d880032bf026c8d2042c81f9b059e15779766e71b9ccb75e173a16a0fb",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/Pgrm_ArtHist_AAT"
   },
   "32428": {
@@ -2270,19 +2312,19 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/Pgrm_AFVS_CA"
   },
   "32477": {
-   "sha256": "9cdafe938f21f63f9fa994399122439fc930d172465c0f55013e7c751c8452ee",
+   "sha256": "0d8f741f28702828148cbca94ce544fac0538f08b98b72775e233f6d166baba5",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_poli_aat"
   },
   "32480": {
-   "sha256": "25f1e49b25b982f6dd67d55d7026b613350c874d78230ddabf29fa67b1f95c26",
+   "sha256": "1d3cf302b66b51e2a5c2d8b5a1b8fb417cd6972a117dd301084a0285cc0ff2f9",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/Pgrm_Anthro_AAT"
   },
   "32581": {
-   "sha256": "7b8c847b6a69a721de96012dcffcaf55a235a389000acdbb27426a109637a8e8",
+   "sha256": "864b6db596130d8b5e40ebc82c0ec5d1b2ec41f9d01b6f91f693daa084f4a308",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_kines_aat"
   },
   "32583": {
-   "sha256": "36788b04b956c12c9c73765f0fac9898b7f50c1b4213ac3372c6029f4696bac3",
+   "sha256": "59c2138984b7f666fc5c84a76066af81a4a317251ae39d2819688d2250f1a4f2",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_journ_aat"
   },
   "32713": {
@@ -2294,19 +2336,19 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_phil_aat"
   },
   "33533": {
-   "sha256": "6c9abec8db135ee60e10ea2a798441c096f5579919067072dd40974df93228d2",
+   "sha256": "9a725d3ae0904953672efb94a907bc72eeee2f2fa0cce5e080967a46041226f0",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_econ_aat"
   },
   "33565": {
-   "sha256": "f6156fb7dba0e3559291353609cf9adeb7c50f3ccc8025265c405967b0a6406c",
+   "sha256": "3fd18c9543d94712da46ad4ec96f90ac99b5ad29fe84b7a4bd8914f836b9a44c",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_mus_aat"
   },
   "33616": {
-   "sha256": "767ea980865e0733ead9a16d32e97291be5c6eae090121ea1e61f57ffa6f7e84",
+   "sha256": "bacd8ae51f9b105b894baee1edbe8d0d4637ec56ddd81145810aa24f5829093d",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_span_aat"
   },
   "33873": {
-   "sha256": "bf899f48c8ca5d2b9bfa69eea7787227c60d1cfd1cbb5134f0e701d7e91b6fe3",
+   "sha256": "b9b16c09be4f55b30de7d4acb216d557d6aefe93f0b01a70d1a9f83d3b74c298",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_water_ca"
   },
   "35085": {
@@ -2318,7 +2360,7 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_biology_ast"
   },
   "35444": {
-   "sha256": "5dfddc7e90f0eb0a34833e5d3b7cb4d41ac2b093b232d88fd57d2fa3d0ba821d",
+   "sha256": "db0ffe7bcfa4026de32402ba546d2676a4e93b6442d0087a8658c5db392a11c4",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_nutr_diet_ast"
   },
   "35706": {
@@ -2338,11 +2380,11 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_noncredit_AtoZ/pgrm_AESL_Beg"
   },
   "36221": {
-   "sha256": "89bc360156ec162429b44a82f8d7855cf1466a6b360c33901d5e9eac912e50bb",
+   "sha256": "6758dcfb0d139184d99044777aa523afb1b7a86ce212e778b1d7b5714073641a",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_bus_comm_ca"
   },
   "36222": {
-   "sha256": "c5cee2a1b5a92a08bc41aed863eaeebd2b2f7d1a8a295c5f7a2e9b3c2c0a699c",
+   "sha256": "94bd0fb7669d201d6a0aee2ca2b435761dbf8d0184a0001fa4906aa919bf27b1",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_gen_bus_ca"
   },
   "36223": {
@@ -2350,15 +2392,15 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_bus_comm_skills_ca"
   },
   "36226": {
-   "sha256": "c613aa38b6cfbd8bcfe029fe0af5cac5c0471e8c7caeba40a31c740080a7c278",
+   "sha256": "7f147e88802ac43e06e51626d83071c5ea104448ac93f820ab621fe975dea1cd",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_new_media_ca"
   },
   "36625": {
-   "sha256": "b3aa9a553f491f546fb3528ce3291fff3dc95258ba1ecd59892231cea3ab9f71",
+   "sha256": "bfc8788c1d338d3454c035fdf52eaeb8d935ba4e60a8108deb3d7f1895c26f68",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/Pgrm_Aging_Inter_CA"
   },
   "36628": {
-   "sha256": "7f69590de14635942c779f409c9619f7b60982bb20380795a0c598b60547aecc",
+   "sha256": "56cf430383cc55f3adb0395977df5c9ae0949de1d353bce92ac983027e55768b",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_ctvr_skills_ca"
   },
   "36753": {
@@ -2366,7 +2408,7 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_re_ca"
   },
   "37248": {
-   "sha256": "679ef8b1ec7468a42816119749add30fbee516f1739bc7e9db1202cc9149fa31",
+   "sha256": "f521b0ad2fe90f211f83263b940dfb406bf4a7856c49ae7582ae47c0dcaeaf84",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_globalstudies_AAT"
   },
   "37278": {
@@ -2382,7 +2424,7 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_pers_aa"
   },
   "38672": {
-   "sha256": "a489d0cdea9da45e9e2e47ab0046bcd04c1d6b6307b7a35d3709d3cbd2278794",
+   "sha256": "a50b2c4a6ada9be96fac7e3057ee59d03ce9f93166c49fe2dade8805ae1d824f",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/Pgrm_cyber_as"
   },
   "38724": {
@@ -2405,8 +2447,12 @@
    "sha256": "a13b30e2f7ee8b0fb9bd134e8697e88432e8c069a96e424cbf4fd2551a2a13ff",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_noncredit_AtoZ/pgrm_emerg_nurse"
   },
+  "38813": {
+   "sha256": "aca0cd19d251d7131a8f847d2bb11f662e9acb671b5f4c70935345852a172b2c",
+   "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_noncredit_AtoZ/pgrm_home_health"
+  },
   "38826": {
-   "sha256": "457b3b810438c6bd4df1b91483972ecda20c4d9f76ccdc1da3908598c07dea06",
+   "sha256": "87863c5cb983fa76f5ce94223d20cb66b36366c3ce217dce230d1eb6e59612f4",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm-cybersec-infosec-anlyst-ca"
   },
   "38830": {
@@ -2418,7 +2464,7 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_well_ca"
   },
   "38882": {
-   "sha256": "390185175ce38865d6cd07de9d88cc83f414e56448a6ab7ef38fecf663a48927",
+   "sha256": "8c32887cb94385977e0676bfbac0a1790a3cfb04592eed776a13fd5058485aae",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_med_sc_ca"
   },
   "38899": {
@@ -2438,7 +2484,7 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_noncredit_AtoZ/pgrm_clinical_lab"
   },
   "40032": {
-   "sha256": "e6126356b8843b198c99ad4ac2421c0f7b9b45b2fefc12f18eea6bcbfc80d9ea",
+   "sha256": "80d9f7a6960b1f5e2ae8a5052fb9fc7639395055eb1b435dcf8db8c3db70c06f",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_env_studies_ast"
   },
   "40091": {
@@ -2454,11 +2500,11 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_noncredit_AtoZ/pgrm_nonprof_bus_adm_NC"
   },
   "40281": {
-   "sha256": "d91760496a33b6588624961ef48646812707a7ca0eb0eefa068997958219b8e8",
+   "sha256": "9e7d1954514ed231c647e24d1b03346de3e9906ae4afb4ab8abf843ad5db982f",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_creative_writing_aa"
   },
   "40317": {
-   "sha256": "c1d9265b89b69f92992e748089ffba796f66361ef2c889061aa5466818ce4092",
+   "sha256": "17a4baa8d286047b043a0d7c5a9c6fd4057d346f82503c68c872e80113485282",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_film_tv_ast"
   },
   "40320": {
@@ -2518,11 +2564,11 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_voc_ca"
   },
   "41571": {
-   "sha256": "eacbd8486204bcce621494b75c75eedd66a752aa140a3a63b6785013ee25aec9",
+   "sha256": "58d91cc549a9043779b6375ec5b4ce47402b71f125c1fd3c81109d4260ee3675",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_banking_AS"
   },
   "41572": {
-   "sha256": "b72ed98075396a28a4778497b80735e124f3a22c8143cedf4ec635e14447f6b0",
+   "sha256": "90c1d3ba13a888883b58d20be03c654e057135b99598281f09c772a7845bbfc7",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_banking_CA"
   },
   "41584": {
@@ -2542,27 +2588,27 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/Pgrm_Assoc_TeachII_CA"
   },
   "41673": {
-   "sha256": "e68ab8e364fb11d9804485eee41423f924b8e291f1cf179068c20ee0e3f48042",
+   "sha256": "5d078032cf84d2573248a52bc8674a90e08fd0eea789646a13eb1c11280ae255",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_hm_ca"
   },
   "41674": {
-   "sha256": "5f4faa7f24db36d40e8009ed6d54805407ed8f32b283352ae4916c8fc887a446",
+   "sha256": "87f2b3a3f9766ff3eb89ef2feb5881bc3818ed4e0f1b968cd26d5986c076e5c9",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_hm_as"
   },
   "41724": {
-   "sha256": "0f723b760dd93299e97933ffd798f6475027fd1a5e6ea627da6556e0dd5d69f4",
+   "sha256": "bffb3dff23aabfdc6d86a4f0f9cb792d3056fdc5c6f0647f71b2e498f98a08f8",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_bus_ed_foundations_ca"
   },
   "41725": {
-   "sha256": "9d179427ae50b4e0b65710c45b15165d4420a28af93e46de809c0e7f9e6377eb",
+   "sha256": "1d8aea0fa7298ad0e808c1f711de9aeca3adb6f3c859103ddf95a78f02826c3f",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_log_ca"
   },
   "41726": {
-   "sha256": "858223eada4a4eb5612a7efb583f095236be6d957f56e9e193d5d60d558cf7a7",
+   "sha256": "6b443d509be0b92cd81acce2e5d2e3b771cfdbbe986f0240de0c88b3ff8adde9",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_log_as"
   },
   "41731": {
-   "sha256": "0aedc55a9608711240468a8d3d4ad000f3f3cfa178663fb0d6c3d4e30bfbae83",
+   "sha256": "9a0c2601999b1218796ae8a302cbea8fe0b725c1e900859c5f758a054ce42dcd",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_bus_ed_core_ca"
   },
   "41960": {
@@ -2570,7 +2616,7 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_kor_aa"
   },
   "42176": {
-   "sha256": "e5233f089e115faea43b1ad340063445e83d7ccf9b16626093c341aa5fd7abc1",
+   "sha256": "b9085e7a6453781f0aeecc782d49fcb239b3db6e3c20755057b879164105ff46",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_hr_as"
   },
   "42343": {
@@ -2590,19 +2636,19 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_sports_ca"
   },
   "42389": {
-   "sha256": "2d1354d22b65f8f1954622a75be6e3d7ac32055bc807ffbbb5f5917d84955cd0",
+   "sha256": "668e74ede6a40be5c79ea8a9c08aa4a0af95f4cfac4fedeb0ea79fa2c0e10c38",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_gen_stud_inter_aa"
   },
   "42480": {
-   "sha256": "26f617083ec79201c21d7a9ed6b60574ee2d2d997db7a22bc4497df1d1c986a1",
+   "sha256": "3ad0ee42e1912cf2de6c64ca6db0c9402db42e80ae67a68b51a96015fb7215f0",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_hr_ca"
   },
   "42559": {
-   "sha256": "173dd6227387305d935417532e09c1c8d1869108a96376939a8ef4463c68e17f",
+   "sha256": "f77acc403e8e5ee2c399ccc4ec1826be3da5bbcdd688e17e9b6873802feea5f3",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_bus_data_analytics"
   },
   "42560": {
-   "sha256": "fbb4b64cf1d69dae7a6a1c1edc9923637e7a221638f7075382e37836293b90c0",
+   "sha256": "e4a90a20db23eb3bbbb0dab9b29770c282a21b6e427ae87ed585848db38bed74",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_data_analytics_CA"
   },
   "42601": {
@@ -2610,7 +2656,7 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_mus_theatre_aa"
   },
   "42610": {
-   "sha256": "11e0201886a20b50a26040adfd81e53f34be3b7e84002f2eda253501f5ec3bf5",
+   "sha256": "d2655b25e616a14cc30d6cc8863b8886bcfdf6fb8a6ff713df751ee00f32493e",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_lib_tech_ca"
   },
   "42611": {
@@ -2618,7 +2664,7 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_noncredit_AtoZ/pgrm_workplace_readiness_nc"
   },
   "42631": {
-   "sha256": "eacf802356a6a778b0c9a25d72eb9504dfef409908dd2b2512a774302176f84e",
+   "sha256": "0f5fef79adb697746525e35c9bc924ee5772562bce3f1566c0d48d461e510201",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_comm_studies_2_AAT"
   },
   "42636": {
@@ -2646,11 +2692,11 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_noncredit_AtoZ/pgrm_manicuring_nc"
   },
   "42644": {
-   "sha256": "dfca03e74b51e92e9985f2881734bf0e65a4eb33fe251b1ce3ae3b3365feea1c",
+   "sha256": "d14dd9bd2136a15b9bf332682ea59a9d4cf5bdca1d30b339c187db24a64341b5",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_kines_exercise_aa"
   },
   "42695": {
-   "sha256": "bd8ee2381bd26f9942a58143b7450708942de507913ec02fd9b2c7f78d828044",
+   "sha256": "cd3867473dbd26a3ecf459da6d7c6aa2dc883c97cfd7bb65abc235003eba92af",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_costuming"
   },
   "42696": {
@@ -2698,7 +2744,7 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_auto_adv_veh_sys_CA"
   },
   "43737": {
-   "sha256": "86c55933ffb0e042f0530b0e02adcb28060e20f3bc6406164cc0a61c7d538bcb",
+   "sha256": "925816aec10d5ebb7cbbe53adfd927df11ddb1fb49ea2b9dfa2a56c0631e9482",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_law_pubpol_soc_AAT"
   },
   "43987": {
@@ -2742,27 +2788,27 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_noncredit_AtoZ/pgrm_bus_driver_permit_NC"
   },
   "44576": {
-   "sha256": "f5d24f2755e53a3d90d79f9624aea40dcc51a7d7f75e349ae1c26e6d19a2239a",
+   "sha256": "c97ac01b6fd72460d86a68c70c0894e956960accbcd9de269e5bb797dc6bce67",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_comp_sci_AST"
   },
   "44664": {
-   "sha256": "64ab97d7baed515ce0fb1d6363d028fef10b461141988edb0f9f32ca4c3c0387",
+   "sha256": "4bee900b98fc3666e0448f49b3da00ddd0356ee8ab90789b7cf71b47db50562f",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_adv_baking_AS"
   },
   "44665": {
-   "sha256": "4acdee492e13a019b62390ca446af742d5c4f3d1c878da4a048cdae436c66802",
+   "sha256": "ff50311bb485de64af3b426202db65a3a33ac3e6212f1d5ae48285cb9f070683",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_adv_baking_CA"
   },
   "44666": {
-   "sha256": "0b5ab08f19795fe447897c1c5e8073e138e48283cdcedf2018055253f5097458",
+   "sha256": "b53c63feeca7e68447ad958096787accd5db6c5fa33485cd14408f70cce1af18",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_intro_baking_CA"
   },
   "44674": {
-   "sha256": "c254783623904ccb45dcf35efe126ed9cbbbf9a4db3e65a3328079f935fdb303",
+   "sha256": "577cba5f8d76bd09153d6d1cc5a2a973bf7d6a93dfcd46a4967cb54ad1a90127",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_adm_of_justice_AST"
   },
   "44681": {
-   "sha256": "775fcd7ff72ab2f4404e2450a452d48ebc89013f0c7e56907683445464bdb22c",
+   "sha256": "7fde1a1e210f70aef4f8aafb307f25adb30e3a5b8b3a30752fff9717706cbe34",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_soc_work_hum_svcs_AAT"
   },
   "44770": {
@@ -2774,7 +2820,7 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_noncredit_AtoZ/pgrm_clinical_med_asst_NC"
   },
   "44772": {
-   "sha256": "3c7ae1b9a7832ec3774b662187647ca9e1a8d028465c4ba65351f17620a1a6b5",
+   "sha256": "f9f736ba0596d58250f036a18c39666ab907f4b2d4d1c12124bb0dcf63e37c00",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_noncredit_AtoZ/pgrm_compre_med_asst_NC"
   },
   "45228": {
@@ -2806,11 +2852,11 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm-ntwrk-admin-essentials-ca"
   },
   "45786": {
-   "sha256": "69caddc6f3c066492d1d3a3252ce88f0c38a41aef326c313f6728fb7395b8770",
+   "sha256": "4f29f6982731d82fca3020dc7964f8a48365ce7d1a1be0096ac375926bd66fe4",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_elem_teacher_aat"
   },
   "45790": {
-   "sha256": "eb2c274e2d177509cba4c7415ec0c88d4561a2f876c92c0b123e4f3b474dbd97",
+   "sha256": "68d5f4083ed626b313bf3d4ece67e263762f1d650225c2d63b26d0d7ed409e11",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_math_ast"
   },
   "45824": {
@@ -2830,7 +2876,7 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm-game-interac-media-design-ca"
   },
   "45991": {
-   "sha256": "9edcf7d830b0283306ef6a1275e894d62a077d3c31c260900eee398367b9d256",
+   "sha256": "42745ca4f04ab1e3c816ac69cef772fce3daa92b1ae4e1d64c6bd2de103f8867",
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm-kitchen-bath-dsgn-ca"
   },
   "46096": {
@@ -2838,5 +2884,10 @@
    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_noncredit_AtoZ/pgrm_nonprof_bus_adm_NC"
   }
  },
- "run": "45606980427"
+ "staged_from": {
+  "run": "47632338349",
+  "proof": "text sha256 of 312 programs",
+  "pages_loaded": 0
+ },
+ "run": "47644108865"
 }
