@@ -135,8 +135,13 @@ BASE = os.path.join(ROOT, "kb", "program_requirements_college")
 # floor. Redwoods itself still keeps 42 of 64 (its eLumen headings print no award) and Mission 63 of 84 (a trailing
 # "CC"): hunt row hunt-programs-rulea-heading-forms. 57 colleges hold 520 Active no-closed-list programs with a found
 # page.
-PINNED = "2026-12-04, S773n 11:12Z land of De Anza's, Palomar's and College of the Redwoods's item 1 reads"
-TESTED, RIGHT, BAND = 5656, 4902, 150
+# Pinned again 2026-12-06 for the S776n land of Monterey Peninsula's fresh capture and its three first reads (32361,
+# 39356, 45482; claude/s776n-read-monterey-peninsula, read 47643034868): the capture carries the lookup, so Monterey
+# Peninsula joins the colleges searched (42 colleges), 5845 tested, 5085 right (87.0%); the one answer that differs
+# from its oracle is still Antelope Valley 16468. Rule A keeps 4936 of the 5085 (97.1%). The harder setting gains a
+# third, Monterey Peninsula 36656 (OPEN_WRONG below).
+PINNED = "2026-12-06, S776n land of Monterey Peninsula's fresh capture and three first reads"
+TESTED, RIGHT, BAND = 5845, 5085, 150
 FOUND_COLLEGES, FOUND_ACTIVE = 57, 520
 
 
@@ -425,10 +430,16 @@ check(len(tabs) >= 2 and all(by_college[s]["right"] >= 0.8 * by_college[s]["test
 # passing record is an answer the recall tests. With no page claimed the lookup gives 20356 the page
 # management-certificate-achievement, which the capture files for 20357 Retail Management, so in a capture it is
 # never given. Which of the two pages is 20356's own is not judged here: no verdict is recorded for it.
-OPEN_WRONG = {("san_bernardino_valley", "22830"), ("coastline_community", "20356")}
-check({(w[0], w[1]) for w in wrong_open_real} <= OPEN_WRONG and len(wrong_open_real) <= 2,
-      "with no page claimed by any other program it finds another page for two at most, San Bernardino Valley "
-      "22830 and Coastline 20356 (%s)" % [(w[0], w[1]) for w in wrong_open_real])
+# S776n (2026-12-06): a third, at Monterey Peninsula, which joins the colleges searched with its fresh capture (read
+# 47643034868). 36656 Chemistry (A.S. Degree) holds a record read from the page chemistry-as-uc-t; with no page claimed
+# the lookup gives it the page chemistry-as, which the capture files for 39344 (the other Chemistry A.S.), so in a
+# capture it is never given. The capture's own self test names the same pair (catalog_lookup.self_test
+# .no_claims_matches). Held by identity, as the two before it: any other program still fails here. Which of the two
+# pages is 36656's own is not judged here; hunt row hunt-programs-mpc-36656-chemistry-two-pages (owner Sky).
+OPEN_WRONG = {("san_bernardino_valley", "22830"), ("coastline_community", "20356"), ("monterey_peninsula", "36656")}
+check({(w[0], w[1]) for w in wrong_open_real} <= OPEN_WRONG and len(wrong_open_real) <= len(OPEN_WRONG),
+      "with no page claimed by any other program it finds another page for three at most, San Bernardino Valley "
+      "22830, Coastline 20356 and Monterey Peninsula 36656 (%s)" % [(w[0], w[1]) for w in wrong_open_real])
 # wrong_rule_a lists, in the claimed setting, each wrong page rule A's heading test would keep, by college, control
 # number and both addresses. Antelope Valley 16468's own page (ORACLE_ON_SIBLING), whose heading names the degree, may
 # be there; nothing else may. Held by identity since the 11:12Z land (COBIx on #4171: a count let any one wrong page

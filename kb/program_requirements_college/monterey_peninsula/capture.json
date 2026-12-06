@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 206,
  "with_closed_list": 205,
- "started": "2026-11-06T09:29:47Z",
+ "started": "2026-12-06T11:18:54Z",
  "scope": null,
  "sitemap": {
   "url": "https://catalog.mpc.edu/sitemap.xml",
@@ -14,17 +14,112 @@
   "nested": 0,
   "program_pages": 314,
   "refused": null,
-  "errors": null
+  "errors": null,
+  "failed": null,
+  "challenged": null
  },
+ "listing_failed": 0,
  "pages_read": 314,
+ "pages_listed": 314,
+ "pages_answered": 314,
  "child_pages": 0,
  "banner_h1": "2026-2027\nCollege Catalog",
- "loads": 315,
- "seconds": 1588.3,
- "found": 205,
+ "catalog_lookup": {
+  "self_test": {
+   "tested": 202,
+   "hits": 196,
+   "recall": 0.97,
+   "false": 0,
+   "false_off_own": 0,
+   "false_no_claims": 1,
+   "shared": 2,
+   "false_matches": [],
+   "no_claims_matches": [
+    {
+     "control_number": "36656",
+     "title": "Chemistry",
+     "award": "A.S. Degree",
+     "page": "https://catalog.mpc.edu/programs-study/chemistry/chemistry-as/",
+     "h1": ""
+    }
+   ],
+   "searches": true,
+   "score": 97,
+   "sample": 1.0,
+   "catalog_list": null
+  },
+  "programs": 1,
+  "by_result": {
+   "found": 1
+  },
+  "found": 1,
+  "found_active": 1,
+  "found_pages": 1,
+  "found_programs": [
+   {
+    "control_number": "45371",
+    "title": "General Education: California General Education Transfer Curriculum (Cal-GETC)",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "status": "Active",
+    "url": "https://catalog.mpc.edu/programs-study/general-education/general-education-calgetc-coa/",
+    "h1": "",
+    "page_title": "General Education: California General Education Transfer Curriculum (Cal-GETC), Certificate of Achievement < Monterey Peninsula College",
+    "awards": [
+     "coa"
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
+   }
+  ],
+  "other_programs": [],
+  "yields": [],
+  "yield_unjudged": 0,
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 187,
+   "right": 181,
+   "wrong": 1,
+   "not_found": 5,
+   "recall": 0.968,
+   "wrongs": [
+    {
+     "control_number": "36656",
+     "title": "Chemistry",
+     "award": "A.S. Degree",
+     "found": "https://catalog.mpc.edu/programs-study/chemistry/chemistry-as/",
+     "read_from": "https://catalog.mpc.edu/programs-study/chemistry/chemistry-as-uc-t/"
+    }
+   ],
+   "not_read": 0,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [
+    {
+     "control_number": "36656",
+     "title": "Chemistry",
+     "award": "A.S. Degree",
+     "found": "https://catalog.mpc.edu/programs-study/chemistry/chemistry-as/",
+     "read_from": "https://catalog.mpc.edu/programs-study/chemistry/chemistry-as-uc-t/"
+    }
+   ],
+   "raw_wrong": 1,
+   "oracle_errors_dropped": [],
+   "clears": false,
+   "reads": true,
+   "bar": 97,
+   "filed": 0,
+   "unfiled": {
+    "rule B": 1
+   }
+  }
+ },
+ "loads": 316,
+ "seconds": 1600.4,
+ "found": 204,
  "by_method": {
   "no_closed_list": 1,
-  "sitemap_page": 205
+  "not_found": 1,
+  "sitemap_page": 204
  },
  "shared_pages": {
   "https://catalog.mpc.edu/programs-study/ceramics/ceramics-glass-coa/": [
@@ -32,16 +127,60 @@
    "39294"
   ]
  },
- "not_found": [],
+ "not_found": [
+  {
+   "control_number": "40936",
+   "title": "Business - Entry Level Office Worker",
+   "award": "Noncredit program",
+   "near_miss": {
+    "url": "https://catalog.mpc.edu/programs-study/business-skills/microsoft-office-specialist-coc/",
+    "label": {
+     "award": 1,
+     "title": 0.5
+    },
+    "field": "innerText",
+    "coverage": 1.0,
+    "body": 1.0,
+    "content": 1.0,
+    "net": 4,
+    "listed": 4,
+    "why": "a candidate, lost to a program the page names more fully",
+    "error": null,
+    "chars": {
+     "body": 4881,
+     "content": 45308,
+     "tabs": 933
+    },
+    "tab_panels": [
+     [
+      "Program Map",
+      914
+     ],
+     [
+      "Career Information",
+      805
+     ],
+     [
+      "Print Options",
+      502
+     ]
+    ],
+    "page_checks": true
+   },
+   "status": "Active"
+  }
+ ],
  "page_claimed": [],
+ "page_challenged": [],
  "coverage_bands": {
   "0.5-0.8": 10,
   "0.8-1.0": 41,
-  "1.0": 154
+  "1.0": 153
  },
  "would_extract": {
   "against": "kb/program_requirements_college/monterey_peninsula",
-  "kept": 202,
+  "kept": 200,
+  "kept_moved": 0,
   "programs": 3,
   "list": [
    {
@@ -74,7 +213,847 @@
     "was_coverage": 0.955,
     "was_method": "sitemap_page"
    }
-  ]
+  ],
+  "held_worse_window": [],
+  "held_no_gain": [],
+  "held_opens_on_list": [],
+  "only": [
+   "32361",
+   "39356",
+   "45482"
+  ],
+  "not_named": [
+   {
+    "control_number": "39294",
+    "title": "Glass",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "url": "https://catalog.mpc.edu/programs-study/ceramics/ceramics-glass-coa/",
+    "coverage": 1.0,
+    "was_url": "https://catalog.mpc.edu/programs-study/ceramics/ceramics-glass-coa/",
+    "was_coverage": 1.0,
+    "was_method": "sitemap_page"
+   }
+  ],
+  "refused_passing": [],
+  "forced_unbound": []
  },
- "run": "42195216637"
+ "fingerprints": {
+  "03599": {
+   "sha256": "b577d360e03d9f49f2e0a7426e4a02cd8c0823505707a2b824d3f6dc3feb6562",
+   "url": "https://catalog.mpc.edu/programs-study/horticulture/horticulture-as/"
+  },
+  "03602": {
+   "sha256": "694208712ad8169434447f667b0542fd89d2018428c151aef6471102280752ae",
+   "url": "https://catalog.mpc.edu/programs-study/biology/biological-sciences-as/"
+  },
+  "03609": {
+   "sha256": "30a8809c528c9fa48406703fc1c9f89aa64ed0253880f6d023c486b2652b869f",
+   "url": "https://catalog.mpc.edu/programs-study/real-estate/real-estate-as/"
+  },
+  "03610": {
+   "sha256": "58f6498190d5ddc4b5b7449e28fe7ebf8ddd36fd2a8464560908e636bf1c8aba",
+   "url": "https://catalog.mpc.edu/programs-study/business-skills/computer-application-business-skills-as/"
+  },
+  "03614": {
+   "sha256": "34d3955c9004644678802d80f51537f869d81c8fda9f0ed052204ee3a299ad2b",
+   "url": "https://catalog.mpc.edu/programs-study/engineering/engineering-as/"
+  },
+  "03615": {
+   "sha256": "4f9d98879a589829017913284cc04d4c1c761555e80b37bb1212181dba12bbf9",
+   "url": "https://catalog.mpc.edu/programs-study/automotive-technology/automotive-technology-as/"
+  },
+  "03620": {
+   "sha256": "7e6b5eab83235af1a00acbf96429ef56e0f6a5ba17bbd8538a59e0a58b32a9a9",
+   "url": "https://catalog.mpc.edu/programs-study/art-history/art-history-aa/"
+  },
+  "03621": {
+   "sha256": "830d3ba6e8608c0caa364f9bb73509462afd0052635605eda914bca273365096",
+   "url": "https://catalog.mpc.edu/programs-study/music/music-aa/"
+  },
+  "03622": {
+   "sha256": "50d20b3c676ea8d1dd0c40805ccb2eb4830bcb507f6f38e1e756c99cda0fb291",
+   "url": "https://catalog.mpc.edu/programs-study/theatre-arts/theatre-arts-aa/"
+  },
+  "03625": {
+   "sha256": "420049654e51b163469c81d670de95511d4dea0dbd3fda38e6317b289591f87c",
+   "url": "https://catalog.mpc.edu/programs-study/photography/art-photography-aa/"
+  },
+  "03633": {
+   "sha256": "3b82f57b08d6a380dcabf35f37433c4cfb968c90570a7f752ff2d8b5302957d3",
+   "url": "https://catalog.mpc.edu/programs-study/nursing/nursing-as/"
+  },
+  "03635": {
+   "sha256": "40c5716847d3b5b3120f25bf71b0b56cabfab09264b270a52c1768ed3284130c",
+   "url": "https://catalog.mpc.edu/programs-study/medical-assisting/medical-assisting-as/"
+  },
+  "03636": {
+   "sha256": "0b17bd23f8e5218cc8cf449200db4d99725c9a0f24ca7b5742cf0a94664a679e",
+   "url": "https://catalog.mpc.edu/programs-study/dental-technology/dental-assisting-as/"
+  },
+  "03653": {
+   "sha256": "0ac1f425f1c10e82ea6bb675e90d9da264023580fba0fe4cba5b491b2241a2ec",
+   "url": "https://catalog.mpc.edu/programs-study/administration-justice/law-enforcement-as/"
+  },
+  "03654": {
+   "sha256": "442fba418c87c45e7ee691a00ad415d3d55ff7a83351a55afd54321de112c2e5",
+   "url": "https://catalog.mpc.edu/programs-study/early-childhood-education/early-childhood-education-as/"
+  },
+  "03655": {
+   "sha256": "1692620c0c6b536537c2f0a2279b1906b790789769b285c0e5480f6fb85f18c2",
+   "url": "https://catalog.mpc.edu/programs-study/fire-protection-technology/fire-protection-technology-as/"
+  },
+  "03658": {
+   "sha256": "e0ed43c7d27fd2668d90aa442dc95d983ad7ebeb39d298de51d4a7c78c7bfbb6",
+   "url": "https://catalog.mpc.edu/programs-study/ethnic-studies/ethnic-studies-aa/"
+  },
+  "03659": {
+   "sha256": "860671da3a2e6c00d5d82c6b2459804a44d3e9ddf37a817e2e051369758056fe",
+   "url": "https://catalog.mpc.edu/programs-study/economics/economics-aa/"
+  },
+  "09976": {
+   "sha256": "fa6d9a5ef804f0339b5c94095f5be99250dfefffea86cdecb310b4fdc359f392",
+   "url": "https://catalog.mpc.edu/programs-study/business/business-accounting-as/"
+  },
+  "09978": {
+   "sha256": "e6b5b782ec9092ffa95297fea0c50c60b644ef91f12be58014bf849e1f1c335e",
+   "url": "https://catalog.mpc.edu/programs-study/medical-assisting/medical-office-administration-as/"
+  },
+  "09979": {
+   "sha256": "97740fef34bb25353aa40dab95a661f22b50809f452a0e81148e4a4dafe224a3",
+   "url": "https://catalog.mpc.edu/programs-study/medical-assisting/medical-insurance-coding-specialist-as/"
+  },
+  "09988": {
+   "sha256": "d8c374971f8762b7d996f9a4bcf9e7fabf43f25fa1d8a79e1f03aaaac384ab97",
+   "url": "https://catalog.mpc.edu/programs-study/art/painting-aa/"
+  },
+  "09989": {
+   "sha256": "ad0661b512d2c78558a0b11dabd9a75d28c5536e342ffffccaacd2d015b06c9c",
+   "url": "https://catalog.mpc.edu/programs-study/sculpture/sculpture-aa/"
+  },
+  "09990": {
+   "sha256": "e06c95e5c13949c779e588e9f21fc8165aeb1f28b14a63cb317a9077c8b6a21e",
+   "url": "https://catalog.mpc.edu/programs-study/ceramics/ceramics-glass-aa/"
+  },
+  "09991": {
+   "sha256": "9f008da0f72b31ba5740f9de64dffaf459a66aa2d4471c90cf19f208add5a774",
+   "url": "https://catalog.mpc.edu/programs-study/graphic-arts/graphic-arts-as/"
+  },
+  "10000": {
+   "sha256": "5c5e7906595eb8051bb4fd4c4ca3738313f822d3c19f50534a2a440d57f8fd8c",
+   "url": "https://catalog.mpc.edu/programs-study/fashion-design-merchandising/fashion-design-merchandising-as/"
+  },
+  "10005": {
+   "sha256": "901573c7a8939153cda1329479414952fd415e289550b65d23f96142bc9dbc94",
+   "url": "https://catalog.mpc.edu/programs-study/hospitality-culinary-arts/sustainable-food-beverage-management-as/"
+  },
+  "11980": {
+   "sha256": "ee41f31a1c7b736e1ca844902e5d819b62ea7c29d1e7ec43dba759a351e11c74",
+   "url": "https://catalog.mpc.edu/programs-study/gender-womens-studies/gender-womens-studies-aa/"
+  },
+  "11997": {
+   "sha256": "3fc5eff8f69b2a88063c436077117d98fae86b20584b29b7c8463b730d6780ba",
+   "url": "https://catalog.mpc.edu/programs-study/dance/dance-associate-arts/"
+  },
+  "12735": {
+   "sha256": "d83a8d36137320a75c5c3f13b8ddee9af531de1be355ff215fce495bfa8846dd",
+   "url": "https://catalog.mpc.edu/programs-study/physiology/pre-occupational-therapy-as/"
+  },
+  "12736": {
+   "sha256": "110314ed5b1733a9f301f0e1d7e8e6fa7f9aa3332b438c205dc694dd7cb4e771",
+   "url": "https://catalog.mpc.edu/programs-study/dental-technology/pre-dental-hygiene-as/"
+  },
+  "12737": {
+   "sha256": "0786f6a897605b65797ad66eebfb29d119f56d492f3e12ac9d7a263f9dc04ca4",
+   "url": "https://catalog.mpc.edu/programs-study/nursing/pre-nursing-as/"
+  },
+  "12738": {
+   "sha256": "c4138c25c962f98ab4e1ad74426bb3b24d7cce9b1ffe9afb4ce5f4000a779f11",
+   "url": "https://catalog.mpc.edu/programs-study/physiology/pre-physical-therapy-as/"
+  },
+  "16191": {
+   "sha256": "26f9d95b61cae9ed9f5cc0d223820c865f968f317f9ded3504ba58da304bc2fb",
+   "url": "https://catalog.mpc.edu/programs-study/art/printmaking-aa/"
+  },
+  "18641": {
+   "sha256": "66dfe0842aa1f52806674a337c6a006f20ffa7e1050a15ec893e251f08dd9014",
+   "url": "https://catalog.mpc.edu/programs-study/general-studies/general-studies-communication-analytical-thinking-emphasis-aa/"
+  },
+  "18642": {
+   "sha256": "3a0f92035c067c20c1d21316b9438cb868b9a541478f65c92a0200a2fee01517",
+   "url": "https://catalog.mpc.edu/programs-study/general-studies/general-studies-natural-science-emphasis-as/"
+  },
+  "18643": {
+   "sha256": "f7bd0086e14cff29912e6a3132c7e41b3d689478cc278844616ba968ecb7e0a8",
+   "url": "https://catalog.mpc.edu/programs-study/general-studies/general-studies-arts-humanities-emphasis-aa/"
+  },
+  "18644": {
+   "sha256": "9fa26761d782ce6c32a6f381f1c5d31f31a133abe3334ebe284a16a6c3a1696b",
+   "url": "https://catalog.mpc.edu/programs-study/general-studies/general-studies-social-science-emphasis-aa/"
+  },
+  "18645": {
+   "sha256": "9a8ff6310d13bd6932677b3dc4bf14a0d3f0915c33b1b48fcab0d9bfb4b0a719",
+   "url": "https://catalog.mpc.edu/programs-study/general-studies/general-studies-intercultural-studies-emphasis-aa/"
+  },
+  "22049": {
+   "sha256": "3a102214ef95ab612b2be7e097001997dca3eacd61ff0fb683b8088471296b5f",
+   "url": "https://catalog.mpc.edu/programs-study/horticulture/horticulture-coa/"
+  },
+  "22052": {
+   "sha256": "4c4efd3ab61c92938d898cb55d5ceaa05f829bb08c7fab926d3382a4258ceed5",
+   "url": "https://catalog.mpc.edu/programs-study/business/business-accounting-coa/"
+  },
+  "22055": {
+   "sha256": "49197ca9753eb2b7855ba60850f1f204b94109c5790c9eff4b82c665bcf17bd2",
+   "url": "https://catalog.mpc.edu/programs-study/real-estate/real-estate-coa/"
+  },
+  "22057": {
+   "sha256": "72644ac83f3eadc3695cf383bfbee8c95d80e212564d97bf76ffdafee5bc9822",
+   "url": "https://catalog.mpc.edu/programs-study/business-skills/computer-application-business-skills-coa/"
+  },
+  "22058": {
+   "sha256": "e393f6669e81e6022b571778a14ae7b55184644915eb2607723736b6634e2166",
+   "url": "https://catalog.mpc.edu/programs-study/medical-assisting/medical-office-administration-coa/"
+  },
+  "22059": {
+   "sha256": "d169788fe9a36185805539fc46fd8b1cd6d006ff5547d0f9af0b145081a21a76",
+   "url": "https://catalog.mpc.edu/programs-study/medical-assisting/medical-insurance-coding-specialist-coa/"
+  },
+  "22061": {
+   "sha256": "1469f00ef728f63f93cbdc7017c401170d2fd3fe6f919c5c38133ac52f03a28a",
+   "url": "https://catalog.mpc.edu/programs-study/computer-security-information-systems/computer-networking-coa/"
+  },
+  "22065": {
+   "sha256": "8f7696e1a803c15dc9984eeddda5c475932f3c4ff35ea0554c3bf8962f6d1c4e",
+   "url": "https://catalog.mpc.edu/programs-study/automotive-technology/automotive-technology-coa/"
+  },
+  "22066": {
+   "sha256": "e50047969509ff9d4e874d1059a66030137e0242529591d332e8dd9e0921e7c3",
+   "url": "https://catalog.mpc.edu/programs-study/ceramics/ceramics-coa/"
+  },
+  "22067": {
+   "sha256": "5a1968a7ebd12c2cb801510c0a878ae1cff9b86e00a707b621bdef0f4b57b397",
+   "url": "https://catalog.mpc.edu/programs-study/art-history/art-history-coa/"
+  },
+  "22068": {
+   "sha256": "8b4bf734aa23296c40784e9e05090c78a264a039fa1fe35714d85567bd77dae3",
+   "url": "https://catalog.mpc.edu/programs-study/art/printmaking-coa/"
+  },
+  "22069": {
+   "sha256": "034f002ca60f4f18f4b57e3dd8b39fbbb438952539020ae2830bd0412c9e6a8c",
+   "url": "https://catalog.mpc.edu/programs-study/art/drawing-coa/"
+  },
+  "22070": {
+   "sha256": "c7722c3f301ad76b3e22f9a2f4e6553721243b816fdfc3dacd8672267a625d56",
+   "url": "https://catalog.mpc.edu/programs-study/art/painting-coa/"
+  },
+  "22071": {
+   "sha256": "580527b316e1c27d334fc3570019c7ad58664703cdb587fc81a4faf108fa1473",
+   "url": "https://catalog.mpc.edu/programs-study/sculpture/sculpture-coa/"
+  },
+  "22072": {
+   "sha256": "bd3c2b2758c16060370d3aa3f33946d9298cf9533ba57e3d4474da25d0526885",
+   "url": "https://catalog.mpc.edu/programs-study/ceramics/ceramics-glass-coa/"
+  },
+  "22073": {
+   "sha256": "58a0afa38814990219630af1e74490065b4f8e5248d17c4040443d10ecd1a072",
+   "url": "https://catalog.mpc.edu/programs-study/music/music-coa/"
+  },
+  "22076": {
+   "sha256": "43c4bd4bccb98b11008030755f4fca7a542cc33c113c00b5ee239cff4b020554",
+   "url": "https://catalog.mpc.edu/programs-study/theatre-arts/theatre-arts-coa/"
+  },
+  "22079": {
+   "sha256": "55fb1be8c96c259f9bd6ecc463f28c9511088c64c9df45786f117725e89fd01c",
+   "url": "https://catalog.mpc.edu/programs-study/jewelry-metal-arts/jewelry-metal-arts-coa/"
+  },
+  "22080": {
+   "sha256": "35676db5ec0d02ea2358ef2fc6d21030f9bc7ec44ae97a307beacf406da402c1",
+   "url": "https://catalog.mpc.edu/programs-study/photography/art-photography-coa/"
+  },
+  "22081": {
+   "sha256": "a8eae3c5e321bf27e6434ab5e6c30b81225fef95344a1c2ee5f675dd5f3527f3",
+   "url": "https://catalog.mpc.edu/programs-study/graphic-arts/graphic-arts-coa/"
+  },
+  "22083": {
+   "sha256": "94dc88f9b72a0d9a3356c29b34b0f0f0a443aac95b75b41a6ad0abd9a98751ff",
+   "url": "https://catalog.mpc.edu/programs-study/medical-assisting/medical-assisting-coa/"
+  },
+  "22084": {
+   "sha256": "907ad58ecfd5c85b34f77a8c31fc45b937eb52977f24657c28baf86e87366562",
+   "url": "https://catalog.mpc.edu/programs-study/dental-technology/dental-assisting-coa/"
+  },
+  "22087": {
+   "sha256": "e51890168dcde1bbd29e38dde624e9a22404f6708732da1274e952df72ba353b",
+   "url": "https://catalog.mpc.edu/programs-study/fashion-design-merchandising/fashion-design-merchandising-coa/"
+  },
+  "22090": {
+   "sha256": "90b08918fefaac32697d9b0ad3f3a92465e21930203a8de8c22a6964b5524f09",
+   "url": "https://catalog.mpc.edu/programs-study/early-childhood-education/early-childhood-education-coa/"
+  },
+  "22098": {
+   "sha256": "33feed1037877fea0cd4b9ff046dcfe0a6c4078acc816b4d2a4e879c58a1113e",
+   "url": "https://catalog.mpc.edu/programs-study/administration-justice/law-enforcement-coa/"
+  },
+  "22100": {
+   "sha256": "629f8ccf2b9ef8ef62acb13a0b6710f16bbdc95b08b0f03360382c5e2375b10e",
+   "url": "https://catalog.mpc.edu/programs-study/fire-protection-technology/fire-protection-technology-coa/"
+  },
+  "31364": {
+   "sha256": "dbd73c199d7258121c1f38ead2f12de9bb6e9defae832401acd5639d419d0d21",
+   "url": "https://catalog.mpc.edu/programs-study/early-childhood-education/early-childhood-education-as-t/"
+  },
+  "31753": {
+   "sha256": "b48ddef4a77ccf06c5c39fefb268d3c1a2b502203f5c67cc8dc874eac73cb26c",
+   "url": "https://catalog.mpc.edu/programs-study/english-second-language/english-second-language-intermediate-level-noncredit-coc/"
+  },
+  "31754": {
+   "sha256": "c82c65e2b38167a69c08ad8209e29c9755bb2cb4ba3fea0921dfce7f27e71cbc",
+   "url": "https://catalog.mpc.edu/programs-study/english-second-language/english-second-language-advanced-level-noncredit-coc/"
+  },
+  "31860": {
+   "sha256": "11a0d0c7cbad3dafdc3e77f62ffb5e6e33eeacb3bc4e55a867367ff168a850dd",
+   "url": "https://catalog.mpc.edu/programs-study/psychology/psychology-aa-t/"
+  },
+  "32033": {
+   "sha256": "42cafaec9709707ecd056a2a883096673b78e15f35f120727a4c7035888765b9",
+   "url": "https://catalog.mpc.edu/programs-study/anthropology/anthropology-aa-t/"
+  },
+  "32034": {
+   "sha256": "8d732440052da36457b62f13f57351370c78d464f5e53ecc79778336a3589dc7",
+   "url": "https://catalog.mpc.edu/programs-study/sociology/sociology-associate-arts-transfer/"
+  },
+  "32041": {
+   "sha256": "6344740359632d9649336e01301ba3048a7c8c2c99960e46dd2c6ab6a9facf62",
+   "url": "https://catalog.mpc.edu/programs-study/physics/physics-as-t/"
+  },
+  "32133": {
+   "sha256": "4204e9085a561c4a54a07f1316a8cd516d599774a782e247113dca9ce932a67f",
+   "url": "https://catalog.mpc.edu/programs-study/computer-science/computer-science-as-t/"
+  },
+  "32143": {
+   "sha256": "9302996a5a67cf716d0168b8a4388db1a82b3afa23754921bc02897c8dcad950",
+   "url": "https://catalog.mpc.edu/programs-study/art/studio-aa-t/"
+  },
+  "32230": {
+   "sha256": "bfd7074853781f634d0d28d2916fc7842b8753410c185e1d11ebc1049197500c",
+   "url": "https://catalog.mpc.edu/programs-study/art-history/art-history-aa-t/"
+  },
+  "32361": {
+   "sha256": "906764276daafd54ad029136d5d60e8c8dc6662fb329d4a58474a57990ea3ef3",
+   "url": "https://catalog.mpc.edu/programs-study/administration-justice/administration-justice-as-t/"
+  },
+  "32381": {
+   "sha256": "5ab554d9fea24ff6fbd550c18c529ad15eef579696d5af10a6491983555b0dee",
+   "url": "https://catalog.mpc.edu/programs-study/history/history-aa-t/"
+  },
+  "32416": {
+   "sha256": "e5d28f267d7a6cca3d96e71fadd300c3f27107a28c7434fe907b6546355c9795",
+   "url": "https://catalog.mpc.edu/programs-study/political-science/political-science-aa-t/"
+  },
+  "33092": {
+   "sha256": "82e072cdc33715d414e70967f7b21fa3b595fa2e13cbdd398cb6990446fd4d46",
+   "url": "https://catalog.mpc.edu/programs-study/philosophy/philosophy-aa-t/"
+  },
+  "33099": {
+   "sha256": "acfb40c42241dbb7f52bf85f1be515d6f7861574b3f760498a82213813157c41",
+   "url": "https://catalog.mpc.edu/programs-study/english/english-aa-t/"
+  },
+  "33234": {
+   "sha256": "13980dca993b9e683da614d41a28adbaf4979d0e379f449934f9e745ebd0c6f1",
+   "url": "https://catalog.mpc.edu/programs-study/kinesiology/kinesiology-aa-t/"
+  },
+  "33584": {
+   "sha256": "4720927169050d8cc3503088ae675fd538db8e28f5acfbe17f39e4f1e8609e0a",
+   "url": "https://catalog.mpc.edu/programs-study/spanish/spanish-aa-t/"
+  },
+  "33585": {
+   "sha256": "bff66948120c00394f43675bb66d744030ab3fa2f106ccc2f3b26b2e01d47375",
+   "url": "https://catalog.mpc.edu/programs-study/theatre-arts/theatre-arts-aa-t/"
+  },
+  "33586": {
+   "sha256": "ba08c4e1a9dcc2b0c17800369d1dd7bbf57e1f05ef04332519a21bdf89acbcfe",
+   "url": "https://catalog.mpc.edu/programs-study/geology/geology-as-t/"
+  },
+  "33587": {
+   "sha256": "d8d4178608c24ded0c362dabe6f348a111e406dd60d97e461436cfa66df99377",
+   "url": "https://catalog.mpc.edu/programs-study/economics/economics-as-t/"
+  },
+  "33588": {
+   "sha256": "7f501e461be33bdfe7eacde90b321643342af2c7e5379588fec9c5645921c519",
+   "url": "https://catalog.mpc.edu/programs-study/nutrition/nutrition-dietetics-as-t/"
+  },
+  "33590": {
+   "sha256": "6703876e8dfad1a22ecde5552f527bc794c11d689718dca1308caef108765db6",
+   "url": "https://catalog.mpc.edu/programs-study/music/music-aa-t/"
+  },
+  "33758": {
+   "sha256": "59ddc76b04ec5f71911defd3b81104a4eb5f0864dfb1af36d8ffdf9fd3abd835",
+   "url": "https://catalog.mpc.edu/programs-study/linguistics/linguistics-aa/"
+  },
+  "35218": {
+   "sha256": "df683ee06986719579cbda7a358168146b11a39abed5416889d0ddf5450b620c",
+   "url": "https://catalog.mpc.edu/programs-study/biology/biology-as-t/"
+  },
+  "35988": {
+   "sha256": "ef6caa3c4bfb9653a12e4dc0d71cd0e49cb41deec05d4ee7699328b64093a61b",
+   "url": "https://catalog.mpc.edu/programs-study/computer-security-information-systems/computer-networking-as/"
+  },
+  "36173": {
+   "sha256": "4b10f6d905e31c1489df6338c5375c9023d249305c28e4fbe049ea97439a69bd",
+   "url": "https://catalog.mpc.edu/programs-study/art/drawing-aa/"
+  },
+  "36242": {
+   "sha256": "98f51fcd4dcfa97488a0d6dd766d59b2c6441e2fac5d8f69968c1f258af13df6",
+   "url": "https://catalog.mpc.edu/programs-study/jewelry-metal-arts/jewelry-metal-arts-aa/"
+  },
+  "36605": {
+   "sha256": "321f26e4fcfedeb169209312fe5273bb1fb43be2ffe3250ff840800d160c21b1",
+   "url": "https://catalog.mpc.edu/programs-study/business/business-administration-as/"
+  },
+  "36656": {
+   "sha256": "fb919f0c8ab1892aeb55a7cce14640a10181965924fbedc2a06a0c4d553e96cf",
+   "url": "https://catalog.mpc.edu/programs-study/chemistry/chemistry-as-uc-t/"
+  },
+  "37243": {
+   "sha256": "1c69806cf1da2b6b39b0c2a8de279c5f9fd9b02ddf35a82fbba5ec8a1b6f5d24",
+   "url": "https://catalog.mpc.edu/programs-study/global-studies/global-studies-aa-t/"
+  },
+  "37306": {
+   "sha256": "37563c13dbe7a94d92da5d2983efab813bf7a9b5550aafa50174d5a80c440bc7",
+   "url": "https://catalog.mpc.edu/programs-study/education/elementary-teacher-education-as-t/"
+  },
+  "37534": {
+   "sha256": "096d50f472cb91092b6de410a04d6d59b82d3a54890acfae144d3dd55f00f47c",
+   "url": "https://catalog.mpc.edu/programs-study/gender-womens-studies/social-justice-studies-gender-studies-aa-t/"
+  },
+  "37536": {
+   "sha256": "df1d6244a95801203c6a981e1080717bcfc07ceff09ef43d101bfb621db3fa24",
+   "url": "https://catalog.mpc.edu/programs-study/ethnic-studies/social-justice-studies-ethnic-studies-aa-t/"
+  },
+  "37701": {
+   "sha256": "2873c1f19abf3fe4664378588828a248697a1d4d06285381583e849d49f77835",
+   "url": "https://catalog.mpc.edu/programs-study/american-sign-language/american-sign-language-coa/"
+  },
+  "37709": {
+   "sha256": "c776b53f5a9930da2c867a8e0f7215d72e8ee35b250025716fb3d9e76eb085f8",
+   "url": "https://catalog.mpc.edu/programs-study/english/english-creative-writing-coa/"
+  },
+  "37710": {
+   "sha256": "588f5d3c0d436580abbfcd393dc7c44feecfcbbd41f4396c0e694996db8e5f12",
+   "url": "https://catalog.mpc.edu/programs-study/engineering/engineering-fundamentals-coa/"
+  },
+  "37711": {
+   "sha256": "885369bb048629372fc454e8057a141f2481833132bcf39ac1afeb5a982dd782",
+   "url": "https://catalog.mpc.edu/programs-study/health/health-service-professions-coa/"
+  },
+  "37712": {
+   "sha256": "85e6a8fbc21743d30ae2714dd1cac31fb7c758e49a3f766e93bd9b31810d5da0",
+   "url": "https://catalog.mpc.edu/programs-study/linguistics/linguistics-coa/"
+  },
+  "37717": {
+   "sha256": "b4f7dc74b83268eec3470cc26086dd1bc4e4731bc6458fc38460c82a36add90d",
+   "url": "https://catalog.mpc.edu/programs-study/engineering/engineering-coa/"
+  },
+  "37719": {
+   "sha256": "d3c8bee62d7afa3127505b07e3fa880ce23dbe5760e1dc8b7da5a8d08a6ac706",
+   "url": "https://catalog.mpc.edu/programs-study/spanish/spanish-coa/"
+  },
+  "37721": {
+   "sha256": "19b797741aebd8475d767a85d3bd8434dfcdb734cba85f7e04ec7b305a36e03b",
+   "url": "https://catalog.mpc.edu/programs-study/spanish/spanish-spanish-speakers-coa/"
+  },
+  "37722": {
+   "sha256": "6545ad591f0519820cb9b1c6178bb4d5d84ffa9ace5796f90152746909e34ca6",
+   "url": "https://catalog.mpc.edu/programs-study/computer-science/software-development-coa/"
+  },
+  "38075": {
+   "sha256": "7df3c5889c578127208e62505ebc2ad14abc275ea443727ba1e9dfa9f5dc0ec8",
+   "url": "https://catalog.mpc.edu/programs-study/fire-protection-technology/firefighter-academy-coa/"
+  },
+  "38076": {
+   "sha256": "e463189516ff1aa66162cff136f5b59271002dd526fa8a30431fb285ba853557",
+   "url": "https://catalog.mpc.edu/programs-study/automotive-technology/automotive-maintenance-light-repair-coa/"
+  },
+  "38077": {
+   "sha256": "2a5e4af8d25040290dcef8c8698084e4df8cdaf80777c8bffc0904a68ac40304",
+   "url": "https://catalog.mpc.edu/programs-study/emergency-medical-services/basic-ems-fire-training-coa/"
+  },
+  "38078": {
+   "sha256": "d29708c3e5a157db184b674a5b41b4e853c562980e4356898f16a80faa0db818",
+   "url": "https://catalog.mpc.edu/programs-study/automotive-technology/emission-specialist-coa/"
+  },
+  "38081": {
+   "sha256": "7a5bec298a898054516a85501dbd428bbcfc686fbfc8a574007484e5cc1c4b0f",
+   "url": "https://catalog.mpc.edu/programs-study/computer-security-information-systems/cisco-ccna-coa/"
+  },
+  "38101": {
+   "sha256": "6bf0d5611e681875c393a338953057043e174a541539a0bc894cd51783b1673b",
+   "url": "https://catalog.mpc.edu/programs-study/emergency-medical-services/emergency-medical-technician-1-basic-training-coa/"
+  },
+  "39196": {
+   "sha256": "af1921b61731227c746eb8df1a8d2a11ddf87d8894a4e7f500dc5cce853c6d9c",
+   "url": "https://catalog.mpc.edu/programs-study/english-second-language/english-second-language-high-beginning-level-noncredit-coc/"
+  },
+  "39201": {
+   "sha256": "aa82157055340060bbd60532deae501d5d5245634284744d7630020c1876f0f0",
+   "url": "https://catalog.mpc.edu/programs-study/hospitality-culinary-arts/baking-pastry-arts-noncredit-coc/"
+  },
+  "39202": {
+   "sha256": "5087d343780804541044a4b7ef333387defcca7b889dff709783c9be4dc0995e",
+   "url": "https://catalog.mpc.edu/programs-study/hospitality-culinary-arts/wine-professional-level-ii-noncredit-coc/"
+  },
+  "39226": {
+   "sha256": "8694ae24e3fcbfd3b9c9ffb770493fb3a79e50a39c05e0b333ea1b56629d6ade",
+   "url": "https://catalog.mpc.edu/programs-study/french/french-language-coa/"
+  },
+  "39245": {
+   "sha256": "9bd2f5337c0a56c481c2c1c970ba2fb6123d09e56d5037036c02aa537577981f",
+   "url": "https://catalog.mpc.edu/programs-study/business/business-technology-coa/"
+  },
+  "39249": {
+   "sha256": "236daaaad81caa6e186011010b2be32262cccf3e4c1cc5e84da3f8191e5baf42",
+   "url": "https://catalog.mpc.edu/programs-study/early-childhood-education/associate-teacher-coa/"
+  },
+  "39253": {
+   "sha256": "b98ba9ca52ecb731923fae72b6cf8df8177f4a8a8464ef44059d78a71f5ad110",
+   "url": "https://catalog.mpc.edu/programs-study/communication-studies/communication-coa/"
+  },
+  "39258": {
+   "sha256": "d5ee4213f0e6f8662a1954ef45c191ca29895f92245eb54c21f687a2566e839b",
+   "url": "https://catalog.mpc.edu/programs-study/japanese/japanese-language-coa/"
+  },
+  "39260": {
+   "sha256": "3612e7303fdff309a2bd2f5a4912ab5115e8b38ee3f1dc1983c73efc11531764",
+   "url": "https://catalog.mpc.edu/programs-study/business/business-entrepreneurship-certificate-achievement/"
+  },
+  "39261": {
+   "sha256": "123d849ecf52d928e0824fd14194715b1de66950270fcf60cf54b1adba6506d0",
+   "url": "https://catalog.mpc.edu/programs-study/business/business-leadership-certificate-achievement/"
+  },
+  "39262": {
+   "sha256": "2d5661bea925201bb2a698e843d5c0ad548d21f0e66216c2d3bfb628102b6cb3",
+   "url": "https://catalog.mpc.edu/programs-study/business/business-human-resources-certificate-achievement/"
+  },
+  "39263": {
+   "sha256": "a1637327c407bf0263a9cd2bddc8aada6f5643ff0e8798ae409bdbda1f1c88f7",
+   "url": "https://catalog.mpc.edu/programs-study/spanish/latinx-studies-coa/"
+  },
+  "39264": {
+   "sha256": "c501821d1846f153e2cace3de5610e0b0c55ec2a202720b4a3cf24c08c6184d3",
+   "url": "https://catalog.mpc.edu/programs-study/spanish/spanish-aa/"
+  },
+  "39266": {
+   "sha256": "a3324e1e5b3405df86ebb6ee91468b02db69cd79f7ba4dc8aa34d34d55fab266",
+   "url": "https://catalog.mpc.edu/programs-study/american-sign-language/american-sign-language-aa/"
+  },
+  "39267": {
+   "sha256": "944408f1e41078f38fd7e476589c7bd238f12b058c1ef0ff235f53e65d856ae6",
+   "url": "https://catalog.mpc.edu/programs-study/business/business-sales-marketing-certificate-achievement/"
+  },
+  "39268": {
+   "sha256": "8fc6973bd951633e3eace8dbb7ae993ff55fb403e534bc757d71b58d33626d06",
+   "url": "https://catalog.mpc.edu/programs-study/fire-protection-technology/company-officer-coa/"
+  },
+  "39269": {
+   "sha256": "59a8d4b40386dd6c055fc43e55cb6253eb57add609d1e787d74dbc8bbd5a0d72",
+   "url": "https://catalog.mpc.edu/programs-study/kinesiology/certified-personal-trainer-coa/"
+  },
+  "39270": {
+   "sha256": "af259caffe2f2a2597e8fadb4c4c00cbf49e015c762017b8723d8e6e64e6dc73",
+   "url": "https://catalog.mpc.edu/programs-study/nutrition/dietary-manager-coa/"
+  },
+  "39292": {
+   "sha256": "d603bbae495e5cc1e23a444fa5c8ac15173a70cd454ade3d7b55823c36b50745",
+   "url": "https://catalog.mpc.edu/programs-study/art/art-technology-coa/"
+  },
+  "39294": {
+   "sha256": "7f85805fb108354af54223a35451dbed6b8b04b02615f688d4e4f248d9722822",
+   "url": "https://catalog.mpc.edu/programs-study/ceramics/ceramics-glass-coa/"
+  },
+  "39312": {
+   "sha256": "3b8709a4c373928d0d11ea95d0dcb9b5081feb9f0d56f807949fd14a8ff4cf75",
+   "url": "https://catalog.mpc.edu/programs-study/hospitality-culinary-arts/baking-pastry-arts-coa/"
+  },
+  "39313": {
+   "sha256": "93a8b37b7050d0642b706d12702884df07335bd2f02d89666e5e2f8d38ff398f",
+   "url": "https://catalog.mpc.edu/programs-study/hospitality-culinary-arts/sustainable-culinary-arts-coa/"
+  },
+  "39314": {
+   "sha256": "9d6fb8980a06b235ed19e24017699596ef2cd26fd3cff62bf68f8907ee872d43",
+   "url": "https://catalog.mpc.edu/programs-study/business/business-accounting-bookkeeping-coa/"
+  },
+  "39334": {
+   "sha256": "b968c75b1d352838ce3038ae6e82fa22d492c9798cfcbe213b6c88cf06fdfc59",
+   "url": "https://catalog.mpc.edu/programs-study/emergency-medical-services/paramedic-coa/"
+  },
+  "39344": {
+   "sha256": "4933ffb91794c9be72a5834a659f79d962e7c27e28da0132b53e2faece4c5b15",
+   "url": "https://catalog.mpc.edu/programs-study/chemistry/chemistry-as/"
+  },
+  "39345": {
+   "sha256": "c55a8d50451d9ca6d1d49c1103a20ad92f1e7869f3915e341fed70ebe3d87c71",
+   "url": "https://catalog.mpc.edu/programs-study/physics/physics-as-uc-transfer/"
+  },
+  "39352": {
+   "sha256": "a921e03c30964cc9a6f88aafe902d8a8e1172a2f2e69a88678041124fae96bc7",
+   "url": "https://catalog.mpc.edu/programs-study/emergency-medical-services/paramedic-as/"
+  },
+  "39353": {
+   "sha256": "684d14a0a7285992d3e9614ecec6921dc8e792685de62be7b0f22049b86d461f",
+   "url": "https://catalog.mpc.edu/programs-study/business-skills/microsoft-office-specialist-coa/"
+  },
+  "39356": {
+   "sha256": "936e4608c9c880ad4863b67398a5df3170b98c77c3705812cf94e07b9957d2d7",
+   "url": "https://catalog.mpc.edu/programs-study/administration-justice/level-ii-corrections-coa/"
+  },
+  "39361": {
+   "sha256": "74f14553cf26fe51462ebb120c73d88056154833dd24cae98cf4825cd88f422a",
+   "url": "https://catalog.mpc.edu/programs-study/administration-justice/level-policing-coa/"
+  },
+  "39362": {
+   "sha256": "3a1857d9b1af152862ff0f559678a3925c1ff631c250363bb122b4fee207f9cf",
+   "url": "https://catalog.mpc.edu/programs-study/hospitality-culinary-arts/wine-professional-level-ii-coa/"
+  },
+  "39378": {
+   "sha256": "aca5e067bf048e3d74ecb8a90c05149546274e69c4b002bfcf2bb60d5e2dc026",
+   "url": "https://catalog.mpc.edu/programs-study/business/business-administration-coat/"
+  },
+  "39407": {
+   "sha256": "f9857d99c4025065b246129be4d8d37478013660616b173cd5e4fbca99ec5978",
+   "url": "https://catalog.mpc.edu/programs-study/chemistry/chemistry-as-t/"
+  },
+  "39463": {
+   "sha256": "1c2377c3b38f8816ac477bbf8423c25e65f85a9a59b210b8cebafe598947a349",
+   "url": "https://catalog.mpc.edu/programs-study/nutrition/nutrition-food-coa/"
+  },
+  "39536": {
+   "sha256": "5875c913876d4e63cd7c6af649171c23847e2e1e45f70ba778c546ff1152b0ec",
+   "url": "https://catalog.mpc.edu/programs-study/kinesiology/athletic-coaching-coa/"
+  },
+  "39834": {
+   "sha256": "b4a4f46dfd9ebe34b2bb86dadc086261ee49fdb5775b01a87ebade54c451fcaf",
+   "url": "https://catalog.mpc.edu/programs-study/hospitality-culinary-arts/sustainable-food-beverage-management-coa/"
+  },
+  "40665": {
+   "sha256": "92b62791fb9649cdc914d10353f44d1db65d15ba132cfe55dad7a66bca5c1c31",
+   "url": "https://catalog.mpc.edu/programs-study/english/english-creative-writing-aa/"
+  },
+  "40721": {
+   "sha256": "b482acdc7fe2478ba9898ddbb5d5a4e5d329d70e05c278bb825c24f71facc654",
+   "url": "https://catalog.mpc.edu/programs-study/fire-protection-technology/company-officer/"
+  },
+  "40722": {
+   "sha256": "3cd1e8822b0bbc1b73829f00b7fb544666b7fc2c88ab3de9ccc38617e97f9592",
+   "url": "https://catalog.mpc.edu/programs-study/horticulture/landscape-pest-management-coa/"
+  },
+  "40723": {
+   "sha256": "5f70409afe02b92bfe7a0d7321e8a6be7d48c61a3cd3e0e48846d4f91115375a",
+   "url": "https://catalog.mpc.edu/programs-study/horticulture/landscape-irrigation-coa/"
+  },
+  "40724": {
+   "sha256": "ef53aa655740d83e6ed66df568b384c2de914732ef6cb5313ea29707d3ded00c",
+   "url": "https://catalog.mpc.edu/programs-study/horticulture/tree-care-specialist-coa/"
+  },
+  "40725": {
+   "sha256": "127ffe0826a0d08be3243ae8c3d30d0011b59021d47f10c8001dc22f994a5312",
+   "url": "https://catalog.mpc.edu/programs-study/computer-security-information-systems/microsoft-operating-systems-skills-coa/"
+  },
+  "40735": {
+   "sha256": "590bb84c37800966d2ba16f66a0279235672173c227911920d6ff34d3c9276af",
+   "url": "https://catalog.mpc.edu/programs-study/hospitality-culinary-arts/culinary-entrepreneurship-coa/"
+  },
+  "40740": {
+   "sha256": "88d1e095e4c7ebc2046cc702a7ddff36d3952ff6a90e9ad4b023ceb469d50de7",
+   "url": "https://catalog.mpc.edu/programs-study/fire-protection-technology/field-training-firefighter-trainee-noncredit-certificate-completion/"
+  },
+  "40916": {
+   "sha256": "a16dcb01b11055e21847f0da970138a6de4d5bfd3014d7d3d12f9b892d80ac91",
+   "url": "https://catalog.mpc.edu/programs-study/emergency-medical-services/emergency-medical-technician-1-basic-training-noncredit-coc/"
+  },
+  "40920": {
+   "sha256": "d711b5eb53f84ee305a9364acccd60a0170feca0f2c36463fbbdc3d11bdeb307",
+   "url": "https://catalog.mpc.edu/programs-study/business/business-administration-2-0-as-t/"
+  },
+  "40925": {
+   "sha256": "43880ef17789654f97fcae2abddb4cb3bf0e2b06a48f57a37c521483abb3650a",
+   "url": "https://catalog.mpc.edu/programs-study/hospitality-culinary-arts/sustainable-culinary-arts-noncredit-coc/"
+  },
+  "41669": {
+   "sha256": "a70e3efb6e3d62cb9bb1cc77ce7d768a2962c7bebe3304a2f65762493e011a90",
+   "url": "https://catalog.mpc.edu/programs-study/spanish/translation-interpretation-spanish-english-aa/"
+  },
+  "41831": {
+   "sha256": "978bd6cd633155c24bf6f1d5e9f0db3ab47b479d66ad993433a103cca1488202",
+   "url": "https://catalog.mpc.edu/programs-study/hospitality-culinary-arts/sustainable-hospitality-management-as-t/"
+  },
+  "41840": {
+   "sha256": "6418738371c256d1e1f3956956a366afa3087c40d995ea53e8809a5f87dd4721",
+   "url": "https://catalog.mpc.edu/programs-study/biology/environmental-science-asot/"
+  },
+  "41977": {
+   "sha256": "35c73c9e2f69f2e51ba7090afe725dc5f278d320feb11e2a9e2d0534cb4341bb",
+   "url": "https://catalog.mpc.edu/programs-study/human-services/social-work-human-services-as-t/"
+  },
+  "42127": {
+   "sha256": "20a59f89012e4d0848a39a9ae2c76803877ad995e0bb69ca1aa2cf6995254a1f",
+   "url": "https://catalog.mpc.edu/programs-study/horticulture/ecological-horticulture-coa/"
+  },
+  "42677": {
+   "sha256": "581a1763fa481e20dd96f4b3ac1d898cbb6adad2f545a67e6b8928ddf3efcf81",
+   "url": "https://catalog.mpc.edu/programs-study/communication-studies/communication-studies-as-t/"
+  },
+  "42852": {
+   "sha256": "1eb390c374890a241547137036fcdd6bc0368f381086eb56efb4e9de653bc49b",
+   "url": "https://catalog.mpc.edu/programs-study/biology/environmental-science-as/"
+  },
+  "42989": {
+   "sha256": "729352da8766b96bb583496d41ba3f1d3634a41f88f1e328bb075f5807a093a3",
+   "url": "https://catalog.mpc.edu/programs-study/kinesiology/kinesiology-aa/"
+  },
+  "43858": {
+   "sha256": "ca6d2db1236ae341dd0f63e958884e0b908cd8da6093761879c341eaa58a448a",
+   "url": "https://catalog.mpc.edu/programs-study/ethnic-studies/idea-coa/"
+  },
+  "43861": {
+   "sha256": "18eaa0b946b173706941b0c37507536b6ad84fbba6ca874f1b6cb9400c35d771",
+   "url": "https://catalog.mpc.edu/programs-study/ethnic-studies/race-coa/"
+  },
+  "43862": {
+   "sha256": "e1c03cb930ec47ea8725f8e9eb455f624df1ade1112599a0018cf39000087d15",
+   "url": "https://catalog.mpc.edu/programs-study/ethnic-studies/african-american-studies-coa/"
+  },
+  "43863": {
+   "sha256": "c2750156c140e7d95a3615be92f1d6b9f397a759c9ff3cc10924782f6dd8a07f",
+   "url": "https://catalog.mpc.edu/programs-study/ethnic-studies/chicano-studies-coa/"
+  },
+  "43864": {
+   "sha256": "b4b0baa889a0678738b1e3d536c30e7f0d2ba27157449fd9a4778236281a90be",
+   "url": "https://catalog.mpc.edu/programs-study/spanish/translation-interpretation-spanish-english-coa/"
+  },
+  "43865": {
+   "sha256": "030f1e057becd3c8261db319db4f7185136ad5fbd57f9197997d59a8df0c93d2",
+   "url": "https://catalog.mpc.edu/programs-study/general-studies/general-studies-lifelong-wellness-emphasis-aa/"
+  },
+  "43891": {
+   "sha256": "13237fe9cf37f2b17350b459785c66cdc48ca48e0ee066b89012e88e21f9c605",
+   "url": "https://catalog.mpc.edu/programs-study/ethnic-studies/social-justice-studies-african-american-studies-aa-t/"
+  },
+  "43902": {
+   "sha256": "2595badbedbc03a27ac43d4f69946c6fb8394539499afba8fb275f25a288fc96",
+   "url": "https://catalog.mpc.edu/programs-study/ethnic-studies/social-justice-studies-chicano-studies-aa-t/"
+  },
+  "43903": {
+   "sha256": "d0fdb445ebdaa2e89d92e79b3e68f979c6732f74b4d027c350be1010e0437a6e",
+   "url": "https://catalog.mpc.edu/programs-study/political-science/law-public-policy-society-aa-t/"
+  },
+  "43904": {
+   "sha256": "8fdeff59e7c8ff71462fedf68de46f670f22a5a2e0065251eff6d95ed6808bdd",
+   "url": "https://catalog.mpc.edu/programs-study/gender-womens-studies/social-justice-studies-lgbtq-studies-aa-t/"
+  },
+  "44876": {
+   "sha256": "07b25933fb24f438d6da751e3aaa3d46ce108ea0e8009759027897b43bfcb582",
+   "url": "https://catalog.mpc.edu/programs-study/kinesiology/intercollegiate-athletic-competition-coa/"
+  },
+  "45138": {
+   "sha256": "1deaee858e3072c111b148ee342dbf7d25c551be4788a3e08ea2ea45d7bab558",
+   "url": "https://catalog.mpc.edu/programs-study/business/business-personal-finance-certificate-achievement/"
+  },
+  "45184": {
+   "sha256": "748b09e2dca5cf9e974cc9c31d9d3356a8806291221e19d278dffe69db757e38",
+   "url": "https://catalog.mpc.edu/programs-study/health/public-health-ast/"
+  },
+  "45240": {
+   "sha256": "75b73225d84316953dbc2106a5a7ff7b4ed16abc730906c05acfb3ad1f40bc0c",
+   "url": "https://catalog.mpc.edu/programs-study/computer-security-information-systems/computer-networking-security-coc/"
+  },
+  "45241": {
+   "sha256": "623bb9d8155b60a749b5dec3309dc6d627f615f691d97ba8b55ef3771ce9233c",
+   "url": "https://catalog.mpc.edu/programs-study/computer-security-information-systems/computer-networking-coc/"
+  },
+  "45242": {
+   "sha256": "c766d77cee1f407ffed1bdc1d9b5909cb571bb1a24ad20d0239be8c590385c73",
+   "url": "https://catalog.mpc.edu/programs-study/computer-security-information-systems/advanced-it-networking-security-coc/"
+  },
+  "45243": {
+   "sha256": "24cf13d09f62dfec48c5fdb3caf1f75c53bbb1d793e1ec0079c62f6f2fc964f2",
+   "url": "https://catalog.mpc.edu/programs-study/computer-security-information-systems/intermediate-it-networking-security-coc/"
+  },
+  "45254": {
+   "sha256": "ca6db60f05f884ef6f4d940f3f80c6412c78170bec3a822f3c535ec93dae2132",
+   "url": "https://catalog.mpc.edu/programs-study/computer-security-information-systems/microsoft-operating-systems-skills-coc/"
+  },
+  "45264": {
+   "sha256": "b78d679f9e9111cce354d6f104a8c580b1885ca908e192960e3af18240028192",
+   "url": "https://catalog.mpc.edu/programs-study/business/business-entrepreneurship-coc/"
+  },
+  "45265": {
+   "sha256": "95155bb5c63c050dccaf19794f65f6d9bc75eb9071bd1129b91aa0418a27f12d",
+   "url": "https://catalog.mpc.edu/programs-study/hospitality-culinary-arts/culinary-entrepreneurship-coc/"
+  },
+  "45266": {
+   "sha256": "9c1402cd4d8bb4c7d0bed580053cc4963d2a0b7f98f9890071fefc62c6584e68",
+   "url": "https://catalog.mpc.edu/programs-study/hospitality-culinary-arts/wine-professional-level-i-coc/"
+  },
+  "45271": {
+   "sha256": "f766009b14ac62f827ce54c85ea5b3e7e1c7c4a554e70800bc0d68a154626809",
+   "url": "https://catalog.mpc.edu/programs-study/work-experience/workforce-skills-coc/"
+  },
+  "45273": {
+   "sha256": "0d3d8b0c64ec368b6f24efa2de2e262754ebf3c31fabd3e26e4dea5ab20f5b4b",
+   "url": "https://catalog.mpc.edu/programs-study/business-skills/microsoft-office-specialist-coc/"
+  },
+  "45481": {
+   "sha256": "d90052da9d07a4a7e655251e5921e3b93dd2583c698f51ce3d24bb6fe0f7a365",
+   "url": "https://catalog.mpc.edu/programs-study/computer-security-information-systems/fundamental-it-networking-security-coa/"
+  },
+  "45482": {
+   "sha256": "6c1971986511ddb387abcbbf1d3ac370746e03149d7bc56e11af6f6cd7dbd308",
+   "url": "https://catalog.mpc.edu/programs-study/administration-justice/modern-policing-as/"
+  },
+  "45483": {
+   "sha256": "581ee8c120663281d3c3e8d092327b337a88d9f1e00ac33dcbe8deec487af907",
+   "url": "https://catalog.mpc.edu/programs-study/business/business-administration-2-coa/"
+  },
+  "45485": {
+   "sha256": "88b06759988db1699ab47024c4c5de2a2692b2d7b9dc4c849f77a56eccfb2a74",
+   "url": "https://catalog.mpc.edu/programs-study/computer-security-information-systems/intermediate-it-networking-security-coa/"
+  },
+  "45623": {
+   "sha256": "0eeda1188bee7988cedf22553eecf76744c6f32368265a708f7d94ab6bc20de6",
+   "url": "https://catalog.mpc.edu/programs-study/business/business-fundamentals-coa/"
+  },
+  "45635": {
+   "sha256": "bebe55daf3b737f6f55c9aee8077ecb12cd3d82d65a8c9e815a3cc1d0d1bee37",
+   "url": "https://catalog.mpc.edu/programs-study/work-experience/workforce-essentials-coa/"
+  },
+  "45636": {
+   "sha256": "32a2a75094bd55c8579649e830e02953e3cc0923fbe1a5345b9f56d6438cb013",
+   "url": "https://catalog.mpc.edu/programs-study/computer-security-information-systems/advanced-it-networking-security-coa/"
+  },
+  "46162": {
+   "sha256": "32aa140b9399ca754ee9bb88c24ff04409d0c4e729de4a9bd31036e63c14523c",
+   "url": "https://catalog.mpc.edu/programs-study/political-science/global-competency-coa/"
+  },
+  "46298": {
+   "sha256": "82cac01e66588eade4f3bb661c6d6bd339971e6dfe739c36cf8be0065f7b9533",
+   "url": "https://catalog.mpc.edu/programs-study/computer-science/applied-ai-coa/"
+  },
+  "46309": {
+   "sha256": "bf230b914739fd03df99b3b82f4255da5d713862dd08cda49cd94277e2fda8b9",
+   "url": "https://catalog.mpc.edu/programs-study/anthropology/archaeology-fieldwork-coa/"
+  },
+  "46393": {
+   "sha256": "cf2a1943e2b5c9b0c0d3b9370181a98cc25b669d7d92e8bcea02e9d9a85eb4c7",
+   "url": "https://catalog.mpc.edu/programs-study/english-second-language/american-english-pronounciation-coc/"
+  },
+  "46570": {
+   "sha256": "2663eb1d66c76976ca15a3ca48843e922a79e9189f560f7e9933cdbfe33d24d9",
+   "url": "https://catalog.mpc.edu/programs-study/work-experience/public-service-civic-engagement-coa/"
+  },
+  "46571": {
+   "sha256": "22ebb3108d987d55a205a59f29981cc9afa019790b04b538da544d5e048f5a5c",
+   "url": "https://catalog.mpc.edu/programs-study/work-experience/workforce-skills-coa/"
+  }
+ },
+ "run": "47643034868"
 }

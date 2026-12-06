@@ -2,19 +2,78 @@
  "college": "Monterey Peninsula College",
  "programs": 206,
  "with_closed_list": 205,
- "found": 205,
+ "found": 204,
  "extracted": 205,
- "errors": 3,
- "passed_machine_checks": 184,
+ "errors": 0,
+ "passed_machine_checks": 188,
  "failed": {
   "coverage": 5,
   "invented": 0,
-  "arithmetic": 14,
+  "arithmetic": 13,
   "repeated": 2,
   "outcomes": 1
  },
- "cost_usd": 13.48,
- "cost_per_program": 0.0658,
- "not_found": [],
- "run": "42195216637"
+ "cost_usd_run": 0.2,
+ "cost_usd_filed": 13.68,
+ "cost_per_program": 0.0667,
+ "extract_calls": 3,
+ "extract_failed": [],
+ "not_found": [
+  {
+   "control_number": "40936",
+   "title": "Business - Entry Level Office Worker",
+   "award": "Noncredit program",
+   "near_miss": {
+    "url": "https://catalog.mpc.edu/programs-study/business-skills/microsoft-office-specialist-coc/",
+    "label": {
+     "award": 1,
+     "title": 0.5
+    },
+    "field": "innerText",
+    "coverage": 1.0,
+    "body": 1.0,
+    "content": 1.0,
+    "net": 4,
+    "listed": 4,
+    "why": "a candidate, lost to a program the page names more fully",
+    "error": null,
+    "chars": {
+     "body": 4881,
+     "content": 45308,
+     "tabs": 933
+    },
+    "tab_panels": [
+     [
+      "Program Map",
+      914
+     ],
+     [
+      "Career Information",
+      805
+     ],
+     [
+      "Print Options",
+      502
+     ]
+    ],
+    "page_checks": true
+   },
+   "status": "Active"
+  }
+ ],
+ "run": "47643034868",
+ "kept_no_read": [
+  {
+   "control_number": "40936",
+   "title": "Business - Entry Level Office Worker",
+   "award": "Noncredit program",
+   "method": "not_found",
+   "status": "Active",
+   "why": "a candidate, lost to a program the page names more fully",
+   "lost_pages": [],
+   "passing": false,
+   "filed_source_url": "https://catalog.mpc.edu/programs-study/business-skills/",
+   "filed_run": "38675240344"
+  }
+ ]
 }
