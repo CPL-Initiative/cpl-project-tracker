@@ -314,3 +314,106 @@ Mode: single (0 programs due, 0 found pages, 1 outline load owed, 1 outline host
 | Foothill College | 22 | 20 | 109276–109297 |
 
 The receipts are on `cor-wave-receipts/w1-47534698743` (commit `fa258735`), `kb/receipts/course_outcomes_grok_<slug>_47534698743.json`, each with its undo line; that branch needs its receipts-only PR. The live SELECT, `select college, count(*) from public.course_outcomes where id between 104411 and 109297 group by college`, returned the six counts above. The remainder courses are hunt rows (#4225, #4227).
+
+## Night run (S776n), 2026-12-06
+
+The CPL queue routine's 06:12Z firing. A day session worked after handoff 777 (#4228 to #4235, the last merge at
+22:30Z on 2026-12-05) and was no longer live, and no numbered handoff followed, so this run is S776n: no moniker, no
+new handoff. S777 still opens with the line above. A later firing tonight adds a subsection here.
+
+**The queue lock was stale.** The 13:12Z firing of 2026-12-05 never released `claude/queue-lock` (name
+`S777n 2026-12-05T13:12Z`); this firing took it over 17 hours later under the name `S776n 2026-12-06T06:12Z` and
+released it at the end. That firing's PR, #4224, read `dirty` and its one finding is settled (#4223 merged, #4226
+fixed the wave's two causes, load run 47534698743 inserted 4,887 rows), so #4224 is closed with a pointer and its row
+`hunt-courses-cor-wave-w1-not-landed` is not added. Its record, in short: one session, nothing loaded, #4223 found
+cleared and unable to land; cost about $6, 13:12 to 14:05 UTC. COBIx's note 1 on #4224 (the `_edits` sentence) is
+carried out in this PR.
+
+**`main` was red at the start: three failures, one cleared by a run and two by #4240.** The scheduled `test` of 2026-12-05T23:27Z failed
+on `tests/credential_catalog_issuer_key_test.py`: five titles the Dec 5 rename apply (`016ce5b9`, 22:35Z) wrote to
+`kb/credentials.json` had not reached `credential_reference_data.js`, because no dashboard run followed the apply
+(*United States History Since 1865*, *Certified SolidWorks Associate (CSWA)* and three more). The night's dashboard
+dispatch (run 47616895927, the first firing's step 2) rebuilt the file at `0790fbd5`; the test passes on that commit
+(19 of 19, run here). **For the day session:** an apply through `cred-rename-apply.yml` needs its
+`daily-dashboard.yml` dispatch in the same sitting, or the next scheduled `test` reads red.
+The same dashboard commit then showed two more (run 47617900870), both from Dec 5 and 6 data: `issuer_tags.test.js`
+(the CER classifier filed three credentials under *California Department of Insurance (CDI)* and *Financial Industry
+Regulatory Authority (FINRA)*, which had no tag entry) and `tests/exhibit_common_titles_plan_test.py` (the Dec 5 delta
+capitalized a Dec 4 final title, *Investigative report writing for public safety personnel*, so the rebuilt
+side-by-side held 0 under the old one). **#4240 (`fixes-main`)** adds the two entries and reads each final title
+through the applied renames; both tests, the review build test (141 of 141) and `check_generated.sh` pass here.
+
+**Mode: one session.** Work due at the start: 0 programs due for a read or reread that the lane names without a
+reader change, 0 found pages, the lookup's colleges not counted, 1 outline host ready for a full read (Reedley, 722
+pages), 1 preparation run (Santiago Canyon's eLumen guest trial), 28 hunt rows at or past their recheck date, 1 open
+PR. No two lanes had 25 programs due. Reedley's 722 pages pass the provisional 400-page mark, but an outline read is
+one runner dispatch and needs no worker, so the run stayed one session.
+
+**Reedley's full outline read is running:** run 47617130972 on `claude/slo-reedley` (draft PR #4238), 722 pages in 2
+parts, one at a time, about 40 minutes each. **For the next firing:** this run is left behind on purpose
+(`d-orphan-run-is-not-a-live-session-s768n`: it does not make a session live). When both parts are filed, pull the
+branch, run `python3 tests/course_outcomes_objectives_standing_test.py`, push `kb/course_outcomes/.load` as the helper
+prints it, and merge on a passing `test` once the receipt is on the branch.
+
+**Santiago Canyon's own outlines answer the eLumen guest road.** #4239 adds the tenant `sccollege` to
+`GUEST_TENANTS`. Trial 47617658150 (tonight's one preparation run) signed in as the guest, listed 108 departments and
+read 12 of 12 courses: all 12 print SLOs (2 to 4) and objectives (7 to 20). 7 match a loaded record by control number;
+the other 5 (ABE 010, ABE 011, ACCT 135, ACCT 136, ACCT 209) carry `no_code_match` at confidence 30. COBIx asked
+whether those 5 are a format mismatch: they are not. Each has a control number in the repo's COCI files, and no loaded
+Santiago Canyon program record names the code (ACCT 101, ABE 009 and ACCT 035, which matched, are named in 18, 3 and 2
+record files). COBIx cleared both heads (`7d0c654e`, then `e4d847d8` with the trial's files). The runner's commit
+started no `test`, and `test` on `7d0c654e` failed only on the title test `main` had red, so the next real change
+rides on the PR, as `branch_policy` says for a head with no checks: `41c227d7` rewrites the college's hunt row with
+the readout. **Next nightly:** the full guest read (`road=guest`, `mode=full`, `tenants=sccollege`) once #4239 is
+merged, then its load.
+
+**The Commons' live counts are a day stale, and why.** The census's scheduled run 47582522701 (2026-12-05T23:27Z)
+logged "the Commons live counts were not read (upstream 5xx (HTTP 500))" and kept the block read at
+2026-12-05T00:11Z. That block predates the Riverside district load (1,563 rows) and COR wave 1 (4,887 rows), so the
+outline queue still shows Mt. San Jacinto, Cerro Coso and Lassen at 0 and the Riverside district's gap unchanged.
+This firing dispatched the census again on `main` (run 47618060291); it read the counts at 06:30Z and `main`
+rebuilt the Commons data (`7a4dad37`). **The Riverside district's gap is 137, the figure expected:** Norco 24 (1,056
+of 1,080), Moreno Valley 36 (956 of 992), Riverside City 77 (1,021 of 1,098); those are
+`hunt-courses-rccd-renamed-subject-codes` (recheck 2026-12-08). Wave 1's colleges now read Mt. San Jacinto 317 left,
+College of the Desert 130, Cerro Coso 88, Lassen 41, Evergreen Valley 13. A green census run does not mean the live
+counts were read: check `live.read_at` (`f-commons-live-counts-http-500-kept-old-block-s776n`).
+
+**Not reached this firing** (each keeps its hunt row and its date; a later firing tonight takes them oldest first):
+the 25 other hunt rows at or past their recheck date (Saddleback's unlanded capture, Foothill's 404 pages, Long Beach
+City's two COR wave rows, the five wave 1 not-in-index rows, the nine item 1 rows of 2026-12-05, Santa Monica's PDF,
+Imperial Valley, the census wave, Santa Barbara City, rule W, the Exhibits-tab rule request, the two Subjects rows
+that are Sam's), the lookup-takes-the-pin PR (recheck 2026-12-08), rereads by district, steps 6 to 10, and items 1b
+and 3 to 7 above.
+
+| Hunt row | What changed | Owner | Recheck |
+|---|---|---|---|
+| `hunt-courses-reedley-index-run` (rewritten) | The full read is running (47617130972, #4238); the next step is its load | The CPL queue (nightly) | 2026-12-06 |
+| `hunt-courses-santiago-canyon-outline-host` (rewritten, in #4239) | The guest trial read 12 of 12 with SLOs; the full read is the next nightly's | The CPL queue (nightly) | 2026-12-07 |
+| `hunt-courses-rccd-gap-after-two-complete-reads` (rewritten) | The recount is done (137 left); it stays for the load's conflict-test follow-up alone | Sky | 2026-12-13 |
+
+**Counts (live, 06:16Z):** `program_requirement_records` 19,267 (not moved); `course_outcomes` 96,643 (not moved
+this firing; up 4,887 since the 12:20Z read of 2026-12-05, COR wave 1).
+
+**Open PRs at the end of this firing, and what each waits on:**
+
+- **#4240 (`fixes-main`, head `cb0ffd47`):** its full `test` was running at 07:00Z. Once it passes and COBIx clears
+  the head, the merge workflow takes it. Until it merges, every full-mode `test` reads `main`'s two reds.
+- **#4239 (Santiago Canyon's tenant and trial, head `41c227d7`, cleared by COBIx at 06:44Z):** a draft. It touches a
+  workflow file, so its `test` runs in full mode and reads `main`'s reds. **For the next firing:** after #4240 merges,
+  the PR needs one `test` against the fixed `main`; a rerun reuses the old merge commit, so that takes one merge of
+  `main` into the branch, pushed once (a status-only change, which carries COBIx's clear). Then mark it ready and
+  post the Ready line.
+- **#4238 (Reedley's full read):** a draft until the read and the load are filed.
+- **This section's PR:** docs and two hunt rows.
+
+**Light checkpoint.** Done: the docs lint, this section, three `cpl_memory` rows (`m-collection-s776n-4`,
+`p-rename-apply-needs-dashboard-run-same-sitting-s776n`, `f-commons-live-counts-http-500-kept-old-block-s776n`), the
+hunt rows, the vault note (CPLBrain #922, merged). Skipped: lane files (no lane's state changed: the reads' state is
+in the hunt rows and memory, and the harvest lane is over its size), INDEX, the To-Do feed, lessons. Not written: the
+13:12Z firing's `f-cor-wave-w1-blocked-by-status-file-and-load-order-s776n`, since #4226 fixed both causes and
+handoff 777's *COR wave 1 load* section records them.
+
+**Let go.** This firing held no PR subscription, check-in or artifact watch. The queue lock is released. Run
+47617130972 (Reedley) is left running for the next firing.
+
+Mode: single (0 programs due, 0 found pages, 1 outline host read, 1 preparation run, 28 hunt rows due, 1 open PR). Serving model: not measured: no get_session; configured: Fable 5.2, medium. Cost: ~$12 + $0 paid reads; 06:12-07:25 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: #4240 @ cb0ffd4710bbbdce814c600103d1a756098b868e; #4239 @ 41c227d76b98ae4ffb37442abba0e319a32d47b2 (cleared; its `test` waits on #4240); this section's PR. Hunt rows added: 0 (3 rewritten).
