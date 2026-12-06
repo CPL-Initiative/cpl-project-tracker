@@ -1,0 +1,1373 @@
+{
+ "mode": "preview",
+ "at": "2026-12-06T16-34-36Z",
+ "run_id": "47673513709",
+ "cohort": "exhibit-subject-corrections-s776@bot",
+ "filing": "corrections_2026-12-06",
+ "ruling": "Sam approved the Exhibits subject corrections filing on 2026-12-06 at 7:33 AM PT (\"ok as built\"); it corrects the live Dec 5 subjects load, one guarded UPDATE per title, written only while the live subj_override equals current_code; Sam ruled on every row, so it overwrites a person's save",
+ "csv": "kb/reference/exhibits_production_2026-12-06/subject_corrections.csv",
+ "corrects": "saved_2026-12-06T14-47-52Z.json",
+ "held_not_in_file": [
+  "AP Seminar",
+  "Blueprint Reading 1",
+  "CLEP Introductory Business Law",
+  "CLEP Natural Sciences",
+  "Emergency Medical Technician",
+  "Engineering Design Graphics",
+  "Residential Electrician Journeyman Certificate"
+ ],
+ "ops": [
+  {
+   "title": "IB Language A: Language and Literature HL (Non-English)",
+   "group_ids": [
+    "G1414"
+   ],
+   "current_code": "COMM",
+   "code": "FLNG",
+   "source": "corrections_2026-12-06",
+   "subj_source": "Sam, Exhibits subject corrections Dec 6, 2026",
+   "live_source": "Exhibits 60+",
+   "overwrites_person_save": "no",
+   "action": "update",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::IB Language A: Language and Literature HL (Non-English)",
+     "field": "subj_override",
+     "value": "FLNG",
+     "reviewer_email": "exhibit-subject-corrections-s776@bot",
+     "action": "update",
+     "before": {
+      "value": "COMM",
+      "reviewed_at": "2026-12-05T16:05:38.239815+00:00",
+      "reviewer_email": "exhibit-common-subjects-s776@bot",
+      "reviewer_label": "exhibit-common-subjects-s776@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::IB Language A: Language and Literature HL (Non-English)",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 6, 2026",
+     "reviewer_email": "exhibit-subject-corrections-s776@bot",
+     "action": "update",
+     "before": {
+      "value": "Exhibits guess at 60+",
+      "reviewed_at": "2026-12-05T16:05:38.239815+00:00",
+      "reviewer_email": "exhibit-common-subjects-s776@bot",
+      "reviewer_label": "exhibit-common-subjects-s776@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "IB Language A: Literature HL",
+   "group_ids": [
+    "G1415"
+   ],
+   "current_code": "COMM",
+   "code": "ENGL",
+   "source": "corrections_2026-12-06",
+   "subj_source": "Sam, Exhibits subject corrections Dec 6, 2026",
+   "live_source": "Exhibits 60+",
+   "overwrites_person_save": "no",
+   "action": "update",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::IB Language A: Literature HL",
+     "field": "subj_override",
+     "value": "ENGL",
+     "reviewer_email": "exhibit-subject-corrections-s776@bot",
+     "action": "update",
+     "before": {
+      "value": "COMM",
+      "reviewed_at": "2026-12-05T16:05:38.239815+00:00",
+      "reviewer_email": "exhibit-common-subjects-s776@bot",
+      "reviewer_label": "exhibit-common-subjects-s776@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::IB Language A: Literature HL",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 6, 2026",
+     "reviewer_email": "exhibit-subject-corrections-s776@bot",
+     "action": "update",
+     "before": {
+      "value": "Exhibits guess at 60+",
+      "reviewed_at": "2026-12-05T16:05:38.239815+00:00",
+      "reviewer_email": "exhibit-common-subjects-s776@bot",
+      "reviewer_label": "exhibit-common-subjects-s776@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "IB Language B HL",
+   "group_ids": [
+    "G1417"
+   ],
+   "current_code": "COMM",
+   "code": "FLNG",
+   "source": "corrections_2026-12-06",
+   "subj_source": "Sam, Exhibits subject corrections Dec 6, 2026",
+   "live_source": "Exhibits 60+",
+   "overwrites_person_save": "no",
+   "action": "update",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::IB Language B HL",
+     "field": "subj_override",
+     "value": "FLNG",
+     "reviewer_email": "exhibit-subject-corrections-s776@bot",
+     "action": "update",
+     "before": {
+      "value": "COMM",
+      "reviewed_at": "2026-12-05T16:05:38.239815+00:00",
+      "reviewer_email": "exhibit-common-subjects-s776@bot",
+      "reviewer_label": "exhibit-common-subjects-s776@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::IB Language B HL",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 6, 2026",
+     "reviewer_email": "exhibit-subject-corrections-s776@bot",
+     "action": "update",
+     "before": {
+      "value": "Exhibits guess at 60+",
+      "reviewed_at": "2026-12-05T16:05:38.239815+00:00",
+      "reviewer_email": "exhibit-common-subjects-s776@bot",
+      "reviewer_label": "exhibit-common-subjects-s776@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "CLEP Social Sciences and History",
+   "group_ids": [
+    "G0667"
+   ],
+   "current_code": "ANTH",
+   "code": "SOCS",
+   "source": "corrections_2026-12-06",
+   "subj_source": "Sam, Exhibits subject corrections Dec 6, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "action": "update",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::CLEP Social Sciences and History",
+     "field": "subj_override",
+     "value": "SOCS",
+     "reviewer_email": "exhibit-subject-corrections-s776@bot",
+     "action": "update",
+     "before": {
+      "value": "ANTH",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::CLEP Social Sciences and History",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 6, 2026",
+     "reviewer_email": "exhibit-subject-corrections-s776@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Descriptive Geometry",
+   "group_ids": [
+    "G0858"
+   ],
+   "current_code": "CRIM",
+   "code": "DRAF",
+   "source": "corrections_2026-12-06",
+   "subj_source": "Sam, Exhibits subject corrections Dec 6, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "action": "update",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Descriptive Geometry",
+     "field": "subj_override",
+     "value": "DRAF",
+     "reviewer_email": "exhibit-subject-corrections-s776@bot",
+     "action": "update",
+     "before": {
+      "value": "CRIM",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Descriptive Geometry",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 6, 2026",
+     "reviewer_email": "exhibit-subject-corrections-s776@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Drafting",
+   "group_ids": [
+    "G0909"
+   ],
+   "current_code": "THTR",
+   "code": "DRAF",
+   "source": "corrections_2026-12-06",
+   "subj_source": "Sam, Exhibits subject corrections Dec 6, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "action": "update",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Drafting",
+     "field": "subj_override",
+     "value": "DRAF",
+     "reviewer_email": "exhibit-subject-corrections-s776@bot",
+     "action": "update",
+     "before": {
+      "value": "THTR",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Drafting",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 6, 2026",
+     "reviewer_email": "exhibit-subject-corrections-s776@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "DSST Environmental Science",
+   "group_ids": [
+    "G0926"
+   ],
+   "current_code": "HORT",
+   "code": "BIOL",
+   "source": "corrections_2026-12-06",
+   "subj_source": "Sam, Exhibits subject corrections Dec 6, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "action": "update",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::DSST Environmental Science",
+     "field": "subj_override",
+     "value": "BIOL",
+     "reviewer_email": "exhibit-subject-corrections-s776@bot",
+     "action": "update",
+     "before": {
+      "value": "HORT",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::DSST Environmental Science",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 6, 2026",
+     "reviewer_email": "exhibit-subject-corrections-s776@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Fundamentals of Computer-Aided Drafting",
+   "group_ids": [
+    "G1264"
+   ],
+   "current_code": "CRIM",
+   "code": "DRAF",
+   "source": "corrections_2026-12-06",
+   "subj_source": "Sam, Exhibits subject corrections Dec 6, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "action": "update",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Fundamentals of Computer-Aided Drafting",
+     "field": "subj_override",
+     "value": "DRAF",
+     "reviewer_email": "exhibit-subject-corrections-s776@bot",
+     "action": "update",
+     "before": {
+      "value": "CRIM",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Fundamentals of Computer-Aided Drafting",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 6, 2026",
+     "reviewer_email": "exhibit-subject-corrections-s776@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "I-CAR Platinum Certification (Structural, Non-Structural, Refinish, Estimating)",
+   "group_ids": [
+    "G1400"
+   ],
+   "current_code": "AUTO",
+   "code": "AUTB",
+   "source": "corrections_2026-12-06",
+   "subj_source": "Sam, Exhibits subject corrections Dec 6, 2026",
+   "live_source": "Sam",
+   "overwrites_person_save": "yes",
+   "action": "update",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::I-CAR Platinum Certification (Structural, Non-Structural, Refinish, Estimating)",
+     "field": "subj_override",
+     "value": "AUTB",
+     "reviewer_email": "exhibit-subject-corrections-s776@bot",
+     "action": "update",
+     "before": {
+      "value": "AUTO",
+      "reviewed_at": "2026-12-05T16:05:38.239815+00:00",
+      "reviewer_email": "exhibit-common-subjects-s776@bot",
+      "reviewer_label": "exhibit-common-subjects-s776@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::I-CAR Platinum Certification (Structural, Non-Structural, Refinish, Estimating)",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 6, 2026",
+     "reviewer_email": "exhibit-subject-corrections-s776@bot",
+     "action": "update",
+     "before": {
+      "value": "Sam, Exhibits production filing Dec 4, 2026",
+      "reviewed_at": "2026-12-05T16:05:38.239815+00:00",
+      "reviewer_email": "exhibit-common-subjects-s776@bot",
+      "reviewer_label": "exhibit-common-subjects-s776@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Mathematics Preparation",
+   "group_ids": [
+    "G1849"
+   ],
+   "current_code": "BSOT",
+   "code": "MATH",
+   "source": "corrections_2026-12-06",
+   "subj_source": "Sam, Exhibits subject corrections Dec 6, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "action": "update",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Mathematics Preparation",
+     "field": "subj_override",
+     "value": "MATH",
+     "reviewer_email": "exhibit-subject-corrections-s776@bot",
+     "action": "update",
+     "before": {
+      "value": "BSOT",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Mathematics Preparation",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 6, 2026",
+     "reviewer_email": "exhibit-subject-corrections-s776@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Sheet Metal Air Conditioning Specialist Career Certificate",
+   "group_ids": [
+    "G2361"
+   ],
+   "current_code": "AUTB",
+   "code": "HVAC",
+   "source": "corrections_2026-12-06",
+   "subj_source": "Sam, Exhibits subject corrections Dec 6, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "action": "update",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Air Conditioning Specialist Career Certificate",
+     "field": "subj_override",
+     "value": "HVAC",
+     "reviewer_email": "exhibit-subject-corrections-s776@bot",
+     "action": "update",
+     "before": {
+      "value": "AUTB",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Air Conditioning Specialist Career Certificate",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 6, 2026",
+     "reviewer_email": "exhibit-subject-corrections-s776@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Technical Drafting 1",
+   "group_ids": [
+    "G2477"
+   ],
+   "current_code": "THTR",
+   "code": "DRAF",
+   "source": "corrections_2026-12-06",
+   "subj_source": "Sam, Exhibits subject corrections Dec 6, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "action": "update",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Technical Drafting 1",
+     "field": "subj_override",
+     "value": "DRAF",
+     "reviewer_email": "exhibit-subject-corrections-s776@bot",
+     "action": "update",
+     "before": {
+      "value": "THTR",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Technical Drafting 1",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 6, 2026",
+     "reviewer_email": "exhibit-subject-corrections-s776@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Applied Accounting",
+   "group_ids": [
+    "G0203"
+   ],
+   "current_code": "BUSI",
+   "code": "ACCT",
+   "source": "corrections_2026-12-06",
+   "subj_source": "Sam, Exhibits subject corrections Dec 6, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "action": "update",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Applied Accounting",
+     "field": "subj_override",
+     "value": "ACCT",
+     "reviewer_email": "exhibit-subject-corrections-s776@bot",
+     "action": "update",
+     "before": {
+      "value": "BUSI",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Applied Accounting",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 6, 2026",
+     "reviewer_email": "exhibit-subject-corrections-s776@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Bookkeeping-Accounting",
+   "group_ids": [
+    "G0457"
+   ],
+   "current_code": "BUSI",
+   "code": "ACCT",
+   "source": "corrections_2026-12-06",
+   "subj_source": "Sam, Exhibits subject corrections Dec 6, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "action": "update",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Bookkeeping-Accounting",
+     "field": "subj_override",
+     "value": "ACCT",
+     "reviewer_email": "exhibit-subject-corrections-s776@bot",
+     "action": "update",
+     "before": {
+      "value": "BUSI",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Bookkeeping-Accounting",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 6, 2026",
+     "reviewer_email": "exhibit-subject-corrections-s776@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "California Certified Public Accountant (CPA) License",
+   "group_ids": [
+    "G0511"
+   ],
+   "current_code": "BUSI",
+   "code": "ACCT",
+   "source": "corrections_2026-12-06",
+   "subj_source": "Sam, Exhibits subject corrections Dec 6, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "action": "update",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::California Certified Public Accountant (CPA) License",
+     "field": "subj_override",
+     "value": "ACCT",
+     "reviewer_email": "exhibit-subject-corrections-s776@bot",
+     "action": "update",
+     "before": {
+      "value": "BUSI",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::California Certified Public Accountant (CPA) License",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 6, 2026",
+     "reviewer_email": "exhibit-subject-corrections-s776@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Introduction to Managerial Accounting",
+   "group_ids": [
+    "G1612"
+   ],
+   "current_code": "BUSI",
+   "code": "ACCT",
+   "source": "corrections_2026-12-06",
+   "subj_source": "Sam, Exhibits subject corrections Dec 6, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "action": "update",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Introduction to Managerial Accounting",
+     "field": "subj_override",
+     "value": "ACCT",
+     "reviewer_email": "exhibit-subject-corrections-s776@bot",
+     "action": "update",
+     "before": {
+      "value": "BUSI",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Introduction to Managerial Accounting",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 6, 2026",
+     "reviewer_email": "exhibit-subject-corrections-s776@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "QuickBooks Accounting",
+   "group_ids": [
+    "G2269"
+   ],
+   "current_code": "BUSI",
+   "code": "ACCT",
+   "source": "corrections_2026-12-06",
+   "subj_source": "Sam, Exhibits subject corrections Dec 6, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "action": "update",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::QuickBooks Accounting",
+     "field": "subj_override",
+     "value": "ACCT",
+     "reviewer_email": "exhibit-subject-corrections-s776@bot",
+     "action": "update",
+     "before": {
+      "value": "BUSI",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::QuickBooks Accounting",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 6, 2026",
+     "reviewer_email": "exhibit-subject-corrections-s776@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Apprenticeship Boatworks 101 Yacht Craftsmanship Lab",
+   "group_ids": [
+    "G0214"
+   ],
+   "current_code": "INDT",
+   "code": "SHPB",
+   "source": "corrections_2026-12-06",
+   "subj_source": "Sam, Exhibits subject corrections Dec 6, 2026",
+   "live_source": "Sam (accepted Exhibits guess)",
+   "overwrites_person_save": "yes",
+   "action": "update",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Apprenticeship Boatworks 101 Yacht Craftsmanship Lab",
+     "field": "subj_override",
+     "value": "SHPB",
+     "reviewer_email": "exhibit-subject-corrections-s776@bot",
+     "action": "update",
+     "before": {
+      "value": "INDT",
+      "reviewed_at": "2026-12-06T14:47:52.743652+00:00",
+      "reviewer_email": "exhibit-common-subjects-s776@bot",
+      "reviewer_label": "exhibit-common-subjects-s776@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Apprenticeship Boatworks 101 Yacht Craftsmanship Lab",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 6, 2026",
+     "reviewer_email": "exhibit-subject-corrections-s776@bot",
+     "action": "update",
+     "before": {
+      "value": "Sam accepted an Exhibits guess, Exhibits production filing Dec 5, 2026",
+      "reviewed_at": "2026-12-06T14:47:52.743652+00:00",
+      "reviewer_email": "exhibit-common-subjects-s776@bot",
+      "reviewer_label": "exhibit-common-subjects-s776@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Apprenticeship Boatworks 101 Yacht Electrical Systems",
+   "group_ids": [
+    "G0215"
+   ],
+   "current_code": "INDT",
+   "code": "SHPB",
+   "source": "corrections_2026-12-06",
+   "subj_source": "Sam, Exhibits subject corrections Dec 6, 2026",
+   "live_source": "Sam (accepted Exhibits guess)",
+   "overwrites_person_save": "yes",
+   "action": "update",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Apprenticeship Boatworks 101 Yacht Electrical Systems",
+     "field": "subj_override",
+     "value": "SHPB",
+     "reviewer_email": "exhibit-subject-corrections-s776@bot",
+     "action": "update",
+     "before": {
+      "value": "INDT",
+      "reviewed_at": "2026-12-06T14:47:52.743652+00:00",
+      "reviewer_email": "exhibit-common-subjects-s776@bot",
+      "reviewer_label": "exhibit-common-subjects-s776@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Apprenticeship Boatworks 101 Yacht Electrical Systems",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 6, 2026",
+     "reviewer_email": "exhibit-subject-corrections-s776@bot",
+     "action": "update",
+     "before": {
+      "value": "Sam accepted an Exhibits guess, Exhibits production filing Dec 5, 2026",
+      "reviewed_at": "2026-12-06T14:47:52.743652+00:00",
+      "reviewer_email": "exhibit-common-subjects-s776@bot",
+      "reviewer_label": "exhibit-common-subjects-s776@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Apprenticeship Boatworks 101 Yacht Propulsion Systems",
+   "group_ids": [
+    "G0216"
+   ],
+   "current_code": "INDT",
+   "code": "SHPB",
+   "source": "corrections_2026-12-06",
+   "subj_source": "Sam, Exhibits subject corrections Dec 6, 2026",
+   "live_source": "Exhibits 60+",
+   "overwrites_person_save": "no",
+   "action": "update",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Apprenticeship Boatworks 101 Yacht Propulsion Systems",
+     "field": "subj_override",
+     "value": "SHPB",
+     "reviewer_email": "exhibit-subject-corrections-s776@bot",
+     "action": "update",
+     "before": {
+      "value": "INDT",
+      "reviewed_at": "2026-12-05T16:05:38.239815+00:00",
+      "reviewer_email": "exhibit-common-subjects-s776@bot",
+      "reviewer_label": "exhibit-common-subjects-s776@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Apprenticeship Boatworks 101 Yacht Propulsion Systems",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 6, 2026",
+     "reviewer_email": "exhibit-subject-corrections-s776@bot",
+     "action": "update",
+     "before": {
+      "value": "Exhibits guess at 60+",
+      "reviewed_at": "2026-12-05T16:05:38.239815+00:00",
+      "reviewer_email": "exhibit-common-subjects-s776@bot",
+      "reviewer_label": "exhibit-common-subjects-s776@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "DSST Introduction to World Religions",
+   "group_ids": [
+    "G0940"
+   ],
+   "current_code": "PHIL",
+   "code": "RLST",
+   "source": "corrections_2026-12-06",
+   "subj_source": "Sam, Exhibits subject corrections Dec 6, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "action": "update",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::DSST Introduction to World Religions",
+     "field": "subj_override",
+     "value": "RLST",
+     "reviewer_email": "exhibit-subject-corrections-s776@bot",
+     "action": "update",
+     "before": {
+      "value": "PHIL",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::DSST Introduction to World Religions",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 6, 2026",
+     "reviewer_email": "exhibit-subject-corrections-s776@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "DSST Substance Abuse",
+   "group_ids": [
+    "G0954"
+   ],
+   "current_code": "CNMH",
+   "code": "ADDS",
+   "source": "corrections_2026-12-06",
+   "subj_source": "Sam, Exhibits subject corrections Dec 6, 2026",
+   "live_source": "Sam",
+   "overwrites_person_save": "yes",
+   "action": "update",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::DSST Substance Abuse",
+     "field": "subj_override",
+     "value": "ADDS",
+     "reviewer_email": "exhibit-subject-corrections-s776@bot",
+     "action": "update",
+     "before": {
+      "value": "CNMH",
+      "reviewed_at": "2026-12-06T14:47:52.743652+00:00",
+      "reviewer_email": "exhibit-common-subjects-s776@bot",
+      "reviewer_label": "exhibit-common-subjects-s776@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::DSST Substance Abuse",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 6, 2026",
+     "reviewer_email": "exhibit-subject-corrections-s776@bot",
+     "action": "update",
+     "before": {
+      "value": "Sam, Exhibits production filing Dec 5, 2026",
+      "reviewed_at": "2026-12-06T14:47:52.743652+00:00",
+      "reviewer_email": "exhibit-common-subjects-s776@bot",
+      "reviewer_label": "exhibit-common-subjects-s776@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "IB World Religions SL",
+   "group_ids": [
+    "G1426"
+   ],
+   "current_code": "PHIL",
+   "code": "RLST",
+   "source": "corrections_2026-12-06",
+   "subj_source": "Sam, Exhibits subject corrections Dec 6, 2026",
+   "live_source": "Exhibits 60+",
+   "overwrites_person_save": "no",
+   "action": "update",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::IB World Religions SL",
+     "field": "subj_override",
+     "value": "RLST",
+     "reviewer_email": "exhibit-subject-corrections-s776@bot",
+     "action": "update",
+     "before": {
+      "value": "PHIL",
+      "reviewed_at": "2026-12-05T16:05:38.239815+00:00",
+      "reviewer_email": "exhibit-common-subjects-s776@bot",
+      "reviewer_label": "exhibit-common-subjects-s776@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::IB World Religions SL",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 6, 2026",
+     "reviewer_email": "exhibit-subject-corrections-s776@bot",
+     "action": "update",
+     "before": {
+      "value": "Exhibits guess at 60+",
+      "reviewed_at": "2026-12-05T16:05:38.239815+00:00",
+      "reviewer_email": "exhibit-common-subjects-s776@bot",
+      "reviewer_label": "exhibit-common-subjects-s776@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "World Religions",
+   "group_ids": [
+    "G2671"
+   ],
+   "current_code": "PHIL",
+   "code": "RLST",
+   "source": "corrections_2026-12-06",
+   "subj_source": "Sam, Exhibits subject corrections Dec 6, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "action": "update",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::World Religions",
+     "field": "subj_override",
+     "value": "RLST",
+     "reviewer_email": "exhibit-subject-corrections-s776@bot",
+     "action": "update",
+     "before": {
+      "value": "PHIL",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::World Religions",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 6, 2026",
+     "reviewer_email": "exhibit-subject-corrections-s776@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  }
+ ],
+ "skipped": [
+  {
+   "title": "AP Computer Science Principles",
+   "expected": "COMM",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "AP Latin",
+   "expected": "COMM",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "CLEP American Government",
+   "expected": "COMM",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "CLEP American Literature",
+   "expected": "COMM",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "CLEP College Algebra",
+   "expected": "COMM",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "CLEP College Algebra-Trigonometry",
+   "expected": "COMM",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "CLEP English Literature",
+   "expected": "COMM",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "CLEP Financial Accounting",
+   "expected": "COMM",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "CLEP French Language",
+   "expected": "COMM",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "CLEP German Language",
+   "expected": "COMM",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "CLEP History of the United States 1",
+   "expected": "COMM",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "CLEP History of the United States 2",
+   "expected": "COMM",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "CLEP Humanities",
+   "expected": "COMM",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "CLEP Introduction to Educational Psychology",
+   "expected": "COMM",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "CLEP Precalculus",
+   "expected": "COMM",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "CLEP Spanish with Writing",
+   "expected": "COMM",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "CLEP Trigonometry",
+   "expected": "COMM",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "CLEP Western Civilization 1",
+   "expected": "COMM",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "CLEP Western Civilization 2",
+   "expected": "COMM",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "IB History HL",
+   "expected": "COMM",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "IB Language A1 HL",
+   "expected": "COMM",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "IB Language A1 HL (Non-English)",
+   "expected": "COMM",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "IB Language A2 HL",
+   "expected": "COMM",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "IB Language A2 HL (Non-English)",
+   "expected": "COMM",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "IB Language A: Literature HL (Non-English)",
+   "expected": "COMM",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "IB Mathematics HL",
+   "expected": "COMM",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "10-Key Data Entry",
+   "expected": "CBIT",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "Basic Computer Keyboarding",
+   "expected": "CULN",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "Basic Refrigeration and AC Lab",
+   "expected": "CDEV",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "Biology and Human Anatomy and Physiology Honors",
+   "expected": "BIOT",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "Biology, Human Anatomy and Physiology",
+   "expected": "BIOT",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "CAL-OSHA 30-Hour Construction Industry Training for Electrical and Electronics Technology",
+   "expected": "ELCT",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "Diesel Fuel Management Systems",
+   "expected": "MULT",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "General Electrician Certification",
+   "expected": "CNSM",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "General Electrician Certification: Solar",
+   "expected": "BIOL",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "IB Physics HL",
+   "expected": "BIOL",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "Introduction to Drone Pilot Training",
+   "expected": "MULT",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "Kern County Fire Department Employment",
+   "expected": "KINE",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "Office Keyboarding 1",
+   "expected": "MUSI",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "Plant Propagation",
+   "expected": "INTD",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "Residential Framing",
+   "expected": "CNSM",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "Bookkeeping",
+   "expected": "BUSI",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "Computer Accounting for Small Businesses",
+   "expected": "BUSI",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "Computerized Accounting",
+   "expected": "BUSI",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "Financial Accounting",
+   "expected": "BUSI",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "General Accounting",
+   "expected": "BUSI",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "Introduction to Accounting",
+   "expected": "BUSI",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "Intuit Certified Bookkeeping Professional",
+   "expected": "BUSI",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "Intuit QuickBooks Certified User",
+   "expected": "BUSI",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "Intuit QuickBooks Online Certified User",
+   "expected": "BUSI",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "Managerial Accounting",
+   "expected": "BUSI",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "QuickBooks",
+   "expected": "BUSI",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "QuickBooks Online",
+   "expected": "BUSI",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "Small Business Accounting",
+   "expected": "BUSI",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "Tax Accounting: Business Entities",
+   "expected": "BUSI",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "Tax Accounting: Individuals",
+   "expected": "BUSI",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "Boatworks 101 Yacht Electrical Systems",
+   "expected": "INDT",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "Boatworks 101: Yacht Propulsion Systems",
+   "expected": "INDT",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "Microsoft Excel 1",
+   "expected": "ITIS",
+   "live": null,
+   "why": "no live subj_override row; a correction never inserts one"
+  },
+  {
+   "title": "Microsoft Word 1",
+   "expected": "BUSI",
+   "live": "BSOT",
+   "why": "the live subj_override moved since the filing; the row is left as it stands",
+   "live_row": {
+    "value": "BSOT",
+    "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+    "reviewer_email": "exhibit-subject-s638@bot",
+    "reviewer_label": "exhibit-subject-s638@bot"
+   }
+  }
+ ]
+}
