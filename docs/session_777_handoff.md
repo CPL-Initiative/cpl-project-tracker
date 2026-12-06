@@ -443,3 +443,60 @@ The section above was pushed at 07:02Z. What happened after it:
 One more `cpl_memory` row: `m-collection-s776n-5`. This subsection's line replaces the one above:
 
 Mode: single (0 programs due, 0 found pages, 1 outline host read and loaded, 1 preparation run, 28 hunt rows due, 1 open PR). Serving model: not measured: no get_session; configured: Fable 5.2, medium. Cost: ~$16 + $0 paid reads; 06:12-07:50 UTC. Collected: 1,444/0 rows; outline rows 1,444. Substantive PRs merged: 1 (#4240), with #4238 and #4239 ready or waiting as issue #3358 names. Waiting on COBIx: this subsection's PR. Hunt rows added: 0 (3 rewritten, 1 of them twice).
+
+### The 08:12Z firing (S776n, 2026-12-06)
+
+The start found no open PR, `main` green, today's dashboard run good (47616895927) and the queue lock released by
+the 06:12Z firing. This firing took the lock under the name `S777n 2026-12-06T08:12Z` (the name was typed before the
+handoff was read; the run is S776n, as above) and released it at the end.
+
+**Mode: one session.** Work due at the start: 0 programs due for a read or reread that the lane names without a
+reader change, 0 found pages, the lookup's colleges not counted, 0 outline hosts ready for a full read (Reedley's
+ran tonight; Santiago Canyon's full guest read is the next UTC night's, one full read a night), 1 filed outline read
+with no load (Mt. San Antonio's objectives), 25 hunt rows at or past their recheck date, 0 open PRs. No two lanes
+had 25 programs due.
+
+**Mt. San Antonio College's objectives are live** (COBIx's brief, outline lane item 1, owed four nights). #4243
+pushed `kb/course_outcomes/.load` as `host=mtsac_webcms`. The dry run filed 2,086 rows (60,655 items) with 1 skipped
+(outline 42543, subject blank, `hunt-courses-mtsac-outline-42543`); the standing test passed 28 of 28; live held 0
+objective rows and 1,073 SLO rows for the college. Load run 47627038398 posted 2,086 and inserted 2,086 (ids 110742
+to 112827); `course_outcomes` went 98,087 to 100,173 live and the 1,073 SLO rows (read 44710704435) are untouched.
+Every row carries `objectives_mixed_with_topics_and_assignments` at confidence 50. The receipt
+(`kb/receipts/course_outcomes_mtsac_webcms_47627038398.json`) carries the undo line and the live read. COBIx cleared
+both heads and the merge workflow merged #4243 at 08:29Z. The trigger file's `run=` line says 08:35Z; the push went
+out at about 08:17Z, and the line stays as pushed because a change to it would start the load again. COBIx's one
+standing note: the receipt's `what` label reads "course SLOs as printed" on an objectives-only load, for a later
+change to the loader.
+
+**The committed program records exceed the live rows by 189, by count** (COBIx's brief, program lane item 2; Sam's
+yes of 2026-12-02, handoff 764 item 3d). `main` holds 19,440 record files and `program_requirement_records` 19,267
+rows (08:23Z). By college, the files exceed the rows at 50 colleges: College of the Desert 28, Crafton Hills 26, Long
+Beach City 19, Saddleback 10, Cosumnes River 9, MiraCosta 8, Los Angeles Valley 8, and 43 colleges with 5 or fewer.
+The rows exceed the files at Glendale (15) and Los Angeles City (1). This is a floor by counts: it does not separate
+Active programs, the College of the Desert records behind the robots hold, or Crafton Hills's 26 found-page records
+with no load receipt. The add-only loader is not built; the next step is the list by control number from `main` and
+live, then one PR with its maximum (`f-committed-records-exceed-live-by-189-s776n`).
+
+**Not reached this firing** (each keeps its hunt row and its date; a later firing takes them oldest first): the 25
+hunt rows at or past their recheck date that the 06:12Z section names, the lookup-takes-the-pin PR (recheck
+2026-12-08), why the due list reads 0 programs with 2,342 gaps (COBIx's program lane item 1), the census's
+`next_wave`, rereads by district, COR wave 1's receipts-only PR and wave 2, steps 6 to 10, and items 1b and 3 to 7
+above.
+
+| Hunt row | What changed | Owner | Recheck |
+|---|---|---|---|
+| `hunt-programs-job4-item2-filed-not-live` (added) | 189 more record files than live rows at 50 colleges, a floor by counts; the add-only load is not built | The CPL queue (nightly) | 2026-12-07 |
+| `hunt-courses-mid-compare-mtsac` (rewritten, in #4243 and here) | The objectives are live; compare run 47627262831 followed the load at 08:19Z, and the recheck confirms it read the six M-IDs | Courses | 2026-12-07 |
+| `hunt-courses-mtsac-slo-fetch` (rewritten, in #4243) | Objectives loaded; the fetch of each course's SLO page is not started | Courses (Sky) | 2026-12-09 |
+
+**Counts (live, 08:23Z):** `program_requirement_records` 19,267 (not moved); `course_outcomes` 100,173 (up 2,086).
+
+**Light checkpoint.** Done: the docs lint, this subsection, two `cpl_memory` rows (`m-collection-s776n-6`,
+`f-committed-records-exceed-live-by-189-s776n`), the hunt rows, the vault note. Skipped: lane files (no lane's state
+changed: the load's state is in the hunt rows and memory, and the harvest lane is over its size), INDEX, the To-Do
+feed, lessons.
+
+**Let go.** This firing held no PR subscription, check-in or artifact watch. The queue lock is released. No run is
+left in flight.
+
+Mode: single (0 programs due, 0 found pages, 0 outline hosts due, 1 filed read loaded, 25 hunt rows due, 0 open PRs). Serving model: not measured: no get_session; configured: Fable 5.2, medium. Cost: ~$9 + $0 paid reads; 08:12-08:50 UTC. Collected: 2,086/0 rows; outline rows 2,086. Substantive PRs merged: 1 (#4243). Waiting on COBIx: this subsection's PR. Hunt rows added: 1 (2 rewritten).
