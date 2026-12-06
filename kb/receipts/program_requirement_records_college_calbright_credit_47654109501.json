@@ -1,0 +1,38 @@
+{
+ "college": "Calbright College Credit",
+ "load_run": "47654109501",
+ "function": "program_requirement_records_college_load",
+ "at": "2026-12-06T13:18:19Z",
+ "records": 12,
+ "posted": 1,
+ "batches": 1,
+ "inserted": 1,
+ "kept": 0,
+ "skipped": [],
+ "error": null,
+ "extracted_runs": [
+  "39006334571"
+ ],
+ "machine_pass": 0,
+ "inserted_keys": [
+  "44719"
+ ],
+ "kept_keys": [],
+ "rollback": "delete from public.program_requirement_records where college = 'Calbright College Credit' and checked = false and control_number in ('44719');",
+ "only": [
+  "44719"
+ ],
+ "not_posted_by_only": [
+  "38571",
+  "38572",
+  "38573",
+  "41516",
+  "43231",
+  "43528",
+  "43529",
+  "44618",
+  "44851",
+  "46233",
+  "46480"
+ ]
+}
