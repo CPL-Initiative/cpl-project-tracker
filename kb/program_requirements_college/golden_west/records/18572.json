@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 8921,
-    "output_tokens": 4572,
+    "output_tokens": 4272,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,48 +30,56 @@
     "model": null
    }
   ],
-  "output_tokens": 4572,
+  "output_tokens": 4272,
   "output_tokens_details": {
-   "thinking_tokens": 1272
+   "thinking_tokens": 1008
   },
   "service_tier": "standard",
-  "inference_geo": "global"
+  "inference_geo": "global",
+  "speed": "standard"
  },
- "cost_usd": 0.12712,
- "ms": 33253,
- "seconds": 33.6,
+ "cost_usd": 0.12112,
+ "ms": 31478,
+ "seconds": 32.3,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 49,
+   "placed": 53,
    "listed": 53,
-   "share": 0.925,
-   "missing": [
-    "ENGLG110",
-    "ENGLG112",
-    "HISTG170",
-    "HISTG175"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "ENGLC1002",
+     "listed": "ENGLG112",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "ENGLC1003",
+     "listed": "ENGLG110",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "HISTC1001",
+     "listed": "HISTG170",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "HISTC1002",
+     "listed": "HISTG175",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 4,
-   "codes": [
-    "ENGLC1002",
-    "ENGLC1003",
-    "HISTC1001",
-    "HISTC1002"
-   ],
-   "flagged": [
-    "ENGLC1002",
-    "ENGLC1003",
-    "HISTC1001",
-    "HISTC1002"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
@@ -125,7 +133,7 @@
    "pass": true
   },
   "careers": {
-   "count": 2,
+   "count": 3,
    "not_verbatim": [],
    "pass": true
   },
@@ -164,7 +172,8 @@
    ],
    "careers": [
     "elementary school teaching",
-    "paraprofessional positions in the K-12 classroom settings"
+    "paraprofessional positions in the K-12 classroom settings",
+    "K12 teachers"
    ]
   },
   "blocks": [
@@ -194,7 +203,7 @@
     ]
    },
    {
-    "name": "Select one of the following: (English and Communication Skills)",
+    "name": "English and Communication Skills: Select one of the following",
     "rule": "choose_courses",
     "minimum": 1,
     "option_group": null,
@@ -255,7 +264,7 @@
     ]
    },
    {
-    "name": "Math and Natural Sciences: Select one of the following:",
+    "name": "Math and Natural Sciences",
     "rule": "choose_courses",
     "minimum": 1,
     "option_group": null,
@@ -309,7 +318,7 @@
     ]
    },
    {
-    "name": "Social Sciences: Select one of the following:",
+    "name": "Social Sciences",
     "rule": "choose_courses",
     "minimum": 1,
     "option_group": null,
@@ -376,7 +385,7 @@
     ]
    },
    {
-    "name": "Arts & Humanities: Select one of the following:",
+    "name": "Arts & Humanities",
     "rule": "choose_courses",
     "minimum": 1,
     "option_group": null,
@@ -613,29 +622,31 @@
   "missing_explained": [
    {
     "code": "ENGL G110",
-    "why": "not in the text; catalog lists ENGL C1003 in its place"
+    "why": "not in the text (catalog lists ENGL C1003 instead)"
    },
    {
     "code": "ENGL G112",
-    "why": "not in the text; catalog lists ENGL C1002 in its place"
+    "why": "not in the text (catalog lists ENGL C1002 instead)"
    },
    {
     "code": "HIST G170",
-    "why": "not in the text; catalog lists HIST C1001 in its place"
+    "why": "not in the text (catalog lists HIST C1001 instead)"
    },
    {
     "code": "HIST G175",
-    "why": "not in the text; catalog lists HIST C1002 in its place"
+    "why": "not in the text (catalog lists HIST C1002 instead)"
    }
   ],
   "notes": [
-   "ENGL C1000 row prints 4-6 units for the pair ENGL C1000 (4) or ENGL C1000E (6); recorded as units 4, units_max 6 on the main course with no units printed for the alternative.",
-   "MUS G115 is printed with 3 units in the catalog; the state file stores 1 unit.",
-   "Catalog prints 'Major Total 19-24', 'GE Pattern (Local or Cal-GETC) 24-34', 'Electives (as needed to reach 60 units)' and 'Total Units 60'.",
-   "ENGL C1003, ENGL C1002, HIST C1001 and HIST C1002 (Common Course Numbering) are not in the closed list and appear to replace ENGL G110, ENGL G112, HIST G170 and HIST G175.",
-   "Footnote 1 on the elective block advises transfer students to verify major preparation with a GWC Teaching Counselor.",
-   "Category headings (English and Communication Skills, Math and Natural Sciences, etc.) were prefixed to the repeated 'Select one of the following:' block names for clarity."
+   "ENGL C1000 row prints '4-6' for the pair ENGL C1000 or ENGL C1000E; recorded as units 4, units_max 6 on ENGL C1000, with no units printed beside ENGL C1000E (state file lists it at 6).",
+   "The 'Select one of the following: 3-4' list under English and Communication Skills is recorded as a separate choose-one block alongside the required ENGL C1000 row.",
+   "MUS G115 is printed at 3 units in the catalog; the state file stores 1 unit.",
+   "MATH G115S and ETHS G181 have no units printed beside them as alternatives.",
+   "Footnote 1 on the 'Select three to four units' block is advisory (verify transfer preparation with a counselor).",
+   "Degree total 60 includes Major Total 19-24, GE Pattern (Local or Cal-GETC) 24-34, and electives as needed to reach 60 units (no units printed).",
+   "Careers drawn from the overview description (K12 teachers, elementary school teaching, paraprofessional positions)."
   ]
  },
- "extracted_run": "38748828247"
+ "extracted_run": "47648641736",
+ "catalog_year": "2026-2027"
 }

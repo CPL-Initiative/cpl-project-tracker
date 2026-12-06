@@ -5,12 +5,12 @@
  "catalog_year": "2026-2027",
  "programs": 181,
  "with_closed_list": 152,
- "started": "2026-11-29T06:50:14Z",
+ "started": "2026-12-02T06:26:13Z",
  "scope": "/golden-west/",
  "sitemap": {
   "url": "https://catalog.cccd.edu/sitemap.xml",
   "status": 200,
-  "listed": 4749,
+  "listed": 4748,
   "nested": 0,
   "program_pages": 214,
   "refused": null,
@@ -26,9 +26,9 @@
  "banner_h1": "Academic Catalogs",
  "catalog_lookup": {
   "self_test": {
-   "tested": 120,
+   "tested": 119,
    "hits": 114,
-   "recall": 0.95,
+   "recall": 0.958,
    "false": 0,
    "false_off_own": 0,
    "false_no_claims": 0,
@@ -36,7 +36,7 @@
    "false_matches": [],
    "no_claims_matches": [],
    "searches": true,
-   "score": 95,
+   "score": 96,
    "sample": 1.0,
    "catalog_list": null
   },
@@ -308,11 +308,11 @@
   "yield_unjudged": 0,
   "yield_refused_passing": 0,
   "found_read": {
-   "tested": 109,
-   "right": 97,
+   "tested": 110,
+   "right": 98,
    "wrong": 0,
    "not_found": 12,
-   "recall": 0.89,
+   "recall": 0.891,
    "wrongs": [],
    "not_read": 0,
    "floor": 0.8,
@@ -328,14 +328,14 @@
   }
  },
  "loads": 218,
- "seconds": 1047.3,
- "found": 137,
+ "seconds": 1043.8,
+ "found": 136,
  "by_method": {
   "catalog_lookup": 4,
   "no_closed_list": 25,
-  "not_found": 10,
+  "not_found": 11,
   "page_claimed": 9,
-  "sitemap_page": 133
+  "sitemap_page": 132
  },
  "shared_pages": {
   "https://catalog.cccd.edu/golden-west/pathways/business/liberal-arts/emphasis-bus-pub-aa/": [
@@ -454,6 +454,39 @@
     "content": 0.0,
     "net": 7,
     "listed": 10,
+    "why": "a candidate, lost to a program the page names more fully",
+    "error": null,
+    "chars": {
+     "body": 2544,
+     "content": 5532,
+     "tabs": 581
+    },
+    "tab_panels": [
+     [
+      "REQUIREMENTS",
+      561
+     ]
+    ],
+    "page_checks": true
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "18419",
+   "title": "Criminal Justice: Corrections",
+   "award": "A.A. Degree",
+   "near_miss": {
+    "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/criminal-justice-police-academy/administration-justice-aa/",
+    "label": {
+     "award": 1,
+     "title": 0.667
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.625,
+    "body": 0.0,
+    "content": 0.0,
+    "net": 5,
+    "listed": 8,
     "why": "a candidate, lost to a program the page names more fully",
     "error": null,
     "chars": {
@@ -695,144 +728,16 @@
  ],
  "page_challenged": [],
  "coverage_bands": {
-  "0.5-0.8": 7,
+  "0.5-0.8": 6,
   "0.8-1.0": 22,
   "1.0": 104
  },
  "would_extract": {
   "against": "kb/program_requirements_college/golden_west",
-  "kept": 100,
+  "kept": 110,
   "kept_moved": 0,
-  "programs": 11,
+  "programs": 26,
   "list": [
-   {
-    "control_number": "03893",
-    "title": "Business & Management",
-    "award": "A.A. Degree",
-    "url": "https://catalog.cccd.edu/golden-west/pathways/business/business-management/business-mgmt-aa/",
-    "coverage": 1.0,
-    "was_url": "https://catalog.cccd.edu/golden-west/pathways/business/business-management/business-mgmt-aa/",
-    "was_coverage": 0.95,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "03928",
-    "title": "Registered Nurse",
-    "award": "A.S. Degree",
-    "url": "https://catalog.cccd.edu/golden-west/pathways/health-sciences/nursing/rn-as/",
-    "coverage": 1.0,
-    "was_url": "https://catalog.cccd.edu/golden-west/pathways/health-sciences/nursing/rn-as/",
-    "was_coverage": 0.966,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "03947",
-    "title": "Cosmetology",
-    "award": "A.A. Degree",
-    "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/cosmetology/cosmetology-aa/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "11439",
-    "title": "LVN to RN",
-    "award": "A.S. Degree",
-    "url": "https://catalog.cccd.edu/golden-west/pathways/health-sciences/nursing/lvn-rn-as/",
-    "coverage": 1.0,
-    "was_url": "https://catalog.cccd.edu/golden-west/pathways/health-sciences/nursing/lvn-rn-as/",
-    "was_coverage": 0.952,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "11440",
-    "title": "Esthetician",
-    "award": "A.A. Degree",
-    "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/cosmetology/esthetician-aa/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "17960",
-    "title": "CSU General Education Breadth",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://catalog.cccd.edu/golden-west/general-education/associate-degree/",
-    "coverage": 0.779,
-    "was_url": "https://catalog.cccd.edu/golden-west/general-education/associate-degree/",
-    "was_coverage": 0.752,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "18419",
-    "title": "Criminal Justice: Corrections",
-    "award": "A.A. Degree",
-    "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/criminal-justice/",
-    "coverage": 0.625,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "page_claimed"
-   },
-   {
-    "control_number": "19439",
-    "title": "Liberal Arts: Emphasis in Social and Behavioral Sciences",
-    "award": "A.A. Degree",
-    "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/liberal-arts/emphasis-social-behav-aa/",
-    "coverage": 0.869,
-    "was_url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/liberal-arts/emphasis-social-behav-aa/",
-    "was_coverage": 0.821,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "19676",
-    "title": "Esthetician",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/cosmetology/esthetician-cert-achieve/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "21357",
-    "title": "Cosmetology",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/cosmetology/cosmetology-cert-achieve/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "33206",
-    "title": "Administration of Justice",
-    "award": "A.S. T Degree",
-    "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/criminal-justice-police-academy/administration-justice-ast/",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "page_claimed"
-   }
-  ],
-  "held_worse_window": [],
-  "held_no_gain": [],
-  "held_opens_on_list": [],
-  "only": [
-   "03893",
-   "03928",
-   "03947",
-   "11439",
-   "11440",
-   "17960",
-   "18419",
-   "19439",
-   "19676",
-   "21357",
-   "33206"
-  ],
-  "not_named": [
    {
     "control_number": "11418",
     "title": "Business Administration",
@@ -1094,6 +999,38 @@
     "was_method": "sitemap_page"
    }
   ],
+  "held_worse_window": [],
+  "held_no_gain": [],
+  "held_opens_on_list": [],
+  "only": [
+   "11418",
+   "11420",
+   "18424",
+   "18426",
+   "18572",
+   "18945",
+   "19379",
+   "19380",
+   "19435",
+   "19436",
+   "21331",
+   "31116",
+   "31124",
+   "31125",
+   "31339",
+   "31340",
+   "31436",
+   "32145",
+   "32277",
+   "35212",
+   "40252",
+   "40672",
+   "41101",
+   "41509",
+   "42148",
+   "46131"
+  ],
+  "not_named": [],
   "refused_passing": [],
   "forced_unbound": []
  },
@@ -1161,10 +1098,6 @@
   "18416": {
    "sha256": "0476de1a8861adbe8e9d2a18aee24d1159814e361fef3d1dc4c023422b59d387",
    "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/psychology/"
-  },
-  "18419": {
-   "sha256": "c264bfc94e90b0c62c7dac23c1570180618326d27d25e6c27d9ef2577dc82bde",
-   "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/criminal-justice/"
   },
   "18423": {
    "sha256": "8b89f29d025774dd515613d9f0793e489e4fd7c595a973e2125fac9e38a61922",
@@ -1647,5 +1580,10 @@
    "url": "https://catalog.cccd.edu/golden-west/pathways/stem/physics/physics-ast/"
   }
  },
- "run": "46235193055"
+ "staged_from": {
+  "run": "46824492895",
+  "proof": "text sha256 of 136 programs",
+  "pages_loaded": 0
+ },
+ "run": "47648641736"
 }

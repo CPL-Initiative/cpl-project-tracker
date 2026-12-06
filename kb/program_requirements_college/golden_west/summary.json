@@ -2,7 +2,7 @@
  "college": "Golden West College",
  "programs": 181,
  "with_closed_list": 152,
- "found": 137,
+ "found": 136,
  "extracted": 141,
  "errors": 0,
  "passed_machine_checks": 114,
@@ -13,10 +13,10 @@
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 1.33,
- "cost_usd_filed": 9.03,
- "cost_per_program": 0.064,
- "extract_calls": 11,
+ "cost_usd_run": 2.13,
+ "cost_usd_filed": 9.0,
+ "cost_per_program": 0.0638,
+ "extract_calls": 26,
  "extract_failed": [],
  "not_found": [
   {
@@ -109,6 +109,39 @@
     "content": 0.0,
     "net": 7,
     "listed": 10,
+    "why": "a candidate, lost to a program the page names more fully",
+    "error": null,
+    "chars": {
+     "body": 2544,
+     "content": 5532,
+     "tabs": 581
+    },
+    "tab_panels": [
+     [
+      "REQUIREMENTS",
+      561
+     ]
+    ],
+    "page_checks": true
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "18419",
+   "title": "Criminal Justice: Corrections",
+   "award": "A.A. Degree",
+   "near_miss": {
+    "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/criminal-justice-police-academy/administration-justice-aa/",
+    "label": {
+     "award": 1,
+     "title": 0.667
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.625,
+    "body": 0.0,
+    "content": 0.0,
+    "net": 5,
+    "listed": 8,
     "why": "a candidate, lost to a program the page names more fully",
     "error": null,
     "chars": {
@@ -252,7 +285,7 @@
    "status": "Active"
   }
  ],
- "run": "46235193055",
+ "run": "47648641736",
  "kept_no_read": [
   {
    "control_number": "03941",
@@ -277,6 +310,18 @@
    "passing": false,
    "filed_source_url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/criminal-justice/",
    "filed_run": "38748828247"
+  },
+  {
+   "control_number": "18419",
+   "title": "Criminal Justice: Corrections",
+   "award": "A.A. Degree",
+   "method": "not_found",
+   "status": "Active",
+   "why": "a candidate, lost to a program the page names more fully",
+   "lost_pages": [],
+   "passing": false,
+   "filed_source_url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/criminal-justice/",
+   "filed_run": "46235193055"
   },
   {
    "control_number": "21355",

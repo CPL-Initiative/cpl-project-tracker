@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 8737,
-    "output_tokens": 4620,
+    "output_tokens": 4390,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,64 +30,77 @@
     "model": null
    }
   ],
-  "output_tokens": 4620,
+  "output_tokens": 4390,
   "output_tokens_details": {
-   "thinking_tokens": 1544
+   "thinking_tokens": 1392
   },
   "service_tier": "standard",
-  "inference_geo": "global"
+  "inference_geo": "global",
+  "speed": "standard"
  },
- "cost_usd": 0.12735,
- "ms": 34038,
- "seconds": 34.4,
+ "cost_usd": 0.12275,
+ "ms": 32254,
+ "seconds": 32.5,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 38,
+   "placed": 44,
    "listed": 54,
-   "share": 0.704,
+   "share": 0.815,
    "missing": [
     "ANTHG100",
     "ANTHG200",
     "CMSTG255",
-    "ECONG170",
-    "ECONG175",
     "ETHSG111",
     "ETHSG133",
-    "ETHSG136",
-    "ETHSG137",
     "ETHSG181",
     "GEOGG185",
-    "HISTG170",
-    "HISTG175",
     "PSYCG167",
     "SOCG133",
     "SOCG140"
    ],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "AFSG100",
+     "listed": "ETHSG136",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "ASAMG100",
+     "listed": "ETHSG137",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "ECONC2001",
+     "listed": "ECONG170",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "ECONC2002",
+     "listed": "ECONG175",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "HISTC1001",
+     "listed": "HISTG170",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "HISTC1002",
+     "listed": "HISTG175",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 6,
-   "codes": [
-    "AFSG100",
-    "ASAMG100",
-    "ECONC2001",
-    "ECONC2002",
-    "HISTC1001",
-    "HISTC1002"
-   ],
-   "flagged": [
-    "AFSG100",
-    "ASAMG100",
-    "ECONC2001",
-    "ECONC2002",
-    "HISTC1001",
-    "HISTC1002"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
@@ -149,7 +162,7 @@
  },
  "record": {
   "program": {
-   "section_heading": "AA-T Area of Emphasis: Law, Public Policy and Society",
+   "section_heading": "Area of Emphasis: Law, Public Policy and Society",
    "measure": "units",
    "total_units": {
     "min": 31,
@@ -553,15 +566,15 @@
    },
    {
     "code": "ETHS G136",
-    "why": "not in the text; catalog lists AFS G100"
+    "why": "not in the text; catalog lists AFS G100 instead"
    },
    {
     "code": "ETHS G137",
-    "why": "not in the text; catalog lists ASAM G100"
+    "why": "not in the text; catalog lists ASAM G100 instead"
    },
    {
     "code": "ETHS G181",
-    "why": "not in the text; catalog lists PSCI G181 only"
+    "why": "not in the text"
    },
    {
     "code": "GEOG G185",
@@ -589,13 +602,14 @@
    }
   ],
   "notes": [
-   "Section heading is truncated at the top of the text ('a of Emphasis: ...'); heading recorded from the program name as printed in the description ('AA-T Area of Emphasis: Law, Public Policy and Society').",
-   "List A: 'Select two courses from two of the following areas' (6 units). Recorded as one choose-2 block; the two courses must come from two different areas (Administrative of Justice/Criminal Justice/Criminology; Business: ECON C2001, ECON C2002; Political Science; Public Policy: GLST G102/SOC G185, PSCI G101/ECON G110/ECON G130; Diversity: PSCI G103 through SOC G111). Each area is printed as 'select one' with 3 units.",
-   "ENGL C1000 row prints 4-6 and STAT C1000 row prints 3-6 as ranges covering the alternatives; alternatives have no units printed beside them, so their units are null.",
-   "HIST C1001/HIST C1002, ECON C2001/C2002, AFS G100 and ASAM G100 are not in the closed list (closed list has HIST G170/G175, ECON G170/G175, ETHS G136/G137) and are marked catalog additions.",
-   "Total Units 60 recorded as degree_total; Major Total 31-36; Cal-GETC 34; transferable electives fill to 60 with no units printed.",
-   "'Legal librarian' is printed twice in the careers list; recorded once."
+   "The section heading is cut off at the start of the text ('a of Emphasis: Law, Public Policy and Society'); recorded as 'Area of Emphasis: Law, Public Policy and Society'.",
+   "List A reads 'Select two courses from two of the following areas: 6'; each area (Administration of Justice/Criminal Justice/Criminology, Business, Political Science, Public Policy, Diversity) says 'select one'. Recorded as one choose 2 courses block; the two courses must come from two different areas.",
+   "Alternatives on 'or' rows have no units printed beside them; their units are left null. The ENGL C1000 row prints 4-6 and the STAT C1000 row prints 3-6 for the row as a whole.",
+   "Transferable electives fill the remainder to 60 units with no units printed; electives_fill_degree set true.",
+   "'Legal librarian' is printed twice in the careers list; recorded once.",
+   "The catalog uses C-ID common course numbers (HIST C1001/C1002, ECON C2001/C2002) and AFS G100/ASAM G100 not in the closed list, where the closed list has HIST G170/G175, ECON G170/G175 and ETHS G136/G137; reviewer should check for renumbering."
   ]
  },
- "extracted_run": "38748828247"
+ "extracted_run": "47648641736",
+ "catalog_year": "2026-2027"
 }

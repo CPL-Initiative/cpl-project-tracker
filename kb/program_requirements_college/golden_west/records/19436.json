@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 7912,
-    "output_tokens": 2420,
+    "output_tokens": 2374,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,42 +30,46 @@
     "model": null
    }
   ],
-  "output_tokens": 2420,
+  "output_tokens": 2374,
   "output_tokens_details": {
-   "thinking_tokens": 481
+   "thinking_tokens": 476
   },
   "service_tier": "standard",
-  "inference_geo": "global"
+  "inference_geo": "global",
+  "speed": "standard"
  },
- "cost_usd": 0.08005,
- "ms": 17891,
- "seconds": 18.4,
+ "cost_usd": 0.07913,
+ "ms": 17799,
+ "seconds": 18.1,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 31,
+   "placed": 33,
    "listed": 33,
-   "share": 0.939,
-   "missing": [
-    "ECONG170",
-    "ECONG175"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "ECONC2001",
+     "listed": "ECONG170",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "ECONC2002",
+     "listed": "ECONG175",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 2,
-   "codes": [
-    "ECONC2001",
-    "ECONC2002"
-   ],
-   "flagged": [
-    "ECONC2001",
-    "ECONC2002"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
@@ -406,12 +410,13 @@
    }
   ],
   "notes": [
-   "Block requires the 18 units to come from two or more disciplines; this constraint is not captured by the schema.",
-   "ECON C2001 and ECON C2002 (common course numbers) appear in place of closed-list ECON G170 and ECON G175 with the same titles; likely renumbered equivalents.",
-   "Alternatives (BUS G139, MATH G140S, STAT C1000E, PSYC G140, SOC G125, ECON G160) have no units printed beside them; the 4-6 range on the MATH G140 and STAT C1000 rows covers the group.",
-   "Total Units 60 recorded as degree_total; GE Pattern (Local or Cal-GETC) 24-34 as ge_units; electives fill to 60 with no units printed.",
-   "Program Learning Outcomes are printed once on the page for the program; recorded for this A.A. degree."
+   "Block requires courses from two or more disciplines; this constraint is not captured by the rule field.",
+   "ECON C2001 and ECON C2002 (common course numbers) appear in place of closed-list ECON G170/G175 and are marked as catalog additions; likely renumbered equivalents.",
+   "Alternatives' units are not printed beside them in the catalog and are left null; MATH G140/G140S and the statistics row print a combined range 4-6.",
+   "Total Units 60 recorded as degree_total; GE Pattern (Local or Cal-GETC) 24-34; electives 'as needed to reach 60 units' with no units printed.",
+   "Program Learning Outcomes are printed once for the program page and recorded for this A.A. award."
   ]
  },
- "extracted_run": "38748828247"
+ "extracted_run": "47648641736",
+ "catalog_year": "2026-2027"
 }

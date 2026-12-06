@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 7028,
-    "output_tokens": 1419,
+    "output_tokens": 1415,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,40 +30,41 @@
     "model": null
    }
   ],
-  "output_tokens": 1419,
+  "output_tokens": 1415,
   "output_tokens_details": {
-   "thinking_tokens": 339
+   "thinking_tokens": 361
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.05649,
- "ms": 16218,
- "seconds": 16.7,
+ "cost_usd": 0.05641,
+ "ms": 12384,
+ "seconds": 12.7,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 9,
+   "placed": 10,
    "listed": 10,
-   "share": 0.9,
-   "missing": [
-    "MGMTG140"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "BUSG140",
+     "listed": "MGMTG140",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 1,
-   "codes": [
-    "BUSG140"
-   ],
-   "flagged": [
-    "BUSG140"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
@@ -95,7 +96,7 @@
    "pass": true
   },
   "careers": {
-   "count": 8,
+   "count": 6,
    "not_verbatim": [],
    "pass": true
   },
@@ -136,8 +137,6 @@
    ],
    "careers": [
     "assistant human resource manager",
-    "recruiter",
-    "training and development coordinator",
     "payroll clerk",
     "Human Resources Assistant / Clerk",
     "Recruiter",
@@ -244,15 +243,16 @@
   "missing_explained": [
    {
     "code": "MGMT G140",
-    "why": "not in the text; catalog prints BUS G140 Business and Organizational Ethics instead"
+    "why": "not in the text; catalog lists BUS G140 Business and Organizational Ethics instead (same title, different subject)"
    }
   ],
   "notes": [
-   "The catalog lists 'BUS G140 Business and Organizational Ethics', while the closed list names MGMT G140 with the same title; likely a prefix discrepancy—reviewer should verify.",
-   "BUS G130 is printed as an 'or' option to BUS G139 without units beside it; units left null.",
-   "BUS G160 is titled 'Introduction to Business Analytics' in the catalog vs 'Introduction to Business Analysis' in the closed list.",
-   "Careers taken from both the program description and the 'Potential careers' list; some overlap in wording (e.g., recruiter/Recruiter)."
+   "The catalog prints BUS G140 Business and Organizational Ethics, while the closed list has MGMT G140 with the same title; likely a renumbering or cross-listing — reviewer should confirm.",
+   "BUS G130 is printed as an 'or' alternative to BUS G139 with no units beside it; units left null.",
+   "Careers include both those named in the program description and those in the 'Potential careers' list; 'recruiter' and 'training and development coordinator' from the description duplicate list entries and were recorded once.",
+   "Total Units 18 as printed."
   ]
  },
- "extracted_run": "39688079435"
+ "extracted_run": "47648641736",
+ "catalog_year": "2026-2027"
 }

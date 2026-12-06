@@ -315,13 +315,15 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.562,
+  "coverage": 0.688,
   "codes_found": [
    "ACCTG100",
    "ACCTG101",
    "BUSG108",
    "BUSG130",
    "BUSG139",
+   "ECONG170",
+   "ECONG175",
    "MGMTG110",
    "MGMTG111",
    "MGMTG130",
@@ -335,11 +337,15 @@
    "label": {
     "award": 1,
     "title": 1.0,
-    "section": "aa"
+    "section": "aa",
+    "section_line": "liberal arts liberal arts: emphasis in business and public administration, associate in arts degree",
+    "section_fit": 0.333,
+    "exact": 0
    }
   },
   "listed": 16,
-  "text_chars": 3843
+  "text_chars": 3843,
+  "text_truncated": false
  },
  {
   "control_number": "11419",
@@ -359,7 +365,7 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.933,
+  "coverage": 1.0,
   "codes_found": [
    "BUSG100",
    "BUSG101",
@@ -369,6 +375,7 @@
    "CSG130",
    "DARTG150",
    "MGMTG110",
+   "MGMTG152",
    "MGMTG155",
    "MKTGG100",
    "MKTGG135",
@@ -384,11 +391,15 @@
    "label": {
     "award": 1,
     "title": 1.0,
-    "section": "aa"
+    "section": "aa",
+    "section_line": "marketing marketing, associate in arts degree",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 15,
-  "text_chars": 2901
+  "text_chars": 2901,
+  "text_truncated": false
  },
  {
   "control_number": "11424",
@@ -1088,11 +1099,12 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.9,
+  "coverage": 1.0,
   "codes_found": [
    "ANTHG100",
    "ANTHG190",
    "ANTHG200",
+   "ETHSG137",
    "HISTG120",
    "PHILG110",
    "VIETG180",
@@ -1108,11 +1120,15 @@
    "label": {
     "award": 1,
     "title": 1.0,
-    "section": "aa"
+    "section": "aa",
+    "section_line": "vietnamese vietnamese language, associate in arts degree",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 10,
-  "text_chars": 2813
+  "text_chars": 2813,
+  "text_truncated": false
  },
  {
   "control_number": "18425",
@@ -1158,10 +1174,12 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.951,
+  "coverage": 1.0,
   "codes_found": [
    "ARTG103",
    "ARTG104",
+   "ARTG105",
+   "ARTG106",
    "ARTG107",
    "ARTG108",
    "ARTG109",
@@ -1208,11 +1226,15 @@
    "label": {
     "award": 1,
     "title": 1.0,
-    "section": "aa"
+    "section": "aa",
+    "section_line": "art, associate in arts degree",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 41,
-  "text_chars": 4051
+  "text_chars": 4051,
+  "text_truncated": false
  },
  {
   "control_number": "18427",
@@ -1339,7 +1361,7 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.925,
+  "coverage": 1.0,
   "codes_found": [
    "ARTG100",
    "BIOLG100",
@@ -1354,6 +1376,8 @@
    "EDUCG220",
    "ENGLC1000",
    "ENGLC1000E",
+   "ENGLG110",
+   "ENGLG112",
    "ENGLG143",
    "ENGLG150",
    "ENGLG155",
@@ -1367,6 +1391,8 @@
    "GEOLG110",
    "HISTG140",
    "HISTG161",
+   "HISTG170",
+   "HISTG175",
    "MATHG100",
    "MATHG103",
    "MATHG104",
@@ -1399,11 +1425,15 @@
    "label": {
     "award": 1,
     "title": 1.0,
-    "section": "aa"
+    "section": "aa",
+    "section_line": "liberal studies for elementary education, associate in arts degree",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 53,
-  "text_chars": 5402
+  "text_chars": 5402,
+  "text_truncated": false
  },
  {
   "control_number": "18945",
@@ -1411,7 +1441,7 @@
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
   "method": "sitemap_page",
-  "coverage": 0.867,
+  "coverage": 1.0,
   "codes_found": [
    "ACCTG101",
    "ACCTG102",
@@ -1419,6 +1449,8 @@
    "BUSG108",
    "BUSG139",
    "ECONG160",
+   "ECONG170",
+   "ECONG175",
    "ENGLC1000",
    "ENGLC1000E",
    "MATHG140",
@@ -1435,11 +1467,15 @@
    "label": {
     "award": 1,
     "title": 1.0,
-    "section": "coa"
+    "section": "coa",
+    "section_line": "business administration, certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 15,
-  "text_chars": 3298
+  "text_chars": 3298,
+  "text_truncated": false
  },
  {
   "control_number": "18968",
@@ -1517,7 +1553,7 @@
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
   "method": "sitemap_page",
-  "coverage": 0.938,
+  "coverage": 1.0,
   "codes_found": [
    "ACCTG100",
    "ACCTG102",
@@ -1532,6 +1568,7 @@
    "MGMTG111",
    "MGMTG115",
    "MGMTG130",
+   "MGMTG152",
    "MKTGG100",
    "MKTGG135"
   ],
@@ -1543,11 +1580,15 @@
    "label": {
     "award": 1,
     "title": 1.0,
-    "section": "coa"
+    "section": "coa",
+    "section_line": "retail management, certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 16,
-  "text_chars": 3252
+  "text_chars": 3252,
+  "text_truncated": false
  },
  {
   "control_number": "19380",
@@ -1555,7 +1596,7 @@
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
   "method": "sitemap_page",
-  "coverage": 0.938,
+  "coverage": 1.0,
   "codes_found": [
    "ACCTG100",
    "BUSG100",
@@ -1569,6 +1610,7 @@
    "MGMTG111",
    "MGMTG115",
    "MGMTG130",
+   "MGMTG152",
    "MGMTG155",
    "MGMTG162",
    "MKTGG135"
@@ -1581,11 +1623,15 @@
    "label": {
     "award": 1,
     "title": 1.0,
-    "section": "coa"
+    "section": "coa",
+    "section_line": "business &​ management, associate in arts degree business &​ management, certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 16,
-  "text_chars": 3100
+  "text_chars": 3100,
+  "text_truncated": false
  },
  {
   "control_number": "19381",
@@ -1678,9 +1724,11 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.93,
+  "coverage": 0.99,
   "codes_found": [
    "ARTG100",
+   "ARTG105",
+   "ARTG106",
    "ARTG107",
    "ARTG109",
    "ARTG115",
@@ -1704,6 +1752,8 @@
    "DANCG101",
    "DANCG120",
    "DANCG125",
+   "ENGLG110",
+   "ENGLG112",
    "ENGLG114",
    "ENGLG143",
    "ENGLG150",
@@ -1720,6 +1770,8 @@
    "HISTG155",
    "HISTG161",
    "HISTG162",
+   "HISTG170",
+   "HISTG175",
    "HISTG180",
    "HISTG185",
    "MUSG101",
@@ -1782,11 +1834,15 @@
    "label": {
     "award": 1,
     "title": 1.0,
-    "section": "aa"
+    "section": "aa",
+    "section_line": "liberal arts liberal arts: emphasis in arts and humanities, associate in arts degree",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 100,
-  "text_chars": 6477
+  "text_chars": 6477,
+  "text_truncated": false
  },
  {
   "control_number": "19436",
@@ -1794,7 +1850,7 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.939,
+  "coverage": 1.0,
   "codes_found": [
    "ACCTG100",
    "ACCTG101",
@@ -1815,6 +1871,8 @@
    "ECONG130",
    "ECONG135",
    "ECONG160",
+   "ECONG170",
+   "ECONG175",
    "MATHG140",
    "MATHG140S",
    "MATHG180",
@@ -1836,11 +1894,15 @@
    "label": {
     "award": 1,
     "title": 1.0,
-    "section": "aa"
+    "section": "aa",
+    "section_line": "liberal arts liberal arts: emphasis in business and public administration, associate in arts degree",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 33,
-  "text_chars": 3843
+  "text_chars": 3843,
+  "text_truncated": false
  },
  {
   "control_number": "19437",
@@ -2231,7 +2293,7 @@
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
   "method": "sitemap_page",
-  "coverage": 0.9,
+  "coverage": 1.0,
   "codes_found": [
    "ACCTG110",
    "BUSG100",
@@ -2241,7 +2303,8 @@
    "BUSG160",
    "MGMTG111",
    "MGMTG115",
-   "MGMTG130"
+   "MGMTG130",
+   "MGMTG140"
   ],
   "source": {
    "url": "https://catalog.cccd.edu/golden-west/pathways/business/business-management/human-resources-management-coa/",
@@ -2251,11 +2314,15 @@
    "label": {
     "award": 1,
     "title": 1.0,
-    "section": "coa"
+    "section": "coa",
+    "section_line": "human resources management, certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 10,
-  "text_chars": 2908
+  "text_chars": 2908,
+  "text_truncated": false
  },
  {
   "control_number": "21332",
@@ -2617,8 +2684,10 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.688,
+  "coverage": 0.938,
   "codes_found": [
+   "ARTG105",
+   "ARTG106",
    "HISTG110",
    "HISTG120",
    "HISTG121",
@@ -2628,6 +2697,8 @@
    "HISTG155",
    "HISTG161",
    "HISTG162",
+   "HISTG170",
+   "HISTG175",
    "HISTG180",
    "HISTG185"
   ],
@@ -2639,11 +2710,15 @@
    "label": {
     "award": 1,
     "title": 1.0,
-    "section": "adt"
+    "section": "adt",
+    "section_line": "history history, associate in arts degree for transfer",
+    "section_fit": 0.5,
+    "exact": 0
    }
   },
   "listed": 16,
-  "text_chars": 3500
+  "text_chars": 3659,
+  "text_truncated": false
  },
  {
   "control_number": "31124",
@@ -2651,12 +2726,13 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.96,
+  "coverage": 1.0,
   "codes_found": [
    "ECONG110",
    "ECONG130",
    "ECONG135",
    "ECONG160",
+   "ECONG175",
    "ETHSG103",
    "ETHSG181",
    "GLSTG102",
@@ -2686,11 +2762,15 @@
    "label": {
     "award": 1,
     "title": 1.0,
-    "section": "adt"
+    "section": "adt",
+    "section_line": "political science, associate in arts degree for transfer",
+    "section_fit": 0.667,
+    "exact": 0
    }
   },
   "listed": 25,
-  "text_chars": 3833
+  "text_chars": 3843,
+  "text_truncated": false
  },
  {
   "control_number": "31125",
@@ -2698,9 +2778,11 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.778,
+  "coverage": 0.889,
   "codes_found": [
    "CMSTG180",
+   "ENGLG110",
+   "ENGLG112",
    "ENGLG114",
    "ENGLG127",
    "ENGLG143",
@@ -2723,11 +2805,15 @@
    "label": {
     "award": 1,
     "title": 1.0,
-    "section": "adt"
+    "section": "adt",
+    "section_line": "english english, associate in arts degree for transfer",
+    "section_fit": 0.5,
+    "exact": 0
    }
   },
   "listed": 19,
-  "text_chars": 3488
+  "text_chars": 3588,
+  "text_truncated": false
  },
  {
   "control_number": "31339",
@@ -2735,10 +2821,12 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.889,
+  "coverage": 1.0,
   "codes_found": [
    "ARTG103",
    "ARTG104",
+   "ARTG105",
+   "ARTG106",
    "ARTG107",
    "ARTG108",
    "ARTG109",
@@ -2761,6 +2849,8 @@
    "HISTG150",
    "HISTG161",
    "HISTG162",
+   "HISTG170",
+   "HISTG175",
    "HISTG180",
    "HISTG185",
    "PHILG100",
@@ -2778,11 +2868,15 @@
    "label": {
     "award": 1,
     "title": 1.0,
-    "section": "adt"
+    "section": "adt",
+    "section_line": "art art history, associate in arts degree for transfer",
+    "section_fit": 0.667,
+    "exact": 0
    }
   },
   "listed": 36,
-  "text_chars": 4185
+  "text_chars": 4313,
+  "text_truncated": false
  },
  {
   "control_number": "31340",
@@ -2790,10 +2884,12 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.905,
+  "coverage": 1.0,
   "codes_found": [
    "ARTG103",
    "ARTG104",
+   "ARTG105",
+   "ARTG106",
    "ARTG107",
    "ARTG108",
    "ARTG109",
@@ -2820,11 +2916,15 @@
    "label": {
     "award": 1,
     "title": 1.0,
-    "section": "adt"
+    "section": "adt",
+    "section_line": "studio arts, associate in arts degree for transfer",
+    "section_fit": 0.667,
+    "exact": 0
    }
   },
   "listed": 21,
-  "text_chars": 3518
+  "text_chars": 3518,
+  "text_truncated": false
  },
  {
   "control_number": "31432",
@@ -2870,13 +2970,15 @@
   "award": "A.S. T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.636,
+  "coverage": 0.818,
   "codes_found": [
    "ACCTG101",
    "ACCTG102",
    "BUSG100",
    "BUSG108",
    "BUSG139",
+   "ECONG170",
+   "ECONG175",
    "MATHG140",
    "STATC1000"
   ],
@@ -2888,11 +2990,15 @@
    "label": {
     "award": 1,
     "title": 1.0,
-    "section": "adt"
+    "section": "adt",
+    "section_line": "business administration business administration 2.0, associate in science degree for transfer",
+    "section_fit": 0.667,
+    "exact": 0
    }
   },
   "listed": 11,
-  "text_chars": 3236
+  "text_chars": 3236,
+  "text_truncated": false
  },
  {
   "control_number": "31541",
@@ -3063,13 +3169,14 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.952,
+  "coverage": 1.0,
   "codes_found": [
    "ANTHG100",
    "BIOLG100",
    "CHEMG180",
    "CSG153",
    "ECONG160",
+   "ECONG170",
    "ETHSG120",
    "GEOGG100",
    "GEOGG120",
@@ -3094,11 +3201,15 @@
    "label": {
     "award": 1,
     "title": 1.0,
-    "section": "adt"
+    "section": "adt",
+    "section_line": "geography geography, associate in arts degree for transfer",
+    "section_fit": 0.5,
+    "exact": 0
    }
   },
   "listed": 21,
-  "text_chars": 3796
+  "text_chars": 3796,
+  "text_truncated": false
  },
  {
   "control_number": "32277",
@@ -3106,7 +3217,7 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.889,
+  "coverage": 0.956,
   "codes_found": [
    "ARTG100",
    "BIOLG100",
@@ -3120,6 +3231,8 @@
    "EDUCG210",
    "ENGLC1000",
    "ENGLC1000E",
+   "ENGLG110",
+   "ENGLG112",
    "ENGLG143",
    "ENGLG150",
    "ENGLG155",
@@ -3130,6 +3243,7 @@
    "GEOLG110",
    "HISTG161",
    "HISTG162",
+   "HISTG170",
    "MATHG103",
    "MATHG104",
    "MUSG101",
@@ -3157,11 +3271,15 @@
    "label": {
     "award": 1,
     "title": 1.0,
-    "section": "adt"
+    "section": "adt",
+    "section_line": "education (elementary /​ k-​8) elementary teacher education, associate in arts degree for transfer",
+    "section_fit": 0.75,
+    "exact": 0
    }
   },
   "listed": 45,
-  "text_chars": 4895
+  "text_chars": 4895,
+  "text_truncated": false
  },
  {
   "control_number": "32672",
@@ -3364,7 +3482,7 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.895,
+  "coverage": 1.0,
   "codes_found": [
    "ACCTG101",
    "ACCTG102",
@@ -3373,6 +3491,8 @@
    "ECONG130",
    "ECONG135",
    "ECONG160",
+   "ECONG170",
+   "ECONG175",
    "MATHG140",
    "MATHG140S",
    "MATHG180",
@@ -3392,11 +3512,15 @@
    "label": {
     "award": 1,
     "title": 1.0,
-    "section": "adt"
+    "section": "adt",
+    "section_line": "economics economics, associate in arts degree for transfer",
+    "section_fit": 0.5,
+    "exact": 0
    }
   },
   "listed": 19,
-  "text_chars": 3440
+  "text_chars": 3524,
+  "text_truncated": false
  },
  {
   "control_number": "35264",
@@ -4045,7 +4169,7 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.704,
+  "coverage": 0.815,
   "codes_found": [
    "CJG123",
    "CJG140",
@@ -4055,15 +4179,21 @@
    "ECONG110",
    "ECONG130",
    "ECONG160",
+   "ECONG170",
+   "ECONG175",
    "ENGLC1000",
    "ENGLC1000E",
    "ETHSG103",
    "ETHSG120",
    "ETHSG134",
+   "ETHSG136",
+   "ETHSG137",
    "ETHSG167",
    "GEOGG120",
    "GLSTG102",
    "HISTG121",
+   "HISTG170",
+   "HISTG175",
    "PHILG120",
    "PHILG125",
    "PHILG150",
@@ -4094,11 +4224,15 @@
    "label": {
     "award": 1,
     "title": 1.0,
-    "section": "adt"
+    "section": "adt",
+    "section_line": "law, public policy, and society, associate in arts degree for transfer",
+    "section_fit": 0.8,
+    "exact": 0
    }
   },
   "listed": 54,
-  "text_chars": 4820
+  "text_chars": 4820,
+  "text_truncated": false
  },
  {
   "control_number": "40296",
@@ -4118,13 +4252,14 @@
   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
   "shape": "certificate",
   "method": "sitemap_page",
-  "coverage": 0.889,
+  "coverage": 1.0,
   "codes_found": [
    "ACCTG163",
    "BUSG101",
    "BUSG153",
    "BUSG158",
    "BUSG159",
+   "MGMTG152",
    "MGMTG163",
    "MKTGG157",
    "MKTGG167"
@@ -4137,11 +4272,15 @@
    "label": {
     "award": 1,
     "title": 1.0,
-    "section": "coa"
+    "section": "coa",
+    "section_line": "entrepreneurship i -​ small business startup essentials, certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 9,
-  "text_chars": 3026
+  "text_chars": 3026,
+  "text_truncated": false
  },
  {
   "control_number": "40673",
@@ -4180,7 +4319,7 @@
   "award": "A.S. T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.889,
+  "coverage": 0.944,
   "codes_found": [
    "BIOLG110",
    "BIOLG180",
@@ -4189,6 +4328,7 @@
    "CHEMG185",
    "ECONG130",
    "ECONG160",
+   "ECONG170",
    "GEOGG180",
    "GEOLG110",
    "MATHG140",
@@ -4207,11 +4347,15 @@
    "label": {
     "award": 1,
     "title": 1.0,
-    "section": "adt"
+    "section": "adt",
+    "section_line": "environmental science environmental science, associate in science degree for transfer",
+    "section_fit": 0.667,
+    "exact": 0
    }
   },
   "listed": 18,
-  "text_chars": 3626
+  "text_chars": 3626,
+  "text_truncated": false
  },
  {
   "control_number": "41125",
@@ -4261,7 +4405,7 @@
   "award": "A.S. T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.867,
+  "coverage": 1.0,
   "codes_found": [
    "ACCTG101",
    "ACCTG102",
@@ -4269,6 +4413,8 @@
    "BUSG108",
    "BUSG139",
    "ECONG160",
+   "ECONG170",
+   "ECONG175",
    "MATHG140",
    "MATHG140S",
    "MATHG180",
@@ -4285,11 +4431,15 @@
    "label": {
     "award": 1,
     "title": 1.0,
-    "section": "adt"
+    "section": "adt",
+    "section_line": "business administration business administration 2.0, associate in science degree for transfer",
+    "section_fit": 0.667,
+    "exact": 0
    }
   },
   "listed": 15,
-  "text_chars": 3236
+  "text_chars": 3236,
+  "text_truncated": false
  },
  {
   "control_number": "41897",
@@ -4331,7 +4481,7 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.844,
+  "coverage": 0.969,
   "codes_found": [
    "ANTHG100",
    "BIOLG220",
@@ -4340,7 +4490,11 @@
    "CJG140",
    "CMSTG255",
    "ECONG160",
+   "ECONG170",
+   "ECONG175",
    "ETHSG133",
+   "HISTG170",
+   "HISTG175",
    "HLEDG107",
    "PHILG125",
    "PSYCC1000",
@@ -4369,11 +4523,15 @@
    "label": {
     "award": 1,
     "title": 1.0,
-    "section": "adt"
+    "section": "adt",
+    "section_line": "social work and human services social work and human services, associate in arts degree for transfer",
+    "section_fit": 0.8,
+    "exact": 0
    }
   },
   "listed": 32,
-  "text_chars": 4017
+  "text_chars": 4017,
+  "text_truncated": false
  },
  {
   "control_number": "42308",
@@ -5526,7 +5684,7 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.92,
+  "coverage": 1.0,
   "codes_found": [
    "BIOLG100",
    "BIOLG104",
@@ -5540,6 +5698,8 @@
    "CHEMG180",
    "ECONG130",
    "ECONG160",
+   "ECONG170",
+   "ECONG175",
    "GEOGG130",
    "GEOGG180",
    "GEOGG185",
@@ -5560,11 +5720,15 @@
    "label": {
     "award": 1,
     "title": 1.0,
-    "section": "aa"
+    "section": "aa",
+    "section_line": "environmental studies and policy, associate in arts degree",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 25,
-  "text_chars": 3687
+  "text_chars": 3689,
+  "text_truncated": false
  },
  {
   "control_number": "46426",

@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 7403,
-    "output_tokens": 3792,
+    "output_tokens": 3427,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,41 +30,45 @@
     "model": null
    }
   ],
-  "output_tokens": 3792,
+  "output_tokens": 3427,
   "output_tokens_details": {
-   "thinking_tokens": 1614
+   "thinking_tokens": 1408
   },
   "service_tier": "standard",
-  "inference_geo": "global"
+  "inference_geo": "global",
+  "speed": "standard"
  },
- "cost_usd": 0.10545,
- "ms": 34751,
- "seconds": 35.4,
+ "cost_usd": 0.09815,
+ "ms": 28725,
+ "seconds": 28.9,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 17,
+   "placed": 18,
    "listed": 18,
-   "share": 0.944,
-   "missing": [
-    "ECONG170"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "ECONC2001",
+     "listed": "ECONG170",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 4,
+   "count": 3,
    "codes": [
-    "ECONC2001",
     "MATHG180",
     "SOCG125",
     "STATC1000E"
    ],
    "flagged": [
-    "ECONC2001",
     "MATHG180",
     "SOCG125",
     "STATC1000E"
@@ -76,7 +80,7 @@
    "status": "equal",
    "computed": [
     40.0,
-    43.0
+    44.0
    ],
    "stated": [
     40.0,
@@ -84,12 +88,13 @@
    ],
    "against": "program",
    "why": [],
+   "meets": true,
    "degree": {
     "pass": true,
     "status": "equal",
     "computed": [
      74.0,
-     77.0
+     78.0
     ],
     "stated": [
      60.0,
@@ -251,6 +256,26 @@
       "catalog_addition": false
      },
      {
+      "code": "GEOG G180",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "GEOL G110",
+        "units": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOG G180L",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
       "code": "MATH G180",
       "units": 4,
       "units_max": null,
@@ -294,58 +319,13 @@
     ]
    },
    {
-    "name": "List A: GEOG G180 & G180L",
-    "rule": "all",
-    "minimum": null,
-    "option_group": "List A geoscience",
-    "stated": {
-     "min": 4,
-     "max": 4
-    },
-    "courses": [
-     {
-      "code": "GEOG G180",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "GEOG G180L",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "List A: or GEOL G110",
-    "rule": "all",
-    "minimum": null,
-    "option_group": "List A geoscience",
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
-     {
-      "code": "GEOL G110",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   },
-   {
     "name": "List B",
     "rule": "all",
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": 11,
-     "max": 11
+     "min": null,
+     "max": null
     },
     "courses": [
      {
@@ -358,13 +338,13 @@
     ]
    },
    {
-    "name": "List B: PHYS G185 & PHYS G280",
+    "name": "List B: Calculus Based Physics sequence",
     "rule": "all",
     "minimum": null,
-    "option_group": "List B physics",
+    "option_group": "List B Physics",
     "stated": {
-     "min": 8,
-     "max": 8
+     "min": null,
+     "max": null
     },
     "courses": [
      {
@@ -384,13 +364,13 @@
     ]
    },
    {
-    "name": "List B: PHYS G120 & PHYS G125",
+    "name": "List B: Algebra Based Physics sequence",
     "rule": "all",
     "minimum": null,
-    "option_group": "List B physics",
+    "option_group": "List B Physics",
     "stated": {
-     "min": 8,
-     "max": 8
+     "min": null,
+     "max": null
     },
     "courses": [
      {
@@ -414,17 +394,20 @@
   "missing_explained": [
    {
     "code": "ECON G170",
-    "why": "not in the text; catalog lists ECON C2001 Principles of Microeconomics instead"
+    "why": "not in the text; catalog lists ECON C2001 Principles of Microeconomics instead (likely renumbered)"
    }
   ],
   "notes": [
-   "The text begins mid-description; no section heading is printed, so the degree name from the description is used as section_heading.",
-   "Paired courses (BIOL G180 & BIOL G186 = 10; CHEM G180 & CHEM G185 = 10; GEOG G180 & G180L = 4; PHYS G185 & PHYS G280 = 8; PHYS G120 & PHYS G125 = 8) carry one printed unit figure for the pair; individual units left null where only the pair total is printed.",
-   "The List A row 'GEOG G180 & G180L or GEOL G110' is recorded as two option blocks (option_group 'List A geoscience') because the alternative replaces a two-course pair; these count toward List A's stated 14-17.",
-   "List B's physics choice (calculus-based pair or algebra-based pair) is recorded as two option blocks (option_group 'List B physics'); together with ECON C2001 they make List B's stated 11.",
-   "STAT C1000 row prints 3-6 units for the whole choice among STAT C1000, STAT C1000E, SOC G125, ECON G160, PSYC G140; alternatives' own units are not printed.",
-   "The 60-unit Associate Degree for Transfer requirement is also printed as this page's 'Total Units 60', recorded as degree_total; transferable electives fill the remainder with no units printed."
+   "The catalog text is cut off at the start; no program heading is printed, so section_heading uses the degree name from the description.",
+   "Paired courses printed with one combined unit figure: BIOL G180 & BIOL G186 = 10 and CHEM G180 & CHEM G185 = 10 (individual units left null except where printed alone elsewhere: BIOL G180 5, CHEM G180 5); GEOG G180 & G180L = 4; PHYS G185 & PHYS G280 = 8; PHYS G120 & PHYS G125 = 8.",
+   "In List A, GEOL G110 is an alternative to the GEOG G180 + GEOG G180L pair as a whole; it is recorded on GEOG G180 for structure.",
+   "List B prints a total of 11 units: ECON C2001 (3) plus one of two physics sequences (8). The stated 11 is not attached to any single block.",
+   "STAT C1000 is printed with 3-6 units, though the closed list stores 4; recorded as printed.",
+   "MATH G180, STAT C1000E, SOC G125 and ECON C2001 are not in the closed list and are marked catalog additions.",
+   "Total Units 60 includes Cal-GETC 34 and transferable electives as needed to reach 60 units (no units printed for electives).",
+   "No careers are named; the text only mentions transfer preparation."
   ]
  },
- "extracted_run": "38748828247"
+ "extracted_run": "47648641736",
+ "catalog_year": "2026-2027"
 }

@@ -9,7 +9,7 @@
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 7685,
+  "input_tokens": 7686,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 7685,
-    "output_tokens": 2349,
+    "input_tokens": 7686,
+    "output_tokens": 2288,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,42 +30,46 @@
     "model": null
    }
   ],
-  "output_tokens": 2349,
+  "output_tokens": 2288,
   "output_tokens_details": {
-   "thinking_tokens": 445
+   "thinking_tokens": 449
   },
   "service_tier": "standard",
-  "inference_geo": "global"
+  "inference_geo": "global",
+  "speed": "standard"
  },
- "cost_usd": 0.07772,
- "ms": 18617,
- "seconds": 19.2,
+ "cost_usd": 0.0765,
+ "ms": 17516,
+ "seconds": 17.8,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 23,
+   "placed": 25,
    "listed": 25,
-   "share": 0.92,
-   "missing": [
-    "ECONG170",
-    "ECONG175"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "ECONC2001",
+     "listed": "ECONG170",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "ECONC2002",
+     "listed": "ECONG175",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 2,
-   "codes": [
-    "ECONC2001",
-    "ECONC2002"
-   ],
-   "flagged": [
-    "ECONC2001",
-    "ECONC2002"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
@@ -375,20 +379,21 @@
   "missing_explained": [
    {
     "code": "ECON G170",
-    "why": "not in the text; catalog prints ECON C2001 Principles of Microeconomics instead (likely renumbered)"
+    "why": "not in the text; catalog prints ECON C2001 Principles of Microeconomics (likely renumbered)"
    },
    {
     "code": "ECON G175",
-    "why": "not in the text; catalog prints ECON C2002 Principles of Macroeconomics instead (likely renumbered)"
+    "why": "not in the text; catalog prints ECON C2002 Principles of Macroeconomics (likely renumbered)"
    }
   ],
   "notes": [
-   "ECON C2001 and ECON C2002 are not in the closed list (recorded as catalog additions); they appear to be the common-course-numbered replacements for ECON G170 and ECON G175.",
-   "The statistics/calculus requirement prints 3-6 units on STAT C1000 for the whole 'or' group; units for the alternatives are not printed individually.",
-   "Lists A, B and C each print 'Select one of the following: 3' although several List B and List C courses carry 4-5 units; stated recorded as 3 as printed.",
-   "Major Total 18-25 recorded as total_units; Total Units 60 recorded as degree_total; GE Pattern (Local or Cal-GETC) 24-34 recorded as ge_units; electives are 'as needed to reach 60 units' with no units printed.",
-   "MATH G180 is printed as 'Calculus I: Early Transcendentals' while the closed list titles it 'Calculus 1'."
+   "ECON C2001 and ECON C2002 are not in the closed list; they appear to be common-course-numbered replacements for ECON G170 and ECON G175.",
+   "The statistics/calculus row prints 3-6 units once for the whole set of 'or' options; no units are printed beside the individual alternatives, so their units are null.",
+   "Lists A, B and C each print 'Select one of the following: 3'; recorded as choose 1 course with stated 3, although several listed courses carry 4-5 units.",
+   "Degree total of 60 and GE units 24-34 (Local or Cal-GETC) as printed; electives are 'as needed to reach 60 units' with no units printed.",
+   "Program Learning Outcomes are printed on the program's Overview tab for this award."
   ]
  },
- "extracted_run": "38748828247"
+ "extracted_run": "47648641736",
+ "catalog_year": "2026-2027"
 }

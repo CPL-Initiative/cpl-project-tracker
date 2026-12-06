@@ -32,47 +32,53 @@
   ],
   "output_tokens": 2177,
   "output_tokens_details": {
-   "thinking_tokens": 523
+   "thinking_tokens": 482
   },
   "service_tier": "standard",
-  "inference_geo": "global"
+  "inference_geo": "global",
+  "speed": "standard"
  },
  "cost_usd": 0.07357,
- "ms": 17323,
- "seconds": 17.8,
+ "ms": 16371,
+ "seconds": 16.7,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 19,
+   "placed": 21,
    "listed": 21,
-   "share": 0.905,
-   "missing": [
-    "ARTG105",
-    "ARTG106"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "ARTHC1100",
+     "listed": "ARTG105",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "ARTHC1200",
+     "listed": "ARTG106",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 6,
+   "count": 4,
    "codes": [
     "ARTG143",
     "ARTG159",
     "ARTG160",
-    "ARTG167",
-    "ARTHC1100",
-    "ARTHC1200"
+    "ARTG167"
    ],
    "flagged": [
     "ARTG143",
     "ARTG159",
     "ARTG160",
-    "ARTG167",
-    "ARTHC1100",
-    "ARTHC1200"
+    "ARTG167"
    ],
    "pass": true
   },
@@ -377,20 +383,21 @@
   "missing_explained": [
    {
     "code": "ART G105",
-    "why": "not in the text; catalog lists ARTH C1100 (Survey of Art from Prehistory to the Medieval Era) in List A, likely its common-course-numbered replacement"
+    "why": "not in the text; catalog lists ARTH C1100 (Survey of Art from Prehistory to the Medieval Era), likely its common-course-numbered replacement"
    },
    {
     "code": "ART G106",
-    "why": "not in the text; catalog lists ARTH C1200 (Survey of Art from the Renaissance to Contemporary) in the Core, likely its common-course-numbered replacement"
+    "why": "not in the text; catalog lists ARTH C1200 (Survey of Art from the Renaissance to Contemporary), likely its common-course-numbered replacement"
    }
   ],
   "notes": [
-   "Units for 'or' alternatives are not printed beside them in the catalog; recorded as null.",
-   "ARTH C1100 and ARTH C1200 appear to be common course numbering replacements for closed-list ART G105 and ART G106; reviewer should confirm.",
-   "Transferable electives fill the degree to 60 units with no units printed, so electives_fill_degree is true.",
-   "The Program Learning Outcomes are printed on the program's overview tab for this award.",
-   "In List B, the row 'ART G122 or ART G131 or ART G143' groups Ceramics 2, Painting 2 and Sculpture 2 as one choice, as printed."
+   "ARTH C1200 and ARTH C1100 are not in the closed list; they appear to replace ART G106 and ART G105 under common course numbering.",
+   "Alternatives in List B are printed without units; recorded as null.",
+   "List B groups ART G122 with 'or ART G131' and 'or ART G143' as one row, which pairs courses from different media (Ceramics 2, Painting 2, Sculpture 2); likely means any one second-level course. Reviewer should check.",
+   "ART G107 is printed as 'Color and Design: 2D' while the closed list titles it 'Color and Design - 2D'.",
+   "Total Units 60 recorded as degree_total; Major Total 24 as total_units; Cal-GETC 34 as ge_units; transferable electives fill to 60 with no units printed."
   ]
  },
- "extracted_run": "38748828247"
+ "extracted_run": "47648641736",
+ "catalog_year": "2026-2027"
 }
