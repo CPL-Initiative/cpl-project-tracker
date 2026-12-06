@@ -1766,6 +1766,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `tests/program_requirements_lever_pins_s730_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_requirements_lever_pins_s739_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_requirements_lever_pins_s739b_test.py` | workflows: `js-tests.yml` | — |
+| `tests/program_requirements_load_only_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_requirements_named_gaps_s703_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_requirements_ohlone_pins_s703_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_requirements_oracle_suspect_s758_test.py` | workflows: `js-tests.yml` | — |
@@ -2140,5 +2141,5 @@ check these BY HAND before trusting an absence:
 - `kb/_row_audit_prune.py`
 - `scripts/supabase_migrate.py`
 
-Coverage: 119 Supabase tables · 68 RPCs · 16 edge functions · 1562 file
+Coverage: 119 Supabase tables · 68 RPCs · 16 edge functions · 1563 file
 datasets · 208 external services · 795 consumers · 82 workflows · 41 tabs.

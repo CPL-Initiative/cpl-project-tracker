@@ -131,16 +131,7 @@
  ],
  "undo": "run the rollback line of each of the 8 receipts above (each deletes its own inserted_keys where checked = false)",
  "people_saves": "none touched: add-only; the 13 rows read checked = false after the loads",
- "not_loaded": {
-  "Monterey Peninsula College": {
-   "only": [
-    "32361",
-    "39356",
-    "45482"
-   ],
-   "why": "its records are on #4252, not yet on main; the load follows the merge (3 rows max)"
-  }
- },
+ "not_loaded": {},
  "live_select": {
   "before": {
    "sql": "select count(*) from program_requirement_records; the 16 (college, control_number) keys of the nine loads",
@@ -171,5 +162,38 @@
     "Shasta College 18152": 10
    }
   }
+ },
+ "later_load": {
+  "college": "Monterey Peninsula College",
+  "run": "47653021079",
+  "only": [
+   "32361",
+   "39356",
+   "45482"
+  ],
+  "posted": 3,
+  "inserted": 3,
+  "kept": 0,
+  "inserted_keys": [
+   "32361",
+   "39356",
+   "45482"
+  ],
+  "receipt": "kb/receipts/program_requirement_records_college_monterey_peninsula_47653021079.json",
+  "branch": "claude/s776n-load-monterey-peninsula (cut from main after #4252 merged)",
+  "declared_max": 3,
+  "live_select": {
+   "sql": "select (select count(*) from program_requirement_records) total, count(*) present, count(*) filter (where checked) checked_n, confidence by key from program_requirement_records where college='Monterey Peninsula College' and control_number in ('32361','39356','45482')",
+   "read_at": "2026-12-06T13:09:21Z",
+   "total": 19355,
+   "present": 3,
+   "checked": 0,
+   "by_key": {
+    "32361": 20,
+    "39356": 100,
+    "45482": 100
+   }
+  },
+  "undo": "the rollback line of that receipt"
  }
 }
