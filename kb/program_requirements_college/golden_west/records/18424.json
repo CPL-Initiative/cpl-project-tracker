@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 7105,
-    "output_tokens": 1180,
+    "output_tokens": 1168,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,40 +30,41 @@
     "model": null
    }
   ],
-  "output_tokens": 1180,
+  "output_tokens": 1168,
   "output_tokens_details": {
-   "thinking_tokens": 221
+   "thinking_tokens": 206
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.05202,
- "ms": 9397,
- "seconds": 10.0,
+ "cost_usd": 0.05178,
+ "ms": 9848,
+ "seconds": 13.0,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 9,
+   "placed": 10,
    "listed": 10,
-   "share": 0.9,
-   "missing": [
-    "ETHSG137"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "ASAMG100",
+     "listed": "ETHSG137",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 1,
-   "codes": [
-    "ASAMG100"
-   ],
-   "flagged": [
-    "ASAMG100"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
@@ -257,14 +258,15 @@
   "missing_explained": [
    {
     "code": "ETHS G137",
-    "why": "not in the text; catalog lists ASAM G100 with the same title (Introduction to Asian American and Pacific Islander Studies) instead"
+    "why": "not in the text; catalog lists ASAM G100 with the same title (Introduction to Asian American and Pacific Islander Studies), likely a renumbered course"
    }
   ],
   "notes": [
-   "ASAM G100 appears in the catalog but not the closed list; it shares its title with closed-list ETHS G137, possibly a renumbering—reviewer should check.",
-   "The page prints 'Electives (as needed to reach 60 units)' with no units; electives_fill_degree set true.",
+   "ASAM G100 is not in the closed list but carries the same title as closed-list ETHS G137; reviewer should confirm it is a renumbering/cross-listing.",
+   "Electives are 'as needed to reach 60 units' with no units printed; electives_fill_degree set true.",
    "GE pattern printed as 'GE Pattern (Local or Cal-GETC) 24-34'."
   ]
  },
- "extracted_run": "39688079435"
+ "extracted_run": "47648641736",
+ "catalog_year": "2026-2027"
 }

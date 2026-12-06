@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 10540,
-    "output_tokens": 6137,
+    "output_tokens": 6006,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,58 +30,73 @@
     "model": null
    }
   ],
-  "output_tokens": 6137,
+  "output_tokens": 6006,
   "output_tokens_details": {
-   "thinking_tokens": 1053
+   "thinking_tokens": 1027
   },
   "service_tier": "standard",
-  "inference_geo": "global"
+  "inference_geo": "global",
+  "speed": "standard"
  },
- "cost_usd": 0.1649,
- "ms": 47165,
- "seconds": 47.7,
+ "cost_usd": 0.16228,
+ "ms": 44854,
+ "seconds": 45.0,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 93,
+   "placed": 99,
    "listed": 100,
-   "share": 0.93,
+   "share": 0.99,
    "missing": [
-    "ARTG105",
-    "ARTG106",
-    "ENGLG110",
-    "ENGLG112",
-    "ETHSG150",
-    "HISTG170",
-    "HISTG175"
+    "ETHSG150"
    ],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "ARTHC1100",
+     "listed": "ARTG105",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "ARTHC1200",
+     "listed": "ARTG106",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "ENGLC1002",
+     "listed": "ENGLG112",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "ENGLC1003",
+     "listed": "ENGLG110",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "HISTC1001",
+     "listed": "HISTG170",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "HISTC1002",
+     "listed": "HISTG175",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 8,
+   "count": 2,
    "codes": [
-    "ARTHC1100",
-    "ARTHC1200",
-    "ENGLC1002",
-    "ENGLC1003",
     "ENGLG205",
-    "ENGLG206",
-    "HISTC1001",
-    "HISTC1002"
+    "ENGLG206"
    ],
    "flagged": [
-    "ARTHC1100",
-    "ARTHC1200",
-    "ENGLC1002",
-    "ENGLC1003",
     "ENGLG205",
-    "ENGLG206",
-    "HISTC1001",
-    "HISTC1002"
+    "ENGLG206"
    ],
    "pass": true
   },
@@ -898,19 +913,19 @@
   "missing_explained": [
    {
     "code": "ART G105",
-    "why": "not in the text; catalog lists ARTH C1100 (Survey of Art from Prehistory to the Medieval Era) instead"
+    "why": "not in the text; catalog lists ARTH C1100 instead"
    },
    {
     "code": "ART G106",
-    "why": "not in the text; catalog lists ARTH C1200 (Survey of Art from the Renaissance to Contemporary) instead"
+    "why": "not in the text; catalog lists ARTH C1200 instead"
    },
    {
     "code": "ENGL G110",
-    "why": "not in the text; catalog lists ENGL C1003 (Critical Thinking and Writing through Literature) instead"
+    "why": "not in the text; catalog lists ENGL C1003 instead"
    },
    {
     "code": "ENGL G112",
-    "why": "not in the text; catalog lists ENGL C1002 (Introduction to Literature) instead"
+    "why": "not in the text; catalog lists ENGL C1002 instead"
    },
    {
     "code": "ETHS G150",
@@ -918,23 +933,24 @@
    },
    {
     "code": "HIST G170",
-    "why": "not in the text; catalog lists HIST C1001 (United States History to 1877) instead"
+    "why": "not in the text; catalog lists HIST C1001 instead"
    },
    {
     "code": "HIST G175",
-    "why": "not in the text; catalog lists HIST C1002 (United States History since 1865) instead"
+    "why": "not in the text; catalog lists HIST C1002 instead"
    }
   ],
   "notes": [
-   "The catalog prints PHIL G150 or PSCI G150 and again PSCI G150 or PHIL G150 as two rows; recorded once as PHIL G150 with alternative PSCI G150.",
-   "The rule requires coursework from two or more disciplines; this constraint is not captured by the block structure.",
-   "THEA G115, THEA G125 and THEA G135 print units as '1,2'; read as a variable 1-2 unit range.",
-   "MUS G115 printed at 3 units in the catalog while the state file stores 1 unit; catalog value recorded.",
-   "MUS G141, SIGN G180 and SIGN G280 match closed-list entries stored without a space (MUSG141, SIGNG180, SIGNG280); treated as the same courses, not catalog additions.",
-   "THEA G108 printed as an alternative to MUS G108 with no units of its own.",
-   "Degree total of 60 units includes GE Pattern (Local or Cal-GETC) 24-34 and electives as needed to reach 60 units; no elective units printed.",
-   "Program learning outcomes are printed on the program's Overview tab and recorded for this A.A. degree."
+   "The block also requires coursework from two or more disciplines; this constraint is not captured structurally.",
+   "PSCI G150 is printed twice (as 'PHIL G150 or PSCI G150' and 'PSCI G150 or PHIL G150'); recorded once as an alternative of PHIL G150.",
+   "THEA G108 is printed as an 'or' alternative to MUS G108 with no units beside it; its units recorded as null.",
+   "THEA G115, THEA G125 and THEA G135 are printed with units '1,2'; read as a range 1-2.",
+   "MUS G115 is printed at 3 units in the catalog, while the state file stores 1 unit.",
+   "MUS G141, SIGN G180 and SIGN G280 are matched to the closed-list codes MUSG141, SIGNG180 and SIGNG280, which lack the space.",
+   "Electives are 'as needed to reach 60 units' with no units printed; GE pattern is 'Local or Cal-GETC' at 24-34 units.",
+   "The Program Learning Outcomes are printed on the program page's overview and apply to this award."
   ]
  },
- "extracted_run": "38748828247"
+ "extracted_run": "47648641736",
+ "catalog_year": "2026-2027"
 }

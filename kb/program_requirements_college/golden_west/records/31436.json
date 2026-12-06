@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 7081,
-    "output_tokens": 1726,
+    "output_tokens": 1702,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,39 +30,48 @@
     "model": null
    }
   ],
-  "output_tokens": 1726,
+  "output_tokens": 1702,
   "output_tokens_details": {
-   "thinking_tokens": 468
+   "thinking_tokens": 441
   },
   "service_tier": "standard",
-  "inference_geo": "global"
+  "inference_geo": "global",
+  "speed": "standard"
  },
- "cost_usd": 0.06284,
- "ms": 13618,
- "seconds": 14.1,
+ "cost_usd": 0.06236,
+ "ms": 14144,
+ "seconds": 14.5,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 7,
+   "placed": 9,
    "listed": 11,
-   "share": 0.636,
+   "share": 0.818,
    "missing": [
     "BUSG110",
-    "CSG130",
-    "ECONG170",
-    "ECONG175"
+    "CSG130"
    ],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "ECONC2001",
+     "listed": "ECONG170",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "ECONC2002",
+     "listed": "ECONG175",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 8,
+   "count": 6,
    "codes": [
-    "ECONC2001",
-    "ECONC2002",
     "ECONG160",
     "MATHG140S",
     "MATHG180",
@@ -71,8 +80,6 @@
     "STATC1000E"
    ],
    "flagged": [
-    "ECONC2001",
-    "ECONC2002",
     "ECONG160",
     "MATHG140S",
     "MATHG180",
@@ -299,20 +306,21 @@
    },
    {
     "code": "ECON G170",
-    "why": "not in the text; catalog prints ECON C2001 Principles of Microeconomics instead (likely renumbered)"
+    "why": "not in the text; catalog lists ECON C2001 Principles of Microeconomics instead"
    },
    {
     "code": "ECON G175",
-    "why": "not in the text; catalog prints ECON C2002 Principles of Macroeconomics instead (likely renumbered)"
+    "why": "not in the text; catalog lists ECON C2002 Principles of Macroeconomics instead"
    }
   ],
   "notes": [
-   "ECON C2001 and ECON C2002 appear to be Common Course Numbering replacements for closed-list ECON G170 and ECON G175 (same titles); recorded as catalog additions.",
-   "The unit ranges printed beside MATH G140 (4-6) and STAT C1000 (3-6) span the alternatives in each 'or' group; units for individual alternatives are not printed, so they are null.",
-   "STAT C1000 has 4 units in the state file, but the catalog row prints 3-6.",
-   "Transferable electives fill the degree to 60 units; no elective units are printed.",
-   "The 60-unit general ADT requirement sentence is not used as the degree total; the 'Total Units 60' row printed for this award is."
+   "The catalog prints unit ranges on the 'or' rows (MATH G140 4-6, STAT C1000 3-6) covering all alternatives; alternatives carry no units of their own in the text.",
+   "STAT C1000 is printed with 3-6 units in the catalog while the state file stores 4 units.",
+   "ECON C2001 and ECON C2002 (common course numbers) appear in place of the closed list's ECON G170 and ECON G175; reviewer may want to confirm they are the renumbered equivalents.",
+   "Transferable electives are printed with no units ('as needed to reach 60 units'); electives_fill_degree set true.",
+   "The 60-unit Total Units is printed as this award's total and recorded as degree_total; Major Total 27-32 recorded as total_units."
   ]
  },
- "extracted_run": "38748828247"
+ "extracted_run": "47648641736",
+ "catalog_year": "2026-2027"
 }

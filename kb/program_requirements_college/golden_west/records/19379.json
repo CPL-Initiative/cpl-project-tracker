@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 7207,
-    "output_tokens": 1607,
+    "output_tokens": 1642,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,40 +30,44 @@
     "model": null
    }
   ],
-  "output_tokens": 1607,
+  "output_tokens": 1642,
   "output_tokens_details": {
-   "thinking_tokens": 260
+   "thinking_tokens": 358
   },
   "service_tier": "standard",
-  "inference_geo": "global"
+  "inference_geo": "global",
+  "speed": "standard"
  },
- "cost_usd": 0.06097,
- "ms": 12343,
- "seconds": 13.1,
+ "cost_usd": 0.06167,
+ "ms": 12403,
+ "seconds": 12.7,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 15,
+   "placed": 16,
    "listed": 16,
-   "share": 0.938,
-   "missing": [
-    "MGMTG152"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "BUSG152",
+     "listed": "MGMTG152",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 2,
+   "count": 1,
    "codes": [
-    "BUSG140",
-    "BUSG152"
+    "BUSG140"
    ],
    "flagged": [
-    "BUSG140",
-    "BUSG152"
+    "BUSG140"
    ],
    "pass": true
   },
@@ -289,15 +293,15 @@
   "missing_explained": [
    {
     "code": "MGMT G152",
-    "why": "not in the text; catalog lists BUS G152 Entrepreneurship - Starting a Business instead, possibly a renumbered version"
+    "why": "not in the text; catalog lists BUS G152 Entrepreneurship - Starting a Business among suggested electives, possibly a renumbered version"
    }
   ],
   "notes": [
-   "Required courses sum to 25 units, matching the printed Total Units 25, so the Suggested Electives were read as recommended and not counted toward the total.",
-   "BUS G130 is printed as an 'or' alternative to BUS G139 with no units beside it; units left null (closed list stores 3).",
-   "BUS G152 (Entrepreneurship - Starting a Business) appears to correspond to closed-list MGMT G152 (Starting a Business - Entrepreneurial Small Business); reviewer should confirm renumbering.",
-   "BUS G140 and BUS G152 are not on the closed list and are marked as catalog additions."
+   "Required courses sum to 25 units, matching the printed Total Units 25, so Suggested Electives were read as recommended and not counted toward the total.",
+   "BUS G130 is printed as an 'or' alternative to BUS G139 with no units beside it; units left null (state file stores 3).",
+   "The four careers were printed under 'Potential careers students may enter upon completion are as follows:' following the Program Learning Outcomes."
   ]
  },
- "extracted_run": "38748828247"
+ "extracted_run": "47648641736",
+ "catalog_year": "2026-2027"
 }
