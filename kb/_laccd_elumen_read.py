@@ -14,7 +14,7 @@ fullCourseInfo, so paging the list reads every outline (the conductor's live rea
 at 25, 395 pages). This road needs no sign-in and sends no token (JsonReader._guard holds it to the district's
 public host).
 
-Road 2 (--road guest, below): the eLumen public view of seventeen other colleges, through its guest sign-in, which
+Road 2 (--road guest, below): the eLumen public view of eighteen other colleges, through its guest sign-in, which
 Sam authorized as his delegate on 2026-11-29 (r-elumen-guest-access-as-delegate-sam-2026-11-29).
 
 Outline records name curriculum staff (authors[], facultyLoad and others). The reader keeps a whitelist (KEPT):
@@ -747,7 +747,10 @@ GUEST_TENANTS = {"bakersfield": "bakersfield", "westvalley": "west_valley", "dea
                  "porterville": "porterville", "westhillslemoore": "lemoore", "cerritos": "cerritos",
                  "mendocino": "mendocino", "barstow": "barstow_community", "wcc": "woodland_community",
                  "westhillscoalinga": "coalinga", "compton": "compton", "glendale": "glendale_community",
-                 "mccd": "merced", "calbright": "calbright_credit"}
+                 "mccd": "merced", "calbright": "calbright_credit",
+                 # Santiago Canyon (S776n, 2026-12-06): the census names its own eLumen site; the sac.curriqunet.com index
+                 # holds Santa Ana's courses (hunt-courses-santiago-canyon-outline-host).
+                 "sccollege": "santiago_canyon"}
 GUEST_KEPT = ("course_id", "control_number", "tenant", "code_printed", "title", "units", "units_max",
               "credit_status", "start_term", "end_term", "description")
 

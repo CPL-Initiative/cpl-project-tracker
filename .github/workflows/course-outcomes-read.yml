@@ -38,7 +38,7 @@ on:
         required: false
         default: '2'
       tenants:
-        description: 'guest: comma list of tenants (trial: exactly one; full: blank reads all seventeen)'
+        description: 'guest: comma list of tenants (trial: exactly one; full: blank reads all eighteen)'
         required: false
         default: ''
 
@@ -70,7 +70,7 @@ jobs:
           TENANTS: ${{ inputs.tenants }}
         run: |
           if [ "${{ github.event_name }}" = workflow_dispatch ]; then
-            # One matrix entry per guest tenant (all seventeen in one job would pass its time limit); laccd is one.
+            # One matrix entry per guest tenant (all eighteen in one job would pass its time limit); laccd is one.
             echo "go=0" >> "$GITHUB_OUTPUT"; echo "elumen=1" >> "$GITHUB_OUTPUT"
             echo "tenants=$(python3 kb/_laccd_elumen_read.py --matrix --road "$ROAD" --tenants "$TENANTS")" >> "$GITHUB_OUTPUT"
             exit 0
