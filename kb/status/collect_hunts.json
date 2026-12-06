@@ -2,13 +2,13 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 308,
-  "frees": 47545,
+  "rows": 312,
+  "frees": 48125,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 6,
-   "courses": 47545,
+   "courses": 48125,
    "credentials": 1107,
    "other": 2725,
    "programs": 1849
@@ -19,12 +19,12 @@
     "frees": 31055
    },
    "outline_source": {
-    "rows": 47,
-    "frees": 37643
+    "rows": 48,
+    "frees": 38270
    },
    "outline_reread": {
-    "rows": 32,
-    "frees": 6180
+    "rows": 36,
+    "frees": 6760
    },
    "programs_source_stale": {
     "rows": 1,
@@ -41,10 +41,6 @@
    "credentials_review": {
     "rows": 8,
     "frees": 1517
-   },
-   "outline_index": {
-    "rows": 1,
-    "frees": 627
    },
    "programs_lookup_held": {
     "rows": 1,
@@ -303,13 +299,13 @@
    "college": "American River College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 1638,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -330,13 +326,13 @@
    "college": "Pasadena City College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census recorded sign_in at login.microsoftonline.com",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 1444,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -357,13 +353,13 @@
    "college": "Fullerton College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 1435,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -384,7 +380,7 @@
    "college": "Santa Barbara City College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "no SLO is on an Active-program course yet (a load receipt names it), and the census found no course outline system",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 1397,
     "what": "courses"
@@ -420,13 +416,13 @@
    "college": "Santa Monica College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 1352,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -447,13 +443,13 @@
    "college": "Cerritos College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "no SLO is on an Active-program course yet (a load receipt names it), and the census found no course outline system",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 1345,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -501,13 +497,13 @@
    "college": "Santa Rosa Junior College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 1261,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -528,13 +524,13 @@
    "college": "College of the Canyons",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 1256,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -555,13 +551,13 @@
    "college": "Sacramento City College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 1178,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -582,13 +578,13 @@
    "college": "Fresno City College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census's fresno.curriqunet.com outline printed no SLO heading",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 1144,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -609,13 +605,13 @@
    "college": "Cypress College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 1142,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -636,7 +632,7 @@
    "college": "Glendale Community College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the read has no reader for coursedog (list_only)",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 1101,
     "what": "courses"
@@ -672,13 +668,13 @@
    "college": "Southwestern College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 1100,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -699,13 +695,13 @@
    "college": "San Joaquin Delta College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 1031,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -726,13 +722,13 @@
    "college": "Citrus College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census recorded sign_in at login.microsoftonline.com",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 1029,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -753,13 +749,13 @@
    "college": "El Camino College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 1023,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -780,13 +776,13 @@
    "college": "San Bernardino Valley College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 1015,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -807,13 +803,13 @@
    "college": "Grossmont College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 1010,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -834,13 +830,13 @@
    "college": "Monterey Peninsula College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 974,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -861,13 +857,13 @@
    "college": "Cosumnes River College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 934,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -888,13 +884,13 @@
    "college": "Victor Valley College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census's victorvalley.curriqunet.com outline printed no SLO heading",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 922,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -915,13 +911,13 @@
    "college": "Ventura College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 889,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -942,13 +938,13 @@
    "college": "Moorpark College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 870,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -969,7 +965,7 @@
    "college": "Merced College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 819,
     "what": "courses"
@@ -1005,13 +1001,13 @@
    "college": "Sierra College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 797,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1061,13 +1057,13 @@
    "college": "Cuyamaca College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 731,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1088,13 +1084,13 @@
    "college": "College of the Sequoias",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 725,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1115,13 +1111,13 @@
    "college": "MiraCosta College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 716,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1228,13 +1224,13 @@
    "college": "Ohlone College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census recorded refused at www.curricunet.com",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 677,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1255,13 +1251,13 @@
    "college": "Oxnard College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 655,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1282,13 +1278,13 @@
    "college": "San Jose City College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census recorded unreached at sjcc.curricunet.com",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 648,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1309,13 +1305,13 @@
    "college": "Folsom Lake College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 631,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1332,17 +1328,17 @@
    "key": "outline_source|Folsom Lake College"
   },
   {
-   "kind": "outline_index",
+   "kind": "outline_source",
    "college": "Butte College",
-   "source": "Course outlines, https://butte.curriqunet.com/Catalog/",
-   "reason": "no course index for butte.curriqunet.com names it; its outline report prints objectives under an Objectives heading and no SLOs, so the read loads objectives and tries the site's other public reports for SLOs",
-   "found_on": "2026-12-03",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census's butte.curriqunet.com outline printed no SLO heading",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 627,
     "what": "courses"
    },
-   "from": "scripts/next_slo_colleges.py, its index step",
-   "recheck_on": "2026-12-04",
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1356,20 +1352,20 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_index|Butte College"
+   "key": "outline_source|Butte College"
   },
   {
    "kind": "outline_source",
    "college": "Gavilan College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census recorded sign_in at gavilan.curriqunet.com",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 610,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1390,13 +1386,13 @@
    "college": "Hartnell College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the read has no reader for coursedog (list_only)",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 581,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1417,13 +1413,13 @@
    "college": "Imperial Valley College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census's imperial.curriqunet.com outline printed no SLO heading",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 558,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1444,7 +1440,7 @@
    "college": "Compton College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 542,
     "what": "courses"
@@ -1517,13 +1513,13 @@
    "college": "Mendocino College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 540,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1544,13 +1540,13 @@
    "college": "College of San Mateo",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 510,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1571,13 +1567,13 @@
    "college": "Skyline College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 484,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1598,13 +1594,13 @@
    "college": "Madera College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census's madera.curriqunet.com outline printed no SLO heading",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 478,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1625,13 +1621,13 @@
    "college": "Yuba College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "its eLumen catalog is not the catalog its harvest capture names",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 466,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1652,13 +1648,13 @@
    "college": "Clovis Community College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 456,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1707,13 +1703,13 @@
    "college": "Taft College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 453,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1734,13 +1730,13 @@
    "college": "Napa Valley College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "no SLO is on an Active-program course yet (a load receipt names it), and the census recorded refused at nextcat.napavalley.edu",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 445,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1761,13 +1757,13 @@
    "college": "Barstow Community College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 361,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1788,13 +1784,13 @@
    "college": "Cañada College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 353,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1853,13 +1849,13 @@
    "college": "San Diego City College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and the census's sdccd.curriqunet.com outline printed no SLO heading",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 334,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1912,7 +1908,7 @@
    "college": "Mt. San Jacinto College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and the census found no course outline system",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 317,
     "what": "courses"
@@ -1944,11 +1940,38 @@
    ]
   },
   {
+   "kind": "outline_reread",
+   "college": "Palomar College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census's palomar.curriqunet.com outline printed no SLO heading",
+   "found_on": "2026-12-06",
+   "frees": {
+    "n": 302,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-12-13",
+   "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
+   "examples": [
+    "AAS 100",
+    "AB 105",
+    "AB 50"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Palomar College"
+  },
+  {
    "kind": "outline_source",
    "college": "Coalinga College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 290,
     "what": "courses"
@@ -1984,13 +2007,13 @@
    "college": "Copper Mountain College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census recorded refused at cmccd.curriqunet.com",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 284,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2011,13 +2034,13 @@
    "college": "North Orange Continuing Education",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census recorded refused at www.curricunet.com",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 271,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2069,13 +2092,13 @@
    "college": "Woodland Community College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "its eLumen catalog is not the catalog its harvest capture names",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 259,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2127,16 +2150,43 @@
   },
   {
    "kind": "outline_reread",
+   "college": "Las Positas College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census's laspositas.curriqunet.com outline printed no SLO heading",
+   "found_on": "2026-12-06",
+   "frees": {
+    "n": 229,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-12-13",
+   "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
+   "examples": [
+    "AF 1",
+    "AJ 45",
+    "AJ 50"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Las Positas College"
+  },
+  {
+   "kind": "outline_reread",
    "college": "Santa Ana College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and no course index for sac.curriqunet.com names it",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 218,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2189,13 +2239,13 @@
    "college": "San Diego Mesa College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and the census's sdccd.curriqunet.com outline printed no SLO heading",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 154,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2331,7 +2381,7 @@
    "college": "College of the Desert",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and the census found no course outline system",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 130,
     "what": "courses"
@@ -2399,13 +2449,13 @@
    "college": "Laney College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and the census's lan.curriqunet.com outline printed no SLO heading",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 110,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2426,13 +2476,13 @@
    "college": "Irvine Valley College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and the census's irvine.curriqunet.com outline printed no SLO heading",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 106,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2453,13 +2503,13 @@
    "college": "Rio Hondo College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and the census recorded sign_in at riohondo.curriqunet.com",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 105,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2480,13 +2530,13 @@
    "college": "Los Angeles City College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and the census found no course outline system",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 101,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2574,13 +2624,13 @@
    "college": "Los Angeles Southwest College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and the census found no course outline system",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 89,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2601,13 +2651,13 @@
    "college": "Los Angeles Trade Technical College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and the census found no course outline system",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 89,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2628,7 +2678,7 @@
    "college": "Cerro Coso Community College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and the census found no course outline system",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 88,
     "what": "courses"
@@ -2664,13 +2714,13 @@
    "college": "Saddleback College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and the census's saddleback.curriqunet.com outline printed no SLO heading",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 88,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2816,13 +2866,13 @@
    "college": "West Valley College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and its eLumen catalog is not the catalog its harvest capture names",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 63,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2871,13 +2921,13 @@
    "college": "San Diego Miramar College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and the census's sdccd.curriqunet.com outline printed no SLO heading",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 56,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2898,13 +2948,13 @@
    "college": "College of Alameda",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and the census's coa.curriqunet.com outline printed no SLO heading",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 52,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2925,13 +2975,13 @@
    "college": "Los Angeles Harbor College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and the census found no course outline system",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 52,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2952,13 +3002,13 @@
    "college": "Los Angeles Pierce College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and the census found no course outline system",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 52,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -3008,13 +3058,13 @@
    "college": "East Los Angeles College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and the census found no course outline system",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 51,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -3062,7 +3112,7 @@
    "college": "Lassen College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and the census found no course outline system",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 41,
     "what": "courses"
@@ -3125,13 +3175,13 @@
    "college": "West Los Angeles College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and the census found no course outline system",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 36,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -3181,13 +3231,13 @@
    "college": "Solano Community College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and its eLumen catalog is not the catalog its harvest capture names",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 33,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -3495,13 +3545,13 @@
    "college": "Berkeley City College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and the census's bcc.curriqunet.com outline printed no SLO heading",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 26,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -3543,6 +3593,42 @@
    "leaves_when": "the reconciler writes the matched line and the 26 records cite it, with the other colleges counted",
    "pillar": "Build",
    "from": "COBIx, 2026-12-06 (#4252, note 2); added by the S776n night run, the 11:12Z firing"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Reedley College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census recorded sign_in at reedley.curriqunet.com",
+   "found_on": "2026-12-06",
+   "frees": {
+    "n": 26,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-12-13",
+   "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
+   "examples": [
+    "ACCTG 304A",
+    "ACCTG 31",
+    "ACCTG 331"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Reedley College",
+   "also": [
+    {
+     "key": "hunt-courses-reedley-index-run",
+     "source": "Reedley's outline trial, run 47490582811 (PR #4213, claude/slo-reedley, reedley.curriqunet.com), on index run 47301412578",
+     "reason": "The full read is loaded. Read 47617130972 (2026-12-06): 722 of 722 pages answered HTTP 200 and every page prints Student Learning Outcomes and objectives. Load 47622414509 inserted 1,444 rows (722 SLO, 722 objective, ids 109298 to 110741; receipt kb/receipts/course_outcomes_reedley_47622414509.json with its undo line; PR #4238). What is left is the 26 wanted course codes the index does not name. 26 wanted codes are missing from the index. First sort of the 26 (S776n, 2026-12-05): four are the index's own course in another printed form (ANTHRO 2 is ANTH 2, BIOLOGY 20 and 22 are BIOL 20 and 22, SOCIC 1000 is SOCI C1000); five drop a V or carry a renamed subject (IS 19V, SURV 19V, WLF 19V to IS 19, SURV 19, WLF 19; NR 19V to FOR 19, NR 36 to FOR 36), each to confirm by title; ENGL 1B, 1BH, 2, 2H and MATH 5A, 5B predate the common course numbers (ENGL C1001 to C1003, MATH C2210) and need the catalog's crosswalk; ART 2 may be ARTH 2; ENGR 40, FLGHT 113, HLTH 314 to 316, MATH 11C, MATH C2220, NR 34, NR 305 and NR 359 have no Active outline in the index. Next: confirm the nine renamed or re-printed codes by title and add them to the read's code map; the eleven with no Active outline wait on the college's next catalog. Butte's index run is the next preparation run. It leaves when the 26 are read or each is shown to have no outline.",
+     "owner": "The CPL queue (nightly)",
+     "recheck_on": "2026-12-13"
+    }
+   ]
   },
   {
    "area": "exhibits",
@@ -3665,6 +3751,33 @@
    "from": "COBIx on #4148 (PR B of the noncredit mirror chip), 2026-12-03"
   },
   {
+   "kind": "outline_reread",
+   "college": "Chabot College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census's chabot.curriqunet.com outline printed no SLO heading",
+   "found_on": "2026-12-06",
+   "frees": {
+    "n": 23,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-12-13",
+   "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
+   "examples": [
+    "ADMJ 40",
+    "ADMJ 41",
+    "ADMJ 42"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Chabot College"
+  },
+  {
    "area": "programs",
    "id": "hunt-programs-item1-other-college-page",
    "key": "programs_item1_other_college_page|statewide",
@@ -3698,13 +3811,13 @@
    "college": "Merritt College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and the census's mc.curriqunet.com outline printed no SLO heading",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 20,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -4049,13 +4162,13 @@
    "college": "Los Angeles Valley College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and the census found no course outline system",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 14,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -4108,7 +4221,7 @@
    "college": "Evergreen Valley College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and the census's evc.curriqunet.com outline printed no SLO heading",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 13,
     "what": "courses"
@@ -4205,13 +4318,13 @@
    "college": "Los Angeles Mission College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and the census found no course outline system",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 12,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -6605,13 +6718,13 @@
    "college": "Porterville College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and its eLumen catalog is not the catalog its harvest capture names",
-   "found_on": "2026-12-03",
+   "found_on": "2026-12-06",
    "frees": {
     "n": 2,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-10",
+   "recheck_on": "2026-12-13",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -6651,16 +6764,7 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_by_hand|Reedley College",
-   "also": [
-    {
-     "key": "hunt-courses-reedley-index-run",
-     "source": "Reedley's outline trial, run 47490582811 (PR #4213, claude/slo-reedley, reedley.curriqunet.com), on index run 47301412578",
-     "reason": "The full read is loaded. Read 47617130972 (2026-12-06): 722 of 722 pages answered HTTP 200 and every page prints Student Learning Outcomes and objectives. Load 47622414509 inserted 1,444 rows (722 SLO, 722 objective, ids 109298 to 110741; receipt kb/receipts/course_outcomes_reedley_47622414509.json with its undo line; PR #4238). What is left is the 26 wanted course codes the index does not name. 26 wanted codes are missing from the index. First sort of the 26 (S776n, 2026-12-05): four are the index's own course in another printed form (ANTHRO 2 is ANTH 2, BIOLOGY 20 and 22 are BIOL 20 and 22, SOCIC 1000 is SOCI C1000); five drop a V or carry a renamed subject (IS 19V, SURV 19V, WLF 19V to IS 19, SURV 19, WLF 19; NR 19V to FOR 19, NR 36 to FOR 36), each to confirm by title; ENGL 1B, 1BH, 2, 2H and MATH 5A, 5B predate the common course numbers (ENGL C1001 to C1003, MATH C2210) and need the catalog's crosswalk; ART 2 may be ARTH 2; ENGR 40, FLGHT 113, HLTH 314 to 316, MATH 11C, MATH C2220, NR 34, NR 305 and NR 359 have no Active outline in the index. Next: confirm the nine renamed or re-printed codes by title and add them to the read's code map; the eleven with no Active outline wait on the college's next catalog. Butte's index run is the next preparation run. It leaves when the 26 are read or each is shown to have no outline.",
-     "owner": "The CPL queue (nightly)",
-     "recheck_on": "2026-12-13"
-    }
-   ]
+   "key": "outline_by_hand|Reedley College"
   },
   {
    "area": "exhibits",
