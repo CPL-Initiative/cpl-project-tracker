@@ -115,7 +115,7 @@
     if (!G) return null;
     var none = G.filter(function (g) { return g.id === "none_found"; })[0], blocked = G.filter(function (g) { return g.id === "blocked"; })[0];
     var total = G.reduce(function (n, g) { return n + (g.count || 0); }, 0);
-    return { total: total, none: none ? none.count : 0, known: total - (none ? none.count : 0),
+    return { total: total, none: none ? none.count : 0, known: total - (none ? none.count : 0), noneList: none && Array.isArray(none.colleges) ? none.colleges : [],
       blocked: blocked ? { colleges: blocked.count, courses: blocked.courses, withSlo: blocked.colleges.filter(function (r) { return r.slo || r.obj; }).length } : null };
   }
 
@@ -1443,10 +1443,16 @@
       rule: "Per college: hand over the catalog or its address.", holds: "Nothing goes to a college from COBI." });
     /* Collect. */
     var cor = Cl.cor;
+    /* Sam's hunt-or-ask rulings (kb/reference/cor_source_rulings.json, corTally) annotate the metric and never lower n: a
+       college still needs a source after he rules, and only a hand-over, a load or a move to source found clears it. */
+    var corT = cor && cor.none > 0 ? corTally(cor.noneList) : null;
     if (cor && cor.none > 0) add({ key: "cor", pillar: "Collect", n: cor.none, to: "#collect/outlines-blocked", name: "Course outlines (COR): no source found yet",
-      metric: plural(cor.none, "college", "colleges"),
-      counted: "COR still needed, its No COR source found yet group (kb/status/commons_data.json cor_needed.groups, kb/_cor_still_needed.py)",
-      first: "The whole group; the view lists each college with its courses in Active programs.",
+      metric: plural(cor.none, "college", "colleges") + ": " + fmt(cor.none - corT.hunt - corT.ask) + " await your ruling, " + fmt(corT.hunt) + " you ruled COBI keeps hunting, "
+        + fmt(corT.ask) + " you'll ask; a hand-over clears a row",
+      counted: "COR still needed, its No COR source found yet group (kb/status/commons_data.json cor_needed.groups, kb/_cor_still_needed.py), with Sam's hunt-or-ask rulings (kb/reference/cor_source_rulings.json, and kb_curation field cor_source_ruling read live)",
+      first: corT.wait.length ? corT.wait[0] + (corT.wait.length > 1 ? ", then " + plural(corT.wait.length - 1, "more college", "more colleges") + " with no ruling yet." : ".")
+        : cor.none - corT.hunt - corT.ask > 0 ? "The whole group; the view lists each college with its courses in Active programs."
+        : "No new card: every college here has your ruling, so the work is COBI's hunt or a hand-over.",
       rule: "Which colleges you will ask yourself, and which COBI should keep hunting.",
       holds: "Nothing goes to a college from COBI. A hand-over (file or link) on a college's row clears it." });
     if (C && C.outlines.stuck > 0) add({ key: "stuck", pillar: "Collect", n: C.outlines.stuck, to: "#collect/outlines_stuck",
@@ -2501,11 +2507,106 @@
     }
     return span;
   }
-  /* What Sam did on a job, newest first: the filed rulings and approvals (RULED) and, for the doubt job, the rulings
-     read live. Each act names its date and what he did. */
+  /* Sam's hunt-or-ask rulings on the colleges with no COR source found yet (job cor; the Courses spec of 2026-12-06):
+     kb/reference/cor_source_rulings.json, then each kb_curation row with field cor_source_ruling and course_id
+     COR:<slug>, read live and Range-paged (Rule 10 b) through the anon key the page holds. A college's latest ruling
+     counts, so a live row with a later reviewed_at wins. A ruling marks a college on the job's metric and in jobActs;
+     it never takes the college off the count, since the college still needs a source. A failed live read keeps the
+     file's rulings. */
+  var CORR = { file: "kb/reference/cor_source_rulings.json", url: LIVE.url, field: "cor_source_ruling", prefix: "COR:", page: 1000,
+    kinds: { keep_hunting: true, sam_asks: true }, list: null, promise: null, live: null, at: null, error: "" };
+  function corRulingsFile(d) {
+    return ((d && d.rulings) || []).filter(function (e) { return e && (e.slug || e.college) && CORR.kinds[e.ruling]; })
+      .map(function (e) { var x = copyOf(e); x.live_at = null; return x; });
+  }
+  function pacificDay(t) {
+    var d = new Date(t);
+    if (isNaN(d.getTime())) return String(t || "").slice(0, 10);
+    try { return d.toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" }); } catch (e) { return d.toISOString().slice(0, 10); }
+  }
+  /* The live rows as rulings: value is the bare ruling or { ruling, words, college }. */
+  function corRulingsRows(rows) {
+    var out = [];
+    (rows || []).forEach(function (r) {
+      if (!r || (r.field && r.field !== CORR.field) || String(r.course_id || "").indexOf(CORR.prefix) !== 0 || !r.reviewed_at) return;
+      var v = r.value;
+      if (typeof v === "string") { try { v = JSON.parse(v); } catch (e) { v = r.value; } }
+      var ruling = v && typeof v === "object" ? v.ruling : v;
+      if (!CORR.kinds[ruling]) return;
+      var slug = String(r.course_id).slice(CORR.prefix.length), was = (CORR.list || []).filter(function (e) { return e.slug === slug; })[0];
+      out.push({ college: (v && v.college) || (was && was.college) || slug, slug: slug, id: was ? was.id : null, ruling: ruling,
+        date: pacificDay(r.reviewed_at), at: r.reviewed_at, live_at: r.reviewed_at, who: "Sam", words: (v && typeof v === "object" && v.words) || "", source: "kb_curation" });
+    });
+    return out;
+  }
+  function corRulingsLive() {
+    var key = anonKey();
+    if (!key) return Promise.reject(new Error("COBI could not be reached from this page"));
+    var url = CORR.url + "?select=course_id,field,value,reviewed_at&field=eq." + CORR.field + "&course_id=like." + encodeURIComponent(CORR.prefix) + "%25&order=course_id.asc";
+    function page(from, acc) {
+      return fetch(url, { headers: { "apikey": key, "Range-Unit": "items", "Range": from + "-" + (from + CORR.page - 1) } })
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(function (rows) { rows = rows || []; acc = acc.concat(rows); return rows.length < CORR.page ? acc : page(from + CORR.page, acc); });
+    }
+    return page(0, []);
+  }
+  /* The file first (what the first draw needs), then the live read; a live ruling redraws the list. */
+  function corRulingsLoad(onChange) {
+    if (CORR.promise) return CORR.promise;
+    CORR.promise = readJson(CORR.file).then(function (d) { CORR.list = corRulingsFile(d); },
+      function (e) { CORR.error = String(e && e.message || e); CORR.list = []; }).then(function () {
+      CORR.live = corRulingsLive().then(function (rows) {
+        var add = corRulingsRows(rows);
+        CORR.list = CORR.list.concat(add); CORR.at = new Date().toISOString();
+        if (add.length && onChange) onChange();
+        return CORR.list;
+      }, function (e) { CORR.error = String(e && e.message || e); return CORR.list; });
+      return CORR.list;
+    });
+    return CORR.promise;
+  }
+  /* Each college's latest ruling, keyed by slug (by name where a row has none). */
+  function corLatest() {
+    var by = {};
+    (CORR.list || []).forEach(function (e) {
+      var k = e.slug || "name:" + normName(e.college), t = Date.parse(e.live_at || e.at || e.date) || 0;
+      if (!by[k] || t >= by[k].t) by[k] = { e: e, t: t };
+    });
+    return by;
+  }
+  /* The job's colleges by their ruling: hunt (COBI keeps hunting), ask (Sam asks) and wait (no ruling yet, by name, in
+     the group's order). A ruling on a college outside the group (Butte, since #4141) counts nowhere here. */
+  function corTally(colleges) {
+    var by = corLatest(), out = { hunt: 0, ask: 0, wait: [] };
+    (colleges || []).forEach(function (c) {
+      var r = by[c.slug] || by["name:" + normName(c.college)];
+      if (r && r.e.ruling === "keep_hunting") out.hunt++;
+      else if (r && r.e.ruling === "sam_asks") out.ask++;
+      else out.wait.push(c.college || c.slug);
+    });
+    return out;
+  }
+  /* The cor job's acts: one per day and ruling, naming the college where one was ruled that day. */
+  function corActs() {
+    var groups = {}, order = [];
+    (CORR.list || []).forEach(function (e) {
+      var d = e.live_at ? pacificDay(e.live_at) : e.date, k = d + "|" + e.ruling;
+      if (!groups[k]) { groups[k] = { date: d, ruling: e.ruling, rows: [] }; order.push(k); }
+      groups[k].rows.push(e);
+    });
+    return order.map(function (k) {
+      var g = groups[k], names = g.rows.map(function (e) { return e.college || e.slug; });
+      if (g.rows.length === 1 && g.rows[0].words) return { date: g.date, what: actWhat(g.rows[0]) };
+      return { date: g.date, what: (g.ruling === "sam_asks" ? "said he will ask " : "ruled that COBI keeps hunting at ")
+        + (names.length <= 3 ? names.join(", ") : fmt(names.length) + " colleges") };
+    });
+  }
+  /* What Sam did on a job, newest first: the filed rulings and approvals (RULED), Sam's hunt-or-ask rulings for the cor
+     job (CORR) and, for the doubt job, the rulings read live. Each act names its date and what he did. */
   function jobActs(it) {
     var out = [];
     (RULED.list || []).forEach(function (e) { if (e.job === it.key) out.push({ date: e.live_at ? String(e.live_at).slice(0, 10) : e.date, what: actWhat(e) }); });
+    if (it.key === "cor") corActs().forEach(function (a) { out.push(a); });
     if (it.key === "doubt" && NOW.M) doubtActsAll(NOW.M).forEach(function (a) { out.push(a); });
     if (it.key === "exhibit" && NOW.M) exhibitActs(NOW.M).forEach(function (a) { out.push(a); });
     return out.sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
@@ -4219,6 +4320,8 @@
        read then marks each applied or waiting and the counts draw again. */
     RULED.promise = null;
     var ruled = rulingsLoad(rulingsMoved).then(null, function () { return []; });
+    CORR.promise = null;   /* Sam's hunt-or-ask rulings for the cor job, read before the first draw */
+    ruled = Promise.all([ruled, corRulingsLoad(function () { if (NOW.M) redrawJobs(NOW.M); }).then(null, function () { return []; })]).then(function (r) { return r[0]; });
     return Promise.all([readJson(FILES.program), readJson(FILES.data), readJson(FILES.skills), titles, heldCodes, history, spend, readiness, doubt, integ, bots, ruled, hunts, goals, folds]).then(function (r) {
       var M = model(C, r[0], r[1], r[2], r[3], r[4], r[5], r[6]);
       M._heldFile = r[4] && r[4].totals ? r[4] : null;
