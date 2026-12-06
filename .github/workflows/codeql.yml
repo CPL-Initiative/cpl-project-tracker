@@ -60,6 +60,7 @@ on:
       - 'exports/**'
       - 'reports/**'
       - 'veteran_jst.json'
+      - 'dashboard_feed_snapshot.json'
       - 'docs/**'
       # Named rather than '*.json': a blanket root glob would also skip a
       # package.json-only push, and a dependency change is exactly the kind

@@ -138,6 +138,10 @@ HISTORY_FILE = os.path.join(SCRIPT_DIR, "kpi_history.json")
 # Star, written by fetch_veteran_jst.py on the daily runner. Optional — the
 # generator degrades gracefully (no Vets/JST column / proxy retained) when absent.
 VETERAN_JST_FILE = os.path.join(SCRIPT_DIR, "veteran_jst.json")
+# The MAP dashboard feed kept whole (fetch_dashboard_feed.py on the daily runner,
+# dash source fix 1, 2026-12-06). Optional: kpi_history's six population-unit
+# keys are recorded only on a day the file's feed_date is today.
+DASHBOARD_FEED_FILE = os.path.join(SCRIPT_DIR, "dashboard_feed_snapshot.json")
 
 # ── MAP Exhibit / Custom Report data source ─────────────────────────
 # The Custom Reporting Module (customreportingmodule.azurewebsites.net) exports
@@ -3983,9 +3987,42 @@ def log_daily_snapshot(live_data, exhibit_data):
         "articulating_colleges": int((exhibit_data or {}).get("articulation_colleges", 0)),
     }
 
+    # Population units from the dashboard feed (dash source fix 1, 2026-12-06): NEW keys, after the
+    # existing ones, so no existing key or its 1d/7d/30d delta changes. No KPI card reads them yet.
+    snapshot.update(feed_unit_history_keys(today=today))
+
     history = _write_kpi_history(HISTORY_FILE, snapshot, _committed_history_length(HISTORY_FILE))
     print(f"  Logged daily KPI snapshot ({len(history)} total entries in kpi_history.json)")
     return history
+
+
+def feed_unit_history_keys(path=None, today=None):
+    """kpi_history's six population-unit keys from dashboard_feed_snapshot.json, or {}.
+
+    units_military / units_workforce / units_apprentice and their transcribed_*
+    twins, from the ALL COLLEGES row, to one decimal (the map is KPI_UNIT_KEYS in
+    fetch_dashboard_feed.py, loaded by path, not copied). The feed's Workforce
+    population is NonMilitary. A snapshot whose feed_date is not `today` is a
+    file a failed fetch kept: it records nothing, so a stale day never enters
+    the series as today's.
+    """
+    import importlib.util
+    path = path or DASHBOARD_FEED_FILE
+    if not os.path.exists(path):
+        return {}
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            snap = json.load(f)
+    except (json.JSONDecodeError, UnicodeDecodeError, OSError) as e:
+        print(f"WARNING: Could not read {path}: {e}")
+        return {}
+    if not isinstance(snap, dict) or (today is not None and snap.get("feed_date") != today):
+        return {}
+    spec = importlib.util.spec_from_file_location(
+        "fetch_dashboard_feed", os.path.join(SCRIPT_DIR, "fetch_dashboard_feed.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.kpi_unit_values(snap)
 
 
 class KpiHistoryError(RuntimeError):

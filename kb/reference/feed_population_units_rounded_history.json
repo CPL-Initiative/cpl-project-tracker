@@ -1,0 +1,111 @@
+{
+  "_about": "Statewide population units for the days before dashboard_feed_snapshot.json existed, read from the git history of live_metrics.json (the Cloudflare Worker's copy of the MAP dashboard feed). Each value is the Worker's display string, rounded to nearest 1,000 ('152k'), kept as a string: it is not exact and never goes into kpi_history.json. Workforce is the feed's NonMilitary population (the Worker's 'Workforce/Other'). Per-college population units cannot be recovered for any of these days: the feed takes no date parameter and our copies never held the per-college fields. Dash source fix 1, 2026-12-06.",
+  "label": "rounded to nearest 1,000",
+  "scope": "statewide only (the ALL COLLEGES row)",
+  "date_basis": "the UTC date of live_metrics.json's scraped_at; the last scrape committed on that date",
+  "source_file": "live_metrics.json",
+  "written": "2026-12-06T16:26:11Z",
+  "covered_dates": [
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06"
+  ],
+  "missing_dates": [],
+  "days": [
+    {
+      "date": "2026-11-30",
+      "scraped_at": "2026-11-30T06:18:41.845Z",
+      "source_commit": "c436cccca07a769602912852ea7e254ff57418a9",
+      "eligible_units": "294k",
+      "units_military": "151k",
+      "units_workforce": "153k",
+      "units_apprentice": "12k",
+      "transcribed_units": "87k",
+      "transcribed_units_military": "17k",
+      "transcribed_units_workforce": "70k",
+      "transcribed_units_apprentice": "6k"
+    },
+    {
+      "date": "2026-12-01",
+      "scraped_at": "2026-12-01T02:36:47.541Z",
+      "source_commit": "32f58e0b4abafdcf788fd4f88f0892651a3e5367",
+      "eligible_units": "294k",
+      "units_military": "151k",
+      "units_workforce": "153k",
+      "units_apprentice": "12k",
+      "transcribed_units": "87k",
+      "transcribed_units_military": "17k",
+      "transcribed_units_workforce": "70k",
+      "transcribed_units_apprentice": "6k"
+    },
+    {
+      "date": "2026-12-02",
+      "scraped_at": "2026-12-02T03:29:09.850Z",
+      "source_commit": "5ea2271890f7ec879103feb7a213c9ccdbf59814",
+      "eligible_units": "295k",
+      "units_military": "151k",
+      "units_workforce": "153k",
+      "units_apprentice": "12k",
+      "transcribed_units": "89k",
+      "transcribed_units_military": "17k",
+      "transcribed_units_workforce": "72k",
+      "transcribed_units_apprentice": "6k"
+    },
+    {
+      "date": "2026-12-03",
+      "scraped_at": "2026-12-03T06:33:46.905Z",
+      "source_commit": "929d59c1ebdad24c398ab8875384facc808179a6",
+      "eligible_units": "295k",
+      "units_military": "151k",
+      "units_workforce": "154k",
+      "units_apprentice": "12k",
+      "transcribed_units": "89k",
+      "transcribed_units_military": "17k",
+      "transcribed_units_workforce": "72k",
+      "transcribed_units_apprentice": "6k"
+    },
+    {
+      "date": "2026-12-04",
+      "scraped_at": "2026-12-04T20:50:04.034Z",
+      "source_commit": "77adfbcce2150385cef0c84c10d1da20d6f6ba27",
+      "eligible_units": "296k",
+      "units_military": "152k",
+      "units_workforce": "154k",
+      "units_apprentice": "12k",
+      "transcribed_units": "90k",
+      "transcribed_units_military": "17k",
+      "transcribed_units_workforce": "72k",
+      "transcribed_units_apprentice": "6k"
+    },
+    {
+      "date": "2026-12-05",
+      "scraped_at": "2026-12-05T03:23:16.740Z",
+      "source_commit": "6f77f4254434d35271fe2d413a7df87d9c07ac50",
+      "eligible_units": "295k",
+      "units_military": "152k",
+      "units_workforce": "153k",
+      "units_apprentice": "12k",
+      "transcribed_units": "89k",
+      "transcribed_units_military": "17k",
+      "transcribed_units_workforce": "72k",
+      "transcribed_units_apprentice": "6k"
+    },
+    {
+      "date": "2026-12-06",
+      "scraped_at": "2026-12-06T06:18:11.587Z",
+      "source_commit": "0790fbd5a666a678b0c61c5d7351da5979f7ee28",
+      "eligible_units": "295k",
+      "units_military": "152k",
+      "units_workforce": "153k",
+      "units_apprentice": "12k",
+      "transcribed_units": "89k",
+      "transcribed_units_military": "17k",
+      "transcribed_units_workforce": "72k",
+      "transcribed_units_apprentice": "6k"
+    }
+  ]
+}
