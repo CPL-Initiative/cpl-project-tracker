@@ -145,6 +145,8 @@ create table if not exists public.map_student_aggregated_values (
 
 comment on table public.map_student_aggregated_values is
   'MAP View_StudentAggregatedValues_APIDataset at its own grain, one load at rest. student_key is a dense surrogate derived in the pull (MAP Internal StudentID is discarded); no names, StudentID or birth dates. Promoted from staging by map_promote_student_aggregated_values(). Reviewer-only read.';
+comment on column public.map_student_aggregated_values.student_key is
+  'Dense 1..N over this table''s own pull only. It shares the key function with map_student_credit, not the key values: map_student_credit.student_key numbers a different pull, so the two never name the same student. Never join them.';
 
 -- Staging: no RLS policy and no API-role grant; only the service key sees it.
 revoke all on public.stg_map_student_aggregated_values from public, anon, authenticated;

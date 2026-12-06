@@ -16,6 +16,14 @@ name: Course outline census
 # next_census), so a run on main carries the rebuilt kb/status/collect_hunts.json; a run on a
 # claude/** branch never commits it (Sam, 2026-12-03, 5:23 AM PT: "No PR commits a generated status
 # file"), and commons-data-main.yml rebuilds it on main after the merge.
+#
+# THE WEEKLY RUN, CAUGHT UP (COBIx's seven-PR note, item 1d, 2026-12-06). The first Sunday run (Dec 6) was not missed:
+# GitHub fired that day's schedules about eight and a half hours late (this one's event came at 18:43 UTC for the
+# 10:13 cron; the dashboard's 06:17 came at 15:42 and MID outcomes compare's 05:11 at 14:19), and the run landed
+# e62f0ec55 at 19:48 UTC. The workflow was active, no run was cancelled and its group holds nothing else on main. A
+# scheduled run can be late or dropped, so two catch-up crons follow, Monday and Tuesday, and the gate lets a scheduled
+# run through only when no full census on main (a scheduled or dispatched run) has succeeded or is under way since
+# Sunday 00:00 UTC. Whichever fires first runs; the rest of the week's crons end at the gate.
 on:
   push:
     branches: ['claude/**']
@@ -23,6 +31,8 @@ on:
       - 'kb/course_outline_census/.run'
   schedule:
     - cron: '13 10 * * 0'
+    # Catch-ups, Monday and Tuesday, for a Sunday run GitHub delays or drops; the gate runs at most one a week.
+    - cron: '43 10 * * 1,2'
   workflow_dispatch:
 
 permissions:
@@ -41,12 +51,32 @@ jobs:
     # field in it (run=).
     if: github.event_name != 'push' || (github.actor != 'github-actions[bot]' && !startsWith(github.event.head_commit.message, 'Merge'))
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
     outputs:
       go: ${{ steps.diff.outputs.go }}
     steps:
       - uses: actions/checkout@v7
       - id: diff
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          # A scheduled run goes once a week: it stands down when a full census on main (scheduled or dispatched) has
+          # succeeded or is under way since Sunday 00:00 UTC. A failed read of the runs lets it go: two censuses in a
+          # week cost a run, a skipped one costs a week.
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            week=$(date -u -d "-$(date -u +%w) days" +%Y-%m-%dT00:00:00Z)
+            n=$(gh run list -R "$GITHUB_REPOSITORY" --workflow course-outline-census.yml --branch main --limit 30 \
+                  --json databaseId,event,status,conclusion,createdAt \
+                  -q "[.[] | select(.databaseId != ${{ github.run_id }}) | select(.event == \"schedule\" or .event == \"workflow_dispatch\")
+                       | select(.createdAt >= \"$week\") | select(.status != \"completed\" or .conclusion == \"success\")] | length" \
+                  2>/dev/null || echo 0)
+            if [ "${n:-0}" -gt 0 ]; then
+              echo "go=0" >> "$GITHUB_OUTPUT"; echo "A full census on main already ran or is running this week (since $week): nothing to run."
+              exit 0
+            fi
+          fi
           if [ "${{ github.event_name }}" != "push" ]; then echo "go=1" >> "$GITHUB_OUTPUT"; exit 0; fi
           git fetch -q --depth=1 origin main
           if git diff --quiet FETCH_HEAD -- kb/course_outline_census/.run; then

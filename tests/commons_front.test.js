@@ -9,8 +9,13 @@
 //       program bar the day's rise in complete, each skills bar that day's harvested_on credentials;
 //   (3) the page in its order, the nine cards with their fold keys, the Courses data card's id, the labels plain
 //       nouns (none opens on What, When, How or Why, none is a question);
-//   (4) ⭐ the fold: cplCommons.fold.v1 holds the collapsed keys ([] all expanded); Collapse all / Expand all reads
-//       right; the earlier view's order and fold move once to their own keys and cplCommons.order.v1 is removed;
+//   (4) ⭐ the card collapse (Sam, 2026-12-06, 8:51 AM PT): every card opens collapsed to its title, one key count and
+//       Expand, its goal, figures, subline, marks, acted line, body and links hidden; one key per card,
+//       cplCommons.cardFold.v2.front.<key>, a missing key reading collapsed; Expand all / Collapse all writes every
+//       key and a card's own word writes its key alone; cplCommons.fold.v1 migrates once (a non-empty array is a
+//       person's choice, [] reads as the default) and is removed; a localStorage that throws opens all collapsed;
+//       the Priority List's job rows and their Expand all stay independent; a Priority List jump expands, marks and
+//       focuses its card alone; the earlier view's order and fold move once to their own keys;
 //   (5) the load-error notice still fires when the status file cannot be read;
 //   (6) the old #commons/data links: tabs.js rewrites them to #collect and folds #collect into the tab; the
 //       First Light greeting skips the Commons; tokens only (raw hex only in the token block).
@@ -43,7 +48,10 @@ function load(hash, opts) {
   const w = dom.window;
   const o = {};
   Object.assign(o, opts.store || {});
-  Object.defineProperty(w, "localStorage", { value: { getItem: (k) => (k in o ? o[k] : null), setItem: (k, v) => { o[k] = String(v); }, removeItem: (k) => { delete o[k]; } }, configurable: true });
+  const no = () => { throw new Error("SecurityError: storage is blocked"); };
+  Object.defineProperty(w, "localStorage", { value: opts.throws ? { getItem: no, setItem: no, removeItem: no }
+    : { getItem: (k) => (k in o ? o[k] : null), setItem: (k, v) => { o[k] = String(v); }, removeItem: (k) => { delete o[k]; } }, configurable: true });
+  w.Element.prototype.scrollIntoView = function (a) { w.__scrolls = (w.__scrolls || []).concat([a]); };
   const files = Object.assign({}, FILES, opts.files || {});
   w.fetch = function (url) {
     const hit = files[String(url)];
@@ -138,26 +146,108 @@ const fmt = (n) => Number(n).toLocaleString("en-US");
   d.getElementById("cmf-line-close").click();
   check("Close removes the sidebar and the Jobs panel returns", !d.getElementById("cmf-line") && !d.getElementById("cmf-jobs").hasAttribute("hidden"));
 
-  // (4) the fold
+  // (4) the card collapse
   const all = d.getElementById("cmf-all");
-  check("the header word reads Collapse all with nothing folded, and the fold key is []", txt(all) === "Collapse all" && x.store["cplCommons.fold.v1"] === "[]");
-  d.querySelector('.cmf-card[data-key="cr"] .cmf-fold').click();
-  check("⭐ one card folded: the key holds it, the card shows only its title and number", x.store["cplCommons.fold.v1"] === '["cr"]'
-    && d.querySelector('.cmf-card[data-key="cr"]').classList.contains("cmf-folded") && txt(d.querySelector('.cmf-card[data-key="cr"] .cmf-fold')) === "Expand");
+  const KEY = (k) => "cplCommons.cardFold.v2.front." + k;
+  const cardsOf = (dd) => Array.from(dd.querySelectorAll(".cmf-card[data-key]"));
+  const cardEl = (dd, k) => dd.querySelector('.cmf-card[data-key="' + k + '"]');
+  const shown = (n) => !!n && x.w.getComputedStyle(n).display !== "none";
+  const LEFT = [".cmf-goal", ".cmf-cdc-figs", ".cmf-subline", ".cmf-cardmarks", ".cmf-card-acted", ".cmf-x", ".cmf-links", ".cmf-pill", ".cmf-rest"];
+  check("⭐ a first visit: all ten cards collapsed, the page word reads Expand all, no card key and no fold.v1 written",
+    cardsOf(d).length === 10 && cardsOf(d).every((c) => c.classList.contains("cmf-folded")) && txt(all) === "Expand all"
+      && !Object.keys(x.store).some((k) => /^cplCommons\.cardFold\.v2\./.test(k)) && !("cplCommons.fold.v1" in x.store));
+  check("each card's control is a real button, Expand, aria-expanded false, controlling the whole card",
+    cardsOf(d).every((c) => { const b = c.querySelector(":scope > .cmf-card-head > button.cmf-fold"); return b && b.type === "button" && txt(b) === "Expand"
+      && b.getAttribute("aria-expanded") === "false" && b.getAttribute("aria-controls") === c.id && b.getAttribute("aria-label") === "Expand " + c._title; }));
+  check("the page word is a real button controlling the card grid and the Plan",
+    all.type === "button" && all.getAttribute("aria-controls") === "cmf-groups cmf-planrow" && d.getElementById("cmf-groups") && d.getElementById("cmf-planrow"));
+  /* The goal and the College Data Collection figures need files this harness does not serve (commons_cdc_fold and
+     commons_card_goals draw them); a planted copy of each, and of an unnamed part, must hide all the same. */
+  [["div", "cmf-goal"], ["div", "cmf-cdc-figs"], ["p", "cmf-job-acted cmf-card-acted"], ["nav", "cmf-later-part"]].forEach((q) => {
+    const n = d.createElement(q[0]); n.className = q[1]; n.textContent = "planted"; cardEl(d, "colleges").appendChild(n); });
+  const leftovers = [];
+  cardsOf(d).forEach((c) => {
+    LEFT.forEach((sel) => c.querySelectorAll(sel).forEach((n) => { if (shown(n)) leftovers.push(c.getAttribute("data-key") + " " + sel); }));
+    Array.from(c.children).forEach((n) => { if (!n.matches(".cmf-card-head, .cmf-headline") && shown(n)) leftovers.push(c.getAttribute("data-key") + " " + n.className); });
+  });
+  check("⭐ a collapsed card shows only its title, its key count and Expand: every leftover is hidden (" + leftovers.slice(0, 4).join(", ") + ")",
+    !leftovers.length && cardsOf(d).every((c) => shown(c.querySelector(".cmf-card-t")) && shown(c.querySelector(".cmf-big")) && shown(c._fold)));
+  check("the leftovers the Dec 1 note kept are drawn, so hiding them is real", d.querySelectorAll(".cmf-card .cmf-subline").length === 10
+    && d.querySelectorAll(".cmf-card .cmf-cardmarks").length === 9 && d.querySelectorAll(".cmf-card .cmf-x").length === 10);
+  check("the fold CSS names each leftover and a 44px target", LEFT.every((sel) => SRC.indexOf(".cmf-folded " + sel) >= 0) && /\.cmf button\.cmf-fold, \.cmf button\.cmf-all \{[^}]*min-height:44px; min-width:44px/.test(SRC)
+    && /@media print \{ \.cmf-card \{ break-inside:avoid/.test(SRC));
+  const jobsAll = d.getElementById("cmf-jobs-all"), jobsWord = txt(jobsAll), jobsW = x.store["cplCommons.jobsW.v1"];
+  const jobRows = () => Array.from(d.querySelectorAll("#cmf-jobs button.cmf-job-fold")).map((b) => b.getAttribute("aria-expanded")).join();
+  const rows0 = jobRows();
+  cardEl(d, "cr")._fold.click();
+  check("⭐ one card expanded: its key reads expanded, the other cards stay collapsed with no key, the page word reads Collapse all",
+    x.store[KEY("cr")] === "expanded" && !cardEl(d, "cr").classList.contains("cmf-folded") && txt(cardEl(d, "cr")._fold) === "Collapse"
+      && cardsOf(d).filter((c) => c.classList.contains("cmf-folded")).length === 9 && Object.keys(x.store).filter((k) => /^cplCommons\.cardFold\.v2\./.test(k)).length === 1
+      && txt(all) === "Collapse all");
+  check("the expanded card shows its goal, subline, marks and body, its inner stages still closed",
+    shown(cardEl(d, "cr").querySelector(".cmf-x")) && shown(cardEl(d, "cr").querySelector(".cmf-subline")) && shown(cardEl(d, "cr").querySelector(".cmf-cardmarks"))
+      && Array.from(cardEl(d, "cr").querySelectorAll(".cmf-stage-b")).every((b) => b.getAttribute("aria-expanded") === "false"));
   all.click();
-  check("Collapse all folds every card and the word reads Expand all", JSON.parse(x.store["cplCommons.fold.v1"]).length === 10 && txt(all) === "Expand all");
+  check("Collapse all collapses every card and writes collapsed to every key", cardsOf(d).every((c) => c.classList.contains("cmf-folded"))
+    && cardsOf(d).every((c) => x.store[KEY(c.getAttribute("data-key"))] === "collapsed") && txt(all) === "Expand all");
   all.click();
-  check("Expand all opens every card and stores []", x.store["cplCommons.fold.v1"] === "[]" && txt(all) === "Collapse all");
+  check("Expand all expands every card and writes expanded to every key", cardsOf(d).every((c) => !c.classList.contains("cmf-folded"))
+    && cardsOf(d).every((c) => x.store[KEY(c.getAttribute("data-key"))] === "expanded") && txt(all) === "Collapse all");
+  cardEl(d, "plan")._fold.click();
+  check("after a page-level click, a card's own word writes its key alone", x.store[KEY("plan")] === "collapsed" && x.store[KEY("cr")] === "expanded");
+  check("⭐ the Priority List stays independent: its rows, its own Expand all and its width are untouched by the card controls",
+    d.getElementById("cmf-jobs") && !d.getElementById("cmf-jobs").hasAttribute("hidden") && txt(jobsAll) === jobsWord && jobRows() === rows0 && x.store["cplCommons.jobsW.v1"] === jobsW
+      && !Object.keys(x.store).some((k) => /cardFold.*job/.test(k)));
+  jobsAll.click();
+  check("the job rows' Expand all moves only the job rows", jobRows() !== rows0 && txt(all) === "Collapse all" && x.store[KEY("plan")] === "collapsed");
 
+  /* A reload reads each key on its own: a mix of expanded and collapsed cards. */
+  const r = load("#commons", { store: { "cplCommons.front.v1": "1", [KEY("programs")]: "expanded", [KEY("cr")]: "collapsed" } });
+  await r.M.boot(); await settle();
+  check("⭐ a reload keeps each card's own state; a missing key reads collapsed", !cardEl(r.d, "programs").classList.contains("cmf-folded")
+    && cardsOf(r.d).filter((c) => c.classList.contains("cmf-folded")).length === 9 && txt(r.d.getElementById("cmf-all")) === "Collapse all");
+
+  /* A Priority List jump expands its card alone, scrolls only as far as it must, marks it and moves the focus there.
+     The list's own links to a card are the same a[data-onpage] the page's click handler reads; one is planted in it. */
+  const jc = cardEl(r.d, "exhibit");
+  const jl = r.d.createElement("a"); jl.href = "#" + jc.id; jl.setAttribute("data-onpage", jc.id); jl.textContent = "Exhibit titles";
+  r.d.getElementById("cmf-jobs").appendChild(jl);
+  r.w.__scrolls = [];
+  if (jl) jl.click();
+  check("⭐ a Priority List jump expands its card, writes its key alone, marks it, scrolls nearest and focuses inside it",
+    !!jc && !jc.classList.contains("cmf-folded") && r.store[KEY(jc.getAttribute("data-key"))] === "expanded" && jc.classList.contains("cmf-jumped")
+      && r.w.__scrolls.length && r.w.__scrolls.every((a) => a && a.block === "nearest") && jc.contains(r.d.activeElement)
+      && cardsOf(r.d).filter((c) => !c.classList.contains("cmf-folded")).length === 2 && r.w.location.hash === "#commons",
+    jl && jl.getAttribute("data-onpage"));
+
+  /* Migration once, from cplCommons.fold.v1. */
   const m = load("#commons", { store: { "cplCommons.order.v1": '["exhibit","requirements"]', "cplCommons.fold.v1": '["cr"]' } });
   await m.M.boot(); await settle();
-  check("⭐ migration: the earlier view's order and fold move to their own keys, order.v1 is removed, fold.v1 starts at []",
+  check("⭐ migration: the earlier view's order and fold move to their own keys, order.v1 and fold.v1 are removed, every card opens collapsed",
     m.store["cplCommons.detailsOrder.v1"] === '["exhibit","requirements"]' && m.store["cplCommons.detailsFold.v1"] === '["cr"]'
-    && !("cplCommons.order.v1" in m.store) && m.store["cplCommons.fold.v1"] === "[]" && m.store["cplCommons.front.v1"] === "1");
+    && !("cplCommons.order.v1" in m.store) && !("cplCommons.fold.v1" in m.store) && m.store["cplCommons.front.v1"] === "1"
+    && cardsOf(m.d).every((c) => c.classList.contains("cmf-folded")));
   const k = load("#commons", { store: { "cplCommons.front.v1": "1", "cplCommons.fold.v1": '["programs","nope"]' } });
   await k.M.boot(); await settle();
-  check("a kept fold applies after the migration, unknown keys ignored", k.d.querySelector('.cmf-card[data-key="programs"]').classList.contains("cmf-folded")
-    && k.d.querySelectorAll(".cmf-card.cmf-folded").length === 1);
+  check("⭐ a kept non-empty fold.v1 migrates: its known keys collapsed, the rest expanded, unknown keys ignored, fold.v1 removed",
+    k.d.querySelector('.cmf-card[data-key="programs"]').classList.contains("cmf-folded") && k.d.querySelectorAll(".cmf-card.cmf-folded").length === 1
+    && k.store[KEY("programs")] === "collapsed" && k.store[KEY("cr")] === "expanded" && !("nope" in k.store) && !Object.keys(k.store).some((x) => /nope/.test(x))
+    && !("cplCommons.fold.v1" in k.store));
+  const kk = load("#commons", { store: { "cplCommons.front.v1": "1", "cplCommons.fold.v1": '["programs"]', [KEY("programs")]: "expanded" } });
+  await kk.M.boot(); await settle();
+  check("the migration never overwrites a v2 key already there", kk.store[KEY("programs")] === "expanded" && !cardEl(kk.d, "programs").classList.contains("cmf-folded"));
+  for (const v of ["[]", "not json", '{"cr":1}', '["nope"]']) {
+    const e0 = load("#commons", { store: { "cplCommons.front.v1": "1", "cplCommons.fold.v1": v } });
+    await e0.M.boot(); await settle();
+    check("fold.v1 " + v + " reads as no choice: every card collapsed, no v2 key written, fold.v1 removed",
+      cardsOf(e0.d).every((c) => c.classList.contains("cmf-folded")) && !Object.keys(e0.store).some((x) => /cardFold/.test(x)) && !("cplCommons.fold.v1" in e0.store));
+  }
+  const pw = load("#commons", { throws: true });
+  let threw = null;
+  try { await pw.M.boot(); await settle(); } catch (err) { threw = err; }
+  check("⭐ a localStorage that throws (a private window): no error, every card collapsed, the controls still work",
+    !threw && cardsOf(pw.d).length === 10 && cardsOf(pw.d).every((c) => c.classList.contains("cmf-folded"))
+      && (pw.d.getElementById("cmf-all").click(), cardsOf(pw.d).every((c) => !c.classList.contains("cmf-folded"))));
 
   // (5) the load-error notice
   const e = load("#commons", { files: { "kb/status/commons.json": null } });
