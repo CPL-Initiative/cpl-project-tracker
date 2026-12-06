@@ -5157,14 +5157,14 @@
    "kind": "outline_reader_not_run",
    "college": "Santiago Canyon College",
    "source": "kb/course_outline_index/index_44253588454.json (sac.curriqunet.com) and the outline census 47053682171, which names sccollege.elumenapp.com",
-   "reason": "scripts/next_slo_colleges.py offers Santiago Canyon a reread on the sac.curriqunet.com index. That index holds Santa Ana College's courses: it names an outline for 251 of Santiago Canyon's 1,079 wanted course codes and misses 828. The read of 2026-11-18 (run 44258693099) wanted those 251 and is complete, so a reread finds nothing new; SLOs on 238 of 943 Active-program courses (live count 2026-12-05T00:11Z) is that index's ceiling. The census names an eLumen site for the college. Next: an eLumen guest trial as a preparation run, then the helper stops offering the sac reread. Not dispatched on 2026-12-05: the night's preparation run was Reedley's trial. The sandbox proxy does not reach the eLumen host, so the trial runs from a runner. It leaves when a read of the college's own outlines is filed.",
+   "reason": "The college's own eLumen site answers the guest road. Trial 47617658150 (2026-12-06T06:25Z, tenant sccollege, PR #4239) signed in as the guest, listed 108 departments, and read 12 of 12 courses: all 12 print Student Learning Outcomes and objectives, and 7 of the 12 match a loaded record by control number (5 carry no_code_match at confidence 30: ABE 010, ABE 011, ACCT 135, ACCT 136, ACCT 209; each has a control number in the repo's COCI files and no loaded Santiago Canyon program record names its code, so it is no format mismatch). The sac.curriqunet.com index holds Santa Ana College's courses (251 of Santiago Canyon's 1,079 wanted codes; the read of 2026-11-18, run 44258693099, took those), so the reread the helper offers there finds nothing new. Next: once #4239 merges, the full guest read (road=guest, mode=full, tenants=sccollege) on the next UTC night, since a host takes one run a night and the trial was tonight's; then its load, and the helper stops offering the sac reread. It leaves when a read of the college's own outlines is filed and loaded.",
    "examples": [
-    "missing from the index: ACA 002B, WKPR, AMW, WATR (828 codes)",
-    "the index's subjects are Santa Ana's: CJA 100, DNCE 95, FOT 45",
-    "read 44258693099: wanted 251, three parts complete"
+    "trial 47617658150: 12 of 12 courses read, 12 with SLOs, 12 with objectives, 7 matched by control number",
+    "ACCT 100 Accounting for Small Business: 3 SLOs, 14 objectives, matched CCC000583261",
+    "missing from the sac index: ACA 002B, WKPR, AMW, WATR (828 codes)"
    ],
    "found_on": "2026-12-05",
-   "recheck_on": "2026-12-06",
+   "recheck_on": "2026-12-07",
    "owner": "The CPL queue (nightly)",
    "frees": {
     "n": 705,
@@ -5177,7 +5177,7 @@
     "No source"
    ],
    "pillar": "Collect",
-   "from": "S776n night run, the 06:12Z firing, 2026-12-05"
+   "from": "S776n night run, the 06:12Z firing, 2026-12-06 (first filed 2026-12-05)"
   },
   {
    "area": "courses",
