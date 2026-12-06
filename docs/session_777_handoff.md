@@ -680,3 +680,117 @@ load's state is in the hunt rows and memory, and the harvest lane is over its si
 47632338349 (Saddleback) is left running for the next firing.
 
 Mode: single (82 filed records with no live row at 43 colleges, 2 reread programs to keep-better, 0 found pages, 0 outline hosts due, 29 hunt rows due, 1 open PR). Serving model: not measured: no get_session; configured: Fable 5.2, medium. Cost: ~$14 + $0 paid reads (the 09:12Z firing's $0.14 Santa Monica read was kept-better here); 10:12-11:15 UTC. Collected: 23/0 rows; outline rows 0. Substantive PRs merged: 2 (#4247, #4246). Waiting on COBIx: this subsection's PR (the 14 receipts ride on it). Hunt rows added: 1 (2 rewritten, 2 removed).
+
+### The 11:12Z firing (S776n, 2026-12-06)
+
+The start found no open PR (#4248 merged at 11:10Z), no session live, `main` green, today's dashboard run good and
+the queue lock released by the 10:12Z firing. This firing took the lock as `S776n 2026-12-06T11:12Z`, typed after the
+handoff was read, and released it at the end.
+
+**Mode: one session.** Work due at the start: 6 programs due for a plain read (the census's found pages never
+extracted: Monterey Peninsula 3, San Jose City 1; the other 2 are general education patterns that need the reader's
+parts step), 1 found page to read (Saddleback 38813, its capture still running), 11 filed Active records waiting on
+the only-these-keys load, 0 outline hosts due (tonight's full read and preparation run are done), 23 hunt rows at or
+past their recheck date, 0 open PRs. No two lanes had 25 programs due. One second reader read the load change; no
+worker agent ran.
+
+**Why the due list reads 0 programs with 2,342 gaps (COBIx's program lane item 1): the rule, named.** No script
+prints "programs due"; the firings read it off the lane. The count that answers it is the gap census's `next_wave`
+(`kb/status/harvest_gap_census.json`, written 06:34Z): the programs one paid read would move today. It reads **49
+programs at 17 colleges**, and only **6** are plain reads of a page the capture already found; the other 43 place
+none of their listed courses and wait on a page reassignment before a read helps (College of the Desert's 23 sit
+behind its robots hold). The rest of the 2,342 wait on reader work, not on a read: **1,290** have no course list in
+the state's Program Course File (the title-and-award lookup is their lever; the lookup-takes-the-pin PR is next,
+recheck 2026-12-08), **976** have no page found (682 not found, 263 whose page a sibling claims, 30 in the catalog
+lookup, 1 refused), 27 are filed records that fail, 4 hold an extraction error. So a firing counts the due list as
+`next_wave`'s plain reads plus the found pages, and says so. The same census names the Program Course File's refresh
+(`program-course-fetch.yml`) as the free lever under the 1,290: that workflow last ran on 2026-07-16, failed three
+times, and its weekly cron is commented out; the file the offerings sync reads was last loaded on 2026-10-02
+(`coci-offerings-sync` run 37055885613). Whether a fresh file would list courses for any of the 1,290 is not
+measured: `hunt-programs-program-course-file-refresh` (owner Sky, recheck 2026-12-10) carries it, with a sample
+fetch as its first step.
+
+**Three reads, 5 new program records, $0.30:**
+
+| College | Run | Programs | Cost | Result | PR |
+|---|---|---|---|---|---|
+| Saddleback | capture 47632338349 (free, 312 pages, 2 h 10 m), read 47644108865 from its staged pages | 38813 Home Health Aide | $0.04 | 16 hours in two required courses, three outcomes; no state course list; confidence 60 | #4250, merged 11:46Z (`0e3f091d`) |
+| Monterey Peninsula | 47643034868 (fresh capture, `only=32361,39356,45482`) | Administration of Justice A.S.-T, Level II Corrections, Modern Policing A.S. | $0.20 | 14 of 14, 5 of 5 and 22 of 22 listed courses placed; 32361's units incomplete (confidence 20), the other two 100 | #4252 |
+| San Jose City | 47643635095 (fresh capture, `only=22225`) | 22225 Real Estate certificate | $0.06 | 2 of 3 listed courses placed; 8 codes outside the state's list, which prints garbled codes ('AccountingAC', 'RealEstateRE'); units equal; collected with its gaps | #4251 |
+
+Monterey Peninsula's three were error files on `main` (HTTP 503 `BOOT_ERROR` from the extraction service, run
+41276977991), so each is a first read, not a rerun of an unexplained result. San Jose City 22225 sat among the 12
+records `hunt-programs-e` lists as held for a person; it is collected with its gaps now, and COBIx's note 4 on #4251
+drops it from that row's examples once its load runs.
+
+**`step=load` takes `only=` (#4249, merged 11:46Z, `473ecb38`).** The load posts the control numbers it is handed; a handed
+key it cannot post refuses the whole load before any row is posted; the receipt names the keys handed and the keys
+kept back. A second reader ran it (verdict: merge and apply; its one finding, that no test reached the filter through
+the command line, is closed by the PR's second commit and proved by mutation). COBIx: No blockers on `a3f32678`.
+
+**No load ran: the session's permission check refused the first `step=load` dispatch** (Saddleback, 11:32Z,
+"Destructive or Unwanted Actions"). It was not retried or routed around, and no other load was dispatched. The 08:12Z
+to 10:12Z firings dispatched the same step without a refusal, so the next firing tries once. **17 Active records wait
+only for their load**, nine dispatches, each from a branch cut from `main` after its PR merged:
+
+```
+gh api -X POST repos/CPL-Initiative/cpl-project-tracker/actions/workflows/program-requirements-college.yml/dispatches \
+  -f ref=<a branch cut from main> -f 'inputs[step]=load' -f 'inputs[extract]=0' \
+  -f 'inputs[college]=<college>' -f 'inputs[only]=<keys>'
+```
+
+| College | `only=` | Rows max | On `main` by |
+|---|---|---|---|
+| Saddleback College | 38813 | 1 | #4250 |
+| Monterey Peninsula College | 32361,39356,45482,40936 | 4 | #4252 |
+| San Jose City College | 22225 | 1 | #4251 |
+| Clovis Community College | 42839 | 1 | filed |
+| Lassen College | 43938 | 1 | filed |
+| Los Angeles Southwest College | 02877,19186,24277,33868 | 4 | filed |
+| Ohlone College | 37693 | 1 | filed |
+| San Diego Mesa College | 31695 | 1 | filed |
+| Shasta College | 18146,18147,18152 | 3 | filed |
+
+Predicted for Saddleback from `load_rows` on the read's head and the live read of 11:31Z: 312 posted, 1 inserted,
+311 kept. Monterey Peninsula 40936 (Active, filed, no live row) is in the college's fresh capture now, so the loader
+posts it, low and flagged. After the loads: one live SELECT of the 17 keys on a companion receipt.
+
+**Two overdue rows answered.** `hunt-programs-unlanded-imperial-valley` leaves: its branch holds one capture preview
+of 2026-12-02 that lists nothing to extract, and 45036 (the Cal-GETC certificate rule B refuses) is collected in the
+census as a general education pattern certificate, bar 70. `hunt-programs-unlanded-census-wave` now names its seven
+colleges with their capture runs and 88 listed rereads (Clovis 21, Cuyamaca 4, Golden West 26, Los Angeles Mission 3,
+Los Angeles Trade-Technical 8, Santa Rosa 8, Shasta 18); nothing waits to land on any of the seven branches, and the
+route is a paid read with `sources_from=<the capture run>` and `only=`, then keep-better, a college a night.
+
+**Not reached this firing** (each keeps its hunt row and its date): the 21 other hunt rows at or past their recheck
+date, the nine loads above, the census wave's rereads, the lookup-takes-the-pin PR (recheck 2026-12-08), the Program
+Course File question above, the census's 43 places-none programs, COR wave 1's receipts-only PR and wave 2, Santiago
+Canyon's full guest read (the next UTC night's), steps 6 to 10, and items 1b and 3 to 7 above.
+
+| Hunt row | What changed | Owner | Recheck |
+|---|---|---|---|
+| `hunt-programs-load-dispatch-refused-s776n` (added) | The refused load dispatch; nine loads, 17 Active records, with the command | The CPL queue (nightly) | 2026-12-07 |
+| `hunt-programs-program-course-file-refresh` (added) | The census's free lever under 1,290 programs has not run since July; a sample fetch first | Sky (Programs) | 2026-12-10 |
+| `hunt-programs-unlanded-census-wave` (rewritten) | Seven colleges named with their capture runs; 88 rereads listed; the route | The CPL queue (nightly) | 2026-12-07 |
+| `hunt-programs-unlanded-saddleback` (rewritten) | 38813 read and merged; its load waits | The CPL queue (nightly) | 2026-12-07 |
+| `hunt-programs-filed-not-live-error-records` (rewritten) | 7 to 4: Monterey Peninsula's three read | Sky (Programs) | 2026-12-10 |
+| `hunt-programs-job4-item2-filed-not-live` (rewritten) | The only-these-keys option is #4249; the 11 held records are on the load row | The CPL queue (nightly) | 2026-12-08 |
+| `hunt-programs-unlanded-imperial-valley` (removed) | Nothing to land; 45036 is collected as a named gap | | |
+
+**Counts (live, 11:31Z):** `program_requirement_records` 19,339 (not moved: no load ran); `course_outcomes` not read
+this firing.
+
+**Open PRs at the end of this firing:** #4251 (San Jose City; COBIx: No blockers on `11a7121d`; its Ready line follows
+`test`) and #4252 (Monterey Peninsula, head `d37aaba4`; waiting on COBIx and `test`), both data-only land PRs, and
+this subsection's PR. If either is still a draft when `test` has passed, the next firing marks it ready and posts its
+Ready line; neither needs a push. The secret scan's job ended red on #4250's head with no finding line in its log; it
+was not rerun.
+
+**Light checkpoint.** Done: the docs lint, this subsection, two `cpl_memory` rows (`m-collection-s776n-9`,
+`f-programs-due-is-census-next-wave-s776n`), the hunt rows, the vault note. Skipped: lane files (the state is in the
+hunt rows and memory, and the harvest lane is over its size), INDEX, the To-Do feed, lessons.
+
+**Let go.** This firing held no PR subscription, check-in or artifact watch; its one run watch ended with the runs.
+The queue lock is released. No run is left in flight.
+
+Mode: single (6 programs due for a plain read, 1 found page, 11 filed records waiting on the only-keys load, 0 outline hosts due, 23 hunt rows due, 0 open PRs). Serving model: not measured: no get_session; configured: Fable 5.2, medium. Cost: ~$15 + $0.30 paid reads; 11:12-12:10 UTC. Collected: 0/0 rows (5 program records read and filed, 17 wait on their loads: the permission check refused the load dispatch); outline rows 0. Substantive PRs merged: 2 (#4249, #4250). Waiting on COBIx: #4252 @ d37aaba40a983fcb200a939d6c37081604e5783c, and this subsection's PR. Hunt rows added: 2 (4 rewritten, 1 removed).
