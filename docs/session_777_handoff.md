@@ -837,13 +837,17 @@ The live read before (12:14Z) held none of the keys; the live read after (12:28Z
 Monterey Peninsula's three (32361, 39356, 45482), waits on #4252's merge**; its command is on
 `hunt-programs-load-dispatch-refused-s776n`.
 
-**#4252 needed one more push.** `test` failed on `2cf242cd` in one file,
+**#4252 needed two more pushes.** `test` failed on `2cf242cd` in one file,
 `tests/program_requirements_found_pages_s748_test.py`, and each failure was the land's own effect: Monterey
 Peninsula's fresh capture carries the lookup, so the college joins the recall (42 colleges, 5,845 tested against a
 pin of 5,656 with a band of 150; 5,085 right, 87.0%; rule A keeps 4,936), and with no page claimed the lookup gives
 36656 Chemistry the page `chemistry-as`, which the capture files for 39344. Head `044dcc64` moves the pin with its
 dated comment and holds 36656 by identity beside the two pairs already there; the recall floor (0.8) and rule A's
-floor (0.95) are untouched. COBIx: No blockers on `044dcc643a3dcb71720df070cfcee3ac9f9f915f`.
+floor (0.95) are untouched. COBIx: No blockers on `044dcc643a3dcb71720df070cfcee3ac9f9f915f`. `test` then failed
+on that head in the sibling file `tests/program_requirements_found_pages_s750_test.py`, which capped the filed-recall
+wrongs at a count of three; head `12a9796abb0b045c0b9d826a7282e5fa0e10f7b3` names the four pairs instead, so any
+other pair still fails, and all 46 `tests/program_requirements_*` files pass on it. **For every firing:** a land
+that brings a college into the lookup recall runs both found-pages tests before its first push.
 `hunt-programs-mpc-36656-chemistry-two-pages` (owner Sky, recheck 2026-12-10) carries the question of which page
 is 36656's own.
 
@@ -893,4 +897,4 @@ its size), INDEX, the To-Do feed, lessons.
 **Let go.** This firing held no PR subscription, check-in or artifact watch. The queue lock is released. No run is
 left in flight.
 
-Mode: single (16 records waiting on their load, 88 census-wave rereads at seven colleges, 0 found pages, 0 outline hosts due, 21 hunt rows due, 1 open PR). Serving model: not measured: no get_session; configured: Fable 5.2, medium. Cost: ~$15 + $2.13 paid reads; 12:12-13:00 UTC. Collected: 13/0 rows (25 rereads kept on #4254, their replace follows its merge); outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: #4254; this subsection's PR; #4252 is cleared on 044dcc643a3dcb71720df070cfcee3ac9f9f915f and waits on `test`. Hunt rows added: 2 (4 rewritten, 1 removed).
+Mode: single (16 records waiting on their load, 88 census-wave rereads at seven colleges, 0 found pages, 0 outline hosts due, 21 hunt rows due, 1 open PR). Serving model: not measured: no get_session; configured: Fable 5.2, medium. Cost: ~$15 + $2.13 paid reads; 12:12-13:00 UTC. Collected: 13/0 rows (25 rereads kept on #4254, their replace follows its merge); outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: #4254; this subsection's PR; #4252 @ 12a9796abb0b045c0b9d826a7282e5fa0e10f7b3. Hunt rows added: 2 (4 rewritten, 1 removed).
