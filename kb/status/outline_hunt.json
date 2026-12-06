@@ -3,21 +3,21 @@
  "_rule": "M-IDs only, never C-ID or CCN; CTE by the TOP manual's asterisk; credit; at least 5 districts; fewer than two districts print enough outcome text; no shell titles. Ranked by districts reached per outline needed. Each course is a member in a district with no outcome text for its M-ID yet, at a college already read where one is, nearest the M-ID's title.",
  "_sources": {
   "members": "unified_courses_members.js generated 2026-12-06 06:18",
-  "compare": "kb/status/mid_outcomes_compare_2026-12-05.json.gz",
-  "compare_date": "2026-12-05",
+  "compare": "kb/status/mid_outcomes_compare_2026-12-06.json.gz",
+  "compare_date": "2026-12-06",
   "cte": "kb/coci_minted_courses.json"
  },
  "totals": {
   "listed": 50,
   "mids": 50,
-  "candidate_mids": 254,
+  "candidate_mids": 248,
   "skipped": {
    "not an M-ID": 564,
    "not CTE": 40312,
    "not credit": 1325,
    "shell title": 14,
    "few districts": 5925,
-   "already comparable": 902
+   "already comparable": 908
   }
  },
  "courses": [
@@ -215,10 +215,10 @@
   },
   {
    "rank": 13,
-   "college": "Las Positas College",
+   "college": "Reedley College",
    "college_read": true,
-   "code": "ECE 80J",
-   "course_title": "CA Preschool Foundations: Performing Arts",
+   "code": "ECE 75",
+   "course_title": "CA Preschool Foundations & Frameworks: Performing Arts",
    "units": 1,
    "mid": "CDEV M1052",
    "mid_title": "CA Preschool Foundations & Frameworks: Performing Arts",
@@ -455,11 +455,11 @@
   },
   {
    "rank": 28,
-   "college": "College of Alameda",
+   "college": "Reedley College",
    "college_read": true,
-   "code": "ATECH 233",
-   "course_title": "EMISSION CONTROL SYSTEMS",
-   "units": 4,
+   "code": "AUTOT 114",
+   "course_title": "Engine and Emission Control Fundamentals",
+   "units": 3,
    "mid": "AUTO M1154",
    "mid_title": "Engine and Emission Control Fundamentals",
    "discipline": "Automotive Technology",
