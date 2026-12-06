@@ -22,7 +22,7 @@
      · TRUE 2-D intersection of the program name and the first figure. A
        horizontal-only test is a false positive once the row stacks — they
        share x and never y — and that false positive cost a debugging round.
-     · the .tbl-wrap scroll region: focusable exactly while it overflows
+     · every .tbl-wrap scroll region: focusable exactly while it overflows
      · the skip link: first tab stop, visible on focus, moves focus into <main>
      · prefers-reduced-motion actually stops the live-chip pulse
 
@@ -105,16 +105,20 @@ function chromiumPath() {
         overlap = !(a.right <= b.left + 1 || b.right <= a.left + 1 ||
                     a.bottom <= b.top + 1 || b.bottom <= a.top + 1);
       }
-      const wrap = document.querySelector(".tbl-wrap");
+      // Every table wrap, not only the first: a later table must pass the same checks.
+      const wraps = Array.from(document.querySelectorAll(".tbl-wrap")).map((w, i) => ({
+        at: w.id ? "#" + w.id : ".tbl-wrap " + (i + 1),
+        scrolls: w.scrollWidth > w.clientWidth + 1,
+        tabindex: w.getAttribute("tabindex"),
+        label: w.getAttribute("aria-label") || w.getAttribute("aria-labelledby"),
+      }));
       return {
         overflow: de.scrollWidth - de.clientWidth,
         escapes: escapes.slice(0, 5),
         clipped: summary ? summary.scrollWidth > summary.clientWidth + 1 : null,
         lastColOnScreen: could ? could.getBoundingClientRect().right <= vw + 1 : null,
         overlap,
-        wrapScrolls: wrap ? wrap.scrollWidth > wrap.clientWidth + 1 : null,
-        wrapTabindex: wrap ? wrap.getAttribute("tabindex") : null,
-        wrapLabel: wrap ? wrap.getAttribute("aria-label") : null,
+        wraps,
       };
     });
 
@@ -125,9 +129,11 @@ function chromiumPath() {
     if (r.lastColOnScreen === false) problems.push('"Could adopt" is off-screen');
     if (r.overlap) problems.push("program name overlaps its figure");
     // focusable exactly while it overflows — neither unreachable nor a dead tab stop
-    if (r.wrapScrolls && r.wrapTabindex !== "0") problems.push("scrolling .tbl-wrap is not keyboard reachable");
-    if (r.wrapScrolls && !r.wrapLabel) problems.push("scrolling .tbl-wrap has no accessible name");
-    if (r.wrapScrolls === false && r.wrapTabindex === "0") problems.push(".tbl-wrap is a dead tab stop");
+    r.wraps.forEach((w) => {
+      if (w.scrolls && w.tabindex !== "0") problems.push(`scrolling ${w.at} is not keyboard reachable`);
+      if (w.scrolls && !w.label) problems.push(`scrolling ${w.at} has no accessible name`);
+      if (!w.scrolls && w.tabindex === "0") problems.push(`${w.at} is a dead tab stop`);
+    });
 
     console.log(`${String(width).padStart(5)}px  ${problems.length ? "FAIL  " + problems.join("; ") : "ok"}`);
     if (r.escapes.length) console.log(`          ${r.escapes.join(" | ")}`);

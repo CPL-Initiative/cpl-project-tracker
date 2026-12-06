@@ -177,8 +177,8 @@ const jobRow = (d, key) => d.querySelector('#cmf-jobs-list > li[data-job="' + ke
   }
   x = load(); await x.M.boot(); await settle(); d = x.d;
   const before = shownCards(d);
-  /* A card the person collapsed opens whole when folded to, and collapses again on the way back. */
-  cardOf(d, "courses-data")._fold.click();
+  /* A collapsed card (every card opens collapsed since Sam's ruling of 2026-12-06) opens whole when folded to, and
+     collapses again on the way back. */
   click(x.w, cardOf(d, "courses-data").querySelector("a.cmf-card-tl"));
   foldedOk(d, "courses-data", "a press on Courses data's title folds the page to the trail and that card");
   check("(7) ⭐ the address names the folded card", x.w.location.hash === "#commons/card/courses-data", x.w.location.hash);

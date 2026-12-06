@@ -5,9 +5,13 @@
 //     "Could not be read", never a zero (S343); a stamp past its cadence reads stale; a project
 //     with no run log says so; a run log that fails to load says so; its calls list.
 //   - The controls are words: Collapse / Expand per row (aria-expanded, aria-controls, named for
-//     the row), Collapse all / Expand all, Move up / Move down, Back to the starting order; the
-//     order and the fold survive in localStorage; a collapsed row keeps its count and meter
-//     (Sam, 2026-10-18 20:03Z).
+//     the row), Move up / Move down, Back to the starting order; the order survives in localStorage.
+//   - The card collapse (Sam, 2026-12-06, 8:51 AM PT): the eight first-view cards and the Details rows
+//     open collapsed with no saved state, one key each (cplCommons.cardFold.v2.details.<key> and
+//     .detailsRow.<key>, a missing key reading collapsed); a collapsed card is its title, its count and
+//     Expand; a collapsed row is its title, its count line, Expand and Move up / Move down, its links
+//     hidden; the page has one Expand all / Collapse all, over the cards and the open rows;
+//     cplCommons.detailsFold.v1 migrates once ([] reads as the default) and is removed.
 //   - Tokens only in the injected CSS; no glyphs in the rendered text; American spelling.
 //
 // Run from repo root: `npm test` (or `node tests/commons.test.js`).
@@ -301,21 +305,62 @@ function cellText(li, title) {
   const all = txt(t.root);
   check("no emoji or symbol glyph in the rendered text", !/[←-⇿☀-➿\u{1F300}-\u{1FAFF}✔✖▶▼]/u.test(all));
   check("every control is a button with a word", Array.from(t.d.querySelectorAll("button")).every(function (b) { return /^[A-Za-z][A-Za-z ]+$/.test(txt(b)); }));
-  check("the fold words are named for their row", byKey(t.d, "cr").querySelector(".cmn-fold").getAttribute("aria-label") === "Collapse Common CR Reference");
+  // the card collapse (Sam, 2026-12-06). The Decision record above opened the cr row, so its key reads expanded.
+  const KEY = (scope, k) => "cplCommons.cardFold.v2." + scope + "." + k;
+  const shown = (n) => !!n && t.w.getComputedStyle(n).display !== "none";
+  const pageAll = t.d.getElementById("cmn-all");
+  check("⭐ the page has one Expand all / Collapse all, in the title row, and the rows bar has none", pageAll && pageAll.type === "button"
+    && pageAll.closest(".cmn-top-row") && pageAll.getAttribute("aria-controls") === "cmn-cards cmn-refs" && !t.d.getElementById("cmn-foldall")
+    && Array.from(t.d.querySelectorAll("button")).filter((b) => /^(Expand|Collapse) all$/.test(txt(b))).length === 1);
+  check("⭐ the eight first-view cards open collapsed, each with a real Expand button controlling the card, and the page word reads Expand all",
+    cards().length === 8 && cards().every((c) => c.classList.contains("cmn-card-collapsed") && c.querySelector(".cmn-card-head > button.cmn-cardfold")
+      && txt(c.querySelector(".cmn-cardfold")) === "Expand" && c.querySelector(".cmn-cardfold").getAttribute("aria-expanded") === "false"
+      && c.querySelector(".cmn-cardfold").getAttribute("aria-controls") === c.id && c.id === "cmn-card-" + c.getAttribute("data-card"))
+    && txt(pageAll) === "Expand all");
+  check("⭐ a collapsed card shows only its title, its count and Expand", cards().every((c) => shown(c.querySelector(".cmn-card-name")) && shown(c.querySelector(".cmn-card-n"))
+    && shown(c.querySelector(".cmn-cardfold")) && !shown(c.querySelector(".cmn-pill")) && !shown(c.querySelector(".cmn-card-what")) && !shown(c.querySelector(".cmn-card-lines"))
+    && !shown(c.querySelector(".cmn-card-links")) && (!c.querySelector(".cmn-card-meter") || !shown(c.querySelector(".cmn-card-meter")))));
+  const rc = () => t.d.querySelector('.cmn-card[data-card="requirements"]');
+  rc().querySelector(".cmn-cardfold").click();
+  check("Expand opens that card alone and writes its key", !rc().classList.contains("cmn-card-collapsed") && shown(rc().querySelector(".cmn-card-links"))
+    && t.w.localStorage.getItem(KEY("details", "requirements")) === "expanded" && cards().filter((c) => c.classList.contains("cmn-card-collapsed")).length === 7
+    && txt(rc().querySelector(".cmn-cardfold")) === "Collapse" && txt(pageAll) === "Collapse all");
+  filterOf("needs").click(); filterOf("all").click();
+  check("a filter redraw keeps each card's own state", !rc().classList.contains("cmn-card-collapsed") && cards().filter((c) => c.classList.contains("cmn-card-collapsed")).length === 7);
+  rc().querySelector(".cmn-cardfold").click();
+  check("Collapse closes it again and writes collapsed", rc().classList.contains("cmn-card-collapsed") && t.w.localStorage.getItem(KEY("details", "requirements")) === "collapsed" && txt(pageAll) === "Expand all");
 
-  // the fold
   const fold = req.querySelector(".cmn-fold");
-  check("every row starts expanded", rows(t.d).every(function (li) { return !li.querySelector(".cmn-detail").hidden && li.querySelector(".cmn-fold").getAttribute("aria-expanded") === "true"; }));
+  check("⭐ every Details row with no saved state opens collapsed", rows(t.d).every((li) => (li.getAttribute("data-key") === "cr") !== li.querySelector(".cmn-detail").hidden)
+    && t.w.localStorage.getItem(KEY("detailsRow", "cr")) === "expanded" && fold.getAttribute("aria-expanded") === "false" && txt(fold) === "Expand");
+  check("the fold words are named for their row", byKey(t.d, "cr").querySelector(".cmn-fold").getAttribute("aria-label") === "Collapse Common CR Reference"
+    && fold.getAttribute("aria-label") === "Expand Program Requirements");
+  check("⭐ a collapsed row keeps its title, its count line, Expand and Move up / Move down, and hides its links, meter and chips",
+    shown(req.querySelector("h3")) && shown(req.querySelector(".cmn-n")) && shown(fold) && shown(req.querySelector(".cmn-up")) && shown(req.querySelector(".cmn-down"))
+      && Array.from(req.querySelectorAll(".cmn-acts a")).length && Array.from(req.querySelectorAll(".cmn-acts a")).every((a) => !shown(a))
+      && !shown(req.querySelector(".cmn-meter")) && !shown(byKey(t.d, "exhibit").querySelector(".cmn-tests")));
   fold.click();
-  check("Collapse hides the detail and keeps the count and meter", req.querySelector(".cmn-detail").hidden && req.querySelector(".cmn-n") && req.querySelector(".cmn-meter") && !req.querySelector(".cmn-n").hidden);
+  check("Expand opens the detail, its links and meter, and writes its key alone", !req.querySelector(".cmn-detail").hidden && shown(req.querySelector(".cmn-meter"))
+    && Array.from(req.querySelectorAll(".cmn-acts a")).every((a) => shown(a)) && t.w.localStorage.getItem(KEY("detailsRow", "requirements")) === "expanded"
+    && t.w.localStorage.getItem(KEY("detailsRow", "exhibit")) === null);
+  fold.click();
   check("the word flips to Expand with aria-expanded false and its row's name", txt(fold) === "Expand" && fold.getAttribute("aria-expanded") === "false" && fold.getAttribute("aria-label") === "Expand Program Requirements" && fold.getAttribute("aria-controls") === "cmn-detail-requirements");
-  check("the fold is kept in localStorage", t.w.localStorage.getItem("cplCommons.detailsFold.v1") === JSON.stringify(["requirements"]));
-  const foldAll = t.d.getElementById("cmn-foldall");
-  check("with one row folded the top word reads Collapse all", txt(foldAll) === "Collapse all");
-  foldAll.click();
-  check("Collapse all folds every row and reads Expand all", rows(t.d).every(function (li) { return li.querySelector(".cmn-detail").hidden; }) && txt(foldAll) === "Expand all");
-  foldAll.click();
-  check("Expand all opens every row and reads Collapse all", rows(t.d).every(function (li) { return !li.querySelector(".cmn-detail").hidden; }) && txt(foldAll) === "Collapse all" && t.w.localStorage.getItem("cplCommons.detailsFold.v1") === "[]");
+  check("the row's fold is kept under its own key, and the old array is not written", t.w.localStorage.getItem(KEY("detailsRow", "requirements")) === "collapsed"
+    && t.w.localStorage.getItem("cplCommons.detailsFold.v1") === null);
+  check("with the Details closed the page word counts the cards alone", details.hidden && txt(pageAll) === "Expand all");
+  detailsWord.click();
+  check("with the Details open it counts the rows too (cr is open)", txt(pageAll) === "Collapse all");
+  pageAll.click();
+  check("⭐ Collapse all collapses every card and row, writes collapsed to every key, and reads Expand all",
+    cards().every((c) => c.classList.contains("cmn-card-collapsed")) && rows(t.d).every((li) => li.querySelector(".cmn-detail").hidden) && txt(pageAll) === "Expand all"
+      && cards().every((c) => t.w.localStorage.getItem(KEY("details", c.getAttribute("data-card"))) === "collapsed")
+      && rows(t.d).every((li) => t.w.localStorage.getItem(KEY("detailsRow", li.getAttribute("data-key"))) === "collapsed"));
+  pageAll.click();
+  check("⭐ Expand all expands every card and row and writes expanded to every key", cards().every((c) => !c.classList.contains("cmn-card-collapsed"))
+    && rows(t.d).every((li) => !li.querySelector(".cmn-detail").hidden) && txt(pageAll) === "Collapse all"
+    && cards().every((c) => t.w.localStorage.getItem(KEY("details", c.getAttribute("data-card"))) === "expanded")
+    && rows(t.d).every((li) => t.w.localStorage.getItem(KEY("detailsRow", li.getAttribute("data-key"))) === "expanded"));
+  detailsWord.click();
 
   // the order
   check("Move up is disabled on the first row and Move down on the last", req.querySelector(".cmn-up").disabled && byKey(t.d, "subjects").querySelector(".cmn-down").disabled);
@@ -328,16 +373,30 @@ function cellText(li, title) {
   // a second visit reads the kept order and fold back
   const t2 = load();
   t2.w.localStorage.setItem("cplCommons.detailsOrder.v1", JSON.stringify(["cr", "subjects", "nope"]));
-  t2.w.localStorage.setItem("cplCommons.detailsFold.v1", JSON.stringify(["cr", "course"]));
+  t2.w.localStorage.setItem("cplCommons.detailsFold.v1", JSON.stringify(["cr", "course", "nope"]));
+  t2.w.localStorage.setItem("cplCommons.cardFold.v2.detailsRow.requirements", "collapsed");
   await t2.M.boot();
   check("a kept order applies, unknown keys ignored, the rest in the file's order", rows(t2.d).map(function (li) { return li.getAttribute("data-key"); }).join(",") === "cr,subjects,requirements,exhibit,course");
-  check("a kept fold applies and the top word still reads Collapse all", byKey(t2.d, "cr").querySelector(".cmn-detail").hidden && byKey(t2.d, "course").querySelector(".cmn-detail").hidden && !byKey(t2.d, "exhibit").querySelector(".cmn-detail").hidden && txt(t2.d.getElementById("cmn-foldall")) === "Collapse all");
+  const k2 = (k) => t2.w.localStorage.getItem("cplCommons.cardFold.v2.detailsRow." + k);
+  check("⭐ a kept non-empty detailsFold.v1 migrates once: its rows collapsed, the rest expanded, a v2 key already there kept, the old key removed",
+    byKey(t2.d, "cr").querySelector(".cmn-detail").hidden && byKey(t2.d, "course").querySelector(".cmn-detail").hidden && !byKey(t2.d, "exhibit").querySelector(".cmn-detail").hidden
+      && byKey(t2.d, "requirements").querySelector(".cmn-detail").hidden && k2("cr") === "collapsed" && k2("exhibit") === "expanded" && k2("requirements") === "collapsed" && k2("nope") === null
+      && t2.w.localStorage.getItem("cplCommons.detailsFold.v1") === null && txt(t2.d.getElementById("cmn-all")) === "Expand all");
+  for (const v of ["[]", "not json", "{}"]) {
+    const t5 = load();
+    t5.w.localStorage.setItem("cplCommons.detailsFold.v1", v);
+    await t5.M.boot();
+    check("detailsFold.v1 " + v + " reads as no choice: every row and card collapsed, no v2 key written, the old key removed",
+      rows(t5.d).every((li) => li.querySelector(".cmn-detail").hidden) && Array.from(t5.d.querySelectorAll(".cmn-card")).every((c) => c.classList.contains("cmn-card-collapsed"))
+        && !Object.keys(t5.w.localStorage).some((k) => /cardFold/.test(k)) && t5.w.localStorage.getItem("cplCommons.detailsFold.v1") === null);
+  }
 
   // storage refused: the tab still draws
   const t3 = load({ noStorage: true });
   let threw = false;
   try { await t3.M.boot(); } catch (e) { threw = true; }
-  check("a browser that refuses storage still gets the page", !threw && rows(t3.d).length === 5);
+  check("a browser that refuses storage still gets the page, every card and row collapsed", !threw && rows(t3.d).length === 5
+    && rows(t3.d).every((li) => li.querySelector(".cmn-detail").hidden) && Array.from(t3.d.querySelectorAll(".cmn-card")).every((c) => c.classList.contains("cmn-card-collapsed")));
 
   // the status file fails to load
   const t4 = load({ fetch: responder({}) });

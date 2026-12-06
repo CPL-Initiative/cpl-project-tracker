@@ -234,7 +234,8 @@ function needsOutlines(x) { return x.d.querySelectorAll("#cmf-outline-list a[dat
   let card = cardOf(x, "exhibit");
   card.querySelector(".cmf-stage-b").click();
   card.querySelector(":scope > .cmf-x > .cmf-more").click();
-  card._fold.click(); card._fold.click();
+  /* Every card opens collapsed (Sam, 2026-12-06): open it, then fold and open it again; the fold redraws nothing. */
+  card._fold.click(); card._fold.click(); card._fold.click();
   const same = cardOf(x, "exhibit");
   await comeBack(x);
   check("(R) a card whose figures did not move is not drawn again", cardOf(x, "exhibit") === same);
