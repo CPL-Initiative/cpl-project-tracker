@@ -51,6 +51,7 @@ look-alike titles the Exhibits bot does not flag again (34 rows, one per flagged
 and nothing writes from it. On 30 rows the Exhibits bot removed the flag itself after Sam named only Micro and
 Macroeconomics, and the status says so; Sam kept the last four (two pairs) separate. `fold_sets.csv` beside it (39 sets,
 89 groups) is read by `tests/exhibit_fold_sets_test.py` only; the six sets with two subjects stay held.
+**DECIDED (Dec 6, Sam "ok as built"):** 84 subject corrections, `exhibits_production_2026-12-06/subject_corrections.csv`, load via `filing=corrections_2026-12-06` (`exhibit-subject-corrections-s776@bot`).
 
 **The Credentials area cleanup (S766):** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S776 checkpoint)*.
 

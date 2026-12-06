@@ -1,0 +1,85 @@
+group_id,title,current_code,new_code,reason,source_item,live_source,overwrites_person_save
+G0164,AP Computer Science Principles,COMM,COMP,"clear misfit: AP Computer Science Principles is computing, not communication",1,existing,yes
+G0177,AP Latin,COMM,FLNG,clear misfit: AP Latin is a foreign language,1,existing,yes
+G0638,CLEP American Government,COMM,POLS,clear misfit: CLEP American Government,1,existing,yes
+G0639,CLEP American Literature,COMM,ENGL,clear misfit: CLEP American Literature,1,existing,yes
+G0644,CLEP College Algebra,COMM,MATH,clear misfit: CLEP College Algebra,1,existing,yes
+G0645,CLEP College Algebra-Trigonometry,COMM,MATH,clear misfit: CLEP College Algebra-Trigonometry,1,existing,yes
+G0648,CLEP English Literature,COMM,ENGL,clear misfit: CLEP English Literature,1,existing,yes
+G0649,CLEP Financial Accounting,COMM,ACCT,clear misfit: CLEP Financial Accounting,1,existing,yes
+G0650,CLEP French Language,COMM,FLNG,clear misfit: CLEP French Language,1,existing,yes
+G0651,CLEP German Language,COMM,FLNG,clear misfit: CLEP German Language,1,existing,yes
+G0652,CLEP History of the United States 1,COMM,HIST,clear misfit: CLEP US History 1,1,existing,yes
+G0653,CLEP History of the United States 2,COMM,HIST,clear misfit: CLEP US History 2,1,existing,yes
+G0655,CLEP Humanities,COMM,HUMA,clear misfit: CLEP Humanities,1,existing,yes
+G0657,CLEP Introduction to Educational Psychology,COMM,PSYC,clear misfit: CLEP Educational Psychology,1,existing,yes
+G0662,CLEP Precalculus,COMM,MATH,clear misfit: CLEP Precalculus,1,existing,yes
+G0669,CLEP Spanish with Writing,COMM,FLNG,clear misfit: CLEP Spanish with Writing,1,existing,yes
+G0670,CLEP Trigonometry,COMM,MATH,clear misfit: CLEP Trigonometry,1,existing,yes
+G0671,CLEP Western Civilization 1,COMM,HIST,clear misfit: CLEP Western Civilization 1,1,existing,yes
+G0672,CLEP Western Civilization 2,COMM,HIST,clear misfit: CLEP Western Civilization 2,1,existing,yes
+G1408,IB History HL,COMM,HIST,clear misfit: IB History HL,1,existing,yes
+G1409,IB Language A1 HL,COMM,ENGL,clear misfit: IB Language A1 HL,1,existing,yes
+G1410,IB Language A1 HL (Non-English),COMM,FLNG,clear misfit: IB Language A1 HL (Non-English),1,existing,yes
+G1411,IB Language A2 HL,COMM,ENGL,clear misfit: IB Language A2 HL,1,existing,yes
+G1412,IB Language A2 HL (Non-English),COMM,FLNG,clear misfit: IB Language A2 HL (Non-English),1,existing,yes
+G1414,IB Language A: Language and Literature HL (Non-English),COMM,FLNG,clear misfit: IB Language A Lang and Lit HL (Non-English),1,Exhibits 60+,no
+G1415,IB Language A: Literature HL,COMM,ENGL,clear misfit: IB Language A: Literature HL,1,Exhibits 60+,no
+G1416,IB Language A: Literature HL (Non-English),COMM,FLNG,clear misfit: IB Language A: Literature HL (Non-English),1,existing,yes
+G1417,IB Language B HL,COMM,FLNG,clear misfit: IB Language B HL (second language),1,Exhibits 60+,no
+G1418,IB Mathematics HL,COMM,MATH,clear misfit: IB Mathematics HL,1,existing,yes
+G0063,10-Key Data Entry,CBIT,BSOT,clear misfit: 10-Key Data Entry is filed as Building Codes,1,existing,yes
+G0386,Basic Computer Keyboarding,CULN,BSOT,clear misfit: Basic Computer Keyboarding is filed as Culinary,1,existing,yes
+G0418,Basic Refrigeration and AC Lab,CDEV,HVAC,clear misfit: Basic Refrigeration and AC Lab is filed as Child Development,1,existing,yes
+G0444,Biology and Human Anatomy and Physiology Honors,BIOT,BIOL,clear misfit: Biology and A&P is filed as Biotechnology,1,existing,yes
+G0445,"Biology, Human Anatomy and Physiology",BIOT,BIOL,clear misfit: Biology and A&P is filed as Biotechnology,1,existing,yes
+G0501,CAL-OSHA 30-Hour Construction Industry Training for Electrical and Electronics Technology,ELCT,OSHA,clear misfit: CAL-OSHA 30 is filed as Electronic Technology,1,existing,yes
+G0667,CLEP Social Sciences and History,ANTH,SOCS,clear misfit: CLEP Social Sciences and History: Social Science,1,existing,yes
+G0858,Descriptive Geometry,CRIM,DRAF,clear misfit: Descriptive Geometry is filed as Administration of Justice,1,existing,yes
+G0874,Diesel Fuel Management Systems,MULT,DIES,clear misfit: Diesel Fuel Management is filed as Multimedia,1,existing,yes
+G0909,Drafting,THTR,DRAF,clear misfit: Drafting is filed as Drama/Theater,1,existing,yes
+G0926,DSST Environmental Science,HORT,BIOL,clear misfit: DSST Environmental Science is filed as Horticulture,1,existing,yes
+G1264,Fundamentals of Computer-Aided Drafting,CRIM,DRAF,clear misfit: Computer-Aided Drafting is filed as Administration of Justice,1,existing,yes
+G1297,General Electrician Certification,CNSM,ELEC,clear misfit: General Electrician is filed as Construction Management,1,existing,yes
+G1298,General Electrician Certification: Solar,BIOL,ELEC,clear misfit: General Electrician: Solar is filed as Biological Sciences,1,existing,yes
+G1400,"I-CAR Platinum Certification (Structural, Non-Structural, Refinish, Estimating)",AUTO,AUTB,clear misfit: I-CAR is collision repair,1,Sam,yes
+G1422,IB Physics HL,BIOL,PHYS,clear misfit: IB Physics HL is filed as Biology,1,existing,yes
+G1566,Introduction to Drone Pilot Training,MULT,UASY,clear misfit: Drone Pilot Training is filed as Multimedia; UASY is the MQ Uncrewed Aircraft discipline; also Introduction to Drone Pilot Training to Uncrewed Aircraft System (UAS) Technology (UASY).,1,existing,yes
+G1774,Kern County Fire Department Employment,KINE,FIRE,clear misfit: Kern County Fire Dept Employment is filed as Kinesiology,1,existing,yes
+G1849,Mathematics Preparation,BSOT,MATH,clear misfit: Mathematics Preparation is filed as Office Technologies,1,existing,yes
+G2054,Office Keyboarding 1,MUSI,BSOT,clear misfit: Office Keyboarding 1 is filed as Music,1,existing,yes
+G2158,Plant Propagation,INTD,HORT,clear misfit: Plant Propagation is filed as Interior Design,1,existing,yes
+G2314,Residential Framing,CNSM,CARP,clear misfit: Residential Framing is filed as Construction Management,1,existing,yes
+G2361,Sheet Metal Air Conditioning Specialist Career Certificate,AUTB,HVAC,clear misfit: Sheet Metal AC Specialist is filed as Auto Body,1,existing,yes
+G2477,Technical Drafting 1,THTR,DRAF,clear misfit: Technical Drafting 1 is filed as Drama/Theater,1,existing,yes
+G0203,Applied Accounting,BUSI,ACCT,Accounting/bookkeeping group now under BUSI; payroll stays BUSI. Sam’s tax rows already use ACCT.,2,existing,yes
+G0456,Bookkeeping,BUSI,ACCT,Accounting/bookkeeping group now under BUSI; payroll stays BUSI. Sam’s tax rows already use ACCT.,2,existing,yes
+G0457,Bookkeeping-Accounting,BUSI,ACCT,Accounting/bookkeeping group now under BUSI; payroll stays BUSI. Sam’s tax rows already use ACCT.,2,existing,yes
+G0511,California Certified Public Accountant (CPA) License,BUSI,ACCT,Accounting/bookkeeping group now under BUSI; payroll stays BUSI. Sam’s tax rows already use ACCT.,2,existing,yes
+G0732,Computer Accounting for Small Businesses,BUSI,ACCT,Accounting/bookkeeping group now under BUSI; payroll stays BUSI. Sam’s tax rows already use ACCT.,2,existing,yes
+G0751,Computerized Accounting,BUSI,ACCT,Accounting/bookkeeping group now under BUSI; payroll stays BUSI. Sam’s tax rows already use ACCT.,2,existing,yes
+G1127,Financial Accounting,BUSI,ACCT,Accounting/bookkeeping group now under BUSI; payroll stays BUSI. Sam’s tax rows already use ACCT.,2,existing,yes
+G1293,General Accounting,BUSI,ACCT,Accounting/bookkeeping group now under BUSI; payroll stays BUSI. Sam’s tax rows already use ACCT.,2,existing,yes
+G1498,Introduction to Accounting,BUSI,ACCT,Accounting/bookkeeping group now under BUSI; payroll stays BUSI. Sam’s tax rows already use ACCT.,2,existing,yes
+G1612,Introduction to Managerial Accounting,BUSI,ACCT,Accounting/bookkeeping group now under BUSI; payroll stays BUSI. Sam’s tax rows already use ACCT.,2,existing,yes
+G1691,Intuit Certified Bookkeeping Professional,BUSI,ACCT,Accounting/bookkeeping group now under BUSI; payroll stays BUSI. Sam’s tax rows already use ACCT.,2,existing,yes
+G1692,Intuit QuickBooks Certified User,BUSI,ACCT,Accounting/bookkeeping group now under BUSI; payroll stays BUSI. Sam’s tax rows already use ACCT.,2,existing,yes
+G1693,Intuit QuickBooks Online Certified User,BUSI,ACCT,Accounting/bookkeeping group now under BUSI; payroll stays BUSI. Sam’s tax rows already use ACCT.,2,existing,yes
+G1831,Managerial Accounting,BUSI,ACCT,Accounting/bookkeeping group now under BUSI; payroll stays BUSI. Sam’s tax rows already use ACCT.,2,existing,yes
+G2268,QuickBooks,BUSI,ACCT,Accounting/bookkeeping group now under BUSI; payroll stays BUSI. Sam’s tax rows already use ACCT.,2,existing,yes
+G2269,QuickBooks Accounting,BUSI,ACCT,Accounting/bookkeeping group now under BUSI; payroll stays BUSI. Sam’s tax rows already use ACCT.,2,existing,yes
+G2270,QuickBooks Online,BUSI,ACCT,Accounting/bookkeeping group now under BUSI; payroll stays BUSI. Sam’s tax rows already use ACCT.,2,existing,yes
+G2382,Small Business Accounting,BUSI,ACCT,Accounting/bookkeeping group now under BUSI; payroll stays BUSI. Sam’s tax rows already use ACCT.,2,existing,yes
+G2467,Tax Accounting: Business Entities,BUSI,ACCT,Accounting/bookkeeping group now under BUSI; payroll stays BUSI. Sam’s tax rows already use ACCT.,2,existing,yes
+G2468,Tax Accounting: Individuals,BUSI,ACCT,Accounting/bookkeeping group now under BUSI; payroll stays BUSI. Sam’s tax rows already use ACCT.,2,existing,yes
+G0214,Apprenticeship Boatworks 101 Yacht Craftsmanship Lab,INDT,SHPB,Boatworks group to Ship and Boat Building and Repair (SHPB).,4,Sam (accepted Exhibits guess),yes
+G0215,Apprenticeship Boatworks 101 Yacht Electrical Systems,INDT,SHPB,Boatworks group to Ship and Boat Building and Repair (SHPB).,4,Sam (accepted Exhibits guess),yes
+G0216,Apprenticeship Boatworks 101 Yacht Propulsion Systems,INDT,SHPB,Boatworks group to Ship and Boat Building and Repair (SHPB).,4,Exhibits 60+,no
+G0454,Boatworks 101 Yacht Electrical Systems,INDT,SHPB,Boatworks group to Ship and Boat Building and Repair (SHPB).,4,existing,yes
+G0455,Boatworks 101: Yacht Propulsion Systems,INDT,SHPB,Boatworks group to Ship and Boat Building and Repair (SHPB).,4,existing,yes
+G0940,DSST Introduction to World Religions,PHIL,RLST,World religions to Religious Studies (RLST).,4,existing,yes
+G0954,DSST Substance Abuse,CNMH,ADDS,"DSST Substance Abuse to Addiction Paraprofessional Training (ADDS), from CNMH.",4,Sam,yes
+G1426,IB World Religions SL,PHIL,RLST,World religions to Religious Studies (RLST).,4,Exhibits 60+,no
+G2671,World Religions,PHIL,RLST,World religions to Religious Studies (RLST).,4,existing,yes
+G1903,Microsoft Excel 1,ITIS,BSOT,"Microsoft Word 1 / Excel 1 fold set: one subject, Office Technologies (BSOT), on every member.",5,existing,yes
+G1924,Microsoft Word 1,BUSI,BSOT,"Microsoft Word 1 / Excel 1 fold set: one subject, Office Technologies (BSOT), on every member.",5,existing,yes

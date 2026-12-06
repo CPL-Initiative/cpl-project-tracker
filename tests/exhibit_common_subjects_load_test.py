@@ -472,12 +472,221 @@ check("the preview lists an accepted guess held by a person's save, with both co
       any(ag[2]["title"] in ln and ag[2]["code"] in ln and other(ag[2]) in ln and L.HELD_HUNT_ROW in ln
           for ln in lines5))
 
+# ── the Dec 6 corrections filing (Sam, 2026-12-06 7:33 AM PT, "ok as built") ─
+# The production targets before anything below touches the corrections path: they must come out the same after.
+DEC4_BEFORE = copy.deepcopy(L.targets(L.read_csv(L.DEC4_CSV_PATH), PICK))
+DEC5_BEFORE = copy.deepcopy(L.targets(L.read_csv(L.CSV_PATH), PICK))
+CR = L.read_corrections()
+
+
+def _refuses(fn):
+    try:
+        fn()
+    except SystemExit as e:
+        return str(e)
+    return ""
+
+
+_TMPD = tempfile.mkdtemp()
+
+
+def rows_path_with_code(code):
+    """The corrections file with its second row's new_code replaced by `code`, in a temporary file."""
+    lines = open(L.CORR_CSV_PATH, encoding="utf-8").read().splitlines()
+    path = os.path.join(_TMPD, "code_%s.csv" % code)
+    open(path, "w", encoding="utf-8").write("\n".join(lines[:2] + [lines[2].replace(",%s," % CR[1]["new_code"],
+                                                                                    ",%s," % code, 1)]) + "\n")
+    return path
+
+check("the corrections file parses: 84 rows, 84 distinct titles",
+      len(CR) == L.CORR_ROWS == 84 and len({r["title"] for r in CR}) == 84)
+check("the corrections file is LF only, with the filing's eight columns",
+      b"\r" not in open(L.CORR_CSV_PATH, "rb").read() and list(CR[0]) == L.CORR_COLUMNS)
+check("the corrections file's live sources: 75 existing, 5 Exhibits 60+, 2 Sam, 2 Sam (accepted Exhibits guess); 79 "
+      "overwrite a person's save",
+      {k: sum(1 for r in CR if r["live_source"] == k) for k in {r["live_source"] for r in CR}}
+      == {"existing": 75, "Exhibits 60+": 5, "Sam": 2, "Sam (accepted Exhibits guess)": 2}
+      and sum(1 for r in CR if r["overwrites_person_save"] == "yes") == 79)
+check("every new_code is in the Common Subjects Pick List", all(r["new_code"] in PICK for r in CR))
+CUR = L.current_pick_list()
+check("every new_code is a CURRENT Pick List code (former codes do not count)", all(r["new_code"] in CUR for r in CR))
+_orig_pick = L.pick_list
+L.pick_list = lambda path=L.PICK_LIST, former=True: (CUR | {"ZZZF"}) if former else CUR
+check("the corrections check asks pick_list for current codes only where it takes former=",
+      "ZZZF" not in L.current_pick_list()
+      and "Pick List" in _refuses(lambda: L.read_corrections(rows_path_with_code("ZZZF"))))
+L.pick_list = _orig_pick
+check("no row keeps its code", all(r["current_code"] != r["new_code"] for r in CR))
+check("none of the seven held titles is in the file, and the held set is the seven Sam named",
+      not ({r["title"] for r in CR} & L.CORR_HELD) and L.CORR_HELD == {
+          "Blueprint Reading 1", "Emergency Medical Technician", "Engineering Design Graphics",
+          "Residential Electrician Journeyman Certificate", "AP Seminar", "CLEP Introductory Business Law",
+          "CLEP Natural Sciences"})
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    src_lines = open(L.CORR_CSV_PATH, encoding="utf-8").read().splitlines()
+    bad = os.path.join(tmp, "bad.csv")
+    open(bad, "w", encoding="utf-8").write("\n".join(src_lines[:2] + [src_lines[2].replace(",%s," % CR[1]["new_code"],
+                                                                                         ",ZZZQ,", 1)]) + "\n")
+    msg = _refuses(lambda: L.read_corrections(bad))
+    check("a new_code outside the Pick List stops the run and is named", "ZZZQ" in msg and "Pick List" in msg, msg)
+    held_line = src_lines[1].replace(CR[0]["title"], "AP Seminar", 1)
+    open(bad, "w", encoding="utf-8").write("\n".join([src_lines[0], held_line]) + "\n")
+    check("a held title in the file stops the run", "held title" in _refuses(lambda: L.read_corrections(bad)))
+    open(bad, "w", encoding="utf-8").write("\n".join([src_lines[0], src_lines[1], src_lines[1]]) + "\n")
+    check("a title twice stops the run", "twice" in _refuses(lambda: L.read_corrections(bad)))
+check("run_corrections refuses rows a caller passes with a code outside the Pick List",
+      "ZZZQ" in _refuses(lambda: L.run_corrections(rows=[dict(CR[0], new_code="ZZZQ")], out=lambda *_: None)))
+
+PERSON2 = "curator@example.edu"
+
+
+def corr_live(rows):
+    """A live state as the filing found it: each title's subj_override is current_code (a person's save where the
+    filing says it overwrites one, else the load cohort) with its subj_source beside it."""
+    out = []
+    for i, r in enumerate(rows):
+        who = PERSON2 if r["overwrites_person_save"] == "yes" else L.COHORT
+        when = "2026-11-%02dT10:00:00+00:00" % (1 + i % 28)
+        out.append(row(r["title"], "subj_override", r["current_code"], who, when))
+        out.append(row(r["title"], "subj_source", "words %d" % i, who, when))
+    return out
+
+
+curC = FakeCuration(corr_live(CR) + [row("Unrelated", "discipline_override", "X", PERSON2, "2026-10-01T00:00:00+00:00")])
+originalC = copy.deepcopy(curC.rows)
+with tempfile.TemporaryDirectory() as tmp:
+    linesC = []
+    rp = L.run_corrections("preview", cur=curC, out_dir=tmp, out=linesC.append)
+    check("the preview against the filing's live state: 84 updates, 168 rows, 0 skipped",
+          rp["planned"] == 84 and rp["rows"] == 168 and not rp["plan"]["skipped"], linesC[:1])
+    check("the preview writes nothing", curC.rows == originalC and not [c for c in curC.calls if c[0] != "subjects"])
+    pv = json.load(open(rp["report"], encoding="utf-8"))
+    check("the preview file names the cohort, the filing and the receipt it corrects, and holds no person's address",
+          pv["cohort"] == L.CORR_COHORT and pv["filing"] == L.CORR_FILING
+          and pv["corrects"] == "saved_2026-12-06T14-47-52Z.json" and PERSON2 not in json.dumps(pv))
+    check("the printed preview reads 84 updates, 168 rows, 0 skipped",
+          "84 update(s), 168 row(s) (168 update, 0 insert" in linesC[0] and "0 skipped" in linesC[0], linesC[0])
+rows_written = [r for o in rp["plan"]["ops"] for r in o["rows"]]
+check("only subj_override and subj_source, under the corrections cohort, with Sam's words",
+      {r["field"] for r in rows_written} == set(L.FIELDS) and all(r["reviewer_email"] == L.CORR_COHORT for r in rows_written)
+      and all(r["value"] == L.CORR_WORDS for r in rows_written if r["field"] == "subj_source")
+      and L.CORR_WORDS == "Sam, Exhibits subject corrections Dec 6, 2026"
+      and L.CORR_COHORT == "exhibit-subject-corrections-s776@bot")
+check("each subj_override written is the row's new_code, every one a guarded update",
+      all(r["value"] == next(c["new_code"] for c in CR if L.KEY_PREFIX + c["title"] == r["course_id"])
+          for r in rows_written if r["field"] == "subj_override")
+      and all(r["action"] == "update" for r in rows_written))
+
+# The guard: a title whose live value moved is skipped and listed, a title with no live row is skipped (no insert),
+# a title already at its new code is skipped, and no different code is ever written.
+moved, gone, done = CR[3], CR[10], CR[20]
+liveG = [r for r in corr_live(CR) if not (r["course_id"] == L.KEY_PREFIX + gone["title"])]
+for r in liveG:
+    if r["course_id"] == L.KEY_PREFIX + moved["title"] and r["field"] == "subj_override":
+        r["value"] = "ZZZM"
+    if r["course_id"] == L.KEY_PREFIX + done["title"] and r["field"] == "subj_override":
+        r["value"] = done["new_code"]
+curG = FakeCuration(liveG)
+pG = L.corr_plan(CR, curG.subjects())
+sk = {s["title"]: s for s in pG["skipped"]}
+check("the guard skips a row whose live value moved, listing title, expected and live",
+      moved["title"] in sk and sk[moved["title"]]["expected"] == moved["current_code"] and sk[moved["title"]]["live"] == "ZZZM")
+check("a title with no live subj_override row is a skip, never an insert",
+      gone["title"] in sk and sk[gone["title"]]["live"] is None
+      and not any(o["title"] == gone["title"] for o in pG["ops"]))
+check("a title already at its new code is skipped too (live differs from current_code)",
+      done["title"] in sk and sk[done["title"]]["live"] == done["new_code"])
+check("the guarded plan carries 81 updates, 162 rows", len(pG["ops"]) == 81 and sum(len(o["rows"]) for o in pG["ops"]) == 162)
+with tempfile.TemporaryDirectory() as tmp:
+    linesG = []
+    L.corr_describe(CR, pG, "preview", out=linesG.append)
+    check("the printed preview lists each skip with expected and live",
+          any(moved["title"] in ln and moved["current_code"] in ln and "ZZZM" in ln for ln in linesG))
+
+# The save: receipt first, the private before-addresses first, then the guarded UPDATEs; then the undo.
+with tempfile.TemporaryDirectory() as tmp:
+    out_dir, index_dir = os.path.join(tmp, "out"), os.path.join(tmp, "index")
+    stC = FakeStorage()
+    orderC = []
+    real_patch = curC.patch
+
+    def spy_patch(cid, field, guard, values):
+        if not orderC:
+            orderC.append((any(n.startswith("saved_") for n in os.listdir(out_dir)), len(stC.objects)))
+        return real_patch(cid, field, guard, values)
+    curC.patch = spy_patch
+    # a race: one row changes after the read, before its write
+    raced_title = CR[30]["title"]
+    real_subjects = curC.subjects
+
+    def racing_subjects():
+        got = real_subjects()
+        curC.rows[(L.KEY_PREFIX + raced_title, "subj_override")]["value"] = "ZZZR"
+        return got
+    curC.subjects = racing_subjects
+    resC = L.run_corrections("on", cur=curC, storage=stC, run_id="6", out_dir=out_dir, index_path=index_dir,
+                             out=lambda *_: None)
+    curC.subjects = real_subjects
+    curC.patch = real_patch
+    check("the receipt and the private before-addresses exist before the first write",
+          orderC and orderC[0][0] and orderC[0][1] == 1, orderC)
+    check("the save writes 166 rows and holds out the raced title whole (its guard fails, no other code written, "
+          "and its subj_source is not written beside the unchanged code)",
+          resC["written"] == 166 and resC["raced"] == 2
+          and curC.rows[(L.KEY_PREFIX + raced_title, "subj_override")]["value"] == "ZZZR"
+          and curC.rows[(L.KEY_PREFIX + raced_title, "subj_source")] == originalC[(L.KEY_PREFIX + raced_title, "subj_source")])
+    recC = json.load(open(resC["receipt"], encoding="utf-8"))
+    check("the receipt names the cohort, the filing, the corrected receipt and the undo",
+          recC["cohort"] == L.CORR_COHORT and recC["filing"] == L.CORR_FILING and recC["result"] == "written"
+          and recC["corrects"] == "saved_2026-12-06T14-47-52Z.json" and "mode=undo" in recC["undo"])
+    befores = [r["before"] for o in recC["ops"] for r in o["rows"]]
+    check("the receipt keeps both fields' before-image for every row (value, reviewed_at, reviewer)",
+          len(befores) == 168 and all(b and "value" in b and b.get("reviewed_at") for b in befores)
+          and all(b["reviewer_email"] == L.COHORT or (b["reviewer_label"] == "a reviewer" and b["reviewer_sha256"])
+                  for b in befores))
+    check("a person's address never reaches the public receipt; the private store holds it",
+          PERSON2 not in json.dumps(recC) and recC["private_before"]["rows"] == 158
+          and PERSON2 in "".join(v.decode() if isinstance(v, bytes) else str(v) for v in stC.objects.values()))
+    for o in recC["ops"]:
+        if o["title"] != raced_title:
+            for r in o["rows"]:
+                k = (r["course_id"], r["field"])
+                assert curC.rows[k]["value"] == r["value"] and curC.rows[k]["reviewer_email"] == L.CORR_COHORT
+    check("every written row now carries the new code or Sam's words, under the corrections cohort", True)
+    # the race's row is put back by hand, as it was, so the undo can be compared to the original state exactly
+    curC.rows[(L.KEY_PREFIX + raced_title, "subj_override")]["value"] = originalC[
+        (L.KEY_PREFIX + raced_title, "subj_override")]["value"]
+    # a person saves one corrected title after the load: the undo holds it out
+    kept = CR[40]["title"]
+    curC.rows[(L.KEY_PREFIX + kept, "subj_override")].update(value="ZZZP", reviewer_email=PERSON2)
+    u = L.undo(curC, os.path.basename(resC["receipt"]), storage=stC, out_dir=out_dir, index_path=index_dir,
+               out=lambda *_: None)
+    check("the undo restores 165 rows and holds out the one a person changed since",
+          u["restored"] == 165 and u["held"] == 1 and u["gone"] == 0, u)
+    diff = [k for k in originalC if curC.rows.get(k) != originalC[k]]
+    check("the undo restores every before-image exactly: value, reviewer_email and reviewed_at",
+          diff == [(L.KEY_PREFIX + kept, "subj_override")] and set(curC.rows) == set(originalC), diff[:3])
+    uj = json.load(open(u["receipt"], encoding="utf-8"))
+    check("the undo reads the cohort from the receipt", uj["cohort"] == L.CORR_COHORT)
+
+check("the Dec 4 file still produces its own targets, unchanged",
+      L.targets(L.read_csv(L.DEC4_CSV_PATH), PICK) == DEC4_BEFORE and len(DEC4_BEFORE["targets"]) == 247)
+check("the Dec 5 file still produces its own targets, unchanged, and stays the production CSV",
+      L.targets(L.read_csv(L.CSV_PATH), PICK) == DEC5_BEFORE and len(DEC5_BEFORE["targets"]) == 453
+      and L.CSV_PATH.endswith(os.path.join("exhibits_production_2026-12-05", "common_subjects.csv"))
+      and L.COHORT == "exhibit-common-subjects-s776@bot")
+
 # ── the workflow ────────────────────────────────────────────────────────────
 wf = open(os.path.join(ROOT, ".github", "workflows", "exhibit-common-subjects-load.yml"), encoding="utf-8").read()
 check("the workflow is dispatch-only", "workflow_dispatch:" in wf and "schedule:" not in wf and "push:" not in wf)
 check("the workflow defaults to preview", "default: preview" in wf)
 check("the workflow writes only from main", 'if [ "$MODE" != "preview" ] && [ "$REF" != "refs/heads/main" ]' in wf)
 check("the workflow commits its receipt even when the script fails", "if: always()" in wf)
+check("the workflow offers the corrections filing and passes it to the loader",
+      "corrections_2026-12-06" in wf and '--filing "$FILING"' in wf)
 
 print("\n%d checks, %d failed" % (count[0], len(fails)))
+print("%d/%d checks passed" % (count[0] - len(fails), count[0]))
 sys.exit(1 if fails else 0)
