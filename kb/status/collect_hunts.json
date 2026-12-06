@@ -2,7 +2,7 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 307,
+  "rows": 308,
   "frees": 47545,
   "frees_by_unit": {
    "CR rows": 31055,
@@ -10,7 +10,7 @@
    "colleges": 6,
    "courses": 47545,
    "credentials": 1107,
-   "other": 2713,
+   "other": 2725,
    "programs": 1849
   },
   "kinds": {
@@ -149,6 +149,10 @@
    "programs_held_for_person": {
     "rows": 2,
     "frees": 13
+   },
+   "subject_code_remint": {
+    "rows": 1,
+    "frees": 12
    },
    "programs_item1_weak_heading": {
     "rows": 1,
@@ -4254,6 +4258,31 @@
    "rank": null,
    "what_is_unreachable": null,
    "note": "suggested owner in the Programs check: Sky fix 4f (routed, not landed)"
+  },
+  {
+   "area": "subjects",
+   "id": "hunt-subjects-trvl-tour-remint",
+   "key": "hunt-subjects-trvl-tour-remint",
+   "kind": "subject_code_remint",
+   "college": "Statewide (Saddleback College's travel courses)",
+   "source": "kb/receipts/csr_subjects_audit_s776.json (held: TRVL to TOUR); kb/coci_minted_courses.json and kb/coci_minted_singletons.json",
+   "reason": "Sam approved the Subjects bot's audit (2026-12-06 7:13 AM PT), which moves Travel Services from TRVL to TOUR. TRVL prefixes 12 M-IDs (TRVL M1001 to M1004, TRVL M10AA to M10AH, all Saddleback), so the change re-keys M-IDs and waits for a re-mint under docs/coursecontrolnumber_remint.md; Travel Services keeps TRVL until then. S749's re-mint (Sam, 2026-11-28, r-remint-dryrun-defaults-sam-2026-11-28) chose TRVL over TOUR, so this re-mint reverses that ruling on Sam's newer approval: the re-mint pass must read it as the newer ruling, not a conflict.",
+   "found_on": "2026-12-06",
+   "recheck_on": "2026-12-13",
+   "owner": "Subjects (COBI runs the re-mint dry run)",
+   "examples": [
+    "TRVL M1001 Advanced Airline Computer Training",
+    "TRVL M10AE Tours and Cruises (Saddleback TOUR 257)"
+   ],
+   "frees": {
+    "n": 12,
+    "what": "M-IDs"
+   },
+   "actions": [
+    "Re-mint dry run TRVL to TOUR under docs/coursecontrolnumber_remint.md, then the apply and the table swap",
+    "Keep TRVL (Sam reverses the audit's swap)"
+   ],
+   "from": "S776 (SkyPotoroo), COBIx's blocker 1 on #4264"
   },
   {
    "area": "exhibits",
