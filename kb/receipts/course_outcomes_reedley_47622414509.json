@@ -1,0 +1,8686 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "reedley",
+ "load_run": "47622414509",
+ "reads": [
+  "kb/course_outcomes/reedley/read_47617130972_p1of2.json",
+  "kb/course_outcomes/reedley/read_47617130972_p2of2.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "posted": 1444,
+ "inserted": 1444,
+ "kept": 0,
+ "skipped": 0,
+ "skipped_rows": [],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 109298,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ACCTG 304A"
+  },
+  {
+   "id": 109299,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ACCTG 304A"
+  },
+  {
+   "id": 109300,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ACCTG 331"
+  },
+  {
+   "id": 109301,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ACCTG 331"
+  },
+  {
+   "id": 109302,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ACCTG 4B"
+  },
+  {
+   "id": 109303,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ACCTG 4B"
+  },
+  {
+   "id": 109304,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AG 31"
+  },
+  {
+   "id": 109305,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AG 31"
+  },
+  {
+   "id": 109306,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AG 314"
+  },
+  {
+   "id": 109307,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AG 314"
+  },
+  {
+   "id": 109308,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AG 350"
+  },
+  {
+   "id": 109309,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AG 350"
+  },
+  {
+   "id": 109310,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AG 352"
+  },
+  {
+   "id": 109311,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AG 352"
+  },
+  {
+   "id": 109312,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AG 354"
+  },
+  {
+   "id": 109313,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AG 354"
+  },
+  {
+   "id": 109314,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AG 51"
+  },
+  {
+   "id": 109315,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AG 51"
+  },
+  {
+   "id": 109316,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AG 53"
+  },
+  {
+   "id": 109317,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AG 53"
+  },
+  {
+   "id": 109318,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AGBS 1"
+  },
+  {
+   "id": 109319,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AGBS 1"
+  },
+  {
+   "id": 109320,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AGBS 2A"
+  },
+  {
+   "id": 109321,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AGBS 2A"
+  },
+  {
+   "id": 109322,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AGBS 3A"
+  },
+  {
+   "id": 109323,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AGBS 3A"
+  },
+  {
+   "id": 109324,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AGBS 5"
+  },
+  {
+   "id": 109325,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AGBS 5"
+  },
+  {
+   "id": 109326,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AGBS 7"
+  },
+  {
+   "id": 109327,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AGBS 7"
+  },
+  {
+   "id": 109328,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AGED 50"
+  },
+  {
+   "id": 109329,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AGED 50"
+  },
+  {
+   "id": 109330,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AMT 20"
+  },
+  {
+   "id": 109331,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AMT 20"
+  },
+  {
+   "id": 109332,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AMT 40"
+  },
+  {
+   "id": 109333,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AMT 40"
+  },
+  {
+   "id": 109334,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AMT 60"
+  },
+  {
+   "id": 109335,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AMT 60"
+  },
+  {
+   "id": 109336,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AMT 80"
+  },
+  {
+   "id": 109337,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AMT 80"
+  },
+  {
+   "id": 109338,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ANTH 3"
+  },
+  {
+   "id": 109339,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ANTH 3"
+  },
+  {
+   "id": 109340,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ART 10"
+  },
+  {
+   "id": 109341,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ART 10"
+  },
+  {
+   "id": 109342,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ART 15"
+  },
+  {
+   "id": 109343,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ART 15"
+  },
+  {
+   "id": 109344,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ART 19"
+  },
+  {
+   "id": 109345,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ART 19"
+  },
+  {
+   "id": 109346,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ART 23"
+  },
+  {
+   "id": 109347,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ART 23"
+  },
+  {
+   "id": 109348,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ART 36A"
+  },
+  {
+   "id": 109349,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ART 36A"
+  },
+  {
+   "id": 109350,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ART 4"
+  },
+  {
+   "id": 109351,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ART 4"
+  },
+  {
+   "id": 109352,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ART 49"
+  },
+  {
+   "id": 109353,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ART 49"
+  },
+  {
+   "id": 109354,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ART 9"
+  },
+  {
+   "id": 109355,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ART 9"
+  },
+  {
+   "id": 109356,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ARTH 26"
+  },
+  {
+   "id": 109357,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ARTH 26"
+  },
+  {
+   "id": 109358,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ARTH C1200"
+  },
+  {
+   "id": 109359,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ARTH C1200"
+  },
+  {
+   "id": 109360,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AS 1"
+  },
+  {
+   "id": 109361,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AS 1"
+  },
+  {
+   "id": 109362,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AS 2"
+  },
+  {
+   "id": 109363,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AS 2"
+  },
+  {
+   "id": 109364,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AS 22"
+  },
+  {
+   "id": 109365,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AS 22"
+  },
+  {
+   "id": 109366,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AS 24"
+  },
+  {
+   "id": 109367,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AS 24"
+  },
+  {
+   "id": 109368,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AS 26"
+  },
+  {
+   "id": 109369,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AS 26"
+  },
+  {
+   "id": 109370,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AS 3"
+  },
+  {
+   "id": 109371,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AS 3"
+  },
+  {
+   "id": 109372,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AS 40"
+  },
+  {
+   "id": 109373,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AS 40"
+  },
+  {
+   "id": 109374,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AS 6"
+  },
+  {
+   "id": 109375,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AS 6"
+  },
+  {
+   "id": 109376,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ASL 1"
+  },
+  {
+   "id": 109377,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ASL 1"
+  },
+  {
+   "id": 109378,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ASL 3"
+  },
+  {
+   "id": 109379,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ASL 3"
+  },
+  {
+   "id": 109380,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ASL 5"
+  },
+  {
+   "id": 109381,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ASL 5"
+  },
+  {
+   "id": 109382,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ASTR C1000"
+  },
+  {
+   "id": 109383,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ASTR C1000"
+  },
+  {
+   "id": 109384,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AUTOT 11"
+  },
+  {
+   "id": 109385,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AUTOT 11"
+  },
+  {
+   "id": 109386,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "BA 12"
+  },
+  {
+   "id": 109387,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "BA 12"
+  },
+  {
+   "id": 109388,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "BA 18"
+  },
+  {
+   "id": 109389,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "BA 18"
+  },
+  {
+   "id": 109390,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "BA 27"
+  },
+  {
+   "id": 109391,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "BA 27"
+  },
+  {
+   "id": 109392,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "BA 315"
+  },
+  {
+   "id": 109393,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "BA 315"
+  },
+  {
+   "id": 109394,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "BA 330"
+  },
+  {
+   "id": 109395,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "BA 330"
+  },
+  {
+   "id": 109396,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "BA 338"
+  },
+  {
+   "id": 109397,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "BA 338"
+  },
+  {
+   "id": 109398,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "BA 347"
+  },
+  {
+   "id": 109399,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "BA 347"
+  },
+  {
+   "id": 109400,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "BA 38"
+  },
+  {
+   "id": 109401,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "BA 38"
+  },
+  {
+   "id": 109402,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "BA 47"
+  },
+  {
+   "id": 109403,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "BA 47"
+  },
+  {
+   "id": 109404,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "BA 52"
+  },
+  {
+   "id": 109405,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "BA 52"
+  },
+  {
+   "id": 109406,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "BIOL 10H"
+  },
+  {
+   "id": 109407,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "BIOL 10H"
+  },
+  {
+   "id": 109408,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "BIOL 11B"
+  },
+  {
+   "id": 109409,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "BIOL 11B"
+  },
+  {
+   "id": 109410,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "BIOL 13L"
+  },
+  {
+   "id": 109411,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "BIOL 13L"
+  },
+  {
+   "id": 109412,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "BIOL 20"
+  },
+  {
+   "id": 109413,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "BIOL 20"
+  },
+  {
+   "id": 109414,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "BIOL 31"
+  },
+  {
+   "id": 109415,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "BIOL 31"
+  },
+  {
+   "id": 109416,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "BIOL C1001"
+  },
+  {
+   "id": 109417,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "BIOL C1001"
+  },
+  {
+   "id": 109418,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CELA 303"
+  },
+  {
+   "id": 109419,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CELA 303"
+  },
+  {
+   "id": 109420,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CELA 305"
+  },
+  {
+   "id": 109421,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CELA 305"
+  },
+  {
+   "id": 109422,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CELA 307"
+  },
+  {
+   "id": 109423,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CELA 307"
+  },
+  {
+   "id": 109424,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CELA 309"
+  },
+  {
+   "id": 109425,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CELA 309"
+  },
+  {
+   "id": 109426,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CELA 312"
+  },
+  {
+   "id": 109427,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CELA 312"
+  },
+  {
+   "id": 109428,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CHEM 1A"
+  },
+  {
+   "id": 109429,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CHEM 1A"
+  },
+  {
+   "id": 109430,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CHEM 28A"
+  },
+  {
+   "id": 109431,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CHEM 28A"
+  },
+  {
+   "id": 109432,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CHEM 29A"
+  },
+  {
+   "id": 109433,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CHEM 29A"
+  },
+  {
+   "id": 109434,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CHEM 3A"
+  },
+  {
+   "id": 109435,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CHEM 3A"
+  },
+  {
+   "id": 109436,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CHEM 8"
+  },
+  {
+   "id": 109437,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CHEM 8"
+  },
+  {
+   "id": 109438,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "COMM 10"
+  },
+  {
+   "id": 109439,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "COMM 10"
+  },
+  {
+   "id": 109440,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "COMM 15"
+  },
+  {
+   "id": 109441,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "COMM 15"
+  },
+  {
+   "id": 109442,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "COMM 25"
+  },
+  {
+   "id": 109443,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "COMM 25"
+  },
+  {
+   "id": 109444,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "COMM 4"
+  },
+  {
+   "id": 109445,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "COMM 4"
+  },
+  {
+   "id": 109446,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "COMM C1000"
+  },
+  {
+   "id": 109447,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "COMM C1000"
+  },
+  {
+   "id": 109448,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "COMM C1004"
+  },
+  {
+   "id": 109449,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "COMM C1004"
+  },
+  {
+   "id": 109450,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CRIM 10"
+  },
+  {
+   "id": 109451,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CRIM 10"
+  },
+  {
+   "id": 109452,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CRIM 12"
+  },
+  {
+   "id": 109453,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CRIM 12"
+  },
+  {
+   "id": 109454,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CRIM 14"
+  },
+  {
+   "id": 109455,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CRIM 14"
+  },
+  {
+   "id": 109456,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CRIM 17"
+  },
+  {
+   "id": 109457,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CRIM 17"
+  },
+  {
+   "id": 109458,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CRIM 20"
+  },
+  {
+   "id": 109459,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CRIM 20"
+  },
+  {
+   "id": 109460,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CRIM 24"
+  },
+  {
+   "id": 109461,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CRIM 24"
+  },
+  {
+   "id": 109462,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CRIM 3"
+  },
+  {
+   "id": 109463,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CRIM 3"
+  },
+  {
+   "id": 109464,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CRIM 5"
+  },
+  {
+   "id": 109465,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CRIM 5"
+  },
+  {
+   "id": 109466,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CRIM 7"
+  },
+  {
+   "id": 109467,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CRIM 7"
+  },
+  {
+   "id": 109468,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CSCI 1"
+  },
+  {
+   "id": 109469,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CSCI 1"
+  },
+  {
+   "id": 109470,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CSCI 26"
+  },
+  {
+   "id": 109471,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CSCI 26"
+  },
+  {
+   "id": 109472,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CSCI 40"
+  },
+  {
+   "id": 109473,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CSCI 40"
+  },
+  {
+   "id": 109474,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CSCI 45"
+  },
+  {
+   "id": 109475,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CSCI 45"
+  },
+  {
+   "id": 109476,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CSCI 58"
+  },
+  {
+   "id": 109477,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CSCI 58"
+  },
+  {
+   "id": 109478,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "DA 101"
+  },
+  {
+   "id": 109479,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "DA 101"
+  },
+  {
+   "id": 109480,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "DA 103"
+  },
+  {
+   "id": 109481,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "DA 103"
+  },
+  {
+   "id": 109482,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ECE 10"
+  },
+  {
+   "id": 109483,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ECE 10"
+  },
+  {
+   "id": 109484,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ECE 12"
+  },
+  {
+   "id": 109485,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ECE 12"
+  },
+  {
+   "id": 109486,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ECE 14"
+  },
+  {
+   "id": 109487,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ECE 14"
+  },
+  {
+   "id": 109488,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ECE 19"
+  },
+  {
+   "id": 109489,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ECE 19"
+  },
+  {
+   "id": 109490,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ECE 20"
+  },
+  {
+   "id": 109491,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ECE 20"
+  },
+  {
+   "id": 109492,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ECE 3"
+  },
+  {
+   "id": 109493,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ECE 3"
+  },
+  {
+   "id": 109494,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ECE 31"
+  },
+  {
+   "id": 109495,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ECE 31"
+  },
+  {
+   "id": 109496,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ECE 40"
+  },
+  {
+   "id": 109497,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ECE 40"
+  },
+  {
+   "id": 109498,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ECE 45"
+  },
+  {
+   "id": 109499,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ECE 45"
+  },
+  {
+   "id": 109500,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ECE 50"
+  },
+  {
+   "id": 109501,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ECE 50"
+  },
+  {
+   "id": 109502,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ECE 60"
+  },
+  {
+   "id": 109503,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ECE 60"
+  },
+  {
+   "id": 109504,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ECE 7"
+  },
+  {
+   "id": 109505,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ECE 7"
+  },
+  {
+   "id": 109506,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 109507,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 109508,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ECON C2002H"
+  },
+  {
+   "id": 109509,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ECON C2002H"
+  },
+  {
+   "id": 109510,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "EH 30"
+  },
+  {
+   "id": 109511,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "EH 30"
+  },
+  {
+   "id": 109512,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "EH 37"
+  },
+  {
+   "id": 109513,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "EH 37"
+  },
+  {
+   "id": 109514,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "EH 48"
+  },
+  {
+   "id": 109515,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "EH 48"
+  },
+  {
+   "id": 109516,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ENGL 15A"
+  },
+  {
+   "id": 109517,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ENGL 15A"
+  },
+  {
+   "id": 109518,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ENGL 15E"
+  },
+  {
+   "id": 109519,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ENGL 15E"
+  },
+  {
+   "id": 109520,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ENGL 15J"
+  },
+  {
+   "id": 109521,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ENGL 15J"
+  },
+  {
+   "id": 109522,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ENGL 41"
+  },
+  {
+   "id": 109523,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ENGL 41"
+  },
+  {
+   "id": 109524,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ENGL 43B"
+  },
+  {
+   "id": 109525,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ENGL 43B"
+  },
+  {
+   "id": 109526,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ENGL 44B"
+  },
+  {
+   "id": 109527,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ENGL 44B"
+  },
+  {
+   "id": 109528,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ENGL 46B"
+  },
+  {
+   "id": 109529,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ENGL 46B"
+  },
+  {
+   "id": 109530,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ENGL 49"
+  },
+  {
+   "id": 109531,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ENGL 49"
+  },
+  {
+   "id": 109532,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ENGL 75"
+  },
+  {
+   "id": 109533,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ENGL 75"
+  },
+  {
+   "id": 109534,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ENGL C1000H"
+  },
+  {
+   "id": 109535,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ENGL C1000H"
+  },
+  {
+   "id": 109536,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ENGL C1001H"
+  },
+  {
+   "id": 109537,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ENGL C1001H"
+  },
+  {
+   "id": 109538,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ENGL C1002H"
+  },
+  {
+   "id": 109539,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ENGL C1002H"
+  },
+  {
+   "id": 109540,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ENGL C1003H"
+  },
+  {
+   "id": 109541,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ENGL C1003H"
+  },
+  {
+   "id": 109542,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ENGR 12"
+  },
+  {
+   "id": 109543,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ENGR 12"
+  },
+  {
+   "id": 109544,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ENGR 4"
+  },
+  {
+   "id": 109545,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ENGR 4"
+  },
+  {
+   "id": 109546,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ENGR 5"
+  },
+  {
+   "id": 109547,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ENGR 5"
+  },
+  {
+   "id": 109548,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ENGR 8"
+  },
+  {
+   "id": 109549,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ENGR 8"
+  },
+  {
+   "id": 109550,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ESL 310LS"
+  },
+  {
+   "id": 109551,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ESL 310LS"
+  },
+  {
+   "id": 109552,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ESL 311LS"
+  },
+  {
+   "id": 109553,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ESL 311LS"
+  },
+  {
+   "id": 109554,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ESL 312LS"
+  },
+  {
+   "id": 109555,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ESL 312LS"
+  },
+  {
+   "id": 109556,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ESL 313G"
+  },
+  {
+   "id": 109557,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ESL 313G"
+  },
+  {
+   "id": 109558,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ESL 314"
+  },
+  {
+   "id": 109559,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ESL 314"
+  },
+  {
+   "id": 109560,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ESL 314LS"
+  },
+  {
+   "id": 109561,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ESL 314LS"
+  },
+  {
+   "id": 109562,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ESL 315G"
+  },
+  {
+   "id": 109563,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ESL 315G"
+  },
+  {
+   "id": 109564,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ETHNST 1"
+  },
+  {
+   "id": 109565,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ETHNST 1"
+  },
+  {
+   "id": 109566,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ETHNST 5"
+  },
+  {
+   "id": 109567,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ETHNST 5"
+  },
+  {
+   "id": 109568,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FAME 21"
+  },
+  {
+   "id": 109569,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FAME 21"
+  },
+  {
+   "id": 109570,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FAME 23"
+  },
+  {
+   "id": 109571,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FAME 23"
+  },
+  {
+   "id": 109572,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FAME 30"
+  },
+  {
+   "id": 109573,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FAME 30"
+  },
+  {
+   "id": 109574,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FAME 302"
+  },
+  {
+   "id": 109575,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FAME 302"
+  },
+  {
+   "id": 109576,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FAME 304"
+  },
+  {
+   "id": 109577,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FAME 304"
+  },
+  {
+   "id": 109578,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FAME 306"
+  },
+  {
+   "id": 109579,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FAME 306"
+  },
+  {
+   "id": 109580,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FAME 50"
+  },
+  {
+   "id": 109581,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FAME 50"
+  },
+  {
+   "id": 109582,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FAME 52"
+  },
+  {
+   "id": 109583,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FAME 52"
+  },
+  {
+   "id": 109584,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FAME 54"
+  },
+  {
+   "id": 109585,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FAME 54"
+  },
+  {
+   "id": 109586,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FILM 2A"
+  },
+  {
+   "id": 109587,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FILM 2A"
+  },
+  {
+   "id": 109588,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FLGHT 101"
+  },
+  {
+   "id": 109589,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FLGHT 101"
+  },
+  {
+   "id": 109590,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FLGHT 106"
+  },
+  {
+   "id": 109591,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FLGHT 106"
+  },
+  {
+   "id": 109592,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FLGHT 108"
+  },
+  {
+   "id": 109593,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FLGHT 108"
+  },
+  {
+   "id": 109594,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FLGHT 111"
+  },
+  {
+   "id": 109595,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FLGHT 111"
+  },
+  {
+   "id": 109596,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FLGHT 117"
+  },
+  {
+   "id": 109597,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FLGHT 117"
+  },
+  {
+   "id": 109598,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FLGHT 125"
+  },
+  {
+   "id": 109599,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FLGHT 125"
+  },
+  {
+   "id": 109600,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FLGHT 131"
+  },
+  {
+   "id": 109601,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FLGHT 131"
+  },
+  {
+   "id": 109602,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FN 35"
+  },
+  {
+   "id": 109603,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FN 35"
+  },
+  {
+   "id": 109604,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FOR 1"
+  },
+  {
+   "id": 109605,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FOR 1"
+  },
+  {
+   "id": 109606,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FOR 109"
+  },
+  {
+   "id": 109607,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FOR 109"
+  },
+  {
+   "id": 109608,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FOR 110"
+  },
+  {
+   "id": 109609,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FOR 110"
+  },
+  {
+   "id": 109610,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FOR 116"
+  },
+  {
+   "id": 109611,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FOR 116"
+  },
+  {
+   "id": 109612,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FOR 12"
+  },
+  {
+   "id": 109613,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FOR 12"
+  },
+  {
+   "id": 109614,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FOR 14"
+  },
+  {
+   "id": 109615,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FOR 14"
+  },
+  {
+   "id": 109616,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FOR 17"
+  },
+  {
+   "id": 109617,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FOR 17"
+  },
+  {
+   "id": 109618,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FOR 19"
+  },
+  {
+   "id": 109619,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FOR 19"
+  },
+  {
+   "id": 109620,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FOR 21"
+  },
+  {
+   "id": 109621,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FOR 21"
+  },
+  {
+   "id": 109622,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FOR 23"
+  },
+  {
+   "id": 109623,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FOR 23"
+  },
+  {
+   "id": 109624,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FOR 3"
+  },
+  {
+   "id": 109625,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FOR 3"
+  },
+  {
+   "id": 109626,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FOR 308"
+  },
+  {
+   "id": 109627,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FOR 308"
+  },
+  {
+   "id": 109628,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FOR 310"
+  },
+  {
+   "id": 109629,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FOR 310"
+  },
+  {
+   "id": 109630,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FOR 316"
+  },
+  {
+   "id": 109631,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FOR 316"
+  },
+  {
+   "id": 109632,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FOR 31B"
+  },
+  {
+   "id": 109633,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FOR 31B"
+  },
+  {
+   "id": 109634,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FOR 32A"
+  },
+  {
+   "id": 109635,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FOR 32A"
+  },
+  {
+   "id": 109636,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FOR 32C"
+  },
+  {
+   "id": 109637,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FOR 32C"
+  },
+  {
+   "id": 109638,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FOR 35"
+  },
+  {
+   "id": 109639,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FOR 35"
+  },
+  {
+   "id": 109640,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FOR 4"
+  },
+  {
+   "id": 109641,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FOR 4"
+  },
+  {
+   "id": 109642,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FOR 45"
+  },
+  {
+   "id": 109643,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FOR 45"
+  },
+  {
+   "id": 109644,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FOR 6"
+  },
+  {
+   "id": 109645,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FOR 6"
+  },
+  {
+   "id": 109646,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FOR 8"
+  },
+  {
+   "id": 109647,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FOR 8"
+  },
+  {
+   "id": 109648,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FOR 91"
+  },
+  {
+   "id": 109649,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FOR 91"
+  },
+  {
+   "id": 109650,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FRENCH 1"
+  },
+  {
+   "id": 109651,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FRENCH 1"
+  },
+  {
+   "id": 109652,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FRENCH 3"
+  },
+  {
+   "id": 109653,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FRENCH 3"
+  },
+  {
+   "id": 109654,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "GEOG 5"
+  },
+  {
+   "id": 109655,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "GEOG 5"
+  },
+  {
+   "id": 109656,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "GEOG 9"
+  },
+  {
+   "id": 109657,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "GEOG 9"
+  },
+  {
+   "id": 109658,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "GEOL 10"
+  },
+  {
+   "id": 109659,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "GEOL 10"
+  },
+  {
+   "id": 109660,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "GEOL 9"
+  },
+  {
+   "id": 109661,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "GEOL 9"
+  },
+  {
+   "id": 109662,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "HCI 315"
+  },
+  {
+   "id": 109663,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "HCI 315"
+  },
+  {
+   "id": 109664,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "HIST 1"
+  },
+  {
+   "id": 109665,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "HIST 1"
+  },
+  {
+   "id": 109666,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "HIST 20"
+  },
+  {
+   "id": 109667,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "HIST 20"
+  },
+  {
+   "id": 109668,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "HIST 23"
+  },
+  {
+   "id": 109669,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "HIST 23"
+  },
+  {
+   "id": 109670,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "HIST 33"
+  },
+  {
+   "id": 109671,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "HIST 33"
+  },
+  {
+   "id": 109672,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 109673,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 109674,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "HIST C1002H"
+  },
+  {
+   "id": 109675,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "HIST C1002H"
+  },
+  {
+   "id": 109676,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "HLTH 2"
+  },
+  {
+   "id": 109677,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "HLTH 2"
+  },
+  {
+   "id": 109678,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "IS 18"
+  },
+  {
+   "id": 109679,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "IS 18"
+  },
+  {
+   "id": 109680,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "IS 31"
+  },
+  {
+   "id": 109681,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "IS 31"
+  },
+  {
+   "id": 109682,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "IS 316"
+  },
+  {
+   "id": 109683,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "IS 316"
+  },
+  {
+   "id": 109684,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "IS 331"
+  },
+  {
+   "id": 109685,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "IS 331"
+  },
+  {
+   "id": 109686,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "IS 340B"
+  },
+  {
+   "id": 109687,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "IS 340B"
+  },
+  {
+   "id": 109688,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "IS 351"
+  },
+  {
+   "id": 109689,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "IS 351"
+  },
+  {
+   "id": 109690,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "IS 353"
+  },
+  {
+   "id": 109691,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "IS 353"
+  },
+  {
+   "id": 109692,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "IS 355"
+  },
+  {
+   "id": 109693,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "IS 355"
+  },
+  {
+   "id": 109694,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "IS 365"
+  },
+  {
+   "id": 109695,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "IS 365"
+  },
+  {
+   "id": 109696,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "IS 380"
+  },
+  {
+   "id": 109697,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "IS 380"
+  },
+  {
+   "id": 109698,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "IS 40B"
+  },
+  {
+   "id": 109699,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "IS 40B"
+  },
+  {
+   "id": 109700,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "IS 47"
+  },
+  {
+   "id": 109701,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "IS 47"
+  },
+  {
+   "id": 109702,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "IS 52"
+  },
+  {
+   "id": 109703,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "IS 52"
+  },
+  {
+   "id": 109704,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "IS 54"
+  },
+  {
+   "id": 109705,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "IS 54"
+  },
+  {
+   "id": 109706,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "IS 59"
+  },
+  {
+   "id": 109707,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "IS 59"
+  },
+  {
+   "id": 109708,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "IS 70"
+  },
+  {
+   "id": 109709,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "IS 70"
+  },
+  {
+   "id": 109710,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "JOURN 1"
+  },
+  {
+   "id": 109711,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "JOURN 1"
+  },
+  {
+   "id": 109712,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "KINES 20"
+  },
+  {
+   "id": 109713,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "KINES 20"
+  },
+  {
+   "id": 109714,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "LIBSKL 2"
+  },
+  {
+   "id": 109715,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "LIBSKL 2"
+  },
+  {
+   "id": 109716,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "LIBSKL 302"
+  },
+  {
+   "id": 109717,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "LIBSKL 302"
+  },
+  {
+   "id": 109718,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "LIBSKL 304"
+  },
+  {
+   "id": 109719,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "LIBSKL 304"
+  },
+  {
+   "id": 109720,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "LING 10"
+  },
+  {
+   "id": 109721,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "LING 10"
+  },
+  {
+   "id": 109722,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MAG 19"
+  },
+  {
+   "id": 109723,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MAG 19"
+  },
+  {
+   "id": 109724,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MAG 21"
+  },
+  {
+   "id": 109725,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MAG 21"
+  },
+  {
+   "id": 109726,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MAG 31"
+  },
+  {
+   "id": 109727,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MAG 31"
+  },
+  {
+   "id": 109728,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MAG 41"
+  },
+  {
+   "id": 109729,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MAG 41"
+  },
+  {
+   "id": 109730,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MAG 43"
+  },
+  {
+   "id": 109731,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MAG 43"
+  },
+  {
+   "id": 109732,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MAG 50"
+  },
+  {
+   "id": 109733,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MAG 50"
+  },
+  {
+   "id": 109734,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MATH 103"
+  },
+  {
+   "id": 109735,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MATH 103"
+  },
+  {
+   "id": 109736,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MATH 17"
+  },
+  {
+   "id": 109737,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MATH 17"
+  },
+  {
+   "id": 109738,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MATH 45"
+  },
+  {
+   "id": 109739,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MATH 45"
+  },
+  {
+   "id": 109740,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MATH 6"
+  },
+  {
+   "id": 109741,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MATH 6"
+  },
+  {
+   "id": 109742,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MFGT 11"
+  },
+  {
+   "id": 109743,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MFGT 11"
+  },
+  {
+   "id": 109744,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MFGT 22"
+  },
+  {
+   "id": 109745,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MFGT 22"
+  },
+  {
+   "id": 109746,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MFGT 24"
+  },
+  {
+   "id": 109747,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MFGT 24"
+  },
+  {
+   "id": 109748,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MFGT 52"
+  },
+  {
+   "id": 109749,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MFGT 52"
+  },
+  {
+   "id": 109750,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MFGT 60"
+  },
+  {
+   "id": 109751,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MFGT 60"
+  },
+  {
+   "id": 109752,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MFGT 62"
+  },
+  {
+   "id": 109753,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MFGT 62"
+  },
+  {
+   "id": 109754,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MFGT 81"
+  },
+  {
+   "id": 109755,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MFGT 81"
+  },
+  {
+   "id": 109756,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MFGT 93"
+  },
+  {
+   "id": 109757,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MFGT 93"
+  },
+  {
+   "id": 109758,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MFGT 95"
+  },
+  {
+   "id": 109759,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MFGT 95"
+  },
+  {
+   "id": 109760,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MKTG 10"
+  },
+  {
+   "id": 109761,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MKTG 10"
+  },
+  {
+   "id": 109762,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MKTG 12"
+  },
+  {
+   "id": 109763,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MKTG 12"
+  },
+  {
+   "id": 109764,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MKTG 310"
+  },
+  {
+   "id": 109765,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MKTG 310"
+  },
+  {
+   "id": 109766,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MUS 12H"
+  },
+  {
+   "id": 109767,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MUS 12H"
+  },
+  {
+   "id": 109768,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MUS 17"
+  },
+  {
+   "id": 109769,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MUS 17"
+  },
+  {
+   "id": 109770,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MUS 1A"
+  },
+  {
+   "id": 109771,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MUS 1A"
+  },
+  {
+   "id": 109772,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MUS 20"
+  },
+  {
+   "id": 109773,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MUS 20"
+  },
+  {
+   "id": 109774,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MUS 22"
+  },
+  {
+   "id": 109775,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MUS 22"
+  },
+  {
+   "id": 109776,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MUS 26"
+  },
+  {
+   "id": 109777,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MUS 26"
+  },
+  {
+   "id": 109778,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MUS 2A"
+  },
+  {
+   "id": 109779,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MUS 2A"
+  },
+  {
+   "id": 109780,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MUS 3"
+  },
+  {
+   "id": 109781,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MUS 3"
+  },
+  {
+   "id": 109782,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MUS 33"
+  },
+  {
+   "id": 109783,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MUS 33"
+  },
+  {
+   "id": 109784,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MUS 40"
+  },
+  {
+   "id": 109785,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MUS 40"
+  },
+  {
+   "id": 109786,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MUS 42"
+  },
+  {
+   "id": 109787,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MUS 42"
+  },
+  {
+   "id": 109788,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MUS 56"
+  },
+  {
+   "id": 109789,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MUS 56"
+  },
+  {
+   "id": 109790,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MUS 7A"
+  },
+  {
+   "id": 109791,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MUS 7A"
+  },
+  {
+   "id": 109792,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MUS 7C"
+  },
+  {
+   "id": 109793,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MUS 7C"
+  },
+  {
+   "id": 109794,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MUS 81"
+  },
+  {
+   "id": 109795,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MUS 81"
+  },
+  {
+   "id": 109796,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "NAT 103"
+  },
+  {
+   "id": 109797,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "NAT 103"
+  },
+  {
+   "id": 109798,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "OT 1"
+  },
+  {
+   "id": 109799,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "OT 1"
+  },
+  {
+   "id": 109800,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "OT 11A"
+  },
+  {
+   "id": 109801,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "OT 11A"
+  },
+  {
+   "id": 109802,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "OT 12A"
+  },
+  {
+   "id": 109803,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "OT 12A"
+  },
+  {
+   "id": 109804,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "OT 13A"
+  },
+  {
+   "id": 109805,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "OT 13A"
+  },
+  {
+   "id": 109806,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "OT 151"
+  },
+  {
+   "id": 109807,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "OT 151"
+  },
+  {
+   "id": 109808,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "OT 16"
+  },
+  {
+   "id": 109809,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "OT 16"
+  },
+  {
+   "id": 109810,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "OT 19"
+  },
+  {
+   "id": 109811,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "OT 19"
+  },
+  {
+   "id": 109812,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "OT 301"
+  },
+  {
+   "id": 109813,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "OT 301"
+  },
+  {
+   "id": 109814,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "OT 306"
+  },
+  {
+   "id": 109815,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "OT 306"
+  },
+  {
+   "id": 109816,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "OT 311A"
+  },
+  {
+   "id": 109817,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "OT 311A"
+  },
+  {
+   "id": 109818,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "OT 312A"
+  },
+  {
+   "id": 109819,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "OT 312A"
+  },
+  {
+   "id": 109820,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "OT 313A"
+  },
+  {
+   "id": 109821,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "OT 313A"
+  },
+  {
+   "id": 109822,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "OT 317"
+  },
+  {
+   "id": 109823,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "OT 317"
+  },
+  {
+   "id": 109824,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "OT 341"
+  },
+  {
+   "id": 109825,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "OT 341"
+  },
+  {
+   "id": 109826,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "OT 343"
+  },
+  {
+   "id": 109827,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "OT 343"
+  },
+  {
+   "id": 109828,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "OT 348"
+  },
+  {
+   "id": 109829,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "OT 348"
+  },
+  {
+   "id": 109830,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "OT 351"
+  },
+  {
+   "id": 109831,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "OT 351"
+  },
+  {
+   "id": 109832,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "OT 41"
+  },
+  {
+   "id": 109833,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "OT 41"
+  },
+  {
+   "id": 109834,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "OT 43"
+  },
+  {
+   "id": 109835,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "OT 43"
+  },
+  {
+   "id": 109836,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "OT 48"
+  },
+  {
+   "id": 109837,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "OT 48"
+  },
+  {
+   "id": 109838,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "OT 6"
+  },
+  {
+   "id": 109839,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "OT 6"
+  },
+  {
+   "id": 109840,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PATH 20"
+  },
+  {
+   "id": 109841,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PATH 20"
+  },
+  {
+   "id": 109842,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PE 10"
+  },
+  {
+   "id": 109843,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PE 10"
+  },
+  {
+   "id": 109844,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PE 12B"
+  },
+  {
+   "id": 109845,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PE 12B"
+  },
+  {
+   "id": 109846,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PE 13"
+  },
+  {
+   "id": 109847,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PE 13"
+  },
+  {
+   "id": 109848,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PE 15"
+  },
+  {
+   "id": 109849,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PE 15"
+  },
+  {
+   "id": 109850,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PE 16"
+  },
+  {
+   "id": 109851,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PE 16"
+  },
+  {
+   "id": 109852,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PE 19"
+  },
+  {
+   "id": 109853,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PE 19"
+  },
+  {
+   "id": 109854,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PE 2"
+  },
+  {
+   "id": 109855,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PE 2"
+  },
+  {
+   "id": 109856,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PE 30B"
+  },
+  {
+   "id": 109857,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PE 30B"
+  },
+  {
+   "id": 109858,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PE 30D"
+  },
+  {
+   "id": 109859,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PE 30D"
+  },
+  {
+   "id": 109860,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PE 31C"
+  },
+  {
+   "id": 109861,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PE 31C"
+  },
+  {
+   "id": 109862,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PE 33C"
+  },
+  {
+   "id": 109863,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PE 33C"
+  },
+  {
+   "id": 109864,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PE 34C"
+  },
+  {
+   "id": 109865,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PE 34C"
+  },
+  {
+   "id": 109866,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PE 36C"
+  },
+  {
+   "id": 109867,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PE 36C"
+  },
+  {
+   "id": 109868,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PE 37C"
+  },
+  {
+   "id": 109869,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PE 37C"
+  },
+  {
+   "id": 109870,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PE 38C"
+  },
+  {
+   "id": 109871,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PE 38C"
+  },
+  {
+   "id": 109872,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PE 39C"
+  },
+  {
+   "id": 109873,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PE 39C"
+  },
+  {
+   "id": 109874,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PE 40B"
+  },
+  {
+   "id": 109875,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PE 40B"
+  },
+  {
+   "id": 109876,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PE 43B"
+  },
+  {
+   "id": 109877,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PE 43B"
+  },
+  {
+   "id": 109878,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PE 45"
+  },
+  {
+   "id": 109879,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PE 45"
+  },
+  {
+   "id": 109880,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PE 49A"
+  },
+  {
+   "id": 109881,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PE 49A"
+  },
+  {
+   "id": 109882,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PE 5B"
+  },
+  {
+   "id": 109883,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PE 5B"
+  },
+  {
+   "id": 109884,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PE 7"
+  },
+  {
+   "id": 109885,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PE 7"
+  },
+  {
+   "id": 109886,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PE 8"
+  },
+  {
+   "id": 109887,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PE 8"
+  },
+  {
+   "id": 109888,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PHIL 1C"
+  },
+  {
+   "id": 109889,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PHIL 1C"
+  },
+  {
+   "id": 109890,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PHIL 1D"
+  },
+  {
+   "id": 109891,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PHIL 1D"
+  },
+  {
+   "id": 109892,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PHIL 3A"
+  },
+  {
+   "id": 109893,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PHIL 3A"
+  },
+  {
+   "id": 109894,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PHIL 4"
+  },
+  {
+   "id": 109895,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PHIL 4"
+  },
+  {
+   "id": 109896,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PHOTO 1"
+  },
+  {
+   "id": 109897,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PHOTO 1"
+  },
+  {
+   "id": 109898,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PHYS 2B"
+  },
+  {
+   "id": 109899,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PHYS 2B"
+  },
+  {
+   "id": 109900,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PHYS 4B"
+  },
+  {
+   "id": 109901,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PHYS 4B"
+  },
+  {
+   "id": 109902,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PLS 1"
+  },
+  {
+   "id": 109903,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PLS 1"
+  },
+  {
+   "id": 109904,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PLS 14"
+  },
+  {
+   "id": 109905,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PLS 14"
+  },
+  {
+   "id": 109906,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PLS 17"
+  },
+  {
+   "id": 109907,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PLS 17"
+  },
+  {
+   "id": 109908,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PLS 1L"
+  },
+  {
+   "id": 109909,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PLS 1L"
+  },
+  {
+   "id": 109910,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PLS 21"
+  },
+  {
+   "id": 109911,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PLS 21"
+  },
+  {
+   "id": 109912,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PLS 26"
+  },
+  {
+   "id": 109913,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PLS 26"
+  },
+  {
+   "id": 109914,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PLS 3"
+  },
+  {
+   "id": 109915,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PLS 3"
+  },
+  {
+   "id": 109916,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PLS 5"
+  },
+  {
+   "id": 109917,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PLS 5"
+  },
+  {
+   "id": 109918,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PLS 7"
+  },
+  {
+   "id": 109919,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PLS 7"
+  },
+  {
+   "id": 109920,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PLS 9"
+  },
+  {
+   "id": 109921,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PLS 9"
+  },
+  {
+   "id": 109922,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "POLS 110"
+  },
+  {
+   "id": 109923,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "POLS 110"
+  },
+  {
+   "id": 109924,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "POLS 24"
+  },
+  {
+   "id": 109925,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "POLS 24"
+  },
+  {
+   "id": 109926,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "POLS 5"
+  },
+  {
+   "id": 109927,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "POLS 5"
+  },
+  {
+   "id": 109928,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "POLS C1000H"
+  },
+  {
+   "id": 109929,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "POLS C1000H"
+  },
+  {
+   "id": 109930,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PSYC 25"
+  },
+  {
+   "id": 109931,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PSYC 25"
+  },
+  {
+   "id": 109932,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PSYC 42"
+  },
+  {
+   "id": 109933,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PSYC 42"
+  },
+  {
+   "id": 109934,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PSYC 5"
+  },
+  {
+   "id": 109935,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PSYC 5"
+  },
+  {
+   "id": 109936,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PSYC C1000H"
+  },
+  {
+   "id": 109937,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PSYC C1000H"
+  },
+  {
+   "id": 109938,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "SOCI 11"
+  },
+  {
+   "id": 109939,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "SOCI 11"
+  },
+  {
+   "id": 109940,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "SOCI 2"
+  },
+  {
+   "id": 109941,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "SOCI 2"
+  },
+  {
+   "id": 109942,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "SOCI C1000"
+  },
+  {
+   "id": 109943,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "SOCI C1000"
+  },
+  {
+   "id": 109944,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "SPAN 15"
+  },
+  {
+   "id": 109945,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "SPAN 15"
+  },
+  {
+   "id": 109946,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "SPAN 2"
+  },
+  {
+   "id": 109947,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "SPAN 2"
+  },
+  {
+   "id": 109948,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "SPAN 3NS"
+  },
+  {
+   "id": 109949,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "SPAN 3NS"
+  },
+  {
+   "id": 109950,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "SPAN 4NS"
+  },
+  {
+   "id": 109951,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "SPAN 4NS"
+  },
+  {
+   "id": 109952,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "STAT 7"
+  },
+  {
+   "id": 109953,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "STAT 7"
+  },
+  {
+   "id": 109954,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "SURV 1"
+  },
+  {
+   "id": 109955,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "SURV 1"
+  },
+  {
+   "id": 109956,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "SURV 19"
+  },
+  {
+   "id": 109957,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "SURV 19"
+  },
+  {
+   "id": 109958,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "SURV 2"
+  },
+  {
+   "id": 109959,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "SURV 2"
+  },
+  {
+   "id": 109960,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "SURV 301"
+  },
+  {
+   "id": 109961,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "SURV 301"
+  },
+  {
+   "id": 109962,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "SURV 302"
+  },
+  {
+   "id": 109963,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "SURV 302"
+  },
+  {
+   "id": 109964,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "SURV 307"
+  },
+  {
+   "id": 109965,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "SURV 307"
+  },
+  {
+   "id": 109966,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "SURV 310"
+  },
+  {
+   "id": 109967,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "SURV 310"
+  },
+  {
+   "id": 109968,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "SURV 365"
+  },
+  {
+   "id": 109969,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "SURV 365"
+  },
+  {
+   "id": 109970,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "SURV 65"
+  },
+  {
+   "id": 109971,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "SURV 65"
+  },
+  {
+   "id": 109972,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "SURV 7L"
+  },
+  {
+   "id": 109973,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "SURV 7L"
+  },
+  {
+   "id": 109974,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "VESL 313"
+  },
+  {
+   "id": 109975,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "VESL 313"
+  },
+  {
+   "id": 109976,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "WELD 360"
+  },
+  {
+   "id": 109977,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "WELD 360"
+  },
+  {
+   "id": 109978,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "WELD 362"
+  },
+  {
+   "id": 109979,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "WELD 362"
+  },
+  {
+   "id": 109980,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "WELD 377"
+  },
+  {
+   "id": 109981,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "WELD 377"
+  },
+  {
+   "id": 109982,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "WLF 108"
+  },
+  {
+   "id": 109983,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "WLF 108"
+  },
+  {
+   "id": 109984,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "WLF 110"
+  },
+  {
+   "id": 109985,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "WLF 110"
+  },
+  {
+   "id": 109986,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "WLF 112"
+  },
+  {
+   "id": 109987,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "WLF 112"
+  },
+  {
+   "id": 109988,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "WLF 12"
+  },
+  {
+   "id": 109989,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "WLF 12"
+  },
+  {
+   "id": 109990,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "WLF 122"
+  },
+  {
+   "id": 109991,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "WLF 122"
+  },
+  {
+   "id": 109992,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "WLF 131"
+  },
+  {
+   "id": 109993,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "WLF 131"
+  },
+  {
+   "id": 109994,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "WLF 135"
+  },
+  {
+   "id": 109995,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "WLF 135"
+  },
+  {
+   "id": 109996,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "WLF 161"
+  },
+  {
+   "id": 109997,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "WLF 161"
+  },
+  {
+   "id": 109998,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "WLF 180"
+  },
+  {
+   "id": 109999,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "WLF 180"
+  },
+  {
+   "id": 110000,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "WLF 190"
+  },
+  {
+   "id": 110001,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "WLF 190"
+  },
+  {
+   "id": 110002,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "WLF 21"
+  },
+  {
+   "id": 110003,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "WLF 21"
+  },
+  {
+   "id": 110004,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "WLF 305"
+  },
+  {
+   "id": 110005,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "WLF 305"
+  },
+  {
+   "id": 110006,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "WLF 311"
+  },
+  {
+   "id": 110007,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "WLF 311"
+  },
+  {
+   "id": 110008,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "WLF 351"
+  },
+  {
+   "id": 110009,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "WLF 351"
+  },
+  {
+   "id": 110010,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "WLF 353"
+  },
+  {
+   "id": 110011,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "WLF 353"
+  },
+  {
+   "id": 110012,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "WLF 355"
+  },
+  {
+   "id": 110013,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "WLF 355"
+  },
+  {
+   "id": 110014,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "WLF 357"
+  },
+  {
+   "id": 110015,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "WLF 357"
+  },
+  {
+   "id": 110016,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "WLF 359"
+  },
+  {
+   "id": 110017,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "WLF 359"
+  },
+  {
+   "id": 110018,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "WLF 361"
+  },
+  {
+   "id": 110019,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "WLF 361"
+  },
+  {
+   "id": 110020,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ACCTG 31"
+  },
+  {
+   "id": 110021,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ACCTG 31"
+  },
+  {
+   "id": 110022,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ACCTG 4A"
+  },
+  {
+   "id": 110023,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ACCTG 4A"
+  },
+  {
+   "id": 110024,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AG 305"
+  },
+  {
+   "id": 110025,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AG 305"
+  },
+  {
+   "id": 110026,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AG 313"
+  },
+  {
+   "id": 110027,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AG 313"
+  },
+  {
+   "id": 110028,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AG 331"
+  },
+  {
+   "id": 110029,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AG 331"
+  },
+  {
+   "id": 110030,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AG 351"
+  },
+  {
+   "id": 110031,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AG 351"
+  },
+  {
+   "id": 110032,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AG 353"
+  },
+  {
+   "id": 110033,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AG 353"
+  },
+  {
+   "id": 110034,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AG 50"
+  },
+  {
+   "id": 110035,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AG 50"
+  },
+  {
+   "id": 110036,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AG 52"
+  },
+  {
+   "id": 110037,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AG 52"
+  },
+  {
+   "id": 110038,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AG 54"
+  },
+  {
+   "id": 110039,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AG 54"
+  },
+  {
+   "id": 110040,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AGBS 28"
+  },
+  {
+   "id": 110041,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AGBS 28"
+  },
+  {
+   "id": 110042,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AGBS 2B"
+  },
+  {
+   "id": 110043,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AGBS 2B"
+  },
+  {
+   "id": 110044,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AGBS 4"
+  },
+  {
+   "id": 110045,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AGBS 4"
+  },
+  {
+   "id": 110046,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AGBS 6"
+  },
+  {
+   "id": 110047,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AGBS 6"
+  },
+  {
+   "id": 110048,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AGBS 8"
+  },
+  {
+   "id": 110049,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AGBS 8"
+  },
+  {
+   "id": 110050,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AMT 10"
+  },
+  {
+   "id": 110051,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AMT 10"
+  },
+  {
+   "id": 110052,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AMT 30"
+  },
+  {
+   "id": 110053,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AMT 30"
+  },
+  {
+   "id": 110054,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AMT 50"
+  },
+  {
+   "id": 110055,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AMT 50"
+  },
+  {
+   "id": 110056,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AMT 70"
+  },
+  {
+   "id": 110057,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AMT 70"
+  },
+  {
+   "id": 110058,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ANTH 2"
+  },
+  {
+   "id": 110059,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ANTH 2"
+  },
+  {
+   "id": 110060,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ANTH C1001"
+  },
+  {
+   "id": 110061,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ANTH C1001"
+  },
+  {
+   "id": 110062,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ART 13"
+  },
+  {
+   "id": 110063,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ART 13"
+  },
+  {
+   "id": 110064,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ART 17"
+  },
+  {
+   "id": 110065,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ART 17"
+  },
+  {
+   "id": 110066,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ART 20"
+  },
+  {
+   "id": 110067,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ART 20"
+  },
+  {
+   "id": 110068,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ART 3"
+  },
+  {
+   "id": 110069,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ART 3"
+  },
+  {
+   "id": 110070,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ART 38A"
+  },
+  {
+   "id": 110071,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ART 38A"
+  },
+  {
+   "id": 110072,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ART 43"
+  },
+  {
+   "id": 110073,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ART 43"
+  },
+  {
+   "id": 110074,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ART 7"
+  },
+  {
+   "id": 110075,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ART 7"
+  },
+  {
+   "id": 110076,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ARTH 2"
+  },
+  {
+   "id": 110077,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ARTH 2"
+  },
+  {
+   "id": 110078,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ARTH C1100"
+  },
+  {
+   "id": 110079,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ARTH C1100"
+  },
+  {
+   "id": 110080,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ARTH C1200H"
+  },
+  {
+   "id": 110081,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ARTH C1200H"
+  },
+  {
+   "id": 110082,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AS 10"
+  },
+  {
+   "id": 110083,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AS 10"
+  },
+  {
+   "id": 110084,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AS 21"
+  },
+  {
+   "id": 110085,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AS 21"
+  },
+  {
+   "id": 110086,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AS 23"
+  },
+  {
+   "id": 110087,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AS 23"
+  },
+  {
+   "id": 110088,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AS 25"
+  },
+  {
+   "id": 110089,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AS 25"
+  },
+  {
+   "id": 110090,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AS 27"
+  },
+  {
+   "id": 110091,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AS 27"
+  },
+  {
+   "id": 110092,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AS 4"
+  },
+  {
+   "id": 110093,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AS 4"
+  },
+  {
+   "id": 110094,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AS 5"
+  },
+  {
+   "id": 110095,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AS 5"
+  },
+  {
+   "id": 110096,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AS 67"
+  },
+  {
+   "id": 110097,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AS 67"
+  },
+  {
+   "id": 110098,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ASL 2"
+  },
+  {
+   "id": 110099,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ASL 2"
+  },
+  {
+   "id": 110100,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ASL 4"
+  },
+  {
+   "id": 110101,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ASL 4"
+  },
+  {
+   "id": 110102,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ASL 6"
+  },
+  {
+   "id": 110103,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ASL 6"
+  },
+  {
+   "id": 110104,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "AUTOT 10"
+  },
+  {
+   "id": 110105,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "AUTOT 10"
+  },
+  {
+   "id": 110106,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "BA 10"
+  },
+  {
+   "id": 110107,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "BA 10"
+  },
+  {
+   "id": 110108,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "BA 15"
+  },
+  {
+   "id": 110109,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "BA 15"
+  },
+  {
+   "id": 110110,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "BA 19"
+  },
+  {
+   "id": 110111,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "BA 19"
+  },
+  {
+   "id": 110112,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "BA 310"
+  },
+  {
+   "id": 110113,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "BA 310"
+  },
+  {
+   "id": 110114,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "BA 33"
+  },
+  {
+   "id": 110115,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "BA 33"
+  },
+  {
+   "id": 110116,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "BA 334"
+  },
+  {
+   "id": 110117,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "BA 334"
+  },
+  {
+   "id": 110118,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "BA 34"
+  },
+  {
+   "id": 110119,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "BA 34"
+  },
+  {
+   "id": 110120,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "BA 352"
+  },
+  {
+   "id": 110121,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "BA 352"
+  },
+  {
+   "id": 110122,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "BA 39"
+  },
+  {
+   "id": 110123,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "BA 39"
+  },
+  {
+   "id": 110124,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "BA 5"
+  },
+  {
+   "id": 110125,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "BA 5"
+  },
+  {
+   "id": 110126,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "BA 61"
+  },
+  {
+   "id": 110127,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "BA 61"
+  },
+  {
+   "id": 110128,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "BIOL 11A"
+  },
+  {
+   "id": 110129,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "BIOL 11A"
+  },
+  {
+   "id": 110130,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "BIOL 13"
+  },
+  {
+   "id": 110131,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "BIOL 13"
+  },
+  {
+   "id": 110132,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "BIOL 2"
+  },
+  {
+   "id": 110133,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "BIOL 2"
+  },
+  {
+   "id": 110134,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "BIOL 22"
+  },
+  {
+   "id": 110135,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "BIOL 22"
+  },
+  {
+   "id": 110136,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "BIOL 5"
+  },
+  {
+   "id": 110137,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "BIOL 5"
+  },
+  {
+   "id": 110138,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "BIOL C1001L"
+  },
+  {
+   "id": 110139,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "BIOL C1001L"
+  },
+  {
+   "id": 110140,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CELA 304"
+  },
+  {
+   "id": 110141,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CELA 304"
+  },
+  {
+   "id": 110142,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CELA 306"
+  },
+  {
+   "id": 110143,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CELA 306"
+  },
+  {
+   "id": 110144,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CELA 308"
+  },
+  {
+   "id": 110145,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CELA 308"
+  },
+  {
+   "id": 110146,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CELA 311"
+  },
+  {
+   "id": 110147,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CELA 311"
+  },
+  {
+   "id": 110148,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CHEM 10"
+  },
+  {
+   "id": 110149,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CHEM 10"
+  },
+  {
+   "id": 110150,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CHEM 1B"
+  },
+  {
+   "id": 110151,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CHEM 1B"
+  },
+  {
+   "id": 110152,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CHEM 28B"
+  },
+  {
+   "id": 110153,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CHEM 28B"
+  },
+  {
+   "id": 110154,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CHEM 29B"
+  },
+  {
+   "id": 110155,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CHEM 29B"
+  },
+  {
+   "id": 110156,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CHEM 3B"
+  },
+  {
+   "id": 110157,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CHEM 3B"
+  },
+  {
+   "id": 110158,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CHEM 9"
+  },
+  {
+   "id": 110159,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CHEM 9"
+  },
+  {
+   "id": 110160,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "COMM 12"
+  },
+  {
+   "id": 110161,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "COMM 12"
+  },
+  {
+   "id": 110162,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "COMM 18"
+  },
+  {
+   "id": 110163,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "COMM 18"
+  },
+  {
+   "id": 110164,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "COMM 25H"
+  },
+  {
+   "id": 110165,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "COMM 25H"
+  },
+  {
+   "id": 110166,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "COMM 8"
+  },
+  {
+   "id": 110167,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "COMM 8"
+  },
+  {
+   "id": 110168,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "COMM C1000H"
+  },
+  {
+   "id": 110169,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "COMM C1000H"
+  },
+  {
+   "id": 110170,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CRIM 1"
+  },
+  {
+   "id": 110171,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CRIM 1"
+  },
+  {
+   "id": 110172,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CRIM 11"
+  },
+  {
+   "id": 110173,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CRIM 11"
+  },
+  {
+   "id": 110174,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CRIM 13"
+  },
+  {
+   "id": 110175,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CRIM 13"
+  },
+  {
+   "id": 110176,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CRIM 15"
+  },
+  {
+   "id": 110177,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CRIM 15"
+  },
+  {
+   "id": 110178,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CRIM 19"
+  },
+  {
+   "id": 110179,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CRIM 19"
+  },
+  {
+   "id": 110180,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CRIM 23"
+  },
+  {
+   "id": 110181,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CRIM 23"
+  },
+  {
+   "id": 110182,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CRIM 28"
+  },
+  {
+   "id": 110183,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CRIM 28"
+  },
+  {
+   "id": 110184,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CRIM 4"
+  },
+  {
+   "id": 110185,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CRIM 4"
+  },
+  {
+   "id": 110186,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CRIM 6"
+  },
+  {
+   "id": 110187,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CRIM 6"
+  },
+  {
+   "id": 110188,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CRIM 8"
+  },
+  {
+   "id": 110189,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CRIM 8"
+  },
+  {
+   "id": 110190,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CSCI 12"
+  },
+  {
+   "id": 110191,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CSCI 12"
+  },
+  {
+   "id": 110192,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CSCI 358"
+  },
+  {
+   "id": 110193,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CSCI 358"
+  },
+  {
+   "id": 110194,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CSCI 41"
+  },
+  {
+   "id": 110195,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CSCI 41"
+  },
+  {
+   "id": 110196,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CSCI 5"
+  },
+  {
+   "id": 110197,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CSCI 5"
+  },
+  {
+   "id": 110198,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "CSCI 8"
+  },
+  {
+   "id": 110199,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "CSCI 8"
+  },
+  {
+   "id": 110200,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "DA 102"
+  },
+  {
+   "id": 110201,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "DA 102"
+  },
+  {
+   "id": 110202,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ECE 1"
+  },
+  {
+   "id": 110203,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ECE 1"
+  },
+  {
+   "id": 110204,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ECE 11"
+  },
+  {
+   "id": 110205,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ECE 11"
+  },
+  {
+   "id": 110206,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ECE 13"
+  },
+  {
+   "id": 110207,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ECE 13"
+  },
+  {
+   "id": 110208,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ECE 15"
+  },
+  {
+   "id": 110209,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ECE 15"
+  },
+  {
+   "id": 110210,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ECE 2"
+  },
+  {
+   "id": 110211,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ECE 2"
+  },
+  {
+   "id": 110212,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ECE 21"
+  },
+  {
+   "id": 110213,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ECE 21"
+  },
+  {
+   "id": 110214,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ECE 30"
+  },
+  {
+   "id": 110215,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ECE 30"
+  },
+  {
+   "id": 110216,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ECE 4"
+  },
+  {
+   "id": 110217,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ECE 4"
+  },
+  {
+   "id": 110218,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ECE 41"
+  },
+  {
+   "id": 110219,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ECE 41"
+  },
+  {
+   "id": 110220,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ECE 5"
+  },
+  {
+   "id": 110221,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ECE 5"
+  },
+  {
+   "id": 110222,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ECE 6"
+  },
+  {
+   "id": 110223,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ECE 6"
+  },
+  {
+   "id": 110224,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ECE 61"
+  },
+  {
+   "id": 110225,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ECE 61"
+  },
+  {
+   "id": 110226,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ECE 8"
+  },
+  {
+   "id": 110227,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ECE 8"
+  },
+  {
+   "id": 110228,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ECON C2002"
+  },
+  {
+   "id": 110229,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ECON C2002"
+  },
+  {
+   "id": 110230,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "EDUC 10"
+  },
+  {
+   "id": 110231,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "EDUC 10"
+  },
+  {
+   "id": 110232,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "EH 35"
+  },
+  {
+   "id": 110233,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "EH 35"
+  },
+  {
+   "id": 110234,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "EH 43"
+  },
+  {
+   "id": 110235,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "EH 43"
+  },
+  {
+   "id": 110236,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ENGL 105"
+  },
+  {
+   "id": 110237,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ENGL 105"
+  },
+  {
+   "id": 110238,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ENGL 15B"
+  },
+  {
+   "id": 110239,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ENGL 15B"
+  },
+  {
+   "id": 110240,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ENGL 15F"
+  },
+  {
+   "id": 110241,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ENGL 15F"
+  },
+  {
+   "id": 110242,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ENGL 36"
+  },
+  {
+   "id": 110243,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ENGL 36"
+  },
+  {
+   "id": 110244,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ENGL 43A"
+  },
+  {
+   "id": 110245,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ENGL 43A"
+  },
+  {
+   "id": 110246,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ENGL 44A"
+  },
+  {
+   "id": 110247,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ENGL 44A"
+  },
+  {
+   "id": 110248,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ENGL 46A"
+  },
+  {
+   "id": 110249,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ENGL 46A"
+  },
+  {
+   "id": 110250,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ENGL 47"
+  },
+  {
+   "id": 110251,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ENGL 47"
+  },
+  {
+   "id": 110252,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ENGL 74"
+  },
+  {
+   "id": 110253,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ENGL 74"
+  },
+  {
+   "id": 110254,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 110255,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 110256,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 110257,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 110258,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ENGL C1002"
+  },
+  {
+   "id": 110259,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ENGL C1002"
+  },
+  {
+   "id": 110260,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ENGL C1003"
+  },
+  {
+   "id": 110261,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ENGL C1003"
+  },
+  {
+   "id": 110262,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ENGR 10"
+  },
+  {
+   "id": 110263,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ENGR 10"
+  },
+  {
+   "id": 110264,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ENGR 2"
+  },
+  {
+   "id": 110265,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ENGR 2"
+  },
+  {
+   "id": 110266,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ENGR 4L"
+  },
+  {
+   "id": 110267,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ENGR 4L"
+  },
+  {
+   "id": 110268,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ENGR 6"
+  },
+  {
+   "id": 110269,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ENGR 6"
+  },
+  {
+   "id": 110270,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ESL 310"
+  },
+  {
+   "id": 110271,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ESL 310"
+  },
+  {
+   "id": 110272,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ESL 311"
+  },
+  {
+   "id": 110273,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ESL 311"
+  },
+  {
+   "id": 110274,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ESL 312"
+  },
+  {
+   "id": 110275,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ESL 312"
+  },
+  {
+   "id": 110276,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ESL 313"
+  },
+  {
+   "id": 110277,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ESL 313"
+  },
+  {
+   "id": 110278,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ESL 313LS"
+  },
+  {
+   "id": 110279,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ESL 313LS"
+  },
+  {
+   "id": 110280,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ESL 314G"
+  },
+  {
+   "id": 110281,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ESL 314G"
+  },
+  {
+   "id": 110282,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ESL 315"
+  },
+  {
+   "id": 110283,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ESL 315"
+  },
+  {
+   "id": 110284,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ESL 315LS"
+  },
+  {
+   "id": 110285,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ESL 315LS"
+  },
+  {
+   "id": 110286,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "ETHNST 32"
+  },
+  {
+   "id": 110287,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "ETHNST 32"
+  },
+  {
+   "id": 110288,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FAME 19"
+  },
+  {
+   "id": 110289,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FAME 19"
+  },
+  {
+   "id": 110290,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FAME 22"
+  },
+  {
+   "id": 110291,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FAME 22"
+  },
+  {
+   "id": 110292,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FAME 24"
+  },
+  {
+   "id": 110293,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FAME 24"
+  },
+  {
+   "id": 110294,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FAME 301"
+  },
+  {
+   "id": 110295,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FAME 301"
+  },
+  {
+   "id": 110296,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FAME 303"
+  },
+  {
+   "id": 110297,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FAME 303"
+  },
+  {
+   "id": 110298,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FAME 305"
+  },
+  {
+   "id": 110299,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FAME 305"
+  },
+  {
+   "id": 110300,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FAME 40"
+  },
+  {
+   "id": 110301,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FAME 40"
+  },
+  {
+   "id": 110302,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FAME 51"
+  },
+  {
+   "id": 110303,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FAME 51"
+  },
+  {
+   "id": 110304,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FAME 53"
+  },
+  {
+   "id": 110305,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FAME 53"
+  },
+  {
+   "id": 110306,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FILM 1"
+  },
+  {
+   "id": 110307,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FILM 1"
+  },
+  {
+   "id": 110308,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FILM 2B"
+  },
+  {
+   "id": 110309,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FILM 2B"
+  },
+  {
+   "id": 110310,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FLGHT 105"
+  },
+  {
+   "id": 110311,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FLGHT 105"
+  },
+  {
+   "id": 110312,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FLGHT 107"
+  },
+  {
+   "id": 110313,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FLGHT 107"
+  },
+  {
+   "id": 110314,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FLGHT 109"
+  },
+  {
+   "id": 110315,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FLGHT 109"
+  },
+  {
+   "id": 110316,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FLGHT 115"
+  },
+  {
+   "id": 110317,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FLGHT 115"
+  },
+  {
+   "id": 110318,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FLGHT 121"
+  },
+  {
+   "id": 110319,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FLGHT 121"
+  },
+  {
+   "id": 110320,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FLGHT 126"
+  },
+  {
+   "id": 110321,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FLGHT 126"
+  },
+  {
+   "id": 110322,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FLGHT 135"
+  },
+  {
+   "id": 110323,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FLGHT 135"
+  },
+  {
+   "id": 110324,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FN 40"
+  },
+  {
+   "id": 110325,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FN 40"
+  },
+  {
+   "id": 110326,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FOR 108"
+  },
+  {
+   "id": 110327,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FOR 108"
+  },
+  {
+   "id": 110328,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FOR 11"
+  },
+  {
+   "id": 110329,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FOR 11"
+  },
+  {
+   "id": 110330,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FOR 115"
+  },
+  {
+   "id": 110331,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FOR 115"
+  },
+  {
+   "id": 110332,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FOR 117"
+  },
+  {
+   "id": 110333,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FOR 117"
+  },
+  {
+   "id": 110334,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FOR 133"
+  },
+  {
+   "id": 110335,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FOR 133"
+  },
+  {
+   "id": 110336,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FOR 15"
+  },
+  {
+   "id": 110337,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FOR 15"
+  },
+  {
+   "id": 110338,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FOR 18"
+  },
+  {
+   "id": 110339,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FOR 18"
+  },
+  {
+   "id": 110340,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FOR 20"
+  },
+  {
+   "id": 110341,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FOR 20"
+  },
+  {
+   "id": 110342,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FOR 22"
+  },
+  {
+   "id": 110343,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FOR 22"
+  },
+  {
+   "id": 110344,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FOR 25"
+  },
+  {
+   "id": 110345,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FOR 25"
+  },
+  {
+   "id": 110346,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FOR 30"
+  },
+  {
+   "id": 110347,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FOR 30"
+  },
+  {
+   "id": 110348,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FOR 309"
+  },
+  {
+   "id": 110349,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FOR 309"
+  },
+  {
+   "id": 110350,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FOR 315"
+  },
+  {
+   "id": 110351,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FOR 315"
+  },
+  {
+   "id": 110352,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FOR 31A"
+  },
+  {
+   "id": 110353,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FOR 31A"
+  },
+  {
+   "id": 110354,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FOR 31C"
+  },
+  {
+   "id": 110355,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FOR 31C"
+  },
+  {
+   "id": 110356,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FOR 32B"
+  },
+  {
+   "id": 110357,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FOR 32B"
+  },
+  {
+   "id": 110358,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FOR 333"
+  },
+  {
+   "id": 110359,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FOR 333"
+  },
+  {
+   "id": 110360,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FOR 36"
+  },
+  {
+   "id": 110361,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FOR 36"
+  },
+  {
+   "id": 110362,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FOR 44"
+  },
+  {
+   "id": 110363,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FOR 44"
+  },
+  {
+   "id": 110364,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FOR 5"
+  },
+  {
+   "id": 110365,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FOR 5"
+  },
+  {
+   "id": 110366,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FOR 7"
+  },
+  {
+   "id": 110367,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FOR 7"
+  },
+  {
+   "id": 110368,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FOR 90"
+  },
+  {
+   "id": 110369,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FOR 90"
+  },
+  {
+   "id": 110370,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FOR 92"
+  },
+  {
+   "id": 110371,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FOR 92"
+  },
+  {
+   "id": 110372,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FRENCH 2"
+  },
+  {
+   "id": 110373,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FRENCH 2"
+  },
+  {
+   "id": 110374,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "FRENCH 4"
+  },
+  {
+   "id": 110375,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "FRENCH 4"
+  },
+  {
+   "id": 110376,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "GEOG 6"
+  },
+  {
+   "id": 110377,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "GEOG 6"
+  },
+  {
+   "id": 110378,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "GEOL 1"
+  },
+  {
+   "id": 110379,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "GEOL 1"
+  },
+  {
+   "id": 110380,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "GEOL 2"
+  },
+  {
+   "id": 110381,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "GEOL 2"
+  },
+  {
+   "id": 110382,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "HCI 314"
+  },
+  {
+   "id": 110383,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "HCI 314"
+  },
+  {
+   "id": 110384,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "HCI 316"
+  },
+  {
+   "id": 110385,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "HCI 316"
+  },
+  {
+   "id": 110386,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "HIST 2"
+  },
+  {
+   "id": 110387,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "HIST 2"
+  },
+  {
+   "id": 110388,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "HIST 22"
+  },
+  {
+   "id": 110389,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "HIST 22"
+  },
+  {
+   "id": 110390,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "HIST 32"
+  },
+  {
+   "id": 110391,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "HIST 32"
+  },
+  {
+   "id": 110392,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "HIST 5"
+  },
+  {
+   "id": 110393,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "HIST 5"
+  },
+  {
+   "id": 110394,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "HIST C1002"
+  },
+  {
+   "id": 110395,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "HIST C1002"
+  },
+  {
+   "id": 110396,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "HLTH 1"
+  },
+  {
+   "id": 110397,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "HLTH 1"
+  },
+  {
+   "id": 110398,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "IS 15"
+  },
+  {
+   "id": 110399,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "IS 15"
+  },
+  {
+   "id": 110400,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "IS 19"
+  },
+  {
+   "id": 110401,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "IS 19"
+  },
+  {
+   "id": 110402,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "IS 315"
+  },
+  {
+   "id": 110403,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "IS 315"
+  },
+  {
+   "id": 110404,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "IS 318"
+  },
+  {
+   "id": 110405,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "IS 318"
+  },
+  {
+   "id": 110406,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "IS 340A"
+  },
+  {
+   "id": 110407,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "IS 340A"
+  },
+  {
+   "id": 110408,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "IS 342A"
+  },
+  {
+   "id": 110409,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "IS 342A"
+  },
+  {
+   "id": 110410,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "IS 352"
+  },
+  {
+   "id": 110411,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "IS 352"
+  },
+  {
+   "id": 110412,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "IS 354"
+  },
+  {
+   "id": 110413,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "IS 354"
+  },
+  {
+   "id": 110414,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "IS 359"
+  },
+  {
+   "id": 110415,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "IS 359"
+  },
+  {
+   "id": 110416,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "IS 370"
+  },
+  {
+   "id": 110417,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "IS 370"
+  },
+  {
+   "id": 110418,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "IS 40A"
+  },
+  {
+   "id": 110419,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "IS 40A"
+  },
+  {
+   "id": 110420,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "IS 42A"
+  },
+  {
+   "id": 110421,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "IS 42A"
+  },
+  {
+   "id": 110422,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "IS 51"
+  },
+  {
+   "id": 110423,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "IS 51"
+  },
+  {
+   "id": 110424,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "IS 53"
+  },
+  {
+   "id": 110425,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "IS 53"
+  },
+  {
+   "id": 110426,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "IS 55"
+  },
+  {
+   "id": 110427,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "IS 55"
+  },
+  {
+   "id": 110428,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "IS 65"
+  },
+  {
+   "id": 110429,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "IS 65"
+  },
+  {
+   "id": 110430,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "IS 80"
+  },
+  {
+   "id": 110431,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "IS 80"
+  },
+  {
+   "id": 110432,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "JOURN 3"
+  },
+  {
+   "id": 110433,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "JOURN 3"
+  },
+  {
+   "id": 110434,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "KINES 22"
+  },
+  {
+   "id": 110435,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "KINES 22"
+  },
+  {
+   "id": 110436,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "LIBSKL 3"
+  },
+  {
+   "id": 110437,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "LIBSKL 3"
+  },
+  {
+   "id": 110438,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "LIBSKL 303"
+  },
+  {
+   "id": 110439,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "LIBSKL 303"
+  },
+  {
+   "id": 110440,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "LIBSKL 4"
+  },
+  {
+   "id": 110441,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "LIBSKL 4"
+  },
+  {
+   "id": 110442,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "LING 11"
+  },
+  {
+   "id": 110443,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "LING 11"
+  },
+  {
+   "id": 110444,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MAG 20"
+  },
+  {
+   "id": 110445,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MAG 20"
+  },
+  {
+   "id": 110446,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MAG 30"
+  },
+  {
+   "id": 110447,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MAG 30"
+  },
+  {
+   "id": 110448,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MAG 40"
+  },
+  {
+   "id": 110449,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MAG 40"
+  },
+  {
+   "id": 110450,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MAG 42"
+  },
+  {
+   "id": 110451,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MAG 42"
+  },
+  {
+   "id": 110452,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MAG 44"
+  },
+  {
+   "id": 110453,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MAG 44"
+  },
+  {
+   "id": 110454,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MAG 51"
+  },
+  {
+   "id": 110455,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MAG 51"
+  },
+  {
+   "id": 110456,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MATH 10A"
+  },
+  {
+   "id": 110457,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MATH 10A"
+  },
+  {
+   "id": 110458,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MATH 3A"
+  },
+  {
+   "id": 110459,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MATH 3A"
+  },
+  {
+   "id": 110460,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MATH 4A"
+  },
+  {
+   "id": 110461,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MATH 4A"
+  },
+  {
+   "id": 110462,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MATH C2210"
+  },
+  {
+   "id": 110463,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MATH C2210"
+  },
+  {
+   "id": 110464,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MFGT 21"
+  },
+  {
+   "id": 110465,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MFGT 21"
+  },
+  {
+   "id": 110466,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MFGT 23"
+  },
+  {
+   "id": 110467,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MFGT 23"
+  },
+  {
+   "id": 110468,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MFGT 51"
+  },
+  {
+   "id": 110469,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MFGT 51"
+  },
+  {
+   "id": 110470,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MFGT 53"
+  },
+  {
+   "id": 110471,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MFGT 53"
+  },
+  {
+   "id": 110472,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MFGT 61"
+  },
+  {
+   "id": 110473,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MFGT 61"
+  },
+  {
+   "id": 110474,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MFGT 80"
+  },
+  {
+   "id": 110475,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MFGT 80"
+  },
+  {
+   "id": 110476,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MFGT 82"
+  },
+  {
+   "id": 110477,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MFGT 82"
+  },
+  {
+   "id": 110478,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MFGT 94"
+  },
+  {
+   "id": 110479,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MFGT 94"
+  },
+  {
+   "id": 110480,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MFGT 96"
+  },
+  {
+   "id": 110481,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MFGT 96"
+  },
+  {
+   "id": 110482,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MKTG 11"
+  },
+  {
+   "id": 110483,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MKTG 11"
+  },
+  {
+   "id": 110484,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MKTG 21"
+  },
+  {
+   "id": 110485,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MKTG 21"
+  },
+  {
+   "id": 110486,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MUS 12"
+  },
+  {
+   "id": 110487,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MUS 12"
+  },
+  {
+   "id": 110488,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MUS 16"
+  },
+  {
+   "id": 110489,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MUS 16"
+  },
+  {
+   "id": 110490,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MUS 18"
+  },
+  {
+   "id": 110491,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MUS 18"
+  },
+  {
+   "id": 110492,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MUS 1B"
+  },
+  {
+   "id": 110493,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MUS 1B"
+  },
+  {
+   "id": 110494,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MUS 21"
+  },
+  {
+   "id": 110495,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MUS 21"
+  },
+  {
+   "id": 110496,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MUS 24"
+  },
+  {
+   "id": 110497,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MUS 24"
+  },
+  {
+   "id": 110498,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MUS 27"
+  },
+  {
+   "id": 110499,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MUS 27"
+  },
+  {
+   "id": 110500,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MUS 2B"
+  },
+  {
+   "id": 110501,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MUS 2B"
+  },
+  {
+   "id": 110502,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MUS 31"
+  },
+  {
+   "id": 110503,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MUS 31"
+  },
+  {
+   "id": 110504,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MUS 38"
+  },
+  {
+   "id": 110505,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MUS 38"
+  },
+  {
+   "id": 110506,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MUS 41"
+  },
+  {
+   "id": 110507,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MUS 41"
+  },
+  {
+   "id": 110508,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MUS 45"
+  },
+  {
+   "id": 110509,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MUS 45"
+  },
+  {
+   "id": 110510,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MUS 68"
+  },
+  {
+   "id": 110511,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MUS 68"
+  },
+  {
+   "id": 110512,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MUS 7B"
+  },
+  {
+   "id": 110513,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MUS 7B"
+  },
+  {
+   "id": 110514,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "MUS 7D"
+  },
+  {
+   "id": 110515,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "MUS 7D"
+  },
+  {
+   "id": 110516,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "NAT 102"
+  },
+  {
+   "id": 110517,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "NAT 102"
+  },
+  {
+   "id": 110518,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "NAT 104"
+  },
+  {
+   "id": 110519,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "NAT 104"
+  },
+  {
+   "id": 110520,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "OT 10"
+  },
+  {
+   "id": 110521,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "OT 10"
+  },
+  {
+   "id": 110522,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "OT 11C"
+  },
+  {
+   "id": 110523,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "OT 11C"
+  },
+  {
+   "id": 110524,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "OT 12C"
+  },
+  {
+   "id": 110525,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "OT 12C"
+  },
+  {
+   "id": 110526,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "OT 150"
+  },
+  {
+   "id": 110527,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "OT 150"
+  },
+  {
+   "id": 110528,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "OT 152"
+  },
+  {
+   "id": 110529,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "OT 152"
+  },
+  {
+   "id": 110530,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "OT 17"
+  },
+  {
+   "id": 110531,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "OT 17"
+  },
+  {
+   "id": 110532,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "OT 28"
+  },
+  {
+   "id": 110533,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "OT 28"
+  },
+  {
+   "id": 110534,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "OT 305"
+  },
+  {
+   "id": 110535,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "OT 305"
+  },
+  {
+   "id": 110536,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "OT 310"
+  },
+  {
+   "id": 110537,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "OT 310"
+  },
+  {
+   "id": 110538,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "OT 311C"
+  },
+  {
+   "id": 110539,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "OT 311C"
+  },
+  {
+   "id": 110540,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "OT 312C"
+  },
+  {
+   "id": 110541,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "OT 312C"
+  },
+  {
+   "id": 110542,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "OT 316"
+  },
+  {
+   "id": 110543,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "OT 316"
+  },
+  {
+   "id": 110544,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "OT 328"
+  },
+  {
+   "id": 110545,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "OT 328"
+  },
+  {
+   "id": 110546,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "OT 342"
+  },
+  {
+   "id": 110547,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "OT 342"
+  },
+  {
+   "id": 110548,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "OT 344"
+  },
+  {
+   "id": 110549,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "OT 344"
+  },
+  {
+   "id": 110550,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "OT 350"
+  },
+  {
+   "id": 110551,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "OT 350"
+  },
+  {
+   "id": 110552,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "OT 352"
+  },
+  {
+   "id": 110553,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "OT 352"
+  },
+  {
+   "id": 110554,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "OT 42"
+  },
+  {
+   "id": 110555,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "OT 42"
+  },
+  {
+   "id": 110556,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "OT 44"
+  },
+  {
+   "id": 110557,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "OT 44"
+  },
+  {
+   "id": 110558,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "OT 5"
+  },
+  {
+   "id": 110559,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "OT 5"
+  },
+  {
+   "id": 110560,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PATH 10"
+  },
+  {
+   "id": 110561,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PATH 10"
+  },
+  {
+   "id": 110562,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PE 1"
+  },
+  {
+   "id": 110563,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PE 1"
+  },
+  {
+   "id": 110564,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PE 12"
+  },
+  {
+   "id": 110565,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PE 12"
+  },
+  {
+   "id": 110566,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PE 12C"
+  },
+  {
+   "id": 110567,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PE 12C"
+  },
+  {
+   "id": 110568,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PE 14"
+  },
+  {
+   "id": 110569,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PE 14"
+  },
+  {
+   "id": 110570,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PE 15B"
+  },
+  {
+   "id": 110571,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PE 15B"
+  },
+  {
+   "id": 110572,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PE 18"
+  },
+  {
+   "id": 110573,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PE 18"
+  },
+  {
+   "id": 110574,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PE 19B"
+  },
+  {
+   "id": 110575,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PE 19B"
+  },
+  {
+   "id": 110576,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PE 29"
+  },
+  {
+   "id": 110577,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PE 29"
+  },
+  {
+   "id": 110578,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PE 30C"
+  },
+  {
+   "id": 110579,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PE 30C"
+  },
+  {
+   "id": 110580,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PE 31B"
+  },
+  {
+   "id": 110581,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PE 31B"
+  },
+  {
+   "id": 110582,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PE 33B"
+  },
+  {
+   "id": 110583,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PE 33B"
+  },
+  {
+   "id": 110584,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PE 34B"
+  },
+  {
+   "id": 110585,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PE 34B"
+  },
+  {
+   "id": 110586,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PE 36B"
+  },
+  {
+   "id": 110587,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PE 36B"
+  },
+  {
+   "id": 110588,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PE 37B"
+  },
+  {
+   "id": 110589,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PE 37B"
+  },
+  {
+   "id": 110590,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PE 38B"
+  },
+  {
+   "id": 110591,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PE 38B"
+  },
+  {
+   "id": 110592,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PE 39B"
+  },
+  {
+   "id": 110593,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PE 39B"
+  },
+  {
+   "id": 110594,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PE 4"
+  },
+  {
+   "id": 110595,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PE 4"
+  },
+  {
+   "id": 110596,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PE 40C"
+  },
+  {
+   "id": 110597,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PE 40C"
+  },
+  {
+   "id": 110598,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PE 43C"
+  },
+  {
+   "id": 110599,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PE 43C"
+  },
+  {
+   "id": 110600,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PE 49"
+  },
+  {
+   "id": 110601,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PE 49"
+  },
+  {
+   "id": 110602,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PE 5"
+  },
+  {
+   "id": 110603,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PE 5"
+  },
+  {
+   "id": 110604,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PE 6"
+  },
+  {
+   "id": 110605,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PE 6"
+  },
+  {
+   "id": 110606,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PE 71"
+  },
+  {
+   "id": 110607,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PE 71"
+  },
+  {
+   "id": 110608,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PHIL 1"
+  },
+  {
+   "id": 110609,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PHIL 1"
+  },
+  {
+   "id": 110610,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PHIL 1CH"
+  },
+  {
+   "id": 110611,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PHIL 1CH"
+  },
+  {
+   "id": 110612,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PHIL 2"
+  },
+  {
+   "id": 110613,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PHIL 2"
+  },
+  {
+   "id": 110614,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PHIL 3B"
+  },
+  {
+   "id": 110615,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PHIL 3B"
+  },
+  {
+   "id": 110616,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PHIL 6"
+  },
+  {
+   "id": 110617,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PHIL 6"
+  },
+  {
+   "id": 110618,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PHYS 2A"
+  },
+  {
+   "id": 110619,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PHYS 2A"
+  },
+  {
+   "id": 110620,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PHYS 4A"
+  },
+  {
+   "id": 110621,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PHYS 4A"
+  },
+  {
+   "id": 110622,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PHYS 4C"
+  },
+  {
+   "id": 110623,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PHYS 4C"
+  },
+  {
+   "id": 110624,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PLS 11"
+  },
+  {
+   "id": 110625,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PLS 11"
+  },
+  {
+   "id": 110626,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PLS 16"
+  },
+  {
+   "id": 110627,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PLS 16"
+  },
+  {
+   "id": 110628,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PLS 18"
+  },
+  {
+   "id": 110629,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PLS 18"
+  },
+  {
+   "id": 110630,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PLS 2"
+  },
+  {
+   "id": 110631,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PLS 2"
+  },
+  {
+   "id": 110632,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PLS 25"
+  },
+  {
+   "id": 110633,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PLS 25"
+  },
+  {
+   "id": 110634,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PLS 2L"
+  },
+  {
+   "id": 110635,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PLS 2L"
+  },
+  {
+   "id": 110636,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PLS 4A"
+  },
+  {
+   "id": 110637,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PLS 4A"
+  },
+  {
+   "id": 110638,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PLS 6"
+  },
+  {
+   "id": 110639,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PLS 6"
+  },
+  {
+   "id": 110640,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PLS 8"
+  },
+  {
+   "id": 110641,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PLS 8"
+  },
+  {
+   "id": 110642,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "POLS 11"
+  },
+  {
+   "id": 110643,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "POLS 11"
+  },
+  {
+   "id": 110644,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "POLS 12"
+  },
+  {
+   "id": 110645,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "POLS 12"
+  },
+  {
+   "id": 110646,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "POLS 3"
+  },
+  {
+   "id": 110647,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "POLS 3"
+  },
+  {
+   "id": 110648,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "POLS C1000"
+  },
+  {
+   "id": 110649,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "POLS C1000"
+  },
+  {
+   "id": 110650,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PSYC 16"
+  },
+  {
+   "id": 110651,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PSYC 16"
+  },
+  {
+   "id": 110652,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PSYC 38"
+  },
+  {
+   "id": 110653,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PSYC 38"
+  },
+  {
+   "id": 110654,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PSYC 45"
+  },
+  {
+   "id": 110655,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PSYC 45"
+  },
+  {
+   "id": 110656,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 110657,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 110658,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "SCI 1A"
+  },
+  {
+   "id": 110659,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "SCI 1A"
+  },
+  {
+   "id": 110660,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "SOCI 1B"
+  },
+  {
+   "id": 110661,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "SOCI 1B"
+  },
+  {
+   "id": 110662,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "SOCI 32"
+  },
+  {
+   "id": 110663,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "SOCI 32"
+  },
+  {
+   "id": 110664,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "SPAN 1"
+  },
+  {
+   "id": 110665,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "SPAN 1"
+  },
+  {
+   "id": 110666,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "SPAN 16"
+  },
+  {
+   "id": 110667,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "SPAN 16"
+  },
+  {
+   "id": 110668,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "SPAN 3"
+  },
+  {
+   "id": 110669,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "SPAN 3"
+  },
+  {
+   "id": 110670,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "SPAN 4"
+  },
+  {
+   "id": 110671,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "SPAN 4"
+  },
+  {
+   "id": 110672,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "SPAN 5"
+  },
+  {
+   "id": 110673,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "SPAN 5"
+  },
+  {
+   "id": 110674,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 110675,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 110676,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "SURV 10"
+  },
+  {
+   "id": 110677,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "SURV 10"
+  },
+  {
+   "id": 110678,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "SURV 1L"
+  },
+  {
+   "id": 110679,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "SURV 1L"
+  },
+  {
+   "id": 110680,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "SURV 2L"
+  },
+  {
+   "id": 110681,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "SURV 2L"
+  },
+  {
+   "id": 110682,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "SURV 301L"
+  },
+  {
+   "id": 110683,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "SURV 301L"
+  },
+  {
+   "id": 110684,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "SURV 302L"
+  },
+  {
+   "id": 110685,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "SURV 302L"
+  },
+  {
+   "id": 110686,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "SURV 307L"
+  },
+  {
+   "id": 110687,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "SURV 307L"
+  },
+  {
+   "id": 110688,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "SURV 360"
+  },
+  {
+   "id": 110689,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "SURV 360"
+  },
+  {
+   "id": 110690,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "SURV 60"
+  },
+  {
+   "id": 110691,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "SURV 60"
+  },
+  {
+   "id": 110692,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "SURV 7"
+  },
+  {
+   "id": 110693,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "SURV 7"
+  },
+  {
+   "id": 110694,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "VESL 312"
+  },
+  {
+   "id": 110695,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "VESL 312"
+  },
+  {
+   "id": 110696,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "WELD 341"
+  },
+  {
+   "id": 110697,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "WELD 341"
+  },
+  {
+   "id": 110698,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "WELD 361"
+  },
+  {
+   "id": 110699,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "WELD 361"
+  },
+  {
+   "id": 110700,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "WELD 363"
+  },
+  {
+   "id": 110701,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "WELD 363"
+  },
+  {
+   "id": 110702,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "WLF 10"
+  },
+  {
+   "id": 110703,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "WLF 10"
+  },
+  {
+   "id": 110704,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "WLF 11"
+  },
+  {
+   "id": 110705,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "WLF 11"
+  },
+  {
+   "id": 110706,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "WLF 111"
+  },
+  {
+   "id": 110707,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "WLF 111"
+  },
+  {
+   "id": 110708,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "WLF 119"
+  },
+  {
+   "id": 110709,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "WLF 119"
+  },
+  {
+   "id": 110710,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "WLF 120"
+  },
+  {
+   "id": 110711,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "WLF 120"
+  },
+  {
+   "id": 110712,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "WLF 130"
+  },
+  {
+   "id": 110713,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "WLF 130"
+  },
+  {
+   "id": 110714,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "WLF 132"
+  },
+  {
+   "id": 110715,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "WLF 132"
+  },
+  {
+   "id": 110716,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "WLF 136"
+  },
+  {
+   "id": 110717,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "WLF 136"
+  },
+  {
+   "id": 110718,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "WLF 162"
+  },
+  {
+   "id": 110719,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "WLF 162"
+  },
+  {
+   "id": 110720,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "WLF 19"
+  },
+  {
+   "id": 110721,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "WLF 19"
+  },
+  {
+   "id": 110722,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "WLF 20"
+  },
+  {
+   "id": 110723,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "WLF 20"
+  },
+  {
+   "id": 110724,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "WLF 3"
+  },
+  {
+   "id": 110725,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "WLF 3"
+  },
+  {
+   "id": 110726,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "WLF 310"
+  },
+  {
+   "id": 110727,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "WLF 310"
+  },
+  {
+   "id": 110728,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "WLF 350"
+  },
+  {
+   "id": 110729,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "WLF 350"
+  },
+  {
+   "id": 110730,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "WLF 352"
+  },
+  {
+   "id": 110731,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "WLF 352"
+  },
+  {
+   "id": 110732,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "WLF 354"
+  },
+  {
+   "id": 110733,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "WLF 354"
+  },
+  {
+   "id": 110734,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "WLF 356"
+  },
+  {
+   "id": 110735,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "WLF 356"
+  },
+  {
+   "id": 110736,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "WLF 358"
+  },
+  {
+   "id": 110737,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "WLF 358"
+  },
+  {
+   "id": 110738,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "WLF 360"
+  },
+  {
+   "id": 110739,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "WLF 360"
+  },
+  {
+   "id": 110740,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "WLF 362"
+  },
+  {
+   "id": 110741,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "WLF 362"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (109298, 109299, 109300, 109301, 109302, 109303, 109304, 109305, 109306, 109307, 109308, 109309, 109310, 109311, 109312, 109313, 109314, 109315, 109316, 109317, 109318, 109319, 109320, 109321, 109322, 109323, 109324, 109325, 109326, 109327, 109328, 109329, 109330, 109331, 109332, 109333, 109334, 109335, 109336, 109337, 109338, 109339, 109340, 109341, 109342, 109343, 109344, 109345, 109346, 109347, 109348, 109349, 109350, 109351, 109352, 109353, 109354, 109355, 109356, 109357, 109358, 109359, 109360, 109361, 109362, 109363, 109364, 109365, 109366, 109367, 109368, 109369, 109370, 109371, 109372, 109373, 109374, 109375, 109376, 109377, 109378, 109379, 109380, 109381, 109382, 109383, 109384, 109385, 109386, 109387, 109388, 109389, 109390, 109391, 109392, 109393, 109394, 109395, 109396, 109397, 109398, 109399, 109400, 109401, 109402, 109403, 109404, 109405, 109406, 109407, 109408, 109409, 109410, 109411, 109412, 109413, 109414, 109415, 109416, 109417, 109418, 109419, 109420, 109421, 109422, 109423, 109424, 109425, 109426, 109427, 109428, 109429, 109430, 109431, 109432, 109433, 109434, 109435, 109436, 109437, 109438, 109439, 109440, 109441, 109442, 109443, 109444, 109445, 109446, 109447, 109448, 109449, 109450, 109451, 109452, 109453, 109454, 109455, 109456, 109457, 109458, 109459, 109460, 109461, 109462, 109463, 109464, 109465, 109466, 109467, 109468, 109469, 109470, 109471, 109472, 109473, 109474, 109475, 109476, 109477, 109478, 109479, 109480, 109481, 109482, 109483, 109484, 109485, 109486, 109487, 109488, 109489, 109490, 109491, 109492, 109493, 109494, 109495, 109496, 109497, 109498, 109499, 109500, 109501, 109502, 109503, 109504, 109505, 109506, 109507, 109508, 109509, 109510, 109511, 109512, 109513, 109514, 109515, 109516, 109517, 109518, 109519, 109520, 109521, 109522, 109523, 109524, 109525, 109526, 109527, 109528, 109529, 109530, 109531, 109532, 109533, 109534, 109535, 109536, 109537, 109538, 109539, 109540, 109541, 109542, 109543, 109544, 109545, 109546, 109547, 109548, 109549, 109550, 109551, 109552, 109553, 109554, 109555, 109556, 109557, 109558, 109559, 109560, 109561, 109562, 109563, 109564, 109565, 109566, 109567, 109568, 109569, 109570, 109571, 109572, 109573, 109574, 109575, 109576, 109577, 109578, 109579, 109580, 109581, 109582, 109583, 109584, 109585, 109586, 109587, 109588, 109589, 109590, 109591, 109592, 109593, 109594, 109595, 109596, 109597, 109598, 109599, 109600, 109601, 109602, 109603, 109604, 109605, 109606, 109607, 109608, 109609, 109610, 109611, 109612, 109613, 109614, 109615, 109616, 109617, 109618, 109619, 109620, 109621, 109622, 109623, 109624, 109625, 109626, 109627, 109628, 109629, 109630, 109631, 109632, 109633, 109634, 109635, 109636, 109637, 109638, 109639, 109640, 109641, 109642, 109643, 109644, 109645, 109646, 109647, 109648, 109649, 109650, 109651, 109652, 109653, 109654, 109655, 109656, 109657, 109658, 109659, 109660, 109661, 109662, 109663, 109664, 109665, 109666, 109667, 109668, 109669, 109670, 109671, 109672, 109673, 109674, 109675, 109676, 109677, 109678, 109679, 109680, 109681, 109682, 109683, 109684, 109685, 109686, 109687, 109688, 109689, 109690, 109691, 109692, 109693, 109694, 109695, 109696, 109697, 109698, 109699, 109700, 109701, 109702, 109703, 109704, 109705, 109706, 109707, 109708, 109709, 109710, 109711, 109712, 109713, 109714, 109715, 109716, 109717, 109718, 109719, 109720, 109721, 109722, 109723, 109724, 109725, 109726, 109727, 109728, 109729, 109730, 109731, 109732, 109733, 109734, 109735, 109736, 109737, 109738, 109739, 109740, 109741, 109742, 109743, 109744, 109745, 109746, 109747, 109748, 109749, 109750, 109751, 109752, 109753, 109754, 109755, 109756, 109757, 109758, 109759, 109760, 109761, 109762, 109763, 109764, 109765, 109766, 109767, 109768, 109769, 109770, 109771, 109772, 109773, 109774, 109775, 109776, 109777, 109778, 109779, 109780, 109781, 109782, 109783, 109784, 109785, 109786, 109787, 109788, 109789, 109790, 109791, 109792, 109793, 109794, 109795, 109796, 109797, 109798, 109799, 109800, 109801, 109802, 109803, 109804, 109805, 109806, 109807, 109808, 109809, 109810, 109811, 109812, 109813, 109814, 109815, 109816, 109817, 109818, 109819, 109820, 109821, 109822, 109823, 109824, 109825, 109826, 109827, 109828, 109829, 109830, 109831, 109832, 109833, 109834, 109835, 109836, 109837, 109838, 109839, 109840, 109841, 109842, 109843, 109844, 109845, 109846, 109847, 109848, 109849, 109850, 109851, 109852, 109853, 109854, 109855, 109856, 109857, 109858, 109859, 109860, 109861, 109862, 109863, 109864, 109865, 109866, 109867, 109868, 109869, 109870, 109871, 109872, 109873, 109874, 109875, 109876, 109877, 109878, 109879, 109880, 109881, 109882, 109883, 109884, 109885, 109886, 109887, 109888, 109889, 109890, 109891, 109892, 109893, 109894, 109895, 109896, 109897, 109898, 109899, 109900, 109901, 109902, 109903, 109904, 109905, 109906, 109907, 109908, 109909, 109910, 109911, 109912, 109913, 109914, 109915, 109916, 109917, 109918, 109919, 109920, 109921, 109922, 109923, 109924, 109925, 109926, 109927, 109928, 109929, 109930, 109931, 109932, 109933, 109934, 109935, 109936, 109937, 109938, 109939, 109940, 109941, 109942, 109943, 109944, 109945, 109946, 109947, 109948, 109949, 109950, 109951, 109952, 109953, 109954, 109955, 109956, 109957, 109958, 109959, 109960, 109961, 109962, 109963, 109964, 109965, 109966, 109967, 109968, 109969, 109970, 109971, 109972, 109973, 109974, 109975, 109976, 109977, 109978, 109979, 109980, 109981, 109982, 109983, 109984, 109985, 109986, 109987, 109988, 109989, 109990, 109991, 109992, 109993, 109994, 109995, 109996, 109997, 109998, 109999, 110000, 110001, 110002, 110003, 110004, 110005, 110006, 110007, 110008, 110009, 110010, 110011, 110012, 110013, 110014, 110015, 110016, 110017, 110018, 110019, 110020, 110021, 110022, 110023, 110024, 110025, 110026, 110027, 110028, 110029, 110030, 110031, 110032, 110033, 110034, 110035, 110036, 110037, 110038, 110039, 110040, 110041, 110042, 110043, 110044, 110045, 110046, 110047, 110048, 110049, 110050, 110051, 110052, 110053, 110054, 110055, 110056, 110057, 110058, 110059, 110060, 110061, 110062, 110063, 110064, 110065, 110066, 110067, 110068, 110069, 110070, 110071, 110072, 110073, 110074, 110075, 110076, 110077, 110078, 110079, 110080, 110081, 110082, 110083, 110084, 110085, 110086, 110087, 110088, 110089, 110090, 110091, 110092, 110093, 110094, 110095, 110096, 110097, 110098, 110099, 110100, 110101, 110102, 110103, 110104, 110105, 110106, 110107, 110108, 110109, 110110, 110111, 110112, 110113, 110114, 110115, 110116, 110117, 110118, 110119, 110120, 110121, 110122, 110123, 110124, 110125, 110126, 110127, 110128, 110129, 110130, 110131, 110132, 110133, 110134, 110135, 110136, 110137, 110138, 110139, 110140, 110141, 110142, 110143, 110144, 110145, 110146, 110147, 110148, 110149, 110150, 110151, 110152, 110153, 110154, 110155, 110156, 110157, 110158, 110159, 110160, 110161, 110162, 110163, 110164, 110165, 110166, 110167, 110168, 110169, 110170, 110171, 110172, 110173, 110174, 110175, 110176, 110177, 110178, 110179, 110180, 110181, 110182, 110183, 110184, 110185, 110186, 110187, 110188, 110189, 110190, 110191, 110192, 110193, 110194, 110195, 110196, 110197, 110198, 110199, 110200, 110201, 110202, 110203, 110204, 110205, 110206, 110207, 110208, 110209, 110210, 110211, 110212, 110213, 110214, 110215, 110216, 110217, 110218, 110219, 110220, 110221, 110222, 110223, 110224, 110225, 110226, 110227, 110228, 110229, 110230, 110231, 110232, 110233, 110234, 110235, 110236, 110237, 110238, 110239, 110240, 110241, 110242, 110243, 110244, 110245, 110246, 110247, 110248, 110249, 110250, 110251, 110252, 110253, 110254, 110255, 110256, 110257, 110258, 110259, 110260, 110261, 110262, 110263, 110264, 110265, 110266, 110267, 110268, 110269, 110270, 110271, 110272, 110273, 110274, 110275, 110276, 110277, 110278, 110279, 110280, 110281, 110282, 110283, 110284, 110285, 110286, 110287, 110288, 110289, 110290, 110291, 110292, 110293, 110294, 110295, 110296, 110297, 110298, 110299, 110300, 110301, 110302, 110303, 110304, 110305, 110306, 110307, 110308, 110309, 110310, 110311, 110312, 110313, 110314, 110315, 110316, 110317, 110318, 110319, 110320, 110321, 110322, 110323, 110324, 110325, 110326, 110327, 110328, 110329, 110330, 110331, 110332, 110333, 110334, 110335, 110336, 110337, 110338, 110339, 110340, 110341, 110342, 110343, 110344, 110345, 110346, 110347, 110348, 110349, 110350, 110351, 110352, 110353, 110354, 110355, 110356, 110357, 110358, 110359, 110360, 110361, 110362, 110363, 110364, 110365, 110366, 110367, 110368, 110369, 110370, 110371, 110372, 110373, 110374, 110375, 110376, 110377, 110378, 110379, 110380, 110381, 110382, 110383, 110384, 110385, 110386, 110387, 110388, 110389, 110390, 110391, 110392, 110393, 110394, 110395, 110396, 110397, 110398, 110399, 110400, 110401, 110402, 110403, 110404, 110405, 110406, 110407, 110408, 110409, 110410, 110411, 110412, 110413, 110414, 110415, 110416, 110417, 110418, 110419, 110420, 110421, 110422, 110423, 110424, 110425, 110426, 110427, 110428, 110429, 110430, 110431, 110432, 110433, 110434, 110435, 110436, 110437, 110438, 110439, 110440, 110441, 110442, 110443, 110444, 110445, 110446, 110447, 110448, 110449, 110450, 110451, 110452, 110453, 110454, 110455, 110456, 110457, 110458, 110459, 110460, 110461, 110462, 110463, 110464, 110465, 110466, 110467, 110468, 110469, 110470, 110471, 110472, 110473, 110474, 110475, 110476, 110477, 110478, 110479, 110480, 110481, 110482, 110483, 110484, 110485, 110486, 110487, 110488, 110489, 110490, 110491, 110492, 110493, 110494, 110495, 110496, 110497, 110498, 110499, 110500, 110501, 110502, 110503, 110504, 110505, 110506, 110507, 110508, 110509, 110510, 110511, 110512, 110513, 110514, 110515, 110516, 110517, 110518, 110519, 110520, 110521, 110522, 110523, 110524, 110525, 110526, 110527, 110528, 110529, 110530, 110531, 110532, 110533, 110534, 110535, 110536, 110537, 110538, 110539, 110540, 110541, 110542, 110543, 110544, 110545, 110546, 110547, 110548, 110549, 110550, 110551, 110552, 110553, 110554, 110555, 110556, 110557, 110558, 110559, 110560, 110561, 110562, 110563, 110564, 110565, 110566, 110567, 110568, 110569, 110570, 110571, 110572, 110573, 110574, 110575, 110576, 110577, 110578, 110579, 110580, 110581, 110582, 110583, 110584, 110585, 110586, 110587, 110588, 110589, 110590, 110591, 110592, 110593, 110594, 110595, 110596, 110597, 110598, 110599, 110600, 110601, 110602, 110603, 110604, 110605, 110606, 110607, 110608, 110609, 110610, 110611, 110612, 110613, 110614, 110615, 110616, 110617, 110618, 110619, 110620, 110621, 110622, 110623, 110624, 110625, 110626, 110627, 110628, 110629, 110630, 110631, 110632, 110633, 110634, 110635, 110636, 110637, 110638, 110639, 110640, 110641, 110642, 110643, 110644, 110645, 110646, 110647, 110648, 110649, 110650, 110651, 110652, 110653, 110654, 110655, 110656, 110657, 110658, 110659, 110660, 110661, 110662, 110663, 110664, 110665, 110666, 110667, 110668, 110669, 110670, 110671, 110672, 110673, 110674, 110675, 110676, 110677, 110678, 110679, 110680, 110681, 110682, 110683, 110684, 110685, 110686, 110687, 110688, 110689, 110690, 110691, 110692, 110693, 110694, 110695, 110696, 110697, 110698, 110699, 110700, 110701, 110702, 110703, 110704, 110705, 110706, 110707, 110708, 110709, 110710, 110711, 110712, 110713, 110714, 110715, 110716, 110717, 110718, 110719, 110720, 110721, 110722, 110723, 110724, 110725, 110726, 110727, 110728, 110729, 110730, 110731, 110732, 110733, 110734, 110735, 110736, 110737, 110738, 110739, 110740, 110741);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+}
