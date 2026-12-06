@@ -322,8 +322,10 @@ check("the printed plan names each title not in the Catalog", all(x["title"] in 
 check("the printed plan cites the held titles' hunt row", L.HELD_HUNT_ROW in text)
 seeds = json.load(open(os.path.join(ROOT, "kb", "reference", "area_hunt_seeds.json"), encoding="utf-8"))
 hunt = [r for r in seeds["rows"] if r["id"] == L.HELD_HUNT_ROW]
-check("the hunt row exists once, in exhibits, freeing the 16 held groups",
-      len(hunt) == 1 and hunt[0]["area"] == "exhibits" and hunt[0]["frees"] == {"n": 16, "what": "exhibit groups"})
+# 20 since #4259: the 16 held groups and the 4 the Dec 4 filing names that the Catalog does not hold yet.
+check("the hunt row exists once, in exhibits, freeing the 16 held groups and the 4 not in the Catalog",
+      len(hunt) == 1 and hunt[0]["area"] == "exhibits" and hunt[0]["frees"].get("n") == 20
+      and str(hunt[0]["frees"].get("what", "")).startswith("exhibit groups"))
 check("the hunt row names every held title",
       len(hunt) == 1 and all(any(e.startswith(t + ":") for e in hunt[0]["examples"]) for t in L.HELD_TITLES))
 check("the hunt row is the Dec 4 filing hold, owned by Exhibits, rechecked 2026-12-12, covering guesses too",
