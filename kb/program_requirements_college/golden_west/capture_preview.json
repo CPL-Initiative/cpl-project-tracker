@@ -1,0 +1,1555 @@
+{
+ "college": "Golden West College",
+ "catalog_url": "https://catalog.cccd.edu/golden-west/",
+ "platform": "courseleaf",
+ "catalog_year": "2026-2027",
+ "programs": 181,
+ "with_closed_list": 152,
+ "started": "2026-12-02T06:26:13Z",
+ "scope": "/golden-west/",
+ "sitemap": {
+  "url": "https://catalog.cccd.edu/sitemap.xml",
+  "status": 200,
+  "listed": 4748,
+  "nested": 0,
+  "program_pages": 214,
+  "refused": null,
+  "errors": null,
+  "failed": null,
+  "challenged": null
+ },
+ "listing_failed": 0,
+ "pages_read": 214,
+ "pages_listed": 214,
+ "pages_answered": 214,
+ "child_pages": 0,
+ "banner_h1": "Academic Catalogs",
+ "catalog_lookup": {
+  "self_test": {
+   "tested": 119,
+   "hits": 114,
+   "recall": 0.958,
+   "false": 0,
+   "false_off_own": 0,
+   "false_no_claims": 0,
+   "shared": 12,
+   "false_matches": [],
+   "no_claims_matches": [],
+   "searches": true,
+   "score": 96,
+   "sample": 1.0,
+   "catalog_list": null
+  },
+  "programs": 29,
+  "by_result": {
+   "not_matched": 25,
+   "found": 4
+  },
+  "found": 4,
+  "found_active": 4,
+  "found_pages": 4,
+  "found_programs": [
+   {
+    "control_number": "03947",
+    "title": "Cosmetology",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/cosmetology/cosmetology-aa/",
+    "h1": "",
+    "page_title": "Cosmetology, Associate in Arts Degree < Golden West College",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "11440",
+    "title": "Esthetician",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/cosmetology/esthetician-aa/",
+    "h1": "",
+    "page_title": "Esthetician, Associate in Arts Degree < Golden West College",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "19676",
+    "title": "Esthetician",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "status": "Active",
+    "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/cosmetology/esthetician-cert-achieve/",
+    "h1": "",
+    "page_title": "Esthetician, Certificate of Achievement < Golden West College",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "21357",
+    "title": "Cosmetology",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "status": "Active",
+    "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/cosmetology/cosmetology-cert-achieve/",
+    "h1": "",
+    "page_title": "Cosmetology, Certificate of Achievement < Golden West College",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
+   }
+  ],
+  "other_programs": [
+   {
+    "control_number": "03890",
+    "title": "",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "title_has_no_words"
+   },
+   {
+    "control_number": "03911",
+    "title": "Automotive Technology: Engine Performance & Emissions Spec",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "11414",
+    "title": "Architectural Technology",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "11417",
+    "title": "Human Resources Management",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "11419",
+    "title": "Small Business Management",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "11428",
+    "title": "Legal Secretary Assistant",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "11432",
+    "title": "Automotive Technology: Chassis & Drive Train Specialist",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "11444",
+    "title": "Health Science",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "11447",
+    "title": "Technology",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "18420",
+    "title": "Criminal Justice: Forensics, Evidence, and Investigation",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "18429",
+    "title": "Global Logistics and Supply Chain Management (SCM)",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "18430",
+    "title": "International Trade Marketing & Management",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "19385",
+    "title": "Nursing",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "21328",
+    "title": "Architecture Technology",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "21332",
+    "title": "Entrepreneurship and Small Business Management",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "21341",
+    "title": "Office Administration: Office Management",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "21348",
+    "title": "Electronics Technology",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "21356",
+    "title": "Career Ladder for LVN's",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "30860",
+    "title": "Recycling and Resource Management",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "30878",
+    "title": "Recycling and Resource Managment",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "36188",
+    "title": "English as a Second Language Level 1",
+    "award": "Noncredit program",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "36836",
+    "title": "Business Information Worker 1, Part 1",
+    "award": "Noncredit program",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "36882",
+    "title": "Business Information Worker 1, Part 2",
+    "award": "Noncredit program",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "38285",
+    "title": "College and Math Readiness",
+    "award": "Noncredit program",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "39505",
+    "title": "College English Readiness",
+    "award": "Noncredit program",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   }
+  ],
+  "yields": [],
+  "yield_unjudged": 0,
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 110,
+   "right": 98,
+   "wrong": 0,
+   "not_found": 12,
+   "recall": 0.891,
+   "wrongs": [],
+   "not_read": 0,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [],
+   "raw_wrong": 0,
+   "oracle_errors_dropped": [],
+   "clears": true,
+   "reads": true,
+   "bar": 89,
+   "filed": 4,
+   "unfiled": {}
+  }
+ },
+ "loads": 218,
+ "seconds": 1043.8,
+ "found": 136,
+ "by_method": {
+  "catalog_lookup": 4,
+  "no_closed_list": 25,
+  "not_found": 11,
+  "page_claimed": 9,
+  "sitemap_page": 132
+ },
+ "shared_pages": {
+  "https://catalog.cccd.edu/golden-west/pathways/business/liberal-arts/emphasis-bus-pub-aa/": [
+   "11418",
+   "19436"
+  ],
+  "https://catalog.cccd.edu/golden-west/pathways/language-communications/communication-studies/communication-studies-aat/": [
+   "30582",
+   "44209"
+  ],
+  "https://catalog.cccd.edu/golden-west/pathways/stem/mathematics/mathematics-ast/": [
+   "30641",
+   "46547"
+  ],
+  "https://catalog.cccd.edu/golden-west/pathways/business/business-administration/business-administration-ast/": [
+   "31436",
+   "41509"
+  ],
+  "https://catalog.cccd.edu/golden-west/pathways/stem/physics/physics-ast/": [
+   "33205",
+   "46548"
+  ],
+  "https://catalog.cccd.edu/golden-west/pathways/career-education/automotive-technology/chassis-specialist-coa/": [
+   "43823",
+   "44256"
+  ]
+ },
+ "not_found": [
+  {
+   "control_number": "03941",
+   "title": "Police Academy",
+   "award": "A.A. Degree",
+   "near_miss": {
+    "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/criminal-justice-police-academy/administration-justice-aa/",
+    "label": {
+     "award": 1,
+     "title": 1.0
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 0.0,
+    "net": 0,
+    "listed": 2,
+    "why": "coarse net: the page's code tokens name 0 of 2 listed courses",
+    "error": null,
+    "chars": {
+     "body": 2544,
+     "content": 5532,
+     "tabs": 581
+    },
+    "tab_panels": [
+     [
+      "REQUIREMENTS",
+      561
+     ]
+    ],
+    "page_checks": true
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "11424",
+   "title": "Administrative Assistant",
+   "award": "A.A. Degree",
+   "near_miss": {
+    "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/nursing/certified-nurse-assistant-cert-of-completion/",
+    "label": {
+     "award": 0,
+     "title": 0.5
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 0.0,
+    "net": 0,
+    "listed": 1,
+    "why": "coarse net: the page's code tokens name 0 of 1 listed courses",
+    "error": null,
+    "chars": {
+     "body": 2057,
+     "content": 4638,
+     "tabs": 214
+    },
+    "tab_panels": [
+     [
+      "REQUIREMENTS",
+      194
+     ]
+    ]
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "16713",
+   "title": "Video Game Development",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "near_miss": {
+    "why": "no page read names the program"
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "18418",
+   "title": "Criminal Justice: Administration of Justice",
+   "award": "A.A. Degree",
+   "near_miss": {
+    "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/criminal-justice-police-academy/administration-justice-aa/",
+    "label": {
+     "award": 1,
+     "title": 1.0
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.7,
+    "body": 0.0,
+    "content": 0.0,
+    "net": 7,
+    "listed": 10,
+    "why": "a candidate, lost to a program the page names more fully",
+    "error": null,
+    "chars": {
+     "body": 2544,
+     "content": 5532,
+     "tabs": 581
+    },
+    "tab_panels": [
+     [
+      "REQUIREMENTS",
+      561
+     ]
+    ],
+    "page_checks": true
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "18419",
+   "title": "Criminal Justice: Corrections",
+   "award": "A.A. Degree",
+   "near_miss": {
+    "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/criminal-justice-police-academy/administration-justice-aa/",
+    "label": {
+     "award": 1,
+     "title": 0.667
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.625,
+    "body": 0.0,
+    "content": 0.0,
+    "net": 5,
+    "listed": 8,
+    "why": "a candidate, lost to a program the page names more fully",
+    "error": null,
+    "chars": {
+     "body": 2544,
+     "content": 5532,
+     "tabs": 581
+    },
+    "tab_panels": [
+     [
+      "REQUIREMENTS",
+      561
+     ]
+    ],
+    "page_checks": true
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "19324",
+   "title": "Video Game Development",
+   "award": "A.A. Degree",
+   "near_miss": {
+    "why": "no page read names the program"
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "21336",
+   "title": "Administrative Assistant",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "near_miss": {
+    "url": "https://catalog.cccd.edu/golden-west/pathways/health-sciences/pre-professional/pre-physician-assistant-cert-achieve/",
+    "label": {
+     "award": 1,
+     "title": 0.5
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 0.0,
+    "net": 0,
+    "listed": 1,
+    "why": "coarse net: the page's code tokens name 0 of 1 listed courses",
+    "error": null,
+    "chars": {
+     "body": 2020,
+     "content": 5332,
+     "tabs": 928
+    },
+    "tab_panels": [
+     [
+      "REQUIREMENTS",
+      908
+     ]
+    ]
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "21355",
+   "title": "Graphic Design and Production Option",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "near_miss": {
+    "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/digital-arts/graphic-design-foundation-cert-spec/",
+    "label": {
+     "award": 1,
+     "title": 0.667
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.25,
+    "body": 0.0,
+    "content": 0.0,
+    "net": 2,
+    "listed": 8,
+    "why": "coarse net: the page's code tokens name 2 of 8 listed courses",
+    "error": null,
+    "chars": {
+     "body": 2053,
+     "content": 4730,
+     "tabs": 254
+    },
+    "tab_panels": [
+     [
+      "REQUIREMENTS",
+      234
+     ]
+    ],
+    "page_checks": true
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "33957",
+   "title": "Barbering",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "near_miss": {
+    "why": "no page read names the program"
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "38946",
+   "title": "Medical Coding Specialist",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "near_miss": {
+    "why": "no page read names the program"
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "42940",
+   "title": "Academic Writing for Multilingual Students",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "near_miss": {
+    "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/ell/intro-english-multilingual-cert-completion/",
+    "label": {
+     "award": 0,
+     "title": 0.75
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 0.0,
+    "net": 0,
+    "listed": 4,
+    "why": "coarse net: the page's code tokens name 0 of 4 listed courses",
+    "error": null,
+    "chars": {
+     "body": 2110,
+     "content": 4774,
+     "tabs": 282
+    },
+    "tab_panels": [
+     [
+      "REQUIREMENTS",
+      262
+     ]
+    ],
+    "page_checks": true
+   },
+   "status": "Active"
+  }
+ ],
+ "page_claimed": [
+  {
+   "control_number": "17961",
+   "title": "IGETC",
+   "award": "Certificate of Achievement requiring 60+S/90+Q units",
+   "pages": [
+    "https://catalog.cccd.edu/golden-west/general-education/associate-degree/"
+   ],
+   "status": "Active"
+  },
+  {
+   "control_number": "18415",
+   "title": "Political Science",
+   "award": "A.A. Degree",
+   "pages": [
+    "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/liberal-arts/emphasis-social-behav-aa/",
+    "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/political-science/law-public-policy-aat/",
+    "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/political-science/political-science-associate-aat/",
+    "https://catalog.cccd.edu/golden-west/general-education/associate-degree/"
+   ],
+   "status": "Active"
+  },
+  {
+   "control_number": "19384",
+   "title": "Criminal Justice: Law Enforcement",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "pages": [
+    "https://catalog.cccd.edu/golden-west/pathways/career-education/criminal-justice-police-academy/",
+    "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/criminal-justice/",
+    "https://catalog.cccd.edu/golden-west/pathways/career-education/criminal-justice-police-academy/administration-justice-aa/",
+    "https://catalog.cccd.edu/golden-west/pathways/career-education/criminal-justice-police-academy/administration-justice-ast/",
+    "https://catalog.cccd.edu/golden-west/pathways/career-education/criminal-justice-police-academy/modern-police-as/",
+    "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/liberal-arts/emphasis-social-behav-aa/"
+   ],
+   "status": "Active"
+  },
+  {
+   "control_number": "19437",
+   "title": "Liberal Arts: Emphasis in Mathematics",
+   "award": "A.A. Degree",
+   "pages": [
+    "https://catalog.cccd.edu/golden-west/pathways/stem/liberal-arts/emphasis-science-aa/",
+    "https://catalog.cccd.edu/golden-west/general-education/associate-degree/"
+   ],
+   "status": "Active"
+  },
+  {
+   "control_number": "19852",
+   "title": "Software Development",
+   "award": "A.A. Degree",
+   "pages": [
+    "https://catalog.cccd.edu/golden-west/pathways/stem/computer-science/software-development-cert-achieve/"
+   ],
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "35156",
+   "title": "Global Studies",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "pages": [
+    "https://catalog.cccd.edu/golden-west/general-education/associate-degree/",
+    "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/liberal-arts/emphasis-social-behav-aa/"
+   ],
+   "status": "Active"
+  },
+  {
+   "control_number": "35525",
+   "title": "Global Studies",
+   "award": "A.A- T Degree",
+   "pages": [
+    "https://catalog.cccd.edu/golden-west/general-education/associate-degree/",
+    "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/liberal-arts/emphasis-social-behav-aa/"
+   ],
+   "status": "Active"
+  },
+  {
+   "control_number": "40296",
+   "title": "Social Justice Studies",
+   "award": "A.A- T Degree",
+   "pages": [
+    "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/sociology/sociology-aat/",
+    "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/liberal-arts/emphasis-social-behav-aa/",
+    "https://catalog.cccd.edu/golden-west/general-education/associate-degree/"
+   ],
+   "status": "Active"
+  },
+  {
+   "control_number": "45476",
+   "title": "Cal-GETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "pages": [
+    "https://catalog.cccd.edu/golden-west/general-education/associate-degree/"
+   ],
+   "status": "Active"
+  }
+ ],
+ "page_challenged": [],
+ "coverage_bands": {
+  "0.5-0.8": 6,
+  "0.8-1.0": 22,
+  "1.0": 104
+ },
+ "would_extract": {
+  "against": "kb/program_requirements_college/golden_west",
+  "kept": 110,
+  "kept_moved": 0,
+  "programs": 26,
+  "list": [
+   {
+    "control_number": "11418",
+    "title": "Business Administration",
+    "award": "A.A. Degree",
+    "url": "https://catalog.cccd.edu/golden-west/pathways/business/liberal-arts/emphasis-bus-pub-aa/",
+    "coverage": 0.688,
+    "was_url": "https://catalog.cccd.edu/golden-west/pathways/business/liberal-arts/emphasis-bus-pub-aa/",
+    "was_coverage": 0.562,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "11420",
+    "title": "Marketing",
+    "award": "A.A. Degree",
+    "url": "https://catalog.cccd.edu/golden-west/pathways/business/marketing/marketing-aa/",
+    "coverage": 1.0,
+    "was_url": "https://catalog.cccd.edu/golden-west/pathways/business/marketing/marketing-aa/",
+    "was_coverage": 0.933,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "18424",
+    "title": "Vietnamese Language",
+    "award": "A.A. Degree",
+    "url": "https://catalog.cccd.edu/golden-west/pathways/language-communications/vietnamese/vietnamese-language-aa/",
+    "coverage": 1.0,
+    "was_url": "https://catalog.cccd.edu/golden-west/pathways/language-communications/vietnamese/vietnamese-language-aa/",
+    "was_coverage": 0.9,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "18426",
+    "title": "Art",
+    "award": "A.A. Degree",
+    "url": "https://catalog.cccd.edu/golden-west/pathways/visual-performing-arts/art/art-aa/",
+    "coverage": 1.0,
+    "was_url": "https://catalog.cccd.edu/golden-west/pathways/visual-performing-arts/art/art-aa/",
+    "was_coverage": 0.951,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "18572",
+    "title": "Liberal Studies for Elementary Education",
+    "award": "A.A. Degree",
+    "url": "https://catalog.cccd.edu/golden-west/pathways/education/education-elementary-k-8/liberal-studies-elementary-education-aa/",
+    "coverage": 1.0,
+    "was_url": "https://catalog.cccd.edu/golden-west/pathways/education/education-elementary-k-8/liberal-studies-elementary-education-aa/",
+    "was_coverage": 0.925,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "18945",
+    "title": "Business Administration",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.cccd.edu/golden-west/pathways/business/business-administration/business-administration-cert-achieve/",
+    "coverage": 1.0,
+    "was_url": "https://catalog.cccd.edu/golden-west/pathways/business/business-administration/business-administration-cert-achieve/",
+    "was_coverage": 0.867,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "19379",
+    "title": "Retail Management",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.cccd.edu/golden-west/pathways/business/business-management/retail-management-coa/",
+    "coverage": 1.0,
+    "was_url": "https://catalog.cccd.edu/golden-west/pathways/business/business-management/retail-management-coa/",
+    "was_coverage": 0.938,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "19380",
+    "title": "Business & Management",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.cccd.edu/golden-west/pathways/business/business-management/business-mgmt-coa/",
+    "coverage": 1.0,
+    "was_url": "https://catalog.cccd.edu/golden-west/pathways/business/business-management/business-mgmt-coa/",
+    "was_coverage": 0.938,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "19435",
+    "title": "Liberal Arts: Emphasis in Arts and Humanities",
+    "award": "A.A. Degree",
+    "url": "https://catalog.cccd.edu/golden-west/pathways/visual-performing-arts/liberal-arts/emphasis-arts-hum-aa/",
+    "coverage": 0.99,
+    "was_url": "https://catalog.cccd.edu/golden-west/pathways/visual-performing-arts/liberal-arts/emphasis-arts-hum-aa/",
+    "was_coverage": 0.93,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "19436",
+    "title": "Liberal Arts: Emphasis in Business and Public Administration",
+    "award": "A.A. Degree",
+    "url": "https://catalog.cccd.edu/golden-west/pathways/business/liberal-arts/emphasis-bus-pub-aa/",
+    "coverage": 1.0,
+    "was_url": "https://catalog.cccd.edu/golden-west/pathways/business/liberal-arts/emphasis-bus-pub-aa/",
+    "was_coverage": 0.939,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "21331",
+    "title": "Human Resources Management",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.cccd.edu/golden-west/pathways/business/business-management/human-resources-management-coa/",
+    "coverage": 1.0,
+    "was_url": "https://catalog.cccd.edu/golden-west/pathways/business/business-management/human-resources-management-coa/",
+    "was_coverage": 0.9,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "31116",
+    "title": "History",
+    "award": "A.A- T Degree",
+    "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/history/history-aat/",
+    "coverage": 0.938,
+    "was_url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/history/history-aat/",
+    "was_coverage": 0.688,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "31124",
+    "title": "Political Science",
+    "award": "A.A- T Degree",
+    "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/political-science/political-science-associate-aat/",
+    "coverage": 1.0,
+    "was_url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/political-science/political-science-associate-aat/",
+    "was_coverage": 0.96,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "31125",
+    "title": "English",
+    "award": "A.A- T Degree",
+    "url": "https://catalog.cccd.edu/golden-west/pathways/language-communications/english/english-aat/",
+    "coverage": 0.889,
+    "was_url": "https://catalog.cccd.edu/golden-west/pathways/language-communications/english/english-aat/",
+    "was_coverage": 0.778,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "31339",
+    "title": "Art History",
+    "award": "A.A- T Degree",
+    "url": "https://catalog.cccd.edu/golden-west/pathways/visual-performing-arts/art/art-history-aat/",
+    "coverage": 1.0,
+    "was_url": "https://catalog.cccd.edu/golden-west/pathways/visual-performing-arts/art/art-history-aat/",
+    "was_coverage": 0.889,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "31340",
+    "title": "Studio Arts",
+    "award": "A.A- T Degree",
+    "url": "https://catalog.cccd.edu/golden-west/pathways/visual-performing-arts/art/studio-arts-aat/",
+    "coverage": 1.0,
+    "was_url": "https://catalog.cccd.edu/golden-west/pathways/visual-performing-arts/art/studio-arts-aat/",
+    "was_coverage": 0.905,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "31436",
+    "title": "Business Administration",
+    "award": "A.S. T Degree",
+    "url": "https://catalog.cccd.edu/golden-west/pathways/business/business-administration/business-administration-ast/",
+    "coverage": 0.818,
+    "was_url": "https://catalog.cccd.edu/golden-west/pathways/business/business-administration/business-administration-ast/",
+    "was_coverage": 0.636,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "32145",
+    "title": "Geography",
+    "award": "A.A- T Degree",
+    "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/geography/geography-aat/",
+    "coverage": 1.0,
+    "was_url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/geography/geography-aat/",
+    "was_coverage": 0.952,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "32277",
+    "title": "Elementary Teacher Education",
+    "award": "A.A- T Degree",
+    "url": "https://catalog.cccd.edu/golden-west/pathways/education/education-elementary-k-8/elementary-teacher-education-aat/",
+    "coverage": 0.956,
+    "was_url": "https://catalog.cccd.edu/golden-west/pathways/education/education-elementary-k-8/elementary-teacher-education-aat/",
+    "was_coverage": 0.889,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "35212",
+    "title": "Economics",
+    "award": "A.A- T Degree",
+    "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/economics/economics-aat/",
+    "coverage": 1.0,
+    "was_url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/economics/economics-aat/",
+    "was_coverage": 0.895,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "40252",
+    "title": "Law, Public Policy, and Society",
+    "award": "A.A- T Degree",
+    "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/political-science/law-public-policy-aat/",
+    "coverage": 0.815,
+    "was_url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/political-science/law-public-policy-aat/",
+    "was_coverage": 0.704,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "40672",
+    "title": "Entrepreneurship I - Small Business Startup Essentials",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "url": "https://catalog.cccd.edu/golden-west/pathways/business/business-administration/entrepreneurship-small-business-startup-essentials-cert-achieve/",
+    "coverage": 1.0,
+    "was_url": "https://catalog.cccd.edu/golden-west/pathways/business/business-administration/entrepreneurship-small-business-startup-essentials-cert-achieve/",
+    "was_coverage": 0.889,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "41101",
+    "title": "Environmental Science",
+    "award": "A.S. T Degree",
+    "url": "https://catalog.cccd.edu/golden-west/pathways/stem/environmental-sci/environmental-sci-ast/",
+    "coverage": 0.944,
+    "was_url": "https://catalog.cccd.edu/golden-west/pathways/stem/environmental-sci/environmental-sci-ast/",
+    "was_coverage": 0.889,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "41509",
+    "title": "Business Administration 2.0",
+    "award": "A.S. T Degree",
+    "url": "https://catalog.cccd.edu/golden-west/pathways/business/business-administration/business-administration-ast/",
+    "coverage": 1.0,
+    "was_url": "https://catalog.cccd.edu/golden-west/pathways/business/business-administration/business-administration-ast/",
+    "was_coverage": 0.867,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "42148",
+    "title": "Social Work and Human Services",
+    "award": "A.A- T Degree",
+    "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/social-work-human-services/social-work-human-services-aat/",
+    "coverage": 0.969,
+    "was_url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/social-work-human-services/social-work-human-services-aat/",
+    "was_coverage": 0.844,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "46131",
+    "title": "Environmental Studies and Policy",
+    "award": "A.A. Degree",
+    "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/economics/environmental-studies-policy-aa/",
+    "coverage": 1.0,
+    "was_url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/economics/environmental-studies-policy-aa/",
+    "was_coverage": 0.92,
+    "was_method": "sitemap_page"
+   }
+  ],
+  "held_worse_window": [],
+  "held_no_gain": [],
+  "held_opens_on_list": [],
+  "refused_passing": [],
+  "forced_unbound": []
+ },
+ "fingerprints": {
+  "03893": {
+   "sha256": "abed0d3e2d74b3a362082436c70af2ad4a240cef4b7cef46a4a56ef202aa5bef",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/business/business-management/business-mgmt-aa/"
+  },
+  "03903": {
+   "sha256": "26d085120cf11923e3b4501bd6910215b69d5104a2b51b1824590c88b1e2d0c0",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/language-communications/american-sign-language-interpreting/american-sign-language-interpreting-aa/"
+  },
+  "03923": {
+   "sha256": "e4e406b505ebb9c0d2a2e5e990541c8acee8cc914d743bd6235de3f3eb7e7c8e",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/digital-arts/digital-arts-aa/"
+  },
+  "03928": {
+   "sha256": "aa9cebb8e7598d91e9b8154aefd296305d69010f0ad591d0386bfc4ee0860768",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/health-sciences/nursing/rn-as/"
+  },
+  "03947": {
+   "sha256": "d94c77f7bb1457ecb2e689606b56ce44bcfe15c5df98c7dbeb186be580b13804",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/cosmetology/cosmetology-aa/"
+  },
+  "11415": {
+   "sha256": "cbc7e2f3918af96665e4c26e9ca80dd62c2b34cc7dc0dc5ea0425e3e0e64fcc7",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/business/accounting/accounting-aa/"
+  },
+  "11418": {
+   "sha256": "c08585ae76ce48f8466b6f0c54adcd8f87ff37c2ef477465279ac661ec2e34b6",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/business/liberal-arts/emphasis-bus-pub-aa/"
+  },
+  "11420": {
+   "sha256": "11115e14e6120d99f4098feffea07372c1f321aa094ce1d433e021e5b9b3e6df",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/business/marketing/marketing-aa/"
+  },
+  "11434": {
+   "sha256": "252683f952ca9c81de7d64ef586e89fa43c0593648860fda0beae82384147e7b",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/computer-aided-design-drafting-cadd/cadd-computer-aided-design-drafting-aa/"
+  },
+  "11439": {
+   "sha256": "0b6f7422b40eb15d1e141ec899c27e0891ce89b6217f8bebec170cf20e255d42",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/health-sciences/nursing/lvn-rn-as/"
+  },
+  "11440": {
+   "sha256": "50ef5a9a3cc818d9b8a9eb36e1d169489a3b664781ec69edd7676af95fa65d93",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/cosmetology/esthetician-aa/"
+  },
+  "17960": {
+   "sha256": "ce0bf7f7d8af3a9c460ee2e07c320ddc405f050bd3f5c85c058f4aaea4ffd974",
+   "url": "https://catalog.cccd.edu/golden-west/general-education/associate-degree/"
+  },
+  "18354": {
+   "sha256": "9333e18cd9f5171d52743f607b126a40154e2015269a39da7230022190a2550c",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/stem/biology/general-biology-aa/"
+  },
+  "18355": {
+   "sha256": "de076b847becb8579777a51ca043c92e8b5efa5d4ca68f55e9e2ff2cc8c7db07",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/stem/chemistry/chemistry-aa/"
+  },
+  "18358": {
+   "sha256": "47592ddcd5ef071af4daf48d614c1b5bd770a3130aee912326f8a8616bd2af0b",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/stem/physics/physics-aa/"
+  },
+  "18416": {
+   "sha256": "0476de1a8861adbe8e9d2a18aee24d1159814e361fef3d1dc4c023422b59d387",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/psychology/"
+  },
+  "18423": {
+   "sha256": "8b89f29d025774dd515613d9f0793e489e4fd7c595a973e2125fac9e38a61922",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/language-communications/spanish/spanish-aa/"
+  },
+  "18424": {
+   "sha256": "0631d010bcc6d158c59f39caa1093c3545ff0985f84bd1d5bbfbb27e1fcbb787",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/language-communications/vietnamese/vietnamese-language-aa/"
+  },
+  "18425": {
+   "sha256": "1519b431ac8f8a6e1cfd3e6c25ab9e1a1d4d987c75b3dbd6d5f7e21c64a30e34",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/language-communications/spanish/world-language-aa/"
+  },
+  "18426": {
+   "sha256": "3ddf287a03b86d75f850b490ac5b373408b14dced423af612da150447e1e44a5",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/visual-performing-arts/art/art-aa/"
+  },
+  "18427": {
+   "sha256": "bbb7c124799369bfc34363220cfb3de2a2c8ccc04062319b11de861bcda3f4ce",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/visual-performing-arts/dance/dance-aa/"
+  },
+  "18428": {
+   "sha256": "3227dd57b44d28e90f8269bdf1cf4182b5d1a47853a88ae48015613dff562491",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/visual-performing-arts/theater-arts/theater-arts-aa/"
+  },
+  "18572": {
+   "sha256": "b7e2cb0034d84ad8cb2e3542a3364450e11fe348f9f4b7ec06fa7fbfa8aafb74",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/education/education-elementary-k-8/liberal-studies-elementary-education-aa/"
+  },
+  "18945": {
+   "sha256": "a95a8431e3fbc55ae911d8b9bacbd5622cb7ad1c6096e57d97cfc964f83ae7bd",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/business/business-administration/business-administration-cert-achieve/"
+  },
+  "18968": {
+   "sha256": "a605386ba78aa825e67cbcf32799a1e4e4770f0fc2bdf4bb277708dc7eede74b",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/automotive-technology/automotive-chassis-drivetrain-specialist-cert-achieve/"
+  },
+  "18969": {
+   "sha256": "3ff326a1702d8cb4d5daba510df60f46d50c3e2ff14f61b0a09141b3134d7699",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/automotive-technology/automotive-engine-performance-emission-specialist-cert-achieve/"
+  },
+  "19379": {
+   "sha256": "fcc5aa952f4f4f0489b2d8ea80e998593e6207a5be44dd4f72449ba6ba0c3afd",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/business/business-management/retail-management-coa/"
+  },
+  "19380": {
+   "sha256": "801530af25e8db527c96ab467514df6ff88e90acd2eb7daf30e5968557bc23c9",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/business/business-management/business-mgmt-coa/"
+  },
+  "19381": {
+   "sha256": "960f4c2731995ebeee98fd7313064e2d54ab8ff61f8ffd87534553fdc365c829",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/business/accounting/"
+  },
+  "19382": {
+   "sha256": "998523c8fcce1541add574e1a1372bae4cdbbe4a8eef1d732f9cc0177d37b7be",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/language-communications/american-sign-language-interpreting/american-sign-language-interpreting-cert-achieve/"
+  },
+  "19435": {
+   "sha256": "22815c9d5dc3fdcf0407843d6ac62e2070eebffd427e75429aed35871be1d74a",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/visual-performing-arts/liberal-arts/emphasis-arts-hum-aa/"
+  },
+  "19436": {
+   "sha256": "c08585ae76ce48f8466b6f0c54adcd8f87ff37c2ef477465279ac661ec2e34b6",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/business/liberal-arts/emphasis-bus-pub-aa/"
+  },
+  "19438": {
+   "sha256": "64b8f2a75f40c831afaf82ee08078213e7fc77234dd0e6e37c1c455d38398f2c",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/stem/liberal-arts/emphasis-science-aa/"
+  },
+  "19439": {
+   "sha256": "bb7f428677baee2c2be276c2cb34c5f0f1a107a57ab14bbdd32ee530753a3108",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/liberal-arts/emphasis-social-behav-aa/"
+  },
+  "19461": {
+   "sha256": "583363305a0ff341f3cb85aa549ed1d40c7925ab767e321c78ccf0225ad2f7fa",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/liberal-arts/emphasis-hum-behav-self-dev-aa/"
+  },
+  "19676": {
+   "sha256": "5fd665d2033c0f66e57e347c34be65818be3dda44648461e7b3807cefc9308e2",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/cosmetology/esthetician-cert-achieve/"
+  },
+  "19851": {
+   "sha256": "47d85f851481ebf5c10a2a8120e5a7c897dd7d0fe4ddcbad7e483714af35f125",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/stem/computer-science/software-development-cert-achieve/"
+  },
+  "21331": {
+   "sha256": "31945e74980237fc84009783eca51c36314920d6e4ec0836e0a474e92b63d155",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/business/business-management/human-resources-management-coa/"
+  },
+  "21333": {
+   "sha256": "711c8040a1430d15bd33e79226e2bd643324106d5431bcdea0f715abdd1fa8b5",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/business/marketing/marketing-cert-achieve/"
+  },
+  "21349": {
+   "sha256": "9f07aa94bd6d5617438efa9f12f4f70142d318eb2d08ec04df0569ffa3a58b71",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/computer-aided-design-drafting-cadd/cadd-computer-aided-design-drafting-cert-achieve/"
+  },
+  "21357": {
+   "sha256": "4ca7ac7b4a0cae1adb043528eb236448e361f623a641e15fcf6f4a21c0b34704",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/cosmetology/cosmetology-cert-achieve/"
+  },
+  "30582": {
+   "sha256": "e2144cca8ae2db093f701a7651724084e08743484e0ca2d6a1502654087c6d85",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/language-communications/communication-studies/communication-studies-aat/"
+  },
+  "30641": {
+   "sha256": "e4f8e573c52ed66ffd3fdf8853f78638e31fca88feb93a531ba39c5c51694150",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/stem/mathematics/mathematics-ast/"
+  },
+  "30701": {
+   "sha256": "ba396932b7612bfe3d877311bc20d10e8fcd4c169c9b789abe4cb19e1065b0d3",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/sociology/sociology-aat/"
+  },
+  "30713": {
+   "sha256": "5ca8c428c402312d4bbbb77dfe460758076aa7cad1574dcdedfb2be11ccc0c4d",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/psychology/psychology-aat/"
+  },
+  "31116": {
+   "sha256": "1a2396e752cf7909b1d50bd4d69eedb9692dc305890ee3e0b25cafa97492476d",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/history/history-aat/"
+  },
+  "31124": {
+   "sha256": "2a5244afb9ac67c00e903228d0d9a81be3a478749877e5fb81f0358b365a2e2a",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/political-science/political-science-associate-aat/"
+  },
+  "31125": {
+   "sha256": "ae8e0b807f81f58e2857d5a434ce418f7413138422298c52849d27f96539aca0",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/language-communications/english/english-aat/"
+  },
+  "31339": {
+   "sha256": "036796773f5cc6ce433fa9a9e62c8c6c698e3487dd8f035539bfceb696d91382",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/visual-performing-arts/art/art-history-aat/"
+  },
+  "31340": {
+   "sha256": "e88b129f55ba49764bc4f81bb3efbf0ac109c9d1054e6a5e7202f341cc88bfb5",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/visual-performing-arts/art/studio-arts-aat/"
+  },
+  "31432": {
+   "sha256": "4cd09050e1feda536de6fd47f4565831bcbb264bc5be307d98642c741371e4af",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/visual-performing-arts/theater-arts/theater-arts-aat/"
+  },
+  "31436": {
+   "sha256": "43e789a275a17b52d3de841a71ff68c3216c64d4ec5a190a89e0f9834d076004",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/business/business-administration/business-administration-ast/"
+  },
+  "31541": {
+   "sha256": "ea5f3e000b0215896400250fb516f6375a540d7040707e956e2e5da8883f279e",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/health-sciences/kinesiology/kinesiology-aat/"
+  },
+  "32098": {
+   "sha256": "27336c86bd3c0f0c350c2bf29443ea4021a00243bdfa0ab8ecba4dd061719abb",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/philosophy/philosophy-aat/"
+  },
+  "32102": {
+   "sha256": "ae6e4031f62a19316a1ef990d68d60fc30f1ac3e6c9ab2c0fa2f36fe8bc0eb82",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/stem/geology/geology-ast/"
+  },
+  "32118": {
+   "sha256": "e68812e6608bea7ef241be3e8faac6cd671e20c8d3ec99138685f89754deeade",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/anthropology/anthropology-aat/"
+  },
+  "32145": {
+   "sha256": "697eaae9b508ab270b805c2b763daa84421324fec2b7f51cf9792cd74452d869",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/geography/geography-aat/"
+  },
+  "32277": {
+   "sha256": "a671af236b7f5ff745d4da5e8504e3b7a5c9437b4fc3b4c6d2698677c4f0bb33",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/education/education-elementary-k-8/elementary-teacher-education-aat/"
+  },
+  "32672": {
+   "sha256": "58cace27b468c9dbdb5480b324bd33a8542bb14d572c4bded2465b63f3e776a5",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/visual-performing-arts/music/music-aat/"
+  },
+  "32848": {
+   "sha256": "5e72d6b75d6dc7ef5510320a9cd0e1a8b5ca60c3a190f832f1fe8ee6b913328a",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/language-communications/spanish/spanish-aat/"
+  },
+  "33205": {
+   "sha256": "7563a80876f67d3bea5b1b8d2407dba96af4faadfc126b75d4ad02b8a16c1fd6",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/stem/physics/physics-ast/"
+  },
+  "33206": {
+   "sha256": "72af1c88bba95e4c8956a865b139fa6a4313ec7983a27e3f6220fb7dac95131f",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/criminal-justice-police-academy/administration-justice-ast/"
+  },
+  "33676": {
+   "sha256": "ce34d459af69e707d2227170818419da4235f0b5e5442d141cfb16fbda87f700",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/visual-performing-arts/music/music-aa/"
+  },
+  "35212": {
+   "sha256": "7941d1b864a0da979e772068c9015137b5b4c38fbebaef1b7fbc936f82c76373",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/economics/economics-aat/"
+  },
+  "35264": {
+   "sha256": "144b43f34939bfd2539dc030f54c49f66aed307d62e34e4929c36872d57d5d32",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/visual-performing-arts/theater-arts/scenic-lighting-projection-design-technician-cert-achieve/"
+  },
+  "35877": {
+   "sha256": "ecfbdbf396d54f2ea53763da9a37a79f94dcece0d6cf31adfb3a2c8088291182",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/stem/computer-science/computer-science-as/"
+  },
+  "35931": {
+   "sha256": "9acff16d42aa515fc25cd6b5e7fa6a990bc088d71a4d7f8f95b17e2e04009972",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/stem/liberal-arts/emphasis-comp-sci-tech-aa/"
+  },
+  "37192": {
+   "sha256": "a7ba74b02141b59b28aa70c5418cdd805f362ad2f6d3eabe40c2806801e726f3",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/visual-performing-arts/theater-arts/costume-production-wardrobe-technician-cert-achieve/"
+  },
+  "37279": {
+   "sha256": "a1248004b7fa30039e7678fc4d156b5968a59fb93d078805fd279fc5c4ac03ee",
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/automotive-technology/automotive-lube-technician-specialist-cert-completion/"
+  },
+  "37280": {
+   "sha256": "afbf198c5d179895807201614183cd20660651f17c3dcf5923c3c987172b84b3",
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/automotive-technology/automotive-tire-wheel-technician-cert-completion/"
+  },
+  "37281": {
+   "sha256": "90df48affb5c71d471c874407688bd803dad7a508d51110ec9582c1e0bf426bc",
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/automotive-technology/vehicle-maintenance-specialist-cert-completion/"
+  },
+  "37636": {
+   "sha256": "52b90bb9282391f36d2ac9db085d14fe5b9a5cb0ee510700837a9d24f2b655fc",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/education/child-dev/chad-aat/"
+  },
+  "37746": {
+   "sha256": "d02e4b1c090877441b4d82269ad7469cc1a354e25c9b9777ee47448313fa9557",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/health-sciences/pre-professional/pre-occupational-therapy-cert-achieve/"
+  },
+  "37901": {
+   "sha256": "78eb4d2b4cfe7fe2fc2c8fc266f1bfff015522bd85e6345030abf5d7a2fc1c58",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/health-sciences/pre-professional/pre-physical-therapy-cert-achieve/"
+  },
+  "37902": {
+   "sha256": "a59c156ba6417c3977e6bb8069648e9aa8145ed37e0f402568baaae868d75881",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/health-sciences/pre-professional/pre-physician-assistant-cert-achieve/"
+  },
+  "38003": {
+   "sha256": "b107acba34f1251fa551773ecac886fe8290a685ba209ef00e6b9cda487b4de8",
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/ell/english-life-skills-1-cert-competency/"
+  },
+  "38007": {
+   "sha256": "649737c08b1f8939157887c060e0405d1ce9630bc7934ad1157389f86b2711a8",
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/ell/english-life-skills-2-cert-competency/"
+  },
+  "38008": {
+   "sha256": "ea55eda57e95edd0dc769da22a5ce93e624be46f4d1ab7d04dab8e6fce61c50f",
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/ell/english-life-skills-3-cert-competency/"
+  },
+  "38767": {
+   "sha256": "5be7b32df672174cb5e61498c730dd4b7444777891cad6bbf794ff9feb125950",
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/ell/citizenship-cert-competency/"
+  },
+  "38957": {
+   "sha256": "14f0e7555935daa1c0ab8e817700d40b84b5a216ab545abe00d7636c8f3357ce",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/health-sciences/pre-professional/pre-health-science-cert-achieve/"
+  },
+  "39044": {
+   "sha256": "e131f2311223633821ac3e7e60ab6b253cb18cb13e8fb2c612dd255c9ce88a6b",
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/college-preparation/ged-preparation-cert-competency/"
+  },
+  "39189": {
+   "sha256": "912743a6096755b2606440f0580f0538475bbb5b1e7312172878f577e30d0993",
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/automotive-technology/smog-inspector-cert-completion/"
+  },
+  "40252": {
+   "sha256": "1987f73046838624b182d15e7dd19c97312f8e2c8b8e0d63b47c13dde9264270",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/political-science/law-public-policy-aat/"
+  },
+  "40672": {
+   "sha256": "74c22765bd7e7408ef267543a16fdcd82a6d230db0f74c71212921bc4d3a7940",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/business/business-administration/entrepreneurship-small-business-startup-essentials-cert-achieve/"
+  },
+  "40673": {
+   "sha256": "4c7d7081d602de3858e2a942676621f9c7b16318cc456c15a58eaad4f835fb54",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/business/business-administration/entrepreneurship-ii-small-business-ownership-expansion-cert-achieve/"
+  },
+  "41101": {
+   "sha256": "00785e6afe8491f351b11c2c71daf5f86f8d2fa0b9cb3035b3b7cafd6ee39125",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/stem/environmental-sci/environmental-sci-ast/"
+  },
+  "41125": {
+   "sha256": "6b6b58c0d6e0efb0740caa86fcbe8be3f941dc5b5513051c38bf27e0d0b279ad",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/health-sciences/public-health/public-health-science-ast/"
+  },
+  "41509": {
+   "sha256": "43e789a275a17b52d3de841a71ff68c3216c64d4ec5a190a89e0f9834d076004",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/business/business-administration/business-administration-ast/"
+  },
+  "41897": {
+   "sha256": "1b07bfb1b04b5f940f39c7ce1f1d263017d7e8e92cf943f9a683973633ba525b",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/stem/biology/biology-ast/"
+  },
+  "42148": {
+   "sha256": "87d943a2e6960728017e18115e43aa99595e7d1ea4ac01c1f3d5b34df37a1ec6",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/social-work-human-services/social-work-human-services-aat/"
+  },
+  "42308": {
+   "sha256": "c1d8d708dc2d6878e77ce2f5a321ed4eb5215ff663b6d18b509981844a39538e",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/business/accounting/enrolled-agent-coa/"
+  },
+  "42329": {
+   "sha256": "5c2bac92eb511c71ca85520e585b3e9f23ef02673edc3a0d80258ebb7e79f232",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/digital-arts/digital-art-production-coa/"
+  },
+  "42330": {
+   "sha256": "3201df48f0eb61d33f1eb14e4d08523cea22691fc6372e17cdca8171ea0e1bdb",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/digital-arts/ux-web-design-cert-coa/"
+  },
+  "42608": {
+   "sha256": "8dd0eca6cad35ea4fd15b12759197835d48118ddba5a79f743e64b4edf69e9b8",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/health-sciences/nursing/lvn-30-unit-option-coa/"
+  },
+  "42844": {
+   "sha256": "14752399c298992c02f716ad9ce468f300dac25762b06d9082acad7170071528",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/stem/computer-science/computer-science-ast/"
+  },
+  "42858": {
+   "sha256": "dc84a388b2daacbdc825b4e68708d6a1c975a0dcb1218d4c3b7acbe5cd3df682",
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/nursing/senior-health-tech-cert-completion/"
+  },
+  "43096": {
+   "sha256": "a3dfbc1b5e1f5da913c77f23ddd4bbff38e5a765f3d5de859c3677636dcca2ba",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/stem/chemistry/chemistry-ast/"
+  },
+  "43170": {
+   "sha256": "59d0194fe4d522c42a89dbb07dfd703da7ac942da04925818445d4458d285a95",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/business/business-administration/business-fundamentals-coa/"
+  },
+  "43198": {
+   "sha256": "2129e82e72dc784347f89d2de2b93152f84ee55baef4ed87c9a671f2fbc6911f",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/business/accounting/bookkeeping-coa/"
+  },
+  "43199": {
+   "sha256": "e3cf57ca67479771f0f0f9a8b5ba6d90e1262116a138e2a456f75fee1ba79b34",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/automotive-technology/comprehensive-coa/"
+  },
+  "43200": {
+   "sha256": "8753e66ccd0fe6185c2a93b2e92bf7c5775da147d19d41bdd3688ef433c8da37",
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/ell/intro-english-multilingual-cert-completion/"
+  },
+  "43201": {
+   "sha256": "20a8b55b93f218f8b6fcc678e3c9d53549fd4b1da66b21b1779c5c0b288bb5f4",
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/computer-business-applications/computer-literacy1-cert-completion/"
+  },
+  "43587": {
+   "sha256": "c10da9c857b855220c65da3bdc011b535dc23be68684e84c8a52860b8eb84b32",
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/criminal-justice/security-guard-cert-completion/"
+  },
+  "43672": {
+   "sha256": "9485670d977e2ecbaf17e496f31934e2caa69b3fc9d40a8792b0ad8235311ff0",
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/computer-business-applications/computer-literacy2-cert-completion/"
+  },
+  "43823": {
+   "sha256": "937c34b45e850d4484b05e23a0c78fb15166e78013a145adb634236818036cde",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/automotive-technology/chassis-specialist-coa/"
+  },
+  "43954": {
+   "sha256": "af7337892a42d4a7d1ff3c7f0dc41f0c3cb2a0b431b01429ba44d2ccd7b52ada",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/sociology/gender-studies-coa/"
+  },
+  "44034": {
+   "sha256": "aafc757b0e338c5cc62355c2302e6b02324dcf3e810b4eef59a013a111efeb6c",
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/mathematics/support-for-calculus-cert-of-comp/"
+  },
+  "44047": {
+   "sha256": "75554fb224b6b1ddedf4ac45861511a70b5cb57881300f9ee07d5feb9ed21382",
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/nursing/certified-nurse-assistant-cert-of-completion/"
+  },
+  "44209": {
+   "sha256": "e2144cca8ae2db093f701a7651724084e08743484e0ca2d6a1502654087c6d85",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/language-communications/communication-studies/communication-studies-aat/"
+  },
+  "44255": {
+   "sha256": "398fc201b6442a630a62fd513543468e55f5b9f25f7728daef3eedcca5ebe3f0",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/automotive-technology/hvac-specialist-coa/"
+  },
+  "44256": {
+   "sha256": "937c34b45e850d4484b05e23a0c78fb15166e78013a145adb634236818036cde",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/automotive-technology/chassis-specialist-coa/"
+  },
+  "44257": {
+   "sha256": "4c527da1aba9409465122266165be22aee2399debe00b7bc3275400e97e52d26",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/automotive-technology/engine-perf-emission-specialist-as/"
+  },
+  "44258": {
+   "sha256": "4b3e24adfe2d5b7db5055bc2f85be102b99340d3b3e7b5afb16655169c45747b",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/automotive-technology/powertrain-specialist-coa/"
+  },
+  "44259": {
+   "sha256": "e6c5b7c6f3f5cb67d53dd5653d80ae7358c78b6a71bd8c25ef04a5cb2ad6b3d4",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/automotive-technology/smog-tech-specialist-coa/"
+  },
+  "44827": {
+   "sha256": "8ca91f0202ebcbe3e64ed76a310ae5d6770bf264a24fb05dd916084928be0b77",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/stem/engineering/engr-as/"
+  },
+  "44863": {
+   "sha256": "d762908b7af2df7a0d4c8b0838b193e204c894522d42879ca7ed2ccda2e57392",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/automotive-technology/engine-performance-specialist-coa/"
+  },
+  "44890": {
+   "sha256": "6f166a128d054570484de2634dc04e83f13c162da8143b7c530f7525fdbe237f",
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/criminal-justice/ocean-lifeguard-i-cert-comp/"
+  },
+  "45055": {
+   "sha256": "42f07292fa0d1084c1ab26e23ddcc8fcd146aba1ce54490deebede75799c6784",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/education/education-elementary-k-8/paraeducator-coa/"
+  },
+  "45056": {
+   "sha256": "3c834635b13407eee88d795d3ee87dde75e4b4b8ce5c95a776420a4c38b2bc7d",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/criminal-justice-police-academy/modern-police-as/"
+  },
+  "45308": {
+   "sha256": "6450a28db1fb754be1495fb4efb722023645e16b0c728ca7cebdd1d722ef6bc0",
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/mathematics/essentials-number-systems-arith-cert-comp/"
+  },
+  "45330": {
+   "sha256": "dbd1e5eb7f34e4a0e503d789acb7884c59450bff83e93ca4f988493d0bab5aa5",
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/mathematics/essentials-beg-alg-exponents-poly-cert-comp/"
+  },
+  "45331": {
+   "sha256": "c0d68d9c1c362d466a20dee31c59df25b8398b32875da4ee88e3ca15cbdbc732",
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/mathematics/essentials-beg-alg-lines-cert-comp/"
+  },
+  "45332": {
+   "sha256": "2426a32714b24e8b519304a4cbad63c723282c0919948ada02191e8ec471ac33",
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/mathematics/essentials-statistics-cert-comp/"
+  },
+  "45333": {
+   "sha256": "991388e93130fd252e85fad8c3bd798f8033020d854a94457b230b2bc21e3c05",
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/mathematics/essentials-intermediate-radical-rat-abs-values-cert-comp/"
+  },
+  "45334": {
+   "sha256": "cce6378b28cf49c4c6ec53a60eefbaac6a2ff1c2b8afc8fd72570ecf9cca6a65",
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/mathematics/essentials-intermediate-algebra-factoring-quad-cert-comp/"
+  },
+  "45335": {
+   "sha256": "8d9f79d738b01b6650c5ef6b5adca73dcc0513e2afff78df810f670e8b45cf09",
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/mathematics/essentials-intermediate-algebra-exponential-logs-cert-comp/"
+  },
+  "45345": {
+   "sha256": "e5740b0f59fd22e1179c1cc9e69a907c94b7be0c600f12fd01d9b8a6029bee7b",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/automotive-technology/hybrid-electric-veh-mainten-specialist-COA/"
+  },
+  "45461": {
+   "sha256": "e05d522061f97fa3527e55dbb6f2a0c7cc7aa6696ba3656d242768432c8fcc90",
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/mathematics/essentials-intermediate-functions-cert-comp/"
+  },
+  "46040": {
+   "sha256": "ad990243331b1d4d5e1b57e3618a68db07db6b76703648bdb5afd0aa08da6c3c",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/stem/chemistry/chemistry-coa/"
+  },
+  "46131": {
+   "sha256": "460d3f3af78aea9282ea740d8241510b319eac96e653703a681ee1807dc969f0",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/economics/environmental-studies-policy-aa/"
+  },
+  "46426": {
+   "sha256": "c2ef770286549583c266eec55baae1ce3f7487c7364465f828fc08640666073c",
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/criminal-justice/law-enforcement-option-nc/"
+  },
+  "46427": {
+   "sha256": "f36aa2cbf302017ae1f3ff6ccfff4e7003e7dadeffa0951906327c96cf57b441",
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/business/small-business-management-nc/"
+  },
+  "46485": {
+   "sha256": "b63388cfe493e3f94980b52a3898452ba17c9832d460b41ed7048abea1ac050c",
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/cosmetology/esthetician-nc/"
+  },
+  "46486": {
+   "sha256": "6954c8b8476ec38c4cefb96d1b4eec91fa41a6acccec96ca3c28dcb81c6eb278",
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/cosmetology/cosmetology-nc/"
+  },
+  "46547": {
+   "sha256": "e4f8e573c52ed66ffd3fdf8853f78638e31fca88feb93a531ba39c5c51694150",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/stem/mathematics/mathematics-ast/"
+  },
+  "46548": {
+   "sha256": "7563a80876f67d3bea5b1b8d2407dba96af4faadfc126b75d4ad02b8a16c1fd6",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/stem/physics/physics-ast/"
+  }
+ },
+ "run": "46824492895"
+}
