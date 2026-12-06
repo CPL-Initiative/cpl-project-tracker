@@ -10,6 +10,7 @@
     title, the six long names equal to the handbook's keys; CPHT and HLMS kept; PHTC and HSEC not common codes;
   - CCSF's PHTC to PHMT is one INSERT-only row under its own cohort;
   - the TRVL hold's hunt row, and item 3: 61 assigned codes nothing uses hidden from the exhibit pick list.
+  - run() widens the pick list only for the Dec 4 and Dec 5 files as filed (COBIx on #4264).
 Run: python3 tests/csr_subjects_audit_s776_test.py
 """
 import csv
@@ -142,6 +143,13 @@ check("CCSF's PHTC to PHMT is one INSERT-only row under its own cohort",
       and '"common_code":"PHMT"' in sql and "subjects-s776-csr-audit@bot" in sql
       and "on conflict (course_id, field) do nothing" in sql and "update " not in sql.lower().split("insert")[1])
 check("PHMT is Pharmacy Technology's code", by_code.get("PHMT") == "Pharmacy Technology")
+
+# a new filing handed to run(rows=...) gets today's pick list; only the Dec 4 and Dec 5 files read from disk are widened
+new_pick = L.run_pick(rows=[{"title": "x"}])
+check("run(rows=...) checks a new filing against today's list: no retired or hidden code",
+      "DTTC" not in new_pick and "FLMT" not in new_pick and "DIET" in new_pick and new_pick == L.pick_list())
+check("run() widens only for the Dec 4 and Dec 5 files as filed", L.run_pick() == L.pick_list(former=True, hidden=True))
+check("run() keeps a pick list it is given", L.run_pick(rows=[], pick={"ABCD"}) == {"ABCD"})
 
 fail = results.count(False)
 print("\n%d/%d checks passed" % (len(results) - fail, len(results)))
