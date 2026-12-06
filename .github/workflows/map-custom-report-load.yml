@@ -12,6 +12,13 @@ name: MAP Custom Report load (staging)
 # map_ace_catalog_cr_load(), with the service key. Until that migration is
 # applied the step says so and the run still passes.
 #
+# After the promotion it also keeps the two reports the dash tables read (dash
+# source fix 2, Sam 2026-12-06), from the same pull, through
+# kb/_sync_map_dash_reports.py: Credit Distribution -> map_credit_distribution_daily,
+# Student Aggregated Values -> map_student_aggregated_values (gated promotion), and
+# map_dash_student_totals_daily, then logs them against the MAP dashboard feed.
+# A missing table or a refusal there is logged and skipped; it never fails the run.
+#
 # It loads staging, then asks Postgres to PROMOTE staging to live through
 # map_promote_custom_reports() — gated, in ONE transaction.
 #

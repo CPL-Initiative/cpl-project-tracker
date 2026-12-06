@@ -22,6 +22,18 @@ Failure modes this file guards:
    tree before any test, and the fast job hands its readers to the selection when the build moves it.
 4. A FAILED RUN GOES UNSEEN. Pinned: workflow-failure-watch.yml lists the workflow by its name.
 5. PAGES SERVES A STALE COPY. Pinned: pages.yml redeploys on the workflow's completion, from main's tip.
+6. A COMMONS FILE WAITS FOR THE NEXT MERGE (COBIx's seven-PR note, item 1, 2026-12-06). Pinned: a daily cron, every
+   day; a run when the Daily CPL Dashboard, MID outcomes compare and CER procedures complete on main; every builder
+   in rebuild(), in order (the Subjects pair, the Exhibits group, the data, the hunt rows, the Commons status, the
+   Priority List), with the receipts they read; an Exhibits failure puts the whole group back and the data still
+   lands, run here in scratch repos; the Commons status is rebuilt with --out and --if-changed, so the history is
+   never committed and a quiet tree commits nothing. No loop: none of the listened-to workflows listens to this one.
+7. THE SIGN-IN COUNT IS TYPED IN. Pinned: commons_front.js reads the curriculum systems behind a sign-in from
+   commons_data.json's cor_needed blocked group (access "sign_in"), run here on a fixture, and no line says the
+   count is written by hand.
+8. THE SUNDAY CENSUS IS LATE OR DROPPED. Pinned: course-outline-census.yml keeps its Sunday cron, adds Monday and
+   Tuesday catch-ups, and its gate stands a scheduled run down when a full census on main succeeded or is running
+   since Sunday 00:00 UTC; the gate's script runs here with a stand-in gh.
 
 Run from repo root: python3 tests/commons_data_main_built_test.py
 """
@@ -86,11 +98,28 @@ on = doc.get("on", doc.get(True)) or {}
 check("runs on a push to main and on no other branch, with no path filter",
       isinstance(on.get("push"), dict) and on["push"].get("branches") == ["main"] and set(on["push"]) == {"branches"},
       on.get("push"))
-check("never runs on a pull request, a merge group or a schedule",
-      not any(k in on for k in ("pull_request", "pull_request_target", "merge_group", "schedule")), list(on))
-check("can be dispatched, and runs again when a Harvest gap census run completes",
-      "workflow_dispatch" in on and (on.get("workflow_run") or {}).get("workflows") == ["Harvest gap census"]
-      and (on.get("workflow_run") or {}).get("types") == ["completed"], on.get("workflow_run"))
+check("never runs on a pull request or a merge group",
+      not any(k in on for k in ("pull_request", "pull_request_target", "merge_group")), list(on))
+crons = [str(c.get("cron", "")) for c in (on.get("schedule") or [])]
+check("runs once a day, every day, weekends too (COBIx, item 1)",
+      len(crons) == 1 and len(crons[0].split()) == 5 and crons[0].split()[2:] == ["*", "*", "*"], crons)
+wr = on.get("workflow_run") or {}
+check("can be dispatched, and runs again when a census, the dashboard, MID outcomes compare or the CER procedures "
+      "completes on main",
+      "workflow_dispatch" in on and set(wr.get("workflows") or []) >= {
+          "Harvest gap census", "Daily CPL Dashboard", "MID outcomes compare (read-only)", "CER procedures"}
+      and wr.get("types") == ["completed"] and wr.get("branches") == ["main"], wr)
+# The names it listens to are real workflow names, and none of them listens to this one (no loop).
+names = {}
+for f in sorted(os.listdir(WF)):
+    if f.endswith((".yml", ".yaml")):
+        y = yaml.safe_load(read(os.path.join(WF, f))) or {}
+        names[y.get("name")] = y
+missing = [n for n in wr.get("workflows") or [] if n not in names]
+check("every workflow it listens to exists under that name", not missing, missing)
+loops = [n for n in wr.get("workflows") or [] if n in names and "Commons data on main" in
+         (((names[n].get("on", names[n].get(True)) or {}).get("workflow_run") or {}).get("workflows") or [])]
+check("no workflow it listens to listens to it (no loop)", not loops, loops)
 conc = doc.get("concurrency") or {}
 check("holds its own concurrency group, runs queue (cancel-in-progress false)",
       conc.get("group") == "commons-data-main" and conc.get("cancel-in-progress") is False, conc)
@@ -116,16 +145,53 @@ check("never rebases: a lost push resets to the new main and rebuilds there",
       and script.find("git reset -q --hard origin/main") < script.rfind("rebuild"))
 check("pushes HEAD to main in a five-attempt loop", "for i in 1 2 3 4 5; do" in script
       and "git push origin HEAD:main && exit 0" in script)
+EXHIBIT_FILES = ["kb/exhibits_review.json", "kb/exhibits_review_courses.json", "kb/exhibits_review_subjects.json",
+                 "kb/exhibits_adoption.json", "kb/it_ai_credential_catalog.json",
+                 "kb/reference/issuer_review_groups.json", "kb/exhibit_cert_links.json",
+                 "kb/exhibit_side_by_side.json", "kb/side_by_side.json"]
+# The Exhibits add is written out path by path so tests/pages_allowlist.test.js can check each is decided.
 adds = re.findall(r"git add[^\n]*", script)
-check("stages the two paths, the hunt rows and the Priority List, and nothing else",
-      sorted(adds) == ["git add -A kb/status/commons_data_programs", "git add kb/status/collect_hunts.json",
-                       "git add kb/status/commons_data.json", "git add kb/status/priority_items.json"], adds)
+check("stages the Commons files the cards read, and nothing else",
+      sorted(adds) == sorted(["git add -A kb/status/commons_data_programs", "git add kb/status/collect_hunts.json",
+                              "git add kb/status/commons_data.json", "git add kb/status/priority_items.json",
+                              "git add kb/status/local_subject_titles.json", "git add kb/status/held_subject_codes.json",
+                              "git add " + " ".join(EXHIBIT_FILES), "git add kb/status/commons.json"]), adds)
+ex = re.search(r'EXHIBITS="([^"]*)"', script)
+check("the Exhibits group stages its review files, the credential catalog, the cert links and the side by side",
+      ex is not None and ex.group(1).split() == EXHIBIT_FILES, ex and ex.group(1))
+order = ["python3 kb/_build_local_subject_titles.py --if-changed", "python3 kb/_held_subject_codes.py --if-changed",
+         "if exhibits; then", "python3 kb/_build_commons_data_status.py --quiet", "python3 kb/_collect_hunts.py ||",
+         "python3 kb/_build_commons_status.py --out kb/status/commons.json --if-changed --quiet",
+         "node scripts/build_priority_items.js"]
+rb = script[script.find("rebuild() {"):]
+at = [rb.find(x) for x in order]
+check("rebuild() runs every builder, in order: the Subjects pair, the Exhibits group, the data, the hunt rows, the "
+      "Commons status, the Priority List", all(i >= 0 for i in at) and at == sorted(at), list(zip(order, at)))
+exf = script[script.find("exhibits() {"):script.find("rebuild() {")]
+group = ["python3 kb/_build_exhibits_review.py --live --quiet", "python3 kb/_build_it_ai_credential_catalog.py",
+         "python3 kb/_build_exhibit_cert_links.py", "python3 kb/_build_side_by_side.py"]
+gat = [exf.find(x) for x in group]
+check("the Exhibits group: the review queue (--live, exit 3 allowed), the catalog, the cert links, then the side by "
+      "side that reads them", all(i >= 0 for i in gat) and gat == sorted(gat) and '[ "$rc" = 3 ]' in exf, gat)
+check("an Exhibits failure puts the whole group back as main holds it", "git checkout -- $EXHIBITS" in script)
+check("the Commons status is built with --out (the history stays as committed) and --if-changed",
+      "--out kb/status/commons.json --if-changed" in script and "commons_history" not in " ".join(adds))
+check("the MAP dashboard scrape is never run or dispatched here",
+      not re.search(r"scrape|gh workflow run|excel_to_dashboard|bash scripts/daily_build\.sh|scrape_",
+                    "\n".join(ln for ln in script.splitlines() if not ln.lstrip().startswith("#"))), None)
 check("builds the Collect hunt rows after the data and before the Priority List reads them (Sam, 2026-12-03)",
       script.find("python3 kb/_build_commons_data_status.py --quiet") < script.find("python3 kb/_collect_hunts.py ||")
       < script.find("node scripts/build_priority_items.js")
       and "python3 kb/_collect_hunts.py --check" in script)
-check("takes the course-outcome load receipts the hunt builder reads, and no other receipt",
-      "/kb/receipts/course_outcomes_*.json" in str(w.get("sparse-checkout", "")), w)
+sparse = [ln.strip() for ln in str(w.get("sparse-checkout", "")).splitlines() if ln.strip()]
+check("takes the receipts its builders read, and no other receipt: the course-outcome loads (hunt rows), the "
+      "credit-recommendation decisions (Commons status) and the two re-codes (the Subjects builders)",
+      sorted(x for x in sparse if x.startswith("/kb/receipts/")) == sorted([
+          "/kb/receipts/course_outcomes_*.json", "/kb/receipts/cr_reference_decisions_*.json",
+          "/kb/receipts/minted_codes_s749.json", "/kb/receipts/csr_subjects_audit_s776.json"]), sparse)
+_sd = read(os.path.join(REPO, "kb", "subject_decisions.py"))
+check("the re-code receipts it takes are the ones kb/subject_decisions.py reads",
+      '"minted_codes_s749.json"' in _sd and '"csr_subjects_audit_s776.json"' in _sd)
 check("writes the Priority List from the page's code after the data, with Node set up first (COBIx, 2026-12-02)",
       "node scripts/build_priority_items.js" in script
       and script.find("node scripts/build_priority_items.js") > script.find("python3 kb/_build_commons_data_status.py --quiet")
@@ -135,8 +201,9 @@ check("asks the builder's --check first (written_at aside), so a quiet merge com
       "python3 kb/_build_commons_data_status.py --check --quiet" in script and "git diff --cached --quiet" in script)
 check("commits as github-actions[bot] with the run in the message",
       'user.name "github-actions[bot]"' in script and "Commons data rebuilt on main (run ${{ github.run_id }})" in script)
-check("holds while a census run on main is filing (it builds these files itself)",
-      "--workflow harvest-gap-census.yml --branch main" in script and "census_busy" in script)
+check("holds while a census, a dashboard or a CER procedures run on main is building these files",
+      "for wf in harvest-gap-census.yml daily-dashboard.yml cer-procedures.yml; do" in script
+      and '--workflow "$wf" --branch main' in script and "census_busy" in script)
 
 STUB = r'''import json, pathlib, sys, time
 r = pathlib.Path(__file__).resolve().parents[1]
@@ -177,6 +244,52 @@ out.write_text(text)
 '''
 
 
+# Stand-ins for the other Commons builders. A "src" builder's files follow the merged tree, so a merge moves them; a
+# fixed one writes the same bytes each run. FAIL names an environment variable that makes the stand-in fail.
+def stand_in(outs, src=False, fail=None):
+    return r'''import json, os, pathlib, sys
+r = pathlib.Path(__file__).resolve().parents[1]
+if %r and os.environ.get(%r):
+    sys.exit(1)
+body = json.dumps({"src": sorted(p.stem for p in (r / "src").glob("*.txt"))} if %r else {"fixed": 1}, sort_keys=True) + "\n"
+for rel in %r:
+    p = r / rel
+    p.parent.mkdir(parents=True, exist_ok=True)
+    if not p.exists() or p.read_text() != body:
+        p.write_text(body)
+''' % (fail, fail, src, outs)
+
+
+# A stand-in for kb/_build_commons_status.py: the status follows the Commons data; --out writes no history, and
+# --if-changed leaves a file whose only change would be written_at.
+STATUS = r'''import json, pathlib, sys, time
+r = pathlib.Path(__file__).resolve().parents[1]
+a = sys.argv
+out = pathlib.Path(a[a.index("--out") + 1]) if "--out" in a else r / "kb" / "status" / "commons.json"
+d = json.loads((r / "kb" / "status" / "commons_data.json").read_text())
+data = {"rows": d["colleges"], "written_at": str(time.time_ns())}
+old = json.loads(out.read_text()) if out.exists() else None
+if not ("--if-changed" in a and old is not None and {k: v for k, v in old.items() if k != "written_at"} == {"rows": d["colleges"]}):
+    out.write_text(json.dumps(data, sort_keys=True) + "\n")
+if "--out" not in a:
+    (r / "kb" / "status" / "commons_history.json").write_text(json.dumps({"stamped": data["written_at"]}) + "\n")
+'''
+
+STAND_INS = {
+    "kb/_build_local_subject_titles.py": stand_in(["kb/status/local_subject_titles.json"], src=True),
+    "kb/_held_subject_codes.py": stand_in(["kb/status/held_subject_codes.json"]),
+    "kb/_build_exhibits_review.py": stand_in(["kb/exhibits_review.json", "kb/exhibits_review_courses.json",
+                                              "kb/exhibits_review_subjects.json", "kb/exhibits_adoption.json"], src=True),
+    "kb/_build_it_ai_credential_catalog.py": stand_in(["kb/it_ai_credential_catalog.json",
+                                                       "kb/reference/issuer_review_groups.json"]),
+    "kb/_build_exhibit_cert_links.py": stand_in(["kb/exhibit_cert_links.json"]),
+    "kb/_build_side_by_side.py": stand_in(["kb/exhibit_side_by_side.json", "kb/side_by_side.json"], fail="SBS_FAIL"),
+    "kb/_build_commons_status.py": STATUS,
+}
+SEED_ORDER = ["kb/_build_local_subject_titles.py", "kb/_held_subject_codes.py", "kb/_build_exhibits_review.py",
+              "kb/_build_it_ai_credential_catalog.py", "kb/_build_exhibit_cert_links.py", "kb/_build_side_by_side.py"]
+
+
 def scratch():
     d = tempfile.mkdtemp(prefix="commons_data_job_")
     remote = os.path.join(d, "remote.git")
@@ -186,9 +299,15 @@ def scratch():
     ident(seed)
     write(seed, "kb/_build_commons_data_status.py", STUB)
     write(seed, "kb/_collect_hunts.py", HUNTS)
+    for rel, body in STAND_INS.items():
+        write(seed, rel, body)
     write(seed, "src/a.txt", "a1\n")
+    for rel in SEED_ORDER:
+        subprocess.run([sys.executable, rel], cwd=seed, check=True)
     subprocess.run([sys.executable, "kb/_build_commons_data_status.py"], cwd=seed, check=True)
     subprocess.run([sys.executable, "kb/_collect_hunts.py"], cwd=seed, check=True)
+    subprocess.run([sys.executable, "kb/_build_commons_status.py", "--out", "kb/status/commons.json"], cwd=seed,
+                   check=True)
     subprocess.run([sys.executable, "-c", PRIORITY], cwd=seed, check=True)
     git(seed, "add", "-A")
     git(seed, "commit", "-qm", "seed")
@@ -219,11 +338,11 @@ d = json.loads((r / "kb" / "status" / "commons_data.json").read_text())
 '''
 
 
-def run_step(runner, busy=0):
+def run_step(runner, busy=0, **env_extra):
     body = script.replace("${{ github.run_id }}", "1")
     sh = "sleep() { :; }\npython3() { %s \"$@\"; }\nnode() { %s -c %s; }\ngh() { echo %d; }\n%s" % (
         sys.executable, sys.executable, shlex.quote(PRIORITY), busy, body)
-    env = dict(os.environ, GITHUB_REPOSITORY="example/repo")
+    env = dict(os.environ, GITHUB_REPOSITORY="example/repo", **env_extra)
     return subprocess.run(["bash", "-c", sh], cwd=runner, capture_output=True, text=True, env=env)
 
 
@@ -260,11 +379,16 @@ if shutil.which("git") and script:
     git(runner, "pull", "-q", "origin", "main")
     before = count(remote)
     r = run_step(runner)
-    check("job (b): a moved tree pushes one commit with the rebuilt file, its new sidecar and the Priority List, and only those",
+    check("job (b): a moved tree pushes one commit with every Commons file it moved, and only those",
           r.returncode == 0 and count(remote) == before + 1
           and (main_json(remote) or {}).get("colleges") == ["a", "b"]
-          and last_files(remote) == ["kb/status/collect_hunts.json", "kb/status/commons_data.json",
-                                     "kb/status/commons_data_programs/b.json", "kb/status/priority_items.json"]
+          and last_files(remote) == ["kb/exhibits_adoption.json", "kb/exhibits_review.json",
+                                     "kb/exhibits_review_courses.json", "kb/exhibits_review_subjects.json",
+                                     "kb/status/collect_hunts.json", "kb/status/commons.json",
+                                     "kb/status/commons_data.json", "kb/status/commons_data_programs/b.json",
+                                     "kb/status/local_subject_titles.json", "kb/status/priority_items.json"]
+          and (main_json(remote, "kb/status/commons.json") or {}).get("rows") == ["a", "b"]
+          and (main_json(remote, "kb/status/local_subject_titles.json") or {}).get("src") == ["a", "b"]
           and (main_json(remote, "kb/status/collect_hunts.json") or {}).get("rows") == ["a", "b"]
           and (main_json(remote, "kb/status/priority_items.json") or {}).get("items") == ["a", "b"],
           (last_files(remote), r.stdout[-300:] + r.stderr[-300:]))
@@ -292,6 +416,18 @@ if shutil.which("git") and script:
     check("job (d): a commit of the data by another writer is rebuilt over from main's tree, never kept or forced",
           r.returncode == 0 and (main_json(remote) or {}).get("colleges") == ["a", "b", "c"]
           and not main_has(remote, "kb/status/commons_data_programs/zz.json"), r.stdout[-400:] + r.stderr[-400:])
+    shutil.rmtree(d)
+
+    # (f) the Exhibits group fails: every one of its files stays as main holds it, and the Commons data still lands
+    d, remote, runner, other = scratch()
+    land(other, {"src/b.txt": "b1\n"}, "a merge")
+    git(runner, "pull", "-q", "origin", "main")
+    r = run_step(runner, SBS_FAIL="1")
+    check("job (f): an Exhibits failure warns, keeps the whole group as main holds it, and still lands the data",
+          r.returncode == 0 and "::warning title=Exhibits files not rebuilt" in r.stdout
+          and (main_json(remote) or {}).get("colleges") == ["a", "b"]
+          and (main_json(remote, "kb/exhibits_review.json") or {}).get("src") == ["a"]
+          and "kb/exhibits_review.json" not in last_files(remote), (last_files(remote), r.stdout[-400:]))
     shutil.rmtree(d)
 
     # (e) a census run on main is filing: the job leaves the files to it
@@ -470,6 +606,66 @@ check("no js-tests.yml step commits or pushes the Commons data", not pushes, pus
 mine = [s for s in lints if "tests/commons_data_main_built_test.py" in str(s.get("run", ""))]
 check("this test runs in the lints job on one named shard",
       len(mine) == 1 and re.fullmatch(r"matrix\.shard == \d", str(mine[0].get("if", ""))), mine)
+
+# ── 7. The sign-in count is read from data ──────────────────────────────────
+front = read(os.path.join(REPO, "commons_front.js"))
+check("commons_front.js no longer types the sign-in count in",
+      "written by hand" not in front and "CourseLeaf CIM behind sign-ins (Pasadena)" not in front
+      and 'metric: "1 college (Pasadena' not in front)
+check("the signin job and the Interconnectivity card read the census's sign-in rows (corCounts signin)",
+      'r.access === "sign_in"' in front and "var SI = Cl.cor && Cl.cor.signin;" in front
+      and "n: SI.length" in front and "((M.colleges || {}).cor || {}).signin" in front)
+cc = re.search(r"\n  function corCounts\(D\) \{.*?\n  \}\n", front, re.S)
+sw = re.search(r"\n  function signinWords\(rows\) \{.*?\n  \}\n", front, re.S)
+FIXTURE = {"cor_needed": {"groups": [{"id": "none_found", "count": 1, "colleges": []},
+                                     {"id": "blocked", "count": 3, "courses": 9, "colleges": [
+                                         {"college": "A College", "system": "CourseLeaf CIM", "access": "sign_in"},
+                                         {"college": "B College", "system": "CurricUNET", "access": "refused"},
+                                         {"college": "C College", "system": "CurrIQunet", "access": "sign_in"}]}]}}
+if cc and sw and shutil.which("node"):
+    js = cc.group(0) + sw.group(0) + "var c = corCounts(%s); console.log(JSON.stringify([c.signin.length, signinWords(c.signin)]));" % json.dumps(FIXTURE)
+    o = subprocess.run(["node", "-e", js], capture_output=True, text=True)
+    got = json.loads(o.stdout) if o.returncode == 0 and o.stdout.strip() else None
+    check("on a fixture, the sign-in rows are the blocked group's sign_in rows, in the census's order",
+          got == [2, "A College, CourseLeaf CIM; C College, CurrIQunet"], (got, o.stderr[-300:]))
+else:
+    check("corCounts and signinWords were found, and node is on PATH", False)
+
+# ── 8. The weekly census catches up ──────────────────────────────────────────
+census = yaml.safe_load(read(os.path.join(WF, "course-outline-census.yml")))
+con = census.get("on", census.get(True)) or {}
+ccrons = [str(c.get("cron", "")) for c in (con.get("schedule") or [])]
+check("the census keeps its Sunday cron and adds Monday and Tuesday catch-ups",
+      "13 10 * * 0" in ccrons and any(c.split()[4] in ("1,2", "1-2") for c in ccrons if c != "13 10 * * 0"), ccrons)
+gate = (census.get("jobs") or {}).get("gate") or {}
+gscript = str(next((s_.get("run") for s_ in gate.get("steps") or [] if s_.get("id") == "diff"), ""))
+check("its gate may read runs and passes the token to gh",
+      (gate.get("permissions") or {}).get("actions") == "read"
+      and "github.token" in str(next((s_.get("env") for s_ in gate.get("steps") or [] if s_.get("id") == "diff"), "")))
+
+
+def gate_run(event, gh_out):
+    body = gscript.replace("${{ github.event_name }}", event).replace("${{ github.run_id }}", "7")
+    out = tempfile.mkstemp(prefix="census_gate_")[1]
+    sh = "gh() { echo %s; }\ngit() { return 1; }\n%s" % (gh_out, body)
+    r = subprocess.run(["bash", "-c", sh], capture_output=True, text=True,
+                       env=dict(os.environ, GITHUB_OUTPUT=out, GITHUB_REPOSITORY="example/repo"))
+    go = read(out).strip()
+    os.unlink(out)
+    return go, r
+
+
+go, r = gate_run("schedule", 1)
+check("a scheduled run stands down when a full census on main already ran or is running this week",
+      go == "go=0", (go, r.stdout[-200:], r.stderr[-200:]))
+go, r = gate_run("schedule", 0)
+check("a scheduled run goes when none has this week", go == "go=1", (go, r.stderr[-200:]))
+go, r = gate_run("workflow_dispatch", 1)
+check("a dispatched run always goes (it is how a person asks for one)", go == "go=1", (go, r.stderr[-200:]))
+check("the gate counts this week's scheduled or dispatched runs on main, less itself, that succeeded or are running",
+      '--workflow course-outline-census.yml --branch main' in gscript and 'date -u +%w' in gscript
+      and '.databaseId != ${{ github.run_id }}' in gscript and '.status != \\"completed\\" or .conclusion == \\"success\\"' in gscript,
+      gscript[:300])
 
 # ── 4. The failure watch ─────────────────────────────────────────────────────
 watch = yaml.safe_load(read(os.path.join(WF, "workflow-failure-watch.yml")))

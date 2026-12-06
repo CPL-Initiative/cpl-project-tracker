@@ -22,6 +22,13 @@ The Dec 5 file (the loader's CSV_PATH):
     Advanced, COMP to ITIS, with its before-image;
   - a Dec 5 Sam row yields to a person's save after 2026-12-05T16:24Z and overrides one before it; a Dec 4 Sam
     row keeps the Dec 4 cutoff; an accepted guess never overwrites a person's save of any date.
+The Dec 6 corrections filing (Sam, 7:33 AM PT, "ok as built"):
+  - the guard reads the effective subject (the stored subj_override, else the Catalog's): an update, an insert, a
+    pin insert, already, and a skip of any other value; inserts carry a null before-image and the undo deletes them;
+  - a save over the declared 166 rows is refused before any write;
+  - against the live state run 47673513709's preview receipt records (with the Catalog subjects in
+    tests/fixtures/exhibit_corrections_catalog_2026-12-06.json): 24 updates, 56 inserts, 3 pin inserts,
+    1 already, 0 skipped, 83 titles, 166 rows; the save and its undo round-trip exactly.
 Run from the repo root: python3 tests/exhibit_common_subjects_load_test.py
 """
 import copy
@@ -556,20 +563,24 @@ def corr_live(rows):
     return out
 
 
-curC = FakeCuration(corr_live(CR) + [row("Unrelated", "discipline_override", "X", PERSON2, "2026-10-01T00:00:00+00:00")])
+# The synthetic state: every title stored at current_code. Its save covers 83 of the 84 titles (166 rows, the
+# declared ceiling); all 84 (168 rows) is refused below.
+CRS = CR[:83]
+curC = FakeCuration(corr_live(CRS) + [row("Unrelated", "discipline_override", "X", PERSON2, "2026-10-01T00:00:00+00:00")])
 originalC = copy.deepcopy(curC.rows)
 with tempfile.TemporaryDirectory() as tmp:
     linesC = []
-    rp = L.run_corrections("preview", cur=curC, out_dir=tmp, out=linesC.append)
-    check("the preview against the filing's live state: 84 updates, 168 rows, 0 skipped",
-          rp["planned"] == 84 and rp["rows"] == 168 and not rp["plan"]["skipped"], linesC[:1])
+    rp = L.run_corrections("preview", cur=curC, rows=CRS, catalog={}, out_dir=tmp, out=linesC.append)
+    check("the preview against a stored current_code for each title: 83 updates, 166 rows, 0 skipped",
+          rp["planned"] == 83 and rp["rows"] == 166 and not rp["plan"]["skipped"], linesC[:1])
     check("the preview writes nothing", curC.rows == originalC and not [c for c in curC.calls if c[0] != "subjects"])
     pv = json.load(open(rp["report"], encoding="utf-8"))
     check("the preview file names the cohort, the filing and the receipt it corrects, and holds no person's address",
           pv["cohort"] == L.CORR_COHORT and pv["filing"] == L.CORR_FILING
           and pv["corrects"] == "saved_2026-12-06T14-47-52Z.json" and PERSON2 not in json.dumps(pv))
-    check("the printed preview reads 84 updates, 168 rows, 0 skipped",
-          "84 update(s), 168 row(s) (168 update, 0 insert" in linesC[0] and "0 skipped" in linesC[0], linesC[0])
+    check("the printed preview reads 83 updates, 0 inserts, 166 rows, 0 skipped",
+          "83 update(s), 0 insert(s), 0 pin insert(s), 0 already, 0 skipped; 83 title(s) written, 166 row(s)"
+          in linesC[0], linesC[0])
 rows_written = [r for o in rp["plan"]["ops"] for r in o["rows"]]
 check("only subj_override and subj_source, under the corrections cohort, with Sam's words",
       {r["field"] for r in rows_written} == set(L.FIELDS) and all(r["reviewer_email"] == L.CORR_COHORT for r in rows_written)
@@ -580,27 +591,50 @@ check("each subj_override written is the row's new_code, every one a guarded upd
       all(r["value"] == next(c["new_code"] for c in CR if L.KEY_PREFIX + c["title"] == r["course_id"])
           for r in rows_written if r["field"] == "subj_override")
       and all(r["action"] == "update" for r in rows_written))
+with tempfile.TemporaryDirectory() as tmp:
+    cur84 = FakeCuration(corr_live(CR))
+    msg84 = _refuses(lambda: L.run_corrections("on", cur=cur84, catalog={}, storage=FakeStorage(), out_dir=tmp,
+                                               out=lambda *_: None))
+    check("a save of more rows than the declared 166 is refused, writing nothing and filing no receipt",
+          L.CORR_MAX_ROWS == 166 and "168 rows" in msg84 and "166" in msg84 and not os.listdir(tmp)
+          and not [c for c in cur84.calls if c[0] in ("insert", "patch", "delete")], msg84)
 
-# The guard: a title whose live value moved is skipped and listed, a title with no live row is skipped (no insert),
-# a title already at its new code is skipped, and no different code is ever written.
-moved, gone, done = CR[3], CR[10], CR[20]
-liveG = [r for r in corr_live(CR) if not (r["course_id"] == L.KEY_PREFIX + gone["title"])]
+# The guard reads the effective subject: the stored subj_override, else the Catalog's. A stored value that is
+# neither code is skipped and listed; a title with no stored row takes an INSERT when the Catalog reads current_code
+# (a pin insert when it reads new_code, a skip when it reads anything else); a stored new_code is "already"; no
+# different code is ever written.
+moved, gone, done, pinned, odd = CR[3], CR[10], CR[20], CR[11], CR[12]
+liveG = [r for r in corr_live(CR) if r["course_id"] not in {L.KEY_PREFIX + x["title"] for x in (gone, pinned, odd)}]
 for r in liveG:
     if r["course_id"] == L.KEY_PREFIX + moved["title"] and r["field"] == "subj_override":
         r["value"] = "ZZZM"
     if r["course_id"] == L.KEY_PREFIX + done["title"] and r["field"] == "subj_override":
         r["value"] = done["new_code"]
 curG = FakeCuration(liveG)
-pG = L.corr_plan(CR, curG.subjects())
+catG = {gone["title"]: gone["current_code"], pinned["title"]: pinned["new_code"], odd["title"]: "ZZZC",
+        moved["title"]: moved["current_code"], done["title"]: done["current_code"]}
+pG = L.corr_plan(CR, curG.subjects(), catG)
 sk = {s["title"]: s for s in pG["skipped"]}
-check("the guard skips a row whose live value moved, listing title, expected and live",
-      moved["title"] in sk and sk[moved["title"]]["expected"] == moved["current_code"] and sk[moved["title"]]["live"] == "ZZZM")
-check("a title with no live subj_override row is a skip, never an insert",
-      gone["title"] in sk and sk[gone["title"]]["live"] is None
-      and not any(o["title"] == gone["title"] for o in pG["ops"]))
-check("a title already at its new code is skipped too (live differs from current_code)",
-      done["title"] in sk and sk[done["title"]]["live"] == done["new_code"])
-check("the guarded plan carries 81 updates, 162 rows", len(pG["ops"]) == 81 and sum(len(o["rows"]) for o in pG["ops"]) == 162)
+opsG = {o["title"]: o for o in pG["ops"]}
+check("a stored value that differs from both codes is skipped and listed (title, expected, live), whatever the "
+      "Catalog reads", moved["title"] in sk and sk[moved["title"]]["expected"] == moved["current_code"]
+      and sk[moved["title"]]["live"] == "ZZZM" and moved["title"] not in opsG)
+check("the insert path: no stored row and the Catalog reads current_code take an INSERT of both fields, before null",
+      opsG[gone["title"]]["action"] == "insert"
+      and [(r["field"], r["value"], r["action"], r["before"]) for r in opsG[gone["title"]]["rows"]]
+      == [("subj_override", gone["new_code"], "insert", None), ("subj_source", L.CORR_WORDS, "insert", None)]
+      and all(r["reviewer_email"] == L.CORR_COHORT for r in opsG[gone["title"]]["rows"]))
+check("the pin insert: no stored row and the Catalog already reads new_code take an INSERT, counted apart",
+      opsG[pinned["title"]]["action"] == "pin insert"
+      and [(r["value"], r["action"]) for r in opsG[pinned["title"]]["rows"]]
+      == [(pinned["new_code"], "insert"), (L.CORR_WORDS, "insert")])
+check("no stored row and a Catalog subject that is neither code is skipped, never written",
+      odd["title"] in sk and sk[odd["title"]]["live"] == "ZZZC" and odd["title"] not in opsG)
+check("a stored new_code is listed as already, not written and not skipped",
+      [a["title"] for a in pG["already"]] == [done["title"]] and done["title"] not in sk and done["title"] not in opsG)
+check("the guarded plan carries 79 updates, 1 insert, 1 pin insert, 1 already, 2 skipped: 81 titles, 162 rows",
+      L.corr_counts(CR, pG) == {"titles": 84, "update": 79, "insert": 1, "pin insert": 1, "planned": 0, "already": 1,
+                                "skipped": 2, "titles written": 81, "rows": 162}, L.corr_counts(CR, pG))
 with tempfile.TemporaryDirectory() as tmp:
     linesG = []
     L.corr_describe(CR, pG, "preview", out=linesG.append)
@@ -628,15 +662,15 @@ with tempfile.TemporaryDirectory() as tmp:
         curC.rows[(L.KEY_PREFIX + raced_title, "subj_override")]["value"] = "ZZZR"
         return got
     curC.subjects = racing_subjects
-    resC = L.run_corrections("on", cur=curC, storage=stC, run_id="6", out_dir=out_dir, index_path=index_dir,
-                             out=lambda *_: None)
+    resC = L.run_corrections("on", cur=curC, rows=CRS, catalog={}, storage=stC, run_id="6", out_dir=out_dir,
+                             index_path=index_dir, out=lambda *_: None)
     curC.subjects = real_subjects
     curC.patch = real_patch
     check("the receipt and the private before-addresses exist before the first write",
           orderC and orderC[0][0] and orderC[0][1] == 1, orderC)
-    check("the save writes 166 rows and holds out the raced title whole (its guard fails, no other code written, "
+    check("the save writes 164 rows and holds out the raced title whole (its guard fails, no other code written, "
           "and its subj_source is not written beside the unchanged code)",
-          resC["written"] == 166 and resC["raced"] == 2
+          resC["written"] == 164 and resC["raced"] == 2
           and curC.rows[(L.KEY_PREFIX + raced_title, "subj_override")]["value"] == "ZZZR"
           and curC.rows[(L.KEY_PREFIX + raced_title, "subj_source")] == originalC[(L.KEY_PREFIX + raced_title, "subj_source")])
     recC = json.load(open(resC["receipt"], encoding="utf-8"))
@@ -645,11 +679,12 @@ with tempfile.TemporaryDirectory() as tmp:
           and recC["corrects"] == "saved_2026-12-06T14-47-52Z.json" and "mode=undo" in recC["undo"])
     befores = [r["before"] for o in recC["ops"] for r in o["rows"]]
     check("the receipt keeps both fields' before-image for every row (value, reviewed_at, reviewer)",
-          len(befores) == 168 and all(b and "value" in b and b.get("reviewed_at") for b in befores)
+          len(befores) == 166 and all(b and "value" in b and b.get("reviewed_at") for b in befores)
           and all(b["reviewer_email"] == L.COHORT or (b["reviewer_label"] == "a reviewer" and b["reviewer_sha256"])
                   for b in befores))
     check("a person's address never reaches the public receipt; the private store holds it",
-          PERSON2 not in json.dumps(recC) and recC["private_before"]["rows"] == 158
+          PERSON2 not in json.dumps(recC) and recC["private_before"]["rows"]
+          == 2 * sum(1 for r in CRS if r["overwrites_person_save"] == "yes")
           and PERSON2 in "".join(v.decode() if isinstance(v, bytes) else str(v) for v in stC.objects.values()))
     for o in recC["ops"]:
         if o["title"] != raced_title:
@@ -665,13 +700,115 @@ with tempfile.TemporaryDirectory() as tmp:
     curC.rows[(L.KEY_PREFIX + kept, "subj_override")].update(value="ZZZP", reviewer_email=PERSON2)
     u = L.undo(curC, os.path.basename(resC["receipt"]), storage=stC, out_dir=out_dir, index_path=index_dir,
                out=lambda *_: None)
-    check("the undo restores 165 rows and holds out the one a person changed since",
-          u["restored"] == 165 and u["held"] == 1 and u["gone"] == 0, u)
+    check("the undo restores 163 rows and holds out the one a person changed since",
+          u["restored"] == 163 and u["held"] == 1 and u["gone"] == 0, u)
     diff = [k for k in originalC if curC.rows.get(k) != originalC[k]]
     check("the undo restores every before-image exactly: value, reviewer_email and reviewed_at",
           diff == [(L.KEY_PREFIX + kept, "subj_override")] and set(curC.rows) == set(originalC), diff[:3])
     uj = json.load(open(u["receipt"], encoding="utf-8"))
     check("the undo reads the cohort from the receipt", uj["cohort"] == L.CORR_COHORT)
+
+# ── the Dec 6 corrections against the live state the preview read (run 47673513709) ──
+# The committed preview receipt holds the 24 updated titles' before-images (both fields) and every skipped title's
+# stored value (59 with none, Microsoft Word 1 at BSOT, with its row). It does not hold the Catalog's subject for the
+# 59 titles with no stored row; tests/fixtures/exhibit_corrections_catalog_2026-12-06.json carries those, read from
+# credential_reference_data.js on main at the time of this change.
+FIX = json.load(open(os.path.join(ROOT, "tests", "fixtures", "exhibit_corrections_catalog_2026-12-06.json"),
+                     encoding="utf-8"))
+PREV = json.load(open(os.path.join(ROOT, FIX["receipt"]), encoding="utf-8"))
+check("the preview receipt is run 47673513709's: 24 updates, 60 skipped (59 with no stored row, Microsoft Word 1 at "
+      "BSOT)", PREV["run_id"] == "47673513709" and len(PREV["ops"]) == 24 and len(PREV["skipped"]) == 60
+      and sorted(s["title"] for s in PREV["skipped"] if s["live"] is None) == sorted(FIX["catalog_subjects"])
+      and [(s["title"], s["live"]) for s in PREV["skipped"] if s["live"] is not None] == [("Microsoft Word 1", "BSOT")])
+
+
+def receipt_live(prev):
+    """kb_curation as the preview read it, rebuilt from its receipt: the updated titles' before-rows, and each
+    skipped title's stored subj_override."""
+    out = []
+    for o in prev["ops"]:
+        for r in o["rows"]:
+            b = r["before"]
+            out.append(row(o["title"], r["field"], b["value"], b["reviewer_email"], b["reviewed_at"]))
+    for s in prev["skipped"]:
+        if s.get("live_row"):
+            b = s["live_row"]
+            out.append(row(s["title"], "subj_override", b["value"], b["reviewer_email"], b["reviewed_at"]))
+    return out
+
+
+LIVE_R = receipt_live(PREV)
+check("no person wrote any of the live rows the preview read (every before-image is a bot cohort's)",
+      all(r["reviewer_email"].endswith("@bot") for r in LIVE_R))
+curR = FakeCuration(LIVE_R)
+originalR = copy.deepcopy(curR.rows)
+CAT_R = dict(FIX["catalog_subjects"])
+with tempfile.TemporaryDirectory() as tmp:
+    linesR = []
+    pr = L.run_corrections("preview", cur=curR, catalog=CAT_R, out_dir=tmp, out=linesR.append)
+    cR = pr["counts"]
+    check("the preview reproduces 24 updates, 56 inserts, 3 pin inserts, 1 already, 0 skipped: 83 titles, 166 rows",
+          cR == {"titles": 84, "update": 24, "insert": 56, "pin insert": 3, "planned": 0, "already": 1, "skipped": 0,
+                 "titles written": 83, "rows": 166}, cR)
+    check("the printed summary names each category",
+          "24 update(s), 56 insert(s), 3 pin insert(s), 1 already, 0 skipped; 83 title(s) written, 166 row(s)"
+          in linesR[0], linesR[0])
+    check("the pin inserts are Financial Accounting, Managerial Accounting and Microsoft Excel 1",
+          sorted(o["title"] for o in pr["plan"]["ops"] if o["action"] == "pin insert")
+          == ["Financial Accounting", "Managerial Accounting", "Microsoft Excel 1"])
+    check("Microsoft Word 1 is already satisfied (stored BSOT) and not written",
+          [(a["title"], a["live"]) for a in pr["plan"]["already"]] == [("Microsoft Word 1", "BSOT")]
+          and "Microsoft Word 1" not in {o["title"] for o in pr["plan"]["ops"]})
+    check("the two refiled current_codes take inserts: General Electrician Certification: Solar (ENVS to ELEC) and "
+          "Office Keyboarding 1 (MUS to BSOT)",
+          {(o["title"], o["current_code"], o["code"], o["action"]) for o in pr["plan"]["ops"]
+           if o["title"] in ("General Electrician Certification: Solar", "Office Keyboarding 1")}
+          == {("General Electrician Certification: Solar", "ENVS", "ELEC", "insert"),
+              ("Office Keyboarding 1", "MUS", "BSOT", "insert")})
+    pvR = json.load(open(pr["report"], encoding="utf-8"))
+    check("the preview file carries the counts, the already list and the declared ceiling",
+          pvR["counts"] == cR and pvR["max_rows"] == 166 and len(pvR["already"]) == 1 and pvR["skipped"] == [])
+    check("the preview writes nothing", curR.rows == originalR and not curR.calls)
+
+with tempfile.TemporaryDirectory() as tmp:
+    out_dir, index_dir = os.path.join(tmp, "out"), os.path.join(tmp, "index")
+    firstR = []
+    for name in ("insert", "patch"):
+        real = getattr(curR, name)
+
+        def spy(*a, _real=real, _name=name):
+            if not firstR:
+                firstR.append((_name, any(n.startswith("saved_") for n in os.listdir(out_dir))))
+            return _real(*a)
+        setattr(curR, name, spy)
+    resR = L.run_corrections("on", cur=curR, catalog=CAT_R, storage=FakeStorage(), run_id="7", out_dir=out_dir,
+                             index_path=index_dir, out=lambda *_: None)
+    del curR.insert, curR.patch
+    check("the receipt is on disk before the first write", firstR and firstR[0][1], firstR)
+    check("the save writes all 166 rows, none raced", resR["written"] == 166 and resR["raced"] == 0, resR)
+    recR = json.load(open(resR["receipt"], encoding="utf-8"))
+    rowsR = [(o["action"], r) for o in recR["ops"] for r in o["rows"]]
+    check("the receipt's before-image is null for each of the 118 inserted rows and the prior row for each of the 48 "
+          "updated rows",
+          sum(1 for _, r in rowsR if r["action"] == "insert" and r["before"] is None) == 118
+          and sum(1 for _, r in rowsR if r["action"] == "update" and r["before"] and r["before"]["reviewer_email"]) == 48
+          and len(rowsR) == 166 and recR["private_before"] is None)
+    check("every title now reads its new_code with Sam's words, under the corrections cohort",
+          all(curR.rows[(L.KEY_PREFIX + c["title"], "subj_override")]["value"] == c["new_code"]
+              and curR.rows[(L.KEY_PREFIX + c["title"], "subj_source")]["value"] == L.CORR_WORDS
+              and curR.rows[(L.KEY_PREFIX + c["title"], "subj_override")]["reviewer_email"] == L.CORR_COHORT
+              for c in CR if c["title"] != "Microsoft Word 1")
+          and curR.rows[(L.KEY_PREFIX + "Microsoft Word 1", "subj_override")] == originalR[
+              (L.KEY_PREFIX + "Microsoft Word 1", "subj_override")])
+    uR = L.undo(curR, os.path.basename(resR["receipt"]), out_dir=out_dir, index_path=index_dir, out=lambda *_: None)
+    ujR = json.load(open(uR["receipt"], encoding="utf-8"))
+    how = {}
+    for r in ujR["restored"]:
+        how[r["how"]] = how.get(r["how"], 0) + 1
+    check("the undo deletes the 118 inserted rows and restores the 48 updated rows' before-images",
+          uR["restored"] == 166 and uR["held"] == 0 and how == {"deleted": 118, "before-image restored": 48}, how)
+    check("after the undo kb_curation is exactly as the preview read it", curR.rows == originalR,
+          [k for k in set(curR.rows) ^ set(originalR)][:3])
 
 check("the Dec 4 file still produces its own targets, unchanged",
       L.targets(L.read_csv(L.DEC4_CSV_PATH), PICK) == DEC4_BEFORE and len(DEC4_BEFORE["targets"]) == 247)

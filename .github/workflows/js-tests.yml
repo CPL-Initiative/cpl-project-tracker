@@ -493,6 +493,11 @@ jobs:
       - name: Commons hand-over against Postgres (the sign-in rule and the private store hold in the database)
         if: matrix.shard == 4
         run: python3 tests/commons_handover_sql_proof.py
+      # Dash source fix 2's tables against the same throwaway Postgres: reviewer-only, the gated promotion
+      # of Student Aggregated Values (a short pull refused, live untouched), upserts, and the feed join.
+      - name: Dash reports SQL against Postgres (reviewer-only, gated promotion, upsert, feed join)
+        if: matrix.shard == 4
+        run: python3 tests/map_dash_reports_sql_proof.py
       # The hand-over's note (Sam, 2026-11-20: "there is no place for me to note that"): a fifth kind added over a
       # table that holds rows. The note reaches the table only through commons_handover_add() under the reviewer's
       # name, the four kinds are untouched, the public summary still has no column for its words, and the rollback
@@ -1883,6 +1888,16 @@ jobs:
       - name: ACE catalog CR text guard (key, typographic rule, grants)
         if: matrix.shard == 3
         run: python3 tests/map_ace_catalog_cr_test.py
+      # Dash source fix 2 (Sam, 2026-12-06): Credit Distribution and Student Aggregated Values stored by name,
+      # the JST-everywhere student count, default credit only where a college is set up, the College Activity
+      # chip's hold, and a loader that logs and skips instead of failing the MAP load.
+      - name: Dash reports guard (stored reports, student rule, default credit, the chip's hold)
+        if: matrix.shard == 3
+        run: python3 tests/map_dash_reports_test.py
+      # Fix 2 changes no funding figure: statewide pa, pa_u, p3, p3_u, ppa_u and pp_u against origin/main's.
+      - name: Dash reports leave funding unchanged
+        if: matrix.shard == 3
+        run: python3 tests/dash_reports_funding_unchanged_test.py
       # The salt-rotation sketch reads past PostgREST's 1,000-row cap and keeps
       # one pull at rest (S611; Sam's student-grain ruling, #2919 step 3).
       - name: MAP key sketch keeps one pull

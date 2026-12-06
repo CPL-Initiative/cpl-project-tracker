@@ -30,14 +30,18 @@
 // page never invents one and a later source replaces it in one place. Every figure is read once into the model, and
 // every place on the page that shows it reads the model, so the page agrees with itself (S490).
 //
-// The fold is the one thing kept: localStorage cplCommons.fold.v1, a JSON array of collapsed card keys ([] = all
-// expanded), the key the live Commons build already used. The earlier first view's order and fold move once to
-// cplCommons.detailsOrder.v1 / cplCommons.detailsFold.v1 (that view is at #commons/details), and cplCommons.order.v1
-// is removed. Tokens only (the tab's --cmn roles and three series tokens below), words for every control, no glyphs.
+// The card collapse is the one thing kept (Sam, 2026-12-06, 8:51 AM PT: a collapsed card shows only its title, one key
+// count and Expand; every card opens collapsed): one localStorage key per card, cplCommons.cardFold.v2.front.<key>,
+// "collapsed" or "expanded", a missing key reading collapsed. The older array cplCommons.fold.v1 moves once into those
+// keys (a non-empty array is a choice a person made; [] or anything else reads as no choice) and is removed. The
+// earlier first view's order and fold move once to cplCommons.detailsOrder.v1 / cplCommons.detailsFold.v1 (that view
+// is at #commons/details), and cplCommons.order.v1 is removed. Tokens only (the tab's --cmn roles and three series
+// tokens below), words for every control, no glyphs.
 (function () {
   "use strict";
 
   var FOLD_KEY = "cplCommons.fold.v1";
+  var CARD_FOLD = "cplCommons.cardFold.v2.";
   var ORDER_KEY = "cplCommons.order.v1";
   var MIGRATED_KEY = "cplCommons.front.v1";
   var DETAILS_ORDER_KEY = "cplCommons.detailsOrder.v1";
@@ -111,8 +115,18 @@
     if (!G) return null;
     var none = G.filter(function (g) { return g.id === "none_found"; })[0], blocked = G.filter(function (g) { return g.id === "blocked"; })[0];
     var total = G.reduce(function (n, g) { return n + (g.count || 0); }, 0);
-    return { total: total, none: none ? none.count : 0, known: total - (none ? none.count : 0),
+    /* The curriculum systems behind a sign-in (COBIx's seven-PR note, item 1a): the blocked group's rows the course
+       outline census recorded as a sign-in (access "sign_in"). The signin job and the Interconnectivity card's blocked
+       list read them, so the count moves with the census; null when the group carries no rows to read. */
+    var signin = blocked && Array.isArray(blocked.colleges)
+      ? blocked.colleges.filter(function (r) { return r && r.access === "sign_in"; }) : null;
+    return { total: total, none: none ? none.count : 0, known: total - (none ? none.count : 0), signin: signin,
+      noneList: none && Array.isArray(none.colleges) ? none.colleges : [],
       blocked: blocked ? { colleges: blocked.count, courses: blocked.courses, withSlo: blocked.colleges.filter(function (r) { return r.slo || r.obj; }).length } : null };
+  }
+  /* "Pasadena City College, CourseLeaf CIM; Citrus College, CourseLeaf CIM": the sign-in rows in the census's order. */
+  function signinWords(rows) {
+    return rows.map(function (r) { return r.college + (r.system ? ", " + r.system : ""); }).join("; ");
   }
 
   /* ── helpers ── */
@@ -168,19 +182,30 @@
   function store(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
   function put(key, v) { try { if (v == null) localStorage.removeItem(key); else localStorage.setItem(key, v); } catch (e) { /* private window */ } }
 
-  /* ── the fold: one migration, then a JSON array of collapsed card keys ── */
+  /* ── the card collapse: one key per card (scope front, details or detailsRow), a missing key reading collapsed ── */
+  function cardFoldKey(scope, key) { return CARD_FOLD + scope + "." + key; }
+  function cardCollapsed(scope, key) { return store(cardFoldKey(scope, key)) !== "expanded"; }
+  function keepCardFold(scope, key, collapsed) { put(cardFoldKey(scope, key), collapsed ? "collapsed" : "expanded"); }
   function migrate() {
-    if (store(MIGRATED_KEY)) return;
-    var order = store(ORDER_KEY), fold = store(FOLD_KEY);
-    if (order != null && store(DETAILS_ORDER_KEY) == null) put(DETAILS_ORDER_KEY, order);
-    if (fold != null && store(DETAILS_FOLD_KEY) == null) put(DETAILS_FOLD_KEY, fold);
-    put(ORDER_KEY, null);
-    put(FOLD_KEY, "[]");
-    put(MIGRATED_KEY, "1");
+    if (!store(MIGRATED_KEY)) {
+      var order = store(ORDER_KEY), fold = store(FOLD_KEY);
+      if (order != null && store(DETAILS_ORDER_KEY) == null) put(DETAILS_ORDER_KEY, order);
+      if (fold != null && store(DETAILS_FOLD_KEY) == null) put(DETAILS_FOLD_KEY, fold);
+      put(ORDER_KEY, null);
+      put(FOLD_KEY, null);
+      put(MIGRATED_KEY, "1");
+    }
+    /* cplCommons.fold.v1, once: a non-empty array of known keys is a person's choice (those collapsed, the rest
+       expanded); [] is what every first visit wrote, so it cannot be told from no choice and reads as the default. */
+    var raw = store(FOLD_KEY);
+    if (raw == null) return;
+    var kept = readFold(raw);
+    if (kept.length) KEYS.forEach(function (k) { if (store(cardFoldKey("front", k)) == null) keepCardFold("front", k, kept.indexOf(k) >= 0); });
+    put(FOLD_KEY, null);
   }
-  function readFold() {
+  function readFold(raw) {
     try {
-      var v = JSON.parse(store(FOLD_KEY));
+      var v = JSON.parse(raw === undefined ? store(FOLD_KEY) : raw);
       return Array.isArray(v) ? v.filter(function (k) { return KEYS.indexOf(k) >= 0; }) : [];
     } catch (e) { return []; }
   }
@@ -557,11 +582,22 @@
     var l = links.filter(function (x) { return to && x.getAttribute("href") === to; })[0]
       || links.filter(function (x) { return x.tagName !== "SUMMARY" || !to; })[0] || links[0];
     if (!l) return false;
-    if (l.scrollIntoView) l.scrollIntoView({ block: "center" });
+    if (l.scrollIntoView) l.scrollIntoView({ block: "nearest" });
     l.classList.add("cmf-hl");
     l.addEventListener("blur", function off() { l.classList.remove("cmf-hl"); l.removeEventListener("blur", off); });
     if (l.focus) l.focus();
     return true;
+  }
+  /* A card a link opened (Sam, 2026-12-06: a Priority List item expands its card, scrolls only as far as it must, and
+     marks it): a ring that lasts until the focus leaves the card or four seconds pass. A static ring, no motion. */
+  function markCard(c) {
+    if (!c || !c.classList) return;
+    c.classList.add("cmf-jumped");
+    var done = false;
+    function off() { if (done) return; done = true; c.classList.remove("cmf-jumped"); c.removeEventListener("focusout", out); }
+    function out(e) { if (!e.relatedTarget || !c.contains(e.relatedTarget)) off(); }
+    c.addEventListener("focusout", out);
+    setTimeout(off, 4000);
   }
   /* ref names a check inside the card id names (data-ref), so a job link reaches a check whatever its number. */
   function jump(id, to, ref, fold, direct) {
@@ -576,6 +612,7 @@
     var key = fold && cardEl ? cardEl.getAttribute("data-key") : "";
     if (!(key && foldCard(key, { push: true })) && PAGE.cur && PAGE.cur.key() && !PAGE.cur.view.contains(t)) unfoldCards({ push: true });
     if (cardEl && typeof cardEl._unfold === "function") cardEl._unfold();
+    markCard(cardEl);
     if (ref) { var c = t.querySelector('.cmf-check[data-ref="' + String(ref).replace(/(["\\])/g, "\\$1") + '"]'); if (c) t = c; }
     if (typeof t._unfold === "function") t._unfold();
     /* A job on this page (direct) lands on the work itself: the hand-over it names opens and takes the focus. */
@@ -583,13 +620,13 @@
       var d = t.querySelector("details"), s = d && d.querySelector("summary");
       if (d) d.open = true;
       var f = s || t.querySelector("a[href], button") || t;
-      if (f.scrollIntoView) f.scrollIntoView({ block: "center" });
+      if (f.scrollIntoView) f.scrollIntoView({ block: "nearest" });
       if (f === t) t.setAttribute("tabindex", "-1");
       if (f.focus) f.focus();
       return true;
     }
     if (t.classList && (t.classList.contains("cmf-check") || t.classList.contains("cmf-landable")) && landOn(t, to)) return true;
-    if (t.scrollIntoView) t.scrollIntoView({ block: "start" });
+    if (t.scrollIntoView) t.scrollIntoView({ block: "nearest" });
     /* A check takes the focus itself: its own heading is a line, and a check may hold a subheading of its own. */
     var h = t.classList && t.classList.contains("cmf-check") ? t : t.querySelector("h3, h4") || t;
     h.setAttribute("tabindex", "-1");
@@ -599,7 +636,9 @@
   function cardLink(text) { return onPage("courses-data", text); }
 
   function header(M, onAll) {
-    var all = el("button", { type: "button", cls: "cmn-word cmf-all", id: "cmf-all", text: "Collapse all" });
+    /* One control for every card on the page (Sam, 2026-12-06): Expand all while every card is collapsed, else
+       Collapse all. The Priority List's own Expand all stays its own control, for job rows only. */
+    var all = el("button", { type: "button", cls: "cmn-word cmf-all", id: "cmf-all", "aria-controls": "cmf-groups cmf-planrow", text: "Expand all" });
     all.addEventListener("click", onAll);
     /* The Jobs sidebar's opener, shown only while it is closed: one underlined word (Sam, 2026-11-29). */
     var jobs = el("button", { type: "button", cls: "cmn-word cmf-jobs-open", id: "cmf-jobs-open", text: "Priority List", "aria-controls": "cmf-jobs" });
@@ -1465,10 +1504,16 @@
       rule: "Per college: hand over the catalog or its address.", holds: "Nothing goes to a college from COBI." });
     /* Collect. */
     var cor = Cl.cor;
+    /* Sam's hunt-or-ask rulings (kb/reference/cor_source_rulings.json, corTally) annotate the metric and never lower n: a
+       college still needs a source after he rules, and only a hand-over, a load or a move to source found clears it. */
+    var corT = cor && cor.none > 0 ? corTally(cor.noneList) : null;
     if (cor && cor.none > 0) add({ key: "cor", pillar: "Collect", n: cor.none, to: "#collect/outlines-blocked", name: "Course outlines (COR): no source found yet",
-      metric: plural(cor.none, "college", "colleges"),
-      counted: "COR still needed, its No COR source found yet group (kb/status/commons_data.json cor_needed.groups, kb/_cor_still_needed.py)",
-      first: "The whole group; the view lists each college with its courses in Active programs.",
+      metric: plural(cor.none, "college", "colleges") + ": " + fmt(cor.none - corT.hunt - corT.ask) + " await your ruling, " + fmt(corT.hunt) + " you ruled COBI keeps hunting, "
+        + fmt(corT.ask) + " you'll ask; a hand-over clears a row",
+      counted: "COR still needed, its No COR source found yet group (kb/status/commons_data.json cor_needed.groups, kb/_cor_still_needed.py), with Sam's hunt-or-ask rulings (kb/reference/cor_source_rulings.json, and kb_curation field cor_source_ruling read live)",
+      first: corT.wait.length ? corT.wait[0] + (corT.wait.length > 1 ? ", then " + plural(corT.wait.length - 1, "more college", "more colleges") + " with no ruling yet." : ".")
+        : cor.none - corT.hunt - corT.ask > 0 ? "The whole group; the view lists each college with its courses in Active programs."
+        : "No new card: every college here has your ruling, so the work is COBI's hunt or a hand-over.",
       rule: "Which colleges you will ask yourself, and which COBI should keep hunting.",
       holds: "Nothing goes to a college from COBI. A hand-over (file or link) on a college's row clears it." });
     if (C && C.outlines.stuck > 0) add({ key: "stuck", pillar: "Collect", n: C.outlines.stuck, to: "#collect/outlines_stuck",
@@ -1578,10 +1623,12 @@
       counted: "the shared course IDs an earlier figure named as already ruled on that are still on kb/ccr_doubt.json",
       first: owed[0] + ".", rule: "Whether any of these rulings was made, and where.", holds: "A card with no ruling found stays on the Common subject in doubt list." });
     /* Connect. */
-    add({ key: "signin", pillar: "Connect", n: 1, to: "#collect/integrations", name: "A curriculum system behind sign-ins",
-      metric: "1 college (Pasadena, CourseLeaf CIM)",
-      counted: "the Interconnectivity card's list of what blocks a reader, a fixed line in commons_front.js, not read from data",
-      first: "Pasadena City College, CourseLeaf CIM.", rule: "Ask the college for access or an export, or leave it.", holds: "The count is written by hand, not read from data." });
+    var SI = Cl.cor && Cl.cor.signin;
+    if (SI && SI.length) add({ key: "signin", pillar: "Connect", n: SI.length, to: "#collect/integrations", name: "A curriculum system behind sign-ins",
+      metric: plural(SI.length, "college", "colleges") + " (" + signinWords(SI) + ")",
+      counted: "the Interconnectivity card's blocked list: kb/status/commons_data.json cor_needed, the rows of its Behind a sign-in group the course outline census recorded as a sign-in (kb/_cor_still_needed.py)",
+      first: signinWords(SI.slice(0, 1)) + ".", rule: "Ask the college for access or an export, or leave it.",
+      holds: "A college leaves the list when the census reads its system, or when its outlines arrive another way." });
     items.forEach(function (it, i) { it.i = i; it.name = it.name || jobName(it.to, it.key); it.owner = jobOwner(it); it.recheck = it.recheck || JOB_RECHECK; });
     /* The order the list was built in is the order: wave first, then each pillar in turn. */
     function band(it) { return it.wave ? 0 : 1 + PILLARS.indexOf(it.pillar); }
@@ -2570,11 +2617,106 @@
     }
     return span;
   }
-  /* What Sam did on a job, newest first: the filed rulings and approvals (RULED) and, for the doubt job, the rulings
-     read live. Each act names its date and what he did. */
+  /* Sam's hunt-or-ask rulings on the colleges with no COR source found yet (job cor; the Courses spec of 2026-12-06):
+     kb/reference/cor_source_rulings.json, then each kb_curation row with field cor_source_ruling and course_id
+     COR:<slug>, read live and Range-paged (Rule 10 b) through the anon key the page holds. A college's latest ruling
+     counts, so a live row with a later reviewed_at wins. A ruling marks a college on the job's metric and in jobActs;
+     it never takes the college off the count, since the college still needs a source. A failed live read keeps the
+     file's rulings. */
+  var CORR = { file: "kb/reference/cor_source_rulings.json", url: LIVE.url, field: "cor_source_ruling", prefix: "COR:", page: 1000,
+    kinds: { keep_hunting: true, sam_asks: true }, list: null, promise: null, live: null, at: null, error: "" };
+  function corRulingsFile(d) {
+    return ((d && d.rulings) || []).filter(function (e) { return e && (e.slug || e.college) && CORR.kinds[e.ruling]; })
+      .map(function (e) { var x = copyOf(e); x.live_at = null; return x; });
+  }
+  function pacificDay(t) {
+    var d = new Date(t);
+    if (isNaN(d.getTime())) return String(t || "").slice(0, 10);
+    try { return d.toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" }); } catch (e) { return d.toISOString().slice(0, 10); }
+  }
+  /* The live rows as rulings: value is the bare ruling or { ruling, words, college }. */
+  function corRulingsRows(rows) {
+    var out = [];
+    (rows || []).forEach(function (r) {
+      if (!r || (r.field && r.field !== CORR.field) || String(r.course_id || "").indexOf(CORR.prefix) !== 0 || !r.reviewed_at) return;
+      var v = r.value;
+      if (typeof v === "string") { try { v = JSON.parse(v); } catch (e) { v = r.value; } }
+      var ruling = v && typeof v === "object" ? v.ruling : v;
+      if (!CORR.kinds[ruling]) return;
+      var slug = String(r.course_id).slice(CORR.prefix.length), was = (CORR.list || []).filter(function (e) { return e.slug === slug; })[0];
+      out.push({ college: (v && v.college) || (was && was.college) || slug, slug: slug, id: was ? was.id : null, ruling: ruling,
+        date: pacificDay(r.reviewed_at), at: r.reviewed_at, live_at: r.reviewed_at, who: "Sam", words: (v && typeof v === "object" && v.words) || "", source: "kb_curation" });
+    });
+    return out;
+  }
+  function corRulingsLive() {
+    var key = anonKey();
+    if (!key) return Promise.reject(new Error("COBI could not be reached from this page"));
+    var url = CORR.url + "?select=course_id,field,value,reviewed_at&field=eq." + CORR.field + "&course_id=like." + encodeURIComponent(CORR.prefix) + "%25&order=course_id.asc";
+    function page(from, acc) {
+      return fetch(url, { headers: { "apikey": key, "Range-Unit": "items", "Range": from + "-" + (from + CORR.page - 1) } })
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(function (rows) { rows = rows || []; acc = acc.concat(rows); return rows.length < CORR.page ? acc : page(from + CORR.page, acc); });
+    }
+    return page(0, []);
+  }
+  /* The file first (what the first draw needs), then the live read; a live ruling redraws the list. */
+  function corRulingsLoad(onChange) {
+    if (CORR.promise) return CORR.promise;
+    CORR.promise = readJson(CORR.file).then(function (d) { CORR.list = corRulingsFile(d); },
+      function (e) { CORR.error = String(e && e.message || e); CORR.list = []; }).then(function () {
+      CORR.live = corRulingsLive().then(function (rows) {
+        var add = corRulingsRows(rows);
+        CORR.list = CORR.list.concat(add); CORR.at = new Date().toISOString();
+        if (add.length && onChange) onChange();
+        return CORR.list;
+      }, function (e) { CORR.error = String(e && e.message || e); return CORR.list; });
+      return CORR.list;
+    });
+    return CORR.promise;
+  }
+  /* Each college's latest ruling, keyed by slug (by name where a row has none). */
+  function corLatest() {
+    var by = {};
+    (CORR.list || []).forEach(function (e) {
+      var k = e.slug || "name:" + normName(e.college), t = Date.parse(e.live_at || e.at || e.date) || 0;
+      if (!by[k] || t >= by[k].t) by[k] = { e: e, t: t };
+    });
+    return by;
+  }
+  /* The job's colleges by their ruling: hunt (COBI keeps hunting), ask (Sam asks) and wait (no ruling yet, by name, in
+     the group's order). A ruling on a college outside the group (Butte, since #4141) counts nowhere here. */
+  function corTally(colleges) {
+    var by = corLatest(), out = { hunt: 0, ask: 0, wait: [] };
+    (colleges || []).forEach(function (c) {
+      var r = by[c.slug] || by["name:" + normName(c.college)];
+      if (r && r.e.ruling === "keep_hunting") out.hunt++;
+      else if (r && r.e.ruling === "sam_asks") out.ask++;
+      else out.wait.push(c.college || c.slug);
+    });
+    return out;
+  }
+  /* The cor job's acts: one per day and ruling, naming the college where one was ruled that day. */
+  function corActs() {
+    var groups = {}, order = [];
+    (CORR.list || []).forEach(function (e) {
+      var d = e.live_at ? pacificDay(e.live_at) : e.date, k = d + "|" + e.ruling;
+      if (!groups[k]) { groups[k] = { date: d, ruling: e.ruling, rows: [] }; order.push(k); }
+      groups[k].rows.push(e);
+    });
+    return order.map(function (k) {
+      var g = groups[k], names = g.rows.map(function (e) { return e.college || e.slug; });
+      if (g.rows.length === 1 && g.rows[0].words) return { date: g.date, what: actWhat(g.rows[0]) };
+      return { date: g.date, what: (g.ruling === "sam_asks" ? "said he will ask " : "ruled that COBI keeps hunting at ")
+        + (names.length <= 3 ? names.join(", ") : fmt(names.length) + " colleges") };
+    });
+  }
+  /* What Sam did on a job, newest first: the filed rulings and approvals (RULED), Sam's hunt-or-ask rulings for the cor
+     job (CORR) and, for the doubt job, the rulings read live. Each act names its date and what he did. */
   function jobActs(it) {
     var out = [];
     (RULED.list || []).forEach(function (e) { if (e.job === it.key) out.push({ date: e.live_at ? String(e.live_at).slice(0, 10) : e.date, what: actWhat(e) }); });
+    if (it.key === "cor") corActs().forEach(function (a) { out.push(a); });
     if (it.key === "doubt" && NOW.M) doubtActsAll(NOW.M).forEach(function (a) { out.push(a); });
     if (it.key === "exhibit" && NOW.M) exhibitActs(NOW.M).forEach(function (a) { out.push(a); });
     if (it.key === "foldretire") foldretireActs().forEach(function (a) { out.push(a); });
@@ -3052,7 +3194,8 @@
   }
   function card(o) {
     var art = el("article", { cls: "cmf-card" + (o.cls ? " " + o.cls : ""), "data-key": o.key, id: o.id || "cmf-card-" + o.key, "aria-labelledby": "cmf-t-" + o.key });
-    var fold = el("button", { type: "button", cls: "cmn-word cmf-fold", "aria-expanded": "true", "aria-controls": "cmf-x-" + o.key, text: "Collapse" });
+    /* The card collapse controls the whole card: every part below the title row and the key count hides with it. */
+    var fold = el("button", { type: "button", cls: "cmn-word cmf-fold", "aria-expanded": "false", "aria-controls": art.id, text: "Expand" });
     /* The Commons is home base (the anchor page, step 3; Sam on the mock https://claude.ai/artifact/35uJsJ2ahLQ6XcrvfMS8YE,
        S725: "looks great, let's go with it"): a card's title folds the page, in place, to that card under a one-line
        trail (CPL Commons: all cards / the card), at #commons/card/<key>; the trail's first link unfolds every card. A
@@ -3064,9 +3207,10 @@
     art.appendChild(el("div", { cls: "cmf-card-head" }, [el("h3", tkids ? { id: "cmf-t-" + o.key, cls: "cmf-card-t" } : { id: "cmf-t-" + o.key, cls: "cmf-card-t", text: o.title }, tkids),
       o.pill ? el("span", { cls: "cmn-pill cmf-pill" + (o.pillCls ? " " + o.pillCls : ""), text: o.pill }) : null, fold]));
     art.appendChild(el("p", { cls: "cmf-headline" }, [el("strong", { cls: "cmf-big", text: o.big }), el("span", { cls: "cmf-rest" }, o.rest)]));
-    /* PR C2 (Sam, 2026-12-01: every card shows, collapsed, what is done and what is still needed): one line under the
-       headline, the biggest gap or next job, linked; then the Collect, Curate and Connect marks drawMarks() writes from
-       the Priority List's open jobs. Both show while the card is folded. The Plan card carries no marks. */
+    /* PR C2 (Sam, 2026-12-01): one line under the headline, the biggest gap or next job, linked; then the Collect,
+       Curate and Connect marks drawMarks() writes from the Priority List's open jobs. The Plan card carries no marks.
+       Both hide while the card is collapsed (Sam, 2026-12-06, 8:51 AM PT, superseding Dec 1's "show while folded": a
+       collapsed card shows only its title, one key count and Expand). */
     if (o.sub) art.appendChild(subline(o.sub));
     if (o.key !== "plan") art.appendChild(el("p", { cls: "cmf-cardmarks", "data-card-marks": o.key }));
     var x = el("div", { cls: "cmf-x", id: "cmf-x-" + o.key });
@@ -3480,10 +3624,13 @@
       "Program Pathways Mapper · the member directory opens on a college (?search=Bakersfield) and allows framing · each college’s own map site refuses automated reading · a program opens by address (Bakersfield: /pathway/welding-to-degree/?pt=map&year=2026), so a chip can link to it · pressing Share or Print answers 403 and then every map refuses that browser until its site data is cleared (Sam, 2026-11-27, in Firefox and Edge), so a map opens as a link, not in a frame, until PPM says otherwise · an access note was drafted October 17, 2026 and is not recorded as sent",
       "CVC Exchange · the students page allows framing · its course search (search.cvc.edu) asks automated readers to stay out, so the address for one course waits on CVC",
       "ASSIST · forbids framing (X-Frame-Options SAMEORIGIN), so it opens as a link until ASSIST names our site in its headers · its public lists of institutions and years answer; articulation agreements need an institutional API key, not yet requested"];
+    /* The sign-in line is read from the census's sign-in rows (corCounts signin), never typed in (item 1a). */
+    var SIGNIN = ((M.colleges || {}).cor || {}).signin || null;
     var BLOCKED = [
       "ACE recommendation text (CreditRecommendation column) · fetched nightly, not stored · ask COBI · " + fmt(X.ace) + " rows",
-      "MAP CR ID · missing from the MAP report view we sync from · raised with Sam",
-      "CourseLeaf CIM behind sign-ins (Pasadena) · blocked"];
+      "MAP CR ID · missing from the MAP report view we sync from · raised with Sam"].concat(
+      SIGNIN == null ? ["Curriculum systems behind sign-ins · TBA"]
+        : SIGNIN.length ? ["Curriculum systems behind sign-ins (" + signinWords(SIGNIN) + ") · blocked"] : []);
     var APIS = [
       "MAP API, to port credentials and exhibits · planned",
       "Credential Engine ID (CTID) for credentials and credit recommendations · ask Malone",
@@ -3552,7 +3699,9 @@
          pill and the datasets check, and the card's own lists below for its other checks. */
       checksCard({ key: "interconnect", title: "Interconnectivity", pill: IC ? fmt(IC.of - IC.live) + " not live" : "TBA", pillCls: IC && IC.of > IC.live ? "cmn-pill-needs" : "cmn-pill-done",
         big: IC ? fmt(IC.live) + " of " + fmt(IC.of) : "TBA", rest: [" datasets on the integrations list live"],
-        sub: ["A curriculum system behind sign-ins: Pasadena, CourseLeaf CIM", "#collect/integrations"],
+        sub: [SIGNIN == null ? "Curriculum systems behind sign-ins: TBA" : SIGNIN.length
+          ? plural(SIGNIN.length, "curriculum system", "curriculum systems") + " behind sign-ins: " + signinWords(SIGNIN)
+          : "No curriculum system behind a sign-in", "#collect/integrations"],
         defs: [["Why", "each connection to another dataset or platform changes the Commons’ pace, its cost and the quality of what it holds."],
           ["Finished when", "every dataset on the integrations list is live or ruled not needed, and nothing on it is blocked."],
           ["Scale", (IC ? plural(IC.of, "dataset", "datasets") + " on the integrations list (" + fmt(IC.live) + " live" + (IC.of > IC.live ? ", " + statusWords(IC.by) : "") + "), " : "the integrations list TBA, ")
@@ -4073,38 +4222,39 @@
     var C = cards(M);
     all = C.collect.concat(C.curate, C.connect, [C.plan]);
     foldCdc(all, M);
+    /* The card collapse (cmf-folded; not the fold in place at #commons/card/<key>, which is navigation). */
     function setFold(card, folded) {
       card.classList.toggle("cmf-folded", folded);
       card._fold.textContent = folded ? "Expand" : "Collapse";
       card._fold.setAttribute("aria-expanded", folded ? "false" : "true");
+      card._fold.setAttribute("aria-label", (folded ? "Expand " : "Collapse ") + (card._title || ""));
     }
-    function save() {
-      var keys = all.filter(function (c) { return c.classList.contains("cmf-folded"); }).map(function (c) { return c.getAttribute("data-key"); });
-      put(FOLD_KEY, JSON.stringify(keys));
-      var btn = document.getElementById("cmf-all");
-      if (btn) btn.textContent = keys.length === all.length ? "Expand all" : "Collapse all";
+    function keepOne(c) { keepCardFold("front", c.getAttribute("data-key"), c.classList.contains("cmf-folded")); }
+    function syncAll() {
+      var btn = head.querySelector("#cmf-all");
+      if (btn) btn.textContent = all.every(function (c) { return c.classList.contains("cmf-folded"); }) ? "Expand all" : "Collapse all";
     }
+    /* The page's control writes every card's key; after it, a card's own control writes its key alone. */
     var head = header(M, function () {
       var every = all.every(function (c) { return c.classList.contains("cmf-folded"); });
-      all.forEach(function (c) { setFold(c, !every); });
-      save();
+      all.forEach(function (c) { setFold(c, !every); keepOne(c); });
+      syncAll();
     });
-    var folded = readFold();
     function wire(c) {
-      c._fold.addEventListener("click", function () { setFold(c, !c.classList.contains("cmf-folded")); save(); });
-      /* A Jobs link that jumps here opens the card first (item 1). */
-      c._unfold = function () { if (c.classList.contains("cmf-folded")) { setFold(c, false); save(); later(); } };
+      c._fold.addEventListener("click", function () { setFold(c, !c.classList.contains("cmf-folded")); keepOne(c); syncAll(); });
+      /* A Jobs link that jumps here opens the card first (item 1), and keeps that card expanded. */
+      c._unfold = function () { if (c.classList.contains("cmf-folded")) { setFold(c, false); keepOne(c); syncAll(); later(); } };
     }
     all.forEach(function (c) {
-      setFold(c, folded.indexOf(c.getAttribute("data-key")) >= 0);
+      setFold(c, cardCollapsed("front", c.getAttribute("data-key")));
       wire(c);
     });
     var B = M.building;
     var wrap = el("div", { cls: "cmn-wrap cmf" }, [
       head,
       eta(M),
-      el("div", { cls: "cmf-groups" }, [C.collect.length ? group("collect", "Collect", C.collect) : null, group("curate", "Curate", C.curate), group("connect", "Connect", C.connect)]),
-      el("div", { cls: "cmf-planrow" }, [C.plan]),
+      el("div", { cls: "cmf-groups", id: "cmf-groups" }, [C.collect.length ? group("collect", "Collect", C.collect) : null, group("curate", "Curate", C.curate), group("connect", "Connect", C.connect)]),
+      el("div", { cls: "cmf-planrow", id: "cmf-planrow" }, [C.plan]),
       p([el("strong", { text: "Building. " }), "Skills — issuer-published skills on " + fmt(B.skillsCreds) + " credentials so far. Also underway: " + fmt(B.industry) + " industry credentials from " + fmt(B.issuers) + " issuers, and a deeper outcomes read (" + fmt(B.outcomes) + " outcomes from " + fmt(B.outcomeCourses) + " courses at " + fmt(B.outcomeColleges) + " colleges so far)."], "cmf-line"),
       p([el("strong", { text: "More collection detail. " }), "The ", a("#commons/bar/more", fmt(M.colleges.total) + "-college list"), ", districts, the data dictionary, APIs, sharing, and integrations move here from the old College Data Collection page."], "cmf-line"),
       p(["Scorecard (coverage and student outcomes) fills in here once both are built."], "cmf-line cmf-muted")
@@ -4234,7 +4384,8 @@
       var parts = [];
       Array.prototype.forEach.call(c.querySelectorAll(".cmf-headline, .cmf-goal, .cmf-subline, .cmf-body, .cmf-more-body, .cmf-links"), function (n) { parts.push(n.textContent); });
       /* The marks are drawn from the Priority List after the card (drawMarks), never part of what the card's figures say. */
-      Array.prototype.forEach.call(c.querySelectorAll("[aria-label]"), function (n) { if (!n.closest(".cmf-cardmarks")) parts.push(n.getAttribute("aria-label")); });
+      /* The collapse word names the card's state, never its figures, so it never redraws a card either. */
+      Array.prototype.forEach.call(c.querySelectorAll("[aria-label]"), function (n) { if (!n.closest(".cmf-cardmarks") && !n.classList.contains("cmf-fold")) parts.push(n.getAttribute("aria-label")); });
       return parts.join("\n");
     }
     M._swap = function (nu) {
@@ -4261,7 +4412,7 @@
       later();
       return true;
     };
-    save();
+    syncAll();
     later();
     return wrap;
   }
@@ -4286,6 +4437,8 @@
        read then marks each applied or waiting and the counts draw again. */
     RULED.promise = null;
     var ruled = rulingsLoad(rulingsMoved).then(null, function () { return []; });
+    CORR.promise = null;   /* Sam's hunt-or-ask rulings for the cor job, read before the first draw */
+    ruled = Promise.all([ruled, corRulingsLoad(function () { if (NOW.M) redrawJobs(NOW.M); }).then(null, function () { return []; })]).then(function (r) { return r[0]; });
     return Promise.all([readJson(FILES.program), readJson(FILES.data), readJson(FILES.skills), titles, heldCodes, history, spend, readiness, doubt, integ, bots, ruled, hunts, goals, folds]).then(function (r) {
       var M = model(C, r[0], r[1], r[2], r[3], r[4], r[5], r[6]);
       M._heldFile = r[4] && r[4].totals ? r[4] : null;
@@ -4946,9 +5099,21 @@
     ".cmf-focal .cmf-fold { display:none; }",
     ".cmf-focal .cmf-body { display:block; -webkit-line-clamp:unset; line-clamp:none; max-height:none; overflow:visible; }",
     "@media (max-width: 560px) { .cmf-trail .cmf-trail-list { margin-left:0; } }",
-    /* Folded: the title and the headline number only. */
-    ".cmf-card.cmf-folded { min-height:0; }",
-    ".cmf-folded .cmf-x, .cmf-folded .cmf-links, .cmf-folded .cmf-pill, .cmf-folded .cmf-rest { display:none; }",
+    /* The card collapse (Sam, 2026-12-06, 8:51 AM PT): a collapsed card is its title, one key count and Expand, a short
+       row that never stretches to a tall neighbor. Everything else on the card hides, named here, and any other part
+       a later change adds to the card hides with them. */
+    ".cmf-card.cmf-folded { min-height:0 !important; align-self:start; gap:4px; }",
+    ".cmf-folded .cmf-goal, .cmf-folded .cmf-cdc-figs, .cmf-folded .cmf-subline, .cmf-folded .cmf-cardmarks, .cmf-folded .cmf-card-acted, .cmf-folded .cmf-x, .cmf-folded .cmf-links, .cmf-folded .cmf-pill, .cmf-folded .cmf-rest { display:none !important; }",
+    ".cmf-card.cmf-folded > :not(.cmf-card-head):not(.cmf-headline) { display:none !important; }",
+    /* The card's Expand / Collapse and the page's Expand all / Collapse all: underlined words in the link blue, at the
+       body size and weight for the page control, each a 44 by 44 pixel target from padding alone. */
+    ".cmf button.cmf-fold, .cmf button.cmf-all { display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; min-height:44px; min-width:44px; padding:0 6px; }",
+    ".cmf button.cmf-all { font-weight:400; font-size:1rem; }",
+    ".cmf-card { scroll-margin:80px 0 16px; }",
+    /* A card a link opened: a static gold ring until the focus leaves it or four seconds pass. */
+    ".cmf-card.cmf-jumped { outline:3px solid var(--cmn-gold); outline-offset:2px; }",
+    /* Print: what is open prints open, what is collapsed prints collapsed; a title row never splits from its count. */
+    "@media print { .cmf-card { break-inside:avoid; min-height:0 !important; } .cmf-card-head, .cmf-headline { break-after:avoid; } .cmf-card.cmf-jumped { outline:none; } .cmf button.cmf-fold, .cmf button.cmf-all { min-height:0; } }",
     ".cmf-line { margin:0; color:var(--cmn-ink-2); max-width:var(--cpl-measure,none); }",
     ".cmf-muted { color:var(--cmn-muted); font-size:.9rem; }",
     "@media (max-width: 560px) { .cmf-page { margin:0; padding:20px 16px 36px; } .cmf-card { padding:16px; min-height:0; } .cmf-groups { grid-template-columns:minmax(0, 1fr); } .cmf-eta { padding:14px 16px; } }"
@@ -4960,6 +5125,7 @@
   }
 
   window.CPL_COMMONS_FRONT = { boot: boot, model: model, render: render, migrate: migrate, readFold: readFold, KEYS: KEYS,
+    CARD_FOLD: CARD_FOLD, cardFoldKey: cardFoldKey, cardCollapsed: cardCollapsed, keepCardFold: keepCardFold,
     focusJobs: focusJobs, focusNeeds: focusJobs, jobsAddress: jobsAddress, pickJob: function (n) { JOBS_PICK.n = JOBS_OPEN.pick = Math.max(1, n | 0); if (NOW.M) redrawJobs(NOW.M); },
     jobsArrive: jobsArrive, JOBS_OPEN: JOBS_OPEN, toggleAll: toggleAll, jobsLeave: jobsLeave, writePrompt: writePrompt, openView: openView, closeBar: closeBar, closePanel: closePanel, closePrompt: closePrompt, nextJob: nextJob,
     layoutFront: layoutFront, botFor: botFor, botHref: botHref, PL: PL, JOB_NAMES: JOB_NAMES, jobItems: jobItems, foldsOf: foldsOf, jobNote: jobNote, needsModel: needsModel, setJobsOpen: setJobsOpen, openCourse: openCourse, closeCourse: closeCourse, foldCard: foldCard, unfoldCards: unfoldCards, foldedTo: function () { return PAGE.cur ? PAGE.cur.key() : ""; }, heldLive: heldLive, heldSplit: heldSplit, GOAL_METRICS: GOAL_METRICS, NOT_MEASURED: NOT_MEASURED, cardMarks: cardMarks, drawMarks: drawMarks, JOB_CARD: JOB_CARD, ACT_CARD: ACT_CARD, rulingsLoad: rulingsLoad, rulingsNow: rulingsNow, rulingMark: rulingMark, ruledTail: ruledTail, actDay: actDay, jobActs: jobActs, cardActs: cardActs, jobStates: jobStates, cardStates: cardStates, JOB_STATES: JOB_STATES, nextNeed: nextNeed, RULED: RULED, owedNow: owedNow, owedAsk: owedAsk, jump: jump, placeBack: placeBack, markBack: markBack, BACK: BACK, LIVE: LIVE,
