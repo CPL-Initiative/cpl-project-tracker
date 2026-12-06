@@ -495,6 +495,7 @@ publish kb/reference/credential_registry_national_sample.json
 publish kb/reference/csr_quarterly_baseline.json
 publish kb/reference/eacr_cip_title_rules.json
 publish kb/reference/esl_level_sets.json
+publish kb/reference/foldlook_rulings.json
 publish kb/reference/funding_college_map.json
 publish kb/reference/handout_logos.json
 publish kb/reference/industry_credential_skills.json

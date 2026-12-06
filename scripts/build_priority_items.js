@@ -37,6 +37,7 @@ const LIVE_OVERLAY = {
   titles: "the Subjects saves read live (commons_subjects.js liveFigures over kb_curation): a title saved since the build leaves the count",
   doubt: "the rulings read live (kb_curation, field ccr_procedure_request, Range-paged): a card ruled on since the build leaves the count",
   owed: "the rulings read live (kb_curation, field ccr_procedure_request, Range-paged): a card whose ruling is found leaves the count",
+  foldlook: "the fold-or-keep rulings in kb/reference/foldlook_rulings.json, and any newer kb_curation field cid_pattern_fold_look rows read live (Range-paged): a ruled course leaves the count",
   exhibit: "the held exhibit title saves read live (heldLive, Range-paged): a title named since the build leaves the count",
   hunt: "the hand-overs read live (rpc commons_handover_summary): a course handed over since the build leaves the count",
   terms: "the hand-overs read live (rpc commons_handover_summary): a term report handed over leaves the count"
