@@ -477,6 +477,7 @@
     "commons_cards_checks.test.js": 14,
     "commons_cards_live_figures.test.js": 23,
     "commons_cor_still_needed.test.js": 17,
+    "commons_cor_source_rulings.test.js": 30,
     "csr_local_subjects_move.test.js": 22
   }
 }
