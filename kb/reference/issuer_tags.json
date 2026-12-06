@@ -1,5 +1,5 @@
 {
- "_about": "Each industry issuer's tags: the words that, standing as whole tokens in a title, say the title is that issuer's (kb/_build_exhibits_review.py issuer_named). Derived once on 2026-11-13 (S648) from every issuer in kb/credentials.json and kb/credential_review_overlay.json: a parenthetical that is one token (ASE, NREMT), and an all-capitals word outside parentheses (IPC); then written down and corrected by hand: generic ones dropped (ROP, HS, DUI, GIS, 'varies'), split ones joined (CAL-OSHA, EC-Council, H&R Block), and brands that sit outside the issuer's short tag added (CAL FIRE, Cal OES, UC ANR, Disney, LEED, Esri, Haas, Unity, LPIC, CLEP, DSST), and, after the review of #3241, each issuer's own credential abbreviations and track names where its real credentials carry no other mark of it (PMI's PfMP and PgMP, Python Institute's PCAP, the Dental Boards' RDA and RDH, NBCOT's COTA, EMSA's EMT and EMR, SFT's certification tracks such as Fire Inspector and Company Officer). The S648 conductor's direction on #3241: the issuer list is finite, so its tags are data, never a pattern. An issuer missing here has no tags: its titles count as named only on the words of its name. Add an issuer when the reference gains one. Two lists per issuer: `tags`, phrases matched in any case (\"SOLIDWORKS\" matches \"SolidWorks\", \"CAL FIRE\" matches \"Cal Fire\"), a trailing \"#\" asking for a level after the phrase (\"Fire Prevention #\" matches \"Fire Prevention 1A\", never \"Fire Prevention Technology\"); and `acronyms`, the issuer's short tags, matched only as written (POST never matches \"Post Production\"). A reference title that several issuers carry names none of them unless the freehand text carries that issuer's acronym (\"SFT Fire Instructor 1\"). NFPA's and Pro Board's bare Fire Inspector, Fire Officer and Firefighter titles stay out on purpose (the S648 conductor, 2026-11-13): several issuers share the bare title, so its card goes to a person. `aliases` folds spellings of one issuer before a title is counted as shared (COBIx on #3241, 6860799161); the misspelled CVMA entry comes from kb_curation rows the MAP team saved on 2026-07-09 and stays here only until those rows are corrected. Schools, districts, county offices of education, ROPs and adult schools carry no tags: they train for a credential and never issue one, so they never make a title shared.",
+ "_about": "Each industry issuer's tags: the words that, standing as whole tokens in a title, say the title is that issuer's (kb/_build_exhibits_review.py issuer_named). Derived once on 2026-11-13 (S648) from every issuer in kb/credentials.json and kb/credential_review_overlay.json: a parenthetical that is one token (ASE, NREMT), and an all-capitals word outside parentheses (IPC); then written down and corrected by hand: generic ones dropped (ROP, HS, DUI, GIS, 'varies'), split ones joined (CAL-OSHA, EC-Council, H&R Block), and brands that sit outside the issuer's short tag added (CAL FIRE, Cal OES, UC ANR, Disney, LEED, Esri, Haas, Unity, LPIC, CLEP, DSST), and, after the review of #3241, each issuer's own credential abbreviations and track names where its real credentials carry no other mark of it (PMI's PfMP and PgMP, Python Institute's PCAP, the Dental Boards' RDA and RDH, NBCOT's COTA, EMSA's EMT and EMR, SFT's certification tracks such as Fire Inspector and Company Officer). The S648 conductor's direction on #3241: the issuer list is finite, so its tags are data, never a pattern. An issuer missing here has no tags: its titles count as named only on the words of its name. Add an issuer when the reference gains one. Two lists per issuer: `tags`, phrases matched in any case (\"SOLIDWORKS\" matches \"SolidWorks\", \"CAL FIRE\" matches \"Cal Fire\"), a trailing \"#\" asking for a level after the phrase (\"Fire Prevention #\" matches \"Fire Prevention 1A\", never \"Fire Prevention Technology\"); and `acronyms`, the issuer's short tags, matched only as written (POST never matches \"Post Production\"). A reference title that several issuers carry names none of them unless the freehand text carries that issuer's acronym (\"SFT Fire Instructor 1\"). NFPA's and Pro Board's bare Fire Inspector, Fire Officer and Firefighter titles stay out on purpose (the S648 conductor, 2026-11-13): several issuers share the bare title, so its card goes to a person. `aliases` folds spellings of one issuer before a title is counted as shared (COBIx on #3241, 6860799161); the misspelled CVMA entry comes from kb_curation rows the MAP team saved on 2026-07-09 and stays here only until those rows are corrected. Schools, districts, county offices of education, ROPs and adult schools carry no tags: they train for a credential and never issue one, so they never make a title shared. Added 2026-12-06 (S776n night run), when the nightly reference gained them: California Department of Insurance (CDI) and Financial Industry Regulatory Authority (FINRA), each with its parenthetical as its one acronym.",
  "set_by": "the S648 worker for the conductor, 2026-11-13",
  "tags": {
   "A.B. Miller High School": [],
@@ -86,6 +86,7 @@
    "CAL FIRE"
   ],
   "California Department of Industrial Relations (DIR)": [],
+  "California Department of Insurance (CDI)": [],
   "California Department of Motor Vehicles (DMV)": [],
   "California Department of Pesticide Regulation (DPR)": [],
   "California Department of Public Health (CDPH)": [],
@@ -188,6 +189,7 @@
   ],
   "Federal Aviation Administration (FAA)": [],
   "Federal Aviation Administration (FAA) / California Commission on Peace Officer Standards and Training (POST)": [],
+  "Financial Industry Regulatory Authority (FINRA)": [],
   "Federal Communications Commission (FCC)": [],
   "Federal Emergency Management Agency (FEMA)": [],
   "Federal Law Enforcement Training Centers (FLETC)": [],
@@ -535,6 +537,9 @@
   "California Department of Industrial Relations (DIR)": [
    "DIR"
   ],
+  "California Department of Insurance (CDI)": [
+   "CDI"
+  ],
   "California Department of Motor Vehicles (DMV)": [
    "DMV"
   ],
@@ -687,6 +692,9 @@
   "Federal Aviation Administration (FAA) / California Commission on Peace Officer Standards and Training (POST)": [
    "FAA",
    "POST"
+  ],
+  "Financial Industry Regulatory Authority (FINRA)": [
+   "FINRA"
   ],
   "Federal Communications Commission (FCC)": [
    "FCC"
