@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-06T13:14:25Z",
+ "written_at": "2026-12-06T18:13:05Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -201,6 +201,3234 @@
   "programs": 20069,
   "passing": 17769,
   "gap": 2300
+ },
+ "catalog_coverage": {
+  "rule": "Four fields pooled, every item statewide (Sam, 2026-12-06): programs complete or with a gap noted, of Active programs less the COCI-only ones (a statewide-only subtraction); program outcomes, of Active programs; course SLOs and course objectives, each of the courses on Active programs. Each college's row is its own four fields; the rows plus the COCI-only line sum to the headline. kb/_catalog_coverage.py.",
+  "basis": "live",
+  "read_at": "2026-12-06T13:08:20Z",
+  "census_at": "2026-12-06 13:13Z",
+  "words": {
+   "programs": "programs (complete, or with a gap noted)",
+   "plos": "program outcomes",
+   "slos": "course SLOs",
+   "objectives": "course objectives"
+  },
+  "statewide": {
+   "needed": 217323,
+   "collected": 110221,
+   "share": 0.5072,
+   "coci_only": 713,
+   "fields": {
+    "programs": {
+     "needed": 19569,
+     "collected": 17982,
+     "complete": 15779,
+     "gaps_noted": 2203
+    },
+    "plos": {
+     "needed": 20282,
+     "collected": 14827
+    },
+    "slos": {
+     "needed": 88736,
+     "collected": 41868
+    },
+    "objectives": {
+     "needed": 88736,
+     "collected": 35544
+    }
+   },
+   "connected": 118,
+   "colleges": 118
+  },
+  "colleges": [
+   {
+    "id": 50,
+    "name": "El Camino College",
+    "needed": 2296,
+    "collected": 135,
+    "share": 0.0588,
+    "fields": {
+     "programs": {
+      "needed": 187,
+      "collected": 135,
+      "complete": 102,
+      "gaps_noted": 33
+     },
+     "plos": {
+      "needed": 187,
+      "collected": 0
+     },
+     "slos": {
+      "needed": 961,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 961,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 61,
+    "name": "Hartnell College",
+    "needed": 1282,
+    "collected": 100,
+    "share": 0.078,
+    "fields": {
+     "programs": {
+      "needed": 108,
+      "collected": 97,
+      "complete": 80,
+      "gaps_noted": 17
+     },
+     "plos": {
+      "needed": 108,
+      "collected": 3
+     },
+     "slos": {
+      "needed": 533,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 533,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 35,
+    "name": "College of San Mateo",
+    "needed": 1460,
+    "collected": 121,
+    "share": 0.0829,
+    "fields": {
+     "programs": {
+      "needed": 98,
+      "collected": 61,
+      "complete": 55,
+      "gaps_noted": 6
+     },
+     "plos": {
+      "needed": 98,
+      "collected": 60
+     },
+     "slos": {
+      "needed": 632,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 632,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 14,
+    "name": "Victor Valley College",
+    "needed": 2078,
+    "collected": 177,
+    "share": 0.0852,
+    "fields": {
+     "programs": {
+      "needed": 197,
+      "collected": 176,
+      "complete": 135,
+      "gaps_noted": 41
+     },
+     "plos": {
+      "needed": 197,
+      "collected": 1
+     },
+     "slos": {
+      "needed": 842,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 842,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 111,
+    "name": "Taft College",
+    "needed": 866,
+    "collected": 77,
+    "share": 0.0889,
+    "fields": {
+     "programs": {
+      "needed": 77,
+      "collected": 67,
+      "complete": 40,
+      "gaps_noted": 27
+     },
+     "plos": {
+      "needed": 77,
+      "collected": 10
+     },
+     "slos": {
+      "needed": 356,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 356,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 121,
+    "name": "North Orange Continuing Education",
+    "needed": 832,
+    "collected": 80,
+    "share": 0.0962,
+    "fields": {
+     "programs": {
+      "needed": 107,
+      "collected": 80,
+      "complete": 75,
+      "gaps_noted": 5
+     },
+     "plos": {
+      "needed": 107,
+      "collected": 0
+     },
+     "slos": {
+      "needed": 309,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 309,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 79,
+    "name": "Merced College",
+    "needed": 1566,
+    "collected": 164,
+    "share": 0.1047,
+    "fields": {
+     "programs": {
+      "needed": 165,
+      "collected": 164,
+      "complete": 135,
+      "gaps_noted": 29
+     },
+     "plos": {
+      "needed": 165,
+      "collected": 0
+     },
+     "slos": {
+      "needed": 618,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 618,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 24,
+    "name": "Calbright College",
+    "needed": 84,
+    "collected": 9,
+    "share": 0.1071,
+    "fields": {
+     "programs": {
+      "needed": 12,
+      "collected": 9,
+      "complete": 9,
+      "gaps_noted": 0
+     },
+     "plos": {
+      "needed": 12,
+      "collected": 0
+     },
+     "slos": {
+      "needed": 30,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 30,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 41,
+    "name": "Compton College",
+    "needed": 1154,
+    "collected": 142,
+    "share": 0.1231,
+    "fields": {
+     "programs": {
+      "needed": 86,
+      "collected": 82,
+      "complete": 75,
+      "gaps_noted": 7
+     },
+     "plos": {
+      "needed": 86,
+      "collected": 60
+     },
+     "slos": {
+      "needed": 491,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 491,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 60,
+    "name": "Grossmont College",
+    "needed": 2316,
+    "collected": 291,
+    "share": 0.1256,
+    "fields": {
+     "programs": {
+      "needed": 185,
+      "collected": 147,
+      "complete": 126,
+      "gaps_noted": 21
+     },
+     "plos": {
+      "needed": 185,
+      "collected": 144
+     },
+     "slos": {
+      "needed": 973,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 973,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 58,
+    "name": "Glendale Community College",
+    "needed": 2600,
+    "collected": 327,
+    "share": 0.1258,
+    "fields": {
+     "programs": {
+      "needed": 296,
+      "collected": 257,
+      "complete": 223,
+      "gaps_noted": 34
+     },
+     "plos": {
+      "needed": 296,
+      "collected": 70
+     },
+     "slos": {
+      "needed": 1004,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 1004,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 107,
+    "name": "Sierra College",
+    "needed": 1574,
+    "collected": 199,
+    "share": 0.1264,
+    "fields": {
+     "programs": {
+      "needed": 190,
+      "collected": 105,
+      "complete": 88,
+      "gaps_noted": 17
+     },
+     "plos": {
+      "needed": 190,
+      "collected": 94
+     },
+     "slos": {
+      "needed": 597,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 597,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 25,
+    "name": "Cañada College",
+    "needed": 1102,
+    "collected": 140,
+    "share": 0.127,
+    "fields": {
+     "programs": {
+      "needed": 126,
+      "collected": 73,
+      "complete": 62,
+      "gaps_noted": 11
+     },
+     "plos": {
+      "needed": 126,
+      "collected": 67
+     },
+     "slos": {
+      "needed": 425,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 425,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 100,
+    "name": "San Jose City College",
+    "needed": 896,
+    "collected": 120,
+    "share": 0.1339,
+    "fields": {
+     "programs": {
+      "needed": 93,
+      "collected": 60,
+      "complete": 45,
+      "gaps_noted": 15
+     },
+     "plos": {
+      "needed": 93,
+      "collected": 60
+     },
+     "slos": {
+      "needed": 355,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 355,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 85,
+    "name": "Moorpark College",
+    "needed": 1974,
+    "collected": 272,
+    "share": 0.1378,
+    "fields": {
+     "programs": {
+      "needed": 142,
+      "collected": 137,
+      "complete": 119,
+      "gaps_noted": 18
+     },
+     "plos": {
+      "needed": 142,
+      "collected": 135
+     },
+     "slos": {
+      "needed": 845,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 845,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 104,
+    "name": "Santa Rosa Junior College",
+    "needed": 3640,
+    "collected": 503,
+    "share": 0.1382,
+    "fields": {
+     "programs": {
+      "needed": 280,
+      "collected": 257,
+      "complete": 232,
+      "gaps_noted": 25
+     },
+     "plos": {
+      "needed": 280,
+      "collected": 246
+     },
+     "slos": {
+      "needed": 1540,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 1540,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 90,
+    "name": "Oxnard College",
+    "needed": 1190,
+    "collected": 166,
+    "share": 0.1395,
+    "fields": {
+     "programs": {
+      "needed": 85,
+      "collected": 83,
+      "complete": 69,
+      "gaps_noted": 14
+     },
+     "plos": {
+      "needed": 85,
+      "collected": 83
+     },
+     "slos": {
+      "needed": 510,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 510,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 103,
+    "name": "Santa Monica College",
+    "needed": 3194,
+    "collected": 455,
+    "share": 0.1425,
+    "fields": {
+     "programs": {
+      "needed": 254,
+      "collected": 232,
+      "complete": 194,
+      "gaps_noted": 38
+     },
+     "plos": {
+      "needed": 254,
+      "collected": 223
+     },
+     "slos": {
+      "needed": 1343,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 1343,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 53,
+    "name": "Folsom Lake College",
+    "needed": 1410,
+    "collected": 201,
+    "share": 0.1426,
+    "fields": {
+     "programs": {
+      "needed": 104,
+      "collected": 103,
+      "complete": 88,
+      "gaps_noted": 15
+     },
+     "plos": {
+      "needed": 104,
+      "collected": 98
+     },
+     "slos": {
+      "needed": 601,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 601,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 95,
+    "name": "Sacramento City College",
+    "needed": 2728,
+    "collected": 393,
+    "share": 0.1441,
+    "fields": {
+     "programs": {
+      "needed": 221,
+      "collected": 201,
+      "complete": 165,
+      "gaps_noted": 36
+     },
+     "plos": {
+      "needed": 221,
+      "collected": 192
+     },
+     "slos": {
+      "needed": 1143,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 1143,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 78,
+    "name": "Mendocino College",
+    "needed": 1304,
+    "collected": 193,
+    "share": 0.148,
+    "fields": {
+     "programs": {
+      "needed": 115,
+      "collected": 104,
+      "complete": 84,
+      "gaps_noted": 20
+     },
+     "plos": {
+      "needed": 115,
+      "collected": 89
+     },
+     "slos": {
+      "needed": 537,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 537,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 110,
+    "name": "Southwestern College",
+    "needed": 2500,
+    "collected": 370,
+    "share": 0.148,
+    "fields": {
+     "programs": {
+      "needed": 251,
+      "collected": 204,
+      "complete": 179,
+      "gaps_noted": 25
+     },
+     "plos": {
+      "needed": 251,
+      "collected": 166
+     },
+     "slos": {
+      "needed": 999,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 999,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 13,
+    "name": "Palo Verde College",
+    "needed": 808,
+    "collected": 120,
+    "share": 0.1485,
+    "fields": {
+     "programs": {
+      "needed": 62,
+      "collected": 62,
+      "complete": 35,
+      "gaps_noted": 27
+     },
+     "plos": {
+      "needed": 62,
+      "collected": 58
+     },
+     "slos": {
+      "needed": 342,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 342,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 88,
+    "name": "Ohlone College",
+    "needed": 1882,
+    "collected": 282,
+    "share": 0.1498,
+    "fields": {
+     "programs": {
+      "needed": 202,
+      "collected": 146,
+      "complete": 135,
+      "gaps_noted": 11
+     },
+     "plos": {
+      "needed": 202,
+      "collected": 136
+     },
+     "slos": {
+      "needed": 739,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 739,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 81,
+    "name": "MiraCosta College",
+    "needed": 1346,
+    "collected": 203,
+    "share": 0.1508,
+    "fields": {
+     "programs": {
+      "needed": 145,
+      "collected": 105,
+      "complete": 90,
+      "gaps_noted": 15
+     },
+     "plos": {
+      "needed": 145,
+      "collected": 98
+     },
+     "slos": {
+      "needed": 528,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 528,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 29,
+    "name": "Citrus College",
+    "needed": 2400,
+    "collected": 365,
+    "share": 0.1521,
+    "fields": {
+     "programs": {
+      "needed": 193,
+      "collected": 183,
+      "complete": 163,
+      "gaps_noted": 20
+     },
+     "plos": {
+      "needed": 193,
+      "collected": 182
+     },
+     "slos": {
+      "needed": 1007,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 1007,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 38,
+    "name": "College of the Sequoias",
+    "needed": 1664,
+    "collected": 254,
+    "share": 0.1526,
+    "fields": {
+     "programs": {
+      "needed": 137,
+      "collected": 127,
+      "complete": 115,
+      "gaps_noted": 12
+     },
+     "plos": {
+      "needed": 137,
+      "collected": 127
+     },
+     "slos": {
+      "needed": 695,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 695,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 102,
+    "name": "Santa Barbara City College",
+    "needed": 3382,
+    "collected": 516,
+    "share": 0.1526,
+    "fields": {
+     "programs": {
+      "needed": 294,
+      "collected": 260,
+      "complete": 222,
+      "gaps_noted": 38
+     },
+     "plos": {
+      "needed": 294,
+      "collected": 256
+     },
+     "slos": {
+      "needed": 1397,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 1397,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 57,
+    "name": "Gavilan College",
+    "needed": 1370,
+    "collected": 211,
+    "share": 0.154,
+    "fields": {
+     "programs": {
+      "needed": 133,
+      "collected": 109,
+      "complete": 81,
+      "gaps_noted": 28
+     },
+     "plos": {
+      "needed": 133,
+      "collected": 102
+     },
+     "slos": {
+      "needed": 552,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 552,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 31,
+    "name": "Clovis Community College",
+    "needed": 1122,
+    "collected": 173,
+    "share": 0.1542,
+    "fields": {
+     "programs": {
+      "needed": 124,
+      "collected": 108,
+      "complete": 86,
+      "gaps_noted": 22
+     },
+     "plos": {
+      "needed": 124,
+      "collected": 65
+     },
+     "slos": {
+      "needed": 437,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 437,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 113,
+    "name": "Coalinga College",
+    "needed": 658,
+    "collected": 103,
+    "share": 0.1565,
+    "fields": {
+     "programs": {
+      "needed": 58,
+      "collected": 52,
+      "complete": 51,
+      "gaps_noted": 1
+     },
+     "plos": {
+      "needed": 58,
+      "collected": 51
+     },
+     "slos": {
+      "needed": 271,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 271,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 108,
+    "name": "Skyline College",
+    "needed": 776,
+    "collected": 123,
+    "share": 0.1585,
+    "fields": {
+     "programs": {
+      "needed": 122,
+      "collected": 66,
+      "complete": 29,
+      "gaps_noted": 37
+     },
+     "plos": {
+      "needed": 122,
+      "collected": 57
+     },
+     "slos": {
+      "needed": 266,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 266,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 10,
+    "name": "Barstow Community College",
+    "needed": 736,
+    "collected": 117,
+    "share": 0.159,
+    "fields": {
+     "programs": {
+      "needed": 66,
+      "collected": 59,
+      "complete": 58,
+      "gaps_noted": 1
+     },
+     "plos": {
+      "needed": 66,
+      "collected": 58
+     },
+     "slos": {
+      "needed": 302,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 302,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 26,
+    "name": "Cerritos College",
+    "needed": 3264,
+    "collected": 528,
+    "share": 0.1618,
+    "fields": {
+     "programs": {
+      "needed": 287,
+      "collected": 272,
+      "complete": 256,
+      "gaps_noted": 16
+     },
+     "plos": {
+      "needed": 287,
+      "collected": 256
+     },
+     "slos": {
+      "needed": 1345,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 1345,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 118,
+    "name": "Yuba College",
+    "needed": 1084,
+    "collected": 177,
+    "share": 0.1633,
+    "fields": {
+     "programs": {
+      "needed": 99,
+      "collected": 90,
+      "complete": 84,
+      "gaps_noted": 6
+     },
+     "plos": {
+      "needed": 99,
+      "collected": 87
+     },
+     "slos": {
+      "needed": 443,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 443,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 112,
+    "name": "Ventura College",
+    "needed": 2088,
+    "collected": 345,
+    "share": 0.1652,
+    "fields": {
+     "programs": {
+      "needed": 177,
+      "collected": 173,
+      "complete": 150,
+      "gaps_noted": 23
+     },
+     "plos": {
+      "needed": 177,
+      "collected": 172
+     },
+     "slos": {
+      "needed": 867,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 867,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 62,
+    "name": "Imperial Valley College",
+    "needed": 1388,
+    "collected": 232,
+    "share": 0.1671,
+    "fields": {
+     "programs": {
+      "needed": 134,
+      "collected": 119,
+      "complete": 107,
+      "gaps_noted": 12
+     },
+     "plos": {
+      "needed": 134,
+      "collected": 113
+     },
+     "slos": {
+      "needed": 560,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 560,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 36,
+    "name": "College of the Canyons",
+    "needed": 2934,
+    "collected": 491,
+    "share": 0.1673,
+    "fields": {
+     "programs": {
+      "needed": 279,
+      "collected": 249,
+      "complete": 202,
+      "gaps_noted": 47
+     },
+     "plos": {
+      "needed": 279,
+      "collected": 242
+     },
+     "slos": {
+      "needed": 1188,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 1188,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 55,
+    "name": "Fresno City College",
+    "needed": 2776,
+    "collected": 465,
+    "share": 0.1675,
+    "fields": {
+     "programs": {
+      "needed": 266,
+      "collected": 234,
+      "complete": 220,
+      "gaps_noted": 14
+     },
+     "plos": {
+      "needed": 266,
+      "collected": 231
+     },
+     "slos": {
+      "needed": 1122,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 1122,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 43,
+    "name": "Cosumnes River College",
+    "needed": 2344,
+    "collected": 396,
+    "share": 0.1689,
+    "fields": {
+     "programs": {
+      "needed": 216,
+      "collected": 207,
+      "complete": 178,
+      "gaps_noted": 29
+     },
+     "plos": {
+      "needed": 216,
+      "collected": 189
+     },
+     "slos": {
+      "needed": 956,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 956,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 8,
+    "name": "San Bernardino Valley College",
+    "needed": 2342,
+    "collected": 401,
+    "share": 0.1712,
+    "fields": {
+     "programs": {
+      "needed": 203,
+      "collected": 202,
+      "complete": 169,
+      "gaps_noted": 33
+     },
+     "plos": {
+      "needed": 203,
+      "collected": 199
+     },
+     "slos": {
+      "needed": 968,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 968,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 84,
+    "name": "Monterey Peninsula College",
+    "needed": 2334,
+    "collected": 400,
+    "share": 0.1714,
+    "fields": {
+     "programs": {
+      "needed": 205,
+      "collected": 203,
+      "complete": 188,
+      "gaps_noted": 15
+     },
+     "plos": {
+      "needed": 205,
+      "collected": 197
+     },
+     "slos": {
+      "needed": 962,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 962,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 9,
+    "name": "Chaffey College",
+    "needed": 2176,
+    "collected": 382,
+    "share": 0.1756,
+    "fields": {
+     "programs": {
+      "needed": 201,
+      "collected": 194,
+      "complete": 184,
+      "gaps_noted": 10
+     },
+     "plos": {
+      "needed": 201,
+      "collected": 188
+     },
+     "slos": {
+      "needed": 887,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 887,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 91,
+    "name": "Pasadena City College",
+    "needed": 3350,
+    "collected": 591,
+    "share": 0.1764,
+    "fields": {
+     "programs": {
+      "needed": 357,
+      "collected": 300,
+      "complete": 249,
+      "gaps_noted": 51
+     },
+     "plos": {
+      "needed": 357,
+      "collected": 291
+     },
+     "slos": {
+      "needed": 1318,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 1318,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 46,
+    "name": "Cypress College",
+    "needed": 2648,
+    "collected": 478,
+    "share": 0.1805,
+    "fields": {
+     "programs": {
+      "needed": 254,
+      "collected": 253,
+      "complete": 238,
+      "gaps_noted": 15
+     },
+     "plos": {
+      "needed": 254,
+      "collected": 225
+     },
+     "slos": {
+      "needed": 1070,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 1070,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 12,
+    "name": "Copper Mountain College",
+    "needed": 500,
+    "collected": 91,
+    "share": 0.182,
+    "fields": {
+     "programs": {
+      "needed": 58,
+      "collected": 48,
+      "complete": 41,
+      "gaps_noted": 7
+     },
+     "plos": {
+      "needed": 58,
+      "collected": 43
+     },
+     "slos": {
+      "needed": 192,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 192,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 18,
+    "name": "American River College",
+    "needed": 3824,
+    "collected": 698,
+    "share": 0.1825,
+    "fields": {
+     "programs": {
+      "needed": 363,
+      "collected": 354,
+      "complete": 326,
+      "gaps_noted": 28
+     },
+     "plos": {
+      "needed": 363,
+      "collected": 344
+     },
+     "slos": {
+      "needed": 1549,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 1549,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 77,
+    "name": "Madera College",
+    "needed": 1164,
+    "collected": 213,
+    "share": 0.183,
+    "fields": {
+     "programs": {
+      "needed": 111,
+      "collected": 107,
+      "complete": 93,
+      "gaps_noted": 14
+     },
+     "plos": {
+      "needed": 111,
+      "collected": 106
+     },
+     "slos": {
+      "needed": 471,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 471,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 56,
+    "name": "Fullerton College",
+    "needed": 3480,
+    "collected": 639,
+    "share": 0.1836,
+    "fields": {
+     "programs": {
+      "needed": 331,
+      "collected": 322,
+      "complete": 302,
+      "gaps_noted": 20
+     },
+     "plos": {
+      "needed": 331,
+      "collected": 317
+     },
+     "slos": {
+      "needed": 1409,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 1409,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 99,
+    "name": "San Joaquin Delta College",
+    "needed": 2428,
+    "collected": 449,
+    "share": 0.1849,
+    "fields": {
+     "programs": {
+      "needed": 245,
+      "collected": 227,
+      "complete": 219,
+      "gaps_noted": 8
+     },
+     "plos": {
+      "needed": 245,
+      "collected": 222
+     },
+     "slos": {
+      "needed": 969,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 969,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 87,
+    "name": "Napa Valley College",
+    "needed": 1136,
+    "collected": 213,
+    "share": 0.1875,
+    "fields": {
+     "programs": {
+      "needed": 123,
+      "collected": 110,
+      "complete": 89,
+      "gaps_noted": 21
+     },
+     "plos": {
+      "needed": 123,
+      "collected": 103
+     },
+     "slos": {
+      "needed": 445,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 445,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 45,
+    "name": "Cuyamaca College",
+    "needed": 1792,
+    "collected": 352,
+    "share": 0.1964,
+    "fields": {
+     "programs": {
+      "needed": 179,
+      "collected": 177,
+      "complete": 167,
+      "gaps_noted": 10
+     },
+     "plos": {
+      "needed": 179,
+      "collected": 175
+     },
+     "slos": {
+      "needed": 717,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 717,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 22,
+    "name": "Butte College",
+    "needed": 1630,
+    "collected": 333,
+    "share": 0.2043,
+    "fields": {
+     "programs": {
+      "needed": 192,
+      "collected": 167,
+      "complete": 156,
+      "gaps_noted": 11
+     },
+     "plos": {
+      "needed": 192,
+      "collected": 166
+     },
+     "slos": {
+      "needed": 623,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 623,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 117,
+    "name": "Woodland Community College",
+    "needed": 622,
+    "collected": 129,
+    "share": 0.2074,
+    "fields": {
+     "programs": {
+      "needed": 69,
+      "collected": 66,
+      "complete": 63,
+      "gaps_noted": 3
+     },
+     "plos": {
+      "needed": 69,
+      "collected": 63
+     },
+     "slos": {
+      "needed": 242,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 242,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 105,
+    "name": "Santiago Canyon College",
+    "needed": 2368,
+    "collected": 680,
+    "share": 0.2872,
+    "fields": {
+     "programs": {
+      "needed": 241,
+      "collected": 205,
+      "complete": 179,
+      "gaps_noted": 26
+     },
+     "plos": {
+      "needed": 241,
+      "collected": 1
+     },
+     "slos": {
+      "needed": 943,
+      "collected": 238
+     },
+     "objectives": {
+      "needed": 943,
+      "collected": 236
+     }
+    }
+   },
+   {
+    "id": 119,
+    "name": "San Diego College of Continuing Education",
+    "needed": 810,
+    "collected": 288,
+    "share": 0.3556,
+    "fields": {
+     "programs": {
+      "needed": 138,
+      "collected": 97,
+      "complete": 96,
+      "gaps_noted": 1
+     },
+     "plos": {
+      "needed": 138,
+      "collected": 0
+     },
+     "slos": {
+      "needed": 267,
+      "collected": 0
+     },
+     "objectives": {
+      "needed": 267,
+      "collected": 191
+     }
+    }
+   },
+   {
+    "id": 52,
+    "name": "Feather River College",
+    "needed": 738,
+    "collected": 322,
+    "share": 0.4363,
+    "fields": {
+     "programs": {
+      "needed": 52,
+      "collected": 42,
+      "complete": 32,
+      "gaps_noted": 10
+     },
+     "plos": {
+      "needed": 52,
+      "collected": 6
+     },
+     "slos": {
+      "needed": 317,
+      "collected": 274
+     },
+     "objectives": {
+      "needed": 317,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 30,
+    "name": "City College of San Francisco",
+    "needed": 3954,
+    "collected": 1902,
+    "share": 0.481,
+    "fields": {
+     "programs": {
+      "needed": 414,
+      "collected": 319,
+      "complete": 290,
+      "gaps_noted": 29
+     },
+     "plos": {
+      "needed": 414,
+      "collected": 268
+     },
+     "slos": {
+      "needed": 1563,
+      "collected": 1315
+     },
+     "objectives": {
+      "needed": 1563,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 42,
+    "name": "Contra Costa College",
+    "needed": 1066,
+    "collected": 525,
+    "share": 0.4925,
+    "fields": {
+     "programs": {
+      "needed": 109,
+      "collected": 85,
+      "complete": 61,
+      "gaps_noted": 24
+     },
+     "plos": {
+      "needed": 109,
+      "collected": 31
+     },
+     "slos": {
+      "needed": 424,
+      "collected": 401
+     },
+     "objectives": {
+      "needed": 424,
+      "collected": 8
+     }
+    }
+   },
+   {
+    "id": 76,
+    "name": "Los Medanos College",
+    "needed": 1188,
+    "collected": 635,
+    "share": 0.5345,
+    "fields": {
+     "programs": {
+      "needed": 103,
+      "collected": 93,
+      "complete": 46,
+      "gaps_noted": 47
+     },
+     "plos": {
+      "needed": 103,
+      "collected": 88
+     },
+     "slos": {
+      "needed": 491,
+      "collected": 454
+     },
+     "objectives": {
+      "needed": 491,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 48,
+    "name": "Diablo Valley College",
+    "needed": 2494,
+    "collected": 1352,
+    "share": 0.5421,
+    "fields": {
+     "programs": {
+      "needed": 260,
+      "collected": 238,
+      "complete": 200,
+      "gaps_noted": 38
+     },
+     "plos": {
+      "needed": 260,
+      "collected": 234
+     },
+     "slos": {
+      "needed": 987,
+      "collected": 880
+     },
+     "objectives": {
+      "needed": 987,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 82,
+    "name": "Mission College",
+    "needed": 1274,
+    "collected": 694,
+    "share": 0.5447,
+    "fields": {
+     "programs": {
+      "needed": 96,
+      "collected": 88,
+      "complete": 75,
+      "gaps_noted": 13
+     },
+     "plos": {
+      "needed": 96,
+      "collected": 87
+     },
+     "slos": {
+      "needed": 541,
+      "collected": 519
+     },
+     "objectives": {
+      "needed": 541,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 64,
+    "name": "Lake Tahoe Community College",
+    "needed": 1072,
+    "collected": 585,
+    "share": 0.5457,
+    "fields": {
+     "programs": {
+      "needed": 87,
+      "collected": 83,
+      "complete": 58,
+      "gaps_noted": 25
+     },
+     "plos": {
+      "needed": 87,
+      "collected": 77
+     },
+     "slos": {
+      "needed": 449,
+      "collected": 425
+     },
+     "objectives": {
+      "needed": 449,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 47,
+    "name": "De Anza College",
+    "needed": 1836,
+    "collected": 1014,
+    "share": 0.5523,
+    "fields": {
+     "programs": {
+      "needed": 115,
+      "collected": 112,
+      "complete": 105,
+      "gaps_noted": 7
+     },
+     "plos": {
+      "needed": 115,
+      "collected": 2
+     },
+     "slos": {
+      "needed": 803,
+      "collected": 450
+     },
+     "objectives": {
+      "needed": 803,
+      "collected": 450
+     }
+    }
+   },
+   {
+    "id": 83,
+    "name": "Modesto Junior College",
+    "needed": 2128,
+    "collected": 1220,
+    "share": 0.5733,
+    "fields": {
+     "programs": {
+      "needed": 192,
+      "collected": 190,
+      "complete": 181,
+      "gaps_noted": 9
+     },
+     "plos": {
+      "needed": 192,
+      "collected": 188
+     },
+     "slos": {
+      "needed": 872,
+      "collected": 842
+     },
+     "objectives": {
+      "needed": 872,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 27,
+    "name": "Cerro Coso Community College",
+    "needed": 836,
+    "collected": 482,
+    "share": 0.5766,
+    "fields": {
+     "programs": {
+      "needed": 78,
+      "collected": 56,
+      "complete": 37,
+      "gaps_noted": 19
+     },
+     "plos": {
+      "needed": 78,
+      "collected": 56
+     },
+     "slos": {
+      "needed": 340,
+      "collected": 252
+     },
+     "objectives": {
+      "needed": 340,
+      "collected": 118
+     }
+    }
+   },
+   {
+    "id": 23,
+    "name": "Cabrillo College",
+    "needed": 2820,
+    "collected": 1643,
+    "share": 0.5826,
+    "fields": {
+     "programs": {
+      "needed": 283,
+      "collected": 281,
+      "complete": 250,
+      "gaps_noted": 31
+     },
+     "plos": {
+      "needed": 283,
+      "collected": 280
+     },
+     "slos": {
+      "needed": 1127,
+      "collected": 1082
+     },
+     "objectives": {
+      "needed": 1127,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 40,
+    "name": "Columbia College",
+    "needed": 960,
+    "collected": 561,
+    "share": 0.5844,
+    "fields": {
+     "programs": {
+      "needed": 82,
+      "collected": 82,
+      "complete": 77,
+      "gaps_noted": 5
+     },
+     "plos": {
+      "needed": 82,
+      "collected": 81
+     },
+     "slos": {
+      "needed": 398,
+      "collected": 398
+     },
+     "objectives": {
+      "needed": 398,
+      "collected": 0
+     }
+    }
+   },
+   {
+    "id": 37,
+    "name": "College of the Redwoods",
+    "needed": 946,
+    "collected": 555,
+    "share": 0.5867,
+    "fields": {
+     "programs": {
+      "needed": 76,
+      "collected": 73,
+      "complete": 65,
+      "gaps_noted": 8
+     },
+     "plos": {
+      "needed": 76,
+      "collected": 70
+     },
+     "slos": {
+      "needed": 397,
+      "collected": 363
+     },
+     "objectives": {
+      "needed": 397,
+      "collected": 49
+     }
+    }
+   },
+   {
+    "id": 39,
+    "name": "College of the Siskiyous",
+    "needed": 720,
+    "collected": 473,
+    "share": 0.6569,
+    "fields": {
+     "programs": {
+      "needed": 78,
+      "collected": 74,
+      "complete": 65,
+      "gaps_noted": 9
+     },
+     "plos": {
+      "needed": 78,
+      "collected": 68
+     },
+     "slos": {
+      "needed": 282,
+      "collected": 225
+     },
+     "objectives": {
+      "needed": 282,
+      "collected": 106
+     }
+    }
+   },
+   {
+    "id": 6,
+    "name": "Mt. San Jacinto College",
+    "needed": 1880,
+    "collected": 1286,
+    "share": 0.684,
+    "fields": {
+     "programs": {
+      "needed": 134,
+      "collected": 111,
+      "complete": 96,
+      "gaps_noted": 15
+     },
+     "plos": {
+      "needed": 134,
+      "collected": 1
+     },
+     "slos": {
+      "needed": 806,
+      "collected": 489
+     },
+     "objectives": {
+      "needed": 806,
+      "collected": 685
+     }
+    }
+   },
+   {
+    "id": 96,
+    "name": "San Diego City College",
+    "needed": 2112,
+    "collected": 1494,
+    "share": 0.7074,
+    "fields": {
+     "programs": {
+      "needed": 186,
+      "collected": 169,
+      "complete": 164,
+      "gaps_noted": 5
+     },
+     "plos": {
+      "needed": 186,
+      "collected": 143
+     },
+     "slos": {
+      "needed": 870,
+      "collected": 536
+     },
+     "objectives": {
+      "needed": 870,
+      "collected": 646
+     }
+    }
+   },
+   {
+    "id": 51,
+    "name": "Evergreen Valley College",
+    "needed": 944,
+    "collected": 675,
+    "share": 0.715,
+    "fields": {
+     "programs": {
+      "needed": 69,
+      "collected": 69,
+      "complete": 62,
+      "gaps_noted": 7
+     },
+     "plos": {
+      "needed": 69,
+      "collected": 68
+     },
+     "slos": {
+      "needed": 403,
+      "collected": 390
+     },
+     "objectives": {
+      "needed": 403,
+      "collected": 148
+     }
+    }
+   },
+   {
+    "id": 15,
+    "name": "Palomar College",
+    "needed": 2680,
+    "collected": 2031,
+    "share": 0.7578,
+    "fields": {
+     "programs": {
+      "needed": 247,
+      "collected": 238,
+      "complete": 225,
+      "gaps_noted": 13
+     },
+     "plos": {
+      "needed": 247,
+      "collected": 212
+     },
+     "slos": {
+      "needed": 1093,
+      "collected": 791
+     },
+     "objectives": {
+      "needed": 1093,
+      "collected": 790
+     }
+    }
+   },
+   {
+    "id": 86,
+    "name": "Mt. San Antonio College",
+    "needed": 3684,
+    "collected": 2835,
+    "share": 0.7695,
+    "fields": {
+     "programs": {
+      "needed": 384,
+      "collected": 333,
+      "complete": 307,
+      "gaps_noted": 26
+     },
+     "plos": {
+      "needed": 384,
+      "collected": 236
+     },
+     "slos": {
+      "needed": 1458,
+      "collected": 917
+     },
+     "objectives": {
+      "needed": 1458,
+      "collected": 1349
+     }
+    }
+   },
+   {
+    "id": 73,
+    "name": "Los Angeles Southwest College",
+    "needed": 892,
+    "collected": 692,
+    "share": 0.7758,
+    "fields": {
+     "programs": {
+      "needed": 132,
+      "collected": 92,
+      "complete": 77,
+      "gaps_noted": 15
+     },
+     "plos": {
+      "needed": 132,
+      "collected": 86
+     },
+     "slos": {
+      "needed": 314,
+      "collected": 225
+     },
+     "objectives": {
+      "needed": 314,
+      "collected": 289
+     }
+    }
+   },
+   {
+    "id": 67,
+    "name": "Lassen College",
+    "needed": 478,
+    "collected": 371,
+    "share": 0.7762,
+    "fields": {
+     "programs": {
+      "needed": 34,
+      "collected": 26,
+      "complete": 16,
+      "gaps_noted": 10
+     },
+     "plos": {
+      "needed": 34,
+      "collected": 20
+     },
+     "slos": {
+      "needed": 205,
+      "collected": 164
+     },
+     "objectives": {
+      "needed": 205,
+      "collected": 161
+     }
+    }
+   },
+   {
+    "id": 94,
+    "name": "Rio Hondo College",
+    "needed": 2666,
+    "collected": 2107,
+    "share": 0.7903,
+    "fields": {
+     "programs": {
+      "needed": 321,
+      "collected": 298,
+      "complete": 279,
+      "gaps_noted": 19
+     },
+     "plos": {
+      "needed": 321,
+      "collected": 0
+     },
+     "slos": {
+      "needed": 1012,
+      "collected": 907
+     },
+     "objectives": {
+      "needed": 1012,
+      "collected": 902
+     }
+    }
+   },
+   {
+    "id": 66,
+    "name": "Las Positas College",
+    "needed": 1532,
+    "collected": 1262,
+    "share": 0.8238,
+    "fields": {
+     "programs": {
+      "needed": 153,
+      "collected": 147,
+      "complete": 141,
+      "gaps_noted": 6
+     },
+     "plos": {
+      "needed": 153,
+      "collected": 140
+     },
+     "slos": {
+      "needed": 613,
+      "collected": 384
+     },
+     "objectives": {
+      "needed": 613,
+      "collected": 591
+     }
+    }
+   },
+   {
+    "id": 11,
+    "name": "College of the Desert",
+    "needed": 2208,
+    "collected": 1866,
+    "share": 0.8451,
+    "fields": {
+     "programs": {
+      "needed": 206,
+      "collected": 172,
+      "complete": 157,
+      "gaps_noted": 15
+     },
+     "plos": {
+      "needed": 206,
+      "collected": 158
+     },
+     "slos": {
+      "needed": 898,
+      "collected": 768
+     },
+     "objectives": {
+      "needed": 898,
+      "collected": 768
+     }
+    }
+   },
+   {
+    "id": 59,
+    "name": "Golden West College",
+    "needed": 1590,
+    "collected": 1344,
+    "share": 0.8453,
+    "fields": {
+     "programs": {
+      "needed": 175,
+      "collected": 136,
+      "complete": 109,
+      "gaps_noted": 27
+     },
+     "plos": {
+      "needed": 175,
+      "collected": 128
+     },
+     "slos": {
+      "needed": 620,
+      "collected": 535
+     },
+     "objectives": {
+      "needed": 620,
+      "collected": 545
+     }
+    }
+   },
+   {
+    "id": 17,
+    "name": "Allan Hancock College",
+    "needed": 2196,
+    "collected": 1867,
+    "share": 0.8502,
+    "fields": {
+     "programs": {
+      "needed": 223,
+      "collected": 168,
+      "complete": 139,
+      "gaps_noted": 29
+     },
+     "plos": {
+      "needed": 223,
+      "collected": 161
+     },
+     "slos": {
+      "needed": 875,
+      "collected": 769
+     },
+     "objectives": {
+      "needed": 875,
+      "collected": 769
+     }
+    }
+   },
+   {
+    "id": 44,
+    "name": "Cuesta College",
+    "needed": 1930,
+    "collected": 1643,
+    "share": 0.8513,
+    "fields": {
+     "programs": {
+      "needed": 200,
+      "collected": 182,
+      "complete": 164,
+      "gaps_noted": 18
+     },
+     "plos": {
+      "needed": 200,
+      "collected": 129
+     },
+     "slos": {
+      "needed": 765,
+      "collected": 665
+     },
+     "objectives": {
+      "needed": 765,
+      "collected": 667
+     }
+    }
+   },
+   {
+    "id": 106,
+    "name": "Shasta College",
+    "needed": 2020,
+    "collected": 1725,
+    "share": 0.854,
+    "fields": {
+     "programs": {
+      "needed": 138,
+      "collected": 110,
+      "complete": 86,
+      "gaps_noted": 24
+     },
+     "plos": {
+      "needed": 138,
+      "collected": 84
+     },
+     "slos": {
+      "needed": 872,
+      "collected": 766
+     },
+     "objectives": {
+      "needed": 872,
+      "collected": 765
+     }
+    }
+   },
+   {
+    "id": 63,
+    "name": "Irvine Valley College",
+    "needed": 1960,
+    "collected": 1677,
+    "share": 0.8556,
+    "fields": {
+     "programs": {
+      "needed": 166,
+      "collected": 154,
+      "complete": 128,
+      "gaps_noted": 26
+     },
+     "plos": {
+      "needed": 166,
+      "collected": 105
+     },
+     "slos": {
+      "needed": 814,
+      "collected": 708
+     },
+     "objectives": {
+      "needed": 814,
+      "collected": 710
+     }
+    }
+   },
+   {
+    "id": 101,
+    "name": "Santa Ana College",
+    "needed": 3826,
+    "collected": 3286,
+    "share": 0.8589,
+    "fields": {
+     "programs": {
+      "needed": 368,
+      "collected": 354,
+      "complete": 333,
+      "gaps_noted": 21
+     },
+     "plos": {
+      "needed": 368,
+      "collected": 282
+     },
+     "slos": {
+      "needed": 1545,
+      "collected": 1327
+     },
+     "objectives": {
+      "needed": 1545,
+      "collected": 1323
+     }
+    }
+   },
+   {
+    "id": 93,
+    "name": "Reedley College",
+    "needed": 1800,
+    "collected": 1551,
+    "share": 0.8617,
+    "fields": {
+     "programs": {
+      "needed": 211,
+      "collected": 208,
+      "complete": 179,
+      "gaps_noted": 29
+     },
+     "plos": {
+      "needed": 211,
+      "collected": 17
+     },
+     "slos": {
+      "needed": 689,
+      "collected": 663
+     },
+     "objectives": {
+      "needed": 689,
+      "collected": 663
+     }
+    }
+   },
+   {
+    "id": 49,
+    "name": "East Los Angeles College",
+    "needed": 2086,
+    "collected": 1800,
+    "share": 0.8629,
+    "fields": {
+     "programs": {
+      "needed": 227,
+      "collected": 133,
+      "complete": 117,
+      "gaps_noted": 16
+     },
+     "plos": {
+      "needed": 227,
+      "collected": 129
+     },
+     "slos": {
+      "needed": 816,
+      "collected": 765
+     },
+     "objectives": {
+      "needed": 816,
+      "collected": 773
+     }
+    }
+   },
+   {
+    "id": 74,
+    "name": "Los Angeles Trade Technical College",
+    "needed": 2494,
+    "collected": 2154,
+    "share": 0.8637,
+    "fields": {
+     "programs": {
+      "needed": 210,
+      "collected": 168,
+      "complete": 151,
+      "gaps_noted": 17
+     },
+     "plos": {
+      "needed": 210,
+      "collected": 151
+     },
+     "slos": {
+      "needed": 1037,
+      "collected": 948
+     },
+     "objectives": {
+      "needed": 1037,
+      "collected": 887
+     }
+    }
+   },
+   {
+    "id": 65,
+    "name": "Laney College",
+    "needed": 1874,
+    "collected": 1621,
+    "share": 0.865,
+    "fields": {
+     "programs": {
+      "needed": 174,
+      "collected": 158,
+      "complete": 139,
+      "gaps_noted": 19
+     },
+     "plos": {
+      "needed": 174,
+      "collected": 157
+     },
+     "slos": {
+      "needed": 763,
+      "collected": 653
+     },
+     "objectives": {
+      "needed": 763,
+      "collected": 653
+     }
+    }
+   },
+   {
+    "id": 33,
+    "name": "College of Alameda",
+    "needed": 970,
+    "collected": 841,
+    "share": 0.867,
+    "fields": {
+     "programs": {
+      "needed": 83,
+      "collected": 70,
+      "complete": 36,
+      "gaps_noted": 34
+     },
+     "plos": {
+      "needed": 83,
+      "collected": 68
+     },
+     "slos": {
+      "needed": 402,
+      "collected": 350
+     },
+     "objectives": {
+      "needed": 402,
+      "collected": 353
+     }
+    }
+   },
+   {
+    "id": 54,
+    "name": "Foothill College",
+    "needed": 2548,
+    "collected": 2240,
+    "share": 0.8791,
+    "fields": {
+     "programs": {
+      "needed": 194,
+      "collected": 156,
+      "complete": 136,
+      "gaps_noted": 20
+     },
+     "plos": {
+      "needed": 194,
+      "collected": 112
+     },
+     "slos": {
+      "needed": 1080,
+      "collected": 986
+     },
+     "objectives": {
+      "needed": 1080,
+      "collected": 986
+     }
+    }
+   },
+   {
+    "id": 34,
+    "name": "College of Marin",
+    "needed": 1656,
+    "collected": 1463,
+    "share": 0.8835,
+    "fields": {
+     "programs": {
+      "needed": 152,
+      "collected": 102,
+      "complete": 82,
+      "gaps_noted": 20
+     },
+     "plos": {
+      "needed": 152,
+      "collected": 99
+     },
+     "slos": {
+      "needed": 676,
+      "collected": 669
+     },
+     "objectives": {
+      "needed": 676,
+      "collected": 593
+     }
+    }
+   },
+   {
+    "id": 21,
+    "name": "Berkeley City College",
+    "needed": 840,
+    "collected": 750,
+    "share": 0.8929,
+    "fields": {
+     "programs": {
+      "needed": 74,
+      "collected": 67,
+      "complete": 46,
+      "gaps_noted": 21
+     },
+     "plos": {
+      "needed": 74,
+      "collected": 43
+     },
+     "slos": {
+      "needed": 346,
+      "collected": 320
+     },
+     "objectives": {
+      "needed": 346,
+      "collected": 320
+     }
+    }
+   },
+   {
+    "id": 80,
+    "name": "Merritt College",
+    "needed": 1112,
+    "collected": 1001,
+    "share": 0.9002,
+    "fields": {
+     "programs": {
+      "needed": 82,
+      "collected": 80,
+      "complete": 71,
+      "gaps_noted": 9
+     },
+     "plos": {
+      "needed": 82,
+      "collected": 11
+     },
+     "slos": {
+      "needed": 474,
+      "collected": 454
+     },
+     "objectives": {
+      "needed": 474,
+      "collected": 456
+     }
+    }
+   },
+   {
+    "id": 98,
+    "name": "San Diego Miramar College",
+    "needed": 1274,
+    "collected": 1159,
+    "share": 0.9097,
+    "fields": {
+     "programs": {
+      "needed": 124,
+      "collected": 105,
+      "complete": 98,
+      "gaps_noted": 7
+     },
+     "plos": {
+      "needed": 124,
+      "collected": 101
+     },
+     "slos": {
+      "needed": 513,
+      "collected": 457
+     },
+     "objectives": {
+      "needed": 513,
+      "collected": 496
+     }
+    }
+   },
+   {
+    "id": 16,
+    "name": "Saddleback College",
+    "needed": 2548,
+    "collected": 2322,
+    "share": 0.9113,
+    "fields": {
+     "programs": {
+      "needed": 259,
+      "collected": 230,
+      "complete": 210,
+      "gaps_noted": 20
+     },
+     "plos": {
+      "needed": 259,
+      "collected": 222
+     },
+     "slos": {
+      "needed": 1015,
+      "collected": 927
+     },
+     "objectives": {
+      "needed": 1015,
+      "collected": 943
+     }
+    }
+   },
+   {
+    "id": 69,
+    "name": "Los Angeles City College",
+    "needed": 2406,
+    "collected": 2203,
+    "share": 0.9156,
+    "fields": {
+     "programs": {
+      "needed": 248,
+      "collected": 242,
+      "complete": 226,
+      "gaps_noted": 16
+     },
+     "plos": {
+      "needed": 248,
+      "collected": 239
+     },
+     "slos": {
+      "needed": 955,
+      "collected": 854
+     },
+     "objectives": {
+      "needed": 955,
+      "collected": 868
+     }
+    }
+   },
+   {
+    "id": 115,
+    "name": "West Los Angeles College",
+    "needed": 1800,
+    "collected": 1651,
+    "share": 0.9172,
+    "fields": {
+     "programs": {
+      "needed": 233,
+      "collected": 196,
+      "complete": 176,
+      "gaps_noted": 20
+     },
+     "plos": {
+      "needed": 233,
+      "collected": 193
+     },
+     "slos": {
+      "needed": 667,
+      "collected": 631
+     },
+     "objectives": {
+      "needed": 667,
+      "collected": 631
+     }
+    }
+   },
+   {
+    "id": 97,
+    "name": "San Diego Mesa College",
+    "needed": 2636,
+    "collected": 2418,
+    "share": 0.9173,
+    "fields": {
+     "programs": {
+      "needed": 179,
+      "collected": 166,
+      "complete": 162,
+      "gaps_noted": 4
+     },
+     "plos": {
+      "needed": 179,
+      "collected": 157
+     },
+     "slos": {
+      "needed": 1139,
+      "collected": 985
+     },
+     "objectives": {
+      "needed": 1139,
+      "collected": 1110
+     }
+    }
+   },
+   {
+    "id": 7,
+    "name": "Crafton Hills College",
+    "needed": 1282,
+    "collected": 1177,
+    "share": 0.9181,
+    "fields": {
+     "programs": {
+      "needed": 107,
+      "collected": 95,
+      "complete": 56,
+      "gaps_noted": 39
+     },
+     "plos": {
+      "needed": 107,
+      "collected": 91
+     },
+     "slos": {
+      "needed": 534,
+      "collected": 492
+     },
+     "objectives": {
+      "needed": 534,
+      "collected": 499
+     }
+    }
+   },
+   {
+    "id": 70,
+    "name": "Los Angeles Harbor College",
+    "needed": 1494,
+    "collected": 1372,
+    "share": 0.9183,
+    "fields": {
+     "programs": {
+      "needed": 121,
+      "collected": 109,
+      "complete": 94,
+      "gaps_noted": 15
+     },
+     "plos": {
+      "needed": 121,
+      "collected": 105
+     },
+     "slos": {
+      "needed": 626,
+      "collected": 574
+     },
+     "objectives": {
+      "needed": 626,
+      "collected": 584
+     }
+    }
+   },
+   {
+    "id": 2,
+    "name": "Riverside City College",
+    "needed": 2606,
+    "collected": 2394,
+    "share": 0.9186,
+    "fields": {
+     "programs": {
+      "needed": 205,
+      "collected": 192,
+      "complete": 178,
+      "gaps_noted": 14
+     },
+     "plos": {
+      "needed": 205,
+      "collected": 190
+     },
+     "slos": {
+      "needed": 1098,
+      "collected": 1021
+     },
+     "objectives": {
+      "needed": 1098,
+      "collected": 991
+     }
+    }
+   },
+   {
+    "id": 72,
+    "name": "Los Angeles Pierce College",
+    "needed": 2272,
+    "collected": 2115,
+    "share": 0.9309,
+    "fields": {
+     "programs": {
+      "needed": 201,
+      "collected": 181,
+      "complete": 170,
+      "gaps_noted": 11
+     },
+     "plos": {
+      "needed": 201,
+      "collected": 162
+     },
+     "slos": {
+      "needed": 935,
+      "collected": 883
+     },
+     "objectives": {
+      "needed": 935,
+      "collected": 889
+     }
+    }
+   },
+   {
+    "id": 116,
+    "name": "West Valley College",
+    "needed": 2086,
+    "collected": 1949,
+    "share": 0.9343,
+    "fields": {
+     "programs": {
+      "needed": 139,
+      "collected": 135,
+      "complete": 119,
+      "gaps_noted": 16
+     },
+     "plos": {
+      "needed": 139,
+      "collected": 132
+     },
+     "slos": {
+      "needed": 904,
+      "collected": 841
+     },
+     "objectives": {
+      "needed": 904,
+      "collected": 841
+     }
+    }
+   },
+   {
+    "id": 1,
+    "name": "Norco College",
+    "needed": 2482,
+    "collected": 2336,
+    "share": 0.9412,
+    "fields": {
+     "programs": {
+      "needed": 161,
+      "collected": 154,
+      "complete": 140,
+      "gaps_noted": 14
+     },
+     "plos": {
+      "needed": 161,
+      "collected": 150
+     },
+     "slos": {
+      "needed": 1080,
+      "collected": 1056
+     },
+     "objectives": {
+      "needed": 1080,
+      "collected": 976
+     }
+    }
+   },
+   {
+    "id": 68,
+    "name": "Long Beach City College",
+    "needed": 2984,
+    "collected": 2810,
+    "share": 0.9417,
+    "fields": {
+     "programs": {
+      "needed": 304,
+      "collected": 296,
+      "complete": 281,
+      "gaps_noted": 15
+     },
+     "plos": {
+      "needed": 304,
+      "collected": 292
+     },
+     "slos": {
+      "needed": 1188,
+      "collected": 1158
+     },
+     "objectives": {
+      "needed": 1188,
+      "collected": 1064
+     }
+    }
+   },
+   {
+    "id": 32,
+    "name": "Coastline Community College",
+    "needed": 1280,
+    "collected": 1211,
+    "share": 0.9461,
+    "fields": {
+     "programs": {
+      "needed": 138,
+      "collected": 132,
+      "complete": 108,
+      "gaps_noted": 24
+     },
+     "plos": {
+      "needed": 138,
+      "collected": 126
+     },
+     "slos": {
+      "needed": 502,
+      "collected": 477
+     },
+     "objectives": {
+      "needed": 502,
+      "collected": 476
+     }
+    }
+   },
+   {
+    "id": 114,
+    "name": "Lemoore College",
+    "needed": 724,
+    "collected": 686,
+    "share": 0.9475,
+    "fields": {
+     "programs": {
+      "needed": 74,
+      "collected": 67,
+      "complete": 61,
+      "gaps_noted": 6
+     },
+     "plos": {
+      "needed": 74,
+      "collected": 63
+     },
+     "slos": {
+      "needed": 288,
+      "collected": 274
+     },
+     "objectives": {
+      "needed": 288,
+      "collected": 282
+     }
+    }
+   },
+   {
+    "id": 109,
+    "name": "Solano Community College",
+    "needed": 1654,
+    "collected": 1568,
+    "share": 0.948,
+    "fields": {
+     "programs": {
+      "needed": 154,
+      "collected": 145,
+      "complete": 130,
+      "gaps_noted": 15
+     },
+     "plos": {
+      "needed": 154,
+      "collected": 143
+     },
+     "slos": {
+      "needed": 673,
+      "collected": 640
+     },
+     "objectives": {
+      "needed": 673,
+      "collected": 640
+     }
+    }
+   },
+   {
+    "id": 71,
+    "name": "Los Angeles Mission College",
+    "needed": 1382,
+    "collected": 1311,
+    "share": 0.9486,
+    "fields": {
+     "programs": {
+      "needed": 148,
+      "collected": 125,
+      "complete": 115,
+      "gaps_noted": 10
+     },
+     "plos": {
+      "needed": 148,
+      "collected": 123
+     },
+     "slos": {
+      "needed": 543,
+      "collected": 531
+     },
+     "objectives": {
+      "needed": 543,
+      "collected": 532
+     }
+    }
+   },
+   {
+    "id": 89,
+    "name": "Orange Coast College",
+    "needed": 3612,
+    "collected": 3427,
+    "share": 0.9488,
+    "fields": {
+     "programs": {
+      "needed": 317,
+      "collected": 280,
+      "complete": 236,
+      "gaps_noted": 44
+     },
+     "plos": {
+      "needed": 317,
+      "collected": 270
+     },
+     "slos": {
+      "needed": 1489,
+      "collected": 1437
+     },
+     "objectives": {
+      "needed": 1489,
+      "collected": 1440
+     }
+    }
+   },
+   {
+    "id": 3,
+    "name": "Moreno Valley College",
+    "needed": 2282,
+    "collected": 2170,
+    "share": 0.9509,
+    "fields": {
+     "programs": {
+      "needed": 149,
+      "collected": 146,
+      "complete": 138,
+      "gaps_noted": 8
+     },
+     "plos": {
+      "needed": 149,
+      "collected": 144
+     },
+     "slos": {
+      "needed": 992,
+      "collected": 956
+     },
+     "objectives": {
+      "needed": 992,
+      "collected": 924
+     }
+    }
+   },
+   {
+    "id": 19,
+    "name": "Antelope Valley College",
+    "needed": 1406,
+    "collected": 1353,
+    "share": 0.9623,
+    "fields": {
+     "programs": {
+      "needed": 83,
+      "collected": 81,
+      "complete": 73,
+      "gaps_noted": 8
+     },
+     "plos": {
+      "needed": 83,
+      "collected": 47
+     },
+     "slos": {
+      "needed": 620,
+      "collected": 612
+     },
+     "objectives": {
+      "needed": 620,
+      "collected": 613
+     }
+    }
+   },
+   {
+    "id": 92,
+    "name": "Porterville College",
+    "needed": 862,
+    "collected": 835,
+    "share": 0.9687,
+    "fields": {
+     "programs": {
+      "needed": 74,
+      "collected": 67,
+      "complete": 46,
+      "gaps_noted": 21
+     },
+     "plos": {
+      "needed": 74,
+      "collected": 59
+     },
+     "slos": {
+      "needed": 357,
+      "collected": 355
+     },
+     "objectives": {
+      "needed": 357,
+      "collected": 354
+     }
+    }
+   },
+   {
+    "id": 28,
+    "name": "Chabot College",
+    "needed": 2162,
+    "collected": 2101,
+    "share": 0.9718,
+    "fields": {
+     "programs": {
+      "needed": 203,
+      "collected": 198,
+      "complete": 180,
+      "gaps_noted": 18
+     },
+     "plos": {
+      "needed": 203,
+      "collected": 193
+     },
+     "slos": {
+      "needed": 878,
+      "collected": 855
+     },
+     "objectives": {
+      "needed": 878,
+      "collected": 855
+     }
+    }
+   },
+   {
+    "id": 75,
+    "name": "Los Angeles Valley College",
+    "needed": 1742,
+    "collected": 1695,
+    "share": 0.973,
+    "fields": {
+     "programs": {
+      "needed": 206,
+      "collected": 197,
+      "complete": 190,
+      "gaps_noted": 7
+     },
+     "plos": {
+      "needed": 206,
+      "collected": 194
+     },
+     "slos": {
+      "needed": 665,
+      "collected": 651
+     },
+     "objectives": {
+      "needed": 665,
+      "collected": 653
+     }
+    }
+   },
+   {
+    "id": 20,
+    "name": "Bakersfield College",
+    "needed": 2378,
+    "collected": 2340,
+    "share": 0.984,
+    "fields": {
+     "programs": {
+      "needed": 244,
+      "collected": 239,
+      "complete": 209,
+      "gaps_noted": 30
+     },
+     "plos": {
+      "needed": 244,
+      "collected": 234
+     },
+     "slos": {
+      "needed": 945,
+      "collected": 934
+     },
+     "objectives": {
+      "needed": 945,
+      "collected": 933
+     }
+    }
+   }
+  ]
  },
  "unmatched": [],
  "colleges": [
