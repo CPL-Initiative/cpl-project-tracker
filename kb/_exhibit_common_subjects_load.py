@@ -129,10 +129,20 @@ def read_csv(path=CSV_PATH):
     return rows
 
 
-def pick_list(path=PICK_LIST):
-    """The Common Subjects Pick List: every Common SUBJ the reference holds."""
+def pick_list(path=PICK_LIST, former=True):
+    """The Common Subjects Pick List: every Common SUBJ the reference holds. With `former` (the default, for the Dec 4
+    and Dec 5 files as filed), also a code an entry records in `formerly`: a filing made before the table changed a
+    code stays loadable as filed, and the Exhibits filing that follows moves its rows (S776: the Subjects bot's audit
+    retired DTTC, which the Dec 4 file gives Certified Dietary Manager (CDM)). A new filing passes former=False, so it
+    never writes a retired code."""
     doc = json.load(open(path, encoding="utf-8"))
-    return {e.get("canonical_subj4") for e in (doc.get("disciplines") or {}).values() if e and e.get("canonical_subj4")}
+    out = set()
+    for e in (doc.get("disciplines") or {}).values():
+        if e and e.get("canonical_subj4"):
+            out.add(e["canonical_subj4"])
+            if former:
+                out.update(h.get("code") for h in (e.get("formerly") or []) if h.get("code"))
+    return out
 
 
 def catalog_subjects(path=CREDREF):

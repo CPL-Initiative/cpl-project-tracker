@@ -1601,7 +1601,7 @@
       "authority_note": "Common SUBJ AVIA is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
     },
     "Banking and Finance": {
-      "canonical_subj4": "BFIN",
+      "canonical_subj4": "FINA",
       "source": "assigned",
       "confidence": 0.8,
       "confidence_level": "Likely",
@@ -1629,17 +1629,26 @@
       "cte_unknown_n": 0,
       "cip_code": null,
       "needs_review": false,
-      "reviewed_at": "2026-11-28T15:03:14+00:00",
-      "reviewed_by": "csr-s749@bot",
+      "reviewed_at": "2026-12-06T15:38:59+00:00",
+      "reviewed_by": "csr-s776@bot",
       "validated_at": null,
       "validated_by": null,
-      "_notes": "Common SUBJ BFIN from FINA (S749): Sam's 2026-11-28 ruling, every official MQ discipline its own common code, COBIx's minted list (#3951): Banking and Finance MQ (TOP 0504). BFIN is unused as a canonical; BANK is a local code at some colleges for this same field.. Assigned at Likely (80%): the local code colleges already use. the first four letters of FINANCE, the code at 9 colleges; FIN at 5 and BANK at 2. No M-ID is minted under it yet.",
+      "_notes": "Common SUBJ FINA from BFIN (S776): Sam approved the Subjects bot's exhibit common-subject audit, 2026-12-06 7:13 AM PT (relayed by COBIx). Common SUBJ BFIN from FINA (S749): Sam's 2026-11-28 ruling, every official MQ discipline its own common code, COBIx's minted list (#3951): Banking and Finance MQ (TOP 0504). BFIN is unused as a canonical; BANK is a local code at some colleges for this same field.. Assigned at Likely (80%): the local code colleges already use. the first four letters of FINANCE, the code at 9 colleges; FIN at 5 and BANK at 2. No M-ID is minted under it yet.",
       "ccn_subject_code": null,
       "cid_subject_codes": [],
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ BFIN is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ BFIN is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "formerly": [
+        {
+          "code": "BFIN",
+          "title": "Banking and Finance",
+          "until": "2026-12-06T15:38:59+00:00",
+          "by": "csr-s776@bot",
+          "note": "the Subjects bot's audit; Sam approved the Subjects bot's exhibit common-subject audit, 2026-12-06 7:13 AM PT (relayed by COBIx)"
+        }
+      ]
     },
     "Barbering": {
       "canonical_subj4": "BARB",
@@ -1937,7 +1946,9 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ BREW is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ BREW is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "mq_backed": true,
+      "mq_name": "Brewing,Fermentation and Distillery Sciences"
     },
     "Broadcasting Technology": {
       "canonical_subj4": "BRDC",
@@ -3498,7 +3509,8 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ EOPS is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ EOPS is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "mq_name": "Counseling: Extended Opportunity Programs and Services (EOPS)"
     },
     "Counseling: Mental Health": {
       "canonical_subj4": "CNMH",
@@ -3539,7 +3551,9 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ CNMH is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ CNMH is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "mq_backed": true,
+      "mq_name": "Counseling: Mental Health"
     },
     "Court Interpreting": {
       "canonical_subj4": "CINT",
@@ -4094,7 +4108,7 @@
       "_notes_at": "2026-11-04T23:59:34.930492+00:00"
     },
     "Dietetic Technician": {
-      "canonical_subj4": "DTTC",
+      "canonical_subj4": "DIET",
       "source": "assigned",
       "confidence": 0.8,
       "confidence_level": "Likely",
@@ -4122,17 +4136,26 @@
       "cte_unknown_n": 0,
       "cip_code": null,
       "needs_review": false,
-      "reviewed_at": "2026-11-28T15:03:14+00:00",
-      "reviewed_by": "csr-s749@bot",
+      "reviewed_at": "2026-12-06T15:38:59+00:00",
+      "reviewed_by": "csr-s776@bot",
       "validated_at": null,
       "validated_by": null,
-      "_notes": "Common SUBJ DTTC from DIET (S749): Sam's 2026-11-28 ruling, every official MQ discipline its own common code, COBIx's minted list (#3951): Dietetic Technician MQ, distinct from Nutritional Science/Dietetics (FDNT). DTTC is unused as a canonical.. Assigned at Likely (80%): the local code colleges already use. DIET is the local code at 1 college. No M-ID is minted under it yet.",
+      "_notes": "Common SUBJ DIET from DTTC (S776): Sam approved the Subjects bot's exhibit common-subject audit, 2026-12-06 7:13 AM PT (relayed by COBIx). Common SUBJ DTTC from DIET (S749): Sam's 2026-11-28 ruling, every official MQ discipline its own common code, COBIx's minted list (#3951): Dietetic Technician MQ, distinct from Nutritional Science/Dietetics (FDNT). DTTC is unused as a canonical.. Assigned at Likely (80%): the local code colleges already use. DIET is the local code at 1 college. No M-ID is minted under it yet.",
       "ccn_subject_code": null,
       "cid_subject_codes": [],
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ DTTC is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ DTTC is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "formerly": [
+        {
+          "code": "DTTC",
+          "title": "Dietetic Technician",
+          "until": "2026-12-06T15:38:59+00:00",
+          "by": "csr-s776@bot",
+          "note": "the Subjects bot's audit; Sam approved the Subjects bot's exhibit common-subject audit, 2026-12-06 7:13 AM PT (relayed by COBIx)"
+        }
+      ]
     },
     "Digital Fabrication Technician": {
       "canonical_subj4": "MAKR",
@@ -4266,7 +4289,8 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ DSPN is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ DSPN is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "display_title": "Specialized Instruction (DSPS): Noncredit"
     },
     "Drafting/CADD": {
       "canonical_subj4": "DRAF",
@@ -4346,7 +4370,8 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ DRAF is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ DRAF is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "mq_name": "Drafting/CADD (Computer Aided Drafting/Design), CAD (Computer Aided Design), CAD (Computer Aided Drafting)"
     },
     "Drama/Theater Arts": {
       "canonical_subj4": "THTR",
@@ -7019,7 +7044,8 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ HSDR is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ HSDR is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "mq_name": "Health Services Director/Health Services Coordinator/College Nurse"
     },
     "Health and Safety: Noncredit": {
       "canonical_subj4": "HLSN",
@@ -7261,7 +7287,7 @@
       "authority_note": "Common SUBJ HLMS is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
     },
     "Hotel and Motel Services": {
-      "canonical_subj4": "HOTL",
+      "canonical_subj4": "HOSP",
       "source": "assigned",
       "confidence": 0.65,
       "confidence_level": "Leaning",
@@ -7289,17 +7315,26 @@
       "cte_unknown_n": 0,
       "cip_code": null,
       "needs_review": false,
-      "reviewed_at": "2026-11-28T15:03:14+00:00",
-      "reviewed_by": "csr-s749@bot",
+      "reviewed_at": "2026-12-06T15:38:59+00:00",
+      "reviewed_by": "csr-s776@bot",
       "validated_at": null,
       "validated_by": null,
-      "_notes": "Common SUBJ HOTL from HOSP (S749): Sam's 2026-11-28 ruling, every official MQ discipline its own common code, COBIx's minted list (#3951): Hotel and Motel Services MQ (lodging). Avoided HOSP, already used locally under CULN for hospitality in general.. Assigned at Leaning (65%): C-ID's own prefix for the discipline. C-ID's HOSP descriptors; HOSP is the local code at 20 colleges. No M-ID is minted under it yet. C-ID's HOSP descriptors sit with Culinary Arts/Food Technology by majority (20 M-IDs, against 3 under Hotel and Motel Services and 3 under Restaurant Management), and HOSP is Culinary's primary C-ID chip. HOSP moves to Hotel and Motel Services as its code; Culinary keeps CULN.",
+      "_notes": "Common SUBJ HOSP from HOTL (S776): Sam approved the Subjects bot's exhibit common-subject audit, 2026-12-06 7:13 AM PT (relayed by COBIx). Common SUBJ HOTL from HOSP (S749): Sam's 2026-11-28 ruling, every official MQ discipline its own common code, COBIx's minted list (#3951): Hotel and Motel Services MQ (lodging). Avoided HOSP, already used locally under CULN for hospitality in general.. Assigned at Leaning (65%): C-ID's own prefix for the discipline. C-ID's HOSP descriptors; HOSP is the local code at 20 colleges. No M-ID is minted under it yet. C-ID's HOSP descriptors sit with Culinary Arts/Food Technology by majority (20 M-IDs, against 3 under Hotel and Motel Services and 3 under Restaurant Management), and HOSP is Culinary's primary C-ID chip. HOSP moves to Hotel and Motel Services as its code; Culinary keeps CULN.",
       "ccn_subject_code": null,
       "cid_subject_codes": [],
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ HOTL is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ HOTL is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "formerly": [
+        {
+          "code": "HOTL",
+          "title": "Hotel and Motel Services",
+          "until": "2026-12-06T15:38:59+00:00",
+          "by": "csr-s776@bot",
+          "note": "the Subjects bot's audit; Sam approved the Subjects bot's exhibit common-subject audit, 2026-12-06 7:13 AM PT (relayed by COBIx)"
+        }
+      ]
     },
     "Humanities": {
       "canonical_subj4": "HUMA",
@@ -8273,7 +8308,8 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ LSKL is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ LSKL is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "mq_name": "Learning Assistance or Learning Skills Coordinators or Instructors, and Tutoring Coordinators"
     },
     "Learning Disabilities: Disabled Student Programs and Services": {
       "canonical_subj4": "LDDS",
@@ -8850,7 +8886,7 @@
       "authority_note": "Common SUBJ MANU is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
     },
     "Marine Diving Technology": {
-      "canonical_subj4": "MDIV",
+      "canonical_subj4": "MDTC",
       "source": "assigned",
       "confidence": 0.82,
       "confidence_level": "Likely",
@@ -8878,17 +8914,26 @@
       "cte_unknown_n": 0,
       "cip_code": null,
       "needs_review": false,
-      "reviewed_at": "2026-11-28T15:03:14+00:00",
-      "reviewed_by": "csr-s749@bot",
+      "reviewed_at": "2026-12-06T15:38:59+00:00",
+      "reviewed_by": "csr-s776@bot",
       "validated_at": null,
       "validated_by": null,
-      "_notes": "Common SUBJ MDIV from MDVT (S749): Sam's 2026-11-28 ruling, every official MQ discipline its own common code, COBIx's minted list (#3951): Marine Diving Technology MQ. MDIV is unused as a canonical.. Assigned at Likely (82%): four letters minted from the discipline's name. Marine Diving Technology; MDIV would read as Master of Divinity. No M-ID is minted under it yet.",
+      "_notes": "Common SUBJ MDTC from MDIV (S776): Sam approved the Subjects bot's exhibit common-subject audit, 2026-12-06 7:13 AM PT (relayed by COBIx). Common SUBJ MDIV from MDVT (S749): Sam's 2026-11-28 ruling, every official MQ discipline its own common code, COBIx's minted list (#3951): Marine Diving Technology MQ. MDIV is unused as a canonical.. Assigned at Likely (82%): four letters minted from the discipline's name. Marine Diving Technology; MDIV would read as Master of Divinity. No M-ID is minted under it yet.",
       "ccn_subject_code": null,
       "cid_subject_codes": [],
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ MDIV is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ MDIV is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "formerly": [
+        {
+          "code": "MDIV",
+          "title": "Marine Diving Technology",
+          "until": "2026-12-06T15:38:59+00:00",
+          "by": "csr-s776@bot",
+          "note": "the Subjects bot's audit; Sam approved the Subjects bot's exhibit common-subject audit, 2026-12-06 7:13 AM PT (relayed by COBIx)"
+        }
+      ]
     },
     "Marine Engine Technology": {
       "canonical_subj4": "MREN",
@@ -10894,7 +10939,8 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ PEDS is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ PEDS is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "mq_name": "Physical Education (Adapted): Disabled Student Programs and Services"
     },
     "Physical Sciences": {
       "canonical_subj4": "PHSC",
@@ -12458,7 +12504,7 @@
       "authority_note": "Common SUBJ SARC is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
     },
     "Sheet Metal": {
-      "canonical_subj4": "SHME",
+      "canonical_subj4": "SMTL",
       "source": "assigned",
       "confidence": 0.8,
       "confidence_level": "Likely",
@@ -12486,17 +12532,26 @@
       "cte_unknown_n": 0,
       "cip_code": null,
       "needs_review": false,
-      "reviewed_at": "2026-11-23T19:55:10+00:00",
-      "reviewed_by": "csr-s717@bot",
+      "reviewed_at": "2026-12-06T15:38:59+00:00",
+      "reviewed_by": "csr-s776@bot",
       "validated_at": null,
       "validated_by": null,
-      "_notes": "Assigned at Likely (80%): the local code colleges already use. SHME is the local code at 1 college. No M-ID is minted under it yet.",
+      "_notes": "Common SUBJ SMTL from SHME (S776): Sam approved the Subjects bot's exhibit common-subject audit, 2026-12-06 7:13 AM PT (relayed by COBIx). Assigned at Likely (80%): the local code colleges already use. SHME is the local code at 1 college. No M-ID is minted under it yet.",
       "ccn_subject_code": null,
       "cid_subject_codes": [],
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ SHME is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ SHME is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "formerly": [
+        {
+          "code": "SHME",
+          "title": "Sheet Metal",
+          "until": "2026-12-06T15:38:59+00:00",
+          "by": "csr-s776@bot",
+          "note": "the Subjects bot's audit; Sam approved the Subjects bot's exhibit common-subject audit, 2026-12-06 7:13 AM PT (relayed by COBIx)"
+        }
+      ]
     },
     "Ship and Boat Building and Repair": {
       "canonical_subj4": "SHPB",
@@ -13375,7 +13430,9 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ UASY is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ UASY is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "mq_backed": true,
+      "mq_name": "Uncrewed Aircraft System (UAS) Technology"
     },
     "Upholstering": {
       "canonical_subj4": "THAR",
@@ -13765,7 +13822,8 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ WEXP is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ WEXP is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "mq_name": "Work Experience Instructors or Coordinators"
     },
     "Writing-Basic Skills: Noncredit": {
       "canonical_subj4": "WBSK",

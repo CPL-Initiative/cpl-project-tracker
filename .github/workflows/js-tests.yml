@@ -649,6 +649,11 @@ jobs:
       - name: COBI common-subject picks (kb/subject_decisions.py)
         if: matrix.shard == 5
         run: python3 tests/subject_common_picks_test.py
+      # The Subjects bot's common-subject audit (S776; Sam, 2026-12-06): five code swaps, TRVL held for the re-mint
+      # playbook, no pick on a retired code, every exhibit row's code still in the table, the MQ names, CCSF PHTC.
+      - name: Common subjects audit (kb/_apply_csr_subjects_audit_s776.py)
+        if: matrix.shard == 5
+        run: python3 tests/csr_subjects_audit_s776_test.py
       # Sam's Subjects rule families (2026-11-30): a save, Sam's curation and _deliberately_unmapped beat a family; a
       # family beats a COBI pick, a filing and the map; a filing never beats an unmapped code; the note's fixtures hold
       # and its documented misses are not applied. Pure stdlib.

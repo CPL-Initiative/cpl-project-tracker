@@ -1,7 +1,7 @@
 ---
 title: "Common Subjects Reference (CSR) — one Common SUBJ per MQ discipline — lane state"
 created: 2026-10-19
-updated: 2026-12-05
+updated: 2026-12-06
 tags: [reference, roadmap-lane, csr, commons, subjects, mq-disciplines]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -98,6 +98,8 @@ since 2026-11-25, run 45630168042; H ED, printed only as HED, shows the generate
 **NEXT:** (1) see #4202 merge; (2) the code-only titles with no recorded print form, for a person: Barstow ARTS, San
 Jose City ART, DANCE, MUSIC.
 **DONE, LIVE (#4183, S774): job 6 C4**, the HUMA move to Counseling/Human Services: verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md (S775 checkpoint)*.
+
+**OPEN (S776, `claude/csr-subjects-audit-s776`): the Subjects bot's common-subject audit, table side** (Sam approved it 2026-12-06 7:13 AM PT, relayed by COBIx; `kb/_apply_csr_subjects_audit_s776.py`, receipt `kb/receipts/csr_subjects_audit_s776.json`, guard `tests/csr_subjects_audit_s776_test.py`). Five swaps, each old code kept in `formerly`: HOTL to HOSP, BFIN to FINA, DTTC to DIET, MDIV to MDTC, SHME to SMTL; 33 COBI picks follow (the 32 local mappings plus Marin VOCH) and `subject_decisions.recoded()` composes S749's receipt with this one. **HELD:** TRVL to TOUR, since TRVL prefixes 12 M-IDs (the re-mint playbook's). BREW, CNMH, UASY carry `mq_backed`; six carry the 20th-edition `mq_name`; DSPN's `display_title`. CCSF PHTC to PHMT is one row (`kb/migrations/2026-12-06_s776_ccsf_phtc_pharmacy.sql`). The Dec 4 filing's Certified Dietary Manager stays on DTTC (a recorded former code) until the Exhibits filing moves it. Item 3 (hide the unused assigned codes from the exhibit pick list) waits on COBIx: the rebuild gives 64 or 59.
 
 **NEXT:** ECONMT and Electricity's adult-education codes, his refile in Local subjects; the Commons card's second count
 (local codes confirmed by a person) needs the confirms synced to a committed file.

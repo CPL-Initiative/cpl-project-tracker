@@ -22,8 +22,8 @@ American River College,GERON,credit,GERO,95,COBI,MQ: Gerontology
 American River College,HCI,credit,CINT,92,COBI,"MQ: Court Interpreting (minted CINT) — spoken-language medical interpreting, not ASL (SLNG)"
 American River College,IW,credit,WELD,80,COBI,ironwork often filed under Welding
 American River College,MUSM,credit,MUSI,90,COBI,MQ: Music
-American River College,SHME,credit,SHME,92,COBI,MQ: Sheet Metal (minted SHME); TOP 0956.40 Sheet Metal and Structural Metal
-American River College,SMTEC,credit,SHME,90,COBI,MQ: Sheet Metal (minted SHME)
+American River College,SHME,credit,SMTL,92,COBI,MQ: Sheet Metal (minted SHME); TOP 0956.40 Sheet Metal and Structural Metal
+American River College,SMTEC,credit,SMTL,90,COBI,MQ: Sheet Metal (minted SHME)
 Antelope Valley College,AFMT,credit,MANU,90,COBI,MQ: Manufacturing Technology
 Antelope Valley College,MSAM,credit,MANU,90,COBI,MQ: Manufacturing Technology
 Antelope Valley College,REC,credit,RECR,86,COBI,local code is a known variant of RECR (Recreation Administration)
@@ -235,7 +235,7 @@ Lake Tahoe Community College,CAO,credit,BSOT,88,COBI,MQ: Office Technologies / c
 Lake Tahoe Community College,COM,credit,COMM,86,COBI,local code is a known variant of COMM (Communication Studies)
 Lake Tahoe Community College,PEH,credit,HLTH,85,COBI,"5 courses, all TOP 0837 Health Education: personal health and wellness, nutrition, nutrition for fitness"
 Lake Tahoe Community College,SPE,credit,COMM,90,COBI,speech is Communication Studies
-Laney College,BNK/F,credit,BFIN,92,COBI,MQ: Banking and Finance (minted BFIN); TOP 0504 Banking and Finance
+Laney College,BNK/F,credit,FINA,92,COBI,MQ: Banking and Finance (minted BFIN); TOP 0504 Banking and Finance
 Laney College,LABST,credit,LABR,94,COBI,MQ: Industrial Relations / Labor
 Laney College,LCI,credit,CINT,94,COBI,"MQ: Court Interpreting (minted CINT); Spanish legal/medical interpreting, TOP 2140 — not ASL"
 Laney College,WDTEC,credit,WWKC,82,COBI,wood technology -> Cabinet Making (WWKC)
@@ -256,7 +256,7 @@ Long Beach City College,CDSED,credit,EDUC,93,COBI,ruling: Special Education -> E
 Long Beach City College,COSE,credit,ITIS,92,COBI,ruling: field CWE keeps discipline + WEXP chip
 Long Beach City College,KHMER,credit,KHMR,93,COBI,ruling: per-language code + FLNG chip; courses are Khmer for Heritage Speakers
 Long Beach City College,LEARN,credit,LSKL,86,COBI,ruling analog: study skills (TOP 4930.14). One Supervised Tutoring course would move to IDST in the course pass
-Long Beach City College,MTFAB,credit,SHME,85,COBI,"TOP 0956.40 Sheet Metal and Structural Metal on all 17 Fall 2025 courses (layout, CNC fab, blueprint, metallurgy)"
+Long Beach City College,MTFAB,credit,SMTL,85,COBI,"TOP 0956.40 Sheet Metal and Structural Metal on all 17 Fall 2025 courses (layout, CNC fab, blueprint, metallurgy)"
 Long Beach City College,OSHA,credit,OSHA,84,COBI,TOP 0956.70 Industrial Safety -> OSHA; course titles: OSHA Standards for General Ind
 Los Angeles City College,ARMEN,credit,ARMN,93,COBI,ruling: per-language code + FLNG chip
 Los Angeles City College,CO TECH,credit,ITIS,80,COBI,computer technology often CIS (ITIS); hardware/service may differ
@@ -284,7 +284,7 @@ Los Angeles Trade-Technical College,OFF MCH,credit,BSOT,88,COBI,MQ: Office Techn
 Los Angeles Trade-Technical College,OPMAINT,credit,CNSM,84,COBI,TOP 0957.00 Construction Management -> CNSM; course titles: Steam Plant Oper I; Steam Plant Oper II
 Los Angeles Trade-Technical College,PRPLTEK,credit,IMNT,80,COBI,process plant technology is industrial/process operations (IMNT)
 Los Angeles Trade-Technical College,RESTMGT,credit,RMGT,95,COBI,MQ: Restaurant Management
-Los Angeles Trade-Technical College,SHTM,credit,SHME,92,COBI,MQ: Sheet Metal (minted SHME); TOP 0956.40 Sheet Metal and Structural Metal
+Los Angeles Trade-Technical College,SHTM,credit,SMTL,92,COBI,MQ: Sheet Metal (minted SHME); TOP 0956.40 Sheet Metal and Structural Metal
 Los Angeles Trade-Technical College,ST,credit,IDST,90,COBI,ruling: Tutoring / supervised tutoring -> IDST
 Los Angeles Trade-Technical College,ST MAIN,credit,CNST,84,COBI,"5 courses, all TOP 0957 Civil and Construction Management Technology: street maintenance, sweeper operator, public-works inspection"
 Los Angeles Trade-Technical College,SWM,credit,ENVS,86,COBI,"solid waste management is Environmental Technologies (ENVS), not BUSI"
@@ -322,7 +322,7 @@ Modesto Junior College,ELIC,credit,ESOL,80,COBI,local code is a known variant of
 Modesto Junior College,FAMLF,credit,FCSH,82,COBI,family life -> Family and Consumer Studies (FCSH); parenting NC would be PARN
 Modesto Junior College,FDNTR,credit,FDNT,95,COBI,ruling: Nutrition -> FDNT (never NUTR)
 Modesto Junior College,MFGA,credit,MANU,90,COBI,MQ: Manufacturing Technology
-Modesto Junior College,SM,credit,SHME,92,COBI,MQ: Sheet Metal (minted SHME); TOP 0956.40 Sheet Metal and Structural Metal
+Modesto Junior College,SM,credit,SMTL,92,COBI,MQ: Sheet Metal (minted SHME); TOP 0956.40 Sheet Metal and Structural Metal
 Monterey Peninsula College,ARTV,credit,FTVE,80,COBI,TOP 0612.00 empirical FTVE (purity 0.82); course titles: Introduction to Film/Video
 Monterey Peninsula College,WRLD,credit,HIST,86,COBI,local code is a known variant of HIST (History)
 Moorpark College,ANCT,credit,AGRI,84,COBI,TOP 0102.00 Agriculture -> AGRI; course titles: Animal Care & Handling I; Animal Care & Handling Lab I; Zoo Work Skills First Yr Fall
@@ -435,7 +435,7 @@ San Diego Mesa College,ALLH,credit,HTEC,80,COBI,local code is a known variant of
 San Diego Mesa College,INTE,credit,INTD,94,COBI,title matches MQ discipline Interior Design
 San Diego Mesa College,PHYR,credit,PTAS,95,COBI,MQ: Physical Therapy Assisting
 San Diego Miramar College,AUDI,credit,MUSC,84,COBI,TOP 1005.00 Commercial Music -> MUSC; course titles: SOUND REINFORCEMENT SYSTEMS
-San Diego Miramar College,BANK,credit,BFIN,92,COBI,MQ: Banking and Finance (minted BFIN); TOP 0504 Banking and Finance
+San Diego Miramar College,BANK,credit,FINA,92,COBI,MQ: Banking and Finance (minted BFIN); TOP 0504 Banking and Finance
 San Diego Miramar College,MLTT,credit,HTEC,85,COBI,"8 courses, all TOP 1205 Medical Laboratory Technology: clinical chem, heme, micro, blood bank, practica"
 San Diego Miramar College,PSMA,credit,PUBS,88,COBI,MQ: Public Safety
 San Joaquin Delta College,CIVIL,credit,HUMA,80,COBI,civilization courses usually Humanities (or HIST if history-titled)
@@ -476,7 +476,7 @@ Santa Rosa Junior College,APTE,credit,DRAF,80,COBI,existing recommender DRAF; co
 Santa Rosa Junior College,BGN,credit,BUSI,90,COBI,MQ: Business
 Santa Rosa Junior College,BTNY,credit,BIOL,92,COBI,MQ/ruling analog: life-science subfield -> BIOL
 Santa Rosa Junior College,CSKL,credit,LSKL,86,COBI,ruling analog: skills development -> LSKL
-Santa Rosa Junior College,DIET,credit,DTTC,95,COBI,"MQ: Dietetic Technician (minted DTTC), distinct from FDNT; Dietetic Technician lecture and field experience"
+Santa Rosa Junior College,DIET,credit,DIET,95,COBI,"MQ: Dietetic Technician (minted DTTC), distinct from FDNT; Dietetic Technician lecture and field experience"
 Santa Rosa Junior College,DRD,credit,ELEC,80,COBI,local code is a known variant of ELEC (Electricity)
 Santa Rosa Junior College,ENST,credit,ENVS,88,COBI,MQ: Environmental Technologies
 Santa Rosa Junior College,EQSC,credit,AGEQ,95,COBI,MQ: Equine Science
