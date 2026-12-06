@@ -9186,12 +9186,23 @@
   "title": "Home Health Aide",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_noncredit_AtoZ/pgrm_home_health",
+   "title": "HOME HEALTH AIDE - Certificate of Completion (Noncredit)",
+   "h1": "HOME HEALTH AIDE - Certificate of Completion (Noncredit)",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1991,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -9204,7 +9215,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 87
   }
  },
  {
