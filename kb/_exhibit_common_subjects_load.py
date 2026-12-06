@@ -129,20 +129,35 @@ def read_csv(path=CSV_PATH):
     return rows
 
 
-def pick_list(path=PICK_LIST, former=True):
-    """The Common Subjects Pick List: every Common SUBJ the reference holds. With `former` (the default, for the Dec 4
-    and Dec 5 files as filed), also a code an entry records in `formerly`: a filing made before the table changed a
-    code stays loadable as filed, and the Exhibits filing that follows moves its rows (S776: the Subjects bot's audit
-    retired DTTC, which the Dec 4 file gives Certified Dietary Manager (CDM)). A new filing passes former=False, so it
-    never writes a retired code."""
+def pick_list(path=PICK_LIST, former=False, hidden=False):
+    """The Common Subjects Pick List: every Common SUBJ the reference holds, except a code the table hides from the
+    exhibit pick list (`exhibit_pick_hidden`, S776: an assigned code nothing uses; hiding deletes nothing). With
+    `former`, also a code an entry records in `formerly`, and with `hidden`, the hidden codes too: the Dec 4 and Dec 5
+    files load as filed (S776: the Subjects bot's audit retired DTTC, which the Dec 4 file gives Certified Dietary
+    Manager (CDM); the Exhibits filing that follows moves it). A new filing takes the default, so it never writes a
+    retired code, and a hidden one is refused with its reason (pick_refusal), never dropped."""
     doc = json.load(open(path, encoding="utf-8"))
     out = set()
     for e in (doc.get("disciplines") or {}).values():
         if e and e.get("canonical_subj4"):
-            out.add(e["canonical_subj4"])
+            if hidden or not e.get("exhibit_pick_hidden"):
+                out.add(e["canonical_subj4"])
             if former:
                 out.update(h.get("code") for h in (e.get("formerly") or []) if h.get("code"))
     return out
+
+
+def pick_refusal(code, path=PICK_LIST):
+    """Why a code is not on the Pick List, in words: hidden (and how to bring it back), retired (and its code now), or
+    held by no discipline."""
+    doc = json.load(open(path, encoding="utf-8"))
+    for d, e in (doc.get("disciplines") or {}).items():
+        if e and e.get("canonical_subj4") == code and e.get("exhibit_pick_hidden"):
+            return ("%s (%s) is hidden from the exhibit pick list as unused (%s); set exhibit_pick_hidden to null in "
+                    "kb/discipline_canonical_subj4.json to bring it back" % (code, d, (e["exhibit_pick_hidden"] or {}).get("by", "")))
+        if e and any(h.get("code") == code for h in (e.get("formerly") or [])):
+            return "%s is a retired code: %s is %s now" % (code, d, e.get("canonical_subj4"))
+    return "%s is no discipline's code in kb/discipline_canonical_subj4.json" % code
 
 
 def catalog_subjects(path=CREDREF):
@@ -221,7 +236,8 @@ def targets(rows, pick, dec4=None):
         source = next(s for s in PRECEDENCE if any(r["source"] == s for r in delta))
         code = delta[0]["final_subject_code"]
         if code not in pick:
-            raise SystemExit("REFUSING: %s takes %s, which the Common Subjects Pick List does not hold" % (title, code))
+            raise SystemExit("REFUSING: %s takes %s, which the Common Subjects Pick List does not hold: %s"
+                             % (title, code, pick_refusal(code)))
         filing = filing_of(source, delta, dec4)
         words = SAM_DEC5_WORDS if (source == "Sam" and filing == "Dec 5") else SOURCE_WORDS[source]
         out.append({"title": title, "code": code, "source": source, "subj_source": words, "filing": filing,
@@ -552,7 +568,7 @@ def describe(t, p, mode, out=print):
 def run(mode=None, key=None, cur=None, storage=None, rows=None, pick=None, catalog=None, run_id="", now=None,
         out_dir=OUT_DIR, index_path=None, known=None, out=print):
     rows = rows if rows is not None else read_csv()
-    t = targets(rows, pick if pick is not None else pick_list())
+    t = targets(rows, pick if pick is not None else pick_list(former=True, hidden=True))   # the Dec 4 and Dec 5 files as filed
     t["not_in_catalog"] = not_in_catalog(t, known if known is not None else catalog_titles())
     live = None
     if mode in ("on", "preview"):

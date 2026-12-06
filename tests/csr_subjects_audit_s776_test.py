@@ -8,7 +8,8 @@
     former one; only DTTC (Certified Dietary Manager) is a former one, which the Exhibits filing moves to DIET;
   - the names: BREW, CNMH and UASY MQ-backed with the handbook's name, CNMH not folded into COUN, DSPN's display
     title, the six long names equal to the handbook's keys; CPHT and HLMS kept; PHTC and HSEC not common codes;
-  - CCSF's PHTC to PHMT is one INSERT-only row under its own cohort.
+  - CCSF's PHTC to PHMT is one INSERT-only row under its own cohort;
+  - the TRVL hold's hunt row, and item 3: 61 assigned codes nothing uses hidden from the exhibit pick list.
 Run: python3 tests/csr_subjects_audit_s776_test.py
 """
 import csv
@@ -88,8 +89,36 @@ check("every exhibit row's code is in the table, as its code or a recorded forme
 check("only DTTC is a former code on an exhibit row (Certified Dietary Manager, for the Exhibits filing)",
       sorted(c for c in ex if c not in codes) == ["DTTC"] and ex["DTTC"] == {"Certified Dietary Manager (CDM)"},
       {c: sorted(ex[c]) for c in ex if c not in codes})
-check("the loader's Pick List takes a former code for a filing as filed, and not for a new one",
-      "DTTC" in L.pick_list() and "DTTC" not in L.pick_list(former=False) and "DIET" in L.pick_list(former=False))
+check("the loader's Pick List takes a former code only for a filing as filed; a new filing's default refuses it",
+      "DTTC" in L.pick_list(former=True) and "DTTC" not in L.pick_list() and "DIET" in L.pick_list())
+check("a retired code's refusal names its code now", "DIET" in L.pick_refusal("DTTC"), L.pick_refusal("DTTC"))
+
+# the TRVL hold's hunt row
+seeds = json.load(open(os.path.join(ROOT, "kb", "reference", "area_hunt_seeds.json"), encoding="utf-8"))
+hr = [r for r in seeds["rows"] if r["id"] == "hunt-subjects-trvl-tour-remint"]
+check("the TRVL hold has one Subjects hunt row with a recheck date, the re-mint as its action, and S749 named",
+      len(hr) == 1 and hr[0]["owner"].startswith("Subjects") and hr[0]["recheck_on"] == "2026-12-13"
+      and hr[0]["frees"] == {"n": 12, "what": "M-IDs"} and "coursecontrolnumber_remint" in hr[0]["actions"][0]
+      and "S749" in hr[0]["reason"] and receipt["held"][0].get("hunt_row", "").startswith("hunt-subjects-trvl-tour-remint"))
+
+# item 3: hidden from the exhibit pick list
+hid = sorted(c for c in codes if D[by_code[c]].get("exhibit_pick_hidden"))
+check("61 codes are hidden: the 64 less ADDS, SHPB and UASY, which the Dec 6 corrections pick",
+      len(A.HIDE_64) == 64 and hid == sorted(A.HIDE) and len(hid) == 61
+      and not ({"ADDS", "SHPB", "UASY"} & set(hid)), (len(hid), len(A.HIDE_64)))
+check("the list names MDTC, not MDIV", "MDTC" in A.HIDE_64 and "MDIV" not in A.HIDE_64)
+check("every hidden code is still in the table, as an assigned code", all(D[by_code[c]]["source"] == "assigned" for c in hid))
+loc = json.load(open(os.path.join(ROOT, "kb", "status", "local_subject_titles.json"), encoding="utf-8"))
+ci = loc["columns"].index("common")
+mapped = {r[ci] for c in loc["colleges"] for r in c["rows"] if r[ci]}
+check("no hidden code is a local mapping's common code", not (set(hid) & mapped), set(hid) & mapped)
+filed = set(ex)
+for path in glob.glob(os.path.join(ROOT, "kb", "reference", "exhibits_production_*", "subject_corrections.csv")):
+    filed |= {(r.get("new_code") or "").strip().upper() for r in csv.DictReader(open(path, encoding="utf-8-sig"))}
+check("no hidden code is one an exhibit filing writes", not (set(hid) & filed), set(hid) & filed)
+check("a new filing's Pick List leaves the hidden codes out, and the filings as filed keep them",
+      not (set(hid) & L.pick_list()) and set(hid) <= L.pick_list(former=True, hidden=True))
+check("a hidden code is refused with its reason, never dropped", "hidden from the exhibit pick list" in L.pick_refusal("FLMT"))
 
 # names
 for code in ("BREW", "CNMH", "UASY"):

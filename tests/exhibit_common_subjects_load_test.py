@@ -109,7 +109,7 @@ def row(title, field, value, who, when):
 
 # ── the Dec 4 CSV, the record of the first load ─────────────────────────────
 ROWS = L.read_csv(L.DEC4_CSV_PATH)
-PICK = L.pick_list()
+PICK = L.pick_list(former=True, hidden=True)   # the Dec 4 and Dec 5 files as filed
 check("the Dec 4 CSV has 2,460 rows", len(ROWS) == 2460)
 check("no duplicate group_id", len({r["group_id"] for r in ROWS}) == len(ROWS))
 check("no carriage return or stray space survives the read",

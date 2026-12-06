@@ -26,7 +26,7 @@ kb/migrations/2026-12-06_s776_ccsf_phtc_pharmacy.sql.
 
 RECEIPT. kb/receipts/csr_subjects_audit_s776.json: every change with its before-value; `git revert` of the commit
 undoes the file changes.
-Run: python3 kb/_apply_csr_subjects_audit_s776.py [--apply]
+Run: python3 kb/_apply_csr_subjects_audit_s776.py [--apply]; item 3: [--hide [--apply]]
 """
 import csv
 import glob
@@ -151,7 +151,49 @@ def rewrite_picks(swap):
             open(path, "w", encoding="utf-8", newline="").write(buf.getvalue())
 
 
+# Item 3 (COBIx, Fine on #4264): hide from the exhibit pick list the assigned codes nothing uses: source "assigned", no
+# live exhibit row (read live 2026-12-06), no local mapping (kb/status/local_subject_titles.json), no held suggestion.
+# That is 64; after the swap the list names MDTC, not MDIV. Three of the 64 come back because Sam's approved Dec 6
+# exhibit subject corrections (#4263) pick them, and a code a filing picks stays on the list (COBIx): ADDS, SHPB,
+# UASY. Hiding deletes nothing; kb/_exhibit_common_subjects_load.py pick_refusal() names the reason when a filing
+# picks a hidden code.
+HIDE_64 = ("ADCT ADDS APPL ARCT BCYC BKBD BLDM BMAC BREW BUED CDSC CERM COAC CPHT DDDS DHSP ELMC ELPL EOPS ESTM FBRC "
+           "FLDN FLMT FLTR HLMS HSDR JANT JEWL LDDS LDSP LOCK LREL MASD MBSK MDIR MDTC MIRE MMCH MMGT MOTO MREN MTST "
+           "NANO NSCP PDDS PLST PRTH PSEC PTUN RBSK RDTH RETL RSTT SARC SHPB SHRB SLPD SMEN SPHT SPVN UASY VSCT WBSK "
+           "WCLK").split()
+PICKED_BY_A_FILING = ("ADDS", "SHPB", "UASY")   # new_code in kb/reference/exhibits_production_2026-12-06/subject_corrections.csv
+HIDE = [c for c in HIDE_64 if c not in PICKED_BY_A_FILING]
+
+
+def hide(argv):
+    doc = json.load(open(CANON, encoding="utf-8"))
+    D = doc["disciplines"]
+    by_code = {v["canonical_subj4"]: k for k, v in D.items()}
+    bad = [c for c in HIDE if c not in by_code or D[by_code[c]].get("source") != "assigned"]
+    if len(HIDE_64) != 64 or bad:
+        raise SystemExit("REFUSING: the list is %d codes; not an assigned code in the table: %s" % (len(HIDE_64), bad))
+    print("hide %d (64 less %s, which the Dec 6 corrections pick)" % (len(HIDE), ", ".join(PICKED_BY_A_FILING)))
+    if "--apply" not in argv:
+        return 0
+    at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    for c in HIDE:
+        D[by_code[c]]["exhibit_pick_hidden"] = {"at": at, "by": BY, "why": "assigned, and no exhibit row, held suggestion "
+                                                "or local mapping uses it (the Subjects bot's audit, item 3)"}
+    with open(CANON, "w", encoding="utf-8") as f:
+        json.dump(doc, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+    rec = json.load(open(RECEIPT, encoding="utf-8"))
+    rec["hidden"] = {"at": at, "codes": HIDE, "kept_visible": list(PICKED_BY_A_FILING), "count_64": HIDE_64,
+                     "undo": "set exhibit_pick_hidden to null on these entries, or git revert"}
+    with open(RECEIPT, "w", encoding="utf-8") as f:
+        json.dump(rec, f, indent=1, ensure_ascii=False)
+        f.write("\n")
+    return 0
+
+
 def main(argv):
+    if "--hide" in argv:
+        return hide(argv)
     doc, swap, held, names = plan()
     moves = pick_moves(swap)
     print("swap %d, held %d, names %d, picks moved %d" % (len(swap), len(held), len(names), len(moves)))

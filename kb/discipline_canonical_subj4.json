@@ -91,7 +91,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ ADCT is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ ADCT is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Addiction Paraprofessional Training": {
       "canonical_subj4": "ADDS",
@@ -877,7 +882,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ APPL is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ APPL is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Archaeological Technology": {
       "canonical_subj4": "ARCT",
@@ -918,7 +928,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ ARCT is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ ARCT is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Architecture": {
       "canonical_subj4": "ARCH",
@@ -1734,7 +1749,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ BCYC is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ BCYC is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Biological Sciences": {
       "canonical_subj4": "BIOL",
@@ -1905,7 +1925,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ BKBD is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ BKBD is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Brewing,Fermentation and Distillery Sciences": {
       "canonical_subj4": "BREW",
@@ -1948,7 +1973,12 @@
       "authority_flag": "proposed",
       "authority_note": "Common SUBJ BREW is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
       "mq_backed": true,
-      "mq_name": "Brewing,Fermentation and Distillery Sciences"
+      "mq_name": "Brewing,Fermentation and Distillery Sciences",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Broadcasting Technology": {
       "canonical_subj4": "BRDC",
@@ -2085,7 +2115,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ BLDM is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ BLDM is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Business": {
       "canonical_subj4": "BUSI",
@@ -2218,7 +2253,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ BUED is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ BUED is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Business Machine Technology": {
       "canonical_subj4": "BMAC",
@@ -2259,7 +2299,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ BMAC is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ BMAC is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Cabinet Making": {
       "canonical_subj4": "WWKC",
@@ -2438,7 +2483,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ CERM is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ CERM is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Chemistry": {
       "canonical_subj4": "CHEM",
@@ -2772,7 +2822,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ COAC is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ COAC is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Commercial Art": {
       "canonical_subj4": "ARTD",
@@ -2998,7 +3053,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ CDSC is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ CDSC is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Computer Information Systems": {
       "canonical_subj4": "ITIS",
@@ -3510,7 +3570,12 @@
       "authority_chips": [],
       "authority_flag": "proposed",
       "authority_note": "Common SUBJ EOPS is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
-      "mq_name": "Counseling: Extended Opportunity Programs and Services (EOPS)"
+      "mq_name": "Counseling: Extended Opportunity Programs and Services (EOPS)",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Counseling: Mental Health": {
       "canonical_subj4": "CNMH",
@@ -3850,7 +3915,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ DHSP is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ DHSP is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Dental Technology": {
       "canonical_subj4": "DENT",
@@ -3978,7 +4048,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ DDDS is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ DDDS is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Diagnostic Medical Technology": {
       "canonical_subj4": "SONO",
@@ -4885,7 +4960,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ ELMC is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ ELMC is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Electronic Technology": {
       "canonical_subj4": "ELCT",
@@ -5069,7 +5149,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ ELPL is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ ELPL is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Emergency Medical Technologies": {
       "canonical_subj4": "EMST",
@@ -5736,7 +5821,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ ESTM is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ ESTM is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Ethnic Studies": {
       "canonical_subj4": "ETHS",
@@ -5880,7 +5970,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ FBRC is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ FBRC is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Family and Consumer Studies/ Home Economics": {
       "canonical_subj4": "FCSH",
@@ -6213,7 +6308,12 @@
           "by": "a person",
           "note": "Sam: FATR reads as fatter; FLTR instead"
         }
-      ]
+      ],
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Fluid Mechanics Technology": {
       "canonical_subj4": "FLMT",
@@ -6254,7 +6354,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ FLMT is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ FLMT is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Folk Dance": {
       "canonical_subj4": "FLDN",
@@ -6295,7 +6400,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ FLDN is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ FLDN is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Foreign Languages": {
       "canonical_subj4": "FLNG",
@@ -7045,7 +7155,12 @@
       "authority_chips": [],
       "authority_flag": "proposed",
       "authority_note": "Common SUBJ HSDR is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
-      "mq_name": "Health Services Director/Health Services Coordinator/College Nurse"
+      "mq_name": "Health Services Director/Health Services Coordinator/College Nurse",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Health and Safety: Noncredit": {
       "canonical_subj4": "HLSN",
@@ -7284,7 +7399,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ HLMS is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ HLMS is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Hotel and Motel Services": {
       "canonical_subj4": "HOSP",
@@ -7903,7 +8023,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ JANT is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ JANT is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Jewelry": {
       "canonical_subj4": "JEWL",
@@ -7944,7 +8069,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ JEWL is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ JEWL is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Journalism": {
       "canonical_subj4": "JOUR",
@@ -8163,7 +8293,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ LREL is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ LREL is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Law": {
       "canonical_subj4": "LEGL",
@@ -8350,7 +8485,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ LDDS is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ LDDS is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Learning Disabilities: Specialist": {
       "canonical_subj4": "LDSP",
@@ -8391,7 +8531,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ LDSP is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ LDSP is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Legal Assisting": {
       "canonical_subj4": "PARA",
@@ -8678,7 +8823,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ LOCK is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ LOCK is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Machine Tool Technology": {
       "canonical_subj4": "MACH",
@@ -8933,7 +9083,12 @@
           "by": "csr-s776@bot",
           "note": "the Subjects bot's audit; Sam approved the Subjects bot's exhibit common-subject audit, 2026-12-06 7:13 AM PT (relayed by COBIx)"
         }
-      ]
+      ],
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Marine Engine Technology": {
       "canonical_subj4": "MREN",
@@ -8974,7 +9129,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ MREN is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ MREN is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Marketing": {
       "canonical_subj4": "MRKT",
@@ -9073,7 +9233,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ MASD is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ MASD is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Masonry": {
       "canonical_subj4": "CNMA",
@@ -9203,7 +9368,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ MTST is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ MTST is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Mathematics": {
       "canonical_subj4": "MATH",
@@ -9331,7 +9501,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ MBSK is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ MBSK is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Media Production": {
       "canonical_subj4": "FMED",
@@ -9427,7 +9602,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ MDIR is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ MDIR is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Military Studies": {
       "canonical_subj4": "MILS",
@@ -9599,7 +9779,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ MOTO is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ MOTO is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Multimedia": {
       "canonical_subj4": "MULT",
@@ -9816,7 +10001,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ MMGT is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ MMGT is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Music Merchandising": {
       "canonical_subj4": "MMCH",
@@ -9857,7 +10047,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ MMCH is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ MMCH is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Musical Instrument Repair": {
       "canonical_subj4": "MIRE",
@@ -9898,7 +10093,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ MIRE is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ MIRE is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Nanotechnology": {
       "canonical_subj4": "NANO",
@@ -9939,7 +10139,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ NANO is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ NANO is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Native American/American Indian Studies": {
       "canonical_subj4": "ETHA",
@@ -10110,7 +10315,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ NSCP is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ NSCP is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Nutritional Science/Dietetics": {
       "canonical_subj4": "FDNT",
@@ -10748,7 +10958,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ CPHT is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ CPHT is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Photography": {
       "canonical_subj4": "PHOT",
@@ -10869,7 +11084,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ PDDS is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ PDDS is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Physical Education Disabled Students": {
       "canonical_subj4": "PEDS",
@@ -11128,7 +11348,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ PTUN is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ PTUN is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Plastics": {
       "canonical_subj4": "PLST",
@@ -11169,7 +11394,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ PLST is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ PLST is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Plumbing": {
       "canonical_subj4": "PLMB",
@@ -11403,7 +11633,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ PSEC is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ PSEC is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Prosthetics and Orthotics": {
       "canonical_subj4": "PRTH",
@@ -11444,7 +11679,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ PRTH is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ PRTH is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Psychiatric Technician": {
       "canonical_subj4": "NURP",
@@ -11703,7 +11943,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ RDTH is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ RDTH is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Radiological Technology": {
       "canonical_subj4": "RADT",
@@ -11855,7 +12100,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ RBSK is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ RBSK is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Real Estate": {
       "canonical_subj4": "REAL",
@@ -12194,7 +12444,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ RSTT is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ RSTT is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Respiratory Technologies": {
       "canonical_subj4": "RSPT",
@@ -12339,7 +12594,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ RETL is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ RETL is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Robotics": {
       "canonical_subj4": "ROBO",
@@ -12460,7 +12720,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ SPHT is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ SPHT is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Search and Rescue": {
       "canonical_subj4": "SARC",
@@ -12501,7 +12766,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ SARC is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ SARC is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Sheet Metal": {
       "canonical_subj4": "SMTL",
@@ -12633,7 +12903,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ SHRB is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ SHRB is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Sign Language, American": {
       "canonical_subj4": "SLNA",
@@ -12828,7 +13103,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ SMEN is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ SMEN is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Social Science": {
       "canonical_subj4": "SOCS",
@@ -12995,7 +13275,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ SPVN is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ SPVN is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Speech Language Pathology": {
       "canonical_subj4": "SLPA",
@@ -13081,7 +13366,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ SLPD is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ SLPD is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Stagecraft": {
       "canonical_subj4": "THES",
@@ -13514,7 +13804,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ VSCT is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ VSCT is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Vocational": {
       "canonical_subj4": "VOCE",
@@ -13615,7 +13910,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ WCLK is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ WCLK is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     },
     "Welding": {
       "canonical_subj4": "WELD",
@@ -13864,7 +14164,12 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ WBSK is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
+      "authority_note": "Common SUBJ WBSK is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
+      "exhibit_pick_hidden": {
+        "at": "2026-12-06T15:54:36+00:00",
+        "by": "csr-s776@bot",
+        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
+      }
     }
   },
   "_authority_codes": {
