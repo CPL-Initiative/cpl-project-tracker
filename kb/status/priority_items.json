@@ -1,7 +1,7 @@
 {
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, jobActs) over the committed files, on main after each merge. items is the list in the page's order; card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2026-12-06T07:55:05Z",
- "head": "b6864ae22e8a5f36847b51f2a3db902add486fea",
+ "generated_at": "2026-12-06T08:33:40Z",
+ "head": "193fb0022123bf7beb4a94768191873e58444a5d",
  "items": [
   {
    "id": "cor",
@@ -1056,19 +1056,19 @@
     {
      "label": "Phase 1, due January 1, 2027",
      "metric": "phase_1",
-     "value": "under way; 27 days to its date",
+     "value": "under way; 26 days to its date",
      "met": false
     },
     {
      "label": "Phase 2, due May 28, 2027",
      "metric": "phase_2",
-     "value": "under way (0 of 5 connections live); 174 days to its date",
+     "value": "under way (0 of 5 connections live); 173 days to its date",
      "met": false
     },
     {
      "label": "Phase 3, due May 28, 2027",
      "metric": "phase_3",
-     "value": "not started (0 of 5 connections live); 174 days to its date",
+     "value": "not started (0 of 5 connections live); 173 days to its date",
      "met": false
     }
    ],

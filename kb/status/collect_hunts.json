@@ -1448,7 +1448,7 @@
    "kind": "outline_reread",
    "college": "Mt. San Antonio College",
    "source": "Mt. SAC's SLO pages, one per course, from each outline's _SLOLink in Pedro's WebCMS extract",
-   "reason": "Objectives are on file from the WebCMS extract (#4096); the SLOs come from the fetch of each course's _SLOLink page, which loads as its own pull request after #4096 (kind slo, same course code and source URL, the 1,073 loaded SLO rows untouched)",
+   "reason": "Objectives are live from the WebCMS extract (#4096; loaded 2026-12-06, run 47627038398, #4243: 2,086 rows). The SLOs come from the fetch of each course's _SLOLink page, which loads as its own pull request (kind slo, same course code and source URL, the 1,073 loaded SLO rows untouched). Not started: no fetch of www.mtsac.edu/slo/ has been tried from a runner.",
    "found_on": "2026-12-02",
    "frees": {
     "n": 541,
@@ -5003,14 +5003,14 @@
    "kind": "mid_compare_wait",
    "college": "Statewide",
    "source": "The nightly M-ID outcomes compare (mid-outcomes-compare.yml), on the Mt. SAC objective reads",
-   "reason": "The Mt. SAC objective reads (#4096) are newer than mid_outcomes_compare_2026-12-02, so kb/status/mid_readiness.json holds 6 AED M-IDs (ELEC M9001, M9003, M9005, M9007, M9009, IDST M9053) until the compare runs on them. The compare reads the live table, so it runs after the load, not in the pull request.",
+   "reason": "The Mt. SAC objective reads (#4096) loaded on 2026-12-06 (run 47627038398, #4243: 2,086 objective rows live, ids 110742 to 112827). They are newer than mid_outcomes_compare_2026-12-02, so kb/status/mid_readiness.json holds 6 AED M-IDs (ELEC M9001, M9003, M9005, M9007, M9009, IDST M9053) until the compare runs on them. The compare reads the live table, so the next nightly compare (mid-outcomes-compare.yml) is the first that can read them.",
    "examples": [
     "ELEC M9001",
     "ELEC M9003",
     "IDST M9053"
    ],
    "found_on": "2026-12-02",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-12-07",
    "owner": "Courses",
    "frees": {
     "n": 6,
@@ -5747,6 +5747,33 @@
    "key": "outline_by_hand|City College of San Francisco"
   },
   {
+   "kind": "outline_by_hand",
+   "college": "De Anza College",
+   "source": "The course outline of record for ACCT 67, HTEC 082A, CIS 5",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (BUSI M1343, HTEC M1050, ITIS M1065)",
+   "found_on": "2026-12-06",
+   "frees": {
+    "n": 3,
+    "what": "courses"
+   },
+   "examples": [
+    "ACCT 67 (BUSI M1343)",
+    "HTEC 082A (HTEC M1050)",
+    "CIS 5 (ITIS M1065)"
+   ],
+   "from": "kb/status/outline_hunt.json",
+   "recheck_on": "2026-12-13",
+   "owner": "Sam's lightning round",
+   "pillar": "Collect",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_by_hand|De Anza College"
+  },
+  {
    "area": "programs",
    "id": "hunt-programs-rulea-hartnell",
    "key": "hunt-programs-rulea-hartnell",
@@ -6099,32 +6126,6 @@
   },
   {
    "kind": "outline_by_hand",
-   "college": "Cerritos College",
-   "source": "The course outline of record for CIS 160, SLP 105",
-   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (ITIS M1329, SLPA M1003)",
-   "found_on": "2026-12-06",
-   "frees": {
-    "n": 2,
-    "what": "courses"
-   },
-   "examples": [
-    "CIS 160 (ITIS M1329)",
-    "SLP 105 (SLPA M1003)"
-   ],
-   "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-13",
-   "owner": "Sam's lightning round",
-   "pillar": "Collect",
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_by_hand|Cerritos College"
-  },
-  {
-   "kind": "outline_by_hand",
    "college": "Chabot College",
    "source": "The course outline of record for ADMJ 79, KINE 7",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (CRIM M1261, KINE M1962)",
@@ -6255,32 +6256,6 @@
     "No source"
    ],
    "key": "outline_by_hand|Crafton Hills College"
-  },
-  {
-   "kind": "outline_by_hand",
-   "college": "Feather River College",
-   "source": "The course outline of record for HES 136, AGEH 132",
-   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (HORT M1073, KINE M1467)",
-   "found_on": "2026-12-06",
-   "frees": {
-    "n": 2,
-    "what": "courses"
-   },
-   "examples": [
-    "HES 136 (KINE M1467)",
-    "AGEH 132 (HORT M1073)"
-   ],
-   "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-13",
-   "owner": "Sam's lightning round",
-   "pillar": "Collect",
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_by_hand|Feather River College"
   },
   {
    "area": "exhibits",
@@ -6745,16 +6720,16 @@
   },
   {
    "kind": "outline_by_hand",
-   "college": "Cerro Coso Community College",
-   "source": "The course outline of record for HCRS C055",
-   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (NRSR M1032)",
+   "college": "Cerritos College",
+   "source": "The course outline of record for CIS 160",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (ITIS M1329)",
    "found_on": "2026-12-06",
    "frees": {
     "n": 1,
     "what": "courses"
    },
    "examples": [
-    "HCRS C055 (NRSR M1032)"
+    "CIS 160 (ITIS M1329)"
    ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": "2026-12-13",
@@ -6766,7 +6741,33 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_by_hand|Cerro Coso Community College",
+   "key": "outline_by_hand|Cerritos College",
+   "examples_note": "one item"
+  },
+  {
+   "kind": "outline_by_hand",
+   "college": "College of Marin",
+   "source": "The course outline of record for BOS 120",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (BSOT M1122)",
+   "found_on": "2026-12-06",
+   "frees": {
+    "n": 1,
+    "what": "courses"
+   },
+   "examples": [
+    "BOS 120 (BSOT M1122)"
+   ],
+   "from": "kb/status/outline_hunt.json",
+   "recheck_on": "2026-12-13",
+   "owner": "Sam's lightning round",
+   "pillar": "Collect",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_by_hand|College of Marin",
    "examples_note": "one item"
   },
   {
@@ -6853,32 +6854,6 @@
   },
   {
    "kind": "outline_by_hand",
-   "college": "De Anza College",
-   "source": "The course outline of record for ACCT 67",
-   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (BUSI M1343)",
-   "found_on": "2026-12-06",
-   "frees": {
-    "n": 1,
-    "what": "courses"
-   },
-   "examples": [
-    "ACCT 67 (BUSI M1343)"
-   ],
-   "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-13",
-   "owner": "Sam's lightning round",
-   "pillar": "Collect",
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_by_hand|De Anza College",
-   "examples_note": "one item"
-  },
-  {
-   "kind": "outline_by_hand",
    "college": "Diablo Valley College",
    "source": "The course outline of record for HORT 150",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (HORT M1058)",
@@ -6901,6 +6876,32 @@
     "No source"
    ],
    "key": "outline_by_hand|Diablo Valley College",
+   "examples_note": "one item"
+  },
+  {
+   "kind": "outline_by_hand",
+   "college": "Feather River College",
+   "source": "The course outline of record for HES 136",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (KINE M1467)",
+   "found_on": "2026-12-06",
+   "frees": {
+    "n": 1,
+    "what": "courses"
+   },
+   "examples": [
+    "HES 136 (KINE M1467)"
+   ],
+   "from": "kb/status/outline_hunt.json",
+   "recheck_on": "2026-12-13",
+   "owner": "Sam's lightning round",
+   "pillar": "Collect",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_by_hand|Feather River College",
    "examples_note": "one item"
   },
   {
