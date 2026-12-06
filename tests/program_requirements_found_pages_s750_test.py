@@ -580,8 +580,13 @@ print("   %d colleges searched: tested %d, right %d, wrong %d, not found %d (* =
 check(len(RECALLS) >= 15 and set(TWELVE) <= set(RECALLS) and tot["tested"] > 2000,
       "the recall read %d colleges, the twelve among them (%d tested)" % (len(RECALLS), tot["tested"]))
 wrongs = [(s, w["control_number"]) for s, (_, g, _) in RECALLS.items() for w in g["wrongs"]]
-check(0 < len(wrongs) <= 3 and ("san_bernardino_valley", "22830") in wrongs
-      and not RECALLS["san_bernardino_valley"][1]["clears"],
+# S776n (2026-12-06): held by identity, not by a count of three. Monterey Peninsula joined the colleges searched with
+# its fresh capture (read 47643034868), and its 36656 Chemistry is the fourth: the lookup gives it the page chemistry-as,
+# which the capture files for 39344 (hunt row hunt-programs-mpc-36656-chemistry-two-pages). Any other pair fails here.
+KNOWN_WRONGS = {("san_bernardino_valley", "22830"), ("antelope_valley", "16468"), ("coastline_community", "20356"),
+                ("monterey_peninsula", "36656")}
+check(0 < len(wrongs) and set(wrongs) <= KNOWN_WRONGS and len(wrongs) == len(set(wrongs))
+      and ("san_bernardino_valley", "22830") in wrongs and not RECALLS["san_bernardino_valley"][1]["clears"],
       "IT REPORTS A WRONG ON FILED DATA: San Bernardino Valley 22830, given the page titled with its own title and "
       "award where its passing record was read from the A.A. page's certificate section; that college stays off (%s)"
       % wrongs)
