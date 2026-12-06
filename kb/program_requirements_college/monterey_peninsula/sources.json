@@ -3376,11 +3376,13 @@
     "title": 1.0,
     "section": "adt",
     "section_line": "administration of justice» administration of justice, associate in science for transfer",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 14,
-  "text_chars": 4217
+  "text_chars": 4217,
+  "text_truncated": false
  },
  {
   "control_number": "32381",
@@ -5831,11 +5833,13 @@
     "title": 1.0,
     "section": "coa",
     "section_line": "administration of justice» administration of justice - level ii corrections, certificate of achievement",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 5,
-  "text_chars": 3076
+  "text_chars": 3076,
+  "text_truncated": false
  },
  {
   "control_number": "39361",
@@ -8019,11 +8023,13 @@
     "title": 1.0,
     "section": "as",
     "section_line": "modern policing, associate in science",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 22,
-  "text_chars": 4075
+  "text_chars": 4075,
+  "text_truncated": false
  },
  {
   "control_number": "45483",
