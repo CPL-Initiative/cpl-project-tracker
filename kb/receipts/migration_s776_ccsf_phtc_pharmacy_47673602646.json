@@ -1,0 +1,25 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2026-12-06_s776_ccsf_phtc_pharmacy.sql",
+ "name": "s776_ccsf_phtc_pharmacy",
+ "version": "20261206163610",
+ "sha256": "3375e4ac8718e37af85993e0d00d4bd6dd1c6c4d580a8f94f835fbb2f600837a",
+ "run": "47673602646",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {
+   "public.kb_curation": 1
+  },
+  "rewrites": [],
+  "backup_tables": {
+   "public.kb_curation": "public.kb_curation_backup_m20261206163610"
+  },
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source"
+ },
+ "status": 201,
+ "response": "[{\"json_build_object\":{\"cohort_rows\":1}}]",
+ "ledger_status": 201,
+ "ledger_response": "[]"
+}
