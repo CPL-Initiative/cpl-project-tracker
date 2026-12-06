@@ -454,6 +454,7 @@
     "commons_arrival.test.js": 7,
     "coci_list_doubt.test.js": 53,
     "commons_needs_you.test.js": 55,
+    "commons_nosubj_subject_rulings.test.js": 21,
     "commons_subjects.test.js": 80,
     "commons_subjects_held.test.js": 24,
     "commons_subjects_nc_save.test.js": 35,

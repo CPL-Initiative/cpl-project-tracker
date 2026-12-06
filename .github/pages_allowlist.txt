@@ -416,6 +416,7 @@ publish kb/exhibit_cert_links.json
 publish kb/exhibit_left_map.json
 publish kb/exhibit_side_by_side.json
 publish kb/exhibit_slo_neighbors.json
+publish kb/exhibit_subject_out/worklist.json
 publish kb/exhibits_adoption.json
 publish kb/exhibits_ai_sort.json
 publish kb/exhibits_reanalysis
@@ -509,6 +510,7 @@ publish kb/reference/mis_district_college_codes.json
 publish kb/reference/model_spend_daily.json
 publish kb/reference/mq_disciplines.json
 publish kb/reference/mq_sections.json
+publish kb/reference/nosubj_subject_rulings.json
 publish kb/reference/rulings_waiting.json
 publish kb/reference/subject_discipline_map.json
 publish kb/reference/swp_region_map.json

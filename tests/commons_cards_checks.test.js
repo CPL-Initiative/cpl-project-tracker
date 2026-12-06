@@ -134,7 +134,7 @@ const jobRow = (d, key) => d.querySelector('#cmf-jobs-list > li[data-job="' + ke
   check("(5) the Subjects card's Curate check opens the MQ disciplines", !!d.querySelector('#cmf-subj-check-2 .cmf-act a[href="#commons/subjects/mq"]'));
 
   /* (4) a figure at zero is left out */
-  check("(4) the injected figure above zero puts its job on the Jobs list", jobRow(d, "nosubj") && /^5 credentials$/.test(txt(jobRow(d, "nosubj").querySelector(".cmf-job-m"))), txt(jobRow(d, "nosubj")));
+  check("(4) the injected figure above zero puts its job on the Jobs list", jobRow(d, "nosubj") && /^5 credentials(: 5 await your ruling; a loaded subject clears a row)?$/.test(txt(jobRow(d, "nosubj").querySelector(".cmf-job-m"))), txt(jobRow(d, "nosubj")));
   x = load({ course: { needs_repair: 0 }, exhibit: { no_subject: 0 } });
   await x.M.boot(); await settle();
   d = x.d;
