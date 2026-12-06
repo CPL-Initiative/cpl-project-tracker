@@ -921,3 +921,22 @@ The subsection above merged as #4255 at 13:01Z. What happened after its last pus
 This subsection's line replaces the one above:
 
 Mode: single (16 records waiting on their load, 88 census-wave rereads at seven colleges, 0 found pages, 0 outline hosts due, 21 hunt rows due, 1 open PR). Serving model: not measured: no get_session; configured: Fable 5.2, medium. Cost: ~$18 + $2.13 paid reads; 12:12-13:20 UTC. Collected: 16/25 rows; outline rows 0. Substantive PRs merged: 2 (#4252, #4254). Waiting on COBIx: this subsection's PR. Hunt rows added: 2 (4 rewritten, 2 removed).
+
+### Item 3d reads "still offered" (S776, 2026-12-06)
+
+**Sam's ruling (5:14 AM PT, relayed by COBIx):** "Active" in his Dec 2 yes (handoff 764, item 3d) means a program
+the college still offers, not the COCI status. Item 3d now reads **still offered: Active, Active - Teachout Only,
+Approved**; inactive or historical programs still do not load. The Active-only filter of COBIx's note 3 on #4246 is
+dropped: every remaining college's filed-not-live load takes all three statuses. The 17 Teachout and 2 Approved
+records #4246 loaded stay. Decision row `r-active-means-still-offered-sam-2026-12-06`.
+
+**The 18 records the filter held back are live: `program_requirement_records` 19,355 to 19,373.** Twelve add-only
+`step=load` runs with `only=` on `claude/s776-filed-not-live-all-statuses`, cut from `main`; each posted exactly its
+keys. Held back per college: Lassen 4, Mt. San Jacinto 3, Solano 2, and 1 each at Calbright Credit, Clovis, Coalinga,
+Contra Costa, Los Angeles Southwest, Mendocino, Ohlone, San Diego Mesa and Shasta (14 Active - Teachout Only, 4
+Approved). The live read of 13:20Z shows all 18 present, none checked, confidence 9 to 10. Undo: each college
+receipt's rollback line; the companion receipt
+`kb/receipts/program_requirement_records_filed_not_live_all_statuses_s776_2026-12-06.json` carries both reads.
+
+**Next on `hunt-programs-job4-item2-filed-not-live`:** Los Angeles Valley's 8 (3 Active, 5 Teachout) in one load,
+and College of the Desert's 28 once its robots hold lifts, every status together. Monterey Peninsula 40936 stays held.
