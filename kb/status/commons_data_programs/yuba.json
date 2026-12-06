@@ -1,4 +1,4 @@
-{"schema":1,"college":"Yuba College","slug":"yuba","basis":"live","census_at":"2026-12-06 12:08Z","correction_rules":true,"programs":[
+{"schema":1,"college":"Yuba College","slug":"yuba","basis":"live","census_at":"2026-12-06 13:13Z","correction_rules":true,"programs":[
 {"cn":"10998","title":"Arts and Humanities","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"07151","title":"Commercial Art","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"07046","title":"Communication Studies","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},

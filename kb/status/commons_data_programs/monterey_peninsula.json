@@ -1,7 +1,4 @@
-{"schema":1,"college":"Monterey Peninsula College","slug":"monterey_peninsula","basis":"live","census_at":"2026-12-06 12:08Z","correction_rules":true,"programs":[
-{"cn":"32361","title":"Administration of Justice","award":"A.S. T Degree","cause":"extraction_error","lever":"paid_read","url":"https://catalog.mpc.edu/programs-study/administration-justice/administration-justice-as-t/"},
-{"cn":"39356","title":"Administration of Justice - Level II Corrections","award":"Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units","cause":"extraction_error","lever":"paid_read","url":"https://catalog.mpc.edu/programs-study/administration-justice/level-ii-corrections-coa/"},
-{"cn":"45482","title":"Modern Policing","award":"A.S. Degree","cause":"extraction_error","lever":"paid_read","url":"https://catalog.mpc.edu/programs-study/administration-justice/modern-policing-as/"},
+{"schema":1,"college":"Monterey Peninsula College","slug":"monterey_peninsula","basis":"live","census_at":"2026-12-06 13:13Z","correction_rules":true,"programs":[
 {"cn":"40936","title":"Business - Entry Level Office Worker","award":"Noncredit program","cause":"places_none","lever":"reader_page_assignment","url":"https://catalog.mpc.edu/programs-study/business-skills/"},
 {"cn":"39294","title":"Glass","award":"Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units","cause":"places_none","lever":"reader_page_assignment","url":"https://catalog.mpc.edu/programs-study/ceramics/ceramics-glass-coa/"}
 ]}

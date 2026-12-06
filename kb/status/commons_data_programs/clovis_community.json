@@ -1,4 +1,4 @@
-{"schema":1,"college":"Clovis Community College","slug":"clovis_community","basis":"live","census_at":"2026-12-06 12:08Z","correction_rules":true,"programs":[
+{"schema":1,"college":"Clovis Community College","slug":"clovis_community","basis":"live","census_at":"2026-12-06 13:13Z","correction_rules":true,"programs":[
 {"cn":"33471","title":"Criminal Justice: Law Enforcement","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"33930","title":"Criminology-Corrections","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"33474","title":"English","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
@@ -14,6 +14,5 @@
 {"cn":"33485","title":"Liberal Arts & Sciences: Natural Sciences","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"44163","title":"Preparation for Career","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"44164","title":"Preparation for College","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"36539","title":"Rehabilitation Aide","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
-{"cn":"42839","title":"Communication Studies 2.0","award":"A.A- T Degree","cause":"places_none","lever":"reader_page_assignment","url":"https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=111"}
+{"cn":"36539","title":"Rehabilitation Aide","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]}
 ]}
