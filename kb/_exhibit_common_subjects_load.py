@@ -759,10 +759,19 @@ def describe(t, p, mode, out=print):
         out("  existing (never written): %d titles; the comparison runs against the live read" % c["titles"])
 
 
+def run_pick(rows=None, pick=None):
+    """The pick list run() checks against: the one given; else, widened to former and hidden codes only for the
+    Dec 4 and Dec 5 files as filed (rows None, read from disk); any other rows get today's current, visible list."""
+    if pick is not None:
+        return pick
+    return pick_list(former=True, hidden=True) if rows is None else pick_list()
+
+
 def run(mode=None, key=None, cur=None, storage=None, rows=None, pick=None, catalog=None, run_id="", now=None,
         out_dir=OUT_DIR, index_path=None, known=None, out=print):
+    pick = run_pick(rows, pick)
     rows = rows if rows is not None else read_csv()
-    t = targets(rows, pick if pick is not None else pick_list(former=True, hidden=True))   # the Dec 4 and Dec 5 files as filed
+    t = targets(rows, pick)
     t["not_in_catalog"] = not_in_catalog(t, known if known is not None else catalog_titles())
     live = None
     if mode in ("on", "preview"):

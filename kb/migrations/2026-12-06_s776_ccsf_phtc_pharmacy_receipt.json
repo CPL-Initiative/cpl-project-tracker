@@ -14,5 +14,6 @@
  },
  "live_before_read": "2026-12-06, S776: no kb_curation row under SUBJ:city_of_san_francisco|PHTC%",
  "expected_after": "kb/status/local_subject_titles.json: city_of_san_francisco PHTC common PHMT (was PHOT, statewide_filing); local code PHTC and printed title unchanged",
+ "live_after_read": "2026-12-06 ~16:40 UTC, S776, after supabase-migrate run 47673602646 (success): select course_id, field, value, reviewer_email from kb_curation where reviewer_email = 'subjects-s776-csr-audit@bot' returned 1 row, SUBJ:city_of_san_francisco|PHTC|credit subject_decision common_code PHMT, local_title Pharmacy Technician",
  "undo": "apply the rollback file, or delete by reviewer_email subjects-s776-csr-audit@bot"
 }
