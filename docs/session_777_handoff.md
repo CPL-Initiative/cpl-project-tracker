@@ -902,3 +902,22 @@ its size), INDEX, the To-Do feed, lessons.
 left in flight.
 
 Mode: single (16 records waiting on their load, 88 census-wave rereads at seven colleges, 0 found pages, 0 outline hosts due, 21 hunt rows due, 1 open PR). Serving model: not measured: no get_session; configured: Fable 5.2, medium. Cost: ~$15 + $2.13 paid reads; 12:12-13:00 UTC. Collected: 13/25 rows; outline rows 0. Substantive PRs merged: 1 (#4254). Waiting on COBIx: this subsection's PR; #4252 @ 12a9796abb0b045c0b9d826a7282e5fa0e10f7b3. Hunt rows added: 2 (4 rewritten, 1 removed).
+
+### Later in the 12:12Z firing (S776n, 2026-12-06)
+
+The subsection above merged as #4255 at 13:01Z. What happened after its last push:
+
+- **#4252 (Monterey Peninsula) merged at 13:06Z** on a passing `test` and COBIx's clear of `12a9796a`.
+- **Monterey Peninsula's three records are live, so all 16 are.** Load run 47653021079 (`only=32361,39356,45482`, on
+  `claude/s776n-load-monterey-peninsula`, cut from `main` after the merge) posted 3 and inserted 3. The live read of
+  13:09Z shows the three present, none checked, confidence 20 (32361, units incomplete), 100 and 100;
+  `program_requirement_records` 19,352 to 19,355. Undo: the receipt's rollback line
+  (`kb/receipts/program_requirement_records_college_monterey_peninsula_47653021079.json`); the companion receipt's
+  `later_load` block carries the live read.
+- `hunt-programs-load-dispatch-refused-s776n` is removed: each of the nine loads has run with its receipt.
+
+**Counts (live, 13:09Z):** `program_requirement_records` 19,355 (up 16 this firing, 25 more replaced by reread).
+
+This subsection's line replaces the one above:
+
+Mode: single (16 records waiting on their load, 88 census-wave rereads at seven colleges, 0 found pages, 0 outline hosts due, 21 hunt rows due, 1 open PR). Serving model: not measured: no get_session; configured: Fable 5.2, medium. Cost: ~$18 + $2.13 paid reads; 12:12-13:20 UTC. Collected: 16/25 rows; outline rows 0. Substantive PRs merged: 2 (#4252, #4254). Waiting on COBIx: this subsection's PR. Hunt rows added: 2 (4 rewritten, 2 removed).
