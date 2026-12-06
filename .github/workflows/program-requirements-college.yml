@@ -119,7 +119,7 @@ on:
         required: false
         default: ""
       only:
-        description: "read: extract only these control numbers (comma-separated); every other program keeps its filed record as filed, and the price counts the named alone. A name the capture holds no text for refuses the run (S697). Empty = every program that moved"
+        description: "load: post only these control numbers (S776n). read: extract only these control numbers (comma-separated); every other program keeps its filed record as filed, and the price counts the named alone. A name the capture holds no text for refuses the run (S697). Empty = every program that moved"
         required: false
         default: ""
       display_college:
@@ -332,12 +332,23 @@ jobs:
       STEP: ${{ github.event.inputs.step == 'reread' && 'reread' || 'load' }}
       # reread only: an earlier extraction run to post instead of the newest (S422).
       EXTRACTED_RUN: ${{ github.event.inputs.step == 'reread' && github.event.inputs.force || '' }}
+      # load only (S776n): post the named control numbers alone. A college-wide load posts every committed record
+      # with no live row, whatever the state's status; a load of filed records names its Active keys. A push carries none.
+      ONLY: ${{ github.event.inputs.only || '' }}
     steps:
       - name: The run names its college
         run: |
           if [ -z "$COLLEGE" ]; then
             echo "::error::No college named: a push carries no college input. Dispatch with college=<the registry's name> instead."
             exit 1
+          fi
+          if [ -n "$ONLY" ]; then
+            if ! [[ "$ONLY" =~ ^[0-9A-Za-z]+(,[0-9A-Za-z]+)*$ ]]; then
+              echo "::error::only names control numbers, comma-separated with no spaces (11338,04607)"; exit 1
+            fi
+            if [ "$STEP" != "load" ]; then
+              echo "::error::only belongs to step=read and step=load: a reread posts its newest run's records"; exit 1
+            fi
           fi
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -346,7 +357,7 @@ jobs:
       - name: Load the committed records, unchecked (or replace unchecked rows from the newest run)
         env:
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-        run: python3 kb/_program_requirements_college.py "$STEP" --college "$COLLEGE" --extracted-run "$EXTRACTED_RUN"
+        run: python3 kb/_program_requirements_college.py "$STEP" --college "$COLLEGE" --extracted-run "$EXTRACTED_RUN" --only "$ONLY"
       # The receipt is the rollback of a table write: it rides in the run's artifact before any push,
       # so a push that never lands (several rereads push to one wave branch) loses nothing.
       # Only the receipts this run wrote (kb/receipts holds over a thousand files); an upload that fails

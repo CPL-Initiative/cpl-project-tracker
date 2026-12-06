@@ -845,6 +845,11 @@ jobs:
       - name: Program requirements, one college (sitemap, matching, shards)
         if: matrix.shard == 1
         run: python3 tests/program_requirements_college_test.py
+      # S776n: step=load takes only=, so a load of filed records posts the Active keys it is handed and no
+      # other; a handed key it cannot post refuses the load, and the receipt names what only= kept back. Pure stdlib.
+      - name: Program requirements load posts only the keys it is handed
+        if: matrix.shard == 1
+        run: python3 tests/program_requirements_load_only_test.py
       # S663: a prior-year read files the programs it names beside the college's records, never in place of
       # them, each with the catalog year it was read from. Pure stdlib.
       - name: Program requirements, a prior-year read

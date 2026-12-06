@@ -9729,7 +9729,17 @@ def _rpc(path: str, body: dict, key: str) -> dict:
         return json.loads(resp.read().decode() or "{}")
 
 
-def load(college: str, run_id: str | None, batch: int = LOAD_BATCH, post=None) -> int:
+def only_keys(only: str | None) -> list[str]:
+    """The control numbers only= names, in the order given, each once."""
+    return list(dict.fromkeys(k for k in (x.strip() for x in (only or "").split(",")) if k))
+
+
+def load(college: str, run_id: str | None, batch: int = LOAD_BATCH, post=None, only: str | None = None) -> int:
+    """only (S776n, 2026-12-06): post the named control numbers alone. A college-wide load posts every committed
+    record with no live row, whatever the state's status, and Sam's yes of 2026-12-02 covers Active programs; so a
+    load of filed records names its keys. A name the load cannot post (no record file, or a record load_rows
+    leaves out) refuses the whole load before any row is posted, with the reason; the receipt names the keys only=
+    kept back, so nothing drops in silence."""
     key = os.environ.get("SUPABASE_SERVICE_KEY")
     if not key and post is None:
         print("SUPABASE_SERVICE_KEY is not set; the load function takes only the service role.")
@@ -9739,6 +9749,19 @@ def load(college: str, run_id: str | None, batch: int = LOAD_BATCH, post=None) -
         return 2
     post = post or (lambda body: _rpc(LOAD_RPC, body, key))
     rows, skipped = load_rows(college)
+    names, not_posted = only_keys(only), []
+    if names:
+        have = {str(r["control_number"]) for r in rows}
+        why = {str(e.get("control_number")): e.get("why") for e in skipped}
+        missing = [k for k in names if k not in have]
+        if missing:
+            for k in missing:
+                print("only names %s, which this load cannot post: %s"
+                      % (k, ("load_rows leaves it out (%s)" % why[k]) if k in why else "no committed record"))
+            print("load of %s refused: nothing posted" % college)
+            return 2
+        not_posted = sorted(have - set(names))
+        rows = [r for r in rows if str(r["control_number"]) in set(names)]
     results, error = [], None
     for i in range(0, len(rows), max(1, batch)):
         try:
@@ -9747,10 +9770,15 @@ def load(college: str, run_id: str | None, batch: int = LOAD_BATCH, post=None) -
             error = "batch %d: %s" % (i // batch + 1, str(exc).splitlines()[0][:300])
             break
     receipt = load_receipt(college, str(run_id), rows, skipped, results, error)
+    if names:
+        # records stays every committed record the load read: posted + kept back by only= + skipped.
+        receipt["only"], receipt["not_posted_by_only"] = names, not_posted
+        receipt["records"] += len(not_posted)
     os.makedirs(RECEIPTS, exist_ok=True)
     _write(receipt_path(college, str(run_id)), receipt)
-    print("load of %s: %d posted, %d inserted, %d kept, %d skipped%s"
+    print("load of %s: %d posted, %d inserted, %d kept, %d skipped%s%s"
           % (college, len(rows), receipt["inserted"], receipt["kept"], len(skipped),
+             "; %d kept back by only=" % len(not_posted) if names else "",
              "; STOPPED at " + error if error else ""))
     return 1 if error else 0
 
@@ -9800,8 +9828,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--force", default="", help="control numbers to extract again though their page is "
                                                 "unchanged, comma-separated; 'incomplete' names every filed "
                                                 "record whose arithmetic is incomplete")
-    ap.add_argument("--only", default="", help="extract only: the control numbers to send, comma-separated; every "
-                                               "other program keeps its filed record as filed (S697)")
+    ap.add_argument("--only", default="", help="extract: the control numbers to send, comma-separated; every "
+                                               "other program keeps its filed record as filed (S697). load: post "
+                                               "these control numbers alone (S776n)")
     ap.add_argument("--run", default=os.environ.get("GITHUB_RUN_ID"))
     ap.add_argument("--ceiling-usd", default=os.environ.get("EXTRACT_CEILING_USD", ""),
                     help="extract only: stop sending programs once the run's actual cost reaches this (the wave "
@@ -9837,7 +9866,7 @@ def main(argv: list[str] | None = None) -> int:
                            owners=tab_owners_file(args.tab_owners or None, args.college),
                            main_dir=args.main_dir or None)
     if args.step == "load":
-        return load(args.college, args.run)
+        return load(args.college, args.run, only=args.only)
     if args.step == "reread":
         return reread(args.college, args.run, extracted_run=args.extracted_run or None)
     if args.step == "reconcile":
