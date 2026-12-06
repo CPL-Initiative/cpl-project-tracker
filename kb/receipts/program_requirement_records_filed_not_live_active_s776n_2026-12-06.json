@@ -1,0 +1,379 @@
+{
+ "what": "Committed program record files with no live row at the other 43 colleges, listed by control number; the Active ones loaded by the workflow's own add-only step=load where the college's load posts Active programs alone (Sam's yes of 2026-12-02, 7:22 AM PT, relayed by COBIx; handoff 764, item 3d; COBIx on #4246, note 3: Active only, the non-Active keys listed here instead of loaded)",
+ "by": "S776n night run, the 10:12Z firing of 2026-12-06",
+ "branch": "claude/s776n-filed-not-live-active",
+ "main": "f5186bde1cf7d32009e3b50f8700fb4d1cb91b20",
+ "declared_max": 23,
+ "inserted": 23,
+ "loads": [
+  {
+   "college": "Chaffey College",
+   "run": "47638312319",
+   "inserted": 1,
+   "kept": 191,
+   "skipped": 0,
+   "inserted_keys": [
+    "04779"
+   ],
+   "receipt": "kb/receipts/program_requirement_records_college_chaffey_47638312319.json"
+  },
+  {
+   "college": "City College of San Francisco",
+   "run": "47638314262",
+   "inserted": 1,
+   "kept": 316,
+   "skipped": 0,
+   "inserted_keys": [
+    "17954"
+   ],
+   "receipt": "kb/receipts/program_requirement_records_college_city_of_san_francisco_47638314262.json"
+  },
+  {
+   "college": "Cuyamaca College",
+   "run": "47638316180",
+   "inserted": 1,
+   "kept": 179,
+   "skipped": 0,
+   "inserted_keys": [
+    "10418"
+   ],
+   "receipt": "kb/receipts/program_requirement_records_college_cuyamaca_47638316180.json"
+  },
+  {
+   "college": "East Los Angeles College",
+   "run": "47638318228",
+   "inserted": 2,
+   "kept": 134,
+   "skipped": 0,
+   "inserted_keys": [
+    "45028",
+    "45540"
+   ],
+   "receipt": "kb/receipts/program_requirement_records_college_east_los_angeles_47638318228.json"
+  },
+  {
+   "college": "Los Angeles Harbor College",
+   "run": "47638320152",
+   "inserted": 1,
+   "kept": 109,
+   "skipped": 0,
+   "inserted_keys": [
+    "33797"
+   ],
+   "receipt": "kb/receipts/program_requirement_records_college_los_angeles_harbor_47638320152.json"
+  },
+  {
+   "college": "Los Angeles Mission College",
+   "run": "47638321966",
+   "inserted": 2,
+   "kept": 125,
+   "skipped": 0,
+   "inserted_keys": [
+    "41447",
+    "44849"
+   ],
+   "receipt": "kb/receipts/program_requirement_records_college_los_angeles_mission_47638321966.json"
+  },
+  {
+   "college": "Los Angeles Pierce College",
+   "run": "47638324270",
+   "inserted": 1,
+   "kept": 186,
+   "skipped": 1,
+   "inserted_keys": [
+    "19181"
+   ],
+   "receipt": "kb/receipts/program_requirement_records_college_los_angeles_pierce_47638324270.json"
+  },
+  {
+   "college": "Los Angeles Trade Technical College",
+   "run": "47638326533",
+   "inserted": 1,
+   "kept": 167,
+   "skipped": 0,
+   "inserted_keys": [
+    "36231"
+   ],
+   "receipt": "kb/receipts/program_requirement_records_college_los_angeles_trade_technical_47638326533.json"
+  },
+  {
+   "college": "North Orange Continuing Education",
+   "run": "47638328878",
+   "inserted": 3,
+   "kept": 78,
+   "skipped": 1,
+   "inserted_keys": [
+    "38320",
+    "39325",
+    "39625"
+   ],
+   "receipt": "kb/receipts/program_requirement_records_college_north_orange_continuing_education_47638328878.json"
+  },
+  {
+   "college": "Sacramento City College",
+   "run": "47638331024",
+   "inserted": 4,
+   "kept": 200,
+   "skipped": 0,
+   "inserted_keys": [
+    "30620",
+    "40117",
+    "42373",
+    "46086"
+   ],
+   "receipt": "kb/receipts/program_requirement_records_college_sacramento_city_47638331024.json"
+  },
+  {
+   "college": "San Diego College of Continuing Education",
+   "run": "47638333508",
+   "inserted": 1,
+   "kept": 99,
+   "skipped": 0,
+   "inserted_keys": [
+    "40532"
+   ],
+   "receipt": "kb/receipts/program_requirement_records_college_san_diego_of_continuing_education_47638333508.json"
+  },
+  {
+   "college": "Santa Monica College",
+   "run": "47638335936",
+   "inserted": 1,
+   "kept": 230,
+   "skipped": 0,
+   "inserted_keys": [
+    "45012"
+   ],
+   "receipt": "kb/receipts/program_requirement_records_college_santa_monica_47638335936.json"
+  },
+  {
+   "college": "Santiago Canyon College",
+   "run": "47638338423",
+   "inserted": 3,
+   "kept": 219,
+   "skipped": 0,
+   "inserted_keys": [
+    "18117",
+    "18118",
+    "37073"
+   ],
+   "receipt": "kb/receipts/program_requirement_records_college_santiago_canyon_47638338423.json"
+  },
+  {
+   "college": "West Los Angeles College",
+   "run": "47638340756",
+   "inserted": 1,
+   "kept": 202,
+   "skipped": 0,
+   "inserted_keys": [
+    "44945"
+   ],
+   "receipt": "kb/receipts/program_requirement_records_college_west_los_angeles_47638340756.json"
+  }
+ ],
+ "undo": "run the rollback line of each of the 14 receipts above (each deletes its own inserted_keys where checked = false)",
+ "people_saves": "none touched: the function inserts only a key with no live row; all 23 read checked = false after the load",
+ "state_status_of_the_23": {
+  "Active": 23
+ },
+ "how_listed": {
+  "sql": "one SELECT of count(*) and sum(control_number::int) per college and control_number % 8, joined to the same figures from main's record files; each differing bucket resolves to its control numbers from the files (one way only in every bucket)",
+  "read_at": "2026-12-06T10:22Z",
+  "files_with_no_live_row": 82,
+  "colleges": 43,
+  "live_rows_with_no_file": {
+   "Mt. San Antonio College": [
+    "43729"
+   ]
+  },
+  "status_from": "coci_college_programs.status, read 2026-12-06T10:24Z, for the 53 the dry run posts and the 6 extraction-error records"
+ },
+ "live_select": {
+  "sql": "select (select count(*) from program_requirement_records) total, count(*) present, count(*) filter (where checked) checked_n, min and max of (checks->'confidence_bar'->>'value')::int over the 23 inserted (college, control_number) keys",
+  "read_at": "2026-12-06T10:28:07Z",
+  "total_before": 19316,
+  "total_after": 19339,
+  "present": 23,
+  "checked": 0,
+  "confidence": "9 to 33"
+ },
+ "by_class": {
+  "held: Active beside a non-Active record": 11,
+  "held: Active, absent from the newest capture": 1,
+  "left_out_by_loader: extraction error on file": 6,
+  "left_out_by_loader: places none of its listed courses": 22,
+  "left_out_by_loader: read from a tab the rule refuses": 1,
+  "loaded": 23,
+  "not Active: Active - Teachout Only": 14,
+  "not Active: Approved": 4
+ },
+ "by_college": {
+  "Allan Hancock College": {
+   "42208": "not_loaded / left_out_by_loader: places none of its listed courses",
+   "42210": "not_loaded / left_out_by_loader: places none of its listed courses"
+  },
+  "Antelope Valley College": {
+   "35818": "not_loaded / left_out_by_loader: places none of its listed courses"
+  },
+  "Berkeley City College": {
+   "19976": "not_loaded / left_out_by_loader: places none of its listed courses"
+  },
+  "Calbright College Credit": {
+   "44719": "not_loaded / Approved (Sam's yes names Active programs)"
+  },
+  "Chaffey College": {
+   "04779": "loaded / Active"
+  },
+  "City College of San Francisco": {
+   "17954": "loaded / Active"
+  },
+  "Clovis Community College": {
+   "33496": "not_loaded / Active - Teachout Only (Sam's yes names Active programs)",
+   "42839": "not_loaded / Active, at a college whose load would also post a non-Active record (step=load takes no status filter)"
+  },
+  "Coalinga College": {
+   "07610": "not_loaded / Active - Teachout Only (Sam's yes names Active programs)"
+  },
+  "Coastline Community College": {
+   "11459": "not_loaded / left_out_by_loader: places none of its listed courses"
+  },
+  "Contra Costa College": {
+   "33756": "not_loaded / Active - Teachout Only (Sam's yes names Active programs)"
+  },
+  "Cuyamaca College": {
+   "10418": "loaded / Active"
+  },
+  "East Los Angeles College": {
+   "45028": "loaded / Active",
+   "45540": "loaded / Active"
+  },
+  "Fullerton College": {
+   "18750": "not_loaded / left_out_by_loader: places none of its listed courses"
+  },
+  "Gavilan College": {
+   "21290": "not_loaded / left_out_by_loader: places none of its listed courses"
+  },
+  "Golden West College": {
+   "18418": "not_loaded / left_out_by_loader: places none of its listed courses",
+   "18419": "not_loaded / left_out_by_loader: places none of its listed courses"
+  },
+  "Lassen College": {
+   "09316": "not_loaded / Approved (Sam's yes names Active programs)",
+   "17742": "not_loaded / Approved (Sam's yes names Active programs)",
+   "31178": "not_loaded / Active - Teachout Only (Sam's yes names Active programs)",
+   "43938": "not_loaded / Active, at a college whose load would also post a non-Active record (step=load takes no status filter)",
+   "44495": "not_loaded / Approved (Sam's yes names Active programs)"
+  },
+  "Los Angeles Harbor College": {
+   "33797": "loaded / Active"
+  },
+  "Los Angeles Mission College": {
+   "41447": "loaded / Active",
+   "44849": "loaded / Active"
+  },
+  "Los Angeles Pierce College": {
+   "19181": "loaded / Active",
+   "45035": "not_loaded / left_out_by_loader: extraction error on file"
+  },
+  "Los Angeles Southwest College": {
+   "02877": "not_loaded / Active, at a college whose load would also post a non-Active record (step=load takes no status filter)",
+   "18903": "not_loaded / Active - Teachout Only (Sam's yes names Active programs)",
+   "19186": "not_loaded / Active, at a college whose load would also post a non-Active record (step=load takes no status filter)",
+   "24277": "not_loaded / Active, at a college whose load would also post a non-Active record (step=load takes no status filter)",
+   "33868": "not_loaded / Active, at a college whose load would also post a non-Active record (step=load takes no status filter)"
+  },
+  "Los Angeles Trade Technical College": {
+   "36231": "loaded / Active"
+  },
+  "Mendocino College": {
+   "36788": "not_loaded / Active - Teachout Only (Sam's yes names Active programs)"
+  },
+  "Merced College": {
+   "40858": "not_loaded / left_out_by_loader: read from a tab the rule refuses"
+  },
+  "Mission College": {
+   "30680": "not_loaded / left_out_by_loader: places none of its listed courses"
+  },
+  "Monterey Peninsula College": {
+   "32361": "not_loaded / left_out_by_loader: extraction error on file",
+   "39294": "not_loaded / left_out_by_loader: places none of its listed courses",
+   "39356": "not_loaded / left_out_by_loader: extraction error on file",
+   "40936": "not_loaded / Active, absent from the newest capture and places none of its 4 listed courses",
+   "45482": "not_loaded / left_out_by_loader: extraction error on file"
+  },
+  "Mt. San Antonio College": {
+   "38084": "not_loaded / left_out_by_loader: places none of its listed courses",
+   "39517": "not_loaded / left_out_by_loader: places none of its listed courses"
+  },
+  "Mt. San Jacinto College": {
+   "04404": "not_loaded / Active - Teachout Only (Sam's yes names Active programs)",
+   "04405": "not_loaded / Active - Teachout Only (Sam's yes names Active programs)",
+   "08688": "not_loaded / Active - Teachout Only (Sam's yes names Active programs)"
+  },
+  "North Orange Continuing Education": {
+   "38320": "loaded / Active",
+   "39325": "loaded / Active",
+   "39625": "loaded / Active",
+   "46253": "not_loaded / left_out_by_loader: places none of its listed courses"
+  },
+  "Ohlone College": {
+   "22195": "not_loaded / Active - Teachout Only (Sam's yes names Active programs)",
+   "37693": "not_loaded / Active, at a college whose load would also post a non-Active record (step=load takes no status filter)"
+  },
+  "Oxnard College": {
+   "38036": "not_loaded / left_out_by_loader: places none of its listed courses",
+   "42422": "not_loaded / left_out_by_loader: places none of its listed courses"
+  },
+  "Sacramento City College": {
+   "30620": "loaded / Active",
+   "40117": "loaded / Active",
+   "42373": "loaded / Active",
+   "46086": "loaded / Active"
+  },
+  "San Diego College of Continuing Education": {
+   "40532": "loaded / Active"
+  },
+  "San Diego Mesa College": {
+   "18270": "not_loaded / Active - Teachout Only (Sam's yes names Active programs)",
+   "31695": "not_loaded / Active, at a college whose load would also post a non-Active record (step=load takes no status filter)"
+  },
+  "San Jose City College": {
+   "43327": "not_loaded / left_out_by_loader: places none of its listed courses",
+   "43328": "not_loaded / left_out_by_loader: places none of its listed courses"
+  },
+  "Santa Monica College": {
+   "45012": "loaded / Active"
+  },
+  "Santa Rosa Junior College": {
+   "37016": "not_loaded / left_out_by_loader: extraction error on file"
+  },
+  "Santiago Canyon College": {
+   "18117": "loaded / Active",
+   "18118": "loaded / Active",
+   "37073": "loaded / Active"
+  },
+  "Shasta College": {
+   "18146": "not_loaded / Active, at a college whose load would also post a non-Active record (step=load takes no status filter)",
+   "18147": "not_loaded / Active, at a college whose load would also post a non-Active record (step=load takes no status filter)",
+   "18152": "not_loaded / Active, at a college whose load would also post a non-Active record (step=load takes no status filter)",
+   "39382": "not_loaded / Active - Teachout Only (Sam's yes names Active programs)"
+  },
+  "Sierra College": {
+   "21524": "not_loaded / left_out_by_loader: places none of its listed courses",
+   "21526": "not_loaded / left_out_by_loader: places none of its listed courses"
+  },
+  "Skyline College": {
+   "32964": "not_loaded / left_out_by_loader: places none of its listed courses",
+   "45267": "not_loaded / left_out_by_loader: places none of its listed courses"
+  },
+  "Solano Community College": {
+   "06541": "not_loaded / Active - Teachout Only (Sam's yes names Active programs)",
+   "20992": "not_loaded / Active - Teachout Only (Sam's yes names Active programs)"
+  },
+  "West Los Angeles College": {
+   "44945": "loaded / Active"
+  },
+  "West Valley College": {
+   "35588": "not_loaded / left_out_by_loader: extraction error on file"
+  }
+ }
+}
