@@ -181,7 +181,7 @@ jobs:
             git add kb/status/held_subject_codes.json
             # shellcheck disable=SC2086
             if exhibits; then
-              git add $EXHIBITS
+              git add kb/exhibits_review.json kb/exhibits_review_courses.json kb/exhibits_review_subjects.json kb/exhibits_adoption.json kb/it_ai_credential_catalog.json kb/reference/issuer_review_groups.json kb/exhibit_cert_links.json kb/exhibit_side_by_side.json kb/side_by_side.json
             else
               echo "::warning title=Exhibits files not rebuilt::the review queue, the credential catalog, the cert links or the side by side failed; all of them stay as main holds them."
               git checkout -- $EXHIBITS 2>/dev/null || true

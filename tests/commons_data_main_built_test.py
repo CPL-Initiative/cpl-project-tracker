@@ -145,16 +145,17 @@ check("never rebases: a lost push resets to the new main and rebuilds there",
       and script.find("git reset -q --hard origin/main") < script.rfind("rebuild"))
 check("pushes HEAD to main in a five-attempt loop", "for i in 1 2 3 4 5; do" in script
       and "git push origin HEAD:main && exit 0" in script)
+EXHIBIT_FILES = ["kb/exhibits_review.json", "kb/exhibits_review_courses.json", "kb/exhibits_review_subjects.json",
+                 "kb/exhibits_adoption.json", "kb/it_ai_credential_catalog.json",
+                 "kb/reference/issuer_review_groups.json", "kb/exhibit_cert_links.json",
+                 "kb/exhibit_side_by_side.json", "kb/side_by_side.json"]
+# The Exhibits add is written out path by path so tests/pages_allowlist.test.js can check each is decided.
 adds = re.findall(r"git add[^\n]*", script)
 check("stages the Commons files the cards read, and nothing else",
       sorted(adds) == sorted(["git add -A kb/status/commons_data_programs", "git add kb/status/collect_hunts.json",
                               "git add kb/status/commons_data.json", "git add kb/status/priority_items.json",
                               "git add kb/status/local_subject_titles.json", "git add kb/status/held_subject_codes.json",
-                              "git add $EXHIBITS", "git add kb/status/commons.json"]), adds)
-EXHIBIT_FILES = ["kb/exhibits_review.json", "kb/exhibits_review_courses.json", "kb/exhibits_review_subjects.json",
-                 "kb/exhibits_adoption.json", "kb/it_ai_credential_catalog.json",
-                 "kb/reference/issuer_review_groups.json", "kb/exhibit_cert_links.json",
-                 "kb/exhibit_side_by_side.json", "kb/side_by_side.json"]
+                              "git add " + " ".join(EXHIBIT_FILES), "git add kb/status/commons.json"]), adds)
 ex = re.search(r'EXHIBITS="([^"]*)"', script)
 check("the Exhibits group stages its review files, the credential catalog, the cert links and the side by side",
       ex is not None and ex.group(1).split() == EXHIBIT_FILES, ex and ex.group(1))
