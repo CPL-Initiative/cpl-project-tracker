@@ -197,6 +197,9 @@ def root_of(_canon_doc):
 
 
 RECODED = os.path.join("kb", "receipts", "minted_codes_s749.json")
+# Later re-codes, read after RECODED in this order (S776: the Subjects bot's audit, Sam 2026-12-06; its HOSP, FINA and
+# DIET reverse three of S749's, so a pick follows the chain to the code the table holds now, never a retired one).
+RECODED_LATER = (os.path.join("kb", "receipts", "csr_subjects_audit_s776.json"),)
 ALIASES = os.path.join("kb", "discipline_aliases.json")
 
 
@@ -210,12 +213,23 @@ def discipline_aliases(root=ROOT):
 
 
 def recoded(root=ROOT):
-    """{old common code: new}, from kb/_apply_minted_codes_s749.py's receipt."""
-    path = os.path.join(root, RECODED)
-    if not os.path.exists(path):
-        return {}
-    with open(path, encoding="utf-8") as f:
-        return {c["from"]: c["to"] for c in json.load(f).get("changed") or []}
+    """{old common code: the code it resolves to now}: kb/_apply_minted_codes_s749.py's receipt, then each of
+    RECODED_LATER in order, composed, so a code two receipts re-code (HOSP -> HOTL -> HOSP) lands where the last one put
+    it; a code that ends where it began is left out."""
+    maps = []
+    for rel in (RECODED,) + RECODED_LATER:
+        path = os.path.join(root, rel)
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as f:
+                maps.append({c["from"]: c["to"] for c in json.load(f).get("changed") or []})
+    out = {}
+    for code in {k for m in maps for k in m}:
+        to = code
+        for m in maps:
+            to = m.get(to, to)
+        if to != code:
+            out[code] = to
+    return out
 
 
 def language_codes(root=ROOT):

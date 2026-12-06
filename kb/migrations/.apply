@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-05_s776_exhibit_held_card_titles.sql
-name=s776_exhibit_held_card_titles
+file=kb/migrations/2026-12-06_s776_ccsf_phtc_pharmacy.sql
+name=s776_ccsf_phtc_pharmacy

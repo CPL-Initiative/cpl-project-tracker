@@ -4,8 +4,8 @@
  "assigned": 97,
  "by_basis": {
   "cid": 3,
-  "college": 17,
-  "minted": 77
+  "college": 16,
+  "minted": 78
  },
  "changed_by_a_person": [
   {
@@ -22,11 +22,6 @@
    "assigned": "APLR",
    "discipline": "Appliance Repair",
    "now": "APPL"
-  },
-  {
-   "assigned": "FINA",
-   "discipline": "Banking and Finance",
-   "now": "BFIN"
   },
   {
    "assigned": "BICY",
@@ -74,11 +69,6 @@
    "now": "DDDS"
   },
   {
-   "assigned": "DIET",
-   "discipline": "Dietetic Technician",
-   "now": "DTTC"
-  },
-  {
    "assigned": "EMIC",
    "discipline": "Electromicroscopy",
    "now": "ELMC"
@@ -109,11 +99,6 @@
    "now": "HLMS"
   },
   {
-   "assigned": "HOSP",
-   "discipline": "Hotel and Motel Services",
-   "now": "HOTL"
-  },
-  {
    "assigned": "JANI",
    "discipline": "Janitorial Services",
    "now": "JANT"
@@ -132,11 +117,6 @@
    "assigned": "DSLS",
    "discipline": "Learning Disabilities: Specialist",
    "now": "LDSP"
-  },
-  {
-   "assigned": "MDVT",
-   "discipline": "Marine Diving Technology",
-   "now": "MDIV"
   },
   {
    "assigned": "MENG",
@@ -1120,7 +1100,7 @@
   {
    "assign": true,
    "basis": "minted",
-   "code": "MDVT",
+   "code": "MDTC",
    "confidence": 0.82,
    "discipline": "Marine Diving Technology",
    "key": "Marine Diving Technology",
@@ -1130,7 +1110,7 @@
    "types": [
     "any"
    ],
-   "words": "Marine Diving Technology; MDIV would read as Master of Divinity"
+   "words": "Marine Diving Technology; MDIV would read as Master of Divinity (S776: the Subjects bot's audit, Sam 2026-12-06)"
   },
   {
    "assign": true,
@@ -1649,23 +1629,18 @@
   },
   {
    "assign": true,
-   "basis": "college",
-   "code": "SHME",
-   "confidence": 0.8,
+   "basis": "minted",
+   "code": "SMTL",
+   "confidence": 0.82,
    "discipline": "Sheet Metal",
    "key": "Sheet Metal",
    "level": "Likely",
-   "local_code_now": {
-    "called": "WELD",
-    "colleges": 1,
-    "courses": 14,
-    "filed": false
-   },
+   "local_code_now": null,
    "note": "",
    "types": [
     "any"
    ],
-   "words": "SHME is the local code at 1 college"
+   "words": "Sheet Metal (S776: the Subjects bot's audit, Sam 2026-12-06; SHME is the local code at 1 college)"
   },
   {
    "assign": true,
