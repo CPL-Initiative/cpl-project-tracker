@@ -228,7 +228,7 @@ def _():
 
 
 @check("hunt rows tell the current story: the WebCMS ask is retired, Mt. SAC's reread row names the SLO fetch, the "
-       "compare wait frees 6 M-IDs, and Mt. SAC has left Sam's group in kb/cor_routes.json")
+       "compare wait has left, and Mt. SAC has left Sam's group in kb/cor_routes.json")
 def _():
     hunts = _mod("collect_hunts", "kb/_collect_hunts.py")
     doc = hunts.build(ROOT)
@@ -237,12 +237,13 @@ def _():
     assert "outline_access_ask|hunt-courses-mtsac-webcms" not in also and "hunt-courses-mtsac-webcms" not in keys
     row = keys["outline_reread|Mt. San Antonio College"]
     assert row["reworded_by"] == "hunt-courses-mtsac-slo-fetch" and "_SLOLink" in row["reason"], row["reason"]
-    assert row["recheck_on"] == "2026-12-09" and row["owner"].startswith("Courses"), row
+    # A recheck date moves each time a firing rechecks the row, so the checks read that it is a date, never which
+    # one: a pinned date turned main red on 2026-12-06 (#4247; COBIx's note 2 there).
+    assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", row["recheck_on"]) and row["owner"].startswith("Courses"), row
     assert row["frees"]["n"] > 0, "a reworded row keeps its derived count"
-    wait = keys["hunt-courses-mid-compare-mtsac"]
-    # The wait's recheck date moves each time a firing rechecks it (2026-12-09, then 2026-12-07 with #4243), so the
-    # check reads that it is a date, never which one: a pinned date turned main red on 2026-12-06.
-    assert wait["frees"] == {"n": 6, "what": "M-IDs"} and re.fullmatch(r"\d{4}-\d{2}-\d{2}", wait["recheck_on"])
+    # The compare wait left on 2026-12-06: compare run 47627262831 read the Mt. SAC objective rows and
+    # kb/status/mid_readiness.json reads outcomes_current true with no stale M-ID, so the six AED M-IDs are free.
+    assert "hunt-courses-mid-compare-mtsac" not in keys
     assert "hunt-courses-mtsac-slo-fetch" not in keys, "a rewording seed is no row of its own"
     routes = json.load(open(os.path.join(ROOT, "kb", "cor_routes.json")))
     note = [c for g in routes["groups"] for c in g.get("colleges") or [] if c["college"] == "Mt. San Antonio College"]
