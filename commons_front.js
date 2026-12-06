@@ -115,8 +115,18 @@
     if (!G) return null;
     var none = G.filter(function (g) { return g.id === "none_found"; })[0], blocked = G.filter(function (g) { return g.id === "blocked"; })[0];
     var total = G.reduce(function (n, g) { return n + (g.count || 0); }, 0);
-    return { total: total, none: none ? none.count : 0, known: total - (none ? none.count : 0), noneList: none && Array.isArray(none.colleges) ? none.colleges : [],
+    /* The curriculum systems behind a sign-in (COBIx's seven-PR note, item 1a): the blocked group's rows the course
+       outline census recorded as a sign-in (access "sign_in"). The signin job and the Interconnectivity card's blocked
+       list read them, so the count moves with the census; null when the group carries no rows to read. */
+    var signin = blocked && Array.isArray(blocked.colleges)
+      ? blocked.colleges.filter(function (r) { return r && r.access === "sign_in"; }) : null;
+    return { total: total, none: none ? none.count : 0, known: total - (none ? none.count : 0), signin: signin,
+      noneList: none && Array.isArray(none.colleges) ? none.colleges : [],
       blocked: blocked ? { colleges: blocked.count, courses: blocked.courses, withSlo: blocked.colleges.filter(function (r) { return r.slo || r.obj; }).length } : null };
+  }
+  /* "Pasadena City College, CourseLeaf CIM; Citrus College, CourseLeaf CIM": the sign-in rows in the census's order. */
+  function signinWords(rows) {
+    return rows.map(function (r) { return r.college + (r.system ? ", " + r.system : ""); }).join("; ");
   }
 
   /* ── helpers ── */
@@ -1558,10 +1568,12 @@
       counted: "the shared course IDs an earlier figure named as already ruled on that are still on kb/ccr_doubt.json",
       first: owed[0] + ".", rule: "Whether any of these rulings was made, and where.", holds: "A card with no ruling found stays on the Common subject in doubt list." });
     /* Connect. */
-    add({ key: "signin", pillar: "Connect", n: 1, to: "#collect/integrations", name: "A curriculum system behind sign-ins",
-      metric: "1 college (Pasadena, CourseLeaf CIM)",
-      counted: "the Interconnectivity card's list of what blocks a reader, a fixed line in commons_front.js, not read from data",
-      first: "Pasadena City College, CourseLeaf CIM.", rule: "Ask the college for access or an export, or leave it.", holds: "The count is written by hand, not read from data." });
+    var SI = Cl.cor && Cl.cor.signin;
+    if (SI && SI.length) add({ key: "signin", pillar: "Connect", n: SI.length, to: "#collect/integrations", name: "A curriculum system behind sign-ins",
+      metric: plural(SI.length, "college", "colleges") + " (" + signinWords(SI) + ")",
+      counted: "the Interconnectivity card's blocked list: kb/status/commons_data.json cor_needed, the rows of its Behind a sign-in group the course outline census recorded as a sign-in (kb/_cor_still_needed.py)",
+      first: signinWords(SI.slice(0, 1)) + ".", rule: "Ask the college for access or an export, or leave it.",
+      holds: "A college leaves the list when the census reads its system, or when its outlines arrive another way." });
     items.forEach(function (it, i) { it.i = i; it.name = it.name || jobName(it.to, it.key); it.owner = jobOwner(it); it.recheck = it.recheck || JOB_RECHECK; });
     /* The order the list was built in is the order: wave first, then each pillar in turn. */
     function band(it) { return it.wave ? 0 : 1 + PILLARS.indexOf(it.pillar); }
@@ -3513,10 +3525,13 @@
       "Program Pathways Mapper · the member directory opens on a college (?search=Bakersfield) and allows framing · each college’s own map site refuses automated reading · a program opens by address (Bakersfield: /pathway/welding-to-degree/?pt=map&year=2026), so a chip can link to it · pressing Share or Print answers 403 and then every map refuses that browser until its site data is cleared (Sam, 2026-11-27, in Firefox and Edge), so a map opens as a link, not in a frame, until PPM says otherwise · an access note was drafted October 17, 2026 and is not recorded as sent",
       "CVC Exchange · the students page allows framing · its course search (search.cvc.edu) asks automated readers to stay out, so the address for one course waits on CVC",
       "ASSIST · forbids framing (X-Frame-Options SAMEORIGIN), so it opens as a link until ASSIST names our site in its headers · its public lists of institutions and years answer; articulation agreements need an institutional API key, not yet requested"];
+    /* The sign-in line is read from the census's sign-in rows (corCounts signin), never typed in (item 1a). */
+    var SIGNIN = ((M.colleges || {}).cor || {}).signin || null;
     var BLOCKED = [
       "ACE recommendation text (CreditRecommendation column) · fetched nightly, not stored · ask COBI · " + fmt(X.ace) + " rows",
-      "MAP CR ID · missing from the MAP report view we sync from · raised with Sam",
-      "CourseLeaf CIM behind sign-ins (Pasadena) · blocked"];
+      "MAP CR ID · missing from the MAP report view we sync from · raised with Sam"].concat(
+      SIGNIN == null ? ["Curriculum systems behind sign-ins · TBA"]
+        : SIGNIN.length ? ["Curriculum systems behind sign-ins (" + signinWords(SIGNIN) + ") · blocked"] : []);
     var APIS = [
       "MAP API, to port credentials and exhibits · planned",
       "Credential Engine ID (CTID) for credentials and credit recommendations · ask Malone",
@@ -3585,7 +3600,9 @@
          pill and the datasets check, and the card's own lists below for its other checks. */
       checksCard({ key: "interconnect", title: "Interconnectivity", pill: IC ? fmt(IC.of - IC.live) + " not live" : "TBA", pillCls: IC && IC.of > IC.live ? "cmn-pill-needs" : "cmn-pill-done",
         big: IC ? fmt(IC.live) + " of " + fmt(IC.of) : "TBA", rest: [" datasets on the integrations list live"],
-        sub: ["A curriculum system behind sign-ins: Pasadena, CourseLeaf CIM", "#collect/integrations"],
+        sub: [SIGNIN == null ? "Curriculum systems behind sign-ins: TBA" : SIGNIN.length
+          ? plural(SIGNIN.length, "curriculum system", "curriculum systems") + " behind sign-ins: " + signinWords(SIGNIN)
+          : "No curriculum system behind a sign-in", "#collect/integrations"],
         defs: [["Why", "each connection to another dataset or platform changes the Commons’ pace, its cost and the quality of what it holds."],
           ["Finished when", "every dataset on the integrations list is live or ruled not needed, and nothing on it is blocked."],
           ["Scale", (IC ? plural(IC.of, "dataset", "datasets") + " on the integrations list (" + fmt(IC.live) + " live" + (IC.of > IC.live ? ", " + statusWords(IC.by) : "") + "), " : "the integrations list TBA, ")

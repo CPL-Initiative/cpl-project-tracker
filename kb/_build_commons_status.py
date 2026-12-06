@@ -13,7 +13,10 @@ which commons.js reads. A figure a source cannot supply is null beside its error
 (the S343 rule), so the tab says "could not be read" where the file could not.
 
 Usage, from the repo root:
-  python3 kb/_build_commons_status.py [--root DIR] [--out PATH] [--quiet]
+  python3 kb/_build_commons_status.py [--root DIR] [--out PATH] [--quiet] [--if-changed]
+
+--if-changed leaves the file as it stands when only its written_at would move, so the job on main that rebuilds the
+Commons files after each merge and each day (commons-data-main.yml) commits nothing on a quiet tree.
 """
 import argparse
 import datetime as dt
@@ -1513,11 +1516,25 @@ def _safe(fn, root):
         return {"error": "%s: %s" % (type(e).__name__, e)}
 
 
+def same_but_stamp(path, data):
+    """True when the file at `path` holds `data` with only its written_at different."""
+    try:
+        prior = load_json(".", path)
+    except (OSError, ValueError):
+        return False
+    now = json.loads(json.dumps(data, ensure_ascii=False))
+    prior.pop("written_at", None)
+    now.pop("written_at", None)
+    return prior == now
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--root", default=".", help="the repo root (default: the working directory)")
     ap.add_argument("--out", default=None, help="where to write (default: kb/status/commons.json under --root)")
     ap.add_argument("--quiet", action="store_true")
+    ap.add_argument("--if-changed", action="store_true",
+                    help="leave the file as it stands when only its written_at would move")
     ap.add_argument("--backfill-outcomes", action="store_true",
                     help="first fill the history's outcomes series from the commits of kb/status/commons_data.json")
     a = ap.parse_args(argv)
@@ -1528,9 +1545,10 @@ def main(argv=None):
     data, history = build_with_history(a.root)
     out = a.out or os.path.join(a.root, OUT)
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
-    with open(out, "w", encoding="utf-8") as f:
-        json.dump(data, f, indent=1, ensure_ascii=False)
-        f.write("\n")
+    if not (a.if_changed and same_but_stamp(out, data)):
+        with open(out, "w", encoding="utf-8") as f:
+            json.dump(data, f, indent=1, ensure_ascii=False)
+            f.write("\n")
     if not a.out:   # a build to another path is a look, and a look must not move the day's record
         write_history(a.root, history)
     if not a.quiet:
