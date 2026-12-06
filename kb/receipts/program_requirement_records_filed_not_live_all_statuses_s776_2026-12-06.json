@@ -1,0 +1,216 @@
+{
+ "what": "The 18 filed program records with no live row that the Active-only filter held back (COBIx's note 3 on #4246, applied by the 10:12Z and 12:12Z firings, #4248 and #4255), loaded add-only by step=load with only=, one dispatch a college",
+ "ruling": "Sam, 2026-12-06 5:14 AM PT, relayed by COBIx: \"Active\" in his Dec 2 yes (handoff 764, item 3d) means a program the college still offers, not the COCI status. COCI Active, Active - Teachout Only and Approved all load; inactive or historical programs do not. The 17 Teachout and 2 Approved records #4246 loaded stay.",
+ "by": "S776 (SkyPotoroo), 2026-12-06",
+ "branch": "claude/s776-filed-not-live-all-statuses",
+ "main": "b50fcf615",
+ "declared_max": 18,
+ "inserted": 18,
+ "held_back_by_college": {
+  "Calbright College Credit": 1,
+  "Clovis Community College": 1,
+  "Coalinga College": 1,
+  "Contra Costa College": 1,
+  "Lassen College": 4,
+  "Los Angeles Southwest College": 1,
+  "Mendocino College": 1,
+  "Mt. San Jacinto College": 3,
+  "Ohlone College": 1,
+  "San Diego Mesa College": 1,
+  "Shasta College": 1,
+  "Solano Community College": 2
+ },
+ "state_status": {
+  "Active - Teachout Only": 14,
+  "Approved": 4,
+  "Approved keys": [
+   "Calbright College Credit 44719",
+   "Lassen College 09316",
+   "Lassen College 17742",
+   "Lassen College 44495"
+  ]
+ },
+ "list_from": "kb/receipts/program_requirement_records_filed_not_live_active_s776n_2026-12-06.json, by_college, class 'not Active' (the #4255 only= loads left these keys out at Clovis, Lassen, Los Angeles Southwest, Ohlone, San Diego Mesa and Shasta)",
+ "loads": [
+  {
+   "college": "Calbright College Credit",
+   "run": "47654109501",
+   "only": [
+    "44719"
+   ],
+   "inserted": 1,
+   "inserted_keys": [
+    "44719"
+   ],
+   "receipt": "kb/receipts/program_requirement_records_college_calbright_credit_47654109501.json",
+   "rollback": "delete from public.program_requirement_records where college = 'Calbright College Credit' and checked = false and control_number in ('44719');"
+  },
+  {
+   "college": "Clovis Community College",
+   "run": "47654116895",
+   "only": [
+    "33496"
+   ],
+   "inserted": 1,
+   "inserted_keys": [
+    "33496"
+   ],
+   "receipt": "kb/receipts/program_requirement_records_college_clovis_community_47654116895.json",
+   "rollback": "delete from public.program_requirement_records where college = 'Clovis Community College' and checked = false and control_number in ('33496');"
+  },
+  {
+   "college": "Coalinga College",
+   "run": "47654124509",
+   "only": [
+    "07610"
+   ],
+   "inserted": 1,
+   "inserted_keys": [
+    "07610"
+   ],
+   "receipt": "kb/receipts/program_requirement_records_college_coalinga_47654124509.json",
+   "rollback": "delete from public.program_requirement_records where college = 'Coalinga College' and checked = false and control_number in ('07610');"
+  },
+  {
+   "college": "Contra Costa College",
+   "run": "47654131909",
+   "only": [
+    "33756"
+   ],
+   "inserted": 1,
+   "inserted_keys": [
+    "33756"
+   ],
+   "receipt": "kb/receipts/program_requirement_records_college_contra_costa_47654131909.json",
+   "rollback": "delete from public.program_requirement_records where college = 'Contra Costa College' and checked = false and control_number in ('33756');"
+  },
+  {
+   "college": "Lassen College",
+   "run": "47654138983",
+   "only": [
+    "09316",
+    "17742",
+    "31178",
+    "44495"
+   ],
+   "inserted": 4,
+   "inserted_keys": [
+    "09316",
+    "17742",
+    "31178",
+    "44495"
+   ],
+   "receipt": "kb/receipts/program_requirement_records_college_lassen_47654138983.json",
+   "rollback": "delete from public.program_requirement_records where college = 'Lassen College' and checked = false and control_number in ('09316', '17742', '31178', '44495');"
+  },
+  {
+   "college": "Los Angeles Southwest College",
+   "run": "47654146673",
+   "only": [
+    "18903"
+   ],
+   "inserted": 1,
+   "inserted_keys": [
+    "18903"
+   ],
+   "receipt": "kb/receipts/program_requirement_records_college_los_angeles_southwest_47654146673.json",
+   "rollback": "delete from public.program_requirement_records where college = 'Los Angeles Southwest College' and checked = false and control_number in ('18903');"
+  },
+  {
+   "college": "Mendocino College",
+   "run": "47654153456",
+   "only": [
+    "36788"
+   ],
+   "inserted": 1,
+   "inserted_keys": [
+    "36788"
+   ],
+   "receipt": "kb/receipts/program_requirement_records_college_mendocino_47654153456.json",
+   "rollback": "delete from public.program_requirement_records where college = 'Mendocino College' and checked = false and control_number in ('36788');"
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "run": "47654160925",
+   "only": [
+    "04404",
+    "04405",
+    "08688"
+   ],
+   "inserted": 3,
+   "inserted_keys": [
+    "04404",
+    "04405",
+    "08688"
+   ],
+   "receipt": "kb/receipts/program_requirement_records_college_mt_san_jacinto_47654160925.json",
+   "rollback": "delete from public.program_requirement_records where college = 'Mt. San Jacinto College' and checked = false and control_number in ('04404', '04405', '08688');"
+  },
+  {
+   "college": "Ohlone College",
+   "run": "47654168605",
+   "only": [
+    "22195"
+   ],
+   "inserted": 1,
+   "inserted_keys": [
+    "22195"
+   ],
+   "receipt": "kb/receipts/program_requirement_records_college_ohlone_47654168605.json",
+   "rollback": "delete from public.program_requirement_records where college = 'Ohlone College' and checked = false and control_number in ('22195');"
+  },
+  {
+   "college": "San Diego Mesa College",
+   "run": "47654175853",
+   "only": [
+    "18270"
+   ],
+   "inserted": 1,
+   "inserted_keys": [
+    "18270"
+   ],
+   "receipt": "kb/receipts/program_requirement_records_college_san_diego_mesa_47654175853.json",
+   "rollback": "delete from public.program_requirement_records where college = 'San Diego Mesa College' and checked = false and control_number in ('18270');"
+  },
+  {
+   "college": "Shasta College",
+   "run": "47654183234",
+   "only": [
+    "39382"
+   ],
+   "inserted": 1,
+   "inserted_keys": [
+    "39382"
+   ],
+   "receipt": "kb/receipts/program_requirement_records_college_shasta_47654183234.json",
+   "rollback": "delete from public.program_requirement_records where college = 'Shasta College' and checked = false and control_number in ('39382');"
+  },
+  {
+   "college": "Solano Community College",
+   "run": "47654190474",
+   "only": [
+    "06541",
+    "20992"
+   ],
+   "inserted": 2,
+   "inserted_keys": [
+    "06541",
+    "20992"
+   ],
+   "receipt": "kb/receipts/program_requirement_records_college_solano_community_47654190474.json",
+   "rollback": "delete from public.program_requirement_records where college = 'Solano Community College' and checked = false and control_number in ('06541', '20992');"
+  }
+ ],
+ "undo": "run the rollback line of each of the 12 receipts above (each deletes its own inserted keys where checked = false)",
+ "people_saves": "none touched: step=load inserts only a key with no live row; all 18 read checked = false after the load",
+ "live_select": {
+  "sql": "select count(*) total, count of the 18 (college, control_number) keys present, count checked, min and max of (checks->'confidence_bar'->>'value')::int over the 18",
+  "read_before": "2026-12-06, before the first dispatch (13:17Z): 0 of 18 present, total 19,355",
+  "read_at": "2026-12-06T13:20:12Z",
+  "total_after": 19373,
+  "present": 18,
+  "checked": 0,
+  "confidence": "9 to 10"
+ },
+ "not_in_this_load": "Los Angeles Valley (3 Active, 5 Teachout) and College of the Desert (23 Active, 5 Approved; robots hold) were held for other reasons, not the status filter; when they load, their non-Active records load with them. Monterey Peninsula 40936 stays held (COBIx's note 4 on #4252)."
+}

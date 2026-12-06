@@ -99,8 +99,10 @@ night's land: Ventura, Fullerton, Riverside City, Moorpark lookups; Modesto, Cer
    (Nov 28). The hunt rows recheck 2026-12-09.
 3a. **#4077 follow-ups (COBIx, not blocking):** date `elumen_guest|Calbright College` 2026-11-28 with the note "shell not
    read yet"; set `examples_note` only when a row has fewer than 2 examples, and show a seed's `note` under its own label.
-3d. **Programs lightning-round job 4, item 2 (Sam said yes, 2026-12-02 7:22 AM PT, relayed by COBIx):** (1) load the Active
-   programs with a committed `kb/program_requirements_college/<college>/records/<cn>.json` and no live
+3d. **Programs lightning-round job 4, item 2 (Sam said yes, 2026-12-02 7:22 AM PT, relayed by COBIx):** (1) load the programs
+   still offered: Active, Active - Teachout Only, Approved (Sam, 2026-12-06 5:14 AM PT: "Active" here means a program
+   the college still offers, not the COCI status; inactive or historical programs do not load) with a committed
+   `kb/program_requirements_college/<college>/records/<cn>.json` and no live
    `public.program_requirement_records` row (about 145 at 43 colleges, about 4,250 M-ID links; rebuild the list from
    main and live, never the count; COBIx checked allan_hancock 42208, crafton_hills 04825, monterey_peninsula 32361),
    at low confidence with a flag, one dataset per PR, `<N> max` with overflow to `public.load_overflow`, a receipt
