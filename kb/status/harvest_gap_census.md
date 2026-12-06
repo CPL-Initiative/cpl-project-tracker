@@ -1,6 +1,6 @@
 # Harvest gap census
 
-Written by `kb/_harvest_gap_census.py` (2026-12-06 11:54Z, live). Every active program without a passing record, each with one cause and one lever. Counts are a snapshot; rerun `harvest-gap-census.yml` for today's.
+Written by `kb/_harvest_gap_census.py` (2026-12-06 12:08Z, live). Every active program without a passing record, each with one cause and one lever. Counts are a snapshot; rerun `harvest-gap-census.yml` for today's.
 
 Universe 20282 · passing 15777 · without a passing record 2310.
 
@@ -24,9 +24,9 @@ Of those without a passing record, 37 are named as a gap in their college's own 
 |---|---:|
 | no closed list in the Program Course File | 1289 |
 | page not found | 976 |
-| page found, never extracted | 2 |
+| page found, never extracted | 1 |
 | extracted, places none of its courses | 38 |
-| extracted, not loaded | 1 |
+| extracted, not loaded | 2 |
 | extracted, no score (an error) | 4 |
 
 ## Top levers
@@ -103,6 +103,5 @@ Of those without a passing record, 37 are named as a gap in their college's own 
 | Gavilan College | gavilan.curriqunet.com | 1 | $0.07 | yes |
 | Long Beach City College | lbcc-public.courseleaf.com | 1 | $0.05 | yes |
 | San Diego Mesa College | sdccd.curriqunet.com | 1 | $0.09 | yes |
-| San Jose City College | catalog.sjcc.edu | 1 | $0.08 | yes |
 | Santa Rosa Junior College | catalog.santarosa.edu | 1 | $0.09 | yes |
 | West Valley College | westvalley.edu | 1 | $0.08 | yes |

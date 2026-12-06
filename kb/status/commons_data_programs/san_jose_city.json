@@ -1,5 +1,4 @@
-{"schema":1,"college":"San Jose City College","slug":"san_jose_city","basis":"live","census_at":"2026-12-06 11:54Z","correction_rules":true,"programs":[
-{"cn":"22225","title":"Real Estate","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"found_not_extracted","lever":"paid_read","url":"https://catalog.sjcc.edu/degrees-certificates/business/real-estate-certificate-achievement-level-2/"},
+{"schema":1,"college":"San Jose City College","slug":"san_jose_city","basis":"live","census_at":"2026-12-06 12:08Z","correction_rules":true,"programs":[
 {"cn":"06200","title":"Air Conditioning & Refrigeration","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"18920","title":"Air Conditioning & Refrigeration","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"08863","title":"Alcohol & Drug Studies","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
@@ -31,6 +30,7 @@
 {"cn":"11849","title":"Web Developer 2","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"11679","title":"Web Developer 3","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null,"not_in_catalog":"D","bar":20,"flags":["coci_only_not_in_catalog"]},
 {"cn":"22235","title":"Web Developer 3","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
+{"cn":"22225","title":"Real Estate","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"not_loaded","lever":"reconcile_then_load","url":"https://catalog.sjcc.edu/degrees-certificates/business/real-estate-certificate-achievement-level-2/"},
 {"cn":"06188","title":"Real Estate","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"18738","title":"Residential Carpentry Technology","award":"Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ","cause":"page_not_found","lever":"reader_page_search","url":null}
 ]}

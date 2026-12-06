@@ -1,4 +1,4 @@
-{"schema":1,"college":"Los Medanos College","slug":"los_medanos","basis":"live","census_at":"2026-12-06 11:54Z","correction_rules":true,"programs":[
+{"schema":1,"college":"Los Medanos College","slug":"los_medanos","basis":"live","census_at":"2026-12-06 12:08Z","correction_rules":true,"programs":[
 {"cn":"36387","title":"Basic Vocabulary and Reading","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"36669","title":"Elementary Algebra and Arithmetic","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"38697","title":"Elementary Algebra and Prealgebra Skills","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
