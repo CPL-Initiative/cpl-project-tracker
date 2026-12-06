@@ -14,10 +14,10 @@
   "confident_from": 0.9,
   "state_list": "coci_lookup_data.js (band and category where a catalog is not filed)",
   "outcomes_compare": "kb/status/mid_outcomes_compare_2026-12-06.json.gz",
-  "outcomes_compare_rows": 98083,
+  "outcomes_compare_rows": 100169,
   "outcomes_reads_rows": 100585,
-  "outcomes_current": false,
-  "outcomes_stale_mids": 9
+  "outcomes_current": true,
+  "outcomes_stale_mids": 0
  },
  "folds_not_applied": {
   "n": 3,
@@ -51,8 +51,8 @@
    "code": "AED",
    "why": "AED (Adult Education) gave 45 shared M-IDs an ELEC prefix through the subject map (f-aed-electricity-gave-elec-m90-s707); AED is unmapped since #3693.",
    "mids": 127,
-   "ready": 68,
-   "held": 59,
+   "ready": 74,
+   "held": 53,
    "members": 3078,
    "member_status": {
     "settled": 2799,
@@ -730,7 +730,7 @@
      ]
     },
     "ELEC M9001": {
-     "ready": false,
+     "ready": true,
      "members": 5,
      "settled": 5,
      "held_members": {},
@@ -738,10 +738,11 @@
       "BSKL": 5
      },
      "shape": "one code",
-     "outcomes": null,
-     "reasons": [
-      "the outcomes comparison has not run on the current reads (1 member read since)"
-     ],
+     "outcomes": {
+      "class": "Not enough text",
+      "level": null
+     },
+     "reasons": [],
      "held": []
     },
     "ELEC M9002": {
@@ -768,7 +769,7 @@
      ]
     },
     "ELEC M9003": {
-     "ready": false,
+     "ready": true,
      "members": 3,
      "settled": 3,
      "held_members": {},
@@ -776,10 +777,11 @@
       "BSKL": 3
      },
      "shape": "one code",
-     "outcomes": null,
-     "reasons": [
-      "the outcomes comparison has not run on the current reads (1 member read since)"
-     ],
+     "outcomes": {
+      "class": "Not enough text",
+      "level": null
+     },
+     "reasons": [],
      "held": []
     },
     "ELEC M9004": {
@@ -793,10 +795,12 @@
       "BSKL": 1
      },
      "shape": "one code",
-     "outcomes": null,
+     "outcomes": {
+      "class": "Not enough text",
+      "level": null
+     },
      "reasons": [
-      "1 no noncredit category",
-      "the outcomes comparison has not run on the current reads (1 member read since)"
+      "1 no noncredit category"
      ],
      "held": [
       [
@@ -807,7 +811,7 @@
      ]
     },
     "ELEC M9005": {
-     "ready": false,
+     "ready": true,
      "members": 5,
      "settled": 5,
      "held_members": {},
@@ -815,10 +819,11 @@
       "BSKL": 5
      },
      "shape": "one code",
-     "outcomes": null,
-     "reasons": [
-      "the outcomes comparison has not run on the current reads (1 member read since)"
-     ],
+     "outcomes": {
+      "class": "Not enough text",
+      "level": null
+     },
+     "reasons": [],
      "held": []
     },
     "ELEC M9006": {
@@ -845,7 +850,7 @@
      ]
     },
     "ELEC M9007": {
-     "ready": false,
+     "ready": true,
      "members": 3,
      "settled": 3,
      "held_members": {},
@@ -853,10 +858,11 @@
       "BSKL": 3
      },
      "shape": "one code",
-     "outcomes": null,
-     "reasons": [
-      "the outcomes comparison has not run on the current reads (1 member read since)"
-     ],
+     "outcomes": {
+      "class": "Not enough text",
+      "level": null
+     },
+     "reasons": [],
      "held": []
     },
     "ELEC M9008": {
@@ -873,7 +879,7 @@
      "held": []
     },
     "ELEC M9009": {
-     "ready": false,
+     "ready": true,
      "members": 3,
      "settled": 3,
      "held_members": {},
@@ -881,10 +887,11 @@
       "BSKL": 3
      },
      "shape": "one code",
-     "outcomes": null,
-     "reasons": [
-      "the outcomes comparison has not run on the current reads (1 member read since)"
-     ],
+     "outcomes": {
+      "class": "Not enough text",
+      "level": null
+     },
+     "reasons": [],
      "held": []
     },
     "ELEC M9010": {
@@ -2733,13 +2740,15 @@
       "COUN": 1
      },
      "shape": "splits along code",
-     "outcomes": null,
+     "outcomes": {
+      "class": "Split",
+      "level": "limited"
+     },
      "reasons": [
       "19 college not read",
       "17 call below Confident",
       "2 category has no common code",
-      "110 no noncredit category",
-      "the outcomes comparison has not run on the current reads (15 members read since)"
+      "110 no noncredit category"
      ],
      "held": [
       [
@@ -2960,11 +2969,13 @@
       "BSKL": 1
      },
      "shape": "splits along code",
-     "outcomes": null,
+     "outcomes": {
+      "class": "Split",
+      "level": "limited"
+     },
      "reasons": [
       "14 college not read",
-      "54 no noncredit category",
-      "the outcomes comparison has not run on the current reads (2 members read since)"
+      "54 no noncredit category"
      ],
      "held": [
       [
@@ -3183,7 +3194,7 @@
      "held": []
     },
     "IDST M9053": {
-     "ready": false,
+     "ready": true,
      "members": 5,
      "settled": 5,
      "held_members": {},
@@ -3191,10 +3202,11 @@
       "BSKL": 5
      },
      "shape": "one code",
-     "outcomes": null,
-     "reasons": [
-      "the outcomes comparison has not run on the current reads (1 member read since)"
-     ],
+     "outcomes": {
+      "class": "Not enough text",
+      "level": null
+     },
+     "reasons": [],
      "held": []
     },
     "IDST M90SF": {
