@@ -1,0 +1,80 @@
+{
+ "table": "kb_curation",
+ "mode": "save",
+ "at": "2026-12-06T16-40-10Z",
+ "run_id": "47674083069",
+ "ruling": "Sam, in session 2026-11-11: fill the exhibits' missing subject as automatically as possible; a complete canonical ecosystem is a good one, even if imperfect; ASE MIL7 is automotive, not HVAC. Rule decided by SkyTamarind (Session 638): courses at several colleges, then one college, then the issuer family; title words, TOP and CIP never decide",
+ "rule": "A credential with no Common SUBJ takes the subject of the courses colleges credit for it (over half of them, several colleges first, then one), else its issuer family's; title words, TOP and CIP never decide; a family or certification link that names another subject holds it for a person; a subject already on the title always wins.",
+ "cohort": "exhibit-subject-s638@bot",
+ "undo": "python3 kb/_exhibit_subject_fill.py --undo (one DELETE by the cohort)",
+ "fills": [
+  {
+   "title": "Auto Maintenance and Light Repair (ASE G1)",
+   "subject": "AUTO",
+   "rung": "c",
+   "source": "issuer family",
+   "exhibits": 1
+  },
+  {
+   "title": "Pediatric Advanced Life Support (PALS)",
+   "subject": "EMST",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  }
+ ],
+ "rows": [
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Auto Maintenance and Light Repair (ASE G1)",
+   "field": "subj_override",
+   "value": "AUTO",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Auto Maintenance and Light Repair (ASE G1)",
+   "field": "subj_source",
+   "value": "issuer family",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Pediatric Advanced Life Support (PALS)",
+   "field": "subj_override",
+   "value": "EMST",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Pediatric Advanced Life Support (PALS)",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  }
+ ],
+ "result": "written",
+ "inserted": [
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Auto Maintenance and Light Repair (ASE G1)",
+   "field": "subj_override",
+   "value": "AUTO",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Auto Maintenance and Light Repair (ASE G1)",
+   "field": "subj_source",
+   "value": "issuer family",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Pediatric Advanced Life Support (PALS)",
+   "field": "subj_override",
+   "value": "EMST",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Pediatric Advanced Life Support (PALS)",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  }
+ ],
+ "skipped_as_duplicate": []
+}

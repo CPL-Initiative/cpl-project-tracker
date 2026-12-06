@@ -1,12 +1,12 @@
 {
  "_about": "The CER procedures run (kb/_cer_procedures.py): what each procedure settled and held, and the titles that need a person. A pre-fill no reason holds saves under its procedure (Open Asks Sheet 94 card 2); a held one pre-fills the tab and waits for a person.",
- "_generated_at": "2026-12-05T22:24:38Z",
+ "_generated_at": "2026-12-06T16:40:07Z",
  "procedures_hash": "75e72fb99f8c",
- "queue": 78,
+ "queue": 14,
  "saved_not_folded": 0,
- "waiting": 78,
- "proposed": 74,
- "needs_you_count": 18,
+ "waiting": 14,
+ "proposed": 10,
+ "needs_you_count": 14,
  "not_yet_asked": 0,
  "fold_held": 0,
  "procedures": [
@@ -21,30 +21,9 @@
     "words": "it would be helpful to have a procedure that pre-seeds the common exhibit titles and issuing agencies -- all the APs should be an easy win, right?",
     "skill": "Rule 5d"
    },
-   "settled": 56,
-   "held": 4,
-   "sample": [
-    [
-     "AP Calculus BC\n(with AB Subscore",
-     "AP Calculus AB"
-    ],
-    [
-     "AP Calculus BC, Score of 3-4",
-     "AP Calculus BC"
-    ],
-    [
-     "AP Calculus BC, Score of 5",
-     "AP Calculus BC"
-    ],
-    [
-     "AP Chemistry, Score of 3",
-     "AP Chemistry"
-    ],
-    [
-     "AP Chemistry, Score of 3-4",
-     "AP Chemistry"
-    ]
-   ]
+   "settled": 0,
+   "held": 2,
+   "sample": []
   },
   {
    "id": "statewide-catalog",
@@ -148,7 +127,7 @@
     "skill": "Rule 5c, Rule 5f"
    },
    "settled": 0,
-   "held": 1,
+   "held": 0,
    "sample": []
   },
   {
@@ -163,7 +142,7 @@
     "skill": null,
     "also": "Open Asks Sheet 39 card 2 (2026-10-05): the OSHA issuer's name across the CER"
    },
-   "settled": 2,
+   "settled": 0,
    "held": 5,
    "sample": []
   },
@@ -179,7 +158,7 @@
     "skill": "Rule 5f"
    },
    "settled": 0,
-   "held": 1,
+   "held": 0,
    "sample": []
   },
   {
@@ -208,7 +187,7 @@
     "words": "Auto exhibits are most often aligned with ASE cert titles and I started adding those to later exhibit titles in parens after the title",
     "skill": "Rule 5h"
    },
-   "settled": 2,
+   "settled": 0,
    "held": 0,
    "sample": []
   },
@@ -223,7 +202,7 @@
     "words": "Many exhibits use I, II, III and I skipped adjusting some of those to 1,2,3 for consistency.",
     "skill": "Rule 5h"
    },
-   "settled": 1,
+   "settled": 0,
    "held": 1,
    "sample": []
   },
@@ -253,8 +232,8 @@
     "words": "the credential-merge doctrine: what folds and what stays distinct",
     "skill": "Rule 8c"
    },
-   "settled": 1,
-   "held": 3,
+   "settled": 0,
+   "held": 2,
    "sample": []
   },
   {
@@ -269,7 +248,7 @@
     "skill": null
    },
    "settled": 0,
-   "held": 5,
+   "held": 2,
    "sample": []
   },
   {
@@ -282,30 +261,9 @@
     "date": "2026-10-18",
     "words": "have you classify and complete common exhibit titles"
    },
-   "settled": 7,
-   "held": 18,
-   "sample": [
-    [
-     "Automotive Service Excellence (ASE) A3",
-     "Manual Drive Train and Axles (ASE A3 Standards)"
-    ],
-    [
-     "Automotive Service Excellence ASE (G1)",
-     "Auto Maintenance and Light Repair (ASE G1)"
-    ],
-    [
-     "California Department of Insurance Life Agent",
-     "California Life Agent License"
-    ],
-    [
-     "FINRA Securities Industry Essentials (SIE) Exam",
-     "FINRA Securities Industry Essentials (SIE)"
-    ],
-    [
-     "FINRA Series 6 – Investment Company and Variable Contracts Products Representative Exam",
-     "FINRA Series 6: Investment Company and Variable Contracts Products Representative"
-    ]
-   ]
+   "settled": 0,
+   "held": 14,
+   "sample": []
   }
  ],
  "classifier_run": null,
@@ -334,19 +292,6 @@
    },
    "colleges": [
     "Southwestern College"
-   ]
-  },
-  {
-   "raw_title": "Adult and Pediatric First Aid/CPR/AED Certificate",
-   "why": "the classifier is unsure (0.70)",
-   "proposal": {
-    "title": "First Aid, CPR, and AED",
-    "issuer": "American Heart Association (AHA) / American Red Cross",
-    "confidence": 0.7,
-    "note": "Joined to the house First Aid/CPR/AED family. The adult-and-pediatric wording matches Red Cross's course name, and faculty may split it out if the pediatric scope matters. The issuer follows the house family; the raw title does not name an issuer."
-   },
-   "colleges": [
-    "Glendale Community College"
    ]
   },
   {
@@ -415,32 +360,6 @@
    ]
   },
   {
-   "raw_title": "Hazardous Waste & Emergency Response",
-   "why": "the classifier is unsure (0.65)",
-   "proposal": {
-    "title": "Hazardous Waste Operations and Emergency Response",
-    "issuer": "American Council on Education (ACE)",
-    "confidence": 0.65,
-    "note": "This is a military-type CPL, so ACE/JST is assumed. It is likely military HAZWOPER training. It is not joined to OSHA's HAZWOPER family because a military course credit is not an OSHA card. A curator may merge."
-   },
-   "colleges": [
-    "Southwestern College"
-   ]
-  },
-  {
-   "raw_title": "Health & Wellness Military",
-   "why": "the classifier is unsure (0.80)",
-   "proposal": {
-    "title": "Personal Health and Wellness",
-    "issuer": "American Council on Education (ACE)",
-    "confidence": 0.8,
-    "note": "Joins the existing house family for military health and wellness credit. ACE is used as the JST evaluator and the branch is unknown."
-   },
-   "colleges": [
-    "Southwestern College"
-   ]
-  },
-  {
    "raw_title": "Hyundai Express Technician",
    "why": "the classifier is unsure (0.75)",
    "proposal": {
@@ -477,19 +396,6 @@
    },
    "colleges": [
     "Las Positas College"
-   ]
-  },
-  {
-   "raw_title": "Intermediate Auto MLR I & Advanced Auto MLR II (Formerly Auto MLR I & II) - Santa Ana High School",
-   "why": "the classifier is unsure (0.72)",
-   "proposal": {
-    "title": "Automotive Maintenance and Light Repair",
-    "issuer": "Santa Ana High School",
-    "confidence": 0.72,
-    "note": "Set aside the cx hint, which kept the school name and the course levels. Santa Ana High School is the named trainer, so it becomes the issuer and the trainer. The two-course MLR bundle joins the existing house family Automotive Maintenance & Light Repair, which is already used by other high schools."
-   },
-   "colleges": [
-    "Santa Ana College"
    ]
   },
   {

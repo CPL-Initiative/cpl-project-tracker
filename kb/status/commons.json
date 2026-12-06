@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-06T06:24:58Z",
+ "written_at": "2026-12-06T16:40:23Z",
  "rows": [
   {
    "key": "requirements",
@@ -15,7 +15,7 @@
    "status_file": "kb/status/program-requirements.json",
    "pair": [
     {
-     "n": 15772,
+     "n": 15774,
      "of": 20282,
      "words": "complete at 118 colleges",
      "open": "#program-requirements/list"
@@ -26,14 +26,14 @@
    ],
    "issues": [
     {
-     "n": 2047,
+     "n": 2050,
      "words": "active programs whose record fails a check",
      "owner": "the college's reading procedure",
      "carry": "routine",
      "open": "#program-requirements/list/fail"
     },
     {
-     "n": 2463,
+     "n": 2458,
      "words": "active programs with no record yet",
      "owner": "the harvest",
      "carry": "routine",
@@ -55,15 +55,15 @@
    ],
    "machine": {
     "what": "the last college read",
-    "at": "2026-12-04T08:20:00Z",
+    "at": "2026-12-06T11:25:20Z",
     "every_hours": null
    },
    "facts": {
     "active": 20282,
-    "complete": 15772,
-    "failing": 2047,
-    "unread": 2463,
-    "records": 19434,
+    "complete": 15774,
+    "failing": 2050,
+    "unread": 2458,
+    "records": 19439,
     "colleges": 118,
     "outside_active": 1615,
     "confirmed": 33,
@@ -102,16 +102,16 @@
    ],
    "issues": [
     {
-     "n": 18,
+     "n": 14,
      "words": "titles held for a person",
-     "owner": "a curator (the classifier is unsure 14, the classifier's title has a course code left in 4)",
+     "owner": "a curator (the classifier is unsure 10, the classifier's title has a course code left in 4)",
      "carry": "unsure",
      "open": "#exhibits/held",
      "error": null
     },
     {
-     "n": 231,
-     "words": "credentials with no Common SUBJ (252 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
+     "n": 59,
+     "words": "credentials with no Common SUBJ (17 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
      "owner": "Sam (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
      "recheck_on": "2026-12-09",
      "carry": "routine",
@@ -172,7 +172,7 @@
     "left_map": 816,
     "below_80": 1117,
     "below_60": 235,
-    "no_subject": 231,
+    "no_subject": 59,
     "review_list": 14,
     "returned_unacknowledged": 0
    },
@@ -549,9 +549,9 @@
    ],
    "pair": [
     {
-     "n": 103254,
+     "n": 105829,
      "of": null,
-     "words": "outcomes read from 50,400 courses at 66 colleges",
+     "words": "outcomes read from 51,122 courses at 67 colleges",
      "open": "#coci-lookup"
     }
    ],
@@ -559,8 +559,8 @@
     "read from the public outline"
    ],
    "facts": {
-    "outcomes": 103254,
-    "courses": 50400,
+    "outcomes": 105829,
+    "courses": 51122,
     "colleges": [
      "allan_hancock",
      "antelope_valley",
@@ -614,6 +614,7 @@
      "orange_coast",
      "palomar",
      "porterville",
+     "reedley",
      "rio_hondo",
      "riverside_city",
      "saddleback",
@@ -629,11 +630,11 @@
      "west_los_angeles",
      "west_valley"
     ],
-    "reads": 122
+    "reads": 124
    },
    "machine": {
     "what": "the last outline read",
-    "at": "2026-12-05T12:24:56Z",
+    "at": "2026-12-06T07:13:19Z",
     "every_hours": null
    },
    "sources": [
@@ -706,9 +707,9 @@
      {
       "ref": "exhibit",
       "title": "Common Exhibit Reference",
-      "n": 18,
+      "n": 14,
       "words": "titles held for a person",
-      "owner": "a curator (the classifier is unsure 14, the classifier's title has a course code left in 4)",
+      "owner": "a curator (the classifier is unsure 10, the classifier's title has a course code left in 4)",
       "open": "#exhibits/held"
      },
      {
@@ -769,7 +770,7 @@
    {
     "ref": "requirements",
     "title": "Program Requirements",
-    "n": 2047,
+    "n": 2050,
     "words": "active programs whose record fails a check",
     "owner": "the college's reading procedure",
     "open": "#program-requirements/list/fail"
@@ -777,7 +778,7 @@
    {
     "ref": "requirements",
     "title": "Program Requirements",
-    "n": 2463,
+    "n": 2458,
     "words": "active programs with no record yet",
     "owner": "the harvest",
     "open": "#program-requirements/list/unread"
@@ -785,8 +786,8 @@
    {
     "ref": "exhibit",
     "title": "Common Exhibit Reference",
-    "n": 231,
-    "words": "credentials with no Common SUBJ (252 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
+    "n": 59,
+    "words": "credentials with no Common SUBJ (17 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
     "owner": "Sam (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
     "open": "#exhibits/list/nosubj",
     "recheck_on": "2026-12-09"
@@ -805,7 +806,7 @@
     "ref": "requirements",
     "title": "Program Requirements",
     "kind": "not_shrinking",
-    "n": 2047,
+    "n": 2050,
     "was": 1735,
     "since": "2026-11-29",
     "words": "active programs whose record fails a check",
