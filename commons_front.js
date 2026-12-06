@@ -2346,84 +2346,6 @@
     M.doubtN = ids.length;
   }
 
-  /* ── Sam's subject rulings on credentials with no common subject (the nosubj job; Exhibits' spec of 2026-12-06) ──
-     kb/reference/nosubj_subject_rulings.json holds each ruling (assign a subject, or accept an Exhibits guess), one per
-     credential title; kb/exhibit_subject_out/worklist.json lists the credentials the count n holds. A ruling alone never
-     drops n: a ruled credential still on the worklist moves from "await your ruling" to "you assigned a subject" or "you
-     accepted an Exhibits guess". A loaded subject clears it: a kb_curation subj_override under
-     _CREDENTIAL_REVIEW::<title>, newer than the worklist's build, read live (Range-paged, chunks of 40 titles, through the
-     anon key the page holds). A failed live read keeps the files' figures. Read-only. */
-  var NOSUBJ = { rulings: "kb/reference/nosubj_subject_rulings.json", worklist: "kb/exhibit_subject_out/worklist.json",
-    url: "https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/kb_curation", field: "subj_override", prefix: "_CREDENTIAL_REVIEW::",
-    page: 1000, chunk: 40, data: null };
-  function nosubjOf(R, W) {
-    var rulings = ((R && R.rulings) || []).filter(function (r) { return r && r.title && (r.ruling === "assign_subject" || r.ruling === "accept_exhibits_guess"); });
-    var by = {};
-    rulings.forEach(function (r) { var o = by[r.title]; if (!o || String(r.at || r.date) >= String(o.at || o.date)) by[r.title] = r; });
-    var titles = W && Array.isArray(W.items) ? W.items.map(function (x) { return x && x.title; }).filter(Boolean) : null;
-    return { by: by, rulings: rulings, titles: titles, builtAt: (W && W.written_at) || null, loaded: [] };
-  }
-  function nosubjLoad() {
-    var r = readJson(NOSUBJ.rulings).then(null, function () { return null; });
-    var w = readJson(NOSUBJ.worklist).then(null, function () { return null; });
-    return Promise.all([r, w]).then(function (x) { NOSUBJ.data = x[0] ? nosubjOf(x[0], x[1]) : null; return NOSUBJ.data; });
-  }
-  /* The worklist titles whose subject is now on file: a non-empty subj_override saved after the worklist was built. */
-  function nosubjLive(D) {
-    if (!D || !D.titles || !D.titles.length) return Promise.resolve(D);
-    var key = anonKey();
-    if (!key) return Promise.reject(new Error("COBI could not be reached from this page"));
-    var chunks = [];
-    for (var i = 0; i < D.titles.length; i += NOSUBJ.chunk) chunks.push(D.titles.slice(i, i + NOSUBJ.chunk));
-    function page(url, from, acc) {
-      return fetch(url, { headers: { "apikey": key, "Range-Unit": "items", "Range": from + "-" + (from + NOSUBJ.page - 1) } })
-        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-        .then(function (rows) { rows = rows || []; acc = acc.concat(rows); return rows.length < NOSUBJ.page ? acc : page(url, from + NOSUBJ.page, acc); });
-    }
-    return Promise.all(chunks.map(function (c) {
-      var q = c.map(function (t) { var id = NOSUBJ.prefix + t; return encodeURIComponent('"' + id.replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '"'); });
-      return page(NOSUBJ.url + "?select=course_id,field,value,reviewed_at&field=eq." + NOSUBJ.field + "&course_id=in.(" + q.join(",") + ")&order=course_id.asc", 0, []);
-    })).then(function (parts) { return nosubjApply(D, [].concat.apply([], parts)); });
-  }
-  function nosubjApply(D, rows) {
-    var built = Date.parse(D.builtAt || "") || 0, on = {};
-    (rows || []).forEach(function (r) {
-      var id = String(r && r.course_id || ""), v = String(r && r.value || "").trim(), t = Date.parse(r && r.reviewed_at || "");
-      if (r.field !== NOSUBJ.field || id.indexOf(NOSUBJ.prefix) !== 0 || !v) return;
-      if (built && !(t > built)) return;   /* a save the worklist build already saw is not a new load */
-      on[id.slice(NOSUBJ.prefix.length)] = true;
-    });
-    D.loaded = (D.titles || []).filter(function (t) { return on[t]; });
-    return D;
-  }
-  /* The job's figures: n is the no-subject count less each credential loaded since; of those still counted, Y were
-     assigned a subject, Z had an Exhibits guess accepted, and X await a ruling (n = X + Y + Z). */
-  function nosubjFigures(M) {
-    var E = M.exhibits || {}, D = M.nosubj, base = E.noSubject || 0;
-    if (!D) return { n: base, x: null, y: 0, z: 0, unruled: [] };
-    var gone = {}; (D.loaded || []).forEach(function (t) { gone[t] = true; });
-    var n = Math.max(0, base - (D.loaded || []).length), left = (D.titles || []).filter(function (t) { return !gone[t]; });
-    var y = 0, z = 0, unruled = [];
-    left.forEach(function (t) { var r = D.by[t]; if (!r) unruled.push(t); else if (r.ruling === "assign_subject") y++; else z++; });
-    return { n: n, x: Math.max(0, n - y - z), y: y, z: z, unruled: unruled };
-  }
-  function nosubjMetric(f) {
-    var head = plural(f.n, "credential", "credentials");
-    if (f.x == null) return head;
-    var parts = [fmt(f.x) + " await your ruling"];
-    if (f.y) parts.push(fmt(f.y) + " you assigned a subject");
-    if (f.z) parts.push(fmt(f.z) + " you accepted an Exhibits guess");
-    return head + ": " + parts.join(", ") + "; a loaded subject clears a row";
-  }
-  /* The nosubj job's acts: every ruling in the file, on its own date, including those whose credential already left. */
-  function nosubjActs() {
-    var D = NOSUBJ.data;
-    return ((D && D.rulings) || []).map(function (r) {
-      return { date: String(r.date || r.at || "").slice(0, 10),
-        what: (r.ruling === "assign_subject" ? "assigned " + r.code + " to “" : "accepted the Exhibits guess " + r.code + " for “") + r.title + "”" };
-    });
-  }
-
   /* ── Sam's rulings, shown where he ruled (PR C1; Sam, 2026-12-01: the Priority List did not show that he ruled on a
      card or on items inside it, and he does not want to re-open settled calls) ──
      One reader. kb_curation holds every filed ruling; kb/reference/rulings_waiting.json holds the approvals no load has
@@ -2660,8 +2582,8 @@
     (RULED.list || []).forEach(function (e) { if (e.job === it.key) out.push({ date: e.live_at ? String(e.live_at).slice(0, 10) : e.date, what: actWhat(e) }); });
     if (it.key === "cor") corActs().forEach(function (a) { out.push(a); });
     if (it.key === "doubt" && NOW.M) doubtActsAll(NOW.M).forEach(function (a) { out.push(a); });
-    if (it.key === "exhibit" && NOW.M) exhibitActs(NOW.M).forEach(function (a) { out.push(a); });
     if (it.key === "nosubj") nosubjActs().forEach(function (a) { out.push(a); });
+    if (it.key === "exhibit" && NOW.M) exhibitActs(NOW.M).forEach(function (a) { out.push(a); });
     return out.sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
   }
   /* The doubt job's acts: every ruling kb/ccr_doubt.json already filed (settled), then each one read live that the file
@@ -2750,6 +2672,83 @@
     cdc: "A hand-over takes its item off Jobs at once; a college’s state here changes when a session loads what was handed over, at the next build."
   };
   function copyOf(o) { var x = {}; for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) x[k] = o[k]; return x; }
+  /* ── Sam's subject rulings on credentials with no common subject (the nosubj job; Exhibits' spec of 2026-12-06) ──
+     kb/reference/nosubj_subject_rulings.json holds each ruling (assign a subject, or accept an Exhibits guess), one per
+     credential title; kb/exhibit_subject_out/worklist.json lists the credentials the count n holds. A ruling alone never
+     drops n: a ruled credential still on the worklist moves from "await your ruling" to "you assigned a subject" or "you
+     accepted an Exhibits guess". A loaded subject clears it: a kb_curation subj_override under
+     _CREDENTIAL_REVIEW::<title>, newer than the worklist's build, read live (Range-paged, chunks of 40 titles, through the
+     anon key the page holds). A failed live read keeps the files' figures. Read-only. */
+  var NOSUBJ = { rulings: "kb/reference/nosubj_subject_rulings.json", worklist: "kb/exhibit_subject_out/worklist.json",
+    url: "https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/kb_curation", field: "subj_override", prefix: "_CREDENTIAL_REVIEW::",
+    page: 1000, chunk: 40, data: null };
+  function nosubjOf(R, W) {
+    var rulings = ((R && R.rulings) || []).filter(function (r) { return r && r.title && (r.ruling === "assign_subject" || r.ruling === "accept_exhibits_guess"); });
+    var by = {};
+    rulings.forEach(function (r) { var o = by[r.title]; if (!o || String(r.at || r.date) >= String(o.at || o.date)) by[r.title] = r; });
+    var titles = W && Array.isArray(W.items) ? W.items.map(function (x) { return x && x.title; }).filter(Boolean) : null;
+    return { by: by, rulings: rulings, titles: titles, builtAt: (W && W.written_at) || null, loaded: [] };
+  }
+  function nosubjLoad() {
+    var r = readJson(NOSUBJ.rulings).then(null, function () { return null; });
+    var w = readJson(NOSUBJ.worklist).then(null, function () { return null; });
+    return Promise.all([r, w]).then(function (x) { NOSUBJ.data = x[0] ? nosubjOf(x[0], x[1]) : null; return NOSUBJ.data; });
+  }
+  /* The worklist titles whose subject is now on file: a non-empty subj_override saved after the worklist was built. */
+  function nosubjLive(D) {
+    if (!D || !D.titles || !D.titles.length) return Promise.resolve(D);
+    var key = anonKey();
+    if (!key) return Promise.reject(new Error("COBI could not be reached from this page"));
+    var chunks = [];
+    for (var i = 0; i < D.titles.length; i += NOSUBJ.chunk) chunks.push(D.titles.slice(i, i + NOSUBJ.chunk));
+    function page(url, from, acc) {
+      return fetch(url, { headers: { "apikey": key, "Range-Unit": "items", "Range": from + "-" + (from + NOSUBJ.page - 1) } })
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(function (rows) { rows = rows || []; acc = acc.concat(rows); return rows.length < NOSUBJ.page ? acc : page(url, from + NOSUBJ.page, acc); });
+    }
+    return Promise.all(chunks.map(function (c) {
+      var q = c.map(function (t) { var id = NOSUBJ.prefix + t; return encodeURIComponent('"' + id.replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '"'); });
+      return page(NOSUBJ.url + "?select=course_id,field,value,reviewed_at&field=eq." + NOSUBJ.field + "&course_id=in.(" + q.join(",") + ")&order=course_id.asc", 0, []);
+    })).then(function (parts) { return nosubjApply(D, [].concat.apply([], parts)); });
+  }
+  function nosubjApply(D, rows) {
+    var built = Date.parse(D.builtAt || "") || 0, on = {};
+    (rows || []).forEach(function (r) {
+      var id = String(r && r.course_id || ""), v = String(r && r.value || "").trim(), t = Date.parse(r && r.reviewed_at || "");
+      if (r.field !== NOSUBJ.field || id.indexOf(NOSUBJ.prefix) !== 0 || !v) return;
+      if (built && !(t > built)) return;   /* a save the worklist build already saw is not a new load */
+      on[id.slice(NOSUBJ.prefix.length)] = true;
+    });
+    D.loaded = (D.titles || []).filter(function (t) { return on[t]; });
+    return D;
+  }
+  /* The job's figures: n is the no-subject count less each credential loaded since; of those still counted, Y were
+     assigned a subject, Z had an Exhibits guess accepted, and X await a ruling (n = X + Y + Z). */
+  function nosubjFigures(M) {
+    var E = M.exhibits || {}, D = M.nosubj, base = E.noSubject || 0;
+    if (!D) return { n: base, x: null, y: 0, z: 0, unruled: [] };
+    var gone = {}; (D.loaded || []).forEach(function (t) { gone[t] = true; });
+    var n = Math.max(0, base - (D.loaded || []).length), left = (D.titles || []).filter(function (t) { return !gone[t]; });
+    var y = 0, z = 0, unruled = [];
+    left.forEach(function (t) { var r = D.by[t]; if (!r) unruled.push(t); else if (r.ruling === "assign_subject") y++; else z++; });
+    return { n: n, x: Math.max(0, n - y - z), y: y, z: z, unruled: unruled };
+  }
+  function nosubjMetric(f) {
+    var head = plural(f.n, "credential", "credentials");
+    if (f.x == null) return head;
+    var parts = [fmt(f.x) + " await your ruling"];
+    if (f.y) parts.push(fmt(f.y) + " you assigned a subject");
+    if (f.z) parts.push(fmt(f.z) + " you accepted an Exhibits guess");
+    return head + ": " + parts.join(", ") + "; a loaded subject clears a row";
+  }
+  /* The nosubj job's acts: every ruling in the file, on its own date, including those whose credential already left. */
+  function nosubjActs() {
+    var D = NOSUBJ.data;
+    return ((D && D.rulings) || []).map(function (r) {
+      return { date: String(r.date || r.at || "").slice(0, 10),
+        what: (r.ruling === "assign_subject" ? "assigned " + r.code + " to “" : "accepted the Exhibits guess " + r.code + " for “") + r.title + "”" };
+    });
+  }
   /* The Exhibit titles card's figures with the live held read on top. held is the titles still held (the status file's
      count until the read answers); fresh is the saves since the fold's last report, each one a person's stamp. */
   function exhibitsNow(M) {
@@ -4360,13 +4359,13 @@
     /* The curation series and the spend are their own reads too: either missing reads TBA where it is used. */
     var history = readJson(FILES.history).then(null, function () { return null; });
     var spend = readJson(FILES.spend).then(null, function () { return null; });
+    var nosubjRead = nosubjLoad();   /* Sam's subject rulings on no-subject credentials and the worklist they rule on */
     var doubt = readJson(FILES.doubt).then(null, function () { return null; });
     var integ = readJson(FILES.integ).then(null, function () { return null; });
     var bots = readJson(FILES.bots).then(null, function () { return null; });   /* the Priority List's area bots; none read, the COBI chat line */
     var hunts = readJson(FILES.hunts).then(null, function () { return null; });   /* the Collect hunt rows (Sam, 2026-12-02) */
     var goals = readJson(FILES.goals).then(null, function () { return null; });   /* each card's 100 percent means line (Sam, 2026-12-02) */
     var folds = readJson(FILES.folds).then(null, function () { return null; });   /* the C-ID/CCN pattern folds (Sam, 2026-12-02) */
-    var nosubjRead = nosubjLoad();   /* Sam's subject rulings on no-subject credentials and the worklist they rule on */
     /* Sam's rulings not yet filed (PR C1): read before the model, so the first draw already leaves them out; the live
        read then marks each applied or waiting and the counts draw again. */
     RULED.promise = null;
