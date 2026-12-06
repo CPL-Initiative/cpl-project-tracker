@@ -42,6 +42,10 @@
   var ORDER_KEY = "cplCommons.detailsOrder.v1";
   var FOLD_KEY = "cplCommons.detailsFold.v1";
   var FRONT_FOLD_KEY = "cplCommons.fold.v1";
+  /* The card collapse (Sam, 2026-12-06, 8:51 AM PT): one key per card, cplCommons.cardFold.v2.<scope>.<key> (scope
+     details for this page's first-view cards, detailsRow for the Details rows), "collapsed" or "expanded"; a missing
+     key reads collapsed. commons_front.js keeps the front page's under the same prefix. */
+  var CARD_FOLD = "cplCommons.cardFold.v2.";
   var DECIDER = "Sam";
   var SESSION_STALE_HOURS = 7 * 24;   /* the run log is written at checkpoints; a week without one reads stale */
   var MACHINE_SLACK = 1.5;            /* a machine stamp older than 1.5 cadences reads stale */
@@ -126,6 +130,19 @@
     try { var v = JSON.parse(localStorage.getItem(key)); return Array.isArray(v) ? v : fallback; } catch (e) { return fallback; }
   }
   function keep(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) {} }
+  function rawGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function rawPut(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+  function foldKey(scope, key) { return CARD_FOLD + scope + "." + key; }
+  function isCollapsed(scope, key) { return rawGet(foldKey(scope, key)) !== "expanded"; }
+  function keepFold(scope, key, collapsed) { rawPut(foldKey(scope, key), collapsed ? "collapsed" : "expanded"); }
+  /* cplCommons.detailsFold.v1, once: a non-empty array of row keys is a person's choice (those collapsed, the rest
+     expanded); [] or anything else reads as no choice, so every row opens collapsed. Then the old key goes. */
+  function migrateRows(keys) {
+    if (rawGet(FOLD_KEY) == null) return;
+    var kept = store(FOLD_KEY, []).filter(function (k) { return keys.indexOf(k) >= 0; });
+    if (kept.length) keys.forEach(function (k) { if (rawGet(foldKey("detailsRow", k)) == null) keepFold("detailsRow", k, kept.indexOf(k) >= 0); });
+    rawPut(FOLD_KEY, null);
+  }
 
   /* ── ages and states ── */
   function hoursSince(at, now) {
@@ -397,16 +414,15 @@
     return Array.prototype.filter.call(list.children, function (li) { return li.classList.contains("cmn-collapsed"); })
       .map(function (li) { return li.getAttribute("data-key"); });
   }
-  function syncFoldAll(list, btn) { btn.textContent = folded(list).length === list.children.length ? "Expand all" : "Collapse all"; }
 
-  /* The Details: the rows of 2026-10-18, with Sam's order and fold, under the cards. */
-  function renderRows(host, data, S, now) {
+  /* The Details: the rows of 2026-10-18, with Sam's order and fold, under the cards. The page's one Expand all /
+     Collapse all (in the title row) reaches these rows too; the bar keeps only the order's reset. */
+  function renderRows(host, data, S, now, onFold) {
     var rows = data && Array.isArray(data.rows) ? data.rows : [];
     var start = rows.map(function (r) { return r.key; });
-    var foldAll = el("button", { cls: "cmn-word", type: "button", id: "cmn-foldall", text: "Collapse all" });
     var reset = el("button", { cls: "cmn-word", type: "button", id: "cmn-reset", text: "Back to the starting order" });
     var bar = el("div", { cls: "cmn-bar", role: "group", "aria-label": "The controls for the list" }, [
-      el("span", { cls: "cmn-note", text: data && data.written_at ? "Figures read " + stampOf(data.written_at) : "" }), foldAll, reset
+      el("span", { cls: "cmn-note", text: data && data.written_at ? "Figures read " + stampOf(data.written_at) : "" }), reset
     ]);
     var list = el("ol", { cls: "cmn-list", id: "cmn-refs", "aria-label": "The common references, in " + DECIDER + "'s order" },
       rows.map(function (r) { return rowItem(r, S, now); }));
@@ -414,9 +430,8 @@
     host.appendChild(list);
 
     applyOrder(list, store(ORDER_KEY, start), start);
-    var fold = store(FOLD_KEY, []);
-    Array.prototype.forEach.call(list.children, function (li) { setFold(li, fold.indexOf(li.getAttribute("data-key")) >= 0); });
-    syncFoldAll(list, foldAll);
+    migrateRows(start);
+    Array.prototype.forEach.call(list.children, function (li) { setFold(li, isCollapsed("detailsRow", li.getAttribute("data-key"))); });
 
     list.addEventListener("click", function (e) {
       var b = e.target.closest("button.cmn-word");
@@ -424,8 +439,8 @@
       var li = b.closest(".cmn-ref");
       if (b.classList.contains("cmn-fold")) {
         setFold(li, !li.classList.contains("cmn-collapsed"));
-        keep(FOLD_KEY, folded(list));
-        syncFoldAll(list, foldAll);
+        keepFold("detailsRow", li.getAttribute("data-key"), li.classList.contains("cmn-collapsed"));
+        if (onFold) onFold();
         b.focus();
         return;
       }
@@ -434,12 +449,6 @@
       renumber(list);
       keep(ORDER_KEY, keys(list));
       b.focus();
-    });
-    foldAll.addEventListener("click", function () {
-      var every = folded(list).length === list.children.length;
-      Array.prototype.forEach.call(list.children, function (li) { setFold(li, !every); });
-      keep(FOLD_KEY, folded(list));
-      syncFoldAll(list, foldAll);
     });
     reset.addEventListener("click", function () { applyOrder(list, start, start); keep(ORDER_KEY, start); });
     return list;
@@ -492,10 +501,20 @@
     var href = c.link && /^https:\/\//.test(c.link) ? c.link : (c.view && c.view.href ? c.view.href : null);
     return openLink(href, c.title || "", null);
   }
-  function cardNode(c, onRecord) {
+  /* A first-view card's collapse (Sam, 2026-12-06): collapsed, the card is its title, its key count and Expand. */
+  function setCardFold(art, collapsed) {
+    art.classList.toggle("cmn-card-collapsed", collapsed);
+    var b = art.querySelector(".cmn-cardfold");
+    b.textContent = collapsed ? "Expand" : "Collapse";
+    b.setAttribute("aria-expanded", collapsed ? "false" : "true");
+    b.setAttribute("aria-label", (collapsed ? "Expand " : "Collapse ") + (art.getAttribute("data-name") || ""));
+  }
+  function cardNode(c, onRecord, onFold) {
+    var fold = el("button", { cls: "cmn-word cmn-cardfold", type: "button", "aria-expanded": "false", "aria-controls": "cmn-card-" + c.key, text: "Expand" });
     var head = el("div", { cls: "cmn-card-head" }, [
       el("h3", { cls: "cmn-card-name" }, [openLink(c.home, c.name, null)]),
-      el("span", { cls: "cmn-pill" + (c.kind === "needs" ? " cmn-pill-needs" : c.complete ? " cmn-pill-done" : ""), text: c.status })
+      el("span", { cls: "cmn-pill" + (c.kind === "needs" ? " cmn-pill-needs" : c.complete ? " cmn-pill-done" : ""), text: c.status }),
+      fold
     ]);
     var n = el("p", { cls: "cmn-card-n" });
     if (c.unread) {
@@ -526,9 +545,16 @@
     var record = el("button", { cls: "cmn-word cmn-record", type: "button", "data-key": c.key, "aria-label": "Decision record for " + c.name, text: "Decision record" });
     record.addEventListener("click", function () { onRecord(c.key); });
     acts.push(record);
-    return el("article", { cls: "cmn-card cmn-card-" + c.kind, "data-card": c.key, "data-kind": c.kind }, [
+    var art = el("article", { cls: "cmn-card cmn-card-" + c.kind, "data-card": c.key, "data-kind": c.kind, "data-name": c.name, id: "cmn-card-" + c.key }, [
       head, el("p", { cls: "cmn-card-what", text: c.what }), figure, lines, el("div", { cls: "cmn-card-links" }, acts)
     ]);
+    setCardFold(art, isCollapsed("details", c.key));
+    fold.addEventListener("click", function () {
+      setCardFold(art, !art.classList.contains("cmn-card-collapsed"));
+      keepFold("details", c.key, art.classList.contains("cmn-card-collapsed"));
+      if (onFold) onFold();
+    });
+    return art;
   }
   function countWords(n) {
     var w = ["none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
@@ -1178,8 +1204,10 @@
 
     /* the header */
     var detailsBtn = el("button", { cls: "cmn-word", type: "button", id: "cmn-details-word", "aria-expanded": "false", "aria-controls": "cmn-details", text: "Details" });
+    /* The page's one Expand all / Collapse all: every first-view card and, while the Details are open, every row. */
+    var allBtn = el("button", { cls: "cmn-word cmn-all", type: "button", id: "cmn-all", "aria-controls": "cmn-cards cmn-refs", text: "Expand all" });
     wrap.appendChild(el("header", { cls: "cmn-top" }, [
-      el("div", { cls: "cmn-top-row" }, [el("h2", { cls: "cmn-title", text: TITLE }), detailsBtn]),
+      el("div", { cls: "cmn-top-row" }, [el("h2", { cls: "cmn-title", text: TITLE }), el("span", { cls: "cmn-top-acts" }, [allBtn, " ", detailsBtn])]),
       el("div", { cls: "cmn-rule", "aria-hidden": "true" }),
       el("p", { cls: "cmn-lede", text: countWords(cards.length).replace(/^./, function (ch) { return ch.toUpperCase(); }) + " common references the California Community Colleges keep together for credit for prior learning." }),
       el("p", { cls: "cmn-sub" }, ["Each college keeps its own catalog. The Commons gives every college one shared name to point to and shows how its own version lines up with it. ",
@@ -1243,7 +1271,21 @@
     /* the details: the rows, one word away */
     var details = el("section", { cls: "cmn-details", id: "cmn-details", "aria-label": "Details: the rows, their known issues, settled procedures, Decision Sheet Library, last run and how far to trust the procedures" });
     details.hidden = true;
-    var list = renderRows(details, data, S, now);
+    var list = renderRows(details, data, S, now, syncAll);
+    function foldables() {
+      var arts = Array.prototype.slice.call(grid.querySelectorAll(".cmn-card[data-card]"));
+      return details.hidden ? arts : arts.concat(Array.prototype.slice.call(list.children));
+    }
+    function isShut(n) { return n.classList.contains("cmn-card-collapsed") || n.classList.contains("cmn-collapsed"); }
+    function syncAll() { allBtn.textContent = foldables().every(isShut) ? "Expand all" : "Collapse all"; }
+    /* It writes every card's key on the page (the cards a filter hides too) and, while the Details are open, every row's. */
+    allBtn.addEventListener("click", function () {
+      var shut = !foldables().every(isShut);
+      cards.forEach(function (c) { keepFold("details", c.key, shut); });
+      Array.prototype.forEach.call(grid.querySelectorAll(".cmn-card[data-card]"), function (art) { setCardFold(art, shut); });
+      if (!details.hidden) Array.prototype.forEach.call(list.children, function (li) { setFold(li, shut); keepFold("detailsRow", li.getAttribute("data-key"), shut); });
+      syncAll();
+    });
     /* How far to trust the procedures is a team table, off the first view (Sam, 2026-11-30, 11:59 AM PT, call 4):
        it sits in the details, one word away. */
     var conf = confidenceSection(data && data.confidence);
@@ -1252,10 +1294,11 @@
       details.hidden = false;
       detailsBtn.setAttribute("aria-expanded", "true");
       detailsBtn.textContent = "Hide details";
+      syncAll();
       if (key) {
         var li = list.querySelector('.cmn-ref[data-key="' + key + '"]');
         if (li) {
-          if (li.classList.contains("cmn-collapsed")) { setFold(li, false); keep(FOLD_KEY, folded(list)); }
+          if (li.classList.contains("cmn-collapsed")) { setFold(li, false); keepFold("detailsRow", key, false); }
           var h = li.querySelector("h3");
           if (h) { if (h.scrollIntoView) h.scrollIntoView({ block: "start" }); h.focus(); }
         }
@@ -1265,15 +1308,17 @@
       details.hidden = true;
       detailsBtn.setAttribute("aria-expanded", "false");
       detailsBtn.textContent = "Details";
+      syncAll();
     }
     detailsBtn.addEventListener("click", function () { if (details.hidden) openDetails(null); else closeDetails(); });
 
     function draw() {
       grid.textContent = "";
       cards.filter(function (c) { return show === "all" || c.kind === show; })
-        .forEach(function (c) { grid.appendChild(cardNode(c, openDetails)); });
+        .forEach(function (c) { grid.appendChild(cardNode(c, openDetails, syncAll)); });
       filterBtns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-show") === show ? "true" : "false"); });
       if (!grid.children.length) grid.appendChild(el("p", { cls: "cmn-quiet cmn-empty", text: show === "needs" ? "Nothing waits on you." : "Nothing is being built." }));
+      syncAll();
     }
     filterBtns.forEach(function (b) { b.addEventListener("click", function () { show = b.getAttribute("data-show"); draw(); }); });
     redraw = draw;
@@ -1589,6 +1634,15 @@
     ".cmn-test { display:inline-block; font-size:.8rem; padding:1px 8px; border-radius:10px; background:var(--cmn-pill-bg); color:var(--cmn-pill-fg); }",
     ".cmn-detail { display:grid; gap:14px; }",
     ".cmn-detail[hidden] { display:none; }",
+    /* The card collapse (Sam, 2026-12-06, 8:51 AM PT): a collapsed first-view card is its title, its key count and
+       Expand; a collapsed row is its title, its count line, Expand and the order's Move up / Move down, its links hidden. */
+    ".cmn-card-collapsed { gap:6px; align-self:start; }",
+    ".cmn-card-collapsed .cmn-pill, .cmn-card-collapsed .cmn-card-what, .cmn-card-collapsed .cmn-card-meter, .cmn-card-collapsed .cmn-card-lines, .cmn-card-collapsed .cmn-card-links, .cmn-card-collapsed .cmn-why { display:none !important; }",
+    ".cmn-collapsed .cmn-acts > :not(button), .cmn-collapsed .cmn-meter, .cmn-collapsed .cmn-tests, .cmn-collapsed .cmn-pair > .cmn-n ~ .cmn-n { display:none !important; }",
+    ".cmn-top-acts { display:inline-flex; flex-wrap:wrap; gap:4px 16px; align-items:center; }",
+    ".cmn-wrap button.cmn-cardfold, .cmn-wrap button.cmn-all, .cmn-wrap button.cmn-fold { display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; min-height:44px; min-width:44px; padding:0 6px; }",
+    ".cmn-wrap button.cmn-all { font-weight:400; font-size:1rem; }",
+    "@media print { .cmn-card, .cmn-ref { break-inside:avoid; } .cmn-card-head, .cmn-head { break-after:avoid; } }",
     ".cmn-cells { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:14px 18px; border-top:1px solid var(--cmn-line-soft); padding-top:12px; }",
     ".cmn-cell { display:grid; gap:6px; min-width:0; align-content:start; }",
     ".cmn-cell h4 { margin:0; font-size:.8rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--cmn-muted); }",
