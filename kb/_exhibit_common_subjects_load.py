@@ -54,6 +54,15 @@ dispatch from main after this lands, preview by default.
     python3 kb/_exhibit_common_subjects_load.py --save preview   # the plan against a fresh read, nothing written
     python3 kb/_exhibit_common_subjects_load.py --save on        # write the rows
     python3 kb/_exhibit_common_subjects_load.py --undo [RECEIPT] # put back every row the receipt wrote
+
+THE DEC 6 CORRECTIONS FILING (Sam, 2026-12-06 7:33 AM PT, "ok as built"):
+kb/reference/exhibits_production_2026-12-06/subject_corrections.csv, 84 titles, each a guarded UPDATE written only
+while the live subj_override equals the row's current_code, under exhibit-subject-corrections-s776@bot with
+subj_source "Sam, Exhibits subject corrections Dec 6, 2026". It overwrites a person's save (Sam ruled on every row);
+the undo restores each before-image, value and reviewer_email. Same receipts, same undo (it reads the cohort from
+the receipt). See run_corrections().
+
+    python3 kb/_exhibit_common_subjects_load.py --filing corrections_2026-12-06 [--save preview|on]
 """
 from __future__ import annotations
 
@@ -129,10 +138,35 @@ def read_csv(path=CSV_PATH):
     return rows
 
 
-def pick_list(path=PICK_LIST):
-    """The Common Subjects Pick List: every Common SUBJ the reference holds."""
+def pick_list(path=PICK_LIST, former=False, hidden=False):
+    """The Common Subjects Pick List: every Common SUBJ the reference holds, except a code the table hides from the
+    exhibit pick list (`exhibit_pick_hidden`, S776: an assigned code nothing uses; hiding deletes nothing). With
+    `former`, also a code an entry records in `formerly`, and with `hidden`, the hidden codes too: the Dec 4 and Dec 5
+    files load as filed (S776: the Subjects bot's audit retired DTTC, which the Dec 4 file gives Certified Dietary
+    Manager (CDM); the Exhibits filing that follows moves it). A new filing takes the default, so it never writes a
+    retired code, and a hidden one is refused with its reason (pick_refusal), never dropped."""
     doc = json.load(open(path, encoding="utf-8"))
-    return {e.get("canonical_subj4") for e in (doc.get("disciplines") or {}).values() if e and e.get("canonical_subj4")}
+    out = set()
+    for e in (doc.get("disciplines") or {}).values():
+        if e and e.get("canonical_subj4"):
+            if hidden or not e.get("exhibit_pick_hidden"):
+                out.add(e["canonical_subj4"])
+            if former:
+                out.update(h.get("code") for h in (e.get("formerly") or []) if h.get("code"))
+    return out
+
+
+def pick_refusal(code, path=PICK_LIST):
+    """Why a code is not on the Pick List, in words: hidden (and how to bring it back), retired (and its code now), or
+    held by no discipline."""
+    doc = json.load(open(path, encoding="utf-8"))
+    for d, e in (doc.get("disciplines") or {}).items():
+        if e and e.get("canonical_subj4") == code and e.get("exhibit_pick_hidden"):
+            return ("%s (%s) is hidden from the exhibit pick list as unused (%s); set exhibit_pick_hidden to null in "
+                    "kb/discipline_canonical_subj4.json to bring it back" % (code, d, (e["exhibit_pick_hidden"] or {}).get("by", "")))
+        if e and any(h.get("code") == code for h in (e.get("formerly") or [])):
+            return "%s is a retired code: %s is %s now" % (code, d, e.get("canonical_subj4"))
+    return "%s is no discipline's code in kb/discipline_canonical_subj4.json" % code
 
 
 def catalog_subjects(path=CREDREF):
@@ -211,7 +245,8 @@ def targets(rows, pick, dec4=None):
         source = next(s for s in PRECEDENCE if any(r["source"] == s for r in delta))
         code = delta[0]["final_subject_code"]
         if code not in pick:
-            raise SystemExit("REFUSING: %s takes %s, which the Common Subjects Pick List does not hold" % (title, code))
+            raise SystemExit("REFUSING: %s takes %s, which the Common Subjects Pick List does not hold: %s"
+                             % (title, code, pick_refusal(code)))
         filing = filing_of(source, delta, dec4)
         words = SAM_DEC5_WORDS if (source == "Sam" and filing == "Dec 5") else SOURCE_WORDS[source]
         out.append({"title": title, "code": code, "source": source, "subj_source": words, "filing": filing,
@@ -378,8 +413,11 @@ def _public_ops(ops):
                        for r in o["rows"]]) for o in ops]
 
 
-def save(p, t, cur, storage=None, run_id="", now=None, out_dir=OUT_DIR, index_path=None, out=print):
-    """Receipt first (with the private before-addresses stored), then the INSERTs, then the guarded UPDATEs."""
+def save(p, t, cur, storage=None, run_id="", now=None, out_dir=OUT_DIR, index_path=None, out=print,
+         cohort=COHORT, header=None):
+    """Receipt first (with the private before-addresses stored), then the INSERTs, then the guarded UPDATEs.
+    `cohort` is the reviewer_email every written row carries; `header`, when given, replaces the production
+    filing's receipt fields (the corrections filing passes its own)."""
     ops = p["ops"]
     if not ops:
         out("saved: nothing to write")
@@ -396,19 +434,49 @@ def save(p, t, cur, storage=None, run_id="", now=None, out_dir=OUT_DIR, index_pa
                              "nothing is written" % len(people))
         private = _store_private(people, "exhibit_common_subjects_before_%s.json" % ts, storage, run_id, now,
                                  index_path=index_path, out=out)
-    receipt = {"table": "kb_curation", "mode": "save", "at": ts, "run_id": run_id, "ruling": RULING,
-               "cohort": COHORT, "cutoff": CUTOFF, "cutoffs": CUTOFFS, "fields": list(FIELDS),
-               "csv": os.path.relpath(CSV_PATH, ROOT),
-               "undo": "dispatch exhibit-common-subjects-load.yml with mode=undo receipt=%s (python3 "
-                       "kb/_exhibit_common_subjects_load.py --undo %s)" % (os.path.basename(path), os.path.basename(path)),
-               "private_before": private, "ops": _public_ops(ops), "already": p["already"], "skipped": p["skipped"],
-               "compare_existing": p["compare"], "held": t["held"], "held_hunt_row": HELD_HUNT_ROW,
-               "not_in_catalog": t.get("not_in_catalog"), "pipe_skipped": t["pipe"], "result": "pending"}
+    undo_words = ("dispatch exhibit-common-subjects-load.yml with mode=undo receipt=%s (python3 "
+                  "kb/_exhibit_common_subjects_load.py --undo %s)" % (os.path.basename(path), os.path.basename(path)))
+    if header is None:
+        receipt = {"table": "kb_curation", "mode": "save", "at": ts, "run_id": run_id, "ruling": RULING,
+                   "cohort": cohort, "cutoff": CUTOFF, "cutoffs": CUTOFFS, "fields": list(FIELDS),
+                   "csv": os.path.relpath(CSV_PATH, ROOT), "undo": undo_words,
+                   "private_before": private, "ops": _public_ops(ops), "already": p["already"], "skipped": p["skipped"],
+                   "compare_existing": p["compare"], "held": t["held"], "held_hunt_row": HELD_HUNT_ROW,
+                   "not_in_catalog": t.get("not_in_catalog"), "pipe_skipped": t["pipe"], "result": "pending"}
+    else:
+        receipt = dict({"table": "kb_curation", "mode": "save", "at": ts, "run_id": run_id}, **header)
+        receipt.update(cohort=cohort, fields=list(FIELDS), undo=undo_words, private_before=private,
+                       ops=_public_ops(ops), skipped=p["skipped"], result="pending")
     _write_json(path, receipt)
     stamp = _iso(now)
     written, raced = set(), []
-    inserts = [r for o in ops for r in o["rows"] if r["action"] == "insert"]
-    if inserts:
+    if header is not None:
+        # The corrections filing writes each title as a pair, subj_override first: its subj_source (Sam's words) is
+        # written only when the guarded subj_override update landed, so no title carries the words beside an
+        # unchanged code.
+        for o in ops:
+            first = True
+            for r in o["rows"]:
+                k = (r["course_id"], r["field"])
+                if not first:
+                    raced.append({"course_id": k[0], "field": k[1], "why": "its subj_override was not written"})
+                    continue
+                b = r["before"]
+                if r["action"] == "insert":
+                    got = cur.insert([{f: r[f] for f in ("course_id", "field", "value")} | {"reviewer_email": cohort}])
+                else:
+                    got = cur.patch(k[0], k[1], {"value": b.get("value"), "reviewer_email": b.get("reviewer_email")},
+                                    {"value": r["value"], "reviewer_email": cohort, "reviewed_at": stamp})
+                if got:
+                    written.add(k)
+                else:
+                    first = False
+                    raced.append({"course_id": k[0], "field": k[1], "why": "the row changed since the read"})
+        inserts = [r for o in ops for r in o["rows"] if r["action"] == "insert"]
+        ops = []   # written above; the loops below have nothing left to do
+    else:
+        inserts = [r for o in ops for r in o["rows"] if r["action"] == "insert"]
+    if inserts and header is None:
         got = cur.insert([{k: r[k] for k in ("course_id", "field", "value", "reviewer_email")} for r in inserts])
         keys = {(g.get("course_id"), g.get("field")) for g in got}
         for r in inserts:
@@ -420,7 +488,7 @@ def save(p, t, cur, storage=None, run_id="", now=None, out_dir=OUT_DIR, index_pa
                 continue
             b = r["before"]
             got = cur.patch(r["course_id"], r["field"], {"value": b.get("value"), "reviewer_email": b.get("reviewer_email")},
-                            {"value": r["value"], "reviewer_email": COHORT, "reviewed_at": stamp})
+                            {"value": r["value"], "reviewer_email": cohort, "reviewed_at": stamp})
             if got:
                 written.add((r["course_id"], r["field"]))
             else:
@@ -431,7 +499,7 @@ def save(p, t, cur, storage=None, run_id="", now=None, out_dir=OUT_DIR, index_pa
     receipt.update(result="written", written=len(written), raced=raced, written_at=stamp)
     _write_json(path, receipt)
     out("saved: %d row(s) written as %s (%d inserted, %d updated), %d not written (changed since the read); receipt %s"
-        % (len(written), COHORT, sum(1 for r in inserts if (r["course_id"], r["field"]) in written),
+        % (len(written), cohort, sum(1 for r in inserts if (r["course_id"], r["field"]) in written),
            len(written) - sum(1 for r in inserts if (r["course_id"], r["field"]) in written), len(raced),
            os.path.relpath(path, ROOT)))
     return {"written": len(written), "raced": len(raced), "receipt": path}
@@ -462,6 +530,7 @@ def undo(cur, receipt_path=None, storage=None, now=None, out_dir=OUT_DIR, index_
                 addresses[(r["course_id"], r["field"])] = r["reviewer_email"]
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
+    cohort = rec.get("cohort") or COHORT   # the corrections filing writes under its own cohort
     live = cur.subjects()
     restored, held, gone = [], [], []
     for o in rec["ops"]:
@@ -473,12 +542,12 @@ def undo(cur, receipt_path=None, storage=None, now=None, out_dir=OUT_DIR, index_
             if now_row is None:
                 gone.append({"course_id": k[0], "field": k[1]})
                 continue
-            if now_row.get("value") != r["value"] or now_row.get("reviewer_email") != COHORT:
+            if now_row.get("value") != r["value"] or now_row.get("reviewer_email") != cohort:
                 held.append({"course_id": k[0], "field": k[1], "why": "changed since the load",
                              "now": public_image(now_row)})
                 continue
             b = r.get("before")
-            guard = {"value": r["value"], "reviewer_email": COHORT}
+            guard = {"value": r["value"], "reviewer_email": cohort}
             if b is None:
                 res = cur.delete(k[0], k[1], guard)
             else:
@@ -501,10 +570,161 @@ def undo(cur, receipt_path=None, storage=None, now=None, out_dir=OUT_DIR, index_
         raise SystemExit("REFUSING: the undo's counts do not add up to the receipt's %d rows" % total)
     upath = os.path.join(out_dir, "undo_%s.json" % _ts(now))
     _write_json(upath, {"table": "kb_curation", "mode": "undo", "at": _ts(now), "of": os.path.basename(path),
-                        "cohort": COHORT, "restored": restored, "held_out": held, "already_gone": gone})
+                        "cohort": cohort, "restored": restored, "held_out": held, "already_gone": gone})
     out("undo: %d row(s) put back, %d held out (changed since the load), %d already gone; receipt %s"
         % (len(restored), len(held), len(gone), os.path.relpath(upath, ROOT)))
     return {"restored": len(restored), "held": len(held), "gone": len(gone), "receipt": upath}
+
+
+# ── the Dec 6 corrections filing ────────────────────────────────────────────
+#
+# Sam approved it on 2026-12-06 at 7:33 AM PT ("ok as built"). It corrects the live subjects the Dec 4 and Dec 5
+# loads left (receipt saved_2026-12-06T14-47-52Z.json); it is not a reload. One row per title: group_id, title,
+# current_code, new_code, reason, source_item, live_source, overwrites_person_save. The key is the title.
+#
+# Each row is a guarded UPDATE: written only while the live subj_override is current_code. A title whose live
+# value moved, or that holds no subj_override row, is skipped and listed (title, expected, live); no INSERT of a
+# subj_override, no other code. This filing is the one exception to "a guess never overwrites a person's save":
+# Sam ruled on every row, the 79 that overwrite a person's save included. The before-image of both fields (value,
+# reviewer_email, reviewed_at) is kept, so the undo restores a person's save exactly.
+
+CORR_FILING = "corrections_2026-12-06"
+CORR_CSV_PATH = os.path.join(HERE, "reference", "exhibits_production_2026-12-06", "subject_corrections.csv")
+CORR_COHORT = "exhibit-subject-corrections-s776@bot"
+CORR_WORDS = "Sam, Exhibits subject corrections Dec 6, 2026"
+CORR_COLUMNS = ["group_id", "title", "current_code", "new_code", "reason", "source_item", "live_source",
+                "overwrites_person_save"]
+CORR_ROWS = 84
+# Held by Sam, not in the filing: the run refuses if any appears.
+CORR_HELD = {
+    "Blueprint Reading 1",
+    "Emergency Medical Technician",
+    "Engineering Design Graphics",
+    "Residential Electrician Journeyman Certificate",
+    "AP Seminar",
+    "CLEP Introductory Business Law",
+    "CLEP Natural Sciences",
+}
+CORR_RULING = ("Sam approved the Exhibits subject corrections filing on 2026-12-06 at 7:33 AM PT (\"ok as built\"); "
+               "it corrects the live Dec 5 subjects load, one guarded UPDATE per title, written only while the live "
+               "subj_override equals current_code; Sam ruled on every row, so it overwrites a person's save")
+
+
+def current_pick_list():
+    """The Pick List's CURRENT codes only: a code an entry records as `formerly` is not one a correction may write.
+    Passes former=False where pick_list() takes it; at a base without the parameter the two mean the same."""
+    import inspect
+    if "former" in inspect.signature(pick_list).parameters:
+        return pick_list(former=False)
+    return pick_list()
+
+
+def read_corrections(path=CORR_CSV_PATH, pick=None):
+    """The filing's rows, checked: the columns, one row per title, no held title, two different codes, and every
+    new_code in the Common Subjects Pick List (every missing code listed in one refusal)."""
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        header = next(csv.reader(f), [])
+    if header != CORR_COLUMNS:
+        raise SystemExit("REFUSING: the corrections file's columns are %s, not %s" % (header, CORR_COLUMNS))
+    rows = read_csv(path)
+    titles = Counter(r["title"] for r in rows)
+    dup = sorted(t for t, n in titles.items() if n > 1)
+    if dup:
+        raise SystemExit("REFUSING: a title appears twice in the corrections file: %s" % dup)
+    held = sorted(set(titles) & CORR_HELD)
+    if held:
+        raise SystemExit("REFUSING: the corrections file carries a held title: %s" % held)
+    same = sorted(r["title"] for r in rows if r["current_code"] == r["new_code"])
+    if same or any(not r["title"] or not r["current_code"] or not r["new_code"] for r in rows):
+        raise SystemExit("REFUSING: a row without a title, a current_code or a new_code, or with the two codes equal: %s"
+                         % same)
+    pick = current_pick_list() if pick is None else pick
+    missing = sorted({(r["title"], r["new_code"]) for r in rows if r["new_code"] not in pick})
+    if missing:
+        raise SystemExit("REFUSING: new_code(s) the Common Subjects Pick List does not hold; nothing is written: %s"
+                         % "; ".join("%s: %s" % m for m in missing))
+    return rows
+
+
+def corr_plan(rows, live=None):
+    """The guarded UPDATEs against `live` ({title: {field: row}}); `live` None plans from the file alone."""
+    ops, skipped = [], []
+    for r in rows:
+        title = r["title"]
+        x = {"title": title, "group_ids": [r["group_id"]], "current_code": r["current_code"], "code": r["new_code"],
+             "source": CORR_FILING, "subj_source": CORR_WORDS, "live_source": r["live_source"],
+             "overwrites_person_save": r["overwrites_person_save"]}
+        if live is None:   # offline: the two rows each title is planned to take, before-images unread
+            ops.append(dict(x, action="update", rows=[
+                {"course_id": KEY_PREFIX + title, "field": f, "value": v, "reviewer_email": CORR_COHORT,
+                 "action": "update", "before": None} for f, v in ((FIELD_SUBJ, r["new_code"]), (FIELD_SOURCE, CORR_WORDS))]))
+            continue
+        lv = live.get(title) or {}
+        cur, src = lv.get(FIELD_SUBJ), lv.get(FIELD_SOURCE)
+        if cur is None:
+            skipped.append({"title": title, "expected": r["current_code"], "live": None,
+                            "why": "no live subj_override row; a correction never inserts one"})
+            continue
+        if (cur.get("value") or "") != r["current_code"]:
+            skipped.append({"title": title, "expected": r["current_code"], "live": cur.get("value"),
+                            "why": "the live subj_override moved since the filing; the row is left as it stands",
+                            "live_row": public_image(cur)})
+            continue
+        key = KEY_PREFIX + title
+        out = []
+        for field, value, before in ((FIELD_SUBJ, r["new_code"], cur), (FIELD_SOURCE, CORR_WORDS, src)):
+            out.append({"course_id": key, "field": field, "value": value, "reviewer_email": CORR_COHORT,
+                        "action": "insert" if before is None else "update", "before": before})
+        ops.append(dict(x, action="update", rows=out))
+    return {"ops": ops, "skipped": skipped, "already": [], "compare": {"compared": False, "titles": 0}}
+
+
+def corr_describe(rows, p, mode, out=print):
+    n_rows = sum(len(o["rows"]) for o in p["ops"])
+    acts = Counter(r["action"] for o in p["ops"] for r in o["rows"])
+    out("subject corrections (%s): %d title(s) in the file, %d update(s), %d row(s) (%d update, %d insert of a "
+        "missing subj_source), %d skipped%s"
+        % (CORR_FILING, len(rows), len(p["ops"]), n_rows, acts.get("update", 0), acts.get("insert", 0),
+           len(p["skipped"]), {"on": "", "preview": " (preview: nothing written)"}.get(mode, " (offline plan, no live read)")))
+    out("  live source: %s; overwrites a person's save: %s"
+        % (", ".join("%s %d" % kv for kv in sorted(Counter(r["live_source"] for r in rows).items())),
+           ", ".join("%s %d" % kv for kv in sorted(Counter(r["overwrites_person_save"] for r in rows).items()))))
+    out("  every new_code is in the Common Subjects Pick List; held, not in the file: %s" % "; ".join(sorted(CORR_HELD)))
+    for s in p["skipped"]:
+        out("  skipped: %s: expected %s, live %s: %s" % (s["title"], s["expected"], s["live"], s["why"]))
+
+
+def run_corrections(mode=None, key=None, cur=None, storage=None, rows=None, pick=None, run_id="", now=None,
+                    out_dir=OUT_DIR, index_path=None, out=print):
+    rows = rows if rows is not None else read_corrections(pick=pick)
+    pick = pick if pick is not None else current_pick_list()
+    missing = sorted({r["new_code"] for r in rows if r["new_code"] not in pick})
+    if missing:   # the same check again, on rows a caller passed in
+        raise SystemExit("REFUSING: new_code(s) the Common Subjects Pick List does not hold: %s" % missing)
+    live = None
+    if mode in ("on", "preview"):
+        if cur is None:
+            if not key:
+                sys.exit("--save needs SUPABASE_SERVICE_KEY (the fresh read and the write go through it).")
+            cur = Curation(key)
+        live = cur.subjects()
+    p = corr_plan(rows, live)
+    corr_describe(rows, p, mode, out)
+    res = {"planned": len(p["ops"]), "rows": sum(len(o["rows"]) for o in p["ops"]), "plan": p}
+    header = {"filing": CORR_FILING, "ruling": CORR_RULING, "csv": os.path.relpath(CORR_CSV_PATH, ROOT),
+              "corrects": "saved_2026-12-06T14-47-52Z.json", "held_not_in_file": sorted(CORR_HELD)}
+    if mode == "preview":
+        path = os.path.join(out_dir, "preview_%s.json" % _ts(now))
+        _write_json(path, dict({"mode": "preview", "at": _ts(now), "run_id": run_id, "cohort": CORR_COHORT}, **header,
+                               ops=_public_ops(p["ops"]), skipped=p["skipped"]))
+        res["report"] = path
+    if mode == "on":
+        if storage is None and key:
+            import _receipt_store as RS
+            storage = RS.Storage(key)
+        res.update(save(p, None, cur, storage=storage, run_id=run_id, now=now, out_dir=out_dir, index_path=index_path,
+                        out=out, cohort=CORR_COHORT, header=header))
+    return res
 
 
 # ── the run ─────────────────────────────────────────────────────────────────
@@ -542,7 +762,7 @@ def describe(t, p, mode, out=print):
 def run(mode=None, key=None, cur=None, storage=None, rows=None, pick=None, catalog=None, run_id="", now=None,
         out_dir=OUT_DIR, index_path=None, known=None, out=print):
     rows = rows if rows is not None else read_csv()
-    t = targets(rows, pick if pick is not None else pick_list())
+    t = targets(rows, pick if pick is not None else pick_list(former=True, hidden=True))   # the Dec 4 and Dec 5 files as filed
     t["not_in_catalog"] = not_in_catalog(t, known if known is not None else catalog_titles())
     live = None
     if mode in ("on", "preview"):
@@ -577,6 +797,8 @@ def main(argv=None):
     ap.add_argument("--save", choices=["on", "preview"], help="on writes the rows; preview reads live and writes none")
     ap.add_argument("--undo", nargs="?", const="", default=None, metavar="RECEIPT",
                     help="put back what a receipt wrote (the newest saved_*.json when none is named)")
+    ap.add_argument("--filing", choices=["production", CORR_FILING], default="production",
+                    help="production (the Dec 4 and Dec 5 files) or %s (Sam's Dec 6 corrections)" % CORR_FILING)
     ap.add_argument("--run-id", default=os.environ.get("GITHUB_RUN_ID", ""))
     a = ap.parse_args(argv)
     key = (os.environ.get("SUPABASE_SERVICE_KEY") or "").strip()
@@ -586,7 +808,10 @@ def main(argv=None):
         import _receipt_store as RS
         undo(Curation(key), a.undo or None, storage=RS.Storage(key))
         return 0
-    run(a.save, key=key, run_id=a.run_id)
+    if a.filing == CORR_FILING:
+        run_corrections(a.save, key=key, run_id=a.run_id)
+    else:
+        run(a.save, key=key, run_id=a.run_id)
     return 0
 
 

@@ -1,0 +1,18 @@
+{
+ "_what": "Receipt for kb/migrations/2026-12-06_s776_ccsf_phtc_pharmacy.sql (S776): item 4 of the Subjects bot's audit (Sam, 2026-12-06 7:13 AM PT, relayed by COBIx), CCSF's local PHTC to PHMT, one kb_curation subject_decision row, INSERT only.",
+ "migration": "kb/migrations/2026-12-06_s776_ccsf_phtc_pharmacy.sql",
+ "rollback": "kb/migrations/2026-12-06_s776_ccsf_phtc_pharmacy_rollback.sql",
+ "apply_name": "s776_ccsf_phtc_pharmacy",
+ "table": "public.kb_curation",
+ "field": "subject_decision",
+ "shape": "INSERT only, ON CONFLICT (course_id, field) DO NOTHING, one cohort",
+ "cohort_reviewer_email": "subjects-s776-csr-audit@bot",
+ "declared_rows": "-- declared-rows: public.kb_curation 1 (exact)",
+ "before": {
+  "SUBJ:city_of_san_francisco|PHTC|credit": null,
+  "_SUBJ_DISC::PHTC": "Photography (slee@cccco.edu; unchanged: right for Antelope Valley and Moorpark, Commercial Photography)"
+ },
+ "live_before_read": "2026-12-06, S776: no kb_curation row under SUBJ:city_of_san_francisco|PHTC%",
+ "expected_after": "kb/status/local_subject_titles.json: city_of_san_francisco PHTC common PHMT (was PHOT, statewide_filing); local code PHTC and printed title unchanged",
+ "undo": "apply the rollback file, or delete by reviewer_email subjects-s776-csr-audit@bot"
+}
