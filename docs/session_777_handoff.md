@@ -417,3 +417,29 @@ handoff 777's *COR wave 1 load* section records them.
 47617130972 (Reedley) is left running for the next firing.
 
 Mode: single (0 programs due, 0 found pages, 1 outline host read, 1 preparation run, 28 hunt rows due, 1 open PR). Serving model: not measured: no get_session; configured: Fable 5.2, medium. Cost: ~$12 + $0 paid reads; 06:12-07:25 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: #4240 @ cb0ffd4710bbbdce814c600103d1a756098b868e; #4239 @ 41c227d76b98ae4ffb37442abba0e319a32d47b2 (cleared; its `test` waits on #4240); this section's PR. Hunt rows added: 0 (3 rewritten).
+
+### Later in the 06:12Z firing (S776n, 2026-12-06)
+
+The section above was pushed at 07:02Z. What happened after it:
+
+- **#4240 (`fixes-main`) merged at 07:09Z** (`9d5b5264`); `main`'s `test` passed on it at 07:30Z (run 47621420159).
+- **#4241 (the section above) merged** once `main` read green.
+- **Reedley College's outlines are live.** The read finished early: 722 of 722 pages answered HTTP 200 and every page
+  prints SLOs and objectives. The standing test passed 28 of 28, the dry run filed 1,444 rows with 0 skipped, and the
+  table held no Reedley row. Load run 47622414509 inserted 1,444 rows (722 SLO, 722 objective, ids 109298 to 110741);
+  `course_outcomes` went 96,643 to 98,087 live. The receipt
+  (`kb/receipts/course_outcomes_reedley_47622414509.json`) carries the undo line and the live read. #4238 is out of
+  draft with its Ready line on `c7d4dba4`, which COBIx cleared. The `.load` push went out at 07:21Z, after #4240 had
+  merged and while `main`'s `test` on it was still running.
+- **#4239 (Santiago Canyon's tenant):** took one merge of `main` (`5ca20e81`, cleared by COBIx at 07:10Z) so its
+  `test` reads the fixed `main`. Its state at the end of the firing is on issue #3358.
+
+| Hunt row | What changed | Owner | Recheck |
+|---|---|---|---|
+| `hunt-courses-reedley-index-run` (rewritten again) | The full read is loaded; the row stays for the 26 codes the index does not name | The CPL queue (nightly) | 2026-12-13 |
+
+**Counts (live, 07:24Z):** `program_requirement_records` 19,267 (not moved); `course_outcomes` 98,087 (up 1,444).
+
+One more `cpl_memory` row: `m-collection-s776n-5`. This subsection's line replaces the one above:
+
+Mode: single (0 programs due, 0 found pages, 1 outline host read and loaded, 1 preparation run, 28 hunt rows due, 1 open PR). Serving model: not measured: no get_session; configured: Fable 5.2, medium. Cost: ~$16 + $0 paid reads; 06:12-07:50 UTC. Collected: 1,444/0 rows; outline rows 1,444. Substantive PRs merged: 1 (#4240), with #4238 and #4239 ready or waiting as issue #3358 names. Waiting on COBIx: this subsection's PR. Hunt rows added: 0 (3 rewritten, 1 of them twice).
