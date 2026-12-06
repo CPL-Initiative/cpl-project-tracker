@@ -1,4 +1,4 @@
-{"schema":1,"college":"San Diego Miramar College","slug":"san_diego_miramar","basis":"live","census_at":"2026-12-05 23:31Z","correction_rules":false,"programs":[
+{"schema":1,"college":"San Diego Miramar College","slug":"san_diego_miramar","basis":"live","census_at":"2026-12-06 06:34Z","correction_rules":false,"programs":[
 {"cn":"16732","title":"Aviation Maintenance Technology: Airframe & Powerplant","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"09726","title":"Aviation Maintenance Technology: Powerplant","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"18174","title":"Chemistry Studies","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},

@@ -1,4 +1,4 @@
-{"schema":1,"college":"Santa Rosa Junior College","slug":"santa_rosa_junior","basis":"live","census_at":"2026-12-05 23:31Z","correction_rules":false,"programs":[
+{"schema":1,"college":"Santa Rosa Junior College","slug":"santa_rosa_junior","basis":"live","census_at":"2026-12-06 06:34Z","correction_rules":false,"programs":[
 {"cn":"37014","title":"Cal-GETC GE Pattern","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"found_not_extracted","lever":"paid_read","url":"https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=156"},
 {"cn":"36810","title":"Adult Ed: Teaching and Learning","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"11250","title":"Apprenticeship: Roofing","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},

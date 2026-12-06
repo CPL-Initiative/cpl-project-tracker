@@ -1,8 +1,8 @@
 {
   "_about": "CER unclassified-triage assignments synced from Supabase kb_curation (_UNCLASSIFIED::<raw_title> namespace). Each entry assigns a raw MAP exhibit title a unified credential title (+ optional issuer). RECORDED here for durability/review; the fold into kb/unified_titles.json + kb/credentials.json is PR-3 (dry-run-first, since it mutates the curated credential KB).",
   "_synced_from": "Supabase project hvuwhnbuahrtptokpqfh, table public.kb_curation",
-  "_synced_at": "2026-12-04T20:50:24Z",
-  "count": 3092,
+  "_synced_at": "2026-12-06T06:18:24Z",
+  "count": 3156,
   "assignments": {
     "1st Receiver Ops & Decon": {
       "issuing_agency": "",
@@ -681,6 +681,12 @@
       "reviewed_at": "2026-11-14T14:34:57.156843+00:00",
       "unified_title": "AP Calculus AB"
     },
+    "AP Calculus BC\n(with AB Subscore": {
+      "issuing_agency": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "AP Calculus AB"
+    },
     "AP Calculus BC (Score of 3 or higher)": {
       "issuing_agency": "College Board",
       "reviewed_by": "cer-procedure-classifier@bot",
@@ -813,10 +819,22 @@
       "reviewed_at": "2026-11-14T14:34:57.156843+00:00",
       "unified_title": "AP Calculus BC"
     },
+    "AP Calculus BC, Score of 3-4": {
+      "issuing_agency": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "AP Calculus BC"
+    },
     "AP Calculus BC, Score of 4-5": {
       "issuing_agency": "College Board",
       "reviewed_by": "cer-procedure-brand-family@bot",
       "reviewed_at": "2026-11-14T14:34:57.156843+00:00",
+      "unified_title": "AP Calculus BC"
+    },
+    "AP Calculus BC, Score of 5": {
+      "issuing_agency": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
       "unified_title": "AP Calculus BC"
     },
     "AP Calculus BC/AB Sub-score (Score of 3 or higher)": {
@@ -955,6 +973,30 @@
       "issuing_agency": "College Board",
       "reviewed_by": "cer-procedure-brand-family@bot",
       "reviewed_at": "2026-11-14T14:34:57.156843+00:00",
+      "unified_title": "AP Chemistry"
+    },
+    "AP Chemistry, Score of 3": {
+      "issuing_agency": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "AP Chemistry"
+    },
+    "AP Chemistry, Score of 3-4": {
+      "issuing_agency": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "AP Chemistry"
+    },
+    "AP Chemistry, Score of 4-5": {
+      "issuing_agency": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "AP Chemistry"
+    },
+    "AP Chemistry, Score of 5": {
+      "issuing_agency": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
       "unified_title": "AP Chemistry"
     },
     "AP Chinese Language\nand Culture": {
@@ -1269,11 +1311,29 @@
       "reviewed_at": "2026-11-14T14:34:57.156843+00:00",
       "unified_title": "AP Microeconomics"
     },
+    "AP Economics Macroeconomics": {
+      "issuing_agency": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "AP Macroeconomics"
+    },
+    "AP Economics Microeconomics": {
+      "issuing_agency": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "AP Microeconomics"
+    },
     "AP Economics – Microeconomics": {
       "issuing_agency": "College Board",
       "reviewed_by": "cer-procedure-classifier@bot",
       "reviewed_at": "2026-10-18T17:37:29.85451+00:00",
       "unified_title": "AP Microeconomics"
+    },
+    "AP Economics: Macroeconomics": {
+      "issuing_agency": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "AP Macroeconomics"
     },
     "AP Economics: Macroeconomics (ECON C2002)": {
       "issuing_agency": "College Board",
@@ -1286,6 +1346,12 @@
       "reviewed_by": "cer-procedure-classifier@bot",
       "reviewed_at": "2026-10-18T17:37:29.85451+00:00",
       "unified_title": "AP Macroeconomics"
+    },
+    "AP Economics: Microeconomics": {
+      "issuing_agency": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "AP Microeconomics"
     },
     "AP Economics: Microeconomics (ECON C2001)": {
       "issuing_agency": "College Board",
@@ -1577,6 +1643,12 @@
       "issuing_agency": "College Board",
       "reviewed_by": "cer-procedure-classifier@bot",
       "reviewed_at": "2026-10-18T17:37:29.85451+00:00",
+      "unified_title": "AP English Literature and Composition"
+    },
+    "AP English: Literature and Composition": {
+      "issuing_agency": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
       "unified_title": "AP English Literature and Composition"
     },
     "AP Environmental Science (Score 3-5)": {
@@ -1884,6 +1956,12 @@
       "reviewed_at": "2026-10-28T14:36:41.831286+00:00",
       "unified_title": "AP French Language and Culture"
     },
+    "AP Geography- Human": {
+      "issuing_agency": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "AP Human Geography"
+    },
     "AP German\nLanguage\nand Culture": {
       "issuing_agency": "College Board",
       "reviewed_by": "cer-procedure-brand-family@bot",
@@ -1931,6 +2009,18 @@
       "reviewed_by": "cer-procedure-classifier@bot",
       "reviewed_at": "2026-10-18T17:37:29.85451+00:00",
       "unified_title": "AP Comparative Government and Politics"
+    },
+    "AP Government & Politics: Comparative": {
+      "issuing_agency": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "AP Comparative Government and Politics"
+    },
+    "AP Government & Politics: U.S.": {
+      "issuing_agency": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "AP United States Government and Politics"
     },
     "AP Government Exam": {
       "issuing_agency": "College Board",
@@ -2070,6 +2160,30 @@
       "reviewed_at": "2026-10-18T17:37:29.85451+00:00",
       "unified_title": "AP European History"
     },
+    "AP History: European, Area 3": {
+      "issuing_agency": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "AP European History"
+    },
+    "AP History: European, Area 4": {
+      "issuing_agency": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "AP European History"
+    },
+    "AP History: Modern World": {
+      "issuing_agency": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "AP World History: Modern"
+    },
+    "AP History: U.S.": {
+      "issuing_agency": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "AP United States History"
+    },
     "AP History: U.S. (HIST C1001)": {
       "issuing_agency": "College Board",
       "reviewed_by": "cer-procedure-classifier@bot",
@@ -2093,6 +2207,24 @@
       "reviewed_by": "cer-procedure-classifier@bot",
       "reviewed_at": "2026-10-18T17:37:29.85451+00:00",
       "unified_title": "AP United States History"
+    },
+    "AP History: US": {
+      "issuing_agency": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "AP United States History"
+    },
+    "AP History: World": {
+      "issuing_agency": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "AP World History: Modern"
+    },
+    "AP History: World- Modern": {
+      "issuing_agency": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "AP World History: Modern"
     },
     "AP History: World-Modern": {
       "issuing_agency": "College Board",
@@ -2248,6 +2380,18 @@
       "issuing_agency": "College Board",
       "reviewed_by": "cer-procedure-brand-family@bot",
       "reviewed_at": "2026-11-14T14:34:57.156843+00:00",
+      "unified_title": "AP Japanese Language and Culture"
+    },
+    "AP Japanese Language and Culture, Score of 3-4": {
+      "issuing_agency": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "AP Japanese Language and Culture"
+    },
+    "AP Japanese Language and Culture, Score of 5": {
+      "issuing_agency": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
       "unified_title": "AP Japanese Language and Culture"
     },
     "AP Latin (Score 3-5)": {
@@ -2418,10 +2562,22 @@
       "reviewed_at": "2026-10-18T17:37:29.85451+00:00",
       "unified_title": "AP Music Theory"
     },
+    "AP Music Theory, Score of 3": {
+      "issuing_agency": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "AP Music Theory"
+    },
     "AP Music Theory, Score of 3-4": {
       "issuing_agency": "College Board",
       "reviewed_by": "cer-procedure-classifier@bot",
       "reviewed_at": "2026-10-28T14:36:41.831286+00:00",
+      "unified_title": "AP Music Theory"
+    },
+    "AP Music Theory, Score of 4-5": {
+      "issuing_agency": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
       "unified_title": "AP Music Theory"
     },
     "AP Music Theory, Score of 5": {
@@ -2657,6 +2813,12 @@
       "reviewed_at": "2026-10-18T17:37:29.85451+00:00",
       "unified_title": "AP Physics C: Electricity and Magnetism"
     },
+    "AP Physics C Electric. & Magnetism": {
+      "issuing_agency": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "AP Physics C: Electricity and Magnetism"
+    },
     "AP Physics C Mechanics": {
       "issuing_agency": "College Board",
       "reviewed_by": "cer-procedure-brand-family@bot",
@@ -2679,6 +2841,18 @@
       "issuing_agency": "College Board",
       "reviewed_by": "cer-procedure-brand-family@bot",
       "reviewed_at": "2026-10-18T17:37:29.85451+00:00",
+      "unified_title": "AP Physics C: Mechanics"
+    },
+    "AP Physics C- Electricity and Magnetism": {
+      "issuing_agency": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "AP Physics C: Electricity and Magnetism"
+    },
+    "AP Physics C- Mechanics": {
+      "issuing_agency": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
       "unified_title": "AP Physics C: Mechanics"
     },
     "AP Physics C-Electricity & Magnetism": {
@@ -4212,6 +4386,11 @@
       "reviewed_by": "map@rccd.edu",
       "reviewed_at": "2026-06-03T17:12:43.443936+00:00"
     },
+    "Adult and Pediatric First Aid/CPR/AED Certificate": {
+      "unified_title": "First Aid, CPR, and AED",
+      "reviewed_by": "exhibits-production-s776@bot",
+      "reviewed_at": "2026-12-05T03:44:43.337173+00:00"
+    },
     "Advanced American College English MCC8027": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "slee@cccco.edu",
@@ -4772,6 +4951,12 @@
       "reviewed_at": "2026-10-23T12:57:52.618597+00:00",
       "unified_title": "ASE A2 — Automatic Transmission/Transaxle"
     },
+    "Automotive Service Excellence (ASE) A3": {
+      "issuing_agency": "National Institute for Automotive Service Excellence (ASE)",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "Manual Drive Train and Axles (ASE A3 Standards)"
+    },
     "Automotive Service Excellence (ASE) A4 Certificate Suspension & Steering": {
       "unified_title": "ASE A4 — Suspension and Steering",
       "reviewed_by": "map@rccd.edu",
@@ -4864,6 +5049,12 @@
       "reviewed_by": "cer-procedure-classifier@bot",
       "reviewed_at": "2026-10-18T17:37:29.85451+00:00",
       "unified_title": "ASE A1 — Engine Repair"
+    },
+    "Automotive Service Excellence ASE (G1)": {
+      "issuing_agency": "National Institute for Automotive Service Excellence (ASE)",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "Auto Maintenance and Light Repair (ASE G1)"
     },
     "Automotive Service Excellence F1 - Alternate Fuels": {
       "issuing_agency": "National Institute for Automotive Service Excellence (ASE)",
@@ -7136,6 +7327,12 @@
       "reviewed_at": "2026-11-01T02:09:20.671905+00:00",
       "unified_title": "CLEP Spanish with Writing"
     },
+    "CLEP Spanish with Writing Level II- Effective fall 2019": {
+      "issuing_agency": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "CLEP Spanish with Writing"
+    },
     "CLEP Spanish with Writing ll": {
       "issuing_agency": "College Board",
       "reviewed_by": "cer-clep-fold-skyteaberry@bot",
@@ -7725,6 +7922,12 @@
       "reviewed_by": "map@rccd.edu",
       "reviewed_at": "2026-07-08T00:04:27.183963+00:00",
       "unified_title": "California Certified Public Accountant (CPA) License"
+    },
+    "California Department of Insurance Life Agent": {
+      "issuing_agency": "California Department of Insurance (CDI)",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "California Life Agent License"
     },
     "California EMT Certificate and American Heart Association BLS Providers card": {
       "issuing_agency": "California Emergency Medical Services Authority (EMSA)",
@@ -10366,6 +10569,18 @@
       "reviewed_at": "2026-07-07T18:57:37.88026+00:00",
       "unified_title": "Introduction To Digital Filmmaking"
     },
+    "FINRA Securities Industry Essentials (SIE) Exam": {
+      "issuing_agency": "Financial Industry Regulatory Authority (FINRA)",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "FINRA Securities Industry Essentials (SIE)"
+    },
+    "FINRA Series 6 – Investment Company and Variable Contracts Products Representative Exam": {
+      "issuing_agency": "Financial Industry Regulatory Authority (FINRA)",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "FINRA Series 6: Investment Company and Variable Contracts Products Representative"
+    },
     "FIRE 32 Fire Prevention Technology": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "cer-procedure-course-identity@bot",
@@ -11221,11 +11436,21 @@
       "reviewed_at": "2026-10-31T14:01:01.108182+00:00",
       "unified_title": "Haz Mat Technician 1D: Tactical Field Operations"
     },
+    "Hazardous Waste & Emergency Response": {
+      "unified_title": "Hazardous Waste Operations and Emergency Response (HAZWOPER)",
+      "reviewed_by": "exhibits-production-s776@bot",
+      "reviewed_at": "2026-12-05T03:44:43.337173+00:00"
+    },
     "Hazmat 1st Respond Awareness": {
       "issuing_agency": "California State Fire Training (SFT)",
       "reviewed_by": "slee@cccco.edu",
       "reviewed_at": "2026-10-31T15:36:29.919104+00:00",
       "unified_title": "Hazardous Materials First Responder Awareness Level"
+    },
+    "Health & Wellness Military": {
+      "unified_title": "Personal Health and Wellness",
+      "reviewed_by": "exhibits-production-s776@bot",
+      "reviewed_at": "2026-12-05T03:44:43.337173+00:00"
     },
     "Health Science and Workplace Safety HS-LEUSD": {
       "issuing_agency": "Lake Elsinore Unified School District",
@@ -11829,6 +12054,12 @@
       "unified_title": "Human Resources Management",
       "supersedes": "Human Resource Management"
     },
+    "IB Biology": {
+      "issuing_agency": "International Baccalaureate Organization (IBO)",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "IB Biology HL"
+    },
     "IB Biology (HL)": {
       "issuing_agency": "International Baccalaureate Organization (IBO)",
       "reviewed_by": "cer-procedure-classifier@bot",
@@ -11865,6 +12096,12 @@
       "reviewed_at": "2026-10-18T17:37:29.85451+00:00",
       "unified_title": "IB Biology HL"
     },
+    "IB Chemistry": {
+      "issuing_agency": "International Baccalaureate Organization (IBO)",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "IB Chemistry HL"
+    },
     "IB Chemistry (HL)": {
       "issuing_agency": "International Baccalaureate Organization (IBO)",
       "reviewed_by": "cer-procedure-classifier@bot",
@@ -11881,6 +12118,12 @@
       "issuing_agency": "International Baccalaureate Organization (IBO)",
       "reviewed_by": "cer-procedure-classifier@bot",
       "reviewed_at": "2026-10-18T17:37:29.85451+00:00",
+      "unified_title": "IB Economics HL"
+    },
+    "IB Economics": {
+      "issuing_agency": "International Baccalaureate Organization (IBO)",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
       "unified_title": "IB Economics HL"
     },
     "IB Economics (HL) (ECON C2002)": {
@@ -11972,6 +12215,12 @@
       "reviewed_by": "cer-procedure-brand-family@bot",
       "reviewed_at": "2026-11-21T15:42:56.294188+00:00",
       "unified_title": "IB Social and Cultural Anthropology HL"
+    },
+    "IB Geography": {
+      "issuing_agency": "International Baccalaureate Organization (IBO)",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "IB Geography HL"
     },
     "IB Geography (HL)": {
       "issuing_agency": "International Baccalaureate Organization (IBO)",
@@ -12147,6 +12396,30 @@
       "reviewed_at": "2026-10-28T14:36:41.831286+00:00",
       "unified_title": "IB History HL"
     },
+    "IB History, any region, Area 3": {
+      "issuing_agency": "International Baccalaureate Organization (IBO)",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "IB History HL"
+    },
+    "IB History, any region,  Area 4": {
+      "issuing_agency": "International Baccalaureate Organization (IBO)",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "IB History HL"
+    },
+    "IB History- any Region Area 3": {
+      "issuing_agency": "International Baccalaureate Organization (IBO)",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "IB History HL"
+    },
+    "IB History- any Region Area 4": {
+      "issuing_agency": "International Baccalaureate Organization (IBO)",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "IB History HL"
+    },
     "IB Language A - Language and Literature (any language, except English) HL": {
       "issuing_agency": "International Baccalaureate Organization (IBO)",
       "reviewed_by": "cer-procedure-brand-family@bot",
@@ -12213,16 +12486,64 @@
       "reviewed_at": "2026-10-18T17:37:29.85451+00:00",
       "unified_title": "IB Language A: Literature HL (Non-English)"
     },
+    "IB Language A – Language & Literature (any language except English)": {
+      "issuing_agency": "International Baccalaureate Organization (IBO)",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "IB Language A: Language and Literature HL (Non-English)"
+    },
+    "IB Language A – Literature (any language except English)": {
+      "issuing_agency": "International Baccalaureate Organization (IBO)",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "IB Language A: Literature HL (Non-English)"
+    },
+    "IB Language A- Language and Literature- any language except English": {
+      "issuing_agency": "International Baccalaureate Organization (IBO)",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "IB Language A: Language and Literature HL (Non-English)"
+    },
+    "IB Language A- Literature\n(any language except English": {
+      "issuing_agency": "International Baccalaureate Organization (IBO)",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "IB Language A: Literature HL (Non-English)"
+    },
     "IB Language A1 HL (Any language)": {
       "issuing_agency": "International Baccalaureate Organization (IBO)",
       "reviewed_by": "cer-procedure-classifier@bot",
       "reviewed_at": "2026-10-18T17:37:29.85451+00:00",
       "unified_title": "IB Language A1 HL"
     },
+    "IB Language A1- Literature- any language": {
+      "issuing_agency": "International Baccalaureate Organization (IBO)",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "IB Language A1 HL"
+    },
+    "IB Language A1- any language": {
+      "issuing_agency": "International Baccalaureate Organization (IBO)",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "IB Language A1 HL"
+    },
     "IB Language A2 HL (Any language)": {
       "issuing_agency": "International Baccalaureate Organization (IBO)",
       "reviewed_by": "cer-procedure-classifier@bot",
       "reviewed_at": "2026-10-18T17:37:29.85451+00:00",
+      "unified_title": "IB Language A2 HL"
+    },
+    "IB Language A2 Language and Literature- any language": {
+      "issuing_agency": "International Baccalaureate Organization (IBO)",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "IB Language A: Language and Literature HL"
+    },
+    "IB Language A2- any language": {
+      "issuing_agency": "International Baccalaureate Organization (IBO)",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
       "unified_title": "IB Language A2 HL"
     },
     "IB Language A: Language and Literature (any language except English) HL": {
@@ -12339,6 +12660,12 @@
       "reviewed_at": "2026-11-01T00:54:48.327335+00:00",
       "unified_title": "IB Language B HL"
     },
+    "IB Language B- any language": {
+      "issuing_agency": "International Baccalaureate Organization (IBO)",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "IB Language B HL"
+    },
     "IB Math Analysis & Approaches HL (Minimum Passing Score of 4)": {
       "issuing_agency": "International Baccalaureate Organization (IBO)",
       "reviewed_by": "cer-procedure-classifier@bot",
@@ -12355,6 +12682,12 @@
       "issuing_agency": "International Baccalaureate Organization (IBO)",
       "reviewed_by": "cer-procedure-classifier@bot",
       "reviewed_at": "2026-10-18T17:37:29.85451+00:00",
+      "unified_title": "IB Mathematics HL"
+    },
+    "IB Mathematics": {
+      "issuing_agency": "International Baccalaureate Organization (IBO)",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
       "unified_title": "IB Mathematics HL"
     },
     "IB Mathematics (HL): Analysis and Approaches": {
@@ -12391,6 +12724,12 @@
       "issuing_agency": "International Baccalaureate Organization (IBO)",
       "reviewed_by": "cer-procedure-brand-family@bot",
       "reviewed_at": "2026-11-14T14:34:57.156843+00:00",
+      "unified_title": "IB Mathematics: Analysis and Approaches HL"
+    },
+    "IB Mathematics: Analysis and Approaches": {
+      "issuing_agency": "International Baccalaureate Organization (IBO)",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
       "unified_title": "IB Mathematics: Analysis and Approaches HL"
     },
     "IB Mathematics: Analysis and Approaches HL": {
@@ -12447,6 +12786,12 @@
       "reviewed_at": "2026-10-18T17:37:29.85451+00:00",
       "unified_title": "IB Philosophy HL"
     },
+    "IB Physics": {
+      "issuing_agency": "International Baccalaureate Organization (IBO)",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "IB Physics HL"
+    },
     "IB Physics (HL)": {
       "issuing_agency": "International Baccalaureate Organization (IBO)",
       "reviewed_by": "cer-procedure-classifier@bot",
@@ -12470,6 +12815,12 @@
       "reviewed_by": "cer-procedure-classifier@bot",
       "reviewed_at": "2026-10-18T17:37:29.85451+00:00",
       "unified_title": "IB Physics HL"
+    },
+    "IB Psychology": {
+      "issuing_agency": "International Baccalaureate Organization (IBO)",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "IB Psychology HL"
     },
     "IB Psychology (HL)": {
       "issuing_agency": "International Baccalaureate Organization (IBO)",
@@ -12501,10 +12852,22 @@
       "reviewed_at": "2026-10-18T17:37:29.85451+00:00",
       "unified_title": "IB Social and Cultural Anthropology HL"
     },
+    "IB Theater": {
+      "issuing_agency": "International Baccalaureate Organization (IBO)",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "IB Theatre HL"
+    },
     "IB Theater HL": {
       "issuing_agency": "International Baccalaureate Organization (IBO)",
       "reviewed_by": "cer-procedure-classifier@bot",
       "reviewed_at": "2026-10-18T17:37:29.85451+00:00",
+      "unified_title": "IB Theatre HL"
+    },
+    "IB Theatre": {
+      "issuing_agency": "International Baccalaureate Organization (IBO)",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
       "unified_title": "IB Theatre HL"
     },
     "IB Theatre (HL)": {
@@ -13587,6 +13950,11 @@
       "reviewed_by": "cer-procedure-classifier@bot",
       "reviewed_at": "2026-10-31T14:01:01.108182+00:00",
       "unified_title": "Intermediate Arc Welding"
+    },
+    "Intermediate Auto MLR I & Advanced Auto MLR II (Formerly Auto MLR I & II) - Santa Ana High School": {
+      "unified_title": "Automotive Maintenance and Light Repair",
+      "reviewed_by": "exhibits-production-s776@bot",
+      "reviewed_at": "2026-12-05T03:44:43.337173+00:00"
     },
     "Intermediate Automotive Collision Repair I - Credit by Exam (ACRP 4C )": {
       "issuing_agency": "California Community Colleges",
@@ -16418,6 +16786,12 @@
       "reviewed_by": "map@rccd.edu",
       "reviewed_at": "2026-06-03T17:12:43.443936+00:00"
     },
+    "Pediatric Advanced Life Support (PALS)": {
+      "issuing_agency": "American Heart Association (AHA)",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "Pediatric Advanced Life Support (PALS)"
+    },
     "Pediatric Nursing - Credit by Exam (NURS 234 )": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "cer-procedure-classifier@bot",
@@ -18161,6 +18535,12 @@
       "reviewed_by": "cer-procedure-classifier@bot",
       "reviewed_at": "2026-11-11T15:43:03.87628+00:00",
       "unified_title": "Fire Inspector 2B"
+    },
+    "State Firefighter 2 Certificate": {
+      "issuing_agency": "California State Fire Training (SFT)",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
+      "unified_title": "Firefighter 2"
     },
     "State or County EMT Certification": {
       "issuing_agency": "California Emergency Medical Services Authority (EMSA)",

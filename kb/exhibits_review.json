@@ -1,28 +1,23 @@
 {
  "schema": 1,
  "_about": "The Exhibits tab's Review queue (kb/_build_exhibits_review.py): one record per title the CER procedures held, with its proposed canonical title and where that came from, its exhibits, where it is articulated and who could adopt it. Students per title are a reviewer-only read (exhibit_title_students).",
- "written_at": "2026-12-05T22:24:44Z",
+ "written_at": "2026-12-06T06:23:46Z",
  "sources": {
   "procedures_run": "2026-12-05T22:24:38Z",
-  "suggestions": "2026-12-04T20:56:37Z",
-  "statewide": "2026-12-05T03:22:25",
-  "audit": "2026-12-05T03:29:18+00:00",
+  "suggestions": "2026-12-06T06:23:38Z",
+  "statewide": "2026-12-06T06:17:22",
+  "audit": "2026-12-06T06:23:18+00:00",
   "assignments": {
    "read": "live",
-   "at": "2026-12-05T22:24:42Z",
-   "decided": [
-    "Adult and Pediatric First Aid/CPR/AED Certificate",
-    "Hazardous Waste & Emergency Response",
-    "Health & Wellness Military",
-    "Intermediate Auto MLR I & Advanced Auto MLR II (Formerly Auto MLR I & II) - Santa Ana High School"
-   ]
+   "at": "2026-12-06T06:23:42Z",
+   "decided": []
   }
  },
  "tiles": {
   "names": {
-   "n": 6272,
+   "n": 6336,
    "of": 6350,
-   "waiting": 78
+   "waiting": 14
   },
   "aligned": {
    "n": 3,
@@ -192,6 +187,7 @@
   "California Department of Corrections and Rehabilitation / Commission on Correctional Peace Officer Standards and Training (CDCR/CPOST)",
   "California Department of Forestry and Fire Protection (CAL FIRE)",
   "California Department of Industrial Relations (DIR)",
+  "California Department of Insurance (CDI)",
   "California Department of Motor Vehicles (DMV)",
   "California Department of Pesticide Regulation (DPR)",
   "California Department of Public Health (CDPH)",
@@ -264,6 +260,7 @@
   "Festo",
   "Fiber Optics Association (FOA)",
   "Field Ironworkers Local 416",
+  "Financial Industry Regulatory Authority (FINRA)",
   "Fontana Adult School",
   "Fontana High",
   "Fontana High School",
@@ -494,7 +491,7 @@
   "Villa Park High School"
  ],
  "no_cr": {
-  "of": 3083,
+  "of": 3026,
   "owners_read": "2026-10-26T23:35Z",
   "rows": [
    {
@@ -927,12 +924,12 @@
   {"raw": "Credit by Exam-- CFPL ABT 134", "step": "Wording check", "why": "the classifier's title has a course code left in", "colleges": [0], "title": "Environment Effects on Food Borne Pathogens", "issuer": "California Community Colleges", "from": "the local course title (Hartnell College ABT 134)", "proposal_source": "course", "ids": ["MAPCXI-CBEC5-1-001"], "art": [0], "could": [], "basis": "", "same": false, "credit_recs": [["ABT 134", "1.5 hours in Environment Effects on Food Borne Pathogens"]], "local_courses": [[0, "ABT 134", "Environment Effects on Food Borne Pathogens", 1.5, "CCC000521265", "1.5 hours in Environment Effects on Food Borne Pathogens", "Potential environmental sources and transport mechanisms of food borne pathogens. Students will learn how to make informed decisions about the potential effects of local site conditions on food safety. Covers the role of site conditions in pathogen transport such as: livestock proximity, wildlife behavior and habitat, rainfall and irrigation runoff, soil…"]], "subject": "Agriculture", "subject_course": 0, "confidence": 0.45, "alternates": ["Agricultural Business and Technology (ABT 134)"]},
   {"raw": "FINRA Series 63 – Uniform Securities State Law Examination", "step": "Proposed", "why": "the classifier is unsure (0.75)", "colleges": [2], "title": "Series 63: Uniform Securities Agent State Law Examination", "issuer": "North American Securities Administrators Association (NASAA)", "from": "the classifier", "proposal_source": "classifier", "ids": ["MAPICS-FS6–1-1-001"], "art": [2], "could": [], "basis": "", "same": false, "credit_recs": [["CPL 1", "1 hour in Elective Course Credits"]], "confidence": 0.75, "needs_official_name": true},
   {"raw": "GD&T Measurement Machine Technology", "step": "Proposed", "why": "the classifier is unsure (0.80)", "colleges": [4], "title": "GD&T Measurement Machine Technology", "issuer": "California Community Colleges", "from": "the classifier", "proposal_source": "classifier", "ids": ["MAPCXS-GMMT-1-001"], "art": [4], "could": [], "basis": "", "same": false, "credit_recs": [["Machine Technology (MACH) 110", "4 hours in Geometric Dimensioning and Tolerancing (GD&T) Measurement"]], "local_courses": [[4, "Machine Technology (MACH) 110", "Geometric Dimensioning and Tolerancing (GD&T) Measurement", 4, "CCC000536120", "4 hours in Geometric Dimensioning and Tolerancing (GD&T) Measurement", "Students will learn Geometric Dimensioning and Tolerancing (GD&T) symbols and interpretation, and their related application and inspection. Students will also learn practical precision measurement and instrument selection. This course helps students prepare for the GD&T Technologist certification exam. Students will use a Coordinate Measurement Machine for…"]], "subject": "Drafting/CADD", "subject_course": 0, "confidence": 0.8},
-  {"raw": "Hyundai Express Technician", "step": "Proposed", "why": "the classifier is unsure (0.75)", "colleges": [2], "title": "Hyundai Express Technician", "issuer": "Hyundai Motor America", "from": "the classifier", "proposal_source": "classifier", "ids": ["MAPICI-HET-1-001"], "art": [2], "could": [], "basis": "", "same": false, "credit_recs": [["A S T 002", "5 hours in Suspension Brakes and Power Systems"], ["A S T 005", "3 hours in Standard Transmissions, Clutches, Drive Lines & Differentials"]], "confidence": 0.75, "needs_official_name": true},
+  {"raw": "Hyundai Express Technician", "step": "Proposed", "why": "the classifier is unsure (0.75)", "colleges": [2], "title": "Hyundai Express Technician", "issuer": "Hyundai Motor America", "from": "the classifier", "proposal_source": "classifier", "ids": ["MAPICI-HET-1-001"], "art": [2], "could": [], "basis": "", "same": false, "credit_recs": [["A S T 005", "3 hours in Standard Transmissions, Clutches, Drive Lines & Differentials"], ["A S T 002", "5 hours in Suspension Brakes and Power Systems"]], "confidence": 0.75, "needs_official_name": true},
   {"raw": "Industry Training Evidence for ENGR 50", "step": "Wording check", "why": "the classifier's title has a course code left in", "colleges": [1], "title": "Engineering (ENGR 50)", "issuer": "California Community Colleges", "from": "the classifier", "proposal_source": "classifier", "ids": ["MAPICI-ITEF16-1-001"], "art": [1], "could": [], "basis": "", "same": false, "credit_recs": [["ENGR 50", "3 units in ENGR 50 Introduction to Electronic Systems and Measurements"]], "local_courses": [[1, "ENGR 50", "Introduction to Electronic Systems and Measurements", 3, "CCC000658274", "3 units in ENGR 50 Introduction to Electronic Systems and Measurements", "Introduction to electrical and electronic systems and circuits. Overview of digital and analog electronics, semiconductor devices and software tools. Direct current and alternating current circuit analysis including Ohm's law and Kirchhoff's laws. Measurement and characterization of electronic systems, data collection, and reporting results. Comparing…"]], "subject": "Engineering", "subject_course": 0, "confidence": 0.45},
   {"raw": "Industry Training Evidence for VWT 45", "step": "Wording check", "why": "the classifier's title has a course code left in", "colleges": [1], "title": "Viticulture and Winery Technology (VWT 45)", "issuer": "California Community Colleges", "from": "the classifier", "proposal_source": "classifier", "ids": ["MAPICI-ITEF15-1-001"], "art": [1], "could": [], "basis": "", "same": false, "credit_recs": [["VWT 45", "3 units in VWT 45 Food and Wine Pairing"]], "local_courses": [[1, "VWT 45", "Food and Wine Pairing", 2, "CCC000348178", "3 units in VWT 45 Food and Wine Pairing", "This course is an introduction to the art and science of food and wine pairing. Through lectures and formal tastings, students are instructed in the use of a sensory analysis model to identify components in food and wine that complement or contrast when initiating pairings. Students will participate in comprehensive palate exercises in which regional food…"]], "subject": "Culinary Arts/Food Technology", "subject_course": 0, "confidence": 0.4},
-  {"raw": "KIA University Certification Service Technician Maintenance", "step": "Proposed", "why": "the classifier is unsure (0.70)", "colleges": [2], "title": "Kia Service Technician: Maintenance", "issuer": "Kia America", "from": "the classifier", "proposal_source": "classifier", "ids": ["MAPICI-KUCS-1-001"], "art": [2], "could": [], "basis": "", "same": false, "credit_recs": [["A S T 002", "5 hours in Suspension Brakes and Power Systems"], ["A S T 005", "3 hours in Standard Transmissions, Clutches, Drive Lines & Differentials"]], "confidence": 0.7, "needs_official_name": true},
+  {"raw": "KIA University Certification Service Technician Maintenance", "step": "Proposed", "why": "the classifier is unsure (0.70)", "colleges": [2], "title": "Kia Service Technician: Maintenance", "issuer": "Kia America", "from": "the classifier", "proposal_source": "classifier", "ids": ["MAPICI-KUCS-1-001"], "art": [2], "could": [], "basis": "", "same": false, "credit_recs": [["A S T 005", "3 hours in Standard Transmissions, Clutches, Drive Lines & Differentials"], ["A S T 002", "5 hours in Suspension Brakes and Power Systems"]], "confidence": 0.7, "needs_official_name": true},
   {"raw": "Linux Operating System and Apache Web Server - CompTIA", "step": "Proposed", "why": "the classifier is unsure (0.72)", "colleges": [6], "title": "CompTIA Linux+", "issuer": "CompTIA", "from": "the statewide exhibit in use (5 local titles, at 17 colleges)", "proposal_source": "in_use_statewide", "ids": ["MAPICI-LOSA-1-001"], "art": [6], "could": [5], "basis": "M-ID ITIS M1529", "same": true, "courses_key": "ITIS M1529", "credit_recs": [["CIS 109", "6 hours in LINUX OPERATING SYSTEM AND APACHE WEB SERVER"]], "local_courses": [[6, "CIS 109", "LINUX OPERATING SYSTEM AND APACHE WEB SERVER", 6, "CCC000143122", "6 hours in LINUX OPERATING SYSTEM AND APACHE WEB SERVER", ""]], "subject": "Computer Information Systems", "subject_course": 0, "confidence": 0.72, "in_use": {"title": "CompTIA Linux+", "locals": 5, "adopted": 17}, "name_source": {"url": "", "level": "partial"}, "course_title_set_aside": {"title": "Linux Operating System and Apache Web Server", "basis": "M-ID ITIS M1529", "why": "industry certification, not credit by exam"}, "aligned_id": "ITIS M1529", "course": "CIS 109", "course_college": "Southwestern College", "under": ["CompTIA LiNUX+", "CompTIA Linux+", "COMPTIA LINUX+", "COMPTIA LINUX+ ", "CompTIA Linux+ Certification"], "under_count": 5, "exists": true},
-  {"raw": "OSHA Hazardous Waste Operations 40-hour", "step": "Proposed", "why": "the classifier is unsure (0.82)", "colleges": [6], "title": "Hazardous Waste Operations and Emergency Response (HAZWOPER)", "issuer": "U.S. Occupational Safety and Health Administration (OSHA)", "from": "the classifier", "proposal_source": "classifier", "ids": ["MAPICI-OHWO-1-001"], "art": [6], "could": [], "basis": "", "same": false, "credit_recs": [["EHMT 230", "4 hours in Safety and Emergency Response"]], "local_courses": [[6, "EHMT 230", "Safety and Emergency Response", 4, "CCC000282874", "4 hours in Safety and Emergency Response", "Emphasizes occupational health and safety “General Site Workers” requirements in accordance with California and Federal Regulations. Covers topics in hazardous waste emergency response and handling, site assessment and mitigation, site safety plans, respiratory protection and fit testing, sampling procedures, hazardous materials identification, hazard…"]], "subject": "Environmental Technologies", "subject_course": 0, "confidence": 0.82, "under": ["HAZWOPER"], "under_count": 1, "exists": true},
+  {"raw": "OSHA Hazardous Waste Operations 40-hour", "step": "Proposed", "why": "the classifier is unsure (0.82)", "colleges": [6], "title": "Hazardous Waste Operations and Emergency Response (HAZWOPER)", "issuer": "U.S. Occupational Safety and Health Administration (OSHA)", "from": "the classifier", "proposal_source": "classifier", "ids": ["MAPICI-OHWO-1-001"], "art": [6], "could": [], "basis": "", "same": false, "credit_recs": [["EHMT 230", "4 hours in Safety and Emergency Response"]], "local_courses": [[6, "EHMT 230", "Safety and Emergency Response", 4, "CCC000282874", "4 hours in Safety and Emergency Response", "Emphasizes occupational health and safety “General Site Workers” requirements in accordance with California and Federal Regulations. Covers topics in hazardous waste emergency response and handling, site assessment and mitigation, site safety plans, respiratory protection and fit testing, sampling procedures, hazardous materials identification, hazard…"]], "subject": "Environmental Technologies", "subject_course": 0, "confidence": 0.82, "under": ["Hazardous Waste & Emergency Response", "HAZWOPER"], "under_count": 2, "exists": true},
   {"raw": "WST 235 Advanced Water Treatment Operator - CA-NV American Waterworks Association Advanced Water Treatment Operator Grade III Level Certification", "step": "Proposed", "why": "the classifier is unsure (0.80)", "colleges": [3], "title": "Water Treatment Operator Grade 3 Advanced", "issuer": "California-Nevada Section, American Water Works Association (CA-NV AWWA)", "from": "the classifier", "proposal_source": "classifier", "ids": ["MAPICA-W2AW-1-001"], "art": [3], "could": [], "basis": "", "same": false, "credit_recs": [["WST 235", "3 hours in Advanced Water Treatment Operator"]], "confidence": 0.8, "needs_official_name": true}
  ]
 }

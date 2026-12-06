@@ -1,4 +1,4 @@
-{"schema":1,"college":"Moreno Valley College","slug":"moreno_valley","basis":"live","census_at":"2026-12-05 23:31Z","correction_rules":true,"programs":[
+{"schema":1,"college":"Moreno Valley College","slug":"moreno_valley","basis":"live","census_at":"2026-12-06 06:34Z","correction_rules":true,"programs":[
 {"cn":"30139","title":"Dental Hygiene","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"38874","title":"Administration of Justice/Law Enforcement Basic Peace Officer Modular Academy","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"37431","title":"Fire Service Leadership","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null}
