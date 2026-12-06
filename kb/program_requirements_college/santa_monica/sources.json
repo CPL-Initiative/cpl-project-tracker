@@ -2317,7 +2317,8 @@
    "text_sha": "c1be460975e60d1f"
   },
   "listed": 20,
-  "text_chars": 16000
+  "text_chars": 16000,
+  "text_truncated": true
  },
  {
   "control_number": "19701",
@@ -3420,7 +3421,8 @@
    "text_sha": "e10d38257f3dfd37"
   },
   "listed": 27,
-  "text_chars": 5619
+  "text_chars": 5619,
+  "text_truncated": false
  },
  {
   "control_number": "22828",

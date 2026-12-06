@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 256,
  "with_closed_list": 240,
- "started": "2026-11-21T08:29:39Z",
+ "started": "2026-12-06T09:19:07Z",
  "procedure_step": {
   "start": "https://catalog.smc.edu/current/index.php",
   "follow": "Download the Full Catalog",
@@ -2796,19 +2796,6 @@
     "opens": "[page 172] Guitar, Certificate of Achievement The Guitar Certificate of Achievement can be awarded to students who complete 8 units of guitar classes and 4 units of collaborative performance on guitar. Up to 4 units of a"
    },
    {
-    "control_number": "45012",
-    "pages": [
-     99,
-     100
-    ],
-    "named": true,
-    "code": null,
-    "cn_printed": false,
-    "titled": true,
-    "coverage": 0.923,
-    "opens": "[page 99] dynamic sector. The stackable Biotechnology Certificate and AS Degree Program focusing on cell science and immunological testing will align academic offerings with industry needs and students will be trained in"
-   },
-   {
     "control_number": "45132",
     "pages": [
      106
@@ -3141,9 +3128,9 @@
    }
   ],
   "page_checks": {
-   "read": 8,
+   "read": 9,
    "own_page": 2,
-   "no_own_page": 6,
+   "no_own_page": 7,
    "not_printed": 0
   },
   "unproven": []
@@ -3151,12 +3138,12 @@
  "loads": 2,
  "pages_listed": 1,
  "pages_answered": 1,
- "seconds": 286.5,
- "found": 231,
+ "seconds": 381.5,
+ "found": 230,
  "by_method": {
   "no_closed_list": 16,
-  "not_found": 9,
-  "pdf_pages": 231
+  "not_found": 10,
+  "pdf_pages": 230
  },
  "shared_pages": {
   "https://catalog.smc.edu/current/catalog.pdf#page=101": [
@@ -3594,99 +3581,42 @@
     "page_checks": true
    },
    "status": "Active"
+  },
+  {
+   "control_number": "45012",
+   "title": "Biotechnology",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "why": "rule A: no page prints the program's title with its award",
+    "rule": "A",
+    "refused_b": 0,
+    "plain_named": true,
+    "page_checks": true
+   },
+   "status": "Active"
   }
  ],
  "page_claimed": [],
  "page_challenged": [],
  "coverage_bands": {
   "0.5-0.8": 8,
-  "0.8-1.0": 23,
+  "0.8-1.0": 22,
   "1.0": 200
  },
  "would_extract": {
   "against": "kb/program_requirements_college/santa_monica",
-  "kept": 215,
+  "kept": 226,
   "kept_moved": 0,
-  "programs": 14,
+  "programs": 2,
   "list": [
-   {
-    "control_number": "03256",
-    "title": "Accounting",
-    "award": "A.S. Degree",
-    "url": "https://catalog.smc.edu/current/catalog.pdf#page=82",
-    "coverage": 1.0,
-    "was_url": "https://catalog.smc.edu/current/catalog.pdf#page=83",
-    "was_coverage": 0.885,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "03272",
-    "title": "Music",
-    "award": "A.A. Degree",
-    "url": "https://catalog.smc.edu/current/catalog.pdf#page=171",
-    "coverage": 1.0,
-    "was_url": "https://catalog.smc.edu/current/catalog.pdf#page=172",
-    "was_coverage": 0.707,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "03274",
-    "title": "Dance",
-    "award": "A.A. Degree",
-    "url": "https://catalog.smc.edu/current/catalog.pdf#page=123",
-    "coverage": 0.981,
-    "was_url": "https://catalog.smc.edu/current/catalog.pdf#page=124",
-    "was_coverage": 0.963,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "08970",
-    "title": "Computer Programming",
-    "award": "A.S. Degree",
-    "url": "https://catalog.smc.edu/current/catalog.pdf#page=115",
-    "coverage": 1.0,
-    "was_url": "https://catalog.smc.edu/current/catalog.pdf#page=116",
-    "was_coverage": 1.0,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "19299",
-    "title": "Ethnic Studies",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://catalog.smc.edu/current/catalog.pdf#page=142",
-    "coverage": 1.0,
-    "was_url": "https://catalog.smc.edu/current/catalog.pdf#page=143",
-    "was_coverage": 0.958,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "19300",
-    "title": "Ethnic Studies",
-    "award": "A.A. Degree",
-    "url": "https://catalog.smc.edu/current/catalog.pdf#page=142",
-    "coverage": 1.0,
-    "was_url": "https://catalog.smc.edu/current/catalog.pdf#page=143",
-    "was_coverage": 0.958,
-    "was_method": "pdf_pages"
-   },
    {
     "control_number": "19605",
     "title": "Logistics and Supply Chain Management",
     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
     "url": "https://catalog.smc.edu/current/catalog.pdf#page=102",
     "coverage": 0.95,
-    "was_url": "https://catalog.smc.edu/current/catalog.pdf#page=105",
-    "was_coverage": 0.7,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "21007",
-    "title": "Computer Programming",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://catalog.smc.edu/current/catalog.pdf#page=115",
-    "coverage": 1.0,
-    "was_url": "https://catalog.smc.edu/current/catalog.pdf#page=116",
-    "was_coverage": 1.0,
+    "was_url": "https://catalog.smc.edu/current/catalog.pdf#page=102",
+    "was_coverage": 0.95,
     "was_method": "pdf_pages"
    },
    {
@@ -3695,58 +3625,8 @@
     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
     "url": "https://catalog.smc.edu/current/catalog.pdf#page=122",
     "coverage": 0.593,
-    "was_url": "https://catalog.smc.edu/current/catalog.pdf#page=121",
-    "was_coverage": 1.0,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "30899",
-    "title": "Public Policy",
-    "award": "A.A. Degree",
-    "url": "https://catalog.smc.edu/current/catalog.pdf#page=188",
-    "coverage": 1.0,
-    "was_url": "https://catalog.smc.edu/current/catalog.pdf#page=189",
-    "was_coverage": 0.985,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "31231",
-    "title": "Global Studies",
-    "award": "A.A. Degree",
-    "url": "https://catalog.smc.edu/current/catalog.pdf#page=151",
-    "coverage": 1.0,
-    "was_url": "https://catalog.smc.edu/current/catalog.pdf#page=152",
-    "was_coverage": 0.843,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "39651",
-    "title": "Business Information Worker 2",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://catalog.smc.edu/current/catalog.pdf#page=111",
-    "coverage": 1.0,
-    "was_url": "https://catalog.smc.edu/current/catalog.pdf#page=112",
-    "was_coverage": 0.75,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "45012",
-    "title": "Biotechnology",
-    "award": "A.S. Degree",
-    "url": "https://catalog.smc.edu/current/catalog.pdf#page=99",
-    "coverage": 0.923,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "45928",
-    "title": "English",
-    "award": "A.A- T Degree",
-    "url": "https://catalog.smc.edu/current/catalog.pdf#page=136",
-    "coverage": 0.976,
-    "was_url": "https://catalog.smc.edu/current/catalog.pdf#page=137",
-    "was_coverage": 0.786,
+    "was_url": "https://catalog.smc.edu/current/catalog.pdf#page=122",
+    "was_coverage": 0.593,
     "was_method": "pdf_pages"
    }
   ],
@@ -3771,6 +3651,11 @@
    }
   ],
   "held_opens_on_list": [],
+  "only": [
+   "19605",
+   "21026"
+  ],
+  "not_named": [],
   "refused_passing": [],
   "forced_unbound": []
  },
@@ -4591,10 +4476,6 @@
    "sha256": "eae8cd6d745a2e2bec97ef0295a324daac748a147328b2ee517986e3db43fcc2",
    "url": "https://catalog.smc.edu/current/catalog.pdf#page=172"
   },
-  "45012": {
-   "sha256": "f0ae61d34549fb549bb18b3be01fa32c3b14d5d4813c49a16d67e94071ba0dbe",
-   "url": "https://catalog.smc.edu/current/catalog.pdf#page=99"
-  },
   "45132": {
    "sha256": "402c6b54c19ef25aae2c2b867cd68c188c45d9ac93a1ccf966c75c74ecc4dba4",
    "url": "https://catalog.smc.edu/current/catalog.pdf#page=106"
@@ -4700,5 +4581,10 @@
    "url": "https://catalog.smc.edu/current/catalog.pdf#page=190"
   }
  },
- "run": "44885033145"
+ "staged_from": {
+  "run": "47632336668",
+  "proof": "text sha256 of 230 programs",
+  "pages_loaded": 0
+ },
+ "run": "47633705206"
 }
