@@ -500,3 +500,76 @@ feed, lessons.
 left in flight.
 
 Mode: single (0 programs due, 0 found pages, 0 outline hosts due, 1 filed read loaded, 25 hunt rows due, 0 open PRs). Serving model: not measured: no get_session; configured: Fable 5.2, medium. Cost: ~$9 + $0 paid reads; 08:12-08:50 UTC. Collected: 2,086/0 rows; outline rows 2,086. Substantive PRs merged: 1 (#4243). Waiting on COBIx: this subsection's PR. Hunt rows added: 1 (2 rewritten).
+
+### The 09:12Z firing (S776n, 2026-12-06)
+
+The start found no open PR, `main` green, today's dashboard run good (47616895927) and the queue lock released by
+the 08:12Z firing. This firing took the lock under the name `S777n 2026-12-06T09:12Z` (typed before the handoff was
+read, as at 08:12Z; the run is S776n) and released it at the end.
+
+**Mode: one session.** Work due at the start: 0 programs due for a read or reread that the lane names without a
+reader change, 0 found pages, the lookup's colleges not counted, 0 outline hosts due (tonight's one full read and
+one preparation run are done), 25 hunt rows at or past their recheck date and the filed-not-live row due tomorrow,
+0 open PRs. No two lanes had 25 programs due.
+
+**49 filed program records are live: `program_requirement_records` 19,267 to 19,316** (Sam's yes of 2026-12-02,
+handoff 764 item 3d). The add-only loader the 08:12Z section calls "not built" exists: the one-college workflow's own
+`step=load` inserts a record with no live row and never touches a row already there. The gates that once held these
+records were lifted on 2026-11-28 and no load ran after. This firing listed seven colleges by control number against
+live (108 record files with no live row; the live lists were checked by count and sum) and ran `load_rows` on
+`main` for each: it posts 85 and leaves out 23. Four loads on `claude/s776n-filed-not-live-load`, each receipt equal
+to its dry run:
+
+| College | Run | Inserted | Kept | Left out by the loader | Confidence, live |
+|---|---|---|---|---|---|
+| Crafton Hills | 47632637561 | 26 | 76 | 0 | 35 to 60 |
+| Long Beach City | 47632643053 | 13 | 349 | 6 | 9 to 10 |
+| Cosumnes River | 47632648496 | 9 | 208 | 0 | 10 |
+| MiraCosta | 47632653902 | 1 | 129 | 7 | 9 |
+
+The live read (09:22Z) shows all 49 with `checked` false; no person's save was touched. Undo: the rollback line of
+each receipt. The companion receipt `kb/receipts/program_requirement_records_filed_not_live_s776n_2026-12-06.json`
+carries the live read and every control number by class. **One thing for Sam's eye:** his yes says Active programs,
+and the college-wide load takes no status filter. By the state's status the 49 are 30 Active, 17 Active - Teachout
+Only and 2 Approved (Long Beach City 46290, MiraCosta 05130). The table already holds teachout programs; the 19 are
+named in the receipts and leave with one line each if he wants Active alone.
+
+**Still filed and not live at the seven colleges:** College of the Desert 28 (23 Active, 5 Approved) and Los Angeles
+Valley 8 (3 Active, 5 teachout) would post, and none is in its college's newest capture. Desert sits behind its
+robots hold, so this firing did not load its October records. The 23 the loader leaves out as *places none of its
+listed courses (another program's page)* are Saddleback 10, MiraCosta 7 and Long Beach City 6. The one opened looks
+like a wrong page: Saddleback 04054 *Retailing and Selling* is filed from `pgrm_bus_comm_skills_ca`. Item 3d says
+those load anyway; the loader's rule refuses them and that list is Sam's, so they have their own row. The other 43
+colleges (81 by count at 08:23Z) are not yet listed by control number: **the next firing** lists them the same way
+(one live `string_agg` of control numbers a college, a local `load_rows`), then dispatches `step=load` for each
+college whose dry run posts new rows, on one branch from `main`.
+
+**Two free captures are running, left behind on purpose** (`d-orphan-run-is-not-a-live-session-s768n`):
+Santa Monica College, run 47632336668 on `claude/s776n-capture-santamonica` (the Dec 2 read timed out on the catalog
+PDF), and Saddleback College, run 47632338349 on `claude/s776n-finder-saddleback` (its last capture took about two
+hours). Both are `extract=0`: no model call. **For the next firing:** read each filed account; Santa Monica's whole
+read goes to the priced extraction under the $40 estimate, and Saddleback's goes to the paid read of 38813 (estimate
+$0.10) and its load.
+
+**Not reached this firing** (each keeps its hunt row and its date): the 23 other hunt rows at or past their recheck
+date, the lookup-takes-the-pin PR (recheck 2026-12-08), why the due list reads 0 programs with 2,342 gaps, the
+census's `next_wave`, rereads by district, COR wave 1's receipts-only PR and wave 2, steps 6 to 10, and items 1b and
+3 to 7 above.
+
+| Hunt row | What changed | Owner | Recheck |
+|---|---|---|---|
+| `hunt-programs-job4-item2-filed-not-live` (rewritten) | 49 loaded at four colleges; 36 listed at Desert and Los Angeles Valley and about 81 at 43 colleges remain | The CPL queue (nightly) | 2026-12-07 |
+| `hunt-programs-filed-not-live-places-none` (added) | 23 records the loader's places-none rule leaves out; Saddleback 04054 looks like a wrong page | Sky (Programs) | 2026-12-10 |
+| `hunt-programs-santa-monica-pdf` (rewritten) | Free capture 47632336668 started from a runner | The CPL queue (nightly) | 2026-12-07 |
+| `hunt-programs-unlanded-saddleback` (rewritten) | Fresh free capture 47632338349 started | The CPL queue (nightly) | 2026-12-07 |
+
+**Counts (live, 09:22Z):** `program_requirement_records` 19,316 (up 49); `course_outcomes` 100,173 (not moved).
+
+**Light checkpoint.** Done: the docs lint, this subsection, two `cpl_memory` rows (`m-collection-s776n-7`,
+`p-step-load-is-the-add-only-loader-s776n`), the hunt rows, the vault note. Skipped: lane files (the load's state is
+in the hunt rows and memory, and the harvest lane is over its size), INDEX, the To-Do feed, lessons.
+
+**Let go.** This firing held no PR subscription, check-in or artifact watch. The queue lock is released. Runs
+47632336668 (Santa Monica) and 47632338349 (Saddleback) are left running for the next firing.
+
+Mode: single (0 programs due, 0 found pages, 0 outline hosts due, 49 filed records loaded, 2 free captures started, 25 hunt rows due, 0 open PRs). Serving model: not measured: no get_session; configured: Fable 5.2, medium. Cost: ~$10 + $0 paid reads; 09:12-09:50 UTC. Collected: 49/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: this subsection's PR (the four receipts ride on it). Hunt rows added: 1 (3 rewritten).
