@@ -12,6 +12,7 @@ import hashlib
 import importlib.util
 import json
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -239,7 +240,9 @@ def _():
     assert row["recheck_on"] == "2026-12-09" and row["owner"].startswith("Courses"), row
     assert row["frees"]["n"] > 0, "a reworded row keeps its derived count"
     wait = keys["hunt-courses-mid-compare-mtsac"]
-    assert wait["frees"] == {"n": 6, "what": "M-IDs"} and wait["recheck_on"] == "2026-12-09"
+    # The wait's recheck date moves each time a firing rechecks it (2026-12-09, then 2026-12-07 with #4243), so the
+    # check reads that it is a date, never which one: a pinned date turned main red on 2026-12-06.
+    assert wait["frees"] == {"n": 6, "what": "M-IDs"} and re.fullmatch(r"\d{4}-\d{2}-\d{2}", wait["recheck_on"])
     assert "hunt-courses-mtsac-slo-fetch" not in keys, "a rewording seed is no row of its own"
     routes = json.load(open(os.path.join(ROOT, "kb", "cor_routes.json")))
     note = [c for g in routes["groups"] for c in g.get("colleges") or [] if c["college"] == "Mt. San Antonio College"]
