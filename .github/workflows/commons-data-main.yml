@@ -36,13 +36,44 @@ name: Commons data on main
 # PRs build it and never commit it: js-tests.yml rebuilds it in the runner before the tests that read it, and its
 # gate fails a pull request that changes either path; scripts/check_generated.sh reports it as a notice and fails a
 # branch that commits it. tests/commons_data_main_built_test.py pins all of it.
+#
+# EVERY COMMONS FILE, EVERY DAY (COBIx's seven-PR note, item 1, 2026-12-06). The Commons cards read more committed files
+# than the four above, and a push made with the built-in token starts nothing, so the Daily CPL Dashboard's, the CER
+# procedures' and the MID outcomes compare's own commits left commons_data.json and priority_items.json behind until
+# the next merge. So the job also runs once a day (every day, weekends too: '37 13 * * *', 5:37 AM PST, after the
+# dashboard's last rung at 12:17 and clear of every other writer's cron) and when any of those three completes on
+# main. rebuild() runs every committed-file builder the cards read, in the order the daily build runs them:
+#   kb/_build_local_subject_titles.py and kb/_held_subject_codes.py (the Subjects card, --if-changed, first: the hunt
+#     rows and the Commons status read them);
+#   kb/_build_exhibits_review.py --live (the Exhibits review files, read with the anon key the tab uses, as
+#     cer-procedures.yml does; exit 3 is its own refusal of a stale overlay), then
+#     kb/_build_it_ai_credential_catalog.py (the industry credential catalog, which carries the issuer-published skills
+#     in kb/reference/industry_credential_skills.json into the Credentials card through kb/status/commons.json; the
+#     credential watch agent harvests that file and no builder writes it), kb/_build_exhibit_cert_links.py (it reads
+#     the catalog's ids, which renumber) and kb/_build_side_by_side.py (it reads both). A failure there warns and puts
+#     back all of that group's files, so main never carries a new review queue beside a stale side by side;
+#   the Commons data and the hunt rows (as before), then kb/_build_commons_status.py --if-changed
+#     (kb/status/commons.json, after the Commons data it reads; --out keeps kb/status/commons_history.json as
+#     committed, which the census and the daily stamp), and the Priority List last.
+# kb/reference/cid_pattern_folds.json stays off: its builder needs Sam's 2 MB ranked CSV (--csv, required), which is
+# not committed. The MAP dashboard scrape is never run or dispatched here.
+#
+# NO LOOP. This job's own commit is pushed with the built-in token, which starts no workflow, and none of the workflows
+# it listens to listens to it (pages.yml does, and starts nothing here). Its group queues (cancel-in-progress false),
+# and GitHub keeps one pending run, so a burst of completions builds the newest main once more. While the census, the
+# dashboard or the CER procedures is running on main, this job leaves the files to it and runs again when it
+# completes, so neither side's push meets a conflict on a file the other built.
 
 on:
   push:
     branches: [main]
+  # Every day, not weekdays only (COBIx, item 1).
+  schedule:
+    - cron: '37 13 * * *'
   workflow_run:
-    workflows: ["Harvest gap census"]
+    workflows: ["Harvest gap census", "Daily CPL Dashboard", "MID outcomes compare (read-only)", "CER procedures"]
     types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 concurrency:
@@ -51,7 +82,7 @@ concurrency:
 
 jobs:
   rebuild:
-    # main only: a push to main, a dispatch on main, or the end of a census run on main.
+    # main only: a push to main, the daily cron, a dispatch on main, or the end of a listened-to run on main.
     if: >-
       github.ref == 'refs/heads/main' &&
       (github.event_name != 'workflow_run' || github.event.workflow_run.head_branch == 'main')
@@ -62,7 +93,9 @@ jobs:
       actions: read
     steps:
       # main's newest tree, whatever push started the run. Everything but kb/receipts/ (1.6 GB of the tree), which
-      # the Commons builder never reads; the Collect hunt rows read the course-outcome load receipts (11 MB), so those come.
+      # the Commons builder never reads; the Collect hunt rows read the course-outcome load receipts (11 MB), the
+      # Commons status the credit-recommendation decision receipts, and the Subjects builders the two re-code receipts
+      # (kb/subject_decisions.py RECODED and RECODED_LATER), so those come.
       - uses: actions/checkout@v7
         with:
           ref: main
@@ -73,6 +106,9 @@ jobs:
             /*
             !/kb/receipts/*
             /kb/receipts/course_outcomes_*.json
+            /kb/receipts/cr_reference_decisions_*.json
+            /kb/receipts/minted_codes_s749.json
+            /kb/receipts/csr_subjects_audit_s776.json
 
       # The census builds these files on 3.12; the same version here keeps a plain rebuild byte for byte with it.
       - name: Set up Python
@@ -108,20 +144,48 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # True while a Harvest gap census run on main is filing: it builds these files itself and commits them.
+          # True while a Harvest gap census run on main is filing (it builds these files itself and commits them), or a
+          # Daily CPL Dashboard or CER procedures run on main is building files this job also builds. Each one's
+          # completion starts this workflow again.
           census_busy() {
-            local n
-            n=$(gh run list -R "$GITHUB_REPOSITORY" --workflow harvest-gap-census.yml --branch main --limit 20 \
-                  --json status -q '[.[] | select(.status != "completed")] | length' 2>/dev/null || echo 0)
-            if [ "${n:-0}" -gt 0 ]; then
-              echo "::notice::A Harvest gap census run on main is filing the Commons data; this workflow runs again when it completes."
-              return 0
-            fi
+            local wf n
+            for wf in harvest-gap-census.yml daily-dashboard.yml cer-procedures.yml; do
+              n=$(gh run list -R "$GITHUB_REPOSITORY" --workflow "$wf" --branch main --limit 20 \
+                    --json status -q '[.[] | select(.status != "completed")] | length' 2>/dev/null || echo 0)
+              if [ "${n:-0}" -gt 0 ]; then
+                echo "::notice::A $wf run on main is building the Commons files; this workflow runs again when it completes."
+                return 0
+              fi
+            done
             return 1
+          }
+          # The Exhibits group: the review files, the credential catalog, the cert links and the side by side that reads
+          # them. All or none: a failure puts every one back as main holds it.
+          EXHIBITS="kb/exhibits_review.json kb/exhibits_review_courses.json kb/exhibits_review_subjects.json kb/exhibits_adoption.json kb/it_ai_credential_catalog.json kb/reference/issuer_review_groups.json kb/exhibit_cert_links.json kb/exhibit_side_by_side.json kb/side_by_side.json"
+          exhibits() {
+            local rc=0
+            python3 kb/_build_exhibits_review.py --live --quiet || rc=$?
+            [ "$rc" = 0 ] || [ "$rc" = 3 ] || return 1
+            python3 kb/_build_it_ai_credential_catalog.py >/dev/null || return 1
+            python3 kb/_build_exhibit_cert_links.py >/dev/null || return 1
+            python3 kb/_build_side_by_side.py >/dev/null || return 1
           }
           # Rebuild and stage the two paths, then the Priority List from the data just built. True when main's files
           # are already current (written_at, generated_at and head aside: the builders leave an unmoved file alone).
           rebuild() {
+            # The Subjects card's two files first (daily_build.sh's order): the hunt rows and the Commons status read them.
+            python3 kb/_build_local_subject_titles.py --if-changed >/dev/null \
+              || { echo "::error::kb/_build_local_subject_titles.py failed"; exit 1; }
+            git add kb/status/local_subject_titles.json
+            python3 kb/_held_subject_codes.py --if-changed >/dev/null || { echo "::error::kb/_held_subject_codes.py failed"; exit 1; }
+            git add kb/status/held_subject_codes.json
+            # shellcheck disable=SC2086
+            if exhibits; then
+              git add $EXHIBITS
+            else
+              echo "::warning title=Exhibits files not rebuilt::the review queue, the credential catalog, the cert links or the side by side failed; all of them stay as main holds them."
+              git checkout -- $EXHIBITS 2>/dev/null || true
+            fi
             if ! python3 kb/_build_commons_data_status.py --check --quiet; then
               python3 kb/_build_commons_data_status.py --quiet || { echo "::error::kb/_build_commons_data_status.py failed"; exit 1; }
               git add kb/status/commons_data.json
@@ -132,6 +196,10 @@ jobs:
               python3 kb/_collect_hunts.py || { echo "::error::kb/_collect_hunts.py failed"; exit 1; }
               git add kb/status/collect_hunts.json
             fi
+            # The Commons status, from the data just built; --out leaves kb/status/commons_history.json as committed.
+            python3 kb/_build_commons_status.py --out kb/status/commons.json --if-changed --quiet \
+              || { echo "::error::kb/_build_commons_status.py failed"; exit 1; }
+            git add kb/status/commons.json
             node scripts/build_priority_items.js || { echo "::error::scripts/build_priority_items.js failed"; exit 1; }
             git add kb/status/priority_items.json
             git diff --cached --quiet
