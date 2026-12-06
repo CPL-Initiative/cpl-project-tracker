@@ -4687,5 +4687,26 @@
     "ccc_exhibits": 159,
     "ccc_collaborative": 69,
     "articulating_colleges": 103
+  },
+  {
+    "date": "2026-12-05",
+    "students": 61695,
+    "students_military": 33271,
+    "students_workforce": 28540,
+    "students_apprentice": 967,
+    "eligible_units": 295093,
+    "transcribed_units": 88941,
+    "savings_m": 422.0,
+    "year_impact_b": 1.7,
+    "active_colleges": 109,
+    "leading_colleges": 20,
+    "star_colleges": 78,
+    "credit_recs": 17796,
+    "common_titles": 2633,
+    "ccc_common_titles": 159,
+    "map_exhibits": 3026,
+    "ccc_exhibits": 159,
+    "ccc_collaborative": 69,
+    "articulating_colleges": 103
   }
 ]

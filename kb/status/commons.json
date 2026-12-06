@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-05T22:24:54Z",
+ "written_at": "2026-12-06T06:24:58Z",
  "rows": [
   {
    "key": "requirements",
@@ -90,9 +90,9 @@
    "status_file": "kb/status/exhibit.json",
    "pair": [
     {
-     "n": 3242,
+     "n": 3306,
      "of": 6350,
-     "words": "titles carry a review stamp, counting 78 titles MAP carries with no entry yet; 2,863 credentials, 2,515 of 3,269 records stamped",
+     "words": "titles carry a review stamp, counting 14 titles MAP carries with no entry yet; 2,868 credentials, 2,520 of 3,274 records stamped",
      "open": "#exhibits/list"
     }
    ],
@@ -152,23 +152,23 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2026-12-05T16:40:46Z",
+    "at": "2026-12-06T06:18:24Z",
     "every_hours": 24
    },
    "facts": {
-    "titles": 6272,
-    "backlog": 78,
-    "stamped": 3242,
+    "titles": 6336,
+    "backlog": 14,
+    "stamped": 3306,
     "person": 1582,
-    "cohort": 1660,
-    "credentials": 2863,
+    "cohort": 1724,
+    "credentials": 2868,
     "confirmed": 1582,
-    "records": 3269,
-    "records_stamped": 2515,
+    "records": 3274,
+    "records_stamped": 2520,
     "saved_at": "2026-12-05T16:40:46Z",
-    "fold_at": "2026-12-05T03:23:38Z",
+    "fold_at": "2026-12-06T06:18:24Z",
     "map_titles": 5534,
-    "unclassified": 78,
+    "unclassified": 14,
     "left_map": 816,
     "below_80": 1117,
     "below_60": 235,
@@ -263,7 +263,7 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-12-05T03:29:07+00:00",
+    "at": "2026-12-06T06:23:07+00:00",
     "every_hours": 24
    },
    "facts": {
@@ -474,7 +474,7 @@
    ],
    "machine": {
     "what": "the daily sync of the picks and the daily scan",
-    "at": "2026-12-05T03:23:34Z",
+    "at": "2026-12-06T06:18:22Z",
     "every_hours": 24
    },
    "facts": {
@@ -487,7 +487,7 @@
     "modal": 0,
     "shared": [],
     "missed_alignment": 0,
-    "scanned_at": "2026-12-05",
+    "scanned_at": "2026-12-06",
     "procedures_on": 6
    },
    "sources": [
@@ -806,8 +806,8 @@
     "title": "Program Requirements",
     "kind": "not_shrinking",
     "n": 2047,
-    "was": 1674,
-    "since": "2026-11-28",
+    "was": 1735,
+    "since": "2026-11-29",
     "words": "active programs whose record fails a check",
     "owner": "the college's reading procedure",
     "open": "#program-requirements/list/fail"
@@ -818,7 +818,7 @@
     "kind": "not_shrinking",
     "n": 5303,
     "was": 5303,
-    "since": "2026-11-28",
+    "since": "2026-11-29",
     "words": "common courses (cards) with a blank catalog description",
     "owner": "the colleges' COCI entries",
     "open": "#coci-lookup/list/nodesc"
@@ -833,23 +833,23 @@
     {
      "name": "classifier",
      "placed": 998,
-     "untouched": 914,
+     "untouched": 921,
      "kept": 4,
      "renamed": 54,
      "moved": 0,
      "by_procedure": 19,
-     "left": 7,
+     "left": 0,
      "looked": 58
     },
     {
      "name": "brand-family",
      "placed": 304,
-     "untouched": 244,
+     "untouched": 297,
      "kept": 0,
      "renamed": 2,
      "moved": 0,
      "by_procedure": 5,
-     "left": 53,
+     "left": 0,
      "looked": 2
     },
     {
@@ -921,12 +921,12 @@
    ],
    "total": {
     "placed": 1583,
-    "untouched": 1385,
+    "untouched": 1445,
     "kept": 24,
     "renamed": 90,
     "moved": 0,
     "by_procedure": 24,
-    "left": 60,
+    "left": 0,
     "looked": 114
    }
   },
@@ -1155,7 +1155,7 @@
   "at": "2026-12-05T03:29:53Z"
  },
  "credential_list": {
-  "of": 2863,
+  "of": 2868,
   "credit": 1576,
   "one": 1228,
   "two5": 252,
@@ -1163,7 +1163,7 @@
   "eleven": 40,
   "max": 32,
   "lines": 4228,
-  "at": "2026-12-05T03:24:48+00:00",
+  "at": "2026-12-06T06:19:24+00:00",
   "source": "credential_reference_data.js"
  },
  "membership": {

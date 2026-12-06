@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "built_from": {
-  "audit": "2026-12-05T03:29:18+00:00",
-  "unified_titles": 6272
+  "audit": "2026-12-06T06:23:18+00:00",
+  "unified_titles": 6336
  },
  "rule": {
   "graded": [
@@ -6250,7 +6250,7 @@
     "Common CR worklist"
    ],
    "twin": {
-    "title": "Credit by Exam KINS 025 First Aid, CPR & AED",
+    "title": "Adult and Pediatric First Aid/CPR/AED Certificate",
     "how": "already under the same title"
    },
    "reviewed": false,
@@ -11919,6 +11919,10 @@
    "type": "Industry Certification",
    "group": "cert"
   },
+  "Auto Maintenance and Light Repair (ASE G1)": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "AutoCAD Advanced": {
    "type": "Portfolio Review and Industry Certification (mixed)",
    "group": "mixed"
@@ -12928,6 +12932,10 @@
    "group": ""
   },
   "California Certified Public Accountant (CPA) License": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "California Life Agent License": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -15228,6 +15236,14 @@
    "group": "cert"
   },
   "FEMA IS-700 Introduction to National Incident Management System (NIMS)": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "FINRA Securities Industry Essentials (SIE)": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "FINRA Series 6: Investment Company and Variable Contracts Products Representative": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -19630,6 +19646,10 @@
   "Payroll and Business Tax Accounting": {
    "type": "Credit By Exam",
    "group": "graded"
+  },
+  "Pediatric Advanced Life Support (PALS)": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Pediatric Health Care": {
    "type": "Credit By Exam",

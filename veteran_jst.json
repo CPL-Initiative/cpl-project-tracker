@@ -1,11 +1,11 @@
 {
-  "scraped_at": "2026-12-05T03:23:17.167726+00:00",
+  "scraped_at": "2026-12-06T06:18:11.846390+00:00",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "star_threshold": 0.75,
   "statewide": {
     "vets": 34565,
-    "jst": 33270,
+    "jst": 33271,
     "star_colleges": 78
   },
   "computed_star_colleges": 78,
@@ -42,7 +42,7 @@
     },
     "Moreno Valley College": {
       "vets": 938,
-      "jst": 1090,
+      "jst": 1091,
       "star": true
     },
     "San Diego Miramar College": {

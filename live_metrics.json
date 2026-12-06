@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-12-05T03:23:16.740Z",
+  "scraped_at": "2026-12-06T06:18:11.587Z",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "college_count": 116,
@@ -18,17 +18,17 @@
       "colleges": [
         {
           "college": "Moreno Valley College",
-          "students": 2644,
-          "units": 13914.5,
-          "avgUnits": 5.262670196671709,
+          "students": 2645,
+          "units": 13919.5,
+          "avgUnits": 5.262570888468809,
           "transcriptionRate": 94.7,
-          "avgTranscribed": 4.984114977307111,
+          "avgTranscribed": 4.982230623818525,
           "criteriaMetCount": 5,
-          "militaryStudents": 1090,
+          "militaryStudents": 1091,
           "nonMilitaryStudents": 1573,
           "apprenticeStudents": 0,
-          "savings": 18605075,
-          "yearImpact": 75215135,
+          "savings": 18613725,
+          "yearImpact": 75245470,
           "transcribedUnits": 13178
         },
         {
@@ -1772,11 +1772,11 @@
   "metrics": [
     {
       "title": "STUDENTS SERVED",
-      "value": "61,694",
+      "value": "61,695",
       "breakdowns": [
         {
           "label": "Military",
-          "value": "33,270"
+          "value": "33,271"
         },
         {
           "label": "Workforce/Other",
@@ -1892,15 +1892,15 @@
     }
   ],
   "raw": {
-    "Students": 61694,
-    "Units": 295088.2,
+    "Students": 61695,
+    "Units": 295093.2,
     "TranscribedUnits": 88941.65,
-    "Savings": 421965316.75,
-    "YearImpact": 1702349392.3,
-    "MilitaryStudents": 33270,
+    "Savings": 421973966.75,
+    "YearImpact": 1702379727.3,
+    "MilitaryStudents": 33271,
     "NonMilitaryStudents": 28540,
     "AprenticeStudents": 967,
-    "AverageUnits": 4.783093979965637,
-    "TranscribedAverage": 1.4416580218497745
+    "AverageUnits": 4.783097495745198,
+    "TranscribedAverage": 1.441634654348002
   }
 }
