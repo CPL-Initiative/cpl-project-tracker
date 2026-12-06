@@ -11,7 +11,7 @@
   },
   "summary": {
     "files": 1657,
-    "bytes": 19103181,
+    "bytes": 19105319,
     "over_budget": 8,
     "handoff_max": 777,
     "always_loaded_files": 1,
@@ -51,20 +51,19 @@
       },
       "handoff": {
         "files": 726,
-        "bytes": 5876023,
+        "bytes": 5878161,
         "over": 0
       }
     },
     "by_rule": {
       "oversized_doc": 8,
       "kb_note_dialect": 1,
-      "vault_heavy_path": 105,
-      "checkpoint_overdue": 1
+      "vault_heavy_path": 105
     },
     "vault": {
       "files": 32908,
-      "bytes": 1801647503,
-      "heavy_bytes": 1346148522,
+      "bytes": 1801672451,
+      "heavy_bytes": 1346149138,
       "heavy_share": 0.747,
       "ignore_filters": [
         "cpl-project-tracker/kb/program_requirements_college",
@@ -376,10 +375,10 @@
       "fixable": false,
       "path": "tests",
       "detail": {
-        "bytes": 20979255,
+        "bytes": 20979871,
         "kind": "dir"
       },
-      "message": "directory totals 20,979,255 B inside the vault"
+      "message": "directory totals 20,979,871 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1340,17 +1339,6 @@
         "kind": "file"
       },
       "message": "2,014,560 B single file inside the vault"
-    },
-    {
-      "rule": "checkpoint_overdue",
-      "fixable": false,
-      "path": "docs/session_777_handoff.md",
-      "detail": {
-        "commits_since": 20,
-        "budget": 6,
-        "handoff": "session_777_handoff.md"
-      },
-      "message": "20 commit(s) have landed since `docs/session_777_handoff.md` was last written (budget 6), which is Rule 9's trigger. Run `/checkpoint`: improvising one from memory is how nine of its thirteen artifacts go missing."
     }
   ]
 }
