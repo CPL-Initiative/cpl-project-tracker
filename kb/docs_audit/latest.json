@@ -11,7 +11,7 @@
   },
   "summary": {
     "files": 1657,
-    "bytes": 19105319,
+    "bytes": 19110286,
     "over_budget": 8,
     "handoff_max": 777,
     "always_loaded_files": 1,
@@ -51,7 +51,7 @@
       },
       "handoff": {
         "files": 726,
-        "bytes": 5878161,
+        "bytes": 5883128,
         "over": 0
       }
     },
@@ -61,10 +61,10 @@
       "vault_heavy_path": 105
     },
     "vault": {
-      "files": 32908,
-      "bytes": 1801672451,
-      "heavy_bytes": 1346149138,
-      "heavy_share": 0.747,
+      "files": 32914,
+      "bytes": 1803777619,
+      "heavy_bytes": 1346153772,
+      "heavy_share": 0.746,
       "ignore_filters": [
         "cpl-project-tracker/kb/program_requirements_college",
         "cpl-project-tracker/kb/regional_cpl_out",
@@ -435,10 +435,10 @@
       "fixable": false,
       "path": "kb/status/commons_data_programs",
       "detail": {
-        "bytes": 10100401,
+        "bytes": 10105035,
         "kind": "dir"
       },
-      "message": "directory totals 10,100,401 B inside the vault"
+      "message": "directory totals 10,105,035 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
