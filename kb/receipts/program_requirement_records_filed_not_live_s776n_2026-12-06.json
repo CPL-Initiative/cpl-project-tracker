@@ -1,0 +1,225 @@
+{
+ "what": "Committed program record files with no live row, loaded by the workflow's own add-only step=load (Sam's yes of 2026-12-02, 7:22 AM PT, relayed by COBIx; handoff 764, item 3d)",
+ "by": "S776n night run, the 09:12Z firing of 2026-12-06",
+ "branch": "claude/s776n-filed-not-live-load",
+ "main": "f5186bde1cf7d32009e3b50f8700fb4d1cb91b20",
+ "declared_max": 49,
+ "inserted": 49,
+ "loads": [
+  {
+   "college": "Crafton Hills College",
+   "run": "47632637561",
+   "inserted": 26,
+   "receipt": "kb/receipts/program_requirement_records_college_crafton_hills_47632637561.json"
+  },
+  {
+   "college": "Long Beach City College",
+   "run": "47632643053",
+   "inserted": 13,
+   "skipped": 6,
+   "receipt": "kb/receipts/program_requirement_records_college_long_beach_city_47632643053.json"
+  },
+  {
+   "college": "Cosumnes River College",
+   "run": "47632648496",
+   "inserted": 9,
+   "receipt": "kb/receipts/program_requirement_records_college_cosumnes_river_47632648496.json"
+  },
+  {
+   "college": "MiraCosta College",
+   "run": "47632653902",
+   "inserted": 1,
+   "skipped": 7,
+   "receipt": "kb/receipts/program_requirement_records_college_miracosta_47632653902.json"
+  }
+ ],
+ "undo": "run the rollback line of each of the four receipts above (each deletes its own inserted_keys where checked = false)",
+ "people_saves": "none touched: the function inserts only a key with no live row; all 49 read checked = false after the load",
+ "state_status_of_the_49": {
+  "Active": 30,
+  "Active - Teachout Only": 17,
+  "Approved": 2
+ },
+ "live_select": {
+  "sql": "select count(*) total from program_requirement_records; and per college count(*), count(*) filter (where checked), min and max of (checks->'confidence_bar'->>'value')::int over the inserted keys",
+  "read_at": "2026-12-06T09:22:41Z",
+  "total_before": 19267,
+  "total_after": 19316,
+  "rows": [
+   {
+    "college": "Cosumnes River College",
+    "n": 9,
+    "checked": 0,
+    "confidence": "10"
+   },
+   {
+    "college": "Crafton Hills College",
+    "n": 26,
+    "checked": 0,
+    "confidence": "35 to 60"
+   },
+   {
+    "college": "Long Beach City College",
+    "n": 13,
+    "checked": 0,
+    "confidence": "9 to 10"
+   },
+   {
+    "college": "MiraCosta College",
+    "n": 1,
+    "checked": 0,
+    "confidence": "9"
+   }
+  ]
+ },
+ "seven_colleges_listed": {
+  "college_of_the_desert": {
+   "files_with_no_live_row": 28,
+   "by_control_number": {
+    "04356": "would_post / not_in_capture",
+    "07913": "would_post / not_in_capture",
+    "07926": "would_post / not_in_capture",
+    "07929": "would_post / not_in_capture",
+    "18689": "would_post / not_in_capture",
+    "18834": "would_post / not_in_capture",
+    "31538": "would_post / not_in_capture",
+    "35778": "would_post / not_in_capture",
+    "35780": "would_post / not_in_capture",
+    "35794": "would_post / not_in_capture",
+    "35811": "would_post / not_in_capture",
+    "35907": "would_post / not_in_capture",
+    "35969": "would_post / not_in_capture",
+    "36139": "would_post / not_in_capture",
+    "36308": "would_post / not_in_capture",
+    "36768": "would_post / not_in_capture",
+    "36769": "would_post / not_in_capture",
+    "36770": "would_post / not_in_capture",
+    "38979": "would_post / not_in_capture",
+    "38980": "would_post / not_in_capture",
+    "39017": "would_post / not_in_capture",
+    "39023": "would_post / not_in_capture",
+    "39024": "would_post / not_in_capture",
+    "39401": "would_post / not_in_capture",
+    "40196": "would_post / not_in_capture",
+    "40197": "would_post / not_in_capture",
+    "44964": "would_post / not_in_capture",
+    "45323": "would_post / not_in_capture"
+   }
+  },
+  "cosumnes_river": {
+   "files_with_no_live_row": 9,
+   "by_control_number": {
+    "07302": "would_post / not_found",
+    "07320": "would_post / not_found",
+    "11330": "would_post / not_found",
+    "11348": "would_post / not_found",
+    "12741": "would_post / not_found",
+    "20204": "would_post / not_found",
+    "35350": "would_post / not_found",
+    "35408": "would_post / not_found",
+    "35742": "would_post / not_found"
+   }
+  },
+  "crafton_hills": {
+   "files_with_no_live_row": 26,
+   "by_control_number": {
+    "04825": "would_post / in_capture_found",
+    "04826": "would_post / in_capture_found",
+    "04831": "would_post / in_capture_found",
+    "04832": "would_post / in_capture_found",
+    "04833": "would_post / in_capture_found",
+    "04838": "would_post / in_capture_found",
+    "04839": "would_post / in_capture_found",
+    "04841": "would_post / in_capture_found",
+    "04842": "would_post / in_capture_found",
+    "04844": "would_post / in_capture_found",
+    "04845": "would_post / in_capture_found",
+    "04846": "would_post / in_capture_found",
+    "04847": "would_post / in_capture_found",
+    "04849": "would_post / in_capture_found",
+    "04852": "would_post / in_capture_found",
+    "04853": "would_post / in_capture_found",
+    "07491": "would_post / in_capture_found",
+    "11767": "would_post / in_capture_found",
+    "11768": "would_post / in_capture_found",
+    "17040": "would_post / in_capture_found",
+    "17041": "would_post / in_capture_found",
+    "17042": "would_post / in_capture_found",
+    "18678": "would_post / in_capture_found",
+    "18679": "would_post / in_capture_found",
+    "20894": "would_post / in_capture_found",
+    "20906": "would_post / in_capture_found"
+   }
+  },
+  "long_beach_city": {
+   "files_with_no_live_row": 19,
+   "by_control_number": {
+    "02659": "would_post / not_found",
+    "02686": "would_post / in_capture_found",
+    "08831": "would_post / not_found",
+    "08832": "would_post / not_found",
+    "08835": "skipped: places none of its listed courses (another program's page) / not_found",
+    "08837": "would_post / not_found",
+    "08840": "would_post / in_capture_found",
+    "11311": "would_post / not_found",
+    "11314": "skipped: places none of its listed courses (another program's page) / in_capture_found",
+    "12778": "skipped: places none of its listed courses (another program's page) / not_found",
+    "12779": "skipped: places none of its listed courses (another program's page) / not_found",
+    "14898": "would_post / not_found",
+    "19426": "would_post / not_found",
+    "20751": "skipped: places none of its listed courses (another program's page) / not_found",
+    "20888": "skipped: places none of its listed courses (another program's page) / not_found",
+    "20915": "would_post / not_found",
+    "35183": "would_post / not_found",
+    "43802": "would_post / in_capture_found",
+    "46290": "would_post / in_capture_found"
+   }
+  },
+  "los_angeles_valley": {
+   "files_with_no_live_row": 8,
+   "by_control_number": {
+    "02967": "would_post / not_in_capture",
+    "17625": "would_post / not_in_capture",
+    "17627": "would_post / not_in_capture",
+    "17959": "would_post / not_in_capture",
+    "21881": "would_post / not_in_capture",
+    "21883": "would_post / not_in_capture",
+    "39152": "would_post / not_in_capture",
+    "44483": "would_post / not_in_capture"
+   }
+  },
+  "miracosta": {
+   "files_with_no_live_row": 8,
+   "by_control_number": {
+    "05130": "would_post / in_capture_found",
+    "05143": "skipped: places none of its listed courses (another program's page) / in_capture_found",
+    "07862": "skipped: places none of its listed courses (another program's page) / in_capture_found",
+    "15183": "skipped: places none of its listed courses (another program's page) / in_capture_found",
+    "22006": "skipped: places none of its listed courses (another program's page) / in_capture_found",
+    "36144": "skipped: places none of its listed courses (another program's page) / in_capture_found",
+    "36171": "skipped: places none of its listed courses (another program's page) / in_capture_found",
+    "46055": "skipped: places none of its listed courses (another program's page) / in_capture_found"
+   }
+  },
+  "saddleback": {
+   "files_with_no_live_row": 10,
+   "by_control_number": {
+    "04054": "skipped: places none of its listed courses (another program's page) / not_found",
+    "12298": "skipped: places none of its listed courses (another program's page) / not_found",
+    "22844": "skipped: places none of its listed courses (another program's page) / not_found",
+    "22845": "skipped: places none of its listed courses (another program's page) / not_found",
+    "22895": "skipped: places none of its listed courses (another program's page) / not_found",
+    "22896": "skipped: places none of its listed courses (another program's page) / not_found",
+    "22897": "skipped: places none of its listed courses (another program's page) / not_found",
+    "22899": "skipped: places none of its listed courses (another program's page) / not_found",
+    "36224": "skipped: places none of its listed courses (another program's page) / not_found",
+    "36225": "skipped: places none of its listed courses (another program's page) / not_found"
+   }
+  }
+ },
+ "not_loaded": {
+  "College of the Desert": "28 would post; none in the newest capture; behind the robots hold, not decided",
+  "Los Angeles Valley College": "8 would post; none in the newest capture",
+  "places_none": "23 left out by the loader (Saddleback 10, MiraCosta 7, Long Beach City 6): hunt-programs-filed-not-live-places-none"
+ }
+}
