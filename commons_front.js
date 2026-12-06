@@ -644,8 +644,18 @@
     var jobs = el("button", { type: "button", cls: "cmn-word cmf-jobs-open", id: "cmf-jobs-open", text: "Priority List", "aria-controls": "cmf-jobs" });
     if (!JOBS_W.closed) jobs.setAttribute("hidden", "");
     jobs.addEventListener("click", function () { setJobsOpen(true, true); });
+    /* Refresh (COBIx's seven-PR note, item 2): the live reads again, then a reviewer's rebuild of the committed files
+       (commons_refresh.js). Drawn only when that file loaded, so the page never shows a control that does nothing. */
+    var R = window.CPL_COMMONS_REFRESH, refresh = null, line = null;
+    if (R && typeof R.mount === "function") {
+      refresh = el("button", { type: "button", cls: "cmn-word cmf-refresh", id: "cmf-refresh", "aria-describedby": "cmf-refresh-line", text: "Refresh" });
+      line = el("p", { cls: "cmn-sub cmf-refresh-line", id: "cmf-refresh-line", role: "status", "aria-live": "polite" },
+        [el("span", { "data-refresh-stamp": "" }), " ", el("span", { "data-refresh-msg": "" })]);
+      R.mount(refresh, line, { overlays: function () { return refreshLive(NOW.M); }, onRebuilt: rebuilt }).then(null, function () { return null; });
+    }
     return el("header", { cls: "cmn-top cmf-top" }, [
-      el("div", { cls: "cmf-top-row" }, [el("h2", { cls: "cmn-title", id: "cmf-h", text: "CPL Commons" }), el("span", { cls: "cmf-top-acts" }, [jobs, " ", all])]),
+      el("div", { cls: "cmf-top-row" }, [el("h2", { cls: "cmn-title", id: "cmf-h", text: "CPL Commons" }), el("span", { cls: "cmf-top-acts" }, [jobs, " ", refresh, refresh ? " " : null, all])]),
+      line,
       el("div", { cls: "cmn-rule", "aria-hidden": "true" }),
       p(["Workspace to collect, curate, and connect common datasets: catalogs with program and course requirements, PLOs, SLOs, objectives, and attributes; CPL credentials and exhibits with credit recommendations and skills; and connections to the related datasets and platforms needed to clarify paths, in one integrated statewide view."], "cmn-lede"),
       p(["Every date below is estimated from the last 7 days’ pace. Each is a projection, not a promise."], "cmn-sub")
@@ -4433,6 +4443,33 @@
     if (COURSE.M) drawStanding(COURSE.M);
     if (NOW.M) { liveReads(NOW.M); subjectsLive(NOW.M).then(null, function () {}); }
   }
+  /* The Refresh button's first half (COBIx's seven-PR note, item 2): every live overlay the page knows, read again at
+     once (Sam's rulings not yet filed, the held titles, the doubt list behind Fixes owed, the credit-recommendation
+     decisions for a signed-in reviewer, the Subjects card's live figures and the hand-over summary), then every card,
+     its goal line, the Collect bar and the Priority List drawn again from the model. A round already reading finishes
+     first, so the redraw follows a fresh read. */
+  function refreshLive(M) {
+    if (!M) return Promise.resolve(null);
+    RULED.promise = null;
+    var ruled = rulingsLoad(rulingsMoved).then(function () { return RULED.live; }).then(null, function () { return null; });
+    var round = (M._round ? M._round.done : Promise.resolve()).then(function () { return liveReads(M).done; });
+    var subj = subjectsLive(M).then(null, function (e) { M.subjectsLiveError = String(e && e.message || e); return null; });
+    if (COURSE.M) drawStanding(COURSE.M);
+    return Promise.all([ruled, round, subj]).then(function () {
+      if (NOW.M !== M) return M;
+      redrawCards(M, KEYS);
+      redrawJobs(M);
+      redrawBar(M);
+      return M;
+    });
+  }
+  /* The Refresh button's second half answered: the rebuild published newer files, so the tab draws again from them
+     (commons.js boot reads commons.json and this page's files once more). */
+  function rebuilt() {
+    var T = window.CPL_COMMONS;
+    if (T && typeof T.boot === "function") return T.boot();
+    return null;
+  }
   window.addEventListener("cpl-tab-activated", function (e) { if (e && e.detail && e.detail.tab === "commons") againLive(); });
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") againLive(); });
   function openCourse(key, from) {
@@ -5008,6 +5045,8 @@
        body size and weight for the page control, each a 44 by 44 pixel target from padding alone. */
     ".cmf button.cmf-fold, .cmf button.cmf-all { display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; min-height:44px; min-width:44px; padding:0 6px; }",
     ".cmf button.cmf-all { font-weight:400; font-size:1rem; }",
+    ".cmf button.cmf-refresh { display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; min-height:44px; min-width:44px; padding:0 6px; font-weight:400; font-size:1rem; }",
+    ".cmf-refresh-line { margin:4px 0 0; color:var(--cmn-ink-2); }",
     ".cmf-card { scroll-margin:80px 0 16px; }",
     /* A card a link opened: a static gold ring until the focus leaves it or four seconds pass. */
     ".cmf-card.cmf-jumped { outline:3px solid var(--cmn-gold); outline-offset:2px; }",
@@ -5028,7 +5067,7 @@
     focusJobs: focusJobs, focusNeeds: focusJobs, jobsAddress: jobsAddress, pickJob: function (n) { JOBS_PICK.n = JOBS_OPEN.pick = Math.max(1, n | 0); if (NOW.M) redrawJobs(NOW.M); },
     jobsArrive: jobsArrive, JOBS_OPEN: JOBS_OPEN, toggleAll: toggleAll, jobsLeave: jobsLeave, writePrompt: writePrompt, openView: openView, closeBar: closeBar, closePanel: closePanel, closePrompt: closePrompt, nextJob: nextJob,
     layoutFront: layoutFront, botFor: botFor, botHref: botHref, PL: PL, JOB_NAMES: JOB_NAMES, jobItems: jobItems, foldsOf: foldsOf, jobNote: jobNote, needsModel: needsModel, setJobsOpen: setJobsOpen, openCourse: openCourse, closeCourse: closeCourse, foldCard: foldCard, unfoldCards: unfoldCards, foldedTo: function () { return PAGE.cur ? PAGE.cur.key() : ""; }, heldLive: heldLive, heldSplit: heldSplit, GOAL_METRICS: GOAL_METRICS, NOT_MEASURED: NOT_MEASURED, cardMarks: cardMarks, drawMarks: drawMarks, JOB_CARD: JOB_CARD, ACT_CARD: ACT_CARD, rulingsLoad: rulingsLoad, rulingsNow: rulingsNow, rulingMark: rulingMark, ruledTail: ruledTail, actDay: actDay, jobActs: jobActs, cardActs: cardActs, jobStates: jobStates, cardStates: cardStates, JOB_STATES: JOB_STATES, nextNeed: nextNeed, RULED: RULED, owedNow: owedNow, owedAsk: owedAsk, jump: jump, placeBack: placeBack, markBack: markBack, BACK: BACK, LIVE: LIVE,
-    exhibitsNow: exhibitsNow, crNow: crNow, crLive: crLive, crFigures: crFigures, redrawCards: redrawCards, CRL: CRL, LIVE_WORDS: LIVE_WORDS,
+    exhibitsNow: exhibitsNow, crNow: crNow, refreshLive: refreshLive, crLive: crLive, crFigures: crFigures, redrawCards: redrawCards, CRL: CRL, LIVE_WORDS: LIVE_WORDS,
     FOLD_KEY: FOLD_KEY, ORDER_KEY: ORDER_KEY, DETAILS_ORDER_KEY: DETAILS_ORDER_KEY, DETAILS_FOLD_KEY: DETAILS_FOLD_KEY, FILES: FILES, ASKED: ASKED,
     openBar: openBar, closeCollectBar: closeCollectBar, barArrive: barArrive, CDC_FOLD: CDC_FOLD, cdcFolds: cdcFolds, cdcBarTile: cdcBarTile, barAddress: barAddress, barFigures: barFigures, redrawBar: redrawBar,
     BAR_TABS: BAR_TABS, BAR_H: BAR_H, CBAR: CBAR, BAR_PROG_COL: BAR_PROG_COL };

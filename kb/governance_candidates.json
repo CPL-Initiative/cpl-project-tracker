@@ -4,8 +4,8 @@
   "_counts": {
     "candidates": 18,
     "already_mapped": 49,
-    "dismissed": 17,
-    "scanned": 84
+    "dismissed": 18,
+    "scanned": 85
   },
   "candidates": [
     {
@@ -33,7 +33,7 @@
       "key": "workflow:course-outline-census.yml",
       "kind": "cadence",
       "label": "Course outline census",
-      "detail": "Scheduled: 13 10 * * 0",
+      "detail": "Scheduled: 13 10 * * 0, 43 10 * * 1,2",
       "where": ".github/workflows/course-outline-census.yml"
     },
     {
@@ -136,6 +136,14 @@
     }
   ],
   "dismissed": [
+    {
+      "key": "workflow:commons-data-main.yml",
+      "kind": "cadence",
+      "label": "Commons data on main",
+      "detail": "Scheduled: 37 13 * * *",
+      "where": ".github/workflows/commons-data-main.yml",
+      "why": "The Commons rebuild on main (COBIx's seven-PR note, items 1 and 2, 2026-12-06). It rebuilds the Commons status files (kb/status/commons_data.json and its sidecars, commons.json, collect_hunts.json, priority_items.json, the Exhibits review files, mid_readiness.json) from committed files and commits only them, as github-actions[bot]; it writes no Supabase table and reads only the anon-key views the Exhibits tab already reads. Its cadence (each merge, daily at 13:37 UTC, and after the census, the daily dashboard, the CER procedures and the MID outcomes compare) is the same build CA-01 already runs, moved closer to the change it reflects. Since item 2 a signed-in reviewer can also start it from the Commons Refresh button, through the worker's POST /trigger with {workflow: commons-data-main.yml}. That path asks Postgres is_allowed_reviewer() with the caller's own JWT (no team phrase, no console secret, no secret or GitHub token in the page), dispatches only this allowlisted workflow on main, and starts no second run while one is queued or in progress (the concurrency group is the backstop). It adds no decision right and touches no student or staff detail: it moves the time a committed figure shows, never what it counts."
+    },
     {
       "key": "workflow:docket-process.yml",
       "kind": "cadence",
