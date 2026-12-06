@@ -6526,7 +6526,7 @@
     "AUTOT 114 (AUTO M1154)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-06",
+   "recheck_on": "2026-12-13",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -6540,9 +6540,9 @@
     {
      "key": "hunt-courses-reedley-index-run",
      "source": "Reedley's outline trial, run 47490582811 (PR #4213, claude/slo-reedley, reedley.curriqunet.com), on index run 47301412578",
-     "reason": "The full read is running: run 47617130972 on claude/slo-reedley (PR #4238, pushed 2026-12-06T06:17Z by the S776n 06:12Z firing), 722 pages in 2 parts, one part at a time, about 40 minutes each. Trial 47490582811 (2026-12-05) answered HTTP 200 on 12 of 12 pages and parsed Student Learning Outcomes on all 12. Next, for the firing that finds both parts filed: pull the branch, run python3 tests/course_outcomes_objectives_standing_test.py, push kb/course_outcomes/.load as scripts/next_slo_colleges.py prints it, and merge on a passing test once the receipt is on the branch. A part that failed or timed out reads again when one line of .run changes. 26 wanted codes are missing from the index. First sort of the 26 (S776n, 2026-12-05): four are the index's own course in another printed form (ANTHRO 2 is ANTH 2, BIOLOGY 20 and 22 are BIOL 20 and 22, SOCIC 1000 is SOCI C1000); five drop a V or carry a renamed subject (IS 19V, SURV 19V, WLF 19V to IS 19, SURV 19, WLF 19; NR 19V to FOR 19, NR 36 to FOR 36), each to confirm by title; ENGL 1B, 1BH, 2, 2H and MATH 5A, 5B predate the common course numbers (ENGL C1001 to C1003, MATH C2210) and need the catalog's crosswalk; ART 2 may be ARTH 2; ENGR 40, FLGHT 113, HLTH 314 to 316, MATH 11C, MATH C2220, NR 34, NR 305 and NR 359 have no Active outline in the index. Butte's index run follows. It leaves when the full read is filed and loaded.",
+     "reason": "The full read is loaded. Read 47617130972 (2026-12-06): 722 of 722 pages answered HTTP 200 and every page prints Student Learning Outcomes and objectives. Load 47622414509 inserted 1,444 rows (722 SLO, 722 objective, ids 109298 to 110741; receipt kb/receipts/course_outcomes_reedley_47622414509.json with its undo line; PR #4238). What is left is the 26 wanted course codes the index does not name. 26 wanted codes are missing from the index. First sort of the 26 (S776n, 2026-12-05): four are the index's own course in another printed form (ANTHRO 2 is ANTH 2, BIOLOGY 20 and 22 are BIOL 20 and 22, SOCIC 1000 is SOCI C1000); five drop a V or carry a renamed subject (IS 19V, SURV 19V, WLF 19V to IS 19, SURV 19, WLF 19; NR 19V to FOR 19, NR 36 to FOR 36), each to confirm by title; ENGL 1B, 1BH, 2, 2H and MATH 5A, 5B predate the common course numbers (ENGL C1001 to C1003, MATH C2210) and need the catalog's crosswalk; ART 2 may be ARTH 2; ENGR 40, FLGHT 113, HLTH 314 to 316, MATH 11C, MATH C2220, NR 34, NR 305 and NR 359 have no Active outline in the index. Next: confirm the nine renamed or re-printed codes by title and add them to the read's code map; the eleven with no Active outline wait on the college's next catalog. Butte's index run is the next preparation run. It leaves when the 26 are read or each is shown to have no outline.",
      "owner": "The CPL queue (nightly)",
-     "recheck_on": "2026-12-06"
+     "recheck_on": "2026-12-13"
     }
    ]
   },
