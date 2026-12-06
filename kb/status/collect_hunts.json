@@ -2,16 +2,16 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 305,
-  "frees": 47537,
+  "rows": 307,
+  "frees": 47545,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
-   "colleges": 8,
-   "courses": 47537,
+   "colleges": 7,
+   "courses": 47545,
    "credentials": 1107,
-   "other": 1457,
-   "programs": 1788
+   "other": 2763,
+   "programs": 1811
   },
   "kinds": {
    "cr_map_cr_id": {
@@ -20,11 +20,15 @@
    },
    "outline_source": {
     "rows": 47,
-    "frees": 37635
+    "frees": 37643
    },
    "outline_reread": {
     "rows": 32,
     "frees": 6180
+   },
+   "programs_source_stale": {
+    "rows": 1,
+    "frees": 1290
    },
    "outline_verdict": {
     "rows": 2,
@@ -67,8 +71,8 @@
     "frees": 137
    },
    "programs_reader_fault": {
-    "rows": 1,
-    "frees": 137
+    "rows": 2,
+    "frees": 163
    },
    "programs_lookup_off": {
     "rows": 1,
@@ -87,8 +91,8 @@
     "frees": 71
    },
    "programs_filed_not_live": {
-    "rows": 3,
-    "frees": 90
+    "rows": 4,
+    "frees": 103
    },
    "programs_item1_page_not_found": {
     "rows": 18,
@@ -159,8 +163,8 @@
     "frees": 12
    },
    "programs_unlanded_branch": {
-    "rows": 4,
-    "frees": 8
+    "rows": 3,
+    "frees": 7
    },
    "outline_by_hand": {
     "rows": 30,
@@ -460,6 +464,33 @@
     "No source"
    ],
    "key": "outline_reread|Cerritos College"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-program-course-file-refresh",
+   "key": "hunt-programs-program-course-file-refresh",
+   "kind": "programs_source_stale",
+   "college": "Statewide",
+   "source": "kb/status/harvest_gap_census.json (written 2026-12-06 06:34Z), lever program_course_file_refresh; .github/workflows/program-course-fetch.yml; coci-offerings-sync",
+   "reason": "The gap census gives 1,290 of the 2,342 Active programs with a gap one cause, no course list in the state's Program Course File, and one free lever, a refresh of that file. The refresh has not run since it was written: program-course-fetch.yml was dispatched three times on 2026-07-16, failed each time, and its weekly cron is commented out; the copy the offerings sync loads (kb/reference/coci_program_course_file.csv.gz) was last synced on 2026-10-02 (run 37055885613). Not measured: whether a fresh file would list courses for any of the 1,290. Next: read why the three July runs failed, fetch a small sample (limit=3) from a runner, and count how many of those colleges' no-list programs gain a list; if any do, the refresh goes ahead of the lookup for them. The title-and-award lookup stays the lever for programs the state lists no course for.",
+   "examples": [
+    "Saddleback 38813 Home Health Aide: no state course list; read from its own page on 2026-12-06 with the flag no_state_course_list",
+    "Imperial Valley 45036 Cal-GETC certificate: no state course list; collected as a general education pattern certificate",
+    "Saddleback 04091 Human Development A.A. and 04111 Social Sciences: no state course list, and the lookup matched no page"
+   ],
+   "found_on": "2026-12-06",
+   "owner": "COBI (Programs)",
+   "recheck_on": "2026-12-10",
+   "frees": {
+    "n": 1290,
+    "what": "Active programs with no state course list (how many a refresh moves is not measured)"
+   },
+   "actions": [
+    "No source"
+   ],
+   "leaves_when": "a sample fetch shows whether a fresh Program Course File lists courses for these programs, and the result is recorded",
+   "pillar": "Build",
+   "from": "S776n night run, the 11:12Z firing of 2026-12-06 (COBIx's brief of 2026-12-05, section 5, program lane item 1)"
   },
   {
    "kind": "outline_source",
@@ -1249,7 +1280,7 @@
    "reason": "the census recorded unreached at sjcc.curricunet.com",
    "found_on": "2026-12-03",
    "frees": {
-    "n": 640,
+    "n": 648,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
@@ -3065,7 +3096,7 @@
    "kind": "programs_filed_not_live",
    "college": "Statewide",
    "source": "The committed record files on main (kb/program_requirements_college/<college>/records/<control number>.json) against public.program_requirement_records",
-   "reason": "Sam said yes on 2026-12-02 (7:22 AM PT, relayed by COBIx; handoff 764, item 3d) to loading the Active programs that hold a committed record file and no live row, at low confidence with a flag, add-only with a stated maximum. The workflow's own step=load is that loader: it inserts a record with no live row and never touches a row already there. Loaded so far: 49 at four colleges on 2026-12-06 (the 09:12Z firing, #4246; 30 Active, 17 Active - Teachout Only, 2 Approved, the keep-or-remove question is with Sam) and 23 Active at 14 colleges (the 10:12Z firing, receipt kb/receipts/program_requirement_records_filed_not_live_active_s776n_2026-12-06.json; 19,316 to 19,339 live). Every college is now listed by control number: the other 43 colleges hold 82 record files with no live row, and the receipt names each by class. Still filed and not live, and why: (a) 11 Active records at six colleges whose load would also post a non-Active record, because step=load takes no status filter (Clovis 42839; Lassen 43938; Los Angeles Southwest 02877 19186 24277 33868; Ohlone 37693; San Diego Mesa 31695; Shasta 18146 18147 18152); (b) 1 Active record absent from its college's newest capture that places none of its listed courses (Monterey Peninsula 40936); (c) 18 non-Active records, 14 Active - Teachout Only and 4 Approved, outside Sam's yes (Calbright Credit 44719; Clovis 33496; Coalinga 07610; Contra Costa 33756; Lassen 09316 17742 31178 44495; Los Angeles Southwest 18903; Mendocino 36788; Mt. San Jacinto 04404 04405 08688; Ohlone 22195; San Diego Mesa 18270; Shasta 39382; Solano 06541 20992); (d) Los Angeles Valley 8 (3 Active, 5 Teachout) and College of the Desert 28 (23 Active, 5 Approved; behind its robots hold, not decided here). The 29 records the loader itself leaves out have their own rows (hunt-programs-filed-not-live-places-none, hunt-programs-filed-not-live-error-records). Next: an option on step=load that posts only the control numbers it is handed (the Active ones), with a test and a second reader since it changes a load; then (a) and Los Angeles Valley's 3 load, 14 records.",
+   "reason": "Sam said yes on 2026-12-02 (7:22 AM PT, relayed by COBIx; handoff 764, item 3d) to loading the Active programs that hold a committed record file and no live row, at low confidence with a flag, add-only with a stated maximum. The workflow's own step=load is that loader: it inserts a record with no live row and never touches a row already there. Loaded so far: 49 at four colleges on 2026-12-06 (the 09:12Z firing, #4246; 30 Active, 17 Active - Teachout Only, 2 Approved, the keep-or-remove question is with Sam) and 23 Active at 14 colleges (the 10:12Z firing, receipt kb/receipts/program_requirement_records_filed_not_live_active_s776n_2026-12-06.json; 19,316 to 19,339 live). Every college is now listed by control number: the other 43 colleges hold 82 record files with no live row, and the receipt names each by class. Still filed and not live, and why: (a) 11 Active records at six colleges whose load would also post a non-Active record, because step=load takes no status filter (Clovis 42839; Lassen 43938; Los Angeles Southwest 02877 19186 24277 33868; Ohlone 37693; San Diego Mesa 31695; Shasta 18146 18147 18152); (b) 1 Active record absent from its college's newest capture that places none of its listed courses (Monterey Peninsula 40936); (c) 18 non-Active records, 14 Active - Teachout Only and 4 Approved, outside Sam's yes (Calbright Credit 44719; Clovis 33496; Coalinga 07610; Contra Costa 33756; Lassen 09316 17742 31178 44495; Los Angeles Southwest 18903; Mendocino 36788; Mt. San Jacinto 04404 04405 08688; Ohlone 22195; San Diego Mesa 18270; Shasta 39382; Solano 06541 20992); (d) Los Angeles Valley 8 (3 Active, 5 Teachout) and College of the Desert 28 (23 Active, 5 Approved; behind its robots hold, not decided here). The 29 records the loader itself leaves out have their own rows (hunt-programs-filed-not-live-places-none, hunt-programs-filed-not-live-error-records). The option is built: #4249 gives step=load an only= input that posts the control numbers it is handed and refuses a key it cannot post (a second reader's verdict: merge and apply; COBIx: No blockers on a3f32678). The 11 records of (a) load by six dispatches listed on hunt-programs-load-dispatch-refused-s776n; (b) Monterey Peninsula 40936 stays held: the college's fresh capture of 2026-12-06 reads it not_found, and COBIx's note 4 on #4252 keeps it out of the load until its filed record is shown to place its courses. Next after those: Los Angeles Valley's 3 Active records.",
    "examples": [
     "Held, Active beside a non-Active record: Los Angeles Southwest 02877 19186 24277 33868 (18903 is Teachout); Shasta 18146 18147 18152 (39382 is Teachout)",
     "Not Active, listed and not loaded: Lassen 09316 17742 44495 (Approved), Mt. San Jacinto 04404 04405 08688 (Teachout), Calbright 44719 (Approved)",
@@ -3483,6 +3514,33 @@
    "key": "outline_reread|Berkeley City College"
   },
   {
+   "area": "programs",
+   "id": "hunt-programs-reconcile-note-cites-wrong-words",
+   "key": "hunt-programs-reconcile-note-cites-wrong-words",
+   "kind": "programs_reader_fault",
+   "college": "Monterey Peninsula College",
+   "source": "COBIx on #4252, note 2 (2026-12-06); kb/_program_requirements_reconcile.py:1081",
+   "reason": "A reconciled alternative_units note cites the wrong words as its evidence. The reconciler attaches the college step's source_words instead of the page line it matched, so Monterey Peninsula 45482's note that sets SOCI 17 to 3 units quotes WORK 96 to 99 lines from three other programs (39261, 38076, 22052). COBIx counts 25 more Monterey Peninsula records on main with the same mismatch. The unit value follows the rule (an alternative takes its parent's units); only the cited evidence is wrong. Next: put the matched page line into the note's words, with a test, then re-run the college's reconcile step so the filed notes cite their own line; count the other colleges whose steps carry source_words.",
+   "examples": [
+    "Monterey Peninsula 45482 Modern Policing: the SOCI 17 note quotes WORK 96-99 lines (records/45482.json, lines 350 to 358)",
+    "Monterey Peninsula 22079 (ARTD 40A) and 37701 (SIGN 20): the same mismatch on main",
+    "Monterey Peninsula 39263 (SPAN 1S/2S): the same mismatch on main"
+   ],
+   "found_on": "2026-12-06",
+   "owner": "COBI (Programs)",
+   "recheck_on": "2026-12-10",
+   "frees": {
+    "n": 26,
+    "what": "program records whose reconcile note cites another program's lines (Monterey Peninsula; other colleges not counted)"
+   },
+   "actions": [
+    "No source"
+   ],
+   "leaves_when": "the reconciler writes the matched line and the 26 records cite it, with the other colleges counted",
+   "pillar": "Build",
+   "from": "COBIx, 2026-12-06 (#4252, note 2); added by the S776n night run, the 11:12Z firing"
+  },
+  {
    "area": "exhibits",
    "id": "hunt-exhibits-nosig-issuer-international-association-of-bridge-structural-ornamental-an",
    "kind": "exhibit_no_signal",
@@ -3836,6 +3894,33 @@
    "pillar": "Curate",
    "from": "S776, Exhibits production note 2 (#4228)",
    "what_is_unreachable": "exhibit title subject held from the Dec 4 filing"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-load-dispatch-refused-s776n",
+   "key": "hunt-programs-load-dispatch-refused-s776n",
+   "kind": "programs_filed_not_live",
+   "college": "Statewide",
+   "source": "The session's permission check, at the 11:12Z firing of 2026-12-06 (11:32Z)",
+   "reason": "16 Active program records are read or filed and wait only for their add-only load. The firing's first step=load dispatch (Saddleback College, on claude/s776n-finder-saddleback) was refused by the session's permission check ('Destructive or Unwanted Actions'); it was not retried or routed around, and no other load was dispatched. The 08:12Z to 10:12Z firings dispatched the same workflow step without a refusal, so the next firing tries once. Each load runs after its PR is on main, from a branch cut from main, and only= needs #4249 on main. The command, once per college: gh api -X POST repos/CPL-Initiative/cpl-project-tracker/actions/workflows/program-requirements-college.yml/dispatches -f ref=<a branch cut from main> -f 'inputs[step]=load' -f 'inputs[extract]=0' -f 'inputs[college]=<college>' -f 'inputs[only]=<keys>'. The nine loads: Saddleback College only=38813 (#4250, merged); Monterey Peninsula College only=32361,39356,45482 (#4252); San Jose City College only=22225 (#4251); Clovis Community College only=42839 (#4249); Lassen College only=43938 (#4249); Los Angeles Southwest College only=02877,19186,24277,33868 (#4249); Ohlone College only=37693 (#4249); San Diego Mesa College only=31695 (#4249); Shasta College only=18146,18147,18152 (#4249). Predicted: Saddleback 1 inserted and 311 kept (live read 11:31Z: 311 rows, none for 38813); Monterey Peninsula 3; San Jose City 1; the six colleges of #4249 11. 16 rows max. Each receipt carries its rollback line; one live SELECT of the 16 keys goes on a companion receipt. Monterey Peninsula 40936 is not among them (COBIx on #4252, note 4): the college's fresh capture reads it not_found, a near miss lost to another program's page, and its filed record places none of its listed courses, so it stays class (b) on hunt-programs-job4-item2-filed-not-live though load_rows would post it.",
+   "examples": [
+    "Saddleback 38813 Home Health Aide: read by run 47644108865 ($0.04), merged in #4250, not live",
+    "Monterey Peninsula 32361, 39356, 45482: read by run 47643034868 ($0.20), #4252",
+    "Los Angeles Southwest 02877 19186 24277 33868: filed, Active, held until only= (#4249)"
+   ],
+   "found_on": "2026-12-06",
+   "owner": "The CPL queue (nightly)",
+   "recheck_on": "2026-12-07",
+   "frees": {
+    "n": 16,
+    "what": "Active programs read or filed and not live"
+   },
+   "actions": [
+    "No source"
+   ],
+   "leaves_when": "each of the nine loads has run with its receipt, or a second refusal is recorded with Sam as owner",
+   "pillar": "Build",
+   "from": "S776n night run, the 11:12Z firing of 2026-12-06"
   },
   {
    "area": "exhibits",
@@ -4782,32 +4867,6 @@
    "note": "credentials: 3D Digital Modeling; Computer-Aided Drafting 2; Concept Art and Design for Entertainment Media; Game Design; History of Games; Introduction to Engineering and Architectural Design; Revit 1-Architectural Drafting; Robotics for Manufacturing"
   },
   {
-   "area": "programs",
-   "id": "hunt-programs-unlanded-census-wave",
-   "key": "hunt-programs-unlanded-census-wave",
-   "kind": "programs_unlanded_branch",
-   "college": "Statewide",
-   "source": "Branches of the S763n night run",
-   "reason": "eight capture-only census-wave colleges with no land PR: land each or close it with a pointer (named in handoff ce0cf998)",
-   "examples": [],
-   "found_on": "2026-12-02",
-   "owner": "COBI",
-   "recheck_on": "2026-12-03",
-   "frees": {
-    "n": 8,
-    "what": "colleges"
-   },
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "pillar": "Build",
-   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky",
-   "examples_note": "no examples on file yet"
-  },
-  {
    "area": "exhibits",
    "id": "hunt-exhibits-nosig-ccc-cabrillo-college",
    "kind": "exhibit_no_signal",
@@ -4873,30 +4932,33 @@
   },
   {
    "area": "programs",
-   "id": "hunt-programs-filed-not-live-error-records",
-   "key": "hunt-programs-filed-not-live-error-records",
-   "kind": "programs_filed_not_live",
+   "id": "hunt-programs-unlanded-census-wave",
+   "key": "hunt-programs-unlanded-census-wave",
+   "kind": "programs_unlanded_branch",
    "college": "Statewide",
-   "source": "kb/_program_requirements_college.py load_rows on main (f5186bde), against the committed record files with no live row",
-   "reason": "7 committed records with no live row are left out of every load because the file on main is not a record: 6 hold an extraction error (Monterey Peninsula 32361, 39356 and 45482: HTTP 503 BOOT_ERROR at the read; Los Angeles Pierce 45035, Santa Rosa 37016 and West Valley 35588: a part of the record ran past its limit) and 1 was read from a tab the rule refuses (Merced 40858). All 6 error records are Active programs by the state's status. Each needs a read of its own, not a load: the three Monterey Peninsula programs a plain reread (the 503 was the service's), the three over-long records the reader's parts step.",
+   "source": "Branches of the S763n night run",
+   "reason": "Seven colleges hold a free capture of 2026-12-02 that listed programs to reread and was never sent; each is one commit on its branch, 272 commits behind main, holding capture_preview.json alone, so nothing waits to land. By capture run: Clovis 46824474424 (21 listed), Cuyamaca 46824500423 (4), Golden West 46824492895 (26), Los Angeles Mission 46824477979 (3), Los Angeles Trade-Technical 46824481940 (8), Santa Rosa 46824488742 (8), Shasta 46824470938 (18): 88 programs, each with a filed record, so these are rereads (work order 3) and keep-better runs before any replaces a row. The eighth, Santa Monica, is done: its fresh capture and reread of 2026-12-06 kept both filed records. Cerritos and Modesto landed on 2026-12-02 (their load receipts are on main). Next, a college a night: a paid read on a branch cut from main with sources_from=<the capture run> (the artifact is kept 90 days) and only=<the listed keys>, the estimate under $40 (about $0.07 a program), then keep-better against the live rows, then step=reread. Clovis 33431 already reads worse in the new window (coverage 0.773 against 0.909 filed): leave it out of only=.",
    "examples": [
-    "Monterey Peninsula 32361, 39356, 45482: extraction error HTTP 503 BOOT_ERROR",
-    "Los Angeles Pierce 45035, Santa Rosa 37016, West Valley 35588: 'part 1 of N: the record ran past' its limit",
-    "Merced 40858: read from a tab the rule refuses (09010.CT)"
+    "Clovis 33431 Life Science A.S.: the new page window covers 77% of its list, the filed one 91%",
+    "Golden West 11418 Business Administration A.A.: the same page, coverage 69% against 56% filed",
+    "Shasta 09506 Water/Wastewater Treatment certificate: the same PDF page, coverage 100%"
    ],
-   "found_on": "2026-12-06",
-   "owner": "COBI (Programs)",
-   "recheck_on": "2026-12-10",
+   "found_on": "2026-12-02",
+   "owner": "The CPL queue (nightly)",
+   "recheck_on": "2026-12-07",
    "frees": {
     "n": 7,
-    "what": "programs"
+    "what": "colleges (88 programs listed to reread)"
    },
    "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
     "No source"
    ],
-   "leaves_when": "each of the 7 has a record read and loaded, or a recorded reason",
    "pillar": "Build",
-   "from": "S776n night run, the 10:12Z firing of 2026-12-06 (handoff 764, item 3d)"
+   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky",
+   "leaves_when": "each of the seven captures is sent and kept-better, or closed with a recorded reason"
   },
   {
    "kind": "outline_by_hand",
@@ -5682,6 +5744,32 @@
    "rank": 27,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
    "note": "credentials: Game Scripting; Introduction to Spanish English Translation; Math for Engineering Technology; Video Game Development"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-filed-not-live-error-records",
+   "key": "hunt-programs-filed-not-live-error-records",
+   "kind": "programs_filed_not_live",
+   "college": "Statewide",
+   "source": "kb/_program_requirements_college.py load_rows on main (f5186bde), against the committed record files with no live row",
+   "reason": "4 committed records with no live row are left out of every load because the file on main is not a record: 3 hold an extraction error (Los Angeles Pierce 45035 Cal-GETC, Santa Rosa 37016 SRJC Local GE and West Valley 35588 Liberal Arts: a part of the record ran past its limit) and 1 was read from a tab the rule refuses (Merced 40858). The three Monterey Peninsula programs that held an HTTP 503 from the extraction service (32361, 39356, 45482) were read on 2026-12-06 by run 47643034868 ($0.20; 14 of 14, 5 of 5 and 22 of 22 listed courses placed) and are in #4252; their load is on hunt-programs-load-dispatch-refused-s776n. The three over-long records are general education patterns and need the reader's parts step, not a plain reread; the census also lists Santa Rosa 37014 Cal-GETC and West Valley 35588 as found pages never extracted for the same reason.",
+   "examples": [
+    "Los Angeles Pierce 45035, Santa Rosa 37016, West Valley 35588: 'part 1 of N: the record ran past' its limit",
+    "Merced 40858: read from a tab the rule refuses (09010.CT)"
+   ],
+   "found_on": "2026-12-06",
+   "owner": "COBI (Programs)",
+   "recheck_on": "2026-12-10",
+   "frees": {
+    "n": 4,
+    "what": "programs"
+   },
+   "actions": [
+    "No source"
+   ],
+   "leaves_when": "each of the 4 has a record read and loaded, or a recorded reason",
+   "pillar": "Build",
+   "from": "S776n night run, the 10:12Z firing of 2026-12-06 (handoff 764, item 3d)"
   },
   {
    "area": "programs",
@@ -8694,34 +8782,6 @@
   },
   {
    "area": "programs",
-   "id": "hunt-programs-unlanded-imperial-valley",
-   "key": "hunt-programs-unlanded-imperial-valley",
-   "kind": "programs_unlanded_branch",
-   "college": "Imperial Valley College",
-   "source": "Branch of the S763n night run",
-   "reason": "a filed read with no land PR: 45036 rule B",
-   "examples": [
-    "45036"
-   ],
-   "found_on": "2026-12-02",
-   "owner": "COBI",
-   "recheck_on": "2026-12-03",
-   "frees": {
-    "n": 0,
-    "what": "programs (not counted)"
-   },
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "pillar": "Build",
-   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky",
-   "examples_note": "one item"
-  },
-  {
-   "area": "programs",
    "id": "hunt-programs-mission-2026-27",
    "key": "hunt-programs-mission-2026-27",
    "kind": "programs_old_edition",
@@ -8756,7 +8816,7 @@
    "kind": "programs_unlanded_branch",
    "college": "Saddleback College",
    "source": "Branch of the S763n night run",
-   "reason": "a filed capture with no land PR (capture 46824695902, claude/s763n-finder-saddleback). Read on 2026-12-04 (the S773n 11:12Z firing): 311 of its 312 found programs keep their filed records and one is listed to read, 38813 Home Health Aide (a noncredit program with no closed course list), which the title-and-award lookup found at its own page, headed 'HOME HEALTH AIDE - Certificate of Completion (Noncredit)'; 13 more no-closed-list programs matched no page read. Not sent: the branch is two days behind main and Saddleback's repeat window is checked before its next read (f-saddleback-repeat-window-s731). Next: a fresh free capture on a branch from main, then the paid read of 38813 (estimate $0.10), then step=load. It leaves when 38813 is read and landed, or a capture no longer lists it. The S776n 09:12Z firing of 2026-12-06 started that fresh free capture on a branch from main (run 47632338349, claude/s776n-finder-saddleback, extract 0); the college's last capture took about two hours, so a later firing reads it, then the paid read of 38813",
+   "reason": "38813 Home Health Aide is read and on main, and not yet live. Free capture 47632338349 (2026-12-06, 312 pages, about two hours) kept 311 filed records and listed 38813 alone; the priced read 47644108865 from those staged pages (only=38813, $0.04) filed a record of 16 hours in two required courses with three program outcomes, confidence 60, flags no_state_course_list and found_page; #4250 merged it (0e3f091d). Its load is one of the nine on hunt-programs-load-dispatch-refused-s776n. The 13 other no-closed-list programs the lookup matched to no page stay on the lookup's rows.",
    "examples": [
     "38813 Home Health Aide, Noncredit program: https://saddleback.curriqunet.com/catalog/iq/catalog_programs_noncredit_AtoZ/pgrm_home_health",
     "not matched by the lookup: 04090 Consumer Services (A.S., Approved), 04091 Human Development (A.A.), 04111 Social Sciences"
@@ -8775,7 +8835,8 @@
     "No source"
    ],
    "pillar": "Build",
-   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
+   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky",
+   "leaves_when": "38813 is live with its receipt"
   },
   {
    "area": "skyview",
