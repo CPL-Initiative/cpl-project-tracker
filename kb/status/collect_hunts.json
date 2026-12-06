@@ -2,7 +2,7 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 308,
+  "rows": 307,
   "frees": 47545,
   "frees_by_unit": {
    "CR rows": 31055,
@@ -10,7 +10,7 @@
    "colleges": 6,
    "courses": 47545,
    "credentials": 1107,
-   "other": 2739,
+   "other": 2736,
    "programs": 1813
   },
   "kinds": {
@@ -91,8 +91,8 @@
     "frees": 71
    },
    "programs_filed_not_live": {
-    "rows": 4,
-    "frees": 79
+    "rows": 3,
+    "frees": 76
    },
    "programs_item1_page_not_found": {
     "rows": 18,
@@ -6150,33 +6150,6 @@
     "No source"
    ],
    "from": "S775 (SkyQuokka), COBIx's blocker 1 on #4204"
-  },
-  {
-   "area": "programs",
-   "id": "hunt-programs-load-dispatch-refused-s776n",
-   "key": "hunt-programs-load-dispatch-refused-s776n",
-   "kind": "programs_filed_not_live",
-   "college": "Statewide",
-   "source": "The 11:12Z firing's refused dispatch (2026-12-06, 11:32Z); the 12:12Z firing's eight loads",
-   "reason": "Eight of the nine add-only loads ran at the 12:12Z firing of 2026-12-06 from claude/relaxed-pasteur-tvn6fv, cut from main (the dispatch was not refused this time): Saddleback 47648231480 (38813), San Jose City 47648264485 (22225), Clovis 47648269206 (42839), Lassen 47648273772 (43938), Los Angeles Southwest 47648278616 (02877, 19186, 24277, 33868), Ohlone 47648283547 (37693), San Diego Mesa 47648288075 (31695), Shasta 47648293154 (18146, 18147, 18152). 13 posted, 13 inserted, 0 kept; program_requirement_records 19,339 to 19,352 by the live read of 12:28Z, all 13 unchecked, confidence 9 to 67. Companion receipt kb/receipts/program_requirement_records_only_loads_s776n_2026-12-06.json; each load's receipt carries its rollback line. One load remains: Monterey Peninsula College only=32361,39356,45482 (3 rows max), after #4252 merges, from a branch cut from main: gh api -X POST repos/CPL-Initiative/cpl-project-tracker/actions/workflows/program-requirements-college.yml/dispatches -f ref=<a branch cut from main> -f 'inputs[step]=load' -f 'inputs[extract]=0' -f 'inputs[college]=Monterey Peninsula College' -f 'inputs[only]=32361,39356,45482'. Monterey Peninsula 40936 is not among them (COBIx on #4252, note 4).",
-   "examples": [
-    "Monterey Peninsula 32361, 39356, 45482: read by run 47643034868 ($0.20), #4252, not live until its load",
-    "Loaded 2026-12-06 12:16Z: Los Angeles Southwest 02877 19186 24277 33868 (run 47648278616)",
-    "Loaded 2026-12-06 12:15Z: Saddleback 38813 Home Health Aide (run 47648231480)"
-   ],
-   "found_on": "2026-12-06",
-   "owner": "The CPL queue (nightly)",
-   "recheck_on": "2026-12-07",
-   "frees": {
-    "n": 3,
-    "what": "Active programs read and not live (Monterey Peninsula)"
-   },
-   "actions": [
-    "No source"
-   ],
-   "leaves_when": "Monterey Peninsula's load has run with its receipt",
-   "pillar": "Build",
-   "from": "S776n night run, the 11:12Z firing of 2026-12-06"
   },
   {
    "area": "subjects",
