@@ -802,3 +802,95 @@ hunt rows and memory, and the harvest lane is over its size), INDEX, the To-Do f
 The queue lock is released. No run is left in flight.
 
 Mode: single (6 programs due for a plain read, 1 found page, 11 filed records waiting on the only-keys load, 0 outline hosts due, 23 hunt rows due, 0 open PRs). Serving model: not measured: no get_session; configured: Fable 5.2, medium. Cost: ~$15 + $0.30 paid reads; 11:12-12:10 UTC. Collected: 0/0 rows (5 program records read and filed, 16 wait on their loads: the permission check refused the load dispatch); outline rows 0. Substantive PRs merged: 2 (#4249, #4250). Waiting on COBIx: this subsection's PR. Hunt rows added: 3 (4 rewritten, 1 removed).
+
+### The 12:12Z firing (S776n, 2026-12-06)
+
+The start found one open PR (#4252, a draft, its `test` running), no session live, `main` green, today's dashboard
+run good and the queue lock released by the 11:12Z firing. A mistyped `queue_lock.py status` took the lock under the
+default name `queue run` at 12:13Z (the script reads any word but `release` as acquire); this firing released it and
+took it again as `S776n 2026-12-06T12:12Z`, and released it at the end.
+
+**Mode: one session.** Work due at the start: 16 Active records waiting only for their load (nine dispatches), 88
+programs listed to reread at seven colleges on the census wave's row (a college a night), 0 found pages, 0 outline
+hosts due (tonight's full read and preparation run are done), 21 hunt rows at or past their recheck date, 1 open PR.
+One reread lane of 26 programs is under the 25-in-each-of-two-lanes mark, so no worker agent ran.
+
+**13 program records are live: `program_requirement_records` 19,339 to 19,352.** The load dispatch was not refused
+this time. Eight `step=load` runs with `only=` on `claude/relaxed-pasteur-tvn6fv`, cut from `main`; each receipt
+posts exactly the keys it was handed:
+
+| College | Run | `only=` | Inserted |
+|---|---|---|---|
+| Saddleback | 47648231480 | 38813 | 1 |
+| San Jose City | 47648264485 | 22225 | 1 |
+| Clovis | 47648269206 | 42839 | 1 |
+| Lassen | 47648273772 | 43938 | 1 |
+| Los Angeles Southwest | 47648278616 | 02877,19186,24277,33868 | 4 |
+| Ohlone | 47648283547 | 37693 | 1 |
+| San Diego Mesa | 47648288075 | 31695 | 1 |
+| Shasta | 47648293154 | 18146,18147,18152 | 3 |
+
+The live read before (12:14Z) held none of the keys; the live read after (12:28Z) shows all 13 present with
+`checked` false, confidence 9 to 67 (Saddleback 38813 at 60, San Jose City 22225 at 67, the 11 filed records at 9 or
+10). Undo: the rollback line of each receipt. The companion receipt
+`kb/receipts/program_requirement_records_only_loads_s776n_2026-12-06.json` carries both reads. **The ninth load,
+Monterey Peninsula's three (32361, 39356, 45482), waits on #4252's merge**; its command is on
+`hunt-programs-load-dispatch-refused-s776n`.
+
+**#4252 needed one more push.** `test` failed on `2cf242cd` in one file,
+`tests/program_requirements_found_pages_s748_test.py`, and each failure was the land's own effect: Monterey
+Peninsula's fresh capture carries the lookup, so the college joins the recall (42 colleges, 5,845 tested against a
+pin of 5,656 with a band of 150; 5,085 right, 87.0%; rule A keeps 4,936), and with no page claimed the lookup gives
+36656 Chemistry the page `chemistry-as`, which the capture files for 39344. Head `044dcc64` moves the pin with its
+dated comment and holds 36656 by identity beside the two pairs already there; the recall floor (0.8) and rule A's
+floor (0.95) are untouched. COBIx: No blockers on `044dcc643a3dcb71720df070cfcee3ac9f9f915f`.
+`hunt-programs-mpc-36656-chemistry-two-pages` (owner Sky, recheck 2026-12-10) carries the question of which page
+is 36656's own.
+
+**Golden West College: 25 programs reread from the 2026-2027 catalog, $2.13 (#4254).** The first of the census
+wave's seven colleges. The free capture of 2026-12-02 (run 46824492895) was filed as `capture_preview.json` on
+`claude/s776n-reread-goldenwest`, and read 47648641736 read its 26 listed programs from the staged pages
+(`sources_from=`, `only=`; no page loaded; 26 calls). Keep-better against the live read of 12:28Z (0 checked rows
+at the college): **25 kept, 0 restored, 1 held**. Each kept reread covers more of its list (31116 History A.A.-T
+0.938 against 0.688; 31436 Business Administration A.S.-T 0.818 against 0.636). All 25 passed before and pass now:
+confidence gained, no new passing program. 19380 Business & Management is held because its live row holds run
+38748828247 while `main` files run 39688079435 (`hunt-programs-goldenwest-19380-live-run-differs`, owner Sky,
+recheck 2026-12-10). **After #4254 merges:** `step=reread`, `college=Golden West College`, `force=47648641736`,
+from a branch cut from `main` (25 rows max, replaces unchecked rows, inserts none), then one live SELECT on its
+receipt.
+
+**The route for the other six wave colleges** (Clovis 20 without 33431, Cuyamaca 4, Los Angeles Mission 3, Los
+Angeles Trade-Technical 8, Santa Rosa 8, Shasta 18) is on `hunt-programs-unlanded-census-wave`: read
+`capture_preview.json` from the wave branch through the contents API (a git fetch of a branch 272 commits behind
+took minutes), file it on a branch from `main`, dispatch the read with `sources_from=` and `only=`, keep-better, PR.
+
+**Not reached this firing** (each keeps its hunt row and its date): the 21 hunt rows at or past their recheck date
+(the five COR wave 1 not-in-index rows, Long Beach City's two, Foothill's 404 pages, the eight item 1 rows of
+2026-12-05, Santa Barbara City, rule W, the Exhibits-tab rule request, the two Subjects rows that are Sam's), the
+other six census-wave rereads, the lookup-takes-the-pin PR (recheck 2026-12-08), the Program Course File question,
+the census's 43 places-none programs, COR wave 1's receipts-only PR and wave 2, Santiago Canyon's full guest read
+(the next UTC night's), steps 6 to 10, and items 1b and 3 to 7 above.
+
+| Hunt row | What changed | Owner | Recheck |
+|---|---|---|---|
+| `hunt-programs-load-dispatch-refused-s776n` (rewritten) | Eight of nine loads ran, 13 live; Monterey Peninsula's load waits on #4252 | The CPL queue (nightly) | 2026-12-07 |
+| `hunt-programs-unlanded-saddleback` (removed) | 38813 is live by load 47648231480 | | |
+| `hunt-programs-job4-item2-filed-not-live` (rewritten) | The 11 Active records held beside a non-Active one are live | The CPL queue (nightly) | 2026-12-08 |
+| `hunt-programs-unlanded-census-wave` (rewritten) | Golden West read and kept-better (#4254); six colleges, 62 programs and the route remain | The CPL queue (nightly) | 2026-12-07 |
+| `hunt-programs-e` (rewritten) | San Jose City 22225 left: read with its gaps and live | Sky (Programs) | 2026-12-09 |
+| `hunt-programs-mpc-36656-chemistry-two-pages` (added) | The recall test's third open-setting pair | Sky (Programs) | 2026-12-10 |
+| `hunt-programs-goldenwest-19380-live-run-differs` (added) | A reread held because the live row and `main` hold different runs | Sky (Programs) | 2026-12-10 |
+
+**Counts (live, 12:28Z):** `program_requirement_records` 19,352 (up 13); `course_outcomes` not read this firing.
+
+**Open PRs at the end of this firing:** see the closing note on issue #3358 for each head and what it waits on:
+#4252 (Monterey Peninsula), #4254 (Golden West) and this subsection's PR, which carries the eight load receipts.
+
+**Light checkpoint.** Done: the docs lint, this subsection, one `cpl_memory` row (`m-collection-s776n-10`), the hunt
+rows, the vault note. Skipped: lane files (the state is in the hunt rows and memory, and the harvest lane is over
+its size), INDEX, the To-Do feed, lessons.
+
+**Let go.** This firing held no PR subscription, check-in or artifact watch. The queue lock is released. No run is
+left in flight.
+
+Mode: single (16 records waiting on their load, 88 census-wave rereads at seven colleges, 0 found pages, 0 outline hosts due, 21 hunt rows due, 1 open PR). Serving model: not measured: no get_session; configured: Fable 5.2, medium. Cost: ~$15 + $2.13 paid reads; 12:12-13:00 UTC. Collected: 13/0 rows (25 rereads kept on #4254, their replace follows its merge); outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: #4254; this subsection's PR; #4252 is cleared on 044dcc643a3dcb71720df070cfcee3ac9f9f915f and waits on `test`. Hunt rows added: 2 (4 rewritten, 1 removed).
