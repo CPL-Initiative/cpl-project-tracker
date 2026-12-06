@@ -3231,10 +3231,10 @@
     var collect = [
       ({ key: "colleges", list: "#collect", title: "Colleges and catalogs", pill: "Catalog blocked: " + fmt(Cl.blocked), pillCls: Cl.blocked ? "cmn-pill-needs" : "cmn-pill-done",
         /* Sam, 2026-12-06 ("pool every item statewide"): the headline is the catalog data items collected of those
-           needed, four fields pooled; the colleges connected move to the line under it. Without the coverage block it
-           reads the colleges with a collected catalog, as before. */
-        big: CV ? fmt(CV.collected) + " of " + fmt(CV.needed) : Cl.collected == null ? "TBA" : fmt(Cl.collected) + " of " + fmt(Cl.total),
-        rest: CV ? [" catalog data items collected (" + Math.round(pct(CV.collected, CV.needed)) + "%)"] : [" colleges with a collected catalog"],
+           needed, four fields pooled; the colleges connected move to the line under it. Without a live coverage block
+           the figure reads TBA, never the older colleges-connected headline Sam called a poor indicator (COBIx on #4267). */
+        big: CV ? fmt(CV.collected) + " of " + fmt(CV.needed) : "TBA",
+        rest: CV ? [" catalog data items collected (" + Math.round(pct(CV.collected, CV.needed)) + "%)"] : [" catalog data items collected (the census is not live)"],
         sub: CV ? [COVERAGE_FIELDS.map(function (f) { var x = CV.fields[f[0]] || {}; return (f[0] === "programs" ? f[1] : f[1].charAt(0).toLowerCase() + f[1].slice(1)) + " " + fmt(x.collected) + " of " + fmt(x.needed); }).join(", "),
             "#commons/bar/catalogs", "; " + fmt(CV.connected) + " of " + fmt(CV.colleges) + " colleges connected"]
           : ["About " + fmt(P.left) + " Active programs still to finish", "#program-requirements/list"],

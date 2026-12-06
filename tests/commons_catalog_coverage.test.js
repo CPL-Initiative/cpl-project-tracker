@@ -10,7 +10,7 @@
 //        Camino College first), the statewide COCI-only line, and a Statewide row; the rows sum back to the headline;
 //   (C4) ⭐ the Programs card reads 17,982 (the live census) when the program-requirements headline's last day lags
 //        at 17,906 (its December 3 day), and the headline's figure when the census is older;
-//   (C5) without catalog_coverage the card reads the colleges with a collected catalog, as before.
+//   (C5) without a live catalog_coverage the figure reads TBA, never the older colleges-connected headline.
 // Mutations that turn this red: typing a figure into the card (C1); dropping the COCI-only line (C3); reading the
 // Programs card from the headline alone (C4).
 // Run from repo root: `node tests/commons_catalog_coverage.test.js`.
@@ -123,11 +123,12 @@ const card = (d, k) => d.querySelector('.cmf-card[data-key="' + k + '"]');
   const pg2 = txt(card(y.d, "programs").querySelector(".cmf-headline"));
   check("(C4) an older census leaves the headline's figure", /^17,906 of 19,569 /.test(pg2), pg2);
 
-  /* (C5) no block: the colleges with a collected catalog, as before */
+  /* (C5) no block: TBA, never the older colleges-connected headline (COBIx on #4267) */
   const z = load("#commons", { [DATA_PATH]: dataWith(null) });
   await z.M.boot(); await settle();
   const h3 = txt(card(z.d, "colleges").querySelector(".cmf-headline"));
-  check("(C5) without the block the card reads the colleges with a collected catalog", /colleges with a collected catalog$/.test(h3), h3);
+  check("(C5) without the block the figure reads TBA, never the colleges connected",
+    /^TBA catalog data items collected \(the census is not live\)$/.test(h3) && !/colleges with a collected catalog/.test(h3), h3);
 
   finish();
 })().catch((e) => { console.error(e); process.exit(1); });
