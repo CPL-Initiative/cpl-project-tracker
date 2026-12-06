@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 125,
  "with_closed_list": 90,
- "started": "2026-11-30T06:41:00Z",
+ "started": "2026-12-06T11:25:20Z",
  "scope": null,
  "sitemap": {
   "url": "https://catalog.sjcc.edu/sitemap.xml",
@@ -24,11 +24,138 @@
  "pages_answered": 214,
  "child_pages": 8,
  "banner_h1": null,
+ "site_pins": {
+  "18738": {
+   "url": "https://catalog.sjcc.edu/degrees-certificates/construction-technology/residential-carpentry-technology-certificate-achievement-level-1/",
+   "bound": false,
+   "why": "the pinned page's heading ('Construction technology: Residential Carpentry Technology - Certificate of Achievement Level 1') does not print the program's title, or prints another award"
+  },
+  "06200": {
+   "url": "https://catalog.sjcc.edu/degrees-certificates/air-conditioning-refrigeration-technology/",
+   "bound": false,
+   "passed_over": "no_closed_list",
+   "why": "passed over: the program has no closed course list, so no pin is tried for it (catalog_lookup, where this capture ran the title-and-award lookup, holds its answer)",
+   "catalog_lookup": {
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   }
+  },
+  "08863": {
+   "url": "https://catalog.sjcc.edu/degrees-certificates/alcohol-drug-studies/",
+   "bound": false,
+   "passed_over": "no_closed_list",
+   "why": "passed over: the program has no closed course list, so no pin is tried for it (catalog_lookup, where this capture ran the title-and-award lookup, holds its answer)",
+   "catalog_lookup": {
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   }
+  },
+  "10595": {
+   "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-general-networking-associate-science/",
+   "bound": false,
+   "passed_over": "no_closed_list",
+   "why": "passed over: the program has no closed course list, so no pin is tried for it (catalog_lookup, where this capture ran the title-and-award lookup, holds its answer)",
+   "catalog_lookup": {
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   }
+  },
+  "10837": {
+   "url": "https://catalog.sjcc.edu/degrees-certificates/machine-technology/entry-level-machinist-certificate-achievement-level-2/",
+   "bound": false,
+   "passed_over": "no_closed_list",
+   "why": "passed over: the program has no closed course list, so no pin is tried for it (catalog_lookup, where this capture ran the title-and-award lookup, holds its answer)",
+   "catalog_lookup": {
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   }
+  },
+  "10838": {
+   "url": "https://catalog.sjcc.edu/degrees-certificates/machine-technology/cnc-machine-operator-day-accelerated-program-certificate-achievement-level-2/",
+   "bound": false,
+   "passed_over": "no_closed_list",
+   "why": "passed over: the program has no closed course list, so no pin is tried for it (catalog_lookup, where this capture ran the title-and-award lookup, holds its answer)",
+   "catalog_lookup": {
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   }
+  },
+  "11849": {
+   "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-web-developer-certificate-achievement-level-2/",
+   "bound": false,
+   "passed_over": "no_closed_list",
+   "why": "passed over: the program has no closed course list, so no pin is tried for it (catalog_lookup, where this capture ran the title-and-award lookup, holds its answer)",
+   "catalog_lookup": {
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   }
+  },
+  "14894": {
+   "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-unix-networks-associate-science/",
+   "bound": false,
+   "passed_over": "no_closed_list",
+   "why": "passed over: the program has no closed course list, so no pin is tried for it (catalog_lookup, where this capture ran the title-and-award lookup, holds its answer)",
+   "catalog_lookup": {
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   }
+  },
+  "15113": {
+   "url": "https://catalog.sjcc.edu/degrees-certificates/facilities-maintenance-technology/",
+   "bound": false,
+   "passed_over": "no_closed_list",
+   "why": "passed over: the program has no closed course list, so no pin is tried for it (catalog_lookup, where this capture ran the title-and-award lookup, holds its answer)",
+   "catalog_lookup": {
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   }
+  },
+  "18920": {
+   "url": "https://catalog.sjcc.edu/degrees-certificates/air-conditioning-refrigeration-technology/",
+   "bound": false,
+   "passed_over": "no_closed_list",
+   "why": "passed over: the program has no closed course list, so no pin is tried for it (catalog_lookup, where this capture ran the title-and-award lookup, holds its answer)",
+   "catalog_lookup": {
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   }
+  },
+  "22235": {
+   "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-web-developer-certificate-achievement-level-3/",
+   "bound": false,
+   "passed_over": "no_closed_list",
+   "why": "passed over: the program has no closed course list, so no pin is tried for it (catalog_lookup, where this capture ran the title-and-award lookup, holds its answer)",
+   "catalog_lookup": {
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   }
+  },
+  "22236": {
+   "url": "https://catalog.sjcc.edu/degrees-certificates/facilities-maintenance-technology/",
+   "bound": false,
+   "passed_over": "no_closed_list",
+   "why": "passed over: the program has no closed course list, so no pin is tried for it (catalog_lookup, where this capture ran the title-and-award lookup, holds its answer)",
+   "catalog_lookup": {
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   }
+  },
+  "22238": {
+   "url": "https://catalog.sjcc.edu/degrees-certificates/machine-technology/",
+   "bound": false,
+   "passed_over": "no_closed_list",
+   "why": "passed over: the program has no closed course list, so no pin is tried for it (catalog_lookup, where this capture ran the title-and-award lookup, holds its answer)",
+   "catalog_lookup": {
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   }
+  }
+ },
  "catalog_lookup": {
   "self_test": {
-   "tested": 82,
+   "tested": 81,
    "hits": 69,
-   "recall": 0.841,
+   "recall": 0.852,
    "false": 0,
    "false_off_own": 3,
    "false_no_claims": 3,
@@ -80,7 +207,7 @@
     }
    ],
    "searches": false,
-   "score": 80,
+   "score": 81,
    "sample": 1.0,
    "catalog_list": null
   },
@@ -464,8 +591,8 @@
   }
  },
  "loads": 236,
- "seconds": 1190.2,
- "found": 91,
+ "seconds": 1151.8,
+ "found": 92,
  "by_method": {
   "catalog_lookup": 4,
   "link_search": 2,
@@ -548,94 +675,10 @@
  },
  "would_extract": {
   "against": "kb/program_requirements_college/san_jose_city",
-  "kept": 83,
+  "kept": 90,
   "kept_moved": 0,
-  "programs": 7,
+  "programs": 1,
   "list": [
-   {
-    "control_number": "06209",
-    "title": "Machine Technology",
-    "award": "A.S. Degree",
-    "url": "https://catalog.sjcc.edu/degrees-certificates/machine-technology/machine-technology-associate-science/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "06231",
-    "title": "Early Childhood Education",
-    "award": "A.S. Degree",
-    "url": "https://catalog.sjcc.edu/degrees-certificates/early-childhood-education/early-childhood-education-associate-science/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "22989",
-    "title": "Administration of Justice : Judicial Administration",
-    "award": "A.S. Degree",
-    "url": "https://catalog.sjcc.edu/degrees-certificates/administration-justice/administration-justice-judicial-administration-associate-science/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "31087",
-    "title": "Administration of Justice",
-    "award": "A.S. T Degree",
-    "url": "https://catalog.sjcc.edu/degrees-certificates/administration-justice/administration-justice-associate-science-transfer/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "40875",
-    "title": "Business and Data Analytics",
-    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-    "url": "https://catalog.sjcc.edu/degrees-certificates/computer-applications/business-data-analytics-certificate-achievement-level-1/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "42654",
-    "title": "User Experience and Interaction Design",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://catalog.sjcc.edu/degrees-certificates/digital-media-arts/user-experience-interaction-design-certificate-achievement/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "44384",
-    "title": "Motion Graphic Design",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://catalog.sjcc.edu/degrees-certificates/digital-media-arts/motion-graphic-design-certificate-ofachievement-level-2/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   }
-  ],
-  "held_worse_window": [],
-  "held_no_gain": [],
-  "held_opens_on_list": [],
-  "only": [
-   "06209",
-   "06231",
-   "22989",
-   "31087",
-   "40875",
-   "42654",
-   "44384"
-  ],
-  "not_named": [
    {
     "control_number": "22225",
     "title": "Real Estate",
@@ -645,6 +688,24 @@
     "was_url": "https://catalog.sjcc.edu/degrees-certificates/business/real-estate-certificate-achievement-level-2/",
     "was_coverage": 0.667,
     "was_method": "sitemap_page"
+   }
+  ],
+  "held_worse_window": [],
+  "held_no_gain": [],
+  "held_opens_on_list": [],
+  "only": [
+   "22225"
+  ],
+  "not_named": [
+   {
+    "control_number": "18738",
+    "title": "Residential Carpentry Technology",
+    "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+    "url": "https://catalog.sjcc.edu/degrees-certificates/construction-technology/residential-carpentry-technology-certificate-achievement-level-1/",
+    "coverage": 0.25,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
    }
   ],
   "refused_passing": [],
@@ -722,6 +783,10 @@
   "18451": {
    "sha256": "14b62cca11d87bdfbc81f43ee72fabe560a5ad39bf9f5cf623294214a597edfa",
    "url": "https://catalog.sjcc.edu/degrees-certificates/counseling/liberal-arts-social-behavioral-sciences-associate-arts/"
+  },
+  "18738": {
+   "sha256": "85145ac09c29e5b43e63596e67a8672e1ebd780546410cc97c6e084f1cc9b9ba",
+   "url": "https://catalog.sjcc.edu/degrees-certificates/construction-technology/residential-carpentry-technology-certificate-achievement-level-1/"
   },
   "18921": {
    "sha256": "ce3745b0ac4691bde86b21905efec10ca36f029b35f0389aed1972afc634685b",
@@ -1016,13 +1081,5 @@
    "url": "https://catalog.sjcc.edu/degrees-certificates/mathematics/"
   }
  },
- "refused_staged": [
-  "18738"
- ],
- "staged_from": {
-  "run": "46367891299",
-  "proof": "text sha256 of 92 programs",
-  "pages_loaded": 0
- },
- "run": "46372535883"
+ "run": "47643635095"
 }

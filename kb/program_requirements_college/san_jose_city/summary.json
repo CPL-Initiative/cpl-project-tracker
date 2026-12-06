@@ -2,21 +2,21 @@
  "college": "San Jose City College",
  "programs": 125,
  "with_closed_list": 90,
- "found": 91,
- "extracted": 90,
+ "found": 92,
+ "extracted": 91,
  "errors": 0,
  "passed_machine_checks": 64,
  "failed": {
-  "coverage": 15,
-  "invented": 6,
+  "coverage": 16,
+  "invented": 7,
   "arithmetic": 14,
   "repeated": 1,
   "outcomes": 0
  },
- "cost_usd_run": 0.52,
- "cost_usd_filed": 7.11,
- "cost_per_program": 0.079,
- "extract_calls": 7,
+ "cost_usd_run": 0.06,
+ "cost_usd_filed": 7.17,
+ "cost_per_program": 0.0788,
+ "extract_calls": 1,
  "extract_failed": [],
  "not_found": [
   {
@@ -57,5 +57,5 @@
    "status": "Approved"
   }
  ],
- "run": "46372535883"
+ "run": "47643635095"
 }
