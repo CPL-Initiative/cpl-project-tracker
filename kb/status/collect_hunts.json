@@ -3,12 +3,12 @@
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
   "rows": 305,
-  "frees": 50351,
+  "frees": 48285,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 8,
-   "courses": 50351,
+   "courses": 48285,
    "credentials": 1107,
    "other": 1425,
    "programs": 1736
@@ -24,7 +24,7 @@
    },
    "outline_reread": {
     "rows": 32,
-    "frees": 8243
+    "frees": 6180
    },
    "outline_verdict": {
     "rows": 2,
@@ -80,7 +80,7 @@
    },
    "outline_read_fault": {
     "rows": 5,
-    "frees": 289
+    "frees": 286
    },
    "programs_addenda_unread": {
     "rows": 1,
@@ -880,42 +880,6 @@
    "key": "outline_source|Victor Valley College"
   },
   {
-   "kind": "outline_reread",
-   "college": "College of the Desert",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "no SLO is on an Active-program course yet (a load receipt names it), and the census found no course outline system",
-   "found_on": "2026-12-03",
-   "frees": {
-    "n": 898,
-    "what": "courses"
-   },
-   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-06",
-   "owner": "COBI (the nightly SLO read)",
-   "pillar": "Collect",
-   "examples": [
-    "ABE 320A",
-    "ABE 320B",
-    "ABE 320C"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_reread|College of the Desert",
-   "also": [
-    {
-     "key": "hunt-courses-desert-cor-w1-not-in-index",
-     "source": "COR collection wave 1 (#4223, cor-wave/w1 at 2fc28d56; drop cor-collection-drops ff21ce52; dry run 47520249532)",
-     "reason": "172 Active-program courses from wave 1 are not in the college's public outline index, so the wave could not read them. It leaves when each course is found in the index under another code, gets an outline by another route, or gets a recorded reason.",
-     "owner": "The CPL queue (nightly)",
-     "recheck_on": "2026-12-06"
-    }
-   ]
-  },
-  {
    "kind": "outline_source",
    "college": "Ventura College",
    "source": "Course outlines (SLOs and objectives)",
@@ -1002,42 +966,6 @@
      "reason": "An eLumen trial shell; Sky reads it with eLumen's guest sign-in as Sam's delegate (Sam, 2026-11-29, 6:10 AM PT; collection waited for the Nov 30 card move, Sam 2026-11-28). Nothing is sent to anyone; the eLumen API email stays unsent.",
      "owner": "COBI, as Sam's eLumen delegate",
      "recheck_on": "2026-12-09"
-    }
-   ]
-  },
-  {
-   "kind": "outline_reread",
-   "college": "Mt. San Jacinto College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "no SLO is on an Active-program course yet (a load receipt names it), and the census found no course outline system",
-   "found_on": "2026-12-03",
-   "frees": {
-    "n": 806,
-    "what": "courses"
-   },
-   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-06",
-   "owner": "COBI (the nightly SLO read)",
-   "pillar": "Collect",
-   "examples": [
-    "ACCT 124",
-    "ACCT 124H",
-    "ACCT 125"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_reread|Mt. San Jacinto College",
-   "also": [
-    {
-     "key": "hunt-courses-mt-san-jacinto-cor-w1-not-in-index",
-     "source": "COR collection wave 1 (#4223, cor-wave/w1 at 2fc28d56; drop cor-collection-drops ff21ce52; dry run 47520249532)",
-     "reason": "41 Active-program courses from wave 1 are not in the college's public outline index, so the wave could not read them. It leaves when each course is found in the index under another code, gets an outline by another route, or gets a recorded reason.",
-     "owner": "The CPL queue (nightly)",
-     "recheck_on": "2026-12-06"
     }
    ]
   },
@@ -1827,42 +1755,6 @@
    "key": "outline_reread|Napa Valley College"
   },
   {
-   "kind": "outline_reread",
-   "college": "Evergreen Valley College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "no SLO is on an Active-program course yet (a load receipt names it), and the census's evc.curriqunet.com outline printed no SLO heading",
-   "found_on": "2026-12-03",
-   "frees": {
-    "n": 403,
-    "what": "courses"
-   },
-   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-06",
-   "owner": "COBI (the nightly SLO read)",
-   "pillar": "Collect",
-   "examples": [
-    "ACCTG 001A",
-    "ACCTG 001B",
-    "ACCTG 022"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_reread|Evergreen Valley College",
-   "also": [
-    {
-     "key": "hunt-courses-evergreen-valley-cor-w1-not-in-index",
-     "source": "COR collection wave 1 (#4223, cor-wave/w1 at 2fc28d56; drop cor-collection-drops ff21ce52; dry run 47520249532)",
-     "reason": "14 Active-program courses from wave 1 are not in the college's public outline index, so the wave could not read them. It leaves when each course is found in the index under another code, gets an outline by another route, or gets a recorded reason.",
-     "owner": "The CPL queue (nightly)",
-     "recheck_on": "2026-12-06"
-    }
-   ]
-  },
-  {
    "kind": "outline_source",
    "college": "Barstow Community College",
    "source": "Course outlines (SLOs and objectives)",
@@ -1956,42 +1848,6 @@
   },
   {
    "kind": "outline_reread",
-   "college": "Cerro Coso Community College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "no SLO is on an Active-program course yet (a load receipt names it), and the census found no course outline system",
-   "found_on": "2026-12-03",
-   "frees": {
-    "n": 340,
-    "what": "courses"
-   },
-   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-06",
-   "owner": "COBI (the nightly SLO read)",
-   "pillar": "Collect",
-   "examples": [
-    "ACAD C100X",
-    "ACAD C101X",
-    "ACAD C102X"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_reread|Cerro Coso Community College",
-   "also": [
-    {
-     "key": "hunt-courses-cerro-coso-cor-w1-not-in-index",
-     "source": "COR collection wave 1 (#4223, cor-wave/w1 at 2fc28d56; drop cor-collection-drops ff21ce52; dry run 47520249532)",
-     "reason": "20 Active-program courses from wave 1 are not in the college's public outline index, so the wave could not read them. It leaves when each course is found in the index under another code, gets an outline by another route, or gets a recorded reason.",
-     "owner": "The CPL queue (nightly)",
-     "recheck_on": "2026-12-06"
-    }
-   ]
-  },
-  {
-   "kind": "outline_reread",
    "college": "San Diego City College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and the census's sdccd.curriqunet.com outline printed no SLO heading",
@@ -2048,6 +1904,42 @@
    "rank": null,
    "what_is_unreachable": null,
    "note": "suggested owner in the Programs check: Sky fix 4b (routed, not landed)"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Mt. San Jacinto College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+   "found_on": "2026-12-03",
+   "frees": {
+    "n": 317,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-12-06",
+   "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
+   "examples": [
+    "ACCT 124",
+    "ACCT 124H",
+    "ACCT 125"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Mt. San Jacinto College",
+   "also": [
+    {
+     "key": "hunt-courses-mt-san-jacinto-cor-w1-not-in-index",
+     "source": "COR collection wave 1 (#4223, cor-wave/w1 at 2fc28d56; drop cor-collection-drops ff21ce52; dry run 47520249532)",
+     "reason": "41 Active-program courses from wave 1 are not in the college's public outline index, so the wave could not read them. It leaves when each course is found in the index under another code, gets an outline by another route, or gets a recorded reason.",
+     "owner": "The CPL queue (nightly)",
+     "recheck_on": "2026-12-06"
+    }
+   ]
   },
   {
    "kind": "outline_source",
@@ -2259,42 +2151,6 @@
    "key": "outline_reread|Santa Ana College"
   },
   {
-   "kind": "outline_reread",
-   "college": "Lassen College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "no SLO is on an Active-program course yet (a load receipt names it), and the census found no course outline system",
-   "found_on": "2026-12-03",
-   "frees": {
-    "n": 205,
-    "what": "courses"
-   },
-   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-06",
-   "owner": "COBI (the nightly SLO read)",
-   "pillar": "Collect",
-   "examples": [
-    "AERO 50",
-    "AGR 1",
-    "AGR 10"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_reread|Lassen College",
-   "also": [
-    {
-     "key": "hunt-courses-lassen-cor-w1-not-in-index",
-     "source": "COR collection wave 1 (#4223, cor-wave/w1 at 2fc28d56; drop cor-collection-drops ff21ce52; dry run 47520249532)",
-     "reason": "31 Active-program courses from wave 1 are not in the college's public outline index, so the wave could not read them. It leaves when each course is found in the index under another code, gets an outline by another route, or gets a recorded reason.",
-     "owner": "The CPL queue (nightly)",
-     "recheck_on": "2026-12-06"
-    }
-   ]
-  },
-  {
    "area": "programs",
    "id": "hunt-programs-b",
    "kind": "programs_no_current_catalog",
@@ -2467,6 +2323,42 @@
    ],
    "pillar": "Collect",
    "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "College of the Desert",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+   "found_on": "2026-12-03",
+   "frees": {
+    "n": 130,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-12-06",
+   "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
+   "examples": [
+    "ABE 320A",
+    "ABE 320B",
+    "ABE 320C"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|College of the Desert",
+   "also": [
+    {
+     "key": "hunt-courses-desert-cor-w1-not-in-index",
+     "source": "COR collection wave 1 (#4223, cor-wave/w1 at 2fc28d56; drop cor-collection-drops ff21ce52; dry run 47520249532)",
+     "reason": "172 Active-program courses from wave 1 are not in the college's public outline index, so the wave could not read them. It leaves when each course is found in the index under another code, gets an outline by another route, or gets a recorded reason.",
+     "owner": "The CPL queue (nightly)",
+     "recheck_on": "2026-12-06"
+    }
+   ]
   },
   {
    "area": "programs",
@@ -2644,7 +2536,7 @@
    "reason": "its newest read (run 20261205122401) shows a read fault, no pages read: look at the read; it is not ranked lower",
    "found_on": "2026-12-05",
    "frees": {
-    "n": 97,
+    "n": 94,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py reread_gains() over the filed reads and load receipts",
@@ -2728,6 +2620,42 @@
     "No source"
    ],
    "key": "outline_reread|Los Angeles Trade Technical College"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Cerro Coso Community College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+   "found_on": "2026-12-03",
+   "frees": {
+    "n": 88,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-12-06",
+   "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
+   "examples": [
+    "ACAD C100X",
+    "ACAD C101X",
+    "ACAD C102X"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Cerro Coso Community College",
+   "also": [
+    {
+     "key": "hunt-courses-cerro-coso-cor-w1-not-in-index",
+     "source": "COR collection wave 1 (#4223, cor-wave/w1 at 2fc28d56; drop cor-collection-drops ff21ce52; dry run 47520249532)",
+     "reason": "20 Active-program courses from wave 1 are not in the college's public outline index, so the wave could not read them. It leaves when each course is found in the index under another code, gets an outline by another route, or gets a recorded reason.",
+     "owner": "The CPL queue (nightly)",
+     "recheck_on": "2026-12-06"
+    }
+   ]
   },
   {
    "kind": "outline_reread",
@@ -3099,6 +3027,42 @@
     "No source"
    ],
    "key": "outline_reread|East Los Angeles College"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Lassen College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+   "found_on": "2026-12-03",
+   "frees": {
+    "n": 41,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-12-06",
+   "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
+   "examples": [
+    "AERO 50",
+    "AGR 1",
+    "AGR 10"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Lassen College",
+   "also": [
+    {
+     "key": "hunt-courses-lassen-cor-w1-not-in-index",
+     "source": "COR collection wave 1 (#4223, cor-wave/w1 at 2fc28d56; drop cor-collection-drops ff21ce52; dry run 47520249532)",
+     "reason": "31 Active-program courses from wave 1 are not in the college's public outline index, so the wave could not read them. It leaves when each course is found in the index under another code, gets an outline by another route, or gets a recorded reason.",
+     "owner": "The CPL queue (nightly)",
+     "recheck_on": "2026-12-06"
+    }
+   ]
   },
   {
    "kind": "outline_reread",
@@ -4054,6 +4018,42 @@
    "rank": 6,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
    "note": "credentials: NCCER Certification (unspecified); NCCER Commercial Carpenter Journey Level; NCCER Commercial Electrician Level 1; NCCER Commercial Electrician Level 2; NCCER Commercial Electrician Level 3; NCCER Commercial Electrician Level 4 and Journey Level; NCCER Construction Foreman Management; NCCER Construction Superintendent Management; NCCER CORE Curriculum - Introduction to Basic Construction Skills; NCCER Industrial Carpenter Journey Level; NCCER Industrial Electrician Level 1; NCCER Industrial Electrician Level 2; NCCER Industrial Electrician Level 3; NCCER Industrial Electrician Level 4 and Journey Level"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Evergreen Valley College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census's evc.curriqunet.com outline printed no SLO heading",
+   "found_on": "2026-12-03",
+   "frees": {
+    "n": 13,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-12-06",
+   "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
+   "examples": [
+    "ACCTG 001A",
+    "ACCTG 001B",
+    "ACCTG 022"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Evergreen Valley College",
+   "also": [
+    {
+     "key": "hunt-courses-evergreen-valley-cor-w1-not-in-index",
+     "source": "COR collection wave 1 (#4223, cor-wave/w1 at 2fc28d56; drop cor-collection-drops ff21ce52; dry run 47520249532)",
+     "reason": "14 Active-program courses from wave 1 are not in the college's public outline index, so the wave could not read them. It leaves when each course is found in the index under another code, gets an outline by another route, or gets a recorded reason.",
+     "owner": "The CPL queue (nightly)",
+     "recheck_on": "2026-12-06"
+    }
+   ]
   },
   {
    "area": "programs",
