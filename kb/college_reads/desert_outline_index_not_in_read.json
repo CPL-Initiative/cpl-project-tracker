@@ -1,0 +1,32 @@
+{
+ "_readme": "S776n night run, 2026-12-07 (the 12:12Z firing). College of the Desert has 89 Active-program courses with no SLO row (live read 12:17Z, leading zeros folded); none is in COR wave 1's read (20261205122401, kb/course_outcomes/grok_college_of_the_desert/, 994 outline PDFs). 17 share a title with a course the read holds under another subject (CJ 2 as AJ 2, GIS 21 as NR 021, FIRE 10 as NR 010); 14 carry a common course number (PSYC C1000, ENGL C1000, STAT C1000); 17 are CJ, 7 GIS, 5 G, 5 J, 6 ENG 30x, 3 NVN, 4 DDP. This read prints the public outline index's links for those subjects, to tell which the index names (a wave matcher gap) and which it does not carry (a recorded reason). One page, no outline opened.",
+ "college": "College of the Desert",
+ "questions": {
+  "index": "Which of the 89 courses does the public outline index name, and under what file name: the CJ, GIS, G, J, NVN, DDP, PS and ENG 30x subjects, the common-numbered courses (C1000 and the like), and the AJ, NR, PSY, ENG and MATH files they may have replaced?"
+ },
+ "keywords": [
+  "\\bC1\\d{3}E?\\b",
+  "\\bC2\\d{3}\\b",
+  "Criminal Justice",
+  "Administration of Justice",
+  "Geographic Information",
+  "Geology",
+  "Journalism",
+  "Vocational Nurs",
+  "Digital Design",
+  "formerly",
+  "also listed",
+  "cross[- ]?listed",
+  "Last updated|Updated|Effective"
+ ],
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://www.collegeofthedesert.edu/students/catalog-schedule/course-outlines.php",
+   "links": "course-outlines/(cj|aj|gis|g|j|nvn|ddp|ps|pols|bffa|arth|stat|psyc|psy|comm|engl|socic?|nr)-|c[12][0-9]{3}|eng-?30[0-9]|eng-?036|eng-?001|arch-?(102|201|250)|cis-?0?(23[bcd]|91|96)|soc-?00?[1356]|span-?00?7|kine-?0?48|mus-?0?(23b|8[456])|phil-?00?1|emt-?[03]84|math-?00?1|hist-?01[78]|ph-?011",
+   "links_cap": 250
+  }
+ ]
+}
