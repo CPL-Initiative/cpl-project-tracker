@@ -169,6 +169,8 @@ PICKED_BY_A_FILING = ("ADDS", "SHPB", "UASY", "HLMS")
 MAPPED_SINCE = ("EOPS",)
 HIDE = [c for c in HIDE_64 if c not in PICKED_BY_A_FILING and c not in MAPPED_SINCE]
 
+# HIDE is narrowed again below hide(): MAPPED_SINCE_WEXP (S777, APPL) is taken out after the function.
+
 
 def hide(argv):
     doc = json.load(open(CANON, encoding="utf-8"))
@@ -195,6 +197,13 @@ def hide(argv):
         json.dump(rec, f, indent=1, ensure_ascii=False)
         f.write("\n")
     return 0
+
+
+# A code a local mapping takes after the audit comes back too (S777: Sam's WEXP cleanup of 2026-12-07, 5:52 AM PT,
+# section B, maps Southwestern AMR to APPL, d-wexp-cleanup-subjects-sam-2026-12-07). Kept apart from the HIDE line
+# above so it lands beside the Citrus batch's EOPS (#4296) without a conflict; hide() reads HIDE when it runs.
+MAPPED_SINCE_WEXP = ("APPL",)
+HIDE = [c for c in HIDE if c not in MAPPED_SINCE_WEXP]
 
 
 def main(argv):
