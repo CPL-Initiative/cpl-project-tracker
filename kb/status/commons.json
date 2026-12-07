@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-07T21:07:58Z",
+ "written_at": "2026-12-07T21:27:09Z",
  "rows": [
   {
    "key": "requirements",
@@ -346,7 +346,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-04T06:33:26Z",
+    "at": "2026-12-07T17:59:19Z",
     "every_hours": null
    },
    "facts": {
@@ -547,9 +547,9 @@
    ],
    "pair": [
     {
-     "n": 105829,
+     "n": 108106,
      "of": null,
-     "words": "outcomes read from 52,588 courses at 67 colleges",
+     "words": "outcomes read from 53,134 courses at 68 colleges",
      "open": "#coci-lookup"
     }
    ],
@@ -557,8 +557,8 @@
     "read from the public outline"
    ],
    "facts": {
-    "outcomes": 105829,
-    "courses": 52588,
+    "outcomes": 108106,
+    "courses": 53134,
     "colleges": [
      "allan_hancock",
      "antelope_valley",
@@ -585,6 +585,7 @@
      "evergreen_valley",
      "feather_river",
      "foothill",
+     "gavilan",
      "golden_west",
      "irvine_valley",
      "lake_tahoe_community",
@@ -628,11 +629,11 @@
      "west_los_angeles",
      "west_valley"
     ],
-    "reads": 127
+    "reads": 131
    },
    "machine": {
     "what": "the last outline read",
-    "at": "2026-12-07T10:30:00Z",
+    "at": "2026-12-07T15:06:09Z",
     "every_hours": null
    },
    "sources": [
