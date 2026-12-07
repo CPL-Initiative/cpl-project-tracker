@@ -10,14 +10,14 @@
  "totals": {
   "listed": 50,
   "mids": 50,
-  "candidate_mids": 231,
+  "candidate_mids": 223,
   "skipped": {
    "not an M-ID": 564,
    "not CTE": 40314,
    "not credit": 1325,
    "shell title": 14,
    "few districts": 5923,
-   "already comparable": 925
+   "already comparable": 933
   }
  },
  "courses": [
@@ -39,11 +39,11 @@
   },
   {
    "rank": 2,
-   "college": "Las Positas College",
+   "college": "Gavilan College",
    "college_read": true,
-   "code": "AJ 87A",
-   "course_title": "PC 832 Arrest",
-   "units": 1.5,
+   "code": "AJ 229A",
+   "course_title": "PC 832 - Arrest",
+   "units": 1,
    "mid": "CRIM M1007",
    "mid_title": "PC 832 Arrest",
    "discipline": "Administration of Justice",
@@ -135,10 +135,10 @@
   },
   {
    "rank": 8,
-   "college": "Lassen College",
+   "college": "Gavilan College",
    "college_read": true,
-   "code": "FS 120",
-   "course_title": "AUTO EXTRICATION",
+   "code": "JFT 206",
+   "course_title": "Auto Extrication",
    "units": 0.5,
    "mid": "FIRE M1253",
    "mid_title": "Auto Extrication",
@@ -199,22 +199,6 @@
   },
   {
    "rank": 12,
-   "college": "College of Marin",
-   "college_read": true,
-   "code": "BOS 120",
-   "course_title": "Computer Keyboarding",
-   "units": 1,
-   "mid": "BSOT M1122",
-   "mid_title": "Computer Keyboarding",
-   "discipline": "Office Technologies",
-   "districts": 8,
-   "members": 10,
-   "districts_with_text": 1,
-   "class_now": "Not enough text",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 13,
    "college": "Cañada College",
    "college_read": false,
    "code": "BUS. 150",
@@ -230,23 +214,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 14,
-   "college": "Reedley College",
-   "college_read": true,
-   "code": "ECE 75",
-   "course_title": "CA Preschool Foundations & Frameworks: Performing Arts",
-   "units": 1,
-   "mid": "CDEV M1052",
-   "mid_title": "CA Preschool Foundations & Frameworks: Performing Arts",
-   "discipline": "Child Development/Early Childhood Education",
-   "districts": 8,
-   "members": 13,
-   "districts_with_text": 1,
-   "class_now": "Not enough text",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 15,
+   "rank": 13,
    "college": "Cabrillo College",
    "college_read": true,
    "code": "CJ 108",
@@ -262,7 +230,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 16,
+   "rank": 14,
    "college": "City College of San Francisco",
    "college_read": true,
    "code": "FASH 48",
@@ -278,7 +246,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 17,
+   "rank": 15,
    "college": "Cabrillo College",
    "college_read": true,
    "code": "FT 165",
@@ -294,7 +262,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 18,
+   "rank": 16,
    "college": "City College of San Francisco",
    "college_read": true,
    "code": "F SC 34B",
@@ -310,7 +278,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 19,
+   "rank": 17,
    "college": "College of the Redwoods",
    "college_read": true,
    "code": "FT 137",
@@ -326,7 +294,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 20,
+   "rank": 18,
    "college": "Cabrillo College",
    "college_read": true,
    "code": "FT 9",
@@ -342,7 +310,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 21,
+   "rank": 19,
    "college": "Orange Coast College",
    "college_read": true,
    "code": "CHT A281",
@@ -358,7 +326,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 22,
+   "rank": 20,
    "college": "Cerritos College",
    "college_read": true,
    "code": "CIS 160",
@@ -374,23 +342,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 23,
-   "college": "Feather River College",
-   "college_read": true,
-   "code": "HES 136",
-   "course_title": "Speed, Agility and Conditioning ",
-   "units": 1,
-   "mid": "KINE M1467",
-   "mid_title": "Intercollegiate Strength and Conditioning Speed and Agility Development",
-   "discipline": "Kinesiology",
-   "districts": 8,
-   "members": 10,
-   "districts_with_text": 1,
-   "class_now": "Confirmed",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 24,
+   "rank": 21,
    "college": "San Joaquin Delta College",
    "college_read": false,
    "code": "NURSADN 2",
@@ -406,7 +358,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 25,
+   "rank": 22,
    "college": "Saddleback College",
    "college_read": true,
    "code": "N 238",
@@ -422,7 +374,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 26,
+   "rank": 23,
    "college": "Mt. San Jacinto College",
    "college_read": true,
    "code": "THA 124",
@@ -438,7 +390,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 27,
+   "rank": 24,
    "college": "Reedley College",
    "college_read": true,
    "code": "AUTOT 114",
@@ -454,7 +406,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 28,
+   "rank": 25,
    "college": "Santa Ana College",
    "college_read": true,
    "code": "AUTO 200",
@@ -470,7 +422,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 29,
+   "rank": 26,
    "college": "Contra Costa College",
    "college_read": true,
    "code": "BOT 228",
@@ -486,23 +438,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 30,
-   "college": "Gavilan College",
-   "college_read": false,
-   "code": "BOT 283",
-   "course_title": "Medical Coding",
-   "units": 3,
-   "mid": "BSOT M1107",
-   "mid_title": "Medical Coding",
-   "discipline": "Office Technologies",
-   "districts": 7,
-   "members": 9,
-   "districts_with_text": 1,
-   "class_now": "Not enough text",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 31,
+   "rank": 27,
    "college": "Allan Hancock College",
    "college_read": true,
    "code": "BUS 363",
@@ -518,7 +454,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 32,
+   "rank": 28,
    "college": "De Anza College",
    "college_read": true,
    "code": "ACCT 67",
@@ -534,7 +470,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 33,
+   "rank": 29,
    "college": "Crafton Hills College",
    "college_read": true,
    "code": "CIS 121",
@@ -550,23 +486,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 34,
-   "college": "Allan Hancock College",
-   "college_read": true,
-   "code": "COS 303",
-   "course_title": "Intermediate Cosmetology",
-   "units": 9,
-   "mid": "COSM M1053",
-   "mid_title": "Intermediate Cosmetology",
-   "discipline": "Cosmetology",
-   "districts": 7,
-   "members": 9,
-   "districts_with_text": 1,
-   "class_now": "Not enough text",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 35,
+   "rank": 30,
    "college": "Allan Hancock College",
    "college_read": true,
    "code": "LE 427",
@@ -582,7 +502,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 36,
+   "rank": 31,
    "college": "Lake Tahoe Community College",
    "college_read": true,
    "code": "CUL 128",
@@ -598,7 +518,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 37,
+   "rank": 32,
    "college": "Foothill College",
    "college_read": true,
    "code": "D H 326A",
@@ -614,7 +534,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 38,
+   "rank": 33,
    "college": "College of the Siskiyous",
    "college_read": true,
    "code": "EMS 9060",
@@ -630,7 +550,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 39,
+   "rank": 34,
    "college": "Lassen College",
    "college_read": true,
    "code": "GSS 75.02",
@@ -646,7 +566,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 40,
+   "rank": 35,
    "college": "Skyline College",
    "college_read": false,
    "code": "HTM. 140",
@@ -662,7 +582,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 41,
+   "rank": 36,
    "college": "Allan Hancock College",
    "college_read": true,
    "code": "FTEC 306",
@@ -678,7 +598,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 42,
+   "rank": 37,
    "college": "Shasta College",
    "college_read": true,
    "code": "FIRS 106",
@@ -694,7 +614,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 43,
+   "rank": 38,
    "college": "Cabrillo College",
    "college_read": true,
    "code": "FT 166",
@@ -710,7 +630,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 44,
+   "rank": 39,
    "college": "Las Positas College",
    "college_read": true,
    "code": "FST 165",
@@ -726,12 +646,12 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 45,
-   "college": "Shasta College",
+   "rank": 40,
+   "college": "Gavilan College",
    "college_read": true,
-   "code": "FIRS 188D",
-   "course_title": "Chief Fire Officer 3D: Emergency Service Delivery Responsibilities",
-   "units": 1.5,
+   "code": "JFT 230",
+   "course_title": "Chief Fire Officer 3D Emergency Service Delivery Responsibilities",
+   "units": 1,
    "mid": "FIRE M1179",
    "mid_title": "Chief Fire Officer 3D: Emergency Service Delivery Responsibilities",
    "discipline": "Fire Technology",
@@ -742,7 +662,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 46,
+   "rank": 41,
    "college": "City College of San Francisco",
    "college_read": true,
    "code": "F SC 125",
@@ -758,7 +678,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 47,
+   "rank": 42,
    "college": "Crafton Hills College",
    "college_read": true,
    "code": "HEALTH 105",
@@ -774,7 +694,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 48,
+   "rank": 43,
    "college": "Diablo Valley College",
    "college_read": true,
    "code": "HORT 150",
@@ -790,7 +710,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 49,
+   "rank": 44,
    "college": "De Anza College",
    "college_read": true,
    "code": "HTEC 082A",
@@ -806,7 +726,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 50,
+   "rank": 45,
    "college": "De Anza College",
    "college_read": true,
    "code": "CIS 5",
@@ -819,6 +739,86 @@
    "members": 12,
    "districts_with_text": 1,
    "class_now": "Split",
+   "why": "one more district's outline makes this M-ID comparable"
+  },
+  {
+   "rank": 46,
+   "college": "Santa Barbara City College",
+   "college_read": false,
+   "code": "MUS 156",
+   "course_title": "Bebop Vocal Jazz Ensemble",
+   "units": 1,
+   "mid": "MUSI M1601",
+   "mid_title": "Jazz Voice: BeBop and Improvisation",
+   "discipline": "Music",
+   "districts": 7,
+   "members": 10,
+   "districts_with_text": 1,
+   "class_now": "Confirmed",
+   "why": "one more district's outline makes this M-ID comparable"
+  },
+  {
+   "rank": 47,
+   "college": "Rio Hondo College",
+   "college_read": true,
+   "code": "PHTO 200",
+   "course_title": "Art of Video for Photographers",
+   "units": 3,
+   "mid": "PHOT M1111",
+   "mid_title": "Video for Photographers",
+   "discipline": "Photography",
+   "districts": 7,
+   "members": 13,
+   "districts_with_text": 1,
+   "class_now": "Confirmed",
+   "why": "one more district's outline makes this M-ID comparable"
+  },
+  {
+   "rank": 48,
+   "college": "City College of San Francisco",
+   "college_read": true,
+   "code": "DMI 151",
+   "course_title": "Clinical Education I",
+   "units": 4,
+   "mid": "PTAS M1001",
+   "mid_title": "Clinical Education 1",
+   "discipline": "Physical Therapy Assisting",
+   "districts": 7,
+   "members": 7,
+   "districts_with_text": 1,
+   "class_now": "Not enough text",
+   "why": "one more district's outline makes this M-ID comparable"
+  },
+  {
+   "rank": 49,
+   "college": "City College of San Francisco",
+   "college_read": true,
+   "code": "DMI 152",
+   "course_title": "Clinical Education II",
+   "units": 4,
+   "mid": "RADT M1085",
+   "mid_title": "Clinical Education 2",
+   "discipline": "Physical Therapy Assisting",
+   "districts": 7,
+   "members": 7,
+   "districts_with_text": 1,
+   "class_now": "Not enough text",
+   "why": "one more district's outline makes this M-ID comparable"
+  },
+  {
+   "rank": 50,
+   "college": "Imperial Valley College",
+   "college_read": false,
+   "code": "WELD 230",
+   "course_title": "Shielded Metal Arc Welding on Pipe",
+   "units": 3,
+   "mid": "WELD M1060",
+   "mid_title": "Shielded Metal Arc Welding on Pipe",
+   "discipline": "Welding",
+   "districts": 7,
+   "members": 9,
+   "districts_with_text": 1,
+   "class_now": "Not enough text",
    "why": "one more district's outline makes this M-ID comparable"
   }
  ],
