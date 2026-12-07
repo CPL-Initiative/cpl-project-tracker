@@ -57,7 +57,7 @@ Spend: not available; 2026-12-07T14:55Z to 2026-12-07T17:10Z.
    ladder is 06:17, 09:17, 12:17 UTC). Then A2: point `kb/migrations/.apply` at
    `2026-12-07_s777_wexp_a2_unmerge.sql`; then CRIM M10HY to WEXP; then A3 (49+1 course moves, then the pile mint;
    `hunt-subjects-wexp-a3-mint`, recheck 2026-12-14). #4298's Hancock WEEX hunt row. S778 held the re-mint on purpose:
-   its context was near the WARN line. Start it only with room to finish inside one window.
+   its context was near the WARN line; the hold is `hunt-subjects-wexp-a1-remint-apply` (owner Sky, recheck 2026-12-09). Start it only with room to finish inside one window.
 5. **Dash student count (`map-custom-reports`).** After #4311 merges, point `.apply` at
    `kb/migrations/2026-12-07_s778_dash_student_count.sql` (function body and revoke only). Counts read two nights
    after merge (statewide 61,695; the first promotion still reads the old totals). A follow-up small PR for COBIx's two
