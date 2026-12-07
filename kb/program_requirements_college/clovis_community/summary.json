@@ -5,18 +5,18 @@
  "found": 107,
  "extracted": 109,
  "errors": 0,
- "passed_machine_checks": 79,
+ "passed_machine_checks": 86,
  "failed": {
-  "coverage": 4,
-  "invented": 3,
-  "arithmetic": 25,
+  "coverage": 3,
+  "invented": 1,
+  "arithmetic": 20,
   "repeated": 0,
-  "outcomes": 5
+  "outcomes": 4
  },
- "cost_usd_run": 0.15,
- "cost_usd_filed": 8.22,
- "cost_per_program": 0.0755,
- "extract_calls": 2,
+ "cost_usd_run": 1.57,
+ "cost_usd_filed": 8.14,
+ "cost_per_program": 0.0747,
+ "extract_calls": 20,
  "extract_failed": [],
  "not_found": [
   {
@@ -165,5 +165,19 @@
    "status": "Approved"
   }
  ],
- "run": "45033577888"
+ "run": "47762680634",
+ "kept_no_read": [
+  {
+   "control_number": "42839",
+   "title": "Communication Studies 2.0",
+   "award": "A.A- T Degree",
+   "method": "not_found",
+   "status": "Active",
+   "why": null,
+   "lost_pages": [],
+   "passing": false,
+   "filed_source_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=111",
+   "filed_run": "44522071814"
+  }
+ ]
 }

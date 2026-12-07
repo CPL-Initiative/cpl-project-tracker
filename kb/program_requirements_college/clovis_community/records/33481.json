@@ -4,12 +4,12 @@
  "shape": "certificate",
  "title": "Wastewater Treatment",
  "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
- "source_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=150",
+ "source_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=149",
  "record_shape": 6,
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 7019,
+  "input_tokens": 7744,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 7019,
-    "output_tokens": 1192,
+    "input_tokens": 7744,
+    "output_tokens": 1721,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,17 +30,17 @@
     "model": null
    }
   ],
-  "output_tokens": 1192,
+  "output_tokens": 1721,
   "output_tokens_details": {
-   "thinking_tokens": 355
+   "thinking_tokens": 620
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.05192,
- "ms": 10150,
- "seconds": 10.6,
+ "cost_usd": 0.0654,
+ "ms": 14574,
+ "seconds": 18.5,
  "parts": null,
  "error": null,
  "score": {
@@ -79,17 +79,17 @@
    "pass": true
   },
   "outcomes": {
-   "program": 0,
+   "program": 3,
    "courses": 0,
-   "count": 0,
+   "count": 3,
    "not_verbatim": [],
    "why": [],
    "heading_printed": true,
-   "heading_without_outcomes": true,
+   "heading_without_outcomes": false,
    "pass": true
   },
   "careers": {
-   "count": 0,
+   "count": 1,
    "not_verbatim": [],
    "pass": true
   },
@@ -100,7 +100,7 @@
  },
  "record": {
   "program": {
-   "section_heading": "Required Core Courses: (Wastewater Treatment section; its heading is not in the supplied text)",
+   "section_heading": "WASTEWATER TREATMENT (Major #C.8400.CA) CERTIFICATE OF ACHIEVEMENT",
    "measure": "units",
    "total_units": {
     "min": 16,
@@ -121,8 +121,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
-   "careers": []
+   "outcomes": [
+    "Provide students with the technical knowledge such that they will be able to pass the Wastewater Treatment Plant Operator Certification tests for levels I, II, or III depending on their experience as wastewater treatment plant operators.",
+    "Provide training in learning strategies and employment skills so that the students will be successful in completing the course work and understand the responsibilities of being a dependable employee.",
+    "Provide basic skills development opportunities to increase success in the program and on the job."
+   ],
+   "careers": [
+    "wastewater treatment plant operators"
+   ]
   },
   "blocks": [
    {
@@ -221,11 +227,24 @@
   "course_outcomes": [],
   "missing_explained": [],
   "notes": [
-   "The supplied text begins mid-section on page 150; the Wastewater Treatment heading, description, program learning outcomes and any careers are likely on the preceding page and are not in the text, so outcomes and careers are left empty.",
-   "'Select one option' read as either ENGL 125 AND ENGL 126 (8 units) or ENGL C1000 (4 units), consistent with the printed Total Units 16-20 (12 core units plus 4 or 8).",
-   "Text after 'Advisor: Whitford' belongs to the American Sign Language A.A. degree and was not used."
+   "The Wastewater Treatment heading, outcomes and description are on page 149; its course table continues on page 150. The course table printed on page 149 above the Wastewater heading (WTD 101, 102, 112, 115; Total 19) belongs to the preceding Water Treatment certificate and was not used.",
+   "The line 'Program advisories include English 125/126 and Math 201' on page 149 appears above the Wastewater heading and seems to belong to the preceding section's description; not recorded as requirements.",
+   "Read 'Select one option' as ENGL 125 AND ENGL 126 (8 units) OR ENGL C1000 (4 units), consistent with the printed total of 16-20 units.",
+   "Career entry taken from program learning outcome 1 ('wastewater treatment plant operators'); the description also says classes are designed for current employees in the field of wastewater treatment."
   ]
  },
- "extracted_run": "39006155986",
- "catalog_year": "2026-2027"
+ "extracted_run": "47762680634",
+ "catalog_year": "2026-2027",
+ "source_sha": "89d08ff5189f38dc",
+ "source_codes": [
+  "COUN47",
+  "ENGL125",
+  "ENGL126",
+  "ENGLC1000",
+  "OT17",
+  "WTD106",
+  "WTD107",
+  "WTD114"
+ ],
+ "source_coverage": 1.0
 }

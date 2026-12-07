@@ -4,12 +4,12 @@
  "shape": "degree",
  "title": "Art: Two-Dimensional",
  "award": "A.A. Degree",
- "source_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=98",
+ "source_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=97",
  "record_shape": 6,
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 11524,
+  "input_tokens": 10338,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 11524,
-    "output_tokens": 1969,
+    "input_tokens": 10338,
+    "output_tokens": 2132,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,17 +30,17 @@
     "model": null
    }
   ],
-  "output_tokens": 1969,
+  "output_tokens": 2132,
   "output_tokens_details": {
-   "thinking_tokens": 507
+   "thinking_tokens": 632
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.08548,
- "ms": 15331,
- "seconds": 15.9,
+ "cost_usd": 0.08399,
+ "ms": 16996,
+ "seconds": 23.9,
  "parts": null,
  "error": null,
  "score": {
@@ -109,7 +109,7 @@
  },
  "record": {
   "program": {
-   "section_heading": "Art: Two-Dimensional A.A. Degree (heading not in the excerpt; the section's course lists begin at the top of page 98)",
+   "section_heading": "Art: Two-Dimensional AA degree",
    "measure": "units",
    "total_units": {
     "min": 27,
@@ -326,16 +326,40 @@
   "missing_explained": [
    {
     "code": "ART 26",
-    "why": "catalog prints the course as ARTH 26 (same title); recorded as ARTH 26 with catalog_addition true"
+    "why": "Catalog prints this course as ARTH 26 (same title, Arts of Africa, Oceania, Indigenous North America); recorded as ARTH 26 with catalog_addition true."
    }
   ],
   "notes": [
-   "The excerpt begins mid-section on page 98: the Art: Two-Dimensional heading, major number, catalog description and any program learning outcomes or careers are on the preceding page and not in the text, so outcomes and careers are empty and section_heading is not as printed.",
-   "Catalog prints ARTH 26 while the closed list names ART 26 with the same title; likely a subject renumbering.",
-   "ART 43 is printed with 3 units in this section; the closed list stores 2 units (other certificates on the page print 2).",
-   "Total Units: 27 is the major total; no degree total or GE pattern is printed in the excerpt."
+   "The extracted text begins mid-description on page 97; the section's printed heading (program name/major number) and any Program Learning Outcomes that may precede it are not in the text. section_heading uses the program name as printed in the description.",
+   "ART 43 is printed with 3 units in this degree; the state file stores 2 units (the certificates on later pages print ART 43 as 2 units).",
+   "ARTH 26 is printed in the catalog where the closed list has ART 26 with the same title; likely a subject renumbering. Reviewer should confirm.",
+   "Total Units: 27 is the major total; no degree total or GE pattern/units printed in this section.",
+   "Description mentions students may start their own studio practice and/or creative business or work for an art related business; no specific careers or job titles were recorded."
   ]
  },
- "extracted_run": "39006155986",
- "catalog_year": "2026-2027"
+ "extracted_run": "47762680634",
+ "catalog_year": "2026-2027",
+ "source_sha": "7100a56ad6dc7495",
+ "source_codes": [
+  "ART17",
+  "ART19",
+  "ART3",
+  "ART30A",
+  "ART37A",
+  "ART41A",
+  "ART42A",
+  "ART43",
+  "ART44",
+  "ART53",
+  "ART54",
+  "ART7",
+  "ART8",
+  "ART9",
+  "ARTHC1100",
+  "ARTHC1200",
+  "ARTHC1200H",
+  "FILM1",
+  "PHOTO1"
+ ],
+ "source_coverage": 0.95
 }

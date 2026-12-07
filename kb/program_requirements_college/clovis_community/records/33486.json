@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 10654,
-    "output_tokens": 3177,
+    "output_tokens": 3112,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,17 +30,17 @@
     "model": null
    }
   ],
-  "output_tokens": 3177,
+  "output_tokens": 3112,
   "output_tokens_details": {
-   "thinking_tokens": 881
+   "thinking_tokens": 898
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.10616,
- "ms": 24868,
- "seconds": 25.2,
+ "cost_usd": 0.10486,
+ "ms": 22992,
+ "seconds": 23.7,
  "parts": null,
  "error": null,
  "score": {
@@ -111,14 +111,7 @@
     "the record names no degree total and no general education units"
    ]
   },
-  "pass": true,
-  "course_renumbers": [
-   {
-    "printed": "SOC 1B",
-    "listed": "SOCI1B",
-    "block": "List A"
-   }
-  ]
+  "pass": true
  },
  "record": {
   "program": {
@@ -152,7 +145,7 @@
   },
   "blocks": [
    {
-    "name": "List A",
+    "name": "List A: Select one course",
     "rule": "choose_courses",
     "minimum": 1,
     "option_group": null,
@@ -214,12 +207,12 @@
       "units": 3,
       "units_max": null,
       "alternatives": [],
-      "catalog_addition": false
+      "catalog_addition": true
      }
     ]
    },
    {
-    "name": "List B",
+    "name": "List B: Select one course",
     "rule": "choose_courses",
     "minimum": 1,
     "option_group": null,
@@ -259,7 +252,7 @@
     ]
    },
    {
-    "name": "List C",
+    "name": "List C: Select one course",
     "rule": "choose_courses",
     "minimum": 1,
     "option_group": null,
@@ -305,7 +298,7 @@
     ]
    },
    {
-    "name": "List D",
+    "name": "List D: Select one course",
     "rule": "choose_courses",
     "minimum": 1,
     "option_group": null,
@@ -370,7 +363,7 @@
     ]
    },
    {
-    "name": "List E",
+    "name": "List E: Select two courses",
     "rule": "choose_courses",
     "minimum": 2,
     "option_group": null,
@@ -440,29 +433,28 @@
   "course_outcomes": [],
   "missing_explained": [
    {
-    "code": "BIOL 10",
-    "why": "not in the text; List B prints BIOL C1001 Introduction to Biology instead (likely renumbered)"
+    "code": "BIOL 3",
+    "why": "not in the text; List B prints BIOL C1000 instead"
    },
    {
-    "code": "BIOL 3",
-    "why": "not in the text; List B prints BIOL C1000 Introduction to Biology with Lab instead (likely renumbered)"
+    "code": "BIOL 10",
+    "why": "not in the text; List B prints BIOL C1001 instead"
    },
    {
     "code": "SOCI1B",
-    "why": "placed as 'SOC 1B' (same title, Critical Thinking About Social Problems) in List A; code printed differently"
+    "why": "catalog prints SOC 1B (same title, Critical Thinking About Social Problems); recorded under the printed code as a catalog addition"
    }
   ],
   "notes": [
-   "The section heading itself is not in the extracted text (text starts mid-section on page 139); heading recorded from the description's wording 'Liberal Studies Associate in Arts Degree'.",
-   "Catalog prints 'SOC 1B' whereas the closed list stores 'SOCI1B' with the same title; treated as the same course (catalog_addition false). Reviewer should confirm.",
-   "BIOL C1000 and BIOL C1001 are not in the closed list and appear to replace BIOL 3 and BIOL 10.",
-   "Honors twins (ENGL C1001H, ARTH C1200H, ENGL C1002H, HIST C1002H, POLS C1000H, PSYC C1000H) recorded as alternatives of their non-honors courses.",
-   "ENGL C1001 is titled 'Critical Reading and Writing' in the catalog vs 'Critical Thinking and Writing' in the closed list; LING 11 is titled 'Linguistics for Teachers' vs 'Introduction to Language for Teachers'.",
-   "No general education pattern or whole-degree total is printed in this section; Total Units 18-19 is the major total.",
-   "Career field taken from 'other professions in fields of public services'; the description also mentions transfer into elementary school teaching programs and a multiple subject teaching credential."
+   "The excerpt begins mid-section; no printed program heading for Liberal Studies appears in the text, so section_heading is taken from the description sentence 'The Liberal Studies Associate in Arts Degree'.",
+   "SOC 1B in the catalog likely corresponds to closed-list SOCI1B (same title); reviewer should confirm the code match.",
+   "Honors twins printed as separate rows (ENGL C1001H, ARTH C1200H, ENGL C1002H, HIST C1002H, POLS C1000H) are recorded as alternatives of their base course; PSYC C1000H is printed with an explicit OR.",
+   "Catalog titles differ slightly from the closed list for ENGL C1001 ('Critical Reading and Writing') and LING 11 ('Linguistics for Teachers').",
+   "Total Units 18-19 is the major total; no degree total or GE pattern is printed in this section.",
+   "Careers: only 'fields of public services' is named; transfer to elementary school teaching programs and a multiple subject teaching credential are described but not recorded as careers."
   ]
  },
- "extracted_run": "44522071814",
+ "extracted_run": "47762680634",
  "catalog_year": "2026-2027",
  "source_sha": "e46d106f9933c569",
  "source_codes": [
@@ -497,7 +489,8 @@
   "POLSC1000H",
   "PSYCC1000",
   "PSYCC1000H",
-  "SCI1A"
+  "SCI1A",
+  "SOCI1B"
  ],
- "source_coverage": 0.97
+ "source_coverage": 1.0
 }

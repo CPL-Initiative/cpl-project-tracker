@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 129,
  "with_closed_list": 121,
- "started": "2026-11-22T14:32:47Z",
+ "started": "2026-12-02T06:26:25Z",
  "pdf": {
   "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf",
   "access": "ok",
@@ -13,7 +13,7 @@
   "bytes": 9168021,
   "pages_total": 297,
   "error": null,
-  "chars_total": 984921,
+  "chars_total": 984708,
   "pypdf_accepted": 117,
   "sample": [
    "p90: '   \\n \\n  85 \\n \\n Business Administration \\nBusiness Administration 2.0 AS-T C.2051.AS-T \\nBusiness Administration, Accounting  AS  C.205A.AS  \\nBusiness Administration: Entrepreneur  AS  C.205B.AS  \\nBusiness Administration: General Business  AS '",
@@ -128,7 +128,7 @@
     "cn_printed": false,
     "titled": true,
     "coverage": 0.933,
-    "opens": "[page 106] BUSINESS ADMINISTRATION ASSOCIATE IN SCIENCE DEGREE Catalog Description A student who completes this degree will be prepared to assume responsibility for an entry or mid-level managerial position in an ",
+    "opens": "[page 106] BUSINESS ADMINISTRATION ASSOCIATE IN SCIENCE DEGREE Catalog Description A student who completes this degree will be prepared to assume responsibility for an entry or mid-level managerial position in an o",
     "pinned": true
    },
    {
@@ -144,7 +144,7 @@
     "cn_printed": false,
     "titled": true,
     "coverage": 0.909,
-    "opens": "[page 106] BUSINESS ADMINISTRATION ASSOCIATE IN SCIENCE DEGREE Catalog Description A student who completes this degree will be prepared to assume responsibility for an entry or mid-level managerial position in an ",
+    "opens": "[page 106] BUSINESS ADMINISTRATION ASSOCIATE IN SCIENCE DEGREE Catalog Description A student who completes this degree will be prepared to assume responsibility for an entry or mid-level managerial position in an o",
     "pinned": true
    },
    {
@@ -296,7 +296,7 @@
     "cn_printed": false,
     "titled": true,
     "coverage": 1.0,
-    "opens": "[page 151] 146 WORLD LANGUAGE (formerly Foreign Language) (Major #C.5501.AA) ASSOCIATE IN ARTS DEGREE Program Learning Outcomes 1. Engage in conversation using the target language in daily life "
+    "opens": "[page 151] 146 WORLD LANGUAGE (formerly Foreign Language) (Major #C.5501.AA) ASSOCIATE IN ARTS DEGREE Program Learning Outcomes 1. Engage in conversation using the target language in daily life s"
    },
    {
     "control_number": "33476",
@@ -408,7 +408,7 @@
     "code": null,
     "cn_printed": false,
     "titled": true,
-    "coverage": 0.97,
+    "coverage": 1.0,
     "opens": "[page 139] The Liberal Studies Associate in Arts Degree is designed for students who are interested in transferring to a university and completing a Liberal Studies degree and a multiple subject teaching credential. "
    },
    {
@@ -428,15 +428,15 @@
    {
     "control_number": "33489",
     "pages": [
-     173,
-     174
+     146,
+     147
     ],
-    "named": false,
+    "named": true,
     "code": null,
     "cn_printed": false,
     "titled": true,
-    "coverage": 0.632,
-    "opens": "[page 173] KINESIOLOGY ASSOCIATE IN ARTS IN KINESIOLOGY FOR TRANSFER DEGREE (Major #C.1270.AA-T) Program Learning Outcomes 1. Plan, implement, practice, and/or measure appropriate physical activities, whi"
+    "coverage": 1.0,
+    "opens": "[page 146] AA degree in Physical Education will identify effective pedagogical techniques for primary and secondary students. The student will demonstrate a basic knowledge of human anatomy and the treatment of commo"
    },
    {
     "control_number": "33491",
@@ -478,7 +478,7 @@
     "cn_printed": false,
     "titled": true,
     "coverage": 0.938,
-    "opens": "[page 132] 127 Required Core Courses: Course # Course Name Units IS 15 Computer Concepts 3 IS 62 Computer & Communication Es sentials – Troubleshooting and Maintenance 4 IS 63 Computer Networking "
+    "opens": "[page 132] 127 Required Core Courses: Course # Course Name Units IS 15 Computer Concepts 3 IS 62 Computer & Communication Essentials – Troubleshooting and Maintenance 4 IS 63 Computer Networking F"
    },
    {
     "control_number": "33494",
@@ -681,7 +681,7 @@
     "cn_printed": false,
     "titled": true,
     "coverage": 1.0,
-    "opens": "[page 149] 144 Sociology: SOCI C1000 Introduction to Sociology 3 SOCI 2 American Minority Groups 3 SOCI 32 Courtship, Marriage, and Div orce: Family & Interpersonal Relationships 3 "
+    "opens": "[page 149] 144 Sociology: SOCI C1000 Introduction to Sociology 3 SOCI 2 American Minority Groups 3 SOCI 32 Courtship, Marriage, and Divorce: Family & Interpersonal Relationships 3 "
    },
    {
     "control_number": "35129",
@@ -978,8 +978,8 @@
     "code": null,
     "cn_printed": false,
     "titled": true,
-    "coverage": 0.867,
-    "opens": "[page 94] The Associate in Science Degree in accounting co mbines an in-depth understanding of accounting principles with a breadth of business knowledge. A student who completes the outlined course of study is prepa"
+    "coverage": 0.933,
+    "opens": "[page 94] The Associate in Science Degree in accounting combines an in-depth understanding of accounting principles with a breadth of business knowledge. A student who completes the outlined course of study is prepar"
    },
    {
     "control_number": "38394",
@@ -1472,7 +1472,7 @@
     "code": null,
     "cn_printed": false,
     "titled": true,
-    "coverage": 0.975,
+    "coverage": 1.0,
     "opens": "[page 171] 166 LAW, PUBLIC POLICY, AND SOCIETY (Major #C.7381.AA-T) Program Learning Outcomes 1. Conduct research and effectively write about historical, social, political and economic issues related"
    },
    {
@@ -1500,7 +1500,7 @@
  "loads": 1,
  "pages_listed": 1,
  "pages_answered": 1,
- "seconds": 50.2,
+ "seconds": 53.1,
  "found": 107,
  "by_method": {
   "no_closed_list": 8,
@@ -1558,10 +1558,6 @@
   "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=149": [
    "33481",
    "33961"
-  ],
-  "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=173": [
-   "33489",
-   "33500"
   ],
   "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=169": [
    "33499",
@@ -1780,15 +1776,15 @@
  "page_claimed": [],
  "page_challenged": [],
  "coverage_bands": {
-  "0.5-0.8": 8,
-  "0.8-1.0": 50,
-  "1.0": 49
+  "0.5-0.8": 7,
+  "0.8-1.0": 48,
+  "1.0": 52
  },
  "would_extract": {
   "against": "kb/program_requirements_college/clovis_community",
-  "kept": 87,
+  "kept": 78,
   "kept_moved": 0,
-  "programs": 1,
+  "programs": 20,
   "list": [
    {
     "control_number": "33432",
@@ -1796,68 +1792,17 @@
     "award": "A.S. Degree",
     "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=106",
     "coverage": 0.933,
-    "was_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=107",
-    "was_coverage": 0.8,
+    "was_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=106",
+    "was_coverage": 0.933,
     "was_method": "pdf_pages"
-   }
-  ],
-  "held_worse_window": [
-   {
-    "control_number": "38394",
-    "title": "Social Justice Studies",
-    "award": "A.A- T Degree",
-    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=185",
-    "coverage": 0.609,
-    "was_coverage": 0.957
    },
    {
-    "control_number": "44475",
-    "title": "Geographic Information Systems (GIS)",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=168",
-    "coverage": 0.6,
-    "was_coverage": 1.0
-   }
-  ],
-  "held_no_gain": [
-   {
-    "control_number": "33500",
-    "title": "Kinesiology",
-    "award": "A.A- T Degree",
-    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=173",
-    "coverage": 1.0,
-    "was_coverage": 1.0
-   },
-   {
-    "control_number": "33503",
-    "title": "Physics",
-    "award": "A.S. T Degree",
-    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=179",
-    "coverage": 1.0,
-    "was_coverage": 1.0
-   },
-   {
-    "control_number": "33505",
-    "title": "Studio Arts",
-    "award": "A.A- T Degree",
-    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=155",
-    "coverage": 0.947,
-    "was_coverage": 0.947
-   }
-  ],
-  "held_opens_on_list": [],
-  "only": [
-   "33432",
-   "33492"
-  ],
-  "not_named": [
-   {
-    "control_number": "33431",
-    "title": "Life Science",
+    "control_number": "33433",
+    "title": "Business Administration: General Business",
     "award": "A.S. Degree",
-    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=138",
-    "coverage": 0.773,
-    "was_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=104",
+    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=106",
+    "coverage": 0.909,
+    "was_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=106",
     "was_coverage": 0.909,
     "was_method": "pdf_pages"
    },
@@ -1892,13 +1837,23 @@
     "was_method": "pdf_pages"
    },
    {
-    "control_number": "33489",
-    "title": "Physical Education",
+    "control_number": "33486",
+    "title": "Liberal Studies",
     "award": "A.A. Degree",
-    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=173",
-    "coverage": 0.632,
-    "was_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=146",
-    "was_coverage": 1.0,
+    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=139",
+    "coverage": 1.0,
+    "was_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=139",
+    "was_coverage": 0.97,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "33493",
+    "title": "Information Systems -- Networking",
+    "award": "A.S. Degree",
+    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=132",
+    "coverage": 0.938,
+    "was_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=132",
+    "was_coverage": 0.938,
     "was_method": "pdf_pages"
    },
    {
@@ -1919,6 +1874,36 @@
     "coverage": 0.96,
     "was_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=121",
     "was_coverage": 0.96,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "37227",
+    "title": "Environmental Science",
+    "award": "A.S. T Degree",
+    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=158",
+    "coverage": 1.0,
+    "was_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=158",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "37949",
+    "title": "Accounting",
+    "award": "A.S. Degree",
+    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=94",
+    "coverage": 0.933,
+    "was_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=94",
+    "was_coverage": 0.867,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "39539",
+    "title": "Occupational Therapy Assistant",
+    "award": "A.S. Degree",
+    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=145",
+    "coverage": 0.926,
+    "was_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=145",
+    "was_coverage": 0.926,
     "was_method": "pdf_pages"
    },
    {
@@ -1990,6 +1975,119 @@
     "was_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=106",
     "was_coverage": 1.0,
     "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "45957",
+    "title": "Law, Public Policy, and Society",
+    "award": "A.A- T Degree",
+    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=171",
+    "coverage": 1.0,
+    "was_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=171",
+    "was_coverage": 0.975,
+    "was_method": "pdf_pages"
+   }
+  ],
+  "held_worse_window": [
+   {
+    "control_number": "38394",
+    "title": "Social Justice Studies",
+    "award": "A.A- T Degree",
+    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=185",
+    "coverage": 0.609,
+    "was_coverage": 0.957
+   },
+   {
+    "control_number": "44475",
+    "title": "Geographic Information Systems (GIS)",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=168",
+    "coverage": 0.6,
+    "was_coverage": 1.0
+   }
+  ],
+  "held_no_gain": [
+   {
+    "control_number": "33489",
+    "title": "Physical Education",
+    "award": "A.A. Degree",
+    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=146",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "33492",
+    "title": "Social Science",
+    "award": "A.A. Degree",
+    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=148",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "33500",
+    "title": "Kinesiology",
+    "award": "A.A- T Degree",
+    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=173",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "33503",
+    "title": "Physics",
+    "award": "A.S. T Degree",
+    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=179",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "33505",
+    "title": "Studio Arts",
+    "award": "A.A- T Degree",
+    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=155",
+    "coverage": 0.947,
+    "was_coverage": 0.947
+   },
+   {
+    "control_number": "35129",
+    "title": "Biology",
+    "award": "A.S. T Degree",
+    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=157",
+    "coverage": 0.643,
+    "was_coverage": 0.643
+   }
+  ],
+  "held_opens_on_list": [],
+  "only": [
+   "33432",
+   "33433",
+   "33459",
+   "33467",
+   "33481",
+   "33486",
+   "33493",
+   "33497",
+   "33508",
+   "37227",
+   "37949",
+   "39539",
+   "41135",
+   "41138",
+   "41298",
+   "43174",
+   "43175",
+   "45315",
+   "45319",
+   "45957"
+  ],
+  "not_named": [
+   {
+    "control_number": "33431",
+    "title": "Life Science",
+    "award": "A.S. Degree",
+    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=138",
+    "coverage": 0.773,
+    "was_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=104",
+    "was_coverage": 0.909,
+    "was_method": "pdf_pages"
    }
   ],
   "refused_passing": [],
@@ -2017,11 +2115,11 @@
    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=138"
   },
   "33432": {
-   "sha256": "ebc19d5eba1d1db2a8c7438e03e4581f580b071fef0accc6ef97c15d591e16bc",
+   "sha256": "0a44a85ac85c3af111f0804b49c88b901d8d5a3257fb7d11d218535fe9c80789",
    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=106"
   },
   "33433": {
-   "sha256": "e972ec4f1528ed0eb84bc88d90758f62166e3349be032afb028c72f6598a9dd8",
+   "sha256": "a3e4214ce41e16687d3e90f0d4bc0a6ebd78e97d857270be0a1013fba9ed9f6b",
    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=106"
   },
   "33458": {
@@ -2065,7 +2163,7 @@
    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=113"
   },
   "33475": {
-   "sha256": "772f78ad437569c3a7a8a30304ccbc5224003fc0112cce11352c46c118518bc0",
+   "sha256": "88d9d4c81abb5391dfc7ab4b18ef4037a35f394d53269a1e1ce988b0762cf697",
    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=151"
   },
   "33476": {
@@ -2085,7 +2183,7 @@
    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=110"
   },
   "33481": {
-   "sha256": "6d63d21003978b12efacafbeb264781b11acf197ed0d230983cc2bf829c193e1",
+   "sha256": "984f250b2d4ddf8ad25376fe063cb407dc1b2c75d449d227dd91b855a1c779ec",
    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=149"
   },
   "33482": {
@@ -2105,19 +2203,19 @@
    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=109"
   },
   "33489": {
-   "sha256": "2f3d4b27ca8f905fd6b5255034fa1633ee7845257423d57003e6290594f4aae7",
-   "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=173"
+   "sha256": "d19ac8c9d65f9ba88e719a41786f15e11cbde5670af1d39dd544e6a8a3d2ffd3",
+   "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=146"
   },
   "33491": {
    "sha256": "8d9774956f9bd603fd2fcc512909c2fbff8f06bd4d898307cce9eadcc9a6357c",
    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=110"
   },
   "33492": {
-   "sha256": "998430628ac28b8f78532fbd14ec7a900901f2db7465ed4bc61c7b3009565c6f",
+   "sha256": "241d703411a91e41bdad1585c703d8124e3def1bec1682fad9d493c1721f3614",
    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=148"
   },
   "33493": {
-   "sha256": "574eb3a17ff0a677455172b76c11645512ededc4cdee546b4aa9a33d744d3d29",
+   "sha256": "75360efea3c38ad54c43b2f1bf887099ba51e10ee6135c6a28715da24adbcac3",
    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=132"
   },
   "33494": {
@@ -2177,11 +2275,11 @@
    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=133"
   },
   "33961": {
-   "sha256": "5c3ddb645534195a074487879f3de8efa6b0434d3c6a1a1f91313865919bc0f6",
+   "sha256": "3c25c740413017ffe80b2e162b4bf722aeeb6dd634c4adb2553cfec7a069b88d",
    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=149"
   },
   "35129": {
-   "sha256": "4cf5524beffc0aab523745e0609339556e73b608dbbd51a51241139d21cefb5c",
+   "sha256": "9c879098bbcb0deb91794158c223466105cad16b76b3fb9b721c870bd9a86f30",
    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=157"
   },
   "35209": {
@@ -2245,7 +2343,7 @@
    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=127"
   },
   "37227": {
-   "sha256": "135880195cdfaa930ccfe3e646739891527af5fd7adccd54ffcf4a19e6c25c0d",
+   "sha256": "01d79b60726ea702855fbf303f743b720d5e854b9db92851342caa9968427c8b",
    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=158"
   },
   "37286": {
@@ -2265,7 +2363,7 @@
    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=95"
   },
   "37949": {
-   "sha256": "1e422811af61ec3ad9f6debdd0894c772421dfc1ce250fa4fa42a9262ef6db34",
+   "sha256": "a5b34ee681fba372c0bfdef8d9cb276effc55b43bca4f7ae0aeaa5a5a8bf44c5",
    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=94"
   },
   "38394": {
@@ -2285,7 +2383,7 @@
    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=109"
   },
   "39539": {
-   "sha256": "eb5adfbccfa1d3dc5050c65b6f945d909396086dd23228020744627db7d626c2",
+   "sha256": "630239b9f723982dd3c031a0088d426762d0615c1dfaf4e8174e557fc5704ae9",
    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=145"
   },
   "40009": {
@@ -2301,19 +2399,19 @@
    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=164"
   },
   "41135": {
-   "sha256": "7dea466372d6e671f6505a8109966ce79e77aec1a1c2f81796052fb61a85c301",
+   "sha256": "5e8d24dcdff8d3d1921b90f3d5b8cf5dcf645575c201b6f8678a1338b2b43594",
    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=141"
   },
   "41136": {
-   "sha256": "1d3aaed12bdd0d980326c37e8798853b6be7fa9804439c7cb845ae3aa21ac75c",
+   "sha256": "29dc8269d1b1e95c85c71273d1a128acb41a344a749e3e058126e0bc83b96bc5",
    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=142"
   },
   "41137": {
-   "sha256": "7be86b042903e9e2fb3a38b12f7eb0e0d6099f46ca229dbc8c52a79d319b55ee",
+   "sha256": "787e082f32ea5a47a935f33810f5c071c2a3e37c06c6e405fdb0aac7d5d98706",
    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=143"
   },
   "41138": {
-   "sha256": "f228cc85fb0c03fd6d244d0e3875ac693a2d3ecf75750a9796f0f6d6eb4bbbbd",
+   "sha256": "e56eb1b951a4e21868bae5a599f9cd12de9059a9e624f9b96ba7f849710bd982",
    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=143"
   },
   "41298": {
@@ -2369,7 +2467,7 @@
    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=99"
   },
   "43501": {
-   "sha256": "e73b58278d568511e4ff6d472cd466f0c5db8d7780e08daace5e94d6269c097e",
+   "sha256": "ec791853e207f49d40721adb982402a7c97a04381d59efe998e84ad460eabfcc",
    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=105"
   },
   "43534": {
@@ -2401,7 +2499,7 @@
    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=102"
   },
   "45319": {
-   "sha256": "fd1a725c3b7032afc5d86382df91c01f35eca63b6b3f87298af0341987e326a3",
+   "sha256": "d7b648231ce96560b386eb76eee52910b73de6fa754491efe528c40a2ad53c20",
    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=106"
   },
   "45325": {
@@ -2426,9 +2524,9 @@
   }
  },
  "staged_from": {
-  "run": "45033325880",
+  "run": "46824474424",
   "proof": "text sha256 of 107 programs",
   "pages_loaded": 0
  },
- "run": "45033577888"
+ "run": "47762680634"
 }

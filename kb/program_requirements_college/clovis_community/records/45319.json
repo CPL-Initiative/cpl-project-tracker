@@ -4,12 +4,12 @@
  "shape": "certificate",
  "title": "Wildlife and Plant Technician",
  "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
- "source_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=105",
+ "source_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=106",
  "record_shape": 6,
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 8658,
+  "input_tokens": 7215,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 8658,
-    "output_tokens": 1597,
+    "input_tokens": 7215,
+    "output_tokens": 1458,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,16 +30,16 @@
     "model": null
    }
   ],
-  "output_tokens": 1597,
+  "output_tokens": 1458,
   "output_tokens_details": {
-   "thinking_tokens": 564
+   "thinking_tokens": 510
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.06657,
- "ms": 12402,
+ "cost_usd": 0.05802,
+ "ms": 12729,
  "seconds": 12.9,
  "parts": null,
  "error": null,
@@ -79,13 +79,13 @@
    "pass": true
   },
   "outcomes": {
-   "program": 3,
+   "program": 0,
    "courses": 0,
-   "count": 3,
+   "count": 0,
    "not_verbatim": [],
    "why": [],
    "heading_printed": true,
-   "heading_without_outcomes": false,
+   "heading_without_outcomes": true,
    "pass": true
   },
   "careers": {
@@ -100,7 +100,7 @@
  },
  "record": {
   "program": {
-   "section_heading": "WILDLIFE AND PLANT TECHNICIAN (Major #C.6104.CA) CERTIFICATE OF ACHIEVEMENT",
+   "section_heading": "Wildlife and Plant Technician Certificate of Achievement",
    "measure": "units",
    "total_units": {
     "min": 16,
@@ -121,11 +121,7 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [
-    "Use industry-standard tools and technologies to support wildlife and plant management projects.",
-    "Access the impacts of human activities on local ecosystems and recommend strategies for habitat restoration and conservation.",
-    "Apply essential field techniques to monitor and manage wildlife and plant populations in various ecosystems."
-   ],
+   "outcomes": [],
    "careers": [
     "environmental consulting",
     "conservation",
@@ -226,13 +222,26 @@
   "course_outcomes": [],
   "missing_explained": [],
   "notes": [
-   "Catalog prints GEOG 10 at 4 units; the state file stores 3 units.",
-   "The elective list prints 'PLS 2 & 2L' and 'PLS 1 & 1L' as paired rows; recorded as separate courses (PLS 2, PLS 2L, PLS 1, PLS 1L), though the catalog appears to intend each lecture/lab pair to be taken together.",
-   "Total Units: 16 printed for the certificate; core sums to 13 units plus at least 3 elective units.",
-   "Outcome 2 reads 'Access the impacts...' as printed (likely intended 'Assess'); copied verbatim.",
-   "The preceding Plant Science certificate section on the same page was ignored."
+   "The excerpt begins mid-section on page 106; the section heading is not printed in the text, so the program title and award are used as the heading.",
+   "The catalog prints GEOG 10 at 4 units; the state file stores 3 units. Recorded as printed (4).",
+   "The catalog prints PLS 2 & 2L and PLS 1 & 1L as paired rows; it may intend each pair (4 units) to be taken together. Each code is recorded separately.",
+   "Printed total is 16 units; core courses sum to 13 and the elective minimum is 3. With GEOG 10 at 4 units or a lecture/lab pair at 4 units, actual completion would be 17 units—reviewer should check.",
+   "No program learning outcomes are printed for this certificate in the excerpt; the Program Learning Outcomes that follow belong to Business Administration and were not recorded."
   ]
  },
- "extracted_run": "39006155986",
- "catalog_year": "2026-2027"
+ "extracted_run": "47762680634",
+ "catalog_year": "2026-2027",
+ "source_sha": "10a42b3914e48f25",
+ "source_codes": [
+  "BIOL13",
+  "BIOL13L",
+  "BIOL17",
+  "BIOL7",
+  "GEOG10",
+  "PLS1",
+  "PLS1L",
+  "PLS2",
+  "PLS2L"
+ ],
+ "source_coverage": 1.0
 }
