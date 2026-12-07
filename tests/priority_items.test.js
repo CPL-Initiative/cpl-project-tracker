@@ -3,9 +3,11 @@
 //
 // WHAT THIS GUARDS (each a way a bot would work from a list that is not the page's):
 //   (I1) ⭐ the file's items are the page's Priority List: the same ids, in the same order, with the same pillars, as
-//        the rows the page draws and as jobItems returns over the same files;
+//        the rows the page draws and as jobItems returns over the same files; Sam's numbered list first (list "sam",
+//        list_n 1..M), then the rows under "COBI is working on" (list "cobi", list_n null; Clarity, 2026-12-07);
 //   (I2) ⭐ every item names an owner bot, from kb/reference/cobi_area_bots.json;
-//   (I3) ⭐ an item that needs Sam's ruling never carries a sweep prompt, and one whose own pillar waits on another
+//   (I3) ⭐ an item that still awaits Sam's ruling never carries a sweep prompt (a ruling job with nothing left awaiting
+//        him, needs_sam.awaiting false, gets one), and one whose own pillar waits on another
 //        carries none either; a sweep prompt names what the bot may and may not do and the state hash;
 //   (I4) ⭐ the state hash moves when the count moves, and not when only the name, prompt or owner does;
 //   (I5) ⭐ every job key and every card key has a bot, and a card whose owner is not confirmed is held with a reason;
@@ -31,16 +33,22 @@ const BOTS = J("kb/reference/cobi_area_bots.json");
 
   /* ── (I1) the page's list ── */
   check("(I1) the file holds items", items.length > 3, items.length);
-  check("(I1) ⭐ the same ids, in the same order, as the rows the page draws",
-    items.map((x) => x.id).join() === rows.map((li) => li.getAttribute("data-job")).join(), items.map((x) => x.id).join() + " | " + rows.map((li) => li.getAttribute("data-job")).join());
-  check("(I1) ⭐ the same pillar on each, as the page draws it", items.every((x, i) => rows[i] && rows[i].getAttribute("data-pillar") === x.pillar));
-  const raw = F.jobItems(page.M, F.needsModel(page.M), page.M._opts || {});
+  const sam = items.filter((x) => x.list === "sam"), cobiRows = Array.from(d.querySelectorAll("#cmf-cobi-list > li"));
+  check("(I1) ⭐ Sam's items, in the same order, are the numbered rows the page draws",
+    sam.map((x) => x.id).join() === rows.map((li) => li.getAttribute("data-job")).join(), sam.map((x) => x.id).join() + " | " + rows.map((li) => li.getAttribute("data-job")).join());
+  check("(I1) ⭐ the cobi items are the rows under COBI is working on, after Sam's",
+    items.filter((x) => x.list === "cobi").map((x) => x.id).join() === cobiRows.map((li) => li.getAttribute("data-job")).join()
+      && items.map((x) => x.list).join().indexOf("cobi,sam") < 0, items.map((x) => x.list + ":" + x.id).join());
+  check("(I1) list_n numbers Sam's list only", sam.every((x, i) => x.list_n === i + 1) && items.every((x) => x.list === "sam" || x.list_n === null));
+  check("(I1) ⭐ the same pillar on each, as the page draws it", sam.every((x, i) => rows[i] && rows[i].getAttribute("data-pillar") === x.pillar));
+  const all = F.jobItems(page.M, F.needsModel(page.M), page.M._opts || {}), split = F.droplist.splitJobs(all), raw = split.sam.concat(split.cobi);
   check("(I1) ⭐ the same ids, order and pillars as jobItems over the same files",
     JSON.stringify(raw.map((it) => [it.key, it.pillar])) === JSON.stringify(items.map((x) => [x.id, x.pillar])));
   check("(I1) each item's pillars are jobStates' output", raw.every((it, i) => JSON.stringify(F.jobStates(it)) === JSON.stringify(items[i].pillars)));
   check("(I1) each item's metric, count, owner and recheck are the page's", raw.every((it, i) => it.metric === items[i].metric && it.n === items[i].n && it.owner === items[i].owner && it.recheck === items[i].recheck));
-  check("(I1) each item's prompt is the page's jobNote", raw.every((it, i) => F.jobNote(it, i + 1, raw.length) === items[i].prompt));
-  const FIELDS = ["id", "name", "pillar", "card", "metric", "n", "to", "owner", "recheck", "pillars", "needs_sam", "sam_acted", "prompt", "sweep_prompt", "owner_bot", "state_hash", "live_overlay"];
+  check("(I1) each item's prompt is the page's jobNote (job N of Sam's list; a sweep note under COBI is working on)",
+    raw.every((it, i) => (it.cobi ? F.jobNote(it) : F.jobNote(it, i + 1, split.sam.length)) === items[i].prompt));
+  const FIELDS = ["id", "name", "pillar", "card", "metric", "n", "list", "list_n", "to", "owner", "recheck", "pillars", "needs_sam", "sam_acted", "prompt", "sweep_prompt", "owner_bot", "state_hash", "live_overlay"];
   check("(I1) every item carries every field", items.every((x) => FIELDS.every((k) => k in x)), FIELDS.filter((k) => !items.every((x) => k in x)));
 
   /* ── (I2) owner bots ── */
@@ -53,8 +61,10 @@ const BOTS = J("kb/reference/cobi_area_bots.json");
   check("(I2) the hunts job has an owner bot", F.botFor("hunts") && F.botFor("hunts").area === "Courses");
 
   /* ── (I3) sweep prompts ── */
-  check("(I3) ⭐ an item that needs Sam's ruling never carries a sweep prompt", items.every((x) => !x.needs_sam.ruling || x.sweep_prompt === null),
-    items.filter((x) => x.needs_sam.ruling && x.sweep_prompt).map((x) => x.id));
+  check("(I3) ⭐ an item that still awaits Sam's ruling never carries a sweep prompt", items.every((x) => !x.needs_sam.ruling || x.needs_sam.awaiting === false || x.sweep_prompt === null),
+    items.filter((x) => x.needs_sam.ruling && x.needs_sam.awaiting !== false && x.sweep_prompt).map((x) => x.id));
+  check("(I3) ⭐ a ruling item under COBI is working on is awaiting false and on the cobi list",
+    items.every((x) => !x.needs_sam.ruling || (x.needs_sam.awaiting === false) === (x.list === "cobi")), items.map((x) => x.id + ":" + x.list + ":" + x.needs_sam.awaiting));
   check("(I3) the list holds both kinds (a ruling item and a sweep item)", items.some((x) => x.needs_sam.ruling) && items.some((x) => x.sweep_prompt));
   check("(I3) needs_sam is { ruling: bool, why }", items.every((x) => typeof x.needs_sam.ruling === "boolean" && "why" in x.needs_sam && (!x.needs_sam.ruling || x.needs_sam.why)));
   const sw = items.find((x) => x.sweep_prompt);
@@ -69,6 +79,11 @@ const BOTS = J("kb/reference/cobi_area_bots.json");
       && typeof B.sweepPrompt(Object.assign({}, base, { pillars: { Collect: "done", Curate: "needs action", Connect: "waits on Curate" } }), 1, 1) === "string");
   check("(I3) no sweep prompt when the item needs a ruling, whatever its pillars say",
     B.sweepPrompt(Object.assign({}, base, { needs_sam: { ruling: true, why: "w" }, pillars: { Collect: "done", Curate: "needs action", Connect: "waits on Curate" } }), 1, 1) === null);
+  const swc = B.sweepPrompt(Object.assign({}, base, { pillar: "Collect", needs_sam: { ruling: true, awaiting: false, why: "w" }, pillars: { Collect: "COBI is working on it", Curate: "waits on Collect", Connect: "waits on Collect" } }), null, 13);
+  check("(I3) ⭐ a ruling item with nothing awaiting Sam gets a sweep, unnumbered, under COBI is working on",
+    typeof swc === "string" && /sweep: on CPL Commons \(\w+\), under COBI is working on: /.test(swc) && !/job \S+ of/.test(swc), swc);
+  check("(I3) needsSam reads awaiting from the page's split", B.needsSam({ key: "cor", pillar: "Collect", owner: "COBI", rule: "r", cobi: true }).awaiting === false
+    && B.needsSam({ key: "cor", pillar: "Collect", owner: "COBI", rule: "r" }).awaiting === true);
   check("(I3) a decision waiting needs Sam's ruling", B.needsSam({ key: "decision-0", pillar: "Curate", owner: "Sam (curator)", rule: "The decision itself." }).ruling === true);
 
   /* ── (I4) the state hash ── */

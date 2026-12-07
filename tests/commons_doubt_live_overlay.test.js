@@ -1,6 +1,7 @@
 // The Priority List reads Sam's doubt rulings live, as the doubt page does (S770, SkyNumbat, 2026-12-03). On the live
 // Commons the row read "14 cards to rule on" with a 12-2-26 marker while #coci-lookup/list/doubt read "0 wait, 14 ruled".
-//   (D1) ⭐ a row whose cards are all ruled live reads "0 cards to rule on" with "Sam acted on this 12-3-26";
+//   (D1) ⭐ a row whose cards are all ruled live reads "0 cards to rule on" with "Sam acted on this 12-3-26"; with
+//        nothing left awaiting Sam it sits under "COBI is working on", unnumbered (the drop-when-ruled PR, 2026-12-07);
 //   (D2) the read sends apikey and Authorization, the doubt page's headers;
 //   (D3) ⭐ a failed read names the file's build day (Pacific time) beside its count, never a bare stale figure;
 //   (D4) ⭐ collapsing one row closes a prompt open under it; the button reads Prompt Bot (Sam, 2026-12-02);
@@ -86,9 +87,12 @@ const cardActed = (x, k) => { const c = card(x, k); return c && c.querySelector(
     field: "ccr_procedure_request", value: JSON.stringify({ mid: c.id, ruling: i % 2 ? "move" : "keep", to: i % 2 ? "Health" : null, discipline_was: "Kinesiology" }), reviewed_at: "2026-12-03T15:37:00Z" }));
   let x = load("#commons", { rows: ruled });
   await x.M.boot(); await settle();
-  const d = job(x, "doubt"), dl = lead(d && d.querySelector(".cmf-job-acted"));
-  check("(D1) ⭐ a doubt row with every card ruled live reads 0 cards to rule on", !!d && /^0 cards to rule on; Sam acted on \d+ more: /.test(metric(x, "doubt")), metric(x, "doubt"));
-  check("(D1) ⭐ …and its marker reads Sam acted on this 12-3-26", dl.indexOf("Sam acted on this 12-3-26:") === 0, dl);
+  /* Changed with the drop-when-ruled PR: the row left the numbered list for COBI is working on. */
+  const dj = x.w.CPL_COMMONS_FRONT.droplist.JOBS.cobi.find((it) => it.key === "doubt"), d = x.d.querySelector('#cmf-cobi-list > li[data-job="doubt"]');
+  const dl = d ? d.querySelector(".cmf-cobi-row").textContent : "";
+  check("(D1) ⭐ a doubt row with every card ruled live reads 0 cards to rule on, under COBI is working on", !!d && !job(x, "doubt") && dj
+    && /^0 cards to rule on; Sam acted on \d+ more: /.test(dj.metric), dj && dj.metric);
+  check("(D1) ⭐ …and its row reads Sam acted on this Dec 3, 2026", /Sam acted on this Dec 3, 2026\.$/.test(dl), dl);
   const askedDoubt = x.asked.findIndex((u) => u.indexOf("field=eq.ccr_procedure_request") >= 0);
   const h = askedDoubt >= 0 ? x.heads[askedDoubt] : {};
   check("(D2) the doubt read sends apikey and Authorization, as the doubt page does", h.apikey === "ANON" && /^Bearer /.test(h.Authorization || ""), JSON.stringify(h));
