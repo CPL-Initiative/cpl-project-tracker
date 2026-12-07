@@ -1119,3 +1119,70 @@ the environment's clone).
 with no PR, each landed here by its receipt: `claude/s776n-rereadload-clovis` (the reread's receipt is in this PR).
 
 Mode: single (0 records waiting on a load, 41 census-wave rereads at five colleges, 34 census next-wave programs with 23 behind a robots hold, 0 found pages, 1 outline load owed, 23 hunt rows due, 2 open PRs). Serving model: not measured: no get_session; configured: Fable 5.2, medium. Cost: ~$20 + $0 paid reads; 08:12-09:39 UTC. Collected: 0/10 program rows; outline rows 2,883. Substantive PRs merged: 3 (#4286, #4287, #4283; #4284 docs). Waiting on COBIx: this subsection's PR. Hunt rows added: 0 (2 rewritten).
+
+### The 10:12Z firing (S776n, 2026-12-07)
+
+The start found no open PR, no PR updated in the last half hour, `main` green, the lock released and today's
+dashboard run already good (47762111196). It took the lock as `S776n 2026-12-07T10:12Z`.
+
+**Mode: one session.** Due at the start: 0 records waiting on a load, 41 census-wave rereads at five colleges (a
+college a night, and Clovis was tonight's), the census `next_wave` of 34 with 23 behind College of the Desert's robots
+hold, 0 found pages, 0 outline runs (tonight's full read ran at 06:38Z; the helper names De Anza next and no trial or
+index), 22 hunt rows at or past their recheck date (9 of them the queue's), 0 open PRs. No lane had 25 programs due,
+so this firing worked the queue's own past-due hunt rows: COR wave 1's not-in-index rows.
+
+**25 cross-listed Mt. San Jacinto courses have their own outline's SLOs and objectives: `course_outcomes` 103,056 to
+103,106 (#4290).** Wave 1 (read 20261205122401) filed 25 outline PDFs under the cross-listed partner's code alone:
+`ANTH-121 - eff2023-24.pdf` as HIST 121, `DAN-100` as HIST 151, `PSYC-121_121H` as SOCI 121. The course each file is
+named for is its own state record on Active programs (PSYC 121 on 15) and stayed without SLOs. The college's index
+prints the pairing (*ANTH-121 ... (also listed as HIST-121)*). `kb/course_outcomes/msjc_crosslist/` repeats those 25
+rows under the file's own code, with no page loaded, each flagged `cross_listed_file_code`. Load 47801622752
+(insert-only) inserted 50 rows, 25 SLO and 25 objective, ids 115711 to 115760. Live before (10:34Z): 0 rows for the 25;
+after (10:38Z): 50, and the college's Active-program courses without SLOs fell 317 to 292. Undo: the rollback line of
+`kb/receipts/course_outcomes_msjc_crosslist_47801622752.json`; the companion
+`kb/receipts/course_outcomes_msjc_crosslist_s776n_2026-12-07.json` carries both live reads. CHEM 113H loaded with its
+source row's title (*Organic Chemistry II*); its own record is *Honors Organic Chemistry II*.
+
+**What Mt. San Jacinto's 292 are.** Against the wave's read file: 201 have an outline on file that prints no SLOs
+(168 are the older files named *ACTIVE - year*, 29 are newer files, all objectives only; 4 print neither), and 91 are
+not in the read. College page read 47799098250 (plan `kb/college_reads/msjc_outline_templates.json`, five pages on a
+runner; the sandbox cannot reach the host) opened two objectives-only files, GEOG 101 and MUS 103: each prints
+*Learning Objectives* and no outcomes heading, where the control (ACCT 124) prints *Course Learning Outcomes*. A third,
+ART 100, timed out at 180 seconds. So the wave read those files correctly, and no outline read closes the 201. The
+index names some of the 91 under a new code: ETHS-104 *(formerly ANTH-105)*, ARTH-C1100 and ARTH-C1200 for ART 101 and
+ART 102, ECON-C2002 and ECON-C2001 for ECON 201 and ECON 202.
+
+**Cerro Coso (89 left) and Lassen (41 left): none is in its wave 1 read.** Cerro Coso: 48 sit in five subjects the
+outline viewer's list does not carry (BSOT 18, FRCC 10, FFT 9, SORL 6, HMSV 5); by title 4 are in the read under a
+common course number. Lassen: 28 sit in HUS, DA and CS; by title ECON 10, ECON 11, HIST 16 and HIST 17 are in the read
+as ECON C2002, ECON C2001, HIST C1001 and HIST C1002. Neither college's page was opened this firing.
+
+**Renumbered codes, statewide: 40 courses at 15 colleges, a floor** (live, 10:21Z). An Active program's state course
+list names the old code while the SLOs on file sit under the common number, matched on the same college and the same
+title letter for letter (Riverside City's ECO 7 as ECON C2002).
+
+| Hunt row | What changed | Owner | Recheck |
+|---|---|---|---|
+| `hunt-courses-wave-reader-files-crosslisted-outline-under-partner` (added) | The wave reader files a cross-listed outline under the partner alone; #4290 loaded Mt. San Jacinto's 25, which are its test set | COBIx (the COR wave reader) | 2026-12-09 |
+| `hunt-courses-gap-counts-outlines-printing-no-slos` (added) | The queue's "left" counts courses whose outline is on file and prints no SLOs (201 of Mt. San Jacinto's 292) | Sky (Courses) | 2026-12-12 |
+| `hunt-courses-active-programs-name-renumbered-codes` (added) | 40 courses at 15 colleges are listed under a pre-renumbering code while SLOs sit under the common number | Sky (Courses) | 2026-12-12 |
+| `hunt-courses-mt-san-jacinto-cor-w1-not-in-index` (rewritten) | 292 left: 201 print no SLOs, 91 not in the read, some named by the index under a new code | The CPL queue (nightly) | 2026-12-10 |
+| `hunt-courses-cerro-coso-cor-w1-not-in-index` (rewritten) | 89 left, none in the read; 48 in five subjects the viewer does not list; a runner read of the viewer is next | The CPL queue (nightly) | 2026-12-10 |
+| `hunt-courses-lassen-cor-w1-not-in-index` (rewritten) | 41 left, none in the read; 28 in HUS, DA and CS; 4 renumbered by title | The CPL queue (nightly) | 2026-12-10 |
+
+The hunt rows are in #4290 (COBIx's blocker 1 on it asked for the reader's row there).
+
+**Not reached this firing** (each keeps its hunt row and its date): the College of the Desert and Evergreen Valley
+not-in-index rows, Long Beach City's two, Foothill's 404 pages, the Exhibits-tab rule request, the 13 past-due rows
+that are Sky's or Sam's, the census wave's next college (Shasta 18, tomorrow night's), the census `next_wave` reads,
+the lookup-takes-the-pin PR (recheck 2026-12-08), De Anza's full outline read (tomorrow's), the outline reads' move to
+the bucket, wave 2 of the COR collection, steps 6 to 10.
+
+**Light checkpoint.** Done: the docs lint, this subsection, two `cpl_memory` rows (`m-collection-s776n-13`,
+`f-wave-reader-files-crosslisted-outline-under-partner-s776n`), the hunt rows, the vault note. Skipped: lane files
+(the state is in the hunt rows and memory), INDEX, the To-Do feed, lessons. Repo size: not measured (the session reused
+the environment's clone).
+
+**Let go.** This firing held no PR subscription, check-in or artifact watch. The queue lock is released.
+
+Mode: single (0 records waiting on a load, 41 census-wave rereads at five colleges, 34 census next-wave programs with 23 behind a robots hold, 0 found pages, 0 outline runs due, 22 hunt rows due, 0 open PRs). Serving model: not measured: no get_session; configured: Fable 5.2, medium. Cost: ~$25 + $0 paid reads; 10:12-11:15 UTC. Collected: 0/0 program rows; outline rows 50. Substantive PRs merged: 0 at the time of writing (#4290 loaded and waits on its clearance). Waiting on COBIx: #4290 @ 88010bef50af08df0b3f640ac690cdabe3c6d4c0; this subsection's PR. Hunt rows added: 3 (3 rewritten).

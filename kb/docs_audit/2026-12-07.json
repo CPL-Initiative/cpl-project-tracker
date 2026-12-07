@@ -11,7 +11,7 @@
   },
   "summary": {
     "files": 1657,
-    "bytes": 19364276,
+    "bytes": 19370312,
     "over_budget": 10,
     "handoff_max": 777,
     "always_loaded_files": 1,
@@ -51,7 +51,7 @@
       },
       "handoff": {
         "files": 726,
-        "bytes": 5936888,
+        "bytes": 5942924,
         "over": 1
       }
     },
@@ -61,9 +61,9 @@
       "vault_heavy_path": 107
     },
     "vault": {
-      "files": 33022,
-      "bytes": 1813246814,
-      "heavy_bytes": 1352174039,
+      "files": 33023,
+      "bytes": 1813288634,
+      "heavy_bytes": 1352199893,
       "heavy_share": 0.746,
       "ignore_filters": [
         "cpl-project-tracker/kb/program_requirements_college",
@@ -309,13 +309,13 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 95761,
+        "bytes": 101797,
         "limit": 60000,
         "lane": "handoff",
-        "over_by": 35761,
-        "ratio": 1.6
+        "over_by": 41797,
+        "ratio": 1.7
       },
-      "message": "95,761 B is 1.6× the handoff budget (60,000 B) — candidate for compaction",
+      "message": "101,797 B is 1.7× the handoff budget (60,000 B) — candidate for compaction",
       "path": "docs/session_777_handoff.md"
     },
     {
@@ -323,10 +323,10 @@
       "fixable": false,
       "path": "kb/program_requirements_college",
       "detail": {
-        "bytes": 163610846,
+        "bytes": 163634836,
         "kind": "dir"
       },
-      "message": "directory totals 163,610,846 B inside the vault"
+      "message": "directory totals 163,634,836 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -463,10 +463,10 @@
       "fixable": false,
       "path": "kb/status/commons_data_programs",
       "detail": {
-        "bytes": 10097723,
+        "bytes": 10099587,
         "kind": "dir"
       },
-      "message": "directory totals 10,097,723 B inside the vault"
+      "message": "directory totals 10,099,587 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
