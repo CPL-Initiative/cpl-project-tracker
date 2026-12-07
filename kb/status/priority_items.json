@@ -1,7 +1,7 @@
 {
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, jobActs) over the committed files, on main after each merge. items is the list in the page's order; card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2026-12-07T00:29:37Z",
- "head": "9804ff25846262ed2cb112811965bc55857927dd",
+ "generated_at": "2026-12-07T00:36:48Z",
+ "head": "9406fbd127341b8bf3c8e17753bfecaad23dfd44",
  "items": [
   {
    "id": "cor",
@@ -1739,7 +1739,7 @@
     "why": "A person's curation: Per course: fold it into the C-ID group, or keep it in its M-ID."
    },
    "sam_acted": [],
-   "prompt": "COBI, lightning round: job 12 of 14 on CPL Commons (Curate).\nJob: C-ID pattern folds a person flagged.\nMetric: 238 courses to fold or keep.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/courses\nHow it was counted: kb/reference/cid_pattern_folds.json flagged_for_review: strong or likely folds with a person flag; none is folded.\nStart with: Santa Ana College ART 233 Advanced Drawing to ARTS 205 (level word differs (advanced vs intermediate)); Butte College ART 18 Painting II to ARTS 210 (sequence part (II) vs single-course descriptor; different level / lab / sequence step); San Bernardino Valley College SOC 110H Social Problems - Honors to SOCI 115 (Honors variant).\nI can rule on: Per course: fold it into the C-ID group, or keep it in its M-ID.\nHolds: A With Support course stays separate from the base C-ID group.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
+   "prompt": "COBI, lightning round: job 12 of 14 on CPL Commons (Curate).\nJob: C-ID pattern folds a person flagged.\nMetric: 238 courses to fold or keep.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/courses\nHow it was counted: kb/reference/cid_pattern_folds.json flagged_for_review: strong or likely folds with a person flag; none is folded; kb/reference/foldlook_rulings.json, less each course a person ruled on since (read live).\nStart with: Santa Ana College ART 233 Advanced Drawing to ARTS 205 (level word differs (advanced vs intermediate)); Butte College ART 18 Painting II to ARTS 210 (sequence part (II) vs single-course descriptor; different level / lab / sequence step); San Bernardino Valley College SOC 110H Social Problems - Honors to SOCI 115 (Honors variant).\nI can rule on: Per course: fold it into the C-ID group, or keep it in its M-ID.\nHolds: A With Support course stays separate from the base C-ID group.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
    "sweep_prompt": null,
    "owner_bot": {
     "area": "Courses",
@@ -1747,7 +1747,7 @@
    },
    "assist_bots": [],
    "state_hash": "1294d8364e03c2e93e4e8eb8cd4139a811d58088d14eb508fc1d3a8e4fa3b269",
-   "live_overlay": null
+   "live_overlay": "the fold-or-keep rulings in kb/reference/foldlook_rulings.json, and any newer kb_curation field cid_pattern_fold_look rows read live (Range-paged): a ruled course leaves the count"
   },
   {
    "id": "foldstale",
