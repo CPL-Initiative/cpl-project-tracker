@@ -1,7 +1,8 @@
-run=2026-12-04T09:05Z S773n Reedley College index (no course index for reedley.curriqunet.com names it)
+run=2026-12-07T14:40Z S777 Gavilan College index: the PDFs its public course outline page links (Sam's go, Dec 7 4:54 AM PT)
 discover=
-index=https://reedley.curriqunet.com/
-slugs=reedley
+index=
+pdflist=https://www.gavilan.edu/committee/curriculum/course_outline_1.php
+slugs=gavilan
 report=
 status=
 client=

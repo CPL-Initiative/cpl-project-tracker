@@ -28,8 +28,8 @@ outcome. "Nothing needed for SLOs now" takes scripts/next_slo_colleges.py's slo_
 done/gap test: the gap is 0, or the college's page census says the outline prints no SLOs.
 
 THE GROUPS, first match wins, so every college sits in exactly one:
-  the curated groups of kb/cor_routes.json, in file order (G, B, C, D, E, F); a college with SLOs loaded leaves all
-     but KEEP_WHEN_LOADED for the groups below
+  the curated groups of kb/cor_routes.json, in file order (G, B, C, D, E, F); a college with SLOs loaded, or whose
+     outline prints none (S777), leaves all but KEEP_WHEN_LOADED for the groups below
   K  nothing needed for SLOs now: the census says the outline prints none
   A  course SLOs on file and no course outline link in the registry
   K  course SLOs on every Active-program course, with a link in the registry
@@ -193,7 +193,9 @@ def status(root: str, colleges: list, live: dict, outcomes: dict | None = None, 
             row["gap"] = st["gap"]
         if c["name"] in curated:
             g, e = curated[c["name"]]
-            if not slo or g["id"] in KEEP_WHEN_LOADED:
+            # A college whose outline prints no SLOs (its page census) leaves a curated group as loaded SLOs do:
+            # nothing is needed for SLOs there (S777: Citrus, whose catalog outlines print objectives alone).
+            if (not slo and not (st and st["prints_none"])) or g["id"] in KEEP_WHEN_LOADED:
                 for k in ("url", "route", "confidence"):
                     if e.get(k) is not None:
                         row[k] = e[k]
