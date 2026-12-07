@@ -139,6 +139,15 @@
       "on": true,
       "rule": "When two titles likely name one credential and Rule 8c does not keep them apart, give them one title; faculty may pull them apart later.",
       "source": {"who": "Sam", "date": "2026-09-20", "words": "it is better to over merge and give faculty the chance to pull them out rather than the other way around. It's easier to respond to a decision than to make one.", "skill": null}
+    },
+    {
+      "id": "non-coci-course-takes-course-title",
+      "name": "A course outside COCI gives its own title",
+      "kind": "guidance",
+      "on": false,
+      "rule": "When an exhibit's credit recommendation articulates to a course that is not in COCI, and the credit is by exam (Cx), by portfolio, or clears a prerequisite for admission, the title is the course's own title: Completed NC.NURSNG-094 at College of the Canyons reads Success in Psychiatric Nursing, with California Community Colleges as issuer.",
+      "source": {"who": "Sam", "date": "2026-11-19", "words": "when an exhibit has a credit recommendation/articulation to a course that is not in COCI and is Cx, portfolio, or used to clear a prerequisite for admission, the recommended title should be the course title.", "skill": null, "also": "Sent from the Exhibits tab's Teach a rule by slee@cccco.edu; example: Completed NC.NURSNG-094 at College of the Canyons, title Success in Psychiatric Nursing, issuer California Community Colleges"},
+      "request": "_CER_PROCEDURE_REQUEST::2026-11-19T17:41:13Z-38b4"
     }
   ]
 }
