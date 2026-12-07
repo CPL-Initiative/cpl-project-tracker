@@ -1,0 +1,26 @@
+{
+ "_readme": "S777 SkyNumbat, 2026-12-07. Sam's go (Dec 7, 4:54 AM PT, 'go at citrus and gavilan'): both sit in cor_needed group H, and each has a public outline source the census missed. This read checks the shape before the full readers are written: Gavilan's COR index and two PDFs (the SLO heading and the objectives heading vary), Citrus's catalog outline pages (plain curl gets a 202 bot screen; the census Reader is a browser). No model call, nothing written.",
+ "college": "Gavilan College; Citrus College",
+ "questions": {
+  "gavilan_index": "How the index lists each course outline PDF (link text and href form), and how many.",
+  "gavilan_pdf": "The headings a Gavilan outline prints for SLOs and objectives, and how items are numbered.",
+  "citrus_index": "Whether catalog.citruscollege.edu lists every /course-outlines/<SUBJ>-<NUM>/ page, and where.",
+  "citrus_outline": "What a Citrus outline page prints: the code, title, objectives heading and items, and any SLO."
+ },
+ "keywords": [
+  "STUDENT LEARNING OUTCOMES",
+  "[Ll]earning [Oo]utcome",
+  "OBJECTIVES",
+  "[Oo]bjective",
+  "course-outlines",
+  "docs/cor"
+ ],
+ "pages": [
+  {"answers": ["gavilan_index"], "url": "https://www.gavilan.edu/committee/curriculum/course_outline_1.php", "links": "docs/cor|\\.pdf"},
+  {"answers": ["gavilan_pdf"], "url": "https://www.gavilan.edu/committee/curriculum/docs/cor/ACCT/ACCT_103.pdf"},
+  {"answers": ["gavilan_pdf"], "url": "https://www.gavilan.edu/committee/curriculum/docs/cor/ENGL/ENGL_1A.pdf"},
+  {"answers": ["citrus_index"], "url": "https://catalog.citruscollege.edu/course-outlines/", "links": "course-outlines"},
+  {"answers": ["citrus_outline"], "url": "https://catalog.citruscollege.edu/course-outlines/ACCT-100/", "network": true, "links": "course-outlines"},
+  {"answers": ["citrus_outline"], "url": "https://catalog.citruscollege.edu/course-outlines/ENGL-101/"}
+ ]
+}
