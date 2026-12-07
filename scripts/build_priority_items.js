@@ -38,6 +38,7 @@ const LIVE_OVERLAY = {
   foldretire: "the retire-or-keep rulings in kb/reference/foldretire_rulings.json, and any newer kb_curation field cid_pattern_fold_retire rows read live (Range-paged): a ruled M-ID leaves the count",
   doubt: "the rulings read live (kb_curation, field ccr_procedure_request, Range-paged): a card ruled on since the build leaves the count",
   owed: "the rulings read live (kb_curation, field ccr_procedure_request, Range-paged): a card whose ruling is found leaves the count",
+  foldlook: "the fold-or-keep rulings in kb/reference/foldlook_rulings.json, and any newer kb_curation field cid_pattern_fold_look rows read live (Range-paged): a ruled course leaves the count",
   exhibit: "the held exhibit title saves read live (heldLive, Range-paged): a title named since the build leaves the count",
   hunt: "the hand-overs read live (rpc commons_handover_summary): a course handed over since the build leaves the count",
   nosubj: "the exhibit subject saves read live (kb_curation field subj_override, Range-paged) and Sam's rulings in kb/reference/nosubj_subject_rulings.json: a credential whose subject is now on file leaves the count; a ruling that is not yet loaded is annotated and does not drop the count",
