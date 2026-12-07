@@ -3,9 +3,9 @@
  "_rule": "A person's save wins over the catalog, the subject map and any recommendation (r-subject-save-path-kb-curation-sam-2026-11-22). Precedence for a college's code and band: its decision, then a statewide filing, then the subject map, then a recommendation. A credit decision reads the code's credit courses only; whole reads a code COCI lists no course under; nc:<slug> reads the code's noncredit courses in that COCI noncredit category only.",
  "statewide_read": true,
  "totals": {
-  "decisions": 635,
+  "decisions": 636,
   "by_band": {
-   "credit": 80,
+   "credit": 81,
    "nc:citizenship-for-immigrants": 16,
    "nc:courses-for-older-adults": 81,
    "nc:courses-for-persons-with-substantial-disabilities": 25,
@@ -1187,6 +1187,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:city_of_san_francisco|PHTC|credit",
+   "college": "city_of_san_francisco",
+   "code": "PHTC",
+   "band": "credit",
+   "local_title": "Pharmacy Technician",
+   "common_code": "PHMT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-06"
   },
   {
    "key": "SUBJ:city_of_san_francisco|TRST|nc:elementary-and-secondary-basic-skills",
