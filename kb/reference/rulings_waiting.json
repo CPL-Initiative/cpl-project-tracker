@@ -643,6 +643,23 @@
   },
   {
    "job": "programs",
+   "item_key": "JOB:programs|lr4-2026-12-02|4",
+   "field": "job_ruling",
+   "date": "2026-12-02",
+   "time": "7:23 AM PT",
+   "who": "Sam",
+   "words": "keep",
+   "what": "kept item 4, the shared-page programs (178 in the round), each to be read from its own section of the page",
+   "source": "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4309",
+   "said_in": "Programs' chat (agent 445013ca-40b6-4029-b430-82a2336a24ea), Dec 2, 2026, Pacific time",
+   "applies_in": "hunt-programs-job4-item4-shared-pages",
+   "done_at": null,
+   "done_in": null,
+   "replaces": null,
+   "found_in": "docs/session_764_handoff.md item 3f; kb/reference/area_hunt_seeds.json row hunt-programs-job4-item4-shared-pages"
+  },
+  {
+   "job": "programs",
    "item_key": "JOB:programs|lr4-2026-12-02|5",
    "field": "job_ruling",
    "date": "2026-12-02",

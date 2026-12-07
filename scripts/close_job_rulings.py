@@ -31,6 +31,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RULINGS = os.path.join("kb", "reference", "rulings_waiting.json")
 HUNTS = os.path.join("kb", "status", "collect_hunts.json")
+SEEDS = os.path.join("kb", "reference", "area_hunt_seeds.json")
 JOB_RULING = "job_ruling"
 
 PR_RE = re.compile(r"#(\d+)\b")
@@ -93,8 +94,15 @@ def open_hunts(root):
     rows = d.get("rows") if isinstance(d, dict) else None
     if not isinstance(rows, list):
         return None
+    # A row seeded in this PR is open before main's rebuild adds it to collect_hunts.json, so the seeds count too.
+    try:
+        with open(os.path.join(root, SEEDS), encoding="utf-8") as f:
+            s = json.load(f)
+        seeds = s.get("rows") if isinstance(s, dict) else None
+    except (OSError, ValueError):
+        seeds = None
     out = set()
-    for r in rows:
+    for r in rows + (seeds if isinstance(seeds, list) else []):
         if isinstance(r, dict):
             for k in ("id", "key"):
                 if r.get(k):

@@ -57,7 +57,10 @@ with tempfile.TemporaryDirectory() as d:
     os.makedirs(os.path.join(work, "kb", "status"))
     with open(os.path.join(work, "kb", "status", "collect_hunts.json"), "w") as f:
         json.dump({"rows": [{"id": "hunt-sample-open", "key": "sample|hunt-sample-open"}]}, f)
+    with open(os.path.join(work, "kb", "reference", "area_hunt_seeds.json"), "w") as f:
+        json.dump({"rows": [{"id": "hunt-sample-seeded", "key": "hunt-sample-seeded"}]}, f)
     rulings = {"rulings": [
+        entry("hunt-seeded", "hunt-sample-seeded"),
         entry("pr-merged", "#9001"),
         entry("branch-gone", "claude/sample-gone"),
         entry("hunt-closed", "hunt-sample-closed (recheck 2026-12-08)"),
@@ -94,6 +97,8 @@ with tempfile.TemporaryDirectory() as d:
           and out[k("hunt-closed")]["done_at"], out[k("hunt-closed")])
     check("(C1) every reference done ends the entry and names each", out[k("mixed-done")]["done_in"] == ["#9001", "branch claude/sample-gone gone"],
           out[k("mixed-done")])
+    check("(C2) a hunt row seeded in area_hunt_seeds.json but not yet built stays open",
+          out[k("hunt-seeded")]["done_at"] is None, out[k("hunt-seeded")])
     for s in ("pr-open", "branch-open", "hunt-open", "mixed-open", "words"):
         check("(C2) %s stays open" % s, out[k(s)]["done_at"] is None and out[k(s)]["done_in"] is None, out[k(s)])
     check("(C2) nothing is deleted", len(out) == len(rulings["rulings"]), len(out))

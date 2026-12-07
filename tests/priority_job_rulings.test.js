@@ -188,6 +188,8 @@ const real = (j) => JOBR.filter((e) => e.job === j);
   const pgJob = job(pgPage.F, pgPage.M, "programs");
   check("(C1) ⭐ programs' x is the count of round items with no entry, and it is on Sam's list only while one is unruled",
     round.key && pgJob && pgJob.x === unruled.length && pg && (pg.list === "sam") === (unruled.length > 0), pgJob && [round.key, pgJob.x, unruled, pg && pg.list]);
+  check("(C1) ⭐ every committed round item is ruled (item 4 waits on its hunt row): programs x 0, under cobi",
+    pgJob && pgJob.x === 0 && unruled.length === 0 && pg && pg.list === "cobi", pgJob && [pgJob.x, unruled, pg && pg.list]);
   check("(C1) every committed job ruling names its date, who, source, applies_in, and his words or what he did",
     JOBR.length > 0 && JOBR.every((e) => /^\d{4}-\d{2}-\d{2}$/.test(e.date) && e.who && e.source && e.applies_in && (e.words || e.what)),
     JOBR.filter((e) => !(e.date && e.who && e.source && e.applies_in && (e.words || e.what))).map((e) => e.item_key));
