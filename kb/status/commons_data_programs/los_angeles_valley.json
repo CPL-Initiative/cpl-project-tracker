@@ -1,11 +1,8 @@
-{"schema":1,"college":"Los Angeles Valley College","slug":"los_angeles_valley","basis":"live","census_at":"2026-12-06 13:13Z","correction_rules":true,"programs":[
+{"schema":1,"college":"Los Angeles Valley College","slug":"los_angeles_valley","basis":"live","census_at":"2026-12-07 09:41Z","correction_rules":true,"programs":[
 {"cn":"24283","title":"ESL Civics 1","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"24139","title":"ESL Civics 2","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"02969","title":"Registered Nurse","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"24247","title":"Workplace Success","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"24315","title":"English as a Second Language III","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"40989","title":"ESL Milestone - Pathway to Environmental Science","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"39152","title":"Computerized Bookkeeping","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"places_none","lever":"reader_page_assignment","url":"https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=87"},
-{"cn":"17627","title":"Media Arts - Screenwriting","award":"A.A. Degree","cause":"places_none","lever":"reader_page_assignment","url":"https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=62"},
-{"cn":"21883","title":"Media Arts - Screenwriting","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"places_none","lever":"reader_page_assignment","url":"https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=62"}
+{"cn":"40989","title":"ESL Milestone - Pathway to Environmental Science","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"page_not_found","lever":"reader_page_search","url":null}
 ]}

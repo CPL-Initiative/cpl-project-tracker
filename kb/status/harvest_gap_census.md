@@ -1,14 +1,14 @@
 # Harvest gap census
 
-Written by `kb/_harvest_gap_census.py` (2026-12-06 13:13Z, live). Every active program without a passing record, each with one cause and one lever. Counts are a snapshot; rerun `harvest-gap-census.yml` for today's.
+Written by `kb/_harvest_gap_census.py` (2026-12-07 09:41Z, live). Every active program without a passing record, each with one cause and one lever. Counts are a snapshot; rerun `harvest-gap-census.yml` for today's.
 
-Universe 20282 · passing 15779 · without a passing record 2300.
+Universe 20282 · passing 15779 · without a passing record 2297.
 
 Of the passing, 54 counts as passing on the tab; the scorer's own test fails (listed in the JSON, not counted as gaps).
 
-Collected with a named gap, out of the gap: 2203 (catalog_figures_differ 22, degree_electives_not_printed 4, degree_summary_ge_none 16, degree_within_map_range 4, double_count_noted 2, entry_path_range 1, figure_within_variable_units 16, ge_figures_other_pattern 1, ge_units_not_read 137, heading_not_in_text 5, hours_total_differs 13, hours_total_not_read 32, hours_within_printed_range 7, lists_not_closed 46, lists_past_their_figure 19, nested_award_not_read 4, no_hours_read 54, no_own_page_total 1, no_units_read 23, noted_figures_differ 63, noted_no_total 18, noted_section_cut_off 26, noted_total_cut_off 2, noted_unit_floor 4, one_option_of_shared_page 6, option_lists_read_apart 11, pair_read_as_alternatives 17, pool_figure_not_read 24, prerequisites_counted 7, repeat_read_once 12, required_list_outside_total 5, section_cut_off 20, total_differs 28, total_not_printed 9, unit_line_not_read 14, units_within_printed_range 14, waived_course_counted 8).
+Collected with a named gap, out of the gap: 2206 (catalog_figures_differ 22, degree_electives_not_printed 4, degree_summary_ge_none 16, degree_within_map_range 4, double_count_noted 2, entry_path_range 1, figure_within_variable_units 16, ge_figures_other_pattern 1, ge_units_not_read 137, heading_not_in_text 5, hours_total_differs 13, hours_total_not_read 32, hours_within_printed_range 7, lists_not_closed 46, lists_past_their_figure 19, nested_award_not_read 4, no_hours_read 54, no_own_page_total 1, no_units_read 23, noted_figures_differ 63, noted_no_total 18, noted_section_cut_off 26, noted_total_cut_off 2, noted_unit_floor 4, one_option_of_shared_page 6, option_lists_read_apart 11, pair_read_as_alternatives 17, pool_figure_not_read 24, prerequisites_counted 7, repeat_read_once 12, required_list_outside_total 5, section_cut_off 20, total_differs 28, total_not_printed 9, unit_line_not_read 14, units_within_printed_range 14, waived_course_counted 8).
 
-Their public flags (Sam, 2026-11-28: no hard gates; one record may carry several): catalog_figures_differ 22, close_match_verify 18, college_named 31, course_added 101, degree_electives_not_printed 4, degree_summary_ge_none 16, degree_within_map_range 4, double_count_noted 2, entry_path_range 1, figure_within_variable_units 16, found_page 347, ge_figures_other_pattern 1, ge_pattern_certificate 135, ge_units_not_read 137, heading_not_in_text 5, heading_not_title 10, hours_total_differs 13, hours_total_not_read 32, hours_within_printed_range 7, item1_candidate_uncertain 14, label_not_title_award 64, list_incomplete 137, listed_twice 22, lists_not_closed 46, lists_past_their_figure 19, lookup_below_floor 134, low_page_coverage 24, nested_award_not_read 4, no_hours_read 54, no_own_page_total 1, no_state_course_list 347, no_units_read 23, noted_figures_differ 63, noted_no_total 18, noted_section_cut_off 26, noted_total_cut_off 2, noted_unit_floor 4, one_option_of_shared_page 6, option_lists_read_apart 11, pair_read_as_alternatives 17, places_none_of_list 95, pool_figure_not_read 24, prerequisites_counted 7, repeat_read_once 12, required_list_outside_total 5, retired_replaced_by_cal_getc 7, section_cut_off 20, small_sample 2, text_truncated 165, total_differs 28, total_not_printed 9, unit_line_not_read 14, units_dont_add_up 900, units_within_printed_range 14, waived_course_counted 8.
+Their public flags (Sam, 2026-11-28: no hard gates; one record may carry several): catalog_figures_differ 22, close_match_verify 18, college_named 31, course_added 101, degree_electives_not_printed 4, degree_summary_ge_none 16, degree_within_map_range 4, double_count_noted 2, entry_path_range 1, figure_within_variable_units 16, found_page 347, ge_figures_other_pattern 1, ge_pattern_certificate 135, ge_units_not_read 137, heading_not_in_text 5, heading_not_title 10, hours_total_differs 13, hours_total_not_read 32, hours_within_printed_range 7, item1_candidate_uncertain 14, label_not_title_award 67, list_incomplete 137, listed_twice 22, lists_not_closed 46, lists_past_their_figure 19, lookup_below_floor 134, low_page_coverage 24, nested_award_not_read 4, no_hours_read 54, no_own_page_total 1, no_state_course_list 347, no_units_read 23, noted_figures_differ 63, noted_no_total 18, noted_section_cut_off 26, noted_total_cut_off 2, noted_unit_floor 4, one_option_of_shared_page 6, option_lists_read_apart 11, pair_read_as_alternatives 17, places_none_of_list 98, pool_figure_not_read 24, prerequisites_counted 7, repeat_read_once 12, required_list_outside_total 5, retired_replaced_by_cal_getc 7, section_cut_off 20, small_sample 2, text_truncated 166, total_differs 28, total_not_printed 9, unit_line_not_read 14, units_dont_add_up 903, units_within_printed_range 14, waived_course_counted 8.
 
 Read by the harvest but outside the universe: Active - Teachout Only 630, Approved 1423.
 
@@ -25,7 +25,7 @@ Of those without a passing record, 31 are named as a gap in their college's own 
 | no closed list in the Program Course File | 1289 |
 | page not found | 976 |
 | page found, never extracted | 1 |
-| extracted, places none of its courses | 33 |
+| extracted, places none of its courses | 30 |
 | extracted, no score (an error) | 1 |
 
 ## Top levers
@@ -80,20 +80,19 @@ Of those without a passing record, 31 are named as a gap in their college's own 
 | 9 | Fullerton College | 17369 | units_dont_add_up, places_none_of_list, label_not_title_award, text_truncated |
 | 9 | Golden West College | 18416 | units_dont_add_up, places_none_of_list, label_not_title_award, text_truncated |
 | 9 | Los Angeles Pierce College | 19181 | units_dont_add_up, places_none_of_list, label_not_title_award, text_truncated |
+| 9 | Los Angeles Valley College | 39152 | units_dont_add_up, places_none_of_list, label_not_title_award, text_truncated |
 | 9 | Modesto Junior College | 06678 | units_dont_add_up, places_none_of_list, list_incomplete, text_truncated |
 | 9 | Moorpark College | 12383 | units_dont_add_up, places_none_of_list, label_not_title_award, text_truncated |
 | 9 | Moorpark College | 45352 | units_dont_add_up, places_none_of_list, label_not_title_award, text_truncated |
 | 9 | North Orange Continuing Education | 38320 | units_dont_add_up, places_none_of_list, label_not_title_award, text_truncated |
 | 9 | North Orange Continuing Education | 39325 | units_dont_add_up, places_none_of_list, label_not_title_award, text_truncated |
 | 9 | Orange Coast College | 03970 | units_dont_add_up, places_none_of_list, label_not_title_award, text_truncated |
-| 9 | Orange Coast College | 22389 | units_dont_add_up, places_none_of_list, label_not_title_award, text_truncated |
 
 ## Next wave: one college per catalog host
 
 | College | Host | Programs a read would gain | Estimate | Read before |
 |---|---|---:|---:|---|
 | College of the Desert | catalog.collegeofthedesert.edu | 23 | $1.83 | yes |
-| Los Angeles Valley College | lavc.edu | 3 | $0.21 | yes |
 | Golden West College | catalog.cccd.edu | 2 | $0.13 | yes |
 | Monterey Peninsula College | catalog.mpc.edu | 2 | $0.13 | yes |
 | Fullerton College | catalog.nocccd.edu | 1 | $0.07 | yes |

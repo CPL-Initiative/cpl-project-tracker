@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "what": "Each program ever listed in the gap census's collected_with_gaps: the UTC day of the first census that listed it, and 1 when that listing named a gap (checks.gaps), 0 when it carried only flags and a bar.",
- "census_day": "2026-12-06",
+ "census_day": "2026-12-07",
  "first": {
   "Allan Hancock College|05874": [
    "2026-11-28",
@@ -4651,6 +4651,14 @@
    "2026-11-22",
    1
   ],
+  "Los Angeles Valley College|17627": [
+   "2026-12-07",
+   0
+  ],
+  "Los Angeles Valley College|21883": [
+   "2026-12-07",
+   0
+  ],
   "Los Angeles Valley College|32117": [
    "2026-11-29",
    0
@@ -4665,6 +4673,10 @@
   ],
   "Los Angeles Valley College|32853": [
    "2026-11-29",
+   0
+  ],
+  "Los Angeles Valley College|39152": [
+   "2026-12-07",
    0
   ],
   "Los Angeles Valley College|41492": [
