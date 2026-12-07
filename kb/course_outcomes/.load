@@ -1,2 +1,2 @@
-host=mtsac_webcms
-run=2026-12-06T08:35Z S776n: Mt. San Antonio WebCMS extract, read 20261202215206 (3 parts; dry run 2,086 objective rows, 60,655 items, 1 skipped: outline 42543; 0 objective rows and 1,073 SLO rows live before; insert-only)
+host=elumen_sccollege
+run=2026-12-07T08:22Z S776n: Santiago Canyon eLumen guest full read 47765423972 (2 parts; 1,445 courses read as 1,442 rows, 3 folded versions; dry run 2,883 rows, 24,716 items, 1 skipped: PBLC 115 prints no SLOs; 250 SLO and 248 objective rows live before; insert-only)
