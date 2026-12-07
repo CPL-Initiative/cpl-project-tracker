@@ -3315,9 +3315,10 @@
     cache = cache || load();
     return cache.then(function (M) {
       var F = figures(M);
+      F.liveError = SAVE_ERR || "";   /* a failed saves read: the front's Subjects card says it shows the nightly build */
       var R = window.CPL_COMMONS_RULINGS, ruled = R && R.load ? R.load().then(null, function () { return null; }) : Promise.resolve(null);
       var held = Promise.all([loadHeld(), ruled]).then(function (x) { return x[0]; }).then(function (H) { var N = heldNow(H, M); F.held = N.held; F.heldCodes = N.codes; F.released = N.released; F.heldDecidable = N.decidable; F.heldDecidableCodes = N.decidableCodes; F.heldShell = N.shell; F.heldRuledCodes = N.ruledCodes; F.heldRuledEntries = N.ruledEntries; },
-        function () { F.held = null; });
+        function (e) { F.held = null; F.liveError = F.liveError || String(e && e.message || e || "the held list could not be read"); });
       /* The statewide list is the larger read (every code at every college), so only a caller that shows its levels asks. */
       var sw = !opts.statewide ? null : (VIEW.W ? Promise.resolve(VIEW.W) : loadStatewide().then(function (W) { VIEW.W = W; return W; }))
         .then(function (W) { F.levels = levels(W, M); F.statewide = W.totals || {}; }, function () { F.levels = null; });

@@ -172,6 +172,26 @@
     return e;
   }
   function a(href, text, cls) { return el("a", { href: href, cls: cls || null, text: text }); }
+  /* A live overlay whose read failed says so where its figure renders (COBIx's notes on #4275 to #4277): one plain,
+     muted line, never a glyph. Each overlay records its error on the model (M.<overlay>LiveError) and clears it when a
+     later read answers; these maps name which errors each job and each card's figures read. One helper for every
+     overlay. */
+  var LIVE_FAIL = { words: "Live read failed; showing the last nightly build.",
+    jobs: { doubt: ["doubtLiveError"], owed: ["doubtLiveError"], exhibit: ["heldLiveError"], nosubj: ["nosubjLiveError"],
+      foldretire: ["foldretireLiveError"], foldlook: ["foldlookLiveError"], titles: ["subjectsLiveError"], held: ["subjectsLiveError"] },
+    cards: { courses: ["doubtLiveError"], exhibit: ["heldLiveError", "nosubjLiveError"], cr: ["crLiveError"], subjects: ["subjectsLiveError"] } };
+  function liveFailOf(M, fields) { return (fields || []).filter(function (f) { return M && M[f]; }).join(" "); }
+  function liveFailEl(which, cls) { return which ? el("p", { cls: "cmf-livefail" + (cls ? " " + cls : ""), "data-live-fail": which, text: LIVE_FAIL.words }) : null; }
+  function liveFailLine(M, fields, cls) { return liveFailEl(liveFailOf(M, fields), cls); }
+  /* A card's line sits under its headline; drawn again, the old one goes first, so a read that answers later removes it. */
+  function cardLiveFail(M, art) {
+    if (!art || !art.querySelector) return art;
+    var old = art.querySelector(":scope > .cmf-livefail"), h = art.querySelector(":scope > .cmf-headline");
+    if (old) old.parentNode.removeChild(old);
+    var nu = liveFailLine(M, LIVE_FAIL.cards[art.getAttribute("data-key")]);
+    if (nu && h) h.parentNode.insertBefore(nu, h.nextSibling);
+    return art;
+  }
   function p(kids, cls) { return el("p", { cls: cls || null }, kids); }
   function readJson(url) {
     return fetch(url, { cache: "no-cache" }).then(function (r) {
@@ -1619,7 +1639,7 @@
     if (FR) add({ key: "foldretire", pillar: "Curate", n: FR.open.length, to: "#coci-lookup/courses",
       name: "M-IDs the C-ID pattern folds emptied", recheck: "2026-12-09",
       metric: plural(FR.open.length, "M-ID", "M-IDs") + " with no member left, to retire"
-        + (FR.ruled.length ? "; Sam acted on " + fmt(FR.ruled.length) + " more: " + FR.ruled.map(function (x) { return x.mid + " " + actDay(x.r.date || x.r.at); }).join(", ") : ""),
+        + (FR.ruled.length ? "; Sam acted on " + fmt(FR.ruled.length) + " more: " + capNames(FR.ruled.map(function (x) { return x.mid + " " + actDay(x.r.date || x.r.at); })) : ""),
       counted: "kb/reference/cid_pattern_folds.json emptied_mids (kb/_build_cid_pattern_folds.py over unified_courses_members.js as of " + (FO.asOf || "its build") + "): " + fmt(FO.folded) + " courses folded from " + fmt(FO.shrunk) + " M-IDs; kb/reference/foldretire_rulings.json, less each M-ID a person ruled on since (read live)",
       first: FR.open.length ? FR.open.slice(0, 3).map(function (x) { return x.mid + " " + x.title; }).join("; ") + "."
         : "No M-ID left to rule on; the fold file's next build takes the ruled ones off.",
@@ -1630,7 +1650,7 @@
     if (FL) add({ key: "foldlook", pillar: "Curate", n: FL.open.length, to: "#coci-lookup/courses",
       name: "C-ID pattern folds a person flagged", recheck: "2026-12-09",
       metric: plural(FL.open.length, "course", "courses") + " to fold or keep"
-        + (FL.ruled.length ? "; Sam acted on " + fmt(FL.ruled.length) + " more: " + FL.ruled.map(function (x) { return x.row.college + " " + x.row.course + " " + actDay(x.r.date || x.r.at); }).join(", ") : ""),
+        + (FL.ruled.length ? "; Sam acted on " + fmt(FL.ruled.length) + " more: " + capNames(FL.ruled.map(function (x) { return x.row.college + " " + x.row.course + " " + actDay(x.r.date || x.r.at); })) : ""),
       counted: "kb/reference/cid_pattern_folds.json flagged_for_review: strong or likely folds with a person flag; none is folded; kb/reference/foldlook_rulings.json, less each course a person ruled on since (read live)",
       first: FL.open.length ? foldlookFirst(FO, FL.open).map(foldlookLine).join("; ") + "."
         : "No course left to rule on; the fold file's next build takes the ruled ones off.",
@@ -1808,6 +1828,7 @@
   function drawJobs(box, M, N, opts) {
     box.textContent = "";
     var all = jobItems(M, N, opts), parts = splitJobs(all), items = parts.sam;
+    all.forEach(function (it) { it.liveFail = liveFailOf(M, LIVE_FAIL.jobs[it.key]); });   /* the COBI rows and the Detailed View read it */
     JOBS.items = items; JOBS.cobi = parts.cobi; JOBS.all = all;
     /* An address's job (#commons/jobs/<key> or an older <n>): a job on Sam's list is selected and expanded; a job under
        COBI is working on opens that section and marks its row. */
@@ -1841,6 +1862,7 @@
            the metric, then the tags. Collapsed hides the cmf-job-more parts by class; they stay in the DOM. */
         el("div", { cls: "cmf-job-name" }, [fold, el("span", { cls: "cmf-job-t", text: it.name }), dv ? " " : null, dv, " ", write].filter(Boolean)),
         el("div", { cls: "cmf-job-m cmf-job-more", text: it.metric }),
+        liveFailEl(it.liveFail, "cmf-job-more"),
         el("div", { cls: "cmf-job-o cmf-job-more", "data-owner": it.owner || "", "data-recheck": it.recheck || "", text: "Owner: " + it.owner + " · recheck " + it.recheck }),
         /* The three pillar marks replace the single pillar tag (COBIx's Priority List marks note, 2026-12-02). */
         el("div", { cls: "cmf-job-tags cmf-job-more" }, pillarMarks(jobStates(it), "cmf-mark cmf-job-mark").concat([
@@ -1902,7 +1924,7 @@
     var line = ". " + cap(it.cobiLine || it.metric) + ". Owner: " + it.owner + ". Recheck " + longDay(it.recheck) + "."
       + (acts.length ? " Sam acted on this " + longDay(acts[0].date) + "." : "");
     var li = el("li", { "data-job": it.key, "data-pillar": it.pillar, "data-owner": it.owner || "", "data-recheck": it.recheck || "" }, [
-      p([name, line], "cmf-cobi-row"), el("div", { cls: "cmf-cobi-acts" }, [write])]);
+      p([name, line], "cmf-cobi-row"), liveFailEl(it.liveFail), el("div", { cls: "cmf-cobi-acts" }, [write])]);
     if (COBI_SEC.mark === it.key) li.classList.add("cmf-job-on");
     return li;
   }
@@ -2077,7 +2099,8 @@
     var bar = el("section", { cls: "cmf-bar", id: "cmf-bar", "aria-labelledby": "cmf-bar-h", "data-job": it.key }, [
       el("div", { cls: "cmf-bar-top" }, [el("div", null, [p(["Detailed View, job " + n + " of " + JOBS.items.length], "cmf-jobs-path"),
         el("h2", { cls: "cmf-bar-h", id: "cmf-bar-h", tabindex: "-1", text: it.name })]), close]),
-      EMBED_KIND[it.key] ? null : el("p", { cls: "cmf-bar-m", text: it.metric + "." }), body]);   /* an embedded list leads with its own live ask */
+      EMBED_KIND[it.key] ? null : el("p", { cls: "cmf-bar-m", text: it.metric + "." }),
+      liveFailEl(it.liveFail), body]);   /* an embedded list leads with its own live ask */
     close.addEventListener("click", function () { closeBar(true); });
     main.insertBefore(bar, document.getElementById("cmf-cview"));   /* the Detailed View stacks above the Collect bar */
     if (bar.scrollIntoView) bar.scrollIntoView({ block: "start" });
@@ -2615,8 +2638,8 @@
     return (FOLDLOOK.ready || Promise.resolve(null)).then(function (D) {
       if (!D) return null;
       M.foldlook = D; redrawJobs(M);
-      return foldRulingsLive(FOLDLOOK, D).then(function (L) { FOLDLOOK.data = M.foldlook = L; redrawJobs(M); return L; },
-        function (e) { M.foldlookLiveError = String(e && e.message || e); return D; });
+      return foldRulingsLive(FOLDLOOK, D).then(function (L) { FOLDLOOK.data = M.foldlook = L; M.foldlookLiveError = null; redrawJobs(M); return L; },
+        function (e) { M.foldlookLiveError = String(e && e.message || e); redrawJobs(M); return D; });
     });
   }
   /* The flagged courses split into those still open and those Sam ruled on. */
@@ -2627,6 +2650,12 @@
       if (k && foldRuled(FOLDLOOK, D, k)) ruled.push({ key: k, row: x, r: D.by[k] }); else open.push(x);
     });
     return { open: open, ruled: ruled };
+  }
+  /* A ruled list in a job's metric names 3 and counts the rest (COBIx's note on #4276 and #4277): "a, b, c and 4 more". */
+  var CAP_NAMES = 3;
+  function capNames(names) {
+    var more = names.length - CAP_NAMES;
+    return names.slice(0, CAP_NAMES).join(", ") + (more > 0 ? " and " + fmt(more) + " more" : "");
   }
   function foldlookLine(r) { return r.college + " " + r.course + " " + r.title + " to " + r.target + " (" + r.person_flags + ")"; }
   /* Up to three open courses: the file's examples still open first, then the other open rows in the file's order. */
@@ -2679,8 +2708,8 @@
     return (FOLDRETIRE.ready || Promise.resolve(null)).then(function (D) {
       if (!D) return null;
       M.foldretire = D; redrawJobs(M);
-      return foldRulingsLive(FOLDRETIRE, D).then(function (L) { FOLDRETIRE.data = M.foldretire = L; redrawJobs(M); return L; },
-        function (e) { M.foldretireLiveError = String(e && e.message || e); return D; });
+      return foldRulingsLive(FOLDRETIRE, D).then(function (L) { FOLDRETIRE.data = M.foldretire = L; M.foldretireLiveError = null; redrawJobs(M); return L; },
+        function (e) { M.foldretireLiveError = String(e && e.message || e); redrawJobs(M); return D; });
     });
   }
   /* The emptied M-IDs split into those still open and those Sam ruled on, each ruled one with its standing ruling. */
@@ -3379,6 +3408,7 @@
     var sl = art.querySelector(".cmf-subline");
     if (sl && P.sub) sl.parentNode.replaceChild(subline(P.sub), sl);
     withGoal(M, art);   /* the goal's measures read the same live figures */
+    cardLiveFail(M, art);
   }
   function subjectsLive(M) {
     function draw(X) {
@@ -3394,12 +3424,13 @@
           shell: F.heldShell != null ? F.heldShell : M.heldCodes.shell, first: M.heldCodes.first,
           ruledCodes: F.heldRuledCodes != null ? F.heldRuledCodes : M.heldCodes.ruledCodes, ruledEntries: F.heldRuledEntries || M.heldCodes.ruledEntries };
         if (F.levels) { M.subjLevels = F.levels; M.subjStatewide = F.statewide; } else M.subjLevelsError = "the statewide list could not be read";
+        M.subjectsLiveError = F.liveError || null;
         redrawSubjects(M);
         redrawJobs(M);   /* the Jobs list takes the live count of codes the mint holds */
         return F;
       });
     }
-    function fail(e) { M.subjLevelsError = String(e && e.message || e); redrawSubjects(M); throw e; }
+    function fail(e) { M.subjLevelsError = M.subjectsLiveError = String(e && e.message || e); redrawSubjects(M); throw e; }
     if (window.CPL_COMMONS_SUBJECTS && window.CPL_COMMONS_SUBJECTS.liveFigures) return draw(window.CPL_COMMONS_SUBJECTS).then(null, fail);
     var T = window.CPL_TABS;
     if (!T || typeof T.loadScript !== "function") { M.subjLevelsError = "the Subjects script is not loaded"; redrawSubjects(M); return Promise.resolve(null); }
@@ -4051,7 +4082,7 @@
     /* Item 4 (Sam, 2026-11-21: "check every card sits under the right one"): Credentials and Credit Recommendations are
        curated references, one name per credential and one wording per recommendation, so they sit under Curate;
        Connect keeps the connections to other datasets and platforms. */
-    var g = function (c) { return withGoal(M, c); };
+    var g = function (c) { return cardLiveFail(M, withGoal(M, c)); };
     /* The three Collect cards (Sam, 2026-12-03, 6:58 AM PT, superseding the Dec 2 "Collect as a bottom bar" reading):
        drawn as cards again, and their specs also feed the Collect view's tabs, which open in a bottom bar on a click. */
     return { specs: collect, collect: collect.map(function (s) { return collectFigure(g(checksCard(s))); }), curate: curate.concat(connect.slice(0, 2)).map(g), connect: connect.slice(2).map(g), plan: g(planCard(M)) };
@@ -4696,7 +4727,8 @@
        and figures did not change stays as it is. */
     function sig(c) {
       var parts = [];
-      Array.prototype.forEach.call(c.querySelectorAll(".cmf-headline, .cmf-goal, .cmf-subline, .cmf-body, .cmf-more-body, .cmf-links"), function (n) { parts.push(n.textContent); });
+      Array.prototype.forEach.call(c.querySelectorAll(".cmf-livefail"), function (n) { parts.push(n.getAttribute("data-live-fail") || ""); });
+      Array.prototype.forEach.call(c.querySelectorAll(".cmf-headline, .cmf-livefail, .cmf-goal, .cmf-subline, .cmf-body, .cmf-more-body, .cmf-links"), function (n) { parts.push(n.textContent); });
       /* The marks are drawn from the Priority List after the card (drawMarks), never part of what the card's figures say. */
       /* The collapse word names the card's state, never its figures, so it never redraws a card either. */
       Array.prototype.forEach.call(c.querySelectorAll("[aria-label]"), function (n) { if (!n.closest(".cmf-cardmarks") && !n.classList.contains("cmf-fold")) parts.push(n.getAttribute("aria-label")); });
@@ -4777,8 +4809,8 @@
       nosubjRead.then(function (D) {
         if (!D) return null;
         M.nosubj = D; redrawJobs(M);
-        return nosubjLive(D).then(function () { redrawJobs(M); redrawCards(M, ["exhibit"]); },
-          function (e) { M.nosubjLiveError = String(e && e.message || e); });
+        return nosubjLive(D).then(function () { M.nosubjLiveError = null; redrawJobs(M); redrawCards(M, ["exhibit"]); },
+          function (e) { M.nosubjLiveError = String(e && e.message || e); redrawJobs(M); redrawCards(M, ["exhibit"]); });
       });
       M.folds = foldsOf(r[14]);
       M.foldsNotApplied = r[7] && r[7].folds_not_applied || null;   /* kb/_mid_readiness.py: folds whose course left its M-ID */
@@ -4809,16 +4841,18 @@
   function liveReads(M) {
     if (M._round) return M._round;
     var held = heldLive().then(function (L) {
-      M.heldLive = L;
+      M.heldLive = L; M.heldLiveError = null;
       redrawJobs(M);   /* the Jobs list takes the live count of titles still to name */
       redrawCards(M, ["exhibit"]);
-    }, function (e) { M.heldLiveError = String(e && e.message || e); });
+    }, function (e) { M.heldLiveError = String(e && e.message || e); redrawJobs(M); redrawCards(M, ["exhibit"]); });
     var cr = crLive(M).then(function (F) {
+      M.crLiveError = null;
       if (F) { M.crLive = F; redrawCards(M, ["cr"]); }
       return F;
-    }, function (e) { M.crLiveError = String(e && e.message || e); return null; });
+    }, function (e) { M.crLiveError = String(e && e.message || e); redrawCards(M, ["cr"]); return null; });
     foldretireLive(M);   /* the foldretire rulings: the file, then kb_curation on top; each redraws the list */
     var doubt = doubtLive(M).then(function (D) {
+      M.doubtLiveError = null;
       if (!D) return null;
       var was = M.doubtN;
       M.doubtRuled = D.ruled; M.doubtLast = D.last; M.doubtEach = D.each || []; M.doubtActs = D.acts || [];
@@ -4826,7 +4860,7 @@
       redrawJobs(M);   /* the owed job waited for this read */
       if (M.doubtN !== was) { redrawJobs(M); redrawCards(M, ["courses"]); }   /* the job, Ask COBI to find the rulings and the card move together */
       return D;
-    }, function (e) { M.doubtLiveError = String(e && e.message || e); return null; });
+    }, function (e) { M.doubtLiveError = String(e && e.message || e); redrawJobs(M); redrawCards(M, ["courses"]); return null; });
     foldlookLive(M);   /* the foldlook rulings: the file, then kb_curation on top; each redraws the list */
     M.ready = held; M.crReady = cr; M.doubtReady = doubt;
     var round = M._round = { held: held, cr: cr, doubt: doubt, done: Promise.all([held, cr, doubt]).then(function () { M._round = null; }) };
@@ -5469,7 +5503,7 @@
        row that never stretches to a tall neighbor. Everything else on the card hides, named here, and any other part
        a later change adds to the card hides with them. */
     ".cmf-card.cmf-folded { min-height:0 !important; align-self:start; gap:4px; }",
-    ".cmf-folded .cmf-goal, .cmf-folded .cmf-cdc-figs, .cmf-folded .cmf-subline, .cmf-folded .cmf-cardmarks, .cmf-folded .cmf-card-acted, .cmf-folded .cmf-x, .cmf-folded .cmf-links, .cmf-folded .cmf-pill, .cmf-folded .cmf-rest { display:none !important; }",
+    ".cmf-folded .cmf-goal, .cmf-folded .cmf-livefail, .cmf-folded .cmf-cdc-figs, .cmf-folded .cmf-subline, .cmf-folded .cmf-cardmarks, .cmf-folded .cmf-card-acted, .cmf-folded .cmf-x, .cmf-folded .cmf-links, .cmf-folded .cmf-pill, .cmf-folded .cmf-rest { display:none !important; }",
     ".cmf-card.cmf-folded > :not(.cmf-card-head):not(.cmf-headline) { display:none !important; }",
     /* The card's Expand / Collapse and the page's Expand all / Collapse all: underlined words in the link blue, at the
        body size and weight for the page control, each a 44 by 44 pixel target from padding alone. */
@@ -5484,6 +5518,7 @@
     "@media print { .cmf-card { break-inside:avoid; min-height:0 !important; } .cmf-card-head, .cmf-headline { break-after:avoid; } .cmf-card.cmf-jumped { outline:none; } .cmf button.cmf-fold, .cmf button.cmf-all { min-height:0; } }",
     ".cmf-line { margin:0; color:var(--cmn-ink-2); max-width:var(--cpl-measure,none); }",
     ".cmf-muted { color:var(--cmn-muted); font-size:.9rem; }",
+    ".cmf-livefail { margin:4px 0 0; color:var(--cmn-muted); font-size:.85rem; font-weight:400; }",
     "@media (max-width: 560px) { .cmf-page { margin:0; padding:20px 16px 36px; } .cmf-card { padding:16px; min-height:0; } .cmf-groups { grid-template-columns:minmax(0, 1fr); } .cmf-eta { padding:14px 16px; } }"
   ].join("\n");
   function ensureCss() {
@@ -5506,6 +5541,9 @@
     merge: foldRulingsMerge, fileOf: foldRulingsFile, liveOf: foldRulingsLive };
   window.CPL_COMMONS_FRONT.jobCard = jobCard;
   window.CPL_COMMONS_FRONT.nosubj = { NOSUBJ: NOSUBJ, of: nosubjOf, apply: nosubjApply, figures: nosubjFigures, metric: nosubjMetric, acts: nosubjActs, load: nosubjLoad, live: nosubjLive };
+  window.CPL_COMMONS_FRONT.capNames = capNames;
+  window.CPL_COMMONS_FRONT.LIVE_FAIL = LIVE_FAIL;
+  window.CPL_COMMONS_FRONT.NOW = NOW;   /* the model the page drew last (tests read its live errors) */
   window.CPL_COMMONS_FRONT.PILLARS = PILLARS;
   /* The drop-when-ruled split (Clarity, 2026-12-07): Sam's numbered list and COBI's section. */
   window.CPL_COMMONS_FRONT.droplist = { awaitingSam: awaitingSam, splitJobs: splitJobs, jobRef: jobRef, longDay: longDay, sweepNote: sweepNote,

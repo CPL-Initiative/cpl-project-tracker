@@ -6,6 +6,10 @@
 -- a missing table and skips, so the load keeps running after this undo. map_dashboard_feed_daily (fix 1) and
 -- map_student_credit are not touched.
 --
+-- The map_data_loads audit rows stay on purpose (COBIx's note on #4271): the promote function writes one row there
+-- per load, and this undo leaves them, so the load audit trail still shows what ran before the rollback. Only the
+-- daily report tables, the view and the functions dropped below go.
+--
 -- Run it as one transaction, in this order (the view reads the tables; the functions write staging and live).
 
 begin;
