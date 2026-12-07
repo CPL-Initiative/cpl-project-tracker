@@ -686,8 +686,10 @@
    "what": "picked a common subject for each of the 59 credentials with no common subject",
    "source": "https://github.com/CPL-Initiative/cpl-project-tracker/pull/4299",
    "applies_in": "#4299",
-   "done_at": null,
-   "done_in": null,
+   "done_at": "2026-12-07T22:53:53Z",
+   "done_in": [
+    "#4299"
+   ],
    "replaces": null,
    "source_rows": "kb/reference/exhibits_production_2026-12-07/nosubj_assignments.csv on branch claude/s777-exhibit-subject-corrections (source column: Sam pick Dec 7 5:49 AM PT)",
    "titles": [
@@ -781,8 +783,10 @@
    "source": "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4309",
    "said_in": "Sam, Dec 7, 2026, 8:20 AM PT",
    "applies_in": "#4307",
-   "done_at": null,
-   "done_in": null,
+   "done_at": "2026-12-07T22:53:53Z",
+   "done_in": [
+    "#4307"
+   ],
    "replaces": null,
    "college": "Citrus College"
   },
@@ -798,8 +802,10 @@
    "source": "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4309",
    "said_in": "Sam, Dec 7, 2026, 8:20 AM PT",
    "applies_in": "#4307",
-   "done_at": null,
-   "done_in": null,
+   "done_at": "2026-12-07T22:53:53Z",
+   "done_in": [
+    "#4307"
+   ],
    "replaces": null,
    "college": "Gavilan College"
   }
