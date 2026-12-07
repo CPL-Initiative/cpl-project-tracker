@@ -1,0 +1,391 @@
+{
+ "portal": {
+  "h": 5609,
+  "url": "https://creditforbeingyou.org/main/student",
+  "boxes": {
+   "hero": {
+    "x": 352,
+    "y": 262,
+    "w": 584,
+    "h": 60
+   },
+   "ways": {
+    "x": 576,
+    "y": 1631,
+    "w": 768,
+    "h": 28
+   },
+   "mil": {
+    "x": 441,
+    "y": 1788,
+    "w": 270,
+    "h": 28
+   },
+   "ind": {
+    "x": 857,
+    "y": 1788,
+    "w": 270,
+    "h": 56
+   },
+   "exam": {
+    "x": 1273,
+    "y": 1788,
+    "w": 270,
+    "h": 28
+   },
+   "waysBox": {
+    "x": 0,
+    "y": 1407,
+    "w": 1920,
+    "h": 855
+   }
+  }
+ },
+ "cabrillo": {
+  "h": 3288,
+  "url": "https://cpldashboardcccco.azurewebsites.net/CABC",
+  "boxes": {
+   "petition": {
+    "x": 353,
+    "y": 783,
+    "w": 159,
+    "h": 44
+   },
+   "contacts": {
+    "x": 85,
+    "y": 489,
+    "w": 202,
+    "h": 18
+   },
+   "approved": {
+    "x": 361,
+    "y": 629,
+    "w": 1518,
+    "h": 28
+   },
+   "intro": {
+    "x": 810,
+    "y": 189,
+    "w": 619,
+    "h": 20
+   },
+   "email": {
+    "x": 52,
+    "y": 228,
+    "w": 252,
+    "h": 44
+   },
+   "card1": {
+    "x": 378,
+    "y": 874,
+    "w": 399,
+    "h": 32
+   }
+  }
+ },
+ "adopt_default": {
+  "h": 1641,
+  "url": "https://cpldashboardcccco.azurewebsites.net/insights/exhibit-courses",
+  "boxes": {}
+ },
+ "adopt_nonmil": {
+  "h": 2406,
+  "url": "https://cpldashboardcccco.azurewebsites.net/insights/exhibit-courses",
+  "boxes": {
+   "tab": {
+    "x": 511,
+    "y": 612,
+    "w": 101,
+    "h": 16
+   },
+   "qa": {
+    "x": 1663,
+    "y": 356,
+    "w": 141,
+    "h": 44
+   },
+   "head": {
+    "x": 345,
+    "y": 213,
+    "w": 1518,
+    "h": 19
+   },
+   "note": {
+    "x": 345,
+    "y": 251,
+    "w": 751,
+    "h": 19
+   },
+   "adopted": {
+    "x": 1123,
+    "y": 319,
+    "w": 106,
+    "h": 12
+   },
+   "count": {
+    "x": 1463,
+    "y": 319,
+    "w": 86,
+    "h": 12
+   },
+   "qa2": {
+    "x": 1663,
+    "y": 3116,
+    "w": 141,
+    "h": 44
+   },
+   "cards": {
+    "x": 389,
+    "y": 677,
+    "w": 241,
+    "h": 18
+   },
+   "expand": {
+    "x": 915,
+    "y": 1662,
+    "w": 89,
+    "h": 16
+   }
+  }
+ },
+ "funding": {
+  "h": 4071,
+  "url": "https://cpl-initiative.github.io/cpl-project-tracker/funding-model/",
+  "boxes": {
+   "h1": {
+    "x": 328,
+    "y": 141,
+    "w": 1264,
+    "h": 53
+   },
+   "h2": {
+    "x": 328,
+    "y": 508,
+    "w": 1217,
+    "h": 35
+   },
+   "statewide": {
+    "x": 329,
+    "y": 782,
+    "w": 1262,
+    "h": 38
+   },
+   "p4": {
+    "x": 329,
+    "y": 1026,
+    "w": 685,
+    "h": 49
+   },
+   "table": {
+    "x": 329,
+    "y": 749,
+    "w": 1262,
+    "h": 4960
+   },
+   "count": {
+    "x": 328,
+    "y": 714,
+    "w": 401,
+    "h": 22
+   },
+   "max": {
+    "x": 1014,
+    "y": 749,
+    "w": 290,
+    "h": 33
+   },
+   "qual": {
+    "x": 1305,
+    "y": 749,
+    "w": 285,
+    "h": 33
+   },
+   "firstCollege": {
+    "x": 329,
+    "y": 1108,
+    "w": 1262,
+    "h": 39
+   }
+  }
+ },
+ "dashboard": {
+  "h": 1176,
+  "url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
+  "boxes": {
+   "served": {
+    "x": 344,
+    "y": 186,
+    "w": 125,
+    "h": 12
+   },
+   "savings": {
+    "x": 1294,
+    "y": 186,
+    "w": 58,
+    "h": 12
+   },
+   "eligible": {
+    "x": 661,
+    "y": 186,
+    "w": 100,
+    "h": 12
+   },
+   "impact": {
+    "x": 1611,
+    "y": 186,
+    "w": 111,
+    "h": 12
+   }
+  }
+ },
+ "cplai": {
+  "h": 3108,
+  "url": "https://map.rccd.edu/CPL-AI/",
+  "boxes": {
+   "h1": {
+    "x": 61,
+    "y": 140,
+    "w": 1032,
+    "h": 194
+   },
+   "notice": {
+    "x": 163,
+    "y": 657,
+    "w": 1346,
+    "h": 18
+   },
+   "find": {
+    "x": 303,
+    "y": 772,
+    "w": 396,
+    "h": 46
+   },
+   "count": {
+    "x": 61,
+    "y": 465,
+    "w": 610,
+    "h": 86
+   },
+   "search": {
+    "x": 357,
+    "y": 1001,
+    "w": 1242,
+    "h": 28
+   },
+   "pill": {
+    "x": 1428,
+    "y": 783,
+    "w": 189,
+    "h": 34
+   },
+   "bycert": {
+    "x": 760,
+    "y": 908,
+    "w": 399,
+    "h": 16
+   },
+   "cert": {
+    "x": 303,
+    "y": 1087,
+    "w": 256,
+    "h": 46
+   }
+  }
+ },
+ "cplai_secplus": {
+  "h": 2977,
+  "url": "https://map.rccd.edu/CPL-AI/",
+  "boxes": {
+   "find": {
+    "x": 303,
+    "y": 772,
+    "w": 396,
+    "h": 46
+   },
+   "results": {
+    "x": 303,
+    "y": 1295,
+    "w": 315,
+    "h": 26
+   },
+   "tier": {
+    "x": 1107,
+    "y": 1087,
+    "w": 256,
+    "h": 46
+   },
+   "cert": {
+    "x": 303,
+    "y": 1087,
+    "w": 256,
+    "h": 46
+   },
+   "apply": {
+    "x": 1375,
+    "y": 1081,
+    "w": 144,
+    "h": 50
+   },
+   "row1": {
+    "x": 1417,
+    "y": 1398,
+    "w": 183,
+    "h": 41
+   },
+   "faculty": null,
+   "limited": {
+    "x": 1257,
+    "y": 1979,
+    "w": 123,
+    "h": 31
+   },
+   "strong": {
+    "x": 1257,
+    "y": 2051,
+    "w": 118,
+    "h": 31
+   }
+  }
+ },
+ "sierra": {
+  "h": 1080,
+  "url": "https://cpl-initiative.github.io/cpl-project-tracker/sierra/",
+  "boxes": {
+   "input": {
+    "x": 592,
+    "y": 207,
+    "w": 648,
+    "h": 51
+   },
+   "chip": {
+    "x": 592,
+    "y": 299,
+    "w": 558,
+    "h": 32
+   },
+   "ask": {
+    "x": 1250,
+    "y": 208,
+    "w": 78,
+    "h": 50
+   },
+   "beta": {
+    "x": 386,
+    "y": 981,
+    "w": 1148,
+    "h": 43
+   }
+  }
+ },
+ "sierra_typed": {
+  "h": 1080,
+  "url": "https://cpl-initiative.github.io/cpl-project-tracker/sierra/",
+  "boxes": {}
+ },
+ "overview": {
+  "h": 3021,
+  "url": "https://cpl-initiative.github.io/cpl-project-tracker/library/cpl-initiative-overview/",
+  "boxes": {}
+ },
+ "captured_at": "2026-12-07T19:58:32.985Z"
+}
