@@ -1085,7 +1085,9 @@
       .then(function () { return need("commons_handover.js", "CPL_HANDOVER"); })
       /* College Data Collection's own filters, so the front page's College Data Collection card counts exactly the
          lists its links open (Sam, 2026-11-21, item 8); without it the card reads TBA. */
-      .then(function () { return need("commons_data.js", "CPL_COMMONS_DATA"); }).then(go);
+      .then(function () { return need("commons_data.js", "CPL_COMMONS_DATA"); })
+      /* The Refresh button (commons_refresh.js; COBIx's seven-PR note, item 2); without it the page draws with no button. */
+      .then(function () { return need("commons_refresh.js", "CPL_COMMONS_REFRESH"); }).then(go);
   }
   window.addEventListener("cpl-tab-activated", function (e) { if (e && e.detail && e.detail.tab !== "commons") away = true; });
   /* "commons/bar/<tab>[/<sub>][/college/<slug>[/<tail>]]" as { tab, sub, college, tail }; null for any other address.

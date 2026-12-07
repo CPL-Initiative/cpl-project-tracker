@@ -1,11 +1,13 @@
 /**
  * Cloudflare Worker — Claude API Proxy + CPL Dashboard Scraper + Pipeline Trigger
  * ================================================================================
- * Three endpoints:
+ * Endpoints:
  *
  * POST /           — Forwards requests to Anthropic Messages API (for Custom Reports)
  * GET  /scrape     — Calls the CPL Dashboard API directly, returns formatted KPI JSON
  * POST /trigger    — Triggers the GitHub Actions daily-dashboard workflow via workflow_dispatch
+ *                    (a body { "workflow": "commons-data-main.yml" } triggers the Commons rebuild, reviewer only)
+ * GET  /trigger/status?workflow=commons-data-main.yml — that workflow's newest runs on main, reviewer only
  *
  * SETUP:
  *   1. Deploy to Cloudflare Workers
@@ -363,8 +365,65 @@ async function handleScrape(url, env, request) {
 }
 
 // ── Trigger handler ──────────────────────────────────────────────
-// Dispatches the GitHub Actions workflow so the dashboard button
-// can kick off a full pipeline run with one click.
+// Dispatches a GitHub Actions workflow so a page button can start a run with one click.
+//
+// THE ALLOWLIST (COBIx's seven-PR note, item 2, 2026-12-06). A POST with no body, or no `workflow`, dispatches
+// daily-dashboard.yml exactly as before, so the dashboard's Manually Refresh COBI button (cobi_refresh.js) is
+// unchanged. A body { "workflow": "commons-data-main.yml" } dispatches the Commons rebuild (item 1), for a signed-in
+// reviewer only: no team phrase and no console secret open it. Any other name is refused before any credential is
+// checked, so the worker never dispatches a workflow a request names. The Commons path first lists that workflow's
+// queued and in-progress runs on main and answers already_running instead of starting a second (the workflow's
+// concurrency group is the backstop). GET /trigger/status?workflow=<name> reports the newest runs, for a reviewer.
+const TRIGGER_DEFAULT = 'daily-dashboard.yml';
+const TRIGGER_WORKFLOWS = {
+  'daily-dashboard.yml': { reviewerOnly: false, oneAtATime: false },
+  'commons-data-main.yml': { reviewerOnly: true, oneAtATime: true },
+};
+const REVIEWER_ONLY_ERROR = 'Sign in as a reviewer: this rebuild answers only a reviewer session.';
+const GH_REPO = 'https://api.github.com/repos/cpl-initiative/cpl-project-tracker';
+
+function ghHeaders(pat) {
+  return {
+    'Authorization': `Bearer ${pat}`,
+    'Accept': 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28',
+    'User-Agent': 'CPL-Dashboard-Trigger/1.0',
+  };
+}
+
+function jsonResponse(origin, status, obj) {
+  return new Response(JSON.stringify(obj), {
+    status,
+    headers: { ...corsHeaders(origin), 'Content-Type': 'application/json' },
+  });
+}
+
+// The workflow a request names, or the default; null for a name off the allowlist (or not a string).
+function workflowOf(body) {
+  if (!body || typeof body !== 'object' || body.workflow == null || body.workflow === '') return TRIGGER_DEFAULT;
+  const w = body.workflow;
+  return typeof w === 'string' && Object.prototype.hasOwnProperty.call(TRIGGER_WORKFLOWS, w) ? w : null;
+}
+
+function runOf(r) {
+  return r ? { id: r.id, status: r.status, conclusion: r.conclusion || null, event: r.event || null,
+    created_at: r.created_at || null, updated_at: r.updated_at || null, html_url: r.html_url || null } : null;
+}
+
+// The newest runs of a workflow on main: { active: the newest queued or in-progress run or null, latest: the newest
+// run of any state or null }. Throws when GitHub does not answer 200.
+async function runsOn(pat, workflow) {
+  const base = `${GH_REPO}/actions/workflows/${workflow}/runs?branch=main&per_page=5`;
+  const [queued, running, latest] = await Promise.all(
+    [`${base}&status=queued`, `${base}&status=in_progress`, base].map(async (u) => {
+      const r = await fetch(u, { headers: ghHeaders(pat) });
+      if (r.status !== 200) throw new Error(`GitHub API returned ${r.status} listing runs`);
+      const d = await r.json();
+      return Array.isArray(d && d.workflow_runs) ? d.workflow_runs : [];
+    }));
+  const live = queued.concat(running).sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
+  return { active: runOf(live[0]), latest: runOf(latest[0]) };
+}
 
 async function handleTrigger(request, env, origin) {
   // SEC-3 closed 2026-11-05: the page ships no secret. A trigger carries the reader's
@@ -372,70 +431,66 @@ async function handleTrigger(request, env, origin) {
   // from the console once that value is one no page has ever shipped (rotation_guide.md).
   // Origin stays as defense in depth; a Cloudflare rate-limit rule on /trigger is the
   // backstop against a credential holder's script.
-  if (!isAllowedOrigin(origin)) {
-    return new Response(JSON.stringify({ error: 'Forbidden origin' }), {
-      status: 403,
-      headers: { ...corsHeaders(origin), 'Content-Type': 'application/json' },
-    });
-  }
+  if (!isAllowedOrigin(origin)) return jsonResponse(origin, 403, { error: 'Forbidden origin' });
   let body;
   try { body = await request.json(); } catch { body = {}; }
+  const workflow = workflowOf(body);
+  if (!workflow) return jsonResponse(origin, 400, { error: 'Unknown workflow: this proxy dispatches only the workflows it lists.', code: 'unknown-workflow' });
+  const rule = TRIGGER_WORKFLOWS[workflow];
   let who = await credentialOf(request, env);
-  if (!who && env.SCRAPE_SECRET && body && body.secret === env.SCRAPE_SECRET) who = 'secret';
-  if (!who) {
-    return new Response(JSON.stringify({ error: CREDENTIAL_ERROR }), {
-      status: 403,
-      headers: { ...corsHeaders(origin), 'Content-Type': 'application/json' },
-    });
-  }
+  if (!who && !rule.reviewerOnly && env.SCRAPE_SECRET && body && body.secret === env.SCRAPE_SECRET) who = 'secret';
+  if (rule.reviewerOnly && who !== 'reviewer') return jsonResponse(origin, 403, { error: REVIEWER_ONLY_ERROR, code: 'reviewer-only' });
+  if (!who) return jsonResponse(origin, 403, { error: CREDENTIAL_ERROR });
 
   const pat = env.GITHUB_TOKEN;
-  if (!pat) {
-    return new Response(JSON.stringify({ error: 'GITHUB_TOKEN not configured on proxy' }), {
-      status: 500,
-      headers: { ...corsHeaders(origin), 'Content-Type': 'application/json' },
-    });
-  }
+  if (!pat) return jsonResponse(origin, 500, { error: 'GITHUB_TOKEN not configured on proxy' });
 
   try {
-    const resp = await fetch(
-      'https://api.github.com/repos/cpl-initiative/cpl-project-tracker/actions/workflows/daily-dashboard.yml/dispatches',
-      {
-        method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${pat}`,
-          'Accept': 'application/vnd.github+json',
-          'X-GitHub-Api-Version': '2022-11-28',
-          'User-Agent': 'CPL-Dashboard-Trigger/1.0',
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ ref: 'main' }),
+    if (rule.oneAtATime) {
+      const runs = await runsOn(pat, workflow);
+      if (runs.active) {
+        return jsonResponse(origin, 200, { success: true, already_running: true, workflow, run: runs.active,
+          since: runs.active.created_at, message: 'A rebuild is already running; no second run was started.' });
       }
-    );
+    }
+    const since = new Date().toISOString();
+    const resp = await fetch(`${GH_REPO}/actions/workflows/${workflow}/dispatches`, {
+      method: 'POST',
+      headers: { ...ghHeaders(pat), 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ref: 'main' }),
+    });
 
     if (resp.status === 204) {
-      return new Response(JSON.stringify({
+      return jsonResponse(origin, 200, {
         success: true,
-        message: 'Pipeline triggered successfully. Dashboard will update in 3-5 minutes.',
-      }), {
-        status: 200,
-        headers: { ...corsHeaders(origin), 'Content-Type': 'application/json' },
-      });
-    } else {
-      const errText = await resp.text();
-      return new Response(JSON.stringify({
-        error: `GitHub API returned ${resp.status}`,
-        details: errText,
-      }), {
-        status: resp.status,
-        headers: { ...corsHeaders(origin), 'Content-Type': 'application/json' },
+        workflow,
+        since,
+        message: workflow === TRIGGER_DEFAULT
+          ? 'Pipeline triggered successfully. Dashboard will update in 3-5 minutes.'
+          : 'Rebuild started.',
       });
     }
+    const errText = await resp.text();
+    return jsonResponse(origin, resp.status, { error: `GitHub API returned ${resp.status}`, details: errText });
   } catch (err) {
-    return new Response(JSON.stringify({ error: `Trigger failed: ${err.message}` }), {
-      status: 502,
-      headers: { ...corsHeaders(origin), 'Content-Type': 'application/json' },
-    });
+    return jsonResponse(origin, 502, { error: `Trigger failed: ${err.message}` });
+  }
+}
+
+// GET /trigger/status?workflow=<allowlisted name>: the newest runs of that workflow on main, for a signed-in reviewer
+// (the Commons Refresh button polls it until its run finishes). Reads only; dispatches nothing.
+async function handleTriggerStatus(request, env, origin, url) {
+  if (!isAllowedOrigin(origin)) return jsonResponse(origin, 403, { error: 'Forbidden origin' });
+  const workflow = workflowOf({ workflow: url.searchParams.get('workflow') || '' });
+  if (!workflow) return jsonResponse(origin, 400, { error: 'Unknown workflow: this proxy reports only the workflows it lists.', code: 'unknown-workflow' });
+  if ((await credentialOf(request, env)) !== 'reviewer') return jsonResponse(origin, 403, { error: REVIEWER_ONLY_ERROR, code: 'reviewer-only' });
+  const pat = env.GITHUB_TOKEN;
+  if (!pat) return jsonResponse(origin, 500, { error: 'GITHUB_TOKEN not configured on proxy' });
+  try {
+    const runs = await runsOn(pat, workflow);
+    return jsonResponse(origin, 200, { workflow, active: runs.active, latest: runs.latest, at: new Date().toISOString() });
+  } catch (err) {
+    return jsonResponse(origin, 502, { error: `Status failed: ${err.message}` });
   }
 }
 
@@ -454,6 +509,9 @@ export default {
     // ── Trigger endpoint ──
     if (url.pathname === '/trigger' && request.method === 'POST') {
       return handleTrigger(request, env, origin);
+    }
+    if (url.pathname === '/trigger/status' && request.method === 'GET') {
+      return handleTriggerStatus(request, env, origin, url);
     }
 
     // ── CORS preflight ──

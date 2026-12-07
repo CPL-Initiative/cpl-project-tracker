@@ -301,6 +301,7 @@ publish commons_look.js
 publish commons_page.js
 publish commons_program_records.js
 publish commons_progress.js
+publish commons_refresh.js
 publish commons_subjects.js
 publish comms.js
 publish contracts.js
