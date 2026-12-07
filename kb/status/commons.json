@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-06T23:54:23Z",
+ "written_at": "2026-12-07T00:02:31Z",
  "rows": [
   {
    "key": "requirements",
@@ -355,7 +355,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-06T16:34:39Z",
+    "at": "2026-12-06T16:40:25Z",
     "every_hours": null
    },
    "facts": {
@@ -807,8 +807,8 @@
     "title": "Program Requirements",
     "kind": "not_shrinking",
     "n": 2050,
-    "was": 1735,
-    "since": "2026-11-29",
+    "was": 1865,
+    "since": "2026-11-30",
     "words": "active programs whose record fails a check",
     "owner": "the college's reading procedure",
     "open": "#program-requirements/list/fail"
@@ -819,7 +819,7 @@
     "kind": "not_shrinking",
     "n": 5303,
     "was": 5303,
-    "since": "2026-11-29",
+    "since": "2026-11-30",
     "words": "common courses (cards) with a blank catalog description",
     "owner": "the colleges' COCI entries",
     "open": "#coci-lookup/list/nodesc"
