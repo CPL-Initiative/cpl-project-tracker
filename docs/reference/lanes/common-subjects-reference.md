@@ -79,7 +79,7 @@ checkpoint)*. Guards `tests/csr_list.test.js`, `tests/csr_list_panel.test.js`, `
 **NEXT:** the code-only titles with no recorded print form, for a person: Barstow ARTS, San Jose City ART, DANCE, MUSIC.
 **DONE, LIVE (#4183, S774): job 6 C4**, the HUMA move to Counseling/Human Services: verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md (S775 checkpoint)*.
 
-**Moved (S777):** #4202 (Bakersfield ART reads its printed title; merged) and S776's common-subject audit, table side (five swaps, the TRVL hold as `hunt-subjects-trvl-tour-remint`, recheck 2026-12-13; merged): verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md (S777 checkpoint)*.
+**#4202 and S776's audit (TRVL hold `hunt-subjects-trvl-tour-remint`, recheck 2026-12-13):** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md (S778 checkpoint)*.
 
 **LIVE (#4296, S777): Sam's Citrus common-subject batch (Dec 7, 5:18 AM PT, relayed by the Subjects bot).** SOC to SOCI,
 CS to COMP, MTRK to DIES, ACCT to ACCT, UAS to UASY, and VNRS, LIBT, EOPS and MUSC; the GAME and ART title and side
@@ -87,14 +87,19 @@ fixes. STEM stays WEXP; NC unmapped. EOPS left S776's `exhibit_pick_hidden` list
 CCC000621387 and CCC000634247 (`shell_title_no_convention`) wait on a shell-title convention for the volunteer and
 seminar kinds. **For Sam's sheet:** the report-only Nov 24 `_SUBJ_DISC` check found 601 standing
 rows whose filing diverges from the printed title (`f-nov24-subject-filings-diverge-from-printed-titles-s777`).
-**OPEN #4298 (WEXP cleanup B and C; Sam, Dec 7, 5:52 AM PT, holds kept):** B takes 20 codes (178 courses) off WEXP, C
-puts 9 of 10 (32 courses) on it. COBIx's blocker: the Hancock WEEX hold needs a hunt row and recheck date (a worker is on
-it, merging `main`; the #4296 conflict is `tests/csr_subjects_audit_s776_test.py`, expected 59 hidden).
-**OPEN #4300 (WEXP re-mint, draft):** A1 dry-runs 9 M-IDs and 11 courses (`kb/_wexp_remint.py`,
-`kb/wexp_remint_out/2026-12-07/`); A2 is the un-merge migration `kb/migrations/2026-12-07_s777_wexp_a2_unmerge.sql`, not
-yet named in `kb/migrations/.apply`. After merge, in order: `fresh_read.sql`, `--apply`, the receipt into `ALIAS_MAPS`,
-the post-apply chain, the SkyView rekey and `supabase-rekey`; then point `.apply` at A2; then CRIM
-M10HY to WEXP. **DECIDED (S777) `d-wexp-a3-route-a-s777`:** A3's 50 mints (ARC FSE 297 goes to funeral service, not
+**OPEN #4298 (WEXP cleanup B and C; Sam, Dec 7, 5:52 AM PT, holds kept; head `7a1f7257` after merging `main`):** B
+takes 20 codes (178 courses) off WEXP, C puts 9 of 10 (32 courses) on it. **DECIDED (S778):** the hidden exhibit-pick
+subject count is 58 (64, less ADDS, SHPB, UASY and HLMS picked by filings, less EOPS and APPL mapped since), counted
+from the module. **NEXT:** `test` on its head, COBIx's clear carried over; the Hancock WEEX hold's hunt row.
+**MERGED, nothing applied (#4300, `41195d14`):** A1 dry-runs 9 M-IDs and 11 courses (`kb/_wexp_remint.py`,
+`kb/wexp_remint_out/2026-12-07/`); A2 is `kb/migrations/2026-12-07_s777_wexp_a2_unmerge.sql`, not yet in `.apply`. S778
+held the re-mint (context near the WARN line). **NEXT, in one cron window (06:17, 09:17, 12:17 UTC), under the
+mandatory `docs/coursecontrolnumber_remint.md`:** `fresh_read.sql` through Supabase saved as `live.json`;
+`kb/_wexp_remint.py --apply --receipt kb/wexp_remint_out/2026-12-07/alias_map.json --fresh-read live.json`; the map
+into `kb/alias_chain.py` `ALIAS_MAPS` in the same commit; `_post_apply_chain.py`; `--rekey-skyview`;
+`supabase-rekey.yml`; the daily build. Then A2 through `.apply`; CRIM M10HY to WEXP; then A3 (49+1 course moves, then
+the pile mint; `hunt-subjects-wexp-a3-mint`, recheck 2026-12-14).
+**DECIDED (S777) `d-wexp-a3-route-a-s777`:** A3's 50 mints (ARC FSE 297 goes to funeral service, not
 WEXP) take route (a), one course-move row per course in `kb_curation`, then a pile-mint run (a follow-up PR after #4300).
 
 **NEXT:** ECONMT and Electricity's adult-education codes, his refile in Local subjects; the Commons card's second count
@@ -143,7 +148,7 @@ The stray-codes paragraph (S730 to S733: `r-no-mid-on-a-stray-code-sam-2026-11-2
 
 **RECORDED, not applied (#3991, S756): Sam's CTE remint intents** (`kb/cte_remint/intents_2026-11-29.json`; FCSH M1020, BIOL M1022, HLTH M1157): verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md (S766 checkpoint)*. **NEXT:** its dry run under the playbook ([`mid_lifecycle`](../mid_lifecycle.md)).
 
-**LIVE (S766, merged S773 2026-12-04): C-ID pattern folds, #4101** (S773 merged `main` in at `ef2e5cee`: main's Collect cards, which Sam restored Dec 3, with the three fold jobs on `courses`; COBIx carried the clear over; Sam's rule 3:35 PM PT, approved 4:18 PM PT, `r-cid-pattern-fold-sam-2026-12-02`): `kb/reference/cid_pattern_folds.json`, 808 folds from 302 M-IDs, 85 M-IDs emptied (not about 101), 238 flagged for a person, labeled "Pattern-folded into <C-ID>, not C-ID approved."; Priority List jobs `foldretire` and `foldlook`. **On its next push:** the owner text reads Courses, not "Sam (curator)". Bar P: no committed bar-P rule was found; COBIx names the source of the 259.
+**LIVE (#4101): C-ID pattern folds** (`kb/reference/cid_pattern_folds.json`, `r-cid-pattern-fold-sam-2026-12-02`): verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md (S778 checkpoint)*.
 **NEXT, the re-mint readiness, in order:** (1) after #4096 merges, rerun `kb/_mid_outcomes_compare.py --source live` without writing (expect ready 259 to 280, 8 needs-text to ready) and confirm `mid_readiness.json`; (2) credit M-IDs count only COCI type C members, and C-ID or CCN carriers leave the scoring (191 in 111 M-IDs); (3) Collect hunt rows for the 151 M-IDs that need outline text (American River, El Camino, Santa Rosa, Canyons, Cypress, Monterey Peninsula, then Santa Barbara, San Joaquin Delta, Southwestern, Gavilan; owner, 2026-12-09 recheck, examples); (4) HELD for Sam, as Collect hunt row `hunt-subjects-remint-evidence-bar` (owner Subjects, Sam rules; recheck 2026-12-09; examples ADS 190 X, AG-AB 104, AG-EH 132 X): the re-mint evidence records wait for him to adopt the bar; the 49 C-ID/CCN candidates are review-only.
 
 **NEXT (S749), in order:**

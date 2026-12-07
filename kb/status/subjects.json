@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 777,
-  "moniker": "SkyNumbat",
+  "session": 778,
+  "moniker": "SkyQuoll",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_778_handoff.md",
+  "handoff": "docs/session_779_handoff.md",
   "calls": [
     {
       "title": "The noncredit subject title list",
@@ -62,13 +62,17 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-07T14:38:48Z",
+  "written_at": "2026-12-07T17:07:54Z",
   "project": "subjects",
   "next_step": {
-    "title": "Merge the WEXP cleanup, then run the re-mint",
-    "text": "Once the Hancock WEEX hold has its hunt row, 4298 moves 20 codes off WEXP and 9 onto it. Then 4300's re-mint runs after merge: the fresh read, the apply, the alias map, the rekeys, then the two-row un-merge and CRIM M10HY to WEXP. Three Citrus shells wait on a title convention for volunteer and seminar courses."
+    "title": "Apply the WEXP re-mint in one cron window",
+    "text": "The WEXP re-mint dry run is merged (4300) and nothing is applied. The next session applies it under the re-mint playbook in one cron window, then the two-row un-merge, then the course moves; 4298 moves the local codes on and off WEXP."
   },
   "changes": [
+    {
+      "at": "2026-12-07T17:07:34Z",
+      "text": "The WEXP re-mint dry run and un-merge migration merged (4300); nothing is applied. 4298 (codes on and off WEXP) counts 58 hidden subjects from the module."
+    },
     {
       "at": "2026-12-07T14:27:35Z",
       "text": "Sam's Citrus batch of Dec 7 is in (4296): SOC to SOCI, CS to COMP, MTRK to DIES, UAS to UASY, with ACCT, VNRS, LIBT, EOPS and MUSC, and the GAME and ART title fixes. STEM stays WEXP and NC stays unmapped. Three shells are held until a title convention exists. A report-only check found 601 standing filings that differ from printed titles, for Sam's sheet."

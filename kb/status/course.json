@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 777,
-  "moniker": "SkyNumbat",
+  "session": 778,
+  "moniker": "SkyQuoll",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_778_handoff.md",
+  "handoff": "docs/session_779_handoff.md",
   "calls": [
     {
       "title": "Confirm Kinesiology's 627 where the descriptions and TOP both agree?",
@@ -103,13 +103,21 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-07T14:38:48Z",
+  "written_at": "2026-12-07T17:07:54Z",
   "project": "course",
   "next_step": {
-    "title": "Load Gavilan's outlines, then read Citrus",
-    "text": "Gavilan's full outline read (run 47839879771) was running at the checkpoint: file it, dry run, load, and record a receipt with a live read. Then Citrus: a trial of 12 pages, a recall file with objectives checked by eye, the full read and the objectives load. Both colleges then leave group H of outlines still needed."
+    "title": "Load Gavilan's course outlines, then Citrus's objectives",
+    "text": "After 4307 merges, a small load PR writes Gavilan's 1,014 rows (545 SLO, 469 objective) under one flag, with a receipt and a live read. Citrus loads objectives only from its public outlines once the trial gate counts objectives."
   },
   "changes": [
+    {
+      "at": "2026-12-07T17:07:34Z",
+      "text": "Sam ruled Citrus SLOs on hold; its course data comes from the public outlines, objectives only (8:20 AM PT, relayed on 4307)."
+    },
+    {
+      "at": "2026-12-07T17:07:34Z",
+      "text": "Gavilan's PDF outlines are read and cleared for load (4307): the loader now cuts the content table and the assessment trailer out of each item, which dropped 311 items."
+    },
     {
       "at": "2026-12-07T14:30:00Z",
       "text": "Gavilan's outlines are PDFs: the reader now parses them, and the runner installs pypdf. The recall check passes 11 of 12 against trial 47837112086; the one miss is an unnumbered first SLO, left alone so the check holds. Citrus has its catalog route, objectives only. Sam asked for both colleges on Dec 7."
