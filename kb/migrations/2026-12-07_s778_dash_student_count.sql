@@ -91,6 +91,8 @@ begin
   -- for drill-down and for the students behind each figure (the per-figure suppression above).
   -- The nightly promotion runs before the dash loader, so this reads the previous night's
   -- totals; a college with no dash row keeps the map_student_credit count.
+  -- The count and the credit figures beside it describe different groups (SAV students here,
+  -- map_student_credit's students there), so a college's count can sit above or below them.
   dash as (
     select college_id, students as dash_students
     from public.map_dash_student_totals_daily
