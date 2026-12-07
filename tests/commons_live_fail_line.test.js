@@ -120,6 +120,21 @@ const OVERLAYS = [
     && after.every((l) => /^(nosubjLiveError|subjectsLiveError)$/.test(l.which)), after.map((l) => l.at + "|" + l.which));
   re.w.close();
 
+  /* (L7) COBIx's note 1 on #4281: a failed credit-recommendation read, then a return to the tab whose read answers
+     null (the session went stale), with no Refresh and so no redraw of every card. */
+  const o7 = { fail: "cr_reference_decisions" };
+  const st = load(o7);
+  await st.T.boot(); await settle();
+  check("(L7) the failed credit-recommendation read shows its line on the card first", lines(st).some((l) => l.at === "card:cr"), lines(st).map((l) => l.at));
+  o7.fail = null;
+  st.w.CPL_SESSION.isFresh = () => false;
+  st.w.dispatchEvent(new st.w.CustomEvent("cpl-tab-activated", { detail: { tab: "commons" } }));
+  await settle();
+  const M7 = st.w.CPL_COMMONS_FRONT.NOW.M;
+  check("(L7) ⭐ a return to the tab whose read answers null clears the error", M7 && !M7.crLiveError, M7 && M7.crLiveError);
+  check("(L7) ⭐ …and takes the line off the card without a Refresh", !lines(st).some((l) => l.at === "card:cr"), lines(st).map((l) => l.at));
+  st.w.close();
+
   /* (L4) words only, a token color, hidden with a collapsed card */
   const css = fs.readFileSync("commons_front.js", "utf8");
   check("(L4) the words carry no glyph", /^[A-Za-z;., ]+$/.test(WORDS));

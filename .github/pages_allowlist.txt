@@ -99,6 +99,7 @@ withhold kb/reference/programs
 withhold kb/reference/item1_hunt_rows_2026-12-02.json
 withhold kb/reference/item1_round_b_2026-12-02.json
 withhold kb/reference/exhibits_production_2026-12-04
+withhold kb/reference/exhibits_corrections_2026-12-07_emergency_smpl
 withhold kb/reference/exhibits_production_2026-12-05
 withhold kb/reference/feed_population_units_rounded_history.json
 withhold kb/reference/exhibits_production_2026-12-06

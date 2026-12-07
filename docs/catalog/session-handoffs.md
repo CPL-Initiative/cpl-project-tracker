@@ -15,10 +15,11 @@ related:
 
 One per session, newest first. **Only the highest-numbered handoff is authoritative** — the rest are history.
 
-726 document(s).
+727 document(s).
 
 | N | Handoff | Created |
 |---|---|---|
+| 778 | [Session 778 handoff (EMERGENCY, from S777 SkyNumbat, 2026-12-07: ASE title applied, Citrus subjects, Priority List waits on PRs; WEXP and exhibit filings open, Gavilan and Citrus outlines in flight)](../session_778_handoff.md) | 2026-12-07 |
 | 777 | [Session 777 handoff (from S776 SkyPotoroo, 2026-12-05: Exhibits production note 1 of 3 applied, 557 title changes; main red until #4211)](../session_777_handoff.md) | 2026-12-05 |
 | 776 | [Session 776 handoff (from S775 SkyQuokka, 2026-12-05: the subject fill resolves folded disciplines, the header stamp wraps at 320px, Bakersfield ART named)](../session_776_handoff.md) | 2026-12-05 |
 | 775 | [Session 775 handoff (from S774 SkyBettong, 2026-12-04: Sam's four Dec 4 rulings carried out; HUMA C4 live, the nightly subject fill on, the history-rewrite workflow, CDC folded into the Commons)](../session_775_handoff.md) | 2026-12-04 |

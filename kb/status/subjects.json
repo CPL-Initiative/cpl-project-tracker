@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 775,
-  "moniker": "SkyQuokka",
+  "session": 777,
+  "moniker": "SkyNumbat",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_776_handoff.md",
+  "handoff": "docs/session_778_handoff.md",
   "calls": [
     {
       "title": "The noncredit subject title list",
@@ -62,13 +62,17 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-05T01:36:37Z",
+  "written_at": "2026-12-07T14:38:48Z",
   "project": "subjects",
   "next_step": {
-    "title": "Refile ECONMT and Electricity's adult-education codes",
-    "text": "Once 4202 merges, Bakersfield's ART reads its printed title and both reader-miss hunt rows are closed. Next, refile ECONMT and Electricity's adult-education codes in Local subjects. Barstow ARTS and San Jose City ART, DANCE and MUSIC still need a person to check how each catalog prints them."
+    "title": "Merge the WEXP cleanup, then run the re-mint",
+    "text": "Once the Hancock WEEX hold has its hunt row, 4298 moves 20 codes off WEXP and 9 onto it. Then 4300's re-mint runs after merge: the fresh read, the apply, the alias map, the rekeys, then the two-row un-merge and CRIM M10HY to WEXP. Three Citrus shells wait on a title convention for volunteer and seminar courses."
   },
   "changes": [
+    {
+      "at": "2026-12-07T14:27:35Z",
+      "text": "Sam's Citrus batch of Dec 7 is in (4296): SOC to SOCI, CS to COMP, MTRK to DIES, UAS to UASY, with ACCT, VNRS, LIBT, EOPS and MUSC, and the GAME and ART title fixes. STEM stays WEXP and NC stays unmapped. Three shells are held until a title convention exists. A report-only check found 601 standing filings that differ from printed titles, for Sam's sheet."
+    },
     {
       "at": "2026-12-05T01:30:00Z",
       "text": "Bakersfield's catalog index entry Art - ART now files ART as Art, so Bakersfield reads 90 of 90 codes named (4202). The Marin hunt row leaves because the reader has used the 2026-27 eLumen catalog since Nov 25, and Sam's saves title the rest."
