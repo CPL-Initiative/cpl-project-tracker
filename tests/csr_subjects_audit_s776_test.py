@@ -104,9 +104,10 @@ check("the TRVL hold has one Subjects hunt row with a recheck date, the re-mint 
 
 # item 3: hidden from the exhibit pick list
 hid = sorted(c for c in codes if D[by_code[c]].get("exhibit_pick_hidden"))
-check("61 codes are hidden: the 64 less ADDS, SHPB and UASY, which the Dec 6 corrections pick",
-      len(A.HIDE_64) == 64 and hid == sorted(A.HIDE) and len(hid) == 61
-      and not ({"ADDS", "SHPB", "UASY"} & set(hid)), (len(hid), len(A.HIDE_64)))
+check("60 codes are hidden: the 64 less ADDS, SHPB and UASY, which the Dec 6 corrections pick, and EOPS, which "
+      "Citrus's mapping takes (S777)",
+      len(A.HIDE_64) == 64 and hid == sorted(A.HIDE) and len(hid) == 60
+      and not ({"ADDS", "SHPB", "UASY", "EOPS"} & set(hid)), (len(hid), len(A.HIDE_64)))
 check("the list names MDTC, not MDIV", "MDTC" in A.HIDE_64 and "MDIV" not in A.HIDE_64)
 check("every hidden code is still in the table, as an assigned code", all(D[by_code[c]]["source"] == "assigned" for c in hid))
 loc = json.load(open(os.path.join(ROOT, "kb", "status", "local_subject_titles.json"), encoding="utf-8"))
