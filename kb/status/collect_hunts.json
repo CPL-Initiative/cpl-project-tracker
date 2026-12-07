@@ -3,12 +3,12 @@
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
   "rows": 324,
-  "frees": 47751,
+  "frees": 47694,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 5,
-   "courses": 47751,
+   "courses": 47694,
    "credentials": 1107,
    "other": 2740,
    "programs": 1843
@@ -19,12 +19,12 @@
     "frees": 31055
    },
    "outline_source": {
-    "rows": 47,
-    "frees": 37241
+    "rows": 46,
+    "frees": 36631
    },
    "outline_reread": {
-    "rows": 36,
-    "frees": 6760
+    "rows": 37,
+    "frees": 7312
    },
    "programs_source_stale": {
     "rows": 1,
@@ -124,7 +124,7 @@
    },
    "reader_fix": {
     "rows": 3,
-    "frees": 37
+    "frees": 38
    },
    "source_field": {
     "rows": 1,
@@ -1368,33 +1368,6 @@
   },
   {
    "kind": "outline_source",
-   "college": "Gavilan College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "the census recorded sign_in at gavilan.curriqunet.com",
-   "found_on": "2026-12-06",
-   "frees": {
-    "n": 610,
-    "what": "courses"
-   },
-   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
-   "pillar": "Collect",
-   "examples": [
-    "ACCT 103",
-    "ACCT 105",
-    "ACCT 120"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_source|Gavilan College"
-  },
-  {
-   "kind": "outline_source",
    "college": "Hartnell College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the read has no reader for coursedog (list_only)",
@@ -1446,6 +1419,33 @@
     "No source"
    ],
    "key": "outline_source|Imperial Valley College"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Gavilan College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "no SLO is on an Active-program course yet (a load receipt names it), and the census recorded sign_in at gavilan.curriqunet.com",
+   "found_on": "2026-12-06",
+   "frees": {
+    "n": 552,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-12-13",
+   "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
+   "examples": [
+    "ACCT 103",
+    "ACCT 105",
+    "ACCT 120"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Gavilan College"
   },
   {
    "kind": "outline_source",
@@ -4378,6 +4378,35 @@
    ]
   },
   {
+   "area": "courses",
+   "id": "hunt-courses-gavilan-pdf-outlines-skipped",
+   "key": "hunt-courses-gavilan-pdf-outlines-skipped",
+   "kind": "reader_fix",
+   "college": "Gavilan College",
+   "source": "Read 47839879771; dry run at #4307 head 7ed140e6 (13 skips printed with reasons)",
+   "reason": "Twelve Gavilan outlines parse to no SLO and no objective: the 11 common-course-numbered outlines (C1000 to C2002) print a second PDF layout the reader does not yet read, and SPAN 23 parsed to nothing. A thirteenth, PHIL 23, has its SLO text cut by the load as content-table or trailer text (pdf_items_cut), so it loads no row. It leaves when the reader reads the common-course layout with a recall test on those pages and the 13 courses load, or each carries a recorded reason.",
+   "examples": [
+    "The 11 C-numbered outlines (6,000 to 14,000 characters each, no items parsed)",
+    "SPAN 23 (no SLO and no objective parsed)",
+    "PHIL 23 (SLO text cut by pdf_items_cut at load, receipt course_outcomes_gavilan_47919429196)"
+   ],
+   "found_on": "2026-12-07",
+   "recheck_on": "2026-12-12",
+   "owner": "COBI (Courses)",
+   "frees": {
+    "n": 13,
+    "what": "courses"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S778, COBIx's review of #4307 (2026-12-07)"
+  },
+  {
    "area": "programs",
    "id": "hunt-programs-i1read-sanjosecity-no-text",
    "key": "hunt-programs-i1read-sanjosecity-no-text",
@@ -4437,34 +4466,6 @@
    "rank": 7,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
    "note": "credentials: Digital Systems and Computer Logic 1; First Aid, Cardiopulmonary Resuscitation (CPR) and Basic Emergency Care; Fundamentals of Radiologic Technology; Introduction to Computer Hardware Systems 1; Introduction to Direct and Alternating Current Circuits; Introduction to Electronics; Introduction to Microprocessors and Interfacing; Introduction to Radiologic Technology; Operational Amplifiers and Linear Integrated Circuits; Radiographic Positioning 1A; Semiconductor Circuits; Semiconductor Circuits 2"
-  },
-  {
-   "area": "courses",
-   "id": "hunt-courses-gavilan-pdf-outlines-skipped",
-   "key": "hunt-courses-gavilan-pdf-outlines-skipped",
-   "kind": "reader_fix",
-   "college": "Gavilan College",
-   "source": "Read 47839879771; dry run at #4307 head 7ed140e6 (13 skips printed with reasons)",
-   "reason": "Twelve Gavilan outlines parse to no SLO and no objective: the 11 common-course-numbered outlines (C1000 to C2002) print a second PDF layout the reader does not yet read, and SPAN 23 parsed to nothing. It leaves when the reader reads the common-course layout with a recall test on those pages and the 12 courses load, or each carries a recorded reason.",
-   "examples": [
-    "The 11 C-numbered outlines (6,000 to 14,000 characters each, no items parsed)",
-    "SPAN 23 (no SLO and no objective parsed)"
-   ],
-   "found_on": "2026-12-07",
-   "recheck_on": "2026-12-12",
-   "owner": "COBI (Courses)",
-   "frees": {
-    "n": 12,
-    "what": "courses"
-   },
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "pillar": "Collect",
-   "from": "S778, COBIx's review of #4307 (2026-12-07)"
   },
   {
    "kind": "outline_reread",
