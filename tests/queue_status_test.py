@@ -214,6 +214,27 @@ with tempfile.TemporaryDirectory() as d:
         json.dump({"basis": "committed", "universe": 20282, "passing": 15710, "written_at": "2026-11-29 07:44Z"}, f)
     check("a census without a live count leaves the headline alone", M.census_headline(hist, cp) is None)
 
+# S778 (#4309 1.c): the Programs job's round of Sam's rulings is hand-kept in this file, and every writer keeps it. The
+# Harvest gap census rewrites the file nightly with --headline-from-census; a dropped round would put the programs job
+# back on Sam's list with nothing new to rule on.
+check("the committed file names the Programs job's round (key and items)",
+      isinstance(Q.get("round"), dict) and Q["round"].get("key") and Q["round"].get("items"), Q.get("round"))
+for args in (["--headline-from-census"], ["--stamp"], ["--harvest", json.dumps([ROW])]):
+    with tempfile.TemporaryDirectory() as d:
+        p = os.path.join(d, "q.json")
+        q = copy.deepcopy(Q)
+        q["round"] = {"key": "sample-round", "items": ["1", "2"]}
+        with open(p, "w", encoding="utf-8") as f:
+            json.dump(q, f)
+        M.main(args + ["--path", p])
+        with open(p, encoding="utf-8") as f:
+            s = json.load(f)
+        check(args[0] + " keeps the round when it rewrites the file", s.get("round") == q["round"], s.get("round"))
+for bad_round in ({"key": "", "items": ["1"]}, {"key": "r", "items": []}, {"key": "r", "items": [1]}, ["r"]):
+    q = copy.deepcopy(Q)
+    q["round"] = bad_round
+    check("refuses a malformed round " + json.dumps(bad_round), any("round" in b for b in M.faults(q)), M.faults(q))
+
 # S755 (COBIx's note, 2026-11-29): the committed headline keeps up with the committed census. A census newer than the
 # headline's last day, or a last day whose gaps_noted or complete differs from it, is the stale clock of Nov 29.
 with open(os.path.join(ROOT, "kb", "status", "harvest_gap_census.json"), encoding="utf-8") as f:

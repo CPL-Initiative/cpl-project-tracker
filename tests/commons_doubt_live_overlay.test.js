@@ -1,6 +1,6 @@
 // The Priority List reads Sam's doubt rulings live, as the doubt page does (S770, SkyNumbat, 2026-12-03). On the live
-// Commons the row read "14 cards to rule on" with a 12-2-26 marker while #coci-lookup/list/doubt read "0 wait, 14 ruled".
-//   (D1) ⭐ a row whose cards are all ruled live reads "0 cards to rule on" with "Sam acted on this 12-3-26"; with
+// Commons the row read "14 cards to rule on" with a Dec 2, 2026 marker while #coci-lookup/list/doubt read "0 wait, 14 ruled".
+//   (D1) ⭐ a row whose cards are all ruled live reads "0 cards to rule on" with "Sam acted on this Dec 3, 2026"; with
 //        nothing left awaiting Sam it sits under "COBI is working on", unnumbered (the drop-when-ruled PR, 2026-12-07);
 //   (D2) the read sends apikey and Authorization, the doubt page's headers;
 //   (D3) ⭐ a failed read names the file's build day (Pacific time) beside its count, never a bare stale figure;
@@ -75,7 +75,8 @@ const job = (x, key) => x.d.querySelector('#cmf-jobs-list > li[data-job="' + key
 const metric = (x, key) => txt((job(x, key) || { querySelector: () => null }).querySelector(".cmf-job-m"));
 const click = (x, el) => { if (el) el.dispatchEvent(new x.w.MouseEvent("click", { bubbles: true, cancelable: true, button: 0 })); };
 const DOUBT = FIX["kb/ccr_doubt.json"];
-const actDay = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s); return (+m[2]) + "-" + (+m[3]) + "-" + m[1].slice(2); };
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const actDay = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s); return MON[+m[2] - 1] + " " + (+m[3]) + ", " + m[1]; };   /* one date style (S778, #4309) */
 const lead = (n) => txt(n && n.querySelector(".cmf-acted-lead"));
 const card = (x, k) => x.d.querySelector('.cmf-card[data-key="' + k + '"]');
 const cardActed = (x, k) => { const c = card(x, k); return c && c.querySelector(".cmf-card-acted"); };
@@ -100,7 +101,7 @@ const cardActed = (x, k) => { const c = card(x, k); return c && c.querySelector(
   // (D3) the read fails: the file's count names the file's build day
   const y = load("#commons", { restFails: true });
   await y.M.boot(); await settle();
-  const builtPT = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", year: "2-digit", month: "numeric", day: "numeric" }).format(new Date(DOUBT.generated_at)).replace(/\//g, "-");
+  const builtPT = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", year: "numeric", month: "short", day: "numeric" }).format(new Date(DOUBT.generated_at));
   check("(D3) ⭐ when the live read fails, the doubt row names the list's build day in Pacific time",
     metric(y, "doubt") === DOUBT.cards.length + " cards to rule on (as of the list built " + builtPT + ")", metric(y, "doubt"));
 

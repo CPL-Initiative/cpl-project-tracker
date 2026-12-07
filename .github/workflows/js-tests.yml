@@ -1866,6 +1866,11 @@ jobs:
       - name: Queue status file (shape, parts, the stamp)
         if: matrix.shard == 4
         run: python3 tests/queue_status_test.py
+      # A job ruling ends itself (S778, #4309 section 2): scripts/close_job_rulings.py on a fixture repository sets
+      # done_at for a merged #N, a gone branch and a closed hunt row, and leaves an open one. Pure-stdlib python and git.
+      - name: Job rulings end themselves (close_job_rulings.py)
+        if: matrix.shard == 4
+        run: python3 tests/close_job_rulings_test.py
       # The checkpoint's UI pass ledger (S347): every view a person reads, each
       # COBI nav tab and each page a11y.config.js measures. A tab added to the nav
       # and missing here would never be audited. Pure-stdlib python; same

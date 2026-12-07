@@ -29,7 +29,11 @@ const RULINGS = J("kb/reference/nosubj_subject_rulings.json");
 const WORK = J("tests/fixtures/nosubj_2026-12-05/worklist.json");
 const COMMONS = J("kb/status/commons.json");
 COMMONS.rows.forEach((r) => { if (r.facts && "no_subject" in r.facts) r.facts.no_subject = WORK.no_subject; });
-const FILES = { "kb/exhibit_subject_out/worklist.json": WORK, "kb/status/commons.json": COMMONS };
+/* The Dec 5 fixture predates Sam's Dec 7 filing of picks (a nosubj job ruling, S778, #4309), so the rulings file is
+   read with its job rulings taken out; tests/priority_job_rulings.test.js guards the filing. */
+const WAITING = J("kb/reference/rulings_waiting.json");
+WAITING.rulings = WAITING.rulings.filter((e) => e.field !== "job_ruling");
+const FILES = { "kb/exhibit_subject_out/worklist.json": WORK, "kb/status/commons.json": COMMONS, "kb/reference/rulings_waiting.json": WAITING };
 const SPEC = "231 credentials: 56 await your ruling, 68 you assigned a subject, 107 you accepted an Exhibits guess; a loaded subject clears a row";
 const LOADED_AT = "2026-12-06T14:47:52Z";   /* the 6:47 AM PT Dec 6 production load */
 
@@ -45,7 +49,7 @@ const LOADED_AT = "2026-12-06T14:47:52Z";   /* the 6:47 AM PT Dec 6 production l
   const doc = await B.build({ files: FILES, now: "2026-12-06T00:00:00Z", head: null });
   const item = doc.items.find((x) => x.id === "nosubj");
   check("(1) ⭐ the Priority List data carries the same metric and n", item && item.metric === SPEC && item.n === 231, item && [item.metric, item.n]);
-  check("(1) the pasted prompt opens with Sam's acts, not the whole filter", item && /^COBI, lightning round[^\n]*\nSam acted on this 12-5-26: /.test(item.prompt) && !/Start with: The whole filter/.test(item.prompt), item && item.prompt.slice(0, 200));
+  check("(1) the pasted prompt opens with Sam's acts, not the whole filter", item && /^COBI, lightning round[^\n]*\nSam acted on this Dec 5, 2026: /.test(item.prompt) && !/Start with: The whole filter/.test(item.prompt), item && item.prompt.slice(0, 200));
   check("(1) sam_acted holds every ruling in the file", item && item.sam_acted.length === RULINGS.rulings.length && RULINGS.rulings.length === 332, item && item.sam_acted.length);
   check("(1) the count names the rulings file", j1 && /kb\/reference\/nosubj_subject_rulings\.json/.test(j1.counted), j1 && j1.counted);
 

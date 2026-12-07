@@ -50,11 +50,11 @@ const MUS = FLAG.filter((x) => x.control_number === "CCC000632414");
   const doc2 = await B.build({ files: { "kb/reference/foldlook_rulings.json": { rulings: [row(ART, "fold", AT)] } }, now: "2026-12-06T00:00:00Z", head: null });
   const it2 = doc2.items.find((x) => x.id === "foldlook");
   check("(2) ⭐ one fold on Santa Ana College ART 233: n 237 and the tail Sam acted on 1 more", it2 && it2.n === 237
-    && it2.metric === "237 courses to fold or keep; Sam acted on 1 more: Santa Ana College ART 233 12-6-26", it2 && it2.metric);
+    && it2.metric === "237 courses to fold or keep; Sam acted on 1 more: Santa Ana College ART 233 Dec 6, 2026", it2 && it2.metric);
   check("(2) ⭐ Start with no longer leads with it, and still names three real courses", it2 && /\nStart with: Butte College ART 18 Painting II to ARTS 210 /.test(it2.prompt)
     && !/Start with: Santa Ana College ART 233/.test(it2.prompt) && /; San Bernardino Valley College SOC 110H Social Problems - Honors to SOCI 115 \(Honors variant\); Fresno City College ART 27 /.test(it2.prompt), it2 && /\nStart with: [^\n]*/.exec(it2.prompt)[0]);
   check("(2) ⭐ the act reads folded Santa Ana College ART 233 into ARTS 205, and the prompt opens with it", it2 && it2.sam_acted.length === 1
-    && it2.sam_acted[0].what === "folded Santa Ana College ART 233 into ARTS 205" && /\nSam acted on this 12-6-26: folded Santa Ana College ART 233 into ARTS 205\.\n/.test(it2.prompt), it2 && it2.sam_acted);
+    && it2.sam_acted[0].what === "folded Santa Ana College ART 233 into ARTS 205" && /\nSam acted on this Dec 6, 2026: folded Santa Ana College ART 233 into ARTS 205\.\n/.test(it2.prompt), it2 && it2.sam_acted);
 
   /* ── unit cases on one page ── */
   const page = await B.loadPage({});

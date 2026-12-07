@@ -31,6 +31,14 @@
 // No network read. Run from repo root: `npm test` (or `node tests/commons_cor_source_rulings.test.js`).
 const fs = require("fs");
 const B = require("../scripts/build_priority_items.js");
+/* S778 (#4309): the committed job rulings take topfix, nosubj and signin off Sam's list as well; this test measures cor
+   alone, so every build here reads kb/reference/rulings_waiting.json with its job rulings taken out (a test's own
+   files win). tests/priority_job_rulings.test.js guards the job rulings. */
+const NOJOB = (() => { const r = JSON.parse(fs.readFileSync("kb/reference/rulings_waiting.json", "utf8")); r.rulings = r.rulings.filter((e) => e.field !== "job_ruling"); return r; })();
+const withNoJob = (o) => Object.assign({}, o || {}, { files: Object.assign({ "kb/reference/rulings_waiting.json": NOJOB }, (o && o.files) || {}) });
+const build0 = B.build, load0 = B.loadPage;
+B.build = (o) => build0(withNoJob(o));
+B.loadPage = (o) => load0(withNoJob(o));
 
 const results = [];
 function check(name, cond, why) { results.push([name, !!cond, why]); }

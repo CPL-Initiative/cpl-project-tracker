@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+"""Guard for scripts/close_job_rulings.py (S778, issue #4309 section 2: a job ruling ends itself).
+
+WHAT THIS GUARDS (each failed on main a11cadb5c, where the script did not exist):
+  (C1) on a fixture repository, an entry waiting on a merged "#N", a branch gone from origin, or a hunt row gone from
+       kb/status/collect_hunts.json gets done_at (the run's UTC time) and done_in naming each reference;
+  (C2) an entry waiting on an open pull request, a branch origin still has, an open hunt row, any one open reference
+       among done ones, or plain words with no reference stays open, and nothing is ever deleted;
+  (C3) an entry already ended, and an entry that is not a job ruling, are left as they are;
+  (C4) the committed file's job rulings parse: each names at least one reference or says in words what it waits on,
+       and an ended one names where it was done;
+  (C5) commons-data-main.yml runs the script in rebuild(), before the first builder, and stages the file.
+
+Run from repo root: python3 tests/close_job_rulings_test.py
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import close_job_rulings as C  # noqa: E402
+
+results = []
+
+
+def check(name, ok, why=""):
+    results.append((name, bool(ok), why))
+
+
+def git(cwd, *args):
+    r = subprocess.run(["git", "-C", cwd] + list(args), capture_output=True, text=True)
+    if r.returncode != 0:
+        raise RuntimeError("git %s: %s" % (" ".join(args), r.stderr))
+    return r.stdout
+
+
+def entry(key, applies_in, **extra):
+    e = {"job": "topfix", "item_key": "JOB:topfix|" + key, "field": "job_ruling", "date": "2026-12-05", "who": "Sam",
+         "words": "sample", "source": "https://example.org/sample", "applies_in": applies_in, "done_at": None, "done_in": None}
+    e.update(extra)
+    return e
+
+
+# ── C1-C3: a fixture repository with an origin ─────────────────────────────
+with tempfile.TemporaryDirectory() as d:
+    origin, work = os.path.join(d, "origin.git"), os.path.join(d, "work")
+    git(d, "init", "-q", "--bare", origin)
+    git(d, "init", "-q", work)
+    for k, v in (("user.name", "test"), ("user.email", "test@example.org"), ("commit.gpgsign", "false")):
+        git(work, "config", k, v)
+    git(work, "remote", "add", "origin", origin)
+    os.makedirs(os.path.join(work, "kb", "reference"))
+    os.makedirs(os.path.join(work, "kb", "status"))
+    with open(os.path.join(work, "kb", "status", "collect_hunts.json"), "w") as f:
+        json.dump({"rows": [{"id": "hunt-sample-open", "key": "sample|hunt-sample-open"}]}, f)
+    rulings = {"rulings": [
+        entry("pr-merged", "#9001"),
+        entry("branch-gone", "claude/sample-gone"),
+        entry("hunt-closed", "hunt-sample-closed (recheck 2026-12-08)"),
+        entry("mixed-done", "#9001 (branch claude/sample-gone)"),
+        entry("pr-open", "#9002"),
+        entry("branch-open", "claude/sample-open"),
+        entry("hunt-open", "hunt-sample-open"),
+        entry("mixed-open", "#9001, hunt-sample-open"),
+        entry("words", "Sample College's reply to Sam's access request"),
+        entry("ended", "#9002", done_at="2026-12-01T00:00:00Z", done_in=["#9000"]),
+        {"job": "held", "item_key": "SUBJ:sample|X|credit", "field": "subject_decision", "applies_in": "#9001"},
+    ]}
+    with open(os.path.join(work, "kb", "reference", "rulings_waiting.json"), "w") as f:
+        json.dump(rulings, f)
+    git(work, "add", "-A")
+    git(work, "commit", "-q", "-m", "Seed the fixture")
+    git(work, "commit", "-q", "--allow-empty", "-m", "Sample work lands (#9001)")
+    git(work, "commit", "-q", "--allow-empty", "-m", "Sample note naming #9002 mid-line, not merged")
+    git(work, "push", "-q", "origin", "HEAD:refs/heads/main")
+    git(work, "push", "-q", "origin", "HEAD:refs/heads/claude/sample-gone")
+    git(work, "push", "-q", "origin", "HEAD:refs/heads/claude/sample-open")
+    git(work, "push", "-q", "origin", ":refs/heads/claude/sample-gone")
+
+    rc = C.main(["--root", work, "--now", "2026-12-08T14:00:00Z"])
+    with open(os.path.join(work, "kb", "reference", "rulings_waiting.json")) as f:
+        out = {e["item_key"]: e for e in json.load(f)["rulings"]}
+    k = lambda s: "JOB:topfix|" + s  # noqa: E731
+    check("(C1) the script exits clean", rc == 0, rc)
+    check("(C1) a merged #N ends the entry, done in #N", out[k("pr-merged")]["done_at"] == "2026-12-08T14:00:00Z"
+          and out[k("pr-merged")]["done_in"] == ["#9001"], out[k("pr-merged")])
+    check("(C1) a branch gone from origin ends the entry", out[k("branch-gone")]["done_in"] == ["branch claude/sample-gone gone"]
+          and out[k("branch-gone")]["done_at"], out[k("branch-gone")])
+    check("(C1) a hunt row gone from collect_hunts.json ends the entry", out[k("hunt-closed")]["done_in"] == ["hunt row hunt-sample-closed closed"]
+          and out[k("hunt-closed")]["done_at"], out[k("hunt-closed")])
+    check("(C1) every reference done ends the entry and names each", out[k("mixed-done")]["done_in"] == ["#9001", "branch claude/sample-gone gone"],
+          out[k("mixed-done")])
+    for s in ("pr-open", "branch-open", "hunt-open", "mixed-open", "words"):
+        check("(C2) %s stays open" % s, out[k(s)]["done_at"] is None and out[k(s)]["done_in"] is None, out[k(s)])
+    check("(C2) nothing is deleted", len(out) == len(rulings["rulings"]), len(out))
+    check("(C2) a #N named mid-line is not a merge", "#9002" not in (C.merged_prs(work, "HEAD") or set()), C.merged_prs(work, "HEAD"))
+    check("(C3) an ended entry keeps its done_at and done_in", out[k("ended")]["done_at"] == "2026-12-01T00:00:00Z"
+          and out[k("ended")]["done_in"] == ["#9000"], out[k("ended")])
+    check("(C3) an entry that is not a job ruling is left alone", "done_at" not in out["SUBJ:sample|X|credit"], out["SUBJ:sample|X|credit"])
+
+    # A remote that cannot be read counts as not done.
+    git(work, "remote", "set-url", "origin", os.path.join(d, "missing.git"))
+    doc = {"rulings": [entry("unreadable", "claude/sample-gone")]}
+    C.close(doc, work, now="2026-12-08T15:00:00Z")
+    check("(C2) a branch ls-remote cannot read stays open", doc["rulings"][0]["done_at"] is None, doc["rulings"][0])
+
+check("(C1) references: #N, a claude/ branch and a hunt row, each once; none in plain words",
+      C.references("#4307 (branch claude/s777-gavilan-citrus-cor), hunt-programs-a2. #4307")
+      == [("pr", "4307"), ("branch", "claude/s777-gavilan-citrus-cor"), ("hunt", "hunt-programs-a2")]
+      and C.references("Pasadena City College's reply to Sam's access request") == [], C.references("#4307 hunt-programs-a2."))
+
+# ── C4: the committed file ────────────────────────────────────────────────
+with open(os.path.join(ROOT, "kb", "reference", "rulings_waiting.json"), encoding="utf-8") as f:
+    R = json.load(f)
+jr = [e for e in R["rulings"] if e.get("field") == "job_ruling"]
+check("(C4) the committed file holds job rulings, each with applies_in", jr and all(e.get("applies_in") for e in jr),
+      [e.get("item_key") for e in jr if not e.get("applies_in")])
+check("(C4) an entry that names no reference says its wait in words with no pull request or branch the script misread",
+      all(not re.search(r"#\s*\d|claude/|hunt-", e["applies_in"]) for e in jr if not C.references(e["applies_in"])),
+      [e["item_key"] for e in jr if not C.references(e["applies_in"])])
+check("(C4) an ended committed entry names where it was done", all(e.get("done_in") for e in jr if e.get("done_at")),
+      [e["item_key"] for e in jr if e.get("done_at") and not e.get("done_in")])
+
+# ── C5: the workflow ──────────────────────────────────────────────────────
+with open(os.path.join(ROOT, ".github", "workflows", "commons-data-main.yml"), encoding="utf-8") as f:
+    wf = f.read()
+rb = wf[wf.find("rebuild() {"):]
+check("(C5) commons-data-main.yml runs the closer in rebuild(), before the first builder, and stages the file",
+      0 <= rb.find("python3 scripts/close_job_rulings.py") < rb.find("python3 kb/_build_local_subject_titles.py")
+      and "git add kb/reference/rulings_waiting.json" in rb, rb[:400])
+
+pass_n = sum(1 for r in results if r[1])
+for name, ok, why in results:
+    print(("  ok  " if ok else "FAIL  ") + name + ("" if ok or not why else "\n        > " + str(why)))
+print("\nclose_job_rulings_test.py: %d/%d checks passed" % (pass_n, len(results)))
+sys.exit(0 if pass_n == len(results) else 1)
