@@ -245,3 +245,17 @@ than a large `CLAUDE.md` that at least loads completely.
 were never told exists is the same as no store — the failure Rule 8 was written
 for, where a session re-derived three settled facts already written down. When
 you move something out of this file, leave the line that says it is out there.
+
+## Moved from CLAUDE.md (S778, 2026-12-07)
+
+Critical Rule 2 (the CSS-injection idempotency guard), its last two sentences, verbatim:
+
+> Before this guard existed, 34 copies (~6,500 lines) had piled up. See PR #4.
+
+Critical Rule 1, the cron ladder it named: `17 6`/`17 9`/`17 12 * * *` = 06:17/09:17/12:17 UTC (also in `pipeline_reference`).
+
+Critical Rule 6, its second sentence, verbatim:
+
+> Two schedulers racing to push to `main` caused the messy commit chain on 2026-04-19.
+
+The decision-sheet bullet's parenthetical, verbatim: Mechanics (the reply-chip injector, `capabilities: {db: {}}`, the `replies` collection, where the file lives, the worked example) are PULL, in the vault.

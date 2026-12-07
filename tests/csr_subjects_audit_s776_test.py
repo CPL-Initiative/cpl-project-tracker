@@ -104,10 +104,16 @@ check("the TRVL hold has one Subjects hunt row with a recheck date, the re-mint 
 
 # item 3: hidden from the exhibit pick list
 hid = sorted(c for c in codes if D[by_code[c]].get("exhibit_pick_hidden"))
-check("59 codes are hidden: the 64 less ADDS, SHPB and UASY, which the Dec 6 corrections pick, EOPS, which "
-      "Citrus's mapping takes (S777), and HLMS, which the Dec 7 emergency-preparedness corrections pick (S777)",
-      len(A.HIDE_64) == 64 and hid == sorted(A.HIDE) and len(hid) == 59
-      and not ({"ADDS", "SHPB", "UASY", "EOPS", "HLMS"} & set(hid)), (len(hid), len(A.HIDE_64)))
+# A code a local mapping takes after the audit comes back: Citrus EOPS (#4296, MAPPED_SINCE) and Southwestern AMR's
+# APPL (S777, Sam's WEXP cleanup of 2026-12-07, MAPPED_SINCE_WEXP). A filing's pick comes back too: ADDS, SHPB and
+# UASY (the Dec 6 corrections) and HLMS (the Dec 7 emergency-preparedness corrections). Counted from the module.
+back = set(getattr(A, "MAPPED_SINCE", ())) | set(A.MAPPED_SINCE_WEXP)
+picked = set(A.PICKED_BY_A_FILING)
+check("the hidden codes are the 64 less the codes a filing picks (%s) and the codes a local mapping takes since (%s)"
+      % (", ".join(sorted(picked)), ", ".join(sorted(back))),
+      len(A.HIDE_64) == 64 and hid == sorted(A.HIDE) and len(hid) == 64 - len(picked) - len(back) == 58
+      and {"APPL", "EOPS"} <= back and {"ADDS", "SHPB", "UASY", "HLMS"} <= picked
+      and not ((picked | back) & set(hid)), (len(hid), len(A.HIDE_64)))
 check("the list names MDTC, not MDIV", "MDTC" in A.HIDE_64 and "MDIV" not in A.HIDE_64)
 check("every hidden code is still in the table, as an assigned code", all(D[by_code[c]]["source"] == "assigned" for c in hid))
 loc = json.load(open(os.path.join(ROOT, "kb", "status", "local_subject_titles.json"), encoding="utf-8"))

@@ -87,25 +87,44 @@ begin
     -- applied_credits reveals only their sum, over its own 10 or more students.
     select *, (t_applied_own or (t_in_plan <> t_waiting)) as t_applied
     from flags
+  ),
+  -- THE DASH STUDENT COUNT (Sam, 2026-12-07, 7:07 and 7:11 AM PT, #4308): a college's students
+  -- are MAP's every-student total, read from map_dash_student_totals_daily (newest load_date),
+  -- never from map_student_credit, which does not hold every student. map_student_credit stays
+  -- for drill-down and for the students behind each figure (the per-figure suppression above).
+  -- The nightly promotion runs before the dash loader, so this reads the previous night's
+  -- totals; a college with no dash row keeps the map_student_credit count.
+  -- The count and the credit figures beside it describe different groups (SAV students here,
+  -- map_student_credit's students there), so a college's count can sit above or below them.
+  dash as (
+    select college_id, students as dash_students
+    from public.map_dash_student_totals_daily
+    where college_id <> 0
+      and load_date = (select max(load_date) from public.map_dash_student_totals_daily)
+  ),
+  gated as (
+    select f.*, coalesce(d.dash_students, f.students) as shown_students,
+      (f.students < 10 or coalesce(d.dash_students, f.students) < 10) as small
+    from final f left join dash d on d.college_id = f.college_id
   )
-  select college_id, students, (students < 10) as suppressed,
-    case when students < 10 or t_dormant     then null else dormant_credits          end as dormant_credits,
-    case when students < 10 or t_waiting     then null else articulated_waiting      end as articulated_waiting,
-    case when students < 10 or t_applied     then null else applied_credits          end as applied_credits,
-    case when students < 10 or t_transcribed then null else transcribed_credits      end as transcribed_credits,
-    case when students < 10 or t_in_plan     then null else applied_in_plan          end as applied_in_plan,
-    case when students < 10 or t_transcribed then null else transcribed_student_view end as transcribed_student_view,
+  select college_id, shown_students as students, small as suppressed,
+    case when small or t_dormant     then null else dormant_credits          end as dormant_credits,
+    case when small or t_waiting     then null else articulated_waiting      end as articulated_waiting,
+    case when small or t_applied     then null else applied_credits          end as applied_credits,
+    case when small or t_transcribed then null else transcribed_credits      end as transcribed_credits,
+    case when small or t_in_plan     then null else applied_in_plan          end as applied_in_plan,
+    case when small or t_transcribed then null else transcribed_student_view end as transcribed_student_view,
     -- The figures withheld on this row, by name, so a reader can say "fewer than
     -- 10 students" instead of guessing why a value is missing.
     array_remove(array[
-      case when students < 10 or t_dormant     then 'dormant_credits' end,
-      case when students < 10 or t_waiting     then 'articulated_waiting' end,
-      case when students < 10 or t_applied     then 'applied_credits' end,
-      case when students < 10 or t_transcribed then 'transcribed_credits' end,
-      case when students < 10 or t_in_plan     then 'applied_in_plan' end,
-      case when students < 10 or t_transcribed then 'transcribed_student_view' end
+      case when small or t_dormant     then 'dormant_credits' end,
+      case when small or t_waiting     then 'articulated_waiting' end,
+      case when small or t_applied     then 'applied_credits' end,
+      case when small or t_transcribed then 'transcribed_credits' end,
+      case when small or t_in_plan     then 'applied_in_plan' end,
+      case when small or t_transcribed then 'transcribed_student_view' end
     ], null)::text[] as withheld
-  from final;
+  from gated;
 
   alter table public.map_college_credit_summary add primary key (college_id);
   alter table public.map_college_credit_summary enable row level security;
@@ -209,7 +228,11 @@ begin
     join public.map_college_credit_summary sm on sm.college_id = sc.college_id
     where sc.college_id in (select college_id from scope)
   )
-  select 'college'::text as scope, h.colleges, s.students,
+  -- students: the dash statewide headline (#4308), the feed's colleges; map_student_credit
+  -- when no dash row is stored yet.
+  select 'college'::text as scope, h.colleges,
+    coalesce((select students from public.map_dash_student_totals_daily where college_id = 0
+                order by load_date desc limit 1), s.students) as students,
     case when h.h_dormant        = 1 or r.r_dormant     between 1 and 9 then null else c.dormant_credits          end as dormant_credits,
     case when h.h_waiting        = 1 or r.r_waiting     between 1 and 9 then null else c.articulated_waiting      end as articulated_waiting,
     case when h.h_applied        = 1 or r.r_applied     between 1 and 9 then null else c.applied_credits          end as applied_credits,

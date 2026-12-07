@@ -41,8 +41,7 @@ industry-credential watch) · [roep_display_structured_fields_design](docs/refer
 already decided about files you read), **exhibit-canonicalization**
 (freehand MAP exhibit titles into unified credential names), **video-context**
 (a screen recording read locally), **conductor-brief** (agent briefs) and
-**obsidian-markdown**. Named here because a store nobody names is a store
-nobody finds; `unreferenced_offload` flags any that stop being.
+**obsidian-markdown**. `unreferenced_offload` flags any that stop being named here.
 
 ---
 
@@ -50,7 +49,7 @@ nobody finds; `unreferenced_offload` flags any that stop being.
 
 1. **The daily GitHub Actions workflow regenerates the dashboard.**
    `.github/workflows/daily-dashboard.yml` runs daily on a 3-cron ladder
-   (`17 6`/`17 9`/`17 12 * * *` = 06:17/09:17/12:17 UTC). It executes
+   ([times](docs/reference/pipeline_reference.md)). It executes
    `python excel_to_dashboard.py`, which reads the existing `CPL_Dashboard.html`
    and **replaces entire sections** (Filter Bar, Activity KPIs, Projects Grid,
    KPI section, exhibit CSS, title/h1). Any hand-edit inside one of those
@@ -62,8 +61,8 @@ nobody finds; `unreferenced_offload` flags any that stop being.
    `</style>` tag; the guard (search for the
    `/* ═══ MAP Articulation Analysis Cards ═══ */` start/end markers — line
    numbers rot, markers don't) strips any pre-existing copy before
-   re-inserting so repeat runs don't accumulate duplicates. Before this guard
-   existed, 34 copies (~6,500 lines) had piled up. See PR #4.
+   re-inserting so repeat runs don't accumulate duplicates
+   ([why](docs/reference/doctrine_provenance.md#moved-from-claudemd-s778-2026-12-07)).
 
 3. **`kpi_history.json` must have no date gaps.** The trend card's "1d" delta
    looks up "yesterday" with a `date <= target` filter, so a missing day causes
@@ -82,8 +81,8 @@ nobody finds; `unreferenced_offload` flags any that stop being.
    re-clone. Anything else uses `git revert`.
 
 6. **Don't run a separate Cowork scheduled task for the daily dashboard while
-   the GitHub Actions workflow is active.** Two schedulers racing to push to
-   `main` caused the messy commit chain on 2026-04-19.
+   the GitHub Actions workflow is active.** Two schedulers race to push `main`
+   ([2026-04-19](docs/reference/doctrine_provenance.md#moved-from-claudemd-s778-2026-12-07)).
 
 7. **M-IDs are in staging-cleanup phase — re-mints permitted under the
    playbook.** The M-ID identity layer is "AI-assisted STAGING" (per the
@@ -172,18 +171,14 @@ nobody finds; `unreferenced_offload` flags any that stop being.
    narrative + handoff.
 
 9a. **Context pressure is measurable — warn Sam before the compact instead of
-   discovering it after.** Claude Code writes the exact live context size to the
-   session transcript every turn, and `compactMetadata.preTokens` at every
-   compaction. `kb/_context_budget.py` reads it in ~50 ms; run it any time.
-   It fires as a PostToolUse hook from the repo's settings in a session rooted
-   here, and from the session root where the environment's setup script
-   installed it (`python3 scripts/check_hooks_live.py` reports
-   `context meter: yes` or `NO`). Run the meter yourself at session start,
-   after a long stretch, and before any sign-off.
-   Mechanics: [`docs/reference/context_pressure_hook.md`](docs/reference/context_pressure_hook.md).
+   discovering it after.**
+   `kb/_context_budget.py` reads the live context size in ~50 ms. Run it at session start, after
+   every 10 PR wake-ups or merge sweeps, and before any "done". The hook that fires it:
+   [`context_pressure_hook`](docs/reference/context_pressure_hook.md#moved-from-claudemd-s778-2026-12-07).
    - **WARN — ≤110,000 tokens left.** Finish the thought you are on, then run a
-     full `/checkpoint`. **Say the number to Sam** rather than checkpointing
-     silently; he may want to spend the runway differently.
+     FULL `/checkpoint`, never a light one. After it, finish only the merges and Ready
+     lines the handoff names, start no new work, and **say the number to Sam**; he may
+     want to spend the runway differently.
    - **EMERGENCY — ≤50,000 tokens left.** Room for one checkpoint and nothing
      else. **Do not ask permission** — a compaction mid-question loses the
      answer. Write only: **`docs/session_<N+1>_handoff.md`** (stating it was an
@@ -191,9 +186,15 @@ nobody finds; `unreferenced_offload` flags any that stop being.
      refreshed) · the **lane files this run actually moved** · the **`cpl_memory`
      rows** · **commit + push**. Everything else defers to the next session —
      which is exactly why the handoff has to name it.
+   - **Never write "session done"** until `docs/session_<N+1>_handoff.md` is in an open,
+     ready PR. Say its path and PR number in your last line. An unmerged handoff is fine.
+   - **Night runs:** if the newest handoff is over 50,000 bytes, write
+     `docs/session_<N>n_<YYYY-MM-DD>.md` and put one pointer line in the handoff. Never
+     append past 60,000 bytes.
+   - **At start,** read the handoff's first 150 lines and the newest night section, not
+     the whole file.
 
-   **Both thresholds are measured, not chosen** — derivation and the
-   2026-09-11 post-mortem:
+   **Both thresholds are measured** (derivation, the 2026-09-11 post-mortem):
    [`methodology-context-pressure-is-measurable`](docs/kb-notes/methodology-context-pressure-is-measurable.md).
 
 10. **Supabase live-curation safety.** Sam curates live beside sessions — his
@@ -364,11 +365,9 @@ first day.** Do the remembering for them.
     title or record key so it survives re-id, re-cluster and rebuilds. A machine reopens one only on new source
     evidence (never because a score, fold or wording pass moved) and logs the reopen without asking. Where a sheet
     answer conflicts with his curation, the curation wins and the answer is marked suspect.
-  - **The Execute SQL prompt is the app's, not ours (Sam and COBIx, 2026-11-16, #3395).** The connector has been
-    on *Always allow* for months; the app asks per call above the session, and no repo setting clears it. Check a
-    write by the runner's committed receipt, not a live read; batch the reads that remain into one call; and while a
-    prompt waits, take work that does not need it. `apply_migration` stays off the committed allow-list: migrations
-    go through `supabase-migrate.yml` with a rollback receipt, and get no *Fine* card (Sam, 2026-12-01).
+  - **The Execute SQL prompt is the app's, not ours (Sam and COBIx, 2026-11-16, #3395).** Batch reads into one
+    call and take other work while a prompt waits; `apply_migration` stays off the allow-list. Detail:
+    [`approval_prompt_hooks`](docs/reference/approval_prompt_hooks.md#moved-from-claudemd-s778-2026-12-07).
   - **A real ask is plain:** one question in full sentences, no coined labels or bare ids, one real example (a
     program, an M-ID course, an exhibit), the default already chosen, what changes otherwise, and two chips:
     *Fine* or *Change it*.
@@ -376,9 +375,7 @@ first day.** Do the remembering for them.
   decision sheet unanswered. Just build all that you can apart from the issue raised by the sheet. I don't
   want to hold up the bus for outliers."*
   ⚠️ **Read the replies BEFORE executing** — they are
-  the artifact's own store, not chat. Mechanics (the reply-chip injector,
-  `capabilities: {db: {}}`, the `replies` collection, where the file lives,
-  the worked example) are PULL, in the vault:
+  the artifact's own store, not chat. Mechanics are PULL, in the vault:
   `CPLBrain/decision-sheets/decision_sheets.md`.
   An ask goes on a sheet at once, never held back for a quorum (2026-09-22).
   The builder in `CPLBrain/decision-sheets/` **refuses to build** when a lane

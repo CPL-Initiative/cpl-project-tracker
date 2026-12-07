@@ -102,6 +102,12 @@
   var FIELD_CRED_TRAINER = "training_agency_override";
   var FIELD_CRED_SITES = "training_sites_override";
   var FIELD_CRED_SUBJ = "subj_override";       // the Common SUBJ the Catalog's editor or the subject fill stored
+  /* A credential's cross-referenced common subjects (Sam, 2026-12-07 5:49 AM PT: tag the sheet metal exhibits with
+     plumbing too): a JSON array of common subject codes beside subj_override, loaded by
+     kb/_exhibit_common_subjects_load.py --filing dec7_2026-12-07. Additive: search and the Common SUBJ filter find a
+     credential by it and the row shows it as a secondary chip, but listSubj() and every subject count read the primary
+     alone. */
+  var FIELD_CRED_XREF = "cross_ref_subjects";
   // The CIP sector(s) a stored filing set, beside subj_override (Exhibits production filing, note 3 of 3, Sam
   // 2026-12-04 5:03 PM PT; kb/_exhibit_cip_fill.py): two-digit codes joined by "; ", and the words that say where
   // they came from. Read before the sector kb/exhibits_adoption.json derives; a hint, never a gate or a filter.
@@ -3501,7 +3507,7 @@
     var PAGE = 1000, key = anonKey();
     var url = SUPABASE_URL + "/rest/v1/kb_curation?select=course_id,field,value,reviewed_at,{who}"
       + "&course_id=like." + encodeURIComponent(CRED_PREFIX) + "%25"
-      + "&field=in.(" + [FIELD_CRED_ISSUER, FIELD_CRED_TRAINER, FIELD_CRED_SITES, FIELD_CRED_TITLE, FIELD_LIST_FLAG, FIELD_LIST_GROUP, FIELD_MERGE_CONFIRM, FIELD_FOLD_RESOLUTION, FIELD_CRED_SUBJ, FIELD_REVIEWED_MARKER, FIELD_CRED_CIP, FIELD_CRED_CIP_SOURCE, FIELD_CRED_FAMILY].join(",") + ")"
+      + "&field=in.(" + [FIELD_CRED_ISSUER, FIELD_CRED_TRAINER, FIELD_CRED_SITES, FIELD_CRED_TITLE, FIELD_LIST_FLAG, FIELD_LIST_GROUP, FIELD_MERGE_CONFIRM, FIELD_FOLD_RESOLUTION, FIELD_CRED_SUBJ, FIELD_REVIEWED_MARKER, FIELD_CRED_CIP, FIELD_CRED_CIP_SOURCE, FIELD_CRED_XREF, FIELD_CRED_FAMILY].join(",") + ")"
       + "&order=course_id.asc,field.asc";
     var out = [], st = { W: curationWho() };
     function page(from) {
@@ -3525,6 +3531,7 @@
         else if (row.field === FIELD_LIST_GROUP) o.group = row.value || "";
         else if (row.field === FIELD_MERGE_CONFIRM) o.merge = row.value || "";
         else if (row.field === FIELD_CRED_SUBJ) o.subj = row.value || "";
+        else if (row.field === FIELD_CRED_XREF) o.xref = row.value || "";
         else if (row.field === FIELD_CRED_FAMILY) o.family = row.value || "";
         else if (row.field === FIELD_CRED_CIP) o.cip = row.value || "";
         else if (row.field === FIELD_CRED_CIP_SOURCE) o.cipSource = row.value || "";
@@ -4200,7 +4207,16 @@
       { h: "Issuer", w: 10, edit: "issuer", v: function (r) { return credCurrent(r).issuer || ""; } },
       { h: "Training sites", w: 8, edit: "sites", v: function (r) { return credCurrent(r).sites.map(function (x) { return x.site; }).join("; "); } },
       { h: "Discipline (M-IDs)", w: 9, v: function (r) { return r.disc_modal || ""; } },
-      { h: "Common SUBJ", w: 5, v: listSubj },
+      // The primary first; a cross-referenced subject follows in words, so the column's filter finds it, and shows as
+      // a secondary chip beside the primary.
+      { h: "Common SUBJ", w: 5, v: function (r) { var x = listXref(r); return listSubj(r) + (x.length ? " (cross-reference " + x.join(", ") + ")" : ""); },
+        cell: function (r, el) {
+          var x = listXref(r);
+          if (!x.length) return null;   // the list's own text (the primary alone)
+          return [listSubj(r) + " "].concat(x.map(function (c) {
+            return el("span", { cls: "exh-cchip exh-xref", title: "Cross-referenced common subject " + c, text: "also " + c });
+          }));
+        } },
       { h: "CIP family (from TOP)", w: 7, v: listCip },
       { h: "Colleges", w: 5, n: true, v: function (r) { return credColleges(r).length; } },
       { h: "MAP titles", w: 5, n: true, v: listRawCount },
@@ -4316,6 +4332,21 @@
     rest.sort(function (a, b) { return counts[b] - counts[a] || order.indexOf(a) - order.indexOf(b); });
     return [best].concat(rest).join(", ");
   }
+  /* The cross-referenced common subjects (cross_ref_subjects on _CREDENTIAL_REVIEW::<title>): the stored JSON array,
+     read under the field's rules: shaped as a subject code, each once, never the primary. An unreadable value reads
+     none. */
+  function xrefOf(value, primary) {
+    var v;
+    try { v = JSON.parse(value || "[]"); } catch (e) { return []; }
+    if (!Array.isArray(v)) return [];
+    var seen = {}, head = String(primary || "").split(",")[0].trim();
+    return v.map(function (c) { return String(c || "").trim().toUpperCase(); }).filter(function (c) {
+      if (!/^[A-Z]{2,5}$/.test(c) || c === head || seen[c]) return false;
+      seen[c] = true;
+      return true;
+    });
+  }
+  function listXref(r) { return xrefOf(((state.cs.overlay || {})[r.ut] || {}).xref, listSubj(r)); }
   /* The CIP family: a stored cip_override on _CREDENTIAL_REVIEW::<title> first (sector codes joined by "; ", each
      named from cip_sectors), else the sector kb/exhibits_adoption.json derives from TOP. */
   function listCip(r) {
@@ -4920,7 +4951,7 @@
         var cur = credCurrent(r);
         // The local titles and other issuers too, as the retired Credentials view's search found them.
         return [r.ut, listTitle(r), cur.issuer, (r.issuers || []).join(" "), cur.sites.map(function (x) { return x.site; }).join(" "), (r.cpl_types || []).join(" "),
-          r.disc_modal, listSubj(r), r.top_modal, r.quality_flag].join(" ") + " | " + listWhere(r) + " | " + listCertWords(r)
+          r.disc_modal, listSubj(r), listXref(r).join(" "), r.top_modal, r.quality_flag].join(" ") + " | " + listWhere(r) + " | " + listCertWords(r)
           + " | " + (r.raw_variants || []).map(function (v) { return v.r; }).join(" | ")
           // A title it carried before a rename or a merge (Sam, 2026-11-11: an old title stays a search alias).
           + " | " + akaOf(r.ut).join(" | ")

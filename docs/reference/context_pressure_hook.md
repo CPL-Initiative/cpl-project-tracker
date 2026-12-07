@@ -137,3 +137,13 @@ install for exactly the user who needs it most.
 - **Self-calibrating**: the ceiling comes from any `compact_boundary` the
   transcript has actually seen (`auto` triggers only — a manual `/compact` is not
   evidence of the automatic ceiling). `OBSERVED_COMPACT_AT` is only the fallback.
+
+## Moved from CLAUDE.md (S778, 2026-12-07)
+
+Rule 9a carried this sentence until COBIx's issue #4310 added the practice bullets; the rule keeps the meter and its three run points.
+
+> It fires as a PostToolUse hook from the repo's settings in a session rooted here, and from the session root where the environment's setup script installed it (`python3 scripts/check_hooks_live.py` reports `context meter: yes` or `NO`). Run the meter yourself at session start, after a long stretch, and before any sign-off.
+
+Rule 9a's opening also carried, verbatim:
+
+> Claude Code writes the exact live context size to the session transcript every turn, and `compactMetadata.preTokens` at every compaction.
