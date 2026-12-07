@@ -11,11 +11,14 @@ on the CustomReport JSON that workflow already fetched: no second getReport call
 
 Schema: kb/supabase_map_dash_reports_daily.sql.
 
-THE STUDENT RULE (Sam, 2026-12-06, 8:08 AM PT). Every student with an uploaded JST
-counts at every college, whether or not the college has set up default credit and
-whether or not any units are applied; a student without a JST counts when they hold
-applied or eligible credit. "Applied credits > 0" is never the rule. A student is a
-JST student when the view gives them military credit or a Military CPL type.
+THE STUDENT RULE (Sam, 2026-12-07, 7:07 and 7:11 AM PT, #4308; replaces 2026-12-06's).
+The dash headline is MAP's Students: every distinct SAV student at the feed's colleges.
+Students are never filtered by applied or transcribed credit, any unit value (0 or null),
+or whether they have an exhibit; those limit unit totals only. Test students and rows with
+no college_id stay out and are counted in the log. Students at a college_id the feed does
+not list (partners, continuing education) keep their own rows and sit outside the headline
+as other_entity_students. A student is a JST student when the view gives them military
+credit or a Military CPL type.
 
 DEFAULT CREDIT (item 4). A college is set_up when the Details view
 (map_student_credit's source) holds a row with exhibit_id "Default Credit" or a
@@ -328,14 +331,32 @@ def default_credit_by_college(details_rows: list) -> dict:
     return out
 
 
-def compute_snapshot(cd_rows: list, sav_rows: list, details_rows: list, load_date: str) -> list:
-    """One row per college, plus college_id 0 statewide, for map_dash_student_totals_daily."""
+def compute_snapshot(cd_rows: list, sav_rows: list, details_rows: list, load_date: str,
+                     feed_ids=None, stats: dict | None = None) -> list:
+    """One row per college, plus college_id 0 statewide, for map_dash_student_totals_daily.
+
+    STUDENTS ARE EVERY STUDENT MAP HAS (Sam, 2026-12-07, 7:07 and 7:11 AM PT, #4308): a college's
+    students are its distinct SAV students, never filtered by applied, eligible or transcribed
+    credit, any unit value (0 or null), or whether they have an exhibit. Only test students and
+    rows with no college_id are left out, and both are counted into stats.
+
+    feed_ids: the feed's college list (the 116 colleges). The statewide row's student counts sum
+    those colleges only; a SAV college_id outside it (a partner or continuing-education entity)
+    keeps its own row and is summed into stats["other_entity_students"], never into the headline.
+    With no feed list, every row counts. Units are unchanged: they sum every row, as before."""
+    if stats is None:
+        stats = {}
     cd = {r["college_id"]: r for r in cd_rows}
     stud = defaultdict(lambda: {"jst": False, "app": 0.0, "elig": 0.0, "pot": False})
     units = defaultdict(lambda: [0.0, 0.0])
     names = {}
+    test_keys, no_college_rows = set(), 0
     for r in sav_rows:
-        if r.get("test_student") or r.get("college_id") is None:
+        if r.get("college_id") is None:
+            no_college_rows += 1
+            continue
+        if r.get("test_student"):
+            test_keys.add((r["college_id"], r.get("student_key")))
             continue
         cid = r["college_id"]
         names.setdefault(cid, r.get("college"))
@@ -348,12 +369,14 @@ def compute_snapshot(cd_rows: list, sav_rows: list, details_rows: list, load_dat
         units[cid][1] += r.get("transcribed_credits") or 0
     counts = defaultdict(lambda: {"students": 0, "potential": 0, "jst": 0, "non_jst": 0})
     for (cid, _), s in stud.items():
-        if s["jst"] or s["app"] > 0 or s["elig"] > 0:
-            c = counts[cid]
-            c["students"] += 1
-            c["potential"] += int(s["pot"])
-            c["jst"] += int(s["jst"])
-            c["non_jst"] += int(not s["jst"])
+        # Every student counts (#4308): no credit, unit or exhibit condition here.
+        c = counts[cid]
+        c["students"] += 1
+        c["potential"] += int(s["pot"])
+        c["jst"] += int(s["jst"])
+        c["non_jst"] += int(not s["jst"])
+    stats["test_students"] = len(test_keys - set(stud))
+    stats["no_college_id_rows"] = no_college_rows
     have_details = bool(details_rows)
     dc = default_credit_by_college(details_rows) if have_details else {}
 
@@ -373,6 +396,8 @@ def compute_snapshot(cd_rows: list, sav_rows: list, details_rows: list, load_dat
             "students": c["students"] if c else 0,
             "students_potential": c["potential"] if c else 0,
             "jst_students": jst,
+            # Every student without a JST, credit or none (#4308). The column keeps its
+            # table name (a rename is a migration); it no longer implies credit.
             "non_jst_credit_students": c["non_jst"] if c else 0,
             "students_awarded": k.get("students_awarded"),
             "applied_units": k.get("applied_credits"),
@@ -403,6 +428,15 @@ def compute_snapshot(cd_rows: list, sav_rows: list, details_rows: list, load_dat
     for key in ("students", "students_potential", "jst_students", "non_jst_credit_students",
                 "default_credit_students_applied"):
         sw[key] = int(sw[key] or 0)
+    # The headline students: the feed's colleges only (#4308 item 2). Units above stay summed
+    # over every row, as before (item 6).
+    feed_ids = {int(i) for i in feed_ids if int(i) != 0} if feed_ids else None
+    other = [r for r in out if feed_ids is not None and r["college_id"] not in feed_ids and r["students"]]
+    for key in ("students", "students_potential", "jst_students", "non_jst_credit_students"):
+        sw[key] = sum(r[key] for r in out if feed_ids is None or r["college_id"] in feed_ids)
+    stats["feed_scoped"] = feed_ids is not None
+    stats["other_entity_students"] = sum(r["students"] for r in other)
+    stats["other_entities"] = [(r["college_id"], r["college"], r["students"]) for r in other]
     sw.update({"default_credit_status": None, "default_spec_units": None, "default_spec_area": None,
                "default_spec_course": None, "default_spec_elective": None, "no_default_credit": None})
     return [sw] + out
@@ -462,8 +496,11 @@ def _differs(a, b) -> bool:
     return a is None or b is None or abs(float(a) - float(b)) > UNIT_TOL
 
 
-def report_lines(snapshot: list, feed: dict, feed_label: str) -> list[str]:
-    """The night's comparison, as lines. Read-only: a mismatch is printed, never raised."""
+def report_lines(snapshot: list, feed: dict, feed_label: str, stats: dict | None = None,
+                 kinds: dict | None = None) -> list[str]:
+    """The night's comparison, as lines. Read-only: a mismatch is printed, never raised.
+
+    stats: compute_snapshot's; kinds: {college_id: map_colleges.entity_kind}, for the other entities."""
     L = []
     sw = snapshot[0]
     colleges = snapshot[1:]
@@ -480,9 +517,27 @@ def report_lines(snapshot: list, feed: dict, feed_label: str) -> list[str]:
                                          else f"DIFFERS by {_f((a or 0) - (b or 0))}"))
     L.append(f"   Student Aggregated Values units (potential in, test out): applied {_f(sw['sav_applied_units'])}, "
              f"transcribed {_f(sw['sav_transcribed_units'])}")
-    L.append(f"   students, JST-everywhere rule: {sw['students']:,} ({sw['students_potential']:,} potential; "
-             f"{sw['students'] - sw['students_potential']:,} without them)"
+    L.append(f"   students, every SAV student at the feed's colleges: {sw['students']:,} "
+             f"({sw['students_potential']:,} potential; {sw['students'] - sw['students_potential']:,} without them)"
              + (f" vs feed Students {_f(fs.get('students'), 0)}" if fs else ""))
+    if stats is not None:
+        L.append(f"   left out: {stats.get('test_students', 0):,} test student(s), "
+                 f"{stats.get('no_college_id_rows', 0):,} row(s) with no college_id")
+        ents = stats.get("other_entities") or []
+        L.append(f"   other_entity_students (not in the headline): {stats.get('other_entity_students', 0):,}"
+                 + (" at " + ", ".join(f"{n or i} ({i}{', ' + kinds[i] if kinds and kinds.get(i) else ''}) {s:,}"
+                                       for i, n, s in ents) if ents else ""))
+    if feed:
+        fc = [c for c in colleges if c["college_id"] in feed]
+        diff = [c for c in fc if _differs(c["students"], feed[c["college_id"]].get("students"))]
+        missing = sorted(set(feed) - {c["college_id"] for c in colleges} - {0})
+        n_feed = len(fc) + len(missing)
+        for c in diff:
+            L.append(f"       {c['college'] or c['college_id']}: SAV students {c['students']:,} "
+                     f"vs feed Students {_f(feed[c['college_id']].get('students'), 0)}")
+        ok = not diff and not missing and fs is not None and not _differs(sw["students"], fs.get("students"))
+        L.append(f"   students match the feed: {'yes' if ok else 'no'} ({n_feed - len(diff) - len(missing)} of "
+                 f"{n_feed} colleges equal; {len(diff) + len(missing)} colleges differ)")
     L.append(f"   JST students: {sw['jst_students']:,}"
              + (f" vs feed MilitaryStudents {_f(fs.get('military_students'), 0)}" if fs else ""))
 
@@ -634,8 +689,16 @@ def run(report: list, details_rows: list | None, key: str | None, dry_run: bool 
                  f"does not name, kept with no college_id: {sav_stats['unresolved_colleges']}"
                  if sav_stats["unresolved_colleges"] else "")
               + (f"; absent: {sav_stats['absent_optional']}" if sav_stats["absent_optional"] else ""))
-    snapshot = compute_snapshot(cd_rows, sav_rows, details_rows or [], load_date) if sav else None
+    # The feed is read first: its college list scopes the headline students (#4308 item 2).
+    feed, label = ({}, "no feed")
+    if sav:
+        feed, label = _step("feed read", lambda: read_feed(None if dry_run else key, load_date)) or ({}, "no feed")
+    snap_stats: dict = {}
+    snapshot = (compute_snapshot(cd_rows, sav_rows, details_rows or [], load_date,
+                                 feed_ids=[i for i in feed if i != 0] or None, stats=snap_stats)
+                if sav else None)
     done["snapshot"] = snapshot
+    done["snapshot_stats"] = snap_stats
 
     stored = {"cd": False, "sav": False, "totals": False}
     if not dry_run and key:
@@ -672,7 +735,13 @@ def run(report: list, details_rows: list | None, key: str | None, dry_run: bool 
     done["cd"] = cd_rows
 
     if snapshot:
-        feed, label = _step("feed read", lambda: read_feed(None if dry_run else key, load_date)) or ({}, "no feed")
-        for line in report_lines(snapshot, feed, label):
+        kinds = (_step("map_colleges read", lambda: read_entity_kinds(key)) if key and not dry_run else None) or {}
+        for line in report_lines(snapshot, feed, label, stats=snap_stats, kinds=kinds):
             print(line)
     return done
+
+
+def read_entity_kinds(key: str) -> dict:
+    """{college_id: entity_kind} from map_colleges, to name the entities outside the headline."""
+    _, raw = sync._request("GET", "map_colleges?select=college_id,entity_kind&limit=1000", key)
+    return {int(r["college_id"]): r.get("entity_kind") or "unclassified" for r in json.loads(raw or b"[]")}

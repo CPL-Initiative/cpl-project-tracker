@@ -1904,6 +1904,11 @@ jobs:
       - name: Dash reports guard (stored reports, student rule, default credit, the chip's hold)
         if: matrix.shard == 3
         run: python3 tests/map_dash_reports_test.py
+      # #4308 (Sam, 2026-12-07): every SAV student counts at the feed's colleges (null, zero and potential
+      # included), other entities sit outside the headline, test students are logged, statewide = sum.
+      - name: Dash headline counts every student MAP has
+        if: matrix.shard == 3
+        run: python3 tests/map_dash_student_count_test.py
       # Fix 2 changes no funding figure: statewide pa, pa_u, p3, p3_u, ppa_u and pp_u against origin/main's.
       - name: Dash reports leave funding unchanged
         if: matrix.shard == 3
