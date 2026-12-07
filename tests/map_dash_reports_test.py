@@ -89,7 +89,7 @@ def sav_row(cid, sid, applied=0, eligible=0, transcribed=0, military=0, cpl_type
 
 
 SAV_ROWS = (
-    # Grossmont: three JST students with no units count; one non-JST with nothing does not.
+    # Grossmont: three JST students with no units count; one non-JST with nothing counts too (#4308).
     [sav_row(GROSS, f"G{i}", military=0, cpl_type="Military") for i in range(3)]
     + [sav_row(GROSS, "G-none")]
     # El Camino: five JST students, two rows for one of them (the view's grain), a test student out.
@@ -193,7 +193,8 @@ check("key_column=SAV_KEY_COLUMN" in open(os.path.join(ROOT, "kb/_sync_map_dash_
 snap = dash.compute_snapshot(cd_rows, sav_rows, DETAILS, LOAD_DATE)
 by = {r["college_id"]: r for r in snap}
 g, e, la, co, cu = by[GROSS], by[ELC], by[LAC], by[COAST], by[CUESTA]
-check(g["students"] == 3 and g["jst_students"] == 3, f"JST students with no units count (Grossmont): {g}")
+check(g["students"] == 4 and g["jst_students"] == 3,
+      f"JST students with no units count, and so does the non-JST student with nothing (#4308): {g}")
 check(g["applied_units"] == next(r["Units"] for r in FEED_COLLEGES if r["CollegeID"] == GROSS),
       "a college's applied units are Credit Distribution's, not a sum of students")
 check(e["students"] == 5, f"one student with two rows counts once; the test student is out: {e['students']}")
