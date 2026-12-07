@@ -12,6 +12,15 @@ const results = [];
 function check(name, cond, why) { results.push([name, !!cond, why]); }
 function txt(e) { return (e && e.textContent || "").replace(/\s+/g, " ").trim(); }
 const REAL = JSON.parse(fs.readFileSync("kb/status/commons_data.json", "utf8"));
+/* The groups as the builder makes them from this tree (S779). kb/status/commons_data.json is main's to build and a PR
+   never commits it, so the committed copy lags a change to kb/cor_routes.json until commons-data-main.yml runs (#4307
+   moved Citrus and Gavilan to cor_found while the committed file still held them in blocked). CI rebuilds the file
+   before any test reads it; this does the same for the cor_needed key, through the builder's own status(), so the
+   test checks the build against the routes whatever the committed copy reads. */
+REAL.cor_needed = JSON.parse(require("child_process").execFileSync("python3", ["-c",
+  "import json, os, sys; sys.path.insert(0, 'kb'); import _cor_still_needed as C; "
+  + "d = json.load(open('kb/status/commons_data.json')); "
+  + "print(json.dumps(C.status(os.getcwd(), d['colleges'], d['live'], today=d['written_at'][:10])))"], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }));
 const ROUTES = JSON.parse(fs.readFileSync("kb/cor_routes.json", "utf8"));
 const INTEG = JSON.parse(fs.readFileSync("kb/status/cdc_integrations.json", "utf8"));
 

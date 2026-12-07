@@ -23,7 +23,12 @@ const J = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
 /* The doubt list as it stood on 2026-12-03, with open cards, so the doubt job draws (the overlay test's fixture). */
 const FIXDIR = "tests/fixtures/commons_doubt_2026-12-03/";
 const FIX = { "kb/ccr_doubt.json": J(FIXDIR + "ccr_doubt.json"), "kb/status/commons.json": J(FIXDIR + "commons.json"),
-  "kb/status/priority_items.json": J(FIXDIR + "priority_items.json") };
+  "kb/status/priority_items.json": J(FIXDIR + "priority_items.json"),
+  /* The test's own no-subject credential (S779): the committed worklist emptied once the Exhibit common subjects
+     loaded (ba684f89), and an empty worklist makes no live read, so the nosubj overlay had nothing to fail. One
+     credential here keeps the read, its line and its job whatever the committed count reads. */
+  "kb/exhibit_subject_out/worklist.json": { schema: 1, written_at: "2026-12-03T00:00:00Z",
+    items: [{ title: "AAG Industry Recognized Training", why: "no signal", issuer: "Automotive Apprenticeship Group (AAG)", exhibits: [] }] } };
 const SCRIPTS = ["commons_progress.js", "commons_program_records.js", "commons_front.js", "commons_subjects.js", "commons.js"].map((f) => fs.readFileSync(f, "utf8"));
 const REST = "https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/";
 const ME = { email: "a@rccd.edu", access_token: "tok.en.x", refresh_token: "r" };

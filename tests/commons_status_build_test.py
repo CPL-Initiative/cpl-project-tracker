@@ -75,10 +75,24 @@ check("Programs: the card and its counts open CPL Pathways' List, the issues its
       (req["links"], [p_["open"] for p_ in req["pair"]], [i["open"] for i in req["issues"]]))
 _ex = [r for r in rows if r["key"] == "exhibit"][0]
 _ns = [i for i in _ex["issues"] if i.get("open") == "#exhibits/list/nosubj"]
+# The committed worklist read 0 once the Exhibit common subjects loaded (ba684f89), and a row drops an issue whose n is 0,
+# so the committed build holds the issue only while the count is above 0. The test's own worklist (S779) keeps the
+# routine count, its carry and its history key under test whatever the committed count reads.
+_wl_n = json.load(open(os.path.join(ROOT, "kb", "exhibit_subject_out", "worklist.json")))["no_subject"]
+check("Exhibits: on the committed worklist, the no-subject issue shows its count while above 0 and drops at 0",
+      (len(_ns) == 1 and _ns[0]["n"] == _wl_n) if _wl_n else not _ns, (_wl_n, _ns))
+_real_load = B.load_json
+B.load_json = lambda root, rel: ({"no_subject": 3, "left_exhibits": 5, "items": [{"title": "T%d" % k} for k in range(3)]}
+                                 if rel == "kb/exhibit_subject_out/worklist.json" else _real_load(root, rel))
+try:
+    _exf = B.row_exhibit(ROOT)
+finally:
+    B.load_json = _real_load
+_nsf = [i for i in _exf["issues"] if i.get("open") == "#exhibits/list/nosubj"]
 check("Exhibits: credentials with no Common SUBJ is a routine count from the subject fill's worklist (S638), so the day history carries its trend",
-      len(_ns) == 1 and isinstance(_ns[0]["n"], int) and _ns[0]["carry"] == "routine"
-      and _ns[0]["n"] == json.load(open(os.path.join(ROOT, "kb", "exhibit_subject_out", "worklist.json")))["no_subject"],
-      _ns)
+      len(_nsf) == 1 and isinstance(_nsf[0]["n"], int) and _nsf[0]["carry"] == "routine" and _nsf[0]["n"] == 3
+      and B.routine_readings([_exf]).get(B.issue_key("exhibit", _nsf[0])) == 3,
+      _nsf)
 # The exhibit universe counts the titles MAP carries with no entry yet (S662): a procedure that classifies a backlog
 # title writes it already stamped, so a universe of the reference's keys alone grew by exactly the day's stamps.
 ex_ = [r for r in rows if r.get("key") == "exhibit"][0]
