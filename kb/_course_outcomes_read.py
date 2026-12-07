@@ -1306,6 +1306,12 @@ PDF_ITEM = re.compile(r"^\s*(\d{1,2})[.)]\s+(?=\S)")
 PDF_SLO = "STUDENT LEARNING OUTCOMES"
 PDF_OBJ = "COURSE OBJECTIVES"
 PDF_SPO = "STUDENT PERFORMANCE OBJECTIVES"
+# A unit's objectives printed inline in the content table, in mixed case: "Student Performance Objectives:",
+# "Performance Objectives:", "Student Performance Objectives (SPO):" or a bare "Objectives:" mid-line (ART 10A, BOT 100,
+# POLS 1, ENVS 1). One item per unit, as the caps SPO heading gives; read only when neither caps heading printed any.
+PDF_SPO_INLINE = re.compile(r"(?:\b(?:Student\s+)?Performance\s+)?\bObjectives(?:\s*\(SPO\))?\s*:\s*")
+PDF_SPO_STOP = re.compile(r"^\s*(?:\d+(?:\.\d+)?\s+Hours?\b|Content\s*:|Homework\s*:|Out[- ]of[- ]class|"
+                          r"(?:Lab(?:oratory)?\s+)?Assignments?\s*:|(?-i:[A-Z][A-Z ,/&'()-]{6,}[A-Z):]\s*$))", re.I)
 
 
 def pdf_host(report: str | None) -> bool:
@@ -1358,6 +1364,28 @@ def pdf_items(lines: list[str]) -> tuple[str | None, list[str]]:
     return lead_text, [_ws(x) for x in items if x.strip()]
 
 
+def pdf_inline_spo(pages: list[str]) -> list[str]:
+    """Each unit's inline objectives (PDF_SPO_INLINE), from the marker to the next unit, content line or caps heading."""
+    out, cur = [], None
+    for line in "\n".join(pages).splitlines():
+        if PDF_PAGE_HEAD.match(line):
+            continue
+        m = PDF_SPO_INLINE.search(line)   # case-sensitive: the caps table header never matches
+        if m:
+            if cur is not None:
+                out.append(cur)
+            cur = line[m.end():]
+        elif cur is not None:
+            if not line.strip() or PDF_SPO_STOP.match(line):
+                out.append(cur)
+                cur = None
+            else:
+                cur = _pdf_join(cur, line)
+    if cur is not None:
+        out.append(cur)
+    return [x for x in (_ws(y) for y in out) if len(x) > 3]
+
+
 def pdf_parse(pages: list[str]) -> dict:
     """A PDF outline's SLOs and objectives, in the row fields parse_page files."""
     secs = pdf_sections(pages)
@@ -1375,6 +1403,9 @@ def pdf_parse(pages: list[str]) -> dict:
             for lines in units:
                 _, got = pdf_items(lines)
                 objectives += [_ws(" ".join(got))] if got else []
+        if not [x for x in objectives if x]:
+            objectives = pdf_inline_spo(pages)
+            obj_heading = "Student Performance Objectives" if objectives else None
     objectives = [x for x in objectives if x]
     shape = "list" if len(outcomes) > 1 else ("paragraph" if outcomes else "none")
     return {"shape": shape, "heading": "Student Learning Outcomes" if slo else None, "lead": lead,
@@ -1417,8 +1448,9 @@ def pdf_read_courses(reader, todo: list[dict], rows: list[dict], after=None) -> 
     return rows
 
 
-PDF_PARTS = ("pdf_host", "pdf_sections", "_pdf_join", "pdf_items", "pdf_parse", "pdf_read_one", "pdf_read_courses")
-PDF_PATTERNS = ("PDF_PAGE_HEAD", "PDF_CONTINUED", "PDF_HEAD", "PDF_HOURS", "PDF_ITEM", "LEAD", "LEAD_ENDS")
+PDF_PARTS = ("pdf_host", "pdf_sections", "_pdf_join", "pdf_items", "pdf_inline_spo", "pdf_parse", "pdf_read_one", "pdf_read_courses")
+PDF_PATTERNS = ("PDF_PAGE_HEAD", "PDF_CONTINUED", "PDF_HEAD", "PDF_HOURS", "PDF_ITEM", "PDF_SPO_INLINE",
+                "PDF_SPO_STOP", "LEAD", "LEAD_ENDS")
 
 
 def parser_fingerprint(host: str | None = None) -> str:

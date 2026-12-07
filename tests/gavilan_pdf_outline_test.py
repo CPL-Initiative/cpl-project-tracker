@@ -8,6 +8,7 @@ printed for ACCT_103.pdf and ENGL_1A.pdf; (3) the PDF parts join the Gavilan hos
 other host's self-recall gate moves.
 No network. Run from the repo root: python3 tests/gavilan_pdf_outline_test.py
 """
+import re
 import importlib.util
 import json
 import os
@@ -73,6 +74,18 @@ check("ENGL 1A: one objective per unit under STUDENT PERFORMANCE OBJECTIVES, the
       and engl["objectives"][0] == "To become familiar with the requirements and expectations of the course."
       and not any(x.startswith("CONTENT") or "HOURS" in x for x in engl["objectives"]), engl["objectives"][:2])
 none = R.pdf_parse(["6/15/2026 1\nCOURSE DESCRIPTION:\nAn outline with no SLO section."])
+bot = R.pdf_parse(pages("BOT_100"))
+check("BOT 100: inline mixed-case 'Student Performance Objectives:' read one item per unit (6 units)",
+      len(bot["outcomes"]) == 4 and len(bot["objectives"]) == 6 and bot["objectives"][0].startswith("Explain the elements")
+      and bot["objectives_heading"] == "Student Performance Objectives", bot["objectives"][:1])
+pols = R.pdf_parse(pages("POLS_1"))
+check("POLS 1: 'Performance Objectives:' with no 'Student' is read, one per unit",
+      len(pols["objectives"]) == 15 and pols["objectives"][0].startswith("(1) Critically examine"), len(pols["objectives"]))
+art = R.pdf_parse(pages("ART_10A"))
+check("ART 10A: a bare mid-line 'Objectives:' runs on until the next unit's hours line, never cut at a lowercase line",
+      len(art["objectives"]) == 8 and all(len(x) > 100 for x in art["objectives"]), [x[:40] for x in art["objectives"]])
+check("no inline item swallows the next unit's hours line or the caps table header",
+      not any(re.search(r"\b\d+ Hours\b", x) or "STUDENT PERFORMANCE" in x for x in bot["objectives"] + pols["objectives"] + art["objectives"]))
 check("a PDF with no SLO or objectives heading files none", none["shape"] == "none" and not none["objectives"], none)
 
 # 3. the fingerprint
