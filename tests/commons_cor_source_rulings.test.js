@@ -176,12 +176,12 @@ const PIN22 = [["Santa Rosa Junior College", "santa_rosa_junior"], ["Santa Barba
   const S22 = samOf(doc);
   check("(D1) ⭐ cor is under COBI is working on, not on Sam's list", it && it.list === "cobi" && it.list_n === null && !S22.some((x) => x.id === "cor"), it && [it.list, it.list_n]);
   check("(D1) ⭐ Sam's list is every other job, numbered 1..M (13 on the Dec 6 files)", S22.length === doc.items.length - 1 && S22.every((x, i) => x.list_n === i + 1), S22.map((x) => x.id).join());
-  check("(D1) ⭐ the first Sam job's prompt reads job 1 of M, M Sam's count", S22[0] && S22[0].prompt.indexOf("job 1 of " + S22.length + " on CPL Commons") > 0, S22[0] && S22[0].prompt.split("\n")[0]);
+  check("(D1) ⭐ the first Sam job's prompt reads job 1 of M, M Sam's count", S22[0] && S22[0].prompt.indexOf("job 1 of " + S22.length + " (" + S22[0].id + ") on CPL Commons") > 0, S22[0] && S22[0].prompt.split("\n")[0]);
   check("(D1) the first Sam job is stuck when stuck is open", !doc.items.some((x) => x.id === "stuck") || S22[0].id === "stuck", S22[0] && S22[0].id);
   const d2 = await B.build({ files: files1, now: "2026-12-06T00:00:00Z", head: "0".repeat(40) }), S2 = samOf(d2), c2s = corOf(d2);
   const firstCollect = S2.findIndex((x) => !x.wave);
   check("(D2) ⭐ one unruled college keeps cor on Sam's list, first in Collect order", c2s && c2s.list === "sam" && S2[firstCollect] && S2[firstCollect].id === "cor", S2.map((x) => x.id).join());
-  check("(D2) ⭐ its prompt counts it in of", c2s && c2s.prompt.indexOf("job " + c2s.list_n + " of " + S2.length + " on CPL Commons") > 0 && S2.length === d2.items.length, c2s && c2s.prompt.split("\n")[0]);
+  check("(D2) ⭐ its prompt counts it in of", c2s && c2s.prompt.indexOf("job " + c2s.list_n + " of " + S2.length + " (cor) on CPL Commons") > 0 && S2.length === d2.items.length, c2s && c2s.prompt.split("\n")[0]);
   check("(D2) the job awaits Sam, so no sweep prompt", c2s && c2s.needs_sam.awaiting === true && c2s.sweep_prompt === null);
   const c3 = corOf(await B.build({ files: files2, now: "2026-12-06T00:00:00Z", head: "0".repeat(40) }));
   check("(D3) ⭐ X 0 with one you'll ask keeps cor on Sam's list", c3 && c3.list === "sam" && /0 await your ruling, 2 you ruled COBI keeps hunting, 1 you'll ask/.test(c3.metric), c3 && [c3.list, c3.metric]);
