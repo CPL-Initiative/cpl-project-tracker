@@ -12,15 +12,15 @@
 },
 "credential_reference":{
 "path":"credential_reference_data.js",
-"sha256":"1940904d2a14ccc55a54a648a7130bd9a40d7fcdd0cd2532b116858fed17a554"
+"sha256":"4d2398b61385abdd6351fd05d3fc7b952392fc8723eacd7dd8adf902dc7f8f57"
 },
 "curation":{
 "path":"kb/coci_curation.json",
-"sha256":"2f338a728461513a07778654872d64ff59a7aadfb905d3f4abfedc098cb0385d"
+"sha256":"fac3bc586958a4052cf2e4daff2ee5ca672967df207ecfb0bd233078c445663e"
 },
 "list_members":{
 "path":"unified_courses_members.js",
-"sha256":"b33236ab81579878b16fb3b1b22df0d48c1c5c5e4aae8696e5006e3273cac404"
+"sha256":"798608d87462bc049e3a4cb7dc17741306b241091842386f46622a1a75b1f356"
 },
 "memberships":{
 "path":"kb/coci_minted_memberships.json",
@@ -84387,135 +84387,6 @@
 "never_had_a_course":false,
 "one_course_card":true
 },
-"WEXP M1091":{
-"former_courses":[
-[
-"Cerritos College",
-"CCC000404818",
-[
-"BUSI M1091"
-]
-],
-[
-"Cerritos College",
-"CCC000425181",
-[
-"BUSI M1091"
-]
-]
-],
-"never_had_a_course":false
-},
-"WEXP M10DR":{
-"former_courses":[
-[
-"Cerritos College",
-"CCC000426001",
-[
-"REAL M10DR"
-]
-]
-],
-"never_had_a_course":false,
-"one_course_card":true
-},
-"WEXP M10DS":{
-"former_courses":[
-[
-"Cerritos College",
-"CCC000396097",
-[
-"REAL M10DS"
-]
-]
-],
-"never_had_a_course":false,
-"one_course_card":true
-},
-"WEXP M10FR":{
-"former_courses":[
-[
-"El Camino College",
-"CCC000392582",
-[
-"ELET M10FR"
-]
-]
-],
-"never_had_a_course":false,
-"one_course_card":true
-},
-"WEXP M10QJ":{
-"former_courses":[
-[
-"Saddleback College",
-"CCC000407119",
-[
-"BUSI M10QJ"
-]
-]
-],
-"never_had_a_course":false,
-"one_course_card":true
-},
-"WEXP M10RN":{
-"former_courses":[
-[
-"Sacramento City College",
-"CCC000137690",
-[
-"THTR M10RN"
-]
-]
-],
-"never_had_a_course":false,
-"one_course_card":true
-},
-"WEXP M10TB":{
-"former_courses":[
-[
-"College of the Desert",
-"CCC000643799",
-[
-"CDEV M10TB"
-]
-]
-],
-"never_had_a_course":false,
-"one_course_card":true
-},
-"WEXP M11PO":{
-"former_courses":[
-[
-"Grossmont College",
-"CCC000144033",
-[
-"ITIS M11PO"
-]
-]
-],
-"never_had_a_course":false,
-"one_course_card":true
-},
-"WEXP M1320":{
-"former_courses":[
-[
-"City College of San Francisco",
-"CCC000355437",
-[
-"FIRE M1320"
-]
-],
-[
-"City College of San Francisco",
-"CCC000368765",
-[
-"FIRE M1320"
-]
-]
-],
-"never_had_a_course":false
-},
 "WMST M1069":{
 "former_courses":[
 [
@@ -84627,7 +84498,7 @@
 "never_had_a_course":false
 }
 },
-"count":3459,
+"count":3450,
 "never_had_a_course":4,
-"one_course_cards":2342
+"one_course_cards":2335
 }

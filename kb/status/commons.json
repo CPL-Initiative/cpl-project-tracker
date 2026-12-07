@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-07T21:49:32Z",
+ "written_at": "2026-12-07T22:12:37Z",
  "rows": [
   {
    "key": "requirements",
@@ -91,8 +91,8 @@
    "pair": [
     {
      "n": 3306,
-     "of": 6350,
-     "words": "titles carry a review stamp, counting 14 titles MAP carries with no entry yet; 2,868 credentials, 2,520 of 3,274 records stamped",
+     "of": 6357,
+     "words": "titles carry a review stamp, counting 21 titles MAP carries with no entry yet; 2,868 credentials, 2,520 of 3,274 records stamped",
      "open": "#exhibits/list"
     }
    ],
@@ -143,12 +143,12 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2026-12-07T14:30:03Z",
+    "at": "2026-12-07T22:02:08Z",
     "every_hours": 24
    },
    "facts": {
     "titles": 6336,
-    "backlog": 14,
+    "backlog": 21,
     "stamped": 3306,
     "person": 1582,
     "cohort": 1724,
@@ -157,9 +157,9 @@
     "records": 3274,
     "records_stamped": 2520,
     "saved_at": "2026-12-05T16:40:46Z",
-    "fold_at": "2026-12-07T14:30:03Z",
-    "map_titles": 5534,
-    "unclassified": 14,
+    "fold_at": "2026-12-07T22:02:08Z",
+    "map_titles": 5541,
+    "unclassified": 21,
     "left_map": 816,
     "below_80": 1117,
     "below_60": 235,
@@ -201,9 +201,9 @@
    "status_file": "kb/status/course.json",
    "pair": [
     {
-     "n": 4015,
-     "of": 15871,
-     "words": "cards the auditor scores 0.85 or better; 9,673 at needs review, 2,183 at needs repair, 0 not ready",
+     "n": 4016,
+     "of": 15873,
+     "words": "cards the auditor scores 0.85 or better; 9,672 at needs review, 2,185 at needs repair, 0 not ready",
      "open": "#coci-lookup/courses"
     }
    ],
@@ -247,27 +247,27 @@
      "words": "Re-mints follow the playbook, one cron window each"
     },
     {
-     "n": 3966,
-     "words": "cards kept for the record and left out of these counts: 2,816 merged, 7 retired, 1,118 inactive, 25 not applicable",
+     "n": 3968,
+     "words": "cards kept for the record and left out of these counts: 2,816 merged, 7 retired, 1,118 inactive, 27 not applicable",
      "open": "#coci-lookup/courses"
     }
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-12-07T14:36:59+00:00",
+    "at": "2026-12-07T22:09:34+00:00",
     "every_hours": 24
    },
    "facts": {
-    "total": 15871,
-    "ready": 4015,
-    "needs_review": 9673,
-    "needs_repair": 2183,
+    "total": 15873,
+    "ready": 4016,
+    "needs_review": 9672,
+    "needs_repair": 2185,
     "not_ready": 0,
     "cap": 0.79,
     "kept_not_counted": {
      "merged": 2816,
      "inactive": 1118,
-     "not_applicable": 25,
+     "not_applicable": 27,
      "retired": 7
     },
     "confirmed": 296,
@@ -346,7 +346,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-07T20:18:35Z",
+    "at": "2026-12-04T06:33:26Z",
     "every_hours": null
    },
    "facts": {
@@ -472,7 +472,7 @@
    ],
    "machine": {
     "what": "the daily sync of the picks and the daily scan",
-    "at": "2026-12-07T14:29:59Z",
+    "at": "2026-12-07T22:02:04Z",
     "every_hours": 24
    },
    "facts": {
@@ -1162,7 +1162,7 @@
   "eleven": 40,
   "max": 32,
   "lines": 4228,
-  "at": "2026-12-07T14:31:23+00:00",
+  "at": "2026-12-07T22:03:34+00:00",
   "source": "credential_reference_data.js"
  },
  "membership": {

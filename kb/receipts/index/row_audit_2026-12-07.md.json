@@ -2,19 +2,24 @@
  "name": "row_audit_2026-12-07.md",
  "kind": "row_audit",
  "bucket": "cpl-receipts",
- "object": "row_audit/35eb2253eb0d/row_audit_2026-12-07.md",
+ "object": "row_audit/63f78f434f61/row_audit_2026-12-07.md",
  "build": null,
  "built": "2026-12-07",
  "bytes": 7120440,
- "sha256": "35eb2253eb0d7bcfb2153fb254319a80ee5798c1a46ba6704291351119da5dda",
+ "sha256": "63f78f434f61f9cfcded3a97316a7a2188f40028ba412e878620ad61106b6876",
  "rows": 124665,
- "stored_at": "2026-12-07T14:37:12Z",
- "run": "47839433031",
+ "stored_at": "2026-12-07T22:09:48Z",
+ "run": "47927444134",
  "supersedes": [
+  {
+   "object": "row_audit/35eb2253eb0d/row_audit_2026-12-07.md",
+   "sha256": "35eb2253eb0d7bcfb2153fb254319a80ee5798c1a46ba6704291351119da5dda",
+   "seen_in": "index"
+  },
   {
    "object": "row_audit/row_audit_2026-12-07.md",
    "sha256": "e5c5feeb43f24216e464da4024420effdf214e0380c5d46e34c11451103114c8",
-   "seen_in": "index"
+   "seen_in": "bucket"
   }
  ]
 }

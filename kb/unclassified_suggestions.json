@@ -1,8 +1,19 @@
 {
  "_about": "Identity-anchored title suggestions for the CER unclassified-triage worklist (kb/_suggest_unclassified.py). Precedence per skill Rule 5c: CCN > C-ID > (M-ID once stable) > modal local course title; plus CareerOneStop authority matches when the registry is synced. One-click FILL chips — the curator always confirms; never auto-applied. `aligned` names each title's aligned course: the course its exhibit's credit recommendation names, as CCN > C-ID > M-ID > the college's course title (Sam, 2026-10-30); exam brands keep their names.",
- "_generated_at": "2026-12-06T06:23:38Z",
- "count": 0,
- "suggestions": {},
+ "_generated_at": "2026-12-07T22:10:18Z",
+ "count": 1,
+ "suggestions": {
+  "ESOL 570 Accelerated Academic English for Nonnative Speakers III (Non-credit version for ESOL 70)": [
+   {
+    "kind": "course",
+    "title": "Accelerated Academic English for Nonnative Speakers III",
+    "code": "ESOL 570",
+    "share": 1.0,
+    "colleges": 1,
+    "scoped": true
+   }
+  ]
+ },
  "aligned": {
   "Adult Nursing Laboratory Military CPL": {
    "kind": "course",
@@ -10,6 +21,41 @@
    "title": "Adult Nursing Laboratory",
    "code": "ADN 221L",
    "college": "Southwestern College"
+  },
+  "Foundations of Photography": {
+   "kind": "mid",
+   "id": "PHOT M1079",
+   "title": "Foundations of Photography",
+   "code": "AP 1A",
+   "college": "Cabrillo College"
+  },
+  "Introduction to Digital Photography": {
+   "kind": "mid",
+   "id": "ARTS M1351",
+   "title": "Introduction to Digital Photography",
+   "code": "AP 6",
+   "college": "Cabrillo College"
+  },
+  "Black and White Photography I": {
+   "kind": "mid",
+   "id": "PHOT M1208",
+   "title": "Black and White Photography 1",
+   "code": "AP 9A",
+   "college": "Cabrillo College"
+  },
+  "Black and White Photography II": {
+   "kind": "mid",
+   "id": "ARTS M1210",
+   "title": "Intermediate Black and White Photography",
+   "code": "AP 9B",
+   "college": "Cabrillo College"
+  },
+  "Lighting for Photography": {
+   "kind": "mid",
+   "id": "PHOT M9012",
+   "title": "Lighting for Photography",
+   "code": "AP 47",
+   "college": "Cabrillo College"
   },
   "Linux Operating System and Apache Web Server - CompTIA": {
    "kind": "mid",

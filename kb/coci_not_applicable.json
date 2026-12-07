@@ -27,11 +27,11 @@
 },
 "curation":{
 "path":"kb/coci_curation.json",
-"sha256":"2f338a728461513a07778654872d64ff59a7aadfb905d3f4abfedc098cb0385d"
+"sha256":"fac3bc586958a4052cf2e4daff2ee5ca672967df207ecfb0bd233078c445663e"
 },
 "list_members":{
 "path":"unified_courses_members.js",
-"sha256":"b33236ab81579878b16fb3b1b22df0d48c1c5c5e4aae8696e5006e3273cac404"
+"sha256":"798608d87462bc049e3a4cb7dc17741306b241091842386f46622a1a75b1f356"
 },
 "one_course_cards":{
 "path":"kb/coci_minted_singletons.json",
@@ -1092,6 +1092,13 @@
 "GEN WORK EXP. (PAR)"
 ]
 },
+"WEXP M1091":{
+"courses":2,
+"kind":"internship",
+"titles":[
+"Work Exp/Bus Adm"
+]
+},
 "WEXP M10AN":{
 "courses":1,
 "kind":"internship",
@@ -1113,6 +1120,34 @@
 "Work Exp in (Subject)"
 ]
 },
+"WEXP M10QJ":{
+"courses":1,
+"kind":"internship",
+"titles":[
+"CO-OP-ED - Business"
+]
+},
+"WEXP M10RN":{
+"courses":1,
+"kind":"internship",
+"titles":[
+"Work Exp in Theatre Arts"
+]
+},
+"WEXP M11PO":{
+"courses":1,
+"kind":"internship",
+"titles":[
+"DIRECTED WORK EXP IN CSIS"
+]
+},
+"WEXP M1320":{
+"courses":2,
+"kind":"internship",
+"titles":[
+"Fire Protection Work Exp"
+]
+},
 "WEXP M9001":{
 "courses":2,
 "kind":"internship",
@@ -1122,11 +1157,11 @@
 }
 },
 "counts":{
-"cards":151,
+"cards":156,
 "cards_by_kind":{
 "code_only":86,
 "independent":58,
-"internship":6,
+"internship":11,
 "placeholder":1
 },
 "courses":6282,

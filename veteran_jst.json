@@ -1,11 +1,11 @@
 {
-  "scraped_at": "2026-12-07T14:18:51.011912+00:00",
+  "scraped_at": "2026-12-07T22:01:15.790860+00:00",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "star_threshold": 0.75,
   "statewide": {
     "vets": 34565,
-    "jst": 33271,
+    "jst": 33323,
     "star_colleges": 78
   },
   "computed_star_colleges": 78,
@@ -52,7 +52,7 @@
     },
     "Bakersfield College": {
       "vets": 431,
-      "jst": 614,
+      "jst": 616,
       "star": true
     },
     "Norco College": {
@@ -87,7 +87,7 @@
     },
     "Riverside City College": {
       "vets": 1508,
-      "jst": 925,
+      "jst": 933,
       "star": false
     },
     "El Camino College": {
@@ -115,20 +115,20 @@
       "jst": 733,
       "star": true
     },
+    "Saddleback College": {
+      "vets": 807,
+      "jst": 486,
+      "star": false
+    },
     "San Bernardino Valley College": {
       "vets": 1078,
-      "jst": 215,
+      "jst": 214,
       "star": false
     },
     "College of the Desert": {
       "vets": 264,
       "jst": 442,
       "star": true
-    },
-    "Saddleback College": {
-      "vets": 807,
-      "jst": 432,
-      "star": false
     },
     "Modesto Junior College": {
       "vets": 223,
@@ -140,14 +140,14 @@
       "jst": 398,
       "star": true
     },
-    "Mt. San Jacinto College": {
-      "vets": 639,
-      "jst": 537,
-      "star": true
-    },
     "Barstow Community College": {
       "vets": 103,
       "jst": 155,
+      "star": true
+    },
+    "Mt. San Jacinto College": {
+      "vets": 639,
+      "jst": 531,
       "star": true
     },
     "Cypress College": {
@@ -167,7 +167,7 @@
     },
     "Irvine Valley College": {
       "vets": 247,
-      "jst": 212,
+      "jst": 220,
       "star": true
     },
     "Sierra College": {
@@ -222,7 +222,7 @@
     },
     "Cerro Coso Community College": {
       "vets": 158,
-      "jst": 193,
+      "jst": 186,
       "star": true
     },
     "Fullerton College": {
@@ -277,7 +277,7 @@
     },
     "Lemoore College": {
       "vets": 76,
-      "jst": 41,
+      "jst": 45,
       "star": false
     },
     "Las Positas College": {
@@ -297,7 +297,7 @@
     },
     "San Jose City College": {
       "vets": 153,
-      "jst": 125,
+      "jst": 119,
       "star": true
     },
     "Cerritos College": {
@@ -375,11 +375,6 @@
       "jst": 105,
       "star": true
     },
-    "Columbia College": {
-      "vets": 43,
-      "jst": 41,
-      "star": true
-    },
     "Berkeley City College": {
       "vets": 29,
       "jst": 52,
@@ -399,6 +394,11 @@
       "vets": 428,
       "jst": 146,
       "star": false
+    },
+    "Columbia College": {
+      "vets": 43,
+      "jst": 37,
+      "star": true
     },
     "College of the Redwoods": {
       "vets": 108,
@@ -485,6 +485,11 @@
       "jst": 17,
       "star": false
     },
+    "Yuba College": {
+      "vets": 78,
+      "jst": 55,
+      "star": false
+    },
     "MiraCosta College": {
       "vets": 725,
       "jst": 3,
@@ -528,11 +533,6 @@
     "Gavilan College": {
       "vets": 269,
       "jst": 61,
-      "star": false
-    },
-    "Yuba College": {
-      "vets": 78,
-      "jst": 55,
       "star": false
     },
     "College of the Siskiyous": {
