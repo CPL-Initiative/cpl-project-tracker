@@ -56,13 +56,13 @@
    ],
    "why_none": null,
    "match": "file_name",
-   "coci_title": null,
+   "coci_title": "Indigenous Peoples of California",
    "filed_as": "HIST 121"
   },
   {
    "code": "BIOL 128H",
    "title": "Honors History of Science",
-   "control_number": null,
+   "control_number": "CCC000564644",
    "report": "https://www.msjc.edu/catalog/documents/cor/biol/BIOL-128_128H_%20eff2026-27.pdf",
    "status": 200,
    "shape": "list",
@@ -106,13 +106,13 @@
    ],
    "why_none": null,
    "match": "file_name",
-   "coci_title": null,
+   "coci_title": "Honors History of Science",
    "filed_as": "HIST 128H"
   },
   {
    "code": "CHEM 113H",
    "title": "Organic Chemistry II",
-   "control_number": null,
+   "control_number": "CCC000610098",
    "report": "https://www.msjc.edu/catalog/documents/cor/chem/CHEM-113_CHEM-113H%20-%20eff2026-27.pdf",
    "status": 200,
    "shape": "list",
@@ -163,7 +163,7 @@
    ],
    "why_none": null,
    "match": "file_name",
-   "coci_title": null,
+   "coci_title": "Honors Organic Chemistry II",
    "filed_as": "CHEM 113"
   },
   {
@@ -208,7 +208,7 @@
    ],
    "why_none": null,
    "match": "file_name",
-   "coci_title": null,
+   "coci_title": "Oral Interpretation of Literature",
    "filed_as": "THA 113"
   },
   {
@@ -251,13 +251,13 @@
    ],
    "why_none": null,
    "match": "file_name",
-   "coci_title": null,
+   "coci_title": "History and Appreciation of Dance",
    "filed_as": "HIST 151"
   },
   {
    "code": "DAN 108",
    "title": "Improvisation for Dance and Theater",
-   "control_number": null,
+   "control_number": "CCC000600605",
    "report": "https://www.msjc.edu/catalog/documents/cor/dan/DAN-108%20-%20eff2025-26.pdf",
    "status": 200,
    "shape": "list",
@@ -294,13 +294,13 @@
    ],
    "why_none": null,
    "match": "file_name",
-   "coci_title": null,
+   "coci_title": "Improvisation for Dance and Theater",
    "filed_as": "THA 108"
   },
   {
    "code": "ED 132H",
    "title": "Honors Adolescent Literature",
-   "control_number": null,
+   "control_number": "CCC000456202",
    "report": "https://www.msjc.edu/catalog/documents/cor/ed/ED-132_132H%20-%20eff2025-26.pdf",
    "status": 200,
    "shape": "list",
@@ -344,7 +344,7 @@
    ],
    "why_none": null,
    "match": "file_name",
-   "coci_title": null,
+   "coci_title": "Honors Adolescent Literature",
    "filed_as": "LIT 132H"
   },
   {
@@ -389,13 +389,13 @@
    ],
    "why_none": null,
    "match": "file_name",
-   "coci_title": null,
+   "coci_title": "Honors Black History in the American Context",
    "filed_as": "HIST 160H"
   },
   {
    "code": "ETHS 240H",
    "title": "Honors American Indian Literature",
-   "control_number": null,
+   "control_number": "CCC000628404",
    "report": "https://www.msjc.edu/catalog/documents/cor/eths/ETHS-240_240H%20-%20eff2022-23.pdf",
    "status": 200,
    "shape": "list",
@@ -442,13 +442,13 @@
    ],
    "why_none": null,
    "match": "file_name",
-   "coci_title": null,
+   "coci_title": "Honors American Indian Literature",
    "filed_as": "LIT 240H"
   },
   {
    "code": "ETHS 275H",
    "title": "Honors Latinx/Chicanx Literature",
-   "control_number": null,
+   "control_number": "CCC000624936",
    "report": "https://www.msjc.edu/catalog/documents/cor/eths/ETHS-275_275H%20-%20eff2025-26.pdf",
    "status": 200,
    "shape": "list",
@@ -491,13 +491,13 @@
    ],
    "why_none": null,
    "match": "file_name",
-   "coci_title": null,
+   "coci_title": "Honors Latinx/Chicanx Literature",
    "filed_as": "LIT 275H"
   },
   {
    "code": "ETHS 280H",
    "title": "Honors Ethnic American Literature",
-   "control_number": null,
+   "control_number": "CCC000624938",
    "report": "https://www.msjc.edu/catalog/documents/cor/eths/ETHS-280_280H%20-%20eff2026-27.pdf",
    "status": 200,
    "shape": "list",
@@ -543,13 +543,13 @@
    ],
    "why_none": null,
    "match": "file_name",
-   "coci_title": null,
+   "coci_title": "Honors Ethnic American Literature",
    "filed_as": "LIT 280H"
   },
   {
    "code": "HIST 128",
    "title": "History of Science",
-   "control_number": null,
+   "control_number": "CCC000561992",
    "report": "https://www.msjc.edu/catalog/documents/cor/hist/HIST-128_HIST-128H%20-%20eff2026-27.pdf",
    "status": 200,
    "shape": "list",
@@ -588,13 +588,13 @@
    ],
    "why_none": null,
    "match": "file_name",
-   "coci_title": null,
+   "coci_title": "History of Science",
    "filed_as": "BIOL 128"
   },
   {
    "code": "HIST 136",
    "title": "Cultural History of American Motion Pictures",
-   "control_number": null,
+   "control_number": "CCC000105046",
    "report": "https://www.msjc.edu/catalog/documents/cor/hist/HIST-136%20-%20eff2026-27.pdf",
    "status": 200,
    "shape": "list",
@@ -630,7 +630,7 @@
    ],
    "why_none": null,
    "match": "file_name",
-   "coci_title": null,
+   "coci_title": "Cultural History of American Motion Pictures",
    "filed_as": "THA 136"
   },
   {
@@ -671,7 +671,7 @@
    ],
    "why_none": null,
    "match": "file_name",
-   "coci_title": null,
+   "coci_title": "Black History in the American Context",
    "filed_as": "ETHS 160"
   },
   {
@@ -714,13 +714,13 @@
    ],
    "why_none": null,
    "match": "file_name",
-   "coci_title": null,
+   "coci_title": "Introduction to Mass Communication",
    "filed_as": "COMM 111"
   },
   {
    "code": "JOUR 150",
    "title": "Public Relations",
-   "control_number": null,
+   "control_number": "CCC000649040",
    "report": "https://www.msjc.edu/catalog/documents/cor/jour/JOUR-150%20-%20eff2025-26.pdf",
    "status": 200,
    "shape": "list",
@@ -758,13 +758,13 @@
    ],
    "why_none": null,
    "match": "file_name",
-   "coci_title": null,
+   "coci_title": "Public Relations",
    "filed_as": "COMM 150"
   },
   {
    "code": "LIT 132",
    "title": "Adolescent Literature",
-   "control_number": null,
+   "control_number": "CCC000600761",
    "report": "https://www.msjc.edu/catalog/documents/cor/lit/LIT-132_132H%20-%20eff2025-26.pdf",
    "status": 200,
    "shape": "list",
@@ -800,13 +800,13 @@
    ],
    "why_none": null,
    "match": "file_name",
-   "coci_title": null,
+   "coci_title": "Adolescent Literature",
    "filed_as": "ED 132"
   },
   {
    "code": "LIT 240",
    "title": "American Indian Literature (formerly ENGL-240)",
-   "control_number": null,
+   "control_number": "CCC000600828",
    "report": "https://www.msjc.edu/catalog/documents/cor/lit/LIT-240_240H%20-%20eff2022-23.pdf",
    "status": 200,
    "shape": "list",
@@ -847,13 +847,13 @@
    ],
    "why_none": null,
    "match": "file_name",
-   "coci_title": null,
+   "coci_title": "American Indian Literature (formerly ENGL-240)",
    "filed_as": "ETHS 240"
   },
   {
    "code": "LIT 275",
    "title": "Latinx/Chicanx Literature",
-   "control_number": null,
+   "control_number": "CCC000600213",
    "report": "https://www.msjc.edu/catalog/documents/cor/lit/LIT-275_275H%20-%20eff2025-26.pdf",
    "status": 200,
    "shape": "list",
@@ -890,13 +890,13 @@
    ],
    "why_none": null,
    "match": "file_name",
-   "coci_title": null,
+   "coci_title": "Latinx/Chicanx Literature",
    "filed_as": "ETHS 275"
   },
   {
    "code": "LIT 280",
    "title": "Ethnic American Literature",
-   "control_number": null,
+   "control_number": "CCC000600832",
    "report": "https://www.msjc.edu/catalog/documents/cor/lit/LIT-280_280H_eff2026-27.pdf",
    "status": 200,
    "shape": "list",
@@ -937,7 +937,7 @@
    ],
    "why_none": null,
    "match": "file_name",
-   "coci_title": null,
+   "coci_title": "Ethnic American Literature",
    "filed_as": "ETHS 280"
   },
   {
@@ -979,13 +979,13 @@
    ],
    "why_none": null,
    "match": "file_name",
-   "coci_title": null,
+   "coci_title": "Organizational Behavior (formerly MGT-108)",
    "filed_as": "ENGR 505"
   },
   {
    "code": "PSYC 105",
    "title": "Social Psychology",
-   "control_number": null,
+   "control_number": "CCC000223179",
    "report": "https://www.msjc.edu/catalog/documents/cor/psyc/PSYC-105_105H%20-%20eff2024-25.pdf",
    "status": 200,
    "shape": "list",
@@ -1018,13 +1018,13 @@
    ],
    "why_none": null,
    "match": "file_name",
-   "coci_title": null,
+   "coci_title": "Social Psychology",
    "filed_as": "SOCI 105"
   },
   {
    "code": "PSYC 105H",
    "title": "Honors Social Psychology",
-   "control_number": null,
+   "control_number": "CCC000518701",
    "report": "https://www.msjc.edu/catalog/documents/cor/psyc/PSYC-105_105H%20-%20eff2024-25.pdf",
    "status": 200,
    "shape": "list",
@@ -1061,7 +1061,7 @@
    ],
    "why_none": null,
    "match": "file_name",
-   "coci_title": null,
+   "coci_title": "Honors Social Psychology",
    "filed_as": "SOCI 105H"
   },
   {
@@ -1107,7 +1107,7 @@
    ],
    "why_none": null,
    "match": "file_name",
-   "coci_title": null,
+   "coci_title": "Statistics for Behavioral Sciences",
    "filed_as": "SOCI 121"
   },
   {
@@ -1150,9 +1150,10 @@
    ],
    "why_none": null,
    "match": "file_name",
-   "coci_title": null,
+   "coci_title": "Gender and Social Interaction",
    "filed_as": "PSYC 112"
   }
  ],
- "report_note": "Each row repeats a row of read 20261205122401 under the course code its outline file is named for. Mt. San Jacinto cross-lists these courses; the wave filed each outline under the cross-listed partner alone."
+ "report_note": "Each row repeats a row of read 20261205122401 under the course code its outline file is named for. Mt. San Jacinto cross-lists these courses; the wave filed each outline under the cross-listed partner alone.",
+ "control_number_note": "Each row's control_number and coci_title are the course's own state record (coci_program_courses, read live 2026-12-07T10:46Z), filled in after the load; course_outcomes holds neither column, so the loaded rows are unchanged. CHEM 113H loaded with its source row's title (Organic Chemistry II) and that row's control_number_absent flag; its own record is CCC000610098, Honors Organic Chemistry II."
 }
