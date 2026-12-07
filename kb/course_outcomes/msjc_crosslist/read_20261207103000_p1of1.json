@@ -1,0 +1,1158 @@
+{
+ "run": "20261207103000",
+ "part": 1,
+ "of": 1,
+ "slugs": "mt_san_jacinto",
+ "complete": true,
+ "system": "pdf",
+ "source_kind": "course_outline",
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "host": "https://www.msjc.edu/catalog/Course-Outlines-of-Record.html",
+ "wanted": 25,
+ "slice": 25,
+ "at": "2026-12-07T10:30:00Z",
+ "read_by": "tracker:s776n (derived from read 20261205122401; no page loaded)",
+ "rows": [
+  {
+   "code": "ANTH 121",
+   "title": "Indigenous Peoples of California",
+   "control_number": "CCC000306780",
+   "report": "https://www.msjc.edu/catalog/documents/cor/anth/ANTH-121%20-%20eff2023-24.pdf",
+   "status": 200,
+   "shape": "list",
+   "heading": "Course Learning Outcomes",
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [
+    "Students will analyze the vast and complex ramifications of the various invasions & occupations of Alta California upon the societies of Indigenous Peoples of California, including impacts of disease and genocide, as well as social, economic, and environmental impacts.",
+    "Students will describe the relationships between current issues facing Indigenous Peoples of California and the events of the historic period.",
+    "Students will be able to describe the diversity of Native Californian cultures and societies, as well as a history of resistance, resilience, and cultural and linguistic revitalization."
+   ],
+   "fingerprint": "df3d6139c02466c2a3c99c930f03a845",
+   "objectives": [
+    "Appreciate the vast and encyclopedic traditional knowledge of Indigenous Peoples of California through their ecological and cultural adaptations in various environments, from precontact to the present day;",
+    "Evaluate the impact of historical trauma upon Indigenous Peoples of California arising from settler colonialism, introduced diseases, land loss, and genocide in historic periods including the Spanish mission system, the Gold Rush, reservations, and boarding schools;",
+    "Analyze and articulate concepts such as race and racism, racialization, ethnicity, equity, ethno-centrism, eurocentrism, white supremacy, self-determination, liberation, decolonization, sovereignty, imperialism, settler colonialism, and anti-racism as analyzed in Native American Studies;",
+    "Apply theory and knowledge produced by Native American communities to describe the critical events, histories, cultures, intellectual traditions, contributions, lived experiences, and social struggles of Native Americans with a particular emphasis on agency and group-affirmation;",
+    "Synthesize information from historic records and ethnographic or archaeological research to evaluate interactions between Indigenous Peoples of California and the Spanish missions of California;",
+    "Synthesize information from historic records and Native perspectives and histories to evaluate resistance by Indigenous Peoples of California, including resistance and resurgence in the present day;",
+    "Critically analyze the intersection of race and racism as they relate to class, gender, sexuality, religion, spirituality, national origin, immigration status, ability, tribal citizenship, sovereignty, language, and/or age in Native American communities;",
+    "Compare and contrast the cultural frameworks of California's diverse first societies using anthropological concepts and principles;",
+    "Apply theory and knowledge produced by Indigenous people or Indigenous Peoples of California to evaluate the impact of cultural and linguistic revitalization, religious freedom, sovereignty, and land repatriation upon Native Californian communities;",
+    "Explain and assess how struggle, resistance, racial and social justice, solidarity, and liberation, as experienced, enacted, and studied by Native Americans, are relevant to current and structural issues such as communal, national, international, and transnational politics as, for example, in immigration, reparations, settler-colonialism, multiculturalism, language policies."
+   ],
+   "objectives_heading": "Learning Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "2cb58883a727c6970be4e6ced7c2f0f0",
+   "named_by": [
+    "mt_san_jacinto"
+   ],
+   "confidence": 95,
+   "flags": [
+    "cross_listed_file_code"
+   ],
+   "why_none": null,
+   "match": "file_name",
+   "coci_title": null,
+   "filed_as": "HIST 121"
+  },
+  {
+   "code": "BIOL 128H",
+   "title": "Honors History of Science",
+   "control_number": null,
+   "report": "https://www.msjc.edu/catalog/documents/cor/biol/BIOL-128_128H_%20eff2026-27.pdf",
+   "status": 200,
+   "shape": "list",
+   "heading": "Course Learning Outcomes",
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [
+    "Students will be able to describe how different societies define and practice science.",
+    "Students will be able to identify key innovations in the history of science and their impact on society and culture.",
+    "Students will be able to analyze the philosophical and ethical ramifications of the uses of science.",
+    "Students will be able to identify, develop, and defend a thesis as it relates to the evolution of scientific thought.",
+    "Students will analyze and assess a variety of sources as they relate to the history of science."
+   ],
+   "fingerprint": "73a72aac15c16da869b76027c36d099f",
+   "objectives": [
+    "Develop a definition of science.",
+    "Compare major scientific innovations and the evolving relationship between science and technology in different time periods and regions in the history of science.",
+    "Compare the many origins of science in diverse cultures, areas, and eras.",
+    "Assess what roles practitioners of science have played in different eras and cultures, including recognizing the perspectives and contributions of historically underrepresented groups.",
+    "Analyze who provided support or patronage for scientific and technological innovation.",
+    "Consider how scientific knowledge was shared through global trade networks, institutions of learning, scientific societies, and scientific journals.",
+    "Contrast scientific knowledge generation with other ways of conceiving reliable knowledge.",
+    "Examine primary and secondary sources focusing on concepts such as historical agency, context, perspective, and multicausation.",
+    "Analyze the role of race, class, gender and ethnicity in the history of science.",
+    "Reflect on the meaning and significance of science to our society and to the learners themselves.",
+    "Encourage advanced research, writing, and presentation techniques using both primary and secondary sources.",
+    "Complete a research project involving original research or an original thesis and use of primary and secondary sources that in some cases will be a multi-disciplinary examination of the topic.",
+    "Engage in small group discussions over challenging primary and secondary source readings, research, and writing topics.",
+    "Address major issues and important interpretations in the history of science with the instructor and other honors students."
+   ],
+   "objectives_heading": "Learning Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "70b637715fc0c28a110944552f580d37",
+   "named_by": [
+    "mt_san_jacinto"
+   ],
+   "confidence": 95,
+   "flags": [
+    "cross_listed_file_code",
+    "honors_objectives_added"
+   ],
+   "why_none": null,
+   "match": "file_name",
+   "coci_title": null,
+   "filed_as": "HIST 128H"
+  },
+  {
+   "code": "CHEM 113H",
+   "title": "Organic Chemistry II",
+   "control_number": null,
+   "report": "https://www.msjc.edu/catalog/documents/cor/chem/CHEM-113_CHEM-113H%20-%20eff2026-27.pdf",
+   "status": 200,
+   "shape": "list",
+   "heading": "Course Learning Outcomes",
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [
+    "Students will synthesize organic functional groups to create new compounds.",
+    "Students will analyze reaction mechanisms to explain the steps of chemical synthesis.",
+    "Students will explain core concepts of biochemistry and their role in biological systems.",
+    "Students will apply knowledge of organic chemistry to solve problems similar to those on ACS Organic Chemistry Exams.",
+    "Students will apply problem-solving strategies to independently address chemical problems.",
+    "Students will use reflection to clarify understanding and deepen learning."
+   ],
+   "fingerprint": "e5f6bd675cbb3d39b835a1ae63373074",
+   "objectives": [
+    "Investigate the chemistry, structure, properties, and nomenclature containing the following functional group(s) using the IUPAC (International Union of Pure and Applied Chemistry) system of nomenclature: alcohol, ether, epoxide, thiol, sulfide, aldehyde, ketone, carboxylic acid or acid derivative, nitrile, amine, amide or other related compounds.",
+    "Analyze, evaluate and practice the mechanistic preparation and multi-step syntheses of compounds containing the following functional group(s): alcohol, ether, epoxide, thiol, sulfide, aldehyde, ketone, carboxylic acid or acid derivative, nitrile, amine, amide or other related compounds.",
+    "Investigate the reactivity of the following functional group(s): alcohol, ether, epoxide, thiol, sulfide, aldehyde, ketone, carboxylic acid or acid derivative, nitrile, amine, amide or other related compounds in addition to carbonyl alpha substitution and carbonyl condensation reactions.",
+    "Identify specific functional groups and determine the carbon backbone structure of known and/or unknown compounds using FTIR, C-13 NMR, H-1 NMR, UV-VIS, and GCMS.",
+    "Analyze and illustrate the structures of biochemical macromolecules including carbohydrates, amino acids and proteins, lipids, and nucleic acids.",
+    "Classify biochemical macro-molecules and investigate the chemical reactivity in terms of structure/function relationships.",
+    "Investigate protein and ribonucleic acid enzymes associated with catalytic reactions of catabolism, anabolism, metabolism, synthesis, degradation, and energy in a biochemical system.",
+    "Practice lab safety and wear proper personal protective equipment (PPE), utilize Safety Data Sheets (SDS), observe chemical hazards and use proper chemical hygiene, and explain/demonstrate correct procedures for safe handling and disposal of hazardous waste.",
+    "Construct microscale glassware (microbell, picnometer, magnetic spin bar, evacuated capillary, microburette), and demonstrate specific precautions when using needles and sharps; assemble taper glassware apparatus and safely conduct experimental procedures.",
+    "Operate electrical equipment such as but not limited to melt temps, vortexes, and centrifuges according to manufacturer instructions, and extract accurate data from refractometers, polarimeters, and analytical balances to the correct level of instrument precision.",
+    "Operate, analyze, and interpret GC, FT-IR, UV-VIS, NMR, and GC/MS data and results both manually and with the use of software.",
+    "Accurately determine physical properties of known and unknown compounds in the laboratory, and in the field to the correct level of instrument precision.",
+    "Perform advanced evaporation, distillation, extraction, sublimation, crystallization/recrystallization, and various chromatography techniques including but not limited to thin layer chromatography, column chromatography, and gas chromatography.",
+    "Employ a variety of solubility and chemical tests, and identify functional groups associated with known and unknown compounds based on observations of results.",
+    "Produce single-step and multi-step synthesis reactions at the microscale, semi-microscale, and macroscale levels with advanced separation, purification techniques and characterization of known and/or unknown product(s) and/or reactant(s).",
+    "Execute strategies of qualitative analysis in the identification of wet and dry organic compounds and mixtures.",
+    "Maintain a proper laboratory notebook and organized computational files of analytical data/results.",
+    "Construct a clear/concise scientific laboratory report with experiential objectives, procedures, data/results, conclusions, and ACS formatted references for each experiment throughout the semester.",
+    "Interpret cyclic-planar geometry, conjugation, and Huckel's rule relative to identification of aromatic, non-aromatic, and antiaromatic compounds, and evaluate aromatic ring activation/deactivation through interpretation of resonance and analyses of reactivity in the ortho, meta, and para sites of benzene and other aromatic compounds efficiently synthesized by mechanisms that add one, two, or more substituents by electrophilic aromatic substitution.",
+    "Investigate the historical and contemporary contributions organic chemists from underrepresented groups and articulate how their distinct perspectives or cultural backgrounds may have influenced their research focus or problem-solving approaches in the field."
+   ],
+   "objectives_heading": "Learning Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "49459bfb7597b8034000ac03cf20885a",
+   "named_by": [
+    "mt_san_jacinto"
+   ],
+   "confidence": 70,
+   "flags": [
+    "control_number_absent",
+    "cross_listed_file_code"
+   ],
+   "why_none": null,
+   "match": "file_name",
+   "coci_title": null,
+   "filed_as": "CHEM 113"
+  },
+  {
+   "code": "COMM 113",
+   "title": "Oral Interpretation of Literature",
+   "control_number": "CCC000581718",
+   "report": "https://www.msjc.edu/catalog/documents/cor/comm/COMM-113%20-%20eff2026-27.pdf",
+   "status": 200,
+   "shape": "list",
+   "heading": "Course Learning Outcomes",
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [
+    "Students will differentiate oral interpretation of literature from other forms of communication and performance, demonstrating understanding of its unique techniques and purposes.",
+    "Students will create, portray, and perform characters from literary texts using effective verbal and nonverbal techniques to engage diverse audiences.",
+    "Students will analyze, evaluate, and synthesize literary works, applying textual elements such as unity, harmony, contrast, rhythm, and dynamics to produce cohesive oral interpretations.",
+    "Students will critique literary works and both personal and peer performances to identify strengths and areas for improvement, developing strategies for enhanced expression.",
+    "Students will research, construct, and deliver individual or group oral performances that communicate literary meaning effectively and ethically to live or virtual audiences."
+   ],
+   "fingerprint": "613d566b8c696806a634e67a1ff29e63",
+   "objectives": [
+    "Differentiate oral interpretation of literature from other forms of communication and performance, recognizing unique characteristics and purposes.",
+    "Demonstrate skill and awareness in creating and portraying characters from literary texts, employing both verbal and nonverbal techniques.",
+    "Explain how literature can be communicated, transmitted, and experienced through language, nonverbal communication, signs, and symbols.",
+    "Identify intrinsic textual elements, including unity and harmony, variety and contrast, balance and proportion, and rhythm and dynamics, and apply them in performance.",
+    "Analyze, evaluate, and synthesize multiple literary works to create cohesive oral interpretations, focusing on unity of time, place, action, mood, and character.",
+    "Assess strengths and weaknesses in personal and peer performances, formulating strategies for improvement.",
+    "Demonstrate knowledge of literary qualities that define effective literature and apply them in interpretation.",
+    "Critique literature to inform and enhance expressive oral interpretation.",
+    "Research and construct individual or group oral performances tailored for culturally and linguistically diverse live or virtual audiences, demonstrating sensitivity to audience identity and inclusive communication practices.",
+    "Perform verbal and nonverbal techniques to enhance literary messages and engage audiences effectively."
+   ],
+   "objectives_heading": "Learning Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "3d11fcdf766ac6337b6a0bc30ad76523",
+   "named_by": [
+    "mt_san_jacinto"
+   ],
+   "confidence": 95,
+   "flags": [
+    "cross_listed_file_code"
+   ],
+   "why_none": null,
+   "match": "file_name",
+   "coci_title": null,
+   "filed_as": "THA 113"
+  },
+  {
+   "code": "DAN 100",
+   "title": "History and Appreciation of Dance",
+   "control_number": "CCC000420980",
+   "report": "https://www.msjc.edu/catalog/documents/cor/dan/DAN-100%20-%20eff2026-27.pdf",
+   "status": 200,
+   "shape": "list",
+   "heading": "Course Learning Outcomes",
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [
+    "Students wil demonstrate an altered and expanded understanding that encompasses a cross-cultural perspective and goes beyond ethnocentric paradigms upon completion of the course.",
+    "Students will reflect on their own biases, strategies, and assumptions when engaging with dance analysis and critique.",
+    "Students will analyze dance forms with clarity, highlighting cross-cultural perspectives and avoiding overgeneralizations or distortions."
+   ],
+   "fingerprint": "b5a9a78229a69400c6942d41434edec1",
+   "objectives": [
+    "Propose a definition of dance at the beginning and again at the end of the semester to compare how understanding has expanded to encompass a cross-cultural, socio-economic, and political perspective upon completion of the course",
+    "Evaluate the impact of colonization and imperialism on a dancing culture and analyze the emergent dance forms as sites of resilience and perseverance in relation to oppressive socio-economic and political factors.",
+    "Examine a Native American dance that survived the laws and bans enacted against Indigenous dancing bodies, and explore the significance of this embodied archive as a site of resistance, historical memory, and cultural preservation.",
+    "Analyze the social, political, and economic purposes, ramifications, and power of possession dancing in a culture with a focus on the transformative intent for the performer and the audience.",
+    "Compare, contrast, and interrelate the dances of two or more different royal courts as displays of social, political, and economic power.",
+    "Consider a Latin American dance form and discuss it as an example of national, minoritarian, or racialized identity.",
+    "Examine social dancing as a mechanism of social control in a specific culture.",
+    "Explore the development of couple dancing as an embodiment of social relations and gendered behavior and then trace its lineage from its roots in the European tradition to current practices.",
+    "Analyze one dance form that emerged out of the African Diaspora and discuss it as an example of adaptation, resistance, forced acculturation or transculturation, and/or its impact on globalization.",
+    "Examine the Modern Tradition in the 20th century, identifying the elements of the Africanist Aesthetic and their ubiquitous presence in contemporary works, and explore the relationship to social, economic, and political forces, including systems of oppression."
+   ],
+   "objectives_heading": "Learning Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "e75372f5e39d37815a9c0d23d279eb03",
+   "named_by": [
+    "mt_san_jacinto"
+   ],
+   "confidence": 95,
+   "flags": [
+    "cross_listed_file_code"
+   ],
+   "why_none": null,
+   "match": "file_name",
+   "coci_title": null,
+   "filed_as": "HIST 151"
+  },
+  {
+   "code": "DAN 108",
+   "title": "Improvisation for Dance and Theater",
+   "control_number": null,
+   "report": "https://www.msjc.edu/catalog/documents/cor/dan/DAN-108%20-%20eff2025-26.pdf",
+   "status": 200,
+   "shape": "list",
+   "heading": "Course Learning Outcomes",
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [
+    "The student will approach learning with strategies, skills and desire to seek understanding.",
+    "The student will engage diverse material by listening openly, questioning, and/or thinking flexibly.",
+    "The student will persist in completing tasks by using resources and processes."
+   ],
+   "fingerprint": "71ccd0eda8e1e69959396af94a26a942",
+   "objectives": [
+    "Explore and analyze improvisation methods, techniques, and theories for dance and theater performance.",
+    "Compose, perform, and evaluate improvisational work for personal growth in vocal and physical creative expression.",
+    "Exhibit the neutral body, authentic presence, and improved focus.",
+    "Create, evaluate, and explore storytelling within a variety of cultural contexts using the body, voice, and/or basic props.",
+    "Demonstrate an increased ability of the total instrument (intellectual, physical, intuitive) to respond with immediacy to a given improvisational situation.",
+    "Investigate the cultural and historical context of improvisational practices and their foundation in African dance traditions.",
+    "Experiment with dance improvisational practices, including contact improvisation, which explore response to the environment, sharing of weight, and a developing ensemble consciousness.",
+    "Compose movement within a given improvisational structure making creative choices in terms of shape, time, and energy.",
+    "Compare, contrast, and examine the dual consciousness of mask work in various cultural traditions as it applies to current use in theater and dance.",
+    "Document ways in which the study of improvisation requires healthy lifestyle behaviors in order to effectively meet the demands of immediate response, self-expression, and physicalized character development."
+   ],
+   "objectives_heading": "Learning Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "3232cd14224067c270449af623b954a5",
+   "named_by": [
+    "mt_san_jacinto"
+   ],
+   "confidence": 95,
+   "flags": [
+    "cross_listed_file_code"
+   ],
+   "why_none": null,
+   "match": "file_name",
+   "coci_title": null,
+   "filed_as": "THA 108"
+  },
+  {
+   "code": "ED 132H",
+   "title": "Honors Adolescent Literature",
+   "control_number": null,
+   "report": "https://www.msjc.edu/catalog/documents/cor/ed/ED-132_132H%20-%20eff2025-26.pdf",
+   "status": 200,
+   "shape": "list",
+   "heading": "Course Learning Outcomes",
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [
+    "Students will appreciate the beauty and relevance of literary works.",
+    "Students will use evidence in support of an independent analysis.",
+    "Students will empathize with diverse points of view in a text."
+   ],
+   "fingerprint": "8ebda14c58f52016c5c7da11eee68817",
+   "objectives": [
+    "Consider what characterizes adolescent literature, in contrast to both adult and children's literature, and examine how adolescent literature has become a genre in its own right.",
+    "Examine how early works of literature serve as a foundation for contemporary adolescent literature and how adolescent literature continues to evolve to meet the needs of contemporary adolescents. LIT-132: Adolescent Literature - 4",
+    "Examine theoretical approaches to literature (issues of gender, class, race, sexuality and differences in ability in works of literature) and compare how different texts treat similar issues, especially over time.",
+    "Examine controversial content of adolescent texts, appropriateness of text and subject matter for adolescents as well as the censorship of texts and analyze how controversial content of specific texts presents adolescents with opportunities to determine their own values and stand on complicated moral and ethical issues.",
+    "Investigate a basic understanding of adolescents\u2019 social, moral, emotional, and identity developmental processes to consider how a knowledge of these theories assists in understanding the actions and choices of adolescent characters in literature as well as how an adolescent reader\u2019s development relates to his/her experience of and with literature and select literature appropriate to meet the developmental needs of an adolescent or group of adolescents.",
+    "Identify and evaluate the various genres and sub-genres of adolescent literature.",
+    "Write critical, thesis-based essays on literary elements, developmental theories, or an evaluation of narratives, themes, and the handling of them in selected works.",
+    "Interpret individual works and compare and contrast various works of literature, dealing with similar themes or problems, in order to appraise the strengths and weaknesses in each work with regard to such elements as style or language use, plot construction, character development, setting, point of view, theme, tone and genre as well as critical approaches and developmental theories.",
+    "Examine how adolescent literature reflects social justice concerns related to race, class, culture, gender, sexuality, and ability",
+    "Analyze several adolescent novels or select and apply materials that are of a high quality and developmentally appropriate for an adolescent audience.",
+    "Produce a literary analysis based on additional reading or a literature component to curriculum or thematic unit for a middle- or high-school setting.",
+    "Assess adolescent literature using knowledge of the genre and the theories and literary concepts discussed in class and advanced through additional reading.",
+    "Demonstrate significant, original insight into the genre and its value as literature and/or effective usage with adolescents.",
+    "Engage with more complex and controversial issues and texts in this genre",
+    "Research scholarly analysis of adolescent literature as well as contextual research as applicable to student's topic and integrate into original insight into the texts studied",
+    "Assess research with respect to adolescent literature or cultural, historical, social, psychological, or literary concept found in a specific text"
+   ],
+   "objectives_heading": "Learning Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "e779b1ab2509ee7e8b01e6ddfd91b20a",
+   "named_by": [
+    "mt_san_jacinto"
+   ],
+   "confidence": 95,
+   "flags": [
+    "cross_listed_file_code",
+    "honors_objectives_added"
+   ],
+   "why_none": null,
+   "match": "file_name",
+   "coci_title": null,
+   "filed_as": "LIT 132H"
+  },
+  {
+   "code": "ETHS 160H",
+   "title": "Honors Black History in the American Context",
+   "control_number": "CCC000624934",
+   "report": "https://www.msjc.edu/catalog/documents/cor/eths/ETHS-160_160H%20-%20eff2025-26.pdf",
+   "status": 200,
+   "shape": "list",
+   "heading": "Course Learning Outcomes",
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [
+    "Analyze and articulate concepts such as race and racism, racialization, ethnicity, equity, ethno-centrism, white supremacy, selfdetermination, liberation, decolonization, sovereignty, imperialism, settler colonialism, and anti-racism through the lens of African American history.",
+    "Critically analyze the intersection of race and racism as they relate to class, gender, sexuality, religion, spirituality, national origin, immigration status, ability, tribal citizenship, sovereignty, language, and/or age in African American communities.",
+    "Apply theory and knowledge produced by people in African American communities to describe the critical events, histories, cultures, intellectual traditions, contributions, lived-experiences and social struggles of those groups with a particular emphasis on agency and group-affirmation.",
+    "Explain and assess how struggle, resistance, racial and social justice, solidarity, and liberation, as experienced, enacted, and studied by African Americans are relevant to current and structural issues such as communal, national, international, and transnational politics as, for example, in immigration, reparations, settler-colonialism, multiculturalism, language policies. HIST-160: Black History in the American Context - 5"
+   ],
+   "fingerprint": "9d3801b735dee9af1d3dacdca82b5722",
+   "objectives": [
+    "Identify, develop, and defend a thesis as it relates to a historical question in Black/African American history.",
+    "Assess and analyze the interrelationship of economic, political, legal, social, and cultural changes as they have affected the black experience.",
+    "Understand the cultural institutions that determine the material circumstances of the black experience.",
+    "Relate trends and developments in African American history to trends and developments in the diaspora of African peoples in other parts of the world.",
+    "Compare and contrast the political, social, and cultural ideologies of major African American movements and leaders.",
+    "Compare and contrast developments in African American history with those of other ethnic groups in the United States.",
+    "Investigate the origins of major social, economic, or political issues engaging African Americans today.",
+    "The honors component will challenge students to analyze a topic within black history through rigorous research to compose an original piece of scholarship utilizing primary and secondary sources. Students will be encouraged to be creative, take risks with their research, and challenge standard narratives, including through analyzing the topic from a multi-disciplinary approach.",
+    "Students will also scrutinize challenging primary and secondary source readings.",
+    "Students will appraise important interpretations in African American history and make connections to modern events."
+   ],
+   "objectives_heading": "Learning Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "74777b10d811f5633a1c0c40860ef230",
+   "named_by": [
+    "mt_san_jacinto"
+   ],
+   "confidence": 95,
+   "flags": [
+    "cross_listed_file_code",
+    "honors_objectives_added"
+   ],
+   "why_none": null,
+   "match": "file_name",
+   "coci_title": null,
+   "filed_as": "HIST 160H"
+  },
+  {
+   "code": "ETHS 240H",
+   "title": "Honors American Indian Literature",
+   "control_number": null,
+   "report": "https://www.msjc.edu/catalog/documents/cor/eths/ETHS-240_240H%20-%20eff2022-23.pdf",
+   "status": 200,
+   "shape": "list",
+   "heading": "Course Learning Outcomes",
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [
+    "Analyze American Indian literature through the lens of critical ethnic studies to consider how individuals and specific tribal cultures struggle to define themselves against values of the dominant culture",
+    "Analyze American Indian literature within its cultural, social, religious, political, and historical contexts",
+    "Compare different American Indian texts on a similar theme or conflict significant to American Indian literature",
+    "Assess the complexity of language choice and how that reflects audience, purpose, tribalography, and \"survivance\"",
+    "Compose a critical analysis that depends on a strong thesis as a focal point, a convincing argument, and evidence from primary texts and perhaps secondary sources using the most recent MLA format and documentation guidelines for support though examples, quotations and an explication of the language of the primary text",
+    "Abstract meaning from one tribal culture experience or one literary text and apply it to the experiences of another tribal culture or another literary text."
+   ],
+   "fingerprint": "b4da09b119d863b920ae65237fd021ea",
+   "objectives": [
+    "Assess literary genres, archetypes, devices, key tropes, and concepts found in American Indian literature that express and interrogate Indian and tribal identity and culture as strategies for survival within the larger American context",
+    "Analyze American Indian literature through the lens of critical ethnic studies and other relevant literary, gender, and intersectional theories",
+    "Examine issues facing American Indian peoples with respect to race, equity, sovereignty, decolonization, self-determination, eurocentrism, settler colonialism, and anti-racism",
+    "Examine historic, cultural, social, religious, aesthetic, and political contexts that impact literary texts as they relate to struggle, resistance, racial and social justice, solidarity, and liberation as experienced by American Indians, including current and structural issues such as communal, national, and transnational politics",
+    "Evaluate the dynamic notion of American Indian literature and culture: how individuals and specific tribal cultures struggle to define themselves against values of the dominant culture and how authors position and identify themselves through their own tribal traditions, histories, and beliefs to describe the critical events, histories, cultures, intellectual traditions, contributions, livedexperiences and social struggles of American Indians",
+    "Analyze the intersection of race and racism as it relates to class, gender, sexuality, religion, spirituality, national origin, tribal citizenship, sovereignty, ability, language, and/or age and its impact various texts",
+    "Analyze the structure of assigned texts for cultural, historical, and social relevance and recognize its contribution to or exclusion from the literary canon, including how they work as counter narratives",
+    "Compare individual works of American Indian literature, considering how the works deal with similar as well as different themes, characters, ideas, and structures with an emphasis on the lived experience of American Indians",
+    "Assess the complexity of language choice in addressing different audience and in comparing the way oral traditions get translated into literary forms in American Indian literature",
+    "Conduct research using proper MLA documentation with regard to American Indian historical events and cultural rituals, traditions, folklore, and practices to better understand the contexts of specific texts.",
+    "Compose a critical analysis that presents students\u2019 interpretation of a single or multiple American Indian texts and that depends on a strong thesis, a focus point, a convincing argument, and evidence from primary texts and perhaps secondary sources for support through examples, quotations, summaries, paraphrases of passages, and an explication of the language of the primary text.",
+    "Demonstrate creativity and originality by more clearly articulating how literary interpretation is linked to critical thinking and to the understanding of human interactions and behaviors--both on a personal and on a public (including societal and cultural) level.",
+    "Analyze literary texts with originality by performing close, nuanced, critical readings of American Indian literary texts and synthesizing primary and secondary text materials with their own ideas in order to construct intelligent, inspired, and fresh interpretations that do not rely on previous and widely expressed critical interpretations of primary works.",
+    "Produce an analysis of a literary work, with a strong thesis as a focal point, a convincing argument, and evidence from the text in the way of examples, quotations, summaries, paraphrases of passages, and an explication of the language to support the thesis. LIT-240: American Indian Literature (formerly ENGL-240) - 5 Students' interpretations should, above all, be original and should not rely on secondary sources to further an already widely-held critical perspective.",
+    "Apply MLA documentation guidelines and learn to smoothly integrate quotations from both primary and secondary texts with their own thoughts and words.",
+    "Assess published criticism and/or cultural and historical background to understand the critical perspectives previously expressed in relation to a literary text."
+   ],
+   "objectives_heading": "Learning Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "b4beee5b2ae1a0d03962a390831d40ad",
+   "named_by": [
+    "mt_san_jacinto"
+   ],
+   "confidence": 95,
+   "flags": [
+    "cross_listed_file_code",
+    "honors_objectives_added"
+   ],
+   "why_none": null,
+   "match": "file_name",
+   "coci_title": null,
+   "filed_as": "LIT 240H"
+  },
+  {
+   "code": "ETHS 275H",
+   "title": "Honors Latinx/Chicanx Literature",
+   "control_number": null,
+   "report": "https://www.msjc.edu/catalog/documents/cor/eths/ETHS-275_275H%20-%20eff2025-26.pdf",
+   "status": 200,
+   "shape": "list",
+   "heading": "Course Learning Outcomes",
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [
+    "Students will analyze Latinx/Chicanx literature through the lens of critical ethnic studies to consider how individuals and communities struggle to define themselves against the values of the dominant culture, including but not limited to: race and racism, racialization, ethnicity, equity, ethno-centrism, eurocentrism, white supremacy, self-determination, liberation, decolonization, sovereignty, imperialism, and anti-racism.",
+    "Students will contextualize Latinx/Chicanx literature within its cultural, social, religious, political, and historical contexts.",
+    "Students will compare and contrast shared themes and rhetorical approaches in Latinx/Chicanx literature as well as the unique differences and lived experiences among the diversity of authors and scholars.",
+    "Students will evaluate the complexity of language choice as tools for liberation, decolonization, creative expression, and counternarrative strategies.",
+    "Students will demonstrate critical analysis of LatinX/ChicanX and illustrate anti-racist and anti-colonial issues in essays or formal projects that depend on a strong thesis as a focal point, a convincing argument, and evidence from primary texts and perhaps secondary sources using relevant and current documentation guidelines for support through examples, quotations, and an explication of the language of primary texts."
+   ],
+   "fingerprint": "2fe0280798f30baed7ad894ce2c305b5",
+   "objectives": [
+    "Analyze texts written by Latinx and/or Chicanx novelists, playwrights, poets, activists, and essayists through an ethnic studies lens to appreciate their contributions to the literary arts and historical movements.",
+    "Apply a variety of literary theories including those developed and practiced by Latinx and/or Chicanx authors and scholars that build upon and resist literary traditions and scholarship.",
+    "Distinguish characteristics between Latinx, Chicanx, Hispanic, or hyphenated (identities) including the intersections of these identities and their influences on literature, popular culture, and social justice movements.",
+    "Analyze distinctive structural and literary characteristics of Latinx/Chicanx novels, short fiction, drama, poetry, speeches, and essays.",
+    "Contextualize Latinx/Chicanx literature within its social, political, or historical backgrounds.",
+    "Correlate specific themes and cultural concerns distinctive to Latinx/Chicanx communities with their representation in literature (e.g. Border/La Frontera, intersectionality, multiculturalism, spirituality, immigration/migration, assimilation/acculturation, regionalism, stereotypes, storytelling).",
+    "Identify the distinct Latinx/Chicanx cultural and social pressures of gender expression, gender identities, sexuality and gendered expectations in Latinx/Chicanx culture and how they appear or are resisted in various genres.",
+    "Evaluate the significance of various rhetorical approaches such as magical realism, cultural archetypes, code-meshing, and the impact of oral traditions in a variety of literary and scholarly forms.",
+    "Examine a wide range of texts in various genres from a variety of historical periods and contexts of Latinx and/or Chicanx novelists, playwrights, poets, activists, and essayists, using critical literary and/or Latinx/Chicanx theory.",
+    "Read and use literary theory to interpret texts with originality by performing close, nuanced, critical readings of Latinx/Chicanx literature.",
+    "Apply literary theory to literature by composing analytical literary essays with a strong thesis as a focal point, a convincing argument, and evidence from the text in the way of examples, quotations, summaries, paraphrases of passages, and an explication of the language to support the thesis.",
+    "Specific attention will be paid to synthesizing primary and secondary text materials with their own ideas in order to construct intelligent, inspired, and fresh interpretations that do not rely on previous and widely expressed critical interpretations of primary works.",
+    "Research, review, and analyze critical perspectives previously expressed in relation to a literary text, including criticisms, cultural, and historical significance from a variety of sources, both print and online. LIT-275: Latinx/Chicanx Literature - 5"
+   ],
+   "objectives_heading": "Learning Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "b3ec6685dc2ef1399538c941ac6e26e0",
+   "named_by": [
+    "mt_san_jacinto"
+   ],
+   "confidence": 95,
+   "flags": [
+    "cross_listed_file_code",
+    "honors_objectives_added"
+   ],
+   "why_none": null,
+   "match": "file_name",
+   "coci_title": null,
+   "filed_as": "LIT 275H"
+  },
+  {
+   "code": "ETHS 280H",
+   "title": "Honors Ethnic American Literature",
+   "control_number": null,
+   "report": "https://www.msjc.edu/catalog/documents/cor/eths/ETHS-280_280H%20-%20eff2026-27.pdf",
+   "status": 200,
+   "shape": "list",
+   "heading": "Course Learning Outcomes",
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [
+    "Students will analyze and articulate concepts such as race and racism, racialization, ethnicity, equity, ethno-centrism, eurocentrism, white supremacy, self-determination, liberation, decolonization, sovereignty, imperialism, settler colonialism, and antiracism as analyzed in any one or more of the following: Native American Studies, African American Studies, Asian American Studies, and Latina and Latino American Studies.",
+    "Students will apply theory and knowledge produced by Native American, African American, Asian American, and/or Latina and Latino American communities to describe the critical events, histories, cultures, intellectual traditions, contributions, livedexperiences and social struggles of those groups with a particular emphasis on agency and group-affirmation.",
+    "Students will critically analyze the intersection of race and racism as they relate to class, gender, sexuality, religion, spirituality, national origin, immigration status, ability, tribal citizenship, sovereignty, language, and/or age in Native American, African American, Asian American, and/or Latina and Latino American communities.",
+    "Students will critically review how struggle, resistance, racial and social justice, solidarity, and liberation, as experienced and enacted by Native Americans, African Americans, Asian Americans and/or Latina and Latino Americans are relevant to current and structural issues such as communal, national, international, and transnational politics as, for example, in immigration, reparations, settler-colonialism, multiculturalism, language policies.",
+    "Students will describe and actively engage with anti-racist and anti-colonial issues and the practices and movements in Native American, African American, Asian American and/or Latina and Latino communities and a just and equitable society."
+   ],
+   "fingerprint": "83f5fd1e614c1d3f19480164246fa81e",
+   "objectives": [
+    "Analyze texts written by and about ethnic Americans, including four major ethnic literatures (African American, Asian American, American Indian, and Latinx/Chicanx) to recognize and compare cultural uniqueness and similarities presented in literature;",
+    "Evaluate the dynamic notion of ethnic literature and ethnicity: how individuals and ethnic groups struggle to define themselves against values of the dominant cultural group and within their own cultural group, and how authors position and identify themselves in their own cultures and that which represents their culture;",
+    "Examine the extent to which the cultural context of specific authors is central to interpreting the authors\u2019 works;",
+    "Assess the influence of specific historical events, cultural and religious values, and beliefs on various ethnic American literary traditions to decode individual and social experiences found in the texts;",
+    "Analyze the complexity of language choice (dialect, formal, dual language, code-switching) in addressing different audiences and in reflecting ethnic identity and compare the way strong oral traditions get translated into literary forms;",
+    "Compare the way writers demonstrate the lived experiences of ethnic American communities and cultures to share struggles social struggles with an emphasis on agency and group affirmation;",
+    "Examine the intersectionality of race, sex and gender identity, and class within the various ethnic groups and their literature.",
+    "Develop new perspectives and notions about race, ethnicity, migration, immigration, assimilation, acculturation, appropriation, and discrimination as presented in the texts;",
+    "Assess and compare the cost of assimilation, acculturation, and accommodation on individuals and ethnic groups as presented in the literature;",
+    "Analyze the literary genres for their form, content, range of attitudes, including accommodation, protest, and affirmation as well as contextualize the work to current issues;",
+    "Analyze how ethnic American authors, through literature, engage with anti-racist and anti-colonial issues and movements in American Indian, African American, Asian American, and Latinx/Chicanx communities to build a just and equitable society.",
+    "Compose critical analyses covering each of the four ethnic literatures.",
+    "Examine literary theories, criticisms, and/or cultural and historical texts to develop a more nuanced theoretical understanding of texts and genres during a given time of a particular ethnic group.",
+    "Consider a wide breadth of literature by ethnic writers from various time periods and genres.",
+    "Apply literary theory to texts through written work and/or oral discussion. LIT-280: Ethnic American Literature - 5",
+    "Compose analytical writing that demonstrates advanced and more nuanced arguments and knowledge of multiethnic literature, society, history, and the various cultures represented in the literature."
+   ],
+   "objectives_heading": "Learning Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "45be1e34d624e71f572bf8d03a1b899f",
+   "named_by": [
+    "mt_san_jacinto"
+   ],
+   "confidence": 95,
+   "flags": [
+    "cross_listed_file_code",
+    "honors_objectives_added"
+   ],
+   "why_none": null,
+   "match": "file_name",
+   "coci_title": null,
+   "filed_as": "LIT 280H"
+  },
+  {
+   "code": "HIST 128",
+   "title": "History of Science",
+   "control_number": null,
+   "report": "https://www.msjc.edu/catalog/documents/cor/hist/HIST-128_HIST-128H%20-%20eff2026-27.pdf",
+   "status": 200,
+   "shape": "list",
+   "heading": "Course Learning Outcomes",
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [
+    "Students will be able to describe how different societies define and practice science.",
+    "Students will be able to identify key innovations in the history of science and their impact on society and culture.",
+    "Students will be able to analyze the philosophical and ethical ramifications of the uses of science.",
+    "Students will be able to identify, develop, and defend a thesis as it relates to the evolution of scientific thought.",
+    "Students will analyze and assess a variety of sources as they relate to the history of science."
+   ],
+   "fingerprint": "73a72aac15c16da869b76027c36d099f",
+   "objectives": [
+    "Develop a definition of science.",
+    "Compare major scientific innovations and the evolving relationship between science and technology in different time periods and regions in the history of science.",
+    "Compare the many origins of science in diverse cultures, areas, and eras.",
+    "Assess what roles practitioners of science have played in different eras and cultures, including recognizing the perspectives and contributions of historically underrepresented groups.",
+    "Analyze who provided support or patronage for scientific and technological innovation.",
+    "Consider how scientific knowledge was shared through global trade networks, institutions of learning, scientific societies, and scientific journals.",
+    "Contrast scientific knowledge generation with other ways of conceiving reliable knowledge.",
+    "Examine primary and secondary sources focusing on concepts such as historical agency, context, perspective, and multicausation.",
+    "Analyze the role of race, class, gender and ethnicity in the history of science.",
+    "Reflect on the meaning and significance of science to our society and to the learners themselves."
+   ],
+   "objectives_heading": "Learning Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "a227401fc4aecfc023b0a44312f9c513",
+   "named_by": [
+    "mt_san_jacinto"
+   ],
+   "confidence": 95,
+   "flags": [
+    "cross_listed_file_code"
+   ],
+   "why_none": null,
+   "match": "file_name",
+   "coci_title": null,
+   "filed_as": "BIOL 128"
+  },
+  {
+   "code": "HIST 136",
+   "title": "Cultural History of American Motion Pictures",
+   "control_number": null,
+   "report": "https://www.msjc.edu/catalog/documents/cor/hist/HIST-136%20-%20eff2026-27.pdf",
+   "status": 200,
+   "shape": "list",
+   "heading": "Course Learning Outcomes",
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [
+    "Students will demonstrate clear and precise communication on culturally relevant material through written analysis, use of evidence, and discussion of American film history.",
+    "Students will analyze the impact of gender, ethnicity, culture, economics, and politics as they relate to American film history to demonstrate historical understanding and cultivate social awareness.",
+    "Students will demonstrate the ability to make connections and relations between the film styles, trends, and influences of different historical eras."
+   ],
+   "fingerprint": "c13dd5e0be690d63b9a0b8cb4483a370",
+   "objectives": [
+    "Analyze the art and science of film structure and language.",
+    "Examine the reasons for economic successes and failures in the American motion picture industry.",
+    "Investigate the changing composition of film audiences, from early nickelodeons to modern multiplex theaters.",
+    "Evaluate the impact of censorship, politics, and government intervention on motion picture content.",
+    "Assess the impact of the filmmaker on film content.",
+    "Distinguish major film genres (such as romantic comedies, westerns, war movies, epics, horror films, film noir etc.) and how these cultural forms originated and have changed over time.",
+    "Examine major changes in motion picture technologies (such as editing, photography, special effects, etc.).",
+    "Analyze American motion pictures for themes and content.",
+    "Examine changing cinematic depictions of different social and cultural groups, including African Americans, women, Asians, LatinX, the LGBTQ community, and other groups."
+   ],
+   "objectives_heading": "Learning Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "d3e615e9de155a01e38963205e2e1896",
+   "named_by": [
+    "mt_san_jacinto"
+   ],
+   "confidence": 95,
+   "flags": [
+    "cross_listed_file_code"
+   ],
+   "why_none": null,
+   "match": "file_name",
+   "coci_title": null,
+   "filed_as": "THA 136"
+  },
+  {
+   "code": "HIST 160",
+   "title": "Black History in the American Context",
+   "control_number": "CCC000087764",
+   "report": "https://www.msjc.edu/catalog/documents/cor/hist/HIST-160_160H%20-%20eff2025-26.pdf",
+   "status": 200,
+   "shape": "list",
+   "heading": "Course Learning Outcomes",
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [
+    "Analyze and articulate concepts such as race and racism, racialization, ethnicity, equity, ethno-centrism, white supremacy, selfdetermination, liberation, decolonization, sovereignty, imperialism, settler colonialism, and anti-racism through the lens of African American history.",
+    "Critically analyze the intersection of race and racism as they relate to class, gender, sexuality, religion, spirituality, national origin, immigration status, ability, tribal citizenship, sovereignty, language, and/or age in African American communities.",
+    "Apply theory and knowledge produced by people in African American communities to describe the critical events, histories, cultures, intellectual traditions, contributions, lived-experiences and social struggles of those groups with a particular emphasis on agency and group-affirmation.",
+    "Explain and assess how struggle, resistance, racial and social justice, solidarity, and liberation, as experienced, enacted, and studied by African Americans are relevant to current and structural issues such as communal, national, international, and transnational politics as, for example, in immigration, reparations, settler-colonialism, multiculturalism, language policies."
+   ],
+   "fingerprint": "5a5f82739a4c09bb8321395b59e9ab85",
+   "objectives": [
+    "Identify, develop, and defend a thesis as it relates to a historical question in Black/African American history.",
+    "Assess and analyze the interrelationship of economic, political, legal, social, and cultural changes as they have affected the black experience.",
+    "Understand the cultural institutions that determine the material circumstances of the black experience.",
+    "Relate trends and developments in African American history to trends and developments in the diaspora of African peoples in other parts of the world.",
+    "Compare and contrast the political, social, and cultural ideologies of major African American movements and leaders.",
+    "Compare and contrast developments in African American history with those of other ethnic groups in the United States.",
+    "Investigate the origins of major social, economic, or political issues engaging African Americans today."
+   ],
+   "objectives_heading": "Learning Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "b461d08683084d603393a6e494943cdf",
+   "named_by": [
+    "mt_san_jacinto"
+   ],
+   "confidence": 95,
+   "flags": [
+    "cross_listed_file_code"
+   ],
+   "why_none": null,
+   "match": "file_name",
+   "coci_title": null,
+   "filed_as": "ETHS 160"
+  },
+  {
+   "code": "JOUR 111",
+   "title": "Introduction to Mass Communication",
+   "control_number": "CCC000649038",
+   "report": "https://www.msjc.edu/catalog/documents/cor/jour/JOUR-111%20-%20eff2025-26.pdf",
+   "status": 200,
+   "shape": "list",
+   "heading": "Course Learning Outcomes",
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [
+    "The student will identify and evaluate ethical and legal dilemmas facing media practitioners today.",
+    "The student will apply theories of media effects, evaluate their impact on society, and analyze how media regulation affects consumers.",
+    "The student will analyze the impact of channels on target audiences by exploring the varied types of media, examine current structures of advertising and public relations industries, and assess techniques used to reach mass and segmented audiences."
+   ],
+   "fingerprint": "0b4d478091cebd99273dcf0267643bea",
+   "objectives": [
+    "Analyze the development, structure, and effects of various communications media (books, magazines, newspapers, radio, recorded music, film, home video, television, telephone, and the Internet) through the application of theories (economic, critical, functional, behavioral, and diffusion).",
+    "Assess the evolution of modern media, exploring their role in the Information Age and globalization, and evaluate control of access to these media.",
+    "Evaluate the communication infrastructure (electronic and broadcast networks) and assess economic, political, and privacy issues related to these networks.",
+    "Evaluate coverage and objectivity of news sources which use various media as determined through varied social science research.",
+    "Debate the impact of forms of entertainment on prosocial and antisocial behavior through the application of both qualitative and quantitative theories of media effects.",
+    "Appraise the impact of the Internet on media and predict future trends, including media convergence and issues of intellectual property, copyright, and privacy.",
+    "Examine the current structure of the advertising and public relations industries, analyze influence of technological changes, and assess techniques used by the industries to reach mass and segmented audiences.",
+    "Debate issues of public policy, law, and ethics (such as freedom of speech, privacy, media ownership, equal access, and copyright) as they relate to various media.",
+    "Discuss the importance of Media Literacy skills in the world of convergent media and the new world of articficial intelligence.",
+    "Analyze the different types of representations used in Mass Media including historically marginalized groups such as LGBTQIA+, different ethnicities and races, or disabilites and apply mass media theory / research to help understand the impacts on society."
+   ],
+   "objectives_heading": "Learning Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "0ea9fc633d2e023df7ae19cf5e038a37",
+   "named_by": [
+    "mt_san_jacinto"
+   ],
+   "confidence": 95,
+   "flags": [
+    "cross_listed_file_code"
+   ],
+   "why_none": null,
+   "match": "file_name",
+   "coci_title": null,
+   "filed_as": "COMM 111"
+  },
+  {
+   "code": "JOUR 150",
+   "title": "Public Relations",
+   "control_number": null,
+   "report": "https://www.msjc.edu/catalog/documents/cor/jour/JOUR-150%20-%20eff2025-26.pdf",
+   "status": 200,
+   "shape": "list",
+   "heading": "Course Learning Outcomes",
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [
+    "The student will be able to define the role and basic functions of public relations.",
+    "The student will be able to effectively create the core components of an effective public relations strategy.",
+    "The student will be able to use relevant research to identify and target specific publics.",
+    "The student will be able to evaluate ethical and legal solutions to public relations issues."
+   ],
+   "fingerprint": "0789e597ca8eb11b9d6259c68a7aa20c",
+   "objectives": [
+    "Analyze the role and basic functions of public relations in today\u2019s society and in the global economy.",
+    "Maximize publics and target audiences.",
+    "Interpret the history and growth of public relations.",
+    "Create effective public relations campaigns utilizing relevant research and message mediums, including social media and news releases.",
+    "Construct public relations research planning, communication, and evaluation; apply this to various situations.",
+    "Contrast the theoretical underpinnings of public relations to various campaigns and analyze the relationship between theory and the efficacy.",
+    "Analyze legal and ethical situations regarding advertising, sponsorship, publicity, and the law.",
+    "Evaluate the range of public relations careers available in today\u2019s contemporary practice.",
+    "Examine the importance of dealing with diversity in employees, clients, and general relationships in society.",
+    "Manage campaigns that cater to the multicultural publics that populate society, including Latinx, Black, Asian-American, and groups beyond nationalities such as seniors and LGBTQIA+ people."
+   ],
+   "objectives_heading": "Learning Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "a3c2c90ddb04bf96b4a6355201e735ea",
+   "named_by": [
+    "mt_san_jacinto"
+   ],
+   "confidence": 95,
+   "flags": [
+    "cross_listed_file_code"
+   ],
+   "why_none": null,
+   "match": "file_name",
+   "coci_title": null,
+   "filed_as": "COMM 150"
+  },
+  {
+   "code": "LIT 132",
+   "title": "Adolescent Literature",
+   "control_number": null,
+   "report": "https://www.msjc.edu/catalog/documents/cor/lit/LIT-132_132H%20-%20eff2025-26.pdf",
+   "status": 200,
+   "shape": "list",
+   "heading": "Course Learning Outcomes",
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [
+    "Students will appreciate the beauty and relevance of literary works.",
+    "Students will use evidence in support of an independent analysis.",
+    "Students will empathize with diverse points of view in a text."
+   ],
+   "fingerprint": "8ebda14c58f52016c5c7da11eee68817",
+   "objectives": [
+    "Consider what characterizes adolescent literature, in contrast to both adult and children's literature, and examine how adolescent literature has become a genre in its own right.",
+    "Examine how early works of literature serve as a foundation for contemporary adolescent literature and how adolescent literature continues to evolve to meet the needs of contemporary adolescents.",
+    "Examine theoretical approaches to literature (issues of gender, class, race, sexuality and differences in ability in works of literature) and compare how different texts treat similar issues, especially over time.",
+    "Examine controversial content of adolescent texts, appropriateness of text and subject matter for adolescents as well as the censorship of texts and analyze how controversial content of specific texts presents adolescents with opportunities to determine their own values and stand on complicated moral and ethical issues.",
+    "Investigate a basic understanding of adolescents\u2019 social, moral, emotional, and identity developmental processes to consider how a knowledge of these theories assists in understanding the actions and choices of adolescent characters in literature as well as how an adolescent reader\u2019s development relates to his/her experience of and with literature and select literature appropriate to meet the developmental needs of an adolescent or group of adolescents.",
+    "Identify and evaluate the various genres and sub-genres of adolescent literature.",
+    "Write critical, thesis-based essays on literary elements, developmental theories, or an evaluation of narratives, themes, and the handling of them in selected works.",
+    "Interpret individual works and compare and contrast various works of literature, dealing with similar themes or problems, in order to appraise the strengths and weaknesses in each work with regard to such elements as style or language use, plot construction, character development, setting, point of view, theme, tone and genre as well as critical approaches and developmental theories.",
+    "Examine how adolescent literature reflects social justice concerns related to race, class, culture, gender, sexuality, and ability"
+   ],
+   "objectives_heading": "Learning Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "a573b4210f6079a01e7038dae464f286",
+   "named_by": [
+    "mt_san_jacinto"
+   ],
+   "confidence": 95,
+   "flags": [
+    "cross_listed_file_code"
+   ],
+   "why_none": null,
+   "match": "file_name",
+   "coci_title": null,
+   "filed_as": "ED 132"
+  },
+  {
+   "code": "LIT 240",
+   "title": "American Indian Literature (formerly ENGL-240)",
+   "control_number": null,
+   "report": "https://www.msjc.edu/catalog/documents/cor/lit/LIT-240_240H%20-%20eff2022-23.pdf",
+   "status": 200,
+   "shape": "list",
+   "heading": "Course Learning Outcomes",
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [
+    "Analyze American Indian literature through the lens of critical ethnic studies to consider how individuals and specific tribal cultures struggle to define themselves against values of the dominant culture",
+    "Analyze American Indian literature within its cultural, social, religious, political, and historical contexts",
+    "Compare different American Indian texts on a similar theme or conflict significant to American Indian literature",
+    "Assess the complexity of language choice and how that reflects audience, purpose, tribalography, and \"survivance\"",
+    "Compose a critical analysis that depends on a strong thesis as a focal point, a convincing argument, and evidence from primary texts and perhaps secondary sources using the most recent MLA format and documentation guidelines for support though examples, quotations and an explication of the language of the primary text",
+    "Abstract meaning from one tribal culture experience or one literary text and apply it to the experiences of another tribal culture or another literary text."
+   ],
+   "fingerprint": "b4da09b119d863b920ae65237fd021ea",
+   "objectives": [
+    "Assess literary genres, archetypes, devices, key tropes, and concepts found in American Indian literature that express and interrogate Indian and tribal identity and culture as strategies for survival within the larger American context",
+    "Analyze American Indian literature through the lens of critical ethnic studies and other relevant literary, gender, and intersectional theories",
+    "Examine issues facing American Indian peoples with respect to race, equity, sovereignty, decolonization, self-determination, eurocentrism, settler colonialism, and anti-racism",
+    "Examine historic, cultural, social, religious, aesthetic, and political contexts that impact literary texts as they relate to struggle, resistance, racial and social justice, solidarity, and liberation as experienced by American Indians, including current and structural issues such as communal, national, and transnational politics",
+    "Evaluate the dynamic notion of American Indian literature and culture: how individuals and specific tribal cultures struggle to define themselves against values of the dominant culture and how authors position and identify themselves through their own tribal traditions, histories, and beliefs to describe the critical events, histories, cultures, intellectual traditions, contributions, livedexperiences and social struggles of American Indians",
+    "Analyze the intersection of race and racism as it relates to class, gender, sexuality, religion, spirituality, national origin, tribal citizenship, sovereignty, ability, language, and/or age and its impact various texts",
+    "Analyze the structure of assigned texts for cultural, historical, and social relevance and recognize its contribution to or exclusion from the literary canon, including how they work as counter narratives",
+    "Compare individual works of American Indian literature, considering how the works deal with similar as well as different themes, characters, ideas, and structures with an emphasis on the lived experience of American Indians",
+    "Assess the complexity of language choice in addressing different audience and in comparing the way oral traditions get translated into literary forms in American Indian literature",
+    "Conduct research using proper MLA documentation with regard to American Indian historical events and cultural rituals, traditions, folklore, and practices to better understand the contexts of specific texts.",
+    "Compose a critical analysis that presents students\u2019 interpretation of a single or multiple American Indian texts and that depends on a strong thesis, a focus point, a convincing argument, and evidence from primary texts and perhaps secondary sources for support through examples, quotations, summaries, paraphrases of passages, and an explication of the language of the primary text."
+   ],
+   "objectives_heading": "Learning Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "fcce3c52671978b8de6ac1c061257950",
+   "named_by": [
+    "mt_san_jacinto"
+   ],
+   "confidence": 95,
+   "flags": [
+    "cross_listed_file_code"
+   ],
+   "why_none": null,
+   "match": "file_name",
+   "coci_title": null,
+   "filed_as": "ETHS 240"
+  },
+  {
+   "code": "LIT 275",
+   "title": "Latinx/Chicanx Literature",
+   "control_number": null,
+   "report": "https://www.msjc.edu/catalog/documents/cor/lit/LIT-275_275H%20-%20eff2025-26.pdf",
+   "status": 200,
+   "shape": "list",
+   "heading": "Course Learning Outcomes",
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [
+    "Students will analyze Latinx/Chicanx literature through the lens of critical ethnic studies to consider how individuals and communities struggle to define themselves against the values of the dominant culture, including but not limited to: race and racism, racialization, ethnicity, equity, ethno-centrism, eurocentrism, white supremacy, self-determination, liberation, decolonization, sovereignty, imperialism, and anti-racism.",
+    "Students will contextualize Latinx/Chicanx literature within its cultural, social, religious, political, and historical contexts.",
+    "Students will compare and contrast shared themes and rhetorical approaches in Latinx/Chicanx literature as well as the unique differences and lived experiences among the diversity of authors and scholars.",
+    "Students will evaluate the complexity of language choice as tools for liberation, decolonization, creative expression, and counternarrative strategies.",
+    "Students will demonstrate critical analysis of LatinX/ChicanX and illustrate anti-racist and anti-colonial issues in essays or formal projects that depend on a strong thesis as a focal point, a convincing argument, and evidence from primary texts and perhaps secondary sources using relevant and current documentation guidelines for support through examples, quotations, and an explication of the language of primary texts."
+   ],
+   "fingerprint": "2fe0280798f30baed7ad894ce2c305b5",
+   "objectives": [
+    "Analyze texts written by Latinx and/or Chicanx novelists, playwrights, poets, activists, and essayists through an ethnic studies lens to appreciate their contributions to the literary arts and historical movements.",
+    "Apply a variety of literary theories including those developed and practiced by Latinx and/or Chicanx authors and scholars that build upon and resist literary traditions and scholarship.",
+    "Distinguish characteristics between Latinx, Chicanx, Hispanic, or hyphenated (identities) including the intersections of these identities and their influences on literature, popular culture, and social justice movements.",
+    "Analyze distinctive structural and literary characteristics of Latinx/Chicanx novels, short fiction, drama, poetry, speeches, and essays.",
+    "Contextualize Latinx/Chicanx literature within its social, political, or historical backgrounds.",
+    "Correlate specific themes and cultural concerns distinctive to Latinx/Chicanx communities with their representation in literature (e.g. Border/La Frontera, intersectionality, multiculturalism, spirituality, immigration/migration, assimilation/acculturation, regionalism, stereotypes, storytelling).",
+    "Identify the distinct Latinx/Chicanx cultural and social pressures of gender expression, gender identities, sexuality and gendered expectations in Latinx/Chicanx culture and how they appear or are resisted in various genres.",
+    "Evaluate the significance of various rhetorical approaches such as magical realism, cultural archetypes, code-meshing, and the impact of oral traditions in a variety of literary and scholarly forms."
+   ],
+   "objectives_heading": "Learning Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "a2f5f485b2475f9b49a8011887ed85e4",
+   "named_by": [
+    "mt_san_jacinto"
+   ],
+   "confidence": 95,
+   "flags": [
+    "cross_listed_file_code"
+   ],
+   "why_none": null,
+   "match": "file_name",
+   "coci_title": null,
+   "filed_as": "ETHS 275"
+  },
+  {
+   "code": "LIT 280",
+   "title": "Ethnic American Literature",
+   "control_number": null,
+   "report": "https://www.msjc.edu/catalog/documents/cor/lit/LIT-280_280H_eff2026-27.pdf",
+   "status": 200,
+   "shape": "list",
+   "heading": "Course Learning Outcomes",
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [
+    "Students will analyze and articulate concepts such as race and racism, racialization, ethnicity, equity, ethno-centrism, eurocentrism, white supremacy, self-determination, liberation, decolonization, sovereignty, imperialism, settler colonialism, and antiracism as analyzed in any one or more of the following: Native American Studies, African American Studies, Asian American Studies, and Latina and Latino American Studies.",
+    "Students will apply theory and knowledge produced by Native American, African American, Asian American, and/or Latina and Latino American communities to describe the critical events, histories, cultures, intellectual traditions, contributions, livedexperiences and social struggles of those groups with a particular emphasis on agency and group-affirmation.",
+    "Students will critically analyze the intersection of race and racism as they relate to class, gender, sexuality, religion, spirituality, national origin, immigration status, ability, tribal citizenship, sovereignty, language, and/or age in Native American, African American, Asian American, and/or Latina and Latino American communities.",
+    "Students will critically review how struggle, resistance, racial and social justice, solidarity, and liberation, as experienced and enacted by Native Americans, African Americans, Asian Americans and/or Latina and Latino Americans are relevant to current and structural issues such as communal, national, international, and transnational politics as, for example, in immigration, reparations, settler-colonialism, multiculturalism, language policies.",
+    "Students will describe and actively engage with anti-racist and anti-colonial issues and the practices and movements in Native American, African American, Asian American and/or Latina and Latino communities and a just and equitable society."
+   ],
+   "fingerprint": "83f5fd1e614c1d3f19480164246fa81e",
+   "objectives": [
+    "Analyze texts written by and about ethnic Americans, including four major ethnic literatures (African American, Asian American, American Indian, and Latinx/Chicanx) to recognize and compare cultural uniqueness and similarities presented in literature;",
+    "Evaluate the dynamic notion of ethnic literature and ethnicity: how individuals and ethnic groups struggle to define themselves against values of the dominant cultural group and within their own cultural group, and how authors position and identify themselves in their own cultures and that which represents their culture;",
+    "Examine the extent to which the cultural context of specific authors is central to interpreting the authors\u2019 works;",
+    "Assess the influence of specific historical events, cultural and religious values, and beliefs on various ethnic American literary traditions to decode individual and social experiences found in the texts;",
+    "Analyze the complexity of language choice (dialect, formal, dual language, code-switching) in addressing different audiences and in reflecting ethnic identity and compare the way strong oral traditions get translated into literary forms;",
+    "Compare the way writers demonstrate the lived experiences of ethnic American communities and cultures to share struggles social struggles with an emphasis on agency and group affirmation;",
+    "Examine the intersectionality of race, sex and gender identity, and class within the various ethnic groups and their literature.",
+    "Develop new perspectives and notions about race, ethnicity, migration, immigration, assimilation, acculturation, appropriation, and discrimination as presented in the texts;",
+    "Assess and compare the cost of assimilation, acculturation, and accommodation on individuals and ethnic groups as presented in the literature;",
+    "Analyze the literary genres for their form, content, range of attitudes, including accommodation, protest, and affirmation as well as contextualize the work to current issues;",
+    "Analyze how ethnic American authors, through literature, engage with anti-racist and anti-colonial issues and movements in American Indian, African American, Asian American, and Latinx/Chicanx communities to build a just and equitable society.",
+    "Compose critical analyses covering each of the four ethnic literatures."
+   ],
+   "objectives_heading": "Learning Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "1861dd69338ce12b967881a83b2c4d34",
+   "named_by": [
+    "mt_san_jacinto"
+   ],
+   "confidence": 95,
+   "flags": [
+    "cross_listed_file_code"
+   ],
+   "why_none": null,
+   "match": "file_name",
+   "coci_title": null,
+   "filed_as": "ETHS 280"
+  },
+  {
+   "code": "MGT 505",
+   "title": "Organizational Behavior (formerly MGT-108)",
+   "control_number": "CCC000609988",
+   "report": "https://www.msjc.edu/catalog/documents/cor/mgt/MGT-505%20-%20eff2023-24.pdf",
+   "status": 200,
+   "shape": "list",
+   "heading": "Course Learning Outcomes",
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [
+    "Students will define, identify, and explain organizational behavior and how it relates to a management function by citing an example.",
+    "Students will examine two managerial roles and apply a leadership theory style to each role by citing examples.",
+    "Students will identify and explain two diversity issues for managers and how each impacts teamwork."
+   ],
+   "fingerprint": "aa5afcbc70e2715b6717317b1606b543",
+   "objectives": [
+    "Develop greater insights into both traditional and contemporary concepts, issues and topics in organizational behavior.",
+    "Compare and contrast organizational behavior models, goals and objectives.",
+    "Identify and apply the principles and the barriers of the communication process, both as a sender and a receiver of messages.",
+    "Demonstrate and strengthen teamwork, communication, conflict and negotiating skills to effectively manage and resolve, individual, team and organizational problems.",
+    "Understand individual and organizational biases and barriers to creating diverse organizations and teams, including the potential influences of attitudes, values and emotions, perception, and stress.",
+    "Formulate procedures to promote diversity, inclusion and equity in individuals, teams and organizations.",
+    "Compare and contrast intrinsic and extrinsic motivation and rewards.",
+    "Analyze and evaluate theories, approaches and strategies for effective leadership of diverse individuals, teams and organizations.",
+    "Evaluate organizational structure, organizational culture, change management, effective teamwork, and leadership behaviors and how these are linked to, and impact, company strategies, operations and performance."
+   ],
+   "objectives_heading": "Learning Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "0b6237a455e2b5f20140dfe50e053328",
+   "named_by": [
+    "mt_san_jacinto"
+   ],
+   "confidence": 95,
+   "flags": [
+    "cross_listed_file_code"
+   ],
+   "why_none": null,
+   "match": "file_name",
+   "coci_title": null,
+   "filed_as": "ENGR 505"
+  },
+  {
+   "code": "PSYC 105",
+   "title": "Social Psychology",
+   "control_number": null,
+   "report": "https://www.msjc.edu/catalog/documents/cor/psyc/PSYC-105_105H%20-%20eff2024-25.pdf",
+   "status": 200,
+   "shape": "list",
+   "heading": "Course Learning Outcomes",
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [
+    "Students will critically analyze different psychological theories that address implicit and explicit attitudes that impact cognitive dissonance and other common personal biases.",
+    "Students will evaluate research on obedience and conformity and articulate the ways in which these studies may violate research ethics and professional standards.",
+    "Students will appraise the individual, social, cultural, and contextual factors that influence bias, prejudice, and discrimination, and discuss the ways in which diverse communities are impacted, particularly as it relates to racial trauma."
+   ],
+   "fingerprint": "dbf132869bedab511f0396314223a57d",
+   "objectives": [
+    "Define Social Psychology and analyze key concepts and issues addressed in the field",
+    "Explore the history of Social Psychology, including understanding the evolution of the field and the major scientific studies which form the basis for current theories of social psychology",
+    "Examine major historical and contemporary research in the field of Social Psychology and carefully scrutinize the impact of scientific racism, unethical practices, and human rights violations in science that have contributed to the exclusion, marginalization, and/or exploitation of communities of color and other marginalized populations.",
+    "Differentiate between scientific approaches commonly used in Social Psychology with an emphasis on Qualitative Research, Case Studies, and Quasi Experimental designs.",
+    "Critically analyze the dynamic interaction between diverse biological, psychological, social, and cultural factors that influence perceptions, human behavior, and social dynamics.",
+    "Analyze and apply theories and concepts from Social Psychology to demonstrate the relevance to their own beliefs, attitudes, behavior, and understanding of social problems."
+   ],
+   "objectives_heading": "Learning Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "e6f9584e5e7704d945dbfe39f3980c88",
+   "named_by": [
+    "mt_san_jacinto"
+   ],
+   "confidence": 95,
+   "flags": [
+    "cross_listed_file_code"
+   ],
+   "why_none": null,
+   "match": "file_name",
+   "coci_title": null,
+   "filed_as": "SOCI 105"
+  },
+  {
+   "code": "PSYC 105H",
+   "title": "Honors Social Psychology",
+   "control_number": null,
+   "report": "https://www.msjc.edu/catalog/documents/cor/psyc/PSYC-105_105H%20-%20eff2024-25.pdf",
+   "status": 200,
+   "shape": "list",
+   "heading": "Course Learning Outcomes",
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [
+    "Students will critically analyze different psychological theories that address implicit and explicit attitudes that impact cognitive dissonance and other common personal biases.",
+    "Students will evaluate research on obedience and conformity and articulate the ways in which these studies may violate research ethics and professional standards.",
+    "Students will appraise the individual, social, cultural, and contextual factors that influence bias, prejudice, and discrimination, and discuss the ways in which diverse communities are impacted, particularly as it relates to racial trauma."
+   ],
+   "fingerprint": "dbf132869bedab511f0396314223a57d",
+   "objectives": [
+    "Define Social Psychology and analyze key concepts and issues addressed in the field",
+    "Explore the history of Social Psychology, including understanding the evolution of the field and the major scientific studies which form the basis for current theories of social psychology",
+    "Examine major historical and contemporary research in the field of Social Psychology and carefully scrutinize the impact of scientific racism, unethical practices, and human rights violations in science that have contributed to the exclusion, marginalization, and/or exploitation of communities of color and other marginalized populations.",
+    "Differentiate between scientific approaches commonly used in Social Psychology with an emphasis on Qualitative Research, Case Studies, and Quasi Experimental designs.",
+    "Critically analyze the dynamic interaction between diverse biological, psychological, social, and cultural factors that influence perceptions, human behavior, and social dynamics.",
+    "Analyze and apply theories and concepts from Social Psychology to demonstrate the relevance to their own beliefs, attitudes, behavior, and understanding of social problems.",
+    "Develop independent research, learning, and presentation skills through advanced research on topics related to Social Psychology, including those that may allow students to better understand how terms and concepts apply to their own lives and allow them to better understand social dynamics.",
+    "Explore various research and career opportunities in the field of Social Psychology.",
+    "Research and propose strategies from Social Psychology that may be utilized to help address contemporary social problems."
+   ],
+   "objectives_heading": "Learning Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "96b3201316587207f9eb1ad71db52340",
+   "named_by": [
+    "mt_san_jacinto"
+   ],
+   "confidence": 95,
+   "flags": [
+    "cross_listed_file_code",
+    "honors_objectives_added"
+   ],
+   "why_none": null,
+   "match": "file_name",
+   "coci_title": null,
+   "filed_as": "SOCI 105H"
+  },
+  {
+   "code": "PSYC 121",
+   "title": "Statistics for Behavioral Sciences",
+   "control_number": "CCC000589398",
+   "report": "https://www.msjc.edu/catalog/documents/cor/psyc/PSYC-121_121H%20-%20eff2026-27.pdf",
+   "status": 200,
+   "shape": "list",
+   "heading": "Course Learning Outcomes",
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [
+    "The student will apply scientific skills to study psychology and the social sciences.",
+    "The student will be able to apply basic quantitative research methods in psychology and determine the appropriate statistical test for a given data set and hypothesis for social science research.",
+    "The student will be able to analyze social science research data using statistical software.",
+    "The student will be able to interpret and communicate their statistical and research findings in APA format."
+   ],
+   "fingerprint": "54acf6d7f61bc7ec927fa539b04226cd",
+   "objectives": [
+    "Evaluate data collection procedures, including assessing the diversity and representation of the sample and its relevance to external validity, as well as determining statistical techniques that coincide with that data.",
+    "Analyze bias and representation in datasets, statistical analyses, and results interpretations, including an assessment of the diversity of the participants and how that counters past incidence of scientific racism/sexism, as well as considering the positionality of the members of the research team and how that may impact their interpretation of the results.",
+    "Generate and interpret appropriate descriptive and inferential statistics and visual graphics to ensure that such representations of data do not perpetuate biases or exclude marginalized groups.",
+    "Conduct elementary statistical computations by hand and through the use of statistical software such as SPSS in order to analyze data commonly found in the social and behavioral sciences.",
+    "Demonstrate familiarity with probability theory, sampling distributions, and the applications to hypothesis testing.",
+    "Organize, classify, and represent quantitative data in the social and behavioral sciences in various forms: tables, graphs, rates, percentages, measures of central tendency and variation.",
+    "Distinguish among different scales of measurement and their implications to research design and analysis, including analyzing the shape of distributions and reporting appropriate measures of central tendency and variability given a particular data set.",
+    "Develop and Calculate inferential statistics to hypothesis testing, using Z scores, Correlational Analyses, t Tests, Analysis of Variance, Regression, and Chi Square, and make appropriate decisions to accept or reject a null hypothesis.",
+    "Assess the risks of Type I and Type II errors in research and understand the implications to research design.",
+    "Evaluate and interpret statistical reasoning and conclusions in a written narrative format in accordance with APA formatting and ethics requirements, including those APA guidelines related to inclusive and anti-biased language to respect the diversity of participants within the respective studies.",
+    "Compare and contrast, identify, and compute parametric and nonparametric statistical tests.",
+    "Evaluate research designs and determine appropriate inferential techniques, including distinguishing between Experimental vs. Non Experimental Designs, and identifying appropriate Independent Variables, Dependent Variables, Scales of Measurement, and Null and Alternate Hypotheses."
+   ],
+   "objectives_heading": "Learning Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "8ac94f44bd9a9bed1b199f5f0cf0862e",
+   "named_by": [
+    "mt_san_jacinto"
+   ],
+   "confidence": 95,
+   "flags": [
+    "cross_listed_file_code"
+   ],
+   "why_none": null,
+   "match": "file_name",
+   "coci_title": null,
+   "filed_as": "SOCI 121"
+  },
+  {
+   "code": "SOCI 112",
+   "title": "Gender and Social Interaction",
+   "control_number": "CCC000581727",
+   "report": "https://www.msjc.edu/catalog/documents/cor/soci/SOCI-112%20-%20eff2023-24.pdf",
+   "status": 200,
+   "shape": "list",
+   "heading": "Course Learning Outcomes",
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [
+    "Analyze the relationship between gender and various socialization agents.",
+    "Evaluate various social institutions as sites for the perpetuation of inequalities based on race/ethnicity, nationality, sex/gender, sexual orientation, and social class through the content analysis of various literary and media artifacts.",
+    "Analyze how each of us as individuals plays a part in the social construction of reality."
+   ],
+   "fingerprint": "a89c1e4f49b107df278c03faa87f30d1",
+   "objectives": [
+    "Analyze the relationship between gender and various socialization agents.",
+    "Differentiate between and interpret various critical and multicultural perspectives on sexual identity.",
+    "Examine the social relationship between the economy, politics, crime, deviance, media and gender roles.",
+    "Appraise various social institutions as sites for the perpetuation of inequalities based on race/ethnicity, nationality, sex/gender, sexual orientation, and social class through content analysis of various literary and media artifacts.",
+    "Analyze the effects of unequal representation of minority groups in various social institutions.",
+    "Evaluate the roles of various agents of socialization (i.e., the family, education, peers, religion, the media, government) in social conflict and political struggle as they reflect, resist, and reproduce dominant culture and ideology.",
+    "Assess the ways in which individuals play a part in the social construction of gendered identities.",
+    "Examine and critically analyze various nationalities, cultures, subcultures and communities with respect to various constructions of masculinity and femininity.",
+    "Compare and contrast overt and covert social messages regarding gender roles and body image in the media.",
+    "Evaluate and critique the social influence of toys on the childhood construction of gender identity."
+   ],
+   "objectives_heading": "Learning Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "a90b42657eec81d50fefab5ff6920527",
+   "named_by": [
+    "mt_san_jacinto"
+   ],
+   "confidence": 95,
+   "flags": [
+    "cross_listed_file_code"
+   ],
+   "why_none": null,
+   "match": "file_name",
+   "coci_title": null,
+   "filed_as": "PSYC 112"
+  }
+ ],
+ "report_note": "Each row repeats a row of read 20261205122401 under the course code its outline file is named for. Mt. San Jacinto cross-lists these courses; the wave filed each outline under the cross-listed partner alone."
+}
