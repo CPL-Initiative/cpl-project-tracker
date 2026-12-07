@@ -20931,11 +20931,11 @@
  },
  "web_searches_filed": 313,
  "totals": {
-  "common_90_plus": 158,
+  "common_90_plus": 157,
   "common_no_code_yet": 100,
-  "common_none": 119,
+  "common_none": 118,
   "common_under_60": 96,
-  "no_common": 473,
+  "no_common": 471,
   "no_title": 28,
   "noncredit_common": 71,
   "noncredit_no_common": 254,
@@ -24246,16 +24246,6 @@
       "confidence": 95,
       "from": "own_courses",
       "why": "8 of 8 of its courses with an M-ID sit under ELEC."
-     }
-    },
-    {
-     "code": "AP WE",
-     "common": {
-      "code": "WEXP",
-      "discipline": "Work Experience Instructors",
-      "confidence": 95,
-      "from": "own_courses",
-      "why": "14 of 14 of its courses with an M-ID sit under WEXP."
      }
     },
     {

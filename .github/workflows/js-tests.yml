@@ -659,6 +659,11 @@ jobs:
       - name: Common subjects audit (kb/_apply_csr_subjects_audit_s776.py)
         if: matrix.shard == 5
         run: python3 tests/csr_subjects_audit_s776_test.py
+      # Sam's WEXP cleanup, sections B and C (S777; 2026-12-07, 5:52 AM PT): 20 codes off WEXP, 9 onto it, the keeps
+      # and holds unchanged, Hancock WEEX (noncredit) held, APPL back on the pick list, a college save still wins.
+      - name: WEXP common subjects (Sam, 2026-12-07)
+        if: matrix.shard == 5
+        run: python3 tests/wexp_subjects_sam_2026_12_07_test.py
       # Sam's Subjects rule families (2026-11-30): a save, Sam's curation and _deliberately_unmapped beat a family; a
       # family beats a COBI pick, a filing and the map; a filing never beats an unmapped code; the note's fixtures hold
       # and its documented misses are not applied. Pure stdlib.

@@ -13,7 +13,6 @@ Allan Hancock College,REC,credit,RECR,86,COBI,local code is a known variant of R
 Allan Hancock College,RVT,credit,VETT,95,COBI,ruling/MQ: Vet Tech
 Allan Hancock College,SGNLNG,credit,SLNA,92,COBI,"MQ: Sign Language, American (ASL)"
 Allan Hancock College,SPECI,credit,IDST,80,COBI,existing recommender IDST
-Allan Hancock College,STEM,credit,WEXP,86,COBI,local code is a known variant of WEXP (Work Experience Instructors)
 Allan Hancock College,WFTL,credit,FIRE,84,COBI,TOP 2133.10 Fire Technology -> FIRE; course titles: Display Processor S-245; Recorder Check-in/Status J-248; Ordering Manager J-252
 American River College,ARTPH,credit,PHOT,86,COBI,local code is a known variant of PHOT (Photography)
 American River College,ELTRN,credit,ELEC,88,COBI,"electrician trainee is Electricity (ELEC), not Electronic Technology"
@@ -36,7 +35,6 @@ Bakersfield College,NRES,credit,ENVR,90,COBI,MQ: Forestry/Natural Resources
 Bakersfield College,PBHS,credit,HLTH,93,COBI,ruling analog: Public Health -> HLTH
 Bakersfield College,PHTA,credit,PTAS,95,COBI,MQ: Physical Therapy Assisting
 Bakersfield College,SOIL,credit,AGPR,90,COBI,ruling analog: soil science -> AGPR
-Bakersfield College,STEM,credit,WEXP,86,COBI,local code is a known variant of WEXP (Work Experience Instructors)
 Bakersfield College,TECM,credit,MATH,80,COBI,technical math is still Mathematics; CTE-hosted sections can move in the course pass
 Bakersfield College,WOOD,credit,WWKC,82,COBI,woodworking/cabinet -> Cabinet Making (WWKC); furniture would be WWKF
 Barstow Community College,BCTT,credit,CNST,84,COBI,TOP 0952.00 Construction Technology -> CNST; course titles: Safety Orientation
@@ -88,7 +86,6 @@ City College of San Francisco,LI S,credit,LIBR,86,COBI,library info/research ski
 City College of San Francisco,PHST,credit,ETHS,84,COBI,TOP 2203.00 Ethnic Studies -> ETHS; course titles: Independent Study; The Filipino Family; Philippine Society and Culture Through Film
 City College of San Francisco,PIL,credit,FILI,93,COBI,ruling: per-language code + FLNG chip
 City College of San Francisco,WGST,credit,WMST,90,COBI,ruling analog: Women's/Gender/Queer -> WMST
-City College of San Francisco,WKEX,credit,BUSI,92,COBI,ruling: field CWE keeps discipline + WEXP chip
 Clovis Community College,MUSCO,credit,MUSC,94,COBI,MQ: Commercial Music
 Clovis Community College,REHT,credit,RHAB,86,COBI,MQ: Rehabilitation Technician (minted RHAB); Rehabilitation Aide courses
 Coalinga College,AET,credit,ENVS,86,COBI,local code is a known variant of ENVS (Environmental Technologies)
@@ -142,9 +139,6 @@ Compton College,PSCI,credit,PHSC,95,COBI,ruling analog: Physical Science -> PHSC
 Contra Costa College,LARAZ,credit,HIST,80,COBI,local code is a known variant of HIST (History)
 Contra Costa College,PUBSR,credit,KINE,84,COBI,TOP 0835.70 Kinesiology -> KINE; course titles: Lifeguard Training; Independent Study
 Copper Mountain College,BUAA,credit,BSOT,84,COBI,TOP 0514.00 Office Technologies -> BSOT; course titles: Administrative Professional
-Copper Mountain College,BUWE,credit,BUSI,92,COBI,ruling: field CWE keeps discipline + WEXP chip
-Copper Mountain College,CUWE,credit,CULN,92,COBI,ruling: field CWE keeps discipline + WEXP chip
-Copper Mountain College,FIWE,credit,FIRE,92,COBI,ruling: field CWE keeps discipline + WEXP chip
 Copper Mountain College,HHA,credit,HTEC,86,COBI,personal care assistant is Health Care Ancillaries (HTEC)
 Copper Mountain College,NA,credit,NRSR,80,COBI,TOP 1230.30 empirical NRSR (purity 0.83); course titles: Nurse Assistant
 Cosumnes River College,CMT,credit,CNSM,95,COBI,ruling/MQ: Construction Management
@@ -253,7 +247,6 @@ Lemoore College,GS,credit,COUN,90,COBI,ruling analog: college/success/guidance -
 Lemoore College,MM,credit,IMNT,86,COBI,maintenance systems/mechanics -> Industrial Maintenance
 Lemoore College,SLSCI,credit,AGPR,90,COBI,ruling analog: Plant/soil science -> AGPR
 Long Beach City College,CDSED,credit,EDUC,93,COBI,ruling: Special Education -> EDUC
-Long Beach City College,COSE,credit,ITIS,92,COBI,ruling: field CWE keeps discipline + WEXP chip
 Long Beach City College,KHMER,credit,KHMR,93,COBI,ruling: per-language code + FLNG chip; courses are Khmer for Heritage Speakers
 Long Beach City College,LEARN,credit,LSKL,86,COBI,ruling analog: study skills (TOP 4930.14). One Supervised Tutoring course would move to IDST in the course pass
 Long Beach City College,MTFAB,credit,SMTL,85,COBI,"TOP 0956.40 Sheet Metal and Structural Metal on all 17 Fall 2025 courses (layout, CNC fab, blueprint, metallurgy)"

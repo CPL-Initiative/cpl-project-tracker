@@ -191,6 +191,13 @@ def hide(argv):
     return 0
 
 
+# A code a local mapping takes after the audit comes back too (S777: Sam's WEXP cleanup of 2026-12-07, 5:52 AM PT,
+# section B, maps Southwestern AMR to APPL, d-wexp-cleanup-subjects-sam-2026-12-07). Kept apart from the HIDE line
+# above so it lands beside the Citrus batch's EOPS (#4296) without a conflict; hide() reads HIDE when it runs.
+MAPPED_SINCE_WEXP = ("APPL",)
+HIDE = [c for c in HIDE if c not in MAPPED_SINCE_WEXP]
+
+
 def main(argv):
     if "--hide" in argv:
         return hide(argv)

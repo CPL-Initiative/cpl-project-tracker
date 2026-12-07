@@ -104,9 +104,13 @@ check("the TRVL hold has one Subjects hunt row with a recheck date, the re-mint 
 
 # item 3: hidden from the exhibit pick list
 hid = sorted(c for c in codes if D[by_code[c]].get("exhibit_pick_hidden"))
-check("61 codes are hidden: the 64 less ADDS, SHPB and UASY, which the Dec 6 corrections pick",
-      len(A.HIDE_64) == 64 and hid == sorted(A.HIDE) and len(hid) == 61
-      and not ({"ADDS", "SHPB", "UASY"} & set(hid)), (len(hid), len(A.HIDE_64)))
+# A code a local mapping takes after the audit comes back: Citrus EOPS (#4296, MAPPED_SINCE) and Southwestern AMR's
+# APPL (S777, Sam's WEXP cleanup of 2026-12-07, MAPPED_SINCE_WEXP). Counted from the module, so either lands first.
+back = set(getattr(A, "MAPPED_SINCE", ())) | set(A.MAPPED_SINCE_WEXP)
+check("the hidden codes are the 64 less ADDS, SHPB and UASY, which the Dec 6 corrections pick, and the codes a local "
+      "mapping takes since (%s)" % ", ".join(sorted(back)),
+      len(A.HIDE_64) == 64 and hid == sorted(A.HIDE) and len(hid) == 61 - len(back) and "APPL" in back
+      and not (({"ADDS", "SHPB", "UASY"} | back) & set(hid)), (len(hid), len(A.HIDE_64)))
 check("the list names MDTC, not MDIV", "MDTC" in A.HIDE_64 and "MDIV" not in A.HIDE_64)
 check("every hidden code is still in the table, as an assigned code", all(D[by_code[c]]["source"] == "assigned" for c in hid))
 loc = json.load(open(os.path.join(ROOT, "kb", "status", "local_subject_titles.json"), encoding="utf-8"))
