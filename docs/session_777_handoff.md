@@ -1056,3 +1056,66 @@ asks each handoff to report: not measured this firing (the session reused the en
 **Let go.** This firing held no PR subscription, check-in or artifact watch. The queue lock is released.
 
 Mode: single (8 filed records waiting on their load, 62 census-wave rereads at six colleges, 34 census next-wave programs with 23 behind a robots hold, 0 found pages, 1 outline host read started, 24 hunt rows due, 0 open PRs). Serving model: not measured: no get_session; configured: Fable 5.2, medium. Cost: ~$25 + $1.57 paid reads; 06:12-07:15 UTC. Collected: 8/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: #4283 @ 2b717468d6f9feb058d561320702626aba393951 (a draft until `test` passes); #4284 (this section). Hunt rows added: 2 (3 rewritten).
+
+### The 08:12Z firing (S776n, 2026-12-07)
+
+The start found two open PRs, both cleared by COBIx and neither merged (#4284, #4283), no PR updated in the last half
+hour, the lock released, and today's dashboard run already good (47762111196). It took the lock as
+`S777n 2026-12-07T08:13Z` (typed before the handoff was read; the run is S776n), and renewed it at 09:39Z as
+`S776n 2026-12-07T09:41Z`, since the first would have gone stale at 90 minutes.
+
+**`main` was red from 06:29Z, and the merge workflow held #4284 behind it; #4286 fixed it.** The daily dashboard
+commit of 2026-12-07 logged the 2026-12-06 history entry with the six unit keys (#4265). `tests/dashboard_feed_test.py`
+pins its "today" at 2026-12-06 and read the committed `kpi_history.json`, so *no new key repurposes an existing one*
+found the keys already in the last entry (JS tests run 47764099326, `lints (1)`, the one red check). The fixture now
+takes the days before the pinned day. #4286 (label `fixes-main`, one test file) was cleared and merged at about
+08:40Z; `main`'s next run passed, and the workflow merged #4284. The 06:12Z firing read `main` as green because the
+red run started after its dashboard dispatch. Finding row `f-test-reading-committed-daily-file-turns-main-red-s776n`:
+the second time in two days a test pinned to a daily file turned `main` red (the first:
+`p-test-pinning-a-hunt-recheck-date-turns-main-red-s776n`).
+
+**Santiago Canyon College's outlines are live: `course_outcomes` 100,173 to 103,056 (#4287, merged).** The full guest
+read (47765423972) listed 1,446 courses at 108 departments and read 1,445; they file as 1,442 rows (CINE 122, CINE 124
+and WKPR600 fold two versions each). The standing test passed 28/28 on the branch, the dry run filed 2,883 rows
+(24,716 items), and load 47779809808 (`host=elumen_sccollege`, insert-only) inserted 2,883: 1,441 SLO and 1,442
+objective rows. Live before: 250 SLO and 248 objective rows at the college; after: 1,691 and 1,690. Loaded with their
+flags: `no_code_match` 931 at confidence 30 (the trial's ABE 010, ABE 011, ACCT 135, ACCT 136 and ACCT 209 among
+them), `control_number_unknown` 134, `control_number_absent` 82, `title_unchecked` 90, `title_differs` 2. One skip:
+PBLC 115 prints objectives and no SLOs. Undo: the rollback line of
+`kb/receipts/course_outcomes_elumen_sccollege_47779809808.json`; the companion
+`kb/receipts/course_outcomes_elumen_sccollege_s776n_2026-12-07.json` carries both live reads. The hunt row stays as
+the read's remainder (the one unread course, which the walk does not name, and PBLC 115).
+
+**Clovis's 10 rereads are live (#4283, merged; reread 47791821625).** #4283's `test` failed on the same red check, and
+its merge commit stayed on the red base after #4286 merged (a label-triggered run tested the old merge commit again), so
+this firing merged `main` into the branch once (`dcd04cc4`); COBIx carried its clearance over, `test` passed, and the
+workflow merged it. `step=reread`, `force=47762680634`, from `claude/s776n-rereadload-clovis` (cut from `main` at
+`6e8c88c0`) posted 10 and replaced 10, inserted none. Live after: the 10 rows name run 47762680634, 0 of the college's
+109 rows checked, `program_requirement_records` still 19,381. Undo: the receipt's rollback line with its before array
+(`kb/receipts/program_requirement_records_college_reread_clovis_community_47791821625.json`); companion
+`kb/receipts/program_requirement_records_reread_clovis_s776n_2026-12-07.json`.
+
+**Mode: one session.** Due at the start: 0 records waiting on a load, 41 census-wave rereads at five colleges (a
+college a night, and Clovis was tonight's), the census `next_wave` of 34 with 23 behind College of the Desert's robots
+hold, 0 found pages, 1 outline host with its read filed and its load owed, 23 hunt rows at or past their recheck date,
+2 open PRs. No lane had 25 programs due.
+
+| Hunt row | What changed | Owner | Recheck |
+|---|---|---|---|
+| `hunt-courses-santiago-canyon-outline-host` (rewritten) | The read is loaded (2,883 rows); 1 unread course the walk does not name and PBLC 115 with no SLOs remain | The CPL queue (nightly) | 2026-12-14 |
+| `hunt-programs-unlanded-census-wave` (updated) | Clovis's 10 are live; five colleges, 41 programs remain | The CPL queue (nightly) | 2026-12-08 |
+
+**Not reached this firing** (each keeps its hunt row and its date): the 22 other hunt rows at or past their recheck
+date (the list in the 06:12Z section above, unchanged), the census wave's next college (Shasta 18, tomorrow night's),
+the census `next_wave` reads, the lookup-takes-the-pin PR (recheck 2026-12-08), the outline reads' move to the bucket,
+wave 2 of the COR collection, steps 6 to 10.
+
+**Light checkpoint.** Done: the docs lint, this subsection, two `cpl_memory` rows (`m-collection-s776n-12`,
+`f-test-reading-committed-daily-file-turns-main-red-s776n`), the two hunt rows, the vault note. Skipped: lane files
+(the state is in the hunt rows and memory), INDEX, the To-Do feed, lessons. Repo size: not measured (the session reused
+the environment's clone).
+
+**Let go.** This firing held no PR subscription, check-in or artifact watch. The queue lock is released. Branches left
+with no PR, each landed here by its receipt: `claude/s776n-rereadload-clovis` (the reread's receipt is in this PR).
+
+Mode: single (0 records waiting on a load, 41 census-wave rereads at five colleges, 34 census next-wave programs with 23 behind a robots hold, 0 found pages, 1 outline load owed, 23 hunt rows due, 2 open PRs). Serving model: not measured: no get_session; configured: Fable 5.2, medium. Cost: ~$20 + $0 paid reads; 08:12-09:39 UTC. Collected: 0/10 program rows; outline rows 2,883. Substantive PRs merged: 3 (#4286, #4287, #4283; #4284 docs). Waiting on COBIx: this subsection's PR. Hunt rows added: 0 (2 rewritten).
