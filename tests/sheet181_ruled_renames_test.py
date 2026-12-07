@@ -282,7 +282,9 @@ try:
     # goes onto the plan's title.
     ase = next((e for p in ruled_renames.load() for e in p["entries"]
                 if p["plan_id"] == "ase-bundle-a6-t6-l3-2026-12-07" and e["old"] == BUNDLE), None)
-    want = ase["new"] if ase and ov_b == (ase.get("overrules") or {}).get("unified_title_override") else ov_b
+    # Before the plan's apply the overlay still holds the save the plan overrules; after it (run 47837175470, 2026-12-07)
+    # the overlay is rekeyed to the new title and holds nothing under the old one. Either way the plan's title stands.
+    want = ase["new"] if ase and ov_b in (None, (ase.get("overrules") or {}).get("unified_title_override")) else ov_b
     check("an ASE bundle follows Sam's latest word: held while it names the family, else renamed onto his title",
           (BUNDLE in {h["old"] for h in am["held_family"]}) if want == FAM else am["renames"].get(BUNDLE) == want,
           (ov_b, want, am["renames"].get(BUNDLE)))
