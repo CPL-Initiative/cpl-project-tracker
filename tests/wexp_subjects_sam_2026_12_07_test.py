@@ -73,6 +73,12 @@ for key in (("college_of_the_redwoods", "WORK"), ("college_of_the_siskiyous", "W
 w = rows.get(("allan_hancock", "WEEX"))
 check("(4) Hancock WEEX is noncredit only and takes no pick",
       w and not w[ix["credit_courses"]] and w[ix["noncredit_courses"]] and w[ix["common_source"]] != "cobi", got(("allan_hancock", "WEEX")))
+seeds = json.load(open(os.path.join(ROOT, "kb", "reference", "area_hunt_seeds.json"), encoding="utf-8"))
+hr = [r for r in seeds["rows"] if r["id"] == "hunt-subjects-hancock-weex-noncredit"]
+check("(4) the WEEX hold has one Subjects hunt row with an owner, a recheck date and the noncredit decision it waits on",
+      len(hr) == 1 and hr[0]["area"] == "subjects" and hr[0]["owner"].startswith("Subjects")
+      and hr[0]["recheck_on"] == "2026-12-14" and "SUBJ:allan_hancock|WEEX|nc:workforce-preparation" in hr[0]["reason"]
+      and "d-noncredit-four-categories-no-code-s701" in hr[0]["reason"], hr)
 check("(5) every code is still its college's row", all(k in rows for k in list(B_ROWS) + list(C_ROWS)),
       sorted(set(B_ROWS) | set(C_ROWS) - set(rows)))
 

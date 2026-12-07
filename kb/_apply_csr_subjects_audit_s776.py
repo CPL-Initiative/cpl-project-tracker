@@ -164,6 +164,8 @@ HIDE_64 = ("ADCT ADDS APPL ARCT BCYC BKBD BLDM BMAC BREW BUED CDSC CERM COAC CPH
 PICKED_BY_A_FILING = ("ADDS", "SHPB", "UASY")   # new_code in kb/reference/exhibits_production_2026-12-06/subject_corrections.csv
 HIDE = [c for c in HIDE_64 if c not in PICKED_BY_A_FILING]
 
+# HIDE is narrowed again below hide(): MAPPED_SINCE_WEXP (S777, APPL) is taken out after the function.
+
 
 def hide(argv):
     doc = json.load(open(CANON, encoding="utf-8"))
