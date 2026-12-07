@@ -1,0 +1,4193 @@
+{
+ "mode": "preview",
+ "at": "2026-12-07T20-06-10Z",
+ "run_id": "47906942435",
+ "cohort": "exhibit-subject-dec7-s777@bot",
+ "filing": "dec7_2026-12-07",
+ "ruling": "Sam approved the Dec 7 exhibit subject corrections (25 rows) on 2026-12-07 at 5:59 AM PT in the Exhibits chat (\"all yes on 25-row\") and picked the subjects of the 59 credentials with no common subject, with PLMB cross-references on 23 sheet metal titles, at 5:49 AM PT; one pass, primaries before cross-references, written only while the effective subject is the one each file expects",
+ "csv": [
+  "kb/reference/exhibits_production_2026-12-07/subject_corrections.csv",
+  "kb/reference/exhibits_production_2026-12-07/nosubj_assignments.csv",
+  "kb/reference/exhibits_production_2026-12-07/cross_references.csv"
+ ],
+ "order": "corrections, then nosubj, then the cross-references (each requires its SMTL primary)",
+ "excluded_groups": [
+  "G1776"
+ ],
+ "max_rows": 201,
+ "counts": {
+  "corrections": {
+   "titles written": 28,
+   "rows": 56,
+   "already": 0,
+   "skipped": 0,
+   "actions": {
+    "insert": 8,
+    "update": 20
+   },
+   "overwrites": {
+    "Sam's earlier pick": 3,
+    "a person's save": 8,
+    "an Exhibits 60+ guess": 1,
+    "the nightly fill's guess": 8
+   }
+  },
+  "nosubj": {
+   "titles written": 59,
+   "rows": 118,
+   "already": 0,
+   "skipped": 0,
+   "actions": {
+    "insert": 59
+   },
+   "overwrites": {}
+  },
+  "xref": {
+   "titles written": 27,
+   "rows": 27,
+   "already": 0,
+   "skipped": 0,
+   "actions": {
+    "insert": 27
+   },
+   "overwrites": {}
+  },
+  "rows": 201
+ },
+ "already": [],
+ "ops": [
+  {
+   "title": "Payroll Accounting",
+   "group_ids": [
+    "G2107"
+   ],
+   "part": "corrections",
+   "current_code": "BUSI",
+   "code": "ACCT",
+   "subj_source": "Sam, Exhibits subject corrections Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Payroll Accounting",
+   "source": "dec7_2026-12-07",
+   "action": "update",
+   "overwrites": "a person's save",
+   "current_live": "BUSI",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Payroll Accounting",
+     "field": "subj_override",
+     "value": "ACCT",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "BUSI",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Payroll Accounting",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Payroll and Business Tax Accounting",
+   "group_ids": [
+    "G2108"
+   ],
+   "part": "corrections",
+   "current_code": "BUSI",
+   "code": "ACCT",
+   "subj_source": "Sam, Exhibits subject corrections Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Payroll and Business Tax Accounting",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": "BUSI",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Payroll and Business Tax Accounting",
+     "field": "subj_override",
+     "value": "ACCT",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Payroll and Business Tax Accounting",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Payroll Tax Accounting with Accounting Software",
+   "group_ids": [
+    "G2109"
+   ],
+   "part": "corrections",
+   "current_code": "BUSI",
+   "code": "ACCT",
+   "subj_source": "Sam, Exhibits subject corrections Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Payroll Tax Accounting with Accounting Software",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": "BUSI",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Payroll Tax Accounting with Accounting Software",
+     "field": "subj_override",
+     "value": "ACCT",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Payroll Tax Accounting with Accounting Software",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "H&R Block Income Tax Preparation Certificate",
+   "group_ids": [
+    "G1333"
+   ],
+   "part": "corrections",
+   "current_code": "BUSI",
+   "code": "ACCT",
+   "subj_source": "Sam, Exhibits subject corrections Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "filed_title": "H&R Block Income Tax Preparation Certificate",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": "BUSI",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::H&R Block Income Tax Preparation Certificate",
+     "field": "subj_override",
+     "value": "ACCT",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::H&R Block Income Tax Preparation Certificate",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "IRS Volunteer Income Tax Assistance (VITA) Program - Tax Preparer",
+   "group_ids": [
+    "G1752"
+   ],
+   "part": "corrections",
+   "current_code": "BUSI",
+   "code": "ACCT",
+   "subj_source": "Sam, Exhibits subject corrections Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "filed_title": "IRS Volunteer Income Tax Assistance (VITA) Program - Tax Preparer",
+   "source": "dec7_2026-12-07",
+   "action": "update",
+   "overwrites": "a person's save",
+   "current_live": "BUSI",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::IRS Volunteer Income Tax Assistance (VITA) Program - Tax Preparer",
+     "field": "subj_override",
+     "value": "ACCT",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "BUSI",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::IRS Volunteer Income Tax Assistance (VITA) Program - Tax Preparer",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Introductory Keyboarding",
+   "group_ids": [
+    "G1688"
+   ],
+   "part": "corrections",
+   "current_code": "BUSI",
+   "code": "BSOT",
+   "subj_source": "Sam, Exhibits subject corrections Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Introductory Keyboarding",
+   "source": "dec7_2026-12-07",
+   "action": "update",
+   "overwrites": "a person's save",
+   "current_live": "BUSI",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Introductory Keyboarding",
+     "field": "subj_override",
+     "value": "BSOT",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "BUSI",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Introductory Keyboarding",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Keyboarding 1",
+   "group_ids": [
+    "G1777"
+   ],
+   "part": "corrections",
+   "current_code": "BUSI",
+   "code": "BSOT",
+   "subj_source": "Sam, Exhibits subject corrections Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Keyboarding 1",
+   "source": "dec7_2026-12-07",
+   "action": "update",
+   "overwrites": "a person's save",
+   "current_live": "BUSI",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Keyboarding 1",
+     "field": "subj_override",
+     "value": "BSOT",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "BUSI",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Keyboarding 1",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Keyboarding 2",
+   "group_ids": [
+    "G1778"
+   ],
+   "part": "corrections",
+   "current_code": "BUSI",
+   "code": "BSOT",
+   "subj_source": "Sam, Exhibits subject corrections Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Keyboarding 2",
+   "source": "dec7_2026-12-07",
+   "action": "update",
+   "overwrites": "a person's save",
+   "current_live": "BUSI",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Keyboarding 2",
+     "field": "subj_override",
+     "value": "BSOT",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "BUSI",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Keyboarding 2",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Keyboarding Intermediate",
+   "group_ids": [
+    "G1780"
+   ],
+   "part": "corrections",
+   "current_code": "BUSI",
+   "code": "BSOT",
+   "subj_source": "Sam, Exhibits subject corrections Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Keyboarding Intermediate",
+   "source": "dec7_2026-12-07",
+   "action": "update",
+   "overwrites": "a person's save",
+   "current_live": "BUSI",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Keyboarding Intermediate",
+     "field": "subj_override",
+     "value": "BSOT",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "BUSI",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Keyboarding Intermediate",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "AP Seminar",
+   "group_ids": [
+    "G0191"
+   ],
+   "part": "corrections",
+   "current_code": "COMM",
+   "code": "ENGL",
+   "subj_source": "Sam, Exhibits subject corrections Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "filed_title": "AP Seminar",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": "COMM",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::AP Seminar",
+     "field": "subj_override",
+     "value": "ENGL",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::AP Seminar",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "CLEP Introductory Business Law",
+   "group_ids": [
+    "G0658"
+   ],
+   "part": "corrections",
+   "current_code": "COMM",
+   "code": "BUSI",
+   "subj_source": "Sam, Exhibits subject corrections Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "filed_title": "CLEP Introductory Business Law",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": "COMM",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::CLEP Introductory Business Law",
+     "field": "subj_override",
+     "value": "BUSI",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::CLEP Introductory Business Law",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "CLEP Natural Sciences",
+   "group_ids": [
+    "G0661"
+   ],
+   "part": "corrections",
+   "current_code": "COMM",
+   "code": "PHSC",
+   "subj_source": "Sam, Exhibits subject corrections Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "filed_title": "CLEP Natural Sciences",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": "COMM",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::CLEP Natural Sciences",
+     "field": "subj_override",
+     "value": "PHSC",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::CLEP Natural Sciences",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Certified Nurse Assistant (CNA)",
+   "group_ids": [
+    "G0018"
+   ],
+   "part": "corrections",
+   "current_code": "HLTH",
+   "code": "HTEC",
+   "subj_source": "Sam, Exhibits subject corrections Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Certified Nurse Assistant (CNA)",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": "HLTH",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Certified Nurse Assistant (CNA)",
+     "field": "subj_override",
+     "value": "HTEC",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Certified Nurse Assistant (CNA)",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Nurse Assistant Training",
+   "group_ids": [
+    "G2022"
+   ],
+   "part": "corrections",
+   "current_code": "HLTH",
+   "code": "HTEC",
+   "subj_source": "Sam, Exhibits subject corrections Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Nurse Assistant Training",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": "HLTH",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Nurse Assistant Training",
+     "field": "subj_override",
+     "value": "HTEC",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Nurse Assistant Training",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Digital Documents (Adobe InDesign)",
+   "group_ids": [
+    "G0876"
+   ],
+   "part": "corrections",
+   "current_code": "ARTS",
+   "code": "GFCD",
+   "subj_source": "Sam, Exhibits subject corrections Dec 7, 2026",
+   "live_source": "Exhibits 60+",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Digital Documents (Adobe InDesign)",
+   "source": "dec7_2026-12-07",
+   "action": "update",
+   "overwrites": "an Exhibits 60+ guess",
+   "current_live": "ARTS",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Digital Documents (Adobe InDesign)",
+     "field": "subj_override",
+     "value": "GFCD",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "ARTS",
+      "reviewed_at": "2026-12-05T16:05:38.239815+00:00",
+      "reviewer_email": "exhibit-common-subjects-s776@bot",
+      "reviewer_label": "exhibit-common-subjects-s776@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Digital Documents (Adobe InDesign)",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "Exhibits guess at 60+",
+      "reviewed_at": "2026-12-05T16:05:38.239815+00:00",
+      "reviewer_email": "exhibit-common-subjects-s776@bot",
+      "reviewer_label": "exhibit-common-subjects-s776@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Adobe Illustrator 1",
+   "group_ids": [
+    "G0092"
+   ],
+   "part": "corrections",
+   "current_code": "ARTS",
+   "code": "GFCD",
+   "subj_source": "Sam, Exhibits subject corrections Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Adobe Illustrator 1",
+   "source": "dec7_2026-12-07",
+   "action": "update",
+   "overwrites": "a person's save",
+   "current_live": "ARTS",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Adobe Illustrator 1",
+     "field": "subj_override",
+     "value": "GFCD",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "ARTS",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Adobe Illustrator 1",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Adobe InDesign 1",
+   "group_ids": [
+    "G0093"
+   ],
+   "part": "corrections",
+   "current_code": "ARTS",
+   "code": "GFCD",
+   "subj_source": "Sam, Exhibits subject corrections Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Adobe InDesign 1",
+   "source": "dec7_2026-12-07",
+   "action": "update",
+   "overwrites": "a person's save",
+   "current_live": "ARTS",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Adobe InDesign 1",
+     "field": "subj_override",
+     "value": "GFCD",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "ARTS",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Adobe InDesign 1",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Adobe Photoshop 1",
+   "group_ids": [
+    "G0094",
+    "G0095"
+   ],
+   "part": "corrections",
+   "current_code": "ARTS",
+   "code": "GFCD",
+   "subj_source": "Sam, Exhibits subject corrections Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "yes",
+   "filed_title": "Adobe Photoshop 1",
+   "source": "dec7_2026-12-07",
+   "action": "update",
+   "overwrites": "Sam's earlier pick",
+   "current_live": "ARTS",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Adobe Photoshop 1",
+     "field": "subj_override",
+     "value": "GFCD",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "ARTS",
+      "reviewed_at": "2026-12-05T16:05:38.239815+00:00",
+      "reviewer_email": "exhibit-common-subjects-s776@bot",
+      "reviewer_label": "exhibit-common-subjects-s776@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Adobe Photoshop 1",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "Sam, Exhibits production filing Dec 4, 2026",
+      "reviewed_at": "2026-12-05T16:05:38.239815+00:00",
+      "reviewer_email": "exhibit-common-subjects-s776@bot",
+      "reviewer_label": "exhibit-common-subjects-s776@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "High Performance Electric Water Heaters",
+   "group_ids": [
+    "G1359"
+   ],
+   "part": "corrections",
+   "current_code": "HMDT",
+   "code": "PLMB",
+   "subj_source": "Sam, Exhibits subject corrections Dec 7, 2026",
+   "live_source": "Sam",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "yes",
+   "filed_title": "High Performance Electric Water Heaters",
+   "source": "dec7_2026-12-07",
+   "action": "update",
+   "overwrites": "Sam's earlier pick",
+   "current_live": "HMDT",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::High Performance Electric Water Heaters",
+     "field": "subj_override",
+     "value": "PLMB",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "HMDT",
+      "reviewed_at": "2026-12-05T16:05:38.239815+00:00",
+      "reviewer_email": "exhibit-common-subjects-s776@bot",
+      "reviewer_label": "exhibit-common-subjects-s776@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::High Performance Electric Water Heaters",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "Sam, Exhibits production filing Dec 4, 2026",
+      "reviewed_at": "2026-12-05T16:05:38.239815+00:00",
+      "reviewer_email": "exhibit-common-subjects-s776@bot",
+      "reviewer_label": "exhibit-common-subjects-s776@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Certified Dietary Manager (CDM)",
+   "group_ids": [
+    "G0600"
+   ],
+   "part": "corrections",
+   "current_code": "DTTC",
+   "code": "DIET",
+   "subj_source": "Sam, Exhibits subject corrections Dec 7, 2026",
+   "live_source": "Sam (live); DIET waits on table load",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "yes",
+   "filed_title": "Certified Dietary Manager (CDM)",
+   "source": "dec7_2026-12-07",
+   "action": "update",
+   "overwrites": "Sam's earlier pick",
+   "current_live": "DTTC",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Certified Dietary Manager (CDM)",
+     "field": "subj_override",
+     "value": "DIET",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "DTTC",
+      "reviewed_at": "2026-12-05T16:05:38.239815+00:00",
+      "reviewer_email": "exhibit-common-subjects-s776@bot",
+      "reviewer_label": "exhibit-common-subjects-s776@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Certified Dietary Manager (CDM)",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "Sam, Exhibits production filing Dec 4, 2026",
+      "reviewed_at": "2026-12-05T16:05:38.239815+00:00",
+      "reviewer_email": "exhibit-common-subjects-s776@bot",
+      "reviewer_label": "exhibit-common-subjects-s776@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "SMART Sheet Metal Apprenticeship: Year 1",
+   "group_ids": [
+    "G0050"
+   ],
+   "part": "corrections",
+   "current_code": "",
+   "code": "SMTL",
+   "subj_source": "Sam, Exhibits subject corrections Dec 7, 2026",
+   "live_source": "(none; not in the live package)",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "SMART Sheet Metal Apprenticeship — Year 1 / Sheet Metal Apprenticeship — Year 1",
+   "source": "dec7_2026-12-07",
+   "action": "update",
+   "overwrites": "the nightly fill's guess",
+   "current_live": "AUTB",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::SMART Sheet Metal Apprenticeship: Year 1",
+     "field": "subj_override",
+     "value": "SMTL",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "AUTB",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::SMART Sheet Metal Apprenticeship: Year 1",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Sheet Metal Apprenticeship: Year 1",
+   "group_ids": [
+    "G0050"
+   ],
+   "part": "corrections",
+   "current_code": "",
+   "code": "SMTL",
+   "subj_source": "Sam, Exhibits subject corrections Dec 7, 2026",
+   "live_source": "(none; not in the live package)",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "SMART Sheet Metal Apprenticeship — Year 1 / Sheet Metal Apprenticeship — Year 1",
+   "source": "dec7_2026-12-07",
+   "action": "update",
+   "overwrites": "the nightly fill's guess",
+   "current_live": "WEXP",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Apprenticeship: Year 1",
+     "field": "subj_override",
+     "value": "SMTL",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "WEXP",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Apprenticeship: Year 1",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "SMART Sheet Metal Apprenticeship: Year 2",
+   "group_ids": [
+    "G0051"
+   ],
+   "part": "corrections",
+   "current_code": "",
+   "code": "SMTL",
+   "subj_source": "Sam, Exhibits subject corrections Dec 7, 2026",
+   "live_source": "(none; not in the live package)",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "SMART Sheet Metal Apprenticeship — Year 2 / Sheet Metal Apprenticeship — Year 2",
+   "source": "dec7_2026-12-07",
+   "action": "update",
+   "overwrites": "the nightly fill's guess",
+   "current_live": "AUTB",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::SMART Sheet Metal Apprenticeship: Year 2",
+     "field": "subj_override",
+     "value": "SMTL",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "AUTB",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::SMART Sheet Metal Apprenticeship: Year 2",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Sheet Metal Apprenticeship: Year 2",
+   "group_ids": [
+    "G0051"
+   ],
+   "part": "corrections",
+   "current_code": "",
+   "code": "SMTL",
+   "subj_source": "Sam, Exhibits subject corrections Dec 7, 2026",
+   "live_source": "(none; not in the live package)",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "SMART Sheet Metal Apprenticeship — Year 2 / Sheet Metal Apprenticeship — Year 2",
+   "source": "dec7_2026-12-07",
+   "action": "update",
+   "overwrites": "the nightly fill's guess",
+   "current_live": "WEXP",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Apprenticeship: Year 2",
+     "field": "subj_override",
+     "value": "SMTL",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "WEXP",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Apprenticeship: Year 2",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "SMART Sheet Metal Apprenticeship: Year 3",
+   "group_ids": [
+    "G0052"
+   ],
+   "part": "corrections",
+   "current_code": "",
+   "code": "SMTL",
+   "subj_source": "Sam, Exhibits subject corrections Dec 7, 2026",
+   "live_source": "(none; not in the live package)",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "SMART Sheet Metal Apprenticeship — Year 3 / Sheet Metal Apprenticeship — Year 3",
+   "source": "dec7_2026-12-07",
+   "action": "update",
+   "overwrites": "the nightly fill's guess",
+   "current_live": "AUTB",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::SMART Sheet Metal Apprenticeship: Year 3",
+     "field": "subj_override",
+     "value": "SMTL",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "AUTB",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::SMART Sheet Metal Apprenticeship: Year 3",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Sheet Metal Apprenticeship: Year 3",
+   "group_ids": [
+    "G0052"
+   ],
+   "part": "corrections",
+   "current_code": "",
+   "code": "SMTL",
+   "subj_source": "Sam, Exhibits subject corrections Dec 7, 2026",
+   "live_source": "(none; not in the live package)",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "SMART Sheet Metal Apprenticeship — Year 3 / Sheet Metal Apprenticeship — Year 3",
+   "source": "dec7_2026-12-07",
+   "action": "update",
+   "overwrites": "the nightly fill's guess",
+   "current_live": "WEXP",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Apprenticeship: Year 3",
+     "field": "subj_override",
+     "value": "SMTL",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "WEXP",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Apprenticeship: Year 3",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "SMART Sheet Metal Apprenticeship: Year 4",
+   "group_ids": [
+    "G0053"
+   ],
+   "part": "corrections",
+   "current_code": "",
+   "code": "SMTL",
+   "subj_source": "Sam, Exhibits subject corrections Dec 7, 2026",
+   "live_source": "(none; not in the live package)",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "SMART Sheet Metal Apprenticeship — Year 4 / Sheet Metal Apprenticeship — Year 4",
+   "source": "dec7_2026-12-07",
+   "action": "update",
+   "overwrites": "the nightly fill's guess",
+   "current_live": "AUTB",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::SMART Sheet Metal Apprenticeship: Year 4",
+     "field": "subj_override",
+     "value": "SMTL",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "AUTB",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::SMART Sheet Metal Apprenticeship: Year 4",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Sheet Metal Apprenticeship: Year 4",
+   "group_ids": [
+    "G0053"
+   ],
+   "part": "corrections",
+   "current_code": "",
+   "code": "SMTL",
+   "subj_source": "Sam, Exhibits subject corrections Dec 7, 2026",
+   "live_source": "(none; not in the live package)",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "SMART Sheet Metal Apprenticeship — Year 4 / Sheet Metal Apprenticeship — Year 4",
+   "source": "dec7_2026-12-07",
+   "action": "update",
+   "overwrites": "the nightly fill's guess",
+   "current_live": "WEXP",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Apprenticeship: Year 4",
+     "field": "subj_override",
+     "value": "SMTL",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "WEXP",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Apprenticeship: Year 4",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Marine Technology Apprenticeship Work Experience",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "SHPB",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Marine Technology Apprenticeship Work Experience",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Marine Technology Apprenticeship Work Experience",
+     "field": "subj_override",
+     "value": "SHPB",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Marine Technology Apprenticeship Work Experience",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Construction Industry Certification",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "CNST",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Construction Industry Certification",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Construction Industry Certification",
+     "field": "subj_override",
+     "value": "CNST",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Construction Industry Certification",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "History of Games",
+   "group_ids": [
+    "G1371"
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "ITIS",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "History of Games",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::History of Games",
+     "field": "subj_override",
+     "value": "ITIS",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::History of Games",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Introduction to Digital Media",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "MULT",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Introduction to Digital Media",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Introduction to Digital Media",
+     "field": "subj_override",
+     "value": "MULT",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Introduction to Digital Media",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Introduction to Energy Surveying",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "ELEC",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Introduction to Energy Surveying",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Introduction to Energy Surveying",
+     "field": "subj_override",
+     "value": "ELEC",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Introduction to Energy Surveying",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Apprenticeship Aerial Work Platform Initial",
+   "group_ids": [
+    "G0211"
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "CNST",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Apprenticeship Aerial Work Platform Initial",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Apprenticeship Aerial Work Platform Initial",
+     "field": "subj_override",
+     "value": "CNST",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Apprenticeship Aerial Work Platform Initial",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Apprenticeship Asphalt Paving Techniques",
+   "group_ids": [
+    "G0212"
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "CNST",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Apprenticeship Asphalt Paving Techniques",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Apprenticeship Asphalt Paving Techniques",
+     "field": "subj_override",
+     "value": "CNST",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Apprenticeship Asphalt Paving Techniques",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Apprenticeship Chassis",
+   "group_ids": [
+    "G0217"
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "AUTO",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Apprenticeship Chassis",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Apprenticeship Chassis",
+     "field": "subj_override",
+     "value": "AUTO",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Apprenticeship Chassis",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Apprenticeship Chassis Lab",
+   "group_ids": [
+    "G0210"
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "AUTO",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Apprenticeship Chassis Lab",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Apprenticeship Chassis Lab",
+     "field": "subj_override",
+     "value": "AUTO",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Apprenticeship Chassis Lab",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Creative Process and Solutions",
+   "group_ids": [
+    "G0796"
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "GFCD",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Creative Process and Solutions",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Creative Process and Solutions",
+     "field": "subj_override",
+     "value": "GFCD",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Creative Process and Solutions",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Elevator Constructor Apprenticeship — Work Experience",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "CNST",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Elevator Constructor Apprenticeship — Work Experience",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Elevator Constructor Apprenticeship — Work Experience",
+     "field": "subj_override",
+     "value": "CNST",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Elevator Constructor Apprenticeship — Work Experience",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 100",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "SMTL",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 100",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 100",
+     "field": "subj_override",
+     "value": "SMTL",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 100",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 101",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "SMTL",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 101",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 101",
+     "field": "subj_override",
+     "value": "SMTL",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 101",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 110",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "SMTL",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 110",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 110",
+     "field": "subj_override",
+     "value": "SMTL",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 110",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 111",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "SMTL",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 111",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 111",
+     "field": "subj_override",
+     "value": "SMTL",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 111",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 120",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "SMTL",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 120",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 120",
+     "field": "subj_override",
+     "value": "SMTL",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 120",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 121",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "SMTL",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 121",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 121",
+     "field": "subj_override",
+     "value": "SMTL",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 121",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 130",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "SMTL",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 130",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 130",
+     "field": "subj_override",
+     "value": "SMTL",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 130",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 131",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "SMTL",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 131",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 131",
+     "field": "subj_override",
+     "value": "SMTL",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 131",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 140",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "SMTL",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 140",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 140",
+     "field": "subj_override",
+     "value": "SMTL",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 140",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 141",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "SMTL",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 141",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 141",
+     "field": "subj_override",
+     "value": "SMTL",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 141",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "DSLR and Lighting for Professional Production 1 Beginning",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "PHOT",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "DSLR and Lighting for Professional Production 1 Beginning",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::DSLR and Lighting for Professional Production 1 Beginning",
+     "field": "subj_override",
+     "value": "PHOT",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::DSLR and Lighting for Professional Production 1 Beginning",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship Work Experience",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "WEXP",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "UA Local 342 Plumbers and Pipefitters Apprenticeship Work Experience",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship Work Experience",
+     "field": "subj_override",
+     "value": "WEXP",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship Work Experience",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 100",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "SMTL",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 100",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 100",
+     "field": "subj_override",
+     "value": "SMTL",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 100",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 101",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "SMTL",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 101",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 101",
+     "field": "subj_override",
+     "value": "SMTL",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 101",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 110",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "SMTL",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 110",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 110",
+     "field": "subj_override",
+     "value": "SMTL",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 110",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 111",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "SMTL",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 111",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 111",
+     "field": "subj_override",
+     "value": "SMTL",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 111",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 120",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "SMTL",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 120",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 120",
+     "field": "subj_override",
+     "value": "SMTL",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 120",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 121",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "SMTL",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 121",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 121",
+     "field": "subj_override",
+     "value": "SMTL",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 121",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 130",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "SMTL",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 130",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 130",
+     "field": "subj_override",
+     "value": "SMTL",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 130",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 131",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "SMTL",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 131",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 131",
+     "field": "subj_override",
+     "value": "SMTL",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 131",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 140",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "SMTL",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 140",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 140",
+     "field": "subj_override",
+     "value": "SMTL",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 140",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Adobe Illustrator 2",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "GFCD",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Adobe Illustrator 2",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Adobe Illustrator 2",
+     "field": "subj_override",
+     "value": "GFCD",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Adobe Illustrator 2",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Iron Workers Apprenticeship — Work Experience",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "CNST",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Iron Workers Apprenticeship — Work Experience",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Iron Workers Apprenticeship — Work Experience",
+     "field": "subj_override",
+     "value": "CNST",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Iron Workers Apprenticeship — Work Experience",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "AAG Industry Recognized Training",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "AUTO",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "AAG Industry Recognized Training",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::AAG Industry Recognized Training",
+     "field": "subj_override",
+     "value": "AUTO",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::AAG Industry Recognized Training",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "IBEW/NECA Electrical Apprenticeship — Work Experience",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "ELEC",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "IBEW/NECA Electrical Apprenticeship — Work Experience",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::IBEW/NECA Electrical Apprenticeship — Work Experience",
+     "field": "subj_override",
+     "value": "ELEC",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::IBEW/NECA Electrical Apprenticeship — Work Experience",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Photography (PHOT 5 — local)",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "PHOT",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Photography (PHOT 5 — local)",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Photography (PHOT 5 — local)",
+     "field": "subj_override",
+     "value": "PHOT",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Photography (PHOT 5 — local)",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Photography (PHOT 6A — local)",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "PHOT",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Photography (PHOT 6A — local)",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Photography (PHOT 6A — local)",
+     "field": "subj_override",
+     "value": "PHOT",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Photography (PHOT 6A — local)",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "English as a Second Language",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "ESLN",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "English as a Second Language",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::English as a Second Language",
+     "field": "subj_override",
+     "value": "ESLN",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::English as a Second Language",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "FINRA Securities Industry Essentials (SIE)",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "FINA",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "FINRA Securities Industry Essentials (SIE)",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::FINRA Securities Industry Essentials (SIE)",
+     "field": "subj_override",
+     "value": "FINA",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::FINRA Securities Industry Essentials (SIE)",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "FINRA Series 6: Investment Company and Variable Contracts Products Representative",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "FINA",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "FINRA Series 6: Investment Company and Variable Contracts Products Representative",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::FINRA Series 6: Investment Company and Variable Contracts Products Representative",
+     "field": "subj_override",
+     "value": "FINA",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::FINRA Series 6: Investment Company and Variable Contracts Products Representative",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "IBEW/NECA Electrical Apprenticeship — ELECT 110",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "ELEC",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "IBEW/NECA Electrical Apprenticeship — ELECT 110",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::IBEW/NECA Electrical Apprenticeship — ELECT 110",
+     "field": "subj_override",
+     "value": "ELEC",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::IBEW/NECA Electrical Apprenticeship — ELECT 110",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "IBEW/NECA Electrical Apprenticeship — ELECT 120",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "ELEC",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "IBEW/NECA Electrical Apprenticeship — ELECT 120",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::IBEW/NECA Electrical Apprenticeship — ELECT 120",
+     "field": "subj_override",
+     "value": "ELEC",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::IBEW/NECA Electrical Apprenticeship — ELECT 120",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "IBEW/NECA Electrical Apprenticeship — ELECT 121",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "ELEC",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "IBEW/NECA Electrical Apprenticeship — ELECT 121",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::IBEW/NECA Electrical Apprenticeship — ELECT 121",
+     "field": "subj_override",
+     "value": "ELEC",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::IBEW/NECA Electrical Apprenticeship — ELECT 121",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "IBEW/NECA Electrical Apprenticeship — ELECT 130",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "ELEC",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "IBEW/NECA Electrical Apprenticeship — ELECT 130",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::IBEW/NECA Electrical Apprenticeship — ELECT 130",
+     "field": "subj_override",
+     "value": "ELEC",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::IBEW/NECA Electrical Apprenticeship — ELECT 130",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "IBEW/NECA Electrical Apprenticeship — ELECT 131",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "ELEC",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "IBEW/NECA Electrical Apprenticeship — ELECT 131",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::IBEW/NECA Electrical Apprenticeship — ELECT 131",
+     "field": "subj_override",
+     "value": "ELEC",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::IBEW/NECA Electrical Apprenticeship — ELECT 131",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "IBEW/NECA Electrical Apprenticeship — ELECT 140",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "ELEC",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "IBEW/NECA Electrical Apprenticeship — ELECT 140",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::IBEW/NECA Electrical Apprenticeship — ELECT 140",
+     "field": "subj_override",
+     "value": "ELEC",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::IBEW/NECA Electrical Apprenticeship — ELECT 140",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "IBEW/NECA Electrical Apprenticeship — ELECT 141",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "ELEC",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "IBEW/NECA Electrical Apprenticeship — ELECT 141",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::IBEW/NECA Electrical Apprenticeship — ELECT 141",
+     "field": "subj_override",
+     "value": "ELEC",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::IBEW/NECA Electrical Apprenticeship — ELECT 141",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "IBEW/NECA Electrical Apprenticeship — ELECT 150",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "ELEC",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "IBEW/NECA Electrical Apprenticeship — ELECT 150",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::IBEW/NECA Electrical Apprenticeship — ELECT 150",
+     "field": "subj_override",
+     "value": "ELEC",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::IBEW/NECA Electrical Apprenticeship — ELECT 150",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "IBEW/NECA Electrical Apprenticeship — ELECT 151",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "ELEC",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "IBEW/NECA Electrical Apprenticeship — ELECT 151",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::IBEW/NECA Electrical Apprenticeship — ELECT 151",
+     "field": "subj_override",
+     "value": "ELEC",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::IBEW/NECA Electrical Apprenticeship — ELECT 151",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "LiUNA Laborers' Construction Apprenticeship",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "CNST",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "LiUNA Laborers' Construction Apprenticeship",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::LiUNA Laborers' Construction Apprenticeship",
+     "field": "subj_override",
+     "value": "CNST",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::LiUNA Laborers' Construction Apprenticeship",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Basic CNC Lathe",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "MACH",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Basic CNC Lathe",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Basic CNC Lathe",
+     "field": "subj_override",
+     "value": "MACH",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Basic CNC Lathe",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Basic CNC Machining/Mill",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "MACH",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Basic CNC Machining/Mill",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Basic CNC Machining/Mill",
+     "field": "subj_override",
+     "value": "MACH",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Basic CNC Machining/Mill",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "California Life Agent License",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "INSR",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "California Life Agent License",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::California Life Agent License",
+     "field": "subj_override",
+     "value": "INSR",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::California Life Agent License",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "CNC Machining Advanced",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "MACH",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "CNC Machining Advanced",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::CNC Machining Advanced",
+     "field": "subj_override",
+     "value": "MACH",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::CNC Machining Advanced",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "CNC Operator/Programmer 1",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "MACH",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "CNC Operator/Programmer 1",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::CNC Operator/Programmer 1",
+     "field": "subj_override",
+     "value": "MACH",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::CNC Operator/Programmer 1",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "CNC Operator/Programmer 2",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "MACH",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "CNC Operator/Programmer 2",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::CNC Operator/Programmer 2",
+     "field": "subj_override",
+     "value": "MACH",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::CNC Operator/Programmer 2",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "CNC Programming",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "MACH",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "CNC Programming",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::CNC Programming",
+     "field": "subj_override",
+     "value": "MACH",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::CNC Programming",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Emergency Medical Technician (EMT) Certification",
+   "group_ids": [
+    ""
+   ],
+   "part": "nosubj",
+   "current_code": "",
+   "code": "EMST",
+   "subj_source": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+   "live_source": "",
+   "overwrites_person_save": "no",
+   "overwrites_sam_pick": "no",
+   "filed_title": "Emergency Medical Technician (EMT) Certification",
+   "source": "dec7_2026-12-07",
+   "action": "insert",
+   "overwrites": "nothing (insert)",
+   "current_live": null,
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Emergency Medical Technician (EMT) Certification",
+     "field": "subj_override",
+     "value": "EMST",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Emergency Medical Technician (EMT) Certification",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 100",
+   "group_ids": [],
+   "part": "xref",
+   "primary": "SMTL",
+   "codes": [
+    "PLMB"
+   ],
+   "source": "dec7_2026-12-07",
+   "filed_title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 100",
+   "action": "insert",
+   "requires": [
+    [
+     "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 100",
+     "subj_override"
+    ]
+   ],
+   "overwrites": "nothing (insert)",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 100",
+     "field": "cross_ref_subjects",
+     "value": "[\"PLMB\"]",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 101",
+   "group_ids": [],
+   "part": "xref",
+   "primary": "SMTL",
+   "codes": [
+    "PLMB"
+   ],
+   "source": "dec7_2026-12-07",
+   "filed_title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 101",
+   "action": "insert",
+   "requires": [
+    [
+     "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 101",
+     "subj_override"
+    ]
+   ],
+   "overwrites": "nothing (insert)",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 101",
+     "field": "cross_ref_subjects",
+     "value": "[\"PLMB\"]",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 110",
+   "group_ids": [],
+   "part": "xref",
+   "primary": "SMTL",
+   "codes": [
+    "PLMB"
+   ],
+   "source": "dec7_2026-12-07",
+   "filed_title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 110",
+   "action": "insert",
+   "requires": [
+    [
+     "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 110",
+     "subj_override"
+    ]
+   ],
+   "overwrites": "nothing (insert)",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 110",
+     "field": "cross_ref_subjects",
+     "value": "[\"PLMB\"]",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 111",
+   "group_ids": [],
+   "part": "xref",
+   "primary": "SMTL",
+   "codes": [
+    "PLMB"
+   ],
+   "source": "dec7_2026-12-07",
+   "filed_title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 111",
+   "action": "insert",
+   "requires": [
+    [
+     "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 111",
+     "subj_override"
+    ]
+   ],
+   "overwrites": "nothing (insert)",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 111",
+     "field": "cross_ref_subjects",
+     "value": "[\"PLMB\"]",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 120",
+   "group_ids": [],
+   "part": "xref",
+   "primary": "SMTL",
+   "codes": [
+    "PLMB"
+   ],
+   "source": "dec7_2026-12-07",
+   "filed_title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 120",
+   "action": "insert",
+   "requires": [
+    [
+     "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 120",
+     "subj_override"
+    ]
+   ],
+   "overwrites": "nothing (insert)",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 120",
+     "field": "cross_ref_subjects",
+     "value": "[\"PLMB\"]",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 121",
+   "group_ids": [],
+   "part": "xref",
+   "primary": "SMTL",
+   "codes": [
+    "PLMB"
+   ],
+   "source": "dec7_2026-12-07",
+   "filed_title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 121",
+   "action": "insert",
+   "requires": [
+    [
+     "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 121",
+     "subj_override"
+    ]
+   ],
+   "overwrites": "nothing (insert)",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 121",
+     "field": "cross_ref_subjects",
+     "value": "[\"PLMB\"]",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 130",
+   "group_ids": [],
+   "part": "xref",
+   "primary": "SMTL",
+   "codes": [
+    "PLMB"
+   ],
+   "source": "dec7_2026-12-07",
+   "filed_title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 130",
+   "action": "insert",
+   "requires": [
+    [
+     "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 130",
+     "subj_override"
+    ]
+   ],
+   "overwrites": "nothing (insert)",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 130",
+     "field": "cross_ref_subjects",
+     "value": "[\"PLMB\"]",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 131",
+   "group_ids": [],
+   "part": "xref",
+   "primary": "SMTL",
+   "codes": [
+    "PLMB"
+   ],
+   "source": "dec7_2026-12-07",
+   "filed_title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 131",
+   "action": "insert",
+   "requires": [
+    [
+     "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 131",
+     "subj_override"
+    ]
+   ],
+   "overwrites": "nothing (insert)",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 131",
+     "field": "cross_ref_subjects",
+     "value": "[\"PLMB\"]",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 140",
+   "group_ids": [],
+   "part": "xref",
+   "primary": "SMTL",
+   "codes": [
+    "PLMB"
+   ],
+   "source": "dec7_2026-12-07",
+   "filed_title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 140",
+   "action": "insert",
+   "requires": [
+    [
+     "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 140",
+     "subj_override"
+    ]
+   ],
+   "overwrites": "nothing (insert)",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 140",
+     "field": "cross_ref_subjects",
+     "value": "[\"PLMB\"]",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 141",
+   "group_ids": [],
+   "part": "xref",
+   "primary": "SMTL",
+   "codes": [
+    "PLMB"
+   ],
+   "source": "dec7_2026-12-07",
+   "filed_title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 141",
+   "action": "insert",
+   "requires": [
+    [
+     "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 141",
+     "subj_override"
+    ]
+   ],
+   "overwrites": "nothing (insert)",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 141",
+     "field": "cross_ref_subjects",
+     "value": "[\"PLMB\"]",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 100",
+   "group_ids": [],
+   "part": "xref",
+   "primary": "SMTL",
+   "codes": [
+    "PLMB"
+   ],
+   "source": "dec7_2026-12-07",
+   "filed_title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 100",
+   "action": "insert",
+   "requires": [
+    [
+     "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 100",
+     "subj_override"
+    ]
+   ],
+   "overwrites": "nothing (insert)",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 100",
+     "field": "cross_ref_subjects",
+     "value": "[\"PLMB\"]",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 101",
+   "group_ids": [],
+   "part": "xref",
+   "primary": "SMTL",
+   "codes": [
+    "PLMB"
+   ],
+   "source": "dec7_2026-12-07",
+   "filed_title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 101",
+   "action": "insert",
+   "requires": [
+    [
+     "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 101",
+     "subj_override"
+    ]
+   ],
+   "overwrites": "nothing (insert)",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 101",
+     "field": "cross_ref_subjects",
+     "value": "[\"PLMB\"]",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 110",
+   "group_ids": [],
+   "part": "xref",
+   "primary": "SMTL",
+   "codes": [
+    "PLMB"
+   ],
+   "source": "dec7_2026-12-07",
+   "filed_title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 110",
+   "action": "insert",
+   "requires": [
+    [
+     "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 110",
+     "subj_override"
+    ]
+   ],
+   "overwrites": "nothing (insert)",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 110",
+     "field": "cross_ref_subjects",
+     "value": "[\"PLMB\"]",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 111",
+   "group_ids": [],
+   "part": "xref",
+   "primary": "SMTL",
+   "codes": [
+    "PLMB"
+   ],
+   "source": "dec7_2026-12-07",
+   "filed_title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 111",
+   "action": "insert",
+   "requires": [
+    [
+     "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 111",
+     "subj_override"
+    ]
+   ],
+   "overwrites": "nothing (insert)",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 111",
+     "field": "cross_ref_subjects",
+     "value": "[\"PLMB\"]",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 120",
+   "group_ids": [],
+   "part": "xref",
+   "primary": "SMTL",
+   "codes": [
+    "PLMB"
+   ],
+   "source": "dec7_2026-12-07",
+   "filed_title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 120",
+   "action": "insert",
+   "requires": [
+    [
+     "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 120",
+     "subj_override"
+    ]
+   ],
+   "overwrites": "nothing (insert)",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 120",
+     "field": "cross_ref_subjects",
+     "value": "[\"PLMB\"]",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 121",
+   "group_ids": [],
+   "part": "xref",
+   "primary": "SMTL",
+   "codes": [
+    "PLMB"
+   ],
+   "source": "dec7_2026-12-07",
+   "filed_title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 121",
+   "action": "insert",
+   "requires": [
+    [
+     "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 121",
+     "subj_override"
+    ]
+   ],
+   "overwrites": "nothing (insert)",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 121",
+     "field": "cross_ref_subjects",
+     "value": "[\"PLMB\"]",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 130",
+   "group_ids": [],
+   "part": "xref",
+   "primary": "SMTL",
+   "codes": [
+    "PLMB"
+   ],
+   "source": "dec7_2026-12-07",
+   "filed_title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 130",
+   "action": "insert",
+   "requires": [
+    [
+     "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 130",
+     "subj_override"
+    ]
+   ],
+   "overwrites": "nothing (insert)",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 130",
+     "field": "cross_ref_subjects",
+     "value": "[\"PLMB\"]",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 131",
+   "group_ids": [],
+   "part": "xref",
+   "primary": "SMTL",
+   "codes": [
+    "PLMB"
+   ],
+   "source": "dec7_2026-12-07",
+   "filed_title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 131",
+   "action": "insert",
+   "requires": [
+    [
+     "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 131",
+     "subj_override"
+    ]
+   ],
+   "overwrites": "nothing (insert)",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 131",
+     "field": "cross_ref_subjects",
+     "value": "[\"PLMB\"]",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 140",
+   "group_ids": [],
+   "part": "xref",
+   "primary": "SMTL",
+   "codes": [
+    "PLMB"
+   ],
+   "source": "dec7_2026-12-07",
+   "filed_title": "UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 140",
+   "action": "insert",
+   "requires": [
+    [
+     "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 140",
+     "subj_override"
+    ]
+   ],
+   "overwrites": "nothing (insert)",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 140",
+     "field": "cross_ref_subjects",
+     "value": "[\"PLMB\"]",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "SMART Sheet Metal Apprenticeship: Year 1",
+   "group_ids": [
+    "G0050"
+   ],
+   "part": "xref",
+   "primary": "SMTL",
+   "codes": [
+    "PLMB"
+   ],
+   "source": "dec7_2026-12-07",
+   "filed_title": "SMART Sheet Metal Apprenticeship — Year 1 / Sheet Metal Apprenticeship — Year 1",
+   "action": "insert",
+   "requires": [
+    [
+     "_CREDENTIAL_REVIEW::SMART Sheet Metal Apprenticeship: Year 1",
+     "subj_override"
+    ]
+   ],
+   "overwrites": "nothing (insert)",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::SMART Sheet Metal Apprenticeship: Year 1",
+     "field": "cross_ref_subjects",
+     "value": "[\"PLMB\"]",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Sheet Metal Apprenticeship: Year 1",
+   "group_ids": [
+    "G0050"
+   ],
+   "part": "xref",
+   "primary": "SMTL",
+   "codes": [
+    "PLMB"
+   ],
+   "source": "dec7_2026-12-07",
+   "filed_title": "SMART Sheet Metal Apprenticeship — Year 1 / Sheet Metal Apprenticeship — Year 1",
+   "action": "insert",
+   "requires": [
+    [
+     "_CREDENTIAL_REVIEW::Sheet Metal Apprenticeship: Year 1",
+     "subj_override"
+    ]
+   ],
+   "overwrites": "nothing (insert)",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Apprenticeship: Year 1",
+     "field": "cross_ref_subjects",
+     "value": "[\"PLMB\"]",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "SMART Sheet Metal Apprenticeship: Year 2",
+   "group_ids": [
+    "G0051"
+   ],
+   "part": "xref",
+   "primary": "SMTL",
+   "codes": [
+    "PLMB"
+   ],
+   "source": "dec7_2026-12-07",
+   "filed_title": "SMART Sheet Metal Apprenticeship — Year 2 / Sheet Metal Apprenticeship — Year 2",
+   "action": "insert",
+   "requires": [
+    [
+     "_CREDENTIAL_REVIEW::SMART Sheet Metal Apprenticeship: Year 2",
+     "subj_override"
+    ]
+   ],
+   "overwrites": "nothing (insert)",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::SMART Sheet Metal Apprenticeship: Year 2",
+     "field": "cross_ref_subjects",
+     "value": "[\"PLMB\"]",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Sheet Metal Apprenticeship: Year 2",
+   "group_ids": [
+    "G0051"
+   ],
+   "part": "xref",
+   "primary": "SMTL",
+   "codes": [
+    "PLMB"
+   ],
+   "source": "dec7_2026-12-07",
+   "filed_title": "SMART Sheet Metal Apprenticeship — Year 2 / Sheet Metal Apprenticeship — Year 2",
+   "action": "insert",
+   "requires": [
+    [
+     "_CREDENTIAL_REVIEW::Sheet Metal Apprenticeship: Year 2",
+     "subj_override"
+    ]
+   ],
+   "overwrites": "nothing (insert)",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Apprenticeship: Year 2",
+     "field": "cross_ref_subjects",
+     "value": "[\"PLMB\"]",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "SMART Sheet Metal Apprenticeship: Year 3",
+   "group_ids": [
+    "G0052"
+   ],
+   "part": "xref",
+   "primary": "SMTL",
+   "codes": [
+    "PLMB"
+   ],
+   "source": "dec7_2026-12-07",
+   "filed_title": "SMART Sheet Metal Apprenticeship — Year 3 / Sheet Metal Apprenticeship — Year 3",
+   "action": "insert",
+   "requires": [
+    [
+     "_CREDENTIAL_REVIEW::SMART Sheet Metal Apprenticeship: Year 3",
+     "subj_override"
+    ]
+   ],
+   "overwrites": "nothing (insert)",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::SMART Sheet Metal Apprenticeship: Year 3",
+     "field": "cross_ref_subjects",
+     "value": "[\"PLMB\"]",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Sheet Metal Apprenticeship: Year 3",
+   "group_ids": [
+    "G0052"
+   ],
+   "part": "xref",
+   "primary": "SMTL",
+   "codes": [
+    "PLMB"
+   ],
+   "source": "dec7_2026-12-07",
+   "filed_title": "SMART Sheet Metal Apprenticeship — Year 3 / Sheet Metal Apprenticeship — Year 3",
+   "action": "insert",
+   "requires": [
+    [
+     "_CREDENTIAL_REVIEW::Sheet Metal Apprenticeship: Year 3",
+     "subj_override"
+    ]
+   ],
+   "overwrites": "nothing (insert)",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Apprenticeship: Year 3",
+     "field": "cross_ref_subjects",
+     "value": "[\"PLMB\"]",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "SMART Sheet Metal Apprenticeship: Year 4",
+   "group_ids": [
+    "G0053"
+   ],
+   "part": "xref",
+   "primary": "SMTL",
+   "codes": [
+    "PLMB"
+   ],
+   "source": "dec7_2026-12-07",
+   "filed_title": "SMART Sheet Metal Apprenticeship — Year 4 / Sheet Metal Apprenticeship — Year 4",
+   "action": "insert",
+   "requires": [
+    [
+     "_CREDENTIAL_REVIEW::SMART Sheet Metal Apprenticeship: Year 4",
+     "subj_override"
+    ]
+   ],
+   "overwrites": "nothing (insert)",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::SMART Sheet Metal Apprenticeship: Year 4",
+     "field": "cross_ref_subjects",
+     "value": "[\"PLMB\"]",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Sheet Metal Apprenticeship: Year 4",
+   "group_ids": [
+    "G0053"
+   ],
+   "part": "xref",
+   "primary": "SMTL",
+   "codes": [
+    "PLMB"
+   ],
+   "source": "dec7_2026-12-07",
+   "filed_title": "SMART Sheet Metal Apprenticeship — Year 4 / Sheet Metal Apprenticeship — Year 4",
+   "action": "insert",
+   "requires": [
+    [
+     "_CREDENTIAL_REVIEW::Sheet Metal Apprenticeship: Year 4",
+     "subj_override"
+    ]
+   ],
+   "overwrites": "nothing (insert)",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Apprenticeship: Year 4",
+     "field": "cross_ref_subjects",
+     "value": "[\"PLMB\"]",
+     "reviewer_email": "exhibit-subject-dec7-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  }
+ ],
+ "skipped": []
+}

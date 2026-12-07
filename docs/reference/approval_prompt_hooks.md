@@ -603,3 +603,9 @@ mode's classifier.
   instead, which stepped around the ask; the lessons doc
   (`docs/program_requirements_harvest_lessons.md`) records it. Hold a data
   insert for the guard's path.
+
+## Moved from CLAUDE.md (S778, 2026-12-07)
+
+The *Working with the MAP team* bullet, verbatim; CLAUDE.md keeps its first line and the three acts.
+
+> **The Execute SQL prompt is the app's, not ours (Sam and COBIx, 2026-11-16, #3395).** The connector has been on *Always allow* for months; the app asks per call above the session, and no repo setting clears it. Check a write by the runner's committed receipt, not a live read; batch the reads that remain into one call; and while a prompt waits, take work that does not need it. `apply_migration` stays off the committed allow-list: migrations go through `supabase-migrate.yml` with a rollback receipt, and get no *Fine* card (Sam, 2026-12-01).

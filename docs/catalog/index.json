@@ -17931,8 +17931,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 727,
+   "count": 728,
    "docs": [
+    {
+     "created": "2026-12-07",
+     "governs": [],
+     "n": 779,
+     "path": "docs/session_779_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 779 handoff (from S778 SkyQuoll, 2026-12-07: red main fixed, six PRs merged; Dec 7 exhibit loads, Gavilan load, WEXP re-mint and the dash count wait on merges)",
+     "type": null,
+     "updated": "2026-12-07"
+    },
     {
      "created": "2026-12-07",
      "governs": [],
@@ -29883,5 +29897,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1641
+ "total": 1642
 }

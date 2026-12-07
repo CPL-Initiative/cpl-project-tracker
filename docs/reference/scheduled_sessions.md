@@ -12,7 +12,9 @@ routine he created in his claude.ai Routines list starts a fresh session on a
 schedule. Each firing reads the latest handoff and works the queue. A firing that holds the number checkpoints and
 writes the next handoff, which the next firing reads. A night run while a session holds the number runs as `S<N>n`,
 appends `## Night run (S<N>n), <date>` to the newest handoff, claims no moniker and writes no
-`docs/session_<N+1>_handoff.md`; while the holder is live, the firing ends in one line (*At the start*).
+`docs/session_<N+1>_handoff.md`. When the newest handoff is over 50,000 bytes, the night run writes
+`docs/session_<N>n_<YYYY-MM-DD>.md` and puts one pointer line in the handoff; it never appends past 60,000 bytes
+(COBIx, issue #4310, 2026-12-07). A session reads the handoff's first 150 lines and the newest night section at start; while the holder is live, the firing ends in one line (*At the start*).
 **No session starts another session.** The schedule is Sam's; to stop the run he
 pauses the routine.
 
@@ -86,6 +88,9 @@ A code session Sam opens by day, while the newest handoff already names the nigh
 its opening line stay the night's; the section carries what shipped, the NEXT lines for the night, what to pick up and
 skip, the standing block, and ends with its own `Spend:` line and counts line. **DECIDED**
 `d-daytime-session-appends-handoff-s683` (the S683 conductor, at Sam's word to leave tonight's name for tonight).
+The same size rule holds: over 50,000 bytes the section goes in its own dated file
+(`docs/session_<N>d_<YYYY-MM-DD>.md`) with one pointer line in the handoff, never appended past 60,000 bytes (COBIx,
+#4310, 2026-12-07).
 
 ## At the start
 
@@ -111,7 +116,7 @@ relayed by COBIx).** Read what a firing can see: the open PRs, `main`'s commits 
 (a) the session holding the newest handoff's number is **live** by step 1's tests (a PR updated in the last half hour,
 a run in flight): end in one line, as step 1 says; (b) it **worked since that handoff but is no longer live**: run as
 `S<N>n` (night), claim no moniker, and at the end add a dated section, `## Night run (S<N>n), <date>`, to the end of
-the newest handoff instead of writing `docs/session_<N+1>_handoff.md`; receipts and `cpl_memory` slugs carry `s<N>n`.
+the newest handoff instead of writing `docs/session_<N+1>_handoff.md`; receipts and `cpl_memory` slugs carry `s<N>n`. When that handoff is over 50,000 bytes, the section goes in `docs/session_<N>n_<YYYY-MM-DD>.md` with one pointer line in the handoff, and nothing is appended past 60,000 bytes (COBIx, #4310, 2026-12-07).
 That session writes the next numbered handoff and names the next moniker. Why: on 2026-12-02 the 06:12Z run claimed
 S763 SkyNoddy beside the day session of that name and wrote `session_764_handoff.md` (#4070, SkyPrion) while S763 was
 still working. The mirror of `d-daytime-session-appends-handoff-s683`.

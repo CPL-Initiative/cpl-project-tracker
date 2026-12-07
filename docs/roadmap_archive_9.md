@@ -308,3 +308,78 @@ Dec 6 from main 9aa83157, Cloudflare version c2998faf; `/trigger/status` signed 
 ## Moved from docs/INDEX.md Update history (S777 checkpoint)
 
 - 2026-12-03 (S770 SkyNumbat, Sam's session, light checkpoint at the context WARN line): #4132 (the doubt overlay, Prompt Bot) merged; #4134 cleared, held by red main; #4136 fixes main; the Butte outlines and merge-trigger branches pushed with no PR; Subjects job 6 approved and handed to S771; handoff 771 (SkyDibbler).
+
+## Moved from lanes/cer-procedures.md (S778 checkpoint)
+
+**LIVE (#4295, S777): the ASE entry (Sam, Dec 4, 8:12 PM PT).** Plan `ase-bundle-a6-t6-l3-2026-12-07` renames *ASE
+Bundle — A6 or T6 + L3* to *ASE Bundle: A6 or T6 + L3*. An entry's new `overrules` field in `kb/ruled_renames.py` names
+the one stored value it overrules (his Nov 17 save), and supersession is global across plans: an earlier plan's entry
+whose old title a later plan names reports done. Apply run 47837175470: 5 applied, 0 held, 677 done; `credentials.json`
+rekeyed 1. Dashboard run 47839433031 rebuilds `credential_reference_data.js`; until it lands `main` is red in lints(4)
+(`credential_catalog_issuer_key_test` RetiredKeys). **Pitfall:** a family check must count a title a ruled plan landed
+on as ruled; #4301 (`fixes-main`) fixes `tests/credential_family_test.py`, red in lints(6) until it merges.
+**OPEN #4299 (Sam, Dec 7, 5:59 AM PT, "all yes on 25-row"):** 25 corrections, the 59-row nosubj picks and 23 PLMB
+cross-reference rows, in a new `cross_ref_subjects` field (governance map DR-07); head 427ea4c0 fixes the test-count
+format. After merge: `exhibit-common-subjects-load.yml` `filing=dec7_2026-12-07`, `mode=preview` then `mode=on`, a
+receipt and a live SELECT. Not done: the 59 picks are not yet in `kb/reference/nosubj_subject_rulings.json`.
+**NEXT:** (1) #4301, then #4299 and its load; (2) the seven held titles stay with Sam; (3)
+`kb/reference/exhibits_production_2026-12-05/never_reflag_pairs.csv` is reference only, and nothing writes from it.
+
+**LIVE (#4263, #4269; Sam, Dec 6 7:33 AM PT, "ok as built"): the Dec 6 subject corrections.**
+`kb/reference/exhibits_production_2026-12-06/subject_corrections.csv`, loaded by `exhibit-common-subjects-load.yml` with
+`filing=corrections_2026-12-06` after COBIx checked preview 47710314223: run 47723646383 mode=on wrote 24 updates, 56
+inserts and 3 pin inserts (1 already, 0 skipped): 83 titles, 166 rows (118 inserted, 48 updated). Each write is guarded
+on the effective subject. Live check: `subj_override` 83/83 and `subj_source` 83/83 under
+`exhibit-subject-corrections-s776@bot`. Receipt `kb/exhibit_subject_out/production/saved_2026-12-07T00-41-06Z.json`;
+undo: the same workflow, `mode=undo` with that receipt. Seven titles stay held, outside the file (AP Seminar, Blueprint
+Reading 1, CLEP Introductory Business Law, CLEP Natural Sciences, Emergency Medical Technician, Engineering Design
+Graphics, Residential Electrician Journeyman Certificate).
+
+## Moved from lanes/commons.md (S778 checkpoint)
+
+**LIVE (#4297, S777): a ruled job waits on its PR, off Sam's list.** A job with a `job_ruling` entry in
+`kb/reference/rulings_waiting.json` leaves Sam's Priority List while its work waits on a PR; the lightning prompt names
+the job key; topfix's free-lever text is fixed. The programs round field in `kb/status/program-requirements.json` is
+unfilled, so programs stays on his list (his Dec 2 rulings, to hand over). **NEXT (COBIx, non-blocking):**
+a `job_ruling` entry has no end: its load PR deletes it, or the list shows "#NNNN merged".
+**IN PROGRESS (S777, branch `claude/s777-gavilan-citrus-cor`, no PR yet; Sam, Dec 7, 4:54 AM PT: *"go at citrus and
+gavilan"*): two colleges out of COR still needed.** Gavilan: PDF index `kb/course_outline_index/index_47832682455.json`
+(558 of 610 wanted courses); `kb/_course_outcomes_read.py` reads PDFs (`PDF_HOSTS`, `pdf_parse`, an inline SPO
+fallback), and `course-outcomes-read.yml` installs pypdf. `kb/course_outcomes/gavilan_recall.json` passes 11 of 12
+against trial 47837112086; the miss, CMUN 10's unnumbered first SLO, stays so the gate holds (a
+parser fix needs a new trial and recount). Full read 47839879771 (4 parts) was running. Citrus: route
+in `kb/cor_routes.json` (CourseLeaf `catalog.citruscollege.edu/course-outlines/{CODE}/`, objectives only);
+`kb/_cor_still_needed.py` moves a curated college with `prints_none` to K. **NEXT:** (1) Gavilan: file the read, dry
+run, `.load host=gavilan`, receipt and live SELECT; (2) Citrus: trial (`.run catalog=citrus trial=12`),
+`citrus_recall.json` (each page slo 0, objectives by eye), full read, objectives load; (3) open the draft PR. Both leave
+group H on the next Commons data build; the `proposed_registry` outline links apply under Rule 10.
+**NEXT (COBIx's two non-blocking notes on #4281, with the next Commons change):** (1) in `liveReads` the crLive success
+handler clears `M.crLiveError` but redraws the cr card only when F is truthy, so a failed read followed by a null read
+leaves the line until the next redraw: call `redrawCards(M,["cr"])` when an error had been set; (2) `sig()` pushes
+each `.cmf-livefail` twice (harmless). **Needs a person:** delete the never-merge branch `claude/priority-list-screens`
+(4 screenshots, head 5165a8249) on GitHub (a session's proxy refuses deletes).
+
+## Moved from lanes/commons.md (S778 checkpoint), the pointer lines
+
+**S763's rulings, LIVE and OPEN PRs** (Sam's Dec 2 rulings relayed by COBIx: no source goes silent, hunt rows, the quiet-blocker watch, unblock first; #4069, #4073, #4072, #4074, #4075; #4076 and #4077, both merged): verbatim in [`roadmap_archive_8`](../../roadmap_archive_8.md), *Moved from lanes/commons.md (S764 checkpoint)*; rows in `kb/receipts/cpl_memory_s763_rows_2026-12-02.sql`.
+
+**LIVE (S764) and S764's PRs** (#4085 the cards' goals, #4086 the Kinesiology doubt page, #4082 the noncredit band route; #4088 to #4091, merged in S765): verbatim in [`roadmap_archive_8`](../../roadmap_archive_8.md), *Moved from lanes/commons.md (S765 checkpoint)*.
+
+## Moved from lanes/common-subjects-reference.md (S778 checkpoint)
+
+**OPEN #4298 (WEXP cleanup B and C; Sam, Dec 7, 5:52 AM PT, holds kept):** B takes 20 codes (178 courses) off WEXP, C
+puts 9 of 10 (32 courses) on it. COBIx's blocker: the Hancock WEEX hold needs a hunt row and recheck date (a worker is on
+it, merging `main`; the #4296 conflict is `tests/csr_subjects_audit_s776_test.py`, expected 59 hidden).
+**OPEN #4300 (WEXP re-mint, draft):** A1 dry-runs 9 M-IDs and 11 courses (`kb/_wexp_remint.py`,
+`kb/wexp_remint_out/2026-12-07/`); A2 is the un-merge migration `kb/migrations/2026-12-07_s777_wexp_a2_unmerge.sql`, not
+yet named in `kb/migrations/.apply`. After merge, in order: `fresh_read.sql`, `--apply`, the receipt into `ALIAS_MAPS`,
+the post-apply chain, the SkyView rekey and `supabase-rekey`; then point `.apply` at A2; then CRIM
+M10HY to WEXP. 
+
+**LIVE (S766, merged S773 2026-12-04): C-ID pattern folds, #4101** (S773 merged `main` in at `ef2e5cee`: main's Collect cards, which Sam restored Dec 3, with the three fold jobs on `courses`; COBIx carried the clear over; Sam's rule 3:35 PM PT, approved 4:18 PM PT, `r-cid-pattern-fold-sam-2026-12-02`): `kb/reference/cid_pattern_folds.json`, 808 folds from 302 M-IDs, 85 M-IDs emptied (not about 101), 238 flagged for a person, labeled "Pattern-folded into <C-ID>, not C-ID approved."; Priority List jobs `foldretire` and `foldlook`. **On its next push:** the owner text reads Courses, not "Sam (curator)". Bar P: no committed bar-P rule was found; COBIx names the source of the 259.
+
+**Moved (S777):** #4202 (Bakersfield ART reads its printed title; merged) and S776's common-subject audit, table side (five swaps, the TRVL hold as `hunt-subjects-trvl-tour-remint`, recheck 2026-12-13; merged): verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md (S777 checkpoint)*.
+
+## Moved from docs/INDEX.md Update history (S778 checkpoint)
+
+- 2026-12-03 (S771 SkyDibbler, Sam's session, full checkpoint): #4138 (migration PRs merge on COBIx's No blockers), #4139 (the `ready_for_review` trigger; it ends in `startup_failure`), #4141 (Butte outlines), #4142 (Generated subject titles), #4143 (noncredit mirror pairs, PR A), #4144 and #4106 merged; #4140 (job 6 saves) open; lanes `common-subjects-reference` (compacted to 19,160 B), `nc-learning-partners`, `commons`; lessons in `docs/ci_merge_lessons.md` and `docs/common_subject_code_tab_lessons.md`.
