@@ -1,0 +1,46 @@
+{
+ "_readme": "S776n night run, 2026-12-07 (the 10:12Z firing). COR wave 1 (read 20261205122401, kb/course_outcomes/grok_mt_san_jacinto/) read 732 of Mt. San Jacinto's public outline PDFs. All 173 files named 'ACTIVE - <year>' filed objectives and no SLOs, and 30 of the 'eff<year>' files did the same; 525 'eff' files filed both. This read prints two of the older files, one newer file that filed both (the control) and one newer file that filed objectives only, to tell whether the older template prints course learning outcomes under another heading (a reader fix) or prints none (a recorded reason). The index page is read for the courses the wave did not find at all (hunt-courses-mt-san-jacinto-cor-w1-not-in-index: ANTH 105, ART 101, ECON 201 and the AVIA, HORT and IPP subjects).",
+ "college": "Mt. San Jacinto College",
+ "questions": {
+  "old_template_slos": "Does the outline template whose file is named 'ACTIVE - <year>' print course learning outcomes, and under what heading?",
+  "eff_objectives_only": "Does a newer 'eff<year>' outline that filed objectives only print course learning outcomes?",
+  "control": "The heading a newer outline prints its course learning outcomes under (this file filed 3 SLOs and 13 objectives).",
+  "index": "Whether the public outline index names ANTH 105, ART 101, ECON 201 and the AVIA, HORT and IPP subjects, and at what address."
+ },
+ "keywords": [
+  "[Ll]earning [Oo]utcomes?",
+  "\\bSLOs?\\b",
+  "[Oo]utcomes?",
+  "[Oo]bjectives?",
+  "ANTH[- ]?105",
+  "ART[- ]?101",
+  "ECON[- ]?20[12]",
+  "\\bAVIA\\b",
+  "\\bHORT\\b",
+  "\\bIPP\\b"
+ ],
+ "pages": [
+  {
+   "answers": ["index"],
+   "url": "https://www.msjc.edu/catalog/Course-Outlines-of-Record.html",
+   "links": "cor/(anth|art|econ|avia|hort|ipp)\\b|ANTH|ECON|AVIA|HORT|IPP|Aviation|Economics|Horticulture|Interpret",
+   "links_cap": 80
+  },
+  {
+   "answers": ["old_template_slos"],
+   "url": "https://www.msjc.edu/catalog/documents/cor/art/ART-100%20-%20ACTIVE%20-%202020-2021.pdf"
+  },
+  {
+   "answers": ["old_template_slos"],
+   "url": "https://www.msjc.edu/catalog/documents/cor/geog/GEOG%20101%20-%20%20-%20ACTIVE%20-%202020-2021.pdf"
+  },
+  {
+   "answers": ["control"],
+   "url": "https://www.msjc.edu/catalog/documents/cor/acct/ACCT-124_124H%20-%20eff2023-24.pdf"
+  },
+  {
+   "answers": ["eff_objectives_only"],
+   "url": "https://www.msjc.edu/catalog/documents/cor/mus/MUS-103%20-%20eff2020-21.pdf"
+  }
+ ]
+}
