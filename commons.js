@@ -1134,7 +1134,9 @@
     SUBJ.on = !cm && !!(a && a[0] === "subjects");
     FRONT.on = !ASE.on && !DATA.on && !SUBJ.on && (!a || a[0] === "jobs" || a[0] === "needs-you" || a[0] === "course" || a[0] === "card" || a[0] === "bar");
     FRONT.focus = FRONT.on && a && (a[0] === "jobs" || a[0] === "needs-you") ? "jobs" : "";
-    /* #commons/jobs/<key> (Clarity, 2026-12-07), or an older #commons/jobs/<n> read against Sam's list as it stands. */
+    /* #commons/jobs/<key> (Clarity, 2026-12-07), or an older #commons/jobs/<n> read against Sam's list as it stands.
+       A job key must keep the shape this test reads (lowercase letter, then lowercase letters, digits or hyphens), or its
+       address stops opening it. */
     FRONT.job = FRONT.focus && a[0] === "jobs" ? (/^\d+$/.test(a[1] || "") ? +a[1] : /^[a-z][a-z0-9-]*$/.test(a[1] || "") ? a[1] : 0) : 0;
     FRONT.view = FRONT.job && a[2] === "view" ? { view: true, item: a[3] || "", panel: a[4] === "panel", at: a[4] === "panel" ? a[5] || "" : "", code: a[4] === "panel" ? a.slice(6).join("/") : "" } : null;
     FRONT.course = FRONT.on && a && a[0] === "course" ? String(a[1] || "") : "";
