@@ -8838,7 +8838,7 @@
     "_notes": "Single ASE A6 cert plus residency units; unify with A6."
   },
   "ASE Certifications: A6 or T6, L3 + Residency Units": {
-    "unified_title": "ASE Bundle — A6 or T6 + L3",
+    "unified_title": "ASE Bundle: A6 or T6 + L3",
     "confidence_title": 0.6,
     "classified_at": "2026-05-20",
     "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
