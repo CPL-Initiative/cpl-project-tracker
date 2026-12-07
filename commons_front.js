@@ -1606,11 +1606,15 @@
         : "No M-ID left to rule on; the fold file's next build takes the ruled ones off.",
       rule: "Per M-ID: retire it, or say why it stays. Each of its courses now sits in a C-ID group as pattern-folded, not C-ID approved.",
       holds: "Nothing is deleted. A retirement goes through the re-mint playbook." });
-    if (FO && FO.flagged.length) add({ key: "foldlook", pillar: "Curate", n: FO.flagged.length, to: "#coci-lookup/courses",
+    /* A ruled course leaves the count (foldlookSplit); the job stays at 0 with Sam's acts until the fold file is rebuilt. */
+    var FL = FO && FO.flagged.length ? foldlookSplit(FO, M.foldlook || null) : null;
+    if (FL) add({ key: "foldlook", pillar: "Curate", n: FL.open.length, to: "#coci-lookup/courses",
       name: "C-ID pattern folds a person flagged", recheck: "2026-12-09",
-      metric: plural(FO.flagged.length, "course", "courses") + " to fold or keep",
-      counted: "kb/reference/cid_pattern_folds.json flagged_for_review: strong or likely folds with a person flag; none is folded",
-      first: FO.examples.map(function (r) { return r.college + " " + r.course + " " + r.title + " to " + r.target + " (" + r.person_flags + ")"; }).join("; ") + ".",
+      metric: plural(FL.open.length, "course", "courses") + " to fold or keep"
+        + (FL.ruled.length ? "; Sam acted on " + fmt(FL.ruled.length) + " more: " + FL.ruled.map(function (x) { return x.row.college + " " + x.row.course + " " + actDay(x.r.date || x.r.at); }).join(", ") : ""),
+      counted: "kb/reference/cid_pattern_folds.json flagged_for_review: strong or likely folds with a person flag; none is folded; kb/reference/foldlook_rulings.json, less each course a person ruled on since (read live)",
+      first: FL.open.length ? foldlookFirst(FO, FL.open).map(foldlookLine).join("; ") + "."
+        : "No course left to rule on; the fold file's next build takes the ruled ones off.",
       rule: "Per course: fold it into the C-ID group, or keep it in its M-ID.",
       holds: "A With Support course stays separate from the base C-ID group." });
     /* A fold whose course is no longer under its M-ID is not applied, and it is said here, never skipped in silence
@@ -2438,6 +2442,62 @@
     var built = M.doubtBuilt ? " built " + builtDay(M.doubtBuilt) : "";
     return " (as of the list" + built + ")";   /* the live read's answer redraws the row without it */
   }
+
+  /* ── foldlook: Sam's fold-or-keep rulings on the flagged pattern folds (fold-jobs spec, pull request 2) ──
+     kb/reference/foldlook_rulings.json, then kb_curation field cid_pattern_fold_look under
+     _CID_FOLD_LOOK::<college>|<course>|<from_mid>|<target> read live. The key is those four, never a control number
+     (CCC000632414 sits on two colleges' MUS 080C; SOC 141H at San Bernardino Valley has none); a row missing any of
+     them names no course. A ruled course leaves the count the way a doubt ruling does; foldsOf's flagged list is never
+     edited, so a ruled course waits there until the fold file is rebuilt. */
+  function foldlookKey(r) {
+    return r && r.college && r.course && r.from_mid && r.target ? [r.college, r.course, r.from_mid, r.target].join("|") : null;
+  }
+  var FOLDLOOK = { file: "kb/reference/foldlook_rulings.json", field: "cid_pattern_fold_look", prefix: "_CID_FOLD_LOOK::",
+    words: ["fold", "keep"], keyOf: function (r) { return r.item_key || foldlookKey(r); }, data: null, ready: null };
+  function foldlookRead() {
+    FOLDLOOK.data = null;
+    FOLDLOOK.ready = foldRulingsFile(FOLDLOOK).then(function (D) { FOLDLOOK.data = D; return D; });
+    return FOLDLOOK.ready;
+  }
+  /* The file's rulings, then the live ones on top; each answer redraws the Priority List. A failed live read keeps the file. */
+  function foldlookLive(M) {
+    return (FOLDLOOK.ready || Promise.resolve(null)).then(function (D) {
+      if (!D) return null;
+      M.foldlook = D; redrawJobs(M);
+      return foldRulingsLive(FOLDLOOK, D).then(function (L) { FOLDLOOK.data = M.foldlook = L; redrawJobs(M); return L; },
+        function (e) { M.foldlookLiveError = String(e && e.message || e); return D; });
+    });
+  }
+  /* The flagged courses split into those still open and those Sam ruled on. */
+  function foldlookSplit(FO, D) {
+    var open = [], ruled = [];
+    (FO.flagged || []).forEach(function (x) {
+      var k = foldlookKey(x);
+      if (k && foldRuled(FOLDLOOK, D, k)) ruled.push({ key: k, row: x, r: D.by[k] }); else open.push(x);
+    });
+    return { open: open, ruled: ruled };
+  }
+  function foldlookLine(r) { return r.college + " " + r.course + " " + r.title + " to " + r.target + " (" + r.person_flags + ")"; }
+  /* Up to three open courses: the file's examples still open first, then the other open rows in the file's order. */
+  function foldlookFirst(FO, open) {
+    var isOpen = {}; open.forEach(function (x) { isOpen[foldlookKey(x) || ""] = true; });
+    var pick = (FO.examples || []).filter(function (x) { return isOpen[foldlookKey(x) || ""]; }).slice(0, 3);
+    open.forEach(function (x) { if (pick.length < 3 && pick.indexOf(x) < 0 && !pick.some(function (y) { return foldlookKey(y) === foldlookKey(x); })) pick.push(x); });
+    return pick;
+  }
+  /* The job's acts: every standing fold or keep ruling, on or off the flagged list. */
+  function foldlookActs() {
+    var D = FOLDLOOK.data, out = [];
+    if (!D) return out;
+    Object.keys(D.by).forEach(function (k) {
+      var r = D.by[k], p = k.split("|");
+      if (FOLDLOOK.words.indexOf(r.ruling) < 0) return;
+      var college = r.college || p[0], course = r.course || p[1], from = r.from_mid || p[2], to = r.target || p[3];
+      out.push({ id: k, date: String(r.date || r.at || "").slice(0, 10),
+        what: r.ruling === "fold" ? "folded " + college + " " + course + " into " + to : "kept " + college + " " + course + " in " + from });
+    });
+    return out;
+  }
   /* A build stamp in UTC read as Sam's day, M-D-YY in Pacific time (06:41Z on Dec 3 is 12-2-26). */
   function builtDay(iso) {
     var d = new Date(iso);
@@ -2730,6 +2790,7 @@
     var out = [];
     (RULED.list || []).forEach(function (e) { if (e.job === it.key) out.push({ date: e.live_at ? String(e.live_at).slice(0, 10) : e.date, what: actWhat(e) }); });
     if (it.key === "cor") corActs().forEach(function (a) { out.push(a); });
+    if (it.key === "foldlook") foldlookActs().forEach(function (a) { out.push(a); });
     if (it.key === "doubt" && NOW.M) doubtActsAll(NOW.M).forEach(function (a) { out.push(a); });
     if (it.key === "nosubj") nosubjActs().forEach(function (a) { out.push(a); });
     if (it.key === "exhibit" && NOW.M) exhibitActs(NOW.M).forEach(function (a) { out.push(a); });
@@ -4523,6 +4584,7 @@
     var integ = readJson(FILES.integ).then(null, function () { return null; });
     var bots = readJson(FILES.bots).then(null, function () { return null; });   /* the Priority List's area bots; none read, the COBI chat line */
     var hunts = readJson(FILES.hunts).then(null, function () { return null; });   /* the Collect hunt rows (Sam, 2026-12-02) */
+    foldlookRead();   /* Sam's fold-or-keep rulings on the flagged folds; liveReads puts them and the live saves on the list */
     var goals = readJson(FILES.goals).then(null, function () { return null; });   /* each card's 100 percent means line (Sam, 2026-12-02) */
     var folds = readJson(FILES.folds).then(null, function () { return null; });   /* the C-ID/CCN pattern folds (Sam, 2026-12-02) */
     foldretireRead();   /* Sam's retire-or-keep rulings on the emptied M-IDs; liveReads puts them and the live saves on the list */
@@ -4604,6 +4666,7 @@
       if (M.doubtN !== was) { redrawJobs(M); redrawCards(M, ["courses"]); }   /* the job, Ask COBI to find the rulings and the card move together */
       return D;
     }, function (e) { M.doubtLiveError = String(e && e.message || e); return null; });
+    foldlookLive(M);   /* the foldlook rulings: the file, then kb_curation on top; each redraws the list */
     M.ready = held; M.crReady = cr; M.doubtReady = doubt;
     var round = M._round = { held: held, cr: cr, doubt: doubt, done: Promise.all([held, cr, doubt]).then(function () { M._round = null; }) };
     return round;
@@ -5263,6 +5326,8 @@
     openBar: openBar, closeCollectBar: closeCollectBar, barArrive: barArrive, CDC_FOLD: CDC_FOLD, cdcFolds: cdcFolds, cdcBarTile: cdcBarTile, barAddress: barAddress, barFigures: barFigures, redrawBar: redrawBar,
     BAR_TABS: BAR_TABS, BAR_H: BAR_H, CBAR: CBAR, BAR_PROG_COL: BAR_PROG_COL };
   /* scripts/build_priority_items.js writes kb/status/priority_items.json from this same code on main (COBIx, Dec 2). */
+  window.CPL_COMMONS_FRONT.foldlook = { FOLDLOOK: FOLDLOOK, key: foldlookKey, split: foldlookSplit, acts: foldlookActs, live: foldlookLive, read: foldlookRead,
+    merge: foldRulingsMerge, fileOf: foldRulingsFile, liveOf: foldRulingsLive };
   window.CPL_COMMONS_FRONT.jobCard = jobCard;
   window.CPL_COMMONS_FRONT.nosubj = { NOSUBJ: NOSUBJ, of: nosubjOf, apply: nosubjApply, figures: nosubjFigures, metric: nosubjMetric, acts: nosubjActs, load: nosubjLoad, live: nosubjLive };
   window.CPL_COMMONS_FRONT.PILLARS = PILLARS;
