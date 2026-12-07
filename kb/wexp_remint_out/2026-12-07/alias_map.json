@@ -1,5 +1,5 @@
 {
-  "_status": "WEXP cleanup A1 re-mint old->new alias (receipt + rollback inverse) - DRY RUN, not applied",
+  "_status": "WEXP cleanup A1 re-mint old->new alias (receipt + rollback inverse) - APPLIED",
   "_at": "2026-12-07",
   "_scope": [
     "wexp-cleanup-a1"
@@ -52,5 +52,12 @@
       "route": "WEXP",
       "discipline": "Work Experience Instructors"
     }
+  },
+  "_applied_at": "2026-12-07",
+  "_applied_ruling": "Sam, Dec 7 2026, 5:52 AM PT, Subjects' chat (\"as recommended, with the holds kept\"): WEXP cleanup section A1, nine whole M-IDs re-minted under WEXP through the re-mint playbook",
+  "_counts": {
+    "courses": 2,
+    "singletons": 7,
+    "pointers": 0
   }
 }

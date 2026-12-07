@@ -6,6 +6,8 @@ WHAT THIS GUARDS:
       receipt kb/wexp_remint_out/2026-12-07/alias_map.json: nine ids, each to WEXP keeping its number, 11 member
       courses, every gate passing, or the list is the one that drifted;
   (2) the receipt is a DRY RUN: not applied, not in kb/alias_chain.py ALIAS_MAPS, no identity record stamped;
+      once APPLIED (S779, 2026-12-07) (1), (2) and (4) read the applied state instead: each old id gone, each new id
+      stamped from its old one, the receipt registered once in ALIAS_MAPS and resolving through the chain;
   (3) nothing the ruling holds or leaves is in it: the A2 heads, the A4 M-IDs, IDST M1123, the Feather River members;
   (4) a rehearsal of the apply on a scratch copy passes P1, P3 and the post gates;
   (5) the A2 migration deletes exactly the two bot rows the committed overlay holds, declares 2 rows, and its
@@ -44,49 +46,70 @@ plan = W.compute_plan(C, S, M, U, rec.load_id_reservations())
 receipt = json.load(open(os.path.join(ROOT, RECEIPT), encoding="utf-8"))
 frozen = {k: v["new_id"] for k, v in receipt["aliases"].items()}
 
-# (1)
-check("(1) every gate passes", all(v.get("pass") for v in plan["validation"].values()),
-      {k: v for k, v in plan["validation"].items() if not v.get("pass")})
-check("(1) the plan equals the committed receipt", plan["alias"] == frozen, (plan["alias"], frozen))
+APPLIED = bool(receipt.get("_applied_at"))
 check("(1) nine ids, each to WEXP keeping its number",
       len(frozen) == 9 and all(v == "WEXP " + k.split(" ")[1] for k, v in frozen.items()), frozen)
-check("(1) the nine hold 11 member courses, as the list says", sum(v["members"] for v in plan["moves"].values()) == 11,
-      {k: v["members"] for k, v in plan["moves"].items()})
-check("(1) each move lands on Work Experience Instructors",
-      all(v["discipline"] == "Work Experience Instructors" for v in plan["moves"].values()))
-
-# (2)
-check("(2) the receipt is a dry run", not receipt.get("_applied_at") and "DRY RUN" in receipt["_status"], receipt["_status"])
-check("(2) ALIAS_MAPS does not name it yet", not any("wexp_remint_out" in p for p in ac.ALIAS_MAPS))
-check("(2) no identity record carries the stamp",
-      not any(r.get(W.STAMP) for r in list(C.values()) + list(S.values())))
+if not APPLIED:
+    # (1)
+    check("(1) every gate passes", all(v.get("pass") for v in plan["validation"].values()),
+          {k: v for k, v in plan["validation"].items() if not v.get("pass")})
+    check("(1) the plan equals the committed receipt", plan["alias"] == frozen, (plan["alias"], frozen))
+    check("(1) the nine hold 11 member courses, as the list says", sum(v["members"] for v in plan["moves"].values()) == 11,
+          {k: v["members"] for k, v in plan["moves"].items()})
+    check("(1) each move lands on Work Experience Instructors",
+          all(v["discipline"] == "Work Experience Instructors" for v in plan["moves"].values()))
+    # (2)
+    check("(2) the receipt is a dry run", "DRY RUN" in receipt["_status"], receipt["_status"])
+    check("(2) ALIAS_MAPS does not name it yet", not any("wexp_remint_out" in p for p in ac.ALIAS_MAPS))
+    check("(2) no identity record carries the stamp",
+          not any(r.get(W.STAMP) for r in list(C.values()) + list(S.values())))
+else:
+    ids = dict(C, **S)
+    stamped = {k: r.get(W.STAMP) for k, r in ids.items() if r.get(W.STAMP)}
+    check("(1) APPLIED: no old id stands and every new id stands", not (set(frozen) & set(ids))
+          and set(frozen.values()) <= set(ids), (set(frozen) & set(ids), set(frozen.values()) - set(ids)))
+    check("(2) APPLIED: exactly the nine new ids carry the stamp, each from its old id",
+          stamped == {v: k for k, v in frozen.items()}, stamped)
+    check("(2) APPLIED: the receipt says so and counts 9 ids", "APPLIED" in receipt["_status"]
+          and receipt["_counts"]["courses"] + receipt["_counts"]["singletons"] == 9, receipt.get("_counts"))
+    check("(2) APPLIED: ALIAS_MAPS names it once, last", [p for p in ac.ALIAS_MAPS if "wexp_remint_out" in p] == [RECEIPT]
+          and ac.ALIAS_MAPS[-1] == RECEIPT)
+    # Resolve from the era just before this map (ac.pending_maps): three old ids (BUSI M1091, BUSI M10QJ, FIRE M1320)
+    # are also OLD keys of the 2026-06-12 subj4 fold, a simultaneous permutation that handed their strings to other
+    # courses, so a from-era-0 resolve is the telescoping defect the era guard exists to stop.
+    pending, _ = ac.pending_maps(None, baseline_through=ac.ALIAS_MAPS[-2])
+    maps = ac.load_maps(pending)
+    check("(2) APPLIED: from the era before it, each old id resolves through the chain to its new id",
+          pending == [RECEIPT] and all(ac.resolve_id(k, maps) == v for k, v in frozen.items()), pending)
 
 # (3)
 held = {"HORT M1106", "CRIM M1330", "WEXP M10CZ", "CRIM M10HY", "CRIM M10HX", "CRIM M10HZ", "IDST M1123",
         "ECE 210", "SWHS 120B", "ADS 200 X", "JOUR 100", "THTR 192", "COMM C1000H"}
 check("(3) nothing held or left is in the receipt", not (held & set(frozen)), held & set(frozen))
 
-# (4) the apply rehearsed on a scratch copy, the overlay's own rows as the fresh read
-with tempfile.TemporaryDirectory() as tmp:
-    kb = os.path.join(tmp, "kb")
-    os.makedirs(kb)
-    for f in er.FILES.values():
-        shutil.copy(os.path.join(ROOT, "kb", f), kb)
-    rp = os.path.join(tmp, "alias_map.json")
-    shutil.copy(os.path.join(ROOT, RECEIPT), rp)
-    live = [{"course_id": k, "field": f, "value": v} for k, e in U.items() if isinstance(e, dict)
-            and (k in frozen or e.get("merge_into") in frozen) for f, v in e.items() if not f.startswith("reviewed")]
-    lp = os.path.join(tmp, "live.json")
-    json.dump(live, open(lp, "w"))
-    env = dict(os.environ, ETHS_REMINT_KB=kb)
-    p = subprocess.run([sys.executable, os.path.join(ROOT, "kb", "_wexp_remint.py"), "--apply", "--receipt", rp,
-                        "--fresh-read", lp], cwd=ROOT, env=env, capture_output=True, text=True)
-    out = p.stdout + p.stderr
-    check("(4) the rehearsed apply passes P1, P3 and the post gates", p.returncode == 0 and "APPLIED" in out
-          and "FAIL" not in out, out[-600:])
-    after = json.load(open(os.path.join(kb, "coci_minted_singletons.json"), encoding="utf-8"))["courses"]
-    check("(4) after the rehearsal WEXP M10QJ stands, stamped from BUSI M10QJ",
-          (after.get("WEXP M10QJ") or {}).get(W.STAMP) == "BUSI M10QJ" and "BUSI M10QJ" not in after)
+# (4) the apply rehearsed on a scratch copy, the overlay's own rows as the fresh read (the dry-run state only:
+# once applied, P0 refuses a second apply by design)
+if not APPLIED:
+    with tempfile.TemporaryDirectory() as tmp:
+        kb = os.path.join(tmp, "kb")
+        os.makedirs(kb)
+        for f in er.FILES.values():
+            shutil.copy(os.path.join(ROOT, "kb", f), kb)
+        rp = os.path.join(tmp, "alias_map.json")
+        shutil.copy(os.path.join(ROOT, RECEIPT), rp)
+        live = [{"course_id": k, "field": f, "value": v} for k, e in U.items() if isinstance(e, dict)
+                and (k in frozen or e.get("merge_into") in frozen) for f, v in e.items() if not f.startswith("reviewed")]
+        lp = os.path.join(tmp, "live.json")
+        json.dump(live, open(lp, "w"))
+        env = dict(os.environ, ETHS_REMINT_KB=kb)
+        p = subprocess.run([sys.executable, os.path.join(ROOT, "kb", "_wexp_remint.py"), "--apply", "--receipt", rp,
+                            "--fresh-read", lp], cwd=ROOT, env=env, capture_output=True, text=True)
+        out = p.stdout + p.stderr
+        check("(4) the rehearsed apply passes P1, P3 and the post gates", p.returncode == 0 and "APPLIED" in out
+              and "FAIL" not in out, out[-600:])
+        after = json.load(open(os.path.join(kb, "coci_minted_singletons.json"), encoding="utf-8"))["courses"]
+        check("(4) after the rehearsal WEXP M10QJ stands, stamped from BUSI M10QJ",
+              (after.get("WEXP M10QJ") or {}).get(W.STAMP) == "BUSI M10QJ" and "BUSI M10QJ" not in after)
 
 # (5) the A2 migration
 mig = open(os.path.join(ROOT, "kb", "migrations", "2026-12-07_s777_wexp_a2_unmerge.sql"), encoding="utf-8").read()
