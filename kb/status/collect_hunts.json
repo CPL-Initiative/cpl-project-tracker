@@ -3,12 +3,12 @@
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
   "rows": 314,
-  "frees": 48125,
+  "frees": 47422,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 5,
-   "courses": 48125,
+   "courses": 47422,
    "credentials": 1107,
    "other": 2730,
    "programs": 1843
@@ -34,13 +34,13 @@
     "rows": 2,
     "frees": 1122
    },
-   "outline_reader_not_run": {
-    "rows": 2,
-    "frees": 1404
-   },
    "credentials_review": {
     "rows": 8,
     "frees": 1517
+   },
+   "outline_reader_not_run": {
+    "rows": 1,
+    "frees": 699
    },
    "programs_lookup_held": {
     "rows": 1,
@@ -223,6 +223,10 @@
     "frees": 2
    },
    "subject_reader_miss": {
+    "rows": 1,
+    "frees": 2
+   },
+   "outline_read_remainder": {
     "rows": 1,
     "frees": 2
    },
@@ -1140,35 +1144,6 @@
     "No source"
    ],
    "key": "outline_source|MiraCosta College"
-  },
-  {
-   "area": "courses",
-   "id": "hunt-courses-santiago-canyon-outline-host",
-   "key": "hunt-courses-santiago-canyon-outline-host",
-   "kind": "outline_reader_not_run",
-   "college": "Santiago Canyon College",
-   "source": "kb/course_outline_index/index_44253588454.json (sac.curriqunet.com) and the outline census 47053682171, which names sccollege.elumenapp.com",
-   "reason": "The college's own eLumen site answers the guest road. Trial 47617658150 (2026-12-06T06:25Z, tenant sccollege, PR #4239) signed in as the guest, listed 108 departments, and read 12 of 12 courses: all 12 print Student Learning Outcomes and objectives, and 7 of the 12 match a loaded record by control number (5 carry no_code_match at confidence 30: ABE 010, ABE 011, ACCT 135, ACCT 136, ACCT 209; each has a control number in the repo's COCI files and no loaded Santiago Canyon program record names its code, so it is no format mismatch). The sac.curriqunet.com index holds Santa Ana College's courses (251 of Santiago Canyon's 1,079 wanted codes; the read of 2026-11-18, run 44258693099, took those), so the reread the helper offers there finds nothing new. Next: once #4239 merges, the full guest read (road=guest, mode=full, tenants=sccollege) on the next UTC night, since a host takes one run a night and the trial was tonight's; then its load, and the helper stops offering the sac reread. It leaves when a read of the college's own outlines is filed and loaded. Update, the 06:12Z firing of 2026-12-07: the full guest read is running, run 47765423972 on claude/s776n-elumen-guest-santiago-canyon-full (road=guest, mode=full, tenants=sccollege), dispatched at 06:38Z. Next: when it has filed, pull the branch, run the standing test, open its PR and push kb/course_outcomes/.load as the helper prints it; the five unmatched trial codes are carried as a named gap.",
-   "examples": [
-    "trial 47617658150: 12 of 12 courses read, 12 with SLOs, 12 with objectives, 7 matched by control number",
-    "ACCT 100 Accounting for Small Business: 3 SLOs, 14 objectives, matched CCC000583261",
-    "missing from the sac index: ACA 002B, WKPR, AMW, WATR (828 codes)"
-   ],
-   "found_on": "2026-12-05",
-   "recheck_on": "2026-12-07",
-   "owner": "The CPL queue (nightly)",
-   "frees": {
-    "n": 705,
-    "what": "courses"
-   },
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "pillar": "Collect",
-   "from": "S776n night run, the 06:12Z firing, 2026-12-06 (first filed 2026-12-05)"
   },
   {
    "area": "credentials",
@@ -5538,7 +5513,7 @@
    "kind": "programs_unlanded_branch",
    "college": "Statewide",
    "source": "Branches of the S763n night run",
-   "reason": "Five colleges still hold a free capture (six when this row was written) of 2026-12-02 that listed programs to reread and was never sent; each is one commit on its branch (claude/s763n-wave-<college>) holding capture_preview.json alone. By capture run: Clovis 46824474424 (21 listed), Cuyamaca 46824500423 (4), Los Angeles Mission 46824477979 (3), Los Angeles Trade-Technical 46824481940 (8), Santa Rosa 46824488742 (8), Shasta 46824470938 (18): 62 programs, each with a filed record, so these are rereads (work order 3) and keep-better runs before any replaces a row. Golden West is read: the 12:12Z firing of 2026-12-06 filed its preview on claude/s776n-reread-goldenwest, read the 26 from the staged pages (run 47648641736, $2.13) and kept 25 by keep-better (#4254; 19380 is on hunt-programs-goldenwest-19380-live-run-differs); #4254 merged and step=reread run 47651147562 replaced the 25 rows (live read 12:47Z). Santa Monica is done (both filed records kept). The route that worked, a college a night: copy capture_preview.json from the wave branch (the contents API reads it in seconds; a git fetch of the old branch takes minutes) onto a branch cut from main, dispatch step=read with sources_from=<the capture run> and only=<the listed keys whose coverage is no lower than was_coverage>, then keep-better with a live read of checked rows and live runs, then a PR, then step=reread. Clovis 33431 reads worse in the new window (0.773 against 0.909 filed): leave it out of only=. Update, the 06:12Z firing of 2026-12-07: Clovis is read. Its preview was filed on claude/s776n-reread-clovis and read 47762680634 read 20 of its 21 from the staged pages ($1.57; 33431 left out). The extraction's guard kept 3 filed records; keep-better restored 33467 (the reread's heading names the transfer degree); six tied rereads were left on the filed record by hand because it carries a pin, a named gap, course_renumbers or a plan's work (33432, 33433, 33486, 33493, 37227, 39539; hunt-programs-keep-better-tie-drops-later-work); 10 are kept. One new passing program, 37949 Accounting A.S. PR #4283; after its merge, step=reread with force=47762680634 from a branch cut from main replaces 10 rows. Remaining: Cuyamaca 4, Los Angeles Mission 3, Los Angeles Trade-Technical 8, Santa Rosa 8, Shasta 18 (41 programs). Before a wave PR's first push, restore main's file for any kept reread whose filed record carries later work, run every tests/program_*test.py that names the college, and rebuild kb/status/program_ladders and kb/status/program_certs for it.",
+   "reason": "Five colleges still hold a free capture (six when this row was written) of 2026-12-02 that listed programs to reread and was never sent; each is one commit on its branch (claude/s763n-wave-<college>) holding capture_preview.json alone. By capture run: Clovis 46824474424 (21 listed), Cuyamaca 46824500423 (4), Los Angeles Mission 46824477979 (3), Los Angeles Trade-Technical 46824481940 (8), Santa Rosa 46824488742 (8), Shasta 46824470938 (18): 62 programs, each with a filed record, so these are rereads (work order 3) and keep-better runs before any replaces a row. Golden West is read: the 12:12Z firing of 2026-12-06 filed its preview on claude/s776n-reread-goldenwest, read the 26 from the staged pages (run 47648641736, $2.13) and kept 25 by keep-better (#4254; 19380 is on hunt-programs-goldenwest-19380-live-run-differs); #4254 merged and step=reread run 47651147562 replaced the 25 rows (live read 12:47Z). Santa Monica is done (both filed records kept). The route that worked, a college a night: copy capture_preview.json from the wave branch (the contents API reads it in seconds; a git fetch of the old branch takes minutes) onto a branch cut from main, dispatch step=read with sources_from=<the capture run> and only=<the listed keys whose coverage is no lower than was_coverage>, then keep-better with a live read of checked rows and live runs, then a PR, then step=reread. Clovis 33431 reads worse in the new window (0.773 against 0.909 filed): leave it out of only=. Update, the 06:12Z firing of 2026-12-07: Clovis is read. Its preview was filed on claude/s776n-reread-clovis and read 47762680634 read 20 of its 21 from the staged pages ($1.57; 33431 left out). The extraction's guard kept 3 filed records; keep-better restored 33467 (the reread's heading names the transfer degree); six tied rereads were left on the filed record by hand because it carries a pin, a named gap, course_renumbers or a plan's work (33432, 33433, 33486, 33493, 37227, 39539; hunt-programs-keep-better-tie-drops-later-work); 10 are kept. One new passing program, 37949 Accounting A.S. PR #4283; after its merge, step=reread with force=47762680634 from a branch cut from main replaces 10 rows. Remaining: Cuyamaca 4, Los Angeles Mission 3, Los Angeles Trade-Technical 8, Santa Rosa 8, Shasta 18 (41 programs). Before a wave PR's first push, restore main's file for any kept reread whose filed record carries later work, run every tests/program_*test.py that names the college, and rebuild kb/status/program_ladders and kb/status/program_certs for it. Update, the 08:12Z firing of 2026-12-07: Clovis is live. #4283 merged (6e8c88c0) and step=reread run 47791821625 (force=47762680634, from claude/s776n-rereadload-clovis, cut from main) posted 10 and replaced 10, inserted none; the live read after shows the 10 rows at run 47762680634, 0 of the college's 109 checked, the table still at 19,381. Five colleges and 41 programs remain, a college a night: Shasta 18, Los Angeles Trade-Technical 8, Santa Rosa 8, Cuyamaca 4, Los Angeles Mission 3.",
    "examples": [
     "Clovis 33431 Life Science A.S.: the new page window covers 77% of its list, the filed one 91%",
     "Golden West, read 2026-12-06: 31116 History A.A.-T 0.938 against 0.688 filed; 25 of 26 kept",
@@ -5549,7 +5524,7 @@
    "recheck_on": "2026-12-08",
    "frees": {
     "n": 5,
-    "what": "colleges (41 programs listed to reread); Clovis waits on #4283 and its step=reread"
+    "what": "colleges (41 programs listed to reread)"
    },
    "actions": [
     "Paste a URL",
@@ -6862,6 +6837,35 @@
    "pillar": "Collect",
    "rank": 39,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-santiago-canyon-outline-host",
+   "key": "hunt-courses-santiago-canyon-outline-host",
+   "kind": "outline_read_remainder",
+   "college": "Santiago Canyon College",
+   "source": "eLumen guest read 47765423972 (sccollege.elumenapp.com), load 47779809808, #4287",
+   "reason": "The college's own outlines are read and live: the full guest read 47765423972 listed 1,446 courses at 108 departments and read 1,445; load 47779809808 inserted 2,883 rows (1,441 SLO, 1,442 objective), course_outcomes 100,173 to 103,056 by live read, and #4287 merged on 2026-12-07. Two courses remain. The walk counts 1 listed course unread and does not name it, so the reader is to file the unread course's code and reason. PBLC 115 Plan Interpretation and Cost Estimating answered 200 and prints objectives and no SLOs (the load's one skipped row). 931 rows carry no_code_match at confidence 30 because no loaded Santiago Canyon program record names their code (ABE 010, ABE 011, ACCT 135, ACCT 136 and ACCT 209 among them); they are loaded and flagged, and clear as program records name them. It leaves when the unread course is named and read, and PBLC 115 is read again or recorded as printing no SLOs.",
+   "examples": [
+    "PBLC 115 Plan Interpretation and Cost Estimating: HTTP 200, objectives printed, no SLOs",
+    "walk of run 47765423972: listed 1,446, read 1,445, unread 1 (not named in kb/course_outcomes/elumen_walk_47765423972.json)",
+    "CINE 122, CINE 124 and WKPR600 fold two versions each, so 1,445 courses file as 1,442 rows"
+   ],
+   "found_on": "2026-12-05",
+   "recheck_on": "2026-12-14",
+   "owner": "The CPL queue (nightly)",
+   "frees": {
+    "n": 2,
+    "what": "courses"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S776n night run, the 08:12Z firing, 2026-12-07 (first filed 2026-12-05)"
   },
   {
    "kind": "outline_by_hand",
