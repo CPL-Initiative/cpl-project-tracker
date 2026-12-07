@@ -2,13 +2,13 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 319,
-  "frees": 47738,
+  "rows": 320,
+  "frees": 47739,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 5,
-   "courses": 47738,
+   "courses": 47739,
    "credentials": 1107,
    "other": 2731,
    "programs": 1843
@@ -241,6 +241,10 @@
    "outline_read_remainder": {
     "rows": 1,
     "frees": 2
+   },
+   "subject_noncredit_decision": {
+    "rows": 1,
+    "frees": 1
    },
    "programs_record_on_sibling_page": {
     "rows": 2,
@@ -7103,6 +7107,31 @@
    ],
    "pillar": "Build",
    "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
+  },
+  {
+   "area": "subjects",
+   "id": "hunt-subjects-hancock-weex-noncredit",
+   "key": "hunt-subjects-hancock-weex-noncredit",
+   "kind": "subject_noncredit_decision",
+   "college": "Allan Hancock College",
+   "source": "kb/subject_title_hunt/20261207_common_picks_sam_rulings_wexp.csv (held: Hancock WEEX); kb/status/local_subject_titles.json (allan_hancock WEEX: 1 state course, noncredit only, Workforce Preparation)",
+   "reason": "Sam's WEXP cleanup (Dec 7 2026, 5:52 AM PT, Subjects' chat) maps Allan Hancock WEEX, Work Experience (NC), to WEXP in section C. Its one course is noncredit, category Workforce Preparation, so the row resolves under the noncredit band: a credit or whole pick never reaches it, and kb/subject_decisions.py refuses a noncredit pick. It waits on a noncredit category decision, SUBJ:allan_hancock|WEEX|nc:workforce-preparation, and on whether that category can take a common code at all: under d-noncredit-four-categories-no-code-s701 Workforce Preparation's noncredit MQ discipline has no common code (kb/_build_noncredit_subject_titles.py MQ), so today the decision can carry a title only, and WEXP, a credit MQ discipline, cannot be its code (r-noncredit-disciplines-separate-in-mqs-sam-2026-11-21).",
+   "found_on": "2026-12-07",
+   "recheck_on": "2026-12-14",
+   "owner": "Subjects (COBI files the noncredit decision once the category's code question is settled)",
+   "examples": [
+    "Allan Hancock College WEEX, Work Experience (NC): 1 noncredit course, Workforce Preparation"
+   ],
+   "frees": {
+    "n": 1,
+    "what": "courses"
+   },
+   "actions": [
+    "File SUBJ:allan_hancock|WEEX|nc:workforce-preparation with a title only, the code left empty as d-noncredit-four-categories-no-code-s701 requires",
+    "If Workforce Preparation gains a common code, file that code on the decision instead"
+   ],
+   "from": "S777, COBIx's blocker on #4298 (head 5e0997d2)",
+   "examples_note": "one item"
   },
   {
    "area": "programs",
