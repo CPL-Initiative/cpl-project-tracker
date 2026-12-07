@@ -1,7 +1,7 @@
 {
  "college": "Clovis Community College",
  "run": "47762680634",
- "written": "2026-12-07T06:37:35Z",
+ "written": "2026-12-07T06:58:10Z",
  "rule": "a checked live row restores, or is held where the base files none; then own program (a heading sharing a title word, or a generic heading on a page the address or the capture shows is the program's own; then heading_award_check), where a failing re-read is restored, or held where the base files none or the live row already holds this run; then a live row holding this run keeps its record and names no dispatch; then a supplied live run other than the filed record's is held for a person; then first difference decides: score.pass, passes_live, coverage.pass, none_placed false, higher share, arithmetic equal / unstated passing / unequal / unstated failing / incomplete; a tie keeps the re-read; no filed record keeps the new one (d-reread-keep-the-better-s683; COBIx on #3544 and #3547)",
  "checked": [],
  "live_runs": {
@@ -125,17 +125,12 @@
     "step": "reread",
     "force": "47762680634"
    },
-   "posts": 15,
+   "posts": 10,
    "control_numbers": [
-    "33432",
     "33459",
     "33481",
-    "33486",
-    "33493",
     "33497",
-    "37227",
     "37949",
-    "39539",
     "41135",
     "41138",
     "43174",
@@ -144,15 +139,10 @@
     "45319"
    ],
    "not_live_at_run": [
-    "33432",
     "33459",
     "33481",
-    "33486",
-    "33493",
     "33497",
-    "37227",
     "37949",
-    "39539",
     "41135",
     "41138",
     "43174",
@@ -171,7 +161,9 @@
    "33466",
    "33468",
    "33483",
+   "33486",
    "33489",
+   "33493",
    "33494",
    "33496",
    "33499",
@@ -195,7 +187,9 @@
    "37043",
    "37044",
    "37045",
+   "37227",
    "38394",
+   "39539",
    "40009",
    "40316",
    "40703",
@@ -209,12 +203,13 @@
    "44551"
   ],
   "45033577888": [
+   "33432",
    "33492"
   ]
  },
  "counts": {
-  "reread": 16,
-  "kept": 15,
+  "reread": 11,
+  "kept": 10,
   "restored": 1,
   "restored_filed_pass": 1,
   "restored_not_own_program": 1,
@@ -1910,10 +1905,10 @@
   "47762680634": {
    "base": "origin/main",
    "base_sha": "ce1b42b69423bf5357dd1df629c6782e53002e55",
-   "decided": "2026-12-07T06:37:35Z",
+   "decided": "2026-12-07T06:58:10Z",
    "counts": {
-    "reread": 16,
-    "kept": 15,
+    "reread": 11,
+    "kept": 10,
     "restored": 1,
     "restored_filed_pass": 1,
     "restored_not_own_program": 1,
@@ -1941,38 +1936,6 @@
    ],
    "dropped_by_filing": [],
    "programs": [
-    {
-     "control_number": "33432",
-     "title": "Business Administration, Entrepreneur",
-     "award": "A.S. Degree",
-     "source_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=106",
-     "filed_source_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=106",
-     "filed_run": "45033577888",
-     "reread": {
-      "pass": false,
-      "passes_live": false,
-      "coverage_pass": true,
-      "none_placed": false,
-      "share": 0.933,
-      "placed": 14,
-      "listed": 15,
-      "arithmetic": "incomplete"
-     },
-     "live_run": "45033577888",
-     "filed": {
-      "pass": false,
-      "passes_live": false,
-      "coverage_pass": true,
-      "none_placed": false,
-      "share": 0.933,
-      "placed": 14,
-      "listed": 15,
-      "arithmetic": "incomplete"
-     },
-     "plain_reread_loses_pass": false,
-     "outcome": "kept",
-     "why": "equal on every step: the re-read is the current catalog text"
-    },
     {
      "control_number": "33459",
      "title": "Art: Two-Dimensional",
@@ -2072,70 +2035,6 @@
      "why": "equal on every step: the re-read is the current catalog text"
     },
     {
-     "control_number": "33486",
-     "title": "Liberal Studies",
-     "award": "A.A. Degree",
-     "source_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=139",
-     "filed_source_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=139",
-     "filed_run": "44522071814",
-     "reread": {
-      "pass": true,
-      "passes_live": true,
-      "coverage_pass": true,
-      "none_placed": false,
-      "share": 1.0,
-      "placed": 33,
-      "listed": 33,
-      "arithmetic": "equal"
-     },
-     "live_run": "44522071814",
-     "filed": {
-      "pass": true,
-      "passes_live": true,
-      "coverage_pass": true,
-      "none_placed": false,
-      "share": 1.0,
-      "placed": 33,
-      "listed": 33,
-      "arithmetic": "equal"
-     },
-     "plain_reread_loses_pass": false,
-     "outcome": "kept",
-     "why": "equal on every step: the re-read is the current catalog text"
-    },
-    {
-     "control_number": "33493",
-     "title": "Information Systems -- Networking",
-     "award": "A.S. Degree",
-     "source_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=132",
-     "filed_source_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=132",
-     "filed_run": "44522071814",
-     "reread": {
-      "pass": false,
-      "passes_live": false,
-      "coverage_pass": true,
-      "none_placed": false,
-      "share": 0.875,
-      "placed": 14,
-      "listed": 16,
-      "arithmetic": "unequal"
-     },
-     "live_run": "44522071814",
-     "filed": {
-      "pass": false,
-      "passes_live": false,
-      "coverage_pass": true,
-      "none_placed": false,
-      "share": 0.875,
-      "placed": 14,
-      "listed": 16,
-      "arithmetic": "unequal"
-     },
-     "plain_reread_loses_pass": false,
-     "outcome": "kept",
-     "why": "equal on every step: the re-read is the current catalog text"
-    },
-    {
      "control_number": "33497",
      "title": "Early Childhood Education",
      "award": "A.S. T Degree",
@@ -2162,38 +2061,6 @@
       "placed": 8,
       "listed": 8,
       "arithmetic": "equal"
-     },
-     "plain_reread_loses_pass": false,
-     "outcome": "kept",
-     "why": "equal on every step: the re-read is the current catalog text"
-    },
-    {
-     "control_number": "37227",
-     "title": "Environmental Science",
-     "award": "A.S. T Degree",
-     "source_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=158",
-     "filed_source_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=158",
-     "filed_run": "44522071814",
-     "reread": {
-      "pass": false,
-      "passes_live": false,
-      "coverage_pass": true,
-      "none_placed": false,
-      "share": 1.0,
-      "placed": 14,
-      "listed": 14,
-      "arithmetic": "unequal"
-     },
-     "live_run": "44522071814",
-     "filed": {
-      "pass": false,
-      "passes_live": false,
-      "coverage_pass": true,
-      "none_placed": false,
-      "share": 1.0,
-      "placed": 14,
-      "listed": 14,
-      "arithmetic": "unequal"
      },
      "plain_reread_loses_pass": false,
      "outcome": "kept",
@@ -2235,38 +2102,6 @@
      "plain_reread_loses_pass": false,
      "outcome": "kept",
      "why": "the re-read holds score.pass and the filed record does not"
-    },
-    {
-     "control_number": "39539",
-     "title": "Occupational Therapy Assistant",
-     "award": "A.S. Degree",
-     "source_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=145",
-     "filed_source_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=145",
-     "filed_run": "44522071814",
-     "reread": {
-      "pass": false,
-      "passes_live": false,
-      "coverage_pass": true,
-      "none_placed": false,
-      "share": 0.926,
-      "placed": 25,
-      "listed": 27,
-      "arithmetic": "unequal"
-     },
-     "live_run": "44522071814",
-     "filed": {
-      "pass": false,
-      "passes_live": false,
-      "coverage_pass": true,
-      "none_placed": false,
-      "share": 0.926,
-      "placed": 25,
-      "listed": 27,
-      "arithmetic": "unequal"
-     },
-     "plain_reread_loses_pass": false,
-     "outcome": "kept",
-     "why": "equal on every step: the re-read is the current catalog text"
     },
     {
      "control_number": "41135",
