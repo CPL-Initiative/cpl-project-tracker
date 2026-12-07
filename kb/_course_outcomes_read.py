@@ -1716,7 +1716,10 @@ def main(argv=None) -> int:
             if n % SAVE_EVERY == 0:
                 save(False)
 
-        (pdf_read_courses if pdf_host(index["url"]) else read_courses)(reader, todo, rows, after)
+        if pdf_host(index["url"]):
+            pdf_read_courses(reader, todo, rows, after)
+        else:
+            read_courses(reader, todo, rows, after)
         browser.close()
     save(True)
     print(json.dumps(summarize(rows), indent=1))
