@@ -1,7 +1,7 @@
 ---
 title: "The Commons — lessons"
 date: 2026-10-18
-updated: 2026-12-05
+updated: 2026-12-07
 tags: [lessons, commons, program-requirements, cer-procedures, skyview, common-cr-reference]
 artifacts:
   - commons_progress.js
@@ -808,3 +808,24 @@ What shipped: #4132 (`0c2240fa`): the doubt row and Courses card read Sam's ruli
 - **An a11y finding on a ruled design is the ruling's, not the session's.** The Phase 1 Dates row-name buttons read 15px
   against WCAG 2.2's 24px, and they shipped at 17px rows as Sam's diff drew them; his card
   `q-phase1-row-height-target-size-s757d` holds the call, so the session left them and pointed the lane at the card.
+
+## S776 (SkyPotoroo, Sam's session, 2026-12-06 to 07): Sam's seven items, the Priority List's COBI section, the exhibit corrections
+
+- **Sam's seven Commons items shipped as one PR each** (#4272, #4278, #4273, #4270, #4275, #4276, #4277), so each
+  cleared on its own and none waited on another. A small PR per item kept COBIx's notes local to one change.
+- **A test that reads a workflow's `git add` needs literal paths.** #4272's Exhibits step names nine files one by one,
+  because `tests/pages_allowlist.test.js` check F parses the paths and cannot expand a glob.
+- **Split a list by who must act, and keep card states on the full list (#4280).** A job with nothing awaiting Sam's
+  ruling (X) and nothing he will ask (Z) left his numbered list for a collapsed "COBI is working on" section; it
+  returns the moment X or Z rises. The counts ("job N of M") follow his list only, while card states and addresses stay
+  keyed to the job (`#commons/jobs/<key>`), and an old numeric hash resolves against his list, so a saved link survives
+  a job moving in or out. KB note: `methodology-a-list-is-for-the-person-who-must-act`.
+- **A live overlay that fails says so (#4281).** One helper writes "Live read failed; showing the last nightly build."
+  under each overlay, instead of the card quietly showing stale numbers. COBIx found one gap: the cr card's success
+  handler clears the error but redraws only on a truthy result (lane NEXT).
+- **A deploy outside the repo needs its own hunt row.** The Refresh button's `/trigger` route was dead until COBIx
+  redeployed cpl-proxy (4:31 PM PT Dec 6, version c2998faf); `/trigger/status` signed out moved from 405 to 403, which
+  is how the redeploy was confirmed. The row closed in #4281.
+- **A corrections filing is a guarded write per title.** The Dec 6 file wrote only while the effective subject
+  matched the row's `current_code`; the load (run 47723646383) wrote 83 of 84 titles, the 84th already correct, and the
+  live check read 83/83 on both fields under its own cohort.

@@ -1,7 +1,7 @@
 ---
 title: "CER procedures and the simpler CER tab — lane state"
 created: 2026-10-18
-updated: 2026-12-05
+updated: 2026-12-07
 tags: [reference, roadmap-lane, cer, exhibit-canonicalization]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -19,39 +19,27 @@ sees only the exceptions. Sam, 2026-10-18 ~02:55Z (vault braindump
 classify and complete common exhibit titles and elements as we go. I don't have enough time to curate the growing list
 and want to further automate so curation is manageable."*
 
-## Exhibits production filing, note 1 of 3 (S776, 2026-12-05; COBIx's relay of Sam's Dec 4 5:03 PM PT approval)
+## Exhibits production filing, notes 1 to 3 and the Dec 6 corrections (S776, 2026-12-05 to 07)
 
-**LIVE (#4206, applied):** Sam's 557 common exhibit title changes are one ruled plan,
-`kb/cred_rename_plans/2026-12-04_exhibit_common_titles.json` (`exhibit-common-titles-2026-12-04`; CSV
-`kb/reference/exhibits_production_2026-12-04/title_changes.csv`; builder `kb/_build_exhibit_common_titles_plan.py`;
-test `tests/exhibit_common_titles_plan_test.py`). `cred-rename-apply.yml` `only_plan` run 47472089763 landed 6611823f
-(receipt `kb/cred_rename_out/2026-12-05/`; undo `kb/_cred_rename_undo.py kb/cred_rename_out/2026-12-05`): 555 applied,
-1 held (*ASE Bundle — A6 or T6 + L3*, below), G0032 done through its Review card. 1 of 519 `kb_curation` moves hit 409:
-the *Automotive Maintenance & Light Repair* issuer override (Santiago HS) against the new key's row (Summit HS); the page
-shows Summit. Which school is Sam's or COBIx's call, left as it stands (`d-automotive-issuer-left-s776`).
-**LIVE (#4208):** the 4 held Review-card titles as `_UNCLASSIFIED::` `unified_title_assignment` rows under
-`exhibits-production-s776@bot` (`kb/migrations/2026-12-05_s776_exhibit_held_card_titles.sql`; run 47474724886, verified
-live 4/4; `d-exhibit-held-cards-via-cer-assignment-s776`). #4210 records `verified_live` on the receipt.
-**IN FLIGHT (#4211, `fixes-main`):** the apply turned `main` red (9 tests pinned renamed titles or pre-apply state); the
-fix reads titles through the moves (`tests/lib/title_now.js`, `tests/lib/rename_rewind.py`;
-`d-tests-read-titles-through-moves-s776`); tests only.
-**DECIDED (Sam, Dec 4 8:12 PM PT, relayed by COBIx):** the held entry becomes exactly *ASE Bundle: A6 or T6 + L3*, not
-folded into his Nov 17 saved *ASE Certificate Bundles: A6 or T6 + L3* (no exhibit carries that one).
-**NEXT:** (1) #4211 to review when `test` passes; (2) after the 2026-12-05T07:47Z CER run, confirm the 4 assignments
-folded and the dashboard shows MAPICI-AAPF-1-001, MAPMM-HW&E-1-001 and MAPCXH-IAMI-1-001 under final titles; (3) the ASE
-plan `kb/cred_rename_plans/2026-12-05_ase_bundle_a6_t6_l3.json`: an entry field naming the one stored value it overrules
-(`"overrules": {"unified_title_override": "ASE Certificate Bundles: A6 or T6 + L3"}`), honored by
-`kb/ruled_renames.overlay()` on that exact value only, and an earlier plan's entry whose old title a later plan names
-reports done (*superseded by <plan_id>*); the two exhibits MAPCXI-ACAO-1-001 and MAPICI-ACAO-1-001 still read the dash
-title; (4) note 2 of 3, the common subjects (250 delta rows; the CSV was not uploaded to the session); (5) note 3 of 3,
-CIP (`cip_override`, 19 rows; branch `claude/exhibits-note3-cip`, a new write surface through
-`kb/governance_surface_map.json`). Specs: `docs/session_777_handoff.md`.
-**REFERENCE (Dec 5 delta, note 3 of 3):** `kb/reference/exhibits_production_2026-12-05/never_reflag_pairs.csv` lists the
-look-alike titles the Exhibits bot does not flag again (34 rows, one per flagged group, about 17 pairs); nothing reads it
-and nothing writes from it. On 30 rows the Exhibits bot removed the flag itself after Sam named only Micro and
-Macroeconomics, and the status says so; Sam kept the last four (two pairs) separate. `fold_sets.csv` beside it (39 sets,
-89 groups) is read by `tests/exhibit_fold_sets_test.py` only; the six sets with two subjects stay held.
-**DECIDED (Dec 6, Sam "ok as built"):** 84 subject corrections, `exhibits_production_2026-12-06/subject_corrections.csv`, load via `filing=corrections_2026-12-06` (`exhibit-subject-corrections-s776@bot`).
+The note 1 section as it stood at the Dec 5 checkpoint (#4206, #4208, #4211, the ASE ruling, the never-reflag pairs):
+verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S776 Dec 7 checkpoint)*.
+
+**LIVE, all loaded:** note 1, the 557 title changes (#4206; receipt `kb/cred_rename_out/2026-12-05/`) and the Dec 5
+delta plan (#4234; `kb/cred_rename_out/2026-12-05-2/`); note 2, the common subjects as deltas (#4228 and #4235, cohort
+`exhibit-common-subjects-s776@bot`; receipts `kb/exhibit_subject_out/production/saved_2026-12-05T16-05-38Z.json` and
+`saved_2026-12-06T14-47-52Z.json`); note 3, CIP as a stored `cip_override` (#4229).
+**LIVE (#4263, #4269; Sam, Dec 6 7:33 AM PT, "ok as built"): the Dec 6 subject corrections.**
+`kb/reference/exhibits_production_2026-12-06/subject_corrections.csv`, loaded by `exhibit-common-subjects-load.yml` with
+`filing=corrections_2026-12-06` after COBIx checked preview 47710314223: run 47723646383 mode=on wrote 24 updates, 56
+inserts and 3 pin inserts (1 already, 0 skipped): 83 titles, 166 rows (118 inserted, 48 updated). Each write is guarded
+on the effective subject. Live check: `subj_override` 83/83 and `subj_source` 83/83 under
+`exhibit-subject-corrections-s776@bot`. Receipt `kb/exhibit_subject_out/production/saved_2026-12-07T00-41-06Z.json`;
+undo: the same workflow, `mode=undo` with that receipt. Seven titles stay held, outside the file (AP Seminar, Blueprint
+Reading 1, CLEP Introductory Business Law, CLEP Natural Sciences, Emergency Medical Technician, Engineering Design
+Graphics, Residential Electrician Journeyman Certificate).
+**NEXT:** (1) the ASE entry: check that MAPCXI-ACAO-1-001 and MAPICI-ACAO-1-001 read *ASE Bundle: A6 or T6 + L3* (Sam,
+Dec 4 8:12 PM PT); if not, the `overrules` plan the archived section specifies; (2) the seven held titles stay with Sam;
+(3) `kb/reference/exhibits_production_2026-12-05/never_reflag_pairs.csv` is reference only, and nothing writes from it.
 
 **The Credentials area cleanup (S766):** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S776 checkpoint)*.
 

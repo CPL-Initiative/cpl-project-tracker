@@ -1,7 +1,7 @@
 ---
 title: "The Commons — one tracking system for the common references, and a Commons dash — lane state"
 created: 2026-10-18
-updated: 2026-12-05
+updated: 2026-12-07
 tags: [reference, roadmap-lane, commons, program-requirements, cer, ccr, cr-reference, csr]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -46,7 +46,32 @@ on every item, milestones and parts, a run log. The list as it stood: [`docs/roa
 
 **Moved (S774):** S769's Collect-keeps-its-cards paragraph (#4126; `r-sbbar-views-sam-2026-12-03`, guard `tests/commons_collect_view.test.js`), "Sam acted on this" from durable records (#4123, #4124) and S771's Butte outlines and misfiled SBCC rows (#4141): verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/commons.md (S774 checkpoint)*. **NEXT (Butte):** the report-ID probe and objectives load through `kb/course_outline_index/.run` (the sandbox cannot reach butte.curriqunet.com).
 
-**LIVE (#4188, S774, 2026-12-04): College Data Collection folded into the Commons** (Sam, 2026-12-04, 7:30 AM PT, `d-cdc-fold-into-commons-sam-2026-12-04`: *"Fold the College Data Collection page's best metric cards into the CPL Commons cards wherever they fit a card's mission. Show its college list rows in the Commons bottom bar, and keep its ETA widgets but start them collapsed when the bar opens. Collect stays a column beside Curate and Connect, and any click that opens a new view opens it in a side or bottom bar on the page."*). Ten CDC figures fold onto the card whose mission they fit (Colleges and catalogs, Programs, Courses data, Interconnectivity), each `tiles()`'s own value and a link that opens what it counts in the bottom bar; Confidence, Overall completeness, Read cost and the ETA card stay in the bar. The bar's Colleges tab draws CDC's own list (`listSection` in `commons_data.js`, through `embed()`); More draws CDC's views at `#commons/bar/more/<view>`; the ETA widgets sit in a disclosure collapsed on every open; `#collect[/...]` redirects into the bar (`collectToBar` in `commons.js`). Guard: `tests/commons_cdc_fold.test.js`. **LIVE (#4189):** when `tiles()` throws, each folding card reads "College Data Collection's figures: TBA (they could not be drawn)" instead of dropping them (COBIx's note 3 on #4188; check F8). **LIVE (#4201, S775):** `cobi_brand.js` lets `.cobi-utility .last-updated` wrap inside the 760px query, so the header no longer scrolls 13px sideways at 320px (`npm run a11y -- commons-data` before: "page scrolls sideways by 13px"; after: clean; guard `tests/cobi_brand.test.js`). **OPEN #4203** (`claude/header-stamp-comment`): comment-only, COBIx's non-blocking note 2 on #4201. **Sam's call, not session work:** the Phase 1 Dates row-name buttons (`button.cmn-word` "Programs", "Courses w/ SLOs", "Curate ETA", 15px, under WCAG 2.2's 24px target) wait on his open card `q-phase1-row-height-target-size-s757d` (shipped at 17px rows as his diff drew it); change them only on his answer.
+**LIVE (S776, Sam's seven Commons items, Dec 6):** #4272 rebuilds every status file daily (item 1; the Exhibits `git
+add` lists nine literal paths so `tests/pages_allowlist.test.js` check F can read them); #4278 a Refresh button re-reads
+live figures and lets a reviewer rebuild through the cpl-proxy Worker `/trigger` (item 2); #4273 every card opens
+collapsed, its state under `cplCommons.cardFold.v2.<scope>.<key>` (item 3); #4270 cor shows Sam's rulings in its
+metric; #4275 nosubj, #4276 foldretire and #4277 foldlook read his rulings (items 5 to 7). The dash: #4271 (fix 2b stores
+Credit Distribution and Student Aggregated Values), #4274 (rollback SQL `kb/supabase_map_dash_reports_daily_rollback.sql`,
+the `student_key` join warning, the surface-map line).
+**LIVE (#4280, merged 01:46Z Dec 7): a job leaves Sam's Priority List when nothing awaits him.** With X (awaiting his
+ruling) and Z (he'll ask) both 0, the job moves to a collapsed "COBI is working on" section (a button with
+`aria-expanded` and `aria-controls`, 44px; state `cplCommons.cardFold.v2.priority.cobiWorking`) and returns when X or Z
+is above 0. "job N of M" counts his jobs only; COBI rows carry a sweep note; addresses are `#commons/jobs/<key>`, an old
+numeric hash resolving against his list; the own-pillar mark reads "Collect: COBI is working on it"; cor moved 14 to 13.
+Clarity's addendum shaped it (the lead line, the empty states "Nothing waits on you." and "...COBI is working on 1 job,
+listed below.", dates as "Dec 9, 2026") and checked the 1440 and 390 screenshots. **DECIDED (Sam, Dec 6 5:51 PM PT):**
+the link-blue Prompt Bot button on COBI rows stays (COBIx suggested a quieter one).
+**LIVE (#4281, 02:29Z):** one helper draws "Live read failed; showing the last nightly build." under each live overlay;
+the foldretire and foldlook ruled lists show 3 and "and N more"; the rollback SQL's header says the `map_data_loads`
+audit rows stay on purpose; hunt row `hunt-commons-refresh-worker-deploy` closed (COBIx redeployed cpl-proxy 4:31 PM PT
+Dec 6 from main 9aa83157, Cloudflare version c2998faf; `/trigger/status` signed out now answers 403, was 405).
+**NEXT (COBIx's two non-blocking notes on #4281, with the next Commons change):** (1) in `liveReads` the crLive success
+handler clears `M.crLiveError` but redraws the cr card only when F is truthy, so a failed read followed by a null read
+leaves the line until the next redraw: call `redrawCards(M,["cr"])` when an error had been set; (2) `sig()` pushes
+each `.cmf-livefail` twice (harmless). **Needs a person:** delete the never-merge branch `claude/priority-list-screens`
+(4 screenshots, head 5165a8249) on GitHub (a session's proxy refuses deletes).
+
+**Moved (S776 Dec 7):** S774's College Data Collection fold into the Commons (#4188, #4189; `d-cdc-fold-into-commons-sam-2026-12-04`, guard `tests/commons_cdc_fold.test.js`) and S775's header stamp (#4201, #4203 merged): verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/commons.md (S776 Dec 7 checkpoint)*. **Sam's call, not session work:** the Phase 1 Dates row-name buttons at 15px wait on his card `q-phase1-row-height-target-size-s757d`.
 
 **Moved (S769):** S766's Priority List LIVE paragraph and its OPEN line (#4100 and #4102 both merged in S768): verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/commons.md (S769 checkpoint)*.
 
@@ -77,8 +102,6 @@ recount); the generators' `#commons/data` links to `#collect`. Guard `tests/comm
 **LIVE (#3921, S745): Connections, the outside tools:** the paragraph as it stood, its RULED rows and sketch links named, verbatim in [`roadmap_archive_8`](../../roadmap_archive_8.md), *Moved from lanes/commons.md (S755 checkpoint)*. **NEXT:** the CVC sketch once Sam sends his saved search; send the three request drafts (vault note of 2026-11-27) on Sam's word; then a partner chip on the live cards.
 
 **LIVE (#3928, S746; #3941, S747): the Commons click-through agrees with the List (#3555):** the paragraph as it stood, verbatim in [`roadmap_archive_8`](../../roadmap_archive_8.md), *Moved from lanes/commons.md (S755 checkpoint)*. **NEXT:** 3 of 13 links fail on main (run 46766627874: `#exhibits/list/left`, `#exhibits/list/nosubj`, `#program-requirements/list/fail`); read that run's `out/commons_clickthrough.json`, fix the landings, and close #3555 once a run comes back clean.
-
-**LIVE (#3976, #3978, S755): the Commons follows the data** (Needs you counts the 57 held courses a decision frees; the census writes the clock's headline day; the front page reads committed files; `COCI_ONLY=713` stays asked): verbatim in [`roadmap_archive_8`](../../roadmap_archive_8.md), *Moved from lanes/commons.md (S756 checkpoint)*. **DECIDED** `d-census-writes-headline-s755`.
 
 **LIVE (#3981, S755): COR still needed** (`#collect/outlines-blocked`, every college in one group A to J by `kb/_cor_still_needed.py`; the proposed registry values in `cor_needed.proposed_registry` are **not applied**): verbatim in [`roadmap_archive_8`](../../roadmap_archive_8.md), *Moved from lanes/commons.md (S756 checkpoint)*. **RULED** `r-cor-wording-and-cor-still-needed-sam-2026-11-29`, `r-elumen-guest-access-as-delegate-sam-2026-11-29` (COBI may use eLumen's guest sign-in as Sam's delegate; no other bot may).
 
@@ -114,9 +137,7 @@ recount); the generators' `#commons/data` links to `#collect`. Guard `tests/comm
 
 **LIVE: rules G and M last in the confidence scorer, and their apply (S683, #3513; #3529, S688):** verbatim in [`roadmap_archive_8`](../../roadmap_archive_8.md), *Moved from lanes/commons.md (S755 checkpoint)*. **NEXT:** rule G's `--fill-members` dry run, then the apply with `--expect` its own count, committing `kb/coci_minted_courses.json` with the receipt.
 
-**The CCR seed re-check (ruling 4) and Discipline in doubt (S614, #3025; `#coci-lookup/list/doubt`):** both stand; the lines as they stood, [`docs/roadmap_archive.md`](../../roadmap_archive.md), *Moved from lanes/commons.md (S694 start)*.
-
-**RULED: every Commons view in Malone's look, and the path (Sam, S573, 2026-11-04):** [`docs/roadmap_archive.md`](../../roadmap_archive.md), *Moved from lanes/commons.md (S694 start)*; its NEXT is (2) above.
+**Pointers moved (S776 Dec 7):** #3976 and #3978 (the Commons follows the data; `d-census-writes-headline-s755`), the CCR seed re-check and Discipline in doubt, and the Malone-look ruling of S573: verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/commons.md (S776 Dec 7 checkpoint), the pointer lines*.
 
 **DECIDED (S761)** `d-course-key-folded-s761` supersedes `d-course-key-normalized-s648`: [`course_key_collisions`](../../../kb/reports/course_key_collisions.md).
 

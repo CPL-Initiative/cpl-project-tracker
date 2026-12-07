@@ -31,7 +31,8 @@ Spend: not available; 2026-12-05T01:58Z to 2026-12-05T04:30Z.
    ([`branch_policy`](reference/branch_policy.md#ending-the-reviewmerge-loop-sam-2026-12-03)). Vault PRs auto-merge.
 2a. **Work order (2026-11-20):** collection first, data waves before fixes (`r-collection-first-sam-2026-11-20`,
    `r-collect-for-mids-work-order-sam-2026-11-20`).
-3. **Merge order now:** #4211 (`fixes-main`), #4210, then this checkpoint's PR.
+3. **Merge order now:** no open S776 PR; all of Sam's session's PRs through #4281 merged (02:29Z Dec 7). The night
+   run's own PRs are named in its sections below; this checkpoint's PR merges on its gates.
 
 ## Decisions this run
 
@@ -1196,3 +1197,72 @@ the environment's clone).
 **Let go.** This firing held no PR subscription, check-in or artifact watch. The queue lock is released.
 
 Mode: single (0 records waiting on a load, 41 census-wave rereads at five colleges, 34 census next-wave programs with 23 behind a robots hold, 0 found pages, 0 outline runs due, 22 hunt rows due, 0 open PRs). Serving model: not measured: no get_session; configured: Fable 5.2, medium. Cost: ~$30 + $0 paid reads; 10:12-11:25 UTC. Collected: 0/0 program rows; outline rows 50. Substantive PRs merged: 0 at the time of writing (#4290 is loaded, cleared and held behind `main`'s red run; #4292 fixes `main`). Waiting on COBIx: #4292 (fixes-main); #4290 @ 88010bef50af08df0b3f640ac690cdabe3c6d4c0 (cleared, waits on a green `main`); this subsection's PR. Hunt rows added: 3 (3 rewritten).
+
+## Sam's session (S776 SkyPotoroo), 2026-12-06 to 07
+
+You are SkyNumbat (Session 777). This section covers Sam's S776 session from its Dec 5 checkpoint (the top of this file)
+to 2026-12-07T02:30Z. A **full** checkpoint (a data load landed). Done: 0 (lint, `--apply`), 1 (lanes `commons` and
+`cer-procedures`, each compacted under 20,000 bytes into `docs/roadmap_archive_9.md`), 4 (*S776* in
+`docs/commons_lessons.md`), 5 (KB note `methodology-a-list-is-for-the-person-who-must-act`), 6, 8 (this section), 12
+(`kb/status/exhibit.json`), 10 (7 `cpl_memory` rows written and logged; receipt
+`kb/receipts/cpl_memory_s776_rows_2026-12-07.sql`), 11 (vault note `07-session-notes/2026-12-07-s776-commons-priority-list.md`,
+CPLBrain #931 merged). Skipped: 2 (no KB structure change), 3 (no README-level surface; the Commons changes are inside
+an existing tab), 7 (no roadmap row or auditor count moved; a subject load is not a re-mint). Not done: this file is 1.7 times its size budget; the night-run sections were left as written.
+
+Spend: not available; 2026-12-06T19:00Z to 2026-12-07T12:20Z.
+
+### What shipped (all merged)
+
+- **Sam's seven Commons items:** #4272 every status file rebuilt daily (item 1); #4278 a Refresh button that re-reads
+  live figures and lets a reviewer rebuild through the cpl-proxy Worker `/trigger` (item 2); #4273 every card opens
+  collapsed (item 3); #4270 cor shows Sam's rulings in its metric; #4275 nosubj, #4276 foldretire, #4277 foldlook read
+  his rulings (items 5 to 7).
+- **The dash:** #4271 (fix 2b stores Credit Distribution and Student Aggregated Values); #4274 (rollback SQL
+  `kb/supabase_map_dash_reports_daily_rollback.sql`, the `student_key` join warning, the surface-map line).
+- **#4280 (01:46Z Dec 7):** a job leaves Sam's numbered Priority List when nothing awaits his ruling and nothing will be
+  asked, into a collapsed "COBI is working on" section, and returns when either count rises.
+- **#4281 (02:29Z):** a "Live read failed" line per live overlay, capped fold lists, hunt row
+  `hunt-commons-refresh-worker-deploy` closed (COBIx redeployed cpl-proxy, version c2998faf).
+- **The Dec 6 exhibit subject corrections (#4269's file):** run 47723646383, 83 titles, 166 rows, live 83/83; receipt
+  `kb/exhibit_subject_out/production/saved_2026-12-07T00-41-06Z.json` (undo: `mode=undo` with it).
+
+### Decisions this run
+
+- **Sam, Dec 6, 5:51 PM PT:** the link-blue Prompt Bot button on COBI rows (#4280) stays as is (COBIx had suggested a
+  quieter style).
+- **Clarity (UI/UX), Dec 6:** the addendum for #4280: the section's button, the lead line, the empty states ("Nothing
+  waits on you." and "...COBI is working on 1 job, listed below."), numbering of Sam's jobs only, key addresses, dates
+  as "Dec 9, 2026".
+- **COBIx's relay:** go for the exhibit corrections run, after checking preview 47710314223.
+
+### Read in order
+
+1. `docs/reference/lanes/commons.md`, *LIVE (S776, Sam's seven Commons items)* to its NEXT.
+2. `docs/reference/lanes/cer-procedures.md`, *Exhibits production filing, notes 1 to 3*.
+3. `docs/kb-notes/methodology-a-list-is-for-the-person-who-must-act.md`; `docs/commons_lessons.md`, *S776*.
+
+### Open work, from the lanes' NEXT lines
+
+1. **Commons, COBIx's two non-blocking notes on #4281** (one small PR with the next Commons change): in `liveReads`, call
+   `redrawCards(M,["cr"])` when `M.crLiveError` had been set, so a failed read then a null read clears the line; and
+   `sig()` pushes each `.cmf-livefail` twice (harmless).
+2. **A person, on GitHub:** delete the never-merge branch `claude/priority-list-screens` (4 screenshots, head
+   5165a8249); Clarity has checked the shots, and a session's proxy refuses branch deletes.
+3. **Exhibits (`cer-procedures` NEXT):** check that MAPCXI-ACAO-1-001 and MAPICI-ACAO-1-001 read *ASE Bundle: A6 or T6
+   + L3*; if not, the `overrules` plan. The seven titles held outside the corrections file stay with Sam.
+4. **Commons, standing NEXT lines:** Butte's report-ID probe and objectives load through `kb/course_outline_index/.run`;
+   Mt. San Antonio's `.load` read live, then its SLOs and programs of study; the 3 failing click-through links (#3555);
+   `handover-try-link`'s 503; the stage 2 items. Sam's card `q-phase1-row-height-target-size-s757d` holds the Phase 1
+   Dates buttons.
+5. **Other lanes, as the Dec 5 list names them:** `repo-size` NEXT 2 (recheck 2026-12-11), `nc-learning-partners` NEXT
+   (1) to (4), `common-subjects-reference` NEXT (2); `program-requirements-harvest` is the night routine's.
+
+### Patterns that worked
+
+One PR per Sam item, so each cleared alone. A status split computed from the data (X and Z), with the job's key as its
+address, so a link survives the move. Clarity's screenshots at 1440 and 390 before the merge. Safety: no PR commits a generated status file. A load waits for its preview and COBIx's go; its receipt carries the undo.
+
+**Let go:** #4280 and #4281 merged, so their PR subscriptions end. No other check-in or artifact watch was recorded at this
+checkpoint.
+
+Opening line: *Greetings, you are SkyNumbat (Session 777), see SkyPotoroo's handoff — `docs/session_777_handoff.md` — let's keep rolling with our queue.*

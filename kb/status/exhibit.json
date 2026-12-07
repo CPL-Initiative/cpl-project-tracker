@@ -78,18 +78,26 @@
         "text": "Open the Exhibits List"
       },
       "todo_id": "automotive-issuer-santiago-summit-s776",
-      "answer": {"by": "SkyPotoroo (S776), deciding by the newer-save rule", "at": "2026-12-05", "words": "It shows Summit High School, the later of the two saves by the same reviewer. Anyone can change it in the Exhibits List."}
+      "answer": {
+        "by": "SkyPotoroo (S776), deciding by the newer-save rule",
+        "at": "2026-12-05",
+        "words": "It shows Summit High School, the later of the two saves by the same reviewer. Anyone can change it in the Exhibits List."
+      }
     }
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-05T04:35:41Z",
+  "written_at": "2026-12-07T12:21:58Z",
   "project": "exhibit",
   "next_step": {
-    "title": "Get main green, then confirm the held-card titles",
-    "text": "The fix for the tests the title apply broke (4211) goes to review once its test run passes. After the 07:47 UTC run on Dec 5, confirm the four held cards carry their final titles and recount the subject fill. Then the ASE bundle title takes Sam's exact wording in its own plan."
+    "title": "Confirm the ASE bundle title, then the seven held titles stay with Sam",
+    "text": "All three notes of the Exhibits production filing and the Dec 6 subject corrections are loaded. Check that the two ASE bundle exhibits read ASE Bundle: A6 or T6 + L3, as Sam ruled on Dec 4; if not, a small plan names the one stored value it overrules. The seven titles held outside the corrections file wait on Sam."
   },
   "changes": [
+    {
+      "at": "2026-12-07T00:41:06Z",
+      "text": "Sam's Dec 6 subject corrections are live (run 47723646383): 24 updates, 56 inserts and 3 pin inserts, one title already right and none skipped, so 83 titles and 166 rows. A live read shows the stored subject and its source on all 83. The receipt in kb/exhibit_subject_out/production undoes it in one run."
+    },
     {
       "at": "2026-12-05T03:44:00Z",
       "text": "The four Review-card titles that were held now carry their assigned titles in the live table (4208); the receipt was checked live, 4 of 4."
