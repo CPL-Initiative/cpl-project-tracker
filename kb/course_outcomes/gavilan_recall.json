@@ -1,0 +1,93 @@
+{
+ "_about": "The self-recall count for Gavilan College's course outlines, PDFs at www.gavilan.edu (kb/_course_outcomes_read.py PDF_HOSTS, pdf_parse; rows_recall; S777). Trial 47837112086 filed each PDF's text beside its read.json; the worker counted each page's SLOs and objectives by eye off that text, apart from the parser, without running pdf_parse. An objective is a numbered COURSE OBJECTIVES item, or, where a course prints none, one item a unit of student performance objectives (a caps STUDENT PERFORMANCE OBJECTIVES heading, or an inline Student Performance Objectives:, Performance Objectives:, Student Performance Objectives (SPO): or bare Objectives:). slugs names the college this count stands for.",
+ "trial": "47837112086",
+ "parser_fingerprint": "69014fd8b6800711dc668e885090ca13",
+ "slugs": "gavilan",
+ "host": "www.gavilan.edu",
+ "pages": {
+  "ACCT 103": {
+   "slo": 4,
+   "objective": 18,
+   "by": "S777 Gavilan recall worker",
+   "from": "trial 47837112086's text for the page (kb/course_outcomes/trial_47837112086/ACCT_103.txt), read by eye line by line, apart from the parser; SLOs: the numbered items under STUDENT LEARNING OUTCOMES: up to the next heading, the lead-in line By the end of this course, a student should: not counted; objectives: the numbered items under COURSE OBJECTIVES: up to COURSE CONTENT:, the same lead-in not counted, read on across two COURSE OBJECTIVES(CONTINUED): pages (items 9 to 14, 15 to 18)",
+   "at": "2026-12-07T14:11:25Z"
+  },
+  "ART 10A": {
+   "slo": 3,
+   "objective": 8,
+   "by": "S777 Gavilan recall worker",
+   "from": "trial 47837112086's text for the page (kb/course_outcomes/trial_47837112086/ART_10A.txt), read by eye line by line, apart from the parser; SLOs: each numbered outcome under STUDENT LEARNING OUTCOMES:, its Measure of assessment and Year assessed lines not counted; objectives: the course prints no COURSE OBJECTIVES, so one objective a unit of the content section that prints an inline mixed-case Objectives: mid-line (8 hour units, each with the line), a unit with no such line not counted",
+   "at": "2026-12-07T14:11:25Z"
+  },
+  "BOT 100": {
+   "slo": 4,
+   "objective": 6,
+   "by": "S777 Gavilan recall worker",
+   "from": "trial 47837112086's text for the page (kb/course_outcomes/trial_47837112086/BOT_100.txt), read by eye line by line, apart from the parser; SLOs: the numbered items under STUDENT LEARNING OUTCOMES: up to the next heading, the lead-in line By the end of this course, a student should: not counted; objectives: the course prints no COURSE OBJECTIVES, so one objective a unit of the content section that prints Student Performance Objectives: under the CONTENT, STUDENT PERFORMANCE OBJECTIVES heading (7 units; the 2 hour Final Exam unit prints none), a unit with no such line not counted",
+   "at": "2026-12-07T14:11:25Z"
+  },
+  "CMUN 10": {
+   "slo": 13,
+   "objective": 13,
+   "by": "S777 Gavilan recall worker",
+   "from": "trial 47837112086's text for the page (kb/course_outcomes/trial_47837112086/CMUN_10.txt), read by eye line by line, apart from the parser; SLOs: the numbered items under STUDENT LEARNING OUTCOMES: up to the next heading, the lead-in line By the end of this course, a student should: not counted; objectives: the numbered items under COURSE OBJECTIVES: up to COURSE CONTENT:, the same lead-in not counted; the first SLO prints as '. Integrate Aristotle's rhetorical appeals...' with its number missing and is counted: 13 printed SLOs, numbered 2 to 13 after it",
+   "at": "2026-12-07T14:11:25Z"
+  },
+  "DM 107": {
+   "slo": 4,
+   "objective": 16,
+   "by": "S777 Gavilan recall worker",
+   "from": "trial 47837112086's text for the page (kb/course_outcomes/trial_47837112086/DM_107.txt), read by eye line by line, apart from the parser; SLOs: the numbered items under STUDENT LEARNING OUTCOMES: up to the next heading, the lead-in line By the end of this course, a student should: not counted; objectives: the course prints no COURSE OBJECTIVES, so one objective a unit of the content section that prints Student Performance Objectives: (8 lecture units and 8 lab units; the take-final-exam and present-final-project units print none), a unit with no such line not counted",
+   "at": "2026-12-07T14:11:25Z"
+  },
+  "ENVS 1": {
+   "slo": 6,
+   "objective": 16,
+   "by": "S777 Gavilan recall worker",
+   "from": "trial 47837112086's text for the page (kb/course_outcomes/trial_47837112086/ENVS_1.txt), read by eye line by line, apart from the parser; SLOs: the numbered items under STUDENT LEARNING OUTCOMES: up to the next heading, the lead-in line By the end of this course, a student should: not counted; objectives: the course prints no COURSE OBJECTIVES, so one objective a unit of the content section that prints Student Performance Objectives (SPO): (16 lecture units; the final exam unit and the lab units print none), a unit with no such line not counted",
+   "at": "2026-12-07T14:11:25Z"
+  },
+  "GEOG 1": {
+   "slo": 3,
+   "objective": 9,
+   "by": "S777 Gavilan recall worker",
+   "from": "trial 47837112086's text for the page (kb/course_outcomes/trial_47837112086/GEOG_1.txt), read by eye line by line, apart from the parser; SLOs: the numbered items under STUDENT LEARNING OUTCOMES: up to the next heading, the lead-in line By the end of this course, a student should: not counted; objectives: the numbered items under COURSE OBJECTIVES: up to COURSE CONTENT:, the same lead-in not counted",
+   "at": "2026-12-07T14:11:25Z"
+  },
+  "HUM 10": {
+   "slo": 3,
+   "objective": 4,
+   "by": "S777 Gavilan recall worker",
+   "from": "trial 47837112086's text for the page (kb/course_outcomes/trial_47837112086/HUM_10.txt), read by eye line by line, apart from the parser; SLOs: the numbered items under STUDENT LEARNING OUTCOMES: up to the next heading, the lead-in line By the end of this course, a student should: not counted; objectives: the numbered items under COURSE OBJECTIVES: up to COURSE CONTENT:, the same lead-in not counted",
+   "at": "2026-12-07T14:11:25Z"
+  },
+  "JPN 1A": {
+   "slo": 4,
+   "objective": 9,
+   "by": "S777 Gavilan recall worker",
+   "from": "trial 47837112086's text for the page (kb/course_outcomes/trial_47837112086/JPN_1A.txt), read by eye line by line, apart from the parser; SLOs: the numbered items under STUDENT LEARNING OUTCOMES: up to the next heading, the lead-in line By the end of this course, a student should: not counted; objectives: the numbered items under COURSE OBJECTIVES: up to COURSE CONTENT:, the same lead-in not counted",
+   "at": "2026-12-07T14:11:25Z"
+  },
+  "MGMT 101": {
+   "slo": 3,
+   "objective": 6,
+   "by": "S777 Gavilan recall worker",
+   "from": "trial 47837112086's text for the page (kb/course_outcomes/trial_47837112086/MGMT_101.txt), read by eye line by line, apart from the parser; SLOs: the numbered items under STUDENT LEARNING OUTCOMES: up to the next heading, the lead-in line By the end of this course, a student should: not counted; objectives: the numbered items under COURSE OBJECTIVES: up to COURSE CONTENT:, the same lead-in not counted",
+   "at": "2026-12-07T14:11:25Z"
+  },
+  "POLS 1": {
+   "slo": 6,
+   "objective": 15,
+   "by": "S777 Gavilan recall worker",
+   "from": "trial 47837112086's text for the page (kb/course_outcomes/trial_47837112086/POLS_1.txt), read by eye line by line, apart from the parser; SLOs: the numbered items under STUDENT LEARNING OUTCOMES: up to the next heading, the lead-in line By the end of this course, a student should: not counted; objectives: the course prints no COURSE OBJECTIVES, so one objective a unit of the content section that prints Performance Objectives: (15 units; the debates and final exam units print none; the unit headed Political Participation and The Mass Media prints one), a unit with no such line not counted",
+   "at": "2026-12-07T14:11:25Z"
+  },
+  "SOC 10": {
+   "slo": 5,
+   "objective": 24,
+   "by": "S777 Gavilan recall worker",
+   "from": "trial 47837112086's text for the page (kb/course_outcomes/trial_47837112086/SOC_10.txt), read by eye line by line, apart from the parser; SLOs: the numbered items under STUDENT LEARNING OUTCOMES: up to the next heading, the lead-in line By the end of this course, a student should: not counted; objectives: the numbered items under COURSE OBJECTIVES: up to COURSE CONTENT:, the same lead-in not counted",
+   "at": "2026-12-07T14:11:25Z"
+  }
+ }
+}

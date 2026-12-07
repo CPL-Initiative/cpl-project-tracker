@@ -1104,10 +1104,12 @@ IRVINE_VALLEY_RECALL = os.path.join(HERE, "course_outcomes", "irvine_valley_reca
 # Saddleback's is 201), so each college's count opens a read for that college alone (S697).
 # Peralta's four colleges read lan.curriqunet.com as one set, the page's own college deciding each row (S703).
 PERALTA_RECALL = os.path.join(HERE, "course_outcomes", "peralta_recall.json")
+# Gavilan's outlines are PDFs (PDF_HOSTS), each page's text filed beside its trial and counted by eye (S777).
+GAVILAN_RECALL = os.path.join(HERE, "course_outcomes", "gavilan_recall.json")
 RECALL_BY_HOST = {"ccsf.curricunet.com": CCSF_RECALL, "riohondo.curriqunet.com": RIO_HONDO_RECALL,
                   "saddleback.curriqunet.com": {"saddleback": SADDLEBACK_RECALL,
                                                 "irvine_valley": IRVINE_VALLEY_RECALL},
-                  "lan.curriqunet.com": PERALTA_RECALL}
+                  "lan.curriqunet.com": PERALTA_RECALL, "www.gavilan.edu": GAVILAN_RECALL}
 
 
 def recall_path(host: str, slugs: str | None = None) -> str | None:
