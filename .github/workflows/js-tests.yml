@@ -460,6 +460,11 @@ jobs:
       - name: Exhibit common subjects load (deltas, holds, receipt, undo)
         if: matrix.shard == 3
         run: python3 tests/exhibit_common_subjects_load_test.py
+      # Sam's Dec 7 exhibit subject filing (25 corrections approved 5:59 AM PT, 59 nosubj picks, 23 PLMB
+      # cross-references): the files' counts and marks, primaries before cross-references, receipt and undo.
+      - name: Exhibit subject Dec 7 load (corrections, nosubj, cross-references)
+        if: matrix.shard == 3
+        run: python3 tests/exhibit_subject_dec7_load_test.py
       # Exhibits delta, note 3 of 3 (COBIx, 2026-12-05): the 39 fold sets share one final title in the title and
       # subject files, and only the six held titles carry two subjects. Reference files only. Pure-stdlib python.
       - name: Exhibit fold sets (one title per set, six held)

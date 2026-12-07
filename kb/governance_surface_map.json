@@ -98,6 +98,7 @@
     "field:kb_curation.subj_source": "DR-07",
     "field:kb_curation.cip_override": "DR-07",
     "field:kb_curation.cip_source": "DR-07",
+    "field:kb_curation.cross_ref_subjects": "DR-07",
     "field:kb_curation.exhibit_group": "DR-07",
     "file:kb/reference/subject_discipline_map.json": "DR-25",
     "file:kb/discipline_canonical_subj4.json": "DR-25",

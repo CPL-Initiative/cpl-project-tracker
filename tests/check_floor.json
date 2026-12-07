@@ -484,6 +484,7 @@
     "commons_cor_still_needed.test.js": 17,
     "commons_cor_source_rulings.test.js": 30,
     "csr_local_subjects_move.test.js": 22,
-    "commons_refresh.test.js": 39
+    "commons_refresh.test.js": 39,
+    "exhibits_list_cross_ref.test.js": 15
   }
 }

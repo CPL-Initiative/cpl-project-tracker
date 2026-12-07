@@ -65,6 +65,14 @@ and reviewer_email, and deletes each inserted row. Same receipts, same undo (it 
 See run_corrections().
 
     python3 kb/_exhibit_common_subjects_load.py --filing corrections_2026-12-06 [--save preview|on]
+
+THE DEC 7 FILING (Sam approved the 25 corrections 2026-12-07 5:59 AM PT in the Exhibits chat, "all yes on 25-row"; his
+picks for the 59 credentials with no common subject and the 23 PLMB cross-references are of 5:49 AM PT):
+kb/reference/exhibits_production_2026-12-07/, three files in one pass and one receipt under
+exhibit-subject-dec7-s777@bot, primaries before cross-references. The cross-references go to a new field,
+cross_ref_subjects, on the same _CREDENTIAL_REVIEW record. See run_dec7().
+
+    python3 kb/_exhibit_common_subjects_load.py --filing dec7_2026-12-07 [--save preview|on]
 """
 from __future__ import annotations
 
@@ -360,7 +368,10 @@ def _eq(v):
 
 
 class Curation(FILL.Curation):
-    """The fill's kb_curation reader, with the guarded single-row PATCH and DELETE this load needs."""
+    """The fill's kb_curation reader, with the guarded single-row PATCH and DELETE this load needs. It also reads
+    cross_ref_subjects (the Dec 7 filing's second-subject field), so the Dec 7 plan and its undo see those rows."""
+
+    FIELDS = "in.(%s,%s,%s)" % (FIELD_SUBJ, FIELD_SOURCE, "cross_ref_subjects")
 
     def _one(self, course_id, field, guard):
         p = {"course_id": "eq." + course_id, "field": "eq." + field}
@@ -456,8 +467,16 @@ def save(p, t, cur, storage=None, run_id="", now=None, out_dir=OUT_DIR, index_pa
         # The corrections filing writes each title as a pair, subj_override first: its subj_source (Sam's words) is
         # written only when the subj_override write landed (the guarded UPDATE matched, or the INSERT found no row
         # since the read), so no title carries the words beside an unchanged code.
+        # An op may name the rows it `requires` (the Dec 7 cross-references: the title's SMTL subj_override from the
+        # primaries pass, which comes first in the op list); unless each was written above, the op is not written.
         for o in ops:
             first = True
+            need = [tuple(k) for k in o.get("requires") or []]
+            if any(k not in written for k in need):
+                for r in o["rows"]:
+                    raced.append({"course_id": r["course_id"], "field": r["field"],
+                                  "why": "the primary subject it requires was not written"})
+                continue
             for r in o["rows"]:
                 k = (r["course_id"], r["field"])
                 if not first:
@@ -789,6 +808,342 @@ def run_corrections(mode=None, key=None, cur=None, storage=None, rows=None, pick
     return res
 
 
+# ── the Dec 7 filing: corrections, the nosubj picks, the PLMB cross-references ──
+#
+# Three files in kb/reference/exhibits_production_2026-12-07/, loaded in one pass and one receipt, in this order:
+#   1. subject_corrections.csv, 25 rows (Sam approved all 25 on 2026-12-07 at 5:59 AM PT in the Exhibits chat, "all yes
+#      on 25-row"; G1776 Keyboard Skills was dropped at Subjects' request and is not in the file). 20 rows overwrite a
+#      save (17 a person's, 3 Sam's own earlier picks: G1359 HMDT to PLMB, G0095 ARTS to GFCD, G0600 DTTC to DIET),
+#      G0876 overwrites an Exhibits 60+ guess, and G0050-G0053 are new SMTL assignments (current_code blank).
+#   2. nosubj_assignments.csv, 59 rows: Sam's picks of Dec 7 5:49 AM PT for the 59 credentials with no common subject,
+#      all new assignments (current_code blank on every row). Keyed by the exact title, as nosubjOf() reads it.
+#   3. cross_references.csv, 23 rows: primary SMTL, cross-reference PLMB (the 19 UA Local 342 rows of file 2 and
+#      G0050-G0053 of file 1). Written to cross_ref_subjects, a JSON array of common subject codes on the same
+#      _CREDENTIAL_REVIEW record. It is additive: it never replaces subj_override, never changes a college's local
+#      subject code, and subject counts keep counting the primary only. Each code is a current Pick List code, with no
+#      duplicates and never the primary (cross_ref_problems()). The Exhibits List reads it (exhibits.js, xrefOf).
+#
+# The key is the title. G0050-G0053 each hold two titles Sam marked "(no fold)" (title_changes.csv of Dec 5), so each
+# of those rows writes both final titles (DEC7_GROUP_TITLES). Adobe Photoshop 1 is two groups (G0094, G0095) with one
+# title and one code: one write.
+#
+# The guard reads the EFFECTIVE subject, as the Dec 6 filing does (the stored subj_override, else the Catalog's):
+#   - a current_code: the Dec 6 rules (update a stored current_code, insert where the Catalog reads current_code, pin
+#     insert where it reads new_code, already where new_code is stored, skip anything else);
+#   - a blank current_code (a new assignment): insert where nothing is stored and the Catalog reads nothing; pin insert
+#     where the Catalog already reads new_code; already where new_code is stored; an update where the stored value is
+#     the nightly fill's guess (kb/_exhibit_subject_fill.py's cohort; Sam's word beats a machine guess); skip anything
+#     else (a person's or another filing's value the file did not expect).
+# A cross-reference is written only where the title's primary is SMTL once the primaries are in: an op that wrote SMTL
+# this run (`requires`, checked at write time) or a stored SMTL; a stored cross_ref_subjects is never overwritten.
+# One cohort, exhibit-subject-dec7-s777@bot; the receipt keeps every before-image, and mode=undo restores them.
+
+DEC7_FILING = "dec7_2026-12-07"
+DEC7_DIR = os.path.join(HERE, "reference", "exhibits_production_2026-12-07")
+DEC7_CORR_CSV = os.path.join(DEC7_DIR, "subject_corrections.csv")
+DEC7_NOSUBJ_CSV = os.path.join(DEC7_DIR, "nosubj_assignments.csv")
+DEC7_XREF_CSV = os.path.join(DEC7_DIR, "cross_references.csv")
+DEC7_COHORT = "exhibit-subject-dec7-s777@bot"
+DEC7_CORR_WORDS = "Sam, Exhibits subject corrections Dec 7, 2026"
+DEC7_NOSUBJ_WORDS = "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026"
+FIELD_XREF = "cross_ref_subjects"
+DEC7_CORR_COLUMNS = ["group_id", "title", "current_code", "new_code", "reason", "live_source", "overwrites_person_save",
+                     "overwrites_sam_pick", "note"]
+DEC7_NOSUBJ_COLUMNS = ["group_id", "title", "current_code", "new_code", "source", "new_assignment", "cross_ref_codes",
+                       "note"]
+DEC7_XREF_COLUMNS = ["group_id", "title", "primary_code", "cross_ref_code", "source"]
+DEC7_COUNTS = {"corrections": 25, "nosubj": 59, "xref": 23}
+DEC7_EXCLUDED_GROUPS = {"G1776"}   # Keyboard Skills, dropped at Subjects' request
+DEC7_GROUP_TITLES = {
+    "G0050": ("SMART Sheet Metal Apprenticeship: Year 1", "Sheet Metal Apprenticeship: Year 1"),
+    "G0051": ("SMART Sheet Metal Apprenticeship: Year 2", "Sheet Metal Apprenticeship: Year 2"),
+    "G0052": ("SMART Sheet Metal Apprenticeship: Year 3", "Sheet Metal Apprenticeship: Year 3"),
+    "G0053": ("SMART Sheet Metal Apprenticeship: Year 4", "Sheet Metal Apprenticeship: Year 4"),
+}
+# The declared ceiling (Rule 10): 28 correction titles and 59 nosubj titles, two fields each, and 27 cross-reference
+# titles, one field each.
+DEC7_MAX_ROWS = 2 * 28 + 2 * 59 + 27
+DEC7_RULING = ("Sam approved the Dec 7 exhibit subject corrections (25 rows) on 2026-12-07 at 5:59 AM PT in the Exhibits "
+               "chat (\"all yes on 25-row\") and picked the subjects of the 59 credentials with no common subject, with "
+               "PLMB cross-references on 23 sheet metal titles, at 5:49 AM PT; one pass, primaries before "
+               "cross-references, written only while the effective subject is the one each file expects")
+
+
+def _read_checked(path, columns):
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        header = next(csv.reader(f), [])
+    if header != columns:
+        raise SystemExit("REFUSING: %s has columns %s, not %s" % (os.path.relpath(path, ROOT), header, columns))
+    return read_csv(path)
+
+
+def dec7_keys(r):
+    """The _CREDENTIAL_REVIEW titles one filed row writes: both titles of a G0050-G0053 group, else the row's title."""
+    return list(DEC7_GROUP_TITLES.get(r.get("group_id") or "", ())) or [r["title"]]
+
+
+def cross_ref_problems(primary, codes, pick):
+    """What is wrong with a cross_ref_subjects value, in words (an empty list when it may be written)."""
+    out = []
+    if not codes:
+        out.append("no code")
+    dup = sorted(c for c, n in Counter(codes).items() if n > 1)
+    if dup:
+        out.append("a code twice: %s" % ", ".join(dup))
+    if primary in codes:
+        out.append("the primary %s is not a cross-reference" % primary)
+    off = sorted(set(c for c in codes if c not in pick))
+    if off:
+        out.append("not a common subject code: %s" % ", ".join(off))
+    return out
+
+
+def read_dec7(pick=None):
+    """The three files, checked, as targets: (primaries in load order, cross-references)."""
+    pick = current_pick_list() if pick is None else pick
+    corr = _read_checked(DEC7_CORR_CSV, DEC7_CORR_COLUMNS)
+    nos = _read_checked(DEC7_NOSUBJ_CSV, DEC7_NOSUBJ_COLUMNS)
+    xref = _read_checked(DEC7_XREF_CSV, DEC7_XREF_COLUMNS)
+    got = {"corrections": len(corr), "nosubj": len(nos), "xref": len(xref)}
+    if got != DEC7_COUNTS:
+        raise SystemExit("REFUSING: the Dec 7 files hold %s rows, not %s" % (got, DEC7_COUNTS))
+    bad = sorted({r["group_id"] for r in corr + nos + xref} & DEC7_EXCLUDED_GROUPS)
+    if bad:
+        raise SystemExit("REFUSING: an excluded group is in the Dec 7 files: %s" % bad)
+    if any("awaiting Sam confirmation" in r["reason"] for r in corr):
+        raise SystemExit("REFUSING: a correction's reason still reads 'awaiting Sam confirmation'; Sam confirmed all 25")
+    prim, where = [], {}
+    for part, rows, words in (("corrections", corr, DEC7_CORR_WORDS), ("nosubj", nos, DEC7_NOSUBJ_WORDS)):
+        for r in rows:
+            if not r["title"] or not r["new_code"] or r["current_code"] == r["new_code"]:
+                raise SystemExit("REFUSING: a %s row without a title or new_code, or with the two codes equal: %s"
+                                 % (part, r["title"]))
+            if r["new_code"] not in pick:
+                raise SystemExit("REFUSING: %s: %s" % (r["title"], pick_refusal(r["new_code"])))
+            for title in dec7_keys(r):
+                x = where.get(title)
+                if x is not None:
+                    if (x["code"], x["current_code"], x["part"]) != (r["new_code"], r["current_code"], part):
+                        raise SystemExit("REFUSING: %s is filed twice with different codes" % title)
+                    x["group_ids"].append(r["group_id"])
+                    for f in ("overwrites_person_save", "overwrites_sam_pick"):   # one group's mark marks the title
+                        if r.get(f) == "yes":
+                            x[f] = "yes"
+                    continue
+                x = {"title": title, "group_ids": [r["group_id"]], "part": part, "current_code": r["current_code"],
+                     "code": r["new_code"], "subj_source": words, "live_source": r.get("live_source", ""),
+                     "overwrites_person_save": r.get("overwrites_person_save", "no"),
+                     "overwrites_sam_pick": r.get("overwrites_sam_pick", "no"),
+                     "filed_title": r["title"]}
+                where[title] = x
+                prim.append(x)
+    xs, xby = [], {}
+    for r in xref:
+        for title in dec7_keys(r):
+            p = where.get(title)
+            if p is None or p["code"] != r["primary_code"]:
+                raise SystemExit("REFUSING: the cross-reference on %s names primary %s, which neither Dec 7 file gives "
+                                 "it" % (title, r["primary_code"]))
+            x = xby.get(title)
+            if x is None:
+                x = xby[title] = {"title": title, "group_ids": [r["group_id"]] if r["group_id"] else [], "part": "xref",
+                                  "primary": r["primary_code"], "codes": [], "filed_title": r["title"]}
+                xs.append(x)
+            x["codes"].append(r["cross_ref_code"])
+    for x in xs:
+        why = cross_ref_problems(x["primary"], x["codes"], pick)
+        if why:
+            raise SystemExit("REFUSING: the cross-reference on %s: %s" % (x["title"], "; ".join(why)))
+    # The nosubj file's own cross_ref_codes column must say the same as the cross-reference file.
+    for r in nos:
+        want = [c for c in (r["cross_ref_codes"] or "").replace(";", ",").split(",") if c.strip()]
+        have = (xby.get(r["title"]) or {}).get("codes") or []
+        if sorted(c.strip() for c in want) != sorted(have):
+            raise SystemExit("REFUSING: %s: the nosubj file's cross_ref_codes %s differ from the cross-reference file's %s"
+                             % (r["title"], want, have))
+    return prim, xs
+
+
+def xref_value(codes):
+    return json.dumps(list(codes), separators=(",", ":"))
+
+
+def xref_codes(value):
+    """A stored cross_ref_subjects value as a list ([] when empty or unreadable)."""
+    try:
+        v = json.loads(value or "[]")
+    except ValueError:
+        return []
+    return [str(c) for c in v] if isinstance(v, list) else []
+
+
+def _overwrites(x, before):
+    """What a write over `before` overwrites, in words, from the file's marks and the live row."""
+    if before is None:
+        return "nothing (insert)"
+    if x.get("overwrites_sam_pick") == "yes":
+        return "Sam's earlier pick"
+    if x.get("overwrites_person_save") == "yes":
+        return "a person's save"
+    if str(x.get("live_source") or "").startswith("Exhibits "):
+        return "an %s guess" % x["live_source"]
+    if str(before.get("reviewer_email") or "") == FILL.COHORT:
+        return "the nightly fill's guess"
+    return "a saved value (%s)" % (public_image(before) or {}).get("reviewer_label")
+
+
+def dec7_plan(prim, xs, live=None, catalog=None):
+    """The ops, primaries first, then cross-references; `live` None plans from the files alone."""
+    ops, skipped, already = [], [], []
+    wrote = {}
+    for x in prim:
+        base = {k: x[k] for k in ("title", "group_ids", "part", "current_code", "code", "subj_source", "live_source",
+                                  "overwrites_person_save", "overwrites_sam_pick", "filed_title")}
+        base["source"] = DEC7_FILING
+        key = KEY_PREFIX + x["title"]
+        if live is None:
+            ops.append(dict(base, action="planned", overwrites="read at the live read", rows=[
+                {"course_id": key, "field": f, "value": v, "reviewer_email": DEC7_COHORT, "action": "planned",
+                 "before": None} for f, v in ((FIELD_SUBJ, x["code"]), (FIELD_SOURCE, x["subj_source"]))]))
+            wrote[x["title"]] = x["code"]
+            continue
+        lv = live.get(x["title"]) or {}
+        cur, src = lv.get(FIELD_SUBJ), lv.get(FIELD_SOURCE)
+        stored = (cur or {}).get("value") or ""
+        shown = (catalog or {}).get(x["title"]) or ""
+        action = None
+        if cur is not None and stored:
+            if stored == x["code"]:
+                already.append({"title": x["title"], "part": x["part"], "code": x["code"], "live": stored,
+                                "from": "stored subj_override", "saved_by": public_image(cur)["reviewer_label"]})
+                continue
+            if x["current_code"] and stored == x["current_code"]:
+                action = "update"
+            elif not x["current_code"] and str(cur.get("reviewer_email") or "") == FILL.COHORT:
+                action = "update"
+        elif x["current_code"]:
+            action = {x["current_code"]: "insert", x["code"]: "pin insert"}.get(shown)
+        else:
+            action = {"": "insert", x["code"]: "pin insert"}.get(shown)
+        if action is None:
+            skipped.append({"title": x["title"], "part": x["part"], "expected": x["current_code"] or "(no subject)",
+                            "live": stored or shown or None,
+                            "from": "stored subj_override" if stored else "the Catalog's articulations",
+                            "why": "the effective subject is not the one the file expects; nothing is written",
+                            "live_row": public_image(cur)})
+            continue
+        rows = []
+        for field, value, before in ((FIELD_SUBJ, x["code"], cur), (FIELD_SOURCE, x["subj_source"], src)):
+            rows.append({"course_id": key, "field": field, "value": value, "reviewer_email": DEC7_COHORT,
+                         "action": "insert" if before is None else "update", "before": before})
+        ops.append(dict(base, action=action, overwrites=_overwrites(x, cur), current_live=stored or shown or None,
+                        rows=rows))
+        wrote[x["title"]] = x["code"]
+    for x in xs:
+        key = KEY_PREFIX + x["title"]
+        value = xref_value(x["codes"])
+        base = {"title": x["title"], "group_ids": x["group_ids"], "part": "xref", "primary": x["primary"],
+                "codes": x["codes"], "source": DEC7_FILING, "filed_title": x["filed_title"]}
+        if live is None:
+            ops.append(dict(base, action="planned", requires=[[key, FIELD_SUBJ]], rows=[
+                {"course_id": key, "field": FIELD_XREF, "value": value, "reviewer_email": DEC7_COHORT,
+                 "action": "planned", "before": None}]))
+            continue
+        lv = live.get(x["title"]) or {}
+        stored_primary = ((lv.get(FIELD_SUBJ) or {}).get("value") or "")
+        if wrote.get(x["title"]) == x["primary"]:
+            requires = [[key, FIELD_SUBJ]]
+        elif stored_primary == x["primary"]:
+            requires = []
+        else:
+            skipped.append({"title": x["title"], "part": "xref", "expected": x["primary"], "live": stored_primary or None,
+                            "from": "stored subj_override",
+                            "why": "the primary is not %s and this pass does not write it; no cross-reference is "
+                                   "written" % x["primary"]})
+            continue
+        cur = lv.get(FIELD_XREF)
+        if cur is not None:
+            if sorted(xref_codes(cur.get("value"))) == sorted(x["codes"]):
+                already.append({"title": x["title"], "part": "xref", "code": value, "live": cur.get("value"),
+                                "from": "stored cross_ref_subjects", "saved_by": public_image(cur)["reviewer_label"]})
+            else:
+                skipped.append({"title": x["title"], "part": "xref", "expected": "(none)", "live": cur.get("value"),
+                                "from": "stored cross_ref_subjects",
+                                "why": "a stored cross-reference is never overwritten", "live_row": public_image(cur)})
+            continue
+        ops.append(dict(base, action="insert", requires=requires, overwrites="nothing (insert)", rows=[
+            {"course_id": key, "field": FIELD_XREF, "value": value, "reviewer_email": DEC7_COHORT, "action": "insert",
+             "before": None}]))
+    return {"ops": ops, "skipped": skipped, "already": already, "compare": {"compared": False, "titles": 0}}
+
+
+def dec7_counts(p):
+    """Counts per part: the 25 corrections, the 59 nosubj picks, the 23 cross-references, kept apart."""
+    out = {}
+    for part in ("corrections", "nosubj", "xref"):
+        ops = [o for o in p["ops"] if o["part"] == part]
+        acts = Counter(o["action"] for o in ops)
+        out[part] = {"titles written": len(ops), "rows": sum(len(o["rows"]) for o in ops),
+                     "already": sum(1 for a in p["already"] if a["part"] == part),
+                     "skipped": sum(1 for s in p["skipped"] if s["part"] == part),
+                     "actions": dict(sorted(acts.items())),
+                     "overwrites": dict(sorted(Counter(o.get("overwrites") for o in ops if o["action"] == "update").items()))}
+    out["rows"] = sum(len(o["rows"]) for o in p["ops"])
+    return out
+
+
+def dec7_describe(p, mode, out=print):
+    c = dec7_counts(p)
+    for part, n in (("corrections", 25), ("nosubj", 59), ("xref", 23)):
+        k = c[part]
+        out("Dec 7 %s (%d filed rows): %d title(s) to write (%s), %d already, %d skipped; %d row(s)%s"
+            % (part, n, k["titles written"], ", ".join("%s %d" % kv for kv in k["actions"].items()) or "none",
+               k["already"], k["skipped"], k["rows"],
+               {"on": "", "preview": " (preview: nothing written)"}.get(mode, " (offline plan, no live read)")))
+        if k["overwrites"]:
+            out("  overwrites: %s" % ", ".join("%s %d" % kv for kv in k["overwrites"].items()))
+    for s in p["skipped"]:
+        out("  skipped (%s): %s: expected %s, live %s: %s" % (s["part"], s["title"], s["expected"], s["live"], s["why"]))
+
+
+def run_dec7(mode=None, key=None, cur=None, storage=None, pick=None, catalog=None, run_id="", now=None,
+             out_dir=OUT_DIR, index_path=None, out=print):
+    prim, xs = read_dec7(pick=pick)
+    live = None
+    if mode in ("on", "preview"):
+        if cur is None:
+            if not key:
+                sys.exit("--save needs SUPABASE_SERVICE_KEY (the fresh read and the write go through it).")
+            cur = Curation(key)
+        live = cur.subjects()
+        if catalog is None:
+            catalog = catalog_subjects()
+    p = dec7_plan(prim, xs, live, catalog)
+    dec7_describe(p, mode, out)
+    counts = dec7_counts(p)
+    res = {"planned": len(p["ops"]), "rows": counts["rows"], "counts": counts, "plan": p}
+    header = {"filing": DEC7_FILING, "ruling": DEC7_RULING,
+              "csv": [os.path.relpath(x, ROOT) for x in (DEC7_CORR_CSV, DEC7_NOSUBJ_CSV, DEC7_XREF_CSV)],
+              "order": "corrections, then nosubj, then the cross-references (each requires its SMTL primary)",
+              "excluded_groups": sorted(DEC7_EXCLUDED_GROUPS), "max_rows": DEC7_MAX_ROWS, "counts": counts,
+              "already": p["already"]}
+    if mode == "preview":
+        path = os.path.join(out_dir, "preview_%s.json" % _ts(now))
+        _write_json(path, dict({"mode": "preview", "at": _ts(now), "run_id": run_id, "cohort": DEC7_COHORT}, **header,
+                               ops=_public_ops(p["ops"]), skipped=p["skipped"]))
+        res["report"] = path
+    if mode == "on" and counts["rows"] > DEC7_MAX_ROWS:
+        raise SystemExit("REFUSING: the Dec 7 plan writes %d rows, more than the %d declared; nothing is written"
+                         % (counts["rows"], DEC7_MAX_ROWS))
+    if mode == "on":
+        if storage is None and key:
+            import _receipt_store as RS
+            storage = RS.Storage(key)
+        res.update(save(p, None, cur, storage=storage, run_id=run_id, now=now, out_dir=out_dir, index_path=index_path,
+                        out=out, cohort=DEC7_COHORT, header=header))
+    return res
+
+
 # ── the run ─────────────────────────────────────────────────────────────────
 
 def describe(t, p, mode, out=print):
@@ -868,8 +1223,9 @@ def main(argv=None):
     ap.add_argument("--save", choices=["on", "preview"], help="on writes the rows; preview reads live and writes none")
     ap.add_argument("--undo", nargs="?", const="", default=None, metavar="RECEIPT",
                     help="put back what a receipt wrote (the newest saved_*.json when none is named)")
-    ap.add_argument("--filing", choices=["production", CORR_FILING], default="production",
-                    help="production (the Dec 4 and Dec 5 files) or %s (Sam's Dec 6 corrections)" % CORR_FILING)
+    ap.add_argument("--filing", choices=["production", CORR_FILING, DEC7_FILING], default="production",
+                    help="production (the Dec 4 and Dec 5 files), %s (Sam's Dec 6 corrections) or %s (Sam's Dec 7 "
+                         "corrections, nosubj picks and PLMB cross-references)" % (CORR_FILING, DEC7_FILING))
     ap.add_argument("--run-id", default=os.environ.get("GITHUB_RUN_ID", ""))
     a = ap.parse_args(argv)
     key = (os.environ.get("SUPABASE_SERVICE_KEY") or "").strip()
@@ -881,6 +1237,8 @@ def main(argv=None):
         return 0
     if a.filing == CORR_FILING:
         run_corrections(a.save, key=key, run_id=a.run_id)
+    elif a.filing == DEC7_FILING:
+        run_dec7(a.save, key=key, run_id=a.run_id)
     else:
         run(a.save, key=key, run_id=a.run_id)
     return 0
