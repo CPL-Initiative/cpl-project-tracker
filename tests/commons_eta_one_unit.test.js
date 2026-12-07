@@ -125,7 +125,9 @@ const tick = (w) => new Promise((r) => w.setTimeout(r, 0));
   check("(5) the programs row says a counting change is not in its total", /not counting the 1,881 a counting change added/.test(txt(w.document.querySelector('.eta-rowlabel[data-row="programs"]'))), txt(w.document.querySelector('.eta-rowlabel[data-row="programs"]')));
   const heads = Array.from(w.document.querySelectorAll(".eta-daytable th[scope=col]")).map(txt);
   check("(5) the table carries newly complete, newly counted, SLOs and objectives", ["Programs newly complete", "Programs newly counted as collected", "Course student learning outcomes (SLOs) added", "Course objectives added"].every((h) => heads.indexOf(h) >= 0), heads);
-  check("(5) ⭐ the fixed SLO estimate is gone once both weeks are measured", B.outMeasured.soonest && B.outMeasured.latest && !/fixed estimate|2,530|courses a night, from reading/.test(txt(root)), txt(root).match(/.{60}fixed estimate.{60}/));
+  // "2,530" is the retired fixed estimate (EST_DAILY.soonest). It is matched as a whole figure: on 2026-12-07 the live SLO
+  // count read 42,530, the bare pattern matched inside it, and main went red (S776n).
+  check("(5) ⭐ the fixed SLO estimate is gone once both weeks are measured", B.outMeasured.soonest && B.outMeasured.latest && !/fixed estimate|(?:^|[^0-9,])2,530(?![0-9])|courses a night, from reading/.test(txt(root)), txt(root).match(/.{60}fixed estimate.{60}/));
   check("(5) no page text says the date comes from complete alone", !/(daily count of|baseline from the daily count of) Active programs complete|7-day complete ÷ 7/.test(txt(root)));
 
   let fail = 0;
