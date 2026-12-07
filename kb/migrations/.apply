@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-06_s776_ccsf_phtc_pharmacy.sql
-name=s776_ccsf_phtc_pharmacy
+file=kb/migrations/2026-12-07_s778_dash_student_count.sql
+name=s778_dash_student_count
