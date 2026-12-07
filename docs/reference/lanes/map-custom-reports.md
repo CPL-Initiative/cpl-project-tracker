@@ -28,3 +28,17 @@ related:
 ⚠️ **THE CATALOG-YEAR VIEW COUNTS SOME APPLIED CREDIT TWICE (S308/S309, 2026-09-30).** At *Applied to CPL Plan*, `map_college_cr_unit` (view A) sums 171,077.6 units and `map_student_credit` (view B) 162,603.4, 26 of 63 colleges differing. 6,782.2 of the 8,474.2 gap is 253 college × exhibit × catalog year × recommendation keys at 24 colleges where A reads exactly twice B with the same students (college 79, `MAPSAS-ASL2-1-001`, 2024-2025, "3 hours in CSU GE C2": 918 students, 5,508 against 2,754); 62 keys sit only in B (−637), 342 differ otherwise (+2,329). B matches the recommendation, so the breakdowns and P1's feed read B. **The note to Pedro is Sam's to edit and send (sheet 11 card 5, 2026-09-30: "I'll edit it first");** the draft is in `docs/session_310_handoff.md`. `cpl_memory` `map-catalog-year-view-doubles-applied-2026-09-30`.
 
 **The August 2026 drop is one college (S651, plan v2 Q3 on #3111, comment 6875161191; `august-2026-transcribed-drop-pierce-s651`).** Statewide transcribed units fell on Aug 6 and Aug 7, 2026 (102,591, 93,289, 76,262 in `live_metrics.json` at `484e3242`, `2eb8a5e2`, `9ca3d9af`). Los Angeles Pierce College alone accounts for it (about 27,700, 17,943, about 1,400 transcribed units; students 1,787 to 332; apprentice students 163 to 0; loss 26,555 against a statewide net of 26,330); Workforce and Other and Apprentice fell, Military held flat. Our code and API parameters did not change. **NEXT:** the MAP team or Pierce can say whether it was a re-upload, a deduplication or a correction.
+
+**OPEN #4311 (draft, S778; cleared by COBIx, head `8e0d94d1`; issue #4308): the dash student count counts every SAV
+student.** **DECIDED (Sam, Dec 7, 7:07 and 7:11 AM PT):** *"headline is MAP's 61,695; students are never filtered by
+applied or transcribed credit, any unit value (0 or null), or whether they have an exhibit. Those only limit unit totals
+by population."* `kb/_sync_map_dash_reports.py` drops the credit condition; the statewide row sums the feed's 116
+colleges and logs `other_entity_students`; `rebuild_map_college_credit_summary()` publishes students from
+`map_dash_student_totals_daily`, so the published count and the credit figures describe different groups. Migration
+`kb/migrations/2026-12-07_s778_dash_student_count.sql` (function body and revoke only, no rows) is not in `.apply`.
+**NEXT:** (1) after merge, point `kb/migrations/.apply` at it; counts read two nights after merge (statewide 61,695;
+the first promotion still reads the old totals); (2) a small follow-up PR for COBIx's two optional notes: print
+"headline scoped to the feed: no" in `report_lines`, and log the colleges that fell back to `map_student_credit`;
+(3) `map-custom-report-load.yml` run 47843732366 (mode apply) waits on Sam's live-counts environment approval, which
+no session can give; after it succeeds, post the run id for COBIx. A hunt row for it (owner Sam, with a recheck date)
+is owed once `kb/reference/area_hunt_seeds.json` is free of open PRs.

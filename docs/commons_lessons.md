@@ -842,3 +842,21 @@ What shipped: #4132 (`0c2240fa`): the doubt row and Courses card read Sam's ruli
 - **Some outlines print SLOs inline in mixed case** (no numbered list); the reader's inline SPO fallback catches them.
   An unnumbered first SLO (Gavilan CMUN 10) is still dropped. The parser was left as is so the recall gate (11 of 12
   against trial 47837112086) holds; a parser change means a new trial and a recount, never an edit to the recall file.
+
+## S778 (SkyQuoll, Sam's session, 2026-12-07): the merge queue, Gavilan's cut, Rule 9a
+
+- **A recall test that counts items cannot catch a section leaking into an item.** Gavilan's PDF read passed its
+  recall gate while the content table and the "Measure of assessment" trailer rode inside SLO and objective items; the
+  second reader found it by reading item text (311 items dropped, the longest 1,892 characters). Test item content, not
+  only the count; the loader now cuts at the content-table heading and the trailer (`7ed140e6`).
+- **When two cleared PRs add a choice to the same list, the second to merge conflicts.** #4299 and #4304 both added a
+  filing to `exhibit-common-subjects-load.yml`; #4304 merged first and #4299 needed `main` merged in (`7f65430a`). Say
+  so in the first PR's Ready line, so the second's author expects the one merge.
+- **A `check_suite.completed` event names a head SHA.** Compare it to the PR's current head before acting on it: an
+  event for an older head is not a green `test` on the head COBIx cleared.
+- **A worktree outside the repos fails `check_generated.sh`'s open-asks check only because the vault is not beside
+  it.** Set `CPL_VAULT_ROOT=/home/user/CPLBrain`; the check itself is not red.
+- **Fix `main` alone, then merge in arrival order.** #4301 (`fixes-main`) turned the ASE rename's red `main` green
+  before any load PR; the COBIx merge workflow then took #4302, #4303, #4304, #4306 and #4300 without a session merge.
+- **Stop a re-mint at the WARN line.** S778 held the WEXP A1 apply: a re-mint must land in one cron window, and a
+  session near its context limit cannot promise that.

@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 777,
-  "moniker": "SkyNumbat",
+  "session": 778,
+  "moniker": "SkyQuoll",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_778_handoff.md",
+  "handoff": "docs/session_779_handoff.md",
   "calls": [
     {
       "title": "Correct seven triage titles?",
@@ -87,13 +87,21 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-07T14:38:48Z",
+  "written_at": "2026-12-07T17:07:54Z",
   "project": "exhibit",
   "next_step": {
-    "title": "Merge the fixes-main PR, then load Sam's newest exhibit filing",
-    "text": "4301 makes the family check count Sam's landed ASE title as ruled, which turns main green once the dashboard rebuild lands. Then 4299 carries his Dec 7 filing (25 corrections, 59 picks for titles with no subject, 23 plumbing cross references); after it merges the load runs as a preview, then on, with a receipt and a live read."
+    "title": "Load Sam's newest exhibit filing, then the emergency prep and plumbing filing",
+    "text": "After 4299 merges, the Dec 7 filing loads as a preview, then on, with a receipt and a live read, and the 59 picks join the no-subject rulings file. Then the emergency prep and sheet metal and plumbing filing (4304, merged) loads the same way."
   },
   "changes": [
+    {
+      "at": "2026-12-07T17:07:34Z",
+      "text": "Sam's emergency prep and sheet metal and plumbing filing merged (4304): 48 primary subject changes, nothing loaded yet. Its load waits for the Dec 7 filing (4299), which is cleared and waits on its test."
+    },
+    {
+      "at": "2026-12-07T17:07:34Z",
+      "text": "main is green again after the ASE rename: 4301 fixed the two tests that still expected the old title."
+    },
     {
       "at": "2026-12-07T14:13:34Z",
       "text": "Sam's Dec 4 ASE title is applied (4295, run 47837175470): ASE Bundle: A6 or T6 + L3, through a plan that names the one saved value it overrules. 5 applied, 0 held, 677 already done; one credential key moved. The dashboard rebuild, run 47839433031, refreshes the credential reference file."

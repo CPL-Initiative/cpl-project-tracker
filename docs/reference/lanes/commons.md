@@ -40,34 +40,33 @@ on every item, milestones and parts, a run log. The list as it stood: [`docs/roa
 
 ## Status
 
-**S763's rulings, LIVE and OPEN PRs** (Sam's Dec 2 rulings relayed by COBIx: no source goes silent, hunt rows, the quiet-blocker watch, unblock first; #4069, #4073, #4072, #4074, #4075; #4076 and #4077, both merged): verbatim in [`roadmap_archive_8`](../../roadmap_archive_8.md), *Moved from lanes/commons.md (S764 checkpoint)*; rows in `kb/receipts/cpl_memory_s763_rows_2026-12-02.sql`.
-
-**LIVE (S764) and S764's PRs** (#4085 the cards' goals, #4086 the Kinesiology doubt page, #4082 the noncredit band route; #4088 to #4091, merged in S765): verbatim in [`roadmap_archive_8`](../../roadmap_archive_8.md), *Moved from lanes/commons.md (S765 checkpoint)*.
+**S763 and S764 (rulings, PRs #4069 to #4091):** pointer lines verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/commons.md (S778 checkpoint), the pointer lines*.
 
 **Moved (S774):** S769's Collect-keeps-its-cards paragraph (#4126; `r-sbbar-views-sam-2026-12-03`, guard `tests/commons_collect_view.test.js`), "Sam acted on this" from durable records (#4123, #4124) and S771's Butte outlines and misfiled SBCC rows (#4141): verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/commons.md (S774 checkpoint)*. **NEXT (Butte):** the report-ID probe and objectives load through `kb/course_outline_index/.run` (the sandbox cannot reach butte.curriqunet.com).
 
 **Moved (S777):** S776's seven Commons items (#4270 to #4278), #4280 (a job leaves Sam's Priority List when nothing awaits him; `cplCommons.cardFold.v2.priority.cobiWorking`; **DECIDED** the link-blue Prompt Bot button stays, Sam, Dec 6 5:51 PM PT) and #4281 (the live-read-failed line): verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/commons.md (S777 checkpoint)*.
-**LIVE (#4297, S777): a ruled job waits on its PR, off Sam's list.** A job with a `job_ruling` entry in
-`kb/reference/rulings_waiting.json` leaves Sam's Priority List while its work waits on a PR; the lightning prompt names
-the job key; topfix's free-lever text is fixed. The programs round field in `kb/status/program-requirements.json` is
-unfilled, so programs stays on his list (his Dec 2 rulings, to hand over). **NEXT (COBIx, non-blocking):**
-a `job_ruling` entry has no end: its load PR deletes it, or the list shows "#NNNN merged".
-**IN PROGRESS (S777, branch `claude/s777-gavilan-citrus-cor`, no PR yet; Sam, Dec 7, 4:54 AM PT: *"go at citrus and
-gavilan"*): two colleges out of COR still needed.** Gavilan: PDF index `kb/course_outline_index/index_47832682455.json`
-(558 of 610 wanted courses); `kb/_course_outcomes_read.py` reads PDFs (`PDF_HOSTS`, `pdf_parse`, an inline SPO
-fallback), and `course-outcomes-read.yml` installs pypdf. `kb/course_outcomes/gavilan_recall.json` passes 11 of 12
-against trial 47837112086; the miss, CMUN 10's unnumbered first SLO, stays so the gate holds (a
-parser fix needs a new trial and recount). Full read 47839879771 (4 parts) was running. Citrus: route
-in `kb/cor_routes.json` (CourseLeaf `catalog.citruscollege.edu/course-outlines/{CODE}/`, objectives only);
-`kb/_cor_still_needed.py` moves a curated college with `prints_none` to K. **NEXT:** (1) Gavilan: file the read, dry
-run, `.load host=gavilan`, receipt and live SELECT; (2) Citrus: trial (`.run catalog=citrus trial=12`),
-`citrus_recall.json` (each page slo 0, objectives by eye), full read, objectives load; (3) open the draft PR. Both leave
-group H on the next Commons data build; the `proposed_registry` outline links apply under Rule 10.
-**NEXT (COBIx's two non-blocking notes on #4281, with the next Commons change):** (1) in `liveReads` the crLive success
-handler clears `M.crLiveError` but redraws the cr card only when F is truthy, so a failed read followed by a null read
-leaves the line until the next redraw: call `redrawCards(M,["cr"])` when an error had been set; (2) `sig()` pushes
-each `.cmf-livefail` twice (harmless). **Needs a person:** delete the never-merge branch `claude/priority-list-screens`
-(4 screenshots, head 5165a8249) on GitHub (a session's proxy refuses deletes).
+**Moved (S778):** #4297's paragraph (a ruled job waits on its PR), S777's Gavilan and Citrus IN PROGRESS block and COBIx's #4281 notes as they stood: verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/commons.md (S778 checkpoint)*.
+**LIVE (#4306, `fdc74946`, S778):** the credit-recommendation card's live-fail line clears when a null read follows a
+failed one (COBIx's #4281 note 1). Note 2 (`sig()` pushes each `.cmf-livefail` twice) is harmless and stands.
+**OPEN #4313 (draft, S778; Sam, Dec 7, 7:16 AM PT, issue #4309):** his ruled jobs filed as `job_ruling` entries in
+`kb/reference/rulings_waiting.json`, an entry ends itself (`scripts/close_job_rulings.py`), one date style. **DECIDED
+(S778, pending the worker's show-me-first check):** programs item 4 (the 178 shared-page programs, his "keep", Dec 2
+7:23 AM PT) gets its own hunt row, so his list reads 9 jobs. **NEXT:** the hunt row lands on #4313, then its gates.
+**OPEN #4307 (S777, S778; cleared by COBIx, head `09bf08c8`): Gavilan's PDF outlines and a Citrus objectives
+reader.** **DECIDED (S778):** Gavilan loads as PDF rows under flag `pdf_outline_read`, confidence 90, after a
+loader-side cut at the content-table heading and the "Measure of assessment" trailer (the second reader's finding: 311
+items dropped, longest item 1,892 characters; the cut landed in `7ed140e6`). **Sam's ruling (Dec 7, 8:20 AM PT, relayed
+by COBIx on #4307):** Citrus SLOs on hold; its course data is the public CourseLeaf outlines, objectives only.
+**DECIDED (S778):** Citrus keeps the 12-page trial floor; the gate learns to count objectives for an objectives-only
+host in its own PR. **NEXT:** (1) after #4307 merges, a small PR writes `kb/course_outcomes/.load` with `host=gavilan`
+and `run=<date -u> S779 Gavilan College, read 47839879771`; expect 1,014 rows (545 SLO, 469 objective; 6,117 items);
+receipt and live SELECT. Undo: `select public.course_outcomes_delete_by_flag('pdf_outline_read', true)` (confirms
+1,014 ids), then `false`. (2) Citrus: the gate PR, a larger trial, then the load; fill `frees.n` on hunt row
+`hunt-courses-citrus-objectives-load` (recheck 2026-12-08). Also open: `hunt-courses-gavilan-pdf-outlines-skipped` (11
+common-course PDFs and SPAN 23), `hunt-courses-citrus-common-number-404s`.
+**Known, not addressed:** the nightly Commons click-through check has failed every night since Dec 1
+(`#coci-lookup/list/nomid`, `#exhibits/list/nosubj`); it is a scheduled monitor, not the merge gate. **Needs a
+person:** delete the never-merge branch `claude/priority-list-screens` (head 5165a8249) on GitHub.
 
 **Moved (S776 Dec 7):** S774's College Data Collection fold into the Commons (#4188, #4189; `d-cdc-fold-into-commons-sam-2026-12-04`, guard `tests/commons_cdc_fold.test.js`) and S775's header stamp (#4201, #4203 merged): verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/commons.md (S776 Dec 7 checkpoint)*. **Sam's call, not session work:** the Phase 1 Dates row-name buttons at 15px wait on his card `q-phase1-row-height-target-size-s757d`.
 
