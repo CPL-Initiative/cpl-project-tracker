@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-07T11:24:25Z",
+ "written_at": "2026-12-07T11:50:03Z",
  "rows": [
   {
    "key": "requirements",
@@ -355,7 +355,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-07T02:34:09Z",
+    "at": "2026-12-07T06:32:47Z",
     "every_hours": null
    },
    "facts": {
@@ -558,7 +558,7 @@
     {
      "n": 105829,
      "of": null,
-     "words": "outcomes read from 52,563 courses at 67 colleges",
+     "words": "outcomes read from 52,588 courses at 67 colleges",
      "open": "#coci-lookup"
     }
    ],
@@ -567,7 +567,7 @@
    ],
    "facts": {
     "outcomes": 105829,
-    "courses": 52563,
+    "courses": 52588,
     "colleges": [
      "allan_hancock",
      "antelope_valley",
@@ -637,11 +637,11 @@
      "west_los_angeles",
      "west_valley"
     ],
-    "reads": 126
+    "reads": 127
    },
    "machine": {
     "what": "the last outline read",
-    "at": "2026-12-07T07:14:28Z",
+    "at": "2026-12-07T10:30:00Z",
     "every_hours": null
    },
    "sources": [

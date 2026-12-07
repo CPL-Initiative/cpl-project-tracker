@@ -2,13 +2,13 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 314,
-  "frees": 47422,
+  "rows": 317,
+  "frees": 47688,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 5,
-   "courses": 47422,
+   "courses": 47688,
    "credentials": 1107,
    "other": 2730,
    "programs": 1843
@@ -53,6 +53,10 @@
    "programs_old_edition": {
     "rows": 2,
     "frees": 235
+   },
+   "count_fix": {
+    "rows": 2,
+    "frees": 241
    },
    "programs_no_current_catalog": {
     "rows": 1,
@@ -113,6 +117,10 @@
    "exhibit_no_signal": {
     "rows": 81,
     "frees": 349
+   },
+   "reader_fix": {
+    "rows": 1,
+    "frees": 25
    },
    "source_field": {
     "rows": 1,
@@ -1897,7 +1905,7 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-06",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1915,10 +1923,10 @@
    "also": [
     {
      "key": "hunt-courses-mt-san-jacinto-cor-w1-not-in-index",
-     "source": "COR collection wave 1 (#4223, cor-wave/w1 at 2fc28d56; drop cor-collection-drops ff21ce52; dry run 47520249532)",
-     "reason": "41 Active-program courses from wave 1 are not in the college's public outline index, so the wave could not read them. It leaves when each course is found in the index under another code, gets an outline by another route, or gets a recorded reason.",
+     "source": "COR collection wave 1 (#4223; read 20261205122401); College page read 47799098250 (kb/college_reads/msjc_outline_templates.json); live read 2026-12-07T10:38Z",
+     "reason": "Mt. San Jacinto has 292 Active-program courses without SLOs (live, 2026-12-07T10:38Z; 317 before #4290). Against wave 1's read file: 201 have an outline on file that prints no SLOs (168 are the older 'ACTIVE - <year>' files and 29 newer files, objectives only; 4 print neither), and 91 are not in the read. Page read 47799098250 opened two of the objectives-only files (GEOG 101, MUS 103): each prints Learning Objectives and no outcomes heading; a third (ART 100) timed out. The college's index names some of the 91 under a new code: ETHS-104 '(formerly ANTH-105)', ARTH-C1100 and ARTH-C1200 for ART 101 and ART 102, ECON-C2002 and ECON-C2001 for ECON 201 and ECON 202. The 25 cross-listed courses left with #4290. It leaves when the 91 are each matched to an index line or given a recorded reason, and the 201 are counted as outlines that print no SLOs (hunt-courses-gap-counts-outlines-printing-no-slos).",
      "owner": "The CPL queue (nightly)",
-     "recheck_on": "2026-12-06"
+     "recheck_on": "2026-12-10"
     }
    ]
   },
@@ -2184,6 +2192,35 @@
     "No source"
    ],
    "key": "outline_reread|Santa Ana College"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-gap-counts-outlines-printing-no-slos",
+   "key": "hunt-courses-gap-counts-outlines-printing-no-slos",
+   "kind": "count_fix",
+   "college": "Mt. San Jacinto College",
+   "source": "Live read 2026-12-07T10:38Z against read 20261205122401; College page read 47799098250",
+   "reason": "The outline queue's 'left' counts a course whose outline is on file and prints objectives and no SLOs. At Mt. San Jacinto that is 201 of the 292 courses left: no further read of the outline can close them, and the queue ranks the college as if one could. The 197 that print objectives each carry an objective row flagged missing_slos, so the count can be taken live. It leaves when the queue and the Commons card show those courses apart from the ones no outline has been found for, statewide.",
+   "examples": [
+    "GEOG 101 (GEOG 101 - ACTIVE - 2020-2021.pdf: Learning Objectives, no outcomes heading)",
+    "MUS 103 (MUS-103 - eff2020-21.pdf: the same)",
+    "ART 100 (the same template; its read timed out)"
+   ],
+   "found_on": "2026-12-07",
+   "recheck_on": "2026-12-12",
+   "owner": "COBI (Courses)",
+   "frees": {
+    "n": 201,
+    "what": "courses"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S776n night run, the 10:12Z firing of 2026-12-07 (docs/session_777_handoff.md)"
   },
   {
    "area": "programs",
@@ -2667,7 +2704,7 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-06",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2686,9 +2723,9 @@
     {
      "key": "hunt-courses-cerro-coso-cor-w1-not-in-index",
      "source": "COR collection wave 1 (#4223, cor-wave/w1 at 2fc28d56; drop cor-collection-drops ff21ce52; dry run 47520249532)",
-     "reason": "20 Active-program courses from wave 1 are not in the college's public outline index, so the wave could not read them. It leaves when each course is found in the index under another code, gets an outline by another route, or gets a recorded reason.",
+     "reason": "Cerro Coso has 89 Active-program courses without SLOs (live, 2026-12-07T10:18Z, counted on the code with spaces and hyphens removed; the queue's own count is 88), and none of them is in wave 1's read of the college's outline viewer (277 courses). 48 sit in five subjects the viewer's list does not carry at all: BSOT 18, FRCC 10, FFT 9, SORL 6, HMSV 5. By title, 4 are in the read under a common course number: ENGL C102 and C102H as ENGL C1003 and C1003H, HIST C132H as HIST C1002H, HIST C131H as HIST C1001. The viewer was not opened this firing (the sandbox cannot reach it; a runner read is the next step). It leaves when each course is found in the viewer under another code, gets an outline by another route, or gets a recorded reason.",
      "owner": "The CPL queue (nightly)",
-     "recheck_on": "2026-12-06"
+     "recheck_on": "2026-12-10"
     }
    ]
   },
@@ -3101,7 +3138,7 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-06",
+   "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -3120,11 +3157,40 @@
     {
      "key": "hunt-courses-lassen-cor-w1-not-in-index",
      "source": "COR collection wave 1 (#4223, cor-wave/w1 at 2fc28d56; drop cor-collection-drops ff21ce52; dry run 47520249532)",
-     "reason": "31 Active-program courses from wave 1 are not in the college's public outline index, so the wave could not read them. It leaves when each course is found in the index under another code, gets an outline by another route, or gets a recorded reason.",
+     "reason": "Lassen has 41 Active-program courses without SLOs (live, 2026-12-07T10:18Z), and none is in wave 1's read of the college's outline page (312 courses). 28 sit in three subjects: HUS 12 (the read holds 3 other HUS courses), DA 11 and CS 5 (the read holds no DA or CS course). By title, 4 are in the read under a common course number: ECON 10 and ECON 11 as ECON C2002 and ECON C2001, HIST 16 and HIST 17 as HIST C1001 and HIST C1002. The outline page was not opened this firing. It leaves when each course is found on the page under another code, gets an outline by another route, or gets a recorded reason.",
      "owner": "The CPL queue (nightly)",
-     "recheck_on": "2026-12-06"
+     "recheck_on": "2026-12-10"
     }
    ]
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-active-programs-name-renumbered-codes",
+   "key": "hunt-courses-active-programs-name-renumbered-codes",
+   "kind": "count_fix",
+   "college": "Statewide",
+   "source": "Live read 2026-12-07T10:21Z (coci_program_courses on Active programs against course_outcomes, kind slo)",
+   "reason": "An Active program's state course list still names a course by the code it had before common course numbering, while the college's outline, and its SLOs on file, sit under the new number. Matched on the same college and the same title letter for letter, 40 courses at 15 colleges count as without SLOs this way (Allan Hancock 6, City College of San Francisco 4); the count is a floor, since a title that changed with the number is missed (Lassen's ECON 10, Macro-economics, is ECON C2002, Principles of Macroeconomics). It leaves when the count credits a course whose renumbered record holds SLOs, by a rule tested on these, or each is given a recorded reason.",
+   "examples": [
+    "Riverside City College: ECO 7, on file as ECON C2002",
+    "San Diego Miramar College: ENGL 208, on file as ENGL C1002",
+    "Allan Hancock College: SOC 101, on file as SOCI C1000"
+   ],
+   "found_on": "2026-12-07",
+   "recheck_on": "2026-12-12",
+   "owner": "COBI (Courses)",
+   "frees": {
+    "n": 40,
+    "what": "courses"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S776n night run, the 10:12Z firing of 2026-12-07 (docs/session_777_handoff.md)"
   },
   {
    "kind": "outline_reread",
@@ -3673,6 +3739,35 @@
     "No source"
    ],
    "key": "outline_read_fault|Coastline Community College"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-wave-reader-files-crosslisted-outline-under-partner",
+   "key": "hunt-courses-wave-reader-files-crosslisted-outline-under-partner",
+   "kind": "reader_fix",
+   "college": "Mt. San Jacinto College",
+   "source": "COR collection wave 1, read 20261205122401 (kb/course_outcomes/grok_mt_san_jacinto/); #4290; College page read 47799098250",
+   "reason": "The wave's reader matched a cross-listed outline to its partner's state control number and filed it under the partner alone: 25 Mt. San Jacinto outline files (ANTH-121.pdf as HIST 121, CCC000075593; DAN-100.pdf as HIST 151; ETHS-160_160H.pdf as HIST 160H). The course each file is named for is its own state record on Active programs and stayed without SLOs. #4290 loaded the 25 from the file in hand under the flag cross_listed_file_code. The reader itself is unchanged, so wave 2 will repeat it wherever a college cross-lists. The index line prints the pairing ('also listed as HIST-121') and the renumbering ('formerly ANTH-105'). It leaves when the reader files an outline under the code its file or index line names as well as the partner, tested on these 25.",
+   "examples": [
+    "ANTH 121 (ANTH-121 - eff2023-24.pdf, filed as HIST 121)",
+    "PSYC 121 (PSYC-121_121H, filed as SOCI 121; on 15 Active programs)",
+    "MGT 505 (MGT-505, filed as ENGR 505)"
+   ],
+   "found_on": "2026-12-07",
+   "recheck_on": "2026-12-09",
+   "owner": "COBIx (the COR wave reader)",
+   "frees": {
+    "n": 25,
+    "what": "courses"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S776n night run, the 10:12Z firing of 2026-12-07 (docs/session_777_handoff.md)"
   },
   {
    "area": "exhibits",
