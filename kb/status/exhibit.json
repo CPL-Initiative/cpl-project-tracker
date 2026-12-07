@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 776,
-  "moniker": "SkyPotoroo",
+  "session": 777,
+  "moniker": "SkyNumbat",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_777_handoff.md",
+  "handoff": "docs/session_778_handoff.md",
   "calls": [
     {
       "title": "Correct seven triage titles?",
@@ -87,13 +87,17 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-07T12:21:58Z",
+  "written_at": "2026-12-07T14:38:48Z",
   "project": "exhibit",
   "next_step": {
-    "title": "Confirm the ASE bundle title, then the seven held titles stay with Sam",
-    "text": "All three notes of the Exhibits production filing and the Dec 6 subject corrections are loaded. Check that the two ASE bundle exhibits read ASE Bundle: A6 or T6 + L3, as Sam ruled on Dec 4; if not, a small plan names the one stored value it overrules. The seven titles held outside the corrections file wait on Sam."
+    "title": "Merge the fixes-main PR, then load Sam's newest exhibit filing",
+    "text": "4301 makes the family check count Sam's landed ASE title as ruled, which turns main green once the dashboard rebuild lands. Then 4299 carries his Dec 7 filing (25 corrections, 59 picks for titles with no subject, 23 plumbing cross references); after it merges the load runs as a preview, then on, with a receipt and a live read."
   },
   "changes": [
+    {
+      "at": "2026-12-07T14:13:34Z",
+      "text": "Sam's Dec 4 ASE title is applied (4295, run 47837175470): ASE Bundle: A6 or T6 + L3, through a plan that names the one saved value it overrules. 5 applied, 0 held, 677 already done; one credential key moved. The dashboard rebuild, run 47839433031, refreshes the credential reference file."
+    },
     {
       "at": "2026-12-07T00:41:06Z",
       "text": "Sam's Dec 6 subject corrections are live (run 47723646383): 24 updates, 56 inserts and 3 pin inserts, one title already right and none skipped, so 83 titles and 166 rows. A live read shows the stored subject and its source on all 83. The receipt in kb/exhibit_subject_out/production undoes it in one run."
@@ -121,42 +125,6 @@
     {
       "at": "2026-11-18T23:44:00Z",
       "text": "Opened for review: a Same subject list under each Exhibits Review card's related titles, on Sam's ask of Nov 18 (PR 3528)."
-    },
-    {
-      "at": "2026-11-18T21:33:45Z",
-      "text": "Blocker rules 1 and 2 merged at Sam's go (PR 3515): rule 1 re-points 95 of 121 local titles to 76 matching certifications, rule 2 keeps 75 of 95 titles that have left MAP, and Sam's pile goes from 397 to 216 once they are applied. Nothing is applied yet."
-    },
-    {
-      "at": "2026-11-18T18:37:37Z",
-      "text": "The nightly exhibit run now rebuilds the side by side views it changes, and holds the review list back when that rebuild fails (PR 3520)."
-    },
-    {
-      "at": "2026-11-18T03:09:00Z",
-      "text": "A slash joining words in a title is now written and, on Sam's rule of Nov 18 (PR 3479; rename run 44227947795): 80 titles, 95 local titles and 103 articulations renamed, with the undo kept. Code and official-name slashes stay, and eight titles that join two whole names are held for Sam."
-    },
-    {
-      "at": "2026-11-18T01:50:00Z",
-      "text": "Decisions on titles that have left MAP are now carried out every night, and the leftover row offers Rename and Combine (PR 3477). Move is offered only on a title nothing uses, and every combine passes one guard that holds the fold when the CPL types have not loaded."
-    },
-    {
-      "at": "2026-11-17T23:28:00Z",
-      "text": "A title that has left MAP can now be kept, moved or removed from its own row on the Exhibits List, with its CPL type shown and a guard on graded and certification based exhibits (PR 3466). A removed title is left out of the dashboard; nothing is deleted. 446 titles are in this group."
-    },
-    {
-      "at": "2026-11-16T00:20:00Z",
-      "text": "The exhibit count in the Commons Curation ETA now includes the titles MAP carries with no entry yet, taking the larger of the two readings, never their sum (PR 3378). Remaining exhibit work falls: 3,618 on October 27, 3,030 on November 15."
-    },
-    {
-      "at": "2026-11-15T22:35:00Z",
-      "text": "The Commons Curation ETA, drafted for the top of CPL Commons, dates a reference only when its remaining work falls. It is live (PR 3375), and it shows the exhibit count does not fall yet: the list of titles grows by each day's new stamps, so the next step measures remaining titles from the ones MAP carries."
-    },
-    {
-      "at": "2026-11-14T06:50:00Z",
-      "text": "A title cleared in another browser tab or session now reopens its card without a reload, and the two dry-run files the Related panel reads are published, so its folds work on the deployed site."
-    },
-    {
-      "at": "2026-11-28T05:40:00Z",
-      "text": "The Exhibits pages always carry a link back to the CPL Commons, however they are reached; the Aligned course figure reads None held instead of 0 of 0, and the saved-and-waiting count shows only while a save waits."
     }
   ]
 }

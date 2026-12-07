@@ -16899,7 +16899,7 @@
      ],
      "title": "Common Subjects Reference (CSR) \u2014 one Common SUBJ per MQ discipline \u2014 lane state",
      "type": null,
-     "updated": "2026-12-06"
+     "updated": "2026-12-07"
     },
     {
      "created": "2026-08-28",
@@ -17931,8 +17931,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 726,
+   "count": 727,
    "docs": [
+    {
+     "created": "2026-12-07",
+     "governs": [],
+     "n": 778,
+     "path": "docs/session_778_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 778 handoff (EMERGENCY, from S777 SkyNumbat, 2026-12-07: ASE title applied, Citrus subjects, Priority List waits on PRs; WEXP and exhibit filings open, Gavilan and Citrus outlines in flight)",
+     "type": null,
+     "updated": "2026-12-07"
+    },
     {
      "created": "2026-12-05",
      "governs": [],
@@ -29869,5 +29883,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1640
+ "total": 1641
 }

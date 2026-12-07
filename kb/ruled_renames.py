@@ -19,6 +19,9 @@ and only while:
   - an entry that names a family is still a member: its live row carries the family (credential_family) or its saved
     fold names it;
   - a rename's target is not already a credential (that needs a merge, which a person or a new plan names).
+An entry may name the one stored value it overrules ("overrules": {field: value}, a later ruling of the same person
+over an earlier save); that exact value then holds nothing, and any other value still holds the entry. An earlier
+plan's entry whose old title a later plan names reports done ("superseded by <plan_id>"), so one title has one plan.
 A held entry is listed, never forced. The overlay entry keeps every other field as stored (issuer rows, family tag),
 so kb/fold_issuer.py's rules read the same rows; the fold's save time is the plan's decided_at.
 
@@ -38,7 +41,7 @@ FAMILY_FIELD = "credential_family"
 
 def load(plans_dir=PLANS_DIR):
     """Every committed plan, in file-name order. A plan is {"plan_id", "ruling", "decided_by", "decided_at",
-    "entries": [{"old", "new", "kind": "rename" | "merge", "family"?, "why"}]}."""
+    "entries": [{"old", "new", "kind": "rename" | "merge", "family"?, "overrules"?, "why"}]}."""
     out = []
     for path in sorted(glob.glob(os.path.join(plans_dir, "*.json"))):
         with open(path, encoding="utf-8") as f:
@@ -64,22 +67,31 @@ def overlay(overrides, plans, families, credentials, holding):
     report = {"applied": [], "held": [], "done": []}
     fams = set(families or ())
     creds = credentials or {}
-    for plan in plans or []:
+    plans = list(plans or [])
+    later = {}  # old title -> the last plan naming it; an earlier plan's entry for it is superseded
+    for plan in plans:
+        for e in plan["entries"]:
+            later[e["old"]] = plan["plan_id"]
+    for plan in plans:
         by = plan.get("decided_by") or "a person"
         at = plan["decided_at"]
         for e in plan["entries"]:
             old, new, kind = e["old"], e["new"], e.get("kind", "rename")
             item = dict(e, plan_id=plan["plan_id"])
             ov = eff.get(old) or {}
+            if later.get(old) != plan["plan_id"]:
+                report["done"].append(dict(item, why="superseded by %s" % later[old]))
+                continue
+            overrules = e.get("overrules") or {}
             if old not in creds and old not in holding:
                 report["done"].append(dict(item, why="the old title is no longer a credential and holds no exhibit"))
                 continue
             live = ov.get(OVERRIDE)
-            if live and live != new and live not in fams:
+            if live and live != new and live not in fams and live != overrules.get(OVERRIDE):
                 report["held"].append(dict(item, why="a person saved another title for it: %r" % live))
                 continue
             conf = ov.get(CONFIRM)
-            if kind == "merge" and conf and conf != new and conf not in fams:
+            if kind == "merge" and conf and conf != new and conf not in fams and conf != overrules.get(CONFIRM):
                 report["held"].append(dict(item, why="a person confirmed a merge into another title: %r" % conf))
                 continue
             fam = e.get("family")

@@ -160,7 +160,7 @@ const click = (x, el) => { const e = new x.w.MouseEvent("click", { bubbles: true
   const note = txt(x.d.getElementById("cmf-note")), nh = txt(x.d.getElementById("cmf-note-h"));
   check("(J6) ⭐ the prompt box is inside the numbered row, not in a sibling column", held.contains(x.d.getElementById("cmf-prompt")) && !x.d.querySelector(".cmf-jobs-cols, .cmf-notebox"));
   check("(J6) ⭐ Prompt Bot writes the job's prompt: job, metric, view, count, start, ruling, holds", nh === "Bot prompt for job 1"
-    && /^COBI, lightning round: job 1 of \d+ on CPL Commons \(Curate\)\./.test(note) && note.indexOf("Job: " + NAME + ".") > 0
+    && /^COBI, lightning round: job 1 of \d+ \(held\) on CPL Commons \(Curate\)\./.test(note) && note.indexOf("Job: " + NAME + ".") > 0
     && /Metric: 2 local codes; a decision frees 4 courses for an M-ID\./.test(note) && /View: https:\/\/cpl-initiative\.github\.io\/cpl-project-tracker\/#commons\/subjects\/held/.test(note)
     && /How it was counted: kb\/status\/held_subject_codes\.json/.test(note) && /Start with: First row a decision frees: RT at Ohlone College\./.test(note)
     && /I can rule on: /.test(note) && /Holds: The 6 courses with practicum/.test(note), note);

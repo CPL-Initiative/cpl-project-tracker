@@ -359,7 +359,7 @@
     var lev = (CM.rule && CM.rule.levers) || {}, best = null;
     Object.keys(lev).forEach(function (k) {
       var n = CM.colleges.filter(function (c) { return (X.leversOf(c)[k] || 0) > 0; }).length;
-      if (n && (!best || n > best.n)) best = { key: k, n: n, what: lev[k].what || k };
+      if (n && (!best || n > best.n)) best = { key: k, n: n, what: lev[k].what || k, paid: lev[k].kind === "paid" };
     });
     var moved = list("fresh").map(function (c) { return { slug: X.slugOf(c), name: c.name }; }).sort(function (a, b) { return a.name.localeCompare(b.name); });
     /* Nothing loaded (the Collect bar's Outlines line): a college the live count holds with no SLOs and no objectives on
@@ -532,6 +532,7 @@
       programs: { complete: progNow ? progNow.complete : R.complete, gapsNoted: progNow ? progNow.gapsNoted : R.gapsNoted || 0, active: R.active || pr.active, target: R.target, cociOnly: R.cociOnly,
         left: progNow ? progNow.left : R.left, from: progNow ? "census" : "headline", gain: R.gain, pace: R.pace,
         fromN: R.fromN, exact: R.exact, doneN: R.doneN, lowN: R.lowN, prevN: R.prevN,
+        round: programsRound(PR),
         gap: pr.failing, unread: pr.unread,
         wider: sw.passing, widerOf: sw.programs, approved: progs.approved, teachout: progs.teachout },
       days: days, two: two, pace7: pace7, projDoneN: projDoneN, restamp: restamp, slo7: slo7,
@@ -1514,6 +1515,30 @@
     if (!it || it.x == null) return true;
     return it.x > 0 || (it.z || 0) > 0;
   }
+  /* A job Sam has ruled whose work waits on a pull request (S777, his team's request of 2026-12-07): an entry in
+     kb/reference/rulings_waiting.json with field "job_ruling" and item_key "JOB:<job>|<what he ruled>" (topfix: the lever
+     key; programs: "<round key>|<item>"). These entries file no kb_curation row, so they stay "waiting" by design and their
+     applies_in names the pull request. The job's x counts what has no entry, so it leaves his list once every current item
+     is ruled and returns when a new lever or round lacks one. */
+  var JOB_RULING = "job_ruling";
+  function jobRuling(job, item) {
+    var key = "JOB:" + job + "|" + item;
+    return (RULED.list || []).filter(function (e) { return e.field === JOB_RULING && e.job === job && e.item_key === key; })[0] || null;
+  }
+  function jobRuled(job, item) { return !!jobRuling(job, item); }
+  /* "waiting on #4115, #4120": the pull requests the job's ruled items wait on, in the order first named. */
+  function waitsOn(job, items) {
+    var out = [];
+    items.forEach(function (k) { var e = jobRuling(job, k); if (e && e.applies_in && out.indexOf(e.applies_in) < 0) out.push(e.applies_in); });
+    return out.length ? "waiting on " + out.join(", ") : "waiting on a pull request";
+  }
+  /* The Programs job's current round of rulings: program-requirements.json "round" ({key, items}), written by the
+     Programs lane; null when the file names none, and the job then stays on Sam's list. */
+  function programsRound(PR) {
+    var r = PR && PR.round;
+    if (!r || !r.key || !Array.isArray(r.items) || !r.items.length) return null;
+    return { key: String(r.key), items: r.items.map(String) };
+  }
   /* Sam's list (numbered) and COBI's section, each in the list's order; the full open-job list stays for the card marks. */
   function splitJobs(items) {
     var out = { sam: [], cobi: [] };
@@ -1586,11 +1611,16 @@
       metric: fmt(P.left) + " of " + fmt(P.target) + " Active programs",
       counted: "the Programs card: kb/status/program-requirements.json through commons_program_records.js; " + fmt(P.complete + (P.gapsNoted || 0)) + " of " + fmt(P.target) + " collected (complete, or with a gap noted), the " + fmt(P.cociOnly) + " found only on the CO curriculum inventory left out",
       first: "The whole list; rank by the M-ID cards each unblocks (your Nov 20 work order).",
-      rule: "Mostly machine work. You rule only on pins and paid extracts.", holds: "A paid extract waits on your go." });
+      rule: "Mostly machine work. You rule only on pins and paid extracts.", holds: "A paid extract waits on your go.",
+      x: P.round ? P.round.items.filter(function (k) { return !jobRuled("programs", P.round.key + "|" + k); }).length : undefined,
+      cobiLine: P.round ? fmt(P.left) + " Active programs; you ruled the " + P.round.key + " round, " + waitsOn("programs", P.round.items.map(function (k) { return P.round.key + "|" + k; })) : "" });
     if (C && C.top && C.top.n > 0) add({ key: "topfix", pillar: "Collect", n: C.top.n, to: "#collect/fix_" + C.top.key, name: "Catalog reader: colleges the top fix reaches",
       metric: plural(C.top.n, "college", "colleges"),
       counted: "College Data Collection's lever filter (commons_data.js over kb/status/commons_data.json)",
-      first: "The fix: " + C.top.what + ".", rule: "Go or no-go on the next reader fix run and its spend.", holds: "A paid run waits on your go." });
+      first: "The fix: " + C.top.what + ".", rule: "Go or no-go on the next reader fix run" + (C.top.paid ? " and its spend." : "."),
+      holds: C.top.paid ? "A paid run waits on your go." : "This fix is free: a reader change, with nothing to spend.",
+      x: jobRuled("topfix", C.top.key) ? 0 : 1,
+      cobiLine: plural(C.top.n, "college", "colleges") + "; you ruled this fix, " + waitsOn("topfix", [C.top.key]) });
     if (N.term.wanted.length) add({ key: "terms", pillar: "Collect", n: N.term.wanted.length, on: { id: "courses-data", ref: "terms" }, name: "Term reports: " + N.term.wanted.join(", "),
       metric: plural(N.term.wanted.length, "term", "terms") + " wanted",
       counted: "the terms the set-aside for courses a college no longer offers compares, newest first, less one for each term report handed over",
@@ -1713,7 +1743,7 @@
        (the metric already counts only what is open) and asks only for the next need, read from the same pillar states
        as the marks. */
     var acts = jobActs(it);
-    if (acts.length) return ["COBI, lightning round: job " + n + " of " + of + " on CPL Commons (" + it.pillar + ").",
+    if (acts.length) return ["COBI, lightning round: job " + n + " of " + of + " (" + it.key + ") on CPL Commons (" + it.pillar + ").",
       "Sam acted on this " + actDay(acts[0].date) + ": " + acts.map(function (a, i) { return (i && a.date !== acts[i - 1].date ? actDay(a.date) + ": " : "") + a.what; }).join("; ") + ".",
       "Job: " + it.name + ", what is still open.",
       "Metric: " + it.metric + "."].concat(it.sub ? [it.sub] : [], [
@@ -1722,7 +1752,7 @@
       "Start with: " + it.first,
       "Holds: " + it.holds,
       LIGHTNING]).join("\n");
-    return ["COBI, lightning round: job " + n + " of " + of + " on CPL Commons (" + it.pillar + ").",
+    return ["COBI, lightning round: job " + n + " of " + of + " (" + it.key + ") on CPL Commons (" + it.pillar + ").",
       "Job: " + it.name + ".",
       "Metric: " + it.metric + "."].concat(it.sub ? [it.sub] : [], [   /* the one-save line, its own line under the metric */
       "View: " + where,
@@ -2772,7 +2802,9 @@
     if (!list || !list.length) return Promise.resolve(list || []);
     var key = anonKey();
     if (!key) return Promise.reject(new Error("COBI could not be reached from this page"));
-    var keys = list.map(function (e) { return e.item_key; }).filter(function (k, i, all) { return all.indexOf(k) === i; }), chunks = [];
+    /* A job ruling files no kb_curation row: it asks for none and stays waiting on its pull request by design. */
+    var keys = list.filter(function (e) { return e.field !== JOB_RULING; }).map(function (e) { return e.item_key; }).filter(function (k, i, all) { return all.indexOf(k) === i; }), chunks = [];
+    if (!keys.length) return Promise.resolve(list);
     for (var i = 0; i < keys.length; i += RULED.chunk) chunks.push(keys.slice(i, i + RULED.chunk));
     function page(url, from, acc) {
       return fetch(url, { headers: { "apikey": key, "Range-Unit": "items", "Range": from + "-" + (from + RULED.page - 1) } })
@@ -3011,8 +3043,10 @@
   }
   function actWhat(e) {
     var w = String(e.words || "").replace(/\.$/, "");
-    if (w) return w.charAt(0).toLowerCase() + w.slice(1);
-    return "acted on " + (e.code || e.item_key) + (e.college ? " at " + e.college : "");
+    /* A waiting entry says what it waits on (S777): "waiting on #4115". */
+    var on = e.state === "waiting" && e.applies_in ? ", waiting on " + e.applies_in : "";
+    if (w) return w.charAt(0).toLowerCase() + w.slice(1) + on;
+    return "acted on " + (e.code || e.item_key) + (e.college ? " at " + e.college : "") + on;
   }
   /* Load the file once, then the live read; each answer calls back so the page redraws its counts and markers. */
   /* Returns the file's read (what the first draw needs); RULED.live is the live read that follows it. */
@@ -4728,7 +4762,7 @@
     function sig(c) {
       var parts = [];
       Array.prototype.forEach.call(c.querySelectorAll(".cmf-livefail"), function (n) { parts.push(n.getAttribute("data-live-fail") || ""); });
-      Array.prototype.forEach.call(c.querySelectorAll(".cmf-headline, .cmf-livefail, .cmf-goal, .cmf-subline, .cmf-body, .cmf-more-body, .cmf-links"), function (n) { parts.push(n.textContent); });
+      Array.prototype.forEach.call(c.querySelectorAll(".cmf-headline, .cmf-goal, .cmf-subline, .cmf-body, .cmf-more-body, .cmf-links"), function (n) { parts.push(n.textContent); });
       /* The marks are drawn from the Priority List after the card (drawMarks), never part of what the card's figures say. */
       /* The collapse word names the card's state, never its figures, so it never redraws a card either. */
       Array.prototype.forEach.call(c.querySelectorAll("[aria-label]"), function (n) { if (!n.closest(".cmf-cardmarks") && !n.classList.contains("cmf-fold")) parts.push(n.getAttribute("aria-label")); });
@@ -4846,8 +4880,11 @@
       redrawCards(M, ["exhibit"]);
     }, function (e) { M.heldLiveError = String(e && e.message || e); redrawJobs(M); redrawCards(M, ["exhibit"]); });
     var cr = crLive(M).then(function (F) {
+      /* A read that answers null (signed out, or a session gone stale) after a failed one still takes the line off. */
+      var failed = !!M.crLiveError;
       M.crLiveError = null;
-      if (F) { M.crLive = F; redrawCards(M, ["cr"]); }
+      if (F) M.crLive = F;
+      if (F || failed) redrawCards(M, ["cr"]);
       return F;
     }, function (e) { M.crLiveError = String(e && e.message || e); redrawCards(M, ["cr"]); return null; });
     foldretireLive(M);   /* the foldretire rulings: the file, then kb_curation on top; each redraws the list */

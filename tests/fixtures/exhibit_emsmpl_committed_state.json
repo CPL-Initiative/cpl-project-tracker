@@ -1,0 +1,418 @@
+{
+ "_what": "The freshest committed state of each title the Dec 7 emergency-preparedness and sheet metal/plumbing corrections write: the last subj_override a committed receipt, preview or fill receipt under kb/exhibit_subject_out/ records (written, a before-image, or already), and the subject the Catalog reads from credential_reference_data.js. A person save made after the last receipt is in no committed file; the runner preview reads it live. Built from main 7441652b.",
+ "catalog": {
+  "C-36 Plumbing Contractor": null,
+  "FEMA IS-200 Basic Incident Command System for Initial Response": "FIRE",
+  "FEMA IS-700 Introduction to National Incident Management System (NIMS)": null,
+  "First Responder Awareness": "FIRE",
+  "HAZWOPER First Responder Awareness and Operations": "FIRE",
+  "HVAC: Sheet Metal": "INDT",
+  "Hazardous Materials First Responder Operational: Decontamination": "ENVS",
+  "Homeland Security Recovery": "PUBS",
+  "I-300: Intermediate ICS": null,
+  "ICS 100: Introduction to the Incident Command System": null,
+  "ICS 300: Intermediate Incident Command System": "FIRE",
+  "ICS 400: Advanced Incident Command System": "FIRE",
+  "ICS-200: Basic Incident Command System for Initial Response": "FIRE",
+  "ICS-400 Advanced ICS": "PUBS",
+  "Incident Commander HAZMAT": null,
+  "NIMS ICS All-Hazards Incident Commander (ICT3)": null,
+  "NWCG S-339: Division/Group Supervisor (All-Risk)": null,
+  "Plumbers and Pipefitters Welder Apprenticeship: Journeyperson": null,
+  "Plumbers and Pipefitters Welder Apprenticeship: Level 2": null,
+  "Plumbers and Pipefitters Welder Apprenticeship: Level 3": null,
+  "Plumbers and Pipefitters Welder Apprenticeship: Level 4": null,
+  "Plumbing Fundamentals": "CNST",
+  "Profiling Terrorism": "CRIM",
+  "S-404 Safety Officer": null,
+  "Sheet Metal Air Conditioning Mechanic Apprenticeship: Journeyperson": null,
+  "Sheet Metal Air Conditioning Specialist Career Certificate": null,
+  "Sheet Metal Apprenticeship: Journeyperson": null,
+  "Sheet Metal Service Technician Apprenticeship: Journeyperson": null,
+  "Sheet Metal Service Technician Apprenticeship: Year 1": null,
+  "Sheet Metal Service Technician Apprenticeship: Year 2": null,
+  "Sheet Metal Service Technician Apprenticeship: Year 3": null,
+  "Sheet Metal Service Technician Apprenticeship: Year 4": null,
+  "Sheet Metal and Installation 1": "INDT",
+  "UA Local 342 Plumbers and Pipefitters Apprenticeship Work Experience": null,
+  "UA Local 342 Plumbers and Pipefitters Apprenticeship: SHME 150": "WELD",
+  "UA Plumbers and Pipefitters Apprenticeship: Year 1": null,
+  "UA Plumbing Technology Apprenticeship: Journeyperson": null,
+  "UA Plumbing Technology Apprenticeship: Year 1": null,
+  "UA Plumbing Technology Apprenticeship: Year 2": null,
+  "UA Plumbing Technology Apprenticeship: Year 3": null,
+  "UA Plumbing Technology Apprenticeship: Year 4": null,
+  "UA Residential Plumbing Apprenticeship: Journeyperson": null,
+  "UA Steamfitter and Pipefitter Apprenticeship: Year 4": null,
+  "UA Steamfitting and Pipefitting Technology Apprenticeship: Journeyperson": null,
+  "UA Steamfitting and Pipefitting Technology Apprenticeship: Year 1": null,
+  "UA Steamfitting and Pipefitting Technology Apprenticeship: Year 2": null,
+  "UA Steamfitting and Pipefitting Technology Apprenticeship: Year 3": null
+ },
+ "live": {
+  "C-36 Plumbing Contractor": {
+   "subj_override": {
+    "reviewer_email": "exhibit-subject-s638@bot",
+    "value": "CNST"
+   }
+  },
+  "I-300: Intermediate ICS": {
+   "subj_override": {
+    "reviewer_email": "exhibit-subject-s638@bot",
+    "value": "FIRE"
+   }
+  },
+  "Incident Commander HAZMAT": {
+   "subj_override": {
+    "reviewer_email": "exhibit-subject-s638@bot",
+    "value": "FIRE"
+   }
+  },
+  "NIMS ICS All-Hazards Incident Commander (ICT3)": {
+   "subj_override": {
+    "reviewer_email": "exhibit-subject-s638@bot",
+    "value": "FIRE"
+   }
+  },
+  "Plumbers and Pipefitters Welder Apprenticeship: Journeyperson": {
+   "subj_override": {
+    "reviewer_email": "exhibit-subject-s638@bot",
+    "value": "STMF"
+   }
+  },
+  "Plumbers and Pipefitters Welder Apprenticeship: Level 2": {
+   "subj_override": {
+    "reviewer_email": "exhibit-subject-s638@bot",
+    "value": "STMF"
+   }
+  },
+  "Plumbers and Pipefitters Welder Apprenticeship: Level 3": {
+   "subj_override": {
+    "reviewer_email": "exhibit-subject-s638@bot",
+    "value": "STMF"
+   }
+  },
+  "Plumbers and Pipefitters Welder Apprenticeship: Level 4": {
+   "subj_override": {
+    "reviewer_email": "exhibit-subject-s638@bot",
+    "value": "STMF"
+   }
+  },
+  "S-404 Safety Officer": {
+   "subj_override": {
+    "reviewer_email": "exhibit-subject-s638@bot",
+    "value": "FIRE"
+   }
+  },
+  "Sheet Metal Air Conditioning Mechanic Apprenticeship: Journeyperson": {
+   "subj_override": {
+    "reviewer_email": "exhibit-subject-s638@bot",
+    "value": "HVAC"
+   }
+  },
+  "Sheet Metal Air Conditioning Specialist Career Certificate": {
+   "subj_override": {
+    "reviewer_email": "exhibit-subject-corrections-s776@bot",
+    "value": "HVAC"
+   }
+  },
+  "Sheet Metal Apprenticeship: Journeyperson": {
+   "subj_override": {
+    "reviewer_email": "exhibit-subject-s638@bot",
+    "value": "HVAC"
+   }
+  },
+  "Sheet Metal Service Technician Apprenticeship: Journeyperson": {
+   "subj_override": {
+    "reviewer_email": "exhibit-subject-s638@bot",
+    "value": "WEXP"
+   }
+  },
+  "Sheet Metal Service Technician Apprenticeship: Year 1": {
+   "subj_override": {
+    "reviewer_email": "exhibit-subject-s638@bot",
+    "value": "WEXP"
+   }
+  },
+  "Sheet Metal Service Technician Apprenticeship: Year 2": {
+   "subj_override": {
+    "reviewer_email": "exhibit-subject-s638@bot",
+    "value": "WEXP"
+   }
+  },
+  "Sheet Metal Service Technician Apprenticeship: Year 3": {
+   "subj_override": {
+    "reviewer_email": "exhibit-subject-s638@bot",
+    "value": "WEXP"
+   }
+  },
+  "Sheet Metal Service Technician Apprenticeship: Year 4": {
+   "subj_override": {
+    "reviewer_email": "exhibit-subject-s638@bot",
+    "value": "WEXP"
+   }
+  },
+  "UA Plumbers and Pipefitters Apprenticeship: Year 1": {
+   "subj_override": {
+    "reviewer_email": "exhibit-subject-s638@bot",
+    "value": "HVAC"
+   }
+  },
+  "UA Plumbing Technology Apprenticeship: Journeyperson": {
+   "subj_override": {
+    "reviewer_email": "exhibit-subject-s638@bot",
+    "value": "HVAC"
+   }
+  },
+  "UA Plumbing Technology Apprenticeship: Year 1": {
+   "subj_override": {
+    "reviewer_email": "exhibit-subject-s638@bot",
+    "value": "HVAC"
+   }
+  },
+  "UA Plumbing Technology Apprenticeship: Year 2": {
+   "subj_override": {
+    "reviewer_email": "exhibit-subject-s638@bot",
+    "value": "HVAC"
+   }
+  },
+  "UA Plumbing Technology Apprenticeship: Year 3": {
+   "subj_override": {
+    "reviewer_email": "exhibit-subject-s638@bot",
+    "value": "HVAC"
+   }
+  },
+  "UA Plumbing Technology Apprenticeship: Year 4": {
+   "subj_override": {
+    "reviewer_email": "exhibit-subject-s638@bot",
+    "value": "HVAC"
+   }
+  },
+  "UA Residential Plumbing Apprenticeship: Journeyperson": {
+   "subj_override": {
+    "reviewer_email": "exhibit-subject-s638@bot",
+    "value": "HVAC"
+   }
+  },
+  "UA Steamfitter and Pipefitter Apprenticeship: Year 4": {
+   "subj_override": {
+    "reviewer_email": "exhibit-subject-s638@bot",
+    "value": "HVAC"
+   }
+  },
+  "UA Steamfitting and Pipefitting Technology Apprenticeship: Journeyperson": {
+   "subj_override": {
+    "reviewer_email": "exhibit-subject-s638@bot",
+    "value": "HVAC"
+   }
+  },
+  "UA Steamfitting and Pipefitting Technology Apprenticeship: Year 1": {
+   "subj_override": {
+    "reviewer_email": "exhibit-subject-s638@bot",
+    "value": "HVAC"
+   }
+  },
+  "UA Steamfitting and Pipefitting Technology Apprenticeship: Year 2": {
+   "subj_override": {
+    "reviewer_email": "exhibit-subject-s638@bot",
+    "value": "HVAC"
+   }
+  },
+  "UA Steamfitting and Pipefitting Technology Apprenticeship: Year 3": {
+   "subj_override": {
+    "reviewer_email": "exhibit-subject-s638@bot",
+    "value": "HVAC"
+   }
+  }
+ },
+ "provenance": {
+  "C-36 Plumbing Contractor": {
+   "file": "saved_2026-11-11T21-41-27Z.json",
+   "how": "fill"
+  },
+  "FEMA IS-200 Basic Incident Command System for Initial Response": {
+   "file": null,
+   "how": "no committed subj_override"
+  },
+  "FEMA IS-700 Introduction to National Incident Management System (NIMS)": {
+   "file": null,
+   "how": "no committed subj_override"
+  },
+  "First Responder Awareness": {
+   "file": null,
+   "how": "no committed subj_override"
+  },
+  "HAZWOPER First Responder Awareness and Operations": {
+   "file": null,
+   "how": "no committed subj_override"
+  },
+  "HVAC: Sheet Metal": {
+   "file": null,
+   "how": "no committed subj_override"
+  },
+  "Hazardous Materials First Responder Operational: Decontamination": {
+   "file": null,
+   "how": "no committed subj_override"
+  },
+  "Homeland Security Recovery": {
+   "file": null,
+   "how": "no committed subj_override"
+  },
+  "I-300: Intermediate ICS": {
+   "file": "saved_2026-11-11T21-41-27Z.json",
+   "how": "fill"
+  },
+  "ICS 100: Introduction to the Incident Command System": {
+   "file": null,
+   "how": "no committed subj_override"
+  },
+  "ICS 300: Intermediate Incident Command System": {
+   "file": null,
+   "how": "no committed subj_override"
+  },
+  "ICS 400: Advanced Incident Command System": {
+   "file": null,
+   "how": "no committed subj_override"
+  },
+  "ICS-200: Basic Incident Command System for Initial Response": {
+   "file": null,
+   "how": "no committed subj_override"
+  },
+  "ICS-400 Advanced ICS": {
+   "file": null,
+   "how": "no committed subj_override"
+  },
+  "Incident Commander HAZMAT": {
+   "file": "saved_2026-11-11T21-41-27Z.json",
+   "how": "fill"
+  },
+  "NIMS ICS All-Hazards Incident Commander (ICT3)": {
+   "file": "saved_2026-11-11T21-41-27Z.json",
+   "how": "fill"
+  },
+  "NWCG S-339: Division/Group Supervisor (All-Risk)": {
+   "file": null,
+   "how": "no committed subj_override"
+  },
+  "Plumbers and Pipefitters Welder Apprenticeship: Journeyperson": {
+   "file": "saved_2026-12-05T16-40-49Z.json",
+   "how": "fill"
+  },
+  "Plumbers and Pipefitters Welder Apprenticeship: Level 2": {
+   "file": "saved_2026-12-05T16-40-49Z.json",
+   "how": "fill"
+  },
+  "Plumbers and Pipefitters Welder Apprenticeship: Level 3": {
+   "file": "saved_2026-12-05T16-40-49Z.json",
+   "how": "fill"
+  },
+  "Plumbers and Pipefitters Welder Apprenticeship: Level 4": {
+   "file": "saved_2026-12-05T16-40-49Z.json",
+   "how": "fill"
+  },
+  "Plumbing Fundamentals": {
+   "file": null,
+   "how": "no committed subj_override"
+  },
+  "Profiling Terrorism": {
+   "file": null,
+   "how": "no committed subj_override"
+  },
+  "S-404 Safety Officer": {
+   "file": "saved_2026-11-11T21-41-27Z.json",
+   "how": "fill"
+  },
+  "Sheet Metal Air Conditioning Mechanic Apprenticeship: Journeyperson": {
+   "file": "saved_2026-12-05T16-40-49Z.json",
+   "how": "fill"
+  },
+  "Sheet Metal Air Conditioning Specialist Career Certificate": {
+   "file": "saved_2026-12-07T00-41-06Z.json",
+   "how": "written"
+  },
+  "Sheet Metal Apprenticeship: Journeyperson": {
+   "file": "saved_2026-12-05T16-40-49Z.json",
+   "how": "fill"
+  },
+  "Sheet Metal Service Technician Apprenticeship: Journeyperson": {
+   "file": "saved_2026-12-05T16-40-49Z.json",
+   "how": "fill"
+  },
+  "Sheet Metal Service Technician Apprenticeship: Year 1": {
+   "file": "saved_2026-12-05T16-40-49Z.json",
+   "how": "fill"
+  },
+  "Sheet Metal Service Technician Apprenticeship: Year 2": {
+   "file": "saved_2026-12-05T16-40-49Z.json",
+   "how": "fill"
+  },
+  "Sheet Metal Service Technician Apprenticeship: Year 3": {
+   "file": "saved_2026-12-05T16-40-49Z.json",
+   "how": "fill"
+  },
+  "Sheet Metal Service Technician Apprenticeship: Year 4": {
+   "file": "saved_2026-12-05T16-40-49Z.json",
+   "how": "fill"
+  },
+  "Sheet Metal and Installation 1": {
+   "file": null,
+   "how": "no committed subj_override"
+  },
+  "UA Local 342 Plumbers and Pipefitters Apprenticeship Work Experience": {
+   "file": null,
+   "how": "no committed subj_override"
+  },
+  "UA Local 342 Plumbers and Pipefitters Apprenticeship: SHME 150": {
+   "file": null,
+   "how": "no committed subj_override"
+  },
+  "UA Plumbers and Pipefitters Apprenticeship: Year 1": {
+   "file": "saved_2026-12-05T16-40-49Z.json",
+   "how": "fill"
+  },
+  "UA Plumbing Technology Apprenticeship: Journeyperson": {
+   "file": "saved_2026-12-05T16-40-49Z.json",
+   "how": "fill"
+  },
+  "UA Plumbing Technology Apprenticeship: Year 1": {
+   "file": "saved_2026-12-05T16-40-49Z.json",
+   "how": "fill"
+  },
+  "UA Plumbing Technology Apprenticeship: Year 2": {
+   "file": "saved_2026-12-05T16-40-49Z.json",
+   "how": "fill"
+  },
+  "UA Plumbing Technology Apprenticeship: Year 3": {
+   "file": "saved_2026-12-05T16-40-49Z.json",
+   "how": "fill"
+  },
+  "UA Plumbing Technology Apprenticeship: Year 4": {
+   "file": "saved_2026-12-05T16-40-49Z.json",
+   "how": "fill"
+  },
+  "UA Residential Plumbing Apprenticeship: Journeyperson": {
+   "file": "saved_2026-12-05T16-40-49Z.json",
+   "how": "fill"
+  },
+  "UA Steamfitter and Pipefitter Apprenticeship: Year 4": {
+   "file": "saved_2026-12-05T16-40-49Z.json",
+   "how": "fill"
+  },
+  "UA Steamfitting and Pipefitting Technology Apprenticeship: Journeyperson": {
+   "file": "saved_2026-12-05T16-40-49Z.json",
+   "how": "fill"
+  },
+  "UA Steamfitting and Pipefitting Technology Apprenticeship: Year 1": {
+   "file": "saved_2026-12-05T16-40-49Z.json",
+   "how": "fill"
+  },
+  "UA Steamfitting and Pipefitting Technology Apprenticeship: Year 2": {
+   "file": "saved_2026-12-05T16-40-49Z.json",
+   "how": "fill"
+  },
+  "UA Steamfitting and Pipefitting Technology Apprenticeship: Year 3": {
+   "file": "saved_2026-12-05T16-40-49Z.json",
+   "how": "fill"
+  }
+ }
+}

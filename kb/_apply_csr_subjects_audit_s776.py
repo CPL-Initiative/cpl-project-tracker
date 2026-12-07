@@ -161,8 +161,13 @@ HIDE_64 = ("ADCT ADDS APPL ARCT BCYC BKBD BLDM BMAC BREW BUED CDSC CERM COAC CPH
            "FLDN FLMT FLTR HLMS HSDR JANT JEWL LDDS LDSP LOCK LREL MASD MBSK MDIR MDTC MIRE MMCH MMGT MOTO MREN MTST "
            "NANO NSCP PDDS PLST PRTH PSEC PTUN RBSK RDTH RETL RSTT SARC SHPB SHRB SLPD SMEN SPHT SPVN UASY VSCT WBSK "
            "WCLK").split()
-PICKED_BY_A_FILING = ("ADDS", "SHPB", "UASY")   # new_code in kb/reference/exhibits_production_2026-12-06/subject_corrections.csv
-HIDE = [c for c in HIDE_64 if c not in PICKED_BY_A_FILING]
+# ADDS, SHPB, UASY: new_code in kb/reference/exhibits_production_2026-12-06/subject_corrections.csv. HLMS (S777): new_code
+# of 17 rows in kb/reference/exhibits_corrections_2026-12-07_emergency_smpl/emergency_prep.csv (Sam, 2026-12-07 6:42 AM PT).
+PICKED_BY_A_FILING = ("ADDS", "SHPB", "UASY", "HLMS")
+# A code a local mapping takes after the audit comes back too (S777: Sam's Citrus batch of 2026-12-07 maps Citrus EOPS
+# to EOPS, d-citrus-common-subjects-sam-2026-12-07).
+MAPPED_SINCE = ("EOPS",)
+HIDE = [c for c in HIDE_64 if c not in PICKED_BY_A_FILING and c not in MAPPED_SINCE]
 
 
 def hide(argv):
@@ -172,7 +177,8 @@ def hide(argv):
     bad = [c for c in HIDE if c not in by_code or D[by_code[c]].get("source") != "assigned"]
     if len(HIDE_64) != 64 or bad:
         raise SystemExit("REFUSING: the list is %d codes; not an assigned code in the table: %s" % (len(HIDE_64), bad))
-    print("hide %d (64 less %s, which the Dec 6 corrections pick)" % (len(HIDE), ", ".join(PICKED_BY_A_FILING)))
+    print("hide %d (64 less %s, which the Dec 6 corrections pick, and %s, which a local mapping takes)"
+          % (len(HIDE), ", ".join(PICKED_BY_A_FILING), ", ".join(MAPPED_SINCE)))
     if "--apply" not in argv:
         return 0
     at = datetime.now(timezone.utc).isoformat(timespec="seconds")

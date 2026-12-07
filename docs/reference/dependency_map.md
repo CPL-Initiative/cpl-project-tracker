@@ -860,7 +860,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `csm_workspace.js` | pages: `CPL_Dashboard.html` | — |
 | `csr_authority_codes_rulings_<date>.json` | scripts: `kb/_authority_recode_dryrun.py`, `kb/_seed_authority_codes.py` | — |
 | `csr_local_subjects.js` | tabs: `canonical-subj4` | — |
-| `dashboard_feed_snapshot.json` | none found | committed by: `daily-dashboard.yml` |
+| `dashboard_feed_snapshot.json` | scripts: `excel_to_dashboard.py`, `fetch_dashboard_feed.py`, `kb/_sync_map_dash_reports.py` | committed by: `daily-dashboard.yml` |
 | `dashboard_filters.js` | pages: `CPL_Dashboard.html` · scripts: `excel_to_dashboard.py` | — |
 | `docs/*.md` | scripts: `kb/_build_docs_index.py` | — |
 | `docs/*_lessons.md` | scripts: `kb/_build_docs_index.py` | — |
@@ -1786,6 +1786,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `tests/ci_fast_select_test.py` | workflows: `js-tests.yml` | — |
 | `tests/cid_claim_audit_test.py` | workflows: `js-tests.yml` | — |
 | `tests/cid_pattern_folds_test.py` | workflows: `js-tests.yml` | — |
+| `tests/citrus_subjects_sam_2026_12_07_test.py` | workflows: `js-tests.yml` | — |
 | `tests/clep_official_titles_test.py` | workflows: `js-tests.yml` | — |
 | `tests/clock_time_guard_test.py` | workflows: `js-tests.yml` | — |
 | `tests/closest_mid_links_test.py` | workflows: `js-tests.yml` | — |
@@ -2195,6 +2196,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `tests/row_audit_subject_outlier_test.py` | workflows: `js-tests.yml` | — |
 | `tests/row_audit_top_source_score_test.py` | workflows: `js-tests.yml` | — |
 | `tests/row_audit_zero_members_test.py` | workflows: `js-tests.yml` | — |
+| `tests/ruled_renames_overrules_test.py` | workflows: `js-tests.yml` | — |
 | `tests/run.js` | scripts: `scripts/ci_fast_select.py` · workflows: `js-tests.yml` | — |
 | `tests/scope_remint_dryrun_test.py` | workflows: `js-tests.yml` | — |
 | `tests/second_reader_test.py` | workflows: `js-tests.yml` | — |
@@ -2523,5 +2525,5 @@ check these BY HAND before trusting an absence:
 - `kb/_row_audit_prune.py`
 - `scripts/supabase_migrate.py`
 
-Coverage: 485 Supabase tables · 70 RPCs · 16 edge functions · 1576 file
+Coverage: 485 Supabase tables · 70 RPCs · 16 edge functions · 1578 file
 datasets · 208 external services · 805 consumers · 82 workflows · 41 tabs.

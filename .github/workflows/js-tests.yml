@@ -465,6 +465,11 @@ jobs:
       - name: Exhibit fold sets (one title per set, six held)
         if: matrix.shard == 3
         run: python3 tests/exhibit_fold_sets_test.py
+      # Sam's Dec 7 emergency-preparedness and sheet metal/plumbing corrections (6:42 AM PT): 18 + 30 primary changes,
+      # the overwrite marks, the Local 342 Sam-pick overwrite after #4299's WEXP, no cross-reference, receipt and undo.
+      - name: Exhibit subject Dec 7 emergency and sheet metal/plumbing load
+        if: matrix.shard == 3
+        run: python3 tests/exhibit_subject_emsmpl_load_test.py
       # One scheduled queue run at a time (COBIx relay, 2026-12-05): the lock on claude/queue-lock.
       - name: Queue run overlap guard
         if: matrix.shard == 3
@@ -654,6 +659,11 @@ jobs:
       - name: COBI common-subject picks (kb/subject_decisions.py)
         if: matrix.shard == 5
         run: python3 tests/subject_common_picks_test.py
+      # Sam's Citrus College common-subject batch (S777; 2026-12-07): nine codes to his commons, MUSE and MUSP stay MUSI,
+      # STEM stays WEXP, NC unmapped, GAME titled Game, GAME and ART printed by the catalog, a college save still wins.
+      - name: Citrus common subjects (Sam, 2026-12-07)
+        if: matrix.shard == 5
+        run: python3 tests/citrus_subjects_sam_2026_12_07_test.py
       # The Subjects bot's common-subject audit (S776; Sam, 2026-12-06): five code swaps, TRVL held for the re-mint
       # playbook, no pick on a retired code, every exhibit row's code still in the table, the MQ names, CCSF PHTC.
       - name: Common subjects audit (kb/_apply_csr_subjects_audit_s776.py)
@@ -2488,6 +2498,11 @@ jobs:
       - name: Card 9 ATHL re-mint guard (kb/_athl_four_remint.py)
         if: matrix.shard == 3
         run: python3 tests/athl_four_remint_test.py
+      # Sam's WEXP cleanup A1 and A2 (S777; 2026-12-07, 5:52 AM PT): the nine pinned M-IDs to WEXP as a dry-run
+      # receipt, nothing held in it, the apply rehearsed on a scratch copy, the two-row bot un-merge and its rollback.
+      - name: WEXP cleanup re-mint guard (kb/_wexp_remint.py)
+        if: matrix.shard == 3
+        run: python3 tests/wexp_remint_s777_test.py
       # crnc_mirrors re-key (Session 225) — the 6th id-keyed artifact class,
       # missing from the post-apply chain until the recode left 398 of its
       # keys on retired ids: one lookup per map (never iterated within a map),
@@ -3229,6 +3244,7 @@ jobs:
           source scripts/test_group.sh
           python3 tests/standards_ruled_renames_test.py
           python3 tests/standards_2_ruled_renames_test.py
+          python3 tests/ruled_renames_overrules_test.py
           python3 tests/exhibit_common_titles_plan_test.py
           python3 tests/exhibit_common_titles_delta_plan_test.py
           python3 tests/cred_rename_row_move_receipt_test.py

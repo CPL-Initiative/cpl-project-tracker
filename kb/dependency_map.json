@@ -4,7 +4,7 @@
   "supabase_tables": 485,
   "rpcs": 70,
   "edge_functions": 16,
-  "file_datasets": 1576,
+  "file_datasets": 1578,
   "external_services": 208,
   "consumers": 805,
   "workflows": 82,
@@ -1050,7 +1050,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 3544
+     "line": 3578
     },
     {
      "id": "module:commons_subjects.js",
@@ -1351,7 +1351,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1393
+     "line": 1394
     },
     {
      "id": "module:comms.js",
@@ -4836,7 +4836,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 851
+     "line": 852
     },
     {
      "id": "module:cpl_pathways.js",
@@ -7685,7 +7685,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2084
+     "line": 2114
     },
     {
      "id": "module:csr_local_subjects.js",
@@ -8907,14 +8907,36 @@
    "main_committers": []
   },
   "file:dashboard_feed_snapshot.json": {
-   "consumers": [],
+   "consumers": [
+    {
+     "id": "script:excel_to_dashboard.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 144
+    },
+    {
+     "id": "script:fetch_dashboard_feed.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 62
+    },
+    {
+     "id": "script:kb/_sync_map_dash_reports.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 58
+    }
+   ],
    "producers": [
     {
      "by": "workflow:daily-dashboard.yml",
      "how": "commit-to-main"
     }
    ],
-   "served": false,
+   "served": true,
    "main_committers": [
     "workflow:daily-dashboard.yml"
    ]
@@ -23274,7 +23296,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 77
+     "line": 80
     },
     {
      "id": "script:kb/_join_cid_articulations.py",
@@ -31884,6 +31906,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:tests/citrus_subjects_sam_2026_12_07_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:tests/clep_official_titles_test.py": {
    "consumers": [
     {
@@ -37259,6 +37294,19 @@
    "main_committers": []
   },
   "file:tests/row_audit_zero_members_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:tests/ruled_renames_overrules_test.py": {
    "consumers": [
     {
      "id": "workflow:js-tests.yml",
@@ -51014,7 +51062,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 3194
+     "line": 3228
     },
     {
      "id": "module:cr_reference.js",
@@ -63078,7 +63126,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1476
+     "line": 1477
     },
     {
      "id": "module:commons_subjects.js",
@@ -86684,6 +86732,7 @@
     "tests/subjects_job6_saves_test.py",
     "tests/subjects_job6_held_test.py",
     "tests/subject_common_picks_test.py",
+    "tests/citrus_subjects_sam_2026_12_07_test.py",
     "tests/csr_subjects_audit_s776_test.py",
     "tests/subject_rule_families_test.py",
     "tests/subject_decisions_noncredit_test.py",
@@ -87126,6 +87175,7 @@
     "tests/funding_portal_applied_test.py",
     "tests/standards_ruled_renames_test.py",
     "tests/standards_2_ruled_renames_test.py",
+    "tests/ruled_renames_overrules_test.py",
     "tests/exhibit_common_titles_plan_test.py",
     "tests/exhibit_common_titles_delta_plan_test.py",
     "tests/cred_rename_row_move_receipt_test.py",

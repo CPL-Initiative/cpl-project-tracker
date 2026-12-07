@@ -278,9 +278,16 @@ try:
     # once it names a member.
     BUNDLE = "ASE Bundle — A6 or T6 + L3"
     ov_b = (json.load(open(dry.OVERLAY, encoding="utf-8"))["overrides"].get(BUNDLE) or {}).get("unified_title_override")
-    check("an ASE bundle follows Sam's override in the overlay: held while it names the family, renamed onto a member",
-          (BUNDLE in {h["old"] for h in am["held_family"]}) if ov_b == FAM else am["renames"].get(BUNDLE) == ov_b,
-          (ov_b, am["renames"].get(BUNDLE)))
+    # Sam's Dec 4 ruling (plan ase-bundle-a6-t6-l3-2026-12-07) overrules that save: while the plan stands, the rename
+    # goes onto the plan's title.
+    ase = next((e for p in ruled_renames.load() for e in p["entries"]
+                if p["plan_id"] == "ase-bundle-a6-t6-l3-2026-12-07" and e["old"] == BUNDLE), None)
+    # Before the plan's apply the overlay still holds the save the plan overrules; after it (run 47837175470, 2026-12-07)
+    # the overlay is rekeyed to the new title and holds nothing under the old one. Either way the plan's title stands.
+    want = ase["new"] if ase and ov_b in (None, (ase.get("overrules") or {}).get("unified_title_override")) else ov_b
+    check("an ASE bundle follows Sam's latest word: held while it names the family, else renamed onto his title",
+          (BUNDLE in {h["old"] for h in am["held_family"]}) if want == FAM else am["renames"].get(BUNDLE) == want,
+          (ov_b, want, am["renames"].get(BUNDLE)))
     mp = am["issuer_preview"].get(MASTER) or {}
     check("the Master merge is planned (not a chain hazard) and its issuer is rule 3, additive, with no conflict",
           am["merges"].get("ASE Master Automobile Technician (A1–A8 + L1)") == MASTER

@@ -37,9 +37,19 @@ on the effective subject. Live check: `subj_override` 83/83 and `subj_source` 83
 undo: the same workflow, `mode=undo` with that receipt. Seven titles stay held, outside the file (AP Seminar, Blueprint
 Reading 1, CLEP Introductory Business Law, CLEP Natural Sciences, Emergency Medical Technician, Engineering Design
 Graphics, Residential Electrician Journeyman Certificate).
-**NEXT:** (1) the ASE entry: check that MAPCXI-ACAO-1-001 and MAPICI-ACAO-1-001 read *ASE Bundle: A6 or T6 + L3* (Sam,
-Dec 4 8:12 PM PT); if not, the `overrules` plan the archived section specifies; (2) the seven held titles stay with Sam;
-(3) `kb/reference/exhibits_production_2026-12-05/never_reflag_pairs.csv` is reference only, and nothing writes from it.
+**LIVE (#4295, S777): the ASE entry (Sam, Dec 4, 8:12 PM PT).** Plan `ase-bundle-a6-t6-l3-2026-12-07` renames *ASE
+Bundle — A6 or T6 + L3* to *ASE Bundle: A6 or T6 + L3*. An entry's new `overrules` field in `kb/ruled_renames.py` names
+the one stored value it overrules (his Nov 17 save), and supersession is global across plans: an earlier plan's entry
+whose old title a later plan names reports done. Apply run 47837175470: 5 applied, 0 held, 677 done; `credentials.json`
+rekeyed 1. Dashboard run 47839433031 rebuilds `credential_reference_data.js`; until it lands `main` is red in lints(4)
+(`credential_catalog_issuer_key_test` RetiredKeys). **Pitfall:** a family check must count a title a ruled plan landed
+on as ruled; #4301 (`fixes-main`) fixes `tests/credential_family_test.py`, red in lints(6) until it merges.
+**OPEN #4299 (Sam, Dec 7, 5:59 AM PT, "all yes on 25-row"):** 25 corrections, the 59-row nosubj picks and 23 PLMB
+cross-reference rows, in a new `cross_ref_subjects` field (governance map DR-07); head 427ea4c0 fixes the test-count
+format. After merge: `exhibit-common-subjects-load.yml` `filing=dec7_2026-12-07`, `mode=preview` then `mode=on`, a
+receipt and a live SELECT. Not done: the 59 picks are not yet in `kb/reference/nosubj_subject_rulings.json`.
+**NEXT:** (1) #4301, then #4299 and its load; (2) the seven held titles stay with Sam; (3)
+`kb/reference/exhibits_production_2026-12-05/never_reflag_pairs.csv` is reference only, and nothing writes from it.
 
 **The Credentials area cleanup (S766):** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S776 checkpoint)*.
 
