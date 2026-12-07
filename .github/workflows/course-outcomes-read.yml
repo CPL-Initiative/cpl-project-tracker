@@ -118,7 +118,7 @@ jobs:
 
       - name: Install Playwright + Chromium
         run: |
-          pip install --quiet playwright
+          pip install --quiet playwright pypdf
           bash scripts/install_browser.sh
 
       - name: Read

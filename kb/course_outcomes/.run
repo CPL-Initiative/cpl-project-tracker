@@ -1,4 +1,4 @@
 index=kb/course_outline_index/index_47832682455.json
 slugs=gavilan
 trial=12
-run=2026-12-07T14:05Z S777 Gavilan trial, 12 PDF outlines (index 47832682455: 558 of 610 wanted courses have an outline; Sam's go, Dec 7 4:54 AM PT)
+run=2026-12-07T15:10Z S777 Gavilan trial rerun with pypdf installed (run 47834128847 read no PDF: pypdf missing); 12 PDF outlines, index 47832682455; Sam's go, Dec 7 4:54 AM PT
