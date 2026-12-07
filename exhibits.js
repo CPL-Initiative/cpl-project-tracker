@@ -3507,7 +3507,7 @@
     var PAGE = 1000, key = anonKey();
     var url = SUPABASE_URL + "/rest/v1/kb_curation?select=course_id,field,value,reviewed_at,{who}"
       + "&course_id=like." + encodeURIComponent(CRED_PREFIX) + "%25"
-      + "&field=in.(" + [FIELD_CRED_ISSUER, FIELD_CRED_TRAINER, FIELD_CRED_SITES, FIELD_CRED_TITLE, FIELD_LIST_FLAG, FIELD_LIST_GROUP, FIELD_MERGE_CONFIRM, FIELD_FOLD_RESOLUTION, FIELD_CRED_SUBJ, FIELD_REVIEWED_MARKER, FIELD_CRED_CIP, FIELD_CRED_CIP_SOURCE, FIELD_CRED_FAMILY, FIELD_CRED_XREF].join(",") + ")"
+      + "&field=in.(" + [FIELD_CRED_ISSUER, FIELD_CRED_TRAINER, FIELD_CRED_SITES, FIELD_CRED_TITLE, FIELD_LIST_FLAG, FIELD_LIST_GROUP, FIELD_MERGE_CONFIRM, FIELD_FOLD_RESOLUTION, FIELD_CRED_SUBJ, FIELD_REVIEWED_MARKER, FIELD_CRED_CIP, FIELD_CRED_CIP_SOURCE, FIELD_CRED_XREF, FIELD_CRED_FAMILY].join(",") + ")"
       + "&order=course_id.asc,field.asc";
     var out = [], st = { W: curationWho() };
     function page(from) {
