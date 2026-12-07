@@ -7394,12 +7394,7 @@
       "canonical_source": "csr",
       "authority_chips": [],
       "authority_flag": "proposed",
-      "authority_note": "Common SUBJ HLMS is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
-      "exhibit_pick_hidden": {
-        "at": "2026-12-06T15:54:36+00:00",
-        "by": "csr-s776@bot",
-        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
-      }
+      "authority_note": "Common SUBJ HLMS is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18)."
     },
     "Hotel and Motel Services": {
       "canonical_subj4": "HOSP",

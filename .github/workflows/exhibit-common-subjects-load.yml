@@ -30,6 +30,10 @@ name: Exhibit common subjects load (Exhibits production, note 2 of 3)
 #                 skipped and listed. It overwrites a person's save (Sam ruled on every row) and keeps every
 #                 before-image (null for an insert, so the undo deletes it). Same receipts; mode=undo needs no
 #                 filing (the receipt names its cohort).
+#   filing=emergency_smpl_2026-12-07  (with mode=preview or on) Sam's Dec 7 emergency-preparedness (18) and sheet
+#                 metal/plumbing (30) corrections (approved 6:42 AM PT, "yes, file both"), primaries only, under
+#                 exhibit-subject-emsmpl-s777@bot. mode=on refuses until a committed receipt shows #4299's
+#                 dec7_2026-12-07 load wrote the Local 342 Work Experience WEXP, which this filing replaces with PLMB.
 # Every mode commits what it wrote to main, also when the script exits 1.
 #
 # concurrency: the group cer-procedures.yml uses on main, so this load and the nightly subject fill
@@ -46,11 +50,11 @@ on:
         type: choice
         options: [preview, "on", undo]
       filing:
-        description: "production (the Dec 4 and Dec 5 files) or corrections_2026-12-06 (Sam's Dec 6 corrections); undo ignores it"
+        description: "production (the Dec 4 and Dec 5 files) corrections_2026-12-06 (Sam's Dec 6 corrections) or emergency_smpl_2026-12-07 (Sam's Dec 7 emergency-prep and sheet metal/plumbing corrections); undo ignores it"
         required: false
         default: production
         type: choice
-        options: [production, corrections_2026-12-06]
+        options: [production, corrections_2026-12-06, emergency_smpl_2026-12-07]
       receipt:
         description: "undo: the receipt's file name under kb/exhibit_subject_out/production/ (empty: the newest saved_*.json)"
         required: false
@@ -88,7 +92,7 @@ jobs:
         run: |
           set -euo pipefail
           case "$MODE" in preview|on|undo) ;; *) echo "::error::mode must be preview, on or undo"; exit 1 ;; esac
-          case "$FILING" in production|corrections_2026-12-06) ;; *) echo "::error::filing must be production or corrections_2026-12-06"; exit 1 ;; esac
+          case "$FILING" in production|corrections_2026-12-06|emergency_smpl_2026-12-07) ;; *) echo "::error::filing must be production, corrections_2026-12-06 or emergency_smpl_2026-12-07"; exit 1 ;; esac
           if [ "$MODE" != "preview" ] && [ "$REF" != "refs/heads/main" ]; then
             echo "::error::mode=$MODE runs from main only (this run is on $REF); the load runs after the PR merges."
             exit 1
