@@ -1,6 +1,6 @@
 # Credential Rename Dry-Run — 2026-12-07
 
-Generated: `2026-12-07T14:13:20Z`
+Generated: `2026-12-07T14:37:41Z`
 
 **Mode B preview** — projects `unified_title_override` curator entries from `kb/credential_review_overlay.json` onto the post-rename state of the three credential-identity files (`unified_titles.json`, `credentials.json`, `coci_articulations.json`). Reports collisions + downstream impact. **Does NOT apply.** Apply is Cred-Ref PR-5b/1, manual workflow_dispatch.
 
@@ -67,7 +67,6 @@ _None._ A queued collision becomes a confirmed merge when the curator clicks **�
 - `Basic CNC Machining/Mill` (rename) into `Basic CNC Machining and Mill`, plan slash-to-and-2026-11-18
 - `CNC Operator/Programmer 1` (rename) into `CNC Operator and Programmer 1`, plan slash-to-and-2026-11-18
 - `CNC Operator/Programmer 2` (rename) into `CNC Operator and Programmer 2`, plan slash-to-and-2026-11-18
-- `ASE Bundle — A6 or T6 + L3` (rename) into `ASE Bundle: A6 or T6 + L3`, plan ase-bundle-a6-t6-l3-2026-12-07
 
 ## Issuer of each folded title (preview, kb/fold_issuer.py)
 
@@ -77,7 +76,10 @@ _No folds._
 
 | Old unified_title | → | New unified_title | raw_titles | articulations | credentials.json |
 |---|---|---|---:|---:|---|
-| `ASE Bundle — A6 or T6 + L3` | → | `ASE Bundle: A6 or T6 + L3` | 1 | 2 | ✓ |
+| `Basic CNC Machining/Mill` | → | `Basic CNC Machining and Mill` | 1 | 0 | ✓ |
+| `Beginning/Intermediate Jazz Dance` | → | `Beginning and Intermediate Jazz Dance` | 1 | 0 | ✓ |
+| `CNC Operator/Programmer 1` | → | `CNC Operator and Programmer 1` | 1 | 0 | ✓ |
+| `CNC Operator/Programmer 2` | → | `CNC Operator and Programmer 2` | 1 | 0 | ✓ |
 
 ## Collisions (queued, non-blocking — curator decision required)
 

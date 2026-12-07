@@ -1,6 +1,6 @@
 {
-  "scraped_at": "2026-12-07T06:17:38.037831+00:00",
-  "feed_date": "2026-12-06",
+  "scraped_at": "2026-12-07T14:18:51.347956+00:00",
+  "feed_date": "2026-12-07",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "row_count": 118,
