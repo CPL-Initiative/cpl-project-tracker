@@ -98,5 +98,40 @@ check("a PDF row is read by the PDF loop, an HTML row by read_courses",
       R.pdf_host("https://www.gavilan.edu/committee/curriculum/docs/cor/ACCT/ACCT_103.pdf")
       and not R.pdf_host("https://catalog.citruscollege.edu/course-outlines/ACCT-100/"))
 
+# 4. the load of the filed full read 47839879771 (S778): every skip prints with its reason (nothing drops silently),
+# and every PDF-road row carries the batch flag and its 0-100 confidence, the row counts as the dry run gave them.
+import contextlib
+import io
+
+L = load("cor_load", "kb/_course_outcomes_load.py")
+out = io.StringIO()
+with contextlib.redirect_stdout(out):
+    rc = L.main(["--host", "gavilan", "--dry"])
+printed = out.getvalue().splitlines()
+skips = [ln for ln in printed if ln.startswith("  skipped ")]
+SKIPPED = {"ECON C2001", "ECON C2002", "ENGL C1000", "ENGL C1001", "ENGL C1002", "HIST C1001", "HIST C1002",
+           "PSYC C1000", "STAT C1000", "COMM C1000", "POLS C1000", "SPAN 23"}
+check("the Gavilan dry run exits 0", rc == 0, rc)
+check("the dry run prints all 12 skipped courses, by code",
+      len(skips) == 12 and {re.match(r"  skipped (.+?) \(", ln).group(1) for ln in skips} == SKIPPED, skips)
+check("each skip prints a reason in words, none a missing one",
+      all(re.search(r"\): \S.{20,}", ln) and "no reason recorded" not in ln for ln in skips), skips[:2])
+check("a skip that carries no reason still prints, as one",
+      L.skip_lines([{"course_code": "X 1", "status": 200, "shape": "none"}])
+      == ["  skipped X 1 (-): no reason recorded (status 200, shape none)"])
+paths = L.read_files("gavilan")
+rows, skipped = L.rows_from(paths, "gavilan")
+kinds = {k: sum(1 for r in rows if r["kind"] == k) for k in ("slo", "objective")}
+check("1,015 rows, 546 SLO and 469 objective, as before the flag", len(rows) == 1015 and kinds == {"slo": 546, "objective": 469},
+      (len(rows), kinds))
+check("every PDF-road row carries pdf_outline_read and confidence 90",
+      all(r.get("flags") == [L.PDF_ROAD_FLAG] and r.get("confidence") == L.PDF_ROAD_CONFIDENCE == 90 for r in rows)
+      and L.PDF_ROAD_FLAG == "pdf_outline_read")
+rccd, _ = L.rows_from([os.path.join(ROOT, "kb", "course_outcomes", "trial_38317539422", "read.json")], "rccd")
+check("an HTML read's rows gain no PDF flag, and its own rows no confidence",
+      rccd and not any(L.PDF_ROAD_FLAG in (r.get("flags") or []) for r in rccd)
+      and not any("confidence" in r for r in rccd if L.SISTER_LISTED not in (r.get("flags") or [])),
+      [r.get("flags") for r in rccd][:3])
+
 print("gavilan_pdf_outline_test: %s" % ("all passed" if not fails else "%d failed" % len(fails)))
 sys.exit(1 if fails else 0)

@@ -1455,6 +1455,35 @@ PDF_PATTERNS = ("PDF_PAGE_HEAD", "PDF_CONTINUED", "PDF_HEAD", "PDF_HOURS", "PDF_
                 "PDF_SPO_STOP", "LEAD", "LEAD_ENDS")
 
 
+# Where a host's objectives end, when the base parser's stop list does not name that heading (S778). Citrus College's
+# CourseLeaf outline (catalog.citruscollege.edu/course-outlines/{CODE}/) prints its objectives as a list under "Course
+# Objectives" and goes straight on to "Major Course Content", which _obj_ends does not stop at, so trial 47858970264
+# filed the content, reading, assignments and page footer as objectives (ACCT 100: 82 filed, 21 printed). The cut runs
+# on the parsed row, after read_one and in reparse, never inside the base parse: these parts join this host's
+# fingerprint alone, so no other host's self-recall gate moves (d-lan-parse-parts-in-lan-fingerprint-only-s703).
+OBJ_END_BY_HOST = {"catalog.citruscollege.edu": re.compile(r"^major course content$", re.I)}
+
+
+def host_objectives_end(row: dict) -> dict:
+    """The row with its objectives cut at its host's own end heading (OBJ_END_BY_HOST), the heading and every line
+    after it dropped and the fingerprint taken again; a row from any other host, or one whose objectives never reach
+    that heading, comes back as it was."""
+    stop = OBJ_END_BY_HOST.get(urllib.parse.urlparse(row.get("report") or "").netloc.lower())
+    items = row.get("objectives") or []
+    if not stop:
+        return row
+    end = next((i for i, x in enumerate(items) if stop.match(x.strip())), None)
+    if end is None:
+        return row
+    kept = items[:end]
+    if not kept:
+        return {**row, **NO_OBJECTIVES}
+    return {**row, "objectives": kept, "objectives_fingerprint": fingerprint(kept)}
+
+
+OBJ_END_PARTS = ("host_objectives_end",)
+
+
 def parser_fingerprint(host: str | None = None) -> str:
     """md5 over the parser's functions' source (_ws among them), its patterns, the census's SLO_HEADING that
     _heads_section reads, the Reader's HTML cap page_html_of reads, and the reports recorded as printing no
@@ -1472,6 +1501,9 @@ def parser_fingerprint(host: str | None = None) -> str:
         parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in PDF_PARTS]
         parts += ["%s=%r/%d" % (n, g[n].pattern, g[n].flags) for n in PDF_PATTERNS]
         parts.append("PDF_SECTIONS=%r" % ((PDF_SLO, PDF_OBJ, PDF_SPO),))
+    if netloc in OBJ_END_BY_HOST:
+        parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in OBJ_END_PARTS]
+        parts.append("OBJ_END=%r/%d" % (OBJ_END_BY_HOST[netloc].pattern, OBJ_END_BY_HOST[netloc].flags))
     if netloc in SECTION_HOSTS:
         parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in SECTION_PARTS]
         parts += ["%s=%r/%d" % (n, g[n].pattern, g[n].flags) for n in SECTION_PATTERNS]
@@ -1632,7 +1664,7 @@ def reparse(folder: str) -> int:
         row.pop("groups", None)
         row.update(parse_page(page_html, text, page_system(row.get("report") or ""), row.get("report")),
                    offered_at=offered_at(text))
-        d["rows"][i] = apply_sections(row, page_html)
+        d["rows"][i] = host_objectives_end(apply_sections(row, page_html))
     d["summary"] = summarize(d["rows"])
     d["reparsed_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     d["reparsed_note"] = ("The filed pages parsed again by parse_page, the read's own parser at the time of the "
@@ -1727,6 +1759,8 @@ def main(argv=None) -> int:
         def after(n, course, row):
             if retry_alternates(reader, course, rows):
                 course = {**course, "report": rows[-1]["report"]}
+            # A host's own objectives end (OBJ_END_BY_HOST), on the row as filed; the log line above shows the parse.
+            rows[-1] = row = host_objectives_end(rows[-1])
             if a.trial and pdf_host(course["report"]):
                 # The PDF's text, for a count by eye apart from the parser (a trial's page file).
                 with open(os.path.join(out_dir, page_stem(course) + ".txt"), "w") as f:

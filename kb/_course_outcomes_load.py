@@ -407,6 +407,15 @@ def colleges_for(host: str, row: dict, names: dict) -> list[str]:
 SISTER_LISTED = "listed_by_sister_college"
 # The text is the district outline's own, as printed; the one doubt is that the outline names another college.
 SISTER_CONFIDENCE = 90
+# The PDF outline road (Gavilan College, S777; kb/_course_outcomes_read.py PDF_HOSTS) carries a flag and a 0-100
+# confidence as the no-gate roads do (Sam, 2026-12-01, "Load, don't hold"; S778), set here from the row's
+# parsed_from so the filed reads and the parser fingerprint stay as counted. The flag names the batch, so one filter
+# removes every PDF-read row. 90: each PDF is the college's own course outline of record at its public address, its
+# code taken from the file name and joined to the college's loaded program records (not_in_program_records flags one
+# that is not), and the parse matched the by-eye count on 11 of 12 trial pages (gavilan_recall.json); the title is not
+# printed in a form the read checks, so the bar stays below the no-gate road's 95 for a control-number join.
+PDF_ROAD_FLAG = "pdf_outline_read"
+PDF_ROAD_CONFIDENCE = 90
 
 
 def sister_listed(host: str, row: dict, names: dict) -> list[str]:
@@ -417,6 +426,31 @@ def sister_listed(host: str, row: dict, names: dict) -> list[str]:
         return []
     named = [names.setdefault(slug, college_of(slug)) for slug in row.get("named_by") or []]
     return [c for c in dict.fromkeys(named) if c and c not in printed]
+
+
+def no_slo_why(r: dict) -> str:
+    """Why a read row gives no SLO row, in words, so every skip prints its reason (Sam's rule, 2026-12-01: nothing
+    drops silently; S778): the page did not answer, or it answered and the reader parsed no SLO from it."""
+    if r.get("status") != 200:
+        return "the outline answered HTTP %s, so nothing was read" % (r.get("status") if r.get("status") is not None
+                                                                      else "nothing")
+    what = "no SLO (shape %s)" % (r.get("shape") or "none")
+    if r.get("objectives"):
+        return "the outline answered 200 and the reader parsed %s; its %d objective(s) load as their own row" % (
+            what, len(r["objectives"]))
+    return "the outline answered 200 and the reader parsed %s and no objective" % what
+
+
+def skip_lines(skipped: list[dict]) -> list[str]:
+    """One printed line per skipped course, each with its reason, in a dry run and a live one alike (S778): a skip
+    that carries no reason still prints, as one, never silently."""
+    out = []
+    for s in skipped:
+        where = "".join(" %s" % x for x in (s.get("kind"), s.get("group") and "group %s" % s["group"]) if x)
+        out.append("  skipped %s (%s)%s: %s" % (s.get("course_code") or "-", s.get("course_id") or "-", where,
+                                                s.get("why") or "no reason recorded (status %s, shape %s)"
+                                                % (s.get("status"), s.get("shape"))))
+    return out
 
 
 def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]:
@@ -460,6 +494,8 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
             # The no-gate roads (kb/_laccd_elumen_read.py; Sam, 2026-11-28, r-slo-gates-to-bars-restart-nightly-sam-
             # 2026-11-28): each row carries its 0-100 confidence and its flags into the table.
             rows[-1].update(confidence=r.get("confidence"), flags=list(r.get("flags") or []))
+        elif r.get("parsed_from") == "pdf":
+            rows[-1].update(confidence=PDF_ROAD_CONFIDENCE, flags=[PDF_ROAD_FLAG])
         if college_from_file(r) and not r.get("named_by"):
             flags = list(rows[-1].get("flags") or [])
             rows[-1]["flags"] = flags + ([NOT_IN_RECORDS] if NOT_IN_RECORDS not in flags else [])
@@ -546,7 +582,8 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
             if not slo_read and r.get("status") == 200:
                 continue
             if r.get("status") != 200 or r.get("shape") not in ("list", "paragraph") or not r.get("outcomes"):
-                skipped.append({"course_code": r.get("code"), "status": r.get("status"), "shape": r.get("shape")})
+                skipped.append({"course_code": r.get("code"), "status": r.get("status"), "shape": r.get("shape"),
+                                "course_id": r.get("course_id"), "why": no_slo_why(r)})
                 continue
             if r.get("fingerprint") != fingerprint(r["outcomes"]):
                 raise SystemExit("%s: the filed fingerprint does not match its outcomes" % r.get("code"))
@@ -695,9 +732,8 @@ def main(argv=None) -> int:
     print("rows in: %d; rows filed: %d (%d items); rows skipped: %d%s"
           % (ROWS_IN["rows"], len(rows), sum(len(r["outcomes"]) for r in rows), len(skipped),
              "".join("; %s %d" % (f, n) for f, n in sorted(flag_counts(rows).items()))))
-    for s in skipped:
-        if s.get("why"):
-            print("  skipped %s (%s): %s" % (s.get("course_code") or "-", s.get("course_id") or "-", s["why"]))
+    for line in skip_lines(skipped):
+        print(line)
     if a.host in LABEL_CLEAN_HOSTS:
         print("labels cleaned: %(colon)d leading colon(s) stripped; %(scans)d SCANS line(s), %(part)d Part heading(s), "
               "%(placeholder)d placeholder(s) and %(note)d system note(s) dropped; %(rows)d block(s) left with none"
