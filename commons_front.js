@@ -1629,7 +1629,7 @@
       first: "The whole list; rank by the M-ID cards each unblocks (your Nov 20 work order).",
       rule: "Mostly machine work. You rule only on pins and paid extracts.", holds: "A paid extract waits on your go.",
       x: P.round ? P.round.items.filter(function (k) { return !jobRuled("programs", P.round.key + "|" + k); }).length : undefined,
-      cobiLine: P.round ? fmt(P.left) + " Active programs; you ruled the " + P.round.key + " round, " + waitsOn("programs", P.round.items.map(function (k) { return P.round.key + "|" + k; })) : "" });
+      cobiLine: P.round ? fmt(P.left) + " of " + fmt(P.target) + " Active programs; you ruled the " + P.round.key + " round, " + waitsOn("programs", P.round.items.map(function (k) { return P.round.key + "|" + k; })) : "" });
     if (C && C.top && C.top.n > 0) add({ key: "topfix", pillar: "Collect", n: C.top.n, to: "#collect/fix_" + C.top.key, name: "Catalog reader: colleges the top fix reaches",
       metric: plural(C.top.n, "college", "colleges"),
       counted: "College Data Collection's lever filter (commons_data.js over kb/status/commons_data.json)",

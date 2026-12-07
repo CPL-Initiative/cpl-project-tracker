@@ -9,10 +9,14 @@ WHAT THIS GUARDS (each failed on main a11cadb5c, where the script did not exist)
   (C3) an entry already ended, and an entry that is not a job ruling, are left as they are;
   (C4) the committed file's job rulings parse: each names at least one reference or says in words what it waits on,
        and an ended one names where it was done;
-  (C5) commons-data-main.yml runs the script in rebuild(), before the first builder, and stages the file.
+  (C5) commons-data-main.yml runs the script in rebuild(), before the first builder, and stages the file;
+  (C6) on a shallow history, an open entry waiting on a #N from before the history's oldest commit prints a ::warning
+       (COBIx on #4313, 2026-12-07: fetch-depth 100 sees about 30 hours of main).
 
 Run from repo root: python3 tests/close_job_rulings_test.py
 """
+import contextlib
+import io
 import json
 import os
 import re
@@ -56,7 +60,7 @@ with tempfile.TemporaryDirectory() as d:
     os.makedirs(os.path.join(work, "kb", "reference"))
     os.makedirs(os.path.join(work, "kb", "status"))
     with open(os.path.join(work, "kb", "status", "collect_hunts.json"), "w") as f:
-        json.dump({"rows": [{"id": "hunt-sample-open", "key": "sample|hunt-sample-open"}]}, f)
+        json.dump({"rows": [{"id": "hunt-sample-open", "key": "sample|hunt-sample-open"}, {"key": "outline_source|Sample College"}]}, f)
     with open(os.path.join(work, "kb", "reference", "area_hunt_seeds.json"), "w") as f:
         json.dump({"rows": [{"id": "hunt-sample-seeded", "key": "hunt-sample-seeded"}]}, f)
     rulings = {"rulings": [
@@ -68,6 +72,8 @@ with tempfile.TemporaryDirectory() as d:
         entry("pr-open", "#9002"),
         entry("branch-open", "claude/sample-open"),
         entry("hunt-open", "hunt-sample-open"),
+        entry("hunt-key-open", "reply (hunt key outline_source|Sample College)"),
+        entry("hunt-key-closed", "reply (hunt key outline_source|Gone College)"),
         entry("mixed-open", "#9001, hunt-sample-open"),
         entry("words", "Sample College's reply to Sam's access request"),
         entry("ended", "#9002", done_at="2026-12-01T00:00:00Z", done_in=["#9000"]),
@@ -99,13 +105,35 @@ with tempfile.TemporaryDirectory() as d:
           out[k("mixed-done")])
     check("(C2) a hunt row seeded in area_hunt_seeds.json but not yet built stays open",
           out[k("hunt-seeded")]["done_at"] is None, out[k("hunt-seeded")])
-    for s in ("pr-open", "branch-open", "hunt-open", "mixed-open", "words"):
+    check("(C1) a keyed hunt row gone from collect_hunts.json ends the entry",
+          out[k("hunt-key-closed")]["done_in"] == ["hunt row outline_source|Gone College closed"], out[k("hunt-key-closed")])
+    for s in ("pr-open", "branch-open", "hunt-open", "hunt-key-open", "mixed-open", "words"):
         check("(C2) %s stays open" % s, out[k(s)]["done_at"] is None and out[k(s)]["done_in"] is None, out[k(s)])
     check("(C2) nothing is deleted", len(out) == len(rulings["rulings"]), len(out))
     check("(C2) a #N named mid-line is not a merge", "#9002" not in (C.merged_prs(work, "HEAD") or set()), C.merged_prs(work, "HEAD"))
     check("(C3) an ended entry keeps its done_at and done_in", out[k("ended")]["done_at"] == "2026-12-01T00:00:00Z"
           and out[k("ended")]["done_in"] == ["#9000"], out[k("ended")])
     check("(C3) an entry that is not a job ruling is left alone", "done_at" not in out["SUBJ:sample|X|credit"], out["SUBJ:sample|X|credit"])
+
+    # (C6) A shallow history that stops after an open entry's date says so with a ::warning (COBIx on #4313: the
+    # workflow fetches main at depth 100, so an older merge would leave its ruling waiting with no word).
+    shallow = os.path.join(d, "shallow")
+    subprocess.run(["git", "clone", "-q", "--depth", "1", "file://" + work, shallow], check=True, capture_output=True)
+    floor = C.shallow_floor(shallow, "HEAD")
+    check("(C6) shallow_floor reads a shallow clone's oldest commit date, and None on a whole history",
+          bool(floor) and re.match(r"^\d{4}-\d{2}-\d{2}$", floor) and C.shallow_floor(work, "HEAD") is None, floor)
+    with open(os.path.join(shallow, "kb", "reference", "rulings_waiting.json"), "w") as f:
+        json.dump({"rulings": [entry("old-wait", "#9050", date="2026-01-01"), entry("new-wait", "#9051", date="2999-01-01")]}, f)
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        C.main(["--root", shallow, "--now", "2026-12-08T14:00:00Z", "--dry-run"])
+    said = buf.getvalue()
+    check("(C6) ⭐ an open entry ruled before the shallow floor gets a ::warning naming it and its #N",
+          re.search(r"^::warning file=kb/reference/rulings_waiting\.json::close_job_rulings: JOB:topfix\|old-wait waits on #9050", said, re.M), said)
+    whole = []
+    C.close({"rulings": [entry("x", "#9050", date="2026-01-01")]}, work, warnings=whole)
+    check("(C6) an entry ruled after the floor, and every entry on a whole history, get none",
+          "new-wait" not in said and whole == [], [said, whole])
 
     # A remote that cannot be read counts as not done.
     git(work, "remote", "set-url", "origin", os.path.join(d, "missing.git"))
@@ -117,6 +145,10 @@ check("(C1) references: #N, a claude/ branch and a hunt row, each once; none in 
       C.references("#4307 (branch claude/s777-gavilan-citrus-cor), hunt-programs-a2. #4307")
       == [("pr", "4307"), ("branch", "claude/s777-gavilan-citrus-cor"), ("hunt", "hunt-programs-a2")]
       and C.references("Pasadena City College's reply to Sam's access request") == [], C.references("#4307 hunt-programs-a2."))
+check("(C1) a hunt row named by its key after the words hunt key is a reference, its college name whole",
+      C.references("Pasadena City College's reply to Sam's access request (hunt key outline_source|Pasadena City College)")
+      == [("hunt", "outline_source|Pasadena City College")],
+      C.references("Pasadena City College's reply to Sam's access request (hunt key outline_source|Pasadena City College)"))
 
 # ── C4: the committed file ────────────────────────────────────────────────
 with open(os.path.join(ROOT, "kb", "reference", "rulings_waiting.json"), encoding="utf-8") as f:

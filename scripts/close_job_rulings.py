@@ -8,6 +8,7 @@ job ruling with no done_at, this script reads every reference in applies_in and 
   #N          done when a subject line on main ends with "(#N)" (the squash merge's subject; `git log`, no API call);
   claude/...  a branch, done when origin no longer has it (`git ls-remote --heads`);
   hunt-...    a hunt row id, done when no row with that id or key is in kb/status/collect_hunts.json.
+  hunt key K  a hunt row's key (kind|college), done the same way, for a row with no hunt- id.
 
 When every reference is done, the entry gets done_at (UTC, the clock at the run) and done_in (each reference, as
 "#4307", "branch claude/x gone" or "hunt row hunt-x closed"). An entry whose applies_in names none of the three (plain
@@ -37,6 +38,9 @@ JOB_RULING = "job_ruling"
 PR_RE = re.compile(r"#(\d+)\b")
 BRANCH_RE = re.compile(r"(?<![\w/-])(claude/[A-Za-z0-9._/-]*[A-Za-z0-9_-])")
 HUNT_RE = re.compile(r"(?<![\w/-])(hunt-[a-z0-9][a-z0-9-]*[a-z0-9])")
+# A hunt row with no hunt- id is named by its key, after the words "hunt key": "hunt key outline_source|Pasadena City
+# College" (COBIx on #4313: the Pasadena sign-in ruling waits on that row and could never end by itself).
+HUNT_KEY_RE = re.compile(r"\bhunt key ([a-z][a-z0-9_]*\|[^;()]*[^;()\s])")
 
 
 def references(applies_in):
@@ -48,6 +52,8 @@ def references(applies_in):
     for m in BRANCH_RE.finditer(s):
         out.append(("branch", m.group(1)))
     for m in HUNT_RE.finditer(s):
+        out.append(("hunt", m.group(1)))
+    for m in HUNT_KEY_RE.finditer(s):
         out.append(("hunt", m.group(1)))
     seen, uniq = set(), []
     for r in out:
@@ -72,6 +78,20 @@ def merged_prs(root, ref):
         if m:
             out.add(m.group(1))
     return out
+
+
+def shallow_floor(root, ref):
+    """The UTC date (YYYY-MM-DD) of the oldest commit in ref's history when the checkout is shallow; None when the
+    history is whole or git cannot tell. commons-data-main.yml checks main out at fetch-depth 100 (about 30 hours of
+    main), so a merge older than that floor has no subject line here to find."""
+    r = git(root, "rev-parse", "--is-shallow-repository")
+    if r.returncode != 0 or r.stdout.strip() != "true":
+        return None
+    r = git(root, "log", "--format=%ct", ref)
+    if r.returncode != 0 or not r.stdout.split():
+        return None
+    oldest = int(r.stdout.split()[-1])
+    return dt.datetime.fromtimestamp(oldest, dt.timezone.utc).strftime("%Y-%m-%d")
 
 
 def branch_gone(root, remote, branch):
@@ -114,10 +134,14 @@ def now_iso():
     return dt.datetime.now(dt.timezone.utc).replace(microsecond=0).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def close(doc, root, remote="origin", ref="HEAD", now=None):
-    """Set done_at and done_in on each open job ruling whose references are all done. Returns the entries ended."""
+def close(doc, root, remote="origin", ref="HEAD", now=None, warnings=None):
+    """Set done_at and done_in on each open job ruling whose references are all done. Returns the entries ended.
+
+    warnings, a list when given, gets one line for each open entry waiting on a #N the history did not show while a
+    shallow history stops on or after the entry's date: that merge may lie below the floor, so the entry may be stuck."""
     now = now or now_iso()
     prs = hunts = None
+    floor = False  # not read yet
     branches = {}
     ended = []
     for e in (doc.get("rulings") or []):
@@ -133,6 +157,13 @@ def close(doc, root, remote="origin", ref="HEAD", now=None):
                     prs = merged_prs(root, ref)
                 ok = prs is not None and v in prs
                 label = "#" + v
+                if not ok and prs is not None and warnings is not None:
+                    if floor is False:
+                        floor = shallow_floor(root, ref)
+                    if floor and str(e.get("date") or "") <= floor:
+                        warnings.append("%s waits on #%s, ruled %s, but the shallow history of %s reaches back only to %s; "
+                                        "a merge before then is not seen here. Fetch deeper, or end the entry by hand."
+                                        % (e.get("item_key"), v, e.get("date") or "on an unknown date", ref, floor))
             elif kind == "branch":
                 if v not in branches:
                     branches[v] = branch_gone(root, remote, v)
@@ -165,7 +196,10 @@ def main(argv=None):
     path = os.path.join(a.root, RULINGS)
     with open(path, encoding="utf-8") as f:
         doc = json.load(f)
-    ended = close(doc, a.root, a.remote, a.ref, a.now)
+    warnings = []
+    ended = close(doc, a.root, a.remote, a.ref, a.now, warnings)
+    for w in warnings:
+        print("::warning file=%s::close_job_rulings: %s" % (RULINGS, w))
     for e in ended:
         print("close_job_rulings: %s ended, done in %s" % (e.get("item_key"), ", ".join(e["done_in"])))
     if not ended:
