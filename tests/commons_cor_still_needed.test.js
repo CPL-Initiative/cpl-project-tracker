@@ -71,9 +71,9 @@ check("⭐ the curated groups hold the colleges kb/cor_routes.json names, less t
   const want = g.colleges.map((e) => e.college).filter((n) => moved.indexOf(n) < 0).sort(), got = (byId[g.id] || { colleges: [] }).colleges.map((r) => r.college).sort();
   return JSON.stringify(want) === JSON.stringify(got) && g.colleges.every((e) => e.source && /^\d{4}-\d{2}-\d{2}$/.test(e.on));
 }), JSON.stringify(left));
-check("⭐ GUARD: a college with SLOs loaded is never in elumen_live, laccd or blocked, and every one that left a group sits on file",
+check("⭐ GUARD: a college with SLOs loaded is never in elumen_live, laccd or blocked, and every one that left a group sits on file, with SLOs loaded or an outline that prints none (S777, Citrus)",
   ["elumen_live", "laccd", "blocked"].every((id) => (byId[id] || { colleges: [] }).colleges.every((r) => !r.slo))
-  && REAL.cor_needed.groups.every((g) => g.colleges.every((r) => !r.left || (r.slo > 0 && /^on_file/.test(g.id)))), "");
+  && REAL.cor_needed.groups.every((g) => g.colleges.every((r) => !r.left || ((r.slo > 0 || /the outline prints none/.test(r.note || "")) && /^on_file/.test(g.id)))), "");
 check("no group's next step says none loaded yet or load the reader", REAL.cor_needed.groups.every((g) => !/none loaded yet|load the reader/i.test(g.next || "")), "");
 check("the eLumen tiers come in Sam's order: live, trial shells, possible views, then Palo Verde",
   JSON.stringify(REAL.cor_needed.groups.map((g) => g.id).filter((i) => /^elumen_/.test(i))) === JSON.stringify(["elumen_live", "elumen_trial", "elumen_possible", "elumen_palo_verde"]), "");

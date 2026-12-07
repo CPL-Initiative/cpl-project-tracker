@@ -1309,12 +1309,10 @@ PDF_HOURS = re.compile(r"^\s*\d+(?:\.\d+)?\s+HOURS?\s*$", re.I)
 # reader on #4307: BOT 100, DM 107, POLS 1 in trial 47837112086; JLE 144's last SLO 14,761 characters in full read
 # 47839879771). It ends the section before it, as any heading does.
 PDF_CONTENT_HEAD = re.compile(r"^\s*CONTENT,\s*STUDENT PERFORMANCE OBJECTIVES\b")
-# Where a list ends: the content table's heading ends the item it falls in and every item after it (the table's own
-# numbered units read on as more items: JLE 144 filed 10 SLOs, 5 of them content); the assessment trailer an SLO prints
-# under itself ("Measure of assessment: ... Year assessed, or planned year of assessment: 2016", ART 10A) ends that
-# item alone. pdf_items_cut is the one cut, in pdf_parse and in the loader for rows filed before it (S778).
-PDF_TABLE_CUT = re.compile(r"\s*CONTENT,\s*STUDENT PERFORMANCE OBJECTIVES\b")
-PDF_TRAILER_CUT = re.compile(r"\s*Measure of assessment\s*:")
+# The list-end cut (PDF_TABLE_CUT, PDF_TRAILER_CUT, pdf_items_cut) lives in kb/_course_outcomes_pdf_cut.py, so the
+# loader imports it without pulling this reader (and its tree walk) into the daily build (S779).
+_pdf_cut = _load("course_outcomes_pdf_cut", "_course_outcomes_pdf_cut.py")
+PDF_TABLE_CUT, PDF_TRAILER_CUT, pdf_items_cut = _pdf_cut.PDF_TABLE_CUT, _pdf_cut.PDF_TRAILER_CUT, _pdf_cut.pdf_items_cut
 PDF_ITEM = re.compile(r"^\s*(\d{1,2})[.)]\s+(?=\S)")
 PDF_SLO = "STUDENT LEARNING OUTCOMES"
 PDF_OBJ = "COURSE OBJECTIVES"
@@ -1356,22 +1354,6 @@ def pdf_sections(pages: list[str]) -> list[tuple[str, list[str]]]:
 def _pdf_join(a: str, b: str) -> str:
     # A word broken at a hyphen at the line's end keeps the hyphen and no space (Double-declining-balance).
     return a + b if a.endswith("-") and a[-2:-1].isalpha() else a + " " + b
-
-
-def pdf_items_cut(items: list[str]) -> list[str]:
-    """The items before the content table's heading (PDF_TABLE_CUT), the one it falls in cut there, and each item cut
-    at its assessment trailer (PDF_TRAILER_CUT); an item left empty is dropped."""
-    out = []
-    for item in items or []:
-        table = PDF_TABLE_CUT.search(item)
-        text = item[:table.start()] if table else item
-        trailer = PDF_TRAILER_CUT.search(text)
-        text = (text[:trailer.start()] if trailer else text).strip()
-        if text:
-            out.append(text)
-        if table:
-            break
-    return out
 
 
 def pdf_items(lines: list[str]) -> tuple[str | None, list[str]]:

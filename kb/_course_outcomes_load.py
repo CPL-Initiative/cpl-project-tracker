@@ -431,7 +431,7 @@ def pdf_cut(r: dict) -> dict:
     fingerprint checked first and recomputed after; any other row as filed."""
     if r.get("parsed_from") != "pdf":
         return r
-    from _course_outcomes_read import pdf_items_cut
+    from _course_outcomes_pdf_cut import pdf_items_cut
     out = dict(r)
     for items_key, fp_key in (("outcomes", "fingerprint"), ("objectives", "objectives_fingerprint")):
         items = r.get(items_key) or []
