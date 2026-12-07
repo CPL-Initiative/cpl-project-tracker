@@ -7,6 +7,8 @@
                "why": "its CourseLeaf course entries print no SLOs"},
   "chaffey": {"state": "none", "on": "2026-10-13", "by": "S380", "source": "#2073, discovery 38392162605, read 38394075773",
               "why": "both public dashboard reports (225 and 1225) print objectives only; its outcomes FAQ keeps course outcomes on section syllabi"},
+  "citrus": {"state": "parser", "on": "2026-12-07", "by": "S778", "source": "trial 47858970264; kb/course_outcomes/citrus_recall.json",
+             "why": "its CourseLeaf outlines (catalog.citruscollege.edu/course-outlines/{CODE}/) print Course Objectives and no SLOs; the reader reads past the Major Course Content heading and files the content, reading, assignments and page footer as objectives (0 of 9 counted pages right; ACCT 100 filed 82, printed 21). 3 of 12 trial pages answered 404 (ARTH C1100, ECON 1001, POLS C1000: common course numbers the catalog does not address). Waits on a reader fix tested on the filed pages (--reparse), then a fresh trial and recount; recheck 2026-12-08"},
   "college_of_marin": {"state": "held", "on": "2026-11-13", "by": "S647", "source": "#3211, trial 43378795532; COBIx review of #3211",
                        "why": "the eLumen catalog prints none (its course pages print the description only, 0 of 12); course outline reports on marin.elumenapp.com/public are untried (COBIx, #3211; Marin's SLO FAQ places course SLOs in the outline of record there). Waits on a reader for eLumen's public Course Outline Report, then a 12-page trial; Marin moves to Coursedog in mid-Fall 2026, so the eLumen source may not last"},
   "de_anza": {"state": "held", "on": "2026-11-12", "by": "S641", "source": "#3145, trial 43168229927",

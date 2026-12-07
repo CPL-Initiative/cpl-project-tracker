@@ -1,0 +1,72 @@
+{
+ "_about": "The self-recall count for Citrus College's CourseLeaf course outlines of record at catalog.citruscollege.edu/course-outlines/{CODE}/ (kb/cor_routes.json; S778). Trial 47858970264 read 12 pages: 9 answered 200 and are counted here; ARTH C1100, ECON 1001 and POLS C1000 answered 404 (the catalog serves no outline at that address) and carry no count. No page prints an SLO heading, so every SLO count is 0 and the outline prints objectives only. The parser files 0 of 9 right: it reads past the Major Course Content heading and files the course content, the reading, the assignments and the page footer as objectives (ACCT 100: 82 filed, 21 printed). A full read waits on a reader fix tested on these filed pages (--reparse) and a recount; this file is never edited to match a parse.",
+ "trial": "47858970264",
+ "parser_fingerprint": "2629a09aeac9be1183829d0cea92009f",
+ "slugs": "citrus",
+ "host": "catalog.citruscollege.edu",
+ "pages": {
+  "ACCT 100": {
+   "slo": 0,
+   "objective": 21,
+   "by": "S778 Citrus recall worker",
+   "from": "trial 47858970264's filed page (kb/course_outcomes/trial_47858970264/ACCT_100.txt and .html.gz), read by eye apart from the parser: the items under the Course Objectives heading up to the Major Course Content heading, one objective per list item (the page's <li> count agrees); the page prints no student learning outcomes heading, so the SLO count is 0",
+   "at": "2026-12-07T15:54:57Z"
+  },
+  "BARB 101": {
+   "slo": 0,
+   "objective": 6,
+   "by": "S778 Citrus recall worker",
+   "from": "trial 47858970264's filed page (kb/course_outcomes/trial_47858970264/BARB_101.txt and .html.gz), read by eye apart from the parser: the items under the Course Objectives heading up to the Major Course Content heading, one objective per list item (the page's <li> count agrees); the page prints no student learning outcomes heading, so the SLO count is 0",
+   "at": "2026-12-07T15:54:57Z"
+  },
+  "CHIN 101": {
+   "slo": 0,
+   "objective": 5,
+   "by": "S778 Citrus recall worker",
+   "from": "trial 47858970264's filed page (kb/course_outcomes/trial_47858970264/CHIN_101.txt and .html.gz), read by eye apart from the parser: the items under the Course Objectives heading up to the Major Course Content heading, one objective per list item (the page's <li> count agrees); the page prints no student learning outcomes heading, so the SLO count is 0",
+   "at": "2026-12-07T15:54:57Z"
+  },
+  "COUN 130": {
+   "slo": 0,
+   "objective": 17,
+   "by": "S778 Citrus recall worker",
+   "from": "trial 47858970264's filed page (kb/course_outcomes/trial_47858970264/COUN_130.txt and .html.gz), read by eye apart from the parser: the items under the Course Objectives heading up to the Major Course Content heading, one objective per list item (the page's <li> count agrees); the page prints no student learning outcomes heading, so the SLO count is 0",
+   "at": "2026-12-07T15:54:57Z"
+  },
+  "ESTH 140": {
+   "slo": 0,
+   "objective": 16,
+   "by": "S778 Citrus recall worker",
+   "from": "trial 47858970264's filed page (kb/course_outcomes/trial_47858970264/ESTH_140.txt and .html.gz), read by eye apart from the parser: the items under the Course Objectives heading up to the Major Course Content heading, one objective per list item (the page's <li> count agrees); the page prints no student learning outcomes heading, so the SLO count is 0",
+   "at": "2026-12-07T15:54:57Z"
+  },
+  "GER 101": {
+   "slo": 0,
+   "objective": 6,
+   "by": "S778 Citrus recall worker",
+   "from": "trial 47858970264's filed page (kb/course_outcomes/trial_47858970264/GER_101.txt and .html.gz), read by eye apart from the parser: the items under the Course Objectives heading up to the Major Course Content heading, one objective per list item (the page's <li> count agrees); the page prints no student learning outcomes heading, so the SLO count is 0",
+   "at": "2026-12-07T15:54:57Z"
+  },
+  "JPN 101": {
+   "slo": 0,
+   "objective": 7,
+   "by": "S778 Citrus recall worker",
+   "from": "trial 47858970264's filed page (kb/course_outcomes/trial_47858970264/JPN_101.txt and .html.gz), read by eye apart from the parser: the items under the Course Objectives heading up to the Major Course Content heading, one objective per list item (the page's <li> count agrees); the page prints no student learning outcomes heading, so the SLO count is 0",
+   "at": "2026-12-07T15:54:57Z"
+  },
+  "MUSC 100": {
+   "slo": 0,
+   "objective": 4,
+   "by": "S778 Citrus recall worker",
+   "from": "trial 47858970264's filed page (kb/course_outcomes/trial_47858970264/MUSC_100.txt and .html.gz), read by eye apart from the parser: the items under the Course Objectives heading up to the Major Course Content heading, one objective per list item (the page's <li> count agrees); the page prints no student learning outcomes heading, so the SLO count is 0",
+   "at": "2026-12-07T15:54:57Z"
+  },
+  "OFF 101": {
+   "slo": 0,
+   "objective": 7,
+   "by": "S778 Citrus recall worker",
+   "from": "trial 47858970264's filed page (kb/course_outcomes/trial_47858970264/OFF_101.txt and .html.gz), read by eye apart from the parser: the items under the Course Objectives heading up to the Major Course Content heading, one objective per list item (the page's <li> count agrees); the page prints no student learning outcomes heading, so the SLO count is 0",
+   "at": "2026-12-07T15:54:57Z"
+  }
+ }
+}
