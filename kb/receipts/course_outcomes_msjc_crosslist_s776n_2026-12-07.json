@@ -1,0 +1,193 @@
+{
+ "what": "Companion to the Mt. San Jacinto cross-listed course outcomes load: the live reads before and after, and where the undo is",
+ "by": "S776n, the 10:12Z firing of 2026-12-07",
+ "written_at": "2026-12-07T10:40Z",
+ "dataset": "course_outcomes",
+ "college": "Mt. San Jacinto College",
+ "read_run": "20261207103000 (derived from COR wave 1's read 20261205122401; no page loaded)",
+ "load_run": "47801622752",
+ "load_receipt": "kb/receipts/course_outcomes_msjc_crosslist_47801622752.json",
+ "posted": 50,
+ "inserted": 50,
+ "kept": 0,
+ "skipped": 0,
+ "declared": "50 rows, 50 max (25 SLO, 25 objective; 379 items)",
+ "flag_on_every_row": "cross_listed_file_code",
+ "flags_loaded_with_the_rows": {
+  "cross_listed_file_code": 50,
+  "honors_objectives_added": 14,
+  "control_number_absent": 2
+ },
+ "courses": [
+  {
+   "course_code": "ANTH 121",
+   "wave_filed_it_as": "HIST 121",
+   "outline": "https://www.msjc.edu/catalog/documents/cor/anth/ANTH-121%20-%20eff2023-24.pdf",
+   "confidence": 95
+  },
+  {
+   "course_code": "BIOL 128H",
+   "wave_filed_it_as": "HIST 128H",
+   "outline": "https://www.msjc.edu/catalog/documents/cor/biol/BIOL-128_128H_%20eff2026-27.pdf",
+   "confidence": 95
+  },
+  {
+   "course_code": "CHEM 113H",
+   "wave_filed_it_as": "CHEM 113",
+   "outline": "https://www.msjc.edu/catalog/documents/cor/chem/CHEM-113_CHEM-113H%20-%20eff2026-27.pdf",
+   "confidence": 70
+  },
+  {
+   "course_code": "COMM 113",
+   "wave_filed_it_as": "THA 113",
+   "outline": "https://www.msjc.edu/catalog/documents/cor/comm/COMM-113%20-%20eff2026-27.pdf",
+   "confidence": 95
+  },
+  {
+   "course_code": "DAN 100",
+   "wave_filed_it_as": "HIST 151",
+   "outline": "https://www.msjc.edu/catalog/documents/cor/dan/DAN-100%20-%20eff2026-27.pdf",
+   "confidence": 95
+  },
+  {
+   "course_code": "DAN 108",
+   "wave_filed_it_as": "THA 108",
+   "outline": "https://www.msjc.edu/catalog/documents/cor/dan/DAN-108%20-%20eff2025-26.pdf",
+   "confidence": 95
+  },
+  {
+   "course_code": "ED 132H",
+   "wave_filed_it_as": "LIT 132H",
+   "outline": "https://www.msjc.edu/catalog/documents/cor/ed/ED-132_132H%20-%20eff2025-26.pdf",
+   "confidence": 95
+  },
+  {
+   "course_code": "ETHS 160H",
+   "wave_filed_it_as": "HIST 160H",
+   "outline": "https://www.msjc.edu/catalog/documents/cor/eths/ETHS-160_160H%20-%20eff2025-26.pdf",
+   "confidence": 95
+  },
+  {
+   "course_code": "ETHS 240H",
+   "wave_filed_it_as": "LIT 240H",
+   "outline": "https://www.msjc.edu/catalog/documents/cor/eths/ETHS-240_240H%20-%20eff2022-23.pdf",
+   "confidence": 95
+  },
+  {
+   "course_code": "ETHS 275H",
+   "wave_filed_it_as": "LIT 275H",
+   "outline": "https://www.msjc.edu/catalog/documents/cor/eths/ETHS-275_275H%20-%20eff2025-26.pdf",
+   "confidence": 95
+  },
+  {
+   "course_code": "ETHS 280H",
+   "wave_filed_it_as": "LIT 280H",
+   "outline": "https://www.msjc.edu/catalog/documents/cor/eths/ETHS-280_280H%20-%20eff2026-27.pdf",
+   "confidence": 95
+  },
+  {
+   "course_code": "HIST 128",
+   "wave_filed_it_as": "BIOL 128",
+   "outline": "https://www.msjc.edu/catalog/documents/cor/hist/HIST-128_HIST-128H%20-%20eff2026-27.pdf",
+   "confidence": 95
+  },
+  {
+   "course_code": "HIST 136",
+   "wave_filed_it_as": "THA 136",
+   "outline": "https://www.msjc.edu/catalog/documents/cor/hist/HIST-136%20-%20eff2026-27.pdf",
+   "confidence": 95
+  },
+  {
+   "course_code": "HIST 160",
+   "wave_filed_it_as": "ETHS 160",
+   "outline": "https://www.msjc.edu/catalog/documents/cor/hist/HIST-160_160H%20-%20eff2025-26.pdf",
+   "confidence": 95
+  },
+  {
+   "course_code": "JOUR 111",
+   "wave_filed_it_as": "COMM 111",
+   "outline": "https://www.msjc.edu/catalog/documents/cor/jour/JOUR-111%20-%20eff2025-26.pdf",
+   "confidence": 95
+  },
+  {
+   "course_code": "JOUR 150",
+   "wave_filed_it_as": "COMM 150",
+   "outline": "https://www.msjc.edu/catalog/documents/cor/jour/JOUR-150%20-%20eff2025-26.pdf",
+   "confidence": 95
+  },
+  {
+   "course_code": "LIT 132",
+   "wave_filed_it_as": "ED 132",
+   "outline": "https://www.msjc.edu/catalog/documents/cor/lit/LIT-132_132H%20-%20eff2025-26.pdf",
+   "confidence": 95
+  },
+  {
+   "course_code": "LIT 240",
+   "wave_filed_it_as": "ETHS 240",
+   "outline": "https://www.msjc.edu/catalog/documents/cor/lit/LIT-240_240H%20-%20eff2022-23.pdf",
+   "confidence": 95
+  },
+  {
+   "course_code": "LIT 275",
+   "wave_filed_it_as": "ETHS 275",
+   "outline": "https://www.msjc.edu/catalog/documents/cor/lit/LIT-275_275H%20-%20eff2025-26.pdf",
+   "confidence": 95
+  },
+  {
+   "course_code": "LIT 280",
+   "wave_filed_it_as": "ETHS 280",
+   "outline": "https://www.msjc.edu/catalog/documents/cor/lit/LIT-280_280H_eff2026-27.pdf",
+   "confidence": 95
+  },
+  {
+   "course_code": "MGT 505",
+   "wave_filed_it_as": "ENGR 505",
+   "outline": "https://www.msjc.edu/catalog/documents/cor/mgt/MGT-505%20-%20eff2023-24.pdf",
+   "confidence": 95
+  },
+  {
+   "course_code": "PSYC 105",
+   "wave_filed_it_as": "SOCI 105",
+   "outline": "https://www.msjc.edu/catalog/documents/cor/psyc/PSYC-105_105H%20-%20eff2024-25.pdf",
+   "confidence": 95
+  },
+  {
+   "course_code": "PSYC 105H",
+   "wave_filed_it_as": "SOCI 105H",
+   "outline": "https://www.msjc.edu/catalog/documents/cor/psyc/PSYC-105_105H%20-%20eff2024-25.pdf",
+   "confidence": 95
+  },
+  {
+   "course_code": "PSYC 121",
+   "wave_filed_it_as": "SOCI 121",
+   "outline": "https://www.msjc.edu/catalog/documents/cor/psyc/PSYC-121_121H%20-%20eff2026-27.pdf",
+   "confidence": 95
+  },
+  {
+   "course_code": "SOCI 112",
+   "wave_filed_it_as": "PSYC 112",
+   "outline": "https://www.msjc.edu/catalog/documents/cor/soci/SOCI-112%20-%20eff2023-24.pdf",
+   "confidence": 95
+  }
+ ],
+ "evidence": "The college's public index prints the pairing: 'ANTH-121: Indigenous Peoples of California (also listed as HIST-121)' (College page read 47799098250, plan kb/college_reads/msjc_outline_templates.json). Each of the nine courses read live has its own state control number on Active programs (ANTH 121 CCC000306780, DAN 100 CCC000420980, PSYC 121 CCC000589398 among them).",
+ "live_before": {
+  "read_at": "2026-12-07T10:34:46Z",
+  "course_outcomes": 103056,
+  "mt_san_jacinto_rows": 1252,
+  "the_25_courses": "0 SLO rows, 0 objective rows",
+  "rows_with_the_flag": 0,
+  "active_program_courses_without_slos": 317,
+  "select": "select count(*) from course_outcomes; select count(*) from course_outcomes where college='Mt. San Jacinto College'; select count(*) from course_outcomes where 'cross_listed_file_code'=any(flags);"
+ },
+ "live_after": {
+  "read_at": "2026-12-07T10:38:33Z",
+  "course_outcomes": 103106,
+  "mt_san_jacinto_rows": 1302,
+  "rows_with_the_flag": "25 SLO, 25 objective, ids 115711 to 115760, 25 courses",
+  "active_program_courses_without_slos": 292,
+  "select": "select count(*) filter (where kind='slo'), count(*) filter (where kind='objective'), min(id), max(id), count(distinct course_code) from course_outcomes where 'cross_listed_file_code'=any(flags);"
+ },
+ "count_note": "Active-program courses without SLOs is counted on the code with spaces and hyphens removed; it matched the queue's own 317 before the load.",
+ "undo": "The rollback line of kb/receipts/course_outcomes_msjc_crosslist_47801622752.json (delete from public.course_outcomes where id in (115711 ... 115760)); or delete from public.course_outcomes where 'cross_listed_file_code' = any(flags) while these are the flag's only rows."
+}
