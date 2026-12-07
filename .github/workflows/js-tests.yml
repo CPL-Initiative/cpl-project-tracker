@@ -465,6 +465,11 @@ jobs:
       - name: Exhibit fold sets (one title per set, six held)
         if: matrix.shard == 3
         run: python3 tests/exhibit_fold_sets_test.py
+      # Sam's Dec 7 emergency-preparedness and sheet metal/plumbing corrections (6:42 AM PT): 18 + 30 primary changes,
+      # the overwrite marks, the Local 342 Sam-pick overwrite after #4299's WEXP, no cross-reference, receipt and undo.
+      - name: Exhibit subject Dec 7 emergency and sheet metal/plumbing load
+        if: matrix.shard == 3
+        run: python3 tests/exhibit_subject_emsmpl_load_test.py
       # One scheduled queue run at a time (COBIx relay, 2026-12-05): the lock on claude/queue-lock.
       - name: Queue run overlap guard
         if: matrix.shard == 3
