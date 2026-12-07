@@ -79,26 +79,22 @@ checkpoint)*. Guards `tests/csr_list.test.js`, `tests/csr_list_panel.test.js`, `
 **NEXT:** the code-only titles with no recorded print form, for a person: Barstow ARTS, San Jose City ART, DANCE, MUSIC.
 **DONE, LIVE (#4183, S774): job 6 C4**, the HUMA move to Counseling/Human Services: verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md (S775 checkpoint)*.
 
+**Moved (S779):** the #4298 OPEN and #4300 MERGED lines as S778 left them: verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md (S779 checkpoint)*.
+
 **#4202 and S776's audit (TRVL hold `hunt-subjects-trvl-tour-remint`, recheck 2026-12-13):** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md (S778 checkpoint)*.
 
-**LIVE (#4296, S777): Sam's Citrus common-subject batch (Dec 7, 5:18 AM PT, relayed by the Subjects bot).** SOC to SOCI,
-CS to COMP, MTRK to DIES, ACCT to ACCT, UAS to UASY, and VNRS, LIBT, EOPS and MUSC; the GAME and ART title and side
-fixes. STEM stays WEXP; NC unmapped. EOPS left S776's `exhibit_pick_hidden` list. **HELD:** shells CCC000621386,
-CCC000621387 and CCC000634247 (`shell_title_no_convention`) wait on a shell-title convention for the volunteer and
-seminar kinds. **For Sam's sheet:** the report-only Nov 24 `_SUBJ_DISC` check found 601 standing
-rows whose filing diverges from the printed title (`f-nov24-subject-filings-diverge-from-printed-titles-s777`).
-**OPEN #4298 (WEXP cleanup B and C; Sam, Dec 7, 5:52 AM PT, holds kept; head `7a1f7257` after merging `main`):** B
-takes 20 codes (178 courses) off WEXP, C puts 9 of 10 (32 courses) on it. **DECIDED (S778):** the hidden exhibit-pick
-subject count is 58 (64, less ADDS, SHPB, UASY and HLMS picked by filings, less EOPS and APPL mapped since), counted
-from the module. **NEXT:** `test` on its head, COBIx's clear carried over; the Hancock WEEX hold's hunt row.
-**MERGED, nothing applied (#4300, `41195d14`):** A1 dry-runs 9 M-IDs and 11 courses (`kb/_wexp_remint.py`,
-`kb/wexp_remint_out/2026-12-07/`); A2 is `kb/migrations/2026-12-07_s777_wexp_a2_unmerge.sql`, not yet in `.apply`. S778
-held the re-mint (context near the WARN line). **NEXT, in one cron window (06:17, 09:17, 12:17 UTC), under the
-mandatory `docs/coursecontrolnumber_remint.md`:** `fresh_read.sql` through Supabase saved as `live.json`;
-`kb/_wexp_remint.py --apply --receipt kb/wexp_remint_out/2026-12-07/alias_map.json --fresh-read live.json`; the map
-into `kb/alias_chain.py` `ALIAS_MAPS` in the same commit; `_post_apply_chain.py`; `--rekey-skyview`;
-`supabase-rekey.yml`; the daily build. Then A2 through `.apply`; CRIM M10HY to WEXP; then A3 (49+1 course moves, then
-the pile mint; `hunt-subjects-wexp-a3-mint`, recheck 2026-12-14).
+**LIVE (#4296, S777): Sam's Citrus common-subject batch:** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md (S779 checkpoint), #4296*; its HELD shells and the 601-row note for Sam's sheet stand there.
+**MERGED (#4298, `4cd909d5`):** WEXP cleanup B and C (20 codes, 178 courses off WEXP; 9 codes, 32 courses on); the
+hidden exhibit-pick subject count is 58. **NEXT:** the Hancock WEEX hold's hunt row.
+**LIVE (#4320, `947c033d`, S779): WEXP A1 applied,** nine M-IDs to WEXP (Sam, Dec 7; dry run #4300). Its map is last in
+`ALIAS_MAPS`; resolve from the era before it, since the subj4 fold reused the strings BUSI M1091, BUSI M10QJ and FIRE
+M1320. `supabase-rekey` 47917075577 succeeded; a live SELECT finds 0 `kb_curation` rows naming the nine old ids.
+**OPEN:** daily-dashboard 47917095210 failed at its push (rebase conflicts on `kb/status/mid_readiness.json` and
+`outline_hunt.json`), so `kb/coci_inactive_cards.json` on `main` still lists the nine; re-dispatched as 47927444134
+(21:50Z), outcome pending. **NEXT:** (1) confirm that run or the 00:17Z cron rung, then that the inactive file no longer
+lists WEXP M1091 M10QJ M10TB M10FR M1320 M11PO M10DR M10DS M10RN, and retire `hunt-subjects-wexp-a1-remint-apply`;
+(2) A2: point `kb/migrations/.apply` at `2026-12-07_s777_wexp_a2_unmerge.sql`; (3) CRIM M10HY to WEXP; (4) A3 (49+1
+course moves, then the pile mint; `hunt-subjects-wexp-a3-mint`, recheck 2026-12-14).
 **DECIDED (S777) `d-wexp-a3-route-a-s777`:** A3's 50 mints (ARC FSE 297 goes to funeral service, not
 WEXP) take route (a), one course-move row per course in `kb_curation`, then a pile-mint run (a follow-up PR after #4300).
 

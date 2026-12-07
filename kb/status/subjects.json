@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 778,
-  "moniker": "SkyQuoll",
+  "session": 779,
+  "moniker": "SkyRosella",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_779_handoff.md",
+  "handoff": "docs/session_780_handoff.md",
   "calls": [
     {
       "title": "The noncredit subject title list",
@@ -62,13 +62,25 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-07T17:07:54Z",
+  "written_at": "2026-12-07T22:03:16Z",
   "project": "subjects",
   "next_step": {
-    "title": "Apply the WEXP re-mint in one cron window",
-    "text": "The WEXP re-mint dry run is merged (4300) and nothing is applied. The next session applies it under the re-mint playbook in one cron window, then the two-row un-merge, then the course moves; 4298 moves the local codes on and off WEXP."
+    "title": "Confirm the WEXP re-mint reached the inactive cards, then the un-merge",
+    "text": "The WEXP re-mint applied (4320) and the curation rows moved, but the daily build lost its push, so the inactive-cards file still lists the nine old ids. The next session confirms the re-run, then points the migration apply at the two-row un-merge, then CRIM M10HY, then the course moves."
   },
   "changes": [
+    {
+      "at": "2026-12-07T22:03:00Z",
+      "text": "The WEXP re-mint applied (4320): nine M-IDs moved onto WEXP, the re-key succeeded, and a live read finds no curation row on an old id."
+    },
+    {
+      "at": "2026-12-07T22:03:00Z",
+      "text": "The daily build after the re-mint failed at its push, so the inactive-cards file still lists the nine; it was run again at 21:50Z and the next session confirms it."
+    },
+    {
+      "at": "2026-12-07T22:03:00Z",
+      "text": "The codes on and off WEXP merged (4298): 20 codes leave WEXP and 9 join it."
+    },
     {
       "at": "2026-12-07T17:07:34Z",
       "text": "The WEXP re-mint dry run and un-merge migration merged (4300); nothing is applied. 4298 (codes on and off WEXP) counts 58 hidden subjects from the module."
@@ -88,14 +100,6 @@
     {
       "at": "2026-12-04T01:45:00Z",
       "text": "Sam's three held subject codes are live (4150, run 47244845103): Glendale AD ST to COUN, and LATTC DEISLTK and DIESEL to DIES, three saves under one cohort that a single delete undoes."
-    },
-    {
-      "at": "2026-12-04T00:49:00Z",
-      "text": "A code the reader did not read stays counted under its generated title, with a reader hunt row and a recheck date (4147)."
-    },
-    {
-      "at": "2026-12-03T21:05:00Z",
-      "text": "S770: Sam approved Subjects job 6 (every code on the disagree view) at 12:36 PM PT; handed to S771"
     }
   ]
 }

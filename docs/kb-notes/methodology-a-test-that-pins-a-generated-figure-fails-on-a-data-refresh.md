@@ -1,7 +1,7 @@
 ---
 title: A test that pins a figure from a regenerated artifact fails on a data refresh, not on a defect
 created: 2026-09-17
-updated: 2026-12-04
+updated: 2026-12-07
 tags: [methodology, testing, funding, daily-pipeline]
 kb-status: published
 obsidian-folder: cpl-project-tracker/kb-notes
@@ -173,3 +173,13 @@ the next rebuild moved the file and `main` went red with no change to the test o
 fixture. The trigger differs from the five above, a code change in a different PR rather than fresh data, and the rule
 is the same: a test that reads a file main rebuilds is coupled to every PR that touches that file's generator, so it
 reads a fixture it owns (`p-test-reads-nightly-rebuilt-status-s772`).
+
+## A seventh instance: a load that empties the set it reads (2026-12-07, S779)
+
+The exhibit common-subjects load at `eab2f2d1` filed every no-subject exhibit, and #4307 moved Citrus and Gavilan into
+`cor_found`. Both were the intended outcome, and both turned `main` red: `commons_live_fail_line` (L1 nosubj, L3),
+`commons_cor_still_needed` and `commons_status_build_test` (the nosubj routine count) read the live committed sets and
+expected each to hold something. #4326 (`fixes-main`) gives each its own fixture. **A test that reads a committed
+worklist goes red the day a load finishes the work the list tracks; the better the load, the surer the break.** Pin a
+fixture, and let the live list be read only by a test that accepts an empty list
+(`p-test-reads-live-committed-set-goes-red-s779`).
