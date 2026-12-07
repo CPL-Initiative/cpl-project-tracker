@@ -9,7 +9,7 @@
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 10494,
+  "input_tokens": 10572,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 10494,
-    "output_tokens": 2973,
+    "input_tokens": 10572,
+    "output_tokens": 3080,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,17 +30,17 @@
     "model": null
    }
   ],
-  "output_tokens": 2973,
+  "output_tokens": 3080,
   "output_tokens_details": {
-   "thinking_tokens": 1071
+   "thinking_tokens": 1147
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.10144,
- "ms": 22711,
- "seconds": 23.4,
+ "cost_usd": 0.10389,
+ "ms": 23377,
+ "seconds": 24.3,
  "parts": null,
  "error": null,
  "score": {
@@ -109,7 +109,21 @@
     "the record names no degree total and no general education units"
    ]
   },
-  "pass": false
+  "pass": false,
+  "gaps": [
+   {
+    "gap": "total_not_printed",
+    "label": "The catalog prints no total for this program, so its units cannot be checked against one.",
+    "words": "the catalog prints no program total (PDF p.106; college-page-read run 45016537664)"
+   }
+  ],
+  "confidence": {
+   "unit_arithmetic": 40,
+   "course_list_match": 91,
+   "ge_pattern": null,
+   "catalog_year": 100,
+   "source": 80
+  }
  },
  "record": {
   "program": {
@@ -381,7 +395,7 @@
   "missing_explained": [
    {
     "code": "BA 19V",
-    "why": "catalog prints it as BA 19 (Formerly Business Administration 19V), recorded as BA 19"
+    "why": "catalog prints BA 19 (Formerly Business Administration 19V); recorded as BA 19"
    },
    {
     "code": "BA 12",
@@ -389,17 +403,17 @@
    }
   ],
   "notes": [
-   "Only the General Business Option is recorded; the other options (Accounting, Entrepreneur, Information Systems Management, Management, Marketing) belong to other majors of the same degree page.",
-   "The outcomes list is printed once for the Business Administration A.S. as a whole; the General Business Option shares it.",
-   "No total for the major or the degree is printed; only the option's 'Total Units: 9'. total_units left null.",
-   "GE is mentioned only as 'graduation/GE requirements for the AS degree' (GE Area B2, Math, Computer Concepts); no named pattern or GE units, so ge_pattern null.",
-   "ACCTG 4A appears both in the core 'Select one course' (ACCTG 4A or ACCTG 40) and in the General Business 9-unit list; reviewer should check whether one course can count in both.",
-   "MKTG 10 printed as 'Marketing' (closed list title 'Introduction to Marketing'); BA 5 printed as 'Business Communications'."
+   "The Business Administration A.S. page offers several options (Accounting, Entrepreneur, General Business, Information Systems Management, Management, Marketing) under 'COMPLETE ONE OF THE FOLLOWING OPTIONS'; only the General Business Option (Major #C.205C.AS) is recorded with the shared core, so option_group is null.",
+   "No total for the whole major or degree is printed; only the option's 'Total Units: 9', recorded as that block's stated.",
+   "The outcomes list is printed once for the Business Administration A.S. as a whole and is shared by all options, including General Business.",
+   "ACCTG 4A appears both in a core 'Select one course' block and in the General Business option list; reviewer should check whether one course may count twice.",
+   "Footnotes say some core courses meet GE requirements (GE Area B2, GE Math, Familiarity with Computer Concepts); no GE pattern or GE units are named, so ge_pattern is null.",
+   "BA 19 is printed as formerly BA 19V; it is marked catalog_addition because the closed list stores BA 19V."
   ]
  },
- "extracted_run": "47762680634",
+ "extracted_run": "45018954283",
  "catalog_year": "2026-2027",
- "source_sha": "00031fdde04981e1",
+ "source_sha": "b381161cb748f47f",
  "source_codes": [
   "ACCTG31",
   "ACCTG40",
