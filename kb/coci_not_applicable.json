@@ -15,11 +15,11 @@
 "topics":"Not applicable: special or selected topics. What a course like this teaches changes from term to term, so it isn't one course shared across colleges. Kept for the record; nothing to do."
 },
 "_courses_shape":"college|control number -> [kind, title as the state's course list prints it]",
-"_ids_current_through":"kb/alignment_remint_out/2026-11-28/alias_map.json",
+"_ids_current_through":"kb/wexp_remint_out/2026-12-07/alias_map.json",
 "_inputs":{
 "cards":{
 "path":"kb/coci_minted_courses.json",
-"sha256":"f39fdfbbc72891bb013229fa8b107653583f18031963fc125feef4a9decbb9c7"
+"sha256":"687ff82748dbb378608a74c0e1e90c3d39c68c96f1a974e364adb569c1f0b93e"
 },
 "coci_courses":{
 "path":"coci_lookup_data.js",
@@ -35,7 +35,7 @@
 },
 "one_course_cards":{
 "path":"kb/coci_minted_singletons.json",
-"sha256":"db233adcc09f878225eeb602c214885f2d19d1d0ce0eb52d3e7176c41e8a2df2"
+"sha256":"f30cbf8de5f23f2161d79b4c1284f26d0abda61920911d3a8a0895b55b86296a"
 }
 },
 "_person_note":"A person reviewed this shared course{on}, and their ruling stands, so it stays in the counts. The machine's note reads: {note}",
@@ -128,13 +128,6 @@
 "Independent Reading in Biology"
 ]
 },
-"BUSI M1091":{
-"courses":2,
-"kind":"internship",
-"titles":[
-"Work Exp/Bus Adm"
-]
-},
 "BUSI M10HN":{
 "courses":1,
 "kind":"code_only",
@@ -147,13 +140,6 @@
 "kind":"code_only",
 "titles":[
 "ACTG665ML"
-]
-},
-"BUSI M10QJ":{
-"courses":1,
-"kind":"internship",
-"titles":[
-"CO-OP-ED - Business"
 ]
 },
 "BUSI M10UD":{
@@ -379,13 +365,6 @@
 "kind":"independent",
 "titles":[
 "Individual Study in Asian American Studies"
-]
-},
-"FIRE M1320":{
-"courses":2,
-"kind":"internship",
-"titles":[
-"Fire Protection Work Exp"
 ]
 },
 "FTVE M10MC":{
@@ -755,13 +734,6 @@
 "CS/IS230"
 ]
 },
-"ITIS M11PO":{
-"courses":1,
-"kind":"internship",
-"titles":[
-"DIRECTED WORK EXP IN CSIS"
-]
-},
 "JOUR M10GM":{
 "courses":1,
 "kind":"independent",
@@ -1077,13 +1049,6 @@
 "TH A 1"
 ]
 },
-"THTR M10RN":{
-"courses":1,
-"kind":"internship",
-"titles":[
-"Work Exp in Theatre Arts"
-]
-},
 "THTR M11ID":{
 "courses":1,
 "kind":"independent",
@@ -1157,11 +1122,11 @@
 }
 },
 "counts":{
-"cards":156,
+"cards":151,
 "cards_by_kind":{
 "code_only":86,
 "independent":58,
-"internship":11,
+"internship":6,
 "placeholder":1
 },
 "courses":6282,
