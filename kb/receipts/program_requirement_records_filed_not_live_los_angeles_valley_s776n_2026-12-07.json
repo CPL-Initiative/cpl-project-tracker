@@ -1,0 +1,74 @@
+{
+ "what": "One add-only load of Los Angeles Valley College's eight committed program records with no live row (step=load with only=, #4249), under Sam's yes of 2026-12-02 (7:22 AM PT, relayed by COBIx; handoff 764, item 3d) as he read it on 2026-12-06 (5:14 AM PT): a program the college still offers loads, Active, Active - Teachout Only or Approved. Each record places none of its state-listed courses and loads at low confidence with its flags",
+ "by": "S776n night run, the 06:12Z firing of 2026-12-07",
+ "branch": "claude/relaxed-pasteur-dzmshc",
+ "main": "ce1b42b69423bf5357dd1df629c6782e53002e55",
+ "declared_max": 8,
+ "inserted": 8,
+ "loads": [
+  {
+   "college": "Los Angeles Valley College",
+   "run": "47762529422",
+   "only": [
+    "02967",
+    "17625",
+    "17627",
+    "17959",
+    "21881",
+    "21883",
+    "39152",
+    "44483"
+   ],
+   "posted": 8,
+   "inserted": 8,
+   "kept": 0,
+   "inserted_keys": [
+    "02967",
+    "17625",
+    "17627",
+    "17959",
+    "21881",
+    "21883",
+    "39152",
+    "44483"
+   ],
+   "receipt": "kb/receipts/program_requirement_records_college_los_angeles_valley_47762529422.json"
+  }
+ ],
+ "state_status": {
+  "read_from": "public.coci_college_programs, 2026-12-07T06:20Z",
+  "Active": [
+   "17627",
+   "21883",
+   "39152"
+  ],
+  "Active - Teachout Only": [
+   "02967",
+   "17625",
+   "17959",
+   "21881",
+   "44483"
+  ]
+ },
+ "how_listed": "the college's 223 committed record files against one live string_agg of its control numbers (215 rows, 06:16Z); a local load_rows posts 223 and skips none, so the load would insert exactly these eight",
+ "undo": "delete from public.program_requirement_records where college = 'Los Angeles Valley College' and checked = false and control_number in ('02967', '17625', '17627', '17959', '21881', '21883', '39152', '44483');",
+ "people_saves": "none touched: add-only; the eight rows read checked = false after the load",
+ "live_select": {
+  "before": {
+   "sql": "select count(*) from program_requirement_records; select string_agg(control_number, ',') from program_requirement_records where college ilike 'Los Angeles Valley%'",
+   "read_at": "2026-12-07T06:16Z",
+   "total": 19373,
+   "college_rows": 215,
+   "present": 0
+  },
+  "after": {
+   "sql": "select (select count(*) from program_requirement_records) total, count(*) present, count(*) filter (where checked) checked, min and max of (checks->'confidence_bar'->>'value')::int from program_requirement_records where college='Los Angeles Valley College' and control_number in (the eight)",
+   "read_at": "2026-12-07T06:18:23Z",
+   "total": 19381,
+   "present": 8,
+   "checked": 0,
+   "confidence": "9 to 10"
+  }
+ },
+ "still_filed_not_live": "College of the Desert's 28 (23 Active, 5 Approved) behind its robots hold; Monterey Peninsula 40936 (COBIx's note 4 on #4252); the records the loader itself leaves out keep their own hunt rows"
+}
