@@ -383,3 +383,71 @@ M10HY to WEXP.
 ## Moved from docs/INDEX.md Update history (S778 checkpoint)
 
 - 2026-12-03 (S771 SkyDibbler, Sam's session, full checkpoint): #4138 (migration PRs merge on COBIx's No blockers), #4139 (the `ready_for_review` trigger; it ends in `startup_failure`), #4141 (Butte outlines), #4142 (Generated subject titles), #4143 (noncredit mirror pairs, PR A), #4144 and #4106 merged; #4140 (job 6 saves) open; lanes `common-subjects-reference` (compacted to 19,160 B), `nc-learning-partners`, `commons`; lessons in `docs/ci_merge_lessons.md` and `docs/common_subject_code_tab_lessons.md`.
+
+
+## Moved from lanes/commons.md (S779 checkpoint)
+
+**OPEN #4313 (draft, S778; Sam, Dec 7, 7:16 AM PT, issue #4309):** his ruled jobs filed as `job_ruling` entries in
+`kb/reference/rulings_waiting.json`, an entry ends itself (`scripts/close_job_rulings.py`), one date style. **DECIDED
+(S778, pending the worker's show-me-first check):** programs item 4 (the 178 shared-page programs, his "keep", Dec 2
+7:23 AM PT) gets its own hunt row, so his list reads 9 jobs. **NEXT:** the hunt row lands on #4313, then its gates.
+**OPEN #4307 (S777, S778; cleared by COBIx, head `09bf08c8`): Gavilan's PDF outlines and a Citrus objectives
+reader.** **DECIDED (S778):** Gavilan loads as PDF rows under flag `pdf_outline_read`, confidence 90, after a
+loader-side cut at the content-table heading and the "Measure of assessment" trailer (the second reader's finding: 311
+items dropped, longest item 1,892 characters; the cut landed in `7ed140e6`). **Sam's ruling (Dec 7, 8:20 AM PT, relayed
+by COBIx on #4307):** Citrus SLOs on hold; its course data is the public CourseLeaf outlines, objectives only.
+**DECIDED (S778):** Citrus keeps the 12-page trial floor; the gate learns to count objectives for an objectives-only
+host in its own PR. **NEXT:** (1) after #4307 merges, a small PR writes `kb/course_outcomes/.load` with `host=gavilan`
+and `run=<date -u> S779 Gavilan College, read 47839879771`; expect 1,014 rows (545 SLO, 469 objective; 6,117 items);
+receipt and live SELECT. Undo: `select public.course_outcomes_delete_by_flag('pdf_outline_read', true)` (confirms
+1,014 ids), then `false`. (2) Citrus: the gate PR, a larger trial, then the load; fill `frees.n` on hunt row
+`hunt-courses-citrus-objectives-load` (recheck 2026-12-08). Also open: `hunt-courses-gavilan-pdf-outlines-skipped` (11
+common-course PDFs and SPAN 23), `hunt-courses-citrus-common-number-404s`.
+
+## Moved from lanes/common-subjects-reference.md (S779 checkpoint)
+
+**OPEN #4298 (WEXP cleanup B and C; Sam, Dec 7, 5:52 AM PT, holds kept; head `7a1f7257` after merging `main`):** B
+takes 20 codes (178 courses) off WEXP, C puts 9 of 10 (32 courses) on it. **DECIDED (S778):** the hidden exhibit-pick
+subject count is 58 (64, less ADDS, SHPB, UASY and HLMS picked by filings, less EOPS and APPL mapped since), counted
+from the module. **NEXT:** `test` on its head, COBIx's clear carried over; the Hancock WEEX hold's hunt row.
+**MERGED, nothing applied (#4300, `41195d14`):** A1 dry-runs 9 M-IDs and 11 courses (`kb/_wexp_remint.py`,
+`kb/wexp_remint_out/2026-12-07/`); A2 is `kb/migrations/2026-12-07_s777_wexp_a2_unmerge.sql`, not yet in `.apply`. S778
+held the re-mint (context near the WARN line). **NEXT, in one cron window (06:17, 09:17, 12:17 UTC), under the
+mandatory `docs/coursecontrolnumber_remint.md`:** `fresh_read.sql` through Supabase saved as `live.json`;
+`kb/_wexp_remint.py --apply --receipt kb/wexp_remint_out/2026-12-07/alias_map.json --fresh-read live.json`; the map
+into `kb/alias_chain.py` `ALIAS_MAPS` in the same commit; `_post_apply_chain.py`; `--rekey-skyview`;
+`supabase-rekey.yml`; the daily build. Then A2 through `.apply`; CRIM M10HY to WEXP; then A3 (49+1 course moves, then
+the pile mint; `hunt-subjects-wexp-a3-mint`, recheck 2026-12-14).
+
+## Moved from lanes/cer-procedures.md (S779 checkpoint)
+
+**MERGED, nothing loaded (#4304, `e27aa6f3`; Sam, Dec 7, 6:42 AM PT, *"yes, file both"*):** emergency prep (18) and sheet
+metal and plumbing (30), 48 primaries, no cross references, filing `emergency_smpl_2026-12-07`. Its load refuses until
+the dec7 receipt shows WEXP on UA Local 342; that title goes to WEXP (#4299), then PLMB (this filing), recorded as
+overwriting Sam's pick.
+**OPEN #4299 (Sam, Dec 7, 5:59 AM PT, "all yes on 25-row"; cleared by COBIx, head `7f65430a`):** 25 corrections, the
+59-row nosubj picks and 23 PLMB cross-reference rows in a new `cross_ref_subjects` field (governance map DR-07). `main`
+was merged in at `7f65430a` to clear a filing-list conflict with #4304. **Pitfall (S778):** when two cleared PRs add a
+choice to the same list, the second to merge conflicts; say so in the first one's Ready line.
+**NEXT:** (1) after #4299 merges, `exhibit-common-subjects-load.yml` `filing=dec7_2026-12-07` `mode=preview`, read it,
+then `mode=on`; receipt and one live SELECT; add the 59 picks to `kb/reference/nosubj_subject_rulings.json`; (2) then
+`filing=emergency_smpl_2026-12-07` preview (it settles the G1115, G1440, G2042 and G1346 mismatches), then on, receipt
+and live SELECT; (3) close the UA Local 342 and Iron Workers hunt rows at their Dec 9 recheck; (4) the seven held
+titles stay with Sam; `kb/reference/exhibits_production_2026-12-05/never_reflag_pairs.csv` is reference only.
+
+## Moved from lanes/commons.md (S779 checkpoint), the #4063 paragraph
+
+**LIVE (#4063 PR C1, `98e760a6`; #4064 PR C2, `87517d56`; S762): what Sam ruled shows, and every card reads done of total:** verbatim in [`roadmap_archive_8`](../../roadmap_archive_8.md), *Moved from lanes/commons.md (S763 checkpoint)*. **NEXT:** (1) Interconnectivity's headline, pill and the sign-in job read `kb/status/cdc_integrations.json` (still literals); (2) a "stays held" mark for the four courses the mint keeps held; (3) the Programs job metric still says "of 20,282" (the card says of 19,569); (4) a folded card's unit words (`.cmf-rest`); (5) held codes: Curate on the list, Connect on the card (one word if Sam wants Connect). (6) **LIVE (#4184, S774): the nightly exhibit subject fill writes** (`subject_fill` defaults on in `cer-procedures.yml`; Sam, 2026-12-04 7:30 AM PT, `d-subject-fill-nightly-on-sam-2026-12-04`); its state and the worklist batches: [`cer-procedures`](cer-procedures.md), *The exhibit subject fill*.
+
+## Moved from lanes/common-subjects-reference.md (S779 checkpoint), #4296
+
+**LIVE (#4296, S777): Sam's Citrus common-subject batch (Dec 7, 5:18 AM PT, relayed by the Subjects bot).** SOC to SOCI,
+CS to COMP, MTRK to DIES, ACCT to ACCT, UAS to UASY, and VNRS, LIBT, EOPS and MUSC; the GAME and ART title and side
+fixes. STEM stays WEXP; NC unmapped. EOPS left S776's `exhibit_pick_hidden` list. **HELD:** shells CCC000621386,
+CCC000621387 and CCC000634247 (`shell_title_no_convention`) wait on a shell-title convention for the volunteer and
+seminar kinds. **For Sam's sheet:** the report-only Nov 24 `_SUBJ_DISC` check found 601 standing
+rows whose filing diverges from the printed title (`f-nov24-subject-filings-diverge-from-printed-titles-s777`).
+
+## Moved from docs/INDEX.md Update history (S779 checkpoint)
+
+- 2026-12-04 (S772 SkyQuokka, Sam's session, full checkpoint): #4149 (fixes-main: a test's own fixture), #4151 (the Ready comment starts a COBIx sweep), #4154, #4150 (the three held Subjects codes live), #4147, #4148 and #4153 (noncredit chip PR B live, display run 47251765331), #4156, #4152 (ESL monthly pass), #4122, #4120, #4145; refreshed after #4158 (noncredit chip PR C live: the Adult Ed page's exam credit through the credit version of a course; Sam's Teachout ruling) with #4159 (approved COCI programs count) in flight; handoff `session_773_handoff.md`; lessons `ci_merge_lessons.md` *S772*.

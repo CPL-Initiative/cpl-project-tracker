@@ -860,3 +860,22 @@ What shipped: #4132 (`0c2240fa`): the doubt row and Courses card read Sam's ruli
   before any load PR; the COBIx merge workflow then took #4302, #4303, #4304, #4306 and #4300 without a session merge.
 - **Stop a re-mint at the WARN line.** S778 held the WEXP A1 apply: a re-mint must land in one cron window, and a
   session near its context limit cannot promise that.
+
+## S779 (SkyRosella, Sam's session, 2026-12-07): Gavilan loaded, WEXP A1 applied, a load turns main red
+
+- **A receipt commit by github-actions[bot] starts no `test`.** #4323's load wrote its receipt on the PR branch, and
+  no `test` run followed, so the PR could not clear. A real follow-up commit started it (branch_policy, S491); the
+  load itself runs on the push to `claude/**` (COBIx note 4). Gavilan then loaded: 1,014 rows (545 SLO, 469 objective),
+  13 skipped, all `pdf_outline_read` at confidence 90, confirmed by a live SELECT.
+- **A load that finishes a worklist turns `main` red when a test reads that worklist.** The exhibit common-subjects load
+  (`eab2f2d1`) emptied the no-subject list and #4307 moved Citrus and Gavilan into `cor_found`; three Commons tests
+  expected the sets to hold something. #4326 gives each a fixture. The seventh instance in
+  [`methodology-a-test-that-pins-a-generated-figure-fails-on-a-data-refresh`](kb-notes/methodology-a-test-that-pins-a-generated-figure-fails-on-a-data-refresh.md).
+- **A re-mint's rekey can succeed while the daily build loses its push.** WEXP A1 (#4320): `supabase-rekey`
+  47917075577 succeeded and no `kb_curation` row names an old id, but daily-dashboard 47917095210 failed on a double
+  rebase conflict (`kb/status/mid_readiness.json`, `outline_hunt.json`), so `kb/coci_inactive_cards.json` still lists
+  the nine ids. Re-dispatched as 47927444134; a re-mint is not done until the inactive file agrees.
+- **Resolve WEXP A1's map from the era before it.** The subj4 fold reused the strings BUSI M1091, BUSI M10QJ and FIRE
+  M1320, so the new map sits last in `ALIAS_MAPS` and a lookup that starts after it misreads them.
+- **A PDF cut belongs in its own module.** The outline cut moved to `kb/_course_outcomes_pdf_cut.py` so the build
+  graph's tree-walk lint reads it (#4307); `commons_cor_still_needed` accepts outlines that print none (Citrus).

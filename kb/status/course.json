@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 778,
-  "moniker": "SkyQuoll",
+  "session": 779,
+  "moniker": "SkyRosella",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_779_handoff.md",
+  "handoff": "docs/session_780_handoff.md",
   "calls": [
     {
       "title": "Confirm Kinesiology's 627 where the descriptions and TOP both agree?",
@@ -103,13 +103,25 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-07T17:07:54Z",
+  "written_at": "2026-12-07T22:03:16Z",
   "project": "course",
   "next_step": {
-    "title": "Load Gavilan's course outlines, then Citrus's objectives",
-    "text": "After 4307 merges, a small load PR writes Gavilan's 1,014 rows (545 SLO, 469 objective) under one flag, with a receipt and a live read. Citrus loads objectives only from its public outlines once the trial gate counts objectives."
+    "title": "Load Citrus's objectives once the trial gate counts them",
+    "text": "Gavilan is loaded. Citrus loads objectives only from its public outlines: a gate PR teaches the trial to count objectives for a host with no SLOs, then a larger trial, then the load with a receipt and a live read."
   },
   "changes": [
+    {
+      "at": "2026-12-07T22:03:00Z",
+      "text": "Gavilan College's course outlines are loaded (4323): 1,014 rows, 545 SLOs and 469 objectives, under one flag at confidence 90; 13 skipped courses wait on a hunt row, and a live read confirms the rows."
+    },
+    {
+      "at": "2026-12-07T22:03:00Z",
+      "text": "The outline cut moved to its own module so the build graph reads it, and the still-needed check accepts outlines that print none, as Citrus's do (4307)."
+    },
+    {
+      "at": "2026-12-07T22:03:00Z",
+      "text": "The load turned three Commons tests red because they read the live worklist; a fix gives each test its own fixture (4326, open)."
+    },
     {
       "at": "2026-12-07T17:07:34Z",
       "text": "Sam ruled Citrus SLOs on hold; its course data comes from the public outlines, objectives only (8:20 AM PT, relayed on 4307)."
@@ -129,10 +141,6 @@
     {
       "at": "2026-12-04T02:45:00Z",
       "text": "The noncredit chip's second part is live (4148, 4153): CPL Pathways names the credit version of a noncredit course, and the display run 47251765331 put it on 19,182 program statements."
-    },
-    {
-      "at": "2026-12-03T21:05:00Z",
-      "text": "S770: the doubt row and Courses card read Sam's rulings live (#4132); Butte outlines and SBCC's misfiled ART B38 on claude/butte-outlines, pushed"
     }
   ]
 }

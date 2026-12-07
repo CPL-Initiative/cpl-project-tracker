@@ -29,14 +29,14 @@ related:
 
 **The August 2026 drop is one college (S651, plan v2 Q3 on #3111, comment 6875161191; `august-2026-transcribed-drop-pierce-s651`).** Statewide transcribed units fell on Aug 6 and Aug 7, 2026 (102,591, 93,289, 76,262 in `live_metrics.json` at `484e3242`, `2eb8a5e2`, `9ca3d9af`). Los Angeles Pierce College alone accounts for it (about 27,700, 17,943, about 1,400 transcribed units; students 1,787 to 332; apprentice students 163 to 0; loss 26,555 against a statewide net of 26,330); Workforce and Other and Apprentice fell, Military held flat. Our code and API parameters did not change. **NEXT:** the MAP team or Pierce can say whether it was a re-upload, a deduplication or a correction.
 
-**OPEN #4311 (draft, S778; cleared by COBIx, head `8e0d94d1`; issue #4308): the dash student count counts every SAV
+**LIVE (#4311, `a8a9cab7`; migration applied by #4318, `395ca75f`; issue #4308): the dash student count counts every SAV
 student.** **DECIDED (Sam, Dec 7, 7:07 and 7:11 AM PT):** *"headline is MAP's 61,695; students are never filtered by
 applied or transcribed credit, any unit value (0 or null), or whether they have an exhibit. Those only limit unit totals
 by population."* `kb/_sync_map_dash_reports.py` drops the credit condition; the statewide row sums the feed's 116
 colleges and logs `other_entity_students`; `rebuild_map_college_credit_summary()` publishes students from
 `map_dash_student_totals_daily`, so the published count and the credit figures describe different groups. Migration
-`kb/migrations/2026-12-07_s778_dash_student_count.sql` (function body and revoke only, no rows) is not in `.apply`.
-**NEXT:** (1) after merge, point `kb/migrations/.apply` at it; counts read two nights after merge (statewide 61,695;
+`kb/migrations/2026-12-07_s778_dash_student_count.sql` (function body and revoke only, no rows) applied through `.apply` (#4318).
+**NEXT:** (1) counts read two nights after the merge (statewide 61,695;
 the first promotion still reads the old totals); (2) a small follow-up PR for COBIx's two optional notes: print
 "headline scoped to the feed: no" in `report_lines`, and log the colleges that fell back to `map_student_credit`;
 (3) `map-custom-report-load.yml` run 47843732366 (mode apply) waits on Sam's live-counts environment approval, which

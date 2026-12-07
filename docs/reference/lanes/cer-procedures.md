@@ -29,20 +29,16 @@ delta plan (#4234; `kb/cred_rename_out/2026-12-05-2/`); note 2, the common subje
 `exhibit-common-subjects-s776@bot`; receipts `kb/exhibit_subject_out/production/saved_2026-12-05T16-05-38Z.json` and
 `saved_2026-12-06T14-47-52Z.json`); note 3, CIP as a stored `cip_override` (#4229).
 **LIVE (#4263, #4269), the Dec 6 subject corrections (run 47723646383, 83 titles):** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S778 checkpoint)*.
+**Moved (S779):** the #4304 MERGED and #4299 OPEN lines as S778 left them: verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S779 checkpoint)*.
 **Moved (S778):** #4295's ASE entry paragraph (plan `ase-bundle-a6-t6-l3-2026-12-07`, the `overrules` field, apply run 47837175470) and the #4299 OPEN line as S777 left it: verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S778 checkpoint)*.
-**MERGED, nothing loaded (#4304, `e27aa6f3`; Sam, Dec 7, 6:42 AM PT, *"yes, file both"*):** emergency prep (18) and sheet
-metal and plumbing (30), 48 primaries, no cross references, filing `emergency_smpl_2026-12-07`. Its load refuses until
-the dec7 receipt shows WEXP on UA Local 342; that title goes to WEXP (#4299), then PLMB (this filing), recorded as
-overwriting Sam's pick.
-**OPEN #4299 (Sam, Dec 7, 5:59 AM PT, "all yes on 25-row"; cleared by COBIx, head `7f65430a`):** 25 corrections, the
-59-row nosubj picks and 23 PLMB cross-reference rows in a new `cross_ref_subjects` field (governance map DR-07). `main`
-was merged in at `7f65430a` to clear a filing-list conflict with #4304. **Pitfall (S778):** when two cleared PRs add a
-choice to the same list, the second to merge conflicts; say so in the first one's Ready line.
-**NEXT:** (1) after #4299 merges, `exhibit-common-subjects-load.yml` `filing=dec7_2026-12-07` `mode=preview`, read it,
-then `mode=on`; receipt and one live SELECT; add the 59 picks to `kb/reference/nosubj_subject_rulings.json`; (2) then
-`filing=emergency_smpl_2026-12-07` preview (it settles the G1115, G1440, G2042 and G1346 mismatches), then on, receipt
-and live SELECT; (3) close the UA Local 342 and Iron Workers hunt rows at their Dec 9 recheck; (4) the seven held
-titles stay with Sam; `kb/reference/exhibits_production_2026-12-05/never_reflag_pairs.csv` is reference only.
+**LOADED (#4299, `148fc0a6`; #4304, `e27aa6f3`; S779):** the dec7 filing (25 corrections, 59 nosubj picks, 23 PLMB
+cross-reference rows in `cross_ref_subjects`) loaded at 20:20Z (run 47909477406); `emergency_smpl_2026-12-07` at 20:58Z
+(run 47916692926), and a live SELECT finds 92 rows for `exhibit-subject-emsmpl-s777@bot` (92 expected). That load
+emptied the no-subject worklist, which turned three tests red (#4326, [`commons`](commons.md)). **NEXT:** (1) add the
+59 nosubj picks to `kb/reference/nosubj_subject_rulings.json`; (2) a hunt row for the G1346 skip (Sam's target FIRE, the
+filing expected BIOL, the Catalog reads ENVS), after #4313 merges; (3) close the UA Local 342 and Iron Workers hunt
+rows at their Dec 9 recheck; (4) the seven held titles stay with Sam;
+`kb/reference/exhibits_production_2026-12-05/never_reflag_pairs.csv` is reference only.
 
 **The Credentials area cleanup (S766):** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S776 checkpoint)*.
 

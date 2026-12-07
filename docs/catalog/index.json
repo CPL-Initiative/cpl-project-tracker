@@ -5202,7 +5202,7 @@
      ],
      "title": "A test that pins a figure from a regenerated artifact fails on a data refresh, not on a defect",
      "type": "methodology",
-     "updated": "2026-12-04"
+     "updated": "2026-12-07"
     },
     {
      "created": "2026-08-07",
@@ -17931,8 +17931,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 728,
+   "count": 729,
    "docs": [
+    {
+     "created": "2026-12-07",
+     "governs": [],
+     "n": 780,
+     "path": "docs/session_780_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 780 handoff (from S779 SkyRosella, 2026-12-07: Gavilan loaded, WEXP A1 applied, main red on a test fixture; #4326 then #4313)",
+     "type": null,
+     "updated": "2026-12-07"
+    },
     {
      "created": "2026-12-07",
      "governs": [],
@@ -29897,5 +29911,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1642
+ "total": 1643
 }
