@@ -76,18 +76,26 @@
    "code": "ART",
    "heading": "Art",
    "heading_printed": "Art",
-   "rule": "coci",
+   "rule": "index",
    "codes": [
     "ART"
    ],
    "candidate": null,
-   "address": "kb/reference/coci_course_list.xlsx",
-   "where": "coci",
-   "method": "suggested by COBI from the hint: Art",
-   "found_on": "2026-11-27",
-   "found_by": "COBI",
-   "run": "csv kb/subject_title_hunt/20261127_local_subject_titles_batch5_cobi.csv",
-   "confidence": 98
+   "address": "https://catalog.citruscollege.edu/course-descriptions/",
+   "where": "person",
+   "method": "Sam ruling 2026-12-07 5:18 AM PT, Citrus batch: the index prints Art (ART/ARTH)",
+   "found_on": "2026-12-07",
+   "found_by": "Sam Lee",
+   "run": "csv kb/subject_title_hunt/20261207_local_subject_titles_sam_citrus.csv",
+   "confidence": 100,
+   "replaced": {
+    "heading": "Art",
+    "heading_printed": "Art",
+    "rule": "coci",
+    "address": "kb/reference/coci_course_list.xlsx",
+    "found_by": "COBI",
+    "found_on": "2026-11-27"
+   }
   },
   {
    "code": "ARTH",
@@ -604,20 +612,28 @@
   },
   {
    "code": "GAME",
-   "heading": "Game Design",
-   "heading_printed": "Game Design",
-   "rule": "coci",
+   "heading": "Game",
+   "heading_printed": "Game",
+   "rule": "index",
    "codes": [
     "GAME"
    ],
    "candidate": null,
-   "address": "kb/reference/coci_course_list.xlsx",
-   "where": "coci",
-   "method": "suggested by COBI from the hint: Game Design",
-   "found_on": "2026-11-27",
-   "found_by": "COBI",
-   "run": "csv kb/subject_title_hunt/20261127_local_subject_titles_batch5_cobi.csv",
-   "confidence": 95
+   "address": "https://catalog.citruscollege.edu/course-descriptions/",
+   "where": "person",
+   "method": "Sam ruling 2026-12-07 5:18 AM PT, Citrus batch: the index prints Game (not Game Design)",
+   "found_on": "2026-12-07",
+   "found_by": "Sam Lee",
+   "run": "csv kb/subject_title_hunt/20261207_local_subject_titles_sam_citrus.csv",
+   "confidence": 100,
+   "replaced": {
+    "heading": "Game Design",
+    "heading_printed": "Game Design",
+    "rule": "coci",
+    "address": "kb/reference/coci_course_list.xlsx",
+    "found_by": "COBI",
+    "found_on": "2026-11-27"
+   }
   },
   {
    "code": "GEOG",
