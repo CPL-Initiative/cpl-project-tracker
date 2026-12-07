@@ -378743,8 +378743,8 @@ window.CPL_STATEWIDE = {
       "exhibit_ids": [
         "MAPCXI-ACAO-1-001"
       ],
-      "title": "ASE Bundle — A6 or T6 + L3",
-      "unified_title": "ASE Bundle — A6 or T6 + L3",
+      "title": "ASE Bundle: A6 or T6 + L3",
+      "unified_title": "ASE Bundle: A6 or T6 + L3",
       "is_classified": true,
       "issuing_agency": "National Institute for Automotive Service Excellence (ASE)",
       "training_agency": "",
@@ -378986,8 +378986,8 @@ window.CPL_STATEWIDE = {
       "exhibit_ids": [
         "MAPICI-ACAO-1-001"
       ],
-      "title": "ASE Bundle — A6 or T6 + L3",
-      "unified_title": "ASE Bundle — A6 or T6 + L3",
+      "title": "ASE Bundle: A6 or T6 + L3",
+      "unified_title": "ASE Bundle: A6 or T6 + L3",
       "is_classified": true,
       "issuing_agency": "National Institute for Automotive Service Excellence (ASE)",
       "training_agency": "",
@@ -449041,7 +449041,7 @@ window.CPL_STATEWIDE = {
       }
     ]
   },
-  "generated_at": "2026-12-07T06:16:44",
+  "generated_at": "2026-12-07T14:17:51",
   "total_credit_recs": 17796,
   "cip_sectors": {
     "01": "Agricultural/Animal/Plant/Veterinary Science and Related Fields",

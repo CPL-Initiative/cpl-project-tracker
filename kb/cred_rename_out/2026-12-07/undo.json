@@ -1,0 +1,69 @@
+{
+  "groups": {
+    "ASE Bundle: A6 or T6 + L3": [
+      "ASE Bundle — A6 or T6 + L3"
+    ]
+  },
+  "_about": "Every value kb/_cred_rename_apply.py changed in this apply, before and after. kb/_cred_rename_undo.py reverses it. A key absent before (a rename's new title) or after (a folded or renamed-away title) is null.",
+  "_applied_at": "2026-12-07T14:13:20Z",
+  "credentials": {
+    "ASE Bundle — A6 or T6 + L3": {
+      "before": [
+        {
+          "issuing_agency": "National Institute for Automotive Service Excellence (ASE)",
+          "training_agency": null,
+          "confidence_issuer": 0.95,
+          "confidence_trainer": 0.9,
+          "classified_at": "2026-05-20",
+          "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "_notes": "Alternative ASE bundle including L3 hybrid/electric specialist.",
+          "family": "ASE Certificate Bundles"
+        }
+      ],
+      "after": null
+    },
+    "ASE Bundle: A6 or T6 + L3": {
+      "before": null,
+      "after": [
+        {
+          "issuing_agency": "National Institute for Automotive Service Excellence (ASE)",
+          "training_agency": null,
+          "confidence_issuer": 0.95,
+          "confidence_trainer": 0.9,
+          "classified_at": "2026-05-20",
+          "classified_by": "claude-opus-4-7 (Phase 3 batch classify)",
+          "reviewed_at": null,
+          "reviewed_by": null,
+          "_notes": "Alternative ASE bundle including L3 hybrid/electric specialist.",
+          "family": "ASE Certificate Bundles"
+        }
+      ]
+    }
+  },
+  "unified_titles": {
+    "ASE Certifications: A6 or T6, L3 + Residency Units": {
+      "before": "ASE Bundle — A6 or T6 + L3",
+      "after": "ASE Bundle: A6 or T6 + L3"
+    }
+  },
+  "unified_titles_left_map_from": {},
+  "articulations": [
+    {
+      "course_id": "AUTO M10IS",
+      "exhibit_id": "MAPCXI-ACAO-1-001",
+      "exhibit_title": "ASE Certifications: A6 or T6, L3 + Residency Units",
+      "before": "ASE Bundle — A6 or T6 + L3",
+      "after": "ASE Bundle: A6 or T6 + L3"
+    },
+    {
+      "course_id": "AUTO M10IS",
+      "exhibit_id": "MAPICI-ACAO-1-001",
+      "exhibit_title": "ASE Certifications: A6 or T6, L3 + Residency Units",
+      "before": "ASE Bundle — A6 or T6 + L3",
+      "after": "ASE Bundle: A6 or T6 + L3"
+    }
+  ],
+  "fold_id": "2026-12-07@2026-12-07T14:13:20Z"
+}

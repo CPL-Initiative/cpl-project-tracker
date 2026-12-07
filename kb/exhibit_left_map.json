@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "built_from": {
-  "audit": "2026-12-07T06:24:34+00:00",
+  "audit": "2026-12-07T14:37:13+00:00",
   "unified_titles": 6336
  },
  "rule": {
@@ -11055,7 +11055,7 @@
    "type": "Credit By Exam and Industry Certification (mixed)",
    "group": "mixed"
   },
-  "ASE Bundle — A6 or T6 + L3": {
+  "ASE Bundle: A6 or T6 + L3": {
    "type": "Credit By Exam and Industry Certification (mixed)",
    "group": "mixed"
   },

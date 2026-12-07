@@ -472,6 +472,7 @@
     "ccr_skyview_fold_read.test.js": 8,
     "foldlook_rulings.test.js": 18,
     "priority_items.test.js": 39,
+    "priority_job_rulings.test.js": 15,
     "commons_subjects_mq.test.js": 60,
     "commons_subjects_generated.test.js": 10,
     "commons_catalog_coverage.test.js": 17,

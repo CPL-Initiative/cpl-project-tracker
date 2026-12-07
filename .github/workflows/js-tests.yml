@@ -659,6 +659,11 @@ jobs:
       - name: COBI common-subject picks (kb/subject_decisions.py)
         if: matrix.shard == 5
         run: python3 tests/subject_common_picks_test.py
+      # Sam's Citrus College common-subject batch (S777; 2026-12-07): nine codes to his commons, MUSE and MUSP stay MUSI,
+      # STEM stays WEXP, NC unmapped, GAME titled Game, GAME and ART printed by the catalog, a college save still wins.
+      - name: Citrus common subjects (Sam, 2026-12-07)
+        if: matrix.shard == 5
+        run: python3 tests/citrus_subjects_sam_2026_12_07_test.py
       # The Subjects bot's common-subject audit (S776; Sam, 2026-12-06): five code swaps, TRVL held for the re-mint
       # playbook, no pick on a retired code, every exhibit row's code still in the table, the MQ names, CCSF PHTC.
       - name: Common subjects audit (kb/_apply_csr_subjects_audit_s776.py)

@@ -1,0 +1,14 @@
+{
+  "_what": "Made-up job_ruling samples for tests/priority_job_rulings.test.js (S777). None is a real ruling of Sam's: the words, dates and pull request numbers are invented. The test fills <top> with the page's current top lever key and adds the program round it names to program-requirements.json.",
+  "round": { "key": "sample-round", "items": ["pin-a", "pin-b"] },
+  "topfix": {
+    "job": "topfix", "item_key": "JOB:topfix|<top>", "field": "job_ruling", "date": "2026-12-05", "who": "Sam",
+    "words": "Sample: go on the free reader fix.", "source": "https://example.org/sample", "applies_in": "#9001"
+  },
+  "programs": [
+    { "job": "programs", "item_key": "JOB:programs|sample-round|pin-a", "field": "job_ruling", "date": "2026-12-04", "who": "Sam",
+      "words": "Sample: take pin a.", "source": "https://example.org/sample", "applies_in": "#9002" },
+    { "job": "programs", "item_key": "JOB:programs|sample-round|pin-b", "field": "job_ruling", "date": "2026-12-04", "who": "Sam",
+      "words": "Sample: take pin b.", "source": "https://example.org/sample", "applies_in": "#9003" }
+  ]
+}
