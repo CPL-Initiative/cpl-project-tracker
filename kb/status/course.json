@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 772,
-  "moniker": "SkyQuokka",
+  "session": 777,
+  "moniker": "SkyNumbat",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_773_handoff.md",
+  "handoff": "docs/session_778_handoff.md",
   "calls": [
     {
       "title": "Confirm Kinesiology's 627 where the descriptions and TOP both agree?",
@@ -103,13 +103,17 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-04T03:47:34Z",
+  "written_at": "2026-12-07T14:38:48Z",
   "project": "course",
   "next_step": {
-    "title": "Count approved noncredit programs on the Adult Ed page",
-    "text": "The pending change counts noncredit programs the state lists as Approved as well as Active, so 311 of 419 page rows find their program; it lands after the reviewer clears it, then the vault copy of the page takes its wording, then a small wording fix for title-only pairs."
+    "title": "Load Gavilan's outlines, then read Citrus",
+    "text": "Gavilan's full outline read (run 47839879771) was running at the checkpoint: file it, dry run, load, and record a receipt with a live read. Then Citrus: a trial of 12 pages, a recall file with objectives checked by eye, the full read and the objectives load. Both colleges then leave group H of outlines still needed."
   },
   "changes": [
+    {
+      "at": "2026-12-07T14:30:00Z",
+      "text": "Gavilan's outlines are PDFs: the reader now parses them, and the runner installs pypdf. The recall check passes 11 of 12 against trial 47837112086; the one miss is an unnumbered first SLO, left alone so the check holds. Citrus has its catalog route, objectives only. Sam asked for both colleges on Dec 7."
+    },
     {
       "at": "2026-12-04T03:20:00Z",
       "text": "The noncredit chip's third part is live (4158): the Adult Ed page lists exam credit through the credit version of a course on each college's noncredit programs; Sam ruled that courses listed as Teachout Only still count, so Cabrillo reads 39 of 81."

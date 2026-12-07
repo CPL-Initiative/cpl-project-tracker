@@ -1285,3 +1285,17 @@ Verbatim from `docs/reference/lanes/cer-procedures.md`, compacted under the lane
 - **The migration runner's write-back guard (#4205):** a backup whose UPDATE rows all stand unchanged after the write
   rolls the file back (`scripts/supabase_migrate.py`; `tests/supabase_migrate_test.py`); the
   `data_write_rollback` follow-up is marked done.
+
+## S777 (SkyNumbat, Sam's session, 2026-12-07): a plan that overrules a save; family checks after a ruled title lands
+
+- **A later ruling overrules an earlier save by naming it.** Sam's Dec 4 title for the ASE bundle collided with his own
+  Nov 17 saved override. Plan `ase-bundle-a6-t6-l3-2026-12-07` (#4295) carries an `overrules` field naming the one
+  stored value it replaces, and `kb/ruled_renames.py` honors it on that exact value only, so no other save can be
+  run over. Supersession is now global across plans: an earlier plan's entry whose old title a later plan names reports
+  done. Apply run 47837175470: 5 applied, 0 held, 677 done.
+- **A title a ruled plan landed on is ruled.** After the apply, `tests/credential_family_test.py` read the new title
+  as an unruled family member and went red (lints(6)); #4301 counts a landed ruled title as ruled. A generated file the
+  apply changes (`credential_reference_data.js`) stays red in `credential_catalog_issuer_key_test` until the dashboard
+  run rebuilds it: dispatch it in the same sitting as the apply.
+- **The runner reads only "N/M checks passed" counts.** #4299's test printed its count in another shape and the
+  runner read it as nothing; head 427ea4c0 prints the shape the runner parses.

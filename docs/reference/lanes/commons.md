@@ -46,25 +46,23 @@ on every item, milestones and parts, a run log. The list as it stood: [`docs/roa
 
 **Moved (S774):** S769's Collect-keeps-its-cards paragraph (#4126; `r-sbbar-views-sam-2026-12-03`, guard `tests/commons_collect_view.test.js`), "Sam acted on this" from durable records (#4123, #4124) and S771's Butte outlines and misfiled SBCC rows (#4141): verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/commons.md (S774 checkpoint)*. **NEXT (Butte):** the report-ID probe and objectives load through `kb/course_outline_index/.run` (the sandbox cannot reach butte.curriqunet.com).
 
-**LIVE (S776, Sam's seven Commons items, Dec 6):** #4272 rebuilds every status file daily (item 1; the Exhibits `git
-add` lists nine literal paths so `tests/pages_allowlist.test.js` check F can read them); #4278 a Refresh button re-reads
-live figures and lets a reviewer rebuild through the cpl-proxy Worker `/trigger` (item 2); #4273 every card opens
-collapsed, its state under `cplCommons.cardFold.v2.<scope>.<key>` (item 3); #4270 cor shows Sam's rulings in its
-metric; #4275 nosubj, #4276 foldretire and #4277 foldlook read his rulings (items 5 to 7). The dash: #4271 (fix 2b stores
-Credit Distribution and Student Aggregated Values), #4274 (rollback SQL `kb/supabase_map_dash_reports_daily_rollback.sql`,
-the `student_key` join warning, the surface-map line).
-**LIVE (#4280, merged 01:46Z Dec 7): a job leaves Sam's Priority List when nothing awaits him.** With X (awaiting his
-ruling) and Z (he'll ask) both 0, the job moves to a collapsed "COBI is working on" section (a button with
-`aria-expanded` and `aria-controls`, 44px; state `cplCommons.cardFold.v2.priority.cobiWorking`) and returns when X or Z
-is above 0. "job N of M" counts his jobs only; COBI rows carry a sweep note; addresses are `#commons/jobs/<key>`, an old
-numeric hash resolving against his list; the own-pillar mark reads "Collect: COBI is working on it"; cor moved 14 to 13.
-Clarity's addendum shaped it (the lead line, the empty states "Nothing waits on you." and "...COBI is working on 1 job,
-listed below.", dates as "Dec 9, 2026") and checked the 1440 and 390 screenshots. **DECIDED (Sam, Dec 6 5:51 PM PT):**
-the link-blue Prompt Bot button on COBI rows stays (COBIx suggested a quieter one).
-**LIVE (#4281, 02:29Z):** one helper draws "Live read failed; showing the last nightly build." under each live overlay;
-the foldretire and foldlook ruled lists show 3 and "and N more"; the rollback SQL's header says the `map_data_loads`
-audit rows stay on purpose; hunt row `hunt-commons-refresh-worker-deploy` closed (COBIx redeployed cpl-proxy 4:31 PM PT
-Dec 6 from main 9aa83157, Cloudflare version c2998faf; `/trigger/status` signed out now answers 403, was 405).
+**Moved (S777):** S776's seven Commons items (#4270 to #4278), #4280 (a job leaves Sam's Priority List when nothing awaits him; `cplCommons.cardFold.v2.priority.cobiWorking`; **DECIDED** the link-blue Prompt Bot button stays, Sam, Dec 6 5:51 PM PT) and #4281 (the live-read-failed line): verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/commons.md (S777 checkpoint)*.
+**LIVE (#4297, S777): a ruled job waits on its PR, off Sam's list.** A job with a `job_ruling` entry in
+`kb/reference/rulings_waiting.json` leaves Sam's Priority List while its work waits on a PR; the lightning prompt names
+the job key; topfix's free-lever text is fixed. The programs round field in `kb/status/program-requirements.json` is
+unfilled, so programs stays on his list (his Dec 2 rulings, to hand over). **NEXT (COBIx, non-blocking):**
+a `job_ruling` entry has no end: its load PR deletes it, or the list shows "#NNNN merged".
+**IN PROGRESS (S777, branch `claude/s777-gavilan-citrus-cor`, no PR yet; Sam, Dec 7, 4:54 AM PT: *"go at citrus and
+gavilan"*): two colleges out of COR still needed.** Gavilan: PDF index `kb/course_outline_index/index_47832682455.json`
+(558 of 610 wanted courses); `kb/_course_outcomes_read.py` reads PDFs (`PDF_HOSTS`, `pdf_parse`, an inline SPO
+fallback), and `course-outcomes-read.yml` installs pypdf. `kb/course_outcomes/gavilan_recall.json` passes 11 of 12
+against trial 47837112086; the miss, CMUN 10's unnumbered first SLO, stays so the gate holds (a
+parser fix needs a new trial and recount). Full read 47839879771 (4 parts) was running. Citrus: route
+in `kb/cor_routes.json` (CourseLeaf `catalog.citruscollege.edu/course-outlines/{CODE}/`, objectives only);
+`kb/_cor_still_needed.py` moves a curated college with `prints_none` to K. **NEXT:** (1) Gavilan: file the read, dry
+run, `.load host=gavilan`, receipt and live SELECT; (2) Citrus: trial (`.run catalog=citrus trial=12`),
+`citrus_recall.json` (each page slo 0, objectives by eye), full read, objectives load; (3) open the draft PR. Both leave
+group H on the next Commons data build; the `proposed_registry` outline links apply under Rule 10.
 **NEXT (COBIx's two non-blocking notes on #4281, with the next Commons change):** (1) in `liveReads` the crLive success
 handler clears `M.crLiveError` but redraws the cr card only when F is truthy, so a failed read followed by a null read
 leaves the line until the next redraw: call `redrawCards(M,["cr"])` when an error had been set; (2) `sig()` pushes
