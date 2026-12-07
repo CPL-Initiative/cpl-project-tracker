@@ -252,9 +252,12 @@ live_ruled = rel.ruled_renames.pending(rel.ruled_renames.load(), json.load(open(
 # scoped to the slash plan, deferred it). Person-settled wins; the builder never proposes over a saved override.
 live_ov = json.load(open(os.path.join(ROOT, "kb", "credential_review_overlay.json"), encoding="utf-8")).get("overrides") or {}
 live_saved = {t for t, e in live_ov.items() if (e or {}).get("unified_title_override") == test_mix.family_title(FAM, t)}
+# A title a ruled plan already landed on is ruled too: Sam named "ASE Bundle: A6 or T6 + L3" on 2026-12-04 over the family
+# form, and the 2026-12-07 apply (plan ase-bundle-a6-t6-l3-2026-12-07) put it in the committed data (S777).
+live_landed = {e["new"] for p in rel.ruled_renames.load() for e in p["entries"]}
 unplaced = [t for t, m in live_members.items() if m["family"] == FAM and m["member_kind"] == "bundle"
             and test_mix.family_title(FAM, t) != t and t not in live_rows and t not in live_exc and t not in live_ruled
-            and t not in live_saved]
+            and t not in live_saved and t not in live_landed]
 check("in the committed data every bundle member is in the family form, proposed in it, on the exception list, or ruled",
       not unplaced and len(live_members) >= 20)
 check("in the committed data no held title is a member, proposed, or an exception",
