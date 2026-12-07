@@ -1304,6 +1304,17 @@ PDF_PAGE_HEAD = re.compile(r"^\s*\d{1,2}/\d{1,2}/\d{4}\s+\d{1,3}\s*$")
 PDF_CONTINUED = re.compile(r"^\s*[A-Z][A-Z /&-]+\(CONTINUED\)\s*:?\s*$")
 PDF_HEAD = re.compile(r"^\s*([A-Z][A-Z /&'()-]{2,60}[A-Z)])\s*:\s*(.*)$")
 PDF_HOURS = re.compile(r"^\s*\d+(?:\.\d+)?\s+HOURS?\s*$", re.I)
+# The content table's heading, printed with commas and no colon ("CONTENT, STUDENT PERFORMANCE OBJECTIVES, OUT-OF-CLASS
+# ASSIGNMENTS"), so PDF_HEAD never matched it and the section before it ran on through the whole table (the second
+# reader on #4307: BOT 100, DM 107, POLS 1 in trial 47837112086; JLE 144's last SLO 14,761 characters in full read
+# 47839879771). It ends the section before it, as any heading does.
+PDF_CONTENT_HEAD = re.compile(r"^\s*CONTENT,\s*STUDENT PERFORMANCE OBJECTIVES\b")
+# Where a list ends: the content table's heading ends the item it falls in and every item after it (the table's own
+# numbered units read on as more items: JLE 144 filed 10 SLOs, 5 of them content); the assessment trailer an SLO prints
+# under itself ("Measure of assessment: ... Year assessed, or planned year of assessment: 2016", ART 10A) ends that
+# item alone. pdf_items_cut is the one cut, in pdf_parse and in the loader for rows filed before it (S778).
+PDF_TABLE_CUT = re.compile(r"\s*CONTENT,\s*STUDENT PERFORMANCE OBJECTIVES\b")
+PDF_TRAILER_CUT = re.compile(r"\s*Measure of assessment\s*:")
 PDF_ITEM = re.compile(r"^\s*(\d{1,2})[.)]\s+(?=\S)")
 PDF_SLO = "STUDENT LEARNING OUTCOMES"
 PDF_OBJ = "COURSE OBJECTIVES"
@@ -1331,6 +1342,9 @@ def pdf_sections(pages: list[str]) -> list[tuple[str, list[str]]]:
             if PDF_HOURS.match(line):
                 out.append(("HOURS", []))
                 continue
+            if PDF_CONTENT_HEAD.match(line):
+                out.append(("CONTENT", []))
+                continue
             m = PDF_HEAD.match(line)
             if m:
                 out.append((re.sub(r"\s+", " ", m.group(1)).strip(), [m.group(2)] if m.group(2).strip() else []))
@@ -1342,6 +1356,22 @@ def pdf_sections(pages: list[str]) -> list[tuple[str, list[str]]]:
 def _pdf_join(a: str, b: str) -> str:
     # A word broken at a hyphen at the line's end keeps the hyphen and no space (Double-declining-balance).
     return a + b if a.endswith("-") and a[-2:-1].isalpha() else a + " " + b
+
+
+def pdf_items_cut(items: list[str]) -> list[str]:
+    """The items before the content table's heading (PDF_TABLE_CUT), the one it falls in cut there, and each item cut
+    at its assessment trailer (PDF_TRAILER_CUT); an item left empty is dropped."""
+    out = []
+    for item in items or []:
+        table = PDF_TABLE_CUT.search(item)
+        text = item[:table.start()] if table else item
+        trailer = PDF_TRAILER_CUT.search(text)
+        text = (text[:trailer.start()] if trailer else text).strip()
+        if text:
+            out.append(text)
+        if table:
+            break
+    return out
 
 
 def pdf_items(lines: list[str]) -> tuple[str | None, list[str]]:
@@ -1408,7 +1438,8 @@ def pdf_parse(pages: list[str]) -> dict:
         if not [x for x in objectives if x]:
             objectives = pdf_inline_spo(pages)
             obj_heading = "Student Performance Objectives" if objectives else None
-    objectives = [x for x in objectives if x]
+    outcomes = pdf_items_cut(outcomes)
+    objectives = pdf_items_cut(objectives)
     shape = "list" if len(outcomes) > 1 else ("paragraph" if outcomes else "none")
     return {"shape": shape, "heading": "Student Learning Outcomes" if slo else None, "lead": lead,
             "outcomes": outcomes, "maps_to": None, "parsed_from": "pdf",
@@ -1450,8 +1481,8 @@ def pdf_read_courses(reader, todo: list[dict], rows: list[dict], after=None) -> 
     return rows
 
 
-PDF_PARTS = ("pdf_host", "pdf_sections", "_pdf_join", "pdf_items", "pdf_inline_spo", "pdf_parse", "pdf_read_one", "pdf_read_courses")
-PDF_PATTERNS = ("PDF_PAGE_HEAD", "PDF_CONTINUED", "PDF_HEAD", "PDF_HOURS", "PDF_ITEM", "PDF_SPO_INLINE",
+PDF_PARTS = ("pdf_host", "pdf_sections", "_pdf_join", "pdf_items_cut", "pdf_items", "pdf_inline_spo", "pdf_parse", "pdf_read_one", "pdf_read_courses")
+PDF_PATTERNS = ("PDF_PAGE_HEAD", "PDF_CONTINUED", "PDF_HEAD", "PDF_CONTENT_HEAD", "PDF_TABLE_CUT", "PDF_TRAILER_CUT", "PDF_HOURS", "PDF_ITEM", "PDF_SPO_INLINE",
                 "PDF_SPO_STOP", "LEAD", "LEAD_ENDS")
 
 
@@ -1629,6 +1660,16 @@ def retry_alternates(reader, course: dict, rows: list[dict]) -> bool:
     return True
 
 
+def settle_row(rows: list[dict], row: dict) -> str:
+    """The row just filed (rows[-1]) with its host's own objectives end (OBJ_END_BY_HOST) applied, and the page text
+    the read handed over under _text (pdf_read_courses passes it beside the filed row, which drops it). The text comes
+    from the handed row, never the filed one: the second reader on #4307 found a trial's PDF page file written empty
+    because rows[-1] had lost _text. Apart from the parser parts, so no fingerprint moves."""
+    text = row.get("_text") or ""
+    rows[-1] = host_objectives_end(rows[-1])
+    return text
+
+
 def spread(items: list, n: int) -> list:
     """n items spread across the list (one per subject where it can)."""
     if n >= len(items):
@@ -1657,6 +1698,8 @@ def reparse(folder: str) -> int:
     read them."""
     path = os.path.join(folder, "read.json")
     d = json.load(open(path))
+    if pdf_host(d.get("host")):
+        return reparse_pdf(path, folder, d)
     for i, row in enumerate(d["rows"]):
         stem = page_stem(row)
         page_html = gzip.open(os.path.join(folder, stem + ".html.gz"), "rt").read()
@@ -1669,6 +1712,32 @@ def reparse(folder: str) -> int:
     d["reparsed_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     d["reparsed_note"] = ("The filed pages parsed again by parse_page, the read's own parser at the time of the "
                           "reparse (S374: RCCD's objectives read as SLOs; S376: SDCCD's groups by college).")
+    with open(path, "w") as f:
+        json.dump(d, f, indent=1, ensure_ascii=False)
+    print(json.dumps(d["summary"], indent=1))
+    return 0
+
+
+def reparse_pdf(path: str, folder: str, d: dict) -> int:
+    """A PDF_HOSTS trial's rows parsed again by pdf_parse from the text each PDF filed (<stem>.txt is the whole of
+    pdf_parse's input: the pages joined by newlines, and the parse reads them line by line), and the file stamped with
+    the current parser's fingerprint, so its by-eye count can name the parser that filed it (S778, the second reader's
+    content-table finding on #4307). A row whose text is not filed stays as read and the stamp is refused."""
+    for row in d["rows"]:
+        if row.get("status") == 200 and not os.path.exists(os.path.join(folder, page_stem(row) + ".txt")):
+            print("%s: no page text filed; the trial is left as read" % row.get("code"))
+            return 1
+    for i, row in enumerate(d["rows"]):
+        if row.get("status") != 200:
+            continue
+        text = open(os.path.join(folder, page_stem(row) + ".txt")).read()
+        row.update(pdf_parse([text]) if text.strip() else {})
+        d["rows"][i] = host_objectives_end(row)
+    d["summary"] = summarize(d["rows"])
+    d["parser_fingerprint"] = parser_fingerprint(d.get("host"))
+    d["reparsed_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    d["reparsed_note"] = ("The filed PDF text parsed again by pdf_parse, the read's own parser at the time of the "
+                          "reparse, and stamped with its fingerprint (S778: the content table's heading ends a list).")
     with open(path, "w") as f:
         json.dump(d, f, indent=1, ensure_ascii=False)
     print(json.dumps(d["summary"], indent=1))
@@ -1759,12 +1828,11 @@ def main(argv=None) -> int:
         def after(n, course, row):
             if retry_alternates(reader, course, rows):
                 course = {**course, "report": rows[-1]["report"]}
-            # A host's own objectives end (OBJ_END_BY_HOST), on the row as filed; the log line above shows the parse.
-            rows[-1] = row = host_objectives_end(rows[-1])
+            page_text = settle_row(rows, row)
             if a.trial and pdf_host(course["report"]):
                 # The PDF's text, for a count by eye apart from the parser (a trial's page file).
                 with open(os.path.join(out_dir, page_stem(course) + ".txt"), "w") as f:
-                    f.write(row.get("_text") or "")
+                    f.write(page_text)
             elif a.trial:
                 file_trial_page(reader, out_dir, course)
                 if outcomes_only(course["report"]):

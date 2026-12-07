@@ -144,9 +144,11 @@ def _():
         code, text = run(drops, "w0", root, "--counts", out)
         assert code == 0, text
         md = open(out).read()
-        assert ("| Alpha College (`alpha_college`) | all | objective 2, slo 1 | 0 | no SLOs printed (shape none): 1; "
+        assert ("| Alpha College (`alpha_college`) | all | objective 2, slo 1 | 0 | the outline answered 200 and the reader parsed "
+                "no SLO (shape none); its 1 objective(s) load as their own row: 1; "
                 "the outline prints no SLOs and no objectives: 1 | 2 / 0 / 1 | 1 of 1 (100%) | no_code_match 1, missing_slos 1 |") in md, md
-        assert ("| Columbia College (`columbia`) | objective | objective 1 | 0 | no SLOs printed (shape none): 1 | "
+        assert ("| Columbia College (`columbia`) | objective | objective 1 | 0 | the outline answered 200 and the reader "
+                "parsed no SLO (shape none); its 2 objective(s) load as their own row: 1 | "
                 "1 / 0 / 0 | no SLO pages | missing_slos 1, objectives_hidden_in_template 1 |") in md, md
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

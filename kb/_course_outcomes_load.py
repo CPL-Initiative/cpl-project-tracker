@@ -416,6 +416,41 @@ SISTER_CONFIDENCE = 90
 # printed in a form the read checks, so the bar stays below the no-gate road's 95 for a control-number join.
 PDF_ROAD_FLAG = "pdf_outline_read"
 PDF_ROAD_CONFIDENCE = 90
+# The second reader on #4307: Gavilan prints its content table under "CONTENT, STUDENT PERFORMANCE OBJECTIVES,
+# OUT-OF-CLASS ASSIGNMENTS" (commas, no colon), which the reader of full read 47839879771 took for no heading, so the
+# last SLO or objective before it carried the whole table (JLE 144's last SLO: 14,761 characters), and an SLO filed its
+# "Measure of assessment ... Year assessed" trailer. That read filed no page text, so a reparse cannot mend it: the
+# load cuts each PDF row's items with the reader's own pdf_items_cut (the same cut its parser now makes: the item the
+# table's heading falls in is cut there and every item after it, the table's own units, drops; an item's assessment
+# trailer is cut), and counts both (PDF_CUT, printed per load). The filed read stays as read.
+PDF_CUT = {"items": 0, "dropped": 0}
+
+
+def pdf_cut(r: dict) -> dict:
+    """A PDF-road row (parsed_from pdf) with its SLOs and objectives cut by the reader's pdf_items_cut, each filed
+    fingerprint checked first and recomputed after; any other row as filed."""
+    if r.get("parsed_from") != "pdf":
+        return r
+    from _course_outcomes_read import pdf_items_cut
+    out = dict(r)
+    for items_key, fp_key in (("outcomes", "fingerprint"), ("objectives", "objectives_fingerprint")):
+        items = r.get(items_key) or []
+        if not items:
+            continue
+        if r.get(fp_key) != fingerprint(items):
+            raise SystemExit("%s: the filed %s does not match its %s" % (r.get("code"), fp_key, items_key))
+        cut = pdf_items_cut(items)
+        kept = set(cut)
+        PDF_CUT["items"] += sum(1 for a in items if a not in kept)
+        PDF_CUT["dropped"] += len(items) - len(cut)
+        out[items_key] = cut
+        out[fp_key] = fingerprint(cut) if cut else None
+    if r.get("outcomes") and r.get("shape") in ("list", "paragraph"):
+        n = len(out["outcomes"])
+        out["shape"] = "list" if n > 1 else ("paragraph" if n else "none")
+        if not n:
+            out["cut_empty"] = True   # no_slo_why names the cut, never "parsed no SLO"
+    return out
 
 
 def sister_listed(host: str, row: dict, names: dict) -> list[str]:
@@ -435,6 +470,9 @@ def no_slo_why(r: dict) -> str:
         return "the outline answered HTTP %s, so nothing was read" % (r.get("status") if r.get("status") is not None
                                                                       else "nothing")
     what = "no SLO (shape %s)" % (r.get("shape") or "none")
+    if r.get("cut_empty"):
+        what = ("SLO text that was all content-table heading or assessment trailer, cut by the load (pdf_items_cut), "
+                "so no SLO")
     if r.get("objectives"):
         return "the outline answered 200 and the reader parsed %s; its %d objective(s) load as their own row" % (
             what, len(r["objectives"]))
@@ -443,11 +481,14 @@ def no_slo_why(r: dict) -> str:
 
 def skip_lines(skipped: list[dict]) -> list[str]:
     """One printed line per skipped course, each with its reason, in a dry run and a live one alike (S778): a skip
-    that carries no reason still prints, as one, never silently."""
+    that carries no reason still prints, as one, never silently. The course id prints where the read row carries one;
+    a read that files none (Gavilan's PDF index names no id) says so in words."""
     out = []
     for s in skipped:
         where = "".join(" %s" % x for x in (s.get("kind"), s.get("group") and "group %s" % s["group"]) if x)
-        out.append("  skipped %s (%s)%s: %s" % (s.get("course_code") or "-", s.get("course_id") or "-", where,
+        cid = s.get("course_id")
+        out.append("  skipped %s (%s)%s: %s" % (s.get("course_code") or "-",
+                                                "course id %s" % cid if cid else "no course id in the read", where,
                                                 s.get("why") or "no reason recorded (status %s, shape %s)"
                                                 % (s.get("status"), s.get("shape"))))
     return out
@@ -462,6 +503,7 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
     later: list[tuple] = []   # sister-college rows, added after every printed row (below)
     DROPPED.update(lines=0, rows=0)
     ROWS_IN.update(rows=0)
+    PDF_CUT.update(items=0, dropped=0)
     LABEL_CLEANED.update(colon=0, scans=0, part=0, placeholder=0, note=0, rows=0)
 
     def add(college, r, block, d, kind="slo", sister=False):
@@ -469,7 +511,7 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
             cleaned = label_clean(block)
             if cleaned is None:
                 skipped.append({"course_code": r.get("code"), "status": r.get("status"), "shape": "none", "kind": kind,
-                                "college": college, "why": "every filed line is a placeholder, a system note or a "
+                                "course_id": r.get("course_id"), "college": college, "why": "every filed line is a placeholder, a system note or a "
                                                            "label (None, N/A, a Part heading, the SCANS framework)"})
                 return
             block = cleaned
@@ -478,7 +520,7 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
             # Every line the page filed here holds no letter: nothing to load, and the row says why.
             DROPPED["rows"] += 1
             skipped.append({"course_code": r.get("code"), "status": r.get("status"), "shape": "none", "kind": kind,
-                            "college": college, "why": why_all_dropped(filed)})
+                            "course_id": r.get("course_id"), "college": college, "why": why_all_dropped(filed)})
             return
         key = (college, r["code"], r["report"], kind, block["fingerprint"])
         if key in seen:
@@ -527,6 +569,7 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
         slo_read = "slo" in (d.get("collects") or ["slo"])
         for r in d["rows"]:
             ROWS_IN["rows"] += 1
+            r = pdf_cut(r)
             why = page_college_problem(host, r, names) if r.get("status") == 200 else None
             if "confidence" in r and (r.get("why_none") or not (r.get("named_by") or college_from_file(r))):
                 # A no-gate road keeps every outline in its read; one that met a hard stop (an empty record, the
@@ -549,7 +592,7 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
                 add_objectives(colleges, r, d)
                 if not items:
                     skipped.append({"course_code": r.get("code"), "status": r.get("status"), "shape": "groups",
-                                    "why": "no untitled entry printed an outcome"})
+                                    "course_id": r.get("course_id"), "why": "no untitled entry printed an outcome"})
                     continue
                 block = {"heading": r.get("heading") or "Student Learning Outcomes", "lead": None, "outcomes": items,
                          "maps_to": None, "shape": "list" if len(items) > 1 else "paragraph",
@@ -574,7 +617,7 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
                     college = (GROUPS.get(host) or {}).get(g.get("group") or "")
                     if not college:
                         skipped.append({"course_code": r.get("code"), "status": r.get("status"),
-                                        "shape": "groups", "group": g.get("group"),
+                                        "shape": "groups", "group": g.get("group"), "course_id": r.get("course_id"),
                                         "why": "the group names no college this host maps"})
                         continue
                     add(college, r, g, d)
@@ -732,6 +775,9 @@ def main(argv=None) -> int:
     print("rows in: %d; rows filed: %d (%d items); rows skipped: %d%s"
           % (ROWS_IN["rows"], len(rows), sum(len(r["outcomes"]) for r in rows), len(skipped),
              "".join("; %s %d" % (f, n) for f, n in sorted(flag_counts(rows).items()))))
+    if PDF_CUT["items"]:
+        print("PDF items changed by the cut at the content table or the assessment trailer: %(items)d; of them "
+              "dropped (the table's own units, or left empty): %(dropped)d" % PDF_CUT)
     for line in skip_lines(skipped):
         print(line)
     if a.host in LABEL_CLEAN_HOSTS:

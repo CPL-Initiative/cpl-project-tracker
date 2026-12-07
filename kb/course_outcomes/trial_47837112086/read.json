@@ -14,7 +14,7 @@
   "objective"
  ],
  "objectives_printed": null,
- "parser_fingerprint": "69014fd8b6800711dc668e885090ca13",
+ "parser_fingerprint": "4caf8291002d77075cdd61b8cdf4e904",
  "not_read": [],
  "at": "2026-12-07T14:08:44Z",
  "complete": true,
@@ -107,13 +107,13 @@
    "heading": "Student Learning Outcomes",
    "lead": null,
    "outcomes": [
-    "The student will recognize and articulate the unique historical and contemporary contributions various cultures make to ceramic history. Measure of assessment: Homework questions, research paper, discussions. Year assessed, or planned year of assessment: 2016",
-    "The student will create a unique, personal communication in the ceramic medium, utilizing principles of design. Measure of assessment: Artwork evaluation, projects Year assessed, or planned year of assessment: 2018",
-    "The student will create artwork that reflects content relating to personal experience or social and community issues. Measure of assessment: critiques, sketchbook, projects Year assessed, or planned year of assessment: 2019"
+    "The student will recognize and articulate the unique historical and contemporary contributions various cultures make to ceramic history.",
+    "The student will create a unique, personal communication in the ceramic medium, utilizing principles of design.",
+    "The student will create artwork that reflects content relating to personal experience or social and community issues."
    ],
    "maps_to": null,
    "parsed_from": "pdf",
-   "fingerprint": "ab9686d3aaf766299ae12424472f1f52",
+   "fingerprint": "98fe068045ea22814c6ecd34090e6866",
    "objectives": [
     "Students will read handouts, obtain necessary tools, clay, and textbook and glaze notebook required for class. Students will make pinch pots.",
     "Students will discuss slides, ask questions of lecture, and describe their interpretations of readings and historical information. They will build coil and pinch pots, burnish, and decorate them in a traditional, primitive manner. Students may also begin throwing on the wheel. Students will explore the web and choose images to show to the class.",
@@ -155,11 +155,11 @@
     "Solve business communication problems through planning, problem solving, organizing, writing, listening and presenting techniques.",
     "Employ software tools to plan, organize, write and revise letters, memos, emails, and reports suitable for a variety of business situations, including quantitative and business legal contexts.",
     "Plan and deliver individual or team oral presentations for business meetings.",
-    "List reasons and suggest strategies to adapt business messages to audience needs and desires, including cross-cultural situations. CONTENT, STUDENT PERFORMANCE OBJECTIVES, OUT-OF-CLASS ASSIGNMENTS Curriculum Approval Date 05/12/2020"
+    "List reasons and suggest strategies to adapt business messages to audience needs and desires, including cross-cultural situations."
    ],
    "maps_to": null,
    "parsed_from": "pdf",
-   "fingerprint": "d7358a6c9808609164d5b180221cbfdb",
+   "fingerprint": "100aaf9d89efac38443de355ebd29503",
    "objectives": [
     "Explain the elements of the communication process. Analyze how word selection and usage affects communication. Describe the goals of ethical and effective business communication, including abiding by the law, telling the truth, labeling opinions, using inclusive language, and giving credit. Demonstrate an understanding of social etiquette applicable in a business environment. Explain the importance of professionalism, soft skills, and teamwork in today's workplace. Identify challenges of communicating with people from other cultures. Explain how culture affects communication effectiveness. Identify techniques for improving written messages, as well as non-verbal communication in an intercultural setting. Demonstrate knowledge about interpersonal, group, and organizational communication.",
     "Explain how to organize data into lists and alphanumeric or decimal outlines. Compare direct and indirect patterns of organizing ideas. Compose effective paragraphs using three classic paragraph plans as well as applying techniques for achieving paragraph coherence. Create business messages that are properly organized and well-presented, using word processing software. Utilize feedback to improve written business communication skills. Adjust composition, prose, and rhetorical language use for optimal conciseness and clarity. Revise and edit documents and print a final hard-copy version.",
@@ -258,11 +258,11 @@
     "Demonstrate industry standards digital media skills using Adobe Creative Suite.",
     "Critically analyze graphic layouts in terms of design principles, then synthesize their own example.",
     "Critically analyze digital media from a story perspective and discuss the connection between design principles and story development.",
-    "Using a topic, synthesize a cohesive visual story across multiple digital media pieces by implementing design principles. CONTENT, STUDENT PERFORMANCE OBJECTIVES, OUT-OF-CLASS ASSIGNMENTS Curriculum Approval Date: 3/9/2021"
+    "Using a topic, synthesize a cohesive visual story across multiple digital media pieces by implementing design principles."
    ],
    "maps_to": null,
    "parsed_from": "pdf",
-   "fingerprint": "a825ec41ada9440e21da732f2decd528",
+   "fingerprint": "fcc386810f7dfc9874692a31d7cab3f2",
    "objectives": [
     "Explain what visual, motion, and sound designs means and describe its importance in digital media. Explain the concept of design with the target audience in mind. Discuss the very basic aesthetics principles of graphic designs and photos.",
     "Explain the concepts of alignment, repetition, and proximity.",
@@ -547,11 +547,11 @@
     "Identify and evaluate the leading theories on American governance.",
     "Identify the major interest groups in American society and assess their impact on the democratic process.",
     "Identify and evaluate America's progress in its pursuit of equal opportunity and justice for all.",
-    "Analyze the role of culture, diversity and ideology in shaping public opinion and public policy in the U.S. and California. CONTENT, STUDENT PERFORMANCE OBJECTIVES, OUT-OF-CLASS ASSIGNMENTS Curriculum Approval Date: 06/09/2020"
+    "Analyze the role of culture, diversity and ideology in shaping public opinion and public policy in the U.S. and California."
    ],
    "maps_to": null,
    "parsed_from": "pdf",
-   "fingerprint": "7e1cde82e5ad9d420c72a541e874afdb",
+   "fingerprint": "aee335b082be0de45ccca3efc607559f",
    "objectives": [
     "(1) Critically examine the concepts politics and government; (2) Critically examine and evaluate democracy; (3) Examine why politics and government matter",
     "(1) Critically examine the path to the U.S. Constitution; (2) Examine the various features of the Constitution; (3) Explain how judicial review came to the Supreme Court.",
@@ -636,5 +636,7 @@
    "objectives_lead": "By the end of this course, a student should:",
    "objectives_fingerprint": "303f63f30fdd3b9ad623d62ea8ae7c8c"
   }
- ]
+ ],
+ "reparsed_at": "2026-12-07T16:34:54Z",
+ "reparsed_note": "The filed PDF text parsed again by pdf_parse, the read's own parser at the time of the reparse, and stamped with its fingerprint (S778: the content table's heading ends a list)."
 }

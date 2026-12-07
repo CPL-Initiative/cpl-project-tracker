@@ -5,7 +5,10 @@ Guards: (1) the index takes only the PDFs the page links, the code from the file
 SLOs under STUDENT LEARNING OUTCOMES and the objectives under COURSE OBJECTIVES (a numbered list that runs on under a
 CONTINUED heading) or, unit by unit, under STUDENT PERFORMANCE OBJECTIVES, from the text college page read 47830799676
 printed for ACCT_103.pdf and ENGL_1A.pdf; (3) the PDF parts join the Gavilan host's parser fingerprint alone, so no
-other host's self-recall gate moves.
+other host's self-recall gate moves; (4) the load of full read 47839879771: every skip printed with its reason and
+the course id; (5) the content-table heading "CONTENT, STUDENT PERFORMANCE OBJECTIVES, OUT-OF-CLASS ASSIGNMENTS"
+(commas, no colon) ends a list, and an SLO's "Measure of assessment" trailer is cut, in the parser and in the load of
+the read filed before the fix (the second reader on #4307); (6) a PDF trial files its real page text.
 No network. Run from the repo root: python3 tests/gavilan_pdf_outline_test.py
 """
 import re
@@ -109,21 +112,28 @@ with contextlib.redirect_stdout(out):
     rc = L.main(["--host", "gavilan", "--dry"])
 printed = out.getvalue().splitlines()
 skips = [ln for ln in printed if ln.startswith("  skipped ")]
+# PHIL 23's one filed SLO item is the content table's own heading; the cut leaves it none, a counted skip.
 SKIPPED = {"ECON C2001", "ECON C2002", "ENGL C1000", "ENGL C1001", "ENGL C1002", "HIST C1001", "HIST C1002",
-           "PSYC C1000", "STAT C1000", "COMM C1000", "POLS C1000", "SPAN 23"}
+           "PSYC C1000", "STAT C1000", "COMM C1000", "POLS C1000", "SPAN 23", "PHIL 23"}
 check("the Gavilan dry run exits 0", rc == 0, rc)
-check("the dry run prints all 12 skipped courses, by code",
-      len(skips) == 12 and {re.match(r"  skipped (.+?) \(", ln).group(1) for ln in skips} == SKIPPED, skips)
+check("the dry run prints all 13 skipped courses, by code",
+      len(skips) == 13 and {re.match(r"  skipped (.+?) \(", ln).group(1) for ln in skips} == SKIPPED, skips)
 check("each skip prints a reason in words, none a missing one",
       all(re.search(r"\): \S.{20,}", ln) and "no reason recorded" not in ln for ln in skips), skips[:2])
 check("a skip that carries no reason still prints, as one",
       L.skip_lines([{"course_code": "X 1", "status": 200, "shape": "none"}])
-      == ["  skipped X 1 (-): no reason recorded (status 200, shape none)"])
+      == ["  skipped X 1 (no course id in the read): no reason recorded (status 200, shape none)"])
+check("a skip prints the row's real course id where the read carries one",
+      L.skip_lines([{"course_code": "X 1", "course_id": 4242, "why": "a reason"}])
+      == ["  skipped X 1 (course id 4242): a reason"])
+check("no skip prints a bare dash for its course id", not any("(-)" in ln for ln in skips), skips[:1])
 paths = L.read_files("gavilan")
 rows, skipped = L.rows_from(paths, "gavilan")
 kinds = {k: sum(1 for r in rows if r["kind"] == k) for k in ("slo", "objective")}
-check("1,015 rows, 546 SLO and 469 objective, as before the flag", len(rows) == 1015 and kinds == {"slo": 546, "objective": 469},
-      (len(rows), kinds))
+check("1,014 rows, 545 SLO and 469 objective (PHIL 23's SLO row cut to none)",
+      len(rows) == 1014 and kinds == {"slo": 545, "objective": 469}, (len(rows), kinds))
+check("PHIL 23's skip names the cut, not a parse that found nothing",
+      any(ln.startswith("  skipped PHIL 23 ") and "cut by the load" in ln for ln in skips), skips)
 check("every PDF-road row carries pdf_outline_read and confidence 90",
       all(r.get("flags") == [L.PDF_ROAD_FLAG] and r.get("confidence") == L.PDF_ROAD_CONFIDENCE == 90 for r in rows)
       and L.PDF_ROAD_FLAG == "pdf_outline_read")
@@ -132,6 +142,47 @@ check("an HTML read's rows gain no PDF flag, and its own rows no confidence",
       rccd and not any(L.PDF_ROAD_FLAG in (r.get("flags") or []) for r in rccd)
       and not any("confidence" in r for r in rccd if L.SISTER_LISTED not in (r.get("flags") or [])),
       [r.get("flags") for r in rccd][:3])
+
+# 5. the content table and the assessment trailer (the second reader on #4307). The read filed before the fix let the
+# last item before "CONTENT, STUDENT PERFORMANCE OBJECTIVES, OUT-OF-CLASS ASSIGNMENTS" run on through the table (93 SLO
+# rows, 104 objective rows; JLE 144's last SLO 14,761 characters, and its table's numbered units read as 5 more SLOs) and
+# filed ART 10A's "Measure of assessment ... Year assessed" trailers inside its SLOs.
+MARK = re.compile(r"CONTENT,\s*STUDENT PERFORMANCE OBJECTIVES|Measure of assessment|Year assessed", re.I)
+items = [(len(o), r["course_code"], r["kind"]) for r in rows for o in r["outcomes"]]
+marked = [(r["course_code"], r["kind"]) for r in rows if any(MARK.search(o) for o in r["outcomes"])]
+check("no loaded Gavilan row holds the content-table heading or the assessment trailer", not marked, marked[:5])
+check("no loaded Gavilan item runs past 2,000 characters (one unit's objectives is the longest a page prints)",
+      max(items)[0] <= 2000, max(items))
+jle = [r for r in rows if r["course_code"] == "JLE 144" and r["kind"] == "slo"]
+check("JLE 144: its 5 printed SLOs, the content table's units no longer read as more",
+      len(jle) == 1 and len(jle[0]["outcomes"]) == 5
+      and jle[0]["outcomes"][-1].endswith("consensual encounters, detentions and arrests."),
+      [o[-60:] for o in jle[0]["outcomes"]] if jle else None)
+check("a cut row's fingerprint is its cut items' own", all(r["fingerprint"] == L.fingerprint(r["outcomes"]) for r in rows))
+check("the load prints how many items the cut changed",
+      any(ln.startswith("PDF items changed by the cut") for ln in printed), printed[:6])
+for name in ("BOT_100", "POLS_1"):
+    got = R.pdf_parse(pages(name))
+    check("%s: the parser ends the SLOs at the content-table heading (commas, no colon)" % name,
+          not any(MARK.search(x) for x in got["outcomes"] + got["objectives"])
+          and got["outcomes"][-1].endswith("."), got["outcomes"][-1][-80:])
+table = R.pdf_parse(["6/15/2026 2\nSTUDENT LEARNING OUTCOMES:\n1. Plan a budget.\n2. Read a ledger.\n"
+                     "Measure of assessment: exams\nYear assessed, or planned year of assessment: 2019\n"
+                     "CONTENT, STUDENT PERFORMANCE OBJECTIVES, OUT-OF-CLASS ASSIGNMENTS\n"
+                     "Curriculum Approval Date: 04/14/2020\n1. Unit one content\n2. Unit two content\n"])
+check("a numbered content table after the heading is never read as SLOs, and the trailer is cut",
+      table["outcomes"] == ["Plan a budget.", "Read a ledger."], table["outcomes"])
+check("the cut: the table's heading ends the list, a trailer ends its item, an emptied item drops",
+      R.pdf_items_cut(["A. Measure of assessment: x", "B. CONTENT, STUDENT PERFORMANCE OBJECTIVES, OUT", "C."])
+      == ["A.", "B."] and R.pdf_items_cut(["CONTENT, STUDENT PERFORMANCE OBJECTIVES, OUT-OF-CLASS"]) == [])
+check("the recount of trial 47837112086 still passes the gate under the current parser (11 of 12)",
+      R.rows_recall(R.GAVILAN_RECALL).get("ok") and R.rows_recall(R.GAVILAN_RECALL).get("right") == 11,
+      {k: v for k, v in R.rows_recall(R.GAVILAN_RECALL).items() if k != "wrong"})
+
+# 6. a PDF trial's page file holds the page text the read handed over, not the filed row's (which drops _text).
+filed = [{"code": "X 1", "report": "https://www.gavilan.edu/x.pdf", "objectives": []}]
+check("settle_row returns the handed row's page text", R.settle_row(filed, dict(filed[-1], _text="PAGE TEXT")) == "PAGE TEXT"
+      and "_text" not in filed[-1])
 
 print("gavilan_pdf_outline_test: %s" % ("all passed" if not fails else "%d failed" % len(fails)))
 sys.exit(1 if fails else 0)

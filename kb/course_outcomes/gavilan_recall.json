@@ -1,7 +1,7 @@
 {
  "_about": "The self-recall count for Gavilan College's course outlines, PDFs at www.gavilan.edu (kb/_course_outcomes_read.py PDF_HOSTS, pdf_parse; rows_recall; S777). Trial 47837112086 filed each PDF's text beside its read.json; the worker counted each page's SLOs and objectives by eye off that text, apart from the parser, without running pdf_parse. An objective is a numbered COURSE OBJECTIVES item, or, where a course prints none, one item a unit of student performance objectives (a caps STUDENT PERFORMANCE OBJECTIVES heading, or an inline Student Performance Objectives:, Performance Objectives:, Student Performance Objectives (SPO): or bare Objectives:). slugs names the college this count stands for.",
  "trial": "47837112086",
- "parser_fingerprint": "69014fd8b6800711dc668e885090ca13",
+ "parser_fingerprint": "4caf8291002d77075cdd61b8cdf4e904",
  "slugs": "gavilan",
  "host": "www.gavilan.edu",
  "pages": {
