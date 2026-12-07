@@ -829,3 +829,16 @@ What shipped: #4132 (`0c2240fa`): the doubt row and Courses card read Sam's ruli
 - **A corrections filing is a guarded write per title.** The Dec 6 file wrote only while the effective subject
   matched the row's `current_code`; the load (run 47723646383) wrote 83 of 84 titles, the 84th already correct, and the
   live check read 83/83 on both fields under its own cohort.
+
+## S777 (SkyNumbat, Sam's session, 2026-12-07): a ruled job waits on its PR; PDF outlines
+
+- **A ruled job leaves the person's list while its work waits on a PR (#4297).** A `job_ruling` entry in
+  `kb/reference/rulings_waiting.json` moves the job off Sam's Priority List once he has ruled; the lightning prompt
+  names the job key. COBIx's note: an entry with no end outlives its PR, so the load PR deletes it, or the list says
+  "#NNNN merged". A job whose status file leaves a field unfilled (programs' round) stays on his list, which is right.
+- **A PDF outline host needs its parser in the runner, not only in the code.** Gavilan's outlines are PDFs; the
+  reader gained `PDF_HOSTS` and `pdf_parse`, and `course-outcomes-read.yml` had to install pypdf, or the trial reads
+  nothing and looks like an empty catalog.
+- **Some outlines print SLOs inline in mixed case** (no numbered list); the reader's inline SPO fallback catches them.
+  An unnumbered first SLO (Gavilan CMUN 10) is still dropped. The parser was left as is so the recall gate (11 of 12
+  against trial 47837112086) holds; a parser change means a new trial and a recount, never an edit to the recall file.
