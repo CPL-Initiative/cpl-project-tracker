@@ -12,7 +12,9 @@ routine he created in his claude.ai Routines list starts a fresh session on a
 schedule. Each firing reads the latest handoff and works the queue. A firing that holds the number checkpoints and
 writes the next handoff, which the next firing reads. A night run while a session holds the number runs as `S<N>n`,
 appends `## Night run (S<N>n), <date>` to the newest handoff, claims no moniker and writes no
-`docs/session_<N+1>_handoff.md`; while the holder is live, the firing ends in one line (*At the start*).
+`docs/session_<N+1>_handoff.md`. When the newest handoff is over 50,000 bytes, the night run writes
+`docs/session_<N>n_<YYYY-MM-DD>.md` and puts one pointer line in the handoff; it never appends past 60,000 bytes
+(COBIx, issue #4310, 2026-12-07). A session reads the handoff's first 150 lines and the newest night section at start; while the holder is live, the firing ends in one line (*At the start*).
 **No session starts another session.** The schedule is Sam's; to stop the run he
 pauses the routine.
 
