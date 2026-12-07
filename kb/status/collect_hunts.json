@@ -2,15 +2,15 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 317,
-  "frees": 47688,
+  "rows": 319,
+  "frees": 47738,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 5,
-   "courses": 47688,
+   "courses": 47738,
    "credentials": 1107,
-   "other": 2730,
+   "other": 2731,
    "programs": 1843
   },
   "kinds": {
@@ -90,6 +90,10 @@
     "rows": 1,
     "frees": 71
    },
+   "pile_mint_course_moves": {
+    "rows": 1,
+    "frees": 50
+   },
    "programs_filed_not_live": {
     "rows": 3,
     "frees": 77
@@ -155,8 +159,8 @@
     "frees": 13
    },
    "subject_code_remint": {
-    "rows": 1,
-    "frees": 12
+    "rows": 2,
+    "frees": 13
    },
    "programs_item1_weak_heading": {
     "rows": 1,
@@ -3099,6 +3103,32 @@
     "No source"
    ],
    "key": "outline_reread|East Los Angeles College"
+  },
+  {
+   "area": "subjects",
+   "id": "hunt-subjects-wexp-a3-mint",
+   "key": "hunt-subjects-wexp-a3-mint",
+   "kind": "pile_mint_course_moves",
+   "college": "Statewide (El Camino 24, Victor Valley 9, Foothill 5, Citrus 2, Grossmont 2, Southwestern 2, Feather River 2, San Diego City 1, Glendale 1, Siskiyous 1; American River 1 to Mortuary Science)",
+   "source": "Subjects' WEXP cleanup list, section A3 (wexp_cleanup.csv, A3_no_today_mid rows); kb/_pile_mint_dryrun.py decision_of",
+   "reason": "Sam's WEXP cleanup A3 (Dec 7 2026, 5:52 AM PT, Subjects' chat) mints the 50 work-experience courses with no M-ID: 49 under WEXP, and American River FSE 297 Internship in Funeral Service Education with funeral service (MORT). DECIDED route (a): one CRS:<college>|<code>|<number> course move per listed course in kb_curation (common_code WEXP, or MORT for FSE 297), INSERT-only under one cohort, then a pile-mint run. kb/_pile_mint_dryrun.py decision_of reads a course-level move ahead of the local code's decision, so each course mints under the move's code. The local codes stay on their occupational commons.",
+   "found_on": "2026-12-07",
+   "recheck_on": "2026-12-14",
+   "owner": "COBI",
+   "examples": [
+    "El Camino College BUS 95 COOP CAREER ED-BANK/FINAN",
+    "Victor Valley College AUTO 138 Coop Ed Automotive",
+    "Foothill College ITRN 50 Internship"
+   ],
+   "frees": {
+    "n": 50,
+    "what": "courses"
+   },
+   "actions": [
+    "Write the 50 CRS course moves as an INSERT-only migration with its receipt and rollback, read the list's course numbers from the state list",
+    "After it applies: a pile-mint dry run, then its apply under the playbook"
+   ],
+   "from": "S777, COBIx's blocker on #4300 (head 898a84aa)"
   },
   {
    "area": "programs",
@@ -7888,6 +7918,31 @@
     "No source"
    ],
    "key": "outline_by_hand|Santa Ana College",
+   "examples_note": "one item"
+  },
+  {
+   "area": "subjects",
+   "id": "hunt-subjects-wexp-crim-m10hy-after-a2",
+   "key": "hunt-subjects-wexp-crim-m10hy-after-a2",
+   "kind": "subject_code_remint",
+   "college": "Santa Barbara City College",
+   "source": "kb/_wexp_remint.py AFTER_A2 (CRIM M10HY pinned); kb/migrations/2026-12-07_s777_wexp_a2_unmerge.sql; kb/wexp_remint_out/2026-12-07/report.md",
+   "reason": "Sam's WEXP cleanup A2 (Dec 7 2026, 5:52 AM PT, Subjects' chat) pulls Santa Barbara AJ 290, Work Exp: Admin of Justice (CCC000596981), out of CRIM M1330 into WEXP. The course is its own stand-alone CRIM M10HY, held in CRIM M1330 by a merge_into row automerge-titlelane-v1@bot saved on 2026-06-13. It waits on the A2 delete (kb/migrations/2026-12-07_s777_wexp_a2_unmerge.sql) applying; until then a re-key would carry the merge row with it. kb/_wexp_remint.py pins it and reports it as waiting. The recheck date is a placeholder: it moves to the day after the A2 delete applies.",
+   "found_on": "2026-12-07",
+   "recheck_on": "2026-12-09",
+   "recheck_note": "placeholder; moves with the A2 delete's apply to the day after it",
+   "owner": "Subjects (COBI runs the fresh dry run and the apply)",
+   "examples": [
+    "CRIM M10HY Work Exp: Admin of Justice (Santa Barbara City College AJ 290), merged into CRIM M1330"
+   ],
+   "frees": {
+    "n": 1,
+    "what": "M-IDs"
+   },
+   "actions": [
+    "After the A2 delete applies and the next curation sync: rerun python3 kb/_wexp_remint.py for a fresh dry run (CRIM M10HY joins as WEXP M10HY or a gap-filled id), then the apply under the playbook"
+   ],
+   "from": "S777, COBIx's blocker on #4300 (head 898a84aa)",
    "examples_note": "one item"
   },
   {
