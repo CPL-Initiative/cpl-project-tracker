@@ -72,7 +72,7 @@
   },
   {
    "blurb": "Distilled, durable, reusable knowledge \u2014 the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).",
-   "count": 615,
+   "count": 616,
    "docs": [
     {
      "created": "2026-08-14",
@@ -5281,6 +5281,24 @@
      "title": "A title match must cover the title, not merely touch it",
      "type": "methodology",
      "updated": "2026-09-16"
+    },
+    {
+     "created": "2026-12-07",
+     "governs": [
+      "commons.js",
+      "tests/commons_priority_list.test.js"
+     ],
+     "path": "docs/kb-notes/methodology-a-list-is-for-the-person-who-must-act.md",
+     "status": "published",
+     "tags": [
+      "methodology",
+      "commons",
+      "ui",
+      "priority-list"
+     ],
+     "title": "A to-do list is for the person who must act; keep the rest beside it, keyed the same way",
+     "type": "methodology",
+     "updated": "2026-12-07"
     },
     {
      "created": "2026-09-09",
@@ -14346,7 +14364,7 @@
      ],
      "title": "The Commons \u2014 lessons",
      "type": null,
-     "updated": "2026-12-05"
+     "updated": "2026-12-07"
     },
     {
      "created": "2026-11-14",
@@ -16810,7 +16828,7 @@
      ],
      "title": "CER procedures and the simpler CER tab \u2014 lane state",
      "type": null,
-     "updated": "2026-12-05"
+     "updated": "2026-12-07"
     },
     {
      "created": "2026-09-08",
@@ -17350,7 +17368,7 @@
      ],
      "title": "The Commons \u2014 one tracking system for the common references, and a Commons dash \u2014 lane state",
      "type": null,
-     "updated": "2026-12-05"
+     "updated": "2026-12-07"
     },
     {
      "created": "2026-08-28",
@@ -29851,5 +29869,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1639
+ "total": 1640
 }

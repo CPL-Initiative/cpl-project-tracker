@@ -15,7 +15,7 @@ related:
 
 Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).
 
-615 document(s).
+616 document(s).
 
 | Title | Type | Status | Created | Updated |
 |---|---|---|---|---|
@@ -287,6 +287,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [A text measure must agree with what sits beside it](../kb-notes/methodology-a-text-measure-must-agree-with-what-sits-beside-it.md) | methodology | published | 2026-08-22 | 2026-08-22 |
 | [A threshold belongs to the question that measured it](../kb-notes/methodology-a-threshold-belongs-to-the-question-that-measured-it.md) | methodology | published | 2026-09-21 |  |
 | [A title match must cover the title, not merely touch it](../kb-notes/methodology-a-title-match-must-cover-the-title-not-touch-it.md) | methodology | published | 2026-09-16 | 2026-09-16 |
+| [A to-do list is for the person who must act; keep the rest beside it, keyed the same way](../kb-notes/methodology-a-list-is-for-the-person-who-must-act.md) | methodology | published | 2026-12-07 | 2026-12-07 |
 | [A token that cannot flip is a surface that cannot theme — the four shapes, and why every one of them reads as correct code](../kb-notes/methodology-a-token-that-cannot-flip-is-a-surface-that-cannot-theme.md) | methodology | published | 2026-09-09 | 2026-09-10 |
 | [A token with two jobs cannot be themed — count a token's uses by ROLE before you give it a dark value](../kb-notes/methodology-a-token-with-two-jobs-cannot-be-themed.md) | methodology | published | 2026-09-08 | 2026-09-08 |
 | [A tool the sandbox lacks is usually one install away, and a boot test is cheaper than a preview deploy](../kb-notes/methodology-a-missing-tool-is-usually-a-missing-install.md) | methodology | published | 2026-09-17 | 2026-09-17 |

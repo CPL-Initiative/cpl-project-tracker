@@ -204,3 +204,55 @@ closed while the CPL types are unread, keys the second press per surface and pai
 ## Moved from docs/INDEX.md Update history (S776 checkpoint)
 
 - 2026-12-03 (S767 SkyNumbat, checkpointed by S768 SkyBilby, light): #4108 (the false Citrus copies of College of the Desert courses) and #4105 (SkyView batch 1) merged; S766's checkpoint #4103 carried with COBIx's nine items fixed (the re-mint hold as a hunt row, the 4:23 PM attribution, the memory dump, S766's rulings in `sam_rulings.md`); handoff 768.
+
+## Moved from lanes/cer-procedures.md (S776 Dec 7 checkpoint)
+
+## Exhibits production filing, note 1 of 3 (S776, 2026-12-05; COBIx's relay of Sam's Dec 4 5:03 PM PT approval)
+
+**LIVE (#4206, applied):** Sam's 557 common exhibit title changes are one ruled plan,
+`kb/cred_rename_plans/2026-12-04_exhibit_common_titles.json` (`exhibit-common-titles-2026-12-04`; CSV
+`kb/reference/exhibits_production_2026-12-04/title_changes.csv`; builder `kb/_build_exhibit_common_titles_plan.py`;
+test `tests/exhibit_common_titles_plan_test.py`). `cred-rename-apply.yml` `only_plan` run 47472089763 landed 6611823f
+(receipt `kb/cred_rename_out/2026-12-05/`; undo `kb/_cred_rename_undo.py kb/cred_rename_out/2026-12-05`): 555 applied,
+1 held (*ASE Bundle — A6 or T6 + L3*, below), G0032 done through its Review card. 1 of 519 `kb_curation` moves hit 409:
+the *Automotive Maintenance & Light Repair* issuer override (Santiago HS) against the new key's row (Summit HS); the page
+shows Summit. Which school is Sam's or COBIx's call, left as it stands (`d-automotive-issuer-left-s776`).
+**LIVE (#4208):** the 4 held Review-card titles as `_UNCLASSIFIED::` `unified_title_assignment` rows under
+`exhibits-production-s776@bot` (`kb/migrations/2026-12-05_s776_exhibit_held_card_titles.sql`; run 47474724886, verified
+live 4/4; `d-exhibit-held-cards-via-cer-assignment-s776`). #4210 records `verified_live` on the receipt.
+**IN FLIGHT (#4211, `fixes-main`):** the apply turned `main` red (9 tests pinned renamed titles or pre-apply state); the
+fix reads titles through the moves (`tests/lib/title_now.js`, `tests/lib/rename_rewind.py`;
+`d-tests-read-titles-through-moves-s776`); tests only.
+**DECIDED (Sam, Dec 4 8:12 PM PT, relayed by COBIx):** the held entry becomes exactly *ASE Bundle: A6 or T6 + L3*, not
+folded into his Nov 17 saved *ASE Certificate Bundles: A6 or T6 + L3* (no exhibit carries that one).
+**NEXT:** (1) #4211 to review when `test` passes; (2) after the 2026-12-05T07:47Z CER run, confirm the 4 assignments
+folded and the dashboard shows MAPICI-AAPF-1-001, MAPMM-HW&E-1-001 and MAPCXH-IAMI-1-001 under final titles; (3) the ASE
+plan `kb/cred_rename_plans/2026-12-05_ase_bundle_a6_t6_l3.json`: an entry field naming the one stored value it overrules
+(`"overrules": {"unified_title_override": "ASE Certificate Bundles: A6 or T6 + L3"}`), honored by
+`kb/ruled_renames.overlay()` on that exact value only, and an earlier plan's entry whose old title a later plan names
+reports done (*superseded by <plan_id>*); the two exhibits MAPCXI-ACAO-1-001 and MAPICI-ACAO-1-001 still read the dash
+title; (4) note 2 of 3, the common subjects (250 delta rows; the CSV was not uploaded to the session); (5) note 3 of 3,
+CIP (`cip_override`, 19 rows; branch `claude/exhibits-note3-cip`, a new write surface through
+`kb/governance_surface_map.json`). Specs: `docs/session_777_handoff.md`.
+**REFERENCE (Dec 5 delta, note 3 of 3):** `kb/reference/exhibits_production_2026-12-05/never_reflag_pairs.csv` lists the
+look-alike titles the Exhibits bot does not flag again (34 rows, one per flagged group, about 17 pairs); nothing reads it
+and nothing writes from it. On 30 rows the Exhibits bot removed the flag itself after Sam named only Micro and
+Macroeconomics, and the status says so; Sam kept the last four (two pairs) separate. `fold_sets.csv` beside it (39 sets,
+89 groups) is read by `tests/exhibit_fold_sets_test.py` only; the six sets with two subjects stay held.
+**DECIDED (Dec 6, Sam "ok as built"):** 84 subject corrections, `exhibits_production_2026-12-06/subject_corrections.csv`, load via `filing=corrections_2026-12-06` (`exhibit-subject-corrections-s776@bot`).
+
+## Moved from lanes/commons.md (S776 Dec 7 checkpoint)
+
+**LIVE (#4188, S774, 2026-12-04): College Data Collection folded into the Commons** (Sam, 2026-12-04, 7:30 AM PT, `d-cdc-fold-into-commons-sam-2026-12-04`: *"Fold the College Data Collection page's best metric cards into the CPL Commons cards wherever they fit a card's mission. Show its college list rows in the Commons bottom bar, and keep its ETA widgets but start them collapsed when the bar opens. Collect stays a column beside Curate and Connect, and any click that opens a new view opens it in a side or bottom bar on the page."*). Ten CDC figures fold onto the card whose mission they fit (Colleges and catalogs, Programs, Courses data, Interconnectivity), each `tiles()`'s own value and a link that opens what it counts in the bottom bar; Confidence, Overall completeness, Read cost and the ETA card stay in the bar. The bar's Colleges tab draws CDC's own list (`listSection` in `commons_data.js`, through `embed()`); More draws CDC's views at `#commons/bar/more/<view>`; the ETA widgets sit in a disclosure collapsed on every open; `#collect[/...]` redirects into the bar (`collectToBar` in `commons.js`). Guard: `tests/commons_cdc_fold.test.js`. **LIVE (#4189):** when `tiles()` throws, each folding card reads "College Data Collection's figures: TBA (they could not be drawn)" instead of dropping them (COBIx's note 3 on #4188; check F8). **LIVE (#4201, S775):** `cobi_brand.js` lets `.cobi-utility .last-updated` wrap inside the 760px query, so the header no longer scrolls 13px sideways at 320px (`npm run a11y -- commons-data` before: "page scrolls sideways by 13px"; after: clean; guard `tests/cobi_brand.test.js`). **OPEN #4203** (`claude/header-stamp-comment`): comment-only, COBIx's non-blocking note 2 on #4201. **Sam's call, not session work:** the Phase 1 Dates row-name buttons (`button.cmn-word` "Programs", "Courses w/ SLOs", "Curate ETA", 15px, under WCAG 2.2's 24px target) wait on his open card `q-phase1-row-height-target-size-s757d` (shipped at 17px rows as his diff drew it); change them only on his answer.
+
+## Moved from lanes/commons.md (S776 Dec 7 checkpoint), the pointer lines
+
+**LIVE (#3976, #3978, S755): the Commons follows the data** (Needs you counts the 57 held courses a decision frees; the census writes the clock's headline day; the front page reads committed files; `COCI_ONLY=713` stays asked): verbatim in [`roadmap_archive_8`](../../roadmap_archive_8.md), *Moved from lanes/commons.md (S756 checkpoint)*. **DECIDED** `d-census-writes-headline-s755`.
+
+**The CCR seed re-check (ruling 4) and Discipline in doubt (S614, #3025; `#coci-lookup/list/doubt`):** both stand; the lines as they stood, [`docs/roadmap_archive.md`](../../roadmap_archive.md), *Moved from lanes/commons.md (S694 start)*.
+
+**RULED: every Commons view in Malone's look, and the path (Sam, S573, 2026-11-04):** [`docs/roadmap_archive.md`](../../roadmap_archive.md), *Moved from lanes/commons.md (S694 start)*; its NEXT is (2) above.
+
+## Moved from docs/INDEX.md Update history (S776 Dec 7 checkpoint)
+
+- 2026-12-03 (S769 SkyKowari, Sam's conductor session, full checkpoint): #4124 (hunt seed fold, main green), #4123 ("Sam acted on this" from durable records), #4126 (Collect keeps its cards; detail in a bottom bar) merged; #4127 (Kinesiology job 7, 30 `kb_curation` rows live) and #4128 open; lane `commons` and `commons_lessons.md` compacted; handoff 770 (SkyNumbat).
