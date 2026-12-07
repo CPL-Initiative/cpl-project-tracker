@@ -1,6 +1,6 @@
 {
 "_about":"Inactive shared courses, kept for the record and out of every count, waiting pile, to-do and fetch plan (Sam, 2026-11-17: flag the record, never delete it). Built by kb/_build_inactive_cards.py; read through kb/_flags.py.",
-"_ids_current_through":"kb/alignment_remint_out/2026-11-28/alias_map.json",
+"_ids_current_through":"kb/wexp_remint_out/2026-12-07/alias_map.json",
 "_inputs":{
 "articulations":{
 "path":"kb/coci_articulations.json",
@@ -8,7 +8,7 @@
 },
 "cards":{
 "path":"kb/coci_minted_courses.json",
-"sha256":"f39fdfbbc72891bb013229fa8b107653583f18031963fc125feef4a9decbb9c7"
+"sha256":"687ff82748dbb378608a74c0e1e90c3d39c68c96f1a974e364adb569c1f0b93e"
 },
 "credential_reference":{
 "path":"credential_reference_data.js",
@@ -24,11 +24,11 @@
 },
 "memberships":{
 "path":"kb/coci_minted_memberships.json",
-"sha256":"9ec62bb21df66007dba0d450081f658de8f075ca3fdc04a1eb51d46fd46c01af"
+"sha256":"832da0fd1a92b6088e6b4b46b6f13f7bb45d8ac6cb0bc7c27f6d3b4265259a57"
 },
 "one_course_cards":{
 "path":"kb/coci_minted_singletons.json",
-"sha256":"db233adcc09f878225eeb602c214885f2d19d1d0ce0eb52d3e7176c41e8a2df2"
+"sha256":"f30cbf8de5f23f2161d79b4c1284f26d0abda61920911d3a8a0895b55b86296a"
 }
 },
 "_note":"Inactive: no college's course sits on this shared course any more, and no exhibit points to it. Kept for the record; nothing to do.",
@@ -84387,6 +84387,135 @@
 "never_had_a_course":false,
 "one_course_card":true
 },
+"WEXP M1091":{
+"former_courses":[
+[
+"Cerritos College",
+"CCC000404818",
+[
+"BUSI M1091"
+]
+],
+[
+"Cerritos College",
+"CCC000425181",
+[
+"BUSI M1091"
+]
+]
+],
+"never_had_a_course":false
+},
+"WEXP M10DR":{
+"former_courses":[
+[
+"Cerritos College",
+"CCC000426001",
+[
+"REAL M10DR"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
+"WEXP M10DS":{
+"former_courses":[
+[
+"Cerritos College",
+"CCC000396097",
+[
+"REAL M10DS"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
+"WEXP M10FR":{
+"former_courses":[
+[
+"El Camino College",
+"CCC000392582",
+[
+"ELET M10FR"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
+"WEXP M10QJ":{
+"former_courses":[
+[
+"Saddleback College",
+"CCC000407119",
+[
+"BUSI M10QJ"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
+"WEXP M10RN":{
+"former_courses":[
+[
+"Sacramento City College",
+"CCC000137690",
+[
+"THTR M10RN"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
+"WEXP M10TB":{
+"former_courses":[
+[
+"College of the Desert",
+"CCC000643799",
+[
+"CDEV M10TB"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
+"WEXP M11PO":{
+"former_courses":[
+[
+"Grossmont College",
+"CCC000144033",
+[
+"ITIS M11PO"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
+"WEXP M1320":{
+"former_courses":[
+[
+"City College of San Francisco",
+"CCC000355437",
+[
+"FIRE M1320"
+]
+],
+[
+"City College of San Francisco",
+"CCC000368765",
+[
+"FIRE M1320"
+]
+]
+],
+"never_had_a_course":false
+},
 "WMST M1069":{
 "former_courses":[
 [
@@ -84498,7 +84627,7 @@
 "never_had_a_course":false
 }
 },
-"count":3450,
+"count":3459,
 "never_had_a_course":4,
-"one_course_cards":2335
+"one_course_cards":2342
 }
