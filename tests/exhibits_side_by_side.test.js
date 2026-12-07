@@ -53,7 +53,10 @@ check("(0) the Review card has a set-aside exhibit (today's file's, or the one b
 const css = src.slice(src.indexOf('".exh-sbs {'), src.indexOf('"@media (prefers-reduced-motion: reduce) { .exh-wrap'));
 check("(5) the view's CSS names no raw hex color", css.length > 50 && !/#[0-9a-fA-F]{3,8}\b/.test(css), css.slice(0, 120));
 
-const CANON = "ASE Bundle — A6 or T6 + L3";
+/* The fixture credential takes its canonical title from today's file, the same file the view reads, so a ruled rename
+   of that credential (the ASE bundle, 2026-12-07) never turns this test red; the check below still compares the row to it. */
+const CANON = (SBS.exhibits["MAPICI-ACAO-1-001"] || {}).c || "";
+check("(0) today's file names a canonical title for the fixture exhibit", !!CANON, CANON);
 const CREDREF = { _generated_at: "2026-11-17T03:09:28Z", unified_titles: [
   { ut: CANON, issuer: "National Institute for Automotive Service Excellence", trainer: null, students_served: null, served_suppressed: true,
     raw_variants: [{ r: "ASE Certifications: A6 or T6, L3 + Residency Units" }], articulations: [], potential_colleges: [],
