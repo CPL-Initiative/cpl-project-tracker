@@ -1,0 +1,11 @@
+{
+ "_what": "Receipt stub for kb/migrations/2026-12-07_s778_dash_student_count.sql (S778, #4308): rebuild_map_college_credit_summary() takes the dash student count from map_dash_student_totals_daily instead of map_student_credit. Function body only, no rows written. NOT applied: the conductor points kb/migrations/.apply here after the PR merges.",
+ "migration": "kb/migrations/2026-12-07_s778_dash_student_count.sql",
+ "rollback": "kb/migrations/2026-12-07_s778_dash_student_count_rollback.sql",
+ "apply_name": "s778_dash_student_count",
+ "shape": "CREATE OR REPLACE FUNCTION and REVOKE only; no declared-rows header (no rows)",
+ "before": "rebuild_map_college_credit_summary() as on main before the PR, kept whole in the rollback file",
+ "expected_after": "two nights after the merge (the first promotion still reads totals the old loader wrote, so that night shows the old filtered counts): map_college_credit_summary.students per college equals map_dash_student_totals_daily.students of the newest load_date (the previous night's), and map_college_credit_statewide.students equals its college_id 0 row (61,695 expected once #4308's loader change has run one night)",
+ "live_before_read": "not read (the worker has no Supabase access)",
+ "live_after_read": "not yet applied"
+}

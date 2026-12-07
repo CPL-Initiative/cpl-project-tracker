@@ -460,6 +460,11 @@ jobs:
       - name: Exhibit common subjects load (deltas, holds, receipt, undo)
         if: matrix.shard == 3
         run: python3 tests/exhibit_common_subjects_load_test.py
+      # Sam's Dec 7 exhibit subject filing (25 corrections approved 5:59 AM PT, 59 nosubj picks, 23 PLMB
+      # cross-references): the files' counts and marks, primaries before cross-references, receipt and undo.
+      - name: Exhibit subject Dec 7 load (corrections, nosubj, cross-references)
+        if: matrix.shard == 3
+        run: python3 tests/exhibit_subject_dec7_load_test.py
       # Exhibits delta, note 3 of 3 (COBIx, 2026-12-05): the 39 fold sets share one final title in the title and
       # subject files, and only the six held titles carry two subjects. Reference files only. Pure-stdlib python.
       - name: Exhibit fold sets (one title per set, six held)
@@ -669,6 +674,11 @@ jobs:
       - name: Common subjects audit (kb/_apply_csr_subjects_audit_s776.py)
         if: matrix.shard == 5
         run: python3 tests/csr_subjects_audit_s776_test.py
+      # Sam's WEXP cleanup, sections B and C (S777; 2026-12-07, 5:52 AM PT): 20 codes off WEXP, 9 onto it, the keeps
+      # and holds unchanged, Hancock WEEX (noncredit) held, APPL back on the pick list, a college save still wins.
+      - name: WEXP common subjects (Sam, 2026-12-07)
+        if: matrix.shard == 5
+        run: python3 tests/wexp_subjects_sam_2026_12_07_test.py
       # Sam's Subjects rule families (2026-11-30): a save, Sam's curation and _deliberately_unmapped beat a family; a
       # family beats a COBI pick, a filing and the map; a filing never beats an unmapped code; the note's fixtures hold
       # and its documented misses are not applied. Pure stdlib.
@@ -1904,6 +1914,11 @@ jobs:
       - name: Dash reports guard (stored reports, student rule, default credit, the chip's hold)
         if: matrix.shard == 3
         run: python3 tests/map_dash_reports_test.py
+      # #4308 (Sam, 2026-12-07): every SAV student counts at the feed's colleges (null, zero and potential
+      # included), other entities sit outside the headline, test students are logged, statewide = sum.
+      - name: Dash headline counts every student MAP has
+        if: matrix.shard == 3
+        run: python3 tests/map_dash_student_count_test.py
       # Fix 2 changes no funding figure: statewide pa, pa_u, p3, p3_u, ppa_u and pp_u against origin/main's.
       - name: Dash reports leave funding unchanged
         if: matrix.shard == 3
