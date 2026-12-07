@@ -1204,10 +1204,10 @@ You are SkyNumbat (Session 777). This section covers Sam's S776 session from its
 to 2026-12-07T02:30Z. A **full** checkpoint (a data load landed). Done: 0 (lint, `--apply`), 1 (lanes `commons` and
 `cer-procedures`, each compacted under 20,000 bytes into `docs/roadmap_archive_9.md`), 4 (*S776* in
 `docs/commons_lessons.md`), 5 (KB note `methodology-a-list-is-for-the-person-who-must-act`), 6, 8 (this section), 12
-(`kb/status/exhibit.json`). Drafted for the conductor: step 10's rows, `kb/receipts/cpl_memory_s776_rows_2026-12-07.sql`
-(6 rows, not yet run). Skipped: 2 (no KB structure change), 3 (no README-level surface; the Commons changes are inside
-an existing tab), 7 (no roadmap row or auditor count moved; a subject load is not a re-mint); 11 (the vault note) is the
-conductor's. Not done: this file is 1.7 times its size budget; the night-run sections were left as written.
+(`kb/status/exhibit.json`), 10 (7 `cpl_memory` rows written and logged; receipt
+`kb/receipts/cpl_memory_s776_rows_2026-12-07.sql`), 11 (vault note `07-session-notes/2026-12-07-s776-commons-priority-list.md`,
+CPLBrain #931 merged). Skipped: 2 (no KB structure change), 3 (no README-level surface; the Commons changes are inside
+an existing tab), 7 (no roadmap row or auditor count moved; a subject load is not a re-mint). Not done: this file is 1.7 times its size budget; the night-run sections were left as written.
 
 Spend: not available; 2026-12-06T19:00Z to 2026-12-07T12:20Z.
 
