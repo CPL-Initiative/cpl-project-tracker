@@ -256,3 +256,55 @@ Macroeconomics, and the status says so; Sam kept the last four (two pairs) separ
 ## Moved from docs/INDEX.md Update history (S776 Dec 7 checkpoint)
 
 - 2026-12-03 (S769 SkyKowari, Sam's conductor session, full checkpoint): #4124 (hunt seed fold, main green), #4123 ("Sam acted on this" from durable records), #4126 (Collect keeps its cards; detail in a bottom bar) merged; #4127 (Kinesiology job 7, 30 `kb_curation` rows live) and #4128 open; lane `commons` and `commons_lessons.md` compacted; handoff 770 (SkyNumbat).
+
+## Moved from lanes/common-subjects-reference.md (S777 checkpoint)
+
+**OPEN #4202 (S775, `claude/bakersfield-art-title`): the C3 reader misses close.** `("bakersfield", "ART")` joins
+`CODE_ONLY_ALLOW` in `kb/_file_found_subject_titles.py` (Bakersfield's eLumen Courses view prints "Name - CODE", so
+"Art - ART" prints title and code apart); Bakersfield names 90 of 90 codes (was 89), ART's 34 COCI courses show the
+printed title. Two hunt rows leave `kb/reference/area_hunt_seeds.json` (160 to 158): the Bakersfield row, and
+`hunt-subjects-reader-miss-marin-elumen`, whose premise was stale (the reader has read Marin's 2026-27 eLumen catalog
+since 2026-11-25, run 45630168042; H ED, printed only as HED, shows the generated Health Education at 88).
+
+**OPEN (S776, `claude/csr-subjects-audit-s776`): the Subjects bot's common-subject audit, table side** (Sam approved it 2026-12-06 7:13 AM PT, relayed by COBIx; `kb/_apply_csr_subjects_audit_s776.py`, receipt `kb/receipts/csr_subjects_audit_s776.json`, guard `tests/csr_subjects_audit_s776_test.py`). Five swaps, each old code kept in `formerly`: HOTL to HOSP, BFIN to FINA, DTTC to DIET, MDIV to MDTC, SHME to SMTL; 33 COBI picks follow (the 32 local mappings plus Marin VOCH) and `subject_decisions.recoded()` composes S749's receipt with this one. **HELD:** TRVL to TOUR, since TRVL prefixes 12 M-IDs (the re-mint playbook's). BREW, CNMH, UASY carry `mq_backed`; six carry the 20th-edition `mq_name`; DSPN's `display_title`. CCSF PHTC to PHMT is one row (`kb/migrations/2026-12-06_s776_ccsf_phtc_pharmacy.sql`). The Dec 4 filing's Certified Dietary Manager stays on DTTC (a recorded former code) until the Exhibits filing moves it. Item 3: 61 assigned codes nothing uses carry `exhibit_pick_hidden` (the 64 COBIx cleared, MDTC for MDIV, less ADDS, SHPB and UASY, which Sam's Dec 6 exhibit corrections pick); nothing deleted, and the loader's `pick_refusal()` names why a new filing's hidden or retired code is refused. The TRVL hold is hunt row `hunt-subjects-trvl-tour-remint` (recheck 2026-12-13; it would reverse S749's Nov 28 TRVL ruling).
+
+**Subjects job 6 (S771; Sam approved all 130 codes Dec 3, 12:36 PM PT, `d-subjects-job6-approved-sam-2026-12-03`).**
+**LIVE (#4142, S771):** `kb/_build_local_subject_titles.py` gives every code with no printed heading a generated title,
+chipped Generated on Subjects, and the code leaves the to-check queue (Sam, 12:36 PM PT). **LIVE (#4140, merged 2026-12-03, apply run 47229833665):** his job 6 saves, 77 guarded UPDATEs and 131 INSERTs
+(54 land), exact declared 131; **DECIDED** (S771) the guarded UPDATE adds his approved titles to his 77 title-less saves.
+**LIVE (#4150, S772; supabase-migrate run 47244845103, receipt
+`kb/receipts/migration_s771_subjects_job6_held_47244845103.json`, cohort_rows 3): Sam's three held codes (2:56 PM PT).**
+Live SELECT 2026-12-04: `kb_curation` holds 3 rows under `subjects-s771-held@bot`: Glendale AD ST to COUN (13 courses
+ADDS to COUN; its title shows *Addiction Studies*), LATTC DEISLTK and DIESEL to DIES (38 courses). Undo: delete by that
+cohort. CCSF LIS keeps BSKL over the "common blank" line (Sam, 2:56 PM PT).
+**LIVE (#4147, merged 2026-12-04):** a code the reader did not read stays counted under its generated title, in one
+reader hunt row with a recheck date (Sam, 2:56 PM PT, item 3).
+**Pitfall (#4149, S772, `p-test-reads-nightly-rebuilt-status-s772`):** a test that reads a file main rebuilds
+(`kb/status/local_subject_titles.json`) goes red when the generator changes; `tests/commons_card_format.test.js` F3
+builds its own fixture now.
+
+## Moved from lanes/commons.md (S777 checkpoint)
+
+**LIVE (S776, Sam's seven Commons items, Dec 6):** #4272 rebuilds every status file daily (item 1; the Exhibits `git
+add` lists nine literal paths so `tests/pages_allowlist.test.js` check F can read them); #4278 a Refresh button re-reads
+live figures and lets a reviewer rebuild through the cpl-proxy Worker `/trigger` (item 2); #4273 every card opens
+collapsed, its state under `cplCommons.cardFold.v2.<scope>.<key>` (item 3); #4270 cor shows Sam's rulings in its
+metric; #4275 nosubj, #4276 foldretire and #4277 foldlook read his rulings (items 5 to 7). The dash: #4271 (fix 2b stores
+Credit Distribution and Student Aggregated Values), #4274 (rollback SQL `kb/supabase_map_dash_reports_daily_rollback.sql`,
+the `student_key` join warning, the surface-map line).
+**LIVE (#4280, merged 01:46Z Dec 7): a job leaves Sam's Priority List when nothing awaits him.** With X (awaiting his
+ruling) and Z (he'll ask) both 0, the job moves to a collapsed "COBI is working on" section (a button with
+`aria-expanded` and `aria-controls`, 44px; state `cplCommons.cardFold.v2.priority.cobiWorking`) and returns when X or Z
+is above 0. "job N of M" counts his jobs only; COBI rows carry a sweep note; addresses are `#commons/jobs/<key>`, an old
+numeric hash resolving against his list; the own-pillar mark reads "Collect: COBI is working on it"; cor moved 14 to 13.
+Clarity's addendum shaped it (the lead line, the empty states "Nothing waits on you." and "...COBI is working on 1 job,
+listed below.", dates as "Dec 9, 2026") and checked the 1440 and 390 screenshots. **DECIDED (Sam, Dec 6 5:51 PM PT):**
+the link-blue Prompt Bot button on COBI rows stays (COBIx suggested a quieter one).
+**LIVE (#4281, 02:29Z):** one helper draws "Live read failed; showing the last nightly build." under each live overlay;
+the foldretire and foldlook ruled lists show 3 and "and N more"; the rollback SQL's header says the `map_data_loads`
+audit rows stay on purpose; hunt row `hunt-commons-refresh-worker-deploy` closed (COBIx redeployed cpl-proxy 4:31 PM PT
+Dec 6 from main 9aa83157, Cloudflare version c2998faf; `/trigger/status` signed out now answers 403, was 405).
+
+## Moved from docs/INDEX.md Update history (S777 checkpoint)
+
+- 2026-12-03 (S770 SkyNumbat, Sam's session, light checkpoint at the context WARN line): #4132 (the doubt overlay, Prompt Bot) merged; #4134 cleared, held by red main; #4136 fixes main; the Butte outlines and merge-trigger branches pushed with no PR; Subjects job 6 approved and handed to S771; handoff 771 (SkyDibbler).
