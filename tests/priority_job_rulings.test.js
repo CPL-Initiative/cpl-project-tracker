@@ -18,14 +18,17 @@
 //   (T7) topfix names a paid run only for a paid lever (reader_page_search is free: rule.levers.kind).
 //   (N1) ⭐ nosubj: a filing whose titles name every worklist title gives x 0 and cobi true, and its line says
 //        "waiting on" what the filing names; with the filing gone, or a worklist title it does not name, x >= 1 and
-//        the job is back on Sam's list (issue T3);
+//        the job is back on Sam's list (issue T3). The committed worklist can be empty (main's eab2f2d14c loaded the
+//        Exhibit common subjects), so N1 runs on NSFIX: a worklist and an Exhibit titles count holding the filing's
+//        titles, injected through files(), with the filing open (done_at and done_in cleared);
 //   (S1) ⭐ signin: an entry for each sign-in college gives x 0 and cobi true, waiting on what each names; with one
 //        entry gone, or a fourth college with none, x 1 and the job is back on his list (issue T3);
 //   (E1) ⭐ an ended entry (done_at, done_in) still counts as ruled (x 0) and reads "done in <done_in>", never
 //        "waiting on" (issue T4, the page's half; tests/close_job_rulings_test.py holds the script's half);
 //   (D1) ⭐ one date style: actDay reads "Dec 3, 2026", and no M-D-YY date ("12-3-26") is left in the built list
 //        (metrics, prompts, sweeps, acts) or in the drawn page's text (issue T5);
-//   (C1) ⭐ the committed rulings: topfix, nosubj and signin sit under "cobi" with list_n null and an act dated by Sam;
+//   (C1) ⭐ the committed rulings: topfix, nosubj and signin sit under "cobi" with list_n null and an act dated by Sam
+//        (nosubj may be absent only while the committed no-subject count is 0 or its ruling has ended);
 //        programs' x is the count of round items with no entry, and every job ruling names its date, who, source,
 //        applies_in, and his words or what he did.
 // Run from repo root: `npm test` (or `node tests/priority_job_rulings.test.js`).
@@ -55,6 +58,19 @@ function files(entries, round, more) {
 function topEntry(lever, extra) { return Object.assign({}, SAMPLE.topfix, { item_key: "JOB:topfix|" + lever }, extra || {}); }
 function job(F, M, key) { return F.jobItems(M, F.needsModel(M), M._opts || {}).filter((it) => it.key === key)[0]; }
 const real = (j) => JOBR.filter((e) => e.job === j);
+const COMMONS = J("kb/status/commons.json");
+const NOSUBJ_N = COMMONS.rows.find((r) => r.key === "exhibit").facts.no_subject;
+/* NSFIX: the committed nosubj filing, kept open, and a worklist and Exhibit titles count that hold its titles. */
+const NS_OPEN = real("nosubj").map((e) => Object.assign({}, e, { done_at: null, done_in: null }));
+function nsWorklist(extra) {
+  const items = (NS_OPEN[0] ? NS_OPEN[0].titles : []).concat(extra || []).map((t) => ({ title: t, why: "no signal", issuer: "Sample Issuer", exhibits: [] }));
+  return Object.assign({}, WORK, { items: items, no_subject: items.length });
+}
+function NSFIX(extra) {
+  const W = nsWorklist(extra), C = JSON.parse(JSON.stringify(COMMONS));
+  C.rows.find((r) => r.key === "exhibit").facts.no_subject = W.items.length;
+  return { "kb/exhibit_subject_out/worklist.json": W, "kb/status/commons.json": C };
+}
 
 (async function () {
   /* The page's current top lever, from the committed files with no job ruling. */
@@ -63,8 +79,11 @@ const real = (j) => JOBR.filter((e) => e.job === j);
   check("the committed files give a top fix", top && top.key && top.n > 0, top);
   const lever = top.key, other = Object.keys(DATA.rule.levers).filter((k) => k !== lever)[0];
   const t0 = job(base.F, base.M, "topfix"), p0 = job(base.F, base.M, "programs");
-  const n0 = job(base.F, base.M, "nosubj"), s0 = job(base.F, base.M, "signin");
+  const s0 = job(base.F, base.M, "signin");
   base.w.close();
+  const baseN = await B.loadPage({ files: files([], null, NSFIX()) });
+  const n0 = job(baseN.F, baseN.M, "nosubj");
+  baseN.w.close();
 
   /* (T2) no entry: on Sam's list, x 1. */
   check("(T2) ⭐ topfix with no job ruling stays on Sam's list with x 1", t0 && t0.x === 1 && t0.cobi === false, t0 && [t0.x, t0.cobi]);
@@ -73,7 +92,7 @@ const real = (j) => JOBR.filter((e) => e.job === j);
     t0 && /^COBI, lightning round: job 4 of 13 \(topfix\)/.test(base.F.jobNote(t0, 4, 13).split("\n")[0]), t0 && base.F.jobNote(t0, 4, 13).split("\n")[0]);
   const paid = DATA.rule.levers[lever].kind === "paid";
   check("(T7) topfix names a paid run only for a paid lever", t0 && (paid ? /paid run/.test(t0.holds) : !/paid run/.test(t0.holds) && !/spend/.test(t0.rule)), t0 && [lever, t0.holds, t0.rule]);
-  check("(N1) nosubj with no filing stays on Sam's list with x >= 1", n0 && n0.x >= 1 && n0.cobi === false, n0 && [n0.x, n0.cobi]);
+  check("(N1) ⭐ nosubj with no filing stays on Sam's list with x = its credentials", n0 && n0.n > 0 && n0.x === n0.n && n0.cobi === false, n0 && [n0.n, n0.x, n0.cobi]);
   check("(S1) signin with no entry stays on Sam's list with x = its colleges", s0 && s0.x === s0.n && s0.cobi === false, s0 && [s0.x, s0.n, s0.cobi]);
 
   /* (T2) an entry for another lever: still on Sam's list. */
@@ -140,15 +159,13 @@ const real = (j) => JOBR.filter((e) => e.job === j);
   const titles = WORK.items.map((x) => x.title);
   check("(N1) the committed nosubj filing names every title on the worklist", nsReal.length === 1 && Array.isArray(nsReal[0].titles)
     && titles.every((t) => nsReal[0].titles.indexOf(t) >= 0), nsReal.map((e) => e.titles && e.titles.length));
-  const pN = await B.loadPage({ files: files(nsReal) });
+  const pN = await B.loadPage({ files: files(NS_OPEN, null, NSFIX()) });
   const nY = job(pN.F, pN.M, "nosubj");
   check("(N1) ⭐ nosubj with a filing that names every worklist title: x 0, cobi, its line waits on the filing's pull request",
-    nY && nY.x === 0 && nY.cobi === true && nY.cobiLine.indexOf("waiting on " + nsReal[0].applies_in) > 0, nY && [nY.x, nY.cobi, nY.cobiLine]);
+    nY && nY.x === 0 && nY.cobi === true && nY.n === NS_OPEN[0].titles.length && nY.cobiLine.indexOf("waiting on " + NS_OPEN[0].applies_in) > 0, nY && [nY.x, nY.cobi, nY.cobiLine]);
   check("(N1) nosubj's metric still counts the credentials left, and names the filing", nY && nY.n === n0.n && /you picked a subject for, waiting on /.test(nY.metric), nY && nY.metric);
   pN.w.close();
-  const W2 = JSON.parse(JSON.stringify(WORK));
-  W2.items.push(Object.assign({}, W2.items[0], { title: "Sample Credential No Filing Names" }));
-  const pN2 = await B.loadPage({ files: files(nsReal, null, { "kb/exhibit_subject_out/worklist.json": W2 }) });
+  const pN2 = await B.loadPage({ files: files(NS_OPEN, null, NSFIX(["Sample Credential No Filing Names"])) });
   const nNew = job(pN2.F, pN2.M, "nosubj");
   check("(N1) a worklist title the filing does not name brings nosubj back to Sam's list (x >= 1)",
     nNew && nNew.x >= 1 && nNew.cobi === false && /Sample Credential No Filing Names/.test(nNew.first), nNew && [nNew.x, nNew.cobi, nNew.first]);
@@ -177,10 +194,14 @@ const real = (j) => JOBR.filter((e) => e.job === j);
   /* (C1, D1) the committed files as they stand. */
   const now = await B.build({ now: "2026-12-07T00:00:00Z", head: "0123456789abcdef0123456789abcdef01234567" });
   const by = (id) => now.items.find((x) => x.id === id);
+  /* nosubj leaves the list when nothing is left to count (no-subject count 0) or its ruling has ended; otherwise it
+     must sit under cobi like the others. */
+  const nsGone = NOSUBJ_N === 0 || (real("nosubj").length > 0 && real("nosubj").every((e) => e.done_at));
   ["topfix", "nosubj", "signin"].forEach((id) => {
     const x = by(id);
-    check("(C1) ⭐ the committed rulings put " + id + " under cobi with list_n null and Sam's act",
-      x && x.list === "cobi" && x.list_n === null && x.sam_acted.length > 0, x && [x.list, x.list_n, x.sam_acted.length]);
+    const absentOk = id === "nosubj" && !x && nsGone;
+    check("(C1) ⭐ the committed rulings put " + id + " under cobi with list_n null and Sam's act" + (id === "nosubj" ? " (or leave it off at count 0 or an ended ruling)" : ""),
+      absentOk || (x && x.list === "cobi" && x.list_n === null && x.sam_acted.length > 0), x ? [x.list, x.list_n, x.sam_acted.length] : [x, NOSUBJ_N, nsGone]);
   });
   const round = PR.round || { items: [] };
   const unruled = round.items.filter((k) => !JOBR.some((e) => e.item_key === "JOB:programs|" + round.key + "|" + k));
