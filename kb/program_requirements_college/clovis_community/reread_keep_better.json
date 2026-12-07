@@ -1,7 +1,7 @@
 {
  "college": "Clovis Community College",
- "run": "45033577888",
- "written": "2026-11-22T14:38:48Z",
+ "run": "47762680634",
+ "written": "2026-12-07T06:58:10Z",
  "rule": "a checked live row restores, or is held where the base files none; then own program (a heading sharing a title word, or a generic heading on a page the address or the capture shows is the program's own; then heading_award_check), where a failing re-read is restored, or held where the base files none or the live row already holds this run; then a live row holding this run keeps its record and names no dispatch; then a supplied live run other than the filed record's is held for a person; then first difference decides: score.pass, passes_live, coverage.pass, none_placed false, higher share, arithmetic equal / unstated passing / unequal / unstated failing / incomplete; a tie keeps the re-read; no filed record keeps the new one (d-reread-keep-the-better-s683; COBIx on #3544 and #3547)",
  "checked": [],
  "live_runs": {
@@ -10,7 +10,7 @@
   "33429": "39006155986",
   "33430": "39006155986",
   "33431": "44522071814",
-  "33432": "39006155986",
+  "33432": "45033577888",
   "33433": "45018954283",
   "33458": "39006155986",
   "33459": "39006155986",
@@ -34,10 +34,11 @@
   "33487": "45018954283",
   "33489": "44522071814",
   "33491": "45018954283",
-  "33492": "39006155986",
+  "33492": "45033577888",
   "33493": "44522071814",
   "33494": "44522071814",
   "33495": "39006155986",
+  "33496": "44522071814",
   "33497": "39006155986",
   "33498": "39006155986",
   "33499": "44522071814",
@@ -93,6 +94,7 @@
   "42379": "39006155986",
   "42405": "44522071814",
   "42706": "39006155986",
+  "42839": "44522071814",
   "42888": "39006155986",
   "43015": "39006155986",
   "43174": "39006155986",
@@ -113,34 +115,40 @@
   "45957": "39006155986",
   "46536": "39006155986"
  },
- "live_read_at": "2026-11-22T14:37:51Z",
- "load_skips": [
-  {
-   "control_number": "33496",
-   "why": "places none of its listed courses (another program's page)"
-  },
-  {
-   "control_number": "42839",
-   "why": "places none of its listed courses (another program's page)"
-  }
- ],
+ "live_read_at": "2026-12-07T06:21:17Z",
  "dispatch": [
   {
    "workflow": "program-requirements-college.yml",
-   "ref": "claude/s703-followup",
+   "ref": "claude/s776n-reread-clovis",
    "inputs": {
     "college": "Clovis Community College",
     "step": "reread",
-    "force": "45033577888"
+    "force": "47762680634"
    },
-   "posts": 2,
+   "posts": 10,
    "control_numbers": [
-    "33432",
-    "33492"
+    "33459",
+    "33481",
+    "33497",
+    "37949",
+    "41135",
+    "41138",
+    "43174",
+    "43175",
+    "45315",
+    "45319"
    ],
    "not_live_at_run": [
-    "33432",
-    "33492"
+    "33459",
+    "33481",
+    "33497",
+    "37949",
+    "41135",
+    "41138",
+    "43174",
+    "43175",
+    "45315",
+    "45319"
    ]
   }
  ],
@@ -193,22 +201,26 @@
    "43534",
    "44475",
    "44551"
+  ],
+  "45033577888": [
+   "33432",
+   "33492"
   ]
  },
  "counts": {
-  "reread": 2,
-  "kept": 2,
-  "restored": 0,
-  "restored_filed_pass": 0,
-  "restored_not_own_program": 0,
+  "reread": 11,
+  "kept": 10,
+  "restored": 1,
+  "restored_filed_pass": 1,
+  "restored_not_own_program": 1,
   "held_for_person": 0,
   "held_checked": 0,
   "held_live_run": 0,
   "new": 0,
   "already_live": 0,
-  "kept_on_own_page": 0,
+  "kept_on_own_page": 1,
   "plain_reread_would_lose_pass": 0,
-  "kept_by_extraction_guard": 0,
+  "kept_by_extraction_guard": 3,
   "run_places_none_after": 0,
   "folder_places_none_after": 2,
   "records_after": 109,
@@ -1887,6 +1899,401 @@
      "plain_reread_loses_pass": false,
      "outcome": "kept",
      "why": "the re-read holds score.pass and the filed record does not"
+    }
+   ]
+  },
+  "47762680634": {
+   "base": "origin/main",
+   "base_sha": "ce1b42b69423bf5357dd1df629c6782e53002e55",
+   "decided": "2026-12-07T06:58:10Z",
+   "counts": {
+    "reread": 11,
+    "kept": 10,
+    "restored": 1,
+    "restored_filed_pass": 1,
+    "restored_not_own_program": 1,
+    "held_for_person": 0,
+    "held_checked": 0,
+    "held_live_run": 0,
+    "new": 0,
+    "already_live": 0,
+    "kept_on_own_page": 1,
+    "plain_reread_would_lose_pass": 0,
+    "kept_by_extraction_guard": 3,
+    "run_places_none_after": 0,
+    "folder_places_none_after": 2,
+    "records_after": 109,
+    "dropped_by_filing": 0,
+    "dropped_filed_passes": 0
+   },
+   "kept_by_extraction_guard": {
+    "33508": "passes_less",
+    "41298": "passes_less",
+    "45957": "passes_less"
+   },
+   "next_read_pays": [
+    "33467"
+   ],
+   "dropped_by_filing": [],
+   "programs": [
+    {
+     "control_number": "33459",
+     "title": "Art: Two-Dimensional",
+     "award": "A.A. Degree",
+     "source_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=97",
+     "filed_source_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=98",
+     "filed_run": "39006155986",
+     "reread": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 0.95,
+      "placed": 19,
+      "listed": 20,
+      "arithmetic": "equal"
+     },
+     "live_run": "39006155986",
+     "filed": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 0.95,
+      "placed": 19,
+      "listed": 20,
+      "arithmetic": "equal"
+     },
+     "plain_reread_loses_pass": false,
+     "outcome": "kept",
+     "why": "equal on every step: the re-read is the current catalog text"
+    },
+    {
+     "control_number": "33467",
+     "title": "Communication",
+     "award": "A.A. Degree",
+     "source_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=162",
+     "filed_source_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=111",
+     "filed_run": "39006155986",
+     "reread": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 0.889,
+      "placed": 8,
+      "listed": 9,
+      "arithmetic": "equal"
+     },
+     "live_run": "39006155986",
+     "filed": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 0.889,
+      "placed": 8,
+      "listed": 9,
+      "arithmetic": "equal"
+     },
+     "plain_reread_loses_pass": false,
+     "outcome": "restored",
+     "why": "heading_award_check: the record's heading 'ASSOCIATE IN ARTS IN COMMUNICATION STUDIES 2.0 FOR TRANSFER DEGREE (Major #C.5343.AA-T)' names a transfer; the program is a local degree",
+     "not_own_program": true,
+     "next_read_held": null
+    },
+    {
+     "control_number": "33481",
+     "title": "Wastewater Treatment",
+     "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+     "source_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=149",
+     "filed_source_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=150",
+     "filed_run": "39006155986",
+     "reread": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 1.0,
+      "placed": 8,
+      "listed": 8,
+      "arithmetic": "equal"
+     },
+     "live_run": "39006155986",
+     "filed": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 1.0,
+      "placed": 8,
+      "listed": 8,
+      "arithmetic": "equal"
+     },
+     "plain_reread_loses_pass": false,
+     "outcome": "kept",
+     "why": "equal on every step: the re-read is the current catalog text"
+    },
+    {
+     "control_number": "33497",
+     "title": "Early Childhood Education",
+     "award": "A.S. T Degree",
+     "source_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=163",
+     "filed_source_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=118",
+     "filed_run": "39006155986",
+     "reread": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 1.0,
+      "placed": 8,
+      "listed": 8,
+      "arithmetic": "equal"
+     },
+     "live_run": "39006155986",
+     "filed": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 1.0,
+      "placed": 8,
+      "listed": 8,
+      "arithmetic": "equal"
+     },
+     "plain_reread_loses_pass": false,
+     "outcome": "kept",
+     "why": "equal on every step: the re-read is the current catalog text"
+    },
+    {
+     "control_number": "37949",
+     "title": "Accounting",
+     "award": "A.S. Degree",
+     "source_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=94",
+     "filed_source_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=94",
+     "filed_run": "39006155986",
+     "reread": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 0.933,
+      "placed": 14,
+      "listed": 15,
+      "arithmetic": "equal"
+     },
+     "own_page": "the capture's window heading names the program (sources.json heading_named)",
+     "award_tail": "",
+     "shared_title": [
+      "37948"
+     ],
+     "live_run": "39006155986",
+     "filed": {
+      "pass": false,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 0.933,
+      "placed": 14,
+      "listed": 15,
+      "arithmetic": "equal"
+     },
+     "plain_reread_loses_pass": false,
+     "outcome": "kept",
+     "why": "the re-read holds score.pass and the filed record does not"
+    },
+    {
+     "control_number": "41135",
+     "title": "Audio Production",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "source_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=141",
+     "filed_source_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=142",
+     "filed_run": "39006155986",
+     "reread": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 1.0,
+      "placed": 10,
+      "listed": 10,
+      "arithmetic": "equal"
+     },
+     "live_run": "39006155986",
+     "filed": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 1.0,
+      "placed": 10,
+      "listed": 10,
+      "arithmetic": "equal"
+     },
+     "plain_reread_loses_pass": false,
+     "outcome": "kept",
+     "why": "equal on every step: the re-read is the current catalog text"
+    },
+    {
+     "control_number": "41138",
+     "title": "Songwriting",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "source_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=143",
+     "filed_source_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=144",
+     "filed_run": "39006155986",
+     "reread": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 1.0,
+      "placed": 10,
+      "listed": 10,
+      "arithmetic": "equal"
+     },
+     "live_run": "39006155986",
+     "filed": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 1.0,
+      "placed": 10,
+      "listed": 10,
+      "arithmetic": "equal"
+     },
+     "plain_reread_loses_pass": false,
+     "outcome": "kept",
+     "why": "equal on every step: the re-read is the current catalog text"
+    },
+    {
+     "control_number": "43174",
+     "title": "Graphic Design",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "source_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=100",
+     "filed_source_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=98",
+     "filed_run": "39006155986",
+     "reread": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 1.0,
+      "placed": 9,
+      "listed": 9,
+      "arithmetic": "equal"
+     },
+     "live_run": "39006155986",
+     "filed": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 1.0,
+      "placed": 9,
+      "listed": 9,
+      "arithmetic": "equal"
+     },
+     "plain_reread_loses_pass": false,
+     "outcome": "kept",
+     "why": "equal on every step: the re-read is the current catalog text"
+    },
+    {
+     "control_number": "43175",
+     "title": "Video Editing",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "source_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=100",
+     "filed_source_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=99",
+     "filed_run": "39006155986",
+     "reread": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 0.917,
+      "placed": 11,
+      "listed": 12,
+      "arithmetic": "equal"
+     },
+     "live_run": "39006155986",
+     "filed": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 0.917,
+      "placed": 11,
+      "listed": 12,
+      "arithmetic": "equal"
+     },
+     "plain_reread_loses_pass": false,
+     "outcome": "kept",
+     "why": "equal on every step: the re-read is the current catalog text"
+    },
+    {
+     "control_number": "45315",
+     "title": "Industrial Robotics Technician",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "source_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=102",
+     "filed_source_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=101",
+     "filed_run": "39006155986",
+     "reread": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 1.0,
+      "placed": 6,
+      "listed": 6,
+      "arithmetic": "equal"
+     },
+     "live_run": "39006155986",
+     "filed": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 1.0,
+      "placed": 6,
+      "listed": 6,
+      "arithmetic": "equal"
+     },
+     "plain_reread_loses_pass": false,
+     "outcome": "kept",
+     "why": "equal on every step: the re-read is the current catalog text"
+    },
+    {
+     "control_number": "45319",
+     "title": "Wildlife and Plant Technician",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "source_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=106",
+     "filed_source_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=105",
+     "filed_run": "39006155986",
+     "reread": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 1.0,
+      "placed": 9,
+      "listed": 9,
+      "arithmetic": "equal"
+     },
+     "live_run": "39006155986",
+     "filed": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 1.0,
+      "placed": 9,
+      "listed": 9,
+      "arithmetic": "equal"
+     },
+     "plain_reread_loses_pass": false,
+     "outcome": "kept",
+     "why": "equal on every step: the re-read is the current catalog text"
     }
    ]
   }

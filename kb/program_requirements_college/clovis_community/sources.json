@@ -219,10 +219,11 @@
    "extractor": "pypdf",
    "heading_named": true,
    "pinned": true,
-   "text_sha": "7041250817132c07"
+   "text_sha": "45223bed71dcb6a8"
   },
   "listed": 15,
-  "text_chars": 3959
+  "text_chars": 3931,
+  "text_truncated": false
  },
  {
   "control_number": "33433",
@@ -268,10 +269,11 @@
    "extractor": "pypdf",
    "heading_named": true,
    "pinned": true,
-   "text_sha": "b381161cb748f47f"
+   "text_sha": "00031fdde04981e1"
   },
   "listed": 22,
-  "text_chars": 10128
+  "text_chars": 10100,
+  "text_truncated": false
  },
  {
   "control_number": "33434",
@@ -362,7 +364,8 @@
    "text_sha": "7100a56ad6dc7495"
   },
   "listed": 20,
-  "text_chars": 9734
+  "text_chars": 9734,
+  "text_truncated": false
  },
  {
   "control_number": "33460",
@@ -571,7 +574,8 @@
    "text_sha": "b56713c49b2b8a85"
   },
   "listed": 9,
-  "text_chars": 5365
+  "text_chars": 5365,
+  "text_truncated": false
  },
  {
   "control_number": "33468",
@@ -921,10 +925,11 @@
    ],
    "extractor": "pypdf",
    "heading_named": true,
-   "text_sha": "5e1c9871f3865b21"
+   "text_sha": "89d08ff5189f38dc"
   },
   "listed": 8,
-  "text_chars": 4673
+  "text_chars": 4665,
+  "text_truncated": false
  },
  {
   "control_number": "33482",
@@ -1042,7 +1047,7 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "pdf_pages",
-  "coverage": 0.97,
+  "coverage": 1.0,
   "codes_found": [
    "ART2",
    "ARTHC1100",
@@ -1075,7 +1080,8 @@
    "POLSC1000H",
    "PSYCC1000",
    "PSYCC1000H",
-   "SCI1A"
+   "SCI1A",
+   "SOCI1B"
   ],
   "source": {
    "url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=139",
@@ -1094,7 +1100,8 @@
    "text_sha": "e46d106f9933c569"
   },
   "listed": 33,
-  "text_chars": 9867
+  "text_chars": 9867,
+  "text_truncated": false
  },
  {
   "control_number": "33487",
@@ -1310,10 +1317,11 @@
    ],
    "extractor": "pypdf",
    "heading_named": false,
-   "text_sha": "58b96e048259b22e"
+   "text_sha": "8501ba253c2ed286"
   },
   "listed": 16,
-  "text_chars": 10251
+  "text_chars": 10230,
+  "text_truncated": false
  },
  {
   "control_number": "33494",
@@ -1454,7 +1462,8 @@
    "text_sha": "e16fb0908bd76216"
   },
   "listed": 8,
-  "text_chars": 4778
+  "text_chars": 4778,
+  "text_truncated": false
  },
  {
   "control_number": "33498",
@@ -1952,7 +1961,8 @@
    "text_sha": "c7646ac67e3e6b20"
   },
   "listed": 25,
-  "text_chars": 5683
+  "text_chars": 5683,
+  "text_truncated": false
  },
  {
   "control_number": "33768",
@@ -2802,10 +2812,11 @@
    ],
    "extractor": "pypdf",
    "heading_named": false,
-   "text_sha": "b27fa399ac3d05e0"
+   "text_sha": "ba4f6f94c2240bc4"
   },
   "listed": 14,
-  "text_chars": 13210
+  "text_chars": 13189,
+  "text_truncated": false
  },
  {
   "control_number": "37286",
@@ -2964,7 +2975,7 @@
   "award": "A.S. Degree",
   "shape": "degree",
   "method": "pdf_pages",
-  "coverage": 0.867,
+  "coverage": 0.933,
   "codes_found": [
    "ACCTG31",
    "ACCTG4A",
@@ -2976,6 +2987,7 @@
    "BA39",
    "BA5",
    "BA52",
+   "ECONC2001",
    "ECONC2002",
    "IS15",
    "IS18"
@@ -2992,10 +3004,11 @@
    ],
    "extractor": "pypdf",
    "heading_named": true,
-   "text_sha": "588f802030c14ab3"
+   "text_sha": "1d9ee310c2546eb8"
   },
   "listed": 15,
-  "text_chars": 4395
+  "text_chars": 4386,
+  "text_truncated": false
  },
  {
   "control_number": "38394",
@@ -3184,10 +3197,11 @@
    ],
    "extractor": "pypdf",
    "heading_named": false,
-   "text_sha": "7ff58f7841084733"
+   "text_sha": "3d38acfc1c3a7373"
   },
   "listed": 27,
-  "text_chars": 12026
+  "text_chars": 12000,
+  "text_truncated": false
  },
  {
   "control_number": "40009",
@@ -3336,10 +3350,11 @@
    ],
    "extractor": "pypdf",
    "heading_named": true,
-   "text_sha": "aac04d48fd5db846"
+   "text_sha": "6c379255af28ff3a"
   },
   "listed": 10,
-  "text_chars": 10019
+  "text_chars": 10009,
+  "text_truncated": false
  },
  {
   "control_number": "41136",
@@ -3445,10 +3460,11 @@
    ],
    "extractor": "pypdf",
    "heading_named": true,
-   "text_sha": "cc27aff56b0b22c4"
+   "text_sha": "571f3bbd7b96af66"
   },
   "listed": 10,
-  "text_chars": 6558
+  "text_chars": 6548,
+  "text_truncated": false
  },
  {
   "control_number": "41298",
@@ -3480,7 +3496,8 @@
    "text_sha": "55ee7a684c2ac463"
   },
   "listed": 7,
-  "text_chars": 7343
+  "text_chars": 7343,
+  "text_truncated": false
  },
  {
   "control_number": "41534",
@@ -3885,7 +3902,8 @@
    "text_sha": "8d4f6d16de3d6661"
   },
   "listed": 9,
-  "text_chars": 6499
+  "text_chars": 6499,
+  "text_truncated": false
  },
  {
   "control_number": "43175",
@@ -3923,7 +3941,8 @@
    "text_sha": "ce005f14792708a7"
   },
   "listed": 12,
-  "text_chars": 6546
+  "text_chars": 6546,
+  "text_truncated": false
  },
  {
   "control_number": "43179",
@@ -4317,7 +4336,8 @@
    "text_sha": "5146162139535571"
   },
   "listed": 6,
-  "text_chars": 7556
+  "text_chars": 7556,
+  "text_truncated": false
  },
  {
   "control_number": "45319",
@@ -4348,10 +4368,11 @@
    ],
    "extractor": "pypdf",
    "heading_named": true,
-   "text_sha": "5fcaf9a11b7303f2"
+   "text_sha": "10a42b3914e48f25"
   },
   "listed": 9,
-  "text_chars": 3587
+  "text_chars": 3570,
+  "text_truncated": false
  },
  {
   "control_number": "45325",
@@ -4460,8 +4481,9 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "pdf_pages",
-  "coverage": 0.975,
+  "coverage": 1.0,
   "codes_found": [
+   "ANTH2",
    "BA18",
    "BA23",
    "COMM10",
@@ -4517,7 +4539,8 @@
    "text_sha": "3a131374e904671e"
   },
   "listed": 40,
-  "text_chars": 5469
+  "text_chars": 5469,
+  "text_truncated": false
  },
  {
   "control_number": "46536",

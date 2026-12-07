@@ -4,12 +4,12 @@
  "shape": "certificate",
  "title": "Audio Production",
  "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
- "source_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=142",
+ "source_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=141",
  "record_shape": 6,
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 9716,
+  "input_tokens": 9917,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 9716,
-    "output_tokens": 1799,
+    "input_tokens": 9917,
+    "output_tokens": 1842,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,17 +30,17 @@
     "model": null
    }
   ],
-  "output_tokens": 1799,
+  "output_tokens": 1842,
   "output_tokens_details": {
-   "thinking_tokens": 727
+   "thinking_tokens": 671
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.07484,
- "ms": 16435,
- "seconds": 16.9,
+ "cost_usd": 0.07651,
+ "ms": 15138,
+ "seconds": 15.5,
  "parts": null,
  "error": null,
  "score": {
@@ -89,7 +89,7 @@
    "pass": true
   },
   "careers": {
-   "count": 0,
+   "count": 2,
    "not_verbatim": [],
    "pass": true
   },
@@ -100,7 +100,7 @@
  },
  "record": {
   "program": {
-   "section_heading": "Audio Production (heading not in the supplied text; section begins at top of page 142)",
+   "section_heading": "AUDIO PRODUCTION CERTIFICATE OF ACHIEVEMENT",
    "measure": "units",
    "total_units": {
     "min": 17,
@@ -122,13 +122,16 @@
    },
    "electives_fill_degree": false,
    "outcomes": [],
-   "careers": []
+   "careers": [
+    "music producers",
+    "music production"
+   ]
   },
   "blocks": [
    {
-    "name": "Required Core Courses",
-    "rule": "all",
-    "minimum": null,
+    "name": "Required Core Courses: Music History (choose one)",
+    "rule": "choose_courses",
+    "minimum": 1,
     "option_group": null,
     "stated": {
      "min": null,
@@ -139,22 +142,18 @@
       "code": "MUS 12",
       "units": 3,
       "units_max": null,
-      "alternatives": [
-       {
-        "code": "MUS 16",
-        "units": 3,
-        "catalog_addition": false
-       },
-       {
-        "code": "MUS 16A",
-        "units": 3,
-        "catalog_addition": false
-       }
-      ],
+      "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "MUSCO 1",
+      "code": "MUS 16",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUS 16A",
       "units": 3,
       "units_max": null,
       "alternatives": [],
@@ -208,6 +207,25 @@
     ]
    },
    {
+    "name": "Required Core Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "MUSCO 1",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
     "name": "Certificate-Specific Courses",
     "rule": "all",
     "minimum": null,
@@ -244,12 +262,26 @@
   "course_outcomes": [],
   "missing_explained": [],
   "notes": [
-   "The supplied text begins mid-section on page 142; the Audio Production heading, outcomes and catalog description appear to be on the preceding page and are not in the excerpt. The section was identified as Audio Production because its course list (MUSCO 2A, 4A, 5 plus the shared core) matches the closed list exactly; the following sections are Commercial Music Performance, Live Sound and Songwriting.",
-   "Program learning outcomes and careers for Audio Production are not in the supplied text, so both lists are empty; reviewer should check page 141.",
-   "In the core, MUS 1A Music Theory I AND MUS 7A Ear Training Level I is an alternative path to MUS 3 Music Fundamentals; recorded as two option blocks in option_group 'Theory'. MUSCO 1 is printed after this choice in the catalog but is placed in the first required core block.",
-   "Total Units 17-18 reflects the 3 vs 4 unit theory path."
+   "The Audio Production section heading and any Program Learning Outcomes appear to be on the preceding page (page 140), which is not in the extracted text; the section starts with the catalog description on page 141. The section_heading is reconstructed from the description and should be checked against the catalog, and outcomes are left empty because none are printed in the text provided.",
+   "Read 'MUS 1A Music Theory I 3 AND MUS 7A Ear Training: Level I 1 OR MUS 3 Music Fundamentals 3' as a choice between the pair MUS 1A + MUS 7A (4 units) or MUS 3 (3 units); this matches the printed Total Units 17-18.",
+   "MUS 12, MUS 16 and MUS 16A are joined by OR and recorded as a choose-one block.",
+   "Sections for Commercial Music Performance, Live Sound, Songwriting and Occupational Therapy Assistant follow on the same pages and were not used."
   ]
  },
- "extracted_run": "39006155986",
- "catalog_year": "2026-2027"
+ "extracted_run": "47762680634",
+ "catalog_year": "2026-2027",
+ "source_sha": "6c379255af28ff3a",
+ "source_codes": [
+  "MUS12",
+  "MUS16",
+  "MUS16A",
+  "MUS1A",
+  "MUS3",
+  "MUS7A",
+  "MUSCO1",
+  "MUSCO2A",
+  "MUSCO4A",
+  "MUSCO5"
+ ],
+ "source_coverage": 1.0
 }

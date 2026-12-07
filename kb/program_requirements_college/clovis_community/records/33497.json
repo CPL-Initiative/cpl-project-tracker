@@ -4,12 +4,12 @@
  "shape": "adt",
  "title": "Early Childhood Education",
  "award": "A.S. T Degree",
- "source_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=118",
+ "source_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf#page=163",
  "record_shape": 6,
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 11626,
+  "input_tokens": 8022,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 11626,
-    "output_tokens": 2546,
+    "input_tokens": 8022,
+    "output_tokens": 1157,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,17 +30,17 @@
     "model": null
    }
   ],
-  "output_tokens": 2546,
+  "output_tokens": 1157,
   "output_tokens_details": {
-   "thinking_tokens": 956
+   "thinking_tokens": 322
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.09742,
- "ms": 20617,
- "seconds": 21.0,
+ "cost_usd": 0.05523,
+ "ms": 11133,
+ "seconds": 11.5,
  "parts": null,
  "error": null,
  "score": {
@@ -55,47 +55,21 @@
    "pass": true
   },
   "invented": {
-   "count": 12,
-   "codes": [
-    "ECE10",
-    "ECE11",
-    "ECE12",
-    "ECE13",
-    "ECE15",
-    "ECE20",
-    "ECE21",
-    "ECE30",
-    "ECE31",
-    "ECE40",
-    "ECE41",
-    "ECE45"
-   ],
-   "flagged": [
-    "ECE10",
-    "ECE11",
-    "ECE12",
-    "ECE13",
-    "ECE15",
-    "ECE20",
-    "ECE21",
-    "ECE30",
-    "ECE31",
-    "ECE40",
-    "ECE41",
-    "ECE45"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
    "pass": true,
    "status": "equal",
    "computed": [
-    30.0,
-    30.0
+    24.0,
+    24.0
    ],
    "stated": [
-    30.0,
-    30.0
+    24.0,
+    24.0
    ],
    "against": "program",
    "why": []
@@ -129,18 +103,18 @@
  },
  "record": {
   "program": {
-   "section_heading": "Required Core Courses (page 118; the award heading is not in the excerpt)",
+   "section_heading": "Early Childhood Education for Transfer Degree",
    "measure": "units",
    "total_units": {
-    "min": 30,
-    "max": 30
+    "min": 24,
+    "max": 24
    },
    "open_elective_units": null,
    "degree_elective_units": {
     "min": null,
     "max": null
    },
-   "ge_pattern": null,
+   "ge_pattern": "Cal-GETC",
    "degree_total": {
     "min": null,
     "max": null
@@ -160,8 +134,8 @@
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": null,
-     "max": null
+     "min": 24,
+     "max": 24
     },
     "courses": [
      {
@@ -221,127 +195,27 @@
       "catalog_addition": false
      }
     ]
-   },
-   {
-    "name": "Choose one additional lab from the courses below",
-    "rule": "choose_courses",
-    "minimum": 1,
-    "option_group": null,
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
-     {
-      "code": "ECE 10",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ECE 20",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ECE 31",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     }
-    ]
-   },
-   {
-    "name": "Choose one additional course",
-    "rule": "choose_courses",
-    "minimum": 1,
-    "option_group": null,
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
-     {
-      "code": "ECE 11",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ECE 12",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ECE 13",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ECE 15",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ECE 21",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ECE 30",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ECE 40",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ECE 41",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ECE 45",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     }
-    ]
    }
   ],
   "course_outcomes": [],
   "missing_explained": [],
   "notes": [
-   "The excerpt starts mid-section on page 118; the award's heading, description, GE pattern and any degree total are not in the text. Verify the section is the A.S.-T in Early Childhood Education: its 30-unit major with an extra lab and an extra elective looks more like a local A.S. degree than the standard 24-unit ECE ADT.",
-   "Footnote superscripts are printed run into the course codes. They were read as follows: 'ECE 31' = ECE 3 + note 1, 'ECE 52' = ECE 5 + note 2, 'ECE 81, 3' = ECE 8, 'ECE 101, 7' = ECE 10, 'ECE 201, 4' = ECE 20, 'ECE 215' = ECE 21 + note 5, 'ECE 456' = ECE 45 + note 6.",
-   "'ECE 31 Early Intervention (Formerly CHDEV 32)' in the lab list was recorded as ECE 31. It cannot be ECE 3 with footnote 1, because ECE 3 is Introduction to Curriculum. Check the actual code.",
-   "Total Units for the Major: 30 recorded as total_units.",
-   "Pages 119-121 (Teacher I/II/III, Associate Teacher, Elementary Teacher certificates) belong to other awards and were not read for this record.",
-   "No program learning outcomes or careers are printed in this section. The Education outcomes on page 121 belong to a different certificate."
+   "The extracted text begins mid-section on page 163; the award's printed heading (and any program learning outcomes or career text printed before it, likely on page 162) is not in the text. section_heading uses the phrase 'Early Childhood Education for Transfer Degree' from the description.",
+   "Codes printed as 'ECE 31', 'ECE 52' and 'ECE 81, 3' are read as ECE 3, ECE 5 and ECE 8 with footnote markers (1: immunization/TB verification; 2: complete ECE 1, 2, & 3 first; 3: complete ECE 1, 2, 3, & 5 first), matching the closed list titles.",
+   "The 60-unit requirement is the general SB1440 transfer-degree rule, not recorded as this award's degree_total.",
+   "The section that follows on page 164 (A.A.-T in Child and Adolescent Development) belongs to a different award and was not read."
   ]
  },
- "extracted_run": "39006155986",
- "catalog_year": "2026-2027"
+ "extracted_run": "47762680634",
+ "catalog_year": "2026-2027",
+ "source_sha": "e16fb0908bd76216",
+ "source_codes": [
+  "ECE1",
+  "ECE2",
+  "ECE3",
+  "ECE4",
+  "ECE6",
+  "ECE7"
+ ],
+ "source_coverage": 0.75
 }

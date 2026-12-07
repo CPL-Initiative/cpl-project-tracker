@@ -843,7 +843,7 @@
    "kind": "programs_item1_page_not_found",
    "college": "Clovis Community College",
    "source": "Sam's item 1 sort (kb/reference/programs/item1_sort_20261202.csv, bucket c, code B: bot check) against the harvest's committed capture",
-   "reason": "9 Active programs with no page found. The sort's own reader was stopped at this host (bot check); the harvest's capture of 2026-11-22 read the 297-page PDF catalog, so the catalog is on file: 9 with a closed list no page bound.",
+   "reason": "9 Active programs with no page found. The sort's own reader was stopped at this host (bot check); the harvest's capture of 2026-12-02 read the 297-page PDF catalog, so the catalog is on file: 9 with a closed list no page bound.",
    "examples": [
     "33434 Business Administration Marketing",
     "33461 Business Administration: Information Systems Management",
@@ -872,7 +872,7 @@
    },
    "match": {
     "capture": {
-     "started": "2026-11-22",
+     "started": "2026-12-02",
      "platform": "pdf",
      "catalog_url": "https://www.cloviscollege.edu/catalog/assets/docs/catalog-2026-2027.pdf",
      "pages_read": null,
