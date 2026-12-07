@@ -1,7 +1,7 @@
 {
  "_what": "Sam's rulings approved but not yet filed as a live row: the page marks each as waiting while no live kb_curation row matches item_key (and value, where given), and as applied once one does. kb_curation stays the truth for anything filed; this file never makes a figure right by hand. A later load PR may delete its own lines once its rows are live.",
  "_written_by": "S762 (PR C1), from kb/reference/subjects_held_saves_2026-12-01.csv on #4057 and Sam's Accounting ruling of 2:35 PM PT, 2026-12-01",
- "_rule": "Each entry: job (the Priority List job key, or a surface key with no job), item_key and field (the kb_curation row that files it), value (what the row must hold to count as applied; for a replace, the live row holds the earlier value until then), date, who, words, source (a #address or https link), applies_in, replaces.",
+ "_rule": "Each entry: job (the Priority List job key, or a surface key with no job), item_key and field (the kb_curation row that files it), value (what the row must hold to count as applied; for a replace, the live row holds the earlier value until then), date, who, words, source (a #address or https link), applies_in, replaces. A job ruling (Sam ruled a Priority List job and its work waits on a pull request) has field \"job_ruling\", job, item_key \"JOB:<job>|<what he ruled>\" (topfix: the top lever key, as JOB:topfix|reader_page_search; programs: \"<round key>|<item>\" for each item of program-requirements.json round), date, who, words, source and applies_in (the pull request, as #4115); it files no kb_curation row, stays waiting by design, and takes the job off his list while every current item has one.",
  "rulings": [
   {
    "job": "held",
