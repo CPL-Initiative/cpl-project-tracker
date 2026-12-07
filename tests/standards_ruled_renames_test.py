@@ -70,9 +70,9 @@ check("the standards plan loads beside Sheet 181's, each id once",
       ids.count(PLAN_ID) == 1 and ids.count("sheet181-2026-11-12") == 1 and len(ids) == len(set(ids)))
 # An apply dispatched with an empty only_plan carries every committed plan, so a plan file lands only on purpose: the
 # next ruled plan adds its id here (tests/standards_2_ruled_renames_test.py checks the same list).
-check("the committed ruled plans are exactly Sheet 181's, the two standards plans, the slash-to-and plan and the two exhibit common titles plans",
+check("the committed ruled plans are exactly Sheet 181's, the two standards plans, the slash-to-and plan, the two exhibit common titles plans and the ASE bundle plan",
       sorted(ids) == sorted(["sheet181-2026-11-12", PLAN_ID, "standards-2-2026-11-12", "slash-to-and-2026-11-18", "exhibit-common-titles-2026-12-04",
-                       "exhibit-common-titles-2026-12-05"]), ids)
+                       "exhibit-common-titles-2026-12-05", "ase-bundle-a6-t6-l3-2026-12-07"]), ids)
 plan = next(p for p in plans if p["plan_id"] == PLAN_ID)
 check("the plan names Sam's words, the memory row and who decided",
       '"A, C as recommended"' in plan["ruling"] and "sam-ic-exhibits-go-to-cert-title-2026-11-11" in plan["ruling"]

@@ -1,0 +1,16 @@
+{
+ "_about": "Sam's ruling of 2026-12-04, 8:12 PM PT (COBIx's relay, handoff 777 Decisions): the held entry ASE Bundle — A6 or T6 + L3 becomes exactly ASE Bundle: A6 or T6 + L3, not folded into his 2026-11-17 save ASE Certificate Bundles: A6 or T6 + L3. The entry names that one stored value under overrules, which kb/ruled_renames.py honors on that exact value alone; it supersedes the same entry in exhibit-common-titles-2026-12-04. Applied by cred-rename-apply.yml with only_plan=ase-bundle-a6-t6-l3-2026-12-07. Nothing here writes kb_curation.",
+ "plan_id": "ase-bundle-a6-t6-l3-2026-12-07",
+ "ruling": "Sam Lee, 2026-12-04 8:12 PM PT, relayed by COBIx: ASE Bundle — A6 or T6 + L3 becomes exactly ASE Bundle: A6 or T6 + L3, not folded into ASE Certificate Bundles: A6 or T6 + L3.",
+ "decided_by": "Sam Lee (COBIx's relay)",
+ "decided_at": "2026-12-05T04:12:00Z",
+ "entries": [
+  {
+   "old": "ASE Bundle — A6 or T6 + L3",
+   "new": "ASE Bundle: A6 or T6 + L3",
+   "kind": "rename",
+   "overrules": {"unified_title_override": "ASE Certificate Bundles: A6 or T6 + L3"},
+   "why": "Sam's Dec 4 ruling overrules his Nov 17 save of ASE Certificate Bundles: A6 or T6 + L3"
+  }
+ ]
+}
