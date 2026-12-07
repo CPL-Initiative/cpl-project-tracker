@@ -24,7 +24,7 @@ const meta = {};
   }
   if (want('cabrillo')) {
     const p = await open('https://cpldashboardcccco.azurewebsites.net/CABC', 5000);
-    await shot(p, 'cabrillo', true, { petition: p.getByRole('button', { name: /Petition for CPL/ }), contacts: p.getByText('CPL Coordinator'), approved: p.getByText('The following courses are approved'), intro: p.getByText('Save Time and Money'), email: p.getByText('sadecell@cabrillo.edu'), card1: p.getByText('ACCT 151A') });
+    await shot(p, 'cabrillo', true, { petition: p.getByRole('button', { name: /Petition for CPL/ }), contacts: p.getByText('CPL Coordinator'), approved: p.getByText('The following courses are approved'), intro: p.getByText('Save Time and Money'), email: p.getByText(/@cabrillo\.edu/), card1: p.getByText('ACCT 151A') });
     await p.close();
   }
   if (want('adopt')) {

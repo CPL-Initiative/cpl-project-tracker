@@ -16,6 +16,8 @@ The MP4s are deliverables and are never committed (`out/` is ignored); they go t
 
 ## To change it
 
+The crops and voice clips are about 11 MB of binaries. Commit a new crop or clip only when its content changed (a refreshed capture the film will ship with, a scene read again); a re-render alone commits nothing.
+
 A figure: re-run `node capture.cjs`, update `facts.json` from its output, `bash render.sh`. If a spoken figure changed, edit the scene in `narration.json` and run `python3 narrate.py` first (a new read; the free ElevenLabs plan allows about 10,000 characters a month, and the script is 3,600).
 
 ## Choices that depart from the brief
