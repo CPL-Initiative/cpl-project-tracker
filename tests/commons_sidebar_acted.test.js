@@ -3,7 +3,8 @@
 // Booted over the REAL committed files, then with live rows ruling every card on kb/ccr_doubt.json, the state of
 // Dec 3 once Sam ruled the last 14 doubt cards (commons_acted_durable.test.js never boots it). No HELD_FIX.
 //   (S1) ⭐ with every card ruled live, the doubt row reads 0 cards to rule on with Sam acted on this 12-3-26 (S770: it
-//        stays until main's rebuild empties kb/ccr_doubt.json, as the doubt page reads "0 wait, 14 ruled");
+//        stays until main's rebuild empties kb/ccr_doubt.json, as the doubt page reads "0 wait, 14 ruled"); since the
+//        drop-when-ruled PR (2026-12-07) it stays under "COBI is working on", off Sam's numbered list;
 //   (S2) ⭐ the titles row shows "Sam acted on this 12-1-26" from its Subjects card, 30 earlier in Earlier actions;
 //   (S3) ⭐ every row whose card holds acts renders the marker, and every row whose card holds none renders none;
 //   (S4) the Courses card shows "Sam acted on this 12-3-26";
@@ -97,11 +98,12 @@ const cardActed = (x, k) => { const c = card(x, k); return c && c.querySelector(
   const toggle = (li) => li.querySelector("button.cmf-job-fold");
 
   // (S1)
-  const dRow = job(x, "doubt"), dLead = lead(dRow && dRow.querySelector(".cmf-job-acted"));
-  check("(S1) ⭐ with every doubt card ruled live, the doubt row reads 0 cards to rule on", DOUBT.cards.length > 0 && !!dRow
-    && metric(x, "doubt").indexOf("0 cards to rule on; Sam acted on " + DOUBT.cards.length + " more:") === 0 && metric(x, "doubt").indexOf("as of the list") < 0,
-    metric(x, "doubt") || rows().map((li) => li.getAttribute("data-job")).join());
-  check("(S1) ⭐ …with Sam acted on this 12-3-26 on its collapsed row", dLead.indexOf("Sam acted on this 12-3-26:") === 0, dLead);
+  const dRow = x.d.querySelector('#cmf-cobi-list > li[data-job="doubt"]'), dj = x.w.CPL_COMMONS_FRONT.droplist.JOBS.cobi.find((it) => it.key === "doubt");
+  const dLead = dRow ? dRow.querySelector(".cmf-cobi-row").textContent : "";
+  check("(S1) ⭐ with every doubt card ruled live, the doubt row reads 0 cards to rule on, under COBI is working on", DOUBT.cards.length > 0 && !!dRow && !job(x, "doubt") && dj
+    && dj.metric.indexOf("0 cards to rule on; Sam acted on " + DOUBT.cards.length + " more:") === 0 && dj.metric.indexOf("as of the list") < 0,
+    (dj && dj.metric) || rows().map((li) => li.getAttribute("data-job")).join());
+  check("(S1) ⭐ …with Sam acted on this Dec 3, 2026 on its row", /Sam acted on this Dec 3, 2026\.$/.test(dLead), dLead);
   check("(S1) the Courses card's in-doubt figure reads 0 at once", x.w.CPL_COMMONS_FRONT && (function () { const c = card(x, "courses"); return c && !/\b14 in doubt\b/.test(txt(c)); })(), txt(card(x, "courses")).slice(0, 300));
 
   // (S2)

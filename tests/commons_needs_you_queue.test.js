@@ -20,7 +20,7 @@
 //   (J7) the sidebar resizes from its inner edge by keyboard, its top row (Close included) sits outside its one
 //        scroller, Close hides it and one underlined word, Priority List, opens it again;
 //   (J8) #commons/jobs, #commons/jobs/<n> and the older #commons/needs-you open the page with the sidebar focused;
-//        #commons/jobs/<n>/view restores the bar.
+//        #commons/jobs/<n>/view restores the bar (an older number reads against Sam's list; the address it writes names the key).
 //   The Common subject in doubt count, read live (commons_front.js doubtLive):
 //     (Q1) with no ruling on file, the job's metric and the Courses and M-IDs card's check read the doubt file's cards;
 //     (Q2) ⭐ a ruling saved in the Courses List moves both at once, on the return to the tab;
@@ -223,7 +223,7 @@ const click = (x, el) => { const e = new x.w.MouseEvent("click", { bubbles: true
   check("(Q6) a failed read keeps the file's count (3)", d5.job === 3 && d5.fig === 3, JSON.stringify(d5));
 
   /* ── Detailed View opens the work in place ── */
-  const hunt = rows(x).filter((li) => ["held", "titles", "owed"].indexOf(li.getAttribute("data-job")) < 0)[0], hn = hunt.getAttribute("data-job-n");
+  const hunt = rows(x).filter((li) => ["held", "titles", "owed"].indexOf(li.getAttribute("data-job")) < 0)[0], hn = hunt.getAttribute("data-job");   // the address names the key (Clarity, 2026-12-07)
   click(x, hunt.querySelector(".cmf-job-dv"));
   await settle();
   const bar = x.d.getElementById("cmf-bar"), first = bar && bar.querySelector("#cmf-bar-list > li");
@@ -246,7 +246,7 @@ const click = (x, el) => { const e = new x.w.MouseEvent("click", { bubbles: true
   const v = load("#commons/jobs/2/view", { rulings: [] });
   await v.M.boot(); await settle();
   check("(J8) ⭐ #commons/jobs/2/view restores the second job's bar, its first item selected", v.d.getElementById("cmf-bar") && rows(v)[1].classList.contains("cmf-job-on")
-    && txt(v.d.getElementById("cmf-bar-h")) === txt(rows(v)[1].querySelector(".cmf-job-t")) && /^#commons\/jobs\/2\/view\//.test(v.w.location.hash), v.w.location.hash);
+    && txt(v.d.getElementById("cmf-bar-h")) === txt(rows(v)[1].querySelector(".cmf-job-t")) && v.w.location.hash.indexOf("#commons/jobs/" + rows(v)[1].getAttribute("data-job") + "/view/") === 0, v.w.location.hash);
 
   let fail = 0;
   results.forEach(([n, ok, why]) => { console.log((ok ? "PASS " : "FAIL ") + n + (ok ? "" : "\n     " + why)); if (!ok) fail++; });

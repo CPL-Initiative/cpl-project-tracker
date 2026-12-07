@@ -3,7 +3,7 @@
 //
 // WHAT THIS GUARDS (each a way the list would send a person off the page, lose the place, or hide a save):
 //   (P1) ⭐ Detailed View on Pick a common subject code opens the bar on the front page: the address is
-//        #commons/jobs/1/view/<item>, never #commons/subjects/held, and #commons-root keeps the front page;
+//        #commons/jobs/held/view/<item> (the key; Clarity, 2026-12-07), never #commons/subjects/held, and #commons-root keeps the front page;
 //   (P2) ⭐ the bar holds only the codes a decision frees, most-freeing first, the first selected and focused;
 //        shell-title-only codes are absent; all the explanation sits in one closed details;
 //   (P3) ⭐ a row's Open puts its panel beside the Priority List (never over it); where the window is short the list
@@ -11,7 +11,7 @@
 //   (P4) ⭐ Escape closes the topmost surface only, and focus returns to what opened it;
 //   (P5) ⭐ a college-level common code save in the row panel moves the bar's count and the Priority List's metric at
 //        once; a statewide filing says it goes live in tonight's update;
-//   (P6) ⭐ a reload of #commons/jobs/1/view/<item>/panel restores the bar, the selection and the panel (an item whose
+//   (P6) ⭐ a reload of the older #commons/jobs/1/view/<item>/panel restores the bar, the selection and the panel (an item whose
 //        code holds a slash included), and browser Back closes the panel, then the bar;
 //   (P7) ⭐ Next job closes the bar and the row panel, selects the next job, opens neither, lands on its row;
 //   (P8) ⭐ the area bots come from kb/reference/cobi_area_bots.json, never from the scripts;
@@ -115,7 +115,7 @@ async function back(x) { x.w.history.back(); await settle(); x.w.dispatchEvent(n
   await settle();
   const bar = x.d.getElementById("cmf-bar");
   check("(P1) ⭐ Detailed View opens the bar on the front page; the address holds the bar and its first item",
-    bar && x.d.querySelector("#commons-root .cmf-page > .cmf-main").contains(bar) && x.w.location.hash === "#commons/jobs/1/view/WELD" && !x.d.querySelector("#commons-root > .cmn-page > .csb"), x.w.location.hash);
+    bar && x.d.querySelector("#commons-root .cmf-page > .cmf-main").contains(bar) && x.w.location.hash === "#commons/jobs/held/view/WELD" && !x.d.querySelector("#commons-root > .cmn-page > .csb"), x.w.location.hash);
   check("(P1) ⭐ the bar's title is the job's name, with a close × named Close", txt(x.d.getElementById("cmf-bar-h")) === "Pick a common subject code"
     && x.d.getElementById("cmf-bar-close").getAttribute("aria-label") === "Close");
   const R = barRows(x);
@@ -136,7 +136,7 @@ async function back(x) { x.w.history.back(); await settle(); x.w.dispatchEvent(n
   const host = x.d.getElementById("cmf-rowhost"), panel = x.d.getElementById("csb-panel"), page = x.d.querySelector(".cmf-page");
   check("(P3) ⭐ Open puts the row's panel in its own column of the front page, after the list in reading order",
     panel && host.contains(panel) && host.parentNode === page && page.classList.contains("cmf-row-on") && /^WELD/.test(txt(x.d.getElementById("csb-panel-h")))
-    && x.w.location.hash === "#commons/jobs/1/view/WELD/panel", x.w.location.hash);
+    && x.w.location.hash === "#commons/jobs/held/view/WELD/panel", x.w.location.hash);
   check("(P3) ⭐ the panel never covers the list: the grid gives each its own column, and the panel's fixed position is undone there",
     /\.cmf-withjobs\.cmf-row-on \{ grid-template-columns:minmax\(0, 1fr\) var\(--cmf-row-w, 440px\) var\(--cmf-list-w/.test(SRC.front) && /\.cmf-row-on > \.cmf-jobs \{ grid-column:3; \}/.test(SRC.front)
     && /\.cmf-rowhost > \.csb-panel \{ position:relative; top:auto !important; right:auto !important;[^}]*width:auto !important/.test(SRC.front) && /\.cmf-row-on > \.cmf-rowhost \{ display:block; grid-column:2;/.test(SRC.front));
@@ -168,12 +168,12 @@ async function back(x) { x.w.history.back(); await settle(); x.w.dispatchEvent(n
   esc(x, x.d.getElementById("cmf-note"));
   check("(P4) ⭐ the first Escape closes the row panel only; focus returns to the row's Open",
     !x.d.getElementById("csb-panel") && !!x.d.getElementById("cmf-prompt") && !!x.d.getElementById("cmf-bar") && x.d.activeElement === barRows(x)[0].querySelector(".csb-embed-act")
-    && x.w.location.hash === "#commons/jobs/1/view/WELD", x.w.location.hash);
+    && x.w.location.hash === "#commons/jobs/held/view/WELD", x.w.location.hash);
   esc(x);
   check("(P4) ⭐ the second closes the prompt only; focus returns to Prompt Bot", !x.d.getElementById("cmf-prompt") && !!x.d.getElementById("cmf-bar")
     && x.d.activeElement === job(x, "held").querySelector(".cmf-job-pick"));
   esc(x);
-  check("(P4) ⭐ the third closes the bar; focus returns to Detailed View", !x.d.getElementById("cmf-bar") && x.d.activeElement === job(x, "held").querySelector(".cmf-job-dv") && x.w.location.hash === "#commons/jobs/1");
+  check("(P4) ⭐ the third closes the bar; focus returns to Detailed View", !x.d.getElementById("cmf-bar") && x.d.activeElement === job(x, "held").querySelector(".cmf-job-dv") && x.w.location.hash === "#commons/jobs/held");
   esc(x);
   check("(P4) ⭐ the fourth closes the Priority List; focus returns to its opener", x.d.getElementById("cmf-jobs").hasAttribute("hidden") && x.d.activeElement === x.d.getElementById("cmf-jobs-open"));
   click(x, x.d.getElementById("cmf-jobs-open"));
@@ -191,7 +191,7 @@ async function back(x) { x.w.history.back(); await settle(); x.w.dispatchEvent(n
     const wr = barRows(x).find((r) => r.getAttribute("data-item") === "WELD");
     check("(P5) ⭐ the row it was made from stays, and says what the save released", wr && /4 released at Beta College by a save since the build\./.test(txt(wr)) && txt(wr.children[1]).indexOf("0") === 0, wr && txt(wr));
     check("(P5) ⭐ the Priority List's metric moves at once", metric(x) === "2 local codes; a decision frees 5 courses for an M-ID", metric(x));
-    check("(P5) the panel stays open on the saved code, its address kept", !!x.d.getElementById("csb-panel") && x.w.location.hash === "#commons/jobs/1/view/WELD/panel");
+    check("(P5) the panel stays open on the saved code, its address kept", !!x.d.getElementById("csb-panel") && x.w.location.hash === "#commons/jobs/held/view/WELD/panel");
   }
   /* A statewide filing decides no M-ID: the panel says when it goes live. */
   check("(P5) ⭐ a statewide filing's confirmation says it goes live in tonight's update",
@@ -203,12 +203,12 @@ async function back(x) { x.w.history.back(); await settle(); x.w.dispatchEvent(n
   const yr = barRows(y).find((r) => r.getAttribute("data-item") === "ES/L");
   check("(P6) ⭐ a reload of .../view/ES%2FL/panel restores the bar, the selection and the panel",
     !!y.d.getElementById("cmf-bar") && yr && yr.classList.contains("csb-embed-on") && /^ES\/L/.test(txt(y.d.getElementById("csb-panel-h"))) && y.d.getElementById("cmf-rowhost").contains(y.d.getElementById("csb-panel"))
-    && y.w.location.hash === "#commons/jobs/1/view/ES%2FL/panel", y.w.location.hash + " | " + txt(y.d.getElementById("csb-panel-h")));
+    && y.w.location.hash === "#commons/jobs/held/view/ES%2FL/panel", y.w.location.hash + " | " + txt(y.d.getElementById("csb-panel-h")));
   y = load("#commons/jobs/1");
   await y.M.boot(); await settle();
   click(y, job(y, "held").querySelector(".cmf-job-dv")); await settle();
   click(y, barRows(y)[1].querySelector(".csb-embed-act")); await settle();
-  check("(P6) the second row's panel opens at its address", y.w.location.hash === "#commons/jobs/1/view/ES%2FL/panel" && /^ES\/L/.test(txt(y.d.getElementById("csb-panel-h"))), y.w.location.hash);
+  check("(P6) the second row's panel opens at its address", y.w.location.hash === "#commons/jobs/held/view/ES%2FL/panel" && /^ES\/L/.test(txt(y.d.getElementById("csb-panel-h"))), y.w.location.hash);
   await back(y);
   check("(P6) ⭐ browser Back closes the panel and keeps the bar", !y.d.getElementById("csb-panel") && !!y.d.getElementById("cmf-bar"), y.w.location.hash);
   await back(y);

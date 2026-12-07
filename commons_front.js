@@ -1485,6 +1485,21 @@
     programs: "COBI", topfix: "COBI", skills: "COBI", owed: "COBI", foldretire: "Sam (curator)", foldlook: "Sam (curator)",
     foldstale: "COBI" };
   function jobOwner(it) { return String(it.owner || JOB_OWNER[it.key] || (/^decision-/.test(it.key) ? "Sam (curator)" : "COBI")).replace(/\bSky\b/g, "COBI"); }   /* Sky is internal; pages say COBI */
+  /* A job leaves Sam's numbered list when nothing on it still awaits him (Sam, 2026-12-06, 3:52 PM PT; the drop-when-ruled
+     spec, with Clarity's review relayed by COBIx): a job that reports X (items awaiting his ruling) and Z (items still his,
+     cor's "you'll ask") waits on him while either is above zero. Its remaining n is COBI's hunt or a load, drawn under
+     "COBI is working on" with its owner, recheck date and his acts, and it returns to his list as soon as X or Z rises.
+     A job that reports no X stays on his list. A passed recheck date never brings a job back on its own. */
+  function awaitingSam(it) {
+    if (!it || it.x == null) return true;
+    return it.x > 0 || (it.z || 0) > 0;
+  }
+  /* Sam's list (numbered) and COBI's section, each in the list's order; the full open-job list stays for the card marks. */
+  function splitJobs(items) {
+    var out = { sam: [], cobi: [] };
+    (items || []).forEach(function (it) { (it.cobi ? out.cobi : out.sam).push(it); });
+    return out;
+  }
   function jobItems(M, N, opts) {
     var items = [];
     function add(o) { if (o) items.push(o); }
@@ -1525,7 +1540,9 @@
         : cor.none - corT.hunt - corT.ask > 0 ? "The whole group; the view lists each college with its courses in Active programs."
         : "No new card: every college here has your ruling, so the work is COBI's hunt or a hand-over.",
       rule: "Which colleges you will ask yourself, and which COBI should keep hunting.",
-      holds: "Nothing goes to a college from COBI. A hand-over (file or link) on a college's row clears it." });
+      holds: "Nothing goes to a college from COBI. A hand-over (file or link) on a college's row clears it.",
+      x: Math.max(corT.wait.length, cor.none - corT.hunt - corT.ask), z: corT.ask,
+      cobiLine: plural(cor.none, "college", "colleges") + ", all ruled; COBI keeps hunting" });
     if (C && C.outlines.stuck > 0) add({ key: "stuck", pillar: "Collect", n: C.outlines.stuck, to: "#collect/outlines_stuck",
       metric: plural(C.outlines.stuck, "college", "colleges"),
       counted: "College Data Collection's Course outlines stuck filter (commons_data.js over kb/status/commons_data.json and kb/course_outcomes/queue.json's verdicts)",
@@ -1571,7 +1588,8 @@
       metric: plural(M.doubtN, "card", "cards") + " to rule on" + (M.doubtRuled ? "; " + doubtRuledTail(M) : "") + doubtAsOf(M),
       counted: "kb/ccr_doubt.json, less each card a person ruled on since (read live)",
       first: M.doubtFile && M.doubtFile[0] ? "Card " + M.doubtFile[0] + "." : "The first card on the view.",
-      rule: "Per card: keep, move to another common subject, or not sure, with a reason.", holds: "A ruling never changes a college's local subject code." });
+      rule: "Per card: keep, move to another common subject, or not sure, with a reason.", holds: "A ruling never changes a college's local subject code.",
+      x: M.doubtN || 0, cobiLine: "every card ruled; the doubt list's next build takes them off" });
     var L = M.heldLive, open = L ? L.open : (M.held && M.held.n) || 0;
     if (open > 0) add({ key: "exhibit", pillar: "Curate", n: open, to: "#exhibits/held",
       metric: plural(open, "title", "titles") + " to name",
@@ -1585,7 +1603,8 @@
       first: NS.x == null ? "The whole filter." : NS.x > 0 ? (NS.unruled.length ? NS.unruled.slice(0, 3).map(function (t) { return "“" + t + "”"; }).join("; ") + "." : "The whole filter.")
         : "No new card: every credential left has your ruling; the work is a load or a worklist rebuild.",
       rule: "The subject code per credential, after the nightly fill takes what courses and issuer families settle.",
-      holds: "Comes after subject codes and local titles in your Nov 20 curation order." });
+      holds: "Comes after subject codes and local titles in your Nov 20 curation order.",
+      x: NS.x, cobiLine: plural(NS.n, "credential", "credentials") + ", all ruled; the work is a load" });
     var skillsLeft = B.industry != null && B.skillsCreds != null ? B.industry - B.skillsCreds : null;
     if (skillsLeft > 0) add({ key: "skills", pillar: "Curate", n: skillsLeft, to: "#commons/card/credentials", name: "Industry credentials with no issuer-published skills",
       metric: plural(skillsLeft, "credential", "credentials"),
@@ -1642,15 +1661,30 @@
       counted: "the Interconnectivity card's blocked list: kb/status/commons_data.json cor_needed, the rows of its Behind a sign-in group the course outline census recorded as a sign-in (kb/_cor_still_needed.py)",
       first: signinWords(SI.slice(0, 1)) + ".", rule: "Ask the college for access or an export, or leave it.",
       holds: "A college leaves the list when the census reads its system, or when its outlines arrive another way." });
-    items.forEach(function (it, i) { it.i = i; it.name = it.name || jobName(it.to, it.key); it.owner = jobOwner(it); it.recheck = it.recheck || JOB_RECHECK; });
+    items.forEach(function (it, i) { it.i = i; it.name = it.name || jobName(it.to, it.key); it.owner = jobOwner(it); it.recheck = it.recheck || JOB_RECHECK; it.cobi = !awaitingSam(it); });
     /* The order the list was built in is the order: wave first, then each pillar in turn. */
     function band(it) { return it.wave ? 0 : 1 + PILLARS.indexOf(it.pillar); }
     return items.sort(function (a, b) { return band(a) - band(b) || a.i - b.i; });
   }
   /* The note a person pastes into COBI's chat for one job: the job, its metric, the view, how it was counted, where to
      start, what Sam can rule on, and what holds. */
+  function jobWhere(it) { return it.on ? SITE + "#commons/jobs/" + it.key : it.to && it.to.charAt(0) === "#" ? SITE + it.to : it.to || ""; }
+  /* A job under "COBI is working on" has no number and asks Sam nothing: its Prompt Bot is a sweep note for the area bot,
+     never a lightning round (Clarity's review, relayed by COBIx, 2026-12-07). */
+  function sweepNote(it) {
+    var bot = botFor(it.key), acts = jobActs(it);
+    return [(bot ? "COBI " + bot.area + " bot" : "COBI") + ", sweep: " + it.name + " on CPL Commons (" + it.pillar + "), under COBI is working on.",
+      "Nothing on this job awaits Sam's ruling; the work left is yours.",
+      "Metric: " + it.metric + "."].concat(acts.length ? ["Sam acted on this " + longDay(acts[0].date) + ": " + acts[0].what + "."] : [], [
+      "View: " + jobWhere(it),
+      "Owner: " + it.owner + ". Recheck " + longDay(it.recheck) + ".",
+      "Next need: " + nextNeed(it) + ".",
+      "Holds: " + it.holds,
+      "Work the rest and hand back what you found. If an item turns up that needs Sam's ruling, file it unruled; the job returns to his list on its own. A recheck date passing does not bring it back."]).join("\n");
+  }
   function jobNote(it, n, of) {
-    var where = it.on ? SITE + "#commons/jobs/" + n : it.to && it.to.charAt(0) === "#" ? SITE + it.to : it.to || "";
+    if (it.cobi) return sweepNote(it);
+    var where = jobWhere(it);
     /* Once Sam acted on a job (Sam, 2026-12-02, 3:22 PM PT), its prompt opens with what he did, drops the finished parts
        (the metric already counts only what is open) and asks only for the next need, read from the same pillar states
        as the marks. */
@@ -1681,7 +1715,14 @@
      place lives in the address: #commons/jobs/<n>[/view[/<item>[/panel[/<college>/<code>]]]], so a reload keeps it and
      browser Back closes the panel, then the bar. Escape closes the topmost surface only. ── */
   var JOBS_PICK = { n: 1 };
-  var JOBS = { items: [] };
+  /* items: Sam's numbered list, the one every "job N of M" counts; cobi: the jobs under "COBI is working on"; all: every
+     open job, in the list's order, for the card marks and cardStates. */
+  var JOBS = { items: [], cobi: [], all: [] };
+  /* The COBI is working on section: collapsed until a person expands it, the choice kept under
+     cplCommons.cardFold.v2.priority.cobiWorking as #4273's card folds keep theirs. open: an address that names a job in
+     the section opens it for this draw without storing anything; mark: that job's row; prompt: the key whose sweep note
+     is open. */
+  var COBI_SEC = { scope: "priority", key: "cobiWorking", open: false, mark: "", prompt: "" };
   /* Each row opens collapsed on every page load (Sam, 2026-12-03, 7:52 AM PT): the title row shows, with the latest
      "Sam acted on this" line under it. A row the person expands stays expanded across a redraw in the same visit; the
      memory is this object only, nothing stored. pick: the job a #commons/jobs/<n> address names, expanded on its draw. */
@@ -1707,8 +1748,19 @@
   }
   function pasteLine(bot) { return bot ? "paste it into the " + bot.area + " bot." : "paste it into the COBI chat in Grok Bot."; }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  /* A job's address names its key (#commons/jobs/cor; Clarity's review, 2026-12-07), so a job that moves between Sam's
+     list and COBI's section keeps its address. An older numeric address resolves against Sam's list as it stands. */
+  function jobRef(ref) {
+    if (typeof ref === "number") return { n: ref > 0 && ref <= JOBS.items.length ? ref : 0, cobi: "" };
+    var k = String(ref || "");
+    if (/^\d+$/.test(k)) return jobRef(+k);
+    for (var i = 0; i < JOBS.items.length; i++) if (JOBS.items[i].key === k) return { n: i + 1, cobi: "" };
+    return { n: 0, cobi: JOBS.cobi.some(function (it) { return it.key === k; }) ? k : "" };
+  }
   function jobsAddress() {
-    var h = "commons/jobs/" + JOBS_PICK.n;
+    var at = JOBS.items[JOBS_PICK.n - 1];
+    var h = "commons/jobs/" + (at ? at.key : JOBS_PICK.n);
+    if (COBI_SEC.mark && !PL.view) return "commons/jobs/" + COBI_SEC.mark;   /* an address that named a COBI row keeps it */
     if (!PL.view) return h;
     h += "/view";
     if (!PL.item) return h;
@@ -1733,7 +1785,8 @@
   function jobRow(n) { return document.querySelector('#cmf-jobs-list > li[data-job-n="' + n + '"]'); }
   function focusIn(n, sel) { var li = jobRow(n), b = li && li.querySelector(sel); if (b && b.focus) b.focus(); return b; }
   function markJob() {
-    Array.prototype.forEach.call(document.querySelectorAll("#cmf-jobs-list > li"), function (r) { r.classList.toggle("cmf-job-on", r.getAttribute("data-job-n") === String(JOBS_PICK.n)); });
+    Array.prototype.forEach.call(document.querySelectorAll("#cmf-jobs-list > li"), function (r) { r.classList.toggle("cmf-job-on", !COBI_SEC.mark && r.getAttribute("data-job-n") === String(JOBS_PICK.n)); });
+    Array.prototype.forEach.call(document.querySelectorAll("#cmf-cobi-list > li"), function (r) { r.classList.toggle("cmf-job-on", r.getAttribute("data-job") === COBI_SEC.mark); });
     Array.prototype.forEach.call(document.querySelectorAll("#cmf-jobs-rail button"), function (b) {
       if (b.getAttribute("data-job-n") === String(JOBS_PICK.n)) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
     });
@@ -1750,10 +1803,23 @@
   }
   function drawJobs(box, M, N, opts) {
     box.textContent = "";
-    var items = jobItems(M, N, opts);
-    JOBS.items = items;
+    var all = jobItems(M, N, opts), parts = splitJobs(all), items = parts.sam;
+    JOBS.items = items; JOBS.cobi = parts.cobi; JOBS.all = all;
+    /* An address's job (#commons/jobs/<key> or an older <n>): a job on Sam's list is selected and expanded; a job under
+       COBI is working on opens that section and marks its row. */
+    if (JOBS_OPEN.pick && typeof JOBS_OPEN.pick !== "number") {
+      var ref = jobRef(JOBS_OPEN.pick);
+      if (ref.n) JOBS_PICK.n = JOBS_OPEN.pick = ref.n;
+      else { JOBS_OPEN.pick = 0; if (ref.cobi) { COBI_SEC.open = true; COBI_SEC.mark = ref.cobi; } }
+    }
     drawRail(items);
-    if (!items.length) { box.appendChild(p(["Nothing waits on you."])); return; }
+    if (!items.length) {
+      box.appendChild(p([parts.cobi.length ? "Nothing waits on you. COBI is working on " + plural(parts.cobi.length, "job", "jobs") + ", listed below." : "Nothing waits on you."], "cmf-jobs-empty"));
+      if (parts.cobi.length) box.appendChild(cobiSection(parts.cobi));
+      PL.prompt = 0;
+      if (COBI_SEC.prompt) cobiPrompt(COBI_SEC.prompt);
+      return;
+    }
     if (JOBS_PICK.n > items.length) JOBS_PICK.n = 1;
     var rows = items.map(function (it, i) {
       var n = i + 1;
@@ -1785,10 +1851,76 @@
       return li;
     });
     box.appendChild(el("ol", { cls: "cmf-jobs-list", id: "cmf-jobs-list" }, rows));
+    if (parts.cobi.length) box.appendChild(cobiSection(parts.cobi));
     JOBS_OPEN.pick = 0;
     allLabel();
     markJob();
     if (PL.prompt) { if (PL.prompt <= items.length) drawPrompt(PL.prompt); else PL.prompt = 0; }
+    else if (COBI_SEC.prompt) cobiPrompt(COBI_SEC.prompt);
+  }
+  /* ── COBI is working on (Clarity's review of the drop-when-ruled spec, relayed by COBIx, 2026-12-07) ──
+     Under Sam's numbered list: the jobs where nothing awaits him. Collapsed, the section shows its title, its one count
+     and Expand; a real button with aria-expanded and aria-controls, 44px tall, no hover-only part. Expanded, one
+     unnumbered row per job: its name (the one link; it opens the job's card expanded and marked, in place, through
+     jump()), the short metric, owner, recheck date and his latest act, and a Prompt Bot that pastes a sweep note. */
+  function cobiOpen() { return COBI_SEC.open || !cardCollapsed(COBI_SEC.scope, COBI_SEC.key); }
+  function cobiSection(list) {
+    var open = cobiOpen();
+    var b = el("button", { type: "button", cls: "cmn-word cmf-cobi-fold", id: "cmf-cobi-fold", "aria-expanded": open ? "true" : "false",
+      "aria-controls": "cmf-cobi-body", text: open ? "Collapse" : "Expand" });
+    var body = el("div", { cls: "cmf-cobi-body", id: "cmf-cobi-body" }, [
+      p(["Nothing here waits on you. A job comes back to your list as soon as something new needs your ruling."], "cmf-cobi-lead"),
+      el("ul", { cls: "cmf-cobi-list", id: "cmf-cobi-list" }, list.map(cobiRow))]);
+    if (!open) body.setAttribute("hidden", "");
+    b.addEventListener("click", function () { setCobiOpen(b.getAttribute("aria-expanded") !== "true"); });
+    return el("section", { cls: "cmf-cobi", id: "cmf-cobi", "aria-labelledby": "cmf-cobi-h" }, [
+      el("div", { cls: "cmf-cobi-head" }, [el("h3", { cls: "cmf-cobi-h", id: "cmf-cobi-h", text: "COBI is working on: " + plural(list.length, "job", "jobs") }), b]), body]);
+  }
+  /* A person's Expand or Collapse is kept; an address's opening is not. */
+  function setCobiOpen(open) {
+    COBI_SEC.open = false;
+    keepCardFold(COBI_SEC.scope, COBI_SEC.key, !open);
+    var b = document.getElementById("cmf-cobi-fold"), body = document.getElementById("cmf-cobi-body");
+    if (!open) closeCobiPrompt(false);
+    if (b) { b.setAttribute("aria-expanded", open ? "true" : "false"); b.textContent = open ? "Collapse" : "Expand"; }
+    if (body) { if (open) body.removeAttribute("hidden"); else body.setAttribute("hidden", ""); }
+  }
+  function cobiRow(it) {
+    var acts = jobActs(it), k = jobCard(it);
+    var name = k ? el("a", { href: "#commons/card/" + encodeURIComponent(k), cls: "cmf-cobi-name", text: it.name })
+      : el("span", { cls: "cmf-cobi-name", text: it.name });
+    if (k) name.addEventListener("click", function (e) {
+      var c = document.querySelector('.cmf-card[data-key="' + k + '"]');
+      if (c && c.id && jump(c.id, null, null, false, false)) e.preventDefault();
+    });
+    var write = el("button", { type: "button", cls: "cmn-word cmf-cobi-pick", "aria-label": "Prompt Bot for " + it.name, text: "Prompt Bot" });
+    write.addEventListener("click", function () { cobiPrompt(it.key, true); });
+    var line = ". " + cap(it.cobiLine || it.metric) + ". Owner: " + it.owner + ". Recheck " + longDay(it.recheck) + "."
+      + (acts.length ? " Sam acted on this " + longDay(acts[0].date) + "." : "");
+    var li = el("li", { "data-job": it.key, "data-pillar": it.pillar, "data-owner": it.owner || "", "data-recheck": it.recheck || "" }, [
+      p([name, line], "cmf-cobi-row"), el("div", { cls: "cmf-cobi-acts" }, [write])]);
+    if (COBI_SEC.mark === it.key) li.classList.add("cmf-job-on");
+    return li;
+  }
+  function cobiRowEl(key) { return document.querySelector('#cmf-cobi-list > li[data-job="' + String(key).replace(/(["\\])/g, "\\$1") + '"]'); }
+  /* A COBI row's Prompt Bot: the sweep note, under its row; copy is true on a click, false on a redraw. */
+  function cobiPrompt(key, copy) {
+    var it = JOBS.cobi.filter(function (x) { return x.key === key; })[0], li = cobiRowEl(key);
+    var old = document.getElementById("cmf-prompt");
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    PL.prompt = 0;
+    if (!it || !li) { COBI_SEC.prompt = ""; return null; }
+    if (!cobiOpen()) setCobiOpen(true);
+    COBI_SEC.prompt = key;
+    var box = promptBox(it, li, "Sweep note for " + it.name, jobNote(it), false);
+    return copy ? copyPrompt(box, it) : box;
+  }
+  function closeCobiPrompt(focus) {
+    var key = COBI_SEC.prompt, b = document.getElementById("cmf-prompt");
+    COBI_SEC.prompt = "";
+    if (key && b && b.parentNode) b.parentNode.removeChild(b);
+    var li = key && focus ? cobiRowEl(key) : null, w = li && li.querySelector(".cmf-cobi-pick");
+    if (w && w.focus) w.focus();
   }
   /* Collapse and expand: a class on the row hides its details; the disclosure says which way it goes. */
   function shutRow(li, it, shut) {
@@ -1820,7 +1952,7 @@
     nav.textContent = "";
     items.forEach(function (it, i) {
       var n = i + 1, b = el("button", { type: "button", cls: "cmn-word cmf-rail-n", "data-job-n": String(n), "aria-label": "Job " + n + ": " + it.name, text: String(n) });
-      b.addEventListener("click", function () { JOBS_PICK.n = n; markJob(); if (onJobsHash() && !PL.view) setAddress(false); });
+      b.addEventListener("click", function () { JOBS_PICK.n = n; COBI_SEC.mark = ""; markJob(); if (onJobsHash() && !PL.view) setAddress(false); });
       nav.appendChild(b);
     });
     markJob();
@@ -1830,21 +1962,26 @@
     var it = JOBS.items[n - 1], li = jobRow(n);
     var old = document.getElementById("cmf-prompt");
     if (old && old.parentNode) old.parentNode.removeChild(old);
+    COBI_SEC.prompt = "";
     if (!it || !li) return null;
+    return promptBox(it, li, "Bot prompt for job " + n, jobNote(it, n, JOBS.items.length), true);
+  }
+  /* The prompt box under a row: a numbered job's lightning round (with Next job), or a COBI row's sweep note. */
+  function promptBox(it, li, head, text, withNext) {
     var bot = botFor(it.key);
     var close = closeX("cmf-prompt-close");
-    var pre = el("pre", { cls: "cmf-note", id: "cmf-note", text: jobNote(it, n, JOBS.items.length) });
+    var pre = el("pre", { cls: "cmf-note", id: "cmf-note", text: text });
     var said = el("p", { cls: "cmf-note-said", id: "cmf-prompt-said", role: "status", text: cap(pasteLine(bot)) });
     var href = botHref(bot);
     var link = href ? el("a", { cls: "cmf-bot-link", id: "cmf-bot-link", href: href, text: "Open " + bot.area + " bot" }) : null;
-    var next = el("button", { type: "button", cls: "cmn-word", id: "cmf-note-next", text: "Next job" });
+    var next = withNext ? el("button", { type: "button", cls: "cmn-word", id: "cmf-note-next", text: "Next job" }) : null;
     var box = el("div", { cls: "cmf-prompt", id: "cmf-prompt", role: "group", "aria-labelledby": "cmf-note-h" }, [
-      el("div", { cls: "cmf-prompt-top" }, [el("h3", { cls: "cmf-note-h", id: "cmf-note-h", tabindex: "-1", text: "Bot prompt for job " + n }), close]),
+      el("div", { cls: "cmf-prompt-top" }, [el("h3", { cls: "cmf-note-h", id: "cmf-note-h", tabindex: "-1", text: head }), close]),
       said, el("p", { cls: "cmf-note-acts" }, [link, next].filter(Boolean)), pre,
       el("details", { cls: "cmf-note-how" }, [el("summary", { text: "Why a prompt, not a chat here" }),
         p(["COBI is a static site, and Grok Bot has no supported way to sit inside another site or take typed text from it. Sam chose the note (November 29, 2026): copy it, paste it in the area bot, and take the lightning round from there. The Open link works only where the Grok Bot app is installed; the copied prompt works everywhere. The list is only as fresh as the files and live reads the Commons already uses."])])]);
-    close.addEventListener("click", function () { closePrompt(true); });
-    next.addEventListener("click", nextJob);
+    close.addEventListener("click", function () { if (withNext) closePrompt(true); else closeCobiPrompt(true); });
+    if (next) next.addEventListener("click", nextJob);
     li.appendChild(box);
     if (box.scrollIntoView) box.scrollIntoView({ block: "nearest" });
     return box;
@@ -1862,7 +1999,7 @@
   function writePrompt(n) {
     var it = JOBS.items[n - 1];
     if (!it) return null;
-    JOBS_PICK.n = n; PL.prompt = n;
+    JOBS_PICK.n = n; PL.prompt = n; COBI_SEC.mark = "";
     setRowOpen(n, true);
     markJob();
     var box = drawPrompt(n);
@@ -1871,7 +2008,7 @@
   }
   function closePrompt(focus) {
     var n = PL.prompt, b = document.getElementById("cmf-prompt");
-    PL.prompt = 0;
+    PL.prompt = 0; COBI_SEC.prompt = "";
     if (b && b.parentNode) b.parentNode.removeChild(b);
     if (focus && n) focusIn(n, ".cmf-job-pick");
   }
@@ -1882,7 +2019,7 @@
     var n = JOBS_PICK.n % L + 1;
     closePrompt(false);
     closeBar(false, true);
-    JOBS_PICK.n = n;
+    JOBS_PICK.n = n; COBI_SEC.mark = "";
     setRowOpen(n, true);
     markJob();
     if (onJobsHash()) setAddress(false);
@@ -1929,7 +2066,7 @@
     if (!it || it.external || !main) return null;
     if (LINE_PANEL) closeLinePanel();
     closeBar(false, true);
-    JOBS_PICK.n = n; setRowOpen(n, true); markJob();
+    JOBS_PICK.n = n; COBI_SEC.mark = ""; setRowOpen(n, true); markJob();
     PL.view = true; PL.n = n; PL.key = it.key; PL.item = place.item || ""; PL.panel = !!place.panel; PL.at = place.at || ""; PL.code = place.code || ""; PL.from = null;
     var close = closeX("cmf-bar-close");
     var body = el("div", { cls: "cmf-bar-body", id: "cmf-bar-body" });
@@ -2084,7 +2221,20 @@
     if (listW) page.style.setProperty("--cmf-list-w", listW + "px"); else page.style.removeProperty("--cmf-list-w");
   }
   /* An address on the front page already drawn (or on its first draw): the job, and the bar's place where it names one. */
-  function jobsArrive(n, v) {
+  function jobsArrive(ref, v) {
+    /* A key, or an older number read against Sam's list as it stands; a COBI job opens its section and marks its row. */
+    var r = ref ? jobRef(ref) : { n: 0, cobi: "" }, n = r.n;
+    if (r.cobi) {
+      COBI_SEC.open = true; COBI_SEC.mark = r.cobi;
+      if (!document.getElementById("cmf-cobi") && NOW.M) redrawJobs(NOW.M);
+      else { var bd = document.getElementById("cmf-cobi-body"), fb = document.getElementById("cmf-cobi-fold");
+        if (bd) bd.removeAttribute("hidden"); if (fb) { fb.setAttribute("aria-expanded", "true"); fb.textContent = "Collapse"; } }
+      markJob();
+      setJobsOpen(true, false);
+      var row = cobiRowEl(r.cobi); if (row && row.scrollIntoView) row.scrollIntoView({ block: "nearest" });
+      return null;
+    }
+    if (n) COBI_SEC.mark = "";
     if (n && n !== JOBS_PICK.n) { JOBS_PICK.n = n; markJob(); }
     if (n) setRowOpen(n, true);
     setJobsOpen(true, false);
@@ -2117,6 +2267,7 @@
     if (!inPage && t !== document.body && t !== document.documentElement) return;
     if (PL.panel) closePanel(true);
     else if (PL.prompt) closePrompt(true);
+    else if (COBI_SEC.prompt) closeCobiPrompt(true);
     else if (PL.view) closeBar(true);
     else if (!JOBS_W.closed && t && t.closest && t.closest("#cmf-jobs")) setJobsOpen(false, true);
     else return;
@@ -2599,6 +2750,11 @@
   function actDay(s) {
     var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || ""));
     return m ? (+m[2]) + "-" + (+m[3]) + "-" + m[1].slice(2) : String(s || "");
+  }
+  /* "Dec 9, 2026": the date form the COBI is working on rows use (Clarity's review, 2026-12-07). */
+  function longDay(s) {   /* MONTHS is the page's one month list, below */
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || ""));
+    return m && MONTHS[+m[2] - 1] ? MONTHS[+m[2] - 1] + " " + (+m[3]) + ", " + m[1] : String(s || "");
   }
   /* The marker on an item: "Sam acted on this 12-1-26", linked to its source, then "waiting for COBI to apply" or what
      it replaces. Collapsed, it shows the latest action; "Earlier actions" opens the rest, each with its date. The page
@@ -3223,14 +3379,19 @@
      item marks, the card marks, the "Sam acted on this" line and the bot prompt all read jobStates(), so none can
      disagree with another. */
   var JOB_STATES = {};
-  var STATE_RANK = { needs: 2, waits: 1, done: 0 };
+  /* A job under "COBI is working on" (it.cobi: nothing on it awaits Sam) reads "COBI is working on it" in the pillar it
+     leads with, never "needs action" or "done"; the later pillars still wait on it (Clarity's review, relayed by COBIx,
+     2026-12-07). A card holding such a job and no other reads the same, so the Colleges card never jumps to done while
+     colleges still need a hunt or a hand-over. */
+  var COBI_STATE = "COBI is working on it";
+  var STATE_RANK = { needs: 2, cobi: 1.5, waits: 1, done: 0 };
   function jobStates(it) {
     if (JOB_STATES[it.key]) return JOB_STATES[it.key];
-    var lead = PILLARS.indexOf(it.pillar), out = {};
-    PILLARS.forEach(function (pl, i) { out[pl] = lead < 0 ? (pl === it.pillar ? "needs action" : "done") : i < lead ? "done" : i === lead ? "needs action" : "waits on " + it.pillar; });
+    var lead = PILLARS.indexOf(it.pillar), out = {}, own = it.cobi ? COBI_STATE : "needs action";
+    PILLARS.forEach(function (pl, i) { out[pl] = lead < 0 ? (pl === it.pillar ? own : "done") : i < lead ? "done" : i === lead ? own : "waits on " + it.pillar; });
     return out;
   }
-  function stateKind(st) { return st === "needs action" ? "needs" : st === "done" ? "done" : "waits"; }
+  function stateKind(st) { return st === "needs action" ? "needs" : st === "done" ? "done" : st === COBI_STATE ? "cobi" : "waits"; }
   /* A card's state per pillar over its open jobs: needs action if any job needs it, else waits if any waits, else done. */
   function cardStates(items) {
     var by = {};
@@ -3264,7 +3425,7 @@
   }
   /* Write each card's marks and each column's total from the Priority List's current items. */
   function drawMarks() {
-    var by = cardMarks(JOBS.items), states = cardStates(JOBS.items);
+    var by = cardMarks(JOBS.all), states = cardStates(JOBS.all);   /* every open job, COBI's section included */
     Array.prototype.forEach.call(document.querySelectorAll(".cmf-cardmarks[data-card-marks]"), function (m) {
       var k = m.getAttribute("data-card-marks"), ps = by[k] || [];
       m.textContent = "";
@@ -4560,7 +4721,7 @@
       M.folds = foldsOf(r[14]);
       M.foldsNotApplied = r[7] && r[7].folds_not_applied || null;   /* kb/_mid_readiness.py: folds whose course left its M-ID */
       if (r[10] && Array.isArray(r[10].bots)) BOTS = { scheme: botScheme(r[10].scheme), bots: r[10].bots };
-      if (opts.job) JOBS_PICK.n = JOBS_OPEN.pick = opts.job;   /* #commons/jobs/<n>: the job the Priority List selects, expanded */
+      if (opts.job) { JOBS_OPEN.pick = opts.job; if (typeof opts.job === "number") JOBS_PICK.n = opts.job; }   /* #commons/jobs/<key> (or an older <n>): the job the Priority List selects, expanded; drawJobs resolves a key */
       render(root, M, opts);
       /* The Subjects card's figures, with the live saves on top; a failed read keeps the status files' lines. */
       M.subjectsReady = subjectsLive(M).then(null, function (e) { M.subjectsLiveError = String(e && e.message || e); return null; });
@@ -4570,7 +4731,7 @@
       else if (opts.card && !foldCard(opts.card)) setFoldAddress("", false);   /* an unknown card, or one with no list: all cards */
       NOW.M = M;
       if (RULED.live) RULED.live.then(rulingsMoved);
-      if (opts.focus) { focusJobs(); if (opts.jobView && opts.jobView.view) jobsArrive(JOBS_PICK.n, opts.jobView); }
+      if (opts.focus) { focusJobs(); if (opts.jobView && opts.jobView.view) jobsArrive(typeof opts.job === "string" && jobRef(opts.job).cobi ? opts.job : JOBS_PICK.n, opts.jobView); }
       if (opts.course) openCourse(opts.course);
       var round = liveReads(M);
       return round.held.then(function () { return M; });
@@ -5016,6 +5177,21 @@
     ".cmf-pill-collect { background:var(--cmn-pill-bg); color:var(--cmn-pill-fg); } .cmf-pill-curate { background:var(--cmn-ask-bg); color:var(--cmn-ask-fg); } .cmf-pill-connect { background:var(--cmn-done-bg); color:var(--cmn-done-fg); }",
     ".cmf-job-w { font-size:.8rem; font-weight:600; color:var(--cmn-ask-label); }",
     ".cmf-job-v, .cmf-job-o { font-size:.78rem; color:var(--cmn-muted); }",
+    /* COBI is working on (Clarity, 2026-12-07): under the numbered list, a real button 44px tall in normal-weight blue at
+       body size; its rows unnumbered, the job name the one link in each, nothing shown on hover alone. */
+    ".cmf-cobi { margin-top:6px; padding-top:8px; border-top:1px solid var(--cmn-line); }",
+    ".cmf-cobi-head { display:flex; flex-wrap:wrap; align-items:center; gap:0 12px; }",
+    ".cmf-cobi-h { margin:0; font-family:inherit; font-size:1rem; font-weight:600; color:var(--cmn-heading); }",
+    ".cmf-page button.cmn-word.cmf-cobi-fold { display:inline-flex; align-items:center; box-sizing:border-box; min-height:44px; min-width:44px; padding:0 6px; font-size:1rem; font-weight:400; color:var(--cmn-link); }",
+    ".cmf-cobi-body[hidden] { display:none; }",
+    ".cmf-cobi-lead { margin:2px 0 6px; font-size:.9rem; color:var(--cmn-ink-2); }",
+    ".cmf-cobi-list { margin:0; padding:0; list-style:none; }",
+    ".cmf-cobi-list > li { padding:8px 4px; border-bottom:1px solid var(--cmn-line-soft); min-width:0; overflow-wrap:anywhere; }",
+    ".cmf-cobi-list > li.cmf-job-on { background:var(--cmn-pill-bg); outline:2px solid var(--cmn-accent); outline-offset:2px; }",
+    ".cmf-cobi-row { margin:0; font-size:.9rem; color:var(--cmn-ink); }",
+    ".cmf-cobi-name { color:var(--cmn-link); font-weight:400; text-decoration:underline; text-underline-offset:3px; }",
+    ".cmf-cobi-acts { margin-top:4px; }",
+    ".cmf-jobs-empty { margin:0; }",
     ".cmf-jobs .cmn-word { min-height:24px; }",
     /* The Priority List (Sam, 2026-11-30): Detailed View beside the name, the prompt under its own row, a close × on
        every surface, each control a 24px target at least. */
@@ -5159,7 +5335,7 @@
     ".cmf-cardmarks { margin:4px 0 0; display:flex; flex-wrap:wrap; gap:6px; font-size:.8rem; }",
     ".cmf-mark { color:var(--cmn-ask-fg); background:var(--cmn-ask-bg); border-radius:4px; padding:1px 6px; font-weight:600; }",
     /* The state is in the words; the weight only echoes it: needs action reads bold, waits and done read quiet. */
-    ".cmf-mark-waits, .cmf-mark-done { color:var(--cmn-ink-2); background:transparent; font-weight:400; padding:1px 0; }",
+    ".cmf-mark-waits, .cmf-mark-cobi, .cmf-mark-done { color:var(--cmn-ink-2); background:transparent; font-weight:400; padding:1px 0; }",
     ".cmf-mark-done { color:var(--cmn-muted); }",
     ".cmf-job-mark { font-size:.8rem; }",
     ".cmf-job-acted { margin:2px 0 0; font-size:.85rem; color:var(--cmn-ink-2); } .cmf-acted-more summary { cursor:pointer; text-decoration:underline; }",
@@ -5255,7 +5431,7 @@
 
   window.CPL_COMMONS_FRONT = { boot: boot, model: model, render: render, migrate: migrate, readFold: readFold, KEYS: KEYS,
     CARD_FOLD: CARD_FOLD, cardFoldKey: cardFoldKey, cardCollapsed: cardCollapsed, keepCardFold: keepCardFold,
-    focusJobs: focusJobs, focusNeeds: focusJobs, jobsAddress: jobsAddress, pickJob: function (n) { JOBS_PICK.n = JOBS_OPEN.pick = Math.max(1, n | 0); if (NOW.M) redrawJobs(NOW.M); },
+    focusJobs: focusJobs, focusNeeds: focusJobs, jobsAddress: jobsAddress, pickJob: function (n) { if (typeof n === "number" || /^\d+$/.test(String(n))) JOBS_PICK.n = JOBS_OPEN.pick = Math.max(1, n | 0); else JOBS_OPEN.pick = String(n || ""); if (NOW.M) redrawJobs(NOW.M); },
     jobsArrive: jobsArrive, JOBS_OPEN: JOBS_OPEN, toggleAll: toggleAll, jobsLeave: jobsLeave, writePrompt: writePrompt, openView: openView, closeBar: closeBar, closePanel: closePanel, closePrompt: closePrompt, nextJob: nextJob,
     layoutFront: layoutFront, botFor: botFor, botHref: botHref, PL: PL, JOB_NAMES: JOB_NAMES, jobItems: jobItems, foldsOf: foldsOf, jobNote: jobNote, needsModel: needsModel, setJobsOpen: setJobsOpen, openCourse: openCourse, closeCourse: closeCourse, foldCard: foldCard, unfoldCards: unfoldCards, foldedTo: function () { return PAGE.cur ? PAGE.cur.key() : ""; }, heldLive: heldLive, heldSplit: heldSplit, GOAL_METRICS: GOAL_METRICS, NOT_MEASURED: NOT_MEASURED, cardMarks: cardMarks, drawMarks: drawMarks, JOB_CARD: JOB_CARD, ACT_CARD: ACT_CARD, rulingsLoad: rulingsLoad, rulingsNow: rulingsNow, rulingMark: rulingMark, ruledTail: ruledTail, actDay: actDay, jobActs: jobActs, cardActs: cardActs, jobStates: jobStates, cardStates: cardStates, JOB_STATES: JOB_STATES, nextNeed: nextNeed, RULED: RULED, owedNow: owedNow, owedAsk: owedAsk, jump: jump, placeBack: placeBack, markBack: markBack, BACK: BACK, LIVE: LIVE,
     exhibitsNow: exhibitsNow, crNow: crNow, refreshLive: refreshLive, crLive: crLive, crFigures: crFigures, redrawCards: redrawCards, CRL: CRL, LIVE_WORDS: LIVE_WORDS,
@@ -5266,6 +5442,9 @@
   window.CPL_COMMONS_FRONT.jobCard = jobCard;
   window.CPL_COMMONS_FRONT.nosubj = { NOSUBJ: NOSUBJ, of: nosubjOf, apply: nosubjApply, figures: nosubjFigures, metric: nosubjMetric, acts: nosubjActs, load: nosubjLoad, live: nosubjLive };
   window.CPL_COMMONS_FRONT.PILLARS = PILLARS;
+  /* The drop-when-ruled split (Clarity, 2026-12-07): Sam's numbered list and COBI's section. */
+  window.CPL_COMMONS_FRONT.droplist = { awaitingSam: awaitingSam, splitJobs: splitJobs, jobRef: jobRef, longDay: longDay, sweepNote: sweepNote,
+    cobiPrompt: cobiPrompt, setCobiOpen: setCobiOpen, COBI_SEC: COBI_SEC, COBI_STATE: COBI_STATE, JOBS: JOBS, drawJobs: drawJobs };
   window.CPL_COMMONS_FRONT.foldretire = { FOLDRETIRE: FOLDRETIRE, split: foldretireSplit, acts: foldretireActs, live: foldretireLive, read: foldretireRead,
     merge: foldRulingsMerge, fileOf: foldRulingsFile, liveOf: foldRulingsLive };
   window.CPL_COMMONS_FRONT.SITE = SITE;

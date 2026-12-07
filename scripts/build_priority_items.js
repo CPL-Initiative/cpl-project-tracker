@@ -59,19 +59,22 @@ const RULING_JOBS = { cor: true };
 function needsSam(it) {
   const owner = String(it.owner || "");
   const ruling = /^decision-/.test(it.key) || RULING_JOBS[it.key] === true || (it.pillar === "Curate" && /^Sam\b/.test(owner));
-  if (ruling) return { ruling: true, why: "A person's curation: " + String(it.rule || "the decision itself").replace(/\.$/, "") + "." };
+  /* awaiting: false once nothing on the job waits on him (the page's awaitingSam, carried as it.cobi): the job sits under
+     "COBI is working on", off his numbered list, and its owner bot gets a sweep (the drop-when-ruled spec, 2026-12-07). */
+  if (ruling) return { ruling: true, awaiting: it.cobi !== true, why: "A person's curation: " + String(it.rule || "the decision itself").replace(/\.$/, "") + "." };
   if (/^Sam\b/.test(owner)) return { ruling: false, why: "No ruling; Sam's part is a hand-over or a request: " + owner + "." };
   return { ruling: false, why: null };
 }
 
-/* The work order for the job's owner bot, or null where the bot has nothing it may do yet: the job needs Sam's ruling,
-   or the job's own pillar waits on another. */
+/* The work order for the job's owner bot, or null where the bot has nothing it may do yet: the job still awaits Sam's
+   ruling, or the job's own pillar waits on another. A ruling job with nothing left awaiting him (needs_sam.awaiting
+   false) gets its sweep; it has no number on his list (n null) and is named as under "COBI is working on". */
 function sweepPrompt(x, n, of) {
   const lead = x.pillars[x.pillar] || "";
-  if (x.needs_sam.ruling || /^waits on /.test(lead)) return null;
+  if ((x.needs_sam.ruling && x.needs_sam.awaiting !== false) || /^waits on /.test(lead)) return null;
   const bot = x.owner_bot ? "COBI " + x.owner_bot.area + " bot" : "COBI";
   return [
-    bot + ", sweep: job " + n + " of " + of + " on CPL Commons (" + x.pillar + "), " + x.name + ".",
+    bot + ", sweep: " + (n ? "job " + n + " of " + of + " on CPL Commons (" + x.pillar + "), " : "on CPL Commons (" + x.pillar + "), under COBI is working on: ") + x.name + ".",
     "State hash: " + x.state_hash + ". If kb/status/priority_items.json carries a different hash for job " + x.id + " when you start, the job moved; read the new item first.",
     "Metric: " + x.metric + ".",
     "Next need: " + x.next_need + ".",
@@ -166,13 +169,16 @@ async function build(opts) {
   const N = F.needsModel(M), raw = F.jobItems(M, N, M._opts || {});
   const botsFile = (opts.files && opts.files["kb/reference/cobi_area_bots.json"]) || JSON.parse(fs.readFileSync(path.join(ROOT, "kb/reference/cobi_area_bots.json"), "utf8"));
   const assists = (key) => (botsFile.bots || []).filter((b) => (b.assists || []).indexOf(key) >= 0).map((b) => ({ area: b.area, id: b.id }));
-  const of = raw.length;
-  const items = raw.map((it, i) => {
-    const n = i + 1, bot = F.botFor(it.key);
-    const view = it.on ? F.SITE + "#commons/jobs/" + n : it.to && it.to.charAt(0) === "#" ? F.SITE + it.to : it.to || "";
+  /* Sam's numbered list first, then the jobs under "COBI is working on" (unnumbered: list_n null), as the page draws them;
+     "job N of M" counts Sam's list only. */
+  const parts = F.droplist.splitJobs(raw), of = parts.sam.length;
+  const items = parts.sam.concat(parts.cobi).map((it, i) => {
+    const n = it.cobi ? null : i + 1, bot = F.botFor(it.key);
+    const view = it.on ? F.SITE + "#commons/jobs/" + it.key : it.to && it.to.charAt(0) === "#" ? F.SITE + it.to : it.to || "";
     const x = {
       id: it.key, name: it.name, pillar: it.pillar, wave: !!it.wave, card: F.jobCard(it), metric: it.metric, n: it.n,
-      to: it.to || "#commons/jobs/" + n, owner: it.owner, recheck: it.recheck,
+      list: it.cobi ? "cobi" : "sam", list_n: n,
+      to: it.to || "#commons/jobs/" + it.key, owner: it.owner, recheck: it.recheck,
       pillars: JSON.parse(JSON.stringify(F.jobStates(it))), next_need: F.nextNeed(it),
       needs_sam: needsSam(it),
       sam_acted: JSON.parse(JSON.stringify(F.jobActs(it))),
