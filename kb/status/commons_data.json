@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-06T22:30:35Z",
+ "written_at": "2026-12-07T09:08:11Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -158,8 +158,8 @@
   "coe": "The regional labor market crosswalk is committed but not yet read per college here.",
   "loaded": "The load time is a column of the live program requirements table, which this file does not carry.",
   "owners": "The gap census names the change that would move each program, not who makes it; an owner joins each ask when the asks are filed with one.",
-  "slo": "Course SLO reads are committed for 45 hosts under kb/course_outcomes/<host>/, not yet read per college here; the SLO queue's state shows where the queue holds a college.",
-  "objectives": "Course objectives are committed for 36 hosts (ccc, cccd, chabot, craftonhills, cuesta, elumen_avc, elumen_bakersfield, elumen_deanza, elumen_marin, elumen_porterville, elumen_solano, elumen_westhillslemoore, elumen_westvalley, foothill, grok_cerro_coso_community, grok_college_of_the_desert, grok_evergreen_valley, grok_foothill, grok_lassen, grok_mt_san_jacinto, hancockcollege, laccd, lan, laspositas, lbcc_public, mtsac_webcms, palomar, rccd, redwoods, reedley, riohondo, sac, saddleback, sdccd, shasta, siskiyous) under kb/course_outcomes/<host>/, not yet read per college here."
+  "slo": "Course SLO reads are committed for 46 hosts under kb/course_outcomes/<host>/, not yet read per college here; the SLO queue's state shows where the queue holds a college.",
+  "objectives": "Course objectives are committed for 37 hosts (ccc, cccd, chabot, craftonhills, cuesta, elumen_avc, elumen_bakersfield, elumen_deanza, elumen_marin, elumen_porterville, elumen_sccollege, elumen_solano, elumen_westhillslemoore, elumen_westvalley, foothill, grok_cerro_coso_community, grok_college_of_the_desert, grok_evergreen_valley, grok_foothill, grok_lassen, grok_mt_san_jacinto, hancockcollege, laccd, lan, laspositas, lbcc_public, mtsac_webcms, palomar, rccd, redwoods, reedley, riohondo, sac, saddleback, sdccd, shasta, siskiyous) under kb/course_outcomes/<host>/, not yet read per college here."
  },
  "statewide": {
   "colleges": 118,
@@ -13803,7 +13803,8 @@
    "programs_file": "kb/status/commons_data_programs/santiago_canyon.json",
    "outcomes_file": "kb/status/commons_data_programs/santiago_canyon.outcomes.json",
    "outline_system": [
-    "curriqunet"
+    "curriqunet",
+    "elumen_public_view"
    ],
    "objectives_printed": null,
    "read_at": "2026-11-24T09:09:31Z",
@@ -13862,11 +13863,11 @@
      "platform": "pdf"
     },
     "slo_read": {
-     "run": "44258693099",
-     "at": "2026-11-18T08:25:53Z",
-     "system": "curriqunet",
+     "run": "47765423972",
+     "at": "2026-12-07T07:14:28Z",
+     "system": "elumen_public_view",
      "source_kind": "course_outline",
-     "file": "kb/course_outcomes/sac/read_44258693099_p3of3.json"
+     "file": "kb/course_outcomes/elumen_sccollege/read_47765423972_p1of2.json"
     },
     "plo_programs": 1,
     "ppm_member": null,
@@ -22932,7 +22933,7 @@
       "link": false,
       "system": "CurrIQunet",
       "gap": 705,
-      "url": "https://sac.curriqunet.com/",
+      "url": "https://api-prod.elumenapp.com (tenant sccollege.elumenapp.com)",
       "note": "705 Active-program courses still without SLOs."
      },
      {
@@ -24194,9 +24195,9 @@
    },
    {
     "college": "Santiago Canyon College",
-    "cor_url": "https://sac.curriqunet.com/",
-    "cor_system": "curriqunet",
-    "source": "the host of its own outcomes read, kb/course_outcomes/sac/read_44258693099_p1of3.json"
+    "cor_url": "https://api-prod.elumenapp.com (tenant sccollege.elumenapp.com)",
+    "cor_system": "elumen_public_view",
+    "source": "the host of its own outcomes read, kb/course_outcomes/elumen_sccollege/read_47765423972_p1of2.json"
    },
    {
     "college": "West Los Angeles College",
