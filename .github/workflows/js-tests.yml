@@ -3198,7 +3198,12 @@ jobs:
       # COR still needed: every college in exactly one group (S755; Sam, 2026-11-29; kb/cor_routes.json).
       - name: COR still needed groups (kb/_cor_still_needed.py)
         if: matrix.shard == 5
-        run: python3 tests/cor_still_needed_test.py
+        run: |
+          source scripts/test_group.sh
+          python3 tests/cor_still_needed_test.py
+          python3 tests/gavilan_pdf_outline_test.py
+          python3 tests/citrus_courseleaf_objectives_test.py
+          test_group_end
       # The leftover-title decisions' file and the link-only apply (S678, COBIx's item 2 on #3464).
       - name: Leftover-title decisions (kb/_build_left_map.py, kb/_apply_left_map.py)
         if: matrix.shard == 3

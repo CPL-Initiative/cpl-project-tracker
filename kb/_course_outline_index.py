@@ -43,8 +43,15 @@ reportId=97. The index reads the page's own outline links after the load and tak
 the form of one whose path holds a CourseId the search returned, with the course and
 report ids as slots (report_form); with no such link it keeps RCCD's form.
 
+Step 2b, --pdf-list URL (S777, Sam's go of 2026-12-07 4:54 AM PT, "go at citrus and gavilan"): a host whose outlines
+are PDFs linked from one public page. Gavilan College's index (committee/curriculum/course_outline_1.php) links 1,160
+outlines at docs/cor/<SUBJ>/<SUBJ>_<NUM>.pdf across 78 subject folders (college page read 47830799676). The index takes
+only the links the page prints (a guessed path can 404: WELD_101), each code read from the file name, and files them
+under the host folder the PDF reader reads (PDF_LIST_HOSTS).
+
 Usage (runner): python3 kb/_course_outline_index.py --discover https://rccd.curriqunet.com/
                 python3 kb/_course_outline_index.py --index https://rccd.curriqunet.com/
+                python3 kb/_course_outline_index.py --pdf-list https://www.gavilan.edu/committee/curriculum/course_outline_1.php --slugs gavilan
 """
 from __future__ import annotations
 
@@ -585,18 +592,74 @@ def write_index(url: str, searched: dict, wanted: dict, loads: int, title: str =
     return 0
 
 
+# A host whose outlines are PDFs listed on one page (Step 2b): the host folder its reads file under, and the pattern of
+# an outline link, the subject folder and the file stem (SUBJ_NUM) as printed.
+PDF_LIST_HOSTS = {"www.gavilan.edu": "gavilan"}
+ALL_LINKS_JS = "() => Array.from(document.querySelectorAll('a[href]')).map(a => ({href: a.href, text: (a.textContent || '').trim()}))"
+PDF_LINK = re.compile(r"/docs/cor/([A-Za-z]+)/([A-Za-z]+)_([A-Za-z0-9.]+)\.pdf$", re.I)
+
+
+def pdf_list_index(links: list[dict], base: str) -> dict:
+    """{code: [entry]} from the page's outline links: one entry per PDF the page prints, the code read from the file
+    name (ACCT_103.pdf reads ACCT 103), the link text kept as printed. A link whose folder and file subject differ is
+    kept under the file's subject and says so (folder)."""
+    index: dict[str, list[dict]] = {}
+    for ln in links or []:
+        href = urllib.parse.urljoin(base, (ln.get("href") or "").split("#")[0])
+        m = PDF_LINK.search(urllib.parse.urlparse(href).path)
+        if not m:
+            continue
+        code = norm_code("%s %s" % (m.group(2), m.group(3)))
+        if not code:
+            continue
+        entry = {"title": None, "course_id": None, "reports": [href], "link_text": (ln.get("text") or "")[:80]}
+        if m.group(1).upper() != m.group(2).upper():
+            entry["folder"] = m.group(1)
+        if all(href not in e["reports"] for e in index.get(code, [])):
+            index.setdefault(code, []).append(entry)
+    return index
+
+
+def write_pdf_list(url: str, page: dict, wanted: dict, loads: int) -> int:
+    index = pdf_list_index(page.get("links") or [], url)
+    union = set().union(*wanted.values()) if wanted else set()
+    coverage = {slug: {"courses": len(codes), "with_outline": sum(1 for c in codes if c in index)}
+                for slug, codes in wanted.items()}
+    run = os.environ.get("GITHUB_RUN_ID", "local")
+    netloc = urllib.parse.urlparse(url).netloc.lower()
+    out = {"run": run, "at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "url": url,
+           "host": PDF_LIST_HOSTS.get(netloc), "kind": "pdf_list", "loads": loads,
+           "page": {k: page.get(k) for k in ("status", "final_url", "access", "title")},
+           "links_on_page": len(page.get("links") or []),
+           "pdf_links": sum(len(v) for v in index.values()), "active_codes": len(index),
+           "active_with_report": len(index), "wanted_union": len(union),
+           "wanted_with_outline": len(union & set(index)), "coverage": coverage,
+           "missing": sorted(union - set(index)), "index": index}
+    os.makedirs(OUT_DIR, exist_ok=True)
+    path = os.path.join(OUT_DIR, "index_%s.json" % run)
+    with open(path, "w") as f:
+        json.dump(out, f, indent=1)
+    print(json.dumps({k: out[k] for k in ("host", "page", "links_on_page", "pdf_links", "active_codes",
+                                          "wanted_union", "wanted_with_outline", "coverage")}, indent=1))
+    print("wrote", os.path.relpath(path, os.path.dirname(HERE)))
+    return 0 if index else 1
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--discover", default="")
     ap.add_argument("--index", default="")
+    ap.add_argument("--pdf-list", default="", help="a page that links each course outline PDF (Step 2b)")
     ap.add_argument("--slugs", default="riverside_city,moreno_valley,norco")
     ap.add_argument("--report", default=REPORT_TITLE, help="title pattern of the report that prints the SLOs")
     ap.add_argument("--status", default=STATUS_KEEP, help="the status words a current outline carries (a pattern)")
     ap.add_argument("--client", default="", help="the college a row must be, where one host holds several (a pattern)")
     ap.add_argument("--delay", type=int, default=int(os.environ.get("CENSUS_DELAY_MS", "3000")))
     a = ap.parse_args(argv)
-    if not (a.discover or a.index):
-        ap.error("--discover URL or --index URL")
+    if not (a.discover or a.index or a.pdf_list):
+        ap.error("--discover URL, --index URL or --pdf-list URL")
+    if a.pdf_list and urllib.parse.urlparse(a.pdf_list).netloc.lower() not in PDF_LIST_HOSTS:
+        ap.error("--pdf-list: %s is not in PDF_LIST_HOSTS" % a.pdf_list)
     wanted = record_codes([s for s in a.slugs.split(",") if s])
 
     from playwright.sync_api import sync_playwright  # runner only
@@ -607,12 +670,19 @@ def main(argv=None) -> int:
         probe.close()
         ctx = browser.new_context(user_agent=ua + " " + census.UA_SUFFIX, accept_downloads=False)
         reader = census.Reader(ctx.new_page(), ctx.request, a.delay)
-        if a.index:
+        if a.pdf_list:
+            listed = reader.load(a.pdf_list)
+            if listed.get("status") == 200:
+                # Every link, uncapped: the Reader keeps the first 1,500 and this page prints about 1,200.
+                listed["links"] = reader.page.evaluate(ALL_LINKS_JS)
+        elif a.index:
             searched = search_all(reader, a.index, a.delay)
         else:
             found = discover(reader, a.discover)
         browser.close()
 
+    if a.pdf_list:
+        return write_pdf_list(a.pdf_list, listed, wanted, reader.loads)
     if a.index:
         return write_index(a.index, searched, wanted, reader.loads, a.report or REPORT_TITLE,
                            a.status or STATUS_KEEP, a.client)

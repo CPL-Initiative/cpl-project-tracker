@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "about": "The course outline of record (COR) routes a person chose, for the CPL Commons view at #collect/outlines-blocked (COR still needed). kb/_cor_still_needed.py reads this file beside the committed facts (the course outline census, each college's outcomes file and the live registry counts in kb/status/commons_data.json) and puts every college in exactly one group. Only the membership no committed file can show lives here: who is on a college, which eLumen tier it sits in, which routes a trial found. Each entry carries its source and date. Edit a group here and rebuild kb/status/commons_data.json (python3 kb/_build_commons_data_status.py).",
-  "updated": "2026-11-29",
+  "updated": "2026-12-07",
   "source": "Sam's spec of 2026-11-29 (session S755), section 3, groups B to G; cpl_memory r-cor-wording-and-cor-still-needed-sam-2026-11-29 and r-elumen-guest-access-as-delegate-sam-2026-11-29",
   "elumen_guest": { "page": "COBI may use eLumen's guest sign-in as Sam's delegate; no other bot may.",
     "source": "Sam, 2026-11-29, 6:10 AM PT (cpl_memory r-elumen-guest-access-as-delegate-sam-2026-11-29); the note that no email asks eLumen for an API still stands", "on": "2026-11-29" },
@@ -68,6 +68,8 @@
       "colleges": [
         { "college": "Long Beach City College", "cor_system": "courseleaf", "route": "CourseLeaf public CORs, lbcc-public.courseleaf.com/courses/{code}/", "confidence": 85, "source": "Sam, 2026-11-29 spec, E; COBI's trial of November 28", "on": "2026-11-28" },
         { "college": "Foothill College", "cor_system": "courseleaf", "route": "CourseLeaf CORs, catalog.foothill.edu/course-outlines/{CODE}/", "confidence": 95, "source": "Sam, 2026-11-29 spec, E", "on": "2026-11-28" },
+        { "college": "Citrus College", "cor_system": "courseleaf", "route": "CourseLeaf CORs, catalog.citruscollege.edu/course-outlines/{CODE}/; the outline prints Course Objectives and no SLOs", "confidence": 90, "source": "Sam, 2026-12-07 4:54 AM PT (\"go at citrus and gavilan\"); college page read 47830799676 (ACCT-100 answered 200)", "on": "2026-12-07" },
+        { "college": "Gavilan College", "cor_system": "pdf_list", "route": "A public index of outline PDFs, www.gavilan.edu/committee/curriculum/course_outline_1.php (docs/cor/SUBJ/SUBJ_NUM.pdf); each prints STUDENT LEARNING OUTCOMES and its objectives", "confidence": 90, "source": "Sam, 2026-12-07 4:54 AM PT (\"go at citrus and gavilan\"); college page read 47830799676 (ACCT_103 and ENGL_1A answered 200)", "on": "2026-12-07" },
         { "college": "College of the Desert", "cor_system": "pdf_archive", "route": "A public PDF archive under /_web-items/documents/pdf-files/course-outlines/", "confidence": 90, "source": "Sam, 2026-11-29 spec, E", "on": "2026-11-28" },
         { "college": "Mt. San Jacinto College", "cor_system": "pdf_archive", "route": "A public PDF archive under /catalog/documents/cor/{subj}/", "confidence": 85, "source": "Sam, 2026-11-29 spec, E", "on": "2026-11-28" },
         { "college": "Cerro Coso Community College", "cor_system": "cams", "route": "The college's CAMS viewer, a public form POST to /cor", "confidence": 90, "note": "Read it slowly, as the trial said.", "source": "Sam, 2026-11-29 spec, E", "on": "2026-11-28" },
@@ -84,6 +86,8 @@
       { "college": "De Anza College", "cor_url": "https://deanza.elumenapp.com/catalog/2025-2026/", "cor_system": "elumen", "source": "Sam, 2026-11-29 spec, C", "on": "2026-11-29" },
       { "college": "Long Beach City College", "cor_url": "https://lbcc-public.courseleaf.com/courses/", "cor_system": "courseleaf", "cor_access": "public", "source": "Sam, 2026-11-29 spec, E", "on": "2026-11-28" },
       { "college": "Foothill College", "cor_url": "https://catalog.foothill.edu/course-outlines/", "cor_system": "courseleaf", "cor_access": "public", "source": "Sam, 2026-11-29 spec, E", "on": "2026-11-28" },
+      { "college": "Citrus College", "cor_url": "https://catalog.citruscollege.edu/course-outlines/", "cor_system": "courseleaf", "cor_access": "public", "source": "Sam, 2026-12-07 4:54 AM PT (\"go at citrus and gavilan\"); college page read 47830799676", "on": "2026-12-07" },
+      { "college": "Gavilan College", "cor_url": "https://www.gavilan.edu/committee/curriculum/course_outline_1.php", "cor_system": "pdf_list", "cor_access": "public", "source": "Sam, 2026-12-07 4:54 AM PT (\"go at citrus and gavilan\"); college page read 47830799676", "on": "2026-12-07" },
       { "college": "College of the Desert", "cor_route": "/_web-items/documents/pdf-files/course-outlines/", "cor_access": "public", "source": "Sam, 2026-11-29 spec, E", "on": "2026-11-28" },
       { "college": "Mt. San Jacinto College", "cor_route": "/catalog/documents/cor/{subj}/", "cor_access": "public", "source": "Sam, 2026-11-29 spec, E", "on": "2026-11-28" },
       { "college": "Cerro Coso Community College", "cor_route": "/cor (CAMS viewer, form POST)", "cor_access": "public", "source": "Sam, 2026-11-29 spec, E", "on": "2026-11-28" },

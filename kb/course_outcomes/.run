@@ -1,4 +1,3 @@
-index=kb/course_outline_index/index_47301412578.json
-slugs=reedley
-parts=2
-run=2026-12-06T06:30Z S776n Reedley full read: trial 47490582811 parsed 12 of 12 pages; 722 of its 748 wanted course codes have an outline
+catalog=citrus
+trial=12
+run=2026-12-07T16:04Z S778 Citrus College trial again, after the reader ends its objectives at Major Course Content (host_objectives_end); recount citrus_recall.json against it

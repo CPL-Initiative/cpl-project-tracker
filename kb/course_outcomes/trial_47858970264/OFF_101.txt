@@ -1,0 +1,182 @@
+Skip to Content
+my.citruscollege.edu
+Canvas
+Welcome Center
+Apply
+Contact
+Catalog A–Z Index
+2026-2027 Catalog
+ADMISSIONS
+ACADEMICS
+CAMPUS LIFE
+ABOUT US
+VISIT
+OFF 101: Introduction to Microsoft Office Applications
+Home
+›
+Course Outlines of Record
+›
+OFF 101: Introduction to Microsoft Office Applications
+Search catalog
+Submit search
+Welcome to Citrus College
+Toggle Welcome to Citrus College
+Admission and Registration
+Toggle Admission and Registration
+Matriculation
+Toggle Matriculation
+Academic Policies and Requirements
+Toggle Academic Policies and Requirements
+Student Services and Student Life
+Campus Facilities and Learning Resources
+Career and Academic Pathways (CAPs)
+Toggle Career and Academic Pathways (CAPs)
+Disciplines
+Toggle Disciplines
+Programs of Study
+Toggle Programs of Study
+Course Descriptions
+Toggle Course Descriptions
+Course Outlines of Record
+OFF 101: Introduction to Microsoft Office Applications
+College Policies and Notices
+Definitions
+Catalog A-​Z Index
+Addendum
+PRINT OPTIONS
+(OPENS MODAL)
+Citrus College Course Outline of Record
+Citrus College Course Outline of Record
+Heading
+	
+Value
+
+Effective Term:	Fall 2023
+Credits:	3.5
+Total Contact Hours:	90
+Lecture Hours :	54
+Lab Hours:	36
+Hours Arranged:	0
+Outside of Class Hours:	108
+Transferable to CSU:	Yes
+Transferable to UC:	No
+Grading Method:	Standard Letter, Pass/No Pass
+Catalog Course Description
+This course is an introduction to the Microsoft Office Suite applications to emphasize the creation, editing, updating and integration of business and office projects. Computer applications include word processing (Word), spreadsheets (Excel), database management (Access), presentation graphics (PowerPoint), scheduling/time management (Outlook), the Windows Operating System and the Internet. 54 lecture hours, 36 lab hours.
+Course Objectives
+Demonstrate proficiency in working with the Windows environment
+Demonstrate knowledge of Microsoft Word by creating, saving, and editing flyers, letters, research papers, newsletters, and mail merged documents.
+Demonstrate knowledge of Microsoft Excel by creating, editing, analyzing, and saving spreadsheets with formulas, charts, graphics, and web pages.
+Demonstrate knowledge of Microsoft Access by creating, editing, sorting, filtering, and saving a database with tables, queries, forms, and reports.
+Demonstrate knowledge of Microsoft PowerPoint by developing a presentation, formatting, applying transitions, summarizing data, and analyzing tables and charts in a presentation
+Demonstrate integrating Word, Excel, Access, and PowerPoint by linking and exporting data into a document.
+Demonstrate the basic use of Microsoft Outlook in creating e-mail and contacts.
+Major Course Content
+Introduction to Windows Environment and Microsoft Office
+Overview of Computers
+Word Processing
+Creating, editing retrieving, and saving documents
+Character, paragraph, and document formatting
+Spelling, grammar checker, and thesaurus
+Headers/footers
+Footnotes/endnotes
+Changing styles and creating a multi-level list
+Merge mailing labels and create a newsletter 
+Viewing documents
+Printing
+Creating letters, memos, reports, flyers
+Spreadsheets
+Creating, editing, retrieving, and saving spreadsheets
+Formatting spreadsheets
+Using formulas and functions
+Copying, moving, deleting, and inserting
+Cell referencing: absolute vs. relative
+Edit values and constructing formulas for mathematical operations
+Create, sort, filter a worksheet
+Create a data table, validate data and define names 
+Creating and printing graphs and charts
+Database
+Designing, creating, editing database
+Inserting and deleting records
+Saving, previewing, and printing reports
+Create, sort, filter a database
+Querying ad database
+Maintaining a database
+Creating forms and reports
+Presentation
+Creating, editing, and saving a presentation
+Formatting a presentation with special features
+Creating and editing outlines
+Adding and editing clip art
+Adding, slide transitions, text builds, and automatic timing
+Presenting an electronic slide show
+Object Linking and Embedding
+Time Management
+Creating a schedule
+Entering appointments/recurring appointments
+Opening, editing, deleting, and saving a schedule
+Moving appointments
+Printing a schedule
+Using event scheduler
+Creating and printing a to-do list
+Creating and printing a contact list
+Internet
+Browsing
+Using search engines
+Creating, sending, and retrieving email
+Downloading files
+Internet etiquette/ethics
+Lab Content
+
+1. Lab assignments with business document processing to apply each computer application.
+
+2. Quizzes to test the theory of the applications.
+
+3.  Training and applying concepts through testing.
+
+Suggested Reading Other Than Required Textbook
+HOW 12 by Clark and Clark A Handbook for Office Professionals; printed by Cengage Publishing
+Examples of Required Writing Assignments
+Create a report using Smart Graphics, footnotes and citations.
+Examples of Outside Assignments
+HSP Computer Superstore
+Project Description: In this project, you will modify a workbook for the HSP Computer Superstore to track the sales totals for 2011. You will use functions to calculate total sales, average sales, and median, minimum, and maximum sales values. Additionally, you will create a summary worksheet using values from the other spreadsheets in the workbook.
+The students will complete a training assessment, test, and hands-on grader assessment for each of the software applications.
+Instruction Type(s)
+Lab, Lecture, Online Education Lab, Online Education Lecture
+About Citrus College
+
+Founded in 1915 and dedicated to student success, innovation, career training and university transfer, Citrus College is located on a 104-acre campus in Glendora, California, approximately 25 miles northeast of metropolitan Los Angeles.
+
+Find Us Online
+Bluesky logo
+Facebook logo
+Instagram logo
+Linkedin logo
+TikTok logo
+YouTube logo
+Campus Information
+Athletic Events
+Campus Safety
+Citrus Alert
+Employment Opportunities
+Haugh Performing Arts Center
+Land Acknowledgement
+Media Relations
+Parking
+Transportation
+Compliance
+Accessibility
+Accreditation
+Board of Trustees Agendas
+You will be redirected to the BoardDocs website maintained by the superintendent/president's office staff
+Bond Measures
+Clery Act
+Disclosures, Statements
+Mission, Vision, Values
+Student Complaint Procedures
+Title IX
+
+© 2026-2027 Citrus Community College District • 1000 W. Foothill Blvd., Glendora, CA 91741 • (626) 963-0323
+
+Back to top

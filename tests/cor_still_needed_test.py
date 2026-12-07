@@ -84,6 +84,29 @@ try:
 finally:
     shutil.rmtree(tmp)
 
+# S777: a curated college whose outline prints no SLOs (its page census) leaves the curated group for K, as a college
+# with SLOs loaded does; the group a person holds keeps its colleges.
+real = COR._scheduler
+cur = next(e["college"] for g in ROUTES["groups"] if g["id"] not in COR.KEEP_WHEN_LOADED for e in g["colleges"]
+           if not next((r for gg in out["groups"] for r in gg["colleges"] if r["college"] == e["college"]), {}).get("slo"))
+slug = next(c.get("slug") for c in D["colleges"] if c["name"] == cur)
+
+
+def patched(root):
+    mod = real(root)
+    base = mod.prints_no_slos
+    mod.prints_no_slos = lambda r=None: dict(base(r) if r else base(), **{slug: "kb/course_outcomes/test_recall.json"})
+    return mod
+
+
+COR._scheduler = patched
+try:
+    o3 = COR.status(ROOT, D["colleges"], D["live"])
+finally:
+    COR._scheduler = real
+where = {r["college"]: g["id"] for g in o3["groups"] for r in g["colleges"]}
+check("a curated college whose outline prints no SLOs moves to K (S777)", where.get(cur) == "on_file", (cur, where.get(cur)))
+
 committed = D.get("cor_needed") or {}
 same = json.dumps(committed.get("groups"), sort_keys=True) == json.dumps(out["groups"], sort_keys=True)
 # CI builds kb/status/commons_data.json from the PR tree before this runs, so a mismatch there is a real builder/module

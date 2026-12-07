@@ -1104,10 +1104,12 @@ IRVINE_VALLEY_RECALL = os.path.join(HERE, "course_outcomes", "irvine_valley_reca
 # Saddleback's is 201), so each college's count opens a read for that college alone (S697).
 # Peralta's four colleges read lan.curriqunet.com as one set, the page's own college deciding each row (S703).
 PERALTA_RECALL = os.path.join(HERE, "course_outcomes", "peralta_recall.json")
+# Gavilan's outlines are PDFs (PDF_HOSTS), each page's text filed beside its trial and counted by eye (S777).
+GAVILAN_RECALL = os.path.join(HERE, "course_outcomes", "gavilan_recall.json")
 RECALL_BY_HOST = {"ccsf.curricunet.com": CCSF_RECALL, "riohondo.curriqunet.com": RIO_HONDO_RECALL,
                   "saddleback.curriqunet.com": {"saddleback": SADDLEBACK_RECALL,
                                                 "irvine_valley": IRVINE_VALLEY_RECALL},
-                  "lan.curriqunet.com": PERALTA_RECALL}
+                  "lan.curriqunet.com": PERALTA_RECALL, "www.gavilan.edu": GAVILAN_RECALL}
 
 
 def recall_path(host: str, slugs: str | None = None) -> str | None:
@@ -1289,6 +1291,212 @@ SECTION_PARTS = ("section_host", "_block_texts", "_section_items", "sections_fro
 SECTION_PATTERNS = ("SLO_TITLE", "MARKER", "SECTION_OBJ")
 
 
+# Course outlines as PDFs, listed on one public page (S777; Sam's go of 2026-12-07 4:54 AM PT, "go at citrus and
+# gavilan"). Gavilan College's index links each outline at docs/cor/<SUBJ>/<SUBJ>_<NUM>.pdf (college page read
+# 47830799676: ACCT_103 and ENGL_1A answered 200). pypdf's text prints a page header line ("6/15/2026 2"), the
+# headings in capitals with a colon, and each numbered item wrapped across lines. The SLOs print under "STUDENT
+# LEARNING OUTCOMES:"; the objectives under "COURSE OBJECTIVES:" (ACCT 103, a numbered list that runs on under
+# "COURSE OBJECTIVES(CONTINUED):") or, unit by unit, under "STUDENT PERFORMANCE OBJECTIVES:" (ENGL 1A, each unit's
+# objectives a paragraph after its CONTENT). These parts join the fingerprint of a PDF_HOSTS host alone, so no other
+# host's self-recall gate moves (d-lan-parse-parts-in-lan-fingerprint-only-s703).
+PDF_HOSTS = {"www.gavilan.edu"}
+PDF_PAGE_HEAD = re.compile(r"^\s*\d{1,2}/\d{1,2}/\d{4}\s+\d{1,3}\s*$")
+PDF_CONTINUED = re.compile(r"^\s*[A-Z][A-Z /&-]+\(CONTINUED\)\s*:?\s*$")
+PDF_HEAD = re.compile(r"^\s*([A-Z][A-Z /&'()-]{2,60}[A-Z)])\s*:\s*(.*)$")
+PDF_HOURS = re.compile(r"^\s*\d+(?:\.\d+)?\s+HOURS?\s*$", re.I)
+# The content table's heading, printed with commas and no colon ("CONTENT, STUDENT PERFORMANCE OBJECTIVES, OUT-OF-CLASS
+# ASSIGNMENTS"), so PDF_HEAD never matched it and the section before it ran on through the whole table (the second
+# reader on #4307: BOT 100, DM 107, POLS 1 in trial 47837112086; JLE 144's last SLO 14,761 characters in full read
+# 47839879771). It ends the section before it, as any heading does.
+PDF_CONTENT_HEAD = re.compile(r"^\s*CONTENT,\s*STUDENT PERFORMANCE OBJECTIVES\b")
+# The list-end cut (PDF_TABLE_CUT, PDF_TRAILER_CUT, pdf_items_cut) lives in kb/_course_outcomes_pdf_cut.py, so the
+# loader imports it without pulling this reader (and its tree walk) into the daily build (S779).
+_pdf_cut = _load("course_outcomes_pdf_cut", "_course_outcomes_pdf_cut.py")
+PDF_TABLE_CUT, PDF_TRAILER_CUT, pdf_items_cut = _pdf_cut.PDF_TABLE_CUT, _pdf_cut.PDF_TRAILER_CUT, _pdf_cut.pdf_items_cut
+PDF_ITEM = re.compile(r"^\s*(\d{1,2})[.)]\s+(?=\S)")
+PDF_SLO = "STUDENT LEARNING OUTCOMES"
+PDF_OBJ = "COURSE OBJECTIVES"
+PDF_SPO = "STUDENT PERFORMANCE OBJECTIVES"
+# A unit's objectives printed inline in the content table, in mixed case: "Student Performance Objectives:",
+# "Performance Objectives:", "Student Performance Objectives (SPO):" or a bare "Objectives:" mid-line (ART 10A, BOT 100,
+# POLS 1, ENVS 1). One item per unit, as the caps SPO heading gives; read only when neither caps heading printed any.
+PDF_SPO_INLINE = re.compile(r"(?:\b(?:Student\s+)?Performance\s+)?\bObjectives(?:\s*\(SPO\))?\s*:\s*")
+PDF_SPO_STOP = re.compile(r"^\s*(?:\d+(?:\.\d+)?\s+Hours?\b|Content\s*:|Homework\s*:|Out[- ]of[- ]class|"
+                          r"(?:Lab(?:oratory)?\s+)?Assignments?\s*:|(?-i:[A-Z][A-Z ,/&'()-]{6,}[A-Z):]\s*$))", re.I)
+
+
+def pdf_host(report: str | None) -> bool:
+    return urllib.parse.urlparse(report or "").netloc.lower() in PDF_HOSTS
+
+
+def pdf_sections(pages: list[str]) -> list[tuple[str, list[str]]]:
+    """(heading, body lines) in page order: a page header line and a CONTINUED heading are dropped, so a section
+    that runs onto the next page stays one section; an "N HOURS" line ends the section before it."""
+    out: list[tuple[str, list[str]]] = []
+    for page in pages or []:
+        for line in (page or "").split("\n"):
+            if PDF_PAGE_HEAD.match(line) or PDF_CONTINUED.match(line):
+                continue
+            if PDF_HOURS.match(line):
+                out.append(("HOURS", []))
+                continue
+            if PDF_CONTENT_HEAD.match(line):
+                out.append(("CONTENT", []))
+                continue
+            m = PDF_HEAD.match(line)
+            if m:
+                out.append((re.sub(r"\s+", " ", m.group(1)).strip(), [m.group(2)] if m.group(2).strip() else []))
+            elif out and line.strip():
+                out[-1][1].append(line.strip())
+    return out
+
+
+def _pdf_join(a: str, b: str) -> str:
+    # A word broken at a hyphen at the line's end keeps the hyphen and no space (Double-declining-balance).
+    return a + b if a.endswith("-") and a[-2:-1].isalpha() else a + " " + b
+
+
+def pdf_items(lines: list[str]) -> tuple[str | None, list[str]]:
+    """(lead, items) from a section's lines: each numbered item with its wrapped lines joined; the lines before the
+    first item are the lead. A section with no numbered item is one paragraph."""
+    lead, items = [], []
+    for line in lines:
+        m = PDF_ITEM.match(line)
+        if m:
+            items.append(line[m.end():].strip())
+        elif items:
+            items[-1] = _pdf_join(items[-1], line.strip())
+        else:
+            lead.append(line.strip())
+    if not items:
+        text = ""
+        for line in lead:
+            text = _pdf_join(text, line) if text else line
+        lead_line = text if LEAD.match(text or "") and LEAD_ENDS.search(text or "") else None
+        return lead_line, ([] if lead_line or not text else [text])
+    lead_text = " ".join(lead).strip() or None
+    return lead_text, [_ws(x) for x in items if x.strip()]
+
+
+def pdf_inline_spo(pages: list[str]) -> list[str]:
+    """Each unit's inline objectives (PDF_SPO_INLINE), from the marker to the next unit, content line or caps heading."""
+    out, cur = [], None
+    for line in "\n".join(pages).splitlines():
+        if PDF_PAGE_HEAD.match(line):
+            continue
+        m = PDF_SPO_INLINE.search(line)   # case-sensitive: the caps table header never matches
+        if m:
+            if cur is not None:
+                out.append(cur)
+            cur = line[m.end():]
+        elif cur is not None:
+            if not line.strip() or PDF_SPO_STOP.match(line):
+                out.append(cur)
+                cur = None
+            else:
+                cur = _pdf_join(cur, line)
+    if cur is not None:
+        out.append(cur)
+    return [x for x in (_ws(y) for y in out) if len(x) > 3]
+
+
+def pdf_parse(pages: list[str]) -> dict:
+    """A PDF outline's SLOs and objectives, in the row fields parse_page files."""
+    secs = pdf_sections(pages)
+    slo = [lines for head, lines in secs if head == PDF_SLO]
+    lead, outcomes = pdf_items(slo[0]) if slo else (None, [])
+    obj_heading, obj_lead, objectives = None, None, []
+    listed = [lines for head, lines in secs if head == PDF_OBJ]
+    if listed:
+        obj_heading = "Course Objectives"
+        obj_lead, objectives = pdf_items([x for lines in listed for x in lines])
+    else:
+        units = [lines for head, lines in secs if head == PDF_SPO]
+        if units:
+            obj_heading = "Student Performance Objectives"
+            for lines in units:
+                _, got = pdf_items(lines)
+                objectives += [_ws(" ".join(got))] if got else []
+        if not [x for x in objectives if x]:
+            objectives = pdf_inline_spo(pages)
+            obj_heading = "Student Performance Objectives" if objectives else None
+    outcomes = pdf_items_cut(outcomes)
+    objectives = pdf_items_cut(objectives)
+    shape = "list" if len(outcomes) > 1 else ("paragraph" if outcomes else "none")
+    return {"shape": shape, "heading": "Student Learning Outcomes" if slo else None, "lead": lead,
+            "outcomes": outcomes, "maps_to": None, "parsed_from": "pdf",
+            "fingerprint": fingerprint(outcomes) if outcomes else None,
+            "objectives": objectives, "objectives_heading": obj_heading if objectives else None,
+            "objectives_lead": obj_lead if objectives else None,
+            "objectives_fingerprint": fingerprint(objectives) if objectives else None}
+
+
+def pdf_read_one(reader, course: dict) -> dict:
+    """One PDF outline read with the census's polite request (robots first, the delay) and parsed by pdf_parse. The
+    row keeps the text under _text for a trial's page file; the full read drops it."""
+    from _program_requirements_pilot import read_pdf
+    pdf = read_pdf(reader, course["report"], {})
+    pages = pdf.get("pages") or []
+    text = "\n".join(pages)
+    row = {**course, "status": pdf.get("status"), "final_url": course["report"], "access": pdf.get("access"),
+           "title_printed": "", "chars": len(text), "text_cut": False, "html_chars": 0, "html_cut": False,
+           "offered_at": None, "pdf_bytes": pdf.get("bytes"), "pdf_pages": len(pages),
+           "extractor": pdf.get("extractor"), **pdf_parse(pages)}
+    if pdf.get("error"):
+        row["error"] = pdf["error"]
+    if pdf.get("status") == 200 and not text.strip():
+        row.update(shape="none", why_none="the PDF printed no text pypdf could read")
+    row["_text"] = text
+    return row
+
+
+def pdf_read_courses(reader, todo: list[dict], rows: list[dict], after=None) -> list[dict]:
+    """read_courses for a PDF_HOSTS host."""
+    for n, course in enumerate(todo, 1):
+        row = pdf_read_one(reader, course)
+        text = row.pop("_text", "")
+        rows.append(row)
+        print("%4d %-10s %s %-9s %d slo %d obj" % (n, course["code"], row["status"], row["shape"],
+                                                   len(row["outcomes"]), len(row["objectives"])), flush=True)
+        if after:
+            after(n, course, dict(row, _text=text))
+    return rows
+
+
+PDF_PARTS = ("pdf_host", "pdf_sections", "_pdf_join", "pdf_items_cut", "pdf_items", "pdf_inline_spo", "pdf_parse", "pdf_read_one", "pdf_read_courses")
+PDF_PATTERNS = ("PDF_PAGE_HEAD", "PDF_CONTINUED", "PDF_HEAD", "PDF_CONTENT_HEAD", "PDF_TABLE_CUT", "PDF_TRAILER_CUT", "PDF_HOURS", "PDF_ITEM", "PDF_SPO_INLINE",
+                "PDF_SPO_STOP", "LEAD", "LEAD_ENDS")
+
+
+# Where a host's objectives end, when the base parser's stop list does not name that heading (S778). Citrus College's
+# CourseLeaf outline (catalog.citruscollege.edu/course-outlines/{CODE}/) prints its objectives as a list under "Course
+# Objectives" and goes straight on to "Major Course Content", which _obj_ends does not stop at, so trial 47858970264
+# filed the content, reading, assignments and page footer as objectives (ACCT 100: 82 filed, 21 printed). The cut runs
+# on the parsed row, after read_one and in reparse, never inside the base parse: these parts join this host's
+# fingerprint alone, so no other host's self-recall gate moves (d-lan-parse-parts-in-lan-fingerprint-only-s703).
+OBJ_END_BY_HOST = {"catalog.citruscollege.edu": re.compile(r"^major course content$", re.I)}
+
+
+def host_objectives_end(row: dict) -> dict:
+    """The row with its objectives cut at its host's own end heading (OBJ_END_BY_HOST), the heading and every line
+    after it dropped and the fingerprint taken again; a row from any other host, or one whose objectives never reach
+    that heading, comes back as it was."""
+    stop = OBJ_END_BY_HOST.get(urllib.parse.urlparse(row.get("report") or "").netloc.lower())
+    items = row.get("objectives") or []
+    if not stop:
+        return row
+    end = next((i for i, x in enumerate(items) if stop.match(x.strip())), None)
+    if end is None:
+        return row
+    kept = items[:end]
+    if not kept:
+        return {**row, **NO_OBJECTIVES}
+    return {**row, "objectives": kept, "objectives_fingerprint": fingerprint(kept)}
+
+
+OBJ_END_PARTS = ("host_objectives_end",)
+
+
 def parser_fingerprint(host: str | None = None) -> str:
     """md5 over the parser's functions' source (_ws among them), its patterns, the census's SLO_HEADING that
     _heads_section reads, the Reader's HTML cap page_html_of reads, and the reports recorded as printing no
@@ -1302,6 +1510,13 @@ def parser_fingerprint(host: str | None = None) -> str:
     parts.append("READER_HTML_CAP=%d" % READER_HTML_CAP)
     parts.append(json.dumps(sorted(_OBJ_RECORD.REPORTS_WITHOUT_OBJECTIVES)))
     netloc = (urllib.parse.urlparse(host).netloc if "//" in (host or "") else (host or "")).lower()
+    if netloc in PDF_HOSTS:
+        parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in PDF_PARTS]
+        parts += ["%s=%r/%d" % (n, g[n].pattern, g[n].flags) for n in PDF_PATTERNS]
+        parts.append("PDF_SECTIONS=%r" % ((PDF_SLO, PDF_OBJ, PDF_SPO),))
+    if netloc in OBJ_END_BY_HOST:
+        parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in OBJ_END_PARTS]
+        parts.append("OBJ_END=%r/%d" % (OBJ_END_BY_HOST[netloc].pattern, OBJ_END_BY_HOST[netloc].flags))
     if netloc in SECTION_HOSTS:
         parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in SECTION_PARTS]
         parts += ["%s=%r/%d" % (n, g[n].pattern, g[n].flags) for n in SECTION_PATTERNS]
@@ -1427,6 +1642,16 @@ def retry_alternates(reader, course: dict, rows: list[dict]) -> bool:
     return True
 
 
+def settle_row(rows: list[dict], row: dict) -> str:
+    """The row just filed (rows[-1]) with its host's own objectives end (OBJ_END_BY_HOST) applied, and the page text
+    the read handed over under _text (pdf_read_courses passes it beside the filed row, which drops it). The text comes
+    from the handed row, never the filed one: the second reader on #4307 found a trial's PDF page file written empty
+    because rows[-1] had lost _text. Apart from the parser parts, so no fingerprint moves."""
+    text = row.get("_text") or ""
+    rows[-1] = host_objectives_end(rows[-1])
+    return text
+
+
 def spread(items: list, n: int) -> list:
     """n items spread across the list (one per subject where it can)."""
     if n >= len(items):
@@ -1455,6 +1680,8 @@ def reparse(folder: str) -> int:
     read them."""
     path = os.path.join(folder, "read.json")
     d = json.load(open(path))
+    if pdf_host(d.get("host")):
+        return reparse_pdf(path, folder, d)
     for i, row in enumerate(d["rows"]):
         stem = page_stem(row)
         page_html = gzip.open(os.path.join(folder, stem + ".html.gz"), "rt").read()
@@ -1462,11 +1689,37 @@ def reparse(folder: str) -> int:
         row.pop("groups", None)
         row.update(parse_page(page_html, text, page_system(row.get("report") or ""), row.get("report")),
                    offered_at=offered_at(text))
-        d["rows"][i] = apply_sections(row, page_html)
+        d["rows"][i] = host_objectives_end(apply_sections(row, page_html))
     d["summary"] = summarize(d["rows"])
     d["reparsed_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     d["reparsed_note"] = ("The filed pages parsed again by parse_page, the read's own parser at the time of the "
                           "reparse (S374: RCCD's objectives read as SLOs; S376: SDCCD's groups by college).")
+    with open(path, "w") as f:
+        json.dump(d, f, indent=1, ensure_ascii=False)
+    print(json.dumps(d["summary"], indent=1))
+    return 0
+
+
+def reparse_pdf(path: str, folder: str, d: dict) -> int:
+    """A PDF_HOSTS trial's rows parsed again by pdf_parse from the text each PDF filed (<stem>.txt is the whole of
+    pdf_parse's input: the pages joined by newlines, and the parse reads them line by line), and the file stamped with
+    the current parser's fingerprint, so its by-eye count can name the parser that filed it (S778, the second reader's
+    content-table finding on #4307). A row whose text is not filed stays as read and the stamp is refused."""
+    for row in d["rows"]:
+        if row.get("status") == 200 and not os.path.exists(os.path.join(folder, page_stem(row) + ".txt")):
+            print("%s: no page text filed; the trial is left as read" % row.get("code"))
+            return 1
+    for i, row in enumerate(d["rows"]):
+        if row.get("status") != 200:
+            continue
+        text = open(os.path.join(folder, page_stem(row) + ".txt")).read()
+        row.update(pdf_parse([text]) if text.strip() else {})
+        d["rows"][i] = host_objectives_end(row)
+    d["summary"] = summarize(d["rows"])
+    d["parser_fingerprint"] = parser_fingerprint(d.get("host"))
+    d["reparsed_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    d["reparsed_note"] = ("The filed PDF text parsed again by pdf_parse, the read's own parser at the time of the "
+                          "reparse, and stamped with its fingerprint (S778: the content table's heading ends a list).")
     with open(path, "w") as f:
         json.dump(d, f, indent=1, ensure_ascii=False)
     print(json.dumps(d["summary"], indent=1))
@@ -1557,7 +1810,12 @@ def main(argv=None) -> int:
         def after(n, course, row):
             if retry_alternates(reader, course, rows):
                 course = {**course, "report": rows[-1]["report"]}
-            if a.trial:
+            page_text = settle_row(rows, row)
+            if a.trial and pdf_host(course["report"]):
+                # The PDF's text, for a count by eye apart from the parser (a trial's page file).
+                with open(os.path.join(out_dir, page_stem(course) + ".txt"), "w") as f:
+                    f.write(page_text)
+            elif a.trial:
                 file_trial_page(reader, out_dir, course)
                 if outcomes_only(course["report"]):
                     # The SLO section as printed, for a count by eye apart from the parser: in the job's log, never
@@ -1576,7 +1834,10 @@ def main(argv=None) -> int:
             if n % SAVE_EVERY == 0:
                 save(False)
 
-        read_courses(reader, todo, rows, after)
+        if pdf_host(index["url"]):
+            pdf_read_courses(reader, todo, rows, after)
+        else:
+            read_courses(reader, todo, rows, after)
         browser.close()
     save(True)
     print(json.dumps(summarize(rows), indent=1))
