@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-07T11:49:38Z",
+ "written_at": "2026-12-07T21:26:53Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -158,8 +158,8 @@
   "coe": "The regional labor market crosswalk is committed but not yet read per college here.",
   "loaded": "The load time is a column of the live program requirements table, which this file does not carry.",
   "owners": "The gap census names the change that would move each program, not who makes it; an owner joins each ask when the asks are filed with one.",
-  "slo": "Course SLO reads are committed for 47 hosts under kb/course_outcomes/<host>/, not yet read per college here; the SLO queue's state shows where the queue holds a college.",
-  "objectives": "Course objectives are committed for 38 hosts (ccc, cccd, chabot, craftonhills, cuesta, elumen_avc, elumen_bakersfield, elumen_deanza, elumen_marin, elumen_porterville, elumen_sccollege, elumen_solano, elumen_westhillslemoore, elumen_westvalley, foothill, grok_cerro_coso_community, grok_college_of_the_desert, grok_evergreen_valley, grok_foothill, grok_lassen, grok_mt_san_jacinto, hancockcollege, laccd, lan, laspositas, lbcc_public, msjc_crosslist, mtsac_webcms, palomar, rccd, redwoods, reedley, riohondo, sac, saddleback, sdccd, shasta, siskiyous) under kb/course_outcomes/<host>/, not yet read per college here."
+  "slo": "Course SLO reads are committed for 48 hosts under kb/course_outcomes/<host>/, not yet read per college here; the SLO queue's state shows where the queue holds a college.",
+  "objectives": "Course objectives are committed for 39 hosts (ccc, cccd, chabot, craftonhills, cuesta, elumen_avc, elumen_bakersfield, elumen_deanza, elumen_marin, elumen_porterville, elumen_sccollege, elumen_solano, elumen_westhillslemoore, elumen_westvalley, foothill, gavilan, grok_cerro_coso_community, grok_college_of_the_desert, grok_evergreen_valley, grok_foothill, grok_lassen, grok_mt_san_jacinto, hancockcollege, laccd, lan, laspositas, lbcc_public, msjc_crosslist, mtsac_webcms, palomar, rccd, redwoods, reedley, riohondo, sac, saddleback, sdccd, shasta, siskiyous) under kb/course_outcomes/<host>/, not yet read per college here."
  },
  "statewide": {
   "colleges": 118,
@@ -177,7 +177,7 @@
   "spent_usd": 1293.16,
   "spent_runs": 355,
   "spent_since": "2026-11-17",
-  "slo_waiting": 3,
+  "slo_waiting": 4,
   "scouted": 11,
   "scout_barrier": 0,
   "spot_checked": 8,
@@ -4837,7 +4837,12 @@
    "read_kind": "capture",
    "cost_usd": 12.0,
    "passed_at_read": 163,
-   "slo_queue": null,
+   "slo_queue": {
+    "state": "held",
+    "why": "its CourseLeaf outlines (catalog.citruscollege.edu/course-outlines/{CODE}/) print Course Objectives and no SLOs. The reader fix (host_objectives_end) holds: trial 47862432988 files 9 of 9 counted pages right (ACCT 100: 21 objectives, as printed). Still held on two things the conductor rules on: only 9 pages answered (ARTH C1100, ECON 1001 and POLS C1000 answered 404, common course numbers the catalog does not address), below the gate's 12-page floor; and the recall gate and this script's trial verdict count SLO pages only, so an objectives-only host cannot pass them as written. Recheck 2026-12-08",
+    "on": "2026-12-07",
+    "by": "S778"
+   },
    "scout": null,
    "spot_check": null,
    "confidence": {
@@ -7973,7 +7978,9 @@
    },
    "programs_file": "kb/status/commons_data_programs/gavilan.json",
    "outcomes_file": "kb/status/commons_data_programs/gavilan.outcomes.json",
-   "outline_system": null,
+   "outline_system": [
+    "other"
+   ],
    "objectives_printed": null,
    "read_at": "2026-11-30T21:12:31Z",
    "read_kind": "capture",
@@ -8021,7 +8028,13 @@
      "cost_usd": 7.83,
      "platform": "curriqunet"
     },
-    "slo_read": null,
+    "slo_read": {
+     "run": "47839879771",
+     "at": "2026-12-07T15:06:09Z",
+     "system": "other",
+     "source_kind": "course_outline",
+     "file": "kb/course_outcomes/gavilan/read_47839879771_p4of4.json"
+    },
     "plo_programs": 104,
     "ppm_member": {
      "host": "gavilan.programmapper.com",
@@ -22383,7 +22396,7 @@
   "title": "COR still needed",
   "term": "course outline of record (COR)",
   "source": "kb/cor_routes.json for the curated groups; the course outline census, each college's outcomes file and the live registry counts for the rest",
-  "updated": "2026-11-29",
+  "updated": "2026-12-07",
   "headline": {
    "slo_on_active": 42530,
    "obj_on_active": 36208,
@@ -22689,9 +22702,23 @@
     "next": "Record each route in the registry from its trial, then run a reader over it, one pull request per route. The registry still reads not found for these.",
     "url": null,
     "defined": "Named in kb/cor_routes.json (Sam, 2026-11-29 spec, E; COBI's trial of November 28).",
-    "colleges": [],
-    "count": 0,
-    "courses": 0
+    "colleges": [
+     {
+      "college": "Gavilan College",
+      "id": 57,
+      "slug": "gavilan",
+      "courses": 552,
+      "slo": 0,
+      "obj": 0,
+      "link": true,
+      "system": "CurrIQunet",
+      "gap": 552,
+      "route": "A public index of outline PDFs, www.gavilan.edu/committee/curriculum/course_outline_1.php (docs/cor/SUBJ/SUBJ_NUM.pdf); each prints STUDENT LEARNING OUTCOMES and its objectives",
+      "confidence": 90
+     }
+    ],
+    "count": 1,
+    "courses": 552
    },
    {
     "id": "evergreen",
@@ -22726,19 +22753,6 @@
       "access": "sign_in"
      },
      {
-      "college": "Citrus College",
-      "id": 29,
-      "slug": "citrus",
-      "courses": 1007,
-      "slo": 0,
-      "obj": 0,
-      "link": false,
-      "system": "CourseLeaf CIM",
-      "gap": 1007,
-      "note": "Its CourseLeaf CIM behind a sign-in.",
-      "access": "sign_in"
-     },
-     {
       "college": "Ohlone College",
       "id": 88,
       "slug": "ohlone",
@@ -22750,19 +22764,6 @@
       "gap": 739,
       "note": "Its CurricUNET refused automated reading.",
       "access": "refused"
-     },
-     {
-      "college": "Gavilan College",
-      "id": 57,
-      "slug": "gavilan",
-      "courses": 552,
-      "slo": 0,
-      "obj": 0,
-      "link": true,
-      "system": "CurrIQunet",
-      "gap": 552,
-      "note": "Its CurrIQunet behind a sign-in.",
-      "access": "sign_in"
      },
      {
       "college": "Napa Valley College",
@@ -22804,8 +22805,8 @@
       "access": "refused"
      }
     ],
-    "count": 7,
-    "courses": 4608
+    "count": 5,
+    "courses": 3049
    },
    {
     "id": "on_file_no_link",
@@ -23993,6 +23994,18 @@
     "url": null,
     "colleges": [
      {
+      "college": "Citrus College",
+      "id": 29,
+      "slug": "citrus",
+      "courses": 1007,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": "CourseLeaf CIM",
+      "left": "cor_found",
+      "note": "SLOs: the outline prints none. Objectives: 0 of 1,007 Active."
+     },
+     {
       "college": "Columbia College",
       "id": 40,
       "slug": "columbia",
@@ -24016,8 +24029,8 @@
       "note": "SLOs: the outline prints none. Objectives: 191 of 267 Active."
      }
     ],
-    "count": 2,
-    "courses": 665
+    "count": 3,
+    "courses": 1672
    }
   ],
   "proposed_registry": [
@@ -24033,6 +24046,14 @@
     "cor_url": "https://cams-www.apps.cerrocoso.edu/cors",
     "cor_system": "cams",
     "source": "the host of its own outcomes read, kb/course_outcomes/grok_cerro_coso_community/read_20261205122401_p1of1.json"
+   },
+   {
+    "college": "Citrus College",
+    "cor_url": "https://catalog.citruscollege.edu/course-outlines/",
+    "cor_system": "courseleaf",
+    "cor_access": "public",
+    "source": "Sam, 2026-12-07 4:54 AM PT (\"go at citrus and gavilan\"); college page read 47830799676",
+    "on": "2026-12-07"
    },
    {
     "college": "City College of San Francisco",
@@ -24091,6 +24112,14 @@
     "cor_access": "public",
     "source": "Sam, 2026-11-29 spec, E",
     "on": "2026-11-28"
+   },
+   {
+    "college": "Gavilan College",
+    "cor_url": "https://www.gavilan.edu/committee/curriculum/course_outline_1.php",
+    "cor_system": "pdf_list",
+    "cor_access": "public",
+    "source": "Sam, 2026-12-07 4:54 AM PT (\"go at citrus and gavilan\"); college page read 47830799676",
+    "on": "2026-12-07"
    },
    {
     "college": "Golden West College",

@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>MAP: one connected CPL ecosystem (Tech Showcase film)</title>
+<!-- The source of the showcase film. build.py writes film.html from it; render.cjs captures film.html frame by frame.
+     Every scene draws itself from the time alone (window.__film.seek), so a frame is the same whenever it is captured. -->
+<style>
+@font-face{font-family:'Playfair Display';src:url(.fonts/playfair-display/files/playfair-display-latin-600-normal.woff2) format('woff2');font-weight:600}
+@font-face{font-family:'Playfair Display';src:url(.fonts/playfair-display/files/playfair-display-latin-700-normal.woff2) format('woff2');font-weight:700}
+@font-face{font-family:'Source Sans 3';src:url(.fonts/source-sans-3/files/source-sans-3-latin-400-normal.woff2) format('woff2');font-weight:400}
+@font-face{font-family:'Source Sans 3';src:url(.fonts/source-sans-3/files/source-sans-3-latin-600-normal.woff2) format('woff2');font-weight:600}
+@font-face{font-family:'Source Sans 3';src:url(.fonts/source-sans-3/files/source-sans-3-latin-700-normal.woff2) format('woff2');font-weight:700}
+:root{--navy:#082B61;--deep:#051B40;--blue:#1671D9;--sky:#8DBDF5;--gold:#F4B300;--ink:#17243B;--page:#F5FAFF;--line:#D9E4EF;--muted:#58677D;--pale:#DCE9F7}
+html,body{margin:0;height:100%;background:#020b1c;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;color:#fff;font-family:'Source Sans 3',Arial,sans-serif;
+  background:radial-gradient(1500px 900px at 78% -10%,#0e418c 0%,#082B61 46%,#051B40 100%)}
+.pf{font-family:'Playfair Display',Georgia,serif}
+.sc{position:absolute;inset:0}
+#logo{position:absolute;left:56px;top:22px;height:60px}
+#chip{position:absolute;right:56px;top:30px;height:44px;line-height:44px;padding:0 22px;border-radius:22px;font-weight:700;font-size:19px;letter-spacing:.05em;text-transform:uppercase;background:rgba(255,255,255,.1);border:1.5px solid var(--sky);color:#fff;white-space:nowrap}
+#chip.gold{border-color:var(--gold);color:var(--gold)}
+#thread{position:absolute;left:400px;top:20px;width:1080px;height:76px}
+#thread .rail{position:absolute;left:90px;right:90px;top:13px;height:3px;background:rgba(141,189,245,.35)}
+#thread .fill{position:absolute;left:90px;top:13px;height:3px;background:var(--gold);width:0}
+#thread .n{position:absolute;top:0;width:180px;text-align:center;font-size:20px;line-height:1.15;font-weight:600;color:var(--sky)}
+#thread .n i{display:block;width:16px;height:16px;border-radius:50%;margin:5px auto 9px;background:#0b326e;border:2.5px solid var(--sky);box-sizing:border-box}
+#thread .n.on{color:#fff}#thread .n.on i{background:var(--gold);border-color:var(--gold)}
+#thread .n.now i{box-shadow:0 0 0 6px rgba(244,179,0,.28)}
+#cap{position:absolute;left:0;right:0;bottom:30px;height:150px;display:flex;align-items:center;justify-content:center;pointer-events:none}
+#cap span{max-width:1560px;text-align:center;font-size:42px;line-height:1.24;font-weight:600;color:#fff;text-wrap:balance;padding:10px 30px 14px;border-radius:14px;background:rgba(3,14,36,.78)}
+/* the browser window */
+.win{position:absolute;left:110px;top:112px;width:1700px;height:766px;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 24px 70px rgba(0,8,30,.55)}
+.win .bar{height:40px;background:#e9eff7;border-bottom:1px solid #cfd9e6;display:flex;align-items:center;padding:0 16px;gap:8px;color:#41506a;font-size:19px}
+.win .bar i{width:12px;height:12px;border-radius:50%;background:#c3cede}
+.win .bar .url{margin-left:14px;background:#fff;border:1px solid #cfd9e6;border-radius:13px;padding:1px 16px;font-weight:600}
+.win .bar .src{margin-left:auto}
+.win .vp{position:absolute;left:0;top:41px;width:1700px;height:725px;overflow:hidden;background:#fff}
+.world{position:absolute;left:0;top:0;transform-origin:0 0;width:1920px}
+.world img{position:absolute;left:0;width:1920px;display:block}
+.ring{position:absolute;box-sizing:border-box;border:3px solid var(--gold);border-radius:8px;box-shadow:0 0 0 4000px rgba(5,27,64,.0);opacity:0}
+.cursor{position:absolute;left:0;top:0;width:34px;height:34px;transform-origin:0 0;opacity:0}
+.cursor b{position:absolute;left:-22px;top:-22px;width:44px;height:44px;border-radius:50%;border:3px solid var(--gold);opacity:0}
+.tag{position:absolute;left:150px;bottom:228px;max-width:1500px;padding:14px 26px 16px;border-left:8px solid var(--gold);background:rgba(5,27,64,.94);border-radius:6px;font-size:38px;font-weight:700;line-height:1.2;box-shadow:0 10px 30px rgba(0,8,30,.5);opacity:0}
+.tag small{display:block;font-size:22px;font-weight:600;color:var(--sky);margin-top:4px}
+/* designed scenes */
+.h1{position:absolute;left:0;right:0;text-align:center;font-weight:700;font-size:82px;line-height:1.12;letter-spacing:-.01em;opacity:0}
+.h1 em{font-style:normal;color:var(--gold)}
+.card{position:absolute;box-sizing:border-box;background:#fff;color:var(--ink);border-radius:12px;border-top:7px solid var(--gold);padding:18px 24px;font-size:32px;font-weight:700;line-height:1.18;box-shadow:0 12px 34px rgba(0,8,30,.4);opacity:0}
+.card small{display:block;font-size:22px;font-weight:600;color:var(--muted);margin-top:6px}
+.pill{position:absolute;box-sizing:border-box;border:2px solid var(--sky);border-radius:40px;padding:12px 28px;font-size:32px;font-weight:600;opacity:0;white-space:nowrap}
+.note{position:absolute;font-size:24px;font-weight:600;color:var(--sky);opacity:0}
+.label{position:absolute;font-size:22px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sky)}
+.panel{position:absolute;left:110px;top:112px;width:1700px;height:766px;border-radius:14px;background:var(--page);color:var(--ink);box-shadow:0 24px 70px rgba(0,8,30,.55);overflow:hidden;opacity:0}
+.panel .hd{height:54px;line-height:54px;background:var(--navy);color:#fff;padding:0 26px;font-size:23px;font-weight:700;letter-spacing:.04em}
+.panel .hd b{color:var(--gold)}
+.btn{display:inline-block;background:var(--navy);color:#fff;border-radius:8px;padding:14px 26px;font-size:28px;font-weight:700}
+svg.wire{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible}
+svg.wire path{fill:none;stroke:var(--sky);stroke-width:3;stroke-linecap:round}
+</style></head>
+<body><div id="stage">
+  <div id="scenes"></div>
+  <img id="logo" alt="California Community Colleges Credit for Prior Learning Initiative" src="../../sierra/cpl-initiative-logo.png">
+  <div id="thread"></div><div id="chip"></div>
+  <div id="cap"><span></span></div>
+</div>
+<script>
+var CFG=__CFG__;
+var L=CFG.layout,DUR=L.total,BX=CFG.boxes,F=CFG.facts,stage=document.getElementById('stage');
+function cl(x){return x<0?0:x>1?1:x}
+function eo(x){return 1-Math.pow(1-cl(x),3)}
+function eio(x){x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
+function k(t,a,b){return cl((t-a)/(b-a))}
+function E(tag,cls,html,par,css){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;if(css)e.style.cssText=css;if(par)par.appendChild(e);return e}
+/* in at a, out at b (b omitted: stays) */
+function io(t,a,b,d){d=d||.45;var p=eo(k(t,a,a+d));if(b!=null)p=Math.min(p,1-eo(k(t,b-d,b)));return p}
+function show(el,p,dy){el.style.opacity=p;el.style.transform='translateY('+((1-p)*(dy==null?26:dy))+'px)'}
+function pop(el,p){el.style.opacity=p;el.style.transform='scale('+(.92+.08*p)+')'}
+
+/* ---- the story thread ---- */
+var TH=['Student discovery','Local college action','Faculty-built credit','Statewide reuse','Measurable outcomes','Data-guided next steps'];
+var thread=document.getElementById('thread');E('div','rail',null,thread);var thFill=E('div','fill',null,thread);
+var thN=TH.map(function(s,i){return E('div','n','<i></i>'+s,thread,'left:'+(i*180)+'px')});
+function setThread(pos,op){thread.style.opacity=op;thFill.style.width=(cl(pos/5)*900)+'px';thN.forEach(function(n,i){n.className='n'+(pos>=i-.02?' on':'')+(Math.abs(pos-i)<.02?' now':'')})}
+var chip=document.getElementById('chip');
+
+/* ---- a browser window over captured public pages ---- */
+var VW=1700,VH=725;
+function Win(root,url,names){
+  var o={},w=E('div','win',null,root);o.el=w;
+  E('div','bar','<i></i><i></i><i></i><span class="url">'+url+'</span><span class="src">Public page, captured '+F.as_of+'</span>',w);
+  var vp=E('div','vp',null,w);o.world=E('div','world',null,vp);o.img={};o.rings=[];
+  names.forEach(function(n){var s=CFG.shots[n];o.img[n]=E('img',null,null,o.world,'top:'+s.y0+'px;height:'+s.h+'px');o.img[n].src=s.src;o.img[n].alt=''});
+  o.ring=function(b,pad,a,z){pad=pad==null?10:pad;var r=E('div','ring',null,o.world,'left:'+(b.x-pad)+'px;top:'+(b.y-pad)+'px;width:'+(b.w+2*pad)+'px;height:'+(b.h+2*pad)+'px');o.rings.push({el:r,a:a,z:z});return r};
+  o.cur=E('div','cursor','<b></b><svg viewBox="0 0 34 34" width="34" height="34"><path d="M3 2l0 25 7-6 5 11 5-2-5-11 9 0z" fill="#fff" stroke="#051B40" stroke-width="2.2" stroke-linejoin="round"/></svg>',o.world);
+  /* keys: [start, x, y, w]: the camera leaves for this rectangle at start and arrives 1.3 s later */
+  o.cam=function(t,keys){var c=keys[0].slice(1);for(var i=1;i<keys.length;i++){var p=eio(k(t,keys[i][0],keys[i][0]+1.3));if(p<=0)break;var n=keys[i];c=[c[0]+(n[1]-c[0])*p,c[1]+(n[2]-c[1])*p,c[2]+(n[3]-c[2])*p]}
+    var s=VW/c[2];o.s=s;o.world.style.transform='translate('+(-c[0]*s)+'px,'+(-c[1]*s)+'px) scale('+s+')';
+    o.rings.forEach(function(r){var p=io(t,r.a,r.z,.35);r.el.style.opacity=p;r.el.style.borderWidth=(4/s)+'px';r.el.style.boxShadow='0 0 '+(18/s)+'px '+(4/s)+'px rgba(244,179,0,.55)'})};
+  /* keys: [start, x, y]: moves over .9 s; clicks: times */
+  o.point=function(t,keys,clicks){var c=keys[0].slice(1);for(var i=1;i<keys.length;i++){var p=eio(k(t,keys[i][0],keys[i][0]+.9));if(p<=0)break;c=[c[0]+(keys[i][1]-c[0])*p,c[1]+(keys[i][2]-c[1])*p]}
+    var on=io(t,keys[0][0],keys.end,.3);o.cur.style.opacity=on;o.cur.style.transform='translate('+c[0]+'px,'+c[1]+'px) scale('+(1/o.s)+')';
+    var b=o.cur.firstChild,q=0,sc=1;(clicks||[]).forEach(function(ct){var u=k(t,ct,ct+.5);if(u>0&&u<1){q=1-u;sc=.5+u*1.2}});b.style.opacity=q;b.style.transform='scale('+sc+')'};
+  o.swap=function(t,a,b,at){o.img[b].style.opacity=k(t,at,at+.4)};
+  return o}
+function tag(root,html){return E('div','tag',html,root)}
+
+/* ---- scenes ---- */
+var S=[];
+function scene(id,chipText,th,build,update){var m=L.scenes.filter(function(s){return s.id===id})[0],root=E('div','sc',null,document.getElementById('scenes'));
+  var o={id:id,T0:m.start,T1:m.end,dur:m.end-m.start,root:root,chip:chipText,TH:th,u:update,c:m.captions.map(function(c){return c.start-m.start})};build(root,o);S.push(o);return o}
+
+/* 1. Why California invested */
+scene('why',null,null,function(r,o){
+  o.hA=E('div','h1 pf','Californians arrive already<br>knowing <em>a great deal.</em>',r,'top:150px');
+  o.hB=E('div','h1 pf','When that learning stays <em>invisible</em>',r,'top:150px');
+  o.hC=E('div','h1 pf','Faculty recognize it<br>as <em>college credit.</em>',r,'top:130px');
+  o.hD=E('div','h1 pf','One shared statewide platform',r,'top:150px');
+  o.hE=E('div','h1 pf','Here is how it <em>connects.</em>',r,'top:250px');
+  o.cards=['Work experience','Military service','Apprenticeships','Industry certifications'].map(function(s,i){return E('div','card',s,r,'left:'+(215+i*380)+'px;top:430px;width:350px;height:128px;display:flex;align-items:center')});
+  o.pens=['Repeat what they know','Pay more','Take longer to finish'].map(function(s,i){return E('div','pill',s,r,'left:'+[330,800,1090][i]+'px;top:625px')});
+  o.pathL=E('div','note','Path to a credential',r,'left:360px;top:748px');
+  o.track=E('div',null,null,r,'position:absolute;left:360px;top:792px;width:1200px;height:22px;border-radius:11px;background:rgba(141,189,245,.25);opacity:0');
+  o.fill=E('div',null,null,o.track,'position:absolute;left:0;top:0;height:22px;border-radius:11px;background:var(--gold);width:0');
+  o.pathR=E('div','note','Credit for prior learning, recognized by faculty',r,'left:360px;top:828px;color:var(--gold)');
+  o.grid=E('div',null,null,r,'position:absolute;left:330px;top:330px;width:1260px;height:240px;opacity:0');o.dots=[];
+  for(var i=0;i<116;i++)o.dots.push(E('i',null,null,o.grid,'position:absolute;left:'+((i%29)*44+2)+'px;top:'+(Math.floor(i/29)*62)+'px;width:20px;height:20px;border-radius:50%;background:#2a5596'));
+  o.map=E('div','h1','<span class="pf" style="font-size:120px;color:var(--gold)">MAP</span><br><span style="font-size:40px;font-weight:600">Mapping Articulated Pathways (MAP) platform</span><br><span style="font-size:32px;font-weight:600;color:var(--sky)">for every California community college</span>',r,'top:610px');
+  o.th=E('div',null,null,r,'position:absolute;left:210px;top:480px;width:1500px;height:150px;opacity:0');
+  o.thRail=E('div',null,null,o.th,'position:absolute;left:125px;top:20px;height:5px;background:var(--gold);width:0');
+  o.thN=TH.map(function(s,i){return E('div',null,'<i style="display:block;width:30px;height:30px;border-radius:50%;background:var(--gold);margin:8px auto 18px"></i>'+s,o.th,'position:absolute;left:'+(i*250)+'px;top:0;width:250px;text-align:center;font-size:29px;font-weight:700;line-height:1.15;opacity:0')});
+},function(o,t){var c=o.c;
+  show(o.hA,io(t,.4,c[3]-.2));o.hA.style.transform='translateY('+((1-eio(k(t,c[1]-.9,c[1]-.1)))*190)+'px) scale('+(1.18-.18*eio(k(t,c[1]-.9,c[1]-.1)))+')';show(o.hB,io(t,c[3],c[5]-.2));show(o.hC,io(t,c[5],c[6]-.2));show(o.hD,io(t,c[6],c[8]-.2));show(o.hE,io(t,c[8]));
+  var times=[c[1],c[1]+1.3,c[2],c[2]+1.4],gone=k(t,c[3],c[3]+.8),back=k(t,c[5],c[5]+.8),out=1-k(t,c[6]-.5,c[6]-.1);
+  o.cards.forEach(function(el,i){var p=io(t,times[i]);show(el,p*out*(1-.72*gone*(1-back)));el.style.borderTopColor=back>0||gone<=0?'var(--gold)':'#9fb2cc';el.style.outline=gone>0&&back<1?'3px dashed rgba(141,189,245,'+(.8*gone*(1-back))+')':'none'});
+  [c[4],c[4]+1.9,c[4]+2.8].forEach(function(a,i){show(o.pens[i],io(t,a,c[5]+.5))});
+  var tr=io(t,c[3]+.3,c[6]-.1);o.track.style.opacity=tr;o.pathL.style.opacity=tr;o.fill.style.width=(eio(k(t,c[5]+.4,c[5]+2.4))*420)+'px';show(o.pathR,io(t,c[5]+.9,c[6]-.1),10);
+  var g=io(t,c[6]+.2,c[8]-.2);o.grid.style.opacity=g;o.dots.forEach(function(d,i){var on=k(t,c[6]+.6+i*.028,c[6]+.9+i*.028);d.style.background=on>.5?'#F4B300':'#2a5596';d.style.transform='scale('+(1+.5*Math.sin(Math.PI*on))+')'});
+  show(o.map,io(t,c[7]-.3,c[8]-.2));
+  o.th.style.opacity=io(t,c[8]+.2);o.thRail.style.width=(eio(k(t,c[8]+.3,c[8]+1.9))*1250)+'px';o.thN.forEach(function(n,i){n.style.opacity=k(t,c[8]+.3+i*.26,c[8]+.6+i*.26)});
+});
+
+/* 2. Student Portal */
+scene('portal','Live now',0,function(r,o){var b=BX.portal;
+  o.w=Win(r,'creditforbeingyou.org',['portal']);
+  [[b.mil,o.c[2]+.4,o.c[2]+2.2],[b.ind,o.c[2]+2.2,o.c[2]+3.9],[b.exam,o.c[2]+3.9,o.c[3]-.2]].forEach(function(x){o.w.ring({x:x[0].x-62,y:1765,w:392,h:172},0,x[1],x[2])});
+  var p=o.p=E('div','panel',null,r);E('div','hd','<b>Simulated learner view</b> &nbsp;·&nbsp; a designed illustration, with no real student record',p);
+  E('div',null,'Possible CPL matches near you',p,'position:absolute;left:40px;top:84px;font-size:36px;font-weight:700;color:var(--navy)');
+  o.rows=[['College A (simulated)','8 miles','Up to 9 possible units in 3 courses'],['College B (simulated)','14 miles','Up to 6 possible units in 2 courses'],['College C (simulated)','22 miles','Up to 3 possible units in 1 course']].map(function(x,i){
+    return E('div',null,'<b style="font-size:30px;color:var(--navy)">'+x[0]+'</b><span style="float:right;font-size:24px;color:var(--muted)">'+x[1]+'</span><div style="font-size:26px;margin-top:8px">'+x[2]+'</div>',p,'position:absolute;left:40px;top:'+(150+i*142)+'px;width:720px;box-sizing:border-box;padding:22px 26px;background:#fff;border:2px solid var(--line);border-radius:12px;opacity:0'+(i?'':';border-color:var(--blue);box-shadow:0 0 0 3px rgba(22,113,217,.18)'))});
+  o.det=E('div',null,'<div style="font-size:24px;font-weight:700;letter-spacing:.06em;color:var(--muted);text-transform:uppercase">College A (simulated)</div><div style="font-size:34px;font-weight:700;color:var(--navy);margin:6px 0 18px">Possible credit for your certifications</div>'+
+    ['Network security course','Computer support course','Information systems course'].map(function(s){return '<div style="font-size:27px;padding:13px 0;border-top:1px solid var(--line)">'+s+'<span style="float:right;font-weight:700">3 possible units</span></div>'}).join(''),p,
+    'position:absolute;left:810px;top:84px;width:850px;box-sizing:border-box;padding:28px 32px;background:#fff;border:2px solid var(--line);border-radius:12px;opacity:0');
+  o.btn=E('div','btn','Petition for CPL Review',p,'position:absolute;left:842px;top:458px;opacity:0');
+  o.ask=E('div',null,'Ask Sierra',p,'position:absolute;left:1220px;top:472px;font-size:28px;font-weight:700;color:var(--blue);text-decoration:underline;opacity:0');
+  o.warn=E('div',null,'Matches are opportunities for review. They are not guaranteed credit.',p,'position:absolute;left:810px;top:566px;width:850px;box-sizing:border-box;padding:20px 28px;border-left:8px solid var(--gold);background:#FFF6DA;border-radius:8px;font-size:29px;font-weight:700;color:#4a3500;opacity:0');
+  o.halo=E('div',null,null,p,'position:absolute;left:832px;top:448px;width:372px;height:78px;border-radius:14px;border:4px solid var(--gold);opacity:0');
+  o.tag=tag(r,'Faculty make the credit decision');
+},function(o,t){var c=o.c;
+  o.w.cam(t,[[0,0,0,1920],[c[1]+1.2,170,1575,1580]]);o.w.point(t,[[0,-100,-100]],[]);
+  o.w.el.style.opacity=1-k(t,c[3]-.5,c[3]);pop(o.p,io(t,c[3]-.4));
+  o.rows.forEach(function(el,i){show(el,io(t,c[3]+.2+i*.5))});show(o.det,io(t,c[3]+1.9));show(o.btn,io(t,c[4]-.3),10);show(o.ask,io(t,c[4]),10);
+  var h=io(t,c[4]+.3,c[5]+.2,.3);o.halo.style.opacity=h;o.halo.style.transform='scale('+(1+.04*Math.sin(t*6))+')';
+  show(o.warn,io(t,c[5]-.1));show(o.tag,io(t,c[6]));
+});
+
+/* 3. College landing page */
+scene('college','Live now',1,function(r,o){var b=BX.cabrillo;
+  o.w=Win(r,'cpldashboardcccco.azurewebsites.net/CABC',['cabrillo']);
+  o.w.ring({x:52,y:478,w:284,h:182},6,o.c[2]+2.9,o.c[3]-.1);o.w.ring(b.petition,10,o.c[3]+2.2,o.c[4]-.1);
+  o.t1=tag(r,'Cabrillo College<small>One public CPL page for every college</small>');o.t2=tag(r,'A local front door');
+},function(o,t){var c=o.c;
+  o.w.cam(t,[[0,0,0,1920],[c[2]-.3,330,130,1580],[c[2]+2.4,20,400,820],[c[3]-.3,330,600,1580],[c[4]-.4,0,0,1920]]);
+  var kp=[[c[3]+.9,1100,1000],[c[3]+1.4,440,812]];kp.end=c[4]-.2;o.w.point(t,kp,[c[3]+2.5]);
+  show(o.t1,io(t,c[1],c[2]+2.2));show(o.t2,io(t,c[4]+.2));
+});
+
+/* 4. CPL Opportunities and Quick Adopt */
+scene('adopt','Live now',2,function(r,o){var b=BX.adopt_nonmil;
+  o.w=Win(r,'cpldashboardcccco.azurewebsites.net/insights/exhibit-courses',['adopt']);
+  o.w.ring({x:1085,y:306,w:190,h:252},0,o.c[2],o.c[2]+2.1);o.w.ring({x:1415,y:306,w:190,h:252},0,o.c[2]+2.1,o.c[3]-.1);o.w.ring(b.qa,8,o.c[3],o.c[4]+1.2);
+  o.t1=tag(r,'Quick Adopt<small>Reuse a recommendation that faculty already built</small>');o.t2=tag(r,'Local faculty still review');
+},function(o,t){var c=o.c;
+  o.w.cam(t,[[0,330,290,1590],[c[1]-.2,345,294,1545],[c[4]+1.3,330,588,1590]]);
+  var kp=[[c[3]-.9,1300,700],[c[3]-.4,1740,384]];kp.end=c[4]+1.2;o.w.point(t,kp,[c[3]+.6]);
+  show(o.t1,io(t,c[3]+.2,c[5]-.2));show(o.t2,io(t,c[5]));
+});
+
+/* 5. The new Exhibit Module (designed) */
+scene('exhibit','New · rolling out',3,function(r,o){
+  E('div','pf','The new Exhibit Module',r,'position:absolute;left:110px;top:118px;font-size:56px;font-weight:700');
+  E('div','label','Designed illustration',r,'right:110px;top:146px');
+  var X=function(i){return 110+i*345};
+  o.rail=E('div',null,null,r,'position:absolute;left:110px;top:316px;width:1700px;height:5px;background:rgba(141,189,245,.3)');o.railF=E('div',null,null,o.rail,'position:absolute;left:0;top:0;height:5px;background:var(--gold);width:0');
+  o.tok=E('div',null,'Exhibit',r,'position:absolute;left:0;top:296px;width:120px;height:44px;line-height:44px;text-align:center;border-radius:8px;background:var(--gold);color:#1d1500;font-weight:700;font-size:24px;box-shadow:0 6px 20px rgba(0,0,0,.4)');
+  o.st=['Adopt or create','Add alignment and evidence','Faculty and local review','Approve and publish','Reuse statewide'].map(function(s,i){
+    return E('div',null,'<span style="display:block;font-size:22px;font-weight:700;letter-spacing:.08em;color:var(--sky)">STEP '+(i+1)+'</span>'+s,r,'position:absolute;left:'+X(i)+'px;top:208px;width:320px;height:92px;font-size:29px;font-weight:700;line-height:1.12;opacity:.45')});
+  var D=function(i,row,html,h){return E('div','card',html,r,'left:'+X(i)+'px;top:'+(366+row*150)+'px;width:320px;min-height:'+(h||132)+'px;font-size:26px;padding:16px 20px')};
+  o.d=[[D(0,0,'Adopt and adapt another college\'s exhibit'),D(0,1,'Create a new exhibit')],
+       [D(1,0,'Competencies from Credential Engine'),D(1,1,'TOP, CIP and SOC codes'),D(1,2,'Industry sector and program')],
+       [D(2,0,'Discipline faculty review'),D(2,1,'Institutional review'),D(2,2,'<small style="margin:0">Reviewers are notified by email</small>',70)],
+       [D(3,0,'New exhibit: MAP team review<small>Pending review, then approved or returned to draft</small>',190),D(3,1.4,'<small style="margin:0">An adopted exhibit needs no second MAP review</small>',96)],
+       [D(4,0,'Published and public'),D(4,1,'Every college can reuse it')]];
+  o.foot=E('div','note','Exhibits are public: they never carry student information. An exhibit is archived, never deleted.',r,'left:110px;top:838px;font-size:26px');
+},function(o,t){var c=o.c,at=[c[1],c[2],c[3],c[4],c[5]],pos=0;
+  at.forEach(function(a,i){pos+=eio(k(t,a-.5,a+.5))*(i?1:0)});
+  o.tok.style.transform='translateX('+(110+pos*345+100)+'px)';o.railF.style.width=(pos*345+160)+'px';
+  o.st.forEach(function(el,i){el.style.opacity=.45+.55*k(t,at[i]-.3,at[i]+.2)});
+  var tm=[[c[1],c[1]+3.2],[c[2],c[2]+2.6,c[2]+3.9],[c[3],c[3]+1.8,c[3]+2.6],[c[4],c[4]+1.9],[c[5],c[5]+1.6]];
+  o.d.forEach(function(col,i){col.forEach(function(el,j){show(el,io(t,tm[i][j]))})});show(o.foot,io(t,c[5]+2.4),10);
+});
+
+/* 6. Funding and implementation */
+scene('funding','Live now',4,function(r,o){var b=BX.funding;
+  o.w=Win(r,'cpl-initiative.github.io/cpl-project-tracker/funding-model',['funding']);
+  o.w.ring(b.count,8,o.c[1]+.6,o.c[2]-.1);o.w.ring(b.max,0,o.c[2],o.c[2]+2.2);o.w.ring(b.qual,0,o.c[2]+2.2,o.c[3]-.3);o.w.ring({x:1010,y:784,w:582,h:36},0,o.c[3]+.6,o.c[4]-.3);
+  o.t1=tag(r,F.funding_max.value+' in max awards statewide<small>'+F.funding_qualified.value+' qualified so far · public funding page, '+F.as_of+'</small>');o.t2=tag(r,'What is complete, and what comes next');
+},function(o,t){var c=o.c;
+  o.w.cam(t,[[0,150,90,1620],[c[1]-.3,240,470,1440],[c[3]-.5,960,738,680],[c[4]-.4,240,470,1440]]);o.w.point(t,[[0,-100,-100]],[]);
+  show(o.t1,io(t,c[3]+.4,c[4]-.2));show(o.t2,io(t,c[4]+.2));
+});
+
+/* 7. Statewide results, and one student */
+scene('results','Live now',4,function(r,o){
+  o.w=Win(r,'cpldashboardcccco.azurewebsites.net/insights/dashboard',['dashboard']);
+  o.w.ring({x:320,y:160,w:304,h:232},0,o.c[1]+.5,o.c[2]-.2);o.w.ring({x:1270,y:160,w:304,h:232},0,o.c[2]+.6,o.c[3]-.6);
+  o.t1=tag(r,F.students_served.value+' students served<small>MAP dashboard, '+F.as_of+'</small>');o.t2=tag(r,F.estimated_savings.value+' in estimated savings<small>MAP dashboard, '+F.as_of+'</small>');
+  var p=o.p=E('div',null,null,r,'position:absolute;left:0;top:100px;width:1920px;height:790px;opacity:0');
+  E('div','h1 pf','For <em>one student</em>',p,'top:30px;opacity:1;font-size:76px');E('div','label','Illustration',p,'right:110px;top:46px');
+  o.b=['Fewer courses to repeat','A lower cost','A shorter path to a credential'].map(function(s,i){return E('div','card',s,p,'left:'+(215+i*510)+'px;top:190px;width:470px;height:120px;display:flex;align-items:center;font-size:34px')});
+  o.rowA=E('div',null,'<span style="position:absolute;left:0;top:-40px;font-size:26px;font-weight:600;color:var(--sky)">Without credit for prior learning</span>',p,'position:absolute;left:215px;top:420px;width:1490px;height:30px;border-radius:15px;background:rgba(141,189,245,.45)');
+  o.rowB=E('div',null,'<span style="position:absolute;left:0;top:-40px;font-size:26px;font-weight:600;color:var(--gold);white-space:nowrap">With credit for prior learning</span>',p,'position:absolute;left:215px;top:540px;width:1490px;height:30px;border-radius:15px;background:rgba(141,189,245,.18)');
+  o.gold=E('div',null,null,o.rowB,'position:absolute;left:0;top:0;height:30px;border-radius:15px;background:var(--gold);width:0');o.rest=E('div',null,null,o.rowB,'position:absolute;top:0;height:30px;border-radius:15px;background:rgba(141,189,245,.75);width:0');
+  o.fin=E('div',null,'Credential',p,'position:absolute;top:590px;font-size:26px;font-weight:700;opacity:0');
+  o.foot=E('div','note','After faculty review, with the student\'s education plan, transfer, financial aid and benefits in view.',p,'left:215px;top:690px;font-size:28px;color:#fff');
+},function(o,t){var c=o.c;
+  o.w.cam(t,[[0,0,0,1920],[c[1]-.3,180,120,880],[c[2]-.3,980,120,880]]);o.w.point(t,[[0,-100,-100]],[]);
+  show(o.t1,io(t,c[1]+.3,c[2]-.2));show(o.t2,io(t,c[2]+.3,c[3]-.5));
+  o.w.el.style.opacity=1-k(t,c[3]-.5,c[3]-.1);o.p.style.opacity=k(t,c[3]-.2,c[3]+.3);
+  [c[3]+.4,c[3]+2.6,c[4]].forEach(function(a,i){show(o.b[i],io(t,a))});
+  var g=eio(k(t,c[3]+1,c[3]+2.6)),w=eio(k(t,c[4],c[4]+2));o.gold.style.width=(g*430)+'px';o.rest.style.left=(g*430+8)+'px';o.rest.style.width=(w*640)+'px';
+  o.fin.style.left=(215+438+w*640-50)+'px';o.fin.style.opacity=k(t,c[4]+1.6,c[4]+2.2);show(o.foot,io(t,c[4]+2.4),10);
+});
+
+/* 8. CPL/AI */
+scene('cplai','Live now',5,function(r,o){var b=BX.cplai,b2=BX.cplai_secplus;
+  o.w=Win(r,'map.rccd.edu/CPL-AI',['cplai','cplai2']);o.w.img.cplai2.style.opacity=0;
+  o.w.ring(b.pill,8,o.c[1]+.6,o.c[1]+4);o.w.ring({x:745,y:866,w:432,h:76},0,o.c[2],o.c[3]-.3);o.w.ring({x:1240,y:1378,w:160,h:500},0,o.c[3]+.8,o.c[4]-.3);o.w.ring({x:150,y:644,w:1380,h:44},0,o.c[4]+1,null);
+  o.t1=tag(r,F.cplai_recommendations.value+' possible alignments<small>Public CPL/AI catalog, '+F.as_of+'</small>');o.t2=tag(r,'An evidence tier on every recommendation');o.t3=tag(r,'AI prepares the evidence. Faculty decide.');
+},function(o,t){var c=o.c;
+  o.w.cam(t,[[0,0,60,1920],[c[1]-.3,260,740,1400],[c[3]-.4,260,1262,1400],[c[4]-.3,110,560,1460]]);
+  var kp=[[c[1]+4.2,1500,1010],[c[1]+4.8,430,1112]];kp.end=c[3]-.4;o.w.point(t,kp,[c[1]+6]);o.w.swap(t,'cplai','cplai2',c[1]+6.3);
+  show(o.t1,io(t,c[1]+.4,c[2]+2.6));show(o.t2,io(t,c[3]+.6,c[4]-.2));show(o.t3,io(t,c[4]+.2));
+});
+
+/* 9. COBI data work (designed) */
+scene('cobi','Internal · in development',5,function(r,o){
+  E('div','pf','COBI: from connected data to next steps',r,'position:absolute;left:110px;top:112px;font-size:50px;font-weight:700');E('div','label','Designed illustration',r,'right:110px;top:136px');
+  var sv=o.sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('class','wire');sv.setAttribute('viewBox','0 0 1920 1080');r.appendChild(sv);
+  function path(d,col){var p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);if(col)p.style.stroke=col;sv.appendChild(p);var n=p.getTotalLength?p.getTotalLength():600;p.style.strokeDasharray=n;p.style.strokeDashoffset=n;p._n=n;return p}
+  E('div','label','Connected sources',r,'left:110px;top:200px');E('div','label','Working layer',r,'left:860px;top:200px');E('div','label','Answers and next steps',r,'left:1330px;top:200px');
+  o.src=['MAP records','Dashboard and funding data','Exhibits and Quick Adopt','College catalogs','Public college contacts','Initiative guidance'].map(function(s,i){var y=240+i*92;
+    var el=E('div',null,s,r,'position:absolute;left:110px;top:'+y+'px;width:430px;height:74px;box-sizing:border-box;padding:0 24px;line-height:74px;border-radius:10px;background:rgba(255,255,255,.1);border:2px solid var(--sky);font-size:28px;font-weight:600;opacity:0');
+    el._p=path('M540 '+(y+37)+' C 680 '+(y+37)+', 700 500, 826 500');return el});
+  o.core=E('div',null,'<span class="pf" style="font-size:66px;font-weight:700;color:var(--gold);display:block;margin-top:66px">COBI</span><span style="font-size:22px;font-weight:600;color:var(--pale)">refresh · reconcile<br>profile · prioritize</span>',r,'position:absolute;left:826px;top:366px;width:268px;height:268px;border-radius:50%;background:#0b326e;border:4px solid var(--gold);text-align:center;box-sizing:border-box;opacity:0');
+  o.spin=E('div',null,null,r,'position:absolute;left:806px;top:346px;width:308px;height:308px;border-radius:50%;border:4px dashed rgba(244,179,0,.55);box-sizing:border-box;opacity:0');
+  o.prof=E('div','card','Current college profile<small>Sample college (simulated)</small><div style="margin-top:10px">'+[78,46,62].map(function(w){return '<i style="display:block;height:10px;border-radius:5px;margin:7px 0;background:#d9e4ef"><i class="bar" data-w="'+w+'" style="display:block;height:10px;border-radius:5px;background:var(--blue);width:0"></i></i>'}).join('')+'</div>',r,'left:800px;top:652px;width:320px;font-size:26px;padding:14px 20px');
+  o.bars=[].slice.call(o.prof.querySelectorAll('.bar'));
+  o.q=[['Where does this college stand?',0],['What should it do next?',0],['Adoption opportunities, with Quick Adopt links',1],['A funding condition, tied to the step that resolves it',1]].map(function(x,i){var y=240+i*136;
+    var el=E('div',null,x[0]+(x[1]?'<span style="display:block;font-size:19px;font-weight:700;letter-spacing:.08em;color:var(--gold);margin-top:4px">IN DEVELOPMENT</span>':''),r,'position:absolute;left:1330px;top:'+y+'px;width:480px;min-height:112px;box-sizing:border-box;padding:16px 24px;border-radius:10px;font-size:28px;font-weight:700;line-height:1.16;opacity:0;'+(x[1]?'border:2.5px dashed var(--gold);background:rgba(244,179,0,.08)':'background:#fff;color:var(--ink);border-top:7px solid var(--gold)'));
+    el._p=path('M1094 500 C 1220 500, 1210 '+(y+56)+', 1330 '+(y+56));return el});
+  o.loop=path('M1570 790 C 1570 850, 1200 860, 1130 742','#F4B300');o.loopL=E('div','note','Staff feedback, logged',r,'left:1300px;top:852px;color:var(--gold);font-size:24px');
+  o.guard=E('div',null,'Staff verify the data, decide the action and handle the edge cases.',r,'position:absolute;left:110px;top:806px;width:640px;box-sizing:border-box;padding:14px 22px;border-left:8px solid var(--gold);background:rgba(5,27,64,.9);border-radius:6px;font-size:27px;font-weight:700;line-height:1.2;opacity:0');
+},function(o,t){var c=o.c,ts=[c[1]+.7,c[1]+1.6,c[2],c[2]+1.2,c[2]+2.4,c[2]+3.2];
+  o.src.forEach(function(el,i){show(el,io(t,ts[i]));el._p.style.strokeDashoffset=el._p._n*(1-eio(k(t,ts[i]+.3,ts[i]+1.2)))});
+  pop(o.core,io(t,c[0]));o.spin.style.opacity=io(t,c[3]-.2);o.spin.style.transform='rotate('+(t*40)+'deg)';
+  show(o.prof,io(t,c[3]+2.2));o.bars.forEach(function(b,i){b.style.width=(eio(k(t,c[3]+2.6+i*.3,c[3]+3.6+i*.3))*b.dataset.w)+'%'});
+  var tq=[c[5],c[6],c[7],c[8]];o.q.forEach(function(el,i){show(el,io(t,tq[i]));el._p.style.strokeDashoffset=el._p._n*(1-eio(k(t,tq[i]-.6,tq[i]+.3)))});
+  show(o.guard,io(t,c[9]));o.loop.style.strokeDashoffset=o.loop._n*(1-eio(k(t,c[9]+.6,c[9]+1.8)));show(o.loopL,io(t,c[9]+1.2),8);
+});
+
+/* 10. Sierra, the thread, the QR */
+scene('close','Public beta',5,function(r,o){var b=BX.sierra;
+  o.w=Win(r,'cpl-initiative.github.io/cpl-project-tracker/sierra',['sierra','sierra2']);o.w.img.sierra2.style.opacity=0;
+  o.w.ring(b.chip,8,o.c[3]+.4,o.c[3]+2);o.w.ring(b.beta,10,o.c[4]+.4,o.c[5]-.3);
+  o.t1=tag(r,'Sierra, in beta<small>Your college\'s CPL coordinator decides credit</small>');
+  o.ph=['Student discovery.','Local faculty decisions.','Statewide reuse.','Measurable outcomes.'].map(function(s,i){return E('div','h1 pf',s,r,'top:'+(170+i*112)+'px;font-size:76px')});
+  o.map=E('div','h1 pf','<em>MAP connects them.</em>',r,'top:660px;font-size:96px');
+  var e=o.end=E('div',null,null,r,'position:absolute;inset:0;opacity:0');
+  E('div',null,'<img src="crops/qr.png" alt="QR code to the CPL Initiative overview" style="width:400px;height:400px;display:block">',e,'position:absolute;left:250px;top:200px;padding:22px;background:#fff;border-radius:22px;box-shadow:0 20px 60px rgba(0,8,30,.55)');
+  E('div','pf','Scan for the<br>living overview',e,'position:absolute;left:790px;top:196px;font-size:88px;font-weight:700;line-height:1.08');
+  E('div',null,'cpl-initiative.github.io/cpl-project-tracker/library/cpl-initiative-overview/',e,'position:absolute;left:790px;top:424px;font-size:33px;font-weight:700;color:var(--gold)');
+  E('div',null,'One page with every public destination in this film: the Student Portal, college CPL pages, the MAP dashboard, funding, CPL/AI and Sierra.',e,'position:absolute;left:790px;top:494px;width:880px;font-size:32px;line-height:1.3;font-weight:600');
+  E('div',null,'Figures come from the public MAP dashboard, funding page and CPL/AI catalog on '+F.as_of+'. Savings are estimates. Faculty and each college decide credit. The narrator is a synthetic voice made with ElevenLabs.',e,'position:absolute;left:250px;top:716px;width:1420px;font-size:24px;line-height:1.35;color:var(--pale)');
+},function(o,t){var c=o.c;
+  o.w.cam(t,[[0,0,0,1920],[c[1]-.3,470,62,980],[c[4]-.4,360,568,1200]]);
+  var kp=[[c[3]-.6,1250,470],[c[3],860,318]];kp.end=c[4]-.5;o.w.point(t,kp,[c[3]+1.4]);o.w.swap(t,'sierra','sierra2',c[3]+1.7);
+  show(o.t1,io(t,c[1]+.2,c[4]-.4));o.w.el.style.opacity=1-k(t,c[5]-.5,c[5]-.1);
+  var out=1-k(t,c[10]-.5,c[10]-.1);o.ph.forEach(function(el,i){show(el,io(t,c[5+i])*out)});show(o.map,io(t,c[9])*out);
+  pop(o.end,io(t,c[10]));
+});
+
+/* ---- the clock ---- */
+var cap=document.querySelector('#cap span'),CAPS=[];L.scenes.forEach(function(s){CAPS=CAPS.concat(s.captions)});
+var NOCAP=/[?&]nocap/.test(location.search);
+function render(T){
+  S.forEach(function(o,i){var t=T-o.T0,on=T>=o.T0-.001&&(T<o.T1||i===S.length-1);o.root.style.display=on?'block':'none';if(!on)return;
+    o.root.style.opacity=Math.min(i?k(t,0,.45):1,i<S.length-1?1-k(t,o.dur-.3,o.dur):1);o.u(o,t)});
+  var cur=S[0];S.forEach(function(o){if(T>=o.T0)cur=o});var lt=T-cur.T0;
+  var last=cur===S[S.length-1];
+  setThread(cur.TH==null?0:cur.TH,cur.TH==null?0:(cur.id==='portal'?k(lt,0,.5):1));
+  if(last&&lt>cur.c[5])thN.forEach(function(n){n.className='n on'});
+  var ct=cur.chip&&!(last&&lt>cur.c[5]-.4);chip.style.opacity=ct?k(lt,.1,.5):0;chip.textContent=cur.chip||'';chip.className=/development|rolling|beta/i.test(cur.chip||'')?'gold':'';
+  var txt='';for(var j=0;j<CAPS.length;j++)if(T>=CAPS[j].start&&T<CAPS[j].end){txt=CAPS[j].text;break}
+  if(NOCAP)txt='';if(cap.textContent!==txt)cap.textContent=txt;cap.style.visibility=txt?'visible':'hidden';
+}
+function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='scale('+s+')'}
+addEventListener('resize',fit);fit();
+var title=E('div',null,'<div class="pf" style="font-size:118px;font-weight:700;line-height:1.06">One connected<br><span style="color:var(--gold)">CPL ecosystem</span></div><div style="font-size:44px;font-weight:600;margin-top:34px;color:var(--pale)">How the MAP platform turns prior learning into<br>visible, faculty-reviewed college progress</div><div style="font-size:28px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sky);margin-top:60px">California Community Colleges · Credit for Prior Learning Initiative</div>',stage,'position:absolute;left:150px;top:250px;display:none');
+window.__film={thumb:function(){document.getElementById('scenes').style.display='none';cap.style.visibility='hidden';chip.style.opacity=0;title.style.display='block';thread.style.opacity=1;thN.forEach(function(n){n.className='n on'});thFill.style.width='900px';document.getElementById('logo').style.height='84px';thread.style.top='930px';thread.style.left='150px';return 1},dur:DUR,seek:function(t){render(Math.max(0,Math.min(DUR,t)));return 1},scenes:L.scenes.map(function(s){return [s.id,s.start,s.end]})};
+var m=/[#&?]t=([\d.]+)/.exec(location.href);
+if(m)render(parseFloat(m[1]));else if(/[?&]render/.test(location.search))render(0);else{var t0=performance.now();(function loop(){var T=(performance.now()-t0)/1000;render(T%DUR);requestAnimationFrame(loop)})()}
+</script></body></html>

@@ -1,0 +1,30 @@
+{
+  "voice": {"name": "Sarah (ElevenLabs premade)", "voice_id": "EXAVITQu4vr4xnSDxMaL", "model_id": "eleven_multilingual_v2",
+            "settings": {"stability": 0.5, "similarity_boost": 0.75, "style": 0.15, "use_speaker_boost": true}},
+  "say": [["CPL/AI", "C P L A I"], ["COBI", "Coby"], ["MAP", "map"], ["NCCER", "N C C E R"], ["AI ", "A I "], ["118", "one hundred eighteen"],
+          ["$12.6 million", "twelve point six million dollars"], ["$2.4 million", "two point four million dollars"],
+          ["61,000", "sixty-one thousand"], ["$422 million", "four hundred twenty-two million dollars"],
+          ["33,000", "thirty-three thousand"], ["115", "one hundred fifteen"]],
+  "scenes": [
+    {"id": "why", "label": "Why California invested", "lead": 1.2, "air": 1.0,
+     "text": "Californians arrive at community college already knowing a great deal. They learned it at work, in military service, in apprenticeships, and through industry certifications. When that learning stays invisible, students repeat what they know, pay more, and take longer to finish. Credit for prior learning lets faculty recognize it as college credit. California invested in shared statewide infrastructure, the MAP platform, so that every college can offer it. Here is how it connects."},
+    {"id": "portal", "label": "Student Portal", "lead": 0.8, "air": 0.9,
+     "text": "It starts with a student. At Credit for Being You, the Student Portal, a learner sees how military training, industry credentials, and exams can count. A signed-in student sees possible matches at colleges nearby, and can ask a college to review them. Every match is an opportunity for review. Faculty make the credit decision."},
+    {"id": "college", "label": "College landing page", "lead": 0.8, "air": 0.9,
+     "text": "That request reaches a real college. Every college has its own CPL page. This one is Cabrillo College's, with local instructions, the people to contact, the courses already approved for credit, and one button to petition for review. The statewide system becomes a local front door."},
+    {"id": "adopt", "label": "CPL Opportunities and Quick Adopt", "lead": 0.8, "air": 0.9,
+     "text": "Behind that front door, colleges share the work. The CPL dashboard lists common credit recommendations, the colleges that have adopted each one, and the students who hold it. With Quick Adopt, a college requests a recommendation that faculty elsewhere already built, and its own faculty review it."},
+    {"id": "exhibit", "label": "The new Exhibit Module", "lead": 0.8, "air": 0.9,
+     "text": "The new Exhibit Module makes that work easier to build. A college adopts and adapts another college's exhibit, or creates a new one. It pulls competencies from Credential Engine, and adds program and occupation codes. Discipline faculty review it, then the institution. A new exhibit also receives a MAP team review. Once published, every college can reuse it."},
+    {"id": "funding", "label": "Funding and implementation", "lead": 0.8, "air": 0.9,
+     "text": "The state's investment follows the work. The public funding page lists all 118 institutions, with each one's max award and what its outcomes qualify for so far. Statewide, that is $12.6 million in max awards, with $2.4 million qualified to date. Each institution sees what is complete, and what comes next."},
+    {"id": "results", "label": "Statewide results", "lead": 0.8, "air": 1.0,
+     "text": "And the results are measurable. Today, the MAP dashboard counts more than 61,000 students served, and an estimated $422 million in savings. For one student, that can mean fewer courses to repeat, a lower cost, and a shorter path to a credential, once faculty have reviewed the learning."},
+    {"id": "cplai", "label": "CPL/AI", "lead": 0.8, "air": 0.9,
+     "text": "Artificial intelligence helps this work scale. The CPL/AI catalog holds more than 33,000 possible alignments between industry certifications and college courses, across 115 credentials. Each one carries an evidence tier, from strong evidence to limited evidence. AI prepares the evidence. Faculty at each college make the decision."},
+    {"id": "cobi", "label": "COBI data work", "lead": 0.8, "air": 0.9,
+     "text": "The team's own data work runs on COBI. COBI brings together MAP records, dashboard and funding data, exhibits, college catalogs, contacts, and initiative guidance. It refreshes and reconciles them into a current profile of each college. From that profile, it answers two questions. Where does this college stand? And what should it do next? In development, COBI could surface adoption opportunities, and connect a funding condition to the step that resolves it. Staff verify the data and decide the action."},
+    {"id": "close", "label": "Sierra and the close", "lead": 0.8, "air": 8.0,
+     "text": "And anyone can ask Sierra. Sierra is a public assistant, in beta, that answers questions about credit for prior learning, such as where a student can earn credit for an NCCER or OSHA certification. She points to the college's CPL coordinator, who decides. Student discovery. Local faculty decisions. Statewide reuse. Measurable outcomes. MAP connects them. Scan the code for the living overview, and every public destination shown here."}
+  ]
+}

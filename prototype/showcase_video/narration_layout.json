@@ -1,0 +1,455 @@
+{
+ "total": 269.206,
+ "scenes": [
+  {
+   "id": "why",
+   "label": "Why California invested",
+   "start": 0.0,
+   "speech_start": 1.2,
+   "speech_end": 32.082,
+   "end": 33.082,
+   "captions": [
+    {
+     "start": 1.2,
+     "end": 5.368,
+     "text": "Californians arrive at community college already knowing a great deal."
+    },
+    {
+     "start": 5.368,
+     "end": 8.503,
+     "text": "They learned it at work, in military service,"
+    },
+    {
+     "start": 8.503,
+     "end": 12.102,
+     "text": "in apprenticeships, and through industry certifications."
+    },
+    {
+     "start": 12.102,
+     "end": 14.25,
+     "text": "When that learning stays invisible,"
+    },
+    {
+     "start": 14.25,
+     "end": 18.615,
+     "text": "students repeat what they know, pay more, and take longer to finish."
+    },
+    {
+     "start": 18.615,
+     "end": 23.421,
+     "text": "Credit for prior learning lets faculty recognize it as college credit."
+    },
+    {
+     "start": 23.421,
+     "end": 26.974,
+     "text": "California invested in shared statewide infrastructure,"
+    },
+    {
+     "start": 26.974,
+     "end": 30.596,
+     "text": "the MAP platform, so that every college can offer it."
+    },
+    {
+     "start": 30.596,
+     "end": 32.582,
+     "text": "Here is how it connects."
+    }
+   ]
+  },
+  {
+   "id": "portal",
+   "label": "Student Portal",
+   "start": 33.082,
+   "speech_start": 33.882,
+   "speech_end": 54.966,
+   "end": 55.866,
+   "captions": [
+    {
+     "start": 33.882,
+     "end": 35.6,
+     "text": "It starts with a student."
+    },
+    {
+     "start": 35.6,
+     "end": 38.363,
+     "text": "At Credit for Being You, the Student Portal,"
+    },
+    {
+     "start": 38.363,
+     "end": 43.727,
+     "text": "a learner sees how military training, industry credentials, and exams can count."
+    },
+    {
+     "start": 43.727,
+     "end": 47.779,
+     "text": "A signed-in student sees possible matches at colleges nearby,"
+    },
+    {
+     "start": 47.779,
+     "end": 50.113,
+     "text": "and can ask a college to review them."
+    },
+    {
+     "start": 50.113,
+     "end": 52.771,
+     "text": "Every match is an opportunity for review."
+    },
+    {
+     "start": 52.771,
+     "end": 55.466,
+     "text": "Faculty make the credit decision."
+    }
+   ]
+  },
+  {
+   "id": "college",
+   "label": "College landing page",
+   "start": 55.866,
+   "speech_start": 56.666,
+   "speech_end": 74.499,
+   "end": 75.399,
+   "captions": [
+    {
+     "start": 56.666,
+     "end": 59.127,
+     "text": "That request reaches a real college."
+    },
+    {
+     "start": 59.127,
+     "end": 61.798,
+     "text": "Every college has its own CPL page."
+    },
+    {
+     "start": 61.798,
+     "end": 66.627,
+     "text": "This one is Cabrillo College's, with local instructions, the people to contact,"
+    },
+    {
+     "start": 66.627,
+     "end": 71.423,
+     "text": "the courses already approved for credit, and one button to petition for review."
+    },
+    {
+     "start": 71.423,
+     "end": 74.999,
+     "text": "The statewide system becomes a local front door."
+    }
+   ]
+  },
+  {
+   "id": "adopt",
+   "label": "CPL Opportunities and Quick Adopt",
+   "start": 75.399,
+   "speech_start": 76.199,
+   "speech_end": 94.961,
+   "end": 95.861,
+   "captions": [
+    {
+     "start": 76.199,
+     "end": 79.612,
+     "text": "Behind that front door, colleges share the work."
+    },
+    {
+     "start": 79.612,
+     "end": 83.281,
+     "text": "The CPL dashboard lists common credit recommendations,"
+    },
+    {
+     "start": 83.281,
+     "end": 87.414,
+     "text": "the colleges that have adopted each one, and the students who hold it."
+    },
+    {
+     "start": 87.414,
+     "end": 88.668,
+     "text": "With Quick Adopt,"
+    },
+    {
+     "start": 88.668,
+     "end": 92.952,
+     "text": "a college requests a recommendation that faculty elsewhere already built,"
+    },
+    {
+     "start": 92.952,
+     "end": 95.461,
+     "text": "and its own faculty review it."
+    }
+   ]
+  },
+  {
+   "id": "exhibit",
+   "label": "The new Exhibit Module",
+   "start": 95.861,
+   "speech_start": 96.661,
+   "speech_end": 121.321,
+   "end": 122.221,
+   "captions": [
+    {
+     "start": 96.661,
+     "end": 100.19,
+     "text": "The new Exhibit Module makes that work easier to build."
+    },
+    {
+     "start": 100.19,
+     "end": 105.798,
+     "text": "A college adopts and adapts another college's exhibit, or creates a new one."
+    },
+    {
+     "start": 105.798,
+     "end": 111.232,
+     "text": "It pulls competencies from Credential Engine, and adds program and occupation codes."
+    },
+    {
+     "start": 111.232,
+     "end": 114.97,
+     "text": "Discipline faculty review it, then the institution."
+    },
+    {
+     "start": 114.97,
+     "end": 118.151,
+     "text": "A new exhibit also receives a MAP team review."
+    },
+    {
+     "start": 118.151,
+     "end": 121.821,
+     "text": "Once published, every college can reuse it."
+    }
+   ]
+  },
+  {
+   "id": "funding",
+   "label": "Funding and implementation",
+   "start": 122.221,
+   "speech_start": 123.021,
+   "speech_end": 146.055,
+   "end": 146.955,
+   "captions": [
+    {
+     "start": 123.021,
+     "end": 125.471,
+     "text": "The state's investment follows the work."
+    },
+    {
+     "start": 125.471,
+     "end": 129.848,
+     "text": "The public funding page lists all 118 institutions,"
+    },
+    {
+     "start": 129.848,
+     "end": 134.375,
+     "text": "with each one's max award and what its outcomes qualify for so far."
+    },
+    {
+     "start": 134.375,
+     "end": 142.131,
+     "text": "Statewide, that is $12.6 million in max awards, with $2.4 million qualified to date."
+    },
+    {
+     "start": 142.131,
+     "end": 146.555,
+     "text": "Each institution sees what is complete, and what comes next."
+    }
+   ]
+  },
+  {
+   "id": "results",
+   "label": "Statewide results",
+   "start": 146.955,
+   "speech_start": 147.755,
+   "speech_end": 167.538,
+   "end": 168.538,
+   "captions": [
+    {
+     "start": 147.755,
+     "end": 149.798,
+     "text": "And the results are measurable."
+    },
+    {
+     "start": 149.798,
+     "end": 154.257,
+     "text": "Today, the MAP dashboard counts more than 61,000 students served,"
+    },
+    {
+     "start": 154.257,
+     "end": 158.332,
+     "text": "and an estimated $422 million in savings."
+    },
+    {
+     "start": 158.332,
+     "end": 162.72,
+     "text": "For one student, that can mean fewer courses to repeat, a lower cost,"
+    },
+    {
+     "start": 162.72,
+     "end": 168.038,
+     "text": "and a shorter path to a credential, once faculty have reviewed the learning."
+    }
+   ]
+  },
+  {
+   "id": "cplai",
+   "label": "CPL/AI",
+   "start": 168.538,
+   "speech_start": 169.338,
+   "speech_end": 193.626,
+   "end": 194.526,
+   "captions": [
+    {
+     "start": 169.338,
+     "end": 172.357,
+     "text": "Artificial intelligence helps this work scale."
+    },
+    {
+     "start": 172.357,
+     "end": 181.041,
+     "text": "The CPL/AI catalog holds more than 33,000 possible alignments between industry certifications and college courses,"
+    },
+    {
+     "start": 181.041,
+     "end": 184.071,
+     "text": "across 115 credentials."
+    },
+    {
+     "start": 184.071,
+     "end": 188.912,
+     "text": "Each one carries an evidence tier, from strong evidence to limited evidence."
+    },
+    {
+     "start": 188.912,
+     "end": 190.921,
+     "text": "AI prepares the evidence."
+    },
+    {
+     "start": 190.921,
+     "end": 194.126,
+     "text": "Faculty at each college make the decision."
+    }
+   ]
+  },
+  {
+   "id": "cobi",
+   "label": "COBI data work",
+   "start": 194.526,
+   "speech_start": 195.326,
+   "speech_end": 229.227,
+   "end": 230.127,
+   "captions": [
+    {
+     "start": 195.326,
+     "end": 198.17,
+     "text": "The team's own data work runs on COBI."
+    },
+    {
+     "start": 198.17,
+     "end": 201.804,
+     "text": "COBI brings together MAP records, dashboard and funding data,"
+    },
+    {
+     "start": 201.804,
+     "end": 206.286,
+     "text": "exhibits, college catalogs, contacts, and initiative guidance."
+    },
+    {
+     "start": 206.286,
+     "end": 211.278,
+     "text": "It refreshes and reconciles them into a current profile of each college."
+    },
+    {
+     "start": 211.278,
+     "end": 214.192,
+     "text": "From that profile, it answers two questions."
+    },
+    {
+     "start": 214.192,
+     "end": 216.526,
+     "text": "Where does this college stand?"
+    },
+    {
+     "start": 216.526,
+     "end": 218.662,
+     "text": "And what should it do next?"
+    },
+    {
+     "start": 218.662,
+     "end": 222.725,
+     "text": "In development, COBI could surface adoption opportunities,"
+    },
+    {
+     "start": 222.725,
+     "end": 226.162,
+     "text": "and connect a funding condition to the step that resolves it."
+    },
+    {
+     "start": 226.162,
+     "end": 229.727,
+     "text": "Staff verify the data and decide the action."
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "label": "Sierra and the close",
+   "start": 230.127,
+   "speech_start": 230.927,
+   "speech_end": 261.206,
+   "end": 269.206,
+   "captions": [
+    {
+     "start": 230.927,
+     "end": 233.249,
+     "text": "And anyone can ask Sierra."
+    },
+    {
+     "start": 233.249,
+     "end": 235.734,
+     "text": "Sierra is a public assistant, in beta,"
+    },
+    {
+     "start": 235.734,
+     "end": 238.903,
+     "text": "that answers questions about credit for prior learning,"
+    },
+    {
+     "start": 238.903,
+     "end": 245.138,
+     "text": "such as where a student can earn credit for an NCCER or OSHA certification."
+    },
+    {
+     "start": 245.138,
+     "end": 248.76,
+     "text": "She points to the college's CPL coordinator, who decides."
+    },
+    {
+     "start": 248.76,
+     "end": 250.118,
+     "text": "Student discovery."
+    },
+    {
+     "start": 250.118,
+     "end": 251.871,
+     "text": "Local faculty decisions."
+    },
+    {
+     "start": 251.871,
+     "end": 253.357,
+     "text": "Statewide reuse."
+    },
+    {
+     "start": 253.357,
+     "end": 254.878,
+     "text": "Measurable outcomes."
+    },
+    {
+     "start": 254.878,
+     "end": 256.283,
+     "text": "MAP connects them."
+    },
+    {
+     "start": 256.283,
+     "end": 261.706,
+     "text": "Scan the code for the living overview, and every public destination shown here."
+    }
+   ]
+  }
+ ]
+}

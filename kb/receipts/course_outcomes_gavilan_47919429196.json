@@ -1,0 +1,6200 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "gavilan",
+ "load_run": "47919429196",
+ "reads": [
+  "kb/course_outcomes/gavilan/read_47839879771_p1of4.json",
+  "kb/course_outcomes/gavilan/read_47839879771_p2of4.json",
+  "kb/course_outcomes/gavilan/read_47839879771_p3of4.json",
+  "kb/course_outcomes/gavilan/read_47839879771_p4of4.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "posted": 1014,
+ "inserted": 1014,
+ "kept": 0,
+ "skipped": 13,
+ "skipped_rows": [
+  {
+   "course_code": "ECON C2002",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "ENGL C1000",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "HIST C1001",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "PHIL 23",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed SLO text that was all content-table heading or assessment trailer, cut by the load (pdf_items_cut), so no SLO and no objective"
+  },
+  {
+   "course_code": "PSYC C1000",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "STAT C1000",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "ENGL C1001",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "HIST C1002",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "COMM C1000",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "ENGL C1002",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "ECON C2001",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "POLS C1000",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "SPAN 23",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 115761,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ACCT 103"
+  },
+  {
+   "id": 115762,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ACCT 103"
+  },
+  {
+   "id": 115763,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ACCT 20"
+  },
+  {
+   "id": 115764,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ACCT 20"
+  },
+  {
+   "id": 115765,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "AH 3"
+  },
+  {
+   "id": 115766,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "AH 71"
+  },
+  {
+   "id": 115767,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "AJ 100A"
+  },
+  {
+   "id": 115768,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "AJ 173"
+  },
+  {
+   "id": 115769,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "AJ 173"
+  },
+  {
+   "id": 115770,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "AJ 19"
+  },
+  {
+   "id": 115771,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "AJ 19"
+  },
+  {
+   "id": 115772,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "AJ 5"
+  },
+  {
+   "id": 115773,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "AJ 5"
+  },
+  {
+   "id": 115774,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "AMT 111"
+  },
+  {
+   "id": 115775,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ANTH 10"
+  },
+  {
+   "id": 115776,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ANTH 10"
+  },
+  {
+   "id": 115777,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ANTH 32"
+  },
+  {
+   "id": 115778,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ANTH 32"
+  },
+  {
+   "id": 115779,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ART 12A"
+  },
+  {
+   "id": 115780,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ART 12A"
+  },
+  {
+   "id": 115781,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ART 15B"
+  },
+  {
+   "id": 115782,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ART 15B"
+  },
+  {
+   "id": 115783,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ART 25A"
+  },
+  {
+   "id": 115784,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ART 25A"
+  },
+  {
+   "id": 115785,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ART 3B"
+  },
+  {
+   "id": 115786,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ART 3B"
+  },
+  {
+   "id": 115787,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ART 7A"
+  },
+  {
+   "id": 115788,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ART 7A"
+  },
+  {
+   "id": 115789,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ATH 10B"
+  },
+  {
+   "id": 115790,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ATH 10B"
+  },
+  {
+   "id": 115791,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ATH 12B"
+  },
+  {
+   "id": 115792,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ATH 12B"
+  },
+  {
+   "id": 115793,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ATH 14B"
+  },
+  {
+   "id": 115794,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ATH 14B"
+  },
+  {
+   "id": 115795,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ATH 35"
+  },
+  {
+   "id": 115796,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ATH 35"
+  },
+  {
+   "id": 115797,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ATH 45"
+  },
+  {
+   "id": 115798,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ATH 45"
+  },
+  {
+   "id": 115799,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ATH 75"
+  },
+  {
+   "id": 115800,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ATH 75"
+  },
+  {
+   "id": 115801,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ATH 91B"
+  },
+  {
+   "id": 115802,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ATH 91B"
+  },
+  {
+   "id": 115803,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "BIO 10"
+  },
+  {
+   "id": 115804,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "BIO 10"
+  },
+  {
+   "id": 115805,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "BIO 15"
+  },
+  {
+   "id": 115806,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "BIO 15"
+  },
+  {
+   "id": 115807,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "BIO 7"
+  },
+  {
+   "id": 115808,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "BIO 7"
+  },
+  {
+   "id": 115809,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "BOT 100"
+  },
+  {
+   "id": 115810,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "BOT 100"
+  },
+  {
+   "id": 115811,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "BOT 281"
+  },
+  {
+   "id": 115812,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "BOT 281"
+  },
+  {
+   "id": 115813,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "BOT 291C"
+  },
+  {
+   "id": 115814,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "BOT 291C"
+  },
+  {
+   "id": 115815,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "BUS 14"
+  },
+  {
+   "id": 115816,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "BUS 14"
+  },
+  {
+   "id": 115817,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CD 1"
+  },
+  {
+   "id": 115818,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CD 1"
+  },
+  {
+   "id": 115819,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CD 14A"
+  },
+  {
+   "id": 115820,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CD 14A"
+  },
+  {
+   "id": 115821,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CD 160"
+  },
+  {
+   "id": 115822,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CD 2"
+  },
+  {
+   "id": 115823,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CD 2"
+  },
+  {
+   "id": 115824,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CD 3"
+  },
+  {
+   "id": 115825,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CD 3"
+  },
+  {
+   "id": 115826,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CD 32"
+  },
+  {
+   "id": 115827,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CD 32"
+  },
+  {
+   "id": 115828,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CD 40"
+  },
+  {
+   "id": 115829,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CD 40"
+  },
+  {
+   "id": 115830,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CD 8B"
+  },
+  {
+   "id": 115831,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CD 98"
+  },
+  {
+   "id": 115832,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CD 98"
+  },
+  {
+   "id": 115833,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CHEM 1B"
+  },
+  {
+   "id": 115834,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CHEM 1B"
+  },
+  {
+   "id": 115835,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CMUN 10"
+  },
+  {
+   "id": 115836,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CMUN 10"
+  },
+  {
+   "id": 115837,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CMUN 2"
+  },
+  {
+   "id": 115838,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CMUN 2"
+  },
+  {
+   "id": 115839,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CMUN 6"
+  },
+  {
+   "id": 115840,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CMUN 6"
+  },
+  {
+   "id": 115841,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "COS 201"
+  },
+  {
+   "id": 115842,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "COS 201"
+  },
+  {
+   "id": 115843,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CSIS 12"
+  },
+  {
+   "id": 115844,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CSIS 12"
+  },
+  {
+   "id": 115845,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CSIS 126"
+  },
+  {
+   "id": 115846,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CSIS 126"
+  },
+  {
+   "id": 115847,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CSIS 179"
+  },
+  {
+   "id": 115848,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CSIS 179"
+  },
+  {
+   "id": 115849,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CSIS 2"
+  },
+  {
+   "id": 115850,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CSIS 2"
+  },
+  {
+   "id": 115851,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CSIS 27"
+  },
+  {
+   "id": 115852,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CSIS 27"
+  },
+  {
+   "id": 115853,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CSIS 44"
+  },
+  {
+   "id": 115854,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CSIS 44"
+  },
+  {
+   "id": 115855,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CSIS 6"
+  },
+  {
+   "id": 115856,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CSIS 6"
+  },
+  {
+   "id": 115857,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CSIS 77"
+  },
+  {
+   "id": 115858,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CSIS 77"
+  },
+  {
+   "id": 115859,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CSIS 85"
+  },
+  {
+   "id": 115860,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CSIS 85"
+  },
+  {
+   "id": 115861,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "DM 113"
+  },
+  {
+   "id": 115862,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "DM 113"
+  },
+  {
+   "id": 115863,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "DM 75"
+  },
+  {
+   "id": 115864,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "DM 75"
+  },
+  {
+   "id": 115865,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "DM 85"
+  },
+  {
+   "id": 115866,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "DM 85"
+  },
+  {
+   "id": 115867,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ECON 11"
+  },
+  {
+   "id": 115868,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ECON 11"
+  },
+  {
+   "id": 115869,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ENGL 2C"
+  },
+  {
+   "id": 115870,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ENGL 2L"
+  },
+  {
+   "id": 115871,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ENGL 2L"
+  },
+  {
+   "id": 115872,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ENGL 4B"
+  },
+  {
+   "id": 115873,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ENGL 4B"
+  },
+  {
+   "id": 115874,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ENGL 6B"
+  },
+  {
+   "id": 115875,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ENGL 6B"
+  },
+  {
+   "id": 115876,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ENGR 10"
+  },
+  {
+   "id": 115877,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ENGR 10"
+  },
+  {
+   "id": 115878,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ENGR 5"
+  },
+  {
+   "id": 115879,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ENGR 5"
+  },
+  {
+   "id": 115880,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ESL 705"
+  },
+  {
+   "id": 115881,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ESL 705"
+  },
+  {
+   "id": 115882,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ESL 710"
+  },
+  {
+   "id": 115883,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ESL 710"
+  },
+  {
+   "id": 115884,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ESL 739"
+  },
+  {
+   "id": 115885,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ESL 739"
+  },
+  {
+   "id": 115886,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ESL 776"
+  },
+  {
+   "id": 115887,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ESL 776"
+  },
+  {
+   "id": 115888,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ESL 787"
+  },
+  {
+   "id": 115889,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ESL 787"
+  },
+  {
+   "id": 115890,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ETHN 10B"
+  },
+  {
+   "id": 115891,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ETHN 10B"
+  },
+  {
+   "id": 115892,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "FRNH 1B"
+  },
+  {
+   "id": 115893,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "FRNH 1B"
+  },
+  {
+   "id": 115894,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "GEOG 1"
+  },
+  {
+   "id": 115895,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "GEOG 1"
+  },
+  {
+   "id": 115896,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "GUID 600"
+  },
+  {
+   "id": 115897,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "GUID 600"
+  },
+  {
+   "id": 115898,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "HE 2"
+  },
+  {
+   "id": 115899,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "HE 2"
+  },
+  {
+   "id": 115900,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "HIST 1"
+  },
+  {
+   "id": 115901,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "HIST 1"
+  },
+  {
+   "id": 115902,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "HIST 21"
+  },
+  {
+   "id": 115903,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "HIST 21"
+  },
+  {
+   "id": 115904,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "HIST 5"
+  },
+  {
+   "id": 115905,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "HIST 5"
+  },
+  {
+   "id": 115906,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "HUM 3"
+  },
+  {
+   "id": 115907,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "HUM 3"
+  },
+  {
+   "id": 115908,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "HVAC 202"
+  },
+  {
+   "id": 115909,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "HVAC 202"
+  },
+  {
+   "id": 115910,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "HVAC 206"
+  },
+  {
+   "id": 115911,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "HVAC 206"
+  },
+  {
+   "id": 115912,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "JFT 130"
+  },
+  {
+   "id": 115913,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "JFT 8"
+  },
+  {
+   "id": 115914,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "JFT 8"
+  },
+  {
+   "id": 115915,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "JLE 144"
+  },
+  {
+   "id": 115916,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "JOUR 18B"
+  },
+  {
+   "id": 115917,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "JOUR 18B"
+  },
+  {
+   "id": 115918,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 121A"
+  },
+  {
+   "id": 115919,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 121A"
+  },
+  {
+   "id": 115920,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 127A"
+  },
+  {
+   "id": 115921,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 127A"
+  },
+  {
+   "id": 115922,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 15"
+  },
+  {
+   "id": 115923,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 15"
+  },
+  {
+   "id": 115924,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 17A"
+  },
+  {
+   "id": 115925,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 17A"
+  },
+  {
+   "id": 115926,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 19A"
+  },
+  {
+   "id": 115927,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 19A"
+  },
+  {
+   "id": 115928,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 20B"
+  },
+  {
+   "id": 115929,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 20B"
+  },
+  {
+   "id": 115930,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 31B"
+  },
+  {
+   "id": 115931,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 4B"
+  },
+  {
+   "id": 115932,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 4B"
+  },
+  {
+   "id": 115933,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 61A"
+  },
+  {
+   "id": 115934,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 61A"
+  },
+  {
+   "id": 115935,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 64B"
+  },
+  {
+   "id": 115936,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 64B"
+  },
+  {
+   "id": 115937,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 68B"
+  },
+  {
+   "id": 115938,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 68B"
+  },
+  {
+   "id": 115939,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 71A"
+  },
+  {
+   "id": 115940,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 71A"
+  },
+  {
+   "id": 115941,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 74B"
+  },
+  {
+   "id": 115942,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 74B"
+  },
+  {
+   "id": 115943,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 81B"
+  },
+  {
+   "id": 115944,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 81B"
+  },
+  {
+   "id": 115945,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 85"
+  },
+  {
+   "id": 115946,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 85"
+  },
+  {
+   "id": 115947,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 92"
+  },
+  {
+   "id": 115948,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 92"
+  },
+  {
+   "id": 115949,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "MATH 12"
+  },
+  {
+   "id": 115950,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MATH 12"
+  },
+  {
+   "id": 115951,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "MATH 1B"
+  },
+  {
+   "id": 115952,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MATH 1B"
+  },
+  {
+   "id": 115953,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "MATH 233"
+  },
+  {
+   "id": 115954,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MATH 233"
+  },
+  {
+   "id": 115955,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "MATH 2C"
+  },
+  {
+   "id": 115956,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MATH 2C"
+  },
+  {
+   "id": 115957,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MATH 6"
+  },
+  {
+   "id": 115958,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "MCTV 16"
+  },
+  {
+   "id": 115959,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MCTV 16"
+  },
+  {
+   "id": 115960,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MCTV 43"
+  },
+  {
+   "id": 115961,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "MGMT 120"
+  },
+  {
+   "id": 115962,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MGMT 120"
+  },
+  {
+   "id": 115963,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "MUS 15"
+  },
+  {
+   "id": 115964,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MUS 15"
+  },
+  {
+   "id": 115965,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MUS 2"
+  },
+  {
+   "id": 115966,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "MUS 4B"
+  },
+  {
+   "id": 115967,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MUS 4B"
+  },
+  {
+   "id": 115968,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "MUS 5D"
+  },
+  {
+   "id": 115969,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MUS 5D"
+  },
+  {
+   "id": 115970,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "MUS 8B"
+  },
+  {
+   "id": 115971,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MUS 8B"
+  },
+  {
+   "id": 115972,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "PHIL 1"
+  },
+  {
+   "id": 115973,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "PHIL 1"
+  },
+  {
+   "id": 115974,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "PHIL 6"
+  },
+  {
+   "id": 115975,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "PHYS 1"
+  },
+  {
+   "id": 115976,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "PHYS 1"
+  },
+  {
+   "id": 115977,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "PHYS 4B"
+  },
+  {
+   "id": 115978,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "PHYS 4B"
+  },
+  {
+   "id": 115979,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "POLS 12"
+  },
+  {
+   "id": 115980,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "POLS 5"
+  },
+  {
+   "id": 115981,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "POLS 5"
+  },
+  {
+   "id": 115982,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "PSCI 1"
+  },
+  {
+   "id": 115983,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "PSCI 1"
+  },
+  {
+   "id": 115984,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "PSYC 2"
+  },
+  {
+   "id": 115985,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "PSYC 2"
+  },
+  {
+   "id": 115986,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "PSYC 40"
+  },
+  {
+   "id": 115987,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "PSYC 40"
+  },
+  {
+   "id": 115988,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "SOC 10"
+  },
+  {
+   "id": 115989,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "SOC 10"
+  },
+  {
+   "id": 115990,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "SOC 25"
+  },
+  {
+   "id": 115991,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "SOC 25"
+  },
+  {
+   "id": 115992,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "SPAN 12B"
+  },
+  {
+   "id": 115993,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "SPAN 2A"
+  },
+  {
+   "id": 115994,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "SPAN 2A"
+  },
+  {
+   "id": 115995,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "THEA 12B"
+  },
+  {
+   "id": 115996,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "THEA 12B"
+  },
+  {
+   "id": 115997,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "THEA 13D"
+  },
+  {
+   "id": 115998,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "THEA 13D"
+  },
+  {
+   "id": 115999,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "THEA 17B"
+  },
+  {
+   "id": 116000,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "THEA 17B"
+  },
+  {
+   "id": 116001,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "THEA 27"
+  },
+  {
+   "id": 116002,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "THEA 27"
+  },
+  {
+   "id": 116003,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "THEA 4"
+  },
+  {
+   "id": 116004,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "THEA 4"
+  },
+  {
+   "id": 116005,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "WELD 703"
+  },
+  {
+   "id": 116006,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "WELD 703"
+  },
+  {
+   "id": 116007,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "WTRM 206"
+  },
+  {
+   "id": 116008,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "WTRM 206"
+  },
+  {
+   "id": 116009,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "WTRM 211"
+  },
+  {
+   "id": 116010,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "WTRM 211"
+  },
+  {
+   "id": 116011,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "WTRM 233"
+  },
+  {
+   "id": 116012,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "WTRM 233"
+  },
+  {
+   "id": 116013,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ACCT 105"
+  },
+  {
+   "id": 116014,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ACCT 105"
+  },
+  {
+   "id": 116015,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ACCT 21"
+  },
+  {
+   "id": 116016,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ACCT 21"
+  },
+  {
+   "id": 116017,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "AH 30"
+  },
+  {
+   "id": 116018,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "AH 30"
+  },
+  {
+   "id": 116019,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "AH 72"
+  },
+  {
+   "id": 116020,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "AJ 12"
+  },
+  {
+   "id": 116021,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "AJ 12"
+  },
+  {
+   "id": 116022,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "AJ 176"
+  },
+  {
+   "id": 116023,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "AJ 176"
+  },
+  {
+   "id": 116024,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "AJ 20"
+  },
+  {
+   "id": 116025,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "AJ 20"
+  },
+  {
+   "id": 116026,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "AMT 100"
+  },
+  {
+   "id": 116027,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "AMT 100"
+  },
+  {
+   "id": 116028,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "AMT 120"
+  },
+  {
+   "id": 116029,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ANTH 1L"
+  },
+  {
+   "id": 116030,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ANTH 1L"
+  },
+  {
+   "id": 116031,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ANTH 5"
+  },
+  {
+   "id": 116032,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ANTH 5"
+  },
+  {
+   "id": 116033,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ART 12B"
+  },
+  {
+   "id": 116034,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ART 1A"
+  },
+  {
+   "id": 116035,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ART 1A"
+  },
+  {
+   "id": 116036,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ART 2A"
+  },
+  {
+   "id": 116037,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ART 2A"
+  },
+  {
+   "id": 116038,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ART 4"
+  },
+  {
+   "id": 116039,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ART 8A"
+  },
+  {
+   "id": 116040,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ART 8A"
+  },
+  {
+   "id": 116041,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ATH 11A"
+  },
+  {
+   "id": 116042,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ATH 11A"
+  },
+  {
+   "id": 116043,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ATH 13A"
+  },
+  {
+   "id": 116044,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ATH 13A"
+  },
+  {
+   "id": 116045,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ATH 21"
+  },
+  {
+   "id": 116046,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ATH 21"
+  },
+  {
+   "id": 116047,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ATH 37"
+  },
+  {
+   "id": 116048,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ATH 37"
+  },
+  {
+   "id": 116049,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ATH 46"
+  },
+  {
+   "id": 116050,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ATH 46"
+  },
+  {
+   "id": 116051,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ATH 77"
+  },
+  {
+   "id": 116052,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ATH 77"
+  },
+  {
+   "id": 116053,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ATH 9A"
+  },
+  {
+   "id": 116054,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ATH 9A"
+  },
+  {
+   "id": 116055,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "BIO 11"
+  },
+  {
+   "id": 116056,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "BIO 2"
+  },
+  {
+   "id": 116057,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "BIO 2"
+  },
+  {
+   "id": 116058,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "BIO 8"
+  },
+  {
+   "id": 116059,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "BIO 8"
+  },
+  {
+   "id": 116060,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "BOT 180"
+  },
+  {
+   "id": 116061,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "BOT 283"
+  },
+  {
+   "id": 116062,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "BOT 283"
+  },
+  {
+   "id": 116063,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "BUS 1"
+  },
+  {
+   "id": 116064,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "BUS 1"
+  },
+  {
+   "id": 116065,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "BUS 700"
+  },
+  {
+   "id": 116066,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CD 10"
+  },
+  {
+   "id": 116067,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CD 10"
+  },
+  {
+   "id": 116068,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CD 14B"
+  },
+  {
+   "id": 116069,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CD 14B"
+  },
+  {
+   "id": 116070,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CD 17"
+  },
+  {
+   "id": 116071,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CD 17"
+  },
+  {
+   "id": 116072,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CD 20"
+  },
+  {
+   "id": 116073,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CD 20"
+  },
+  {
+   "id": 116074,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CD 30A"
+  },
+  {
+   "id": 116075,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CD 30A"
+  },
+  {
+   "id": 116076,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CD 35"
+  },
+  {
+   "id": 116077,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CD 35"
+  },
+  {
+   "id": 116078,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CD 5"
+  },
+  {
+   "id": 116079,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CD 5"
+  },
+  {
+   "id": 116080,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CD 8C"
+  },
+  {
+   "id": 116081,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CD 8C"
+  },
+  {
+   "id": 116082,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CHEM 12A"
+  },
+  {
+   "id": 116083,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CHEM 12A"
+  },
+  {
+   "id": 116084,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CHEM 30A"
+  },
+  {
+   "id": 116085,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CHEM 30A"
+  },
+  {
+   "id": 116086,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CMUN 12"
+  },
+  {
+   "id": 116087,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CMUN 12"
+  },
+  {
+   "id": 116088,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CMUN 3"
+  },
+  {
+   "id": 116089,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CMUN 3"
+  },
+  {
+   "id": 116090,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CMUN 8"
+  },
+  {
+   "id": 116091,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CMUN 8"
+  },
+  {
+   "id": 116092,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "COS 202"
+  },
+  {
+   "id": 116093,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "COS 202"
+  },
+  {
+   "id": 116094,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CSIS 120"
+  },
+  {
+   "id": 116095,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CSIS 120"
+  },
+  {
+   "id": 116096,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CSIS 129"
+  },
+  {
+   "id": 116097,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CSIS 129"
+  },
+  {
+   "id": 116098,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CSIS 181"
+  },
+  {
+   "id": 116099,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CSIS 181"
+  },
+  {
+   "id": 116100,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CSIS 212"
+  },
+  {
+   "id": 116101,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CSIS 212"
+  },
+  {
+   "id": 116102,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CSIS 28"
+  },
+  {
+   "id": 116103,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CSIS 28"
+  },
+  {
+   "id": 116104,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CSIS 45"
+  },
+  {
+   "id": 116105,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CSIS 45"
+  },
+  {
+   "id": 116106,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CSIS 74"
+  },
+  {
+   "id": 116107,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CSIS 8"
+  },
+  {
+   "id": 116108,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CSIS 8"
+  },
+  {
+   "id": 116109,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CUL 701"
+  },
+  {
+   "id": 116110,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CUL 701"
+  },
+  {
+   "id": 116111,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "DM 6"
+  },
+  {
+   "id": 116112,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "DM 76"
+  },
+  {
+   "id": 116113,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "DM 76"
+  },
+  {
+   "id": 116114,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ECOL 1"
+  },
+  {
+   "id": 116115,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ECOL 1"
+  },
+  {
+   "id": 116116,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ECON 14"
+  },
+  {
+   "id": 116117,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ECON 14"
+  },
+  {
+   "id": 116118,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ENGL 1A"
+  },
+  {
+   "id": 116119,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ENGL 1A"
+  },
+  {
+   "id": 116120,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ENGL 2E"
+  },
+  {
+   "id": 116121,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ENGL 2R"
+  },
+  {
+   "id": 116122,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ENGL 2R"
+  },
+  {
+   "id": 116123,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ENGL 5A"
+  },
+  {
+   "id": 116124,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ENGL 5A"
+  },
+  {
+   "id": 116125,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ENGL 6C"
+  },
+  {
+   "id": 116126,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ENGL 6C"
+  },
+  {
+   "id": 116127,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ENGR 2"
+  },
+  {
+   "id": 116128,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ENGR 2"
+  },
+  {
+   "id": 116129,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ENVS 1"
+  },
+  {
+   "id": 116130,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ENVS 1"
+  },
+  {
+   "id": 116131,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ESL 706"
+  },
+  {
+   "id": 116132,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ESL 706"
+  },
+  {
+   "id": 116133,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ESL 727"
+  },
+  {
+   "id": 116134,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ESL 727"
+  },
+  {
+   "id": 116135,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ESL 764"
+  },
+  {
+   "id": 116136,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ESL 764"
+  },
+  {
+   "id": 116137,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ESL 784"
+  },
+  {
+   "id": 116138,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ESL 784"
+  },
+  {
+   "id": 116139,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ESL 788"
+  },
+  {
+   "id": 116140,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ESL 788"
+  },
+  {
+   "id": 116141,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ETHN 2"
+  },
+  {
+   "id": 116142,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ETHN 2"
+  },
+  {
+   "id": 116143,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "FRNH 2A"
+  },
+  {
+   "id": 116144,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "FRNH 2A"
+  },
+  {
+   "id": 116145,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "GEOG 2"
+  },
+  {
+   "id": 116146,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "GEOG 2"
+  },
+  {
+   "id": 116147,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "GUID 601"
+  },
+  {
+   "id": 116148,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "GUID 601"
+  },
+  {
+   "id": 116149,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "HE 3"
+  },
+  {
+   "id": 116150,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "HE 3"
+  },
+  {
+   "id": 116151,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "HIST 10"
+  },
+  {
+   "id": 116152,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "HIST 10"
+  },
+  {
+   "id": 116153,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "HIST 3"
+  },
+  {
+   "id": 116154,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "HIST 3"
+  },
+  {
+   "id": 116155,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "HIST 6"
+  },
+  {
+   "id": 116156,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "HIST 6"
+  },
+  {
+   "id": 116157,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "HUM 4"
+  },
+  {
+   "id": 116158,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "HUM 4"
+  },
+  {
+   "id": 116159,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "HVAC 203"
+  },
+  {
+   "id": 116160,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "HVAC 203"
+  },
+  {
+   "id": 116161,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "JFT 10"
+  },
+  {
+   "id": 116162,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "JFT 10"
+  },
+  {
+   "id": 116163,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "JFT 140"
+  },
+  {
+   "id": 116164,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "JLE 100"
+  },
+  {
+   "id": 116165,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "JLE 100"
+  },
+  {
+   "id": 116166,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "JOUR 10"
+  },
+  {
+   "id": 116167,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "JOUR 10"
+  },
+  {
+   "id": 116168,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "JPN 1A"
+  },
+  {
+   "id": 116169,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "JPN 1A"
+  },
+  {
+   "id": 116170,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 121B"
+  },
+  {
+   "id": 116171,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 121B"
+  },
+  {
+   "id": 116172,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 127B"
+  },
+  {
+   "id": 116173,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 127B"
+  },
+  {
+   "id": 116174,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 165A"
+  },
+  {
+   "id": 116175,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 165A"
+  },
+  {
+   "id": 116176,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 17B"
+  },
+  {
+   "id": 116177,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 17B"
+  },
+  {
+   "id": 116178,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 19B"
+  },
+  {
+   "id": 116179,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 19B"
+  },
+  {
+   "id": 116180,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 24A"
+  },
+  {
+   "id": 116181,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 24A"
+  },
+  {
+   "id": 116182,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 44A"
+  },
+  {
+   "id": 116183,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 44A"
+  },
+  {
+   "id": 116184,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 4C"
+  },
+  {
+   "id": 116185,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 4C"
+  },
+  {
+   "id": 116186,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 62A"
+  },
+  {
+   "id": 116187,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 62A"
+  },
+  {
+   "id": 116188,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 66A"
+  },
+  {
+   "id": 116189,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 66A"
+  },
+  {
+   "id": 116190,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 7"
+  },
+  {
+   "id": 116191,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 7"
+  },
+  {
+   "id": 116192,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 73A"
+  },
+  {
+   "id": 116193,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 73A"
+  },
+  {
+   "id": 116194,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 8"
+  },
+  {
+   "id": 116195,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 8"
+  },
+  {
+   "id": 116196,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 82A"
+  },
+  {
+   "id": 116197,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 82A"
+  },
+  {
+   "id": 116198,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 87"
+  },
+  {
+   "id": 116199,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 87"
+  },
+  {
+   "id": 116200,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "LIFE 700"
+  },
+  {
+   "id": 116201,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "LIFE 700"
+  },
+  {
+   "id": 116202,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "MATH 14"
+  },
+  {
+   "id": 116203,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MATH 14"
+  },
+  {
+   "id": 116204,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MATH 1C"
+  },
+  {
+   "id": 116205,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "MATH 235"
+  },
+  {
+   "id": 116206,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MATH 235"
+  },
+  {
+   "id": 116207,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "MATH 402"
+  },
+  {
+   "id": 116208,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MATH 402"
+  },
+  {
+   "id": 116209,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "MATH 7"
+  },
+  {
+   "id": 116210,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MATH 7"
+  },
+  {
+   "id": 116211,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "MCTV 17A"
+  },
+  {
+   "id": 116212,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MCTV 17A"
+  },
+  {
+   "id": 116213,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MCTV 6"
+  },
+  {
+   "id": 116214,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "MKTG 100"
+  },
+  {
+   "id": 116215,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MKTG 100"
+  },
+  {
+   "id": 116216,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "MUS 16A"
+  },
+  {
+   "id": 116217,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MUS 16A"
+  },
+  {
+   "id": 116218,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "MUS 3A"
+  },
+  {
+   "id": 116219,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MUS 3A"
+  },
+  {
+   "id": 116220,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "MUS 5A"
+  },
+  {
+   "id": 116221,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MUS 5A"
+  },
+  {
+   "id": 116222,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "MUS 6"
+  },
+  {
+   "id": 116223,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MUS 6"
+  },
+  {
+   "id": 116224,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MUS 8C"
+  },
+  {
+   "id": 116225,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "PHIL 12"
+  },
+  {
+   "id": 116226,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "PHIL 3A"
+  },
+  {
+   "id": 116227,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "PHIL 7A"
+  },
+  {
+   "id": 116228,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "PHIL 7A"
+  },
+  {
+   "id": 116229,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "PHYS 2A"
+  },
+  {
+   "id": 116230,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "PHYS 2A"
+  },
+  {
+   "id": 116231,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "PHYS 4C"
+  },
+  {
+   "id": 116232,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "PHYS 4C"
+  },
+  {
+   "id": 116233,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "POLS 3"
+  },
+  {
+   "id": 116234,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "POLS 3"
+  },
+  {
+   "id": 116235,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "POLS 6"
+  },
+  {
+   "id": 116236,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "PSCI 2"
+  },
+  {
+   "id": 116237,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "PSCI 2"
+  },
+  {
+   "id": 116238,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "PSYC 3"
+  },
+  {
+   "id": 116239,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "PSYC 3"
+  },
+  {
+   "id": 116240,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "PSYC 45"
+  },
+  {
+   "id": 116241,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "PSYC 45"
+  },
+  {
+   "id": 116242,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "RE 160"
+  },
+  {
+   "id": 116243,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "RE 160"
+  },
+  {
+   "id": 116244,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "SOC 1A"
+  },
+  {
+   "id": 116245,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "SOC 1A"
+  },
+  {
+   "id": 116246,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "SOC 3"
+  },
+  {
+   "id": 116247,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "SPAN 1A"
+  },
+  {
+   "id": 116248,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "SPAN 2B"
+  },
+  {
+   "id": 116249,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "SPAN 2B"
+  },
+  {
+   "id": 116250,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "THEA 1"
+  },
+  {
+   "id": 116251,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "THEA 1"
+  },
+  {
+   "id": 116252,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "THEA 13A"
+  },
+  {
+   "id": 116253,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "THEA 13A"
+  },
+  {
+   "id": 116254,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "THEA 14"
+  },
+  {
+   "id": 116255,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "THEA 14"
+  },
+  {
+   "id": 116256,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "THEA 20"
+  },
+  {
+   "id": 116257,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "THEA 2A"
+  },
+  {
+   "id": 116258,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "THEA 2A"
+  },
+  {
+   "id": 116259,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "THEA 7"
+  },
+  {
+   "id": 116260,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "THEA 7"
+  },
+  {
+   "id": 116261,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "WTRM 201"
+  },
+  {
+   "id": 116262,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "WTRM 201"
+  },
+  {
+   "id": 116263,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "WTRM 207"
+  },
+  {
+   "id": 116264,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "WTRM 207"
+  },
+  {
+   "id": 116265,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "WTRM 217"
+  },
+  {
+   "id": 116266,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "WTRM 217"
+  },
+  {
+   "id": 116267,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "WTRM 235"
+  },
+  {
+   "id": 116268,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "WTRM 235"
+  },
+  {
+   "id": 116269,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ACCT 120"
+  },
+  {
+   "id": 116270,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ACCT 120"
+  },
+  {
+   "id": 116271,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "AH 11"
+  },
+  {
+   "id": 116272,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "AH 55"
+  },
+  {
+   "id": 116273,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "AH 73"
+  },
+  {
+   "id": 116274,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "AJ 14"
+  },
+  {
+   "id": 116275,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "AJ 14"
+  },
+  {
+   "id": 116276,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "AJ 18"
+  },
+  {
+   "id": 116277,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "AJ 18"
+  },
+  {
+   "id": 116278,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "AJ 21"
+  },
+  {
+   "id": 116279,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "AJ 21"
+  },
+  {
+   "id": 116280,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "AMT 101"
+  },
+  {
+   "id": 116281,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "AMT 101"
+  },
+  {
+   "id": 116282,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "AMT 121"
+  },
+  {
+   "id": 116283,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ANTH 2"
+  },
+  {
+   "id": 116284,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ANTH 2"
+  },
+  {
+   "id": 116285,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ART 10A"
+  },
+  {
+   "id": 116286,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ART 10A"
+  },
+  {
+   "id": 116287,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ART 13"
+  },
+  {
+   "id": 116288,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ART 1B"
+  },
+  {
+   "id": 116289,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ART 1B"
+  },
+  {
+   "id": 116290,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ART 34A"
+  },
+  {
+   "id": 116291,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ART 34A"
+  },
+  {
+   "id": 116292,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ART 6"
+  },
+  {
+   "id": 116293,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ART 6"
+  },
+  {
+   "id": 116294,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ASTR 1"
+  },
+  {
+   "id": 116295,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ASTR 1"
+  },
+  {
+   "id": 116296,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ATH 11B"
+  },
+  {
+   "id": 116297,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ATH 11B"
+  },
+  {
+   "id": 116298,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ATH 13B"
+  },
+  {
+   "id": 116299,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ATH 13B"
+  },
+  {
+   "id": 116300,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ATH 25"
+  },
+  {
+   "id": 116301,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ATH 25"
+  },
+  {
+   "id": 116302,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ATH 38"
+  },
+  {
+   "id": 116303,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ATH 38"
+  },
+  {
+   "id": 116304,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ATH 47"
+  },
+  {
+   "id": 116305,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ATH 47"
+  },
+  {
+   "id": 116306,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ATH 90"
+  },
+  {
+   "id": 116307,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ATH 90"
+  },
+  {
+   "id": 116308,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ATH 9B"
+  },
+  {
+   "id": 116309,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ATH 9B"
+  },
+  {
+   "id": 116310,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "BIO 12"
+  },
+  {
+   "id": 116311,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "BIO 12"
+  },
+  {
+   "id": 116312,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "BIO 4"
+  },
+  {
+   "id": 116313,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "BIO 9"
+  },
+  {
+   "id": 116314,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "BIO 9"
+  },
+  {
+   "id": 116315,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "BOT 182"
+  },
+  {
+   "id": 116316,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "BOT 182"
+  },
+  {
+   "id": 116317,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "BOT 291A"
+  },
+  {
+   "id": 116318,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "BOT 291A"
+  },
+  {
+   "id": 116319,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "BUS 100"
+  },
+  {
+   "id": 116320,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "BUS 100"
+  },
+  {
+   "id": 116321,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "BUS 701"
+  },
+  {
+   "id": 116322,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CD 12"
+  },
+  {
+   "id": 116323,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CD 12"
+  },
+  {
+   "id": 116324,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CD 15"
+  },
+  {
+   "id": 116325,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CD 15"
+  },
+  {
+   "id": 116326,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CD 18"
+  },
+  {
+   "id": 116327,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CD 18"
+  },
+  {
+   "id": 116328,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CD 23"
+  },
+  {
+   "id": 116329,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CD 23"
+  },
+  {
+   "id": 116330,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CD 30B"
+  },
+  {
+   "id": 116331,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CD 30B"
+  },
+  {
+   "id": 116332,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CD 36"
+  },
+  {
+   "id": 116333,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CD 36"
+  },
+  {
+   "id": 116334,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CD 6"
+  },
+  {
+   "id": 116335,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CD 6"
+  },
+  {
+   "id": 116336,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CD 9"
+  },
+  {
+   "id": 116337,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CD 9"
+  },
+  {
+   "id": 116338,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CHEM 12B"
+  },
+  {
+   "id": 116339,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CHEM 12B"
+  },
+  {
+   "id": 116340,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CHEM 30B"
+  },
+  {
+   "id": 116341,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CHEM 30B"
+  },
+  {
+   "id": 116342,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CMUN 129"
+  },
+  {
+   "id": 116343,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CMUN 129"
+  },
+  {
+   "id": 116344,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CMUN 4"
+  },
+  {
+   "id": 116345,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CMUN 4"
+  },
+  {
+   "id": 116346,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CSIS 1"
+  },
+  {
+   "id": 116347,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CSIS 121"
+  },
+  {
+   "id": 116348,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CSIS 121"
+  },
+  {
+   "id": 116349,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CSIS 12L"
+  },
+  {
+   "id": 116350,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CSIS 12L"
+  },
+  {
+   "id": 116351,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CSIS 182"
+  },
+  {
+   "id": 116352,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CSIS 182"
+  },
+  {
+   "id": 116353,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CSIS 24"
+  },
+  {
+   "id": 116354,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CSIS 24"
+  },
+  {
+   "id": 116355,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CSIS 2L"
+  },
+  {
+   "id": 116356,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CSIS 46"
+  },
+  {
+   "id": 116357,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CSIS 46"
+  },
+  {
+   "id": 116358,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CSIS 75"
+  },
+  {
+   "id": 116359,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CSIS 75"
+  },
+  {
+   "id": 116360,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CSIS 80"
+  },
+  {
+   "id": 116361,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CSIS 80"
+  },
+  {
+   "id": 116362,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CUL 702"
+  },
+  {
+   "id": 116363,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CUL 702"
+  },
+  {
+   "id": 116364,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "DM 60"
+  },
+  {
+   "id": 116365,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "DM 60"
+  },
+  {
+   "id": 116366,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "DM 77"
+  },
+  {
+   "id": 116367,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "DM 77"
+  },
+  {
+   "id": 116368,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ECON 1"
+  },
+  {
+   "id": 116369,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ECON 1"
+  },
+  {
+   "id": 116370,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ECON 2"
+  },
+  {
+   "id": 116371,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ECON 2"
+  },
+  {
+   "id": 116372,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ENGL 1B"
+  },
+  {
+   "id": 116373,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ENGL 1B"
+  },
+  {
+   "id": 116374,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ENGL 2F"
+  },
+  {
+   "id": 116375,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ENGL 3"
+  },
+  {
+   "id": 116376,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ENGL 3"
+  },
+  {
+   "id": 116377,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ENGL 5B"
+  },
+  {
+   "id": 116378,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ENGL 5B"
+  },
+  {
+   "id": 116379,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ENGL 756"
+  },
+  {
+   "id": 116380,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ENGL 756"
+  },
+  {
+   "id": 116381,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ENGR 3"
+  },
+  {
+   "id": 116382,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ENGR 3"
+  },
+  {
+   "id": 116383,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ESL 702A"
+  },
+  {
+   "id": 116384,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ESL 702A"
+  },
+  {
+   "id": 116385,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ESL 707"
+  },
+  {
+   "id": 116386,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ESL 707"
+  },
+  {
+   "id": 116387,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ESL 728"
+  },
+  {
+   "id": 116388,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ESL 728"
+  },
+  {
+   "id": 116389,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ESL 769"
+  },
+  {
+   "id": 116390,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ESL 769"
+  },
+  {
+   "id": 116391,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ESL 785"
+  },
+  {
+   "id": 116392,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ESL 785"
+  },
+  {
+   "id": 116393,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ESL 789"
+  },
+  {
+   "id": 116394,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ESL 789"
+  },
+  {
+   "id": 116395,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ETHN 3B"
+  },
+  {
+   "id": 116396,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "FRNH 2B"
+  },
+  {
+   "id": 116397,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "FRNH 2B"
+  },
+  {
+   "id": 116398,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "GEOL 1"
+  },
+  {
+   "id": 116399,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "GEOL 1"
+  },
+  {
+   "id": 116400,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "GUID 700"
+  },
+  {
+   "id": 116401,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "GUID 700"
+  },
+  {
+   "id": 116402,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "HE 5"
+  },
+  {
+   "id": 116403,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "HE 5"
+  },
+  {
+   "id": 116404,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "HIST 12"
+  },
+  {
+   "id": 116405,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "HIST 12"
+  },
+  {
+   "id": 116406,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "HIST 4A"
+  },
+  {
+   "id": 116407,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "HIST 7A"
+  },
+  {
+   "id": 116408,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "HIST 7A"
+  },
+  {
+   "id": 116409,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "HUM 10"
+  },
+  {
+   "id": 116410,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "HUM 10"
+  },
+  {
+   "id": 116411,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "HUM 6"
+  },
+  {
+   "id": 116412,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "HUM 6"
+  },
+  {
+   "id": 116413,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "HVAC 204"
+  },
+  {
+   "id": 116414,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "HVAC 204"
+  },
+  {
+   "id": 116415,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "JFT 100"
+  },
+  {
+   "id": 116416,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "JFT 100"
+  },
+  {
+   "id": 116417,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "JFT 150"
+  },
+  {
+   "id": 116418,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "JFT 150"
+  },
+  {
+   "id": 116419,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "JLE 142"
+  },
+  {
+   "id": 116420,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "JOUR 16A"
+  },
+  {
+   "id": 116421,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "JOUR 16A"
+  },
+  {
+   "id": 116422,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "JPN 1B"
+  },
+  {
+   "id": 116423,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "JPN 1B"
+  },
+  {
+   "id": 116424,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 125A"
+  },
+  {
+   "id": 116425,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 125A"
+  },
+  {
+   "id": 116426,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 137A"
+  },
+  {
+   "id": 116427,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 137A"
+  },
+  {
+   "id": 116428,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 165B"
+  },
+  {
+   "id": 116429,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 165B"
+  },
+  {
+   "id": 116430,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 18A"
+  },
+  {
+   "id": 116431,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 18A"
+  },
+  {
+   "id": 116432,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 2"
+  },
+  {
+   "id": 116433,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 2"
+  },
+  {
+   "id": 116434,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 24B"
+  },
+  {
+   "id": 116435,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 24B"
+  },
+  {
+   "id": 116436,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 44B"
+  },
+  {
+   "id": 116437,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 44B"
+  },
+  {
+   "id": 116438,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 5"
+  },
+  {
+   "id": 116439,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 5"
+  },
+  {
+   "id": 116440,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 62B"
+  },
+  {
+   "id": 116441,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 62B"
+  },
+  {
+   "id": 116442,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 66B"
+  },
+  {
+   "id": 116443,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 66B"
+  },
+  {
+   "id": 116444,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 70A"
+  },
+  {
+   "id": 116445,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 70A"
+  },
+  {
+   "id": 116446,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 73B"
+  },
+  {
+   "id": 116447,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 73B"
+  },
+  {
+   "id": 116448,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 80A"
+  },
+  {
+   "id": 116449,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 80A"
+  },
+  {
+   "id": 116450,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 82B"
+  },
+  {
+   "id": 116451,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 82B"
+  },
+  {
+   "id": 116452,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 88A"
+  },
+  {
+   "id": 116453,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 88A"
+  },
+  {
+   "id": 116454,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "LIFE 701"
+  },
+  {
+   "id": 116455,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "LIFE 701"
+  },
+  {
+   "id": 116456,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "MATH 16"
+  },
+  {
+   "id": 116457,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MATH 16"
+  },
+  {
+   "id": 116458,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "MATH 2"
+  },
+  {
+   "id": 116459,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MATH 2"
+  },
+  {
+   "id": 116460,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "MATH 240"
+  },
+  {
+   "id": 116461,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MATH 240"
+  },
+  {
+   "id": 116462,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "MATH 411"
+  },
+  {
+   "id": 116463,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MATH 411"
+  },
+  {
+   "id": 116464,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "MATH 8A"
+  },
+  {
+   "id": 116465,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MATH 8A"
+  },
+  {
+   "id": 116466,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "MCTV 18"
+  },
+  {
+   "id": 116467,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MCTV 18"
+  },
+  {
+   "id": 116468,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "MGMT 101"
+  },
+  {
+   "id": 116469,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MGMT 101"
+  },
+  {
+   "id": 116470,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MUS 12"
+  },
+  {
+   "id": 116471,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "MUS 1A"
+  },
+  {
+   "id": 116472,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MUS 1A"
+  },
+  {
+   "id": 116473,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MUS 3B"
+  },
+  {
+   "id": 116474,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "MUS 5B"
+  },
+  {
+   "id": 116475,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MUS 5B"
+  },
+  {
+   "id": 116476,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "MUS 7"
+  },
+  {
+   "id": 116477,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MUS 7"
+  },
+  {
+   "id": 116478,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MUS 8D"
+  },
+  {
+   "id": 116479,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "PHIL 15"
+  },
+  {
+   "id": 116480,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "PHIL 3B"
+  },
+  {
+   "id": 116481,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "PHIL 3B"
+  },
+  {
+   "id": 116482,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "PHIL 7B"
+  },
+  {
+   "id": 116483,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "PHIL 7B"
+  },
+  {
+   "id": 116484,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "PHYS 2B"
+  },
+  {
+   "id": 116485,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "PHYS 2B"
+  },
+  {
+   "id": 116486,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "POLS 1"
+  },
+  {
+   "id": 116487,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "POLS 1"
+  },
+  {
+   "id": 116488,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "POLS 32"
+  },
+  {
+   "id": 116489,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "POLS 32"
+  },
+  {
+   "id": 116490,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "POLS 7"
+  },
+  {
+   "id": 116491,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "POLS 7"
+  },
+  {
+   "id": 116492,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "PSYC 10"
+  },
+  {
+   "id": 116493,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "PSYC 10"
+  },
+  {
+   "id": 116494,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "PSYC 32"
+  },
+  {
+   "id": 116495,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "PSYC 32"
+  },
+  {
+   "id": 116496,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "PSYC 6"
+  },
+  {
+   "id": 116497,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "PSYC 6"
+  },
+  {
+   "id": 116498,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "RE 162"
+  },
+  {
+   "id": 116499,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "RE 162"
+  },
+  {
+   "id": 116500,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "SOC 1B"
+  },
+  {
+   "id": 116501,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "SOC 1B"
+  },
+  {
+   "id": 116502,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "SOC 4"
+  },
+  {
+   "id": 116503,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "SOC 4"
+  },
+  {
+   "id": 116504,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "SPAN 1B"
+  },
+  {
+   "id": 116505,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "SPAN 1B"
+  },
+  {
+   "id": 116506,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "SPAN 8A"
+  },
+  {
+   "id": 116507,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "SPAN 8A"
+  },
+  {
+   "id": 116508,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "THEA 11"
+  },
+  {
+   "id": 116509,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "THEA 13B"
+  },
+  {
+   "id": 116510,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "THEA 13B"
+  },
+  {
+   "id": 116511,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "THEA 15"
+  },
+  {
+   "id": 116512,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "THEA 15"
+  },
+  {
+   "id": 116513,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "THEA 25"
+  },
+  {
+   "id": 116514,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "THEA 25"
+  },
+  {
+   "id": 116515,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "THEA 2B"
+  },
+  {
+   "id": 116516,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "WELD 701"
+  },
+  {
+   "id": 116517,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "WELD 701"
+  },
+  {
+   "id": 116518,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "WTRM 202"
+  },
+  {
+   "id": 116519,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "WTRM 202"
+  },
+  {
+   "id": 116520,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "WTRM 208"
+  },
+  {
+   "id": 116521,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "WTRM 208"
+  },
+  {
+   "id": 116522,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "WTRM 220"
+  },
+  {
+   "id": 116523,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "WTRM 220"
+  },
+  {
+   "id": 116524,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ACCT 121"
+  },
+  {
+   "id": 116525,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ACCT 121"
+  },
+  {
+   "id": 116526,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "AH 16"
+  },
+  {
+   "id": 116527,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "AH 56"
+  },
+  {
+   "id": 116528,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "AJ 10"
+  },
+  {
+   "id": 116529,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "AJ 10"
+  },
+  {
+   "id": 116530,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "AJ 16"
+  },
+  {
+   "id": 116531,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "AJ 16"
+  },
+  {
+   "id": 116532,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "AJ 184"
+  },
+  {
+   "id": 116533,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "AJ 32"
+  },
+  {
+   "id": 116534,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "AJ 32"
+  },
+  {
+   "id": 116535,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "AMT 110"
+  },
+  {
+   "id": 116536,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ANTH 1"
+  },
+  {
+   "id": 116537,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ANTH 1"
+  },
+  {
+   "id": 116538,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ANTH 3"
+  },
+  {
+   "id": 116539,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ANTH 3"
+  },
+  {
+   "id": 116540,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ART 11"
+  },
+  {
+   "id": 116541,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ART 11"
+  },
+  {
+   "id": 116542,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ART 15A"
+  },
+  {
+   "id": 116543,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ART 15A"
+  },
+  {
+   "id": 116544,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ART 21"
+  },
+  {
+   "id": 116545,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ART 21"
+  },
+  {
+   "id": 116546,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ART 3A"
+  },
+  {
+   "id": 116547,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ART 3A"
+  },
+  {
+   "id": 116548,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ART 79"
+  },
+  {
+   "id": 116549,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ART 79"
+  },
+  {
+   "id": 116550,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ATH 10A"
+  },
+  {
+   "id": 116551,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ATH 10A"
+  },
+  {
+   "id": 116552,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ATH 12A"
+  },
+  {
+   "id": 116553,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ATH 12A"
+  },
+  {
+   "id": 116554,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ATH 14A"
+  },
+  {
+   "id": 116555,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ATH 14A"
+  },
+  {
+   "id": 116556,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ATH 27"
+  },
+  {
+   "id": 116557,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ATH 27"
+  },
+  {
+   "id": 116558,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ATH 42"
+  },
+  {
+   "id": 116559,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ATH 42"
+  },
+  {
+   "id": 116560,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ATH 48"
+  },
+  {
+   "id": 116561,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ATH 48"
+  },
+  {
+   "id": 116562,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ATH 91A"
+  },
+  {
+   "id": 116563,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ATH 91A"
+  },
+  {
+   "id": 116564,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "BIO 1"
+  },
+  {
+   "id": 116565,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "BIO 1"
+  },
+  {
+   "id": 116566,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "BIO 13"
+  },
+  {
+   "id": 116567,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "BIO 13"
+  },
+  {
+   "id": 116568,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "BIO 5"
+  },
+  {
+   "id": 116569,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "BIO 5"
+  },
+  {
+   "id": 116570,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "BIOT 103"
+  },
+  {
+   "id": 116571,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "BOT 212"
+  },
+  {
+   "id": 116572,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "BOT 212"
+  },
+  {
+   "id": 116573,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "BOT 291B"
+  },
+  {
+   "id": 116574,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "BOT 291B"
+  },
+  {
+   "id": 116575,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "BUS 11"
+  },
+  {
+   "id": 116576,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "BUS 11"
+  },
+  {
+   "id": 116577,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "BUS 80"
+  },
+  {
+   "id": 116578,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "BUS 80"
+  },
+  {
+   "id": 116579,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CD 13"
+  },
+  {
+   "id": 116580,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CD 16"
+  },
+  {
+   "id": 116581,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CD 16"
+  },
+  {
+   "id": 116582,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CD 19"
+  },
+  {
+   "id": 116583,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CD 19"
+  },
+  {
+   "id": 116584,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CD 25A"
+  },
+  {
+   "id": 116585,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CD 25A"
+  },
+  {
+   "id": 116586,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CD 31"
+  },
+  {
+   "id": 116587,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CD 31"
+  },
+  {
+   "id": 116588,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CD 4"
+  },
+  {
+   "id": 116589,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CD 4"
+  },
+  {
+   "id": 116590,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CD 7"
+  },
+  {
+   "id": 116591,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CD 7"
+  },
+  {
+   "id": 116592,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CD 97"
+  },
+  {
+   "id": 116593,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CD 97"
+  },
+  {
+   "id": 116594,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CHEM 1A"
+  },
+  {
+   "id": 116595,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CHEM 1A"
+  },
+  {
+   "id": 116596,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CHN 1B"
+  },
+  {
+   "id": 116597,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CMUN 1A"
+  },
+  {
+   "id": 116598,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CMUN 1A"
+  },
+  {
+   "id": 116599,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CMUN 5"
+  },
+  {
+   "id": 116600,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CMUN 5"
+  },
+  {
+   "id": 116601,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "COS 200"
+  },
+  {
+   "id": 116602,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "COS 200"
+  },
+  {
+   "id": 116603,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CSIS 107"
+  },
+  {
+   "id": 116604,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CSIS 107"
+  },
+  {
+   "id": 116605,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CSIS 122"
+  },
+  {
+   "id": 116606,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CSIS 122"
+  },
+  {
+   "id": 116607,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CSIS 178"
+  },
+  {
+   "id": 116608,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CSIS 178"
+  },
+  {
+   "id": 116609,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CSIS 183"
+  },
+  {
+   "id": 116610,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CSIS 26"
+  },
+  {
+   "id": 116611,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CSIS 26"
+  },
+  {
+   "id": 116612,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CSIS 42"
+  },
+  {
+   "id": 116613,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CSIS 42"
+  },
+  {
+   "id": 116614,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CSIS 48"
+  },
+  {
+   "id": 116615,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CSIS 48"
+  },
+  {
+   "id": 116616,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CSIS 76"
+  },
+  {
+   "id": 116617,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CSIS 76"
+  },
+  {
+   "id": 116618,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CSIS 84"
+  },
+  {
+   "id": 116619,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CSIS 84"
+  },
+  {
+   "id": 116620,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "DM 107"
+  },
+  {
+   "id": 116621,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "DM 107"
+  },
+  {
+   "id": 116622,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "DM 74"
+  },
+  {
+   "id": 116623,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "DM 74"
+  },
+  {
+   "id": 116624,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "DM 80"
+  },
+  {
+   "id": 116625,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "DM 80"
+  },
+  {
+   "id": 116626,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ECON 10"
+  },
+  {
+   "id": 116627,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ECON 10"
+  },
+  {
+   "id": 116628,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ENGL 1C"
+  },
+  {
+   "id": 116629,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ENGL 1C"
+  },
+  {
+   "id": 116630,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ENGL 2J"
+  },
+  {
+   "id": 116631,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ENGL 2J"
+  },
+  {
+   "id": 116632,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ENGL 4A"
+  },
+  {
+   "id": 116633,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ENGL 6A"
+  },
+  {
+   "id": 116634,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ENGL 6A"
+  },
+  {
+   "id": 116635,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ENGL 9A"
+  },
+  {
+   "id": 116636,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ENGL 9A"
+  },
+  {
+   "id": 116637,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ENGR 1"
+  },
+  {
+   "id": 116638,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ENGR 1"
+  },
+  {
+   "id": 116639,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ENGR 4"
+  },
+  {
+   "id": 116640,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ENGR 4"
+  },
+  {
+   "id": 116641,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ESL 702B"
+  },
+  {
+   "id": 116642,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ESL 702B"
+  },
+  {
+   "id": 116643,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ESL 709"
+  },
+  {
+   "id": 116644,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ESL 709"
+  },
+  {
+   "id": 116645,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ESL 731"
+  },
+  {
+   "id": 116646,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ESL 731"
+  },
+  {
+   "id": 116647,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ESL 775"
+  },
+  {
+   "id": 116648,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ESL 775"
+  },
+  {
+   "id": 116649,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ESL 786"
+  },
+  {
+   "id": 116650,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ESL 786"
+  },
+  {
+   "id": 116651,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "ETHN 1"
+  },
+  {
+   "id": 116652,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "ETHN 1"
+  },
+  {
+   "id": 116653,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "FRNH 1A"
+  },
+  {
+   "id": 116654,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "FRNH 1A"
+  },
+  {
+   "id": 116655,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "FTVE 16"
+  },
+  {
+   "id": 116656,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "FTVE 16"
+  },
+  {
+   "id": 116657,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "GUID 27"
+  },
+  {
+   "id": 116658,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "GUID 27"
+  },
+  {
+   "id": 116659,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "HE 1"
+  },
+  {
+   "id": 116660,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "HE 1"
+  },
+  {
+   "id": 116661,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "HE 92"
+  },
+  {
+   "id": 116662,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "HE 92"
+  },
+  {
+   "id": 116663,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "HIST 2"
+  },
+  {
+   "id": 116664,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "HIST 4B"
+  },
+  {
+   "id": 116665,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "HIST 7B"
+  },
+  {
+   "id": 116666,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "HIST 7B"
+  },
+  {
+   "id": 116667,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "HUM 25"
+  },
+  {
+   "id": 116668,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "HUM 25"
+  },
+  {
+   "id": 116669,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "HVAC 201"
+  },
+  {
+   "id": 116670,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "HVAC 201"
+  },
+  {
+   "id": 116671,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "HVAC 205"
+  },
+  {
+   "id": 116672,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "HVAC 205"
+  },
+  {
+   "id": 116673,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "JFT 101"
+  },
+  {
+   "id": 116674,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "JFT 160"
+  },
+  {
+   "id": 116675,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "JLE 143"
+  },
+  {
+   "id": 116676,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "JOUR 18A"
+  },
+  {
+   "id": 116677,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "JOUR 18A"
+  },
+  {
+   "id": 116678,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 1"
+  },
+  {
+   "id": 116679,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 1"
+  },
+  {
+   "id": 116680,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 125B"
+  },
+  {
+   "id": 116681,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 125B"
+  },
+  {
+   "id": 116682,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 137B"
+  },
+  {
+   "id": 116683,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 137B"
+  },
+  {
+   "id": 116684,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 16A"
+  },
+  {
+   "id": 116685,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 16A"
+  },
+  {
+   "id": 116686,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 18B"
+  },
+  {
+   "id": 116687,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 18B"
+  },
+  {
+   "id": 116688,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 20A"
+  },
+  {
+   "id": 116689,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 20A"
+  },
+  {
+   "id": 116690,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 3"
+  },
+  {
+   "id": 116691,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 4A"
+  },
+  {
+   "id": 116692,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 4A"
+  },
+  {
+   "id": 116693,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 6"
+  },
+  {
+   "id": 116694,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 6"
+  },
+  {
+   "id": 116695,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 64A"
+  },
+  {
+   "id": 116696,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 64A"
+  },
+  {
+   "id": 116697,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 68A"
+  },
+  {
+   "id": 116698,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 68A"
+  },
+  {
+   "id": 116699,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 70B"
+  },
+  {
+   "id": 116700,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 74A"
+  },
+  {
+   "id": 116701,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 74A"
+  },
+  {
+   "id": 116702,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 81A"
+  },
+  {
+   "id": 116703,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 81A"
+  },
+  {
+   "id": 116704,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 84"
+  },
+  {
+   "id": 116705,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 84"
+  },
+  {
+   "id": 116706,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "KIN 88B"
+  },
+  {
+   "id": 116707,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "KIN 88B"
+  },
+  {
+   "id": 116708,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "MATH 11"
+  },
+  {
+   "id": 116709,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MATH 11"
+  },
+  {
+   "id": 116710,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "MATH 1A"
+  },
+  {
+   "id": 116711,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MATH 1A"
+  },
+  {
+   "id": 116712,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "MATH 21"
+  },
+  {
+   "id": 116713,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MATH 21"
+  },
+  {
+   "id": 116714,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "MATH 242"
+  },
+  {
+   "id": 116715,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MATH 242"
+  },
+  {
+   "id": 116716,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "MATH 5"
+  },
+  {
+   "id": 116717,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MATH 5"
+  },
+  {
+   "id": 116718,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "MATH 8B"
+  },
+  {
+   "id": 116719,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MATH 8B"
+  },
+  {
+   "id": 116720,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "MCTV 19"
+  },
+  {
+   "id": 116721,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MCTV 19"
+  },
+  {
+   "id": 116722,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "MGMT 104"
+  },
+  {
+   "id": 116723,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MGMT 104"
+  },
+  {
+   "id": 116724,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MUS 14"
+  },
+  {
+   "id": 116725,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MUS 1B"
+  },
+  {
+   "id": 116726,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "MUS 4A"
+  },
+  {
+   "id": 116727,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MUS 4A"
+  },
+  {
+   "id": 116728,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "MUS 5C"
+  },
+  {
+   "id": 116729,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MUS 5C"
+  },
+  {
+   "id": 116730,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "MUS 8A"
+  },
+  {
+   "id": 116731,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MUS 8A"
+  },
+  {
+   "id": 116732,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "MUS 9B"
+  },
+  {
+   "id": 116733,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "PHIL 2"
+  },
+  {
+   "id": 116734,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "PHIL 2"
+  },
+  {
+   "id": 116735,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "PHIL 4"
+  },
+  {
+   "id": 116736,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "PHIL 9"
+  },
+  {
+   "id": 116737,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "PHYS 4A"
+  },
+  {
+   "id": 116738,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "PHYS 4A"
+  },
+  {
+   "id": 116739,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "POLS 10"
+  },
+  {
+   "id": 116740,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "POLS 10"
+  },
+  {
+   "id": 116741,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "POLS 4"
+  },
+  {
+   "id": 116742,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "POLS 4"
+  },
+  {
+   "id": 116743,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "PSYC 11"
+  },
+  {
+   "id": 116744,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "PSYC 11"
+  },
+  {
+   "id": 116745,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "PSYC 35"
+  },
+  {
+   "id": 116746,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "PSYC 35"
+  },
+  {
+   "id": 116747,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "PSYC 7"
+  },
+  {
+   "id": 116748,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "PSYC 7"
+  },
+  {
+   "id": 116749,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "SJS 5"
+  },
+  {
+   "id": 116750,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "SJS 5"
+  },
+  {
+   "id": 116751,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "SOC 21"
+  },
+  {
+   "id": 116752,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "SOC 21"
+  },
+  {
+   "id": 116753,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "SPAN 12A"
+  },
+  {
+   "id": 116754,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "SPAN 12A"
+  },
+  {
+   "id": 116755,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "SPAN 8B"
+  },
+  {
+   "id": 116756,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "SPAN 8B"
+  },
+  {
+   "id": 116757,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "THEA 12A"
+  },
+  {
+   "id": 116758,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "THEA 12A"
+  },
+  {
+   "id": 116759,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "THEA 13C"
+  },
+  {
+   "id": 116760,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "THEA 13C"
+  },
+  {
+   "id": 116761,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "THEA 17A"
+  },
+  {
+   "id": 116762,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "THEA 17A"
+  },
+  {
+   "id": 116763,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "THEA 26"
+  },
+  {
+   "id": 116764,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "THEA 26"
+  },
+  {
+   "id": 116765,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "THEA 3"
+  },
+  {
+   "id": 116766,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "THEA 3"
+  },
+  {
+   "id": 116767,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "WELD 702"
+  },
+  {
+   "id": 116768,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "WELD 702"
+  },
+  {
+   "id": 116769,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "WTRM 205"
+  },
+  {
+   "id": 116770,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "WTRM 205"
+  },
+  {
+   "id": 116771,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "WTRM 209"
+  },
+  {
+   "id": 116772,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "WTRM 209"
+  },
+  {
+   "id": 116773,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "WTRM 232"
+  },
+  {
+   "id": 116774,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "WTRM 232"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (115761, 115762, 115763, 115764, 115765, 115766, 115767, 115768, 115769, 115770, 115771, 115772, 115773, 115774, 115775, 115776, 115777, 115778, 115779, 115780, 115781, 115782, 115783, 115784, 115785, 115786, 115787, 115788, 115789, 115790, 115791, 115792, 115793, 115794, 115795, 115796, 115797, 115798, 115799, 115800, 115801, 115802, 115803, 115804, 115805, 115806, 115807, 115808, 115809, 115810, 115811, 115812, 115813, 115814, 115815, 115816, 115817, 115818, 115819, 115820, 115821, 115822, 115823, 115824, 115825, 115826, 115827, 115828, 115829, 115830, 115831, 115832, 115833, 115834, 115835, 115836, 115837, 115838, 115839, 115840, 115841, 115842, 115843, 115844, 115845, 115846, 115847, 115848, 115849, 115850, 115851, 115852, 115853, 115854, 115855, 115856, 115857, 115858, 115859, 115860, 115861, 115862, 115863, 115864, 115865, 115866, 115867, 115868, 115869, 115870, 115871, 115872, 115873, 115874, 115875, 115876, 115877, 115878, 115879, 115880, 115881, 115882, 115883, 115884, 115885, 115886, 115887, 115888, 115889, 115890, 115891, 115892, 115893, 115894, 115895, 115896, 115897, 115898, 115899, 115900, 115901, 115902, 115903, 115904, 115905, 115906, 115907, 115908, 115909, 115910, 115911, 115912, 115913, 115914, 115915, 115916, 115917, 115918, 115919, 115920, 115921, 115922, 115923, 115924, 115925, 115926, 115927, 115928, 115929, 115930, 115931, 115932, 115933, 115934, 115935, 115936, 115937, 115938, 115939, 115940, 115941, 115942, 115943, 115944, 115945, 115946, 115947, 115948, 115949, 115950, 115951, 115952, 115953, 115954, 115955, 115956, 115957, 115958, 115959, 115960, 115961, 115962, 115963, 115964, 115965, 115966, 115967, 115968, 115969, 115970, 115971, 115972, 115973, 115974, 115975, 115976, 115977, 115978, 115979, 115980, 115981, 115982, 115983, 115984, 115985, 115986, 115987, 115988, 115989, 115990, 115991, 115992, 115993, 115994, 115995, 115996, 115997, 115998, 115999, 116000, 116001, 116002, 116003, 116004, 116005, 116006, 116007, 116008, 116009, 116010, 116011, 116012, 116013, 116014, 116015, 116016, 116017, 116018, 116019, 116020, 116021, 116022, 116023, 116024, 116025, 116026, 116027, 116028, 116029, 116030, 116031, 116032, 116033, 116034, 116035, 116036, 116037, 116038, 116039, 116040, 116041, 116042, 116043, 116044, 116045, 116046, 116047, 116048, 116049, 116050, 116051, 116052, 116053, 116054, 116055, 116056, 116057, 116058, 116059, 116060, 116061, 116062, 116063, 116064, 116065, 116066, 116067, 116068, 116069, 116070, 116071, 116072, 116073, 116074, 116075, 116076, 116077, 116078, 116079, 116080, 116081, 116082, 116083, 116084, 116085, 116086, 116087, 116088, 116089, 116090, 116091, 116092, 116093, 116094, 116095, 116096, 116097, 116098, 116099, 116100, 116101, 116102, 116103, 116104, 116105, 116106, 116107, 116108, 116109, 116110, 116111, 116112, 116113, 116114, 116115, 116116, 116117, 116118, 116119, 116120, 116121, 116122, 116123, 116124, 116125, 116126, 116127, 116128, 116129, 116130, 116131, 116132, 116133, 116134, 116135, 116136, 116137, 116138, 116139, 116140, 116141, 116142, 116143, 116144, 116145, 116146, 116147, 116148, 116149, 116150, 116151, 116152, 116153, 116154, 116155, 116156, 116157, 116158, 116159, 116160, 116161, 116162, 116163, 116164, 116165, 116166, 116167, 116168, 116169, 116170, 116171, 116172, 116173, 116174, 116175, 116176, 116177, 116178, 116179, 116180, 116181, 116182, 116183, 116184, 116185, 116186, 116187, 116188, 116189, 116190, 116191, 116192, 116193, 116194, 116195, 116196, 116197, 116198, 116199, 116200, 116201, 116202, 116203, 116204, 116205, 116206, 116207, 116208, 116209, 116210, 116211, 116212, 116213, 116214, 116215, 116216, 116217, 116218, 116219, 116220, 116221, 116222, 116223, 116224, 116225, 116226, 116227, 116228, 116229, 116230, 116231, 116232, 116233, 116234, 116235, 116236, 116237, 116238, 116239, 116240, 116241, 116242, 116243, 116244, 116245, 116246, 116247, 116248, 116249, 116250, 116251, 116252, 116253, 116254, 116255, 116256, 116257, 116258, 116259, 116260, 116261, 116262, 116263, 116264, 116265, 116266, 116267, 116268, 116269, 116270, 116271, 116272, 116273, 116274, 116275, 116276, 116277, 116278, 116279, 116280, 116281, 116282, 116283, 116284, 116285, 116286, 116287, 116288, 116289, 116290, 116291, 116292, 116293, 116294, 116295, 116296, 116297, 116298, 116299, 116300, 116301, 116302, 116303, 116304, 116305, 116306, 116307, 116308, 116309, 116310, 116311, 116312, 116313, 116314, 116315, 116316, 116317, 116318, 116319, 116320, 116321, 116322, 116323, 116324, 116325, 116326, 116327, 116328, 116329, 116330, 116331, 116332, 116333, 116334, 116335, 116336, 116337, 116338, 116339, 116340, 116341, 116342, 116343, 116344, 116345, 116346, 116347, 116348, 116349, 116350, 116351, 116352, 116353, 116354, 116355, 116356, 116357, 116358, 116359, 116360, 116361, 116362, 116363, 116364, 116365, 116366, 116367, 116368, 116369, 116370, 116371, 116372, 116373, 116374, 116375, 116376, 116377, 116378, 116379, 116380, 116381, 116382, 116383, 116384, 116385, 116386, 116387, 116388, 116389, 116390, 116391, 116392, 116393, 116394, 116395, 116396, 116397, 116398, 116399, 116400, 116401, 116402, 116403, 116404, 116405, 116406, 116407, 116408, 116409, 116410, 116411, 116412, 116413, 116414, 116415, 116416, 116417, 116418, 116419, 116420, 116421, 116422, 116423, 116424, 116425, 116426, 116427, 116428, 116429, 116430, 116431, 116432, 116433, 116434, 116435, 116436, 116437, 116438, 116439, 116440, 116441, 116442, 116443, 116444, 116445, 116446, 116447, 116448, 116449, 116450, 116451, 116452, 116453, 116454, 116455, 116456, 116457, 116458, 116459, 116460, 116461, 116462, 116463, 116464, 116465, 116466, 116467, 116468, 116469, 116470, 116471, 116472, 116473, 116474, 116475, 116476, 116477, 116478, 116479, 116480, 116481, 116482, 116483, 116484, 116485, 116486, 116487, 116488, 116489, 116490, 116491, 116492, 116493, 116494, 116495, 116496, 116497, 116498, 116499, 116500, 116501, 116502, 116503, 116504, 116505, 116506, 116507, 116508, 116509, 116510, 116511, 116512, 116513, 116514, 116515, 116516, 116517, 116518, 116519, 116520, 116521, 116522, 116523, 116524, 116525, 116526, 116527, 116528, 116529, 116530, 116531, 116532, 116533, 116534, 116535, 116536, 116537, 116538, 116539, 116540, 116541, 116542, 116543, 116544, 116545, 116546, 116547, 116548, 116549, 116550, 116551, 116552, 116553, 116554, 116555, 116556, 116557, 116558, 116559, 116560, 116561, 116562, 116563, 116564, 116565, 116566, 116567, 116568, 116569, 116570, 116571, 116572, 116573, 116574, 116575, 116576, 116577, 116578, 116579, 116580, 116581, 116582, 116583, 116584, 116585, 116586, 116587, 116588, 116589, 116590, 116591, 116592, 116593, 116594, 116595, 116596, 116597, 116598, 116599, 116600, 116601, 116602, 116603, 116604, 116605, 116606, 116607, 116608, 116609, 116610, 116611, 116612, 116613, 116614, 116615, 116616, 116617, 116618, 116619, 116620, 116621, 116622, 116623, 116624, 116625, 116626, 116627, 116628, 116629, 116630, 116631, 116632, 116633, 116634, 116635, 116636, 116637, 116638, 116639, 116640, 116641, 116642, 116643, 116644, 116645, 116646, 116647, 116648, 116649, 116650, 116651, 116652, 116653, 116654, 116655, 116656, 116657, 116658, 116659, 116660, 116661, 116662, 116663, 116664, 116665, 116666, 116667, 116668, 116669, 116670, 116671, 116672, 116673, 116674, 116675, 116676, 116677, 116678, 116679, 116680, 116681, 116682, 116683, 116684, 116685, 116686, 116687, 116688, 116689, 116690, 116691, 116692, 116693, 116694, 116695, 116696, 116697, 116698, 116699, 116700, 116701, 116702, 116703, 116704, 116705, 116706, 116707, 116708, 116709, 116710, 116711, 116712, 116713, 116714, 116715, 116716, 116717, 116718, 116719, 116720, 116721, 116722, 116723, 116724, 116725, 116726, 116727, 116728, 116729, 116730, 116731, 116732, 116733, 116734, 116735, 116736, 116737, 116738, 116739, 116740, 116741, 116742, 116743, 116744, 116745, 116746, 116747, 116748, 116749, 116750, 116751, 116752, 116753, 116754, 116755, 116756, 116757, 116758, 116759, 116760, 116761, 116762, 116763, 116764, 116765, 116766, 116767, 116768, 116769, 116770, 116771, 116772, 116773, 116774);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+}

@@ -1,2 +1,2 @@
-host=msjc_crosslist
-run=2026-12-07T10:36Z S776n: Mt. San Jacinto, 25 cross-listed courses filed under the code their outline file is named for (derived from COR wave 1's read 20261205122401, no page loaded; dry run 50 rows, 379 items, 0 skipped; flag cross_listed_file_code on every row; 0 SLO and 0 objective rows live for the 25 before, 10:34Z; insert-only)
+host=gavilan
+run=2026-12-07T21:06Z S779 Gavilan College, read 47839879771 (PDF outlines; expect 1,014 rows, flag pdf_outline_read, confidence 90; insert-only; reader fix #4307 merged)
