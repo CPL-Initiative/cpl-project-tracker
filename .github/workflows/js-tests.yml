@@ -2498,6 +2498,11 @@ jobs:
       - name: Card 9 ATHL re-mint guard (kb/_athl_four_remint.py)
         if: matrix.shard == 3
         run: python3 tests/athl_four_remint_test.py
+      # Sam's WEXP cleanup A1 and A2 (S777; 2026-12-07, 5:52 AM PT): the nine pinned M-IDs to WEXP as a dry-run
+      # receipt, nothing held in it, the apply rehearsed on a scratch copy, the two-row bot un-merge and its rollback.
+      - name: WEXP cleanup re-mint guard (kb/_wexp_remint.py)
+        if: matrix.shard == 3
+        run: python3 tests/wexp_remint_s777_test.py
       # crnc_mirrors re-key (Session 225) — the 6th id-keyed artifact class,
       # missing from the post-apply chain until the recode left 398 of its
       # keys on retired ids: one lookup per map (never iterated within a map),
