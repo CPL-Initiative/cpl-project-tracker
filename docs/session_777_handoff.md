@@ -1122,8 +1122,18 @@ Mode: single (0 records waiting on a load, 41 census-wave rereads at five colleg
 
 ### The 10:12Z firing (S776n, 2026-12-07)
 
-The start found no open PR, no PR updated in the last half hour, `main` green, the lock released and today's
-dashboard run already good (47762111196). It took the lock as `S776n 2026-12-07T10:12Z`.
+The start found no open PR, no PR updated in the last half hour, the lock released and today's dashboard run already
+good (47762111196). It took the lock as `S776n 2026-12-07T10:12Z`. It did not read `main`'s newest JS tests run at the
+start, and `main` was red.
+
+**`main` was red from 09:52Z; #4292 fixes it.** JS tests run 47794325769, on the 08:12Z firing's own merge (#4288),
+failed `suite (4)` and `lints (2)` on `tests/commons_eta_one_unit.test.js`. The check refuses the retired fixed SLO
+estimate's figure, 2,530, anywhere in the page text. At 09:42Z the live SLO count became 42,530, the page printed
+*42,530 of 88,736 courses*, and the bare pattern matched inside it. The merge workflow held the cleared #4290 behind the
+red run, which is how this firing found it at 10:58Z. #4292 (label `fixes-main`, one test file) matches the figure
+whole. Third case in three days of a test tied to a daily figure turning `main` red
+(`f-test-reading-committed-daily-file-turns-main-red-s776n`). **For every firing:** read `main`'s newest JS tests run
+at the start and again before a Ready line, whatever the last section says.
 
 **Mode: one session.** Due at the start: 0 records waiting on a load, 41 census-wave rereads at five colleges (a
 college a night, and Clovis was tonight's), the census `next_wave` of 34 with 23 behind College of the Desert's robots
@@ -1185,4 +1195,4 @@ the environment's clone).
 
 **Let go.** This firing held no PR subscription, check-in or artifact watch. The queue lock is released.
 
-Mode: single (0 records waiting on a load, 41 census-wave rereads at five colleges, 34 census next-wave programs with 23 behind a robots hold, 0 found pages, 0 outline runs due, 22 hunt rows due, 0 open PRs). Serving model: not measured: no get_session; configured: Fable 5.2, medium. Cost: ~$25 + $0 paid reads; 10:12-11:15 UTC. Collected: 0/0 program rows; outline rows 50. Substantive PRs merged: 0 at the time of writing (#4290 loaded and waits on its clearance). Waiting on COBIx: #4290 @ 88010bef50af08df0b3f640ac690cdabe3c6d4c0; this subsection's PR. Hunt rows added: 3 (3 rewritten).
+Mode: single (0 records waiting on a load, 41 census-wave rereads at five colleges, 34 census next-wave programs with 23 behind a robots hold, 0 found pages, 0 outline runs due, 22 hunt rows due, 0 open PRs). Serving model: not measured: no get_session; configured: Fable 5.2, medium. Cost: ~$30 + $0 paid reads; 10:12-11:25 UTC. Collected: 0/0 program rows; outline rows 50. Substantive PRs merged: 0 at the time of writing (#4290 is loaded, cleared and held behind `main`'s red run; #4292 fixes `main`). Waiting on COBIx: #4292 (fixes-main); #4290 @ 88010bef50af08df0b3f640ac690cdabe3c6d4c0 (cleared, waits on a green `main`); this subsection's PR. Hunt rows added: 3 (3 rewritten).
