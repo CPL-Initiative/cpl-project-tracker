@@ -1,2 +1,2 @@
-host=elumen_sccollege
-run=2026-12-07T08:22Z S776n: Santiago Canyon eLumen guest full read 47765423972 (2 parts; 1,445 courses read as 1,442 rows, 3 folded versions; dry run 2,883 rows, 24,716 items, 1 skipped: PBLC 115 prints no SLOs; 250 SLO and 248 objective rows live before; insert-only)
+host=msjc_crosslist
+run=2026-12-07T10:36Z S776n: Mt. San Jacinto, 25 cross-listed courses filed under the code their outline file is named for (derived from COR wave 1's read 20261205122401, no page loaded; dry run 50 rows, 379 items, 0 skipped; flag cross_listed_file_code on every row; 0 SLO and 0 objective rows live for the 25 before, 10:34Z; insert-only)

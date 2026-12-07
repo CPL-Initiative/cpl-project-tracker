@@ -1,0 +1,321 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "msjc_crosslist",
+ "load_run": "47801622752",
+ "reads": [
+  "kb/course_outcomes/msjc_crosslist/read_20261207103000_p1of1.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "posted": 50,
+ "inserted": 50,
+ "kept": 0,
+ "skipped": 0,
+ "skipped_rows": [],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 115711,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ANTH 121"
+  },
+  {
+   "id": 115712,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ANTH 121"
+  },
+  {
+   "id": 115713,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BIOL 128H"
+  },
+  {
+   "id": 115714,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "BIOL 128H"
+  },
+  {
+   "id": 115715,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CHEM 113H"
+  },
+  {
+   "id": 115716,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CHEM 113H"
+  },
+  {
+   "id": 115717,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "COMM 113"
+  },
+  {
+   "id": 115718,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "COMM 113"
+  },
+  {
+   "id": 115719,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 100"
+  },
+  {
+   "id": 115720,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 100"
+  },
+  {
+   "id": 115721,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 108"
+  },
+  {
+   "id": 115722,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "DAN 108"
+  },
+  {
+   "id": 115723,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ED 132H"
+  },
+  {
+   "id": 115724,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ED 132H"
+  },
+  {
+   "id": 115725,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ETHS 160H"
+  },
+  {
+   "id": 115726,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ETHS 160H"
+  },
+  {
+   "id": 115727,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ETHS 240H"
+  },
+  {
+   "id": 115728,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ETHS 240H"
+  },
+  {
+   "id": 115729,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ETHS 275H"
+  },
+  {
+   "id": 115730,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ETHS 275H"
+  },
+  {
+   "id": 115731,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ETHS 280H"
+  },
+  {
+   "id": 115732,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "ETHS 280H"
+  },
+  {
+   "id": 115733,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 128"
+  },
+  {
+   "id": 115734,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 128"
+  },
+  {
+   "id": 115735,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 136"
+  },
+  {
+   "id": 115736,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 136"
+  },
+  {
+   "id": 115737,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 160"
+  },
+  {
+   "id": 115738,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "HIST 160"
+  },
+  {
+   "id": 115739,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "JOUR 111"
+  },
+  {
+   "id": 115740,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "JOUR 111"
+  },
+  {
+   "id": 115741,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "JOUR 150"
+  },
+  {
+   "id": 115742,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "JOUR 150"
+  },
+  {
+   "id": 115743,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 132"
+  },
+  {
+   "id": 115744,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 132"
+  },
+  {
+   "id": 115745,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 240"
+  },
+  {
+   "id": 115746,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 240"
+  },
+  {
+   "id": 115747,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 275"
+  },
+  {
+   "id": 115748,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 275"
+  },
+  {
+   "id": 115749,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 280"
+  },
+  {
+   "id": 115750,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "LIT 280"
+  },
+  {
+   "id": 115751,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MGT 505"
+  },
+  {
+   "id": 115752,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "MGT 505"
+  },
+  {
+   "id": 115753,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PSYC 105"
+  },
+  {
+   "id": 115754,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PSYC 105"
+  },
+  {
+   "id": 115755,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PSYC 105H"
+  },
+  {
+   "id": 115756,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PSYC 105H"
+  },
+  {
+   "id": 115757,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PSYC 121"
+  },
+  {
+   "id": 115758,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "PSYC 121"
+  },
+  {
+   "id": 115759,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SOCI 112"
+  },
+  {
+   "id": 115760,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SOCI 112"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (115711, 115712, 115713, 115714, 115715, 115716, 115717, 115718, 115719, 115720, 115721, 115722, 115723, 115724, 115725, 115726, 115727, 115728, 115729, 115730, 115731, 115732, 115733, 115734, 115735, 115736, 115737, 115738, 115739, 115740, 115741, 115742, 115743, 115744, 115745, 115746, 115747, 115748, 115749, 115750, 115751, 115752, 115753, 115754, 115755, 115756, 115757, 115758, 115759, 115760);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+}
