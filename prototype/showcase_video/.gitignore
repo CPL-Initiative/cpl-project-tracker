@@ -1,0 +1,7 @@
+.frames/
+.fonts/
+.music.wav
+out/
+film.html
+narration.mp3
+shots/*.png

@@ -1,0 +1,11 @@
+{
+  "as_of": "December 7, 2026",
+  "students_served": {"value": "61,754", "source": "MAP dashboard, Savings & College Overview, ALL COLLEGES row, read at capture"},
+  "estimated_savings": {"value": "$422.6 million", "source": "MAP dashboard, ALL COLLEGES row ($422.6M), read at capture"},
+  "funding_institutions": {"value": "118", "source": "public funding page, '118 institutions' line"},
+  "funding_max": {"value": "$12,620,154", "source": "public funding page, Statewide row, Max Funds"},
+  "funding_qualified": {"value": "$2,359,534", "source": "public funding page, Statewide row, Funds Qualified So Far"},
+  "cplai_recommendations": {"value": "33,232", "source": "CPL/AI catalog, recommendations pill"},
+  "cplai_credentials": {"value": "115", "source": "CPL/AI catalog, By certification tile"},
+  "qr_url": "https://cpl-initiative.github.io/cpl-project-tracker/library/cpl-initiative-overview/"
+}
