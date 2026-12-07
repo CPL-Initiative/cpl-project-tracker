@@ -1007,8 +1007,9 @@ on `tests/program_named_gaps_test.py` and `tests/program_piles_s713_clovis_test.
 restores main's file for the six. **For every firing, until the tool reads this itself:** before a wave PR's first
 push, restore main's file for any kept reread whose filed record is not at the college's first read or carries
 `score.gaps`, `score.course_renumbers` or a pin; then run every `tests/program_*test.py` that names the college and
-rebuild `kb/status/program_ladders` and `kb/status/program_certs` for it. Golden West's 25 of last night were not
-checked this way: the row carries that check.
+rebuild `kb/status/program_ladders` and `kb/status/program_certs` for it. Golden West's 25 of last night are
+checked: against each file as it stood before #4254, none lost a score key or a named gap (21 were at run
+38748828247, 4 at 39688079435).
 
 **Santiago Canyon College's full outline read is running:** run 47765423972 on
 `claude/s776n-elumen-guest-santiago-canyon-full` (`road=guest`, `mode=full`, `tenants=sccollege`), dispatched at
@@ -1032,7 +1033,7 @@ bucket, wave 2 of the COR collection, steps 6 to 10, and the plain-session items
 | `hunt-programs-unlanded-census-wave` (rewritten) | Clovis read, 10 kept (#4283), its `step=reread` owed after the merge; five colleges, 41 programs remain | The CPL queue (nightly) | 2026-12-08 |
 | `hunt-courses-santiago-canyon-outline-host` (rewritten) | The full guest read is running (47765423972); its load is the next firing's | The CPL queue (nightly) | 2026-12-07 |
 | `hunt-programs-clovis-33467-transfer-section` (added) | 33467 and 33431 each need a pin to their own section before a reread can gain | Sky (Programs) | 2026-12-14 |
-| `hunt-programs-keep-better-tie-drops-later-work` (added) | Keep-better keeps the filed record on a tie that carries later work; Golden West's 25 checked | Sky (Programs) | 2026-12-10 |
+| `hunt-programs-keep-better-tie-drops-later-work` (added) | Keep-better is to keep the filed record on a tie that carries later work, with a test on Clovis's six | Sky (Programs) | 2026-12-10 |
 
 **Counts (live, 06:18Z):** `program_requirement_records` 19,381 (up 8); `course_outcomes` 100,173 (not moved).
 

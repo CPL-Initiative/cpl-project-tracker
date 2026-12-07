@@ -3577,7 +3577,7 @@
    "kind": "programs_tool_gap",
    "college": null,
    "source": "kb/_program_reread_keep_better.py on Clovis's read 47762680634 (PR #4283, 2026-12-07)",
-   "reason": "Keep-better compares the stored scores of the reread and the filed record, and a tie keeps the reread. Six Clovis rereads tied a filed record that carries later work the scores do not show: a pinned read a test holds the record to (33433), a named gap in score.gaps (33493 total_differs, 39539 heading_not_in_text), score.course_renumbers (33486), and S713 and S720 plan records (33432, 37227). Replacing them would have dropped that work; the test suite caught two and a local run a third. The six were restored by hand. The build: keep-better restores the filed record on a tie when it carries score.gaps, score.course_renumbers, a pin, or a run later than the college's first read, with a self-recall test on Clovis's six. Also owed: the same check on Golden West's 25 rereads of 2026-12-06 (#4254, live by reread 47651147562), read from main's history of each file.",
+   "reason": "Keep-better compares the stored scores of the reread and the filed record, and a tie keeps the reread. Six Clovis rereads tied a filed record that carries later work the scores do not show: a pinned read a test holds the record to (33433), a named gap in score.gaps (33493 total_differs, 39539 heading_not_in_text), score.course_renumbers (33486), and S713 and S720 plan records (33432, 37227). Replacing them would have dropped that work; the test suite caught two and a local run a third. The six were restored by hand. The build: keep-better restores the filed record on a tie when it carries score.gaps, score.course_renumbers, a pin, or a run later than the college's first read, with a self-recall test on Clovis's six. Golden West's 25 rereads of 2026-12-06 (#4254) are checked: against each file as it stood before the merge, none lost a score key or a named gap.",
    "examples": [
     "Clovis 33493 Information Systems -- Networking A.S.: the filed record names total_differs (31-34.5 printed, 29.5-33 summed); the tied reread carried no gap",
     "Clovis 33486 Liberal Studies A.A.: the filed score holds course_renumbers; the reread's does not",
@@ -3588,7 +3588,7 @@
    "owner": "Sky (Programs)",
    "frees": {
     "n": 5,
-    "what": "census-wave colleges whose rereads wait on a safe keep-better (41 programs), and a check of Golden West's 25"
+    "what": "census-wave colleges whose rereads wait on a safe keep-better (41 programs)"
    },
    "actions": [
     "Paste a URL",
@@ -3598,7 +3598,7 @@
    ],
    "pillar": "Build",
    "from": "S776n night run, the 06:12Z firing, 2026-12-07",
-   "leaves_when": "keep-better keeps the filed record on such a tie, with its test, and Golden West's 25 are checked"
+   "leaves_when": "keep-better keeps the filed record on such a tie, with its test"
   },
   {
    "area": "programs",
