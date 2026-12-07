@@ -105,7 +105,7 @@ the same string it acquired with; release frees only a lock that name holds. A r
 exact command goes in the handoff for Sam's morning, and the run files or updates a hunt row in
 `kb/reference/area_hunt_seeds.json` with that exact command, owner Sam and a recheck date of the next day; then it
 finishes the rest so the lock is released. The lock is
-the branch `claude/queue-lock`, moved and never deleted.
+the branch `claude/queue-lock`, moved and never deleted. The same size rule holds: over 50,000 bytes the section goes in its own dated file (`docs/session_<N>d_<YYYY-MM-DD>.md`) with one pointer line in the handoff, never appended past 60,000 bytes (COBIx, #4310, 2026-12-07).
 
 **A night run never takes the next number while a session holds the current one (Sam, 2026-12-02, 5:44 AM PT,
 relayed by COBIx).** Read what a firing can see: the open PRs, `main`'s commits since the newest handoff, and the
@@ -113,7 +113,7 @@ relayed by COBIx).** Read what a firing can see: the open PRs, `main`'s commits 
 (a) the session holding the newest handoff's number is **live** by step 1's tests (a PR updated in the last half hour,
 a run in flight): end in one line, as step 1 says; (b) it **worked since that handoff but is no longer live**: run as
 `S<N>n` (night), claim no moniker, and at the end add a dated section, `## Night run (S<N>n), <date>`, to the end of
-the newest handoff instead of writing `docs/session_<N+1>_handoff.md`; receipts and `cpl_memory` slugs carry `s<N>n`.
+the newest handoff instead of writing `docs/session_<N+1>_handoff.md`; receipts and `cpl_memory` slugs carry `s<N>n`. When that handoff is over 50,000 bytes, the section goes in `docs/session_<N>n_<YYYY-MM-DD>.md` with one pointer line in the handoff, and nothing is appended past 60,000 bytes (COBIx, #4310, 2026-12-07).
 That session writes the next numbered handoff and names the next moniker. Why: on 2026-12-02 the 06:12Z run claimed
 S763 SkyNoddy beside the day session of that name and wrote `session_764_handoff.md` (#4070, SkyPrion) while S763 was
 still working. The mirror of `d-daytime-session-appends-handoff-s683`.
