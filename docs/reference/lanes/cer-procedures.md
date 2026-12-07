@@ -37,8 +37,9 @@ on the effective subject. Live check: `subj_override` 83/83 and `subj_source` 83
 undo: the same workflow, `mode=undo` with that receipt. Seven titles stay held, outside the file (AP Seminar, Blueprint
 Reading 1, CLEP Introductory Business Law, CLEP Natural Sciences, Emergency Medical Technician, Engineering Design
 Graphics, Residential Electrician Journeyman Certificate).
-**NEXT:** (1) the ASE entry: check that MAPCXI-ACAO-1-001 and MAPICI-ACAO-1-001 read *ASE Bundle: A6 or T6 + L3* (Sam,
-Dec 4 8:12 PM PT); if not, the `overrules` plan the archived section specifies; (2) the seven held titles stay with Sam;
+**NEXT:** (1) the ASE entry (Sam, Dec 4 8:12 PM PT): both exhibits still read the dash title on Dec 7 (S777), so
+plan `ase-bundle-a6-t6-l3-2026-12-07` overrules his Nov 17 save by its exact value (S777 PR); after it merges, apply
+with `cred-rename-apply.yml` `only_plan=ase-bundle-a6-t6-l3-2026-12-07`, then `daily-dashboard.yml` in the same sitting; (2) the seven held titles stay with Sam;
 (3) `kb/reference/exhibits_production_2026-12-05/never_reflag_pairs.csv` is reference only, and nothing writes from it.
 
 **The Credentials area cleanup (S766):** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S776 checkpoint)*.

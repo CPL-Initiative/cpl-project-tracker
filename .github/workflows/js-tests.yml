@@ -3224,6 +3224,7 @@ jobs:
           source scripts/test_group.sh
           python3 tests/standards_ruled_renames_test.py
           python3 tests/standards_2_ruled_renames_test.py
+          python3 tests/ruled_renames_overrules_test.py
           python3 tests/exhibit_common_titles_plan_test.py
           python3 tests/exhibit_common_titles_delta_plan_test.py
           python3 tests/cred_rename_row_move_receipt_test.py
