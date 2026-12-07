@@ -2,7 +2,7 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 324,
+  "rows": 325,
   "frees": 47694,
   "frees_by_unit": {
    "CR rows": 31055,
@@ -11,7 +11,7 @@
    "courses": 47694,
    "credentials": 1107,
    "other": 2740,
-   "programs": 1843
+   "programs": 2092
   },
   "kinds": {
    "cr_map_cr_id": {
@@ -49,6 +49,10 @@
    "subject_remint_evidence_bar": {
     "rows": 1,
     "frees": 259
+   },
+   "programs_record_on_sibling_page": {
+    "rows": 3,
+    "frees": 251
    },
    "programs_old_edition": {
     "rows": 2,
@@ -249,10 +253,6 @@
    "subject_noncredit_decision": {
     "rows": 1,
     "frees": 1
-   },
-   "programs_record_on_sibling_page": {
-    "rows": 2,
-    "frees": 2
    },
    "coci_cn_district_check": {
     "rows": 1,
@@ -2125,6 +2125,36 @@
     "No source"
    ],
    "key": "outline_source|Woodland Community College"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-job4-item4-shared-pages",
+   "key": "hunt-programs-job4-item4-shared-pages",
+   "kind": "programs_record_on_sibling_page",
+   "college": "Statewide",
+   "source": "Each college's committed capture (kb/program_requirements_college/<college>/capture.json, page_claimed) and sources.json (method page_claimed); docs/session_764_handoff.md item 3f",
+   "reason": "Item 4 of the Programs lightning round of 2026-12-02 (Sam \"keep\", 7:23 AM PT): Active programs whose catalog page is shared with a sister program. The reader gives a shared page to the program that names it most fully and files the rest page_claimed, with no record, so they count as not collected. Handoff 764 counted 178 programs at 47 colleges (about 2,840 M-ID links); the committed captures on 2026-12-07 list 249 Active page_claimed programs with no record file at 56 colleges (Orange Coast 19, Saddleback 17, Cerritos 11, Sierra 11), live rows not read. The work: split a shared page into one record per program, each from only its own title-and-award section or its own control number, never a sibling's requirements; a page that cannot be split stays page_claimed with its reason, and pages the split cannot resolve go to Sam as one pin batch.",
+   "examples": [
+    "Grossmont 04992 Media Communications: Cross-Media Journalism and 04993 Audio Production, both A.A., share one page (media-communications-as-cert-achievement); neither has a record",
+    "Orange Coast 03963 Display and Visual Presentation A.S. lost its four candidate pages to the fashion styling and fashion media programs; no record",
+    "Allan Hancock 45971 and 45972, noncredit Early Childhood Studies programs, share page 28545/28876/31056; neither has a record (19898, named in handoff 764, has since found its own page in capture 47078673351 and waits in item 1's would_extract)"
+   ],
+   "found_on": "2026-12-07",
+   "recheck_on": "2026-12-12",
+   "owner": "COBI (Programs)",
+   "frees": {
+    "n": 249,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S778 (conductor's call on #4313), for Sam's item 4 ruling filed in kb/reference/rulings_waiting.json",
+   "leaves_when": "the reader splits shared pages and every Active page_claimed program either has a record or stays page_claimed with a recorded reason, and the unresolved pages have gone to Sam as one pin batch"
   },
   {
    "area": "programs",
