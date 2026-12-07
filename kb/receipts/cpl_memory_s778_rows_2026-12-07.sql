@@ -30,3 +30,6 @@ select m.slug, m.kind, m.status, length(m.summary) as summary_chars,
 from public.cpl_memory m left join public.cpl_memory_log l on l.memory_id = m.id
 where m.slug in ('m-red-main-fixed-and-queue-merged-s778','d-gavilan-pdf-rows-flag-cut-s778','r-citrus-slos-hold-objectives-public-sam-2026-12-07','d-citrus-keeps-12-page-floor-s778','r-dash-students-every-sav-student-sam-2026-12-07','d-hidden-exhibit-pick-subjects-58-s778','d-programs-item4-own-hunt-row-s778','d-rule-9a-practice-s778','p-recall-count-misses-section-leak-s778','p-two-cleared-prs-same-list-conflict-s778','p-check-suite-event-names-head-sha-s778')
 group by m.slug, m.kind, m.status, m.summary order by m.slug;
+
+-- AS RUN: S778 ran this file through the Supabase MCP on 2026-12-07 (about 17:25Z). The verify read returned 11 rows,
+-- every one status proposed with one create log line, summaries 188 to 362 characters.
