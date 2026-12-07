@@ -22,7 +22,9 @@
 //        Exhibit common subjects), so N1 runs on NSFIX: a worklist and an Exhibit titles count holding the filing's
 //        titles, injected through files(), with the filing open (done_at and done_in cleared);
 //   (S1) ⭐ signin: an entry for each sign-in college gives x 0 and cobi true, waiting on what each names; with one
-//        entry gone, or a fourth college with none, x 1 and the job is back on his list (issue T3);
+//        entry gone, or a fourth college with none, x 1 and the job is back on his list (issue T3). The committed
+//        sign-in set moves as colleges are reached (#4307 ended Citrus and Gavilan), so S1 runs on SIFIX: three sample
+//        sign-in colleges in the blocked group and one open entry each, shaped like a committed signin entry;
 //   (E1) ⭐ an ended entry (done_at, done_in) still counts as ruled (x 0) and reads "done in <done_in>", never
 //        "waiting on" (issue T4, the page's half; tests/close_job_rulings_test.py holds the script's half);
 //   (D1) ⭐ one date style: actDay reads "Dec 3, 2026", and no M-D-YY date ("12-3-26") is left in the built list
@@ -66,6 +68,17 @@ function nsWorklist(extra) {
   const items = (NS_OPEN[0] ? NS_OPEN[0].titles : []).concat(extra || []).map((t) => ({ title: t, why: "no signal", issuer: "Sample Issuer", exhibits: [] }));
   return Object.assign({}, WORK, { items: items, no_subject: items.length });
 }
+/* SIFIX: the committed blocked group with its sign-in colleges replaced by three samples (and any extra), and an open
+   entry for each sample, shaped like the committed signin entry. */
+const SI_COLLEGES = ["Sample Alpha College", "Sample Beta College", "Sample Gamma College"];
+const SI_ENTRIES = SI_COLLEGES.map((c, i) => Object.assign({}, real("signin")[0] || {}, {
+  job: "signin", field: "job_ruling", college: c, item_key: "JOB:signin|" + c, applies_in: "#91" + (i + 10), done_at: null, done_in: null }));
+function SIFIX(extra) {
+  const D = JSON.parse(JSON.stringify(DATA));
+  const g = D.cor_needed.groups.find((x) => x.id === "blocked");
+  g.colleges = g.colleges.filter((c) => c.access !== "sign_in").concat(SI_COLLEGES.concat(extra || []).map((c) => ({ college: c, access: "sign_in", system: "Sample CMS" })));
+  return { "kb/status/commons_data.json": D };
+}
 function NSFIX(extra) {
   const W = nsWorklist(extra), C = JSON.parse(JSON.stringify(COMMONS));
   C.rows.find((r) => r.key === "exhibit").facts.no_subject = W.items.length;
@@ -79,8 +92,10 @@ function NSFIX(extra) {
   check("the committed files give a top fix", top && top.key && top.n > 0, top);
   const lever = top.key, other = Object.keys(DATA.rule.levers).filter((k) => k !== lever)[0];
   const t0 = job(base.F, base.M, "topfix"), p0 = job(base.F, base.M, "programs");
-  const s0 = job(base.F, base.M, "signin");
   base.w.close();
+  const baseS = await B.loadPage({ files: files([], null, SIFIX()) });
+  const s0 = job(baseS.F, baseS.M, "signin");
+  baseS.w.close();
   const baseN = await B.loadPage({ files: files([], null, NSFIX()) });
   const n0 = job(baseN.F, baseN.M, "nosubj");
   baseN.w.close();
@@ -93,7 +108,7 @@ function NSFIX(extra) {
   const paid = DATA.rule.levers[lever].kind === "paid";
   check("(T7) topfix names a paid run only for a paid lever", t0 && (paid ? /paid run/.test(t0.holds) : !/paid run/.test(t0.holds) && !/spend/.test(t0.rule)), t0 && [lever, t0.holds, t0.rule]);
   check("(N1) ⭐ nosubj with no filing stays on Sam's list with x = its credentials", n0 && n0.n > 0 && n0.x === n0.n && n0.cobi === false, n0 && [n0.n, n0.x, n0.cobi]);
-  check("(S1) signin with no entry stays on Sam's list with x = its colleges", s0 && s0.x === s0.n && s0.cobi === false, s0 && [s0.x, s0.n, s0.cobi]);
+  check("(S1) signin with no entry stays on Sam's list with x = its colleges", s0 && s0.n === SI_COLLEGES.length && s0.x === s0.n && s0.cobi === false, s0 && [s0.x, s0.n, s0.cobi]);
 
   /* (T2) an entry for another lever: still on Sam's list. */
   const pOther = await B.loadPage({ files: files([topEntry(other)]) });
@@ -172,20 +187,17 @@ function NSFIX(extra) {
   pN2.w.close();
 
   /* (S1) signin: one entry per sign-in college, then one removed, then a fourth college. */
-  const siReal = real("signin");
-  const pS = await B.loadPage({ files: files(siReal) });
+  const siReal = SI_ENTRIES;
+  const pS = await B.loadPage({ files: files(siReal, null, SIFIX()) });
   const sY = job(pS.F, pS.M, "signin");
   check("(S1) ⭐ signin with an entry for each college: x 0, cobi, its line says what each waits on",
     sY && sY.x === 0 && sY.cobi === true && siReal.every((e) => sY.cobiLine.indexOf(e.applies_in) > 0), sY && [sY.x, sY.cobi, sY.cobiLine]);
   pS.w.close();
-  const pS1 = await B.loadPage({ files: files(siReal.slice(1)) });
+  const pS1 = await B.loadPage({ files: files(siReal.slice(1), null, SIFIX()) });
   const sLess = job(pS1.F, pS1.M, "signin");
   check("(S1) one sign-in college's entry removed brings signin back with x 1", sLess && sLess.x === 1 && sLess.cobi === false, sLess && [sLess.x, sLess.cobi]);
   pS1.w.close();
-  const D2 = JSON.parse(JSON.stringify(DATA));
-  const blocked = D2.cor_needed.groups.find((g) => g.id === "blocked");
-  blocked.colleges.push({ college: "Sample Community College", access: "sign_in", system: "Sample CMS" });
-  const pS2 = await B.loadPage({ files: files(siReal, null, { "kb/status/commons_data.json": D2 }) });
+  const pS2 = await B.loadPage({ files: files(siReal, null, SIFIX(["Sample Community College"])) });
   const sMore = job(pS2.F, pS2.M, "signin");
   check("(S1) a fourth sign-in college with no entry brings signin back with x 1, and it is the one named first",
     sMore && sMore.x === 1 && sMore.cobi === false && /^Sample Community College/.test(sMore.first), sMore && [sMore.x, sMore.cobi, sMore.first]);
