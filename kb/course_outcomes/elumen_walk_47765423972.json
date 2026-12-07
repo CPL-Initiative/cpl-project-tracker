@@ -1,0 +1,16 @@
+{
+ "run": "47765423972",
+ "at": "2026-12-07T07:14:28Z",
+ "tenants": [
+  {
+   "tenant": "sccollege",
+   "signed_in": true,
+   "departments": 108,
+   "listed": 1446,
+   "deactivated": 0,
+   "read": 1445,
+   "unread": 1,
+   "stopped": null
+  }
+ ]
+}

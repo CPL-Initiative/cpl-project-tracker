@@ -1,0 +1,64 @@
+{
+ "what": "Companion to the Santiago Canyon course outcomes load: the live reads before and after, and where the undo is",
+ "by": "S776n, the 08:12Z firing of 2026-12-07",
+ "written_at": "2026-12-07T08:42Z",
+ "dataset": "course_outcomes",
+ "college": "Santiago Canyon College",
+ "read_run": "47765423972",
+ "load_run": "47779809808",
+ "load_receipt": "kb/receipts/course_outcomes_elumen_sccollege_47779809808.json",
+ "posted": 2883,
+ "inserted": 2883,
+ "kept": 0,
+ "skipped": 1,
+ "skipped_rows": [
+  {
+   "course_code": "PBLC 115",
+   "status": 200,
+   "shape": "none"
+  }
+ ],
+ "read": {
+  "listed": 1446,
+  "read": 1445,
+  "unread": 1,
+  "rows": 1442,
+  "folded_versions": [
+   "CINE 122",
+   "CINE 124",
+   "WKPR600"
+  ]
+ },
+ "flags_loaded_with_the_rows": {
+  "no_code_match": 931,
+  "control_number_unknown": 134,
+  "control_number_absent": 82,
+  "title_unchecked": 90,
+  "title_differs": 2,
+  "missing_slos": 1
+ },
+ "named_gap": [
+  "ABE 010",
+  "ABE 011",
+  "ACCT 135",
+  "ACCT 136",
+  "ACCT 209"
+ ],
+ "live_before": {
+  "sql": "select kind, count(*) from course_outcomes where college = 'Santiago Canyon College' group by 1",
+  "slo": 250,
+  "objective": 248,
+  "table_total": 100173
+ },
+ "live_after": {
+  "sql": "select (select count(*) from course_outcomes) as total, kind, count(*) as scc, count(*) filter (where read_run = '47765423972') as from_this_read from course_outcomes where college = 'Santiago Canyon College' group by kind",
+  "slo": 1691,
+  "objective": 1690,
+  "from_this_read": {
+   "slo": 1441,
+   "objective": 1442
+  },
+  "table_total": 103056
+ },
+ "undo": "the rollback line of kb/receipts/course_outcomes_elumen_sccollege_47779809808.json (a delete of the 2,883 inserted ids)"
+}

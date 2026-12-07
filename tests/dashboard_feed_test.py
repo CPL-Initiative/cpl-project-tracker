@@ -191,7 +191,9 @@ import excel_to_dashboard as gen  # noqa: E402
 with open(os.path.join(ROOT, "live_metrics.json"), encoding="utf-8") as f:
     LIVE = json.load(f)
 with open(os.path.join(ROOT, "kpi_history.json"), encoding="utf-8") as f:
-    HIST = json.load(f)
+    # The days before the pinned "today" (2026-12-06): the committed file has carried that day, with the new keys,
+    # since the daily run of 2026-12-07, and a fixture that already holds them proves nothing about adding them.
+    HIST = [e for e in json.load(f) if e["date"] < "2026-12-06"]
 EXHIBITS = {"total_credit_recs": 17796, "common_titles": 2633, "unique_exhibits": 3026, "articulation_colleges": 103,
             "ccc_collaborative": {"common_titles": 159, "unique_exhibits": 159, "adopting_colleges": 69}}
 

@@ -940,3 +940,119 @@ receipt's rollback line; the companion receipt
 
 **Next on `hunt-programs-job4-item2-filed-not-live`:** Los Angeles Valley's 8 (3 Active, 5 Teachout) in one load,
 and College of the Desert's 28 once its robots hold lifts, every status together. Monterey Peninsula 40936 stays held.
+
+## Night run (S776n), 2026-12-07
+
+The CPL queue routine's 06:12Z firing. Sam's day session worked after the last night section (#4258 to #4281, the
+last merge at 02:29Z on 2026-12-07), was no longer live, and wrote no numbered handoff, so this run is S776n: no
+moniker, no new handoff. S777 still opens with the line above. A later firing tonight adds a subsection here.
+
+The start found no open PR, `main` green on `test`, the queue lock released, and no dashboard run created this UTC
+day, so this firing dispatched one (run 47762111196, success). It took the lock as `S776n 2026-12-07T06:13Z`.
+
+**Mode: one session.** Work due at the start: 8 filed records waiting only for their load (Los Angeles Valley), 62
+census-wave rereads at six colleges (a college a night), the gap census's `next_wave` of 34 programs at nine colleges
+(23 of them College of the Desert's, behind its robots hold), 0 found pages, 1 outline host ready for a full read
+(Santiago Canyon's eLumen guest road), 24 hunt rows at or past their recheck date, 0 open PRs. One reread lane of 20
+programs is under the 25-in-each-of-two-lanes mark, and an outline read is one runner dispatch, so no worker ran.
+
+**Los Angeles Valley College's eight filed records are live: `program_requirement_records` 19,373 to 19,381.** One
+add-only `step=load` with `only=` (run 47762529422, on `claude/relaxed-pasteur-dzmshc`, cut from `main`) posted
+02967, 17625, 17627, 17959, 21881, 21883, 39152 and 44483: 3 Active and 5 Active - Teachout Only by the state's
+status, all still offered under Sam's reading of 2026-12-06. The live read before (06:16Z) held none of the eight
+among the college's 215 rows; the read after (06:18Z) shows all eight, none checked, confidence 9 to 10 (each places
+none of its listed courses and carries its flags). Undo: the receipt's rollback line. Companion receipt:
+`kb/receipts/program_requirement_records_filed_not_live_los_angeles_valley_s776n_2026-12-07.json`.
+
+**What is still filed and not live (COBIx's program lane item 3).** A recount of every college at 06:25Z (committed
+files against live rows, then a local `load_rows`): the files exceed the rows by 77 at 23 colleges. A load would
+post 28 of them, all College of the Desert's (robots hold). Monterey Peninsula 40936 stays held (COBIx's note 4 on
+#4252). The rest are records the loader itself leaves out, 53 at 22 colleges: 45 place none of their listed courses
+(Saddleback 10, MiraCosta 7, Long Beach City 6), 5 at Merced were read from a tab the rule refuses, and 3 are
+extraction errors (Los Angeles Pierce, Santa Rosa, West Valley). Those keep their own hunt rows.
+
+**Why the census gap fell 42 while 106 records loaded (COBIx's program lane item 1).** Compared key by key, the
+census of 2026-12-05T23:31Z against the one of 2026-12-06T13:13Z: gap 2,342 to 2,300, passing 15,777 to 15,779,
+collected with gaps 2,163 to 2,203. Of the 106 records the load receipts of 2026-12-06 inserted:
+
+- **42 were in the census's gap list and left it.** By their label before: 27 *not loaded, filed record fails*, 10
+  *places none*, 3 *extraction error*, 1 *no closed list*, 1 *found, not extracted*. By college: Crafton Hills 26,
+  Monterey Peninsula 3, Shasta 3, and one each at City College of San Francisco, Clovis, Cuyamaca, Long Beach City,
+  Los Angeles Mission, Los Angeles Trade-Technical, Saddleback, San Diego Mesa, San Jose City and Santa Monica. Over
+  the same two reads passing rose by 2 and collected with gaps by 40.
+- **64 were not in the gap list.** 46 loaded before that census read. The census counts Active programs alone
+  (20,282), so a Teachout or Approved record is outside it (the receipts name 19 such among #4246's 49); the split
+  of the other Active ones by cause was not read key by key. 18 loaded after the 13:13Z read (S776's all-statuses
+  loads, 14 Teachout and 4 Approved).
+- Nothing else left the gap and nothing entered it. The 25 Golden West rereads replaced rows that already passed.
+
+The census has not run green since 13:13Z on 2026-12-06 (#4279), so tonight's eight are not in it yet.
+
+**Clovis Community College: 20 programs reread from the 2026-2027 catalog, $1.57; 10 kept (#4283).** The second of
+the census wave's colleges. The free capture of 2026-12-02 (run 46824474424) was filed as `capture_preview.json` on
+`claude/s776n-reread-clovis`, and read 47762680634 read 20 of its 21 listed programs from the staged pages
+(`sources_from=`, `only=`; no page loaded; 20 calls). 33431 Life Science A.S. was left out: its new window covers 77%
+of its list against 91% filed. The extraction's guard kept the filed record for 3 (33508, 41298, 45957). Of the
+other 17, against the live read of 06:21Z (0 checked rows of 109): **10 kept, 1 restored by keep-better, 6 left on
+the filed record by hand.** One new passing program: 37949 Accounting A.S. The other 9 kept tie the filed record and
+are the current catalog text; all 10 replace a record still at its first read (run 39006155986). 33467 Communication
+A.A. is restored (the reread's heading names the transfer degree).
+
+**Keep-better keeps a tied reread over a filed record that carries later work** (`f-keep-better-tie-drops-later-work-s776n`,
+`hunt-programs-keep-better-tie-drops-later-work`, owner Sky, recheck 2026-12-10). It compares stored scores, and six
+Clovis rereads tied a filed record holding work those scores do not show: 33433 (S703's pinned read, which
+`tests/program_requirements_pins_s703_test.py` holds it to), 33493 and 39539 (a named gap), 33486
+(`course_renumbers`), 33432 and 37227 (S713 and S720 plan records). The PR's first head replaced them; `test` failed
+on `tests/program_named_gaps_test.py` and `tests/program_piles_s713_clovis_test.py` failed here. Head `2b717468`
+restores main's file for the six. **For every firing, until the tool reads this itself:** before a wave PR's first
+push, restore main's file for any kept reread whose filed record is not at the college's first read or carries
+`score.gaps`, `score.course_renumbers` or a pin; then run every `tests/program_*test.py` that names the college and
+rebuild `kb/status/program_ladders` and `kb/status/program_certs` for it. Golden West's 25 of last night are
+checked: against each file as it stood before #4254, none lost a score key or a named gap (21 were at run
+38748828247, 4 at 39688079435).
+
+**Santiago Canyon College's full outline read is running:** run 47765423972 on
+`claude/s776n-elumen-guest-santiago-canyon-full` (`road=guest`, `mode=full`, `tenants=sccollege`), dispatched at
+06:38Z, tonight's one full read. COBIx's brief ranks moving outline reads to the bucket ahead of the next full read.
+That build is not started and is a plain session's, and Sam's work order gives a night one full read, so the read
+runs on its branch and nothing reaches `main` until its PR; the bucket move can take the files with it. Decision row
+`d-santiago-canyon-read-before-bucket-move-s776n`. **For the next firing:** when the run has filed, pull the branch,
+run `python3 tests/course_outcomes_objectives_standing_test.py`, open its PR, push `kb/course_outcomes/.load` as the
+helper prints it, and carry ABE 010, ABE 011, ACCT 135, ACCT 136 and ACCT 209 as a named gap.
+
+**Not reached this firing** (each keeps its hunt row and its date): the 21 other hunt rows at or past their recheck
+date (the five COR wave 1 not-in-index rows, Long Beach City's two, Foothill's 404 pages, the eight item 1 rows of
+2026-12-05, Santa Barbara City, rule W, the Exhibits-tab rule request, the Magic Link template and the two Subjects
+rows that are Sam's), the census wave's other five colleges, the census `next_wave` reads (Los Angeles Valley 3,
+Golden West 2 and seven smaller), the lookup-takes-the-pin PR (recheck 2026-12-08), the outline reads' move to the
+bucket, wave 2 of the COR collection, steps 6 to 10, and the plain-session items of COBIx's brief (section 5).
+
+| Hunt row | What changed | Owner | Recheck |
+|---|---|---|---|
+| `hunt-programs-job4-item2-filed-not-live` (rewritten) | Los Angeles Valley's 8 are live; 28 remain that a load would post, all College of the Desert's | The CPL queue (nightly) | 2026-12-10 |
+| `hunt-programs-unlanded-census-wave` (rewritten) | Clovis read, 10 kept (#4283), its `step=reread` owed after the merge; five colleges, 41 programs remain | The CPL queue (nightly) | 2026-12-08 |
+| `hunt-courses-santiago-canyon-outline-host` (rewritten) | The full guest read is running (47765423972); its load is the next firing's | The CPL queue (nightly) | 2026-12-07 |
+| `hunt-programs-clovis-33467-transfer-section` (added) | 33467 and 33431 each need a pin to their own section before a reread can gain | Sky (Programs) | 2026-12-14 |
+| `hunt-programs-keep-better-tie-drops-later-work` (added) | Keep-better is to keep the filed record on a tie that carries later work, with a test on Clovis's six | Sky (Programs) | 2026-12-10 |
+
+**Counts (live, 06:18Z):** `program_requirement_records` 19,381 (up 8); `course_outcomes` 100,173 (not moved).
+
+**Open PRs and runs at the end of this firing:**
+
+- **#4283 (Clovis's 10 rereads, head `2b717468d6f9feb058d561320702626aba393951`):** a draft; its `test` was running at
+  07:05Z. **For the next firing:** once `test` passes, mark it ready and post the Ready line; after the merge
+  workflow lands it, dispatch `step=reread`, `college=Clovis Community College`, `force=47762680634` from a branch cut
+  from `main` (10 rows, 10 max), take the live SELECT and write the companion receipt.
+- **This section's PR (#4284):** docs, hunt rows and Los Angeles Valley's two receipts.
+- **Run 47765423972 (Santiago Canyon's full read)** is left running on purpose
+  (`d-orphan-run-is-not-a-live-session-s768n`).
+
+**Light checkpoint.** Done: the docs lint (nothing in scope for this run), this section, three `cpl_memory` rows
+(`m-collection-s776n-11`, `d-santiago-canyon-read-before-bucket-move-s776n`,
+`f-keep-better-tie-drops-later-work-s776n`), the hunt rows, the vault note. Skipped: lane files (the state is in the
+hunt rows and memory, and the harvest lane is over its size), INDEX, the To-Do feed, lessons. Repo size, as COBIx
+asks each handoff to report: not measured this firing (the session reused the environment's clone, so no clone time).
+
+**Let go.** This firing held no PR subscription, check-in or artifact watch. The queue lock is released.
+
+Mode: single (8 filed records waiting on their load, 62 census-wave rereads at six colleges, 34 census next-wave programs with 23 behind a robots hold, 0 found pages, 1 outline host read started, 24 hunt rows due, 0 open PRs). Serving model: not measured: no get_session; configured: Fable 5.2, medium. Cost: ~$25 + $1.57 paid reads; 06:12-07:15 UTC. Collected: 8/0 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: #4283 @ 2b717468d6f9feb058d561320702626aba393951 (a draft until `test` passes); #4284 (this section). Hunt rows added: 2 (3 rewritten).
