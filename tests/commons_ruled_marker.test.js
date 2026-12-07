@@ -156,7 +156,7 @@ const click = (x, el) => { el.dispatchEvent(new x.w.MouseEvent("click", { bubble
     const note = txt(x.d.getElementById("cmf-note")).replace(/ COBI, lightning/, "\nCOBI, lightning");
     const raw = x.d.getElementById("cmf-note").textContent;
     check("(R8) ⭐ a job Sam acted on gets a prompt that opens with what he did",
-      /^COBI, lightning round: job \d+ of \d+ on CPL Commons \(Curate\)\.\nSam acted on this 12-1-26: approved: [A-Z]+ at [^;]+ files under [A-Z]+/.test(raw), raw.slice(0, 300));
+      /^COBI, lightning round: job \d+ of \d+ \(held\) on CPL Commons \(Curate\)\.\nSam acted on this 12-1-26: approved: [A-Z]+ at [^;]+ files under [A-Z]+/.test(raw), raw.slice(0, 300));
     check("(R8) ⭐ it leaves the finished step out and names the next one from the pillar states",
       !/I can rule on:/.test(raw) && /\nJob: .+, what is still open\.\n/.test(raw) && raw.indexOf("\nNext need: " + F.nextNeed({ key: "held", pillar: "Curate" }) + ".\n") >= 0
         && /\nNext need: Curate: needs action; Connect: waits on Curate\.\n/.test(raw), raw);

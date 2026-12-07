@@ -3570,12 +3570,7 @@
       "authority_chips": [],
       "authority_flag": "proposed",
       "authority_note": "Common SUBJ EOPS is proposed by the CSR; no C-ID or CCN code names this discipline's courses yet (item 18).",
-      "mq_name": "Counseling: Extended Opportunity Programs and Services (EOPS)",
-      "exhibit_pick_hidden": {
-        "at": "2026-12-06T15:54:36+00:00",
-        "by": "csr-s776@bot",
-        "why": "assigned, and no exhibit row, held suggestion or local mapping uses it (the Subjects bot's audit, item 3)"
-      }
+      "mq_name": "Counseling: Extended Opportunity Programs and Services (EOPS)"
     },
     "Counseling: Mental Health": {
       "canonical_subj4": "CNMH",
@@ -14183,6 +14178,6 @@
       "with_chips": 25
     }
   },
-  "_synced_at": "2026-12-07T06:18:35Z",
+  "_synced_at": "2026-12-07T14:29:59Z",
   "_synced_from": "Supabase project (kb_curation, course_id like '_CANON_SUBJ4::%')"
 }
