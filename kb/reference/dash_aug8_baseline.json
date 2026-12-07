@@ -1,0 +1,35 @@
+{
+  "_about": "The Aug 8, 2026 baseline for the rows the dash could not fill before: population units, population savings and 20-year impact, and the Veteran Sprint figures. Read from the git history of live_metrics.json and veteran_jst.json at the commit below (the last scrape committed on Aug 8 UTC). The population values are the MAP dashboard card's own display strings, rounded to the nearest 1,000 units or $1 million, so a change computed from them is approximate; they are kept as strings and never go into kpi_history.json. Veteran Sprint values are exact counts. Written once; statewide only.",
+  "date": "2026-08-08",
+  "source_commit": "d6cdd4b47aa8298de1de152cce7b545e7e6c6afe",
+  "scraped_at": "2026-08-08T13:17:11.479Z",
+  "units_rounding": "nearest 1,000 units",
+  "dollars_rounding": "nearest $1 million",
+  "units": {
+    "military": "123k",
+    "workforce": "98k",
+    "apprentice": "7k"
+  },
+  "transcribed_units": {
+    "military": "14k",
+    "workforce": "62k",
+    "apprentice": "2k"
+  },
+  "savings": {
+    "military": "$178M",
+    "workforce": "$142M",
+    "apprentice": "$10M",
+    "total_exact": 313428597.75
+  },
+  "year_impact": {
+    "military": "$705M",
+    "workforce": "$560M",
+    "apprentice": "$38M",
+    "total_exact": 1239994533.9
+  },
+  "veteran_sprint": {
+    "vets_reported": 34135,
+    "jsts_uploaded": 26689,
+    "star_colleges": 55
+  }
+}

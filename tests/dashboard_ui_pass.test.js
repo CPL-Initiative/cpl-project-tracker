@@ -95,7 +95,7 @@ for (const [f, h] of [["college_activity_template.html", TPL], ...HTMLS]) {
   check(`${f}: no trophy before "College Activity"`, !/&#127942;|\u{1F3C6}/u.test(h));
 }
 check("excel_to_dashboard.py: the KPI Trends scroller is a focusable, named region",
-  /<div style="overflow-x:auto;" tabindex="0" role="region" aria-label="KPI Trends">\n        <table style="width:100%;border-collapse:collapse;">\n          <thead>\{header\}/.test(GEN));
+  /<div class="kpi-trends-body" style="overflow-x:auto;[^"]*" tabindex="0" role="region" aria-label="KPI Trends">/.test(GEN));
 check("excel_to_dashboard.py: every exhibit card body is a region labelled by its own title",
   /class="exhibit-card-title" id="\{card_id\}-title"/.test(GEN) &&
   /class="exhibit-card-body" tabindex="0" role="region" aria-labelledby="\{card_id\}-title"/.test(GEN));

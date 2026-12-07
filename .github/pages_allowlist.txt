@@ -51,6 +51,7 @@ withhold kb/reference/credential_link_checks.json
 withhold kb/reference/industry_cer_join_check.json
 withhold kb/reference/issuer_key_merges.json
 withhold kb/reference/issuer_review_groups.json
+withhold kb/reference/dash_aug8_baseline.json
 withhold kb/cdc_data_dictionary.json
 withhold kb/cdc_integrations.json
 withhold kb/cid_articulation_joins.json

@@ -344,6 +344,10 @@ jobs:
       - name: Campus letter fold (Cerro Coso, Porterville)
         if: matrix.shard == 3
         run: python3 tests/coci_campus_letter_test.py
+      # Headline cards and the Aug 8 Trends panel show MAP's own feed totals as Applied units (2026-12-07).
+      - name: Dash headline units (Applied units, Aug 8 trends)
+        if: matrix.shard == 3
+        run: python3 tests/dash_headline_units_test.py
       # COCI catalog descriptions read as the catalog wrote them: Excel escapes and cp1252 mojibake undone at the build (S747).
       - name: COCI description cleanup (no _x000D_, no mojibake in the shards)
         if: matrix.shard == 3

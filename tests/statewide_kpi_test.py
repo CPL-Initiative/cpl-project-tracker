@@ -229,7 +229,7 @@ check("adoption card NOT rendered",  # label-div check: the phrase legitimately
       # survives in the statewide card's methodology text ("formerly the …")
       '<div class="kpi-label">CCC Collaborative Adoption</div>' in html, False)
 check("gold star rendered beside the Veteran Sprint headline",
-      '<div class="kpi-number">50<span class="kpi-star"' in html, True)
+      '<div class="kpi-number">50<span class="kpi-star-wrap"' in html and 'class="kpi-star"' in html, True)
 check("methodology entry exists", "statewide_exhibits" in gen.ALGO_DESCRIPTIONS, True)
 check("adoption-card methodology entry retired",
       "ccc_collaborative" in gen.ALGO_DESCRIPTIONS, False)

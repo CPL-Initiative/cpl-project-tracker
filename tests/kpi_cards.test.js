@@ -86,8 +86,14 @@ function dom() {
   const card1 = doc.querySelectorAll(".kpi-card")[0];
   api.toggleCard(card1);
   check("toggleCard expands the card", !card1.classList.contains("kc-collapsed"));
-  check("expanded state persisted to localStorage",
-    JSON.parse(d.window.localStorage.getItem(api.KEY)).expanded.length === 1);
+  const fk = api.FOLD + api.foldId(card1);
+  check("the open state is one key per card: cplCommons.cardFold.v2.dash.<cardKey> = expanded",
+    /^cplCommons\.cardFold\.v2\.dash\./.test(fk) && d.window.localStorage.getItem(fk) === "expanded");
+  check("the old per-label list is no longer written",
+    JSON.parse(d.window.localStorage.getItem(api.KEY)).expanded.length === 0);
+  api.toggleCard(card1);
+  check("closing it writes collapsed to the same key", d.window.localStorage.getItem(fk) === "collapsed");
+  api.toggleCard(card1);
   // setAll(true) expands every visible card
   api.setAll(true);
   const allOpen = [...doc.querySelectorAll(".kpi-card")].every((c) => !c.classList.contains("kc-collapsed"));
@@ -96,8 +102,8 @@ function dom() {
   api.setAll(false);
   const allClosed = [...doc.querySelectorAll(".kpi-card")].every((c) => c.classList.contains("kc-collapsed"));
   check("Collapse all closes every card", allClosed);
-  check("Collapse all clears the persisted expanded set",
-    JSON.parse(d.window.localStorage.getItem(api.KEY)).expanded.length === 0);
+  check("Collapse all writes collapsed to every card's own key",
+    [...doc.querySelectorAll(".kpi-card")].every((c) => d.window.localStorage.getItem(api.FOLD + api.foldId(c)) === "collapsed"));
 }
 
 // hide a card → persists + leaves the grid; restore brings it back
@@ -132,7 +138,13 @@ function dom() {
   const doc = d.window.document;
   const cards = doc.querySelectorAll(".kpi-card");
   check("saved HIDDEN re-applies across a regen (by label)", cards[0].classList.contains("kc-hidden"));
-  check("saved EXPANDED re-applies across a regen (by label)", !cards[1].classList.contains("kc-collapsed"));
+  check("saved EXPANDED re-applies across a regen (the old per-label list is still read)", !cards[1].classList.contains("kc-collapsed"));
+  check("a card with no fold key reads collapsed", cards[0].classList.contains("kc-collapsed"));
+  d.window.localStorage.setItem(api.FOLD + api.foldId(cards[0]), "expanded");
+  d.window.localStorage.setItem(api.FOLD + api.foldId(cards[1]), "collapsed");
+  api.init();
+  check("a fold key beats the old list: an expanded key opens, a collapsed key closes",
+    !cards[0].classList.contains("kc-collapsed") && cards[1].classList.contains("kc-collapsed"));
 }
 
 // ─── mobile: the grid must be able to collapse (S248) ────────────────────────

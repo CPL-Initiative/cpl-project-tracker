@@ -144,17 +144,20 @@
         </tr>`;
       }
 
-      // Default credit (dash source fix 2, Sam 2026-12-06): a college with JST
-      // students and no default credit at all — nothing applied on its Default
-      // Credit / Basic Military Service rows and no default_credit_units — gets a
-      // word chip. KPI HOLD: no chip unless default_credit_units is a number (the
-      // generator leaves the fields off a stale or missing row). Placeholder
-      // wording; Clarity finalizes the words and style.
+      // Default credit (dash source fix 2, Sam 2026-12-06; words and style final
+      // 2026-12-07, KPI hold lifted): a college with JST students and no default
+      // credit at all — nothing applied on its Default Credit / Basic Military
+      // Service rows and no default_credit_units — gets a word chip for CSM
+      // follow-up. The chip still needs default_credit_units to be a number: the
+      // generator leaves every default-credit field off a stale or missing row, and
+      // a flag without units must not draw. Word only (no glyph), 12px, a thin
+      // outline, tokens for colour so the dark theme keeps its contrast.
       function defaultCreditChip(row) {
         if (row.no_default_credit !== true || typeof row.default_credit_units !== 'number') return '';
         return ' <span class="ca-no-default-credit" title="JST students here, and no default credit set up in MAP"'
-          + ' style="color:var(--text-muted);border:1px solid var(--border);border-radius:2px;padding:0 0.2rem;'
-          + 'font-size:0.55rem;margin-left:0.3rem;white-space:nowrap;">No default credit set up</span>';
+          + ' style="display:inline-block;color:var(--text-body);border:1px solid var(--text-muted);border-radius:999px;'
+          + 'padding:0 0.45rem;font-size:0.75rem;font-weight:600;line-height:1.35;margin-left:0.35rem;white-space:nowrap;">'
+          + 'No default credit set up</span>';
       }
 
       // ── Render data rows ───────────────────────────────────────
@@ -306,7 +309,7 @@
             Students: r.students,
             ...(hasJst ? { Vets: r.vets, JST: r.jst, 'JST %': r.jst_rate, 'Veteran Star': r.vstar ? 'Yes' : '' } : {}),
             'Working Adults': r.working_adults,
-            Apprentices: r.apprentices, 'Eligible Units': Math.round(r.eligible_units),
+            Apprentices: r.apprentices, 'Applied Units': Math.round(r.eligible_units),
             'Transcribed Units': Math.round(r.transcribed_units),
             Exhibits: ev.exhibits, 'Credit Recs': ev.credit_recs, Disciplines: ev.disciplines,
             Savings: r.savings, '20-Year Impact': r.year_impact,
