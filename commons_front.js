@@ -4762,7 +4762,7 @@
     function sig(c) {
       var parts = [];
       Array.prototype.forEach.call(c.querySelectorAll(".cmf-livefail"), function (n) { parts.push(n.getAttribute("data-live-fail") || ""); });
-      Array.prototype.forEach.call(c.querySelectorAll(".cmf-headline, .cmf-livefail, .cmf-goal, .cmf-subline, .cmf-body, .cmf-more-body, .cmf-links"), function (n) { parts.push(n.textContent); });
+      Array.prototype.forEach.call(c.querySelectorAll(".cmf-headline, .cmf-goal, .cmf-subline, .cmf-body, .cmf-more-body, .cmf-links"), function (n) { parts.push(n.textContent); });
       /* The marks are drawn from the Priority List after the card (drawMarks), never part of what the card's figures say. */
       /* The collapse word names the card's state, never its figures, so it never redraws a card either. */
       Array.prototype.forEach.call(c.querySelectorAll("[aria-label]"), function (n) { if (!n.closest(".cmf-cardmarks") && !n.classList.contains("cmf-fold")) parts.push(n.getAttribute("aria-label")); });
@@ -4880,8 +4880,11 @@
       redrawCards(M, ["exhibit"]);
     }, function (e) { M.heldLiveError = String(e && e.message || e); redrawJobs(M); redrawCards(M, ["exhibit"]); });
     var cr = crLive(M).then(function (F) {
+      /* A read that answers null (signed out, or a session gone stale) after a failed one still takes the line off. */
+      var failed = !!M.crLiveError;
       M.crLiveError = null;
-      if (F) { M.crLive = F; redrawCards(M, ["cr"]); }
+      if (F) M.crLive = F;
+      if (F || failed) redrawCards(M, ["cr"]);
       return F;
     }, function (e) { M.crLiveError = String(e && e.message || e); redrawCards(M, ["cr"]); return null; });
     foldretireLive(M);   /* the foldretire rulings: the file, then kb_curation on top; each redraws the list */
