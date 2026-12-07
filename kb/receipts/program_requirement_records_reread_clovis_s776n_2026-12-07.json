@@ -1,0 +1,54 @@
+{
+ "what": "Companion to Clovis Community College's reread: the live reads before and after, and where the undo is",
+ "by": "S776n, the 08:12Z firing of 2026-12-07",
+ "written_at": "2026-12-07T09:39Z",
+ "dataset": "program_requirement_records",
+ "college": "Clovis Community College",
+ "extracted_run": "47762680634",
+ "reread_run": "47791821625",
+ "dispatched_from": "claude/s776n-rereadload-clovis (cut from main at 6e8c88c0, after #4283 merged)",
+ "reread_receipt": "kb/receipts/program_requirement_records_college_reread_clovis_community_47791821625.json",
+ "posted": 10,
+ "replaced": 10,
+ "inserted": 0,
+ "held": 0,
+ "kept": 0,
+ "replaced_keys": [
+  "33459",
+  "33481",
+  "33497",
+  "37949",
+  "41135",
+  "41138",
+  "43174",
+  "43175",
+  "45315",
+  "45319"
+ ],
+ "live_before": {
+  "table_total": 19381,
+  "college_rows": 109,
+  "college_checked": 0,
+  "the_ten_checked": 0
+ },
+ "live_after": {
+  "sql": "select (select count(*) from program_requirement_records) as total, count(*) as clovis, count(*) filter (where checked) as clovis_checked, count(*) filter (where to_jsonb(p)::text like '%47762680634%') as rows_naming_run, string_agg(control_number, ' ' order by control_number) filter (where to_jsonb(p)::text like '%47762680634%') from program_requirement_records p where college='Clovis Community College'",
+  "table_total": 19381,
+  "college_rows": 109,
+  "college_checked": 0,
+  "rows_naming_run_47762680634": 10,
+  "which": [
+   "33459",
+   "33481",
+   "33497",
+   "37949",
+   "41135",
+   "41138",
+   "43174",
+   "43175",
+   "45315",
+   "45319"
+  ]
+ },
+ "undo": "the rollback line of the reread receipt, with its before array of the 10 rows"
+}
