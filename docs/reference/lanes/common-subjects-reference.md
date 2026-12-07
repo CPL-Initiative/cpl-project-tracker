@@ -1,7 +1,7 @@
 ---
 title: "Common Subjects Reference (CSR) — one Common SUBJ per MQ discipline — lane state"
 created: 2026-10-19
-updated: 2026-12-06
+updated: 2026-12-07
 tags: [reference, roadmap-lane, csr, commons, subjects, mq-disciplines]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -75,31 +75,27 @@ view retired into it, 2026-11-04) and `#canonical-subj4/local[/<filter>]` (one r
 [`docs/roadmap_archive_8.md`](../../roadmap_archive_8.md), *Moved from lanes/common-subjects-reference.md (S719
 checkpoint)*. Guards `tests/csr_list.test.js`, `tests/csr_list_panel.test.js`, `tests/csr_list_reference_port.test.js`,
 `tests/csr_local_subjects.test.js`. **Sync:** `phase-1e-sync.yml` is manual, and a code change lands with its re-mint.
-**Subjects job 6 (S771; Sam approved all 130 codes Dec 3, 12:36 PM PT, `d-subjects-job6-approved-sam-2026-12-03`).**
-**LIVE (#4142, S771):** `kb/_build_local_subject_titles.py` gives every code with no printed heading a generated title,
-chipped Generated on Subjects, and the code leaves the to-check queue (Sam, 12:36 PM PT). **LIVE (#4140, merged 2026-12-03, apply run 47229833665):** his job 6 saves, 77 guarded UPDATEs and 131 INSERTs
-(54 land), exact declared 131; **DECIDED** (S771) the guarded UPDATE adds his approved titles to his 77 title-less saves.
-**LIVE (#4150, S772; supabase-migrate run 47244845103, receipt
-`kb/receipts/migration_s771_subjects_job6_held_47244845103.json`, cohort_rows 3): Sam's three held codes (2:56 PM PT).**
-Live SELECT 2026-12-04: `kb_curation` holds 3 rows under `subjects-s771-held@bot`: Glendale AD ST to COUN (13 courses
-ADDS to COUN; its title shows *Addiction Studies*), LATTC DEISLTK and DIESEL to DIES (38 courses). Undo: delete by that
-cohort. CCSF LIS keeps BSKL over the "common blank" line (Sam, 2:56 PM PT).
-**LIVE (#4147, merged 2026-12-04):** a code the reader did not read stays counted under its generated title, in one
-reader hunt row with a recheck date (Sam, 2:56 PM PT, item 3).
-**Pitfall (#4149, S772, `p-test-reads-nightly-rebuilt-status-s772`):** a test that reads a file main rebuilds
-(`kb/status/local_subject_titles.json`) goes red when the generator changes; `tests/commons_card_format.test.js` F3
-builds its own fixture now.
-**OPEN #4202 (S775, `claude/bakersfield-art-title`): the C3 reader misses close.** `("bakersfield", "ART")` joins
-`CODE_ONLY_ALLOW` in `kb/_file_found_subject_titles.py` (Bakersfield's eLumen Courses view prints "Name - CODE", so
-"Art - ART" prints title and code apart); Bakersfield names 90 of 90 codes (was 89), ART's 34 COCI courses show the
-printed title. Two hunt rows leave `kb/reference/area_hunt_seeds.json` (160 to 158): the Bakersfield row, and
-`hunt-subjects-reader-miss-marin-elumen`, whose premise was stale (the reader has read Marin's 2026-27 eLumen catalog
-since 2026-11-25, run 45630168042; H ED, printed only as HED, shows the generated Health Education at 88).
-**NEXT:** (1) see #4202 merge; (2) the code-only titles with no recorded print form, for a person: Barstow ARTS, San
-Jose City ART, DANCE, MUSIC.
+**Subjects job 6 (S771, S772; all LIVE: #4140, #4142, #4147, #4150, the #4149 pitfall):** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md (S777 checkpoint)*.
+**NEXT:** the code-only titles with no recorded print form, for a person: Barstow ARTS, San Jose City ART, DANCE, MUSIC.
 **DONE, LIVE (#4183, S774): job 6 C4**, the HUMA move to Counseling/Human Services: verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md (S775 checkpoint)*.
 
-**OPEN (S776, `claude/csr-subjects-audit-s776`): the Subjects bot's common-subject audit, table side** (Sam approved it 2026-12-06 7:13 AM PT, relayed by COBIx; `kb/_apply_csr_subjects_audit_s776.py`, receipt `kb/receipts/csr_subjects_audit_s776.json`, guard `tests/csr_subjects_audit_s776_test.py`). Five swaps, each old code kept in `formerly`: HOTL to HOSP, BFIN to FINA, DTTC to DIET, MDIV to MDTC, SHME to SMTL; 33 COBI picks follow (the 32 local mappings plus Marin VOCH) and `subject_decisions.recoded()` composes S749's receipt with this one. **HELD:** TRVL to TOUR, since TRVL prefixes 12 M-IDs (the re-mint playbook's). BREW, CNMH, UASY carry `mq_backed`; six carry the 20th-edition `mq_name`; DSPN's `display_title`. CCSF PHTC to PHMT is one row (`kb/migrations/2026-12-06_s776_ccsf_phtc_pharmacy.sql`). The Dec 4 filing's Certified Dietary Manager stays on DTTC (a recorded former code) until the Exhibits filing moves it. Item 3: 61 assigned codes nothing uses carry `exhibit_pick_hidden` (the 64 COBIx cleared, MDTC for MDIV, less ADDS, SHPB and UASY, which Sam's Dec 6 exhibit corrections pick); nothing deleted, and the loader's `pick_refusal()` names why a new filing's hidden or retired code is refused. The TRVL hold is hunt row `hunt-subjects-trvl-tour-remint` (recheck 2026-12-13; it would reverse S749's Nov 28 TRVL ruling).
+**Moved (S777):** #4202 (Bakersfield ART reads its printed title; merged) and S776's common-subject audit, table side (five swaps, the TRVL hold as `hunt-subjects-trvl-tour-remint`, recheck 2026-12-13; merged): verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md (S777 checkpoint)*.
+
+**LIVE (#4296, S777): Sam's Citrus common-subject batch (Dec 7, 5:18 AM PT, relayed by the Subjects bot).** SOC to SOCI,
+CS to COMP, MTRK to DIES, ACCT to ACCT, UAS to UASY, and VNRS, LIBT, EOPS and MUSC; the GAME and ART title and side
+fixes. STEM stays WEXP; NC unmapped. EOPS left S776's `exhibit_pick_hidden` list. **HELD:** shells CCC000621386,
+CCC000621387 and CCC000634247 (`shell_title_no_convention`) wait on a shell-title convention for the volunteer and
+seminar kinds. **For Sam's sheet:** the report-only Nov 24 `_SUBJ_DISC` check found 601 standing
+rows whose filing diverges from the printed title (`f-nov24-subject-filings-diverge-from-printed-titles-s777`).
+**OPEN #4298 (WEXP cleanup B and C; Sam, Dec 7, 5:52 AM PT, holds kept):** B takes 20 codes (178 courses) off WEXP, C
+puts 9 of 10 (32 courses) on it. COBIx's blocker: the Hancock WEEX hold needs a hunt row and recheck date (a worker is on
+it, merging `main`; the #4296 conflict is `tests/csr_subjects_audit_s776_test.py`, expected 59 hidden).
+**OPEN #4300 (WEXP re-mint, draft):** A1 dry-runs 9 M-IDs and 11 courses (`kb/_wexp_remint.py`,
+`kb/wexp_remint_out/2026-12-07/`); A2 is the un-merge migration `kb/migrations/2026-12-07_s777_wexp_a2_unmerge.sql`, not
+yet named in `kb/migrations/.apply`. After merge, in order: `fresh_read.sql`, `--apply`, the receipt into `ALIAS_MAPS`,
+the post-apply chain, the SkyView rekey and `supabase-rekey`; then point `.apply` at A2; then CRIM
+M10HY to WEXP. **DECIDED (S777) `d-wexp-a3-route-a-s777`:** A3's 50 mints (ARC FSE 297 goes to funeral service, not
+WEXP) take route (a), one course-move row per course in `kb_curation`, then a pile-mint run (a follow-up PR after #4300).
 
 **NEXT:** ECONMT and Electricity's adult-education codes, his refile in Local subjects; the Commons card's second count
 (local codes confirmed by a person) needs the confirms synced to a committed file.

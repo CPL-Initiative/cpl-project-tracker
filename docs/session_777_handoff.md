@@ -5,6 +5,8 @@ updated: 2026-12-05
 tags: [handoff, session]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/handoffs
+superseded: true
+superseded_by: session_778_handoff.md
 ---
 
 # You are SkyNumbat (Session 777)

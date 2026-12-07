@@ -868,8 +868,9 @@ def main(argv=None):
     ap.add_argument("--save", choices=["on", "preview"], help="on writes the rows; preview reads live and writes none")
     ap.add_argument("--undo", nargs="?", const="", default=None, metavar="RECEIPT",
                     help="put back what a receipt wrote (the newest saved_*.json when none is named)")
-    ap.add_argument("--filing", choices=["production", CORR_FILING], default="production",
-                    help="production (the Dec 4 and Dec 5 files) or %s (Sam's Dec 6 corrections)" % CORR_FILING)
+    ap.add_argument("--filing", choices=["production", CORR_FILING, EMSMPL_FILING], default="production",
+                    help="production (the Dec 4 and Dec 5 files), %s (Sam's Dec 6 corrections) or %s (Sam's Dec 7 "
+                         "emergency-preparedness and sheet metal/plumbing corrections)" % (CORR_FILING, EMSMPL_FILING))
     ap.add_argument("--run-id", default=os.environ.get("GITHUB_RUN_ID", ""))
     a = ap.parse_args(argv)
     key = (os.environ.get("SUPABASE_SERVICE_KEY") or "").strip()
@@ -881,9 +882,222 @@ def main(argv=None):
         return 0
     if a.filing == CORR_FILING:
         run_corrections(a.save, key=key, run_id=a.run_id)
+    elif a.filing == EMSMPL_FILING:
+        run_emsmpl(a.save, key=key, run_id=a.run_id)
     else:
         run(a.save, key=key, run_id=a.run_id)
     return 0
+
+
+# ── the Dec 7 emergency-preparedness and sheet metal/plumbing corrections ──
+#
+# Sam approved both filings on 2026-12-07 at 6:42 AM PT in the Exhibits chat ("yes, file both"). Primaries only:
+# subj_override and subj_source on _CREDENTIAL_REVIEW::<title>, under exhibit-subject-emsmpl-s777@bot, one receipt.
+#   emergency_prep.csv: 36 rows, 18 primary changes (14 FIRE to HLMS, 2 PUBS to HLMS, 1 CRIM to HLMS, G1346 BIOL to
+#     FIRE), every one marked as overwriting a person's save. The 18 rows whose current_code equals new_code (the
+#     stay/hold rows: Fire-titled FIRE, the hazmat FIRE rows, G1023 and G1024 PUBS) are cross-reference-only and are
+#     not written. FEMA IS-200 is two groups (G1113, G1114) with one title: one write, so 17 titles.
+#   smpl.csv: 32 rows, 30 primary changes (20 to PLMB, 10 to SMTL); G2388 and G0773 are cross-reference-only and are not
+#     written. 29 overwrite a person's save; UA Local 342 Plumbers and Pipefitters Apprenticeship Work Experience (no
+#     group_id, keyed by the exact title) overwrites Sam's own pick: WEXP from his 5:49 AM PT nosubj pick, replaced by
+#     his 6:31 AM PT revision, PLMB.
+# The cross_ref_codes columns are not read in this pass; no cross-reference is written.
+#
+# ORDER. The 5:49 AM WEXP on the Local 342 title is written by the Dec 7 filing of #4299 (dec7_2026-12-07, its
+# nosubj_assignments.csv), which stays as cleared. This filing runs after it and overwrites WEXP with PLMB. mode=on
+# refuses until a committed receipt under kb/exhibit_subject_out/production/ shows the dec7_2026-12-07 filing wrote
+# that title's subj_override (emsmpl_order()); a preview runs either way and reports the order.
+#
+# The guard is the Dec 6 rule, on the effective subject (the stored subj_override, else the Catalog's): an UPDATE where
+# current_code is stored, an INSERT where nothing is stored and the Catalog reads current_code (a pin insert where it
+# reads new_code), already where new_code is stored, and a skip of any other value, listed. The receipt keeps every
+# before-image, and mode=undo restores them.
+
+EMSMPL_FILING = "emergency_smpl_2026-12-07"
+EMSMPL_DIR = os.path.join(HERE, "reference", "exhibits_corrections_2026-12-07_emergency_smpl")
+EMSMPL_FILES = (("emergency", os.path.join(EMSMPL_DIR, "emergency_prep.csv")),
+                ("smpl", os.path.join(EMSMPL_DIR, "smpl.csv")))
+EMSMPL_COHORT = "exhibit-subject-emsmpl-s777@bot"
+EMSMPL_WORDS = {"emergency": "Sam, Exhibits subject corrections (emergency preparedness) Dec 7, 2026",
+                "smpl": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026"}
+EMSMPL_COLUMNS = ["group_id", "title", "current_code", "new_code", "reason", "live_source", "overwrites_person_save",
+                  "overwrites_sam_pick", "cross_ref_codes", "source", "note"]
+EMSMPL_ROWS = {"emergency": 36, "smpl": 32}
+EMSMPL_CHANGES = {"emergency": 18, "smpl": 30}
+EMSMPL_LOCAL342 = "UA Local 342 Plumbers and Pipefitters Apprenticeship Work Experience"
+EMSMPL_AFTER = "dec7_2026-12-07"   # the filing that writes the Local 342 WEXP this one replaces
+# The declared ceiling (Rule 10): 17 emergency titles and 30 smpl titles, two fields each.
+EMSMPL_MAX_ROWS = 2 * (17 + 30)
+EMSMPL_RULING = ("Sam approved the Dec 7 emergency-preparedness (18 primary changes) and sheet metal/plumbing (30 primary "
+                 "changes) exhibit subject corrections on 2026-12-07 at 6:42 AM PT in the Exhibits chat (\"yes, file "
+                 "both\"); primaries only, no cross-reference; written only while the effective subject is current_code; "
+                 "the Local 342 Work Experience title replaces Sam's 5:49 AM PT WEXP pick (loaded by dec7_2026-12-07) "
+                 "with his 6:31 AM PT revision, PLMB")
+
+
+def read_emsmpl(pick=None):
+    """The primary changes of both files, checked, as targets in file order (one per title)."""
+    pick = current_pick_list() if pick is None else pick
+    out, by = [], {}
+    for part, path in EMSMPL_FILES:
+        with open(path, encoding="utf-8-sig", newline="") as f:
+            header = next(csv.reader(f), [])
+        if header != EMSMPL_COLUMNS:
+            raise SystemExit("REFUSING: %s has columns %s, not %s" % (os.path.relpath(path, ROOT), header, EMSMPL_COLUMNS))
+        rows = read_csv(path)
+        changes = [r for r in rows if r["current_code"] != r["new_code"]]
+        if len(rows) != EMSMPL_ROWS[part] or len(changes) != EMSMPL_CHANGES[part]:
+            raise SystemExit("REFUSING: %s holds %d rows and %d primary changes, not %d and %d"
+                             % (part, len(rows), len(changes), EMSMPL_ROWS[part], EMSMPL_CHANGES[part]))
+        for r in changes:
+            if not r["title"] or not r["current_code"] or not r["new_code"]:
+                raise SystemExit("REFUSING: a %s row without a title, a current_code or a new_code: %s" % (part, r["title"]))
+            if r["new_code"] not in pick:
+                raise SystemExit("REFUSING: %s: %s" % (r["title"], pick_refusal(r["new_code"])))
+            x = by.get(r["title"])
+            if x is not None:
+                if (x["current_code"], x["code"]) != (r["current_code"], r["new_code"]):
+                    raise SystemExit("REFUSING: %s is filed twice with different codes" % r["title"])
+                x["group_ids"].append(r["group_id"])
+                continue
+            sam = r["overwrites_sam_pick"] == "yes"
+            x = by[r["title"]] = {
+                "title": r["title"], "group_ids": [r["group_id"]], "part": part, "current_code": r["current_code"],
+                "code": r["new_code"], "subj_source": EMSMPL_WORDS[part], "live_source": r["live_source"],
+                "overwrites_person_save": r["overwrites_person_save"], "overwrites_sam_pick": r["overwrites_sam_pick"],
+                "overwrites": ("Sam's earlier pick (his 5:49 AM PT %s, replaced by his 6:31 AM PT revision)" % r["current_code"]
+                               if sam else "a person's save" if r["overwrites_person_save"] == "yes" else "none marked")}
+            out.append(x)
+    sam_titles = [x["title"] for x in out if x["overwrites_sam_pick"] == "yes"]
+    if sam_titles != [EMSMPL_LOCAL342]:
+        raise SystemExit("REFUSING: the Sam-pick overwrite is %s, not exactly %s" % (sam_titles, EMSMPL_LOCAL342))
+    return out
+
+
+def emsmpl_order(out_dir=OUT_DIR):
+    """The committed receipt in which the dec7_2026-12-07 filing wrote the Local 342 title's subj_override, or None."""
+    key = KEY_PREFIX + EMSMPL_LOCAL342
+    names = sorted(n for n in os.listdir(out_dir) if n.startswith("saved_") and n.endswith(".json")) \
+        if os.path.isdir(out_dir) else []
+    for n in names:
+        rec = json.load(open(os.path.join(out_dir, n), encoding="utf-8"))
+        if rec.get("filing") != EMSMPL_AFTER:
+            continue
+        for o in rec.get("ops") or []:
+            for r in o.get("rows") or []:
+                if (r.get("course_id"), r.get("field"), r.get("value"), r.get("result")) == (key, FIELD_SUBJ, "WEXP", "written"):
+                    return n
+    return None
+
+
+def emsmpl_plan(targets, live=None, catalog=None):
+    """The Dec 6 guard over the targets; `live` None plans from the files alone."""
+    ops, skipped, already = [], [], []
+    for x in targets:
+        base = {k: x[k] for k in ("title", "group_ids", "part", "current_code", "code", "subj_source", "live_source",
+                                  "overwrites_person_save", "overwrites_sam_pick", "overwrites")}
+        base["source"] = EMSMPL_FILING
+        key = KEY_PREFIX + x["title"]
+        if live is None:
+            ops.append(dict(base, action="planned", rows=[
+                {"course_id": key, "field": f, "value": v, "reviewer_email": EMSMPL_COHORT, "action": "planned",
+                 "before": None} for f, v in ((FIELD_SUBJ, x["code"]), (FIELD_SOURCE, x["subj_source"]))]))
+            continue
+        lv = live.get(x["title"]) or {}
+        cur, src = lv.get(FIELD_SUBJ), lv.get(FIELD_SOURCE)
+        stored = (cur or {}).get("value") or ""
+        shown = (catalog or {}).get(x["title"]) or ""
+        if cur is not None and stored:
+            if stored == x["code"]:
+                already.append({"title": x["title"], "part": x["part"], "code": x["code"], "live": stored,
+                                "from": "stored subj_override", "saved_by": public_image(cur)["reviewer_label"]})
+                continue
+            action = "update" if stored == x["current_code"] else None
+        else:
+            action = {x["current_code"]: "insert", x["code"]: "pin insert"}.get(shown)
+        if action is None:
+            skipped.append({"title": x["title"], "part": x["part"], "expected": x["current_code"],
+                            "live": stored or shown or None,
+                            "from": "stored subj_override" if stored else "the Catalog's articulations",
+                            "why": "the effective subject is not current_code; nothing is written",
+                            "live_row": public_image(cur)})
+            continue
+        rows = [{"course_id": key, "field": field, "value": value, "reviewer_email": EMSMPL_COHORT,
+                 "action": "insert" if before is None else "update", "before": before}
+                for field, value, before in ((FIELD_SUBJ, x["code"], cur), (FIELD_SOURCE, x["subj_source"], src))]
+        ops.append(dict(base, action=action, current_live=stored or shown or None, rows=rows))
+    return {"ops": ops, "skipped": skipped, "already": already, "compare": {"compared": False, "titles": 0}}
+
+
+def emsmpl_counts(p):
+    out = {}
+    for part in ("emergency", "smpl"):
+        ops = [o for o in p["ops"] if o["part"] == part]
+        out[part] = {"titles written": len(ops), "rows": sum(len(o["rows"]) for o in ops),
+                     "already": sum(1 for a in p["already"] if a["part"] == part),
+                     "skipped": sum(1 for s in p["skipped"] if s["part"] == part),
+                     "actions": dict(sorted(Counter(o["action"] for o in ops).items())),
+                     "overwrites": dict(sorted(Counter(o["overwrites"] for o in ops if o["action"] == "update").items()))}
+    out["rows"] = sum(len(o["rows"]) for o in p["ops"])
+    return out
+
+
+def emsmpl_describe(p, mode, order, out=print):
+    c = emsmpl_counts(p)
+    for part, n in (("emergency", 18), ("smpl", 30)):
+        k = c[part]
+        out("Dec 7 %s (%d primary changes): %d title(s) to write (%s), %d already, %d skipped; %d row(s)%s"
+            % (part, n, k["titles written"], ", ".join("%s %d" % kv for kv in k["actions"].items()) or "none",
+               k["already"], k["skipped"], k["rows"],
+               {"on": "", "preview": " (preview: nothing written)"}.get(mode, " (offline plan, no live read)")))
+        if k["overwrites"]:
+            out("  overwrites: %s" % ", ".join("%s %d" % kv for kv in k["overwrites"].items()))
+    out("  order: %s wrote %s's WEXP first: %s" % (EMSMPL_AFTER, EMSMPL_LOCAL342,
+                                                  ("yes, receipt " + order) if order else "not yet (mode=on refuses)"))
+    for s in p["skipped"]:
+        out("  skipped (%s): %s: expected %s, live %s: %s" % (s["part"], s["title"], s["expected"], s["live"], s["why"]))
+
+
+def run_emsmpl(mode=None, key=None, cur=None, storage=None, pick=None, catalog=None, run_id="", now=None,
+               out_dir=OUT_DIR, index_path=None, out=print):
+    targets = read_emsmpl(pick=pick)
+    order = emsmpl_order(out_dir)
+    if mode == "on" and order is None:
+        raise SystemExit("REFUSING: no committed receipt shows the %s filing wrote %s's WEXP; load #4299's filing first "
+                         "(this filing replaces that 5:49 AM PT pick); nothing is written" % (EMSMPL_AFTER, EMSMPL_LOCAL342))
+    live = None
+    if mode in ("on", "preview"):
+        if cur is None:
+            if not key:
+                sys.exit("--save needs SUPABASE_SERVICE_KEY (the fresh read and the write go through it).")
+            cur = Curation(key)
+        live = cur.subjects()
+        if catalog is None:
+            catalog = catalog_subjects()
+    p = emsmpl_plan(targets, live, catalog)
+    emsmpl_describe(p, mode, order, out)
+    counts = emsmpl_counts(p)
+    res = {"planned": len(p["ops"]), "rows": counts["rows"], "counts": counts, "plan": p, "order": order}
+    header = {"filing": EMSMPL_FILING, "ruling": EMSMPL_RULING,
+              "csv": [os.path.relpath(path, ROOT) for _, path in EMSMPL_FILES],
+              "primaries_only": "no cross_ref_codes column, stay/hold row or cross-reference-only row is written",
+              "after": {"filing": EMSMPL_AFTER, "title": EMSMPL_LOCAL342, "receipt": order},
+              "max_rows": EMSMPL_MAX_ROWS, "counts": counts, "already": p["already"]}
+    if mode == "preview":
+        path = os.path.join(out_dir, "preview_%s.json" % _ts(now))
+        _write_json(path, dict({"mode": "preview", "at": _ts(now), "run_id": run_id, "cohort": EMSMPL_COHORT}, **header,
+                               ops=_public_ops(p["ops"]), skipped=p["skipped"]))
+        res["report"] = path
+    if mode == "on" and counts["rows"] > EMSMPL_MAX_ROWS:
+        raise SystemExit("REFUSING: the plan writes %d rows, more than the %d declared; nothing is written"
+                         % (counts["rows"], EMSMPL_MAX_ROWS))
+    if mode == "on":
+        if storage is None and key:
+            import _receipt_store as RS
+            storage = RS.Storage(key)
+        res.update(save(p, None, cur, storage=storage, run_id=run_id, now=now, out_dir=out_dir, index_path=index_path,
+                        out=out, cohort=EMSMPL_COHORT, header=header))
+    return res
 
 
 if __name__ == "__main__":
