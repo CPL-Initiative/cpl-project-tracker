@@ -72,8 +72,8 @@ Every document in `docs/`, by lane. Rebuild with `python3 kb/_build_docs_index.p
 | Lessons docs | 96 | [`catalog/lessons.md`](catalog/lessons.md) |
 | Workstream docs | 116 | [`catalog/workstream-docs.md`](catalog/workstream-docs.md) |
 | Reference (pull-side) | 80 | [`catalog/reference.md`](catalog/reference.md) |
-| Session handoffs | 727 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
-| **total** | **1641** | |
+| Session handoffs | 728 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
+| **total** | **1642** | |
 <!-- /generated:corpus -->
 
 Not covered by a lane catalog:
@@ -124,6 +124,7 @@ Authoritative external sources we've cached:
 - [`reference/`](reference/) — ASCCC / COCI / CCN-CID source documents
 
 ## Update history
+- 2026-12-07 (S778 SkyQuoll, Sam's session, full checkpoint): #4301 (fixes-main after the ASE rename), #4302, #4303, #4304 (emergency prep and sheet metal and plumbing filing), #4306 (the cr card's live-fail line), #4300 (WEXP A1 dry run, A2 migration; nothing applied) merged by the COBIx workflow; #4299, #4307, #4311, #4312, #4298 and #4313 open. Lanes `cer-procedures`, `commons`, `common-subjects-reference`, `map-custom-reports`, `governance-team-enablement`; handoff 779.
 - 2026-12-07 (S777 SkyNumbat, Sam's session, full checkpoint): #4295 (ASE bundle title through a plan that overrules Sam's Nov 17 save; apply run 47837175470, 5 applied), #4296 (Sam's Citrus common-subject batch), #4297 (a ruled job waits on its PR, off Sam's list) merged; #4298 to #4301 open; Gavilan and Citrus outlines in flight. Lanes `common-subjects-reference` and `commons` compacted; handoff `session_778_handoff.md`.
 - 2026-12-07 (S776 SkyPotoroo, Sam's session, full checkpoint, Dec 6 to 07): Sam's seven Commons items (#4272, #4278, #4273, #4270, #4275, #4276, #4277), the dash (#4271, #4274), #4280 (a job leaves Sam's Priority List when nothing awaits his ruling; the collapsed "COBI is working on" section), #4281 (the live-read-failed line, capped fold lists, the Worker hunt row closed); the Dec 6 exhibit subject corrections loaded (run 47723646383, 83 titles, 166 rows). Lanes `commons` and `cer-procedures` compacted into `docs/roadmap_archive_9.md`; KB note `methodology-a-list-is-for-the-person-who-must-act`.
 - 2026-12-05 (S776 SkyPotoroo, Sam's session, full checkpoint): #4205 (the migration runner rolls back a write-back with no change), #4206 (Exhibits production note 1: 557 common title changes as a ruled plan; applied 6611823f, 555 renamed, 1 held), #4208 (4 held Review-card titles, live 4/4) merged; #4210 and #4211 (`fixes-main`, tests read titles through the moves) open; one KB note; handoff 777 (SkyNumbat).
@@ -131,5 +132,4 @@ Authoritative external sources we've cached:
 - 2026-12-04 (S774 SkyBettong, Sam's session, full checkpoint; Sam's four Dec 4 rulings): #4183 (HUMA C4 to Counseling, 8 rows live, cohort `subjects-s774-c4@bot`), #4184 (the nightly exhibit subject fill on), #4185 (ICC and IAI issuer families), #4186 (`fixes-main`), #4187 (`history-rewrite.yml`), #4188 (CDC folded into the Commons); open #4189, #4190. Lanes commons, cer-procedures (both compacted under 20,000 bytes), common-subjects-reference, repo-size; lessons ci_merge (S774); KB note `methodology-a-loop-in-a-command-substitution-fails-open`; handoff 775 (SkyQuokka).
 - 2026-12-04 (S773 SkyPotoroo, Sam's session, light checkpoint): #4162 (orphan hunt-seed gaps out; the totals test checks every gap names a row), #4163 ("nearly the same title" for stopword and fuzzy pairs), #4101 (C-ID pattern folds, merged after S773 merged `main` in), #4164, #4165, CPLBrain#908 (#4159's wording in the Adult Ed page source); the routine ran beside it as S773n; handoff `session_774_handoff.md`; lessons `ci_merge_lessons.md` *S773*.
 - 2026-12-04 (S772 SkyQuokka, Sam's session, full checkpoint): #4149 (fixes-main: a test's own fixture), #4151 (the Ready comment starts a COBIx sweep), #4154, #4150 (the three held Subjects codes live), #4147, #4148 and #4153 (noncredit chip PR B live, display run 47251765331), #4156, #4152 (ESL monthly pass), #4122, #4120, #4145; refreshed after #4158 (noncredit chip PR C live: the Adult Ed page's exam credit through the credit version of a course; Sam's Teachout ruling) with #4159 (approved COCI programs count) in flight; handoff `session_773_handoff.md`; lessons `ci_merge_lessons.md` *S772*.
-- 2026-12-03 (S771 SkyDibbler, Sam's session, full checkpoint): #4138 (migration PRs merge on COBIx's No blockers), #4139 (the `ready_for_review` trigger; it ends in `startup_failure`), #4141 (Butte outlines), #4142 (Generated subject titles), #4143 (noncredit mirror pairs, PR A), #4144 and #4106 merged; #4140 (job 6 saves) open; lanes `common-subjects-reference` (compacted to 19,160 B), `nc-learning-partners`, `commons`; lessons in `docs/ci_merge_lessons.md` and `docs/common_subject_code_tab_lessons.md`.
 

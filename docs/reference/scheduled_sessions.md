@@ -88,6 +88,9 @@ A code session Sam opens by day, while the newest handoff already names the nigh
 its opening line stay the night's; the section carries what shipped, the NEXT lines for the night, what to pick up and
 skip, the standing block, and ends with its own `Spend:` line and counts line. **DECIDED**
 `d-daytime-session-appends-handoff-s683` (the S683 conductor, at Sam's word to leave tonight's name for tonight).
+The same size rule holds: over 50,000 bytes the section goes in its own dated file
+(`docs/session_<N>d_<YYYY-MM-DD>.md`) with one pointer line in the handoff, never appended past 60,000 bytes (COBIx,
+#4310, 2026-12-07).
 
 ## At the start
 
@@ -105,7 +108,7 @@ the same string it acquired with; release frees only a lock that name holds. A r
 exact command goes in the handoff for Sam's morning, and the run files or updates a hunt row in
 `kb/reference/area_hunt_seeds.json` with that exact command, owner Sam and a recheck date of the next day; then it
 finishes the rest so the lock is released. The lock is
-the branch `claude/queue-lock`, moved and never deleted. The same size rule holds: over 50,000 bytes the section goes in its own dated file (`docs/session_<N>d_<YYYY-MM-DD>.md`) with one pointer line in the handoff, never appended past 60,000 bytes (COBIx, #4310, 2026-12-07).
+the branch `claude/queue-lock`, moved and never deleted.
 
 **A night run never takes the next number while a session holds the current one (Sam, 2026-12-02, 5:44 AM PT,
 relayed by COBIx).** Read what a firing can see: the open PRs, `main`'s commits since the newest handoff, and the

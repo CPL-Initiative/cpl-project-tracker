@@ -28,28 +28,21 @@ verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes
 delta plan (#4234; `kb/cred_rename_out/2026-12-05-2/`); note 2, the common subjects as deltas (#4228 and #4235, cohort
 `exhibit-common-subjects-s776@bot`; receipts `kb/exhibit_subject_out/production/saved_2026-12-05T16-05-38Z.json` and
 `saved_2026-12-06T14-47-52Z.json`); note 3, CIP as a stored `cip_override` (#4229).
-**LIVE (#4263, #4269; Sam, Dec 6 7:33 AM PT, "ok as built"): the Dec 6 subject corrections.**
-`kb/reference/exhibits_production_2026-12-06/subject_corrections.csv`, loaded by `exhibit-common-subjects-load.yml` with
-`filing=corrections_2026-12-06` after COBIx checked preview 47710314223: run 47723646383 mode=on wrote 24 updates, 56
-inserts and 3 pin inserts (1 already, 0 skipped): 83 titles, 166 rows (118 inserted, 48 updated). Each write is guarded
-on the effective subject. Live check: `subj_override` 83/83 and `subj_source` 83/83 under
-`exhibit-subject-corrections-s776@bot`. Receipt `kb/exhibit_subject_out/production/saved_2026-12-07T00-41-06Z.json`;
-undo: the same workflow, `mode=undo` with that receipt. Seven titles stay held, outside the file (AP Seminar, Blueprint
-Reading 1, CLEP Introductory Business Law, CLEP Natural Sciences, Emergency Medical Technician, Engineering Design
-Graphics, Residential Electrician Journeyman Certificate).
-**LIVE (#4295, S777): the ASE entry (Sam, Dec 4, 8:12 PM PT).** Plan `ase-bundle-a6-t6-l3-2026-12-07` renames *ASE
-Bundle — A6 or T6 + L3* to *ASE Bundle: A6 or T6 + L3*. An entry's new `overrules` field in `kb/ruled_renames.py` names
-the one stored value it overrules (his Nov 17 save), and supersession is global across plans: an earlier plan's entry
-whose old title a later plan names reports done. Apply run 47837175470: 5 applied, 0 held, 677 done; `credentials.json`
-rekeyed 1. Dashboard run 47839433031 rebuilds `credential_reference_data.js`; until it lands `main` is red in lints(4)
-(`credential_catalog_issuer_key_test` RetiredKeys). **Pitfall:** a family check must count a title a ruled plan landed
-on as ruled; #4301 (`fixes-main`) fixes `tests/credential_family_test.py`, red in lints(6) until it merges.
-**OPEN #4299 (Sam, Dec 7, 5:59 AM PT, "all yes on 25-row"):** 25 corrections, the 59-row nosubj picks and 23 PLMB
-cross-reference rows, in a new `cross_ref_subjects` field (governance map DR-07); head 427ea4c0 fixes the test-count
-format. After merge: `exhibit-common-subjects-load.yml` `filing=dec7_2026-12-07`, `mode=preview` then `mode=on`, a
-receipt and a live SELECT. Not done: the 59 picks are not yet in `kb/reference/nosubj_subject_rulings.json`.
-**NEXT:** (1) #4301, then #4299 and its load; (2) the seven held titles stay with Sam; (3)
-`kb/reference/exhibits_production_2026-12-05/never_reflag_pairs.csv` is reference only, and nothing writes from it.
+**LIVE (#4263, #4269), the Dec 6 subject corrections (run 47723646383, 83 titles):** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S778 checkpoint)*.
+**Moved (S778):** #4295's ASE entry paragraph (plan `ase-bundle-a6-t6-l3-2026-12-07`, the `overrules` field, apply run 47837175470) and the #4299 OPEN line as S777 left it: verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S778 checkpoint)*.
+**MERGED, nothing loaded (#4304, `e27aa6f3`; Sam, Dec 7, 6:42 AM PT, *"yes, file both"*):** emergency prep (18) and sheet
+metal and plumbing (30), 48 primaries, no cross references, filing `emergency_smpl_2026-12-07`. Its load refuses until
+the dec7 receipt shows WEXP on UA Local 342; that title goes to WEXP (#4299), then PLMB (this filing), recorded as
+overwriting Sam's pick.
+**OPEN #4299 (Sam, Dec 7, 5:59 AM PT, "all yes on 25-row"; cleared by COBIx, head `7f65430a`):** 25 corrections, the
+59-row nosubj picks and 23 PLMB cross-reference rows in a new `cross_ref_subjects` field (governance map DR-07). `main`
+was merged in at `7f65430a` to clear a filing-list conflict with #4304. **Pitfall (S778):** when two cleared PRs add a
+choice to the same list, the second to merge conflicts; say so in the first one's Ready line.
+**NEXT:** (1) after #4299 merges, `exhibit-common-subjects-load.yml` `filing=dec7_2026-12-07` `mode=preview`, read it,
+then `mode=on`; receipt and one live SELECT; add the 59 picks to `kb/reference/nosubj_subject_rulings.json`; (2) then
+`filing=emergency_smpl_2026-12-07` preview (it settles the G1115, G1440, G2042 and G1346 mismatches), then on, receipt
+and live SELECT; (3) close the UA Local 342 and Iron Workers hunt rows at their Dec 9 recheck; (4) the seven held
+titles stay with Sam; `kb/reference/exhibits_production_2026-12-05/never_reflag_pairs.csv` is reference only.
 
 **The Credentials area cleanup (S766):** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/cer-procedures.md (S776 checkpoint)*.
 
