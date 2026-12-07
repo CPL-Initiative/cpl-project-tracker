@@ -76,6 +76,15 @@ PINNED = {
 }
 
 
+# A2's second course moves only once kb/migrations/2026-12-07_s777_wexp_a2_unmerge.sql has deleted the bot row that
+# merges it into CRIM M1330 (hunt row hunt-subjects-wexp-crim-m10hy-after-a2). Pinned here; while that row stands the
+# plan reports it as waiting and leaves it out of the receipt, so the nine above apply on their own. Once the row is
+# gone, a fresh dry run carries it as the tenth move.
+AFTER_A2 = {
+    "CRIM M10HY": ("Work Exp: Admin of Justice", "Santa Barbara City College AJ 290", "CRIM M1330"),
+}
+
+
 def members_of(cid, r, memberships):
     """The list-shaped member count: a catalog record's memberships, else the stand-alone itself."""
     m = memberships.get(cid)
@@ -104,15 +113,30 @@ def compute_plan(courses, singletons, memberships, curations, reservations):
         if why:
             v0_bad.append(f"{cid}: " + "; ".join(why))
         found[cid] = r
-    # Anything merged into a pinned id moves its pointer with it; the list names whole M-IDs, so none should exist.
-    into = sorted(k for k, v in curations.items() if isinstance(v, dict) and v.get("merge_into") in PINNED)
+    waiting, titles = {}, {k: v[:2] for k, v in PINNED.items()}
+    for cid, (title_wanted, local, merged_into) in sorted(AFTER_A2.items()):
+        r = courses.get(cid) or singletons.get(cid)
+        cur = curations.get(cid) or {}
+        if r is None:
+            if cid not in stamps_from:
+                v0_bad.append(f"{cid} is not in the catalog")
+            continue
+        if cur.get("merge_into"):
+            waiting[cid] = f"merged into {cur['merge_into']} until the A2 delete applies"
+            continue
+        if (r.get("common_title") or "") != title_wanted:
+            v0_bad.append(f"{cid}: title {r.get('common_title')!r} is not {title_wanted!r}")
+        found[cid] = r
+        titles[cid] = (title_wanted, local)
+    # Anything merged into a moving id moves its pointer with it; the list names whole M-IDs, so none should exist.
+    into = sorted(k for k, v in curations.items() if isinstance(v, dict) and v.get("merge_into") in found)
 
     moves = {}
     for cid, r in found.items():
         moves[cid] = {"old_id": cid, "source": "minted" if cid in courses else "singleton",
                       "title": r.get("common_title") or "", "route": TARGET, "discipline": DISCIPLINE,
                       "discipline_before": r.get("discipline"), "top_code": r.get("top_code"),
-                      "members": members_of(cid, r, memberships), "list_members": PINNED[cid][1]}
+                      "members": members_of(cid, r, memberships), "list_members": titles[cid][1]}
     real = set(courses) | set(singletons) | set(curations)
     alloc = rec.Allocator(real - set(moves), reservations)
     order = sorted(moves)
@@ -131,7 +155,7 @@ def compute_plan(courses, singletons, memberships, curations, reservations):
     new_ids = list(alias.values())
     applied = sorted(k for k in stamps_from if k in PINNED)
     validation = {
-        "V0_pinned_nine": {"pass": not v0_bad and (len(found) + len(applied)) == len(PINNED),
+        "V0_pinned_nine": {"pass": not v0_bad and (len(set(found) & set(PINNED)) + len(applied)) == len(PINNED),
                            "problems": v0_bad, "found": len(found)},
         "V0b_nothing_merged_into_them": {"pass": not into, "pointers": into},
         "P0_not_applied": {"pass": not applied, "applied": applied},
@@ -142,7 +166,7 @@ def compute_plan(courses, singletons, memberships, curations, reservations):
                                            for v in moves.values() if v.get("new_id"))},
     }
     return {"scopes": [SCOPE], "moves": moves, "alias": alias, "validation": validation,
-            "gapfilled": alloc.gapfilled}
+            "gapfilled": alloc.gapfilled, "waiting_on_a2": waiting}
 
 
 def fresh_read_sql(plan):
@@ -179,6 +203,12 @@ def render_report(plan, today, receipt):
     if reused:
         L += ["", f"**{len(reused)} new ids take a slot an earlier re-mint vacated**: "
               + ", ".join(reused) + ". The chain resolves a stored id through the maps of its own era."]
+    wait = plan.get("waiting_on_a2") or {}
+    if wait:
+        L += ["", "## Pinned, waiting on the A2 delete", "",
+              "These move with a fresh dry run once kb/migrations/2026-12-07_s777_wexp_a2_unmerge.sql has applied "
+              "(hunt row hunt-subjects-wexp-crim-m10hy-after-a2):", ""]
+        L += [f"- {k}: {v}" for k, v in sorted(wait.items())]
     L += ["", "## After the review: the apply, in one cron window", "",
           f"1. Run `{os.path.relpath(os.path.join(os.path.dirname(receipt), 'fresh_read.sql'), '.')}` (one SELECT, "
           "one JSON value) and save it as live.json.",

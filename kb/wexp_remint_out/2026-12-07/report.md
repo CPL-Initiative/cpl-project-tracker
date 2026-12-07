@@ -24,6 +24,12 @@ The ruling: Sam, Dec 7 2026, 5:52 AM PT, Subjects' chat ("as recommended, with t
 | REAL M10DS | WEXP M10DS | kept number | Work Exper/Real Estate | Real Estate | 1 | Cerritos College RE 172 |
 | THTR M10RN | WEXP M10RN | kept number | Work Exp in Theatre Arts | Drama/Theater Arts | 1 | Sacramento City College TA 498 |
 
+## Pinned, waiting on the A2 delete
+
+These move with a fresh dry run once kb/migrations/2026-12-07_s777_wexp_a2_unmerge.sql has applied (hunt row hunt-subjects-wexp-crim-m10hy-after-a2):
+
+- CRIM M10HY: merged into CRIM M1330 until the A2 delete applies
+
 ## After the review: the apply, in one cron window
 
 1. Run `kb/wexp_remint_out/2026-12-07/fresh_read.sql` (one SELECT, one JSON value) and save it as live.json.

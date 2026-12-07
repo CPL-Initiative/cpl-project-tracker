@@ -155,5 +155,8 @@
     }
   },
   "gapfilled": [],
+  "waiting_on_a2": {
+    "CRIM M10HY": "merged into CRIM M1330 until the A2 delete applies"
+  },
   "reused_retired_ids": []
 }

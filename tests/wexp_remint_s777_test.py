@@ -107,6 +107,23 @@ check("(5) HORT M10KU and the Feather River pointers are untouched",
 check("(5) the overlay holds no person's row on the four ids",
       all(str((U.get(k) or {}).get("reviewed_by", "@bot")).endswith("@bot") for k in
           ("WEXP M10CZ", "HORT M1106", "CRIM M10HY", "CRIM M1330")))
+check("(3) CRIM M10HY is pinned and waits on the A2 delete, out of the receipt",
+      "CRIM M10HY" in W.AFTER_A2 and "CRIM M10HY" in plan["waiting_on_a2"] and "CRIM M10HY" not in frozen,
+      plan.get("waiting_on_a2"))
+
+# (6) the two deferrals each have a hunt row with an owner and a recheck date
+seeds = json.load(open(os.path.join(ROOT, "kb", "reference", "area_hunt_seeds.json"), encoding="utf-8"))
+rows = {r["id"]: r for r in seeds["rows"]}
+cr = rows.get("hunt-subjects-wexp-crim-m10hy-after-a2") or {}
+check("(6) the CRIM M10HY row: Subjects, a placeholder recheck that moves with the A2 apply, the migration named",
+      cr.get("area") == "subjects" and cr.get("owner", "").startswith("Subjects") and cr.get("recheck_on")
+      and "moves" in cr.get("recheck_note", "") and "2026-12-07_s777_wexp_a2_unmerge.sql" in cr.get("reason", ""), cr)
+a3 = rows.get("hunt-subjects-wexp-a3-mint") or {}
+check("(6) the A3 row: owner Sky, a recheck date, route (a) course moves then a pile-mint run, FSE 297 to MORT",
+      a3.get("owner") == "Sky" and a3.get("recheck_on") and "CRS:<college>|<code>|<number>" in a3.get("reason", "")
+      and "pile-mint run" in a3.get("reason", "") and "FSE 297" in a3.get("reason", "") and a3["frees"]["n"] == 50, a3)
+check("(6) the totals count the rows", seeds["totals"]["rows"] == len(seeds["rows"]))
+
 apply_ptr = open(os.path.join(ROOT, "kb", "migrations", ".apply"), encoding="utf-8").read()
 check("(5) .apply does not point at it (the conductor dispatches after the merge)", "s777_wexp" not in apply_ptr)
 
