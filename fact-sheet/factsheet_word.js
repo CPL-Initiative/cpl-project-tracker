@@ -108,6 +108,15 @@
       'table.data th,table.data td{border:0.5pt solid #c9c6bd;padding:4pt 6pt;text-align:left;vertical-align:top;}' +
       'table.data thead th{background:#002F6D;color:#ffffff;}' +
       'table.data td.num,table.data th.num{text-align:right;}' +
+      // Student-first tables (.fs-dash): centered figures + headers, left first column and .txt columns.
+      'table.fs-dash th,table.fs-dash td{text-align:center;vertical-align:middle;}' +
+      'table.fs-dash thead th{text-align:center;} table.fs-dash td.txt,table.fs-dash tbody th{text-align:left;}' +
+      'table.fs-dash tbody th{font-weight:normal;} table.fs-dash tr.total th{font-weight:bold;}' +
+      'table.fs-dash th.sub{padding-left:14pt;}' +
+      'caption.sr-only{display:none;mso-hide:all;}' +
+      '.chg{white-space:nowrap;} .chg.up{color:#095A26;font-weight:bold;} .chg.down{color:#9C1219;font-weight:bold;}' +
+      '.fs-sort-arrow[hidden]{display:none;} .fs-sort-arrow[data-dir=down]::after{content:" \↓";} .fs-sort-arrow[data-dir=up]::after{content:" \↑";}' +
+      '.fs-na{font-size:9pt;color:#5C5C55;} p.fs-src,p.fs-note,p.fs-fn{font-size:9pt;color:#5C5C55;margin:2pt 0 6pt;}' +
       'table.data tr.total td,table.data tr.total th{font-weight:bold;background:#ECE9E2;}' +
       '.sw-tbl-list{font-size:8.5pt;color:#5C5C55;} .sw-tbl-list ul{margin:0;padding-left:14pt;}' +
       '.sw-rec-list{margin:2pt 0 4pt 12pt;font-size:8.5pt;color:#5C5C55;}' +
@@ -137,6 +146,9 @@
     // Strip chrome / non-content.
     strip(clone, '.no-print, #contents, script, style');
     strip(clone, '.fs-del, .fs-add, .fs-add-img, .fs-imgbar, .fs-dock, #btn-curate, #live-chip, .mh-tools');
+    strip(clone, 'caption.sr-only');
+    strip(clone, '.fs-spark');            // daily trend lines: Word does not draw SVG cleanly
+            // screen-reader table captions: visible text in Word, and each table already has its heading
     strip(clone, '.sw-rec-tg');                 // the rec-wedge toggle buttons (lists stay, shown)
     strip(clone, '.fs-ov-hidden');              // reviewer-hidden boxes / sections don't belong in the doc
     strip(clone, '.fs-withheld');               // source-level withheld sections (the .fs-withheld utility)
@@ -159,6 +171,15 @@
     for (var h = 0; h < hid.length; h++) hid[h].removeAttribute('hidden');
     var dets = clone.querySelectorAll('details');
     for (var d = 0; d < dets.length; d++) dets[d].setAttribute('open', '');
+
+    // Flatten sort header buttons to plain text (plus the active-direction arrow)
+    // so Word does not render a form control in the header.
+    var sbtns = clone.querySelectorAll('button.fs-sort');
+    for (var sb = 0; sb < sbtns.length; sb++) {
+      var b = sbtns[sb], th = b.parentNode;
+      while (b.firstChild) th.insertBefore(b.firstChild, b);
+      if (b.parentNode) b.parentNode.removeChild(b);
+    }
 
     // Statewide pseudo-table → real table (after un-hiding its lists).
     swGridToTable(clone);

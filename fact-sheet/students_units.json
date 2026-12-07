@@ -1,0 +1,1195 @@
+{
+ "as_of": "2026-12-07",
+ "sources": [
+  "View_CreditDistributionByCollege_APIDataset",
+  "View_StudentAggregatedValues_APIDataset",
+  "MAP dashboard feed (students)"
+ ],
+ "note": "Aggregate counts only. Students by college are MAP's own dashboard feed (equal to the distinct students in View_StudentAggregatedValues_APIDataset at 111 of 116 colleges; the other 5 have 0 in both). Units are View_CreditDistributionByCollege_APIDataset, which equals the feed. No map_student_credit sums. No student count from 1 to 9 is in this file: a college with 1 to 9 students carries no counts (null), and a First added since Aug 8 count from 1 to 9 is null with its applied units, flagged new_students_under_10. Last activity is the most recent Uploaded Date in View_StudentAggregatedValues_APIDataset, excluding test and potential-student records. First added since Aug 8 is every student (potential students included, the same people as the Students column) whose Uploaded Date is on or after 2026-08-08, and those students current applied units (a gross inflow, not the net snapshot change).",
+ "colleges": [
+  {
+   "name": "San Diego City College",
+   "students": 6787,
+   "applied": 15634.0,
+   "transcribed": 9245.0,
+   "last_activity": "2026-12-01",
+   "new_students": 168,
+   "new_applied": 660.0
+  },
+  {
+   "name": "San Diego Mesa College",
+   "students": 5934,
+   "applied": 16289.5,
+   "transcribed": 9547.5,
+   "last_activity": "2026-12-01",
+   "new_students": 150,
+   "new_applied": 598.0
+  },
+  {
+   "name": "Chaffey College",
+   "students": 3766,
+   "applied": 21094.5,
+   "transcribed": 2399.0,
+   "last_activity": "2026-12-02",
+   "new_students": 245,
+   "new_applied": 2929.5
+  },
+  {
+   "name": "San Diego Miramar College",
+   "students": 3654,
+   "applied": 13292.7,
+   "transcribed": 6294.700000000001,
+   "last_activity": "2026-12-01",
+   "new_students": 151,
+   "new_applied": 603.0
+  },
+  {
+   "name": "Merced College",
+   "students": 3352,
+   "applied": 10061.0,
+   "transcribed": 9856.0,
+   "last_activity": "2026-10-16",
+   "new_students": null,
+   "new_applied": null,
+   "new_students_under_10": true
+  },
+  {
+   "name": "City College of San Francisco",
+   "students": 2912,
+   "applied": 14168.5,
+   "transcribed": 249.0,
+   "last_activity": "2026-12-04",
+   "new_students": 723,
+   "new_applied": 4535.0
+  },
+  {
+   "name": "Los Angeles Pierce College",
+   "students": 2685,
+   "applied": 37691.0,
+   "transcribed": 1190.0,
+   "last_activity": "2026-12-04",
+   "new_students": 2356,
+   "new_applied": 36449.0
+  },
+  {
+   "name": "Moreno Valley College",
+   "students": 2645,
+   "applied": 13919.5,
+   "transcribed": 13178.0,
+   "last_activity": "2026-12-06",
+   "new_students": 221,
+   "new_applied": 1768.5
+  },
+  {
+   "name": "Cabrillo College",
+   "students": 2079,
+   "applied": 9871.25,
+   "transcribed": 7119.5,
+   "last_activity": "2026-12-03",
+   "new_students": 1866,
+   "new_applied": 8594.0
+  },
+  {
+   "name": "Coastline Community College",
+   "students": 1088,
+   "applied": 3708.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-10-26",
+   "new_students": 192,
+   "new_applied": 428.0
+  },
+  {
+   "name": "Southwestern College",
+   "students": 1018,
+   "applied": 3420.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-11-10",
+   "new_students": 251,
+   "new_applied": 646.0
+  },
+  {
+   "name": "De Anza College",
+   "students": 1010,
+   "applied": 5079.5,
+   "transcribed": 58.5,
+   "last_activity": "2026-11-04",
+   "new_students": 30,
+   "new_applied": 144.5
+  },
+  {
+   "name": "Santiago Canyon College",
+   "students": 949,
+   "applied": 17818.5,
+   "transcribed": 3395.0,
+   "last_activity": "2026-10-29",
+   "new_students": 535,
+   "new_applied": 5230.5
+  },
+  {
+   "name": "Riverside City College",
+   "students": 946,
+   "applied": 4582.0,
+   "transcribed": 4582.0,
+   "last_activity": "2026-12-02",
+   "new_students": 117,
+   "new_applied": 611.0
+  },
+  {
+   "name": "Norco College",
+   "students": 930,
+   "applied": 8192.5,
+   "transcribed": 3992.0,
+   "last_activity": "2026-12-01",
+   "new_students": 182,
+   "new_applied": 1923.0
+  },
+  {
+   "name": "Grossmont College",
+   "students": 895,
+   "applied": 0.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-11-16",
+   "new_students": 895,
+   "new_applied": 0.0
+  },
+  {
+   "name": "Long Beach City College",
+   "students": 895,
+   "applied": 6180.5,
+   "transcribed": 0.0,
+   "last_activity": "2026-11-20",
+   "new_students": 298,
+   "new_applied": 2092.5
+  },
+  {
+   "name": "West Los Angeles College",
+   "students": 813,
+   "applied": 9185.0,
+   "transcribed": 7810.0,
+   "last_activity": "2026-12-01",
+   "new_students": 54,
+   "new_applied": 629.5
+  },
+  {
+   "name": "Fresno City College",
+   "students": 808,
+   "applied": 3022.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-11-13",
+   "new_students": 244,
+   "new_applied": 1452.0
+  },
+  {
+   "name": "Mt. San Antonio College",
+   "students": 734,
+   "applied": 2932.0,
+   "transcribed": 0.0,
+   "last_activity": "2025-10-20",
+   "new_students": 0,
+   "new_applied": 0.0
+  },
+  {
+   "name": "Bakersfield College",
+   "students": 670,
+   "applied": 9141.0,
+   "transcribed": 1358.5,
+   "last_activity": "2026-12-03",
+   "new_students": 84,
+   "new_applied": 827.5
+  },
+  {
+   "name": "Santa Ana College",
+   "students": 648,
+   "applied": 2521.5,
+   "transcribed": 370.2,
+   "last_activity": "2026-12-03",
+   "new_students": 166,
+   "new_applied": 448.0
+  },
+  {
+   "name": "Cypress College",
+   "students": 642,
+   "applied": 2323.5,
+   "transcribed": 131.0,
+   "last_activity": "2026-11-03",
+   "new_students": null,
+   "new_applied": null,
+   "new_students_under_10": true
+  },
+  {
+   "name": "Fullerton College",
+   "students": 568,
+   "applied": 1111.0,
+   "transcribed": 7.0,
+   "last_activity": "2026-04-20",
+   "new_students": null,
+   "new_applied": null,
+   "new_students_under_10": true
+  },
+  {
+   "name": "Mt. San Jacinto College",
+   "students": 546,
+   "applied": 2103.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-09-28",
+   "new_students": null,
+   "new_applied": null,
+   "new_students_under_10": true
+  },
+  {
+   "name": "East Los Angeles College",
+   "students": 542,
+   "applied": 1593.0,
+   "transcribed": 84.0,
+   "last_activity": "2026-12-04",
+   "new_students": 357,
+   "new_applied": 1044.0
+  },
+  {
+   "name": "College of the Canyons",
+   "students": 541,
+   "applied": 1634.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-12-04",
+   "new_students": 33,
+   "new_applied": 93.0
+  },
+  {
+   "name": "College of the Desert",
+   "students": 492,
+   "applied": 2870.5,
+   "transcribed": 906.5,
+   "last_activity": "2026-12-01",
+   "new_students": 85,
+   "new_applied": 591.0
+  },
+  {
+   "name": "San Joaquin Delta College",
+   "students": 486,
+   "applied": 1452.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-12-03",
+   "new_students": 18,
+   "new_applied": 54.0
+  },
+  {
+   "name": "Los Angeles Trade Technical College",
+   "students": 481,
+   "applied": 1404.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-11-10",
+   "new_students": 423,
+   "new_applied": 1239.0
+  },
+  {
+   "name": "El Camino College",
+   "students": 462,
+   "applied": 4149.0,
+   "transcribed": 9.0,
+   "last_activity": "2026-03-30",
+   "new_students": 0,
+   "new_applied": 0.0
+  },
+  {
+   "name": "Modesto Junior College",
+   "students": 452,
+   "applied": 2735.0,
+   "transcribed": 1723.5,
+   "last_activity": "2026-12-04",
+   "new_students": 77,
+   "new_applied": 489.0
+  },
+  {
+   "name": "Santa Rosa Junior College",
+   "students": 450,
+   "applied": 1800.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-12-03",
+   "new_students": 11,
+   "new_applied": 44.0
+  },
+  {
+   "name": "Saddleback College",
+   "students": 434,
+   "applied": 2532.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-11-12",
+   "new_students": 376,
+   "new_applied": 2190.0
+  },
+  {
+   "name": "San Bernardino Valley College",
+   "students": 383,
+   "applied": 2727.0,
+   "transcribed": 748.0,
+   "last_activity": "2026-12-04",
+   "new_students": 20,
+   "new_applied": 104.0
+  },
+  {
+   "name": "Los Angeles Valley College",
+   "students": 366,
+   "applied": 1820.0,
+   "transcribed": 945.0,
+   "last_activity": "2026-08-25",
+   "new_students": null,
+   "new_applied": null,
+   "new_students_under_10": true
+  },
+  {
+   "name": "Victor Valley College",
+   "students": 350,
+   "applied": 1044.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-11-23",
+   "new_students": 14,
+   "new_applied": 39.0
+  },
+  {
+   "name": "Lemoore College",
+   "students": 330,
+   "applied": 1101.0,
+   "transcribed": 192.0,
+   "last_activity": "2026-12-02",
+   "new_students": 27,
+   "new_applied": 66.0
+  },
+  {
+   "name": "Sierra College",
+   "students": 330,
+   "applied": 1650.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-10-27",
+   "new_students": null,
+   "new_applied": null,
+   "new_students_under_10": true
+  },
+  {
+   "name": "Napa Valley College",
+   "students": 304,
+   "applied": 1229.5,
+   "transcribed": 1170.5,
+   "last_activity": "2026-12-03",
+   "new_students": 256,
+   "new_applied": 1187.5
+  },
+  {
+   "name": "Irvine Valley College",
+   "students": 298,
+   "applied": 2025.5,
+   "transcribed": 1389.5,
+   "last_activity": "2026-11-20",
+   "new_students": 189,
+   "new_applied": 1704.5
+  },
+  {
+   "name": "Cuesta College",
+   "students": 290,
+   "applied": 127.5,
+   "transcribed": 58.5,
+   "last_activity": "2026-11-30",
+   "new_students": 29,
+   "new_applied": 58.5
+  },
+  {
+   "name": "Antelope Valley College",
+   "students": 285,
+   "applied": 1151.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-11-12",
+   "new_students": null,
+   "new_applied": null,
+   "new_students_under_10": true
+  },
+  {
+   "name": "Los Medanos College",
+   "students": 285,
+   "applied": 99.0,
+   "transcribed": 9.0,
+   "last_activity": "2026-12-04",
+   "new_students": 68,
+   "new_applied": 8.0
+  },
+  {
+   "name": "Los Angeles City College",
+   "students": 260,
+   "applied": 0.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-11-23",
+   "new_students": 111,
+   "new_applied": 0.0
+  },
+  {
+   "name": "Moorpark College",
+   "students": 242,
+   "applied": 14.0,
+   "transcribed": 4.0,
+   "last_activity": "2026-10-26",
+   "new_students": 15,
+   "new_applied": 0.0
+  },
+  {
+   "name": "Glendale Community College",
+   "students": 233,
+   "applied": 1455.5,
+   "transcribed": 0.0,
+   "last_activity": "2026-12-01",
+   "new_students": 11,
+   "new_applied": 66.0
+  },
+  {
+   "name": "Citrus College",
+   "students": 220,
+   "applied": 856.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-09-08",
+   "new_students": null,
+   "new_applied": null,
+   "new_students_under_10": true
+  },
+  {
+   "name": "Los Angeles Harbor College",
+   "students": 209,
+   "applied": 615.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-10-28",
+   "new_students": 96,
+   "new_applied": 285.0
+  },
+  {
+   "name": "Ventura College",
+   "students": 207,
+   "applied": 1056.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-12-03",
+   "new_students": 34,
+   "new_applied": 176.0
+  },
+  {
+   "name": "Clovis Community College",
+   "students": 201,
+   "applied": 1201.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-11-20",
+   "new_students": 12,
+   "new_applied": 72.0
+  },
+  {
+   "name": "Cerro Coso Community College",
+   "students": 196,
+   "applied": 1120.0,
+   "transcribed": 106.0,
+   "last_activity": "2026-12-01",
+   "new_students": 30,
+   "new_applied": 226.0
+  },
+  {
+   "name": "Shasta College",
+   "students": 196,
+   "applied": 1179.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-12-04",
+   "new_students": 14,
+   "new_applied": 84.0
+  },
+  {
+   "name": "Diablo Valley College",
+   "students": 186,
+   "applied": 567.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-09-17",
+   "new_students": 15,
+   "new_applied": 45.0
+  },
+  {
+   "name": "College of San Mateo",
+   "students": 182,
+   "applied": 546.0,
+   "transcribed": 0.0,
+   "last_activity": "2025-08-18",
+   "new_students": 0,
+   "new_applied": 0.0
+  },
+  {
+   "name": "Los Angeles Mission College",
+   "students": 182,
+   "applied": 955.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-10-22",
+   "new_students": 28,
+   "new_applied": 15.0
+  },
+  {
+   "name": "Golden West College",
+   "students": 177,
+   "applied": 980.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-12-02",
+   "new_students": 81,
+   "new_applied": 404.0
+  },
+  {
+   "name": "Mission College",
+   "students": 177,
+   "applied": 1581.0,
+   "transcribed": 12.0,
+   "last_activity": "2026-12-03",
+   "new_students": 34,
+   "new_applied": 304.0
+  },
+  {
+   "name": "Cerritos College",
+   "students": 176,
+   "applied": 637.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-11-25",
+   "new_students": null,
+   "new_applied": null,
+   "new_students_under_10": true
+  },
+  {
+   "name": "College of the Sequoias",
+   "students": 174,
+   "applied": 870.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-03-25",
+   "new_students": 0,
+   "new_applied": 0.0
+  },
+  {
+   "name": "Oxnard College",
+   "students": 169,
+   "applied": 672.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-12-03",
+   "new_students": 13,
+   "new_applied": 52.0
+  },
+  {
+   "name": "Barstow Community College",
+   "students": 155,
+   "applied": 2093.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-10-26",
+   "new_students": 16,
+   "new_applied": 199.0
+  },
+  {
+   "name": "Chabot College",
+   "students": 155,
+   "applied": 15.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-12-04",
+   "new_students": 141,
+   "new_applied": 15.0
+  },
+  {
+   "name": "Cuyamaca College",
+   "students": 153,
+   "applied": 0.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-12-01",
+   "new_students": 60,
+   "new_applied": 0.0
+  },
+  {
+   "name": "Pasadena City College",
+   "students": 147,
+   "applied": 298.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-10-30",
+   "new_students": 14,
+   "new_applied": 28.0
+  },
+  {
+   "name": "Allan Hancock College",
+   "students": 145,
+   "applied": 580.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-10-28",
+   "new_students": null,
+   "new_applied": null,
+   "new_students_under_10": true
+  },
+  {
+   "name": "Evergreen Valley College",
+   "students": 145,
+   "applied": 963.5,
+   "transcribed": 0.0,
+   "last_activity": "2026-10-30",
+   "new_students": 32,
+   "new_applied": 306.0
+  },
+  {
+   "name": "Lassen College",
+   "students": 140,
+   "applied": 420.0,
+   "transcribed": 0.0,
+   "last_activity": "2025-10-20",
+   "new_students": 0,
+   "new_applied": 0.0
+  },
+  {
+   "name": "Reedley College",
+   "students": 140,
+   "applied": 568.5,
+   "transcribed": 0.0,
+   "last_activity": "2026-11-18",
+   "new_students": 13,
+   "new_applied": 38.0
+  },
+  {
+   "name": "Ohlone College",
+   "students": 138,
+   "applied": 0.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-12-01",
+   "new_students": null,
+   "new_applied": null,
+   "new_students_under_10": true
+  },
+  {
+   "name": "Las Positas College",
+   "students": 137,
+   "applied": 807.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-12-01",
+   "new_students": 114,
+   "new_applied": 671.0
+  },
+  {
+   "name": "Monterey Peninsula College",
+   "students": 136,
+   "applied": 4.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-03-09",
+   "new_students": 0,
+   "new_applied": 0.0
+  },
+  {
+   "name": "Solano Community College",
+   "students": 136,
+   "applied": 948.0,
+   "transcribed": 12.0,
+   "last_activity": "2026-10-30",
+   "new_students": 14,
+   "new_applied": 106.0
+  },
+  {
+   "name": "Rio Hondo College",
+   "students": 134,
+   "applied": 786.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-11-19",
+   "new_students": 134,
+   "new_applied": 786.0
+  },
+  {
+   "name": "San Jose City College",
+   "students": 131,
+   "applied": 660.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-11-16",
+   "new_students": 18,
+   "new_applied": 66.0
+  },
+  {
+   "name": "Sacramento City College",
+   "students": 128,
+   "applied": 0.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-12-03",
+   "new_students": 33,
+   "new_applied": 0.0
+  },
+  {
+   "name": "Butte College",
+   "students": 123,
+   "applied": 0.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-10-21",
+   "new_students": 113,
+   "new_applied": 0.0
+  },
+  {
+   "name": "Hartnell College",
+   "students": 111,
+   "applied": 332.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-11-18",
+   "new_students": 75,
+   "new_applied": 227.0
+  },
+  {
+   "name": "Skyline College",
+   "students": 105,
+   "applied": 315.0,
+   "transcribed": 0.0,
+   "last_activity": "2025-08-18",
+   "new_students": 0,
+   "new_applied": 0.0
+  },
+  {
+   "name": "College of the Redwoods",
+   "students": 93,
+   "applied": 267.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-11-20",
+   "new_students": 60,
+   "new_applied": 168.0
+  },
+  {
+   "name": "Santa Barbara City College",
+   "students": 89,
+   "applied": 0.0,
+   "transcribed": 0.0,
+   "last_activity": "2025-05-16",
+   "new_students": 0,
+   "new_applied": 0.0
+  },
+  {
+   "name": "Porterville College",
+   "students": 87,
+   "applied": 435.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-11-12",
+   "new_students": 64,
+   "new_applied": 320.0
+  },
+  {
+   "name": "Copper Mountain College",
+   "students": 85,
+   "applied": 303.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-11-25",
+   "new_students": null,
+   "new_applied": null,
+   "new_students_under_10": true
+  },
+  {
+   "name": "Laney College",
+   "students": 84,
+   "applied": 492.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-11-04",
+   "new_students": 33,
+   "new_applied": 198.0
+  },
+  {
+   "name": "Coalinga College",
+   "students": 79,
+   "applied": 438.0,
+   "transcribed": 320.0,
+   "last_activity": "2026-12-03",
+   "new_students": 77,
+   "new_applied": 432.0
+  },
+  {
+   "name": "Foothill College",
+   "students": 76,
+   "applied": 304.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-10-27",
+   "new_students": null,
+   "new_applied": null,
+   "new_students_under_10": true
+  },
+  {
+   "name": "West Valley College",
+   "students": 75,
+   "applied": 444.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-11-16",
+   "new_students": 20,
+   "new_applied": 114.0
+  },
+  {
+   "name": "Merritt College",
+   "students": 67,
+   "applied": 586.0,
+   "transcribed": 6.0,
+   "last_activity": "2026-10-14",
+   "new_students": 52,
+   "new_applied": 490.0
+  },
+  {
+   "name": "Gavilan College",
+   "students": 61,
+   "applied": 0.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-12-03",
+   "new_students": 32,
+   "new_applied": 0.0
+  },
+  {
+   "name": "American River College",
+   "students": 57,
+   "applied": 171.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-12-04",
+   "new_students": 52,
+   "new_applied": 156.0
+  },
+  {
+   "name": "Yuba College",
+   "students": 55,
+   "applied": 0.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-12-04",
+   "new_students": 55,
+   "new_applied": 0.0
+  },
+  {
+   "name": "Madera College",
+   "students": 53,
+   "applied": 216.0,
+   "transcribed": 4.0,
+   "last_activity": "2026-12-01",
+   "new_students": 11,
+   "new_applied": 65.0
+  },
+  {
+   "name": "Berkeley City College",
+   "students": 52,
+   "applied": 312.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-10-07",
+   "new_students": 35,
+   "new_applied": 210.0
+  },
+  {
+   "name": "Columbia College",
+   "students": 41,
+   "applied": 312.5,
+   "transcribed": 0.0,
+   "last_activity": "2026-12-04",
+   "new_students": 23,
+   "new_applied": 161.5
+  },
+  {
+   "name": "Compton College",
+   "students": 35,
+   "applied": 173.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-12-04",
+   "new_students": 14,
+   "new_applied": 42.0
+  },
+  {
+   "name": "Cañada College",
+   "students": 30,
+   "applied": 90.0,
+   "transcribed": 0.0,
+   "last_activity": "2025-08-18",
+   "new_students": 0,
+   "new_applied": 0.0
+  },
+  {
+   "name": "College of Alameda",
+   "students": 30,
+   "applied": 180.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-10-15",
+   "new_students": 16,
+   "new_applied": 96.0
+  },
+  {
+   "name": "Palo Verde College",
+   "students": 29,
+   "applied": 449.25,
+   "transcribed": 422.25,
+   "last_activity": "2026-11-06",
+   "new_students": 12,
+   "new_applied": 270.5
+  },
+  {
+   "name": "Crafton Hills College",
+   "students": 26,
+   "applied": 182.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-11-11",
+   "new_students": null,
+   "new_applied": null,
+   "new_students_under_10": true
+  },
+  {
+   "name": "College of the Siskiyous",
+   "students": 19,
+   "applied": 0.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-10-22",
+   "new_students": 19,
+   "new_applied": 0.0
+  },
+  {
+   "name": "Contra Costa College",
+   "students": 18,
+   "applied": 5.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-12-04",
+   "new_students": 16,
+   "new_applied": 0.0
+  },
+  {
+   "name": "Orange Coast College",
+   "students": 14,
+   "applied": 0.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-11-17",
+   "new_students": 13,
+   "new_applied": 0.0
+  },
+  {
+   "name": "Feather River College",
+   "students": 12,
+   "applied": 0.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-11-20",
+   "new_students": null,
+   "new_applied": null,
+   "new_students_under_10": true
+  },
+  {
+   "name": "Taft College",
+   "students": 12,
+   "applied": 0.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-08-13",
+   "new_students": null,
+   "new_applied": null,
+   "new_students_under_10": true
+  },
+  {
+   "name": "Woodland Community College",
+   "students": 10,
+   "applied": 22.0,
+   "transcribed": 0.0,
+   "last_activity": "2026-11-05",
+   "new_students": null,
+   "new_applied": null,
+   "new_students_under_10": true
+  },
+  {
+   "name": "Mendocino College",
+   "students": null,
+   "applied": null,
+   "transcribed": null,
+   "last_activity": null,
+   "new_students": null,
+   "new_applied": null
+  },
+  {
+   "name": "Santa Monica College",
+   "students": null,
+   "applied": null,
+   "transcribed": null,
+   "last_activity": null,
+   "new_students": null,
+   "new_applied": null
+  },
+  {
+   "name": "MiraCosta College",
+   "students": null,
+   "applied": null,
+   "transcribed": null,
+   "last_activity": null,
+   "new_students": null,
+   "new_applied": null
+  },
+  {
+   "name": "Imperial Valley College",
+   "students": null,
+   "applied": null,
+   "transcribed": null,
+   "last_activity": null,
+   "new_students": null,
+   "new_applied": null
+  },
+  {
+   "name": "College of Marin",
+   "students": null,
+   "applied": null,
+   "transcribed": null,
+   "last_activity": null,
+   "new_students": null,
+   "new_applied": null
+  },
+  {
+   "name": "Los Angeles Southwest College",
+   "students": null,
+   "applied": null,
+   "transcribed": null,
+   "last_activity": null,
+   "new_students": null,
+   "new_applied": null
+  },
+  {
+   "name": "California State University Los Angeles",
+   "students": 0,
+   "applied": 0.0,
+   "transcribed": 0.0,
+   "last_activity": null,
+   "new_students": 0,
+   "new_applied": 0.0
+  },
+  {
+   "name": "Cosumnes River College",
+   "students": 0,
+   "applied": 0.0,
+   "transcribed": 0.0,
+   "last_activity": null,
+   "new_students": 0,
+   "new_applied": 0.0
+  },
+  {
+   "name": "Folsom Lake College",
+   "students": 0,
+   "applied": 0.0,
+   "transcribed": 0.0,
+   "last_activity": null,
+   "new_students": 0,
+   "new_applied": 0.0
+  },
+  {
+   "name": "Lake Tahoe Community College",
+   "students": 0,
+   "applied": 0.0,
+   "transcribed": 0.0,
+   "last_activity": null,
+   "new_students": 0,
+   "new_applied": 0.0
+  },
+  {
+   "name": "Palomar College",
+   "students": 0,
+   "applied": 0.0,
+   "transcribed": 0.0,
+   "last_activity": null,
+   "new_students": 0,
+   "new_applied": 0.0
+  }
+ ],
+ "by_type": [
+  {
+   "name": "Military",
+   "students": 32979,
+   "applied": 150514.5,
+   "transcribed": 16218.5
+  },
+  {
+   "name": "Credit By Exam",
+   "students": 17253,
+   "applied": 38930.5,
+   "transcribed": 36972.5
+  },
+  {
+   "name": "Standardized Assessment",
+   "students": 7972,
+   "applied": 66362.0,
+   "transcribed": 13793.0
+  },
+  {
+   "name": "Industry Certification",
+   "students": 1665,
+   "applied": 19005.25,
+   "transcribed": 15863.2
+  },
+  {
+   "name": "Not recorded",
+   "students": 690,
+   "applied": 54.0,
+   "transcribed": 3.0
+  },
+  {
+   "name": "Portfolio Review",
+   "students": 603,
+   "applied": 14479.0,
+   "transcribed": 1548.0
+  },
+  {
+   "name": "More than one type",
+   "students": 429,
+   "applied": 5702.95,
+   "transcribed": 4533.45
+  },
+  {
+   "name": "Other",
+   "students": 104,
+   "applied": 45.0,
+   "transcribed": 10.0
+  }
+ ],
+ "by_mode": [
+  {
+   "name": "Military training (M)",
+   "students": 32953,
+   "applied": 150411.0,
+   "transcribed": 16191.0
+  },
+  {
+   "name": "High school coursework (H)",
+   "students": 14071,
+   "applied": 31484.5,
+   "transcribed": 30020.5
+  },
+  {
+   "name": "Self-study, exam preparation, other (S)",
+   "students": 9301,
+   "applied": 54825.05,
+   "transcribed": 16573.05
+  },
+  {
+   "name": "More than one mode",
+   "students": 1553,
+   "applied": 22264.65,
+   "transcribed": 5821.85
+  },
+  {
+   "name": "Noncredit, community education, and contract education coursework (N)",
+   "students": 1221,
+   "applied": 4131.0,
+   "transcribed": 4054.5
+  },
+  {
+   "name": "Industry training (I)",
+   "students": 988,
+   "applied": 11871.0,
+   "transcribed": 10142.75
+  },
+  {
+   "name": "Apprenticeships, internships, work-based learning, industry-based experiential learning (A)",
+   "students": 865,
+   "applied": 18657.0,
+   "transcribed": 4888.0
+  },
+  {
+   "name": "Not recorded",
+   "students": 461,
+   "applied": 274.5,
+   "transcribed": 92.5
+  },
+  {
+   "name": "State and federal government training, professional development (G)",
+   "students": 157,
+   "applied": 1000.5,
+   "transcribed": 1000.5
+  },
+  {
+   "name": "Other (O)",
+   "students": 112,
+   "applied": 116.5,
+   "transcribed": 109.0
+  },
+  {
+   "name": "Proprietary or non-accredited learning (P)",
+   "students": 13,
+   "applied": 57.5,
+   "transcribed": 48.0
+  }
+ ],
+ "all": {
+  "students": 61695,
+  "applied": 295093.2,
+  "transcribed": 88941.65
+ }
+}

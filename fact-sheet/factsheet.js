@@ -94,6 +94,11 @@
         if (sk && bds[j].value != null && bds[j].value !== '') values[key + '.' + sk] = String(bds[j].value);
       }
     }
+    // Headline units are MAP's own feed as whole numbers (the card text shows "295k"):
+    // Applied units (the feed's Units) and Transcribed units, rounded. Never a student-level sum.
+    var raw = (data && data.raw) || {};
+    if (isFinite(raw.Units) && raw.Units > 0) values['eligible.total'] = Math.round(raw.Units).toLocaleString('en-US');
+    if (isFinite(raw.TranscribedUnits) && raw.TranscribedUnits > 0) values['transcribed.total'] = Math.round(raw.TranscribedUnits).toLocaleString('en-US');
     return values;
   }
 
