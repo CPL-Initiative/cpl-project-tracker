@@ -1,0 +1,20 @@
+{
+ "_what": "Receipt for kb/migrations/2026-12-07_s777_wexp_a2_unmerge.sql (S777): WEXP cleanup A2, two automerge-titlelane-v1@bot merge_into rows deleted so CCSF R F 98 and Santa Barbara AJ 290 leave HORT M1106 and CRIM M1330 (Sam, Dec 7 2026, 5:52 AM PT, Subjects' chat).",
+ "migration": "kb/migrations/2026-12-07_s777_wexp_a2_unmerge.sql",
+ "rollback": "kb/migrations/2026-12-07_s777_wexp_a2_unmerge_rollback.sql",
+ "apply_name": "s777_wexp_a2_unmerge",
+ "table": "public.kb_curation",
+ "field": "merge_into",
+ "shape": "guarded DELETE of two bot rows, all or nothing; the runner backs the rows up first",
+ "declared_rows": "-- declared-rows: public.kb_curation 2 (exact)",
+ "before": {
+  "WEXP M10CZ|merge_into": {"value": "HORT M1106", "reviewer_email": "automerge-titlelane-v1@bot", "reviewed_at": "2026-06-13T17:47:56.243497+00:00"},
+  "CRIM M10HY|merge_into": {"value": "CRIM M1330", "reviewer_email": "automerge-titlelane-v1@bot", "reviewed_at": "2026-06-13T17:47:56.243497+00:00"}
+ },
+ "before_source": "the committed overlay kb/coci_curation.json on main at 412e4759 (2026-12-07); the guard re-reads live at apply",
+ "untouched": ["HORT M10KU merge_into HORT M1106 (American River HORT 200)", "CRIM M10HX and CRIM M10HZ merge_into CRIM M1330 (Feather River CWEE 210AD and 110, held)"],
+ "expected_after": "WEXP M10CZ and CRIM M10HY stand alone after the next curation sync and daily build; CRIM M10HY moves to WEXP in a follow-up re-mint",
+ "undo": "kb/migrations/2026-12-07_s777_wexp_a2_unmerge_rollback.sql, or restore from kb_curation_backup_m<version>",
+ "live_before_read": "outcome not recorded",
+ "live_after_read": "outcome not recorded"
+}

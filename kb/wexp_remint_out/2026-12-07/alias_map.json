@@ -1,0 +1,56 @@
+{
+  "_status": "WEXP cleanup A1 re-mint old->new alias (receipt + rollback inverse) - DRY RUN, not applied",
+  "_at": "2026-12-07",
+  "_scope": [
+    "wexp-cleanup-a1"
+  ],
+  "_count": 9,
+  "_ruling": "Sam, Dec 7 2026, 5:52 AM PT, Subjects' chat (\"as recommended, with the holds kept\"): WEXP cleanup section A1, nine whole M-IDs re-minted under WEXP through the re-mint playbook",
+  "aliases": {
+    "BUSI M1091": {
+      "new_id": "WEXP M1091",
+      "route": "WEXP",
+      "discipline": "Work Experience Instructors"
+    },
+    "BUSI M10QJ": {
+      "new_id": "WEXP M10QJ",
+      "route": "WEXP",
+      "discipline": "Work Experience Instructors"
+    },
+    "CDEV M10TB": {
+      "new_id": "WEXP M10TB",
+      "route": "WEXP",
+      "discipline": "Work Experience Instructors"
+    },
+    "ELET M10FR": {
+      "new_id": "WEXP M10FR",
+      "route": "WEXP",
+      "discipline": "Work Experience Instructors"
+    },
+    "FIRE M1320": {
+      "new_id": "WEXP M1320",
+      "route": "WEXP",
+      "discipline": "Work Experience Instructors"
+    },
+    "ITIS M11PO": {
+      "new_id": "WEXP M11PO",
+      "route": "WEXP",
+      "discipline": "Work Experience Instructors"
+    },
+    "REAL M10DR": {
+      "new_id": "WEXP M10DR",
+      "route": "WEXP",
+      "discipline": "Work Experience Instructors"
+    },
+    "REAL M10DS": {
+      "new_id": "WEXP M10DS",
+      "route": "WEXP",
+      "discipline": "Work Experience Instructors"
+    },
+    "THTR M10RN": {
+      "new_id": "WEXP M10RN",
+      "route": "WEXP",
+      "discipline": "Work Experience Instructors"
+    }
+  }
+}

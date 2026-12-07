@@ -1,0 +1,159 @@
+{
+  "scopes": [
+    "wexp-cleanup-a1"
+  ],
+  "moves": {
+    "BUSI M1091": {
+      "old_id": "BUSI M1091",
+      "source": "minted",
+      "title": "Work Exp/Bus Adm",
+      "route": "WEXP",
+      "discipline": "Work Experience Instructors",
+      "discipline_before": "Business",
+      "top_code": "0506.00",
+      "members": 2,
+      "list_members": "Cerritos College BA 173; Cerritos College BA 174",
+      "new_id": "WEXP M1091",
+      "how": "kept number"
+    },
+    "BUSI M10QJ": {
+      "old_id": "BUSI M10QJ",
+      "source": "singleton",
+      "title": "CO-OP-ED - Business",
+      "route": "WEXP",
+      "discipline": "Work Experience Instructors",
+      "discipline_before": "Business",
+      "top_code": "0501.00",
+      "members": 1,
+      "list_members": "Saddleback College CWE 180",
+      "new_id": "WEXP M10QJ",
+      "how": "kept number"
+    },
+    "CDEV M10TB": {
+      "old_id": "CDEV M10TB",
+      "source": "singleton",
+      "title": "Child Development & Education Work Exper",
+      "route": "WEXP",
+      "discipline": "Work Experience Instructors",
+      "discipline_before": "Child Development/Early Childhood Education",
+      "top_code": "1305.00",
+      "members": 1,
+      "list_members": "College of the Desert CDE 095A",
+      "new_id": "WEXP M10TB",
+      "how": "kept number"
+    },
+    "ELET M10FR": {
+      "old_id": "ELET M10FR",
+      "source": "singleton",
+      "title": "Cooperative Career Education",
+      "route": "WEXP",
+      "discipline": "Work Experience Instructors",
+      "discipline_before": "Electronics",
+      "top_code": "0934.00",
+      "members": 1,
+      "list_members": "El Camino College ECHT 95",
+      "new_id": "WEXP M10FR",
+      "how": "kept number"
+    },
+    "FIRE M1320": {
+      "old_id": "FIRE M1320",
+      "source": "minted",
+      "title": "Fire Protection Work Exp",
+      "route": "WEXP",
+      "discipline": "Work Experience Instructors",
+      "discipline_before": "Fire Technology",
+      "top_code": "2133.00",
+      "members": 2,
+      "list_members": "City College of San Francisco F SC 105A; F SC 105E",
+      "new_id": "WEXP M1320",
+      "how": "kept number"
+    },
+    "ITIS M11PO": {
+      "old_id": "ITIS M11PO",
+      "source": "singleton",
+      "title": "Directed Work Exp in Csis",
+      "route": "WEXP",
+      "discipline": "Work Experience Instructors",
+      "discipline_before": "Computer Information Systems",
+      "top_code": "0708.00",
+      "members": 1,
+      "list_members": "Grossmont College CSIS 282",
+      "new_id": "WEXP M11PO",
+      "how": "kept number"
+    },
+    "REAL M10DR": {
+      "old_id": "REAL M10DR",
+      "source": "singleton",
+      "title": "Real Estate Work Exper",
+      "route": "WEXP",
+      "discipline": "Work Experience Instructors",
+      "discipline_before": "Real Estate",
+      "top_code": "0511.00",
+      "members": 1,
+      "list_members": "Cerritos College RE 174A",
+      "new_id": "WEXP M10DR",
+      "how": "kept number"
+    },
+    "REAL M10DS": {
+      "old_id": "REAL M10DS",
+      "source": "singleton",
+      "title": "Work Exper/Real Estate",
+      "route": "WEXP",
+      "discipline": "Work Experience Instructors",
+      "discipline_before": "Real Estate",
+      "top_code": "0511.00",
+      "members": 1,
+      "list_members": "Cerritos College RE 172",
+      "new_id": "WEXP M10DS",
+      "how": "kept number"
+    },
+    "THTR M10RN": {
+      "old_id": "THTR M10RN",
+      "source": "singleton",
+      "title": "Work Exp in Theatre Arts",
+      "route": "WEXP",
+      "discipline": "Work Experience Instructors",
+      "discipline_before": "Drama/Theater Arts",
+      "top_code": "1007.00",
+      "members": 1,
+      "list_members": "Sacramento City College TA 498",
+      "new_id": "WEXP M10RN",
+      "how": "kept number"
+    }
+  },
+  "alias": {
+    "BUSI M1091": "WEXP M1091",
+    "BUSI M10QJ": "WEXP M10QJ",
+    "CDEV M10TB": "WEXP M10TB",
+    "ELET M10FR": "WEXP M10FR",
+    "FIRE M1320": "WEXP M1320",
+    "ITIS M11PO": "WEXP M11PO",
+    "REAL M10DR": "WEXP M10DR",
+    "REAL M10DS": "WEXP M10DS",
+    "THTR M10RN": "WEXP M10RN"
+  },
+  "validation": {
+    "V0_pinned_nine": {
+      "pass": true,
+      "problems": [],
+      "found": 9
+    },
+    "V0b_nothing_merged_into_them": {
+      "pass": true,
+      "pointers": []
+    },
+    "P0_not_applied": {
+      "pass": true,
+      "applied": []
+    },
+    "V2_new_ids_unique_and_free": {
+      "pass": true,
+      "unplaced": []
+    },
+    "V3_codes_and_bands": {
+      "pass": true
+    }
+  },
+  "gapfilled": [],
+  "reused_retired_ids": []
+}
