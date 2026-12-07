@@ -324194,18 +324194,18 @@
       "_subj4_fold_from": "ECED M10NC",
       "_authority_recode_from": "ECED M10NA"
     },
-    "CDEV M10TB": {
-      "course_id": "CDEV M10TB",
+    "WEXP M10TB": {
+      "course_id": "WEXP M10TB",
       "common_title": "Child Development & Education Work Exper",
       "subject": "CDE",
-      "subject_4letter": "CDEV",
+      "subject_4letter": "WEXP",
       "course_number": "095A",
       "college": "College of the Desert",
       "control_number": "CCC000643799",
       "credit_status": "Credit",
       "typical_units": 1.0,
       "top_code": "1305.00",
-      "discipline": "Child Development/Early Childhood Education",
+      "discipline": "Work Experience Instructors",
       "discipline_source": null,
       "discipline_confidence": null,
       "discipline_inferred_at": null,
@@ -324213,7 +324213,8 @@
       "_subj4_remint_from": "CDE M10AF",
       "cte": true,
       "_subj4_fold_from": "ECED M10TD",
-      "_authority_recode_from": "ECED M10TB"
+      "_authority_recode_from": "ECED M10TB",
+      "_wexp_remint_from": "CDEV M10TB"
     },
     "CDEV M10SZ": {
       "course_id": "CDEV M10SZ",
@@ -418132,18 +418133,18 @@
       "_subj4_fold_from": "CISC M10VL",
       "_authority_recode_from": "CSIS M10SK"
     },
-    "ITIS M11PO": {
-      "course_id": "ITIS M11PO",
+    "WEXP M11PO": {
+      "course_id": "WEXP M11PO",
       "common_title": "Directed Work Exp in Csis",
       "subject": "CSIS",
-      "subject_4letter": "ITIS",
+      "subject_4letter": "WEXP",
       "course_number": "282",
       "college": "Grossmont College",
       "control_number": "CCC000144033",
       "credit_status": "Credit",
       "typical_units": 3.0,
       "top_code": "0708.00",
-      "discipline": "Computer Information Systems",
+      "discipline": "Work Experience Instructors",
       "discipline_source": null,
       "discipline_confidence": null,
       "discipline_inferred_at": null,
@@ -418151,7 +418152,8 @@
       "_subj4_remint_from": "CSIS M10CH",
       "cte": true,
       "_subj4_fold_from": "CISC M11YM",
-      "_authority_recode_from": "CSIS M11PO"
+      "_authority_recode_from": "CSIS M11PO",
+      "_wexp_remint_from": "ITIS M11PO"
     },
     "ITIS M12AU": {
       "course_id": "ITIS M12AU",
@@ -432742,25 +432744,26 @@
       "cte": true,
       "_subj4_fold_from": "RADT M90AC"
     },
-    "BUSI M10QJ": {
-      "course_id": "BUSI M10QJ",
+    "WEXP M10QJ": {
+      "course_id": "WEXP M10QJ",
       "common_title": "CO-OP-ED - Business",
       "subject": "CWE",
-      "subject_4letter": "BUSI",
+      "subject_4letter": "WEXP",
       "course_number": "180",
       "college": "Saddleback College",
       "control_number": "CCC000407119",
       "credit_status": "Credit",
       "typical_units": 4.0,
       "top_code": "0501.00",
-      "discipline": "Business",
+      "discipline": "Work Experience Instructors",
       "discipline_source": "top_code",
       "discipline_confidence": 0.5,
       "discipline_inferred_at": "2026-05-22",
       "_remint_from": "M-ID CWE 100",
       "_subj4_remint_from": "CWE M10AA",
       "cte": true,
-      "_subj4_fold_from": "BUSI M10OJ"
+      "_subj4_fold_from": "BUSI M10OJ",
+      "_wexp_remint_from": "BUSI M10QJ"
     },
     "CRIM M10HX": {
       "course_id": "CRIM M10HX",
@@ -496848,25 +496851,26 @@
       "cte": true,
       "_subj4_fold_from": "ELEC M10OG"
     },
-    "ELET M10FR": {
-      "course_id": "ELET M10FR",
+    "WEXP M10FR": {
+      "course_id": "WEXP M10FR",
       "common_title": "Cooperative Career Education",
       "subject": "ECHT",
-      "subject_4letter": "ELET",
+      "subject_4letter": "WEXP",
       "course_number": "95",
       "college": "El Camino College",
       "control_number": "CCC000392582",
       "credit_status": "Credit",
       "typical_units": 1.0,
       "top_code": "0934.00",
-      "discipline": "Electronics",
+      "discipline": "Work Experience Instructors",
       "discipline_source": "top_code",
       "discipline_confidence": 0.5,
       "discipline_inferred_at": "2026-05-22",
       "_remint_from": "M-ID ECHT 116",
       "_subj4_remint_from": "ECHT M10AI",
       "cte": true,
-      "_subj4_fold_from": "ELEC M10LD"
+      "_subj4_fold_from": "ELEC M10LD",
+      "_wexp_remint_from": "ELET M10FR"
     },
     "ELET M10IK": {
       "course_id": "ELET M10IK",
@@ -1000017,24 +1000021,25 @@
       "_subj4_remint_from": "RE M10CG",
       "cte": true
     },
-    "REAL M10DR": {
-      "course_id": "REAL M10DR",
+    "WEXP M10DR": {
+      "course_id": "WEXP M10DR",
       "common_title": "Real Estate Work Exper",
       "subject": "RE",
-      "subject_4letter": "REAL",
+      "subject_4letter": "WEXP",
       "course_number": "174A",
       "college": "Cerritos College",
       "control_number": "CCC000426001",
       "credit_status": "Credit",
       "typical_units": 4.0,
       "top_code": "0511.00",
-      "discipline": "Real Estate",
+      "discipline": "Work Experience Instructors",
       "discipline_source": null,
       "discipline_confidence": null,
       "discipline_inferred_at": null,
       "_remint_from": "M-ID RE 322",
       "_subj4_remint_from": "RE M10CH",
-      "cte": true
+      "cte": true,
+      "_wexp_remint_from": "REAL M10DR"
     },
     "REAL M10BM": {
       "course_id": "REAL M10BM",
@@ -1000131,24 +1000136,25 @@
       "_subj4_remint_from": "RE M10CM",
       "cte": true
     },
-    "REAL M10DS": {
-      "course_id": "REAL M10DS",
+    "WEXP M10DS": {
+      "course_id": "WEXP M10DS",
       "common_title": "Work Exper/Real Estate",
       "subject": "RE",
-      "subject_4letter": "REAL",
+      "subject_4letter": "WEXP",
       "course_number": "172",
       "college": "Cerritos College",
       "control_number": "CCC000396097",
       "credit_status": "Credit",
       "typical_units": 2.0,
       "top_code": "0511.00",
-      "discipline": "Real Estate",
+      "discipline": "Work Experience Instructors",
       "discipline_source": null,
       "discipline_confidence": null,
       "discipline_inferred_at": null,
       "_remint_from": "M-ID RE 338",
       "_subj4_remint_from": "RE M10CN",
-      "cte": true
+      "cte": true,
+      "_wexp_remint_from": "REAL M10DS"
     },
     "REAL M90AC": {
       "course_id": "REAL M90AC",
@@ -1038833,18 +1038839,18 @@
       "_subj4_fold_from": "THEA M11CW",
       "_authority_recode_from": "THEA M11GP"
     },
-    "THTR M10RN": {
-      "course_id": "THTR M10RN",
+    "WEXP M10RN": {
+      "course_id": "WEXP M10RN",
       "common_title": "Work Exp in Theatre Arts",
       "subject": "TA",
-      "subject_4letter": "THTR",
+      "subject_4letter": "WEXP",
       "course_number": "498 6563",
       "college": "Sacramento City College",
       "control_number": "CCC000137690",
       "credit_status": "Credit",
       "typical_units": 1.0,
       "top_code": "1007.00",
-      "discipline": "Drama/Theater Arts",
+      "discipline": "Work Experience Instructors",
       "discipline_source": null,
       "discipline_confidence": null,
       "discipline_inferred_at": null,
@@ -1038852,7 +1038858,8 @@
       "_subj4_remint_from": "TA M10FZ",
       "cte": false,
       "_subj4_fold_from": "THEA M10PH",
-      "_authority_recode_from": "THEA M10RN"
+      "_authority_recode_from": "THEA M10RN",
+      "_wexp_remint_from": "THTR M10RN"
     },
     "THTR M90CL": {
       "course_id": "THTR M90CL",

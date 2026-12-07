@@ -143704,8 +143704,8 @@
       "cte": null,
       "_subj4_fold_from": "BUSI M1431"
     },
-    "BUSI M1091": {
-      "course_id": "BUSI M1091",
+    "WEXP M1091": {
+      "course_id": "WEXP M1091",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -143714,8 +143714,8 @@
       "description": "Work Experience/Career Internship provides_x000D_ the opportunity for students to apply skills_x000D_ and knowledge learned in the classroom to_x000D_ related experiences on the job/training site._x000D_ The aim of the course is to assist students in_x000D_ expanding specific job skills. In the process_x000D_ of doing so, it creates greater communication_x000D_ with increased understanding between_x000D_ the student/workers, the college, and the_x000D_ employer/trainers._x000D_ First semester students meet with their_x000D_ instructors for a minimum of one hour per_x000D_ week. Students also pursue a program of_x000D_ self-evaluation to determine individual job_x000D_ weaknesses and strengths. Semester projects_x000D_ that relate to their major and job skills must_x000D_ be completed on the job/training site._x000D_ Second, third, and fourth semester students_x000D_ must secure departmental approval before_x000D_ enrolling. Students will meet weekly with_x000D_ the instructor until their participatory_x000D_ assignments and semester work projects have_x000D_ been approved. Work experience courses_x000D_ may be taken for a maximum of 8 units per_x000D_ semester. The total work experience units_x000D_ taken by a student may not exceed 16 units.",
       "description_source": "local catalog (representative/modal)",
       "subject": "BA",
-      "subject_4letter": "BUSI",
-      "discipline": "Business",
+      "subject_4letter": "WEXP",
+      "discipline": "Work Experience Instructors",
       "discipline_provisional": "BA",
       "typical_units": 3.0,
       "confidence": 0.68,
@@ -143744,7 +143744,8 @@
       "_remint_from": "M-ID BA 176",
       "_subj4_remint_from": "BA M1026",
       "cte": true,
-      "_subj4_fold_from": "BUSI M1100"
+      "_subj4_fold_from": "BUSI M1100",
+      "_wexp_remint_from": "BUSI M1091"
     },
     "BUSI M9071": {
       "course_id": "BUSI M9071",
@@ -399062,8 +399063,8 @@
       "cte": true,
       "_subj4_fold_from": "FIRE M1058"
     },
-    "FIRE M1320": {
-      "course_id": "FIRE M1320",
+    "WEXP M1320": {
+      "course_id": "WEXP M1320",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -399072,8 +399073,8 @@
       "description": "Off-campus work experience with the San Francisco or South San Francisco Fire department. Student job performance will be evaluated by an on-site supervisor in the following soft skills; judgment, initiative, cooperation, dependability, punctuality, competence, and ability to learn. Meets California State Fire Training volunteer time requirement for Firefighter 1.",
       "description_source": "local catalog (representative/modal)",
       "subject": "F SC",
-      "subject_4letter": "FIRE",
-      "discipline": "Fire Technology",
+      "subject_4letter": "WEXP",
+      "discipline": "Work Experience Instructors",
       "discipline_provisional": "F SC",
       "typical_units": 1.0,
       "confidence": 0.68,
@@ -399099,7 +399100,8 @@
       "_remint_from": "M-ID FSC 108",
       "_subj4_remint_from": "FSC M1006",
       "cte": true,
-      "_subj4_fold_from": "FIRE M1340"
+      "_subj4_fold_from": "FIRE M1340",
+      "_wexp_remint_from": "FIRE M1320"
     },
     "FIRE M1277": {
       "course_id": "FIRE M1277",

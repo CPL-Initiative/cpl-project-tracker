@@ -1,0 +1,2004 @@
+{
+ "mode": "preview",
+ "at": "2026-12-07T20-35-35Z",
+ "run_id": "47912494997",
+ "cohort": "exhibit-subject-emsmpl-s777@bot",
+ "filing": "emergency_smpl_2026-12-07",
+ "ruling": "Sam approved the Dec 7 emergency-preparedness (18 primary changes) and sheet metal/plumbing (30 primary changes) exhibit subject corrections on 2026-12-07 at 6:42 AM PT in the Exhibits chat (\"yes, file both\"); primaries only, no cross-reference; written only while the effective subject is current_code; the Local 342 Work Experience title replaces Sam's 5:49 AM PT WEXP pick (loaded by dec7_2026-12-07) with his 6:31 AM PT revision, PLMB",
+ "csv": [
+  "kb/reference/exhibits_corrections_2026-12-07_emergency_smpl/emergency_prep.csv",
+  "kb/reference/exhibits_corrections_2026-12-07_emergency_smpl/smpl.csv"
+ ],
+ "primaries_only": "no cross_ref_codes column, stay/hold row or cross-reference-only row is written",
+ "after": {
+  "filing": "dec7_2026-12-07",
+  "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship Work Experience",
+  "receipt": "saved_2026-12-07T20-20-03Z.json"
+ },
+ "max_rows": 94,
+ "counts": {
+  "emergency": {
+   "titles written": 16,
+   "rows": 32,
+   "already": 0,
+   "skipped": 1,
+   "actions": {
+    "insert": 9,
+    "update": 7
+   },
+   "overwrites": {
+    "a person's save": 7
+   }
+  },
+  "smpl": {
+   "titles written": 30,
+   "rows": 60,
+   "already": 0,
+   "skipped": 0,
+   "actions": {
+    "insert": 4,
+    "update": 26
+   },
+   "overwrites": {
+    "Sam's earlier pick (his 5:49 AM PT WEXP, replaced by his 6:31 AM PT revision)": 1,
+    "a person's save": 25
+   }
+  },
+  "rows": 92
+ },
+ "already": [],
+ "ops": [
+  {
+   "title": "FEMA IS-200 Basic Incident Command System for Initial Response",
+   "group_ids": [
+    "G1113",
+    "G1114"
+   ],
+   "part": "emergency",
+   "current_code": "FIRE",
+   "code": "HLMS",
+   "subj_source": "Sam, Exhibits subject corrections (emergency preparedness) Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "overwrites": "a person's save",
+   "source": "emergency_smpl_2026-12-07",
+   "action": "insert",
+   "current_live": "FIRE",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::FEMA IS-200 Basic Incident Command System for Initial Response",
+     "field": "subj_override",
+     "value": "HLMS",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::FEMA IS-200 Basic Incident Command System for Initial Response",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections (emergency preparedness) Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "FEMA IS-700 Introduction to National Incident Management System (NIMS)",
+   "group_ids": [
+    "G1115"
+   ],
+   "part": "emergency",
+   "current_code": "FIRE",
+   "code": "HLMS",
+   "subj_source": "Sam, Exhibits subject corrections (emergency preparedness) Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "overwrites": "a person's save",
+   "source": "emergency_smpl_2026-12-07",
+   "action": "update",
+   "current_live": "FIRE",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::FEMA IS-700 Introduction to National Incident Management System (NIMS)",
+     "field": "subj_override",
+     "value": "HLMS",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "FIRE",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::FEMA IS-700 Introduction to National Incident Management System (NIMS)",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections (emergency preparedness) Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "First Responder Awareness",
+   "group_ids": [
+    "G1216"
+   ],
+   "part": "emergency",
+   "current_code": "FIRE",
+   "code": "HLMS",
+   "subj_source": "Sam, Exhibits subject corrections (emergency preparedness) Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "overwrites": "a person's save",
+   "source": "emergency_smpl_2026-12-07",
+   "action": "insert",
+   "current_live": "FIRE",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::First Responder Awareness",
+     "field": "subj_override",
+     "value": "HLMS",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::First Responder Awareness",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections (emergency preparedness) Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "HAZWOPER First Responder Awareness and Operations",
+   "group_ids": [
+    "G1350"
+   ],
+   "part": "emergency",
+   "current_code": "FIRE",
+   "code": "HLMS",
+   "subj_source": "Sam, Exhibits subject corrections (emergency preparedness) Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "overwrites": "a person's save",
+   "source": "emergency_smpl_2026-12-07",
+   "action": "insert",
+   "current_live": "FIRE",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::HAZWOPER First Responder Awareness and Operations",
+     "field": "subj_override",
+     "value": "HLMS",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::HAZWOPER First Responder Awareness and Operations",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections (emergency preparedness) Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Homeland Security Recovery",
+   "group_ids": [
+    "G1377"
+   ],
+   "part": "emergency",
+   "current_code": "PUBS",
+   "code": "HLMS",
+   "subj_source": "Sam, Exhibits subject corrections (emergency preparedness) Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "overwrites": "a person's save",
+   "source": "emergency_smpl_2026-12-07",
+   "action": "insert",
+   "current_live": "PUBS",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Homeland Security Recovery",
+     "field": "subj_override",
+     "value": "HLMS",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Homeland Security Recovery",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections (emergency preparedness) Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "I-300: Intermediate ICS",
+   "group_ids": [
+    "G1398"
+   ],
+   "part": "emergency",
+   "current_code": "FIRE",
+   "code": "HLMS",
+   "subj_source": "Sam, Exhibits subject corrections (emergency preparedness) Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "overwrites": "a person's save",
+   "source": "emergency_smpl_2026-12-07",
+   "action": "update",
+   "current_live": "FIRE",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::I-300: Intermediate ICS",
+     "field": "subj_override",
+     "value": "HLMS",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "FIRE",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::I-300: Intermediate ICS",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections (emergency preparedness) Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "ICS 100: Introduction to the Incident Command System",
+   "group_ids": [
+    "G1440"
+   ],
+   "part": "emergency",
+   "current_code": "FIRE",
+   "code": "HLMS",
+   "subj_source": "Sam, Exhibits subject corrections (emergency preparedness) Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "overwrites": "a person's save",
+   "source": "emergency_smpl_2026-12-07",
+   "action": "update",
+   "current_live": "FIRE",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::ICS 100: Introduction to the Incident Command System",
+     "field": "subj_override",
+     "value": "HLMS",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "FIRE",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::ICS 100: Introduction to the Incident Command System",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections (emergency preparedness) Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "ICS 300: Intermediate Incident Command System",
+   "group_ids": [
+    "G1441"
+   ],
+   "part": "emergency",
+   "current_code": "FIRE",
+   "code": "HLMS",
+   "subj_source": "Sam, Exhibits subject corrections (emergency preparedness) Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "overwrites": "a person's save",
+   "source": "emergency_smpl_2026-12-07",
+   "action": "insert",
+   "current_live": "FIRE",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::ICS 300: Intermediate Incident Command System",
+     "field": "subj_override",
+     "value": "HLMS",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::ICS 300: Intermediate Incident Command System",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections (emergency preparedness) Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "ICS 400: Advanced Incident Command System",
+   "group_ids": [
+    "G1442"
+   ],
+   "part": "emergency",
+   "current_code": "FIRE",
+   "code": "HLMS",
+   "subj_source": "Sam, Exhibits subject corrections (emergency preparedness) Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "overwrites": "a person's save",
+   "source": "emergency_smpl_2026-12-07",
+   "action": "insert",
+   "current_live": "FIRE",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::ICS 400: Advanced Incident Command System",
+     "field": "subj_override",
+     "value": "HLMS",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::ICS 400: Advanced Incident Command System",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections (emergency preparedness) Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "ICS-200: Basic Incident Command System for Initial Response",
+   "group_ids": [
+    "G1443"
+   ],
+   "part": "emergency",
+   "current_code": "FIRE",
+   "code": "HLMS",
+   "subj_source": "Sam, Exhibits subject corrections (emergency preparedness) Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "overwrites": "a person's save",
+   "source": "emergency_smpl_2026-12-07",
+   "action": "insert",
+   "current_live": "FIRE",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::ICS-200: Basic Incident Command System for Initial Response",
+     "field": "subj_override",
+     "value": "HLMS",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::ICS-200: Basic Incident Command System for Initial Response",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections (emergency preparedness) Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "ICS-400 Advanced ICS",
+   "group_ids": [
+    "G1444"
+   ],
+   "part": "emergency",
+   "current_code": "PUBS",
+   "code": "HLMS",
+   "subj_source": "Sam, Exhibits subject corrections (emergency preparedness) Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "overwrites": "a person's save",
+   "source": "emergency_smpl_2026-12-07",
+   "action": "insert",
+   "current_live": "PUBS",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::ICS-400 Advanced ICS",
+     "field": "subj_override",
+     "value": "HLMS",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::ICS-400 Advanced ICS",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections (emergency preparedness) Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Incident Commander HAZMAT",
+   "group_ids": [
+    "G1447"
+   ],
+   "part": "emergency",
+   "current_code": "FIRE",
+   "code": "HLMS",
+   "subj_source": "Sam, Exhibits subject corrections (emergency preparedness) Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "overwrites": "a person's save",
+   "source": "emergency_smpl_2026-12-07",
+   "action": "update",
+   "current_live": "FIRE",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Incident Commander HAZMAT",
+     "field": "subj_override",
+     "value": "HLMS",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "FIRE",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Incident Commander HAZMAT",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections (emergency preparedness) Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "NIMS ICS All-Hazards Incident Commander (ICT3)",
+   "group_ids": [
+    "G2016"
+   ],
+   "part": "emergency",
+   "current_code": "FIRE",
+   "code": "HLMS",
+   "subj_source": "Sam, Exhibits subject corrections (emergency preparedness) Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "overwrites": "a person's save",
+   "source": "emergency_smpl_2026-12-07",
+   "action": "update",
+   "current_live": "FIRE",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::NIMS ICS All-Hazards Incident Commander (ICT3)",
+     "field": "subj_override",
+     "value": "HLMS",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "FIRE",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::NIMS ICS All-Hazards Incident Commander (ICT3)",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections (emergency preparedness) Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "NWCG S-339: Division/Group Supervisor (All-Risk)",
+   "group_ids": [
+    "G2042"
+   ],
+   "part": "emergency",
+   "current_code": "FIRE",
+   "code": "HLMS",
+   "subj_source": "Sam, Exhibits subject corrections (emergency preparedness) Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "overwrites": "a person's save",
+   "source": "emergency_smpl_2026-12-07",
+   "action": "update",
+   "current_live": "FIRE",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::NWCG S-339: Division/Group Supervisor (All-Risk)",
+     "field": "subj_override",
+     "value": "HLMS",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "FIRE",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::NWCG S-339: Division/Group Supervisor (All-Risk)",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections (emergency preparedness) Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Profiling Terrorism",
+   "group_ids": [
+    "G2242"
+   ],
+   "part": "emergency",
+   "current_code": "CRIM",
+   "code": "HLMS",
+   "subj_source": "Sam, Exhibits subject corrections (emergency preparedness) Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "overwrites": "a person's save",
+   "source": "emergency_smpl_2026-12-07",
+   "action": "insert",
+   "current_live": "CRIM",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Profiling Terrorism",
+     "field": "subj_override",
+     "value": "HLMS",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Profiling Terrorism",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections (emergency preparedness) Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "S-404 Safety Officer",
+   "group_ids": [
+    "G2341"
+   ],
+   "part": "emergency",
+   "current_code": "FIRE",
+   "code": "HLMS",
+   "subj_source": "Sam, Exhibits subject corrections (emergency preparedness) Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "overwrites": "a person's save",
+   "source": "emergency_smpl_2026-12-07",
+   "action": "update",
+   "current_live": "FIRE",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::S-404 Safety Officer",
+     "field": "subj_override",
+     "value": "HLMS",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "FIRE",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::S-404 Safety Officer",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections (emergency preparedness) Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "C-36 Plumbing Contractor",
+   "group_ids": [
+    "G0485"
+   ],
+   "part": "smpl",
+   "current_code": "CNST",
+   "code": "PLMB",
+   "subj_source": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "overwrites": "a person's save",
+   "source": "emergency_smpl_2026-12-07",
+   "action": "update",
+   "current_live": "CNST",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::C-36 Plumbing Contractor",
+     "field": "subj_override",
+     "value": "PLMB",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "CNST",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::C-36 Plumbing Contractor",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-11-11T21:41:28.346947+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Plumbing Fundamentals",
+   "group_ids": [
+    "G2165"
+   ],
+   "part": "smpl",
+   "current_code": "CNST",
+   "code": "PLMB",
+   "subj_source": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "overwrites": "a person's save",
+   "source": "emergency_smpl_2026-12-07",
+   "action": "insert",
+   "current_live": "CNST",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Plumbing Fundamentals",
+     "field": "subj_override",
+     "value": "PLMB",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Plumbing Fundamentals",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Sheet Metal Air Conditioning Mechanic Apprenticeship: Journeyperson",
+   "group_ids": [
+    "G2360"
+   ],
+   "part": "smpl",
+   "current_code": "HVAC",
+   "code": "SMTL",
+   "subj_source": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "overwrites": "a person's save",
+   "source": "emergency_smpl_2026-12-07",
+   "action": "update",
+   "current_live": "HVAC",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Air Conditioning Mechanic Apprenticeship: Journeyperson",
+     "field": "subj_override",
+     "value": "SMTL",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "HVAC",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Air Conditioning Mechanic Apprenticeship: Journeyperson",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Sheet Metal Air Conditioning Specialist Career Certificate",
+   "group_ids": [
+    "G2361"
+   ],
+   "part": "smpl",
+   "current_code": "HVAC",
+   "code": "SMTL",
+   "subj_source": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+   "live_source": "existing (after Dec 6 AUTB→HVAC)",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "overwrites": "a person's save",
+   "source": "emergency_smpl_2026-12-07",
+   "action": "update",
+   "current_live": "HVAC",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Air Conditioning Specialist Career Certificate",
+     "field": "subj_override",
+     "value": "SMTL",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "HVAC",
+      "reviewed_at": "2026-12-07T00:41:06+00:00",
+      "reviewer_email": "exhibit-subject-corrections-s776@bot",
+      "reviewer_label": "exhibit-subject-corrections-s776@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Air Conditioning Specialist Career Certificate",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "Sam, Exhibits subject corrections Dec 6, 2026",
+      "reviewed_at": "2026-12-07T00:41:06+00:00",
+      "reviewer_email": "exhibit-subject-corrections-s776@bot",
+      "reviewer_label": "exhibit-subject-corrections-s776@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Sheet Metal Apprenticeship: Journeyperson",
+   "group_ids": [
+    "G2363"
+   ],
+   "part": "smpl",
+   "current_code": "HVAC",
+   "code": "SMTL",
+   "subj_source": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "overwrites": "a person's save",
+   "source": "emergency_smpl_2026-12-07",
+   "action": "update",
+   "current_live": "HVAC",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Apprenticeship: Journeyperson",
+     "field": "subj_override",
+     "value": "SMTL",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "HVAC",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Apprenticeship: Journeyperson",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, several colleges",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "UA Plumbers and Pipefitters Apprenticeship: Year 1",
+   "group_ids": [
+    "G2531"
+   ],
+   "part": "smpl",
+   "current_code": "HVAC",
+   "code": "PLMB",
+   "subj_source": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "overwrites": "a person's save",
+   "source": "emergency_smpl_2026-12-07",
+   "action": "update",
+   "current_live": "HVAC",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Plumbers and Pipefitters Apprenticeship: Year 1",
+     "field": "subj_override",
+     "value": "PLMB",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "HVAC",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Plumbers and Pipefitters Apprenticeship: Year 1",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "UA Plumbing Technology Apprenticeship: Journeyperson",
+   "group_ids": [
+    "G2532"
+   ],
+   "part": "smpl",
+   "current_code": "HVAC",
+   "code": "PLMB",
+   "subj_source": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "overwrites": "a person's save",
+   "source": "emergency_smpl_2026-12-07",
+   "action": "update",
+   "current_live": "HVAC",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Plumbing Technology Apprenticeship: Journeyperson",
+     "field": "subj_override",
+     "value": "PLMB",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "HVAC",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Plumbing Technology Apprenticeship: Journeyperson",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "UA Plumbing Technology Apprenticeship: Year 1",
+   "group_ids": [
+    "G2533"
+   ],
+   "part": "smpl",
+   "current_code": "HVAC",
+   "code": "PLMB",
+   "subj_source": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "overwrites": "a person's save",
+   "source": "emergency_smpl_2026-12-07",
+   "action": "update",
+   "current_live": "HVAC",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Plumbing Technology Apprenticeship: Year 1",
+     "field": "subj_override",
+     "value": "PLMB",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "HVAC",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Plumbing Technology Apprenticeship: Year 1",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "UA Plumbing Technology Apprenticeship: Year 2",
+   "group_ids": [
+    "G2534"
+   ],
+   "part": "smpl",
+   "current_code": "HVAC",
+   "code": "PLMB",
+   "subj_source": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "overwrites": "a person's save",
+   "source": "emergency_smpl_2026-12-07",
+   "action": "update",
+   "current_live": "HVAC",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Plumbing Technology Apprenticeship: Year 2",
+     "field": "subj_override",
+     "value": "PLMB",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "HVAC",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Plumbing Technology Apprenticeship: Year 2",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "UA Plumbing Technology Apprenticeship: Year 3",
+   "group_ids": [
+    "G2535"
+   ],
+   "part": "smpl",
+   "current_code": "HVAC",
+   "code": "PLMB",
+   "subj_source": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "overwrites": "a person's save",
+   "source": "emergency_smpl_2026-12-07",
+   "action": "update",
+   "current_live": "HVAC",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Plumbing Technology Apprenticeship: Year 3",
+     "field": "subj_override",
+     "value": "PLMB",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "HVAC",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Plumbing Technology Apprenticeship: Year 3",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "UA Plumbing Technology Apprenticeship: Year 4",
+   "group_ids": [
+    "G2536"
+   ],
+   "part": "smpl",
+   "current_code": "HVAC",
+   "code": "PLMB",
+   "subj_source": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "overwrites": "a person's save",
+   "source": "emergency_smpl_2026-12-07",
+   "action": "update",
+   "current_live": "HVAC",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Plumbing Technology Apprenticeship: Year 4",
+     "field": "subj_override",
+     "value": "PLMB",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "HVAC",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Plumbing Technology Apprenticeship: Year 4",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "UA Residential Plumbing Apprenticeship: Journeyperson",
+   "group_ids": [
+    "G2542"
+   ],
+   "part": "smpl",
+   "current_code": "HVAC",
+   "code": "PLMB",
+   "subj_source": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "overwrites": "a person's save",
+   "source": "emergency_smpl_2026-12-07",
+   "action": "update",
+   "current_live": "HVAC",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Residential Plumbing Apprenticeship: Journeyperson",
+     "field": "subj_override",
+     "value": "PLMB",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "HVAC",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Residential Plumbing Apprenticeship: Journeyperson",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "UA Steamfitter and Pipefitter Apprenticeship: Year 4",
+   "group_ids": [
+    "G2543"
+   ],
+   "part": "smpl",
+   "current_code": "HVAC",
+   "code": "PLMB",
+   "subj_source": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "overwrites": "a person's save",
+   "source": "emergency_smpl_2026-12-07",
+   "action": "update",
+   "current_live": "HVAC",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Steamfitter and Pipefitter Apprenticeship: Year 4",
+     "field": "subj_override",
+     "value": "PLMB",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "HVAC",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Steamfitter and Pipefitter Apprenticeship: Year 4",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "UA Steamfitting and Pipefitting Technology Apprenticeship: Journeyperson",
+   "group_ids": [
+    "G2549"
+   ],
+   "part": "smpl",
+   "current_code": "HVAC",
+   "code": "PLMB",
+   "subj_source": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "overwrites": "a person's save",
+   "source": "emergency_smpl_2026-12-07",
+   "action": "update",
+   "current_live": "HVAC",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Steamfitting and Pipefitting Technology Apprenticeship: Journeyperson",
+     "field": "subj_override",
+     "value": "PLMB",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "HVAC",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Steamfitting and Pipefitting Technology Apprenticeship: Journeyperson",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "UA Steamfitting and Pipefitting Technology Apprenticeship: Year 1",
+   "group_ids": [
+    "G2550"
+   ],
+   "part": "smpl",
+   "current_code": "HVAC",
+   "code": "PLMB",
+   "subj_source": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "overwrites": "a person's save",
+   "source": "emergency_smpl_2026-12-07",
+   "action": "update",
+   "current_live": "HVAC",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Steamfitting and Pipefitting Technology Apprenticeship: Year 1",
+     "field": "subj_override",
+     "value": "PLMB",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "HVAC",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Steamfitting and Pipefitting Technology Apprenticeship: Year 1",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "UA Steamfitting and Pipefitting Technology Apprenticeship: Year 2",
+   "group_ids": [
+    "G2551"
+   ],
+   "part": "smpl",
+   "current_code": "HVAC",
+   "code": "PLMB",
+   "subj_source": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "overwrites": "a person's save",
+   "source": "emergency_smpl_2026-12-07",
+   "action": "update",
+   "current_live": "HVAC",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Steamfitting and Pipefitting Technology Apprenticeship: Year 2",
+     "field": "subj_override",
+     "value": "PLMB",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "HVAC",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Steamfitting and Pipefitting Technology Apprenticeship: Year 2",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "UA Steamfitting and Pipefitting Technology Apprenticeship: Year 3",
+   "group_ids": [
+    "G2552"
+   ],
+   "part": "smpl",
+   "current_code": "HVAC",
+   "code": "PLMB",
+   "subj_source": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "overwrites": "a person's save",
+   "source": "emergency_smpl_2026-12-07",
+   "action": "update",
+   "current_live": "HVAC",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Steamfitting and Pipefitting Technology Apprenticeship: Year 3",
+     "field": "subj_override",
+     "value": "PLMB",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "HVAC",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Steamfitting and Pipefitting Technology Apprenticeship: Year 3",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "HVAC: Sheet Metal",
+   "group_ids": [
+    "G1394"
+   ],
+   "part": "smpl",
+   "current_code": "INDT",
+   "code": "SMTL",
+   "subj_source": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "overwrites": "a person's save",
+   "source": "emergency_smpl_2026-12-07",
+   "action": "insert",
+   "current_live": "INDT",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::HVAC: Sheet Metal",
+     "field": "subj_override",
+     "value": "SMTL",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::HVAC: Sheet Metal",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Sheet Metal and Installation 1",
+   "group_ids": [
+    "G2362"
+   ],
+   "part": "smpl",
+   "current_code": "INDT",
+   "code": "SMTL",
+   "subj_source": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "overwrites": "a person's save",
+   "source": "emergency_smpl_2026-12-07",
+   "action": "insert",
+   "current_live": "INDT",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Sheet Metal and Installation 1",
+     "field": "subj_override",
+     "value": "SMTL",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Sheet Metal and Installation 1",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Plumbers and Pipefitters Welder Apprenticeship: Journeyperson",
+   "group_ids": [
+    "G2161"
+   ],
+   "part": "smpl",
+   "current_code": "STMF",
+   "code": "PLMB",
+   "subj_source": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "overwrites": "a person's save",
+   "source": "emergency_smpl_2026-12-07",
+   "action": "update",
+   "current_live": "STMF",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Plumbers and Pipefitters Welder Apprenticeship: Journeyperson",
+     "field": "subj_override",
+     "value": "PLMB",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "STMF",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Plumbers and Pipefitters Welder Apprenticeship: Journeyperson",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Plumbers and Pipefitters Welder Apprenticeship: Level 2",
+   "group_ids": [
+    "G2162"
+   ],
+   "part": "smpl",
+   "current_code": "STMF",
+   "code": "PLMB",
+   "subj_source": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "overwrites": "a person's save",
+   "source": "emergency_smpl_2026-12-07",
+   "action": "update",
+   "current_live": "STMF",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Plumbers and Pipefitters Welder Apprenticeship: Level 2",
+     "field": "subj_override",
+     "value": "PLMB",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "STMF",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Plumbers and Pipefitters Welder Apprenticeship: Level 2",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Plumbers and Pipefitters Welder Apprenticeship: Level 3",
+   "group_ids": [
+    "G2163"
+   ],
+   "part": "smpl",
+   "current_code": "STMF",
+   "code": "PLMB",
+   "subj_source": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "overwrites": "a person's save",
+   "source": "emergency_smpl_2026-12-07",
+   "action": "update",
+   "current_live": "STMF",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Plumbers and Pipefitters Welder Apprenticeship: Level 3",
+     "field": "subj_override",
+     "value": "PLMB",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "STMF",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Plumbers and Pipefitters Welder Apprenticeship: Level 3",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Plumbers and Pipefitters Welder Apprenticeship: Level 4",
+   "group_ids": [
+    "G2164"
+   ],
+   "part": "smpl",
+   "current_code": "STMF",
+   "code": "PLMB",
+   "subj_source": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "overwrites": "a person's save",
+   "source": "emergency_smpl_2026-12-07",
+   "action": "update",
+   "current_live": "STMF",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Plumbers and Pipefitters Welder Apprenticeship: Level 4",
+     "field": "subj_override",
+     "value": "PLMB",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "STMF",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Plumbers and Pipefitters Welder Apprenticeship: Level 4",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship: SHME 150",
+   "group_ids": [
+    "G2525"
+   ],
+   "part": "smpl",
+   "current_code": "WELD",
+   "code": "PLMB",
+   "subj_source": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "overwrites": "a person's save",
+   "source": "emergency_smpl_2026-12-07",
+   "action": "insert",
+   "current_live": "WELD",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship: SHME 150",
+     "field": "subj_override",
+     "value": "PLMB",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "insert",
+     "before": null
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship: SHME 150",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "insert",
+     "before": null
+    }
+   ]
+  },
+  {
+   "title": "Sheet Metal Service Technician Apprenticeship: Journeyperson",
+   "group_ids": [
+    "G2364"
+   ],
+   "part": "smpl",
+   "current_code": "WEXP",
+   "code": "SMTL",
+   "subj_source": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "overwrites": "a person's save",
+   "source": "emergency_smpl_2026-12-07",
+   "action": "update",
+   "current_live": "WEXP",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Service Technician Apprenticeship: Journeyperson",
+     "field": "subj_override",
+     "value": "SMTL",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "WEXP",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Service Technician Apprenticeship: Journeyperson",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Sheet Metal Service Technician Apprenticeship: Year 1",
+   "group_ids": [
+    "G2365"
+   ],
+   "part": "smpl",
+   "current_code": "WEXP",
+   "code": "SMTL",
+   "subj_source": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "overwrites": "a person's save",
+   "source": "emergency_smpl_2026-12-07",
+   "action": "update",
+   "current_live": "WEXP",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Service Technician Apprenticeship: Year 1",
+     "field": "subj_override",
+     "value": "SMTL",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "WEXP",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Service Technician Apprenticeship: Year 1",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Sheet Metal Service Technician Apprenticeship: Year 2",
+   "group_ids": [
+    "G2366"
+   ],
+   "part": "smpl",
+   "current_code": "WEXP",
+   "code": "SMTL",
+   "subj_source": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "overwrites": "a person's save",
+   "source": "emergency_smpl_2026-12-07",
+   "action": "update",
+   "current_live": "WEXP",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Service Technician Apprenticeship: Year 2",
+     "field": "subj_override",
+     "value": "SMTL",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "WEXP",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Service Technician Apprenticeship: Year 2",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Sheet Metal Service Technician Apprenticeship: Year 3",
+   "group_ids": [
+    "G2367"
+   ],
+   "part": "smpl",
+   "current_code": "WEXP",
+   "code": "SMTL",
+   "subj_source": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "overwrites": "a person's save",
+   "source": "emergency_smpl_2026-12-07",
+   "action": "update",
+   "current_live": "WEXP",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Service Technician Apprenticeship: Year 3",
+     "field": "subj_override",
+     "value": "SMTL",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "WEXP",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Service Technician Apprenticeship: Year 3",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Sheet Metal Service Technician Apprenticeship: Year 4",
+   "group_ids": [
+    "G2368"
+   ],
+   "part": "smpl",
+   "current_code": "WEXP",
+   "code": "SMTL",
+   "subj_source": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+   "live_source": "existing",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "no",
+   "overwrites": "a person's save",
+   "source": "emergency_smpl_2026-12-07",
+   "action": "update",
+   "current_live": "WEXP",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Service Technician Apprenticeship: Year 4",
+     "field": "subj_override",
+     "value": "SMTL",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "WEXP",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::Sheet Metal Service Technician Apprenticeship: Year 4",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "courses, one college",
+      "reviewed_at": "2026-12-05T16:40:49.474025+00:00",
+      "reviewer_email": "exhibit-subject-s638@bot",
+      "reviewer_label": "exhibit-subject-s638@bot"
+     }
+    }
+   ]
+  },
+  {
+   "title": "UA Local 342 Plumbers and Pipefitters Apprenticeship Work Experience",
+   "group_ids": [
+    ""
+   ],
+   "part": "smpl",
+   "current_code": "WEXP",
+   "code": "PLMB",
+   "subj_source": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+   "live_source": "Sam pick Dec 7 5:49 AM PT",
+   "overwrites_person_save": "yes",
+   "overwrites_sam_pick": "yes",
+   "overwrites": "Sam's earlier pick (his 5:49 AM PT WEXP, replaced by his 6:31 AM PT revision)",
+   "source": "emergency_smpl_2026-12-07",
+   "action": "update",
+   "current_live": "WEXP",
+   "rows": [
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship Work Experience",
+     "field": "subj_override",
+     "value": "PLMB",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "WEXP",
+      "reviewed_at": "2026-12-07T20:20:19.717726+00:00",
+      "reviewer_email": "exhibit-subject-dec7-s777@bot",
+      "reviewer_label": "exhibit-subject-dec7-s777@bot"
+     }
+    },
+    {
+     "course_id": "_CREDENTIAL_REVIEW::UA Local 342 Plumbers and Pipefitters Apprenticeship Work Experience",
+     "field": "subj_source",
+     "value": "Sam, Exhibits subject corrections (sheet metal and plumbing) Dec 7, 2026",
+     "reviewer_email": "exhibit-subject-emsmpl-s777@bot",
+     "action": "update",
+     "before": {
+      "value": "Sam, Exhibits subject picks for credentials with no common subject, Dec 7, 2026",
+      "reviewed_at": "2026-12-07T20:20:19.825195+00:00",
+      "reviewer_email": "exhibit-subject-dec7-s777@bot",
+      "reviewer_label": "exhibit-subject-dec7-s777@bot"
+     }
+    }
+   ]
+  }
+ ],
+ "skipped": [
+  {
+   "title": "Hazardous Materials First Responder Operational: Decontamination",
+   "part": "emergency",
+   "expected": "BIOL",
+   "live": "ENVS",
+   "from": "the Catalog's articulations",
+   "why": "the effective subject is not current_code; nothing is written",
+   "live_row": null
+  }
+ ]
+}

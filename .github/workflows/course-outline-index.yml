@@ -66,6 +66,8 @@ jobs:
           discover=$(sed -n 's/^discover=//p' kb/course_outline_index/.run)
           slugs=$(sed -n 's/^slugs=//p' kb/course_outline_index/.run)
           index=$(sed -n 's/^index=//p' kb/course_outline_index/.run)
+          # pdflist= a page that links each course outline PDF (Gavilan, S777).
+          pdflist=$(sed -n 's/^pdflist=//p' kb/course_outline_index/.run)
           report=$(sed -n 's/^report=//p' kb/course_outline_index/.run)
           # status= the words a current outline carries where a host's are not Active; client= the college a row
           # must be where one host holds several (Saddleback and Irvine Valley, S691).
@@ -73,6 +75,7 @@ jobs:
           client=$(sed -n 's/^client=//p' kb/course_outline_index/.run)
           [ -n "$discover" ] && args+=(--discover "$discover")
           [ -n "$index" ] && args+=(--index "$index")
+          [ -n "$pdflist" ] && args+=(--pdf-list "$pdflist")
           [ -n "$slugs" ] && args+=(--slugs "$slugs")
           [ -n "$report" ] && args+=(--report "$report")
           [ -n "$status" ] && args+=(--status "$status")

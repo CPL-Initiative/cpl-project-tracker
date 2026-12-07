@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-07T20:26:49Z",
+ "written_at": "2026-12-07T21:07:58Z",
  "rows": [
   {
    "key": "requirements",
@@ -110,15 +110,6 @@
      "error": null
     },
     {
-     "n": 59,
-     "words": "credentials with no Common SUBJ (17 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
-     "owner": "Sam (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
-     "recheck_on": "2026-12-09",
-     "carry": "routine",
-     "open": "#exhibits/list/nosubj",
-     "error": null
-    },
-    {
      "n": 816,
      "words": "old titles no MAP exhibit uses any more: nothing breaks while they stay; retire each, or keep one a college may enter again",
      "owner": "Sam (retire or keep each, as curator)",
@@ -172,7 +163,7 @@
     "left_map": 816,
     "below_80": 1117,
     "below_60": 235,
-    "no_subject": 59,
+    "no_subject": 0,
     "review_list": 14,
     "returned_unacknowledged": 0
    },
@@ -355,7 +346,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-07T16:49:08Z",
+    "at": "2026-12-04T06:33:26Z",
     "every_hours": null
    },
    "facts": {
@@ -797,15 +788,6 @@
     "words": "active programs with no record yet",
     "owner": "the harvest",
     "open": "#program-requirements/list/unread"
-   },
-   {
-    "ref": "exhibit",
-    "title": "Common Exhibit Reference",
-    "n": 59,
-    "words": "credentials with no Common SUBJ (17 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
-    "owner": "Sam (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
-    "open": "#exhibits/list/nosubj",
-    "recheck_on": "2026-12-09"
    },
    {
     "ref": "course",
