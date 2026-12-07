@@ -155,17 +155,18 @@ check("stages the Commons files the cards read, and nothing else",
       sorted(adds) == sorted(["git add -A kb/status/commons_data_programs", "git add kb/status/collect_hunts.json",
                               "git add kb/status/commons_data.json", "git add kb/status/priority_items.json",
                               "git add kb/status/local_subject_titles.json", "git add kb/status/held_subject_codes.json",
-                              "git add " + " ".join(EXHIBIT_FILES), "git add kb/status/commons.json"]), adds)
+                              "git add " + " ".join(EXHIBIT_FILES), "git add kb/status/commons.json",
+                              "git add kb/reference/rulings_waiting.json"]), adds)
 ex = re.search(r'EXHIBITS="([^"]*)"', script)
 check("the Exhibits group stages its review files, the credential catalog, the cert links and the side by side",
       ex is not None and ex.group(1).split() == EXHIBIT_FILES, ex and ex.group(1))
-order = ["python3 kb/_build_local_subject_titles.py --if-changed", "python3 kb/_held_subject_codes.py --if-changed",
+order = ["python3 scripts/close_job_rulings.py", "python3 kb/_build_local_subject_titles.py --if-changed", "python3 kb/_held_subject_codes.py --if-changed",
          "if exhibits; then", "python3 kb/_build_commons_data_status.py --quiet", "python3 kb/_collect_hunts.py ||",
          "python3 kb/_build_commons_status.py --out kb/status/commons.json --if-changed --quiet",
          "node scripts/build_priority_items.js"]
 rb = script[script.find("rebuild() {"):]
 at = [rb.find(x) for x in order]
-check("rebuild() runs every builder, in order: the Subjects pair, the Exhibits group, the data, the hunt rows, the "
+check("rebuild() runs every builder, in order: the job-ruling closer (S778, #4309), the Subjects pair, the Exhibits group, the data, the hunt rows, the "
       "Commons status, the Priority List", all(i >= 0 for i in at) and at == sorted(at), list(zip(order, at)))
 exf = script[script.find("exhibits() {"):script.find("rebuild() {")]
 group = ["python3 kb/_build_exhibits_review.py --live --quiet", "python3 kb/_build_it_ai_credential_catalog.py",

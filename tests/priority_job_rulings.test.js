@@ -1,9 +1,12 @@
 // S777: a Priority List job Sam has ruled, whose work waits on a pull request, leaves his list and says what it waits on
 // (his team's request, 2026-12-07: "nothing needed from Sam"). A job ruling is an entry in
 // kb/reference/rulings_waiting.json with field "job_ruling"; the samples here are made up
-// (tests/fixtures/priority_job_rulings/rulings_sample.json).
+// (tests/fixtures/priority_job_rulings/rulings_sample.json). S778 (#4309) filed Sam's real rulings for topfix, programs,
+// nosubj and signin, taught nosubj and signin to read them, let an entry end itself (done_at, done_in) and put one date
+// style on the list. The scenario checks start from the committed files with every job ruling and the programs round
+// taken out, then add what each check names.
 //
-// WHAT THIS GUARDS (each failed on main d61e66399 before the change):
+// WHAT THIS GUARDS (each ⭐ failed on main before its change: T1-T7 on d61e66399, S778's on a11cadb5c):
 //   (T1) ⭐ a job ruling for topfix's current top lever gives topfix x 0 and cobi true, and the built file lists it
 //        under "cobi" with list_n null;
 //   (T2) ⭐ with no entry, or an entry for another lever, topfix stays on Sam's list with x 1;
@@ -13,6 +16,23 @@
 //   (T5) ⭐ the live read asks kb_curation for no job_ruling entry;
 //   (T6) every lightning prompt's first line names its job key;
 //   (T7) topfix names a paid run only for a paid lever (reader_page_search is free: rule.levers.kind).
+//   (N1) ⭐ nosubj: a filing whose titles name every worklist title gives x 0 and cobi true, and its line says
+//        "waiting on" what the filing names; with the filing gone, or a worklist title it does not name, x >= 1 and
+//        the job is back on Sam's list (issue T3). The committed worklist can be empty (main's eab2f2d14c loaded the
+//        Exhibit common subjects), so N1 runs on NSFIX: a worklist and an Exhibit titles count holding the filing's
+//        titles, injected through files(), with the filing open (done_at and done_in cleared);
+//   (S1) ⭐ signin: an entry for each sign-in college gives x 0 and cobi true, waiting on what each names; with one
+//        entry gone, or a fourth college with none, x 1 and the job is back on his list (issue T3). The committed
+//        sign-in set moves as colleges are reached (#4307 ended Citrus and Gavilan), so S1 runs on SIFIX: three sample
+//        sign-in colleges in the blocked group and one open entry each, shaped like a committed signin entry;
+//   (E1) ⭐ an ended entry (done_at, done_in) still counts as ruled (x 0) and reads "done in <done_in>", never
+//        "waiting on" (issue T4, the page's half; tests/close_job_rulings_test.py holds the script's half);
+//   (D1) ⭐ one date style: actDay reads "Dec 3, 2026", and no M-D-YY date ("12-3-26") is left in the built list
+//        (metrics, prompts, sweeps, acts) or in the drawn page's text (issue T5);
+//   (C1) ⭐ the committed rulings: topfix, nosubj and signin sit under "cobi" with list_n null and an act dated by Sam
+//        (nosubj may be absent only while the committed no-subject count is 0 or its ruling has ended);
+//        programs' x is the count of round items with no entry, and every job ruling names its date, who, source,
+//        applies_in, and his words or what he did.
 // Run from repo root: `npm test` (or `node tests/priority_job_rulings.test.js`).
 const fs = require("fs");
 const B = require("../scripts/build_priority_items.js");
@@ -24,25 +44,61 @@ const SAMPLE = J("tests/fixtures/priority_job_rulings/rulings_sample.json");
 const RULINGS = J("kb/reference/rulings_waiting.json");
 const PR = J("kb/status/program-requirements.json");
 const DATA = J("kb/status/commons_data.json");
+const WORK = J("kb/exhibit_subject_out/worklist.json");
+const JOBR = RULINGS.rulings.filter((e) => e.field === "job_ruling");
+const MDYY = /(^|[^\d-])\d{1,2}-\d{1,2}-\d{2}(?![\d-])/;
 
-function files(entries, round) {
+/* The committed files with no job ruling and no programs round, then the entries (and round, and other files) given. */
+function files(entries, round, more) {
   const r = JSON.parse(JSON.stringify(RULINGS));
-  r.rulings = r.rulings.concat(entries);
-  const out = { "kb/reference/rulings_waiting.json": r };
-  if (round) out["kb/status/program-requirements.json"] = Object.assign({}, PR, { round: round });
-  return out;
+  r.rulings = r.rulings.filter((e) => e.field !== "job_ruling").concat(entries || []);
+  const pr = Object.assign({}, PR);
+  delete pr.round;
+  if (round) pr.round = round;
+  return Object.assign({ "kb/reference/rulings_waiting.json": r, "kb/status/program-requirements.json": pr }, more || {});
 }
-function topEntry(lever) { return Object.assign({}, SAMPLE.topfix, { item_key: "JOB:topfix|" + lever }); }
+function topEntry(lever, extra) { return Object.assign({}, SAMPLE.topfix, { item_key: "JOB:topfix|" + lever }, extra || {}); }
 function job(F, M, key) { return F.jobItems(M, F.needsModel(M), M._opts || {}).filter((it) => it.key === key)[0]; }
+const real = (j) => JOBR.filter((e) => e.job === j);
+const COMMONS = J("kb/status/commons.json");
+const NOSUBJ_N = COMMONS.rows.find((r) => r.key === "exhibit").facts.no_subject;
+/* NSFIX: the committed nosubj filing, kept open, and a worklist and Exhibit titles count that hold its titles. */
+const NS_OPEN = real("nosubj").map((e) => Object.assign({}, e, { done_at: null, done_in: null }));
+function nsWorklist(extra) {
+  const items = (NS_OPEN[0] ? NS_OPEN[0].titles : []).concat(extra || []).map((t) => ({ title: t, why: "no signal", issuer: "Sample Issuer", exhibits: [] }));
+  return Object.assign({}, WORK, { items: items, no_subject: items.length });
+}
+/* SIFIX: the committed blocked group with its sign-in colleges replaced by three samples (and any extra), and an open
+   entry for each sample, shaped like the committed signin entry. */
+const SI_COLLEGES = ["Sample Alpha College", "Sample Beta College", "Sample Gamma College"];
+const SI_ENTRIES = SI_COLLEGES.map((c, i) => Object.assign({}, real("signin")[0] || {}, {
+  job: "signin", field: "job_ruling", college: c, item_key: "JOB:signin|" + c, applies_in: "#91" + (i + 10), done_at: null, done_in: null }));
+function SIFIX(extra) {
+  const D = JSON.parse(JSON.stringify(DATA));
+  const g = D.cor_needed.groups.find((x) => x.id === "blocked");
+  g.colleges = g.colleges.filter((c) => c.access !== "sign_in").concat(SI_COLLEGES.concat(extra || []).map((c) => ({ college: c, access: "sign_in", system: "Sample CMS" })));
+  return { "kb/status/commons_data.json": D };
+}
+function NSFIX(extra) {
+  const W = nsWorklist(extra), C = JSON.parse(JSON.stringify(COMMONS));
+  C.rows.find((r) => r.key === "exhibit").facts.no_subject = W.items.length;
+  return { "kb/exhibit_subject_out/worklist.json": W, "kb/status/commons.json": C };
+}
 
 (async function () {
-  /* The page's current top lever, from the committed files. */
-  const base = await B.loadPage({});
+  /* The page's current top lever, from the committed files with no job ruling. */
+  const base = await B.loadPage({ files: files([]) });
   const top = base.M.cdc && base.M.cdc.top;
   check("the committed files give a top fix", top && top.key && top.n > 0, top);
   const lever = top.key, other = Object.keys(DATA.rule.levers).filter((k) => k !== lever)[0];
   const t0 = job(base.F, base.M, "topfix"), p0 = job(base.F, base.M, "programs");
   base.w.close();
+  const baseS = await B.loadPage({ files: files([], null, SIFIX()) });
+  const s0 = job(baseS.F, baseS.M, "signin");
+  baseS.w.close();
+  const baseN = await B.loadPage({ files: files([], null, NSFIX()) });
+  const n0 = job(baseN.F, baseN.M, "nosubj");
+  baseN.w.close();
 
   /* (T2) no entry: on Sam's list, x 1. */
   check("(T2) ⭐ topfix with no job ruling stays on Sam's list with x 1", t0 && t0.x === 1 && t0.cobi === false, t0 && [t0.x, t0.cobi]);
@@ -51,6 +107,8 @@ function job(F, M, key) { return F.jobItems(M, F.needsModel(M), M._opts || {}).f
     t0 && /^COBI, lightning round: job 4 of 13 \(topfix\)/.test(base.F.jobNote(t0, 4, 13).split("\n")[0]), t0 && base.F.jobNote(t0, 4, 13).split("\n")[0]);
   const paid = DATA.rule.levers[lever].kind === "paid";
   check("(T7) topfix names a paid run only for a paid lever", t0 && (paid ? /paid run/.test(t0.holds) : !/paid run/.test(t0.holds) && !/spend/.test(t0.rule)), t0 && [lever, t0.holds, t0.rule]);
+  check("(N1) ⭐ nosubj with no filing stays on Sam's list with x = its credentials", n0 && n0.n > 0 && n0.x === n0.n && n0.cobi === false, n0 && [n0.n, n0.x, n0.cobi]);
+  check("(S1) signin with no entry stays on Sam's list with x = its colleges", s0 && s0.n === SI_COLLEGES.length && s0.x === s0.n && s0.cobi === false, s0 && [s0.x, s0.n, s0.cobi]);
 
   /* (T2) an entry for another lever: still on Sam's list. */
   const pOther = await B.loadPage({ files: files([topEntry(other)]) });
@@ -101,6 +159,86 @@ function job(F, M, key) { return F.jobItems(M, F.needsModel(M), M._opts || {}).f
   check("(T5) ⭐ the live read asks kb_curation for no job ruling", !seen.some((u) => /kb_curation/.test(u)), seen.filter((u) => /kb_curation/.test(u)));
   check("(T5) job rulings stay waiting by design", live && live.length === 3 && live.every((e) => e.state === "waiting"), live && live.map((e) => e.state));
   page.w.close();
+
+  /* (E1) an ended entry: still ruled, reads "done in". */
+  const pDone = await B.loadPage({ files: files([topEntry(lever, { done_at: "2026-12-08T14:00:00Z", done_in: ["#9001"] })]) });
+  const tDone = job(pDone.F, pDone.M, "topfix");
+  const actDone = (pDone.F.jobActs({ key: "topfix" })[0] || {}).what || "";
+  check("(E1) ⭐ an ended job ruling still counts as ruled (x 0, cobi) and reads done in, never waiting on",
+    tDone && tDone.x === 0 && tDone.cobi === true && /done in #9001/.test(tDone.cobiLine) && !/waiting on #9001/.test(tDone.cobiLine)
+    && /done in #9001$/.test(actDone), tDone && [tDone.x, tDone.cobiLine, actDone]);
+  pDone.w.close();
+
+  /* (N1) nosubj: Sam's filing of Dec 7 (the committed entry), removed, and a worklist title it does not name. */
+  const nsReal = real("nosubj");
+  const titles = WORK.items.map((x) => x.title);
+  check("(N1) the committed nosubj filing names every title on the worklist", nsReal.length === 1 && Array.isArray(nsReal[0].titles)
+    && titles.every((t) => nsReal[0].titles.indexOf(t) >= 0), nsReal.map((e) => e.titles && e.titles.length));
+  const pN = await B.loadPage({ files: files(NS_OPEN, null, NSFIX()) });
+  const nY = job(pN.F, pN.M, "nosubj");
+  check("(N1) ⭐ nosubj with a filing that names every worklist title: x 0, cobi, its line waits on the filing's pull request",
+    nY && nY.x === 0 && nY.cobi === true && nY.n === NS_OPEN[0].titles.length && nY.cobiLine.indexOf("waiting on " + NS_OPEN[0].applies_in) > 0, nY && [nY.x, nY.cobi, nY.cobiLine]);
+  check("(N1) nosubj's metric still counts the credentials left, and names the filing", nY && nY.n === n0.n && /you picked a subject for, waiting on /.test(nY.metric), nY && nY.metric);
+  pN.w.close();
+  const pN2 = await B.loadPage({ files: files(NS_OPEN, null, NSFIX(["Sample Credential No Filing Names"])) });
+  const nNew = job(pN2.F, pN2.M, "nosubj");
+  check("(N1) a worklist title the filing does not name brings nosubj back to Sam's list (x >= 1)",
+    nNew && nNew.x >= 1 && nNew.cobi === false && /Sample Credential No Filing Names/.test(nNew.first), nNew && [nNew.x, nNew.cobi, nNew.first]);
+  pN2.w.close();
+
+  /* (S1) signin: one entry per sign-in college, then one removed, then a fourth college. */
+  const siReal = SI_ENTRIES;
+  const pS = await B.loadPage({ files: files(siReal, null, SIFIX()) });
+  const sY = job(pS.F, pS.M, "signin");
+  check("(S1) ⭐ signin with an entry for each college: x 0, cobi, its line says what each waits on",
+    sY && sY.x === 0 && sY.cobi === true && siReal.every((e) => sY.cobiLine.indexOf(e.applies_in) > 0), sY && [sY.x, sY.cobi, sY.cobiLine]);
+  pS.w.close();
+  const pS1 = await B.loadPage({ files: files(siReal.slice(1), null, SIFIX()) });
+  const sLess = job(pS1.F, pS1.M, "signin");
+  check("(S1) one sign-in college's entry removed brings signin back with x 1", sLess && sLess.x === 1 && sLess.cobi === false, sLess && [sLess.x, sLess.cobi]);
+  pS1.w.close();
+  const pS2 = await B.loadPage({ files: files(siReal, null, SIFIX(["Sample Community College"])) });
+  const sMore = job(pS2.F, pS2.M, "signin");
+  check("(S1) a fourth sign-in college with no entry brings signin back with x 1, and it is the one named first",
+    sMore && sMore.x === 1 && sMore.cobi === false && /^Sample Community College/.test(sMore.first), sMore && [sMore.x, sMore.cobi, sMore.first]);
+  pS2.w.close();
+
+  /* (C1, D1) the committed files as they stand. */
+  const now = await B.build({ now: "2026-12-07T00:00:00Z", head: "0123456789abcdef0123456789abcdef01234567" });
+  const by = (id) => now.items.find((x) => x.id === id);
+  /* nosubj leaves the list when nothing is left to count (no-subject count 0) or its ruling has ended; otherwise it
+     must sit under cobi like the others. */
+  const nsGone = NOSUBJ_N === 0 || (real("nosubj").length > 0 && real("nosubj").every((e) => e.done_at));
+  ["topfix", "nosubj", "signin"].forEach((id) => {
+    const x = by(id);
+    const absentOk = id === "nosubj" && !x && nsGone;
+    check("(C1) ⭐ the committed rulings put " + id + " under cobi with list_n null and Sam's act" + (id === "nosubj" ? " (or leave it off at count 0 or an ended ruling)" : ""),
+      absentOk || (x && x.list === "cobi" && x.list_n === null && x.sam_acted.length > 0), x ? [x.list, x.list_n, x.sam_acted.length] : [x, NOSUBJ_N, nsGone]);
+  });
+  const round = PR.round || { items: [] };
+  const unruled = round.items.filter((k) => !JOBR.some((e) => e.item_key === "JOB:programs|" + round.key + "|" + k));
+  const pg = by("programs"), pgPage = await B.loadPage({});
+  const pgJob = job(pgPage.F, pgPage.M, "programs");
+  check("(C1) ⭐ programs' x is the count of round items with no entry, and it is on Sam's list only while one is unruled",
+    round.key && pgJob && pgJob.x === unruled.length && pg && (pg.list === "sam") === (unruled.length > 0), pgJob && [round.key, pgJob.x, unruled, pg && pg.list]);
+  check("(C1) ⭐ every committed round item is ruled (item 4 waits on its hunt row): programs x 0, under cobi",
+    pgJob && pgJob.x === 0 && unruled.length === 0 && pg && pg.list === "cobi", pgJob && [pgJob.x, unruled, pg && pg.list]);
+  check("(C1) every committed job ruling names its date, who, source, applies_in, and his words or what he did",
+    JOBR.length > 0 && JOBR.every((e) => /^\d{4}-\d{2}-\d{2}$/.test(e.date) && e.who && e.source && e.applies_in && (e.words || e.what)),
+    JOBR.filter((e) => !(e.date && e.who && e.source && e.applies_in && (e.words || e.what))).map((e) => e.item_key));
+
+  /* (D1) one date style. */
+  check("(D1) ⭐ actDay reads Mon D, YYYY", pgPage.F.actDay("2026-12-03") === "Dec 3, 2026" && pgPage.F.actDay("2026-11-09T15:01:58Z") === "Nov 9, 2026",
+    pgPage.F.actDay("2026-12-03"));
+  const builtText = JSON.stringify(now.items.map((x) => [x.metric, x.prompt, x.sweep_prompt, x.sam_acted.map((a) => a.what)]));
+  const hit = builtText.match(MDYY);
+  check("(D1) ⭐ no M-D-YY date is left in the built list's metrics, prompts and acts", !hit, hit && builtText.slice(Math.max(0, hit.index - 60), hit.index + 20));
+  const drawn = pgPage.w.document.body.textContent || "";
+  const hit2 = drawn.match(MDYY);
+  check("(D1) ⭐ no M-D-YY date is left in the drawn page's text", /Sam acted on this [A-Z][a-z]{2} \d{1,2}, \d{4}/.test(drawn) && !hit2, hit2 ? drawn.slice(Math.max(0, hit2.index - 60), hit2.index + 20) : drawn.length);
+  const acted = Array.from(pgPage.w.document.querySelectorAll("[data-acted]")).map((e) => e.getAttribute("data-acted"));
+  check("(D1) data-acted keeps the ISO date", acted.every((s) => /^\d{4}-\d{2}-\d{2}$/.test(s)), acted.slice(0, 5));
+  pgPage.w.close();
 
   let fail = 0;
   results.forEach(([n, ok, why]) => { console.log((ok ? "PASS " : "FAIL ") + n + (ok ? "" : "\n     " + JSON.stringify(why))); if (!ok) fail++; });

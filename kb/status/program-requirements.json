@@ -11,6 +11,17 @@
     "title": "Let the lookup take the pin",
     "text": "The title-and-award lookup does not look at a capture's pins, so 146 pins for programs with no closed course list stay unread. The night routine owns that follow-up, with a second reader and its own self-recall test, before more item 1 paid reads. Its hunt row is rechecked on Dec 8."
   },
+  "round": {
+    "_what": "The Programs job's current round of Sam's rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
+    "key": "lr4-2026-12-02",
+    "items": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ]
+  },
   "calls": [
     {
       "title": "Monterey Peninsula was parked: Sam turned it back on",

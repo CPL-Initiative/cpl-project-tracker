@@ -162,16 +162,16 @@ const OVERLAYS = [
     from_mid: x.from_mid, target: x.target, control_number: x.control_number, ruling: "keep", date: AT.slice(0, 10), at: AT, who: "Sam" }))); PM.foldlook = J0.data = D; };
   retire(3);
   const r3 = job("foldretire").metric;
-  check("(L6) foldretire with 3 ruled names all 3, no tail", /; Sam acted on 3 more: [^,]+, [^,]+, [^,]+$/.test(r3) && !/ and \d+ more$/.test(r3), r3);
+  check("(L6) foldretire with 3 ruled names all 3, no tail", /; Sam acted on 3 more: [^,]+ [A-Z][a-z]{2} \d{1,2}, \d{4}, [^,]+ [A-Z][a-z]{2} \d{1,2}, \d{4}, [^,]+ [A-Z][a-z]{2} \d{1,2}, \d{4}$/.test(r3) && !/ and \d+ more$/.test(r3), r3);
   retire(7);
-  const r7 = job("foldretire").metric, m7 = FOLDS.emptied_mids.slice(0, 3).map((x) => x.mid + " 12-6-26").join(", ");
+  const r7 = job("foldretire").metric, m7 = FOLDS.emptied_mids.slice(0, 3).map((x) => x.mid + " Dec 6, 2026").join(", ");
   check("(L6) ⭐ foldretire with 7 ruled names 3 and 4 more", r7.endsWith("; Sam acted on 7 more: " + m7 + " and 4 more"), r7);
   look(2);
   const l2 = job("foldlook").metric;
-  check("(L6) foldlook with 2 ruled names both, no tail", /; Sam acted on 2 more: [^,]+, [^,]+$/.test(l2), l2);
+  check("(L6) foldlook with 2 ruled names both, no tail", /; Sam acted on 2 more: [^,]+ [A-Z][a-z]{2} \d{1,2}, \d{4}, [^,]+ [A-Z][a-z]{2} \d{1,2}, \d{4}$/.test(l2), l2);
   look(238);
   const l238 = job("foldlook").metric;
-  check("(L6) ⭐ foldlook with every flagged course ruled names 3 and 235 more", /^0 courses to fold or keep; Sam acted on 238 more: [^,]+, [^,]+, [^,]+ and 235 more$/.test(l238), l238);
+  check("(L6) ⭐ foldlook with every flagged course ruled names 3 and 235 more", /^0 courses to fold or keep; Sam acted on 238 more: [^,]+ [A-Z][a-z]{2} \d{1,2}, \d{4}, [^,]+ [A-Z][a-z]{2} \d{1,2}, \d{4}, [^,]+ [A-Z][a-z]{2} \d{1,2}, \d{4} and 235 more$/.test(l238), l238);
   page.w.close();
 
   let fail = 0;

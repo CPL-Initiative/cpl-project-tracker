@@ -1517,21 +1517,37 @@
   }
   /* A job Sam has ruled whose work waits on a pull request (S777, his team's request of 2026-12-07): an entry in
      kb/reference/rulings_waiting.json with field "job_ruling" and item_key "JOB:<job>|<what he ruled>" (topfix: the lever
-     key; programs: "<round key>|<item>"). These entries file no kb_curation row, so they stay "waiting" by design and their
-     applies_in names the pull request. The job's x counts what has no entry, so it leaves his list once every current item
-     is ruled and returns when a new lever or round lacks one. */
+     key; programs: "<round key>|<item>"; signin: the college's name; nosubj: the filing, with its "titles"). These
+     entries file no kb_curation row, so they stay "waiting" by design and their applies_in names the pull request, branch
+     or hunt row. The job's x counts what has no entry, so it leaves his list once every current item is ruled and returns
+     when a new lever, round, college or title lacks one. */
   var JOB_RULING = "job_ruling";
   function jobRuling(job, item) {
     var key = "JOB:" + job + "|" + item;
     return (RULED.list || []).filter(function (e) { return e.field === JOB_RULING && e.job === job && e.item_key === key; })[0] || null;
   }
   function jobRuled(job, item) { return !!jobRuling(job, item); }
-  /* "waiting on #4115, #4120": the pull requests the job's ruled items wait on, in the order first named. */
-  function waitsOn(job, items) {
-    var out = [];
-    items.forEach(function (k) { var e = jobRuling(job, k); if (e && e.applies_in && out.indexOf(e.applies_in) < 0) out.push(e.applies_in); });
-    return out.length ? "waiting on " + out.join(", ") : "waiting on a pull request";
+  /* Where an ended entry's work landed (S778, #4309 section 2): scripts/close_job_rulings.py sets done_at and done_in
+     on main once every reference in applies_in is done (a merged pull request, a gone branch, a closed hunt row). */
+  function doneIn(e) {
+    var d = e && e.done_in;
+    return Array.isArray(d) ? d.join(", ") : String(d || "its pull request");
   }
+  /* "waiting on #4115, #4120": what the ruled entries wait on, in the order first named; an ended entry reads
+     "done in #4307" instead, and still counts as ruled. */
+  function waitsOnOf(entries) {
+    var wait = [], done = [];
+    (entries || []).forEach(function (e) {
+      if (!e) return;
+      if (e.done_at) { var d = doneIn(e); if (done.indexOf(d) < 0) done.push(d); }
+      else if (e.applies_in && wait.indexOf(e.applies_in) < 0) wait.push(e.applies_in);
+    });
+    var out = [];
+    if (wait.length) out.push("waiting on " + wait.join(", "));
+    if (done.length) out.push("done in " + done.join(", "));
+    return out.length ? out.join("; ") : "waiting on a pull request";
+  }
+  function waitsOn(job, items) { return waitsOnOf(items.map(function (k) { return jobRuling(job, k); })); }
   /* The Programs job's current round of rulings: program-requirements.json "round" ({key, items}), written by the
      Programs lane; null when the file names none, and the job then stays on Sam's list. */
   function programsRound(PR) {
@@ -1613,7 +1629,7 @@
       first: "The whole list; rank by the M-ID cards each unblocks (your Nov 20 work order).",
       rule: "Mostly machine work. You rule only on pins and paid extracts.", holds: "A paid extract waits on your go.",
       x: P.round ? P.round.items.filter(function (k) { return !jobRuled("programs", P.round.key + "|" + k); }).length : undefined,
-      cobiLine: P.round ? fmt(P.left) + " Active programs; you ruled the " + P.round.key + " round, " + waitsOn("programs", P.round.items.map(function (k) { return P.round.key + "|" + k; })) : "" });
+      cobiLine: P.round ? fmt(P.left) + " of " + fmt(P.target) + " Active programs; you ruled the " + P.round.key + " round, " + waitsOn("programs", P.round.items.map(function (k) { return P.round.key + "|" + k; })) : "" });
     if (C && C.top && C.top.n > 0) add({ key: "topfix", pillar: "Collect", n: C.top.n, to: "#collect/fix_" + C.top.key, name: "Catalog reader: colleges the top fix reaches",
       metric: plural(C.top.n, "college", "colleges"),
       counted: "College Data Collection's lever filter (commons_data.js over kb/status/commons_data.json)",
@@ -1654,7 +1670,7 @@
         : "No new card: every credential left has your ruling; the work is a load or a worklist rebuild.",
       rule: "The subject code per credential, after the nightly fill takes what courses and issuer families settle.",
       holds: "Comes after subject codes and local titles in your Nov 20 curation order.",
-      x: NS.x, cobiLine: plural(NS.n, "credential", "credentials") + ", all ruled; the work is a load" });
+      x: NS.x, cobiLine: plural(NS.n, "credential", "credentials") + ", all ruled; the work is a load" + (NS.f ? ", " + waitsOnOf(NS.filings) : "") });
     var skillsLeft = B.industry != null && B.skillsCreds != null ? B.industry - B.skillsCreds : null;
     if (skillsLeft > 0) add({ key: "skills", pillar: "Curate", n: skillsLeft, to: "#commons/card/credentials", name: "Industry credentials with no issuer-published skills",
       metric: plural(skillsLeft, "credential", "credentials"),
@@ -1710,11 +1726,16 @@
       first: owed[0] + ".", rule: "Whether any of these rulings was made, and where.", holds: "A card with no ruling found stays on the Common subject in doubt list." });
     /* Connect. */
     var SI = Cl.cor && Cl.cor.signin;
+    /* A college Sam ruled on (a job ruling keyed by its name: he asked for access, or said it is handled another way)
+       leaves x; a college with no entry brings the job back to his list (S778, #4309 1.e). */
+    var SIopen = SI && SI.length ? SI.filter(function (r) { return !jobRuled("signin", r.college); }) : [];
     if (SI && SI.length) add({ key: "signin", pillar: "Connect", n: SI.length, to: "#collect/integrations", name: "A curriculum system behind sign-ins",
       metric: plural(SI.length, "college", "colleges") + " (" + signinWords(SI) + ")",
       counted: "the Interconnectivity card's blocked list: kb/status/commons_data.json cor_needed, the rows of its Behind a sign-in group the course outline census recorded as a sign-in (kb/_cor_still_needed.py)",
-      first: signinWords(SI.slice(0, 1)) + ".", rule: "Ask the college for access or an export, or leave it.",
-      holds: "A college leaves the list when the census reads its system, or when its outlines arrive another way." });
+      first: signinWords((SIopen.length ? SIopen : SI).slice(0, 1)) + ".", rule: "Ask the college for access or an export, or leave it.",
+      holds: "A college leaves the list when the census reads its system, or when its outlines arrive another way.",
+      x: SIopen.length,
+      cobiLine: plural(SI.length, "college", "colleges") + " (" + signinWords(SI) + "); you ruled each, " + waitsOn("signin", SI.map(function (r) { return r.college; })) });
     items.forEach(function (it, i) { it.i = i; it.name = it.name || jobName(it.to, it.key); it.owner = jobOwner(it); it.recheck = it.recheck || JOB_RECHECK; it.cobi = !awaitingSam(it); });
     /* The order the list was built in is the order: wave first, then each pillar in turn. */
     function band(it) { return it.wave ? 0 : 1 + PILLARS.indexOf(it.pillar); }
@@ -1845,15 +1866,15 @@
       if (b.getAttribute("data-job-n") === String(JOBS_PICK.n)) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
     });
   }
-  /* "Sam acted on this 12-2-26" on an item he acted on (Sam, 2026-12-02, 3:20 PM PT): the latest action shows with the
-     item collapsed; "Earlier actions" opens the rest, each with its date. */
+  /* "Sam acted on this Dec 2, 2026" on an item he acted on (Sam, 2026-12-02, 3:20 PM PT): the latest action shows with
+     the item collapsed; "Earlier actions" opens the rest, each with its date. data-acted holds the ISO date. */
   function actedLine(it, list, cls) {
     var acts = list || jobActs(it);
     if (!acts.length) return null;
     var kids = [el("span", { cls: "cmf-acted-lead", text: "Sam acted on this " + actDay(acts[0].date) + ": " + acts[0].what + "." })];
     if (acts.length > 1) kids.push(el("details", { cls: "cmf-acted-more" }, [el("summary", { text: "Earlier actions" }),
       el("ul", null, acts.slice(1).map(function (a) { return el("li", { text: actDay(a.date) + ": " + a.what }); }))]));
-    return el("div", { cls: cls || "cmf-job-acted", "data-acted": actDay(acts[0].date) }, kids);
+    return el("div", { cls: cls || "cmf-job-acted", "data-acted": String(acts[0].date || "").slice(0, 10) }, kids);
   }
   function drawJobs(box, M, N, opts) {
     box.textContent = "";
@@ -2708,13 +2729,13 @@
     });
     return out;
   }
-  /* A build stamp in UTC read as Sam's day, M-D-YY in Pacific time (06:41Z on Dec 3 is 12-2-26). */
+  /* A build stamp in UTC read as Sam's day in Pacific time (06:41Z on Dec 3 is Dec 2, 2026): the doubt row's "as of the
+     list built" date is on the Priority List, so it takes the list's one date style too (S778, #4309 section 3). */
   function builtDay(iso) {
     var d = new Date(iso);
     if (isNaN(d)) return actDay(iso);
     try {
-      var f = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", year: "2-digit", month: "numeric", day: "numeric" }).format(d);
-      return f.replace(/\//g, "-");
+      return new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", year: "numeric", month: "short", day: "numeric" }).format(d);
     } catch (e) { return actDay(iso); }
   }
   function setDoubt(M, ids) {
@@ -2866,18 +2887,17 @@
     var waiting = (entries || []).some(function (e) { return e.state !== "applied"; });
     return "Sam acted on " + fmt(n) + " more, latest " + actDay(last) + (waiting ? ", waiting to apply" : "");
   }
-  /* Sam's actions read as one phrase everywhere (Sam, 2026-12-02, 3:20 PM PT): "Sam acted on this 12-2-26". A ruling,
-     a save, an approval or a Replace each counts as acting; the date is M-D-YY. */
-  function actDay(s) {
-    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || ""));
-    return m ? (+m[2]) + "-" + (+m[3]) + "-" + m[1].slice(2) : String(s || "");
-  }
+  /* Sam's actions read as one phrase everywhere (Sam, 2026-12-02, 3:20 PM PT): "Sam acted on this Dec 2, 2026". A
+     ruling, a save, an approval or a Replace each counts as acting. One date style on the Priority List (Sam's request
+     of 2026-12-07, #4309 section 3): the long form the COBI is working on rows use, never M-D-YY; data-acted keeps the
+     ISO date for tests and scripts. */
+  function actDay(s) { return longDay(s); }
   /* "Dec 9, 2026": the date form the COBI is working on rows use (Clarity's review, 2026-12-07). */
   function longDay(s) {   /* MONTHS is the page's one month list, below */
     var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || ""));
     return m && MONTHS[+m[2] - 1] ? MONTHS[+m[2] - 1] + " " + (+m[3]) + ", " + m[1] : String(s || "");
   }
-  /* The marker on an item: "Sam acted on this 12-1-26", linked to its source, then "waiting for COBI to apply" or what
+  /* The marker on an item: "Sam acted on this Dec 1, 2026", linked to its source, then "waiting for COBI to apply" or what
      it replaces. Collapsed, it shows the latest action; "Earlier actions" opens the rest, each with its date. The page
      names the actor, Sam, for every reader; it holds no sign-in address to tell him from another. */
   function rulingMark(entries) {
@@ -3043,8 +3063,10 @@
   }
   function actWhat(e) {
     var w = String(e.words || "").replace(/\.$/, "");
-    /* A waiting entry says what it waits on (S777): "waiting on #4115". */
-    var on = e.state === "waiting" && e.applies_in ? ", waiting on " + e.applies_in : "";
+    /* A waiting entry says what it waits on (S777): "waiting on #4115"; an ended job ruling says where it was done (S778). */
+    var on = e.done_at ? ", done in " + doneIn(e) : e.state === "waiting" && e.applies_in ? ", waiting on " + e.applies_in : "";
+    /* A job ruling may say what Sam did in words of its own (S778): "kept item 3 ...: “keep. go”". */
+    if (e.what) return e.what + (w ? ": “" + w + "”" : "") + on;
     if (w) return w.charAt(0).toLowerCase() + w.slice(1) + on;
     return "acted on " + (e.code || e.item_key) + (e.college ? " at " + e.college : "") + on;
   }
@@ -3153,15 +3175,30 @@
     return D;
   }
   /* The job's figures: n is the no-subject count less each credential loaded since; of those still counted, Y were
-     assigned a subject, Z had an Exhibits guess accepted, and X await a ruling (n = X + Y + Z). */
+     assigned a subject, Z had an Exhibits guess accepted, F sit in a filing of his picks that waits on a pull request (a
+     job ruling in kb/reference/rulings_waiting.json whose "titles" names them; S778, #4309 1.d), and X await a ruling
+     (n = X + Y + Z + F). A worklist title no ruling and no filing names brings the job back to his list. */
+  function nosubjFiled() {
+    var by = {};
+    (RULED.list || []).forEach(function (e) {
+      if (e && e.field === JOB_RULING && e.job === "nosubj" && Array.isArray(e.titles)) e.titles.forEach(function (t) { if (!by[t]) by[t] = e; });
+    });
+    return by;
+  }
   function nosubjFigures(M) {
     var E = M.exhibits || {}, D = M.nosubj, base = E.noSubject || 0;
-    if (!D) return { n: base, x: null, y: 0, z: 0, unruled: [] };
+    if (!D) return { n: base, x: null, y: 0, z: 0, f: 0, filings: [], unruled: [] };
     var gone = {}; (D.loaded || []).forEach(function (t) { gone[t] = true; });
     var n = Math.max(0, base - (D.loaded || []).length), left = (D.titles || []).filter(function (t) { return !gone[t]; });
-    var y = 0, z = 0, unruled = [];
-    left.forEach(function (t) { var r = D.by[t]; if (!r) unruled.push(t); else if (r.ruling === "assign_subject") y++; else z++; });
-    return { n: n, x: Math.max(0, n - y - z), y: y, z: z, unruled: unruled };
+    var y = 0, z = 0, f = 0, filed = nosubjFiled(), filings = [], unruled = [];
+    left.forEach(function (t) {
+      var r = D.by[t];
+      if (r) { if (r.ruling === "assign_subject") y++; else z++; }
+      else if (filed[t]) { f++; if (filings.indexOf(filed[t]) < 0) filings.push(filed[t]); }
+      else unruled.push(t);
+    });
+    /* A worklist title nothing names counts even when the status file's count is behind the worklist. */
+    return { n: n, x: Math.max(unruled.length, n - y - z - f), y: y, z: z, f: f, filings: filings, unruled: unruled };
   }
   function nosubjMetric(f) {
     var head = plural(f.n, "credential", "credentials");
@@ -3169,6 +3206,7 @@
     var parts = [fmt(f.x) + " await your ruling"];
     if (f.y) parts.push(fmt(f.y) + " you assigned a subject");
     if (f.z) parts.push(fmt(f.z) + " you accepted an Exhibits guess");
+    if (f.f) parts.push(fmt(f.f) + " you picked a subject for, " + waitsOnOf(f.filings));
     return head + ": " + parts.join(", ") + "; a loaded subject clears a row";
   }
   /* The nosubj job's acts: every ruling in the file, on its own date, including those whose credential already left. */
@@ -3555,7 +3593,7 @@
     Array.prototype.forEach.call(document.querySelectorAll(".cmf-cardmarks[data-card-marks]"), function (m) {
       var k = m.getAttribute("data-card-marks"), ps = by[k] || [];
       m.textContent = "";
-      /* "Sam acted on this M-D-YY" under the card's marks, from every act on its jobs, listed or not. */
+      /* "Sam acted on this Dec 3, 2026" under the card's marks, from every act on its jobs, listed or not. */
       var was = m.nextElementSibling;
       if (was && was.classList.contains("cmf-card-acted")) was.parentNode.removeChild(was);
       var line = actedLine(null, cardActs(k), "cmf-job-acted cmf-card-acted");

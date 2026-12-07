@@ -7,7 +7,7 @@
 // committed kb/reference/cid_pattern_folds.json:
 //   (1) ⭐ the committed (empty) file leaves n at the emptied count (85), sam_acted empty, the prompt in the unruled
 //       template, and live_overlay named. Red when an empty file moves the job, or LIVE_OVERLAY loses the entry;
-//   (2) ⭐ one retire on AGAS M1090: n 84, the tail "Sam acted on 1 more: AGAS M1090 12-6-26", Start with at AGPS M1029,
+//   (2) ⭐ one retire on AGAS M1090: n 84, the tail "Sam acted on 1 more: AGAS M1090 Dec 6, 2026", Start with at AGPS M1029,
 //       the act "retired AGAS M1090", and the prompt opens with Sam's acts. Red when a ruling does not leave the count;
 //   (3) a keep also drops n and reads "kept <mid> (why it stays)";
 //   (4) a ruling on an M-ID no longer emptied is an act and moves no figure;
@@ -46,10 +46,10 @@ const AT = "2026-12-06T09:00:00-08:00";
   const doc2 = await B.build({ files: { "kb/reference/foldretire_rulings.json": RET }, now: "2026-12-06T00:00:00Z", head: null });
   const it2 = doc2.items.find((x) => x.id === "foldretire");
   check("(2) ⭐ one retire on AGAS M1090: n 84 and the tail Sam acted on 1 more", it2 && it2.n === 84
-    && it2.metric === "84 M-IDs with no member left, to retire; Sam acted on 1 more: AGAS M1090 12-6-26", it2 && it2.metric);
+    && it2.metric === "84 M-IDs with no member left, to retire; Sam acted on 1 more: AGAS M1090 Dec 6, 2026", it2 && it2.metric);
   check("(2) ⭐ Start with begins at AGPS M1029", it2 && /\nStart with: AGPS M1029 Soil Science; /.test(it2.prompt), it2 && it2.prompt);
   check("(2) ⭐ the act reads retired AGAS M1090 and the prompt opens with it", it2 && it2.sam_acted.length === 1 && it2.sam_acted[0].what === "retired AGAS M1090"
-    && /\nSam acted on this 12-6-26: retired AGAS M1090\.\n/.test(it2.prompt), it2 && it2.sam_acted);
+    && /\nSam acted on this Dec 6, 2026: retired AGAS M1090\.\n/.test(it2.prompt), it2 && it2.sam_acted);
 
   /* ── unit cases on one page ── */
   const page = await B.loadPage({});

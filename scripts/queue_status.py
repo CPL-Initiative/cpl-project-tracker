@@ -129,6 +129,14 @@ def faults(q, root=ROOT, parts=None):
             need(isinstance(nr.get("at"), str) and ISO.match(nr.get("at") or ""), "next_run.at must be an ISO time in UTC")
             need(isinstance(nr.get("every_hours"), (int, float)) and nr.get("every_hours") >= 0,
                  "next_run.every_hours must be a number of hours (0 for a one-time run)")
+    # The Programs job's round of Sam's rulings (S778, #4309 1.c): hand-kept, read by the Priority List
+    # (commons_front.js programsRound). Every write here loads the whole file and dumps it back, so the key rides along.
+    rd = q.get("round")
+    if rd is not None:
+        need(isinstance(rd, dict) and isinstance(rd.get("key"), str) and rd.get("key").strip()
+             and isinstance(rd.get("items"), list) and rd.get("items")
+             and all(isinstance(x, str) and x.strip() for x in rd.get("items")),
+             "round must be {key: text, items: [text, ...]} when present")
     un = q.get("unchecked")
     need(un is None or isinstance(un, list), "unchecked must be a list when present (no longer written; see the docstring)")
     for i, u in enumerate(un if isinstance(un, list) else []):

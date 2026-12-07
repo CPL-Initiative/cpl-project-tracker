@@ -67,8 +67,13 @@ function key(w, el, k) { el.dispatchEvent(new w.KeyboardEvent("keydown", { key: 
   check("(V1) ⭐ each Collect card carries its three pillar marks", keys.length === 3 && keys.every((k) => {
     const m = grp.querySelector('.cmf-cardmarks[data-card-marks="' + k + '"]');
     return m && (m.querySelectorAll(".cmf-mark[data-pillar]").length === 3 || !!m.querySelector(".cmf-mark-none")); }));
-  const jobs = Array.from(d.querySelectorAll("#cmf-jobs-list > li[data-job]")).map((li) => li.getAttribute("data-job"));
+  /* Every open job counts, "COBI is working on" included, as drawMarks() reads JOBS.all: a card whose only open jobs
+     sit in that section still needs action (Sam, 2026-12-07, 11:13 AM PT, relayed by COBIx on #4313). */
+  const jobs = F.droplist.JOBS.all.map((it) => it.key);
   const need = keys.filter((k) => jobs.some((j) => F.JOB_CARD[j] === k)).length;
+  check("(V1) ⭐ a Collect card whose open jobs are all under COBI is working on still counts as needing action, never Nothing waits on you",
+    keys.filter((k) => F.droplist.JOBS.all.some((it) => F.JOB_CARD[it.key] === k)).every((k) => !grp.querySelector('.cmf-cardmarks[data-card-marks="' + k + '"] .cmf-mark-none')),
+    F.droplist.JOBS.cobi.map((it) => it.key).join());
   check("(V1) ⭐ the Collect line counts its cards with open jobs", txt(grp.querySelector(".cmf-group-total")) === "Collect: " + need + " of 3 cards need action", txt(grp.querySelector(".cmf-group-total")));
   check("(V1) the KEYS list holds the three again", ["colleges", "programs", "courses-data"].every((k) => F.KEYS.indexOf(k) >= 0));
 

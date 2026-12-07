@@ -132,13 +132,28 @@ const goalLine = (x, k, metric) => x.d.querySelector('.cmf-card[data-key="' + k 
   check("(G5) the pill counts what is not live yet", txt(ic.querySelector(".cmf-pill")) === (all - live) + " not live" && txt(iz.querySelector(".cmf-pill")) === (all - live) + " not live");
 
   /* ── (G6) one denominator for Programs ── */
-  const progJob = x.d.querySelector('#cmf-jobs-list > li[data-job="programs"] .cmf-job-m');
+  /* The Programs job wherever the Priority List draws it: Sam's numbered list, or the row under "COBI is working on"
+     once its round is ruled (#4313). */
+  const progJob = x.d.querySelector('#cmf-jobs-list > li[data-job="programs"] .cmf-job-m, #cmf-cobi-list > li[data-job="programs"] .cmf-cobi-row');
   const progSub = txt(cardOf(x, "programs").querySelector(".cmf-subline"));
   const of = (s) => { const m = /([\d,]+) of ([\d,]+)/.exec(s || ""); return m ? m[1] + "/" + m[2] : null; };
   const target = /of ([\d,]+)/.exec(txt(cardOf(x, "programs").querySelector(".cmf-big")))[1];
   check("(G6) ⭐ the Programs job and the card's line under its headline read the same count of the same target", progJob && of(txt(progJob)) === of(progSub) && of(progSub).split("/")[1] === target,
     txt(progJob) + " | " + progSub + " | target " + target);
   check("(G6) the job never counts against all Active programs", !/20,282/.test(txt(progJob)), txt(progJob));
+  /* Sam, 2026-12-07, 11:13 AM PT (relayed by COBIx on #4313): a job under "COBI is working on" keeps its Prompt Bot so he
+     can nudge the owning area bot, and the numbering still covers only his own jobs. */
+  const progCobi = x.d.querySelector('#cmf-cobi-list > li[data-job="programs"]');
+  if (progCobi) {
+    const DLX = x.w.CPL_COMMONS_FRONT.droplist, bot = x.w.CPL_COMMONS_FRONT.botFor("programs");
+    progCobi.querySelector(".cmf-cobi-pick").click(); await settle();
+    const note = x.d.getElementById("cmf-note");
+    check("(G6) ⭐ under COBI is working on, the Programs job keeps a Prompt Bot that nudges its area bot",
+      !!note && progCobi.contains(note) && /sweep: Active programs not collected yet/.test(txt(note)) && (!bot || txt(note).indexOf("COBI " + bot.area + " bot") === 0),
+      txt(note).slice(0, 120));
+    check("(G6) the Prompt Bot numbering still covers only Sam's own jobs", x.d.querySelectorAll("#cmf-jobs-rail button").length === DLX.JOBS.items.length
+      && DLX.JOBS.items.every((it) => it.key !== "programs"));
+  }
 
   /* ── (G7) the in-doubt job's owner ── */
   const owner = BOTS.bots.filter((b) => (b.jobs || []).indexOf("doubt") >= 0).map((b) => b.area);
