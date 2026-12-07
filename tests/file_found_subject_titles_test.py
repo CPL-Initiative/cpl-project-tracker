@@ -156,6 +156,29 @@ with tempfile.TemporaryDirectory() as root:
           rows["OLD"]["heading"] == "Sam's Name" and (rows["OLD"].get("replaced") or {}).get("heading") == "Old Catalog Name"
           and r["replaced"] == 1, rows["OLD"])
 
+# (9) S777 (Sam, 2026-12-07, Citrus): a person naming the same title a COBI coci row holds settles it from the printed
+# heading: the row takes rule index and the person as finder, and keeps the coci row as `replaced`. A person agreeing
+# with an index heading changes nothing.
+with tempfile.TemporaryDirectory() as root:
+    F.FOUND = os.path.join(root, "kb", "subject_title_hunt", "found")
+    F.SUBJECTS = os.path.join(root, "kb", "hand_filed_catalogs", "subjects")
+    put(os.path.join(F.SUBJECTS, "beta.json"), {"college": "Beta College", "rows": [
+        {"code": "PAINT", "heading": "Painting", "rule": "coci", "address": F.COCI_SOURCE, "found_by": "COBI", "confidence": 98},
+        {"code": "IDX", "heading": "Index Heading", "rule": "index", "address": "https://beta.example/"}]})
+    csvp = os.path.join(root, "s777.csv")
+    with open(csvp, "w", encoding="utf-8") as f:
+        f.write("college,local_subject_code,local_subject_title,title_source_url,title_where,title_method,searched_on,found_by,confidence\n"
+                "Beta College,PAINT,Painting,https://beta.example/,person,the index prints Painting,2026-12-07,Sam Lee,100\n"
+                "Beta College,IDX,Index Heading,https://beta.example/,person,the index prints it,2026-12-07,Sam Lee,100\n")
+    finds, _u = F.read_csv_finds(csvp)
+    r = F.file_doc("beta", finds["beta"], False)
+    with open(os.path.join(F.SUBJECTS, "beta.json"), encoding="utf-8") as f:
+        rows = {x["code"]: x for x in json.load(f)["rows"]}
+    check("person agrees with a coci row: it becomes the index row, Sam its finder, the coci row kept",
+          rows["PAINT"]["rule"] == "index" and rows["PAINT"]["found_by"] == "Sam Lee"
+          and (rows["PAINT"].get("replaced") or {}).get("rule") == "coci", rows["PAINT"])
+    check("person agrees with an index row: nothing changes", r["agree"] == 1 and "replaced" not in rows["IDX"], r)
+
 for n, ok, why in results:
     print(("PASS " if ok else "FAIL ") + n + ("" if ok else "\n     " + why))
     fail += 0 if ok else 1

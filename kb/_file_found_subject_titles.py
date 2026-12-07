@@ -61,6 +61,9 @@ CODE_ONLY_ALLOW = frozenset({
     # Bakersfield's eLumen Courses view prints every subject "Name - CODE" (its found file's note), so "Art - ART" names
     # the code and the title apart (hunt-subjects-reader-miss-bakersfield-art; Sam, 2026-12-03, 2:56 PM PT, item 3).
     ("bakersfield", "ART"),
+    # Citrus's index prints "Art (ART/ARTH)" and "Game" (Sam, 2026-12-07, 5:18 AM PT, the Citrus batch; S777).
+    ("citrus", "ART"),
+    ("citrus", "GAME"),
     ("columbia", "MEDIA"),
     ("cosumnes_river", "HMONG"),
     ("fresno_city", "HMONG"),
@@ -137,7 +140,10 @@ def file_doc(slug, d, dry):
             continue
         old = have.get(k)
         if old and old.get("heading"):
-            if title_case(printed).lower() == str(old["heading"]).lower():
+            # A person who names the same title a COBI row read from COCI holds settles it from the printed heading (S777;
+            # Sam, 2026-12-07: Citrus's ART is in the index, "Art (ART/ARTH)"), so the row takes the person as its source
+            # and the code reads as printed by the catalog. Any other agreeing find changes nothing.
+            if title_case(printed).lower() == str(old["heading"]).lower() and not (t.get("person") and old.get("rule") == "coci"):
                 agree += 1
                 continue
             # A title a person named replaces a different filed heading (S749; Sam, 2026-11-28, on #3937: "Where a row
