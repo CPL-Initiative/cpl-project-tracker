@@ -15,7 +15,7 @@
 "topics":"Not applicable: special or selected topics. What a course like this teaches changes from term to term, so it isn't one course shared across colleges. Kept for the record; nothing to do."
 },
 "_courses_shape":"college|control number -> [kind, title as the state's course list prints it]",
-"_ids_current_through":"kb/wexp_remint_out/2026-12-07/alias_map.json",
+"_ids_current_through":"kb/wexp_remint_out/2026-12-08/alias_map.json",
 "_inputs":{
 "cards":{
 "path":"kb/coci_minted_courses.json",
@@ -35,7 +35,7 @@
 },
 "one_course_cards":{
 "path":"kb/coci_minted_singletons.json",
-"sha256":"f30cbf8de5f23f2161d79b4c1284f26d0abda61920911d3a8a0895b55b86296a"
+"sha256":"ce4f075ff190cd929969e20c50e36c8e22a9db26c3511e6bd73871f98e0f5fb6"
 }
 },
 "_person_note":"A person reviewed this shared course{on}, and their ruling stands, so it stays in the counts. The machine's note reads: {note}",
@@ -246,13 +246,6 @@
 "kind":"code_only",
 "titles":[
 "CORS-46.01"
-]
-},
-"CRIM M10HY":{
-"courses":1,
-"kind":"internship",
-"titles":[
-"Work Exp: Admin Of Justice"
 ]
 },
 "CULN M10KV":{
@@ -1171,11 +1164,11 @@
 }
 },
 "counts":{
-"cards":158,
+"cards":157,
 "cards_by_kind":{
 "code_only":86,
 "independent":58,
-"internship":13,
+"internship":12,
 "placeholder":1
 },
 "courses":6282,
