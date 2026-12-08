@@ -62,9 +62,9 @@
       "handoff_drops_active_lane": 1
     },
     "vault": {
-      "files": 33301,
-      "bytes": 1838400309,
-      "heavy_bytes": 1347266354,
+      "files": 33306,
+      "bytes": 1838392671,
+      "heavy_bytes": 1347266785,
       "heavy_share": 0.733,
       "ignore_filters": [
         "cpl-project-tracker/kb/program_requirements_college",
@@ -369,10 +369,10 @@
       "fixable": false,
       "path": "tests",
       "detail": {
-        "bytes": 21683541,
+        "bytes": 21683716,
         "kind": "dir"
       },
-      "message": "directory totals 21,683,541 B inside the vault"
+      "message": "directory totals 21,683,716 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -439,10 +439,10 @@
       "fixable": false,
       "path": "kb/status/commons_data_programs",
       "detail": {
-        "bytes": 10103277,
+        "bytes": 10103533,
         "kind": "dir"
       },
-      "message": "directory totals 10,103,277 B inside the vault"
+      "message": "directory totals 10,103,533 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
