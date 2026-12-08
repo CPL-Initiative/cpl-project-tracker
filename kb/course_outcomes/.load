@@ -1,2 +1,2 @@
 host=citruscollege
-run=2026-12-08T16:00Z S782 Citrus College, full read 48075657356 (3 parts; CourseLeaf outlines, objectives only, SLOs on hold per Sam 2026-12-07; expect 972 rows holding 6,967 objectives; insert-only; gate #4370 merged)
+run=2026-12-08T18:00Z S783 Citrus College common course numbers, read 48120213385 (1 part; 29 courses at the catalog's own addresses, objectives only, SLOs on hold per Sam 2026-12-07; dry run 29 rows holding 209 objectives; insert-only)
