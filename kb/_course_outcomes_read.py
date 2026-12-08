@@ -1545,8 +1545,9 @@ def rows_recall(path: str, out_dir: str = OUT_DIR, host: str | None = None) -> d
     """Each counted trial row's {"slo": n, "objective": n}, read off the page apart from the parser, against the
     outcomes and objectives the row filed. Wrong: a row not filed, read from a host other than the gate's, not
     answering 200, reaching a cap, or with a count that names no source. Not ok: a trial filed by another parser, or
-    one that parsed outcomes on fewer than half its pages, whatever the counts. host: the gate's host; by default the
-    one RECALL_BY_HOST names for path, so a trial of another host's pages never passes this host's gate (#3601)."""
+    one that parsed outcomes (at an objectives-only host, objectives) on fewer than half its pages, whatever the
+    counts. host: the gate's host; by default the one RECALL_BY_HOST names for path, so a trial of another host's
+    pages never passes this host's gate (#3601)."""
     if host is None:
         host = next((h for h, p in recall_files() if os.path.abspath(p) == os.path.abspath(path)), None)
     def refuse(why, pages=0, right=0, wrong=()):
