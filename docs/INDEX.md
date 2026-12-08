@@ -68,12 +68,12 @@ Every document in `docs/`, by lane. Rebuild with `python3 kb/_build_docs_index.p
 | Lane | Docs | Catalog |
 |---|---:|---|
 | Doctrine (behavior-shaping) | 6 | [`catalog/doctrine.md`](catalog/doctrine.md) |
-| KB notes | 616 | [`catalog/kb-notes.md`](catalog/kb-notes.md) |
+| KB notes | 617 | [`catalog/kb-notes.md`](catalog/kb-notes.md) |
 | Lessons docs | 96 | [`catalog/lessons.md`](catalog/lessons.md) |
 | Workstream docs | 116 | [`catalog/workstream-docs.md`](catalog/workstream-docs.md) |
 | Reference (pull-side) | 80 | [`catalog/reference.md`](catalog/reference.md) |
-| Session handoffs | 733 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
-| **total** | **1647** | |
+| Session handoffs | 734 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
+| **total** | **1649** | |
 <!-- /generated:corpus -->
 
 Not covered by a lane catalog:
@@ -124,6 +124,7 @@ Authoritative external sources we've cached:
 - [`reference/`](reference/) — ASCCC / COCI / CCN-CID source documents
 
 ## Update history
+- 2026-12-08 (S784 SkyTakahe, Sam's session, full checkpoint): #4400 (fixes-main, the WEXP pins read the synced state), #4401 (WEXP A2 dry run) and #4404 (applied: CRIM M10HY to WEXP M10HY; rekey run 48163732068, 0 rows live), #4402 (CPL Pathways Reading line, issue #4391), #4396 and #4397 (showcase); #4406 open; one KB note (a re-run tests the original merge); handoff 785 (SkyKiwi).
 - 2026-12-08 (S783 SkyHeron, Sam's session, light checkpoint at start): a checkpoint of S782's afternoon: #4370 and #4386 (Citrus objectives, 972 rows live), #4384 (Library part B) with apply #4387, #4385 (List panel follow-up). Lanes `commons`, `library`; handoff 784.
 - 2026-12-08 (S782 SkyWombat, Sam's session, light checkpoint at start): the web session took the S782 queue over from the phone session (which finishes #4369 and #4370); `main` red behind #4382. No lane moved; handoff 783.
 - 2026-12-08 (S781 SkyPipit, Sam's session, full checkpoint): #4343 (hunt rows), #4345 (WEXP A2 applied, run 48009079867), #4346 (fixes-main, the ruled white background), #4347 (59 nosubj picks), #4348 (showcase rebuild in the daily build) merged; #4350 and #4351 cleared. Lane `common-subjects-reference`; Pipeline re-mint card; handoff 782.
@@ -131,4 +132,3 @@ Authoritative external sources we've cached:
 - 2026-12-07 (S779 SkyRosella, Sam's session, full checkpoint): #4307 (the PDF outline cut in its own module), #4323 (Gavilan loaded, 1,014 rows, run 47919429196), #4320 (WEXP A1 applied; the daily push lost, re-dispatched 47927444134), #4318 (dash student-count migration applied), #4319, #4314; the dec7 and emergency_smpl exhibit loads; #4326 (fixes-main) and #4313 open. Lanes `commons`, `common-subjects-reference`, `cer-procedures`, `map-custom-reports`; Pipeline re-mint card; handoff 780.
 - 2026-12-07 (S778 SkyQuoll, Sam's session, full checkpoint): #4301 (fixes-main after the ASE rename), #4302, #4303, #4304 (emergency prep and sheet metal and plumbing filing), #4306 (the cr card's live-fail line), #4300 (WEXP A1 dry run, A2 migration; nothing applied) merged by the COBIx workflow; #4299, #4307, #4311, #4312, #4298 and #4313 open. Lanes `cer-procedures`, `commons`, `common-subjects-reference`, `map-custom-reports`, `governance-team-enablement`; handoff 779.
 - 2026-12-07 (S777 SkyNumbat, Sam's session, full checkpoint): #4295 (ASE bundle title through a plan that overrules Sam's Nov 17 save; apply run 47837175470, 5 applied), #4296 (Sam's Citrus common-subject batch), #4297 (a ruled job waits on its PR, off Sam's list) merged; #4298 to #4301 open; Gavilan and Citrus outlines in flight. Lanes `common-subjects-reference` and `commons` compacted; handoff `session_778_handoff.md`.
-- 2026-12-07 (S776 SkyPotoroo, Sam's session, full checkpoint, Dec 6 to 07): Sam's seven Commons items (#4272, #4278, #4273, #4270, #4275, #4276, #4277), the dash (#4271, #4274), #4280 (a job leaves Sam's Priority List when nothing awaits his ruling; the collapsed "COBI is working on" section), #4281 (the live-read-failed line, capped fold lists, the Worker hunt row closed); the Dec 6 exhibit subject corrections loaded (run 47723646383, 83 titles, 166 rows). Lanes `commons` and `cer-procedures` compacted into `docs/roadmap_archive_9.md`; KB note `methodology-a-list-is-for-the-person-who-must-act`.

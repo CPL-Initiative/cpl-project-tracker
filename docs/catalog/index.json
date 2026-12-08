@@ -72,7 +72,7 @@
   },
   {
    "blurb": "Distilled, durable, reusable knowledge \u2014 the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).",
-   "count": 616,
+   "count": 617,
    "docs": [
     {
      "created": "2026-08-14",
@@ -3726,6 +3726,24 @@
      "title": "A ranking rule is a claim about where variance lives \u2014 re-derive it per corpus",
      "type": "methodology",
      "updated": ""
+    },
+    {
+     "created": "2026-12-08",
+     "governs": [
+      ".github/workflows/js-tests.yml"
+     ],
+     "path": "docs/kb-notes/methodology-a-rerun-tests-the-original-merge.md",
+     "status": "published",
+     "tags": [
+      "methodology",
+      "ci",
+      "github",
+      "pull-requests",
+      "fixes-main"
+     ],
+     "title": "A re-run of a pull request's failed jobs tests the original merge, so it cannot pick up a fixed main",
+     "type": "methodology",
+     "updated": "2026-12-08"
     },
     {
      "created": "2026-10-03",
@@ -14364,7 +14382,7 @@
      ],
      "title": "The Commons \u2014 lessons",
      "type": null,
-     "updated": "2026-12-07"
+     "updated": "2026-12-08"
     },
     {
      "created": "2026-11-14",
@@ -17931,8 +17949,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 733,
+   "count": 734,
    "docs": [
+    {
+     "created": "2026-12-08",
+     "governs": [],
+     "n": 785,
+     "path": "docs/session_785_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 785 handoff (from S784 SkyTakahe, 2026-12-08: main fixed, WEXP A2 applied, the Pathways Reading line)",
+     "type": null,
+     "updated": "2026-12-08"
+    },
     {
      "created": "2026-12-08",
      "governs": [],
@@ -29967,5 +29999,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1647
+ "total": 1649
 }
