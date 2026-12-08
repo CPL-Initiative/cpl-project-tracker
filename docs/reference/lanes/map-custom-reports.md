@@ -39,6 +39,5 @@ colleges and logs `other_entity_students`; `rebuild_map_college_credit_summary()
 **NEXT:** (1) counts read two nights after the merge (statewide 61,695;
 the first promotion still reads the old totals); (2) a small follow-up PR for COBIx's two optional notes: print
 "headline scoped to the feed: no" in `report_lines`, and log the colleges that fell back to `map_student_credit`;
-(3) `map-custom-report-load.yml` run 47843732366 (mode apply) waits on Sam's live-counts environment approval, which
-no session can give; after it succeeds, post the run id for COBIx. A hunt row for it (owner Sam, with a recheck date)
-is owed once `kb/reference/area_hunt_seeds.json` is free of open PRs.
+(3) done: `map-custom-report-load.yml` run 47843732366 succeeded at 14:53Z Dec 7, and COBIx read its load in #4308
+(S781 found it; no hunt row owed).

@@ -35,8 +35,8 @@ delta plan (#4234; `kb/cred_rename_out/2026-12-05-2/`); note 2, the common subje
 cross-reference rows in `cross_ref_subjects`) loaded at 20:20Z (run 47909477406); `emergency_smpl_2026-12-07` at 20:58Z
 (run 47916692926), and a live SELECT finds 92 rows for `exhibit-subject-emsmpl-s777@bot` (92 expected). That load
 emptied the no-subject worklist, which turned three tests red (#4326, [`commons`](commons.md)). **NEXT:** (1) add the
-59 nosubj picks to `kb/reference/nosubj_subject_rulings.json`; (2) a hunt row for the G1346 skip (Sam's target FIRE, the
-filing expected BIOL, the Catalog reads ENVS), after #4313 merges; (3) close the UA Local 342 and Iron Workers hunt
+59 nosubj picks to `kb/reference/nosubj_subject_rulings.json`; (2) G1346 (Sam's target FIRE, the filing expected BIOL, the
+Catalog reads ENVS): a one-title follow-up filing with current_code ENVS; hunt row `hunt-exhibits-g1346-subject-skip` (S781, recheck 2026-12-10); (3) close the UA Local 342 and Iron Workers hunt
 rows at their Dec 9 recheck; (4) the seven held titles stay with Sam;
 `kb/reference/exhibits_production_2026-12-05/never_reflag_pairs.csv` is reference only.
 
