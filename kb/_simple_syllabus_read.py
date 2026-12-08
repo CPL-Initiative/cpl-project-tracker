@@ -497,6 +497,50 @@ def probe_outline(page: str) -> list[dict]:
                    "obj_heading": r["objectives_heading"], "objectives": len(r["objectives"])}]
 
 
+FIXTURES = os.path.join(os.path.dirname(HERE), "tests", "fixtures", "simple_syllabus")
+
+
+def fixture_page(page: str) -> str:
+    """A fixture of one syllabus: its outcome and objective sections verbatim with their headings, in printed order,
+    behind a placeholder Instructor section. No other section is kept, so no instructor's name or address is filed."""
+    hs, parts = headings(page), []
+    for i, h in enumerate(hs):
+        if SLO_WORDS.search(h["text"]) or OBJ_WORDS.search(h["text"]):
+            end = len(page)
+            for nxt in hs[i + 1:]:
+                if nxt["level"] <= h["level"]:
+                    end = nxt["start"]
+                    break
+            parts.append(EMAIL.sub("[email]", page[h["start"]:end]))
+    return ("<html><body>\n<h2>Instructor</h2><p>[removed]</p>\n" + "\n".join(parts) +
+            "\n<h2>Course Description</h2><p>[removed]</p>\n</body></html>\n")
+
+
+def write_fixtures(reader, tenant: str, codes: list[str]) -> None:
+    """Saved responses for tests/simple_syllabus_read_test.py: the outcome sections of each doc, every term page, and
+    list page 0's pagination with its first 25 items (editors never kept)."""
+    os.makedirs(FIXTURES, exist_ok=True)
+    for code in codes:
+        status, body = reader.get("/api2/doc-html/%s" % code)
+        with open(os.path.join(FIXTURES, "%s_%s.html" % (tenant, code)), "w") as f:
+            f.write(fixture_page(body.decode("utf-8", "replace")) if status == 200 else "")
+    for page in range(TERM_PAGES):
+        status, payload = reader.get_json("/api2/term?page=%d" % page)
+        items = (payload or {}).get("items") if isinstance(payload, dict) else None
+        keep = {"pagination": (payload or {}).get("pagination"),
+                "items": [{k: t.get(k) for k in ("entity_id", "name", "start_date", "end_date")} for t in items or []]}
+        with open(os.path.join(FIXTURES, "%s_terms_p%d.json" % (tenant, page)), "w") as f:
+            json.dump(keep, f, indent=1)
+        if status != 200 or not items or page >= 3:
+            break
+    status, payload = reader.get_json("/api2/doc-library-search?page=0&page_size=%d" % PAGE_SIZE)
+    keep = {"pagination": (payload or {}).get("pagination"),
+            "items": [{k: it.get(k) for k in ("code", "title", "sub_title", "term_name", "term_id", "visibility",
+                                              "family_name")} for it in ((payload or {}).get("items") or [])[:25]]}
+    with open(os.path.join(FIXTURES, "%s_list_p0_head.json" % tenant), "w") as f:
+        json.dump(keep, f, indent=1)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--tenant", required=True, choices=sorted(TENANTS))
@@ -504,6 +548,7 @@ def main(argv=None) -> int:
     g.add_argument("--full", action="store_true")
     g.add_argument("--trial", type=int)
     g.add_argument("--probe", help="comma list of doc codes: print each page's heading outline, file nothing")
+    g.add_argument("--fixtures", help="comma list of doc codes: write test fixtures (outcome sections only)")
     ap.add_argument("--saves", help="JSON list of course keys a person saved SLOs for")
     ap.add_argument("--delay", type=int, default=DELAY_MS)
     ap.add_argument("--run", default=os.environ.get("GITHUB_RUN_ID", ""))
@@ -514,6 +559,9 @@ def main(argv=None) -> int:
             status, body = reader.get("/api2/doc-html/%s" % code.strip())
             print(json.dumps({"code": code, "status": status,
                               "outline": probe_outline(body.decode("utf-8", "replace"))}, ensure_ascii=False))
+        return 0
+    if a.fixtures:
+        write_fixtures(reader, a.tenant, [c.strip() for c in a.fixtures.split(",")])
         return 0
     if not re.fullmatch(r"\d{6,}", a.run or ""):
         raise SystemExit("a numeric run id of 6 or more digits is required (course_outcomes.read_run is bigint)")

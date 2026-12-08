@@ -55,14 +55,15 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          changed=$(git ls-files --others --modified --exclude-standard kb/course_outcomes/ | grep simplesyllabus || true)
+          changed=$( (git ls-files --others --modified --exclude-standard kb/course_outcomes/ | grep simplesyllabus;
+                     git ls-files --others --modified --exclude-standard tests/fixtures/simple_syllabus/) || true)
           if [ -z "$changed" ]; then echo "Nothing new."; exit 0; fi
           tar -czf "$RUNNER_TEMP/read.tgz" $changed
           for i in 1 2 3 4; do
             git fetch -q --depth=1 origin ${{ github.ref_name }} &&
             git checkout -q -f -B land FETCH_HEAD &&
             tar -xzf "$RUNNER_TEMP/read.tgz" &&
-            git add kb/course_outcomes/ &&
+            git add kb/course_outcomes/ tests/fixtures/ &&
             { git diff --cached --quiet || git commit -q -m "Simple Syllabus read (run ${{ github.run_id }})"; } &&
             git push origin HEAD:${{ github.ref_name }} && exit 0
             sleep $((i * 5))
