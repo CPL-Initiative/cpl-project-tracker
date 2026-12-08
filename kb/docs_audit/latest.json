@@ -11,7 +11,7 @@
   },
   "summary": {
     "files": 1662,
-    "bytes": 19461505,
+    "bytes": 19474641,
     "over_budget": 7,
     "handoff_max": 781,
     "always_loaded_files": 1,
@@ -26,7 +26,7 @@
       },
       "other": {
         "files": 180,
-        "bytes": 6899993,
+        "bytes": 6913232,
         "over": 2
       },
       "index": {
@@ -46,7 +46,7 @@
       },
       "roadmap_lane": {
         "files": 44,
-        "bytes": 570741,
+        "bytes": 570638,
         "over": 3
       },
       "handoff": {
@@ -58,13 +58,13 @@
     "by_rule": {
       "oversized_doc": 7,
       "kb_note_dialect": 1,
-      "vault_heavy_path": 107
+      "vault_heavy_path": 108
     },
     "vault": {
       "files": 33290,
-      "bytes": 1837428178,
-      "heavy_bytes": 1360810409,
-      "heavy_share": 0.741,
+      "bytes": 1837537486,
+      "heavy_bytes": 1362835734,
+      "heavy_share": 0.742,
       "ignore_filters": [
         "cpl-project-tracker/kb/program_requirements_college",
         "cpl-project-tracker/kb/regional_cpl_out",
@@ -172,6 +172,7 @@
         "cpl-project-tracker/prototype/funding_video/narration_s1.mp3",
         "cpl-project-tracker/kb/course_outcomes/elumen_sccollege/read_47765423972_p2of2.json",
         "cpl-project-tracker/kb/authority_recode_out/2026-09-03/alias_map.json",
+        "cpl-project-tracker/kb/dependency_map.json",
         "cpl-project-tracker/coci_lookup_desc_K.js"
       ]
     }
@@ -205,13 +206,13 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 445641,
+        "bytes": 458880,
         "limit": 150000,
         "lane": "other",
-        "over_by": 295641,
-        "ratio": 2.97
+        "over_by": 308880,
+        "ratio": 3.06
       },
-      "message": "445,641 B is 3.0× the other budget (150,000 B) — candidate for compaction",
+      "message": "458,880 B is 3.1× the other budget (150,000 B) — candidate for compaction",
       "path": "docs/reference/dependency_map.md"
     },
     {
@@ -334,10 +335,10 @@
       "fixable": false,
       "path": "library",
       "detail": {
-        "bytes": 29324854,
+        "bytes": 29324855,
         "kind": "dir"
       },
-      "message": "directory totals 29,324,854 B inside the vault"
+      "message": "directory totals 29,324,855 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -364,20 +365,20 @@
       "fixable": false,
       "path": "tests",
       "detail": {
-        "bytes": 21676980,
+        "bytes": 21681236,
         "kind": "dir"
       },
-      "message": "directory totals 21,676,980 B inside the vault"
+      "message": "directory totals 21,681,236 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
       "fixable": false,
       "path": "kb/migrations",
       "detail": {
-        "bytes": 16099314,
+        "bytes": 16099284,
         "kind": "dir"
       },
-      "message": "directory totals 16,099,314 B inside the vault"
+      "message": "directory totals 16,099,284 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1338,6 +1339,16 @@
         "kind": "file"
       },
       "message": "2,162,802 B single file inside the vault"
+    },
+    {
+      "rule": "vault_heavy_path",
+      "fixable": false,
+      "path": "kb/dependency_map.json",
+      "detail": {
+        "bytes": 2021098,
+        "kind": "file"
+      },
+      "message": "2,021,098 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
