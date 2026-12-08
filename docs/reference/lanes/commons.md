@@ -50,13 +50,7 @@ on every item, milestones and parts, a run log. The list as it stood: [`docs/roa
 **LIVE (#4336, S780): the course hand-over panel opens beside the view.** Below the header, the page gives up its width from 900px, a resize stops at 360px of view; the List panel too. Guard `tests/commons_panels_beside.test.js`. **S781 (`claude/s781-handover-cover-narrow`):** the hand-over panel covers the view where its minimum would leave under 360px (check 5). **S782 (`claude/s782-list-panel-cover`):** the List panel stacks under the table where its row cannot leave 360px of list beside the panel's minimum (`cl-cover`, check 6); NEXT cleared.
 **LIVE (#4306, `fdc74946`, S778):** the credit-recommendation card's live-fail line clears when a null read follows a
 failed one (COBIx's #4281 note 1). Note 2 (`sig()` pushes each `.cmf-livefail` twice) is harmless and stands.
-**OPEN #4326 (`fixes-main`, head `fb087587`, S779):** `main` went red after `eab2f2d1` (the exhibit subjects load
-that emptied the no-subject worklist) and #4307 (Citrus and Gavilan into `cor_found`); `commons_live_fail_line` (L1
-nosubj, L3), `commons_cor_still_needed` and `commons_status_build_test` each get their own fixture. **NEXT:** it merges
-first. **OPEN #4313 (S778; Sam, Dec 7, 7:16 AM PT, issue #4309; COBIx No blockers on `d28c2e14`, out of draft):** his
-ruled jobs as `job_ruling` entries in `kb/reference/rulings_waiting.json`; programs item 4 gets its own hunt row; the 249
-against 442 Active-programs question is in its body. **NEXT:** after #4326 merges, re-run its `test` once; when green,
-post "Ready for COBIx review on d28c2e146dd5513ed7bef41f45c7161e4731bbbb".
+**Moved (S783):** the #4326 and #4313 OPEN lines as S779 left them (#4326 merged): verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/commons.md (S783 checkpoint)*.
 **LIVE (#4307, `4c8ee658`; #4323, `5c24b10e`; S779): Gavilan's PDF outlines loaded.** Read 47839879771, load run
 47919429196, receipt `kb/receipts/course_outcomes_gavilan_47919429196.json`: 1,014 inserted (545 SLO, 469 objective),
 13 skipped; a live SELECT (21:3xZ) finds 1,014 rows with that read run, all `pdf_outline_read` at confidence 90. The
@@ -69,8 +63,7 @@ The 13 skips (11 C-numbered common courses, SPAN 23, PHIL 23 cut by `pdf_items_c
 SLOs on hold; objectives only, from its public CourseLeaf outlines. **LIVE (S782, #4370, #4386): Citrus objectives
 loaded,** 972 rows (6,967 objectives at 972 of 1,029 courses, 0 SLOs), load run 48100000869, receipt
 `kb/receipts/course_outcomes_citruscollege_48100000869.json` with its live SELECT (ids 116775 to 117746);
-`hunt-courses-citrus-objectives-load` retired. **NEXT (Citrus):** #4386 merges (the receipt PR; the rows are live);
-`hunt-courses-citrus-common-number-404s` (51 codes) and `hunt-courses-citrus-outline-stubs` (6 pages).
+`hunt-courses-citrus-objectives-load` retired. **LIVE (S783, #4389, #4390): 29 common-number courses** read from the catalog's C-less addresses, load run 48123222618, ids 117747 to 117775, live SELECT on the receipt. **NEXT (Citrus):** #4390 merges; 22 codes stay on `hunt-courses-citrus-common-number-404s` (recheck 2026-12-15) with reasons; `hunt-courses-citrus-outline-stubs` (6 pages).
 **Known, not addressed:** the nightly Commons click-through check has failed every night since Dec 1
 (`#coci-lookup/list/nomid`, `#exhibits/list/nosubj`); it is a scheduled monitor, not the merge gate. **Needs a
 person:** delete the never-merge branch `claude/priority-list-screens` (head 5165a8249) on GitHub.

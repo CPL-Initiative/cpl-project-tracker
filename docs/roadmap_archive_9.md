@@ -459,3 +459,13 @@ rows whose filing diverges from the printed title (`f-nov24-subject-filings-dive
 ## Moved from docs/INDEX.md Update history (S783 checkpoint)
 
 - 2026-12-05 (S776 SkyPotoroo, Sam's session, full checkpoint): #4205 (the migration runner rolls back a write-back with no change), #4206 (Exhibits production note 1: 557 common title changes as a ruled plan; applied 6611823f, 555 renamed, 1 held), #4208 (4 held Review-card titles, live 4/4) merged; #4210 and #4211 (`fixes-main`, tests read titles through the moves) open; one KB note; handoff 777 (SkyNumbat).
+
+## Moved from lanes/commons.md (S783 checkpoint)
+
+**OPEN #4326 (`fixes-main`, head `fb087587`, S779):** `main` went red after `eab2f2d1` (the exhibit subjects load
+that emptied the no-subject worklist) and #4307 (Citrus and Gavilan into `cor_found`); `commons_live_fail_line` (L1
+nosubj, L3), `commons_cor_still_needed` and `commons_status_build_test` each get their own fixture. **NEXT:** it merges
+first. **OPEN #4313 (S778; Sam, Dec 7, 7:16 AM PT, issue #4309; COBIx No blockers on `d28c2e14`, out of draft):** his
+ruled jobs as `job_ruling` entries in `kb/reference/rulings_waiting.json`; programs item 4 gets its own hunt row; the 249
+against 442 Active-programs question is in its body. **NEXT:** after #4326 merges, re-run its `test` once; when green,
+post "Ready for COBIx review on d28c2e146dd5513ed7bef41f45c7161e4731bbbb".

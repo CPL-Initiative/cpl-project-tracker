@@ -1,5 +1,5 @@
 ---
-title: "Session 784 handoff (from S783 SkyHeron, 2026-12-08: a checkpoint of S782's afternoon, taken at start)"
+title: "Session 784 handoff (from S783 SkyHeron, 2026-12-08: S782's afternoon at start, refreshed at sign-off)"
 created: 2026-12-08
 updated: 2026-12-08
 tags: [handoff, session]
@@ -14,9 +14,10 @@ S777's name), so S783 took the number and moniker handoff 783 named. The checkpo
 landed since handoff 783, all of them S782's afternoon and the bots'. It is **light** in shape: the lint, two lane
 files (commons, library), the two lessons docs, the index, this handoff, two memory rows, the vault note and the status
 file. Skipped: 2, 3, 5 and 7 (no KB structure, user surface, durable kb-note or pipeline move). Rule 9a: read only
-these first 150 lines at start.
+these first 150 lines at start. **Refreshed at sign-off (19:4xZ, light):** 4 commits since; this handoff,
+the commons lane (two stale OPEN lines to `roadmap_archive_9`, under its 20,000-byte budget) and the Citrus line.
 
-Spend: not available; 2026-12-08T17:18Z to 2026-12-08T17:25Z (checkpoint time; the session continues).
+Spend: not available; 2026-12-08T17:18Z to 2026-12-08T19:45Z.
 
 ## Open with the standing block (Sam, 2026-12-03)
 
@@ -29,8 +30,12 @@ Spend: not available; 2026-12-08T17:18Z to 2026-12-08T17:25Z (checkpoint time; t
    ([`branch_policy`](reference/branch_policy.md#ending-the-reviewmerge-loop-sam-2026-12-03)). Vault PRs auto-merge.
 2a. **Work order (2026-11-20):** collection first, data waves before fixes (`r-collection-first-sam-2026-11-20`,
    `r-collect-for-mids-work-order-sam-2026-11-20`).
-3. **Merge order now:** `main` is green. #4386 (Citrus receipt) and #4387 (Library apply), both green with the Ready
-   line posted by S783 at 17:3xZ, wait on COBIx; then this checkpoint's PR. The night run's own PRs: #4363 (Fullerton,
+3. **Merge order now:** `main` is green; #4386, #4387, #4388 and #4389 merged. S783's open PRs, all COBIx-cleared:
+   #4390 (Citrus 29-row receipt; `test` green, Ready posted), #4396 (showcase card: "star colleges", the word gold off;
+   Sam Dec 8) and #4397 (six story photos sit higher; Sam Dec 8, #4395). For #4396 and #4397, post "Ready for COBIx
+   review on <head>" once `test` passes on the head (580728ec, f1cd7fcd), then subscribe. A worker was building #4391's
+   fix (CPL Pathways loading line) on `claude/s783-pathways-reading-line`; if a PR is open on that branch, watch it
+   through COBIx; if the branch holds no PR, rebuild from issue #4391. The night run's own PRs: #4363 (Fullerton,
    `lints (5)` red on its head), #4365 (CCSF, a COBIx blocker on part 4), #4364 (night section of handoff 782) and
    #4293 (untouched) belong to the CPL Queue routine.
 
@@ -46,25 +51,28 @@ Spend: not available; 2026-12-08T17:18Z to 2026-12-08T17:25Z (checkpoint time; t
 
 ## Open work, in order (from the lanes' NEXT lines)
 
-1. **Library part B apply (`library`).** After #4387 merges and `supabase-migrate.yml` runs: confirm the four
-   functions exist live with the grants the migration names (`has_function_privilege`). Then tell Sam: he presses
+1. **Library part B: done by S783** (four functions live, grants match the migration). Sam's press, told to him:
    Replace on CPL Funding in Motion with the n2 page link. No session makes that swap.
 2. **CRIM M10HY to WEXP (`common-subjects-reference`).** `kb/_wexp_remint.py` reads `waiting_on_a2` until the daily
    build syncs the curation snapshot (about 2026-12-09); then the dry run, its PR, the apply.
    `hunt-subjects-wexp-crim-m10hy-after-a2`, recheck 2026-12-09.
 3. **Nosubj (`cer-procedures`):** close the UA Local 342 and Iron Workers hunt rows at their Dec 9 recheck; G1346's
    skip (`hunt-exhibits-g1346-subject-skip`, recheck 2026-12-10).
-4. **Citrus hunt rows (`commons`):** `hunt-courses-citrus-common-number-404s` (51 codes) and
+4. **Citrus hunt rows (`commons`):** 29 of the 51 404s live (S783: discover reads the outline index's links, #4389;
+   load 48123222618). 22 stay on `hunt-courses-citrus-common-number-404s` (recheck 2026-12-15), each with its reason;
    `hunt-courses-citrus-outline-stubs` (6 pages).
 5. **Showcase (`library`, Sam Dec 8):** each trade shows its highest-unit program's total. Blocked on its source:
    the trade figures in `scripts/innovation_showcase/showcase_inputs.json` come from `apprenticeship_launch_data.js`
    (the Dec 7 brief), which is on no branch and in no table; the roster (`kb/_college_apprenticeship_cpl_roster.js`)
    is a lower bound, so no public figure from it. Builds once that file lands on `main`.
-6. **Citrus 404s:** S783's discover run (branch `claude/s783-citrus-outline-discover`) reads the catalog's
-   course-outlines index for the address the 51 codes use.
+6. **Showcase follow-ups:** none open beyond #4396 and #4397.
 7. **WEXP A3 (`common-subjects-reference`):** 49+1 course moves in `kb_curation`, then the pile mint (route (a),
    `d-wexp-a3-route-a-s777`; `hunt-subjects-wexp-a3-mint`, recheck 2026-12-14).
-8. **Other lanes:** Gavilan's skips (recheck 2026-12-12); Butte's report-ID probe; `repo-size` recheck 2026-12-11.
+8. **Lanes this handoff names for the record (COBIx's `handoff_drops_active_lane`):** `esl-packaging` (#4165, then
+   the monthly pass after 2027-01-04); `nc-learning-partners` (its NEXT (1) waits on Sam's press);
+   `program-requirements-harvest` (conversion 7's label gate becomes a flag before the next capture wave);
+   `skyview-ccr-interface` (refine in prod).
+9. **Other lanes:** Gavilan's skips (recheck 2026-12-12); Butte's report-ID probe; `repo-size` recheck 2026-12-11.
    `map-custom-reports` waits on Pedro (CollegeID2 on the views) and on the MAP team or Pierce for the August drop.
 
 ## Decisions and memory rows
@@ -96,6 +104,7 @@ Data loads take a receipt and a live SELECT. An apply PR updates any test that p
 
 ## Let go
 
-S783 holds the COBIx watcher and subscriptions to #4386 and #4387; at sign-off it stops the watcher and drops both.
+S783's COBIx watcher stopped at its 2-hour limit. At sign-off S783 drops its subscriptions to #4390, #4396 and #4397
+and lets its #4391 worker finish (it opens its own PR); S784 picks them up (item 3).
 
 Opening line: *Greetings, you are SkyTakahe (Session 784), see SkyHeron's handoff — `docs/session_784_handoff.md` — let's keep rolling with our queue.*
