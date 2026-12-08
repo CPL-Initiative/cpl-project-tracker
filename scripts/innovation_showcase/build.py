@@ -69,7 +69,7 @@ def showcase():
             txt = f"up to {units(p[0]['units'])} units, {p[0]['college']}"
         else:
             txt = f"{units(p[-1]['units'])} to {units(p[0]['units'])} units at {len(p)} colleges"
-        trades.append(f"   <li><b>{t['label']}</b></li>")  # Sam, Dec 8: trade names only until each shows its top program's units
+        trades.append(f"   <li><b>{t['label']}</b> at {', '.join(x['college'] for x in t['pairs'])}</li>")  # Sam, Dec 8: trade and colleges, no units
 
     scraped = day(lm["scraped_at"])
     sources = (f"Sources: MAP dashboard feed, {scraped}; COBI Commons and the CPL Fact Sheet data, {scraped}; "
