@@ -1,0 +1,108 @@
+{
+ "_about": "Figures the showcase cannot read from main yet. Each carries its source and date. When the source lands on main, the build should read it there and the entry here should go.",
+ "apprenticeship": {
+  "as_of": "2026-12-07",
+  "source": "apprenticeship_launch_data.js headline and trades (the Apprenticeship and LAUNCH tab data, CPL Initiative brief of Dec 7, 2026; not yet on main)",
+  "apprentice_colleges": 20,
+  "exhibits_tagged": 397,
+  "trades_30plus": [
+   {
+    "label": "Carpentry",
+    "pairs": [
+     {
+      "college": "American River",
+      "units": 175.5
+     },
+     {
+      "college": "Santiago Canyon",
+      "units": 39
+     }
+    ]
+   },
+   {
+    "label": "Electrical",
+    "pairs": [
+     {
+      "college": "Norco",
+      "units": 91
+     }
+    ]
+   },
+   {
+    "label": "Firefighter EMT",
+    "pairs": [
+     {
+      "college": "Chaffey",
+      "units": 84.5
+     },
+     {
+      "college": "San Diego Miramar",
+      "units": 72.5
+     },
+     {
+      "college": "Cabrillo",
+      "units": 66.5
+     },
+     {
+      "college": "Sierra",
+      "units": 61
+     },
+     {
+      "college": "Bakersfield",
+      "units": 58
+     },
+     {
+      "college": "Lake Tahoe",
+      "units": 57
+     },
+     {
+      "college": "City College of San Francisco",
+      "units": 54
+     },
+     {
+      "college": "College of the Sequoias",
+      "units": 47.5
+     }
+    ]
+   },
+   {
+    "label": "Elevator",
+    "pairs": [
+     {
+      "college": "American River",
+      "units": 32
+     }
+    ]
+   },
+   {
+    "label": "Automotive",
+    "pairs": [
+     {
+      "college": "San Bernardino Valley",
+      "units": 30
+     }
+    ]
+   },
+   {
+    "label": "Nursing",
+    "pairs": [
+     {
+      "college": "San Bernardino Valley",
+      "units": 38
+     }
+    ]
+   }
+  ]
+ },
+ "pathways": {
+  "as_of": "2026-12-07",
+  "source": "pathways_with_cpl.py output (PW fixture in the Clarity pr-ready 0001 patch; not yet on main)",
+  "programs_with_cpl": 2663,
+  "colleges": 77
+ },
+ "investment": {
+  "source": "Sam Lee, the state investment in the CPL Initiative (not in the repo)",
+  "last_year": "$15M",
+  "this_year": "$42M"
+ }
+}
