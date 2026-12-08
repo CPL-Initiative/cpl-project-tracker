@@ -4241,7 +4241,7 @@
    "kind": "programs_item1_page_not_found",
    "college": "Los Angeles Trade Technical College",
    "source": "Sam's item 1 sort (kb/reference/programs/item1_sort_20261202.csv, bucket c, code R: LACCD blocks) against the harvest's committed capture",
-   "reason": "15 Active programs with no page found. The sort's own reader was stopped at this host (LACCD blocks); the harvest's capture of 2026-11-19 read the 376-page PDF catalog, so the catalog is on file: 15 with a closed list no page bound.",
+   "reason": "15 Active programs with no page found. The sort's own reader was stopped at this host (LACCD blocks); the harvest's capture of 2026-12-02 read the 376-page PDF catalog, so the catalog is on file: 15 with a closed list no page bound.",
    "examples": [
     "08493 Visual Communications",
     "08469 Small Business Entrepreneurship",
@@ -4654,7 +4654,7 @@
    "kind": "programs_item1_page_not_found",
    "college": "Los Angeles Mission College",
    "source": "Sam's item 1 sort (kb/reference/programs/item1_sort_20261202.csv, bucket c, code R: LACCD blocks) against the harvest's committed capture",
-   "reason": "11 Active programs with no page found. The sort's own reader was stopped at this host (LACCD blocks); the harvest's capture of 2026-11-19 read the 238-page PDF catalog, so the catalog is on file: 11 with a closed list no page bound.",
+   "reason": "11 Active programs with no page found. The sort's own reader was stopped at this host (LACCD blocks); the harvest's capture of 2026-12-02 read the 238-page PDF catalog, so the catalog is on file: 11 with a closed list no page bound.",
    "examples": [
     "18463 General Studies: Arts and Humanities",
     "43930 ESL Pathway to Health Occupations Careers",
