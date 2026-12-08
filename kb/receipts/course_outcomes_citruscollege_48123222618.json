@@ -395,5 +395,11 @@
  ],
  "rollback": "delete from public.course_outcomes where id in (117747, 117748, 117749, 117750, 117751, 117752, 117753, 117754, 117755, 117756, 117757, 117758, 117759, 117760, 117761, 117762, 117763, 117764, 117765, 117766, 117767, 117768, 117769, 117770, 117771, 117772, 117773, 117774, 117775);",
  "rollback_by_key_if_error": null,
- "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted.",
+ "live_select": {
+  "at": "2026-12-08T17:58Z",
+  "by": "S783 SkyHeron (Supabase MCP)",
+  "query": "select kind, count(*), count(distinct course_code), min(id), max(id) from course_outcomes where college = 'Citrus College' and id between 117747 and 117775 group by kind",
+  "result": "objective: 29 rows, 29 courses, ids 117747-117775; Citrus College holds 1,001 rows in all"
+ }
 }
