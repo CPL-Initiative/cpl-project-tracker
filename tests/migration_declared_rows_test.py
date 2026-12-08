@@ -90,6 +90,29 @@ check(M.literal_rows(open(os.path.join(ROOT, "kb", "migrations", "fixtures", "20
 check("fixtures" not in open(os.path.join(ROOT, "kb", "migrations", ".apply")).read(),
       "the workflow's trigger never names the fixture")
 
+# A file that writes rows declares them (S780, COBIx on PR 4337): the runner's safety nets roll back a write to a table
+# its header does not name, so a writing file with no `-- declared-rows:` header passes every other lint and fails only
+# at apply (#4335's v2, run 47962473493). Checked on the file the trigger names and on every file since the nets landed
+# (2026-12-01); the two S780 files that failed this way, with nothing written, are named on their receipts.
+import re  # noqa: E402
+WRITES = re.compile(r"\b(insert\s+into|update\s+[a-z_.\"]+\s+set|delete\s+from|merge\s+into)\b", re.I)
+FAILED_AT_APPLY = {"2026-12-08_s780_innovation_showcase_library.sql", "2026-12-08_s780_innovation_showcase_library_v2.sql"}
+check(WRITES.search(M._code("insert into public.t (a) values (1);")) and not M.declarations("insert into public.t (a) values (1);")[0],
+      "a writing file with no header reads as writing and undeclared")
+apply_txt = open(os.path.join(ROOT, "kb", "migrations", ".apply")).read()
+target = re.search(r"^file=(\S+)", apply_txt, re.M)
+missing = []
+for f in sorted(glob.glob(os.path.join(ROOT, "kb", "migrations", "*.sql"))):
+    b = os.path.basename(f)
+    is_target = bool(target) and os.path.normpath(os.path.join(ROOT, target.group(1))) == os.path.normpath(f)
+    if not is_target and (b < "2026-12-02" or "rollback" in b or b in FAILED_AT_APPLY):
+        continue
+    sql = open(f).read()
+    if WRITES.search(M._code(sql)) and not M.declarations(sql)[0]:
+        missing.append(b)
+check(not missing, "every migration that writes rows declares them in a `-- declared-rows:` header"
+      + ("" if not missing else ": " + ", ".join(missing)))
+
 if failures:
     print("FAIL: %d" % len(failures))
     sys.exit(1)
