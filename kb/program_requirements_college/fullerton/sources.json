@@ -10357,12 +10357,27 @@
   "title": "Autonomous Systems Technician",
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 0.4,
+  "codes_found": [
+   "TECH127F",
+   "TECH131F",
+   "TECH132F",
+   "TECH81F"
+  ],
+  "source": {
+   "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/technology/autonomous-systems-technician-certificate/",
+   "title": "Autonomous Systems Technician Certificate < Fullerton College",
+   "h1": "Autonomous Systems Technician Certificate",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   }
+  },
   "listed": 10,
-  "text_chars": 0
+  "text_chars": 3582,
+  "text_truncated": false
  },
  {
   "control_number": "41380",
@@ -11077,12 +11092,25 @@
   "title": "Uncrewed Aerial Systems Piloting",
   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
   "shape": "certificate",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 0.333,
+  "codes_found": [
+   "ESC105F",
+   "TECH127F"
+  ],
+  "source": {
+   "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/technology/uncrewed-aerial-systems-piloting-certificate/",
+   "title": "Uncrewed Aerial Systems Piloting Certificate < Fullerton College",
+   "h1": "Uncrewed Aerial Systems Piloting Certificate",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   }
+  },
   "listed": 6,
-  "text_chars": 0
+  "text_chars": 3261,
+  "text_truncated": false
  },
  {
   "control_number": "42413",
@@ -12202,12 +12230,36 @@
   "title": "Drone and Autonomous Systems",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 0.448,
+  "codes_found": [
+   "ARCH124F",
+   "CIS261F",
+   "CRTV157F",
+   "CRTV175F",
+   "DART180F",
+   "DART181F",
+   "DART182F",
+   "DRAF140F",
+   "ESC105F",
+   "GEOG230F",
+   "GEOG231F",
+   "GEOG237F",
+   "GEOG238F"
+  ],
+  "source": {
+   "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/journalism/drone-and-autonomous-associate-in-science-degree/",
+   "title": "Drone and Autonomous Systems Associate in Science Degree < Fullerton College",
+   "h1": "Drone and Autonomous Systems Associate in Science Degree",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   }
+  },
   "listed": 29,
-  "text_chars": 0
+  "text_chars": 4339,
+  "text_truncated": false
  },
  {
   "control_number": "44175",
@@ -13259,12 +13311,40 @@
   "title": "Drone and Autonomous Systems",
   "award": "Baccalaureate of Science (B.S.) Degree.",
   "shape": "degree",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 0.459,
+  "codes_found": [
+   "BUS180F",
+   "CIS201F",
+   "CIS210F",
+   "CIS212F",
+   "CIS261F",
+   "CIS361F",
+   "CIS461F",
+   "CIS462F",
+   "ENGL301F",
+   "ESC105F",
+   "ESC330F",
+   "GEOG230F",
+   "GEOG231F",
+   "GEOG237F",
+   "GEOG238F",
+   "MKT103F",
+   "PHIL361F"
+  ],
+  "source": {
+   "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/journalism/drone-and-autonomous-bachelors-of-science-degree/",
+   "title": "Drone and Autonomous Systems Bachelor of Science Degree < Fullerton College",
+   "h1": "Drone and Autonomous Systems Bachelor of Science Degree",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   }
+  },
   "listed": 37,
-  "text_chars": 0
+  "text_chars": 5579,
+  "text_truncated": false
  },
  {
   "control_number": "46113",
@@ -13340,12 +13420,24 @@
   "title": "Autonomous Industrial Inspection",
   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
   "shape": "certificate",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 0.25,
+  "codes_found": [
+   "WELD96F"
+  ],
+  "source": {
+   "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/machine-technology/autonomous-industrial-inspection-certificate/",
+   "title": "Autonomous Industrial Inspection Certificate < Fullerton College",
+   "h1": "Autonomous Industrial Inspection Certificate",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   }
+  },
   "listed": 4,
-  "text_chars": 0
+  "text_chars": 3381,
+  "text_truncated": false
  },
  {
   "control_number": "46116",
@@ -13418,24 +13510,53 @@
   "title": "Drone Maintenance and Repair Technician",
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 0.286,
+  "codes_found": [
+   "DRAF944F",
+   "TECH131F"
+  ],
+  "source": {
+   "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/machine-technology/drone-maintenance-and-repair-technician-certificate/",
+   "title": "Drone Maintenance and Repair Technician Certificate < Fullerton College",
+   "h1": "Drone Maintenance and Repair Technician Certificate",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   }
+  },
   "listed": 7,
-  "text_chars": 0
+  "text_chars": 3462,
+  "text_truncated": false
  },
  {
   "control_number": "46122",
   "title": "Drone and Precision Agriculture Technician",
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 0.417,
+  "codes_found": [
+   "HORT153F",
+   "HORT155F",
+   "HORT156F",
+   "HORT157F",
+   "HORT45F"
+  ],
+  "source": {
+   "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/machine-technology/drone-and-precision-agriculture-technician-certificate/",
+   "title": "Drone and Precision Agriculture Technician Certificate < Fullerton College",
+   "h1": "Drone and Precision Agriculture Technician Certificate",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   }
+  },
   "listed": 12,
-  "text_chars": 0
+  "text_chars": 3657,
+  "text_truncated": false
  },
  {
   "control_number": "46123",
@@ -13472,12 +13593,25 @@
   "title": "Solar Panel Inspection Technician",
   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
   "shape": "certificate",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 0.4,
+  "codes_found": [
+   "CSTR28F",
+   "TECH81F"
+  ],
+  "source": {
+   "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/technology/solar-panel-inspection-technician-certificate/",
+   "title": "Solar Panel Inspection Technician Certificate < Fullerton College",
+   "h1": "Solar Panel Inspection Technician Certificate",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   }
+  },
   "listed": 5,
-  "text_chars": 0
+  "text_chars": 3488,
+  "text_truncated": false
  },
  {
   "control_number": "46125",
