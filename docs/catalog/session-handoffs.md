@@ -15,10 +15,11 @@ related:
 
 One per session, newest first. **Only the highest-numbered handoff is authoritative** — the rest are history.
 
-732 document(s).
+733 document(s).
 
 | N | Handoff | Created |
 |---|---|---|
+| 784 | [Session 784 handoff (from S783 SkyHeron, 2026-12-08: a checkpoint of S782's afternoon, taken at start)](../session_784_handoff.md) | 2026-12-08 |
 | 783 | [Session 783 handoff (from S782 SkyWombat, 2026-12-08: the web session took the S782 queue over from the phone session; light checkpoint at start)](../session_783_handoff.md) | 2026-12-08 |
 | 782 | [Session 782 handoff (from S781 SkyPipit, 2026-12-08: WEXP A1 confirmed and A2 applied, main fixed for the ruled white background, dash-count and hand-over cover PRs cleared)](../session_782_handoff.md) | 2026-12-08 |
 | 781 | [Session 781 handoff (from S780 SkyMarten, 2026-12-08: Innovation Showcase pages live, Commons panels beside the view, migration header lint open)](../session_781_handoff.md) | 2026-12-08 |
