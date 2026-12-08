@@ -2,10 +2,10 @@
  "_what": "Area-bot hunt-row seeds (Exhibits, Subjects, Common CRs, Courses, Programs), Dec 2, 2026, normalized by COBIx to kb/_collect_hunts.py's row shape at 45c492b4. Drop in as kb/reference/area_hunt_seeds.json; nothing here is derived by machine, so each row needs its own leave rule (a read succeeds or Sam resolves it).",
  "schema_from": "origin/claude/s763-collect-hunts 45c492b4ce08f37246ea23e4b023fc323e645464 kb/_collect_hunts.py build()",
  "totals": {
-  "rows": 202,
+  "rows": 201,
   "by_area": {
    "exhibits": 88,
-   "subjects": 8,
+   "subjects": 7,
    "common_crs": 2,
    "courses": 31,
    "programs": 56,
@@ -5754,30 +5754,6 @@
    ],
    "pillar": "Collect",
    "from": "S776n night run, the 10:12Z firing of 2026-12-07 (docs/session_777_handoff.md)"
-  },
-  {
-   "area": "subjects",
-   "id": "hunt-subjects-wexp-crim-m10hy-after-a2",
-   "key": "hunt-subjects-wexp-crim-m10hy-after-a2",
-   "kind": "subject_code_remint",
-   "college": "Santa Barbara City College",
-   "source": "kb/_wexp_remint.py AFTER_A2 (CRIM M10HY pinned); kb/migrations/2026-12-07_s777_wexp_a2_unmerge.sql; kb/wexp_remint_out/2026-12-07/report.md",
-   "reason": "Sam's WEXP cleanup A2 (Dec 7 2026, 5:52 AM PT, Subjects' chat) pulls Santa Barbara AJ 290, Work Exp: Admin of Justice (CCC000596981), out of CRIM M1330 into WEXP. The course is its own stand-alone CRIM M10HY, held in CRIM M1330 by a merge_into row automerge-titlelane-v1@bot saved on 2026-06-13. It waits on the A2 delete (kb/migrations/2026-12-07_s777_wexp_a2_unmerge.sql) applying; until then a re-key would carry the merge row with it. kb/_wexp_remint.py pins it and reports it as waiting. The recheck date is a placeholder: it moves to the day after the A2 delete applies.",
-   "found_on": "2026-12-07",
-   "recheck_on": "2026-12-09",
-   "recheck_note": "A2 applied 2026-12-08 (supabase-migrate 48009079867, #4345); the snapshot synced the same day, so waiting_on_a2 is empty. S784 filed the A2 dry run (kb/wexp_remint_out/2026-12-08: CRIM M10HY to WEXP M10HY, kept number, every gate passing, apply rehearsed); next the apply under the playbook",
-   "owner": "Subjects (Sky runs the fresh dry run and the apply)",
-   "examples": [
-    "CRIM M10HY Work Exp: Admin of Justice (Santa Barbara City College AJ 290), merged into CRIM M1330"
-   ],
-   "frees": {
-    "n": 1,
-    "what": "M-IDs"
-   },
-   "actions": [
-    "After the A2 delete applies and the next curation sync: rerun python3 kb/_wexp_remint.py for a fresh dry run (CRIM M10HY joins as WEXP M10HY or a gap-filled id), then the apply under the playbook"
-   ],
-   "from": "S777, COBIx's blocker on #4300 (head 898a84aa)"
   },
   {
    "area": "subjects",

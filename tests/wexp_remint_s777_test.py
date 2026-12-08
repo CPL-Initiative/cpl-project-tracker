@@ -163,9 +163,12 @@ else:
 seeds = json.load(open(os.path.join(ROOT, "kb", "reference", "area_hunt_seeds.json"), encoding="utf-8"))
 rows = {r["id"]: r for r in seeds["rows"]}
 cr = rows.get("hunt-subjects-wexp-crim-m10hy-after-a2") or {}
+# A2 applied S784 (#4404, rekey run 48163732068), so the row retired; before that it had to carry the checks below.
+A2_DONE = "WEXP M10HY" in S or "WEXP M10HY" in C
 # The A2 apply ran on 2026-12-08 (run 48009079867, #4345); the recheck note now records it and the snapshot wait.
-check("(6) the CRIM M10HY row: Subjects, a recheck after the A2 apply (run named, waiting_on_a2), the migration named",
-      cr.get("area") == "subjects" and cr.get("owner", "").startswith("Subjects") and cr.get("recheck_on")
+check("(6) the CRIM M10HY row: Subjects, a recheck after the A2 apply (run named, waiting_on_a2), the migration named"
+      if not A2_DONE else "(6) A2 APPLIED: the CRIM M10HY row has retired",
+      (not cr) if A2_DONE else cr.get("area") == "subjects" and cr.get("owner", "").startswith("Subjects") and cr.get("recheck_on")
       and "48009079867" in cr.get("recheck_note", "") and "waiting_on_a2" in cr.get("recheck_note", "") and "2026-12-07_s777_wexp_a2_unmerge.sql" in cr.get("reason", ""), cr)
 a3 = rows.get("hunt-subjects-wexp-a3-mint") or {}
 check("(6) the A3 row: owner Sky, a recheck date, route (a) course moves then a pile-mint run, FSE 297 to MORT",
