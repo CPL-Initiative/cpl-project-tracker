@@ -162,6 +162,22 @@ r = S.read_page(pages["fresnocitycollege_eeufyqitq"])
 check("(6) the editor's stray ? is dropped", not any("?" in x for x in r["outcomes"] + r["objectives"]),
       r["objectives"])
 
+# (6b) the shapes the S785 full read met
+r = S.read_page("<h2>Student Learning Outcomes</h2><ul><li>A.</li><li>Describe signs of intoxication.</li>"
+                "<li>B.</li><li>Recall liquor laws.</li></ul><h2>Next</h2>")
+check("(6b) a marker-only <li> joins the item after it (CA 55)",
+      r["outcomes"] == ["A. Describe signs of intoxication.", "B. Recall liquor laws."], r["outcomes"])
+r = S.read_page("<h2>Course Objectives</h2><p>1.Given a classroom setting, describe X. 2. Given a setting, "
+                "discuss Y.</p><h2>Next</h2>")
+check("(6b) 1.Given with no space after the marker splits (AJ 246M)", len(r["objectives"]) == 2, r["objectives"])
+r = S.read_page("<h2>Course Objectives</h2><p>Objectives: \u2022 Explain A. \u2022 Apply B. \u2022 Use C.</p><h2>N</h2>")
+check("(6b) a bulleted paragraph splits on its bullets (ADN 230)", len(r["objectives"]) == 4, r["objectives"])
+r = S.read_page("<h2>Course Objectives</h2><p>1. One. 2. Two.</p><h2>Other</h2><p>x</p>"
+                "<h2>Course Objectives Continued</h2><p>3. Three.</p><h2>End</h2>")
+check("(6b) a Continued section joins its list", len(r["objectives"]) == 3, r["objectives"])
+r = S.read_page("<h2>Student Learning Outcomes</h2><p>Students will score 3.5 or better on 2 essays.</p><h2>N</h2>")
+check("(6b) a decimal or a bare number is no marker", len(r["outcomes"]) == 1, r["outcomes"])
+
 # (7)-(9): a filed read over fixture pages, and the loader's own rows_from on it
 cer_lib = [{"code": "pnbwtwblq", "title": "ENGL C1000 30138", "sub_title": "Academic Reading and Writing",
             "term_name": "2026 Fall", "term_id": "f26"},

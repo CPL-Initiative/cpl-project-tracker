@@ -1,5 +1,5 @@
 # Each line is one kb/_simple_syllabus_read.py call on the runner (.github/workflows/simple-syllabus-read.yml).
 # A push that changes this file from main's runs it; to run the same lines again, change this comment.
-# S785 full reads (#4409): one representative syllabus per course.
+# S785 full reads (#4409), second pass: marker-only items, 1.Given, bullets, Continued sections.
 --tenant cerritos --full
 --tenant fresnocitycollege --full

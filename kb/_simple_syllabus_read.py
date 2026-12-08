@@ -178,6 +178,7 @@ def choose(items: list[dict], starts: dict) -> dict[str, dict]:
 # ── Reading a syllabus page ─────────────────────────────────────────────────────────────────────────────────────
 SLO_WORDS = re.compile(r"student\s+learning\s+outcomes?", re.I)
 OBJ_WORDS = re.compile(r"(course\s+)?objectives?\b", re.I)
+CONTINUED = re.compile(r"\bcontinued\b", re.I)
 HEAD_TAG = re.compile(r"<h([1-6])\b[^>]*>(.*?)</h\1\s*>", re.I | re.S)
 TAG = re.compile(r"<[^>]+>")
 LI = re.compile(r"<li\b[^>]*>(.*?)</li\s*>", re.I | re.S)
@@ -212,11 +213,23 @@ def section(page: str, words: re.Pattern, exclude: re.Pattern | None = None) -> 
                 if nxt["level"] <= h["level"]:
                     end = nxt["start"]
                     break
-            return h["text"], page[h["end"]:end]
+            body = page[h["end"]:end]
+            # A section the page carries on under its own "... Continued" heading (Fresno's HIST 23) is the same list.
+            for j, c in enumerate(hs[i + 1:], i + 1):
+                if words.search(c["text"]) and CONTINUED.search(c["text"]):
+                    cend = len(page)
+                    for nxt in hs[j + 1:]:
+                        if nxt["level"] <= c["level"]:
+                            cend = nxt["start"]
+                            break
+                    body += "\n" + page[c["end"]:cend]
+            return h["text"], body
     return None, ""
 
 
-MARKER = re.compile(r"(?<![\w.,])(\d{1,2})[.)](?=[\s?\xa0]|$)")
+MARKER = re.compile(r"(?<![\w.,])(\d{1,2})[.)](?=[\s?\xa0]|$|[A-Z])")
+MARK_ONLY = re.compile(r"^\(?[A-Za-z0-9]{1,2}[.)]$")
+BULLET = re.compile(r"\s*[\u2022\u25cf\u25aa\u2023]\s*")
 PART_LABEL = re.compile(r"\s+Part\s+\d+\s*:?\s*$", re.I)
 JUNK_Q = re.compile(r"\?(?=[A-Za-z0-9(])|(?<=[.;:])\?+(?=\s|$)|(?<=\s)\?+(?=\s)")
 
@@ -248,8 +261,14 @@ def numbered(text: str) -> list[str]:
 def items_of(fragment: str) -> list[str]:
     """The items printed under a heading: <li> items where the section has them; else a run of inline item numbers
     (numbered); else one item per line. Each kept as printed, marker included."""
-    lis = [tidy(text_of(x)) for x in LI.findall(fragment or "")]
-    lis = [x for x in lis if LETTER.search(x)]
+    lis, held = [], None
+    for x in (tidy(text_of(x)) for x in LI.findall(fragment or "")):
+        if MARK_ONLY.match(x):
+            held = x            # a list that prints its letter in one item and the text in the next (CA 55)
+            continue
+        if LETTER.search(x):
+            lis.append("%s %s" % (held, x) if held else x)
+        held = None
     if lis:
         return lis
     lines = lines_of(fragment)
@@ -258,6 +277,10 @@ def items_of(fragment: str) -> list[str]:
     split = numbered(" ".join(lines))
     if split:
         return [x for x in split if LETTER.search(x)]
+    joined = " ".join(lines)
+    if len(BULLET.findall(joined)) >= 2:
+        parts = [tidy(x) for x in BULLET.split(joined)]
+        return [x for x in parts if LETTER.search(x)]
     return [tidy(x) for x in lines if LETTER.search(x)]
 
 
