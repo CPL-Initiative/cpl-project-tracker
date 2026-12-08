@@ -2,13 +2,13 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 340,
-  "frees": 48080,
+  "rows": 336,
+  "frees": 48023,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 4,
-   "courses": 48080,
+   "courses": 48023,
    "credentials": 1107,
    "other": 4455,
    "programs": 2155
@@ -106,10 +106,6 @@
     "rows": 4,
     "frees": 63
    },
-   "outline_reread_404": {
-    "rows": 1,
-    "frees": 51
-   },
    "pile_mint_course_moves": {
     "rows": 1,
     "frees": 50
@@ -190,9 +186,9 @@
     "rows": 2,
     "frees": 12
    },
-   "outline_no_objectives": {
-    "rows": 1,
-    "frees": 6
+   "outline_by_hand": {
+    "rows": 29,
+    "frees": 50
    },
    "programs_item1_places_none": {
     "rows": 2,
@@ -205,10 +201,6 @@
    "programs_tool_gap": {
     "rows": 5,
     "frees": 17
-   },
-   "outline_by_hand": {
-    "rows": 31,
-    "frees": 50
    },
    "exhibit_no_articulated_course": {
     "rows": 1,
@@ -3213,35 +3205,6 @@
    "key": "outline_read_fault|Orange Coast College"
   },
   {
-   "area": "courses",
-   "id": "hunt-courses-citrus-common-number-404s",
-   "key": "hunt-courses-citrus-common-number-404s",
-   "kind": "outline_reread_404",
-   "college": "Citrus College",
-   "source": "Trials 47862432988 and 48073185785; full read 48075657356 (S782); kb/course_outcomes/citrus_recall.json",
-   "reason": "51 Citrus outline pages answer 404 in full read 48075657356: the catalog does not address these codes at course-outlines/{CODE}/. Nearly all are the new common course numbers (C-prefix, as printed or run together, e.g. ENGLC 1001) and their honors (H) forms; the rest are ENGL 103, ENGL 103H, MATH 150, DRAF 190 and the lettered THEA 284 and 294 sections. It leaves when the address the catalog uses for these codes is found and those pages read, or each carries a recorded reason.",
-   "examples": [
-    "ARTH C1100",
-    "ARTH C1100H",
-    "ARTH C1200"
-   ],
-   "found_on": "2026-12-07",
-   "recheck_on": "2026-12-12",
-   "owner": "COBI (Courses)",
-   "frees": {
-    "n": 51,
-    "what": "courses"
-   },
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "pillar": "Collect",
-   "from": "S778, COBIx's review of #4307 (2026-12-07)"
-  },
-  {
    "kind": "outline_reread",
    "college": "East Los Angeles College",
    "source": "Course outlines (SLOs and objectives)",
@@ -5284,6 +5247,33 @@
    "note": "credentials: 3D Digital Modeling; Computer-Aided Drafting 2; Concept Art and Design for Entertainment Media; Game Design; History of Games; Introduction to Engineering and Architectural Design; Revit 1-Architectural Drafting; Robotics for Manufacturing"
   },
   {
+   "kind": "outline_by_hand",
+   "college": "Allan Hancock College",
+   "source": "The course outline of record for LE 351, WFT 307, BUS 363, LE 427, FTEC 306 and 2 more",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (BSOT M1226, BUSI M1251, CRIM M1097)",
+   "found_on": "2026-12-08",
+   "frees": {
+    "n": 7,
+    "what": "courses"
+   },
+   "examples": [
+    "LE 351 (CRIM M1234)",
+    "WFT 307 (FIRE M1020)",
+    "BUS 363 (BUSI M1251)"
+   ],
+   "from": "kb/status/outline_hunt.json",
+   "recheck_on": "2026-12-15",
+   "owner": "Sam's lightning round",
+   "pillar": "Collect",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_by_hand|Allan Hancock College"
+  },
+  {
    "area": "exhibits",
    "id": "hunt-exhibits-nosig-ccc-cabrillo-college",
    "kind": "exhibit_no_signal",
@@ -5378,35 +5368,6 @@
    "rank": 18,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
    "note": "credentials: Advanced CAD Modeling and Applications; Introduction to Engineering Design and Graphics; Principles of Engineering; Public Health Career Experience Internship; Resume Review (Work Experience); Transportation Management"
-  },
-  {
-   "area": "courses",
-   "id": "hunt-courses-citrus-outline-stubs",
-   "key": "hunt-courses-citrus-outline-stubs",
-   "kind": "outline_no_objectives",
-   "college": "Citrus College",
-   "source": "Full read 48075657356 (S782); COBIx on #4370",
-   "reason": "Six Citrus outline pages answer 200 and file no objectives in full read 48075657356. Each is about 1,900 characters, where the shortest page that prints objectives is 3,351, so they look like outline stubs that print no Course Objectives; THEA 284 and THEA 294 are parents of lettered sections that answer 404. Not read by eye: this sandbox cannot reach catalog.citruscollege.edu. It leaves when a person opens each page and records whether it prints objectives (then a reread) or not (a recorded reason).",
-   "examples": [
-    "ART 152 (https://catalog.citruscollege.edu/course-outlines/ART-152/)",
-    "MUSC 134 (https://catalog.citruscollege.edu/course-outlines/MUSC-134/)",
-    "THEA 284 (https://catalog.citruscollege.edu/course-outlines/THEA-284/)"
-   ],
-   "found_on": "2026-12-08",
-   "recheck_on": "2026-12-12",
-   "owner": "COBI (Courses)",
-   "frees": {
-    "n": 6,
-    "what": "courses"
-   },
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "pillar": "Collect",
-   "from": "S782, the Citrus full read"
   },
   {
    "area": "programs",
@@ -5583,33 +5544,6 @@
    "examples_note": "one item"
   },
   {
-   "kind": "outline_by_hand",
-   "college": "Allan Hancock College",
-   "source": "The course outline of record for LE 351, WFT 307, BUS 363, LE 427, FTEC 306",
-   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (BUSI M1251, CRIM M1097, CRIM M1234)",
-   "found_on": "2026-12-07",
-   "frees": {
-    "n": 5,
-    "what": "courses"
-   },
-   "examples": [
-    "LE 351 (CRIM M1234)",
-    "WFT 307 (FIRE M1020)",
-    "BUS 363 (BUSI M1251)"
-   ],
-   "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
-   "owner": "Sam's lightning round",
-   "pillar": "Collect",
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_by_hand|Allan Hancock College"
-  },
-  {
    "area": "exhibits",
    "id": "hunt-exhibits-cabrillo-noncredit-no-articulated-course",
    "key": "hunt-exhibits-cabrillo-noncredit-no-articulated-course",
@@ -5672,7 +5606,7 @@
    "college": "City College of San Francisco",
    "source": "The course outline of record for FASH 48, F SC 34B, F SC 125, DMI 151, DMI 152",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (FASH M1079, FIRE M1044, FIRE M1436)",
-   "found_on": "2026-12-07",
+   "found_on": "2026-12-08",
    "frees": {
     "n": 5,
     "what": "courses"
@@ -5683,7 +5617,7 @@
     "F SC 125 (FIRE M1436)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
+   "recheck_on": "2026-12-15",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -5940,7 +5874,7 @@
    "college": "Cabrillo College",
    "source": "The course outline of record for CJ 108, FT 165, FT 9, FT 166",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (CRIM M1036, FIRE M1036, FIRE M1051)",
-   "found_on": "2026-12-07",
+   "found_on": "2026-12-08",
    "frees": {
     "n": 4,
     "what": "courses"
@@ -5951,7 +5885,7 @@
     "FT 9 (FIRE M1342)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
+   "recheck_on": "2026-12-15",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -6388,37 +6322,10 @@
   },
   {
    "kind": "outline_by_hand",
-   "college": "De Anza College",
-   "source": "The course outline of record for ACCT 67, HTEC 082A, CIS 5",
-   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (BUSI M1343, HTEC M1050, ITIS M1065)",
-   "found_on": "2026-12-07",
-   "frees": {
-    "n": 3,
-    "what": "courses"
-   },
-   "examples": [
-    "ACCT 67 (BUSI M1343)",
-    "HTEC 082A (HTEC M1050)",
-    "CIS 5 (ITIS M1065)"
-   ],
-   "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
-   "owner": "Sam's lightning round",
-   "pillar": "Collect",
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_by_hand|De Anza College"
-  },
-  {
-   "kind": "outline_by_hand",
    "college": "Gavilan College",
    "source": "The course outline of record for AJ 229A, JFT 206, JFT 230",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (CRIM M1007, FIRE M1179, FIRE M1253)",
-   "found_on": "2026-12-07",
+   "found_on": "2026-12-08",
    "frees": {
     "n": 3,
     "what": "courses"
@@ -6429,7 +6336,7 @@
     "JFT 230 (FIRE M1179)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
+   "recheck_on": "2026-12-15",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -6794,19 +6701,19 @@
   {
    "kind": "outline_by_hand",
    "college": "Chabot College",
-   "source": "The course outline of record for ADMJ 79, KINE 7",
-   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (CRIM M1261, KINE M1962)",
-   "found_on": "2026-12-07",
+   "source": "The course outline of record for KINE 7, ADMJ 9965",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (CRIM M1058, KINE M1962)",
+   "found_on": "2026-12-08",
    "frees": {
     "n": 2,
     "what": "courses"
    },
    "examples": [
-    "ADMJ 79 (CRIM M1261)",
-    "KINE 7 (KINE M1962)"
+    "KINE 7 (KINE M1962)",
+    "ADMJ 9965 (CRIM M1058)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
+   "recheck_on": "2026-12-15",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -6906,7 +6813,7 @@
    "college": "College of the Redwoods",
    "source": "The course outline of record for AJ 170, FT 137",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (CRIM M1085, FIRE M1287)",
-   "found_on": "2026-12-07",
+   "found_on": "2026-12-08",
    "frees": {
     "n": 2,
     "what": "courses"
@@ -6916,7 +6823,7 @@
     "FT 137 (FIRE M1287)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
+   "recheck_on": "2026-12-15",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -6932,7 +6839,7 @@
    "college": "Crafton Hills College",
    "source": "The course outline of record for CIS 121, HEALTH 105",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (COMP M1105, HLTH M1204)",
-   "found_on": "2026-12-07",
+   "found_on": "2026-12-08",
    "frees": {
     "n": 2,
     "what": "courses"
@@ -6942,7 +6849,7 @@
     "HEALTH 105 (HLTH M1204)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
+   "recheck_on": "2026-12-15",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -7041,20 +6948,20 @@
   },
   {
    "kind": "outline_by_hand",
-   "college": "Las Positas College",
-   "source": "The course outline of record for ECE 83, FST 165",
-   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (FCSH M1004, FIRE M1141)",
-   "found_on": "2026-12-07",
+   "college": "Lassen College",
+   "source": "The course outline of record for GSS 75.02, BUS 34A",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (BUSI M1137, ENVS M1065)",
+   "found_on": "2026-12-08",
    "frees": {
     "n": 2,
     "what": "courses"
    },
    "examples": [
-    "ECE 83 (FCSH M1004)",
-    "FST 165 (FIRE M1141)"
+    "GSS 75.02 (ENVS M1065)",
+    "BUS 34A (BUSI M1137)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
+   "recheck_on": "2026-12-15",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -7063,7 +6970,7 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_by_hand|Las Positas College"
+   "key": "outline_by_hand|Lassen College"
   },
   {
    "area": "programs",
@@ -7176,6 +7083,32 @@
    "pillar": "Collect",
    "rank": 38,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+  },
+  {
+   "kind": "outline_by_hand",
+   "college": "Napa Valley College",
+   "source": "The course outline of record for VWT 232, CFS 161",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (AGPR M1020, CDEV M1200)",
+   "found_on": "2026-12-08",
+   "frees": {
+    "n": 2,
+    "what": "courses"
+   },
+   "examples": [
+    "VWT 232 (AGPR M1020)",
+    "CFS 161 (CDEV M1200)"
+   ],
+   "from": "kb/status/outline_hunt.json",
+   "recheck_on": "2026-12-15",
+   "owner": "Sam's lightning round",
+   "pillar": "Collect",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_by_hand|Napa Valley College"
   },
   {
    "area": "subjects",
@@ -7292,6 +7225,32 @@
    ],
    "pillar": "Collect",
    "from": "S776n night run, the 08:12Z firing, 2026-12-07 (first filed 2026-12-05)"
+  },
+  {
+   "kind": "outline_by_hand",
+   "college": "Shasta College",
+   "source": "The course outline of record for FIRS 106, ART 80B",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (ARTS M1305, FIRE M1045)",
+   "found_on": "2026-12-08",
+   "frees": {
+    "n": 2,
+    "what": "courses"
+   },
+   "examples": [
+    "FIRS 106 (FIRE M1045)",
+    "ART 80B (ARTS M1305)"
+   ],
+   "from": "kb/status/outline_hunt.json",
+   "recheck_on": "2026-12-15",
+   "owner": "Sam's lightning round",
+   "pillar": "Collect",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_by_hand|Shasta College"
   },
   {
    "area": "programs",
@@ -7520,7 +7479,7 @@
    "college": "Cañada College",
    "source": "The course outline of record for BUS. 150",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (BUSI M1167)",
-   "found_on": "2026-12-07",
+   "found_on": "2026-12-08",
    "frees": {
     "n": 1,
     "what": "courses"
@@ -7529,7 +7488,7 @@
     "BUS. 150 (BUSI M1167)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
+   "recheck_on": "2026-12-15",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -7569,19 +7528,19 @@
   },
   {
    "kind": "outline_by_hand",
-   "college": "Cerritos College",
-   "source": "The course outline of record for CIS 160",
-   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (ITIS M1329)",
-   "found_on": "2026-12-07",
+   "college": "Citrus College",
+   "source": "The course outline of record for RNRS 191",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (NRSR M1120)",
+   "found_on": "2026-12-08",
    "frees": {
     "n": 1,
     "what": "courses"
    },
    "examples": [
-    "CIS 160 (ITIS M1329)"
+    "RNRS 191 (NRSR M1120)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
+   "recheck_on": "2026-12-12",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -7590,7 +7549,23 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_by_hand|Cerritos College",
+   "key": "outline_by_hand|Citrus College",
+   "also": [
+    {
+     "key": "hunt-courses-citrus-common-number-404s",
+     "source": "Trials 47862432988 and 48073185785; full read 48075657356 (S782); kb/course_outcomes/citrus_recall.json",
+     "reason": "51 Citrus outline pages answer 404 in full read 48075657356: the catalog does not address these codes at course-outlines/{CODE}/. Nearly all are the new common course numbers (C-prefix, as printed or run together, e.g. ENGLC 1001) and their honors (H) forms; the rest are ENGL 103, ENGL 103H, MATH 150, DRAF 190 and the lettered THEA 284 and 294 sections. It leaves when the address the catalog uses for these codes is found and those pages read, or each carries a recorded reason.",
+     "owner": "COBI (Courses)",
+     "recheck_on": "2026-12-12"
+    },
+    {
+     "key": "hunt-courses-citrus-outline-stubs",
+     "source": "Full read 48075657356 (S782); COBIx on #4370",
+     "reason": "Six Citrus outline pages answer 200 and file no objectives in full read 48075657356. Each is about 1,900 characters, where the shortest page that prints objectives is 3,351, so they look like outline stubs that print no Course Objectives; THEA 284 and THEA 294 are parents of lettered sections that answer 404. Not read by eye: this sandbox cannot reach catalog.citruscollege.edu. It leaves when a person opens each page and records whether it prints objectives (then a reread) or not (a recorded reason).",
+     "owner": "COBI (Courses)",
+     "recheck_on": "2026-12-12"
+    }
+   ],
    "examples_note": "one item"
   },
   {
@@ -7598,7 +7573,7 @@
    "college": "College of the Siskiyous",
    "source": "The course outline of record for EMS 9060",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (EMST M1064)",
-   "found_on": "2026-12-07",
+   "found_on": "2026-12-08",
    "frees": {
     "n": 1,
     "what": "courses"
@@ -7607,7 +7582,7 @@
     "EMS 9060 (EMST M1064)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
+   "recheck_on": "2026-12-15",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -7624,7 +7599,7 @@
    "college": "Contra Costa College",
    "source": "The course outline of record for BOT 228",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (BSOT M1006)",
-   "found_on": "2026-12-07",
+   "found_on": "2026-12-08",
    "frees": {
     "n": 1,
     "what": "courses"
@@ -7633,7 +7608,7 @@
     "BOT 228 (BSOT M1006)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
+   "recheck_on": "2026-12-15",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -7680,7 +7655,7 @@
    "college": "Diablo Valley College",
    "source": "The course outline of record for HORT 150",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (HORT M1058)",
-   "found_on": "2026-12-07",
+   "found_on": "2026-12-08",
    "frees": {
     "n": 1,
     "what": "courses"
@@ -7689,7 +7664,7 @@
     "HORT 150 (HORT M1058)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
+   "recheck_on": "2026-12-15",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -7706,7 +7681,7 @@
    "college": "Foothill College",
    "source": "The course outline of record for D H 326A",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (DENT M1052)",
-   "found_on": "2026-12-07",
+   "found_on": "2026-12-08",
    "frees": {
     "n": 1,
     "what": "courses"
@@ -7715,7 +7690,7 @@
     "D H 326A (DENT M1052)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
+   "recheck_on": "2026-12-15",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -7725,6 +7700,32 @@
     "No source"
    ],
    "key": "outline_by_hand|Foothill College",
+   "examples_note": "one item"
+  },
+  {
+   "kind": "outline_by_hand",
+   "college": "Fullerton College",
+   "source": "The course outline of record for CSTR 038 F",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (CNST M1030)",
+   "found_on": "2026-12-08",
+   "frees": {
+    "n": 1,
+    "what": "courses"
+   },
+   "examples": [
+    "CSTR 038 F (CNST M1030)"
+   ],
+   "from": "kb/status/outline_hunt.json",
+   "recheck_on": "2026-12-15",
+   "owner": "Sam's lightning round",
+   "pillar": "Collect",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_by_hand|Fullerton College",
    "examples_note": "one item"
   },
   {
@@ -7760,7 +7761,7 @@
    "college": "Imperial Valley College",
    "source": "The course outline of record for WELD 230",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (WELD M1060)",
-   "found_on": "2026-12-07",
+   "found_on": "2026-12-08",
    "frees": {
     "n": 1,
     "what": "courses"
@@ -7769,7 +7770,7 @@
     "WELD 230 (WELD M1060)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
+   "recheck_on": "2026-12-15",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -7786,7 +7787,7 @@
    "college": "Lake Tahoe Community College",
    "source": "The course outline of record for CUL 128",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (CULN M1067)",
-   "found_on": "2026-12-07",
+   "found_on": "2026-12-08",
    "frees": {
     "n": 1,
     "what": "courses"
@@ -7795,7 +7796,7 @@
     "CUL 128 (CULN M1067)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
+   "recheck_on": "2026-12-15",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -7809,19 +7810,19 @@
   },
   {
    "kind": "outline_by_hand",
-   "college": "Lassen College",
-   "source": "The course outline of record for GSS 75.02",
-   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (ENVS M1065)",
-   "found_on": "2026-12-07",
+   "college": "Las Positas College",
+   "source": "The course outline of record for FST 165",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (FIRE M1141)",
+   "found_on": "2026-12-08",
    "frees": {
     "n": 1,
     "what": "courses"
    },
    "examples": [
-    "GSS 75.02 (ENVS M1065)"
+    "FST 165 (FIRE M1141)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
+   "recheck_on": "2026-12-15",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -7830,7 +7831,7 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_by_hand|Lassen College",
+   "key": "outline_by_hand|Las Positas College",
    "examples_note": "one item"
   },
   {
@@ -8032,7 +8033,7 @@
    "college": "Mt. San Antonio College",
    "source": "The course outline of record for R TV 14",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (BRDC M1062)",
-   "found_on": "2026-12-07",
+   "found_on": "2026-12-08",
    "frees": {
     "n": 1,
     "what": "courses"
@@ -8041,7 +8042,7 @@
     "R TV 14 (BRDC M1062)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
+   "recheck_on": "2026-12-15",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -8058,7 +8059,7 @@
    "college": "Mt. San Jacinto College",
    "source": "The course outline of record for THA 124",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (THTR M1279)",
-   "found_on": "2026-12-07",
+   "found_on": "2026-12-08",
    "frees": {
     "n": 1,
     "what": "courses"
@@ -8067,7 +8068,7 @@
     "THA 124 (THTR M1279)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
+   "recheck_on": "2026-12-15",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -8077,32 +8078,6 @@
     "No source"
    ],
    "key": "outline_by_hand|Mt. San Jacinto College",
-   "examples_note": "one item"
-  },
-  {
-   "kind": "outline_by_hand",
-   "college": "Napa Valley College",
-   "source": "The course outline of record for VWT 232",
-   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (AGPR M1020)",
-   "found_on": "2026-12-07",
-   "frees": {
-    "n": 1,
-    "what": "courses"
-   },
-   "examples": [
-    "VWT 232 (AGPR M1020)"
-   ],
-   "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
-   "owner": "Sam's lightning round",
-   "pillar": "Collect",
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_by_hand|Napa Valley College",
    "examples_note": "one item"
   },
   {
@@ -8169,7 +8144,7 @@
    "college": "Orange Coast College",
    "source": "The course outline of record for CHT A281",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (ITIS M1201)",
-   "found_on": "2026-12-07",
+   "found_on": "2026-12-08",
    "frees": {
     "n": 1,
     "what": "courses"
@@ -8178,7 +8153,7 @@
     "CHT A281 (ITIS M1201)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
+   "recheck_on": "2026-12-15",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -8192,10 +8167,36 @@
   },
   {
    "kind": "outline_by_hand",
+   "college": "Palomar College",
+   "source": "The course outline of record for PHOT 222",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (CRIM M1252)",
+   "found_on": "2026-12-08",
+   "frees": {
+    "n": 1,
+    "what": "courses"
+   },
+   "examples": [
+    "PHOT 222 (CRIM M1252)"
+   ],
+   "from": "kb/status/outline_hunt.json",
+   "recheck_on": "2026-12-15",
+   "owner": "Sam's lightning round",
+   "pillar": "Collect",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_by_hand|Palomar College",
+   "examples_note": "one item"
+  },
+  {
+   "kind": "outline_by_hand",
    "college": "Reedley College",
    "source": "The course outline of record for AUTOT 114",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (AUTO M1154)",
-   "found_on": "2026-12-07",
+   "found_on": "2026-12-08",
    "frees": {
     "n": 1,
     "what": "courses"
@@ -8204,7 +8205,7 @@
     "AUTOT 114 (AUTO M1154)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
+   "recheck_on": "2026-12-15",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -8218,36 +8219,10 @@
   },
   {
    "kind": "outline_by_hand",
-   "college": "Rio Hondo College",
-   "source": "The course outline of record for PHTO 200",
-   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (PHOT M1111)",
-   "found_on": "2026-12-07",
-   "frees": {
-    "n": 1,
-    "what": "courses"
-   },
-   "examples": [
-    "PHTO 200 (PHOT M1111)"
-   ],
-   "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
-   "owner": "Sam's lightning round",
-   "pillar": "Collect",
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_by_hand|Rio Hondo College",
-   "examples_note": "one item"
-  },
-  {
-   "kind": "outline_by_hand",
    "college": "Saddleback College",
    "source": "The course outline of record for N 238",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (NRSR M1178)",
-   "found_on": "2026-12-07",
+   "found_on": "2026-12-08",
    "frees": {
     "n": 1,
     "what": "courses"
@@ -8256,7 +8231,7 @@
     "N 238 (NRSR M1178)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
+   "recheck_on": "2026-12-15",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -8299,32 +8274,6 @@
    "examples_note": "one item"
   },
   {
-   "kind": "outline_by_hand",
-   "college": "San Joaquin Delta College",
-   "source": "The course outline of record for NURSADN 2",
-   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (NRSR M1120)",
-   "found_on": "2026-12-07",
-   "frees": {
-    "n": 1,
-    "what": "courses"
-   },
-   "examples": [
-    "NURSADN 2 (NRSR M1120)"
-   ],
-   "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
-   "owner": "Sam's lightning round",
-   "pillar": "Collect",
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_by_hand|San Joaquin Delta College",
-   "examples_note": "one item"
-  },
-  {
    "area": "exhibits",
    "id": "hunt-exhibits-nosig-ccc-san-jose-city-college",
    "kind": "exhibit_no_signal",
@@ -8356,36 +8305,10 @@
   },
   {
    "kind": "outline_by_hand",
-   "college": "Santa Ana College",
-   "source": "The course outline of record for AUTO 200",
-   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (AUTO M1242)",
-   "found_on": "2026-12-07",
-   "frees": {
-    "n": 1,
-    "what": "courses"
-   },
-   "examples": [
-    "AUTO 200 (AUTO M1242)"
-   ],
-   "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
-   "owner": "Sam's lightning round",
-   "pillar": "Collect",
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_by_hand|Santa Ana College",
-   "examples_note": "one item"
-  },
-  {
-   "kind": "outline_by_hand",
    "college": "Santa Barbara City College",
    "source": "The course outline of record for MUS 156",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (MUSI M1601)",
-   "found_on": "2026-12-07",
+   "found_on": "2026-12-08",
    "frees": {
     "n": 1,
     "what": "courses"
@@ -8394,7 +8317,7 @@
     "MUS 156 (MUSI M1601)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
+   "recheck_on": "2026-12-15",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -8433,36 +8356,10 @@
   },
   {
    "kind": "outline_by_hand",
-   "college": "Shasta College",
-   "source": "The course outline of record for FIRS 106",
-   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (FIRE M1045)",
-   "found_on": "2026-12-07",
-   "frees": {
-    "n": 1,
-    "what": "courses"
-   },
-   "examples": [
-    "FIRS 106 (FIRE M1045)"
-   ],
-   "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
-   "owner": "Sam's lightning round",
-   "pillar": "Collect",
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_by_hand|Shasta College",
-   "examples_note": "one item"
-  },
-  {
-   "kind": "outline_by_hand",
    "college": "Skyline College",
    "source": "The course outline of record for HTM. 140",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (FCSH M1043)",
-   "found_on": "2026-12-07",
+   "found_on": "2026-12-08",
    "frees": {
     "n": 1,
     "what": "courses"
@@ -8471,7 +8368,7 @@
     "HTM. 140 (FCSH M1043)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
+   "recheck_on": "2026-12-15",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -9732,7 +9629,7 @@
    "college": "Victor Valley College",
    "source": "The course outline of record for AUTO 60",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (AUTO M1037)",
-   "found_on": "2026-12-07",
+   "found_on": "2026-12-08",
    "frees": {
     "n": 1,
     "what": "courses"
@@ -9741,7 +9638,7 @@
     "AUTO 60 (AUTO M1037)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
+   "recheck_on": "2026-12-15",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
