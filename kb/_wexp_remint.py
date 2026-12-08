@@ -61,6 +61,10 @@ DISCIPLINE = "Work Experience Instructors"
 SCOPE = "wexp-cleanup-a1"
 # Once the nine are applied (S779), a fresh dry run carries only AFTER_A2 (CRIM M10HY) under its own scope and receipt.
 SCOPE_A2 = "wexp-cleanup-a2"
+# The era-keyed flag builders an apply PR reruns after registering the map (COBIx on #4404, S784): a new alias map
+# moves the era, and kb/_flags.py sets aside a flag file stamped before it. The "Next:" message names them (S785).
+FLAG_BUILDERS = ("kb/_build_not_applicable.py", "kb/_build_inactive_cards.py", "kb/_build_retired_cards.py",
+                 "kb/_build_noncredit_mirror_pairs.py")
 RULING_A2 = ("Sam, Dec 7 2026, 5:52 AM PT, Subjects' chat (\"as recommended, with the holds kept\"): WEXP cleanup "
              "section A2, CRIM M10HY re-minted under WEXP once the A2 unmerge applied (run 48009079867, #4345)")
 RULING = ("Sam, Dec 7 2026, 5:52 AM PT, Subjects' chat (\"as recommended, with the holds kept\"): WEXP cleanup "
@@ -317,7 +321,8 @@ def main(argv=None):
                     "_applied_at": date.today().isoformat(), "_applied_ruling": RULING_A2 if label(plan) == "A2" else RULING, "_counts": dict(counts)})
     er.dump(args.receipt, receipt)
     print(f"APPLIED - {dict(counts)}. Next: register the receipt in kb/alias_chain.py ALIAS_MAPS, run "
-          f"kb/_post_apply_chain.py and --rekey-skyview, commit, then dispatch supabase-rekey.yml with the receipt.")
+          f"kb/_post_apply_chain.py and --rekey-skyview, rerun the era-keyed flag builders ({', '.join(FLAG_BUILDERS)}), "
+          f"commit their output with the re-keyed files, then dispatch supabase-rekey.yml with the receipt.")
     return 0
 
 
