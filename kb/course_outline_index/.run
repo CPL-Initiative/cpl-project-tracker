@@ -1,8 +1,8 @@
-run=2026-12-07T14:40Z S777 Gavilan College index: the PDFs its public course outline page links (Sam's go, Dec 7 4:54 AM PT)
-discover=
+run=2026-12-08T17:55Z S783 Citrus College discover: the course-outlines index page, to find the address the catalog uses for the 51 codes that answer 404 (hunt-courses-citrus-common-number-404s)
+discover=https://catalog.citruscollege.edu/course-outlines/
 index=
-pdflist=https://www.gavilan.edu/committee/curriculum/course_outline_1.php
-slugs=gavilan
+pdflist=
+slugs=citrus
 report=
 status=
 client=
