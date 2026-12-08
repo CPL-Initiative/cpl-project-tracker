@@ -3,12 +3,12 @@
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
   "rows": 325,
-  "frees": 47694,
+  "frees": 47170,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 5,
-   "courses": 47694,
+   "courses": 47170,
    "credentials": 1107,
    "other": 2740,
    "programs": 2092
@@ -24,7 +24,7 @@
    },
    "outline_reread": {
     "rows": 37,
-    "frees": 7312
+    "frees": 6788
    },
    "programs_source_stale": {
     "rows": 1,
@@ -1421,33 +1421,6 @@
    "key": "outline_source|Imperial Valley College"
   },
   {
-   "kind": "outline_reread",
-   "college": "Gavilan College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "no SLO is on an Active-program course yet (a load receipt names it), and the census recorded sign_in at gavilan.curriqunet.com",
-   "found_on": "2026-12-06",
-   "frees": {
-    "n": 552,
-    "what": "courses"
-   },
-   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
-   "pillar": "Collect",
-   "examples": [
-    "ACCT 103",
-    "ACCT 105",
-    "ACCT 120"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_reread|Gavilan College"
-  },
-  {
    "kind": "outline_source",
    "college": "Compton College",
    "source": "Course outlines (SLOs and objectives)",
@@ -1917,12 +1890,39 @@
   },
   {
    "kind": "outline_reread",
+   "college": "Palomar College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census's palomar.curriqunet.com outline printed no SLO heading",
+   "found_on": "2026-12-06",
+   "frees": {
+    "n": 302,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-12-13",
+   "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
+   "examples": [
+    "AAS 100",
+    "AB 105",
+    "AB 50"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Palomar College"
+  },
+  {
+   "kind": "outline_reread",
    "college": "Mt. San Jacinto College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "SLOs are loaded with courses left, and the census found no course outline system",
    "found_on": "2026-12-06",
    "frees": {
-    "n": 317,
+    "n": 292,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
@@ -1950,33 +1950,6 @@
      "recheck_on": "2026-12-10"
     }
    ]
-  },
-  {
-   "kind": "outline_reread",
-   "college": "Palomar College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "SLOs are loaded with courses left, and the census's palomar.curriqunet.com outline printed no SLO heading",
-   "found_on": "2026-12-06",
-   "frees": {
-    "n": 302,
-    "what": "courses"
-   },
-   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
-   "pillar": "Collect",
-   "examples": [
-    "AAS 100",
-    "AB 105",
-    "AB 50"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_reread|Palomar College"
   },
   {
    "kind": "outline_source",
@@ -3013,6 +2986,33 @@
     "No source"
    ],
    "key": "outline_reread|San Diego Miramar College"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Gavilan College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census recorded sign_in at gavilan.curriqunet.com",
+   "found_on": "2026-12-06",
+   "frees": {
+    "n": 53,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-12-13",
+   "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
+   "examples": [
+    "ACCT 103",
+    "ACCT 105",
+    "ACCT 120"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Gavilan College"
   },
   {
    "kind": "outline_reread",
