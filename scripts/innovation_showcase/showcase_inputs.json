@@ -44,8 +44,13 @@
     ]
    },
    {
-    "label": "Firefighter EMT",
+    "label": "Firefighter, Paramedic, EMT",
     "pairs": [
+     {
+      "college": "Moreno Valley",
+      "units": null,
+      "source": "Sam Lee, Dec 8, 2026 (in session): our flagship"
+     },
      {
       "college": "Chaffey",
       "units": 84.5
