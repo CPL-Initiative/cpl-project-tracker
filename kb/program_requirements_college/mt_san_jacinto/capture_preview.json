@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 174,
  "with_closed_list": 152,
- "started": "2026-11-20T13:08:27Z",
+ "started": "2026-12-08T13:21:39Z",
  "scope": null,
  "sitemap": {
   "url": "https://catalog.msjc.edu/sitemap.xml",
@@ -26,9 +26,9 @@
  "banner_h1": null,
  "catalog_lookup": {
   "self_test": {
-   "tested": 105,
+   "tested": 104,
    "hits": 98,
-   "recall": 0.933,
+   "recall": 0.942,
    "false": 0,
    "false_off_own": 0,
    "false_no_claims": 0,
@@ -36,6 +36,21 @@
    "false_matches": [],
    "no_claims_matches": [],
    "searches": true,
+   "oracle_suspects": 1,
+   "oracle_suspect_matches": [
+    {
+     "control_number": "44847",
+     "title": "General Education Breadth, Cal-GETC",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "own_page": "https://catalog.msjc.edu/degrees-certificates-curricula/general-education-requirements-cal-getc/",
+     "own_h1": "General Education Requirements: Cal-GETC",
+     "found_page": "https://catalog.msjc.edu/instructional-programs/general-education-breadth/general-education-breadth-calgetc/",
+     "found_h1": "General Education Breadth, Cal-GETC Certificate",
+     "why": "the filed page is no program page (landing: no award printed, and it links to program pages read)"
+    }
+   ],
+   "score": 94,
+   "sample": 1.0,
    "catalog_list": null
   },
   "programs": 22,
@@ -231,10 +246,29 @@
   ],
   "yields": [],
   "yield_unjudged": 0,
-  "yield_refused_passing": 0
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 99,
+   "right": 88,
+   "wrong": 0,
+   "not_found": 11,
+   "recall": 0.889,
+   "wrongs": [],
+   "not_read": 0,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [],
+   "raw_wrong": 0,
+   "oracle_errors_dropped": [],
+   "clears": true,
+   "reads": true,
+   "bar": 89,
+   "filed": 0,
+   "unfiled": {}
+  }
  },
  "loads": 222,
- "seconds": 1073.7,
+ "seconds": 1073.2,
  "found": 113,
  "by_method": {
   "no_closed_list": 22,
@@ -1775,5 +1809,5 @@
    "url": "https://catalog.msjc.edu/instructional-programs/computer-information-systems/cybersecurity-as/"
   }
  },
- "run": "44741559244"
+ "run": "48069076381"
 }
