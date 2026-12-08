@@ -2,7 +2,7 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 327,
+  "rows": 339,
   "frees": 48023,
   "frees_by_unit": {
    "CR rows": 31055,
@@ -10,13 +10,17 @@
    "colleges": 4,
    "courses": 48023,
    "credentials": 1107,
-   "other": 2732,
-   "programs": 2094
+   "other": 4455,
+   "programs": 2155
   },
   "kinds": {
    "cr_map_cr_id": {
     "rows": 1,
     "frees": 31055
+   },
+   "reader_fix": {
+    "rows": 4,
+    "frees": 1743
    },
    "outline_source": {
     "rows": 46,
@@ -63,8 +67,8 @@
     "frees": 235
    },
    "count_fix": {
-    "rows": 2,
-    "frees": 241
+    "rows": 4,
+    "frees": 244
    },
    "programs_no_current_catalog": {
     "rows": 1,
@@ -98,6 +102,10 @@
     "rows": 1,
     "frees": 71
    },
+   "programs_unlanded_branch": {
+    "rows": 4,
+    "frees": 63
+   },
    "pile_mint_course_moves": {
     "rows": 1,
     "frees": 50
@@ -129,10 +137,6 @@
    "exhibit_no_signal": {
     "rows": 81,
     "frees": 349
-   },
-   "reader_fix": {
-    "rows": 3,
-    "frees": 38
    },
    "source_field": {
     "rows": 1,
@@ -190,6 +194,10 @@
     "rows": 1,
     "frees": 6
    },
+   "programs_tool_gap": {
+    "rows": 5,
+    "frees": 17
+   },
    "outline_by_hand": {
     "rows": 31,
     "frees": 50
@@ -206,20 +214,12 @@
     "rows": 2,
     "frees": 7
    },
-   "programs_tool_gap": {
-    "rows": 1,
-    "frees": 5
-   },
    "noncredit_program_not_in_coci": {
     "rows": 1,
     "frees": 4
    },
    "programs_item1_empty_blocks": {
     "rows": 1,
-    "frees": 4
-   },
-   "programs_unlanded_branch": {
-    "rows": 2,
     "frees": 4
    },
    "programs_rule_a_recall": {
@@ -239,8 +239,8 @@
     "frees": 2
    },
    "programs_wrong_section": {
-    "rows": 1,
-    "frees": 2
+    "rows": 4,
+    "frees": 7
    },
    "subject_reader_miss": {
     "rows": 1,
@@ -329,6 +329,33 @@
    "pillar": "Collect",
    "rank": null,
    "what_is_unreachable": "A MAP CR ID for each credit recommendation; the view has no ID column"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-deanza-rekey-rollback-where",
+   "key": "hunt-courses-deanza-rekey-rollback-where",
+   "kind": "reader_fix",
+   "college": "De Anza College",
+   "source": "kb/migrations/2026-12-08_s781n_deanza_course_code_rekey_rollback.sql, lines 860 to 872 (the second reader on #4372)",
+   "reason": "The rollback matches on read, source system and new code alone. Today De Anza holds one read, so it reaches the 1,705 moved rows and no other. A later load at the same codes under read 46312672023, or a person's edit of confidence or flags, would be reverted too. The fix adds: 'campus_prefix_dropped' = any(flags) or confidence = 95.",
+   "examples": [
+    "ACCT 1A",
+    "ACCT 52",
+    "F/TV 44A"
+   ],
+   "found_on": "2026-12-08",
+   "owner": "COBI (Courses)",
+   "recheck_on": "2026-12-10",
+   "frees": {
+    "n": 1705,
+    "what": "rows the rollback reaches"
+   },
+   "actions": [
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "Sky, the S782n night run (2026-12-08)",
+   "leaves_when": "the rollback file carries the extra test, or the runner's backup table is named the only undo"
   },
   {
    "kind": "outline_source",
@@ -2995,6 +3022,33 @@
    "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766"
   },
   {
+   "area": "programs",
+   "id": "hunt-programs-s782n-unlanded",
+   "key": "hunt-programs-s782n-unlanded",
+   "kind": "programs_unlanded_branch",
+   "college": "Statewide",
+   "source": "Branches of the S782n night run, 2026-12-08",
+   "reason": "What the 13:12Z firing left in flight. (1) Mt. San Jacinto: the free capture 48069076381 (claude/s782n-lookup-mtsanjacinto) found no page by title and award for its 22 programs with no closed list (self-test 98 of 104, none false), and listed 31 filed programs whose page now covers more of the state's list; the paid read of those 31 runs on claude/s782n-reread-mtsanjacinto (sources_from=48069076381). Next: a live read of checked rows, keep-better, the pin tests named on hunt-programs-keep-better-replaces-pinned-record, a PR, then step=reread. (2) San Diego Mesa: free capture 48069080642 on claude/s782n-lookup-sdmesa, 18 programs to look up; read its capture_preview.json. (3) Receipts owed a PR: the reread steps on claude/s782n-rereadload-latradetech (02892, 21839) and claude/s782n-rereadload-gavilan (12002). (4) Fullerton's eight new records (#4363): after its merge, step=load only= the eight from a branch cut from main, 8 max.",
+   "examples": [
+    "Mt. San Jacinto 04388 Business Administration, coverage 0.818 filed, 1.0 now",
+    "San Diego Mesa, 18 programs with no closed list",
+    "Fullerton 41372 Autonomous Systems Technician"
+   ],
+   "found_on": "2026-12-08",
+   "owner": "The CPL queue",
+   "recheck_on": "2026-12-09",
+   "frees": {
+    "n": 58,
+    "what": "programs read or captured and not yet live (31, 18, 1 and 8)"
+   },
+   "actions": [
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "Sky, the S782n night run (2026-12-08)",
+   "leaves_when": "each of the four is live with its receipt on main, or carries its own row"
+  },
+  {
    "kind": "outline_reread",
    "college": "San Diego Miramar College",
    "source": "Course outlines (SLOs and objectives)",
@@ -5445,6 +5499,32 @@
    "note": "suggested owner in the Programs check: Sky fix 4f (routed, not landed)"
   },
   {
+   "area": "programs",
+   "id": "hunt-queue-cobix-merge-no-sweep-on-scheduled-green",
+   "key": "hunt-queue-cobix-merge-no-sweep-on-scheduled-green",
+   "kind": "programs_tool_gap",
+   "college": "Statewide",
+   "source": ".github/workflows/cobix-merge.yml",
+   "reason": "A scheduled JS tests run that turns main green starts no merge sweep, so cleared PRs wait for the next comment or the backstop cron.",
+   "examples": [
+    "six cleared PRs waited 05:52Z to 07:14Z on 2026-12-08"
+   ],
+   "found_on": "2026-12-08",
+   "owner": "COBI",
+   "recheck_on": "2026-12-10",
+   "frees": {
+    "n": 6,
+    "what": "cleared PRs that waited"
+   },
+   "actions": [
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "Sky, the S782n night run (2026-12-08)",
+   "leaves_when": "the merge workflow sweeps when a JS tests run on main succeeds, with a test",
+   "examples_note": "one item"
+  },
+  {
    "kind": "outline_by_hand",
    "college": "Allan Hancock College",
    "source": "The course outline of record for LE 351, WFT 307, BUS 363, LE 427, FTEC 306",
@@ -6225,7 +6305,7 @@
    "kind": "programs_unlanded_branch",
    "college": "Statewide",
    "source": "Branches of the S763n night run",
-   "reason": "Five colleges still hold a free capture (six when this row was written) of 2026-12-02 that listed programs to reread and was never sent; each is one commit on its branch (claude/s763n-wave-<college>) holding capture_preview.json alone. By capture run: Clovis 46824474424 (21 listed), Cuyamaca 46824500423 (4), Los Angeles Mission 46824477979 (3), Los Angeles Trade-Technical 46824481940 (8), Santa Rosa 46824488742 (8), Shasta 46824470938 (18): 62 programs, each with a filed record, so these are rereads (work order 3) and keep-better runs before any replaces a row. Golden West is read: the 12:12Z firing of 2026-12-06 filed its preview on claude/s776n-reread-goldenwest, read the 26 from the staged pages (run 47648641736, $2.13) and kept 25 by keep-better (#4254; 19380 is on hunt-programs-goldenwest-19380-live-run-differs); #4254 merged and step=reread run 47651147562 replaced the 25 rows (live read 12:47Z). Santa Monica is done (both filed records kept). The route that worked, a college a night: copy capture_preview.json from the wave branch (the contents API reads it in seconds; a git fetch of the old branch takes minutes) onto a branch cut from main, dispatch step=read with sources_from=<the capture run> and only=<the listed keys whose coverage is no lower than was_coverage>, then keep-better with a live read of checked rows and live runs, then a PR, then step=reread. Clovis 33431 reads worse in the new window (0.773 against 0.909 filed): leave it out of only=. Update, the 06:12Z firing of 2026-12-07: Clovis is read. Its preview was filed on claude/s776n-reread-clovis and read 47762680634 read 20 of its 21 from the staged pages ($1.57; 33431 left out). The extraction's guard kept 3 filed records; keep-better restored 33467 (the reread's heading names the transfer degree); six tied rereads were left on the filed record by hand because it carries a pin, a named gap, course_renumbers or a plan's work (33432, 33433, 33486, 33493, 37227, 39539; hunt-programs-keep-better-tie-drops-later-work); 10 are kept. One new passing program, 37949 Accounting A.S. PR #4283; after its merge, step=reread with force=47762680634 from a branch cut from main replaces 10 rows. Remaining: Cuyamaca 4, Los Angeles Mission 3, Los Angeles Trade-Technical 8, Santa Rosa 8, Shasta 18 (41 programs). Before a wave PR's first push, restore main's file for any kept reread whose filed record carries later work, run every tests/program_*test.py that names the college, and rebuild kb/status/program_ladders and kb/status/program_certs for it. Update, the 08:12Z firing of 2026-12-07: Clovis is live. #4283 merged (6e8c88c0) and step=reread run 47791821625 (force=47762680634, from claude/s776n-rereadload-clovis, cut from main) posted 10 and replaced 10, inserted none; the live read after shows the 10 rows at run 47762680634, 0 of the college's 109 checked, the table still at 19,381. Five colleges and 41 programs remain, a college a night: Shasta 18, Los Angeles Trade-Technical 8, Santa Rosa 8, Cuyamaca 4, Los Angeles Mission 3. Update, the 07:12Z firing of 2026-12-08 (S781n): Shasta is read. Its preview was filed on claude/s781n-reread-shasta and read 48010838482 read all 18 from the staged pages ($1.96). The extraction's guard kept 2 filed records (09506, 18095). Six rereads are kept, each a tie with the filed record and the current catalog text (13196, 31846, 33929, 35244, 38138, 41811). Six tied rereads were left on the filed record by hand because it carries score.gaps (18080, 18143, 18144, 18626, 18655, 18659; hunt-programs-keep-better-tie-drops-later-work). Three more stay on the filed record because the S727 and S739 plans' tests pin their pages: 18625 and 32493, which the reread turns to passing, and 33268, a tie (hunt-programs-shasta-reread-gains-pinned-s781n). 18153 came back not found again and stays in held_for_person. After the PR merges, step=reread with force=48010838482 from a branch cut from main replaces 6 rows. Four colleges and 23 programs remain, a college a night: Los Angeles Trade-Technical 8, Santa Rosa 8, Cuyamaca 4, Los Angeles Mission 3.",
+   "reason": "Five colleges still hold a free capture (six when this row was written) of 2026-12-02 that listed programs to reread and was never sent; each is one commit on its branch (claude/s763n-wave-<college>) holding capture_preview.json alone. By capture run: Clovis 46824474424 (21 listed), Cuyamaca 46824500423 (4), Los Angeles Mission 46824477979 (3), Los Angeles Trade-Technical 46824481940 (8), Santa Rosa 46824488742 (8), Shasta 46824470938 (18): 62 programs, each with a filed record, so these are rereads (work order 3) and keep-better runs before any replaces a row. Golden West is read: the 12:12Z firing of 2026-12-06 filed its preview on claude/s776n-reread-goldenwest, read the 26 from the staged pages (run 47648641736, $2.13) and kept 25 by keep-better (#4254; 19380 is on hunt-programs-goldenwest-19380-live-run-differs); #4254 merged and step=reread run 47651147562 replaced the 25 rows (live read 12:47Z). Santa Monica is done (both filed records kept). The route that worked, a college a night: copy capture_preview.json from the wave branch (the contents API reads it in seconds; a git fetch of the old branch takes minutes) onto a branch cut from main, dispatch step=read with sources_from=<the capture run> and only=<the listed keys whose coverage is no lower than was_coverage>, then keep-better with a live read of checked rows and live runs, then a PR, then step=reread. Clovis 33431 reads worse in the new window (0.773 against 0.909 filed): leave it out of only=. Update, the 06:12Z firing of 2026-12-07: Clovis is read. Its preview was filed on claude/s776n-reread-clovis and read 47762680634 read 20 of its 21 from the staged pages ($1.57; 33431 left out). The extraction's guard kept 3 filed records; keep-better restored 33467 (the reread's heading names the transfer degree); six tied rereads were left on the filed record by hand because it carries a pin, a named gap, course_renumbers or a plan's work (33432, 33433, 33486, 33493, 37227, 39539; hunt-programs-keep-better-tie-drops-later-work); 10 are kept. One new passing program, 37949 Accounting A.S. PR #4283; after its merge, step=reread with force=47762680634 from a branch cut from main replaces 10 rows. Remaining: Cuyamaca 4, Los Angeles Mission 3, Los Angeles Trade-Technical 8, Santa Rosa 8, Shasta 18 (41 programs). Before a wave PR's first push, restore main's file for any kept reread whose filed record carries later work, run every tests/program_*test.py that names the college, and rebuild kb/status/program_ladders and kb/status/program_certs for it. Update, the 08:12Z firing of 2026-12-07: Clovis is live. #4283 merged (6e8c88c0) and step=reread run 47791821625 (force=47762680634, from claude/s776n-rereadload-clovis, cut from main) posted 10 and replaced 10, inserted none; the live read after shows the 10 rows at run 47762680634, 0 of the college's 109 checked, the table still at 19,381. Five colleges and 41 programs remain, a college a night: Shasta 18, Los Angeles Trade-Technical 8, Santa Rosa 8, Cuyamaca 4, Los Angeles Mission 3. Update, the 07:12Z firing of 2026-12-08 (S781n): Shasta is read. Its preview was filed on claude/s781n-reread-shasta and read 48010838482 read all 18 from the staged pages ($1.96). The extraction's guard kept 2 filed records (09506, 18095). Six rereads are kept, each a tie with the filed record and the current catalog text (13196, 31846, 33929, 35244, 38138, 41811). Six tied rereads were left on the filed record by hand because it carries score.gaps (18080, 18143, 18144, 18626, 18655, 18659; hunt-programs-keep-better-tie-drops-later-work). Three more stay on the filed record because the S727 and S739 plans' tests pin their pages: 18625 and 32493, which the reread turns to passing, and 33268, a tie (hunt-programs-shasta-reread-gains-pinned-s781n). 18153 came back not found again and stays in held_for_person. After the PR merges, step=reread with force=48010838482 from a branch cut from main replaces 6 rows. Four colleges and 23 programs remain, a college a night: Los Angeles Trade-Technical 8, Santa Rosa 8, Cuyamaca 4, Los Angeles Mission 3. Update, the firings of 2026-12-08 (S782n): Shasta's six kept rereads are live (run 48048614369, #4359). Cuyamaca (4 listed), Los Angeles Mission (3) and Los Angeles Trade-Technical (8) are read; keep-better and COBIx's review kept 1, 1 and 2, and the reread steps ran (Cuyamaca 32363 and Los Angeles Mission 08372 live; Los Angeles Trade-Technical 02892 and 21839 dispatched, run 48076682809). Santa Rosa's 8 are the only programs left: wave s781n read them as ties and sent none.",
    "examples": [
     "Clovis 33431 Life Science A.S.: the new page window covers 77% of its list, the filed one 91%",
     "Golden West, read 2026-12-06: 31116 History A.A.-T 0.938 against 0.688 filed; 25 of 26 kept",
@@ -6543,6 +6623,33 @@
    "from": "S775 (SkyQuokka), COBIx's blocker 1 on #4204"
   },
   {
+   "area": "programs",
+   "id": "hunt-programs-keep-better-replaces-pinned-record",
+   "key": "hunt-programs-keep-better-replaces-pinned-record",
+   "kind": "programs_tool_gap",
+   "college": "Statewide",
+   "source": "kb/_program_reread_keep_better.py; COBIx's blockers on #4363, #4367 and #4368 (2026-12-08)",
+   "reason": "Keep-better compares stored scores, and a tie keeps the reread. It does not know which filed records a test pins. Three PRs of one night went red on the merge: four kept rereads replaced records that carry pin, renumber or plan work, and a new capture moved a run two records' receipts name. Each was restored by hand. The Clovis finding of Dec 7 (f-keep-better-tie-drops-later-work-s776n) is the same fault. The fix: keep-better restores a filed record whose key a pin test or a plan names, and prints the tests to run before the PR.",
+   "examples": [
+    "Los Angeles Mission 44849: tests/program_piles_s739_persons_test.py",
+    "Los Angeles Trade-Technical 31280, 31090, 41150: the S730, S739 and S740 tests",
+    "Fullerton 18749 and 36863: CAPTURE_SINCE in tests/program_piles_s748c_test.py"
+   ],
+   "found_on": "2026-12-08",
+   "owner": "COBI",
+   "recheck_on": "2026-12-10",
+   "frees": {
+    "n": 3,
+    "what": "PRs of one night blocked by a record keep-better should have restored"
+   },
+   "actions": [
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "Sky, the S782n night run (2026-12-08)",
+   "leaves_when": "keep-better restores a pinned filed record on its own, with a self-test on the three examples"
+  },
+  {
    "area": "subjects",
    "pillar": "Collect",
    "kind": "subject_not_read",
@@ -6789,6 +6896,32 @@
    "key": "outline_by_hand|Crafton Hills College"
   },
   {
+   "area": "programs",
+   "id": "hunt-programs-cuyamaca-10418-other-program-page",
+   "key": "hunt-programs-cuyamaca-10418-other-program-page",
+   "kind": "programs_wrong_section",
+   "college": "Cuyamaca College",
+   "source": "Capture 46824500423 (2026-12-02), read 48057993131",
+   "reason": "The capture hands 10418 Infants and Toddlers, A.S. another program's page: the page is headed Administration Certificate of Specialization, and the filed record places 0 of 16. Keep-better restored the filed record. 05061 Preschool Children sits on the early childhood intervention certificate's page the same way.",
+   "examples": [
+    "10418 on .../child-development/administration-certificate-specialization/",
+    "05061 on .../early-childhood-intervention-certificate-specialization/"
+   ],
+   "found_on": "2026-12-08",
+   "owner": "COBI (Programs)",
+   "recheck_on": "2026-12-12",
+   "frees": {
+    "n": 2,
+    "what": "programs bound to another program's page"
+   },
+   "actions": [
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "Sky, the S782n night run (2026-12-08)",
+   "leaves_when": "each of the two is bound to its own page and read, or named not in the current catalog"
+  },
+  {
    "area": "exhibits",
    "id": "hunt-exhibits-nosig-ccc-fresno-city-college",
    "kind": "exhibit_no_signal",
@@ -6873,6 +7006,32 @@
     "No source"
    ],
    "key": "outline_by_hand|Las Positas College"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-lattc-36231-general-page",
+   "key": "hunt-programs-lattc-36231-general-page",
+   "kind": "programs_wrong_section",
+   "college": "Los Angeles Trade-Technical College",
+   "source": "Capture 46824481940 (2026-12-02), read 48058926652; Los Angeles Mission 44849 beside it",
+   "reason": "The capture gives 36231 IGETC a general page headed TYPES OF GENERAL EDUCATION; the filed record places 0 of 98. Los Angeles Mission 44849 Cal-GETC places 0 of 146 the same way and keeps its filed record (#4367). A general education pattern needs its own reading, not a program page.",
+   "examples": [
+    "Los Angeles Trade-Technical 36231 IGETC, 0 of 98",
+    "Los Angeles Mission 44849 Cal-GETC, 0 of 146"
+   ],
+   "found_on": "2026-12-08",
+   "owner": "COBI (Programs)",
+   "recheck_on": "2026-12-12",
+   "frees": {
+    "n": 2,
+    "what": "general education certificates that place none"
+   },
+   "actions": [
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "Sky, the S782n night run (2026-12-08)",
+   "leaves_when": "the reader places a general education pattern's courses, or both are named gaps with their reason"
   },
   {
    "area": "subjects",
@@ -7107,6 +7266,32 @@
    "leaves_when": "the three rereads are live, or each is closed with a recorded reason"
   },
   {
+   "area": "library",
+   "id": "hunt-library-stamp-breaks-byte-check",
+   "key": "hunt-library-stamp-breaks-byte-check",
+   "kind": "count_fix",
+   "college": "Statewide",
+   "source": "scripts/library_check.py and the page builders; #4360",
+   "reason": "The Library publish job stamps its accessibility line before </body> of a built page, and a builder's --check compares the page with a fresh build byte for byte. On 2026-12-08 that turned main red for two hours (commit 0359c34b). #4360 covers the two Innovation Showcase pages only.",
+   "examples": [
+    "library/cpl-innovation-showcase/index.html",
+    "library/my-cpl-story/index.html"
+   ],
+   "found_on": "2026-12-08",
+   "owner": "COBI",
+   "recheck_on": "2026-12-10",
+   "frees": {
+    "n": 2,
+    "what": "built pages covered so far"
+   },
+   "actions": [
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "Sky, the S782n night run (2026-12-08)",
+   "leaves_when": "every builder's check reads past the Library's block, with one test over all built pages under library/"
+  },
+  {
    "area": "exhibits",
    "id": "hunt-exhibits-nosig-issuer-american-red-cross-american-heart-association",
    "kind": "exhibit_no_signal",
@@ -7163,6 +7348,32 @@
    ],
    "pillar": "Build",
    "from": "S773n night run, the 08:12Z firing, 2026-12-04 (docs/session_773_handoff.md, Night run (S773n))"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-keep-better-prints-load-dispatch",
+   "key": "hunt-programs-keep-better-prints-load-dispatch",
+   "kind": "programs_tool_gap",
+   "college": "Statewide",
+   "source": "kb/_program_reread_keep_better.py, the dispatch list it writes",
+   "reason": "It prints a step=load dispatch where the run found no new program. Not known why; the dispatch was not run.",
+   "examples": [
+    "Cuyamaca run 48057993131, new 0",
+    "Los Angeles Trade-Technical run 48058926652, new 0"
+   ],
+   "found_on": "2026-12-08",
+   "owner": "COBI",
+   "recheck_on": "2026-12-10",
+   "frees": {
+    "n": 2,
+    "what": "accounts that name a load with nothing to load"
+   },
+   "actions": [
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "Sky, the S782n night run (2026-12-08)",
+   "leaves_when": "the account names a load only when the run filed a new program"
   },
   {
    "area": "programs",
@@ -7270,6 +7481,32 @@
     "No source"
    ],
    "key": "outline_by_hand|Cañada College",
+   "examples_note": "one item"
+  },
+  {
+   "area": "library",
+   "id": "hunt-library-cerritos-iron-steel-no-public-header",
+   "key": "hunt-library-cerritos-iron-steel-no-public-header",
+   "kind": "count_fix",
+   "college": "Cerritos College",
+   "source": "library/cpl-innovation-showcase/cerritos-iron-steel/ (#4349)",
+   "reason": "The page has no public header and uses its own colors. The 2026-10-21 rule gives every public page the public header. Its Library record is team-only and draft today.",
+   "examples": [
+    "python3 04-projects/cpl-initiative/public-header/apply.py PAGE.html, in the vault"
+   ],
+   "found_on": "2026-12-08",
+   "owner": "COBI",
+   "recheck_on": "2026-12-10",
+   "frees": {
+    "n": 1,
+    "what": "page to bring under the public header before it is listed"
+   },
+   "actions": [
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "Sky, the S782n night run (2026-12-08)",
+   "leaves_when": "the page carries the public header, or the record stays team-only by a recorded decision",
    "examples_note": "one item"
   },
   {
@@ -7537,6 +7774,32 @@
    ],
    "key": "outline_by_hand|Lassen College",
    "examples_note": "one item"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-lbcc-02686-capture-binds-root",
+   "key": "hunt-programs-lbcc-02686-capture-binds-root",
+   "kind": "programs_wrong_section",
+   "college": "Long Beach City College",
+   "source": "Free wave s781n (branch claude/harvest-wave-s781n), would_extract for 02686 Fashion Design",
+   "reason": "The capture gives the catalog's root as the program's page, where the filed record's page is /degrees-certificates/fashion-design/. Coverage is 1.0 on both, so nothing was sent. Not read by hand.",
+   "examples": [
+    "url https://lbcc-public.courseleaf.com/ in the wave's would_extract",
+    "filed page https://lbcc-public.courseleaf.com/degrees-certificates/fashion-design/"
+   ],
+   "found_on": "2026-12-08",
+   "owner": "COBI (Programs)",
+   "recheck_on": "2026-12-12",
+   "frees": {
+    "n": 1,
+    "what": "program whose capture page is checked"
+   },
+   "actions": [
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "Sky, the S782n night run (2026-12-08)",
+   "leaves_when": "a capture binds 02686 to its own page, or the reader change that stops a root page from being bound has merged"
   },
   {
    "area": "subjects",
@@ -9323,6 +9586,58 @@
    "leaves_when": "a live read shows G1346's title with FIRE as its subject",
    "from": "S781, the S779 NEXT line in lanes/cer-procedures.md",
    "examples_note": "one item"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-queue-firing-0912z-lock-left-held",
+   "key": "hunt-queue-firing-0912z-lock-left-held",
+   "kind": "programs_tool_gap",
+   "college": "Statewide",
+   "source": "The 09:12Z firing of 2026-12-08 (S781n); branch claude/queue-lock",
+   "reason": "The firing ended with the queue lock held and no night section. Why is not known: no log of the run is in the repository. The 11:12Z firing took the stale lock over; the 10:12Z firing left no trace.",
+   "examples": [
+    "lock S781n 2026-12-08T09:12Z held 09:13Z to 11:13Z",
+    "its last push 09:40Z"
+   ],
+   "found_on": "2026-12-08",
+   "owner": "COBI",
+   "recheck_on": "2026-12-10",
+   "frees": {
+    "n": 1,
+    "what": "firing that ended without releasing"
+   },
+   "actions": [
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "Sky, the S782n night run (2026-12-08)",
+   "leaves_when": "the cause is named, or a second night passes with every firing releasing its lock"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-pr-4293-night-handoff-777-open",
+   "key": "hunt-courses-pr-4293-night-handoff-777-open",
+   "kind": "programs_unlanded_branch",
+   "college": "Statewide",
+   "source": "#4293, branch claude/relaxed-pasteur-yg1ip2 (the 12:12Z firing of 2026-12-07)",
+   "reason": "The draft PR holds a night section for handoff 777 and two not-in-index files. Handoffs 780 to 782 say it stays untouched. It is a person's call whether its two data files land or the PR closes.",
+   "examples": [
+    "kb/cer_procedures.json",
+    "kb/college_reads/desert_outline_index_not_in_read.json"
+   ],
+   "found_on": "2026-12-07",
+   "owner": "Sam",
+   "recheck_on": "2026-12-10",
+   "frees": {
+    "n": 1,
+    "what": "draft PR to land or close"
+   },
+   "actions": [
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "Sky, the S782n night run (2026-12-08)",
+   "leaves_when": "#4293 is merged or closed"
   },
   {
    "area": "exhibits",
