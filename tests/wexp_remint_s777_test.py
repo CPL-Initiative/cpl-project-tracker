@@ -15,6 +15,7 @@ WHAT THIS GUARDS:
       name it (the conductor dispatches after the merge).
 Run from repo root: python3 tests/wexp_remint_s777_test.py
 """
+import glob
 import json
 import os
 import re
@@ -148,7 +149,10 @@ check("(6) the A3 row: owner Sky, a recheck date, route (a) course moves then a 
 check("(6) the totals count the rows", seeds["totals"]["rows"] == len(seeds["rows"]))
 
 apply_ptr = open(os.path.join(ROOT, "kb", "migrations", ".apply"), encoding="utf-8").read()
-check("(5) .apply does not point at it (the conductor dispatches after the merge)", "s777_wexp" not in apply_ptr)
+# The A2 apply ran on 2026-12-08 (run 48009079867, #4345), so .apply names the migration until the next apply moves it.
+a2_receipts = glob.glob(os.path.join(ROOT, "kb", "receipts", "migration_s777_wexp_a2_unmerge_*.json"))
+check("(5) .apply points at it only once its apply receipt is filed (the conductor dispatches after the merge)",
+      "s777_wexp" not in apply_ptr or bool(a2_receipts), apply_ptr)
 
 fail = 0
 for n, ok, why in results:
