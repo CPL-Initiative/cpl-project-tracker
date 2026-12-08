@@ -501,6 +501,11 @@ jobs:
       - name: Library publishing model against Postgres (set_public refuses with no passing check)
         if: matrix.shard == 4
         run: python3 tests/library_publishing_sql_proof.py
+      # Replace with a new version (Library part B, S782): the replace and restore functions, their gate, the stale-link
+      # refusal, the version snapshot and the rollback, against the same throwaway Postgres.
+      - name: Library replace and restore against Postgres (a new version keeps the old one in versions)
+        if: matrix.shard == 4
+        run: python3 tests/library_replace_sql_proof.py
       # Hand it over in place (Sam, 2026-11-20): the hand-over table, its private bucket and its three functions run
       # against the same throwaway Postgres. The anon key and a non-reviewer are shut out, the reviewer's name is
       # stamped by the database, no API role reads a file back, and the rollback keeps handed-over rows.

@@ -98,6 +98,11 @@
   var DRAFTS_URL = SUPABASE_URL + "/rest/v1/cpl_library_drafts";
   var PICS_URL = SUPABASE_URL + "/rest/v1/cpl_library_pictures";
   var SET_PUBLIC_URL = SUPABASE_URL + "/rest/v1/rpc/cpl_library_set_public";
+  // Replace with a new version (S782): the two database functions and the step's wording and rules
+  // (kb/migrations/2026-12-08_library_replace_version.sql; kb/reference/library_replace_config.json).
+  var REPLACE_URL = SUPABASE_URL + "/rest/v1/rpc/cpl_library_replace_version";
+  var RESTORE_URL = SUPABASE_URL + "/rest/v1/rpc/cpl_library_restore_version";
+  var REPLACE_CONFIG_URL = "kb/reference/library_replace_config.json";
   // The publishing model (#3560, Sam's decisions of Nov 19 via COBIx): accessibility check records, one per check of one
   // version of a piece, written only by the check run; and each division's settings (kb/migrations/
   // 2026-11-19_library_publishing_model.sql). The tab reads both and works without them: Internal needs neither.
@@ -189,7 +194,10 @@
     // The bottom bar (Sam's approved mock, 2026-12-02): the piece open in it and its mode (view, publish, replace), its
     // height once dragged, the taller full-page bar, the Publish step's fields, the job whose progress it shows, the
     // piece a draft is being made for, and the Cards' one filter.
-    bar: null, barH: null, full: false, pubDraft: null, pubFields: null, job: null, drafting: null, cfilter: "all", pubOnly: false
+    bar: null, barH: null, full: false, pubDraft: null, pubFields: null, job: null, drafting: null, cfilter: "all", pubOnly: false,
+    // Replace with a new version (S782): the panel's draft ({ id, url, label, note, by, title, err }) and its settings
+    // (kb/reference/library_replace_config.json; null until read, false when it could not be read).
+    rep: null, repCfg: null
   };
 
   // ── storage + headers ───────────────────────────────────────────────────────
@@ -269,8 +277,12 @@
   }
   // The version a record names as its public copy (its status starts "Current").
   function currentVersion(r) {
+    // A replace (S782) snapshots the record into versions; a "Current" entry filed before it no longer names the page.
     var v = Array.isArray(r && r.versions) ? r.versions : [];
-    for (var i = v.length - 1; i >= 0; i--) if (v[i] && /^Current/.test(String(v[i].status || ""))) return v[i];
+    for (var i = v.length - 1; i >= 0; i--) {
+      if (v[i] && v[i].replaced_at) return null;
+      if (v[i] && /^Current/.test(String(v[i].status || ""))) return v[i];
+    }
     return null;
   }
   // Where a Regenerate request stands: null when none is open; "waiting" until a
@@ -689,6 +701,14 @@
       // Everything clickable is normal-weight cobalt; underlined only where it opens a bar.
       R + " .lib-word{font-weight:400;color:var(--accent-link);}",
       R + " .lib-copy{display:inline-flex;align-items:center;min-height:24px;padding:0 2px;background:none;border:0;font:inherit;font-weight:400;color:var(--accent-link);text-decoration:none;cursor:pointer;}",
+      // Replace with a new version (S782): its confirm and Restore act in place, so they are blue words with no underline.
+      R + " .lib-act{display:inline-flex;align-items:center;min-height:24px;padding:0 2px;background:none;border:0;font:inherit;font-weight:400;color:var(--accent-link);text-decoration:none;cursor:pointer;text-align:left;}",
+      R + " .lib-act:hover," + R + " .lib-act:focus-visible{text-decoration:underline;}",
+      R + " .lib-act[disabled]{color:var(--text-muted);cursor:default;text-decoration:none;}",
+      R + " .lib-rprev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}",
+      R + " .lib-rcol{display:grid;gap:6px;min-width:0;align-content:start;}",
+      R + " .lib-rdoc{width:100%;min-height:200px;max-height:40vh;border:1px solid var(--border);border-radius:6px;background:var(--surface-opaque);}",
+      R + " img.lib-rdoc," + R + " video.lib-rdoc{min-height:0;object-fit:contain;}",
       R + " .lib-copy:hover," + R + " .lib-copy:focus-visible{text-decoration:underline;}",
       R + " .lib-toast{color:var(--text-strong);animation:lib-toast 2s ease forwards;}",
       R + " .lib-toast:empty{display:none;}",
@@ -754,6 +774,7 @@
       R + " video.lib-doc{min-height:0;max-height:70vh;}",
       R + " .lib-compact{grid-template-columns:minmax(0,1fr);}",
       "@media (max-width:560px){" + R + " .lib-bbar{max-height:92vh;}" + R + " .lib-bprev{grid-template-columns:minmax(0,1fr);}" +
+        R + " .lib-rprev{grid-template-columns:minmax(0,1fr);}" +
         R + " .lib-findbox input[type=search]{padding-right:130px;}}",
       "@media (prefers-reduced-motion:reduce){" + R + " *{transition:none!important;animation:none!important;}}"
     ].join("\n");
@@ -773,7 +794,7 @@
       return res.json();
     }).then(function (rows) {
       state.rows = Array.isArray(rows) ? rows : [];
-      return loadChecks();
+      return Promise.all([loadChecks(), loadReplaceConfig()]);
     }).then(function () {
       state.loading = false; render();
     }).catch(function (e) {
@@ -934,6 +955,7 @@
 
   function details(r) {
     var recActs = '<div class="lib-recacts">' + word("data-edittop", r.id, "Edit the record", false, r.title) +
+      (canReplace(r) ? barWord("data-barrep", r.id, "Replace with a new version", "of " + r.title) : "") +
       word("data-fromit", r.id, "Start something new from it") + "</div>" +
       (state.edit === r.id ? editForm(r) : "");
     return recActs + detailsList(r);
@@ -964,7 +986,9 @@
     rows.push(["Record", esc("Added by " + (r.added_by || "unknown") + (r.updated_by ? "; last edited by " + r.updated_by : "") + ".")]);
     var html = "<dl>" + rows.map(function (x) { return "<dt>" + x[0] + "</dt><dd>" + x[1] + "</dd>"; }).join("");
     var vs = Array.isArray(r.versions) ? r.versions : [];
-    if (vs.length) {
+    var hist = state.repCfg ? versionHistory(r) : "";
+    if (hist) html += "<dt>" + esc(RW("history_heading")) + "</dt><dd>" + hist + "</dd>";
+    else if (vs.length) {
       html += '<dt>Versions and cuts</dt><dd><div class="lib-vwrap" role="region" tabindex="0" aria-label="Versions of ' + esc(r.title) + '">' +
         '<table class="lib-versions"><colgroup><col style="width:38%"><col style="width:18%"><col style="width:20%"><col style="width:24%"></colgroup>' +
         '<thead><tr><th scope="col">Version</th><th scope="col">Date</th><th scope="col">Size</th><th scope="col">Status</th></tr></thead><tbody>' +
@@ -1247,7 +1271,10 @@
       forFields("le", r) +
       // Grouped with (Sam, 2026-12-02): the label for cpl_library.project, a free-text field; the column keeps its name.
       '<div class="lib-field wide"><label for="le-project">Grouped with</label><input id="le-project" type="text" list="lib-projects" maxlength="200" value="' + esc(r.project || "") + '" placeholder="ELL IET CPL"><span class="lib-line">Pieces that share a name are grouped with each other: a visual and the document it was built from, a deck and its script. The List and the Cards show it as Grouped with.</span></div>' +
-      '<div class="lib-field wide"><label for="le-url">Link to the file</label><input id="le-url" type="url" value="' + esc(r.url || "") + '" placeholder="https://studentrcc.sharepoint.com/..."></div>' +
+      (r.url
+        ? '<div class="lib-field wide"><label for="le-url">Link to the file</label><input id="le-url" type="url" readonly aria-describedby="le-url-h" value="' + esc(r.url) +
+          '"><span class="lib-line" id="le-url-h">' + esc(RW("edit_link_note")) + "</span></div>"
+        : '<div class="lib-field wide"><label for="le-url">Link to the file</label><input id="le-url" type="url" value="" placeholder="https://studentrcc.sharepoint.com/..."></div>') +
       knowledgeFields("le", r) +
       (publishingReady() ? '<div class="lib-field wide"><label class="lib-check" for="le-template"><input type="checkbox" id="le-template"' + (r.template ? " checked" : "") +
         "> Template</label><span class=\"lib-line\">A starting point for pieces with a similar purpose. Templates show first when someone starts a new draft.</span></div>" : "") +
@@ -3991,8 +4018,6 @@
   var COPY_TOAST = "Link copied to clipboard";
   var TEAM_NOTE = "Team only until published. People need the phrase to open it.";
   var SAFE_WORDS = "I was careful and only the appropriate staff contact details were included and no student data is included.";
-  var REPLACE_LATER = "The replace step ships in the next change to the Library. Until then, the link to the file stays in Edit details, and " +
-    REDRAFT + " sends the piece to a session to rewrite.";
   var BAR_MIN = 160, BAR_STEP = 24;
   var toastTimer = null;
   function inBar(r) { return !!(r && state.bar && state.bar.id === r.id); }
@@ -4182,11 +4207,256 @@
       if (publicGate(r).ok) setPublic(id, true); else publishPublicPage(id);
     }).catch(function (e) { state.busy = false; state.job.err = e.message; render(); });
   }
+  // ── Replace with a new version (docs/reference/library_mock/library-mock-spec.md, "Replace a document
+  // (engineering)", items 1-9; S782). A new link goes in place through cpl_library_replace_version(), which snapshots
+  // what the record names now into versions; Restore is the same recorded replace through
+  // cpl_library_restore_version(). The wording, the hosts a link may come from, the preview rules and the warning text
+  // live in kb/reference/library_replace_config.json, read beside the records.
+  function loadReplaceConfig() {
+    if (state.repCfg) return Promise.resolve();
+    return window.fetch(REPLACE_CONFIG_URL, { cache: "no-store" }).then(function (res) { return res && res.ok ? res.json() : null; })
+      .then(function (c) {
+        state.repCfg = c && !Array.isArray(c) && c.words && Array.isArray(c.allowed_hosts) && c.preview && c.kinds ? c : false;
+      }, function () { state.repCfg = false; });
+  }
+  function RW(k, vars) {
+    var c = state.repCfg, t = c && c.words ? c.words[k] : null;
+    if (t == null) return "";
+    return String(t).replace(/\{(\w+)\}/g, function (m, n) { return vars && vars[n] != null ? String(vars[n]) : m; });
+  }
+  function urlParts(u) {
+    try { var x = new URL(String(u)); return { host: x.hostname.toLowerCase(), path: x.pathname }; } catch (e) { return null; }
+  }
+  function linkExt(u) {
+    var p = urlParts(u), m = p && /\.([a-z0-9]+)$/i.exec(p.path);
+    return m ? m[1].toLowerCase() : "";
+  }
+  function hostAllowed(u) {
+    var p = urlParts(u);
+    return !!p && (state.repCfg.allowed_hosts || []).some(function (h) {
+      h = String(h).toLowerCase();
+      return h.charAt(0) === "." ? p.host.length > h.length && p.host.slice(-h.length) === h : p.host === h;
+    });
+  }
+  function pinnedBlob(u) {
+    var w = state.repCfg.warnings && state.repCfg.warnings.pinned_blob;
+    return !!w && (w.patterns || []).some(function (re) { try { return new RegExp(re).test(String(u)); } catch (e) { return false; } });
+  }
+  function previewKind(u) {
+    var pv = state.repCfg.preview, e = linkExt(u), p = urlParts(u);
+    if ((pv.video || []).indexOf(e) >= 0) return "video";
+    if ((pv.image || []).indexOf(e) >= 0) return "image";
+    if ((pv.page || []).indexOf(e) >= 0 || (p && (pv.page_hosts || []).indexOf(p.host) >= 0 && !state.repCfg.kinds[e])) return "page";
+    return "open";
+  }
+  // The kind a link reads as: a file's extension names one; a page keeps the record's kind (a built page of a video
+  // stays a video, as Funding in Motion's n2 page does).
+  function detectKind(u, r) {
+    var k = state.repCfg.kinds[linkExt(u)];
+    return k ? { kind: k, word: KIND[k] || k } : { kind: null, word: RW("kind_page", { kind: kindWord(r) }) };
+  }
+  // The reviewer sign-in names the person when there is one; otherwise the name typed once in this browser.
+  function signedInName() {
+    try {
+      var s = window.CPL_REVIEWER_SIGNIN && window.CPL_REVIEWER_SIGNIN.getSession();
+      return (s && s.access_token && s.user && s.user.email) || "";
+    } catch (e) { return ""; }
+  }
+  function whoName() { return signedInName() || storedAuthor(); }
+  function nextLabel(r) {
+    var m = /^(.*?)(\d+)$/.exec(String(r.version || "").trim());
+    return m ? m[1] + (+m[2] + 1) : RW("version_n", { n: 2 });
+  }
+  function repDraft(r) {
+    if (!state.rep || state.rep.id !== r.id) state.rep = { id: r.id, url: "", label: nextLabel(r), note: "", by: "", title: "", err: "" };
+    return state.rep;
+  }
+  function repProblem(r, d) {
+    var u = String(d.url || "").trim();
+    if (!u) return RW("need_link");
+    if (!/^https:\/\//i.test(u) || !urlParts(u)) return RW("not_https");
+    if (!hostAllowed(u)) return RW("bad_host", { hosts: state.repCfg.hosts_words || "" });
+    if (u === r.url) return RW("same_link");
+    if (!String(d.label || "").trim()) return RW("need_label");
+    if (!whoName() && !String(d.by || "").trim()) return RW("need_name");
+    return "";
+  }
+  // What the warning line says while a link is typed: what is wrong with it, and a commit-pinned GitHub link's note.
+  function repWarn(r, d) {
+    var u = String(d.url || "").trim(), out = [];
+    if (!u) return "";
+    var p = repProblem(r, { url: u, label: "x", by: "x" });
+    if (p) out.push(p);
+    if (pinnedBlob(u)) out.push(state.repCfg.warnings.pinned_blob.text);
+    return out.join(" ");
+  }
+  function previewCol(which, u, r, d) {
+    var head = '<p class="lib-jobstep">' + esc(RW(which)) + "</p>";
+    if (!u) return '<div class="lib-rcol" data-rcol="' + which + '">' + head + "<p>" + esc(RW("new_empty")) + "</p></div>";
+    var pk = /^https:\/\//i.test(u) && urlParts(u) ? previewKind(u) : "open", eu = esc(u), name = RW(which) + ": " + r.title, body = "";
+    if (pk === "video") body = '<video class="lib-rdoc" controls preload="metadata" src="' + eu + '" aria-label="' + esc(name) + '"></video>';
+    else if (pk === "image") body = '<img class="lib-rdoc" alt="' + esc(name) + '" src="' + eu + '">';
+    else if (pk === "page") body = '<iframe class="lib-rdoc" title="' + esc(name) + '" src="' + eu + '" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms"></iframe>';
+    var kind = which === "now" ? kindWord(r) : detectKind(u, r).word;
+    return '<div class="lib-rcol" data-rcol="' + which + '" data-preview="' + pk + '">' + head + body +
+      '<p><a href="' + eu + '" target="_blank" rel="noopener">' + esc(pk === "open" ? RW("open_to_check") : RW("open_on_own")) +
+      '<span class="lib-vh"> ' + esc(name) + "</span></a></p>" +
+      "<p>" + esc(RW("kind_label")) + ": " + esc(kind) + "</p>" +
+      (which === "new" && d && d.title ? "<p>" + esc(RW("page_title")) + ": " + esc(d.title) + "</p>" : "") + "</div>";
+  }
   function replacePanel(r) {
-    return '<div class="lib-bpanel" data-replace="' + esc(r.id) + '"><p class="lib-jobstep">Replace with a new version</p>' +
-      "<p>This puts a new file in place of " + esc(r.title) + ": the new file becomes Current in the versions table, and the earlier versions stay listed under it with a way to restore them. Nothing is deleted. " +
-      "It is not the same as " + REDRAFT + ", which sends the piece to a session to rewrite and puts no new file in place.</p>" +
-      "<p>" + esc(REPLACE_LATER) + '</p><div class="lib-bwords">' + barWord("data-barmode", "view", "Close the replace step") + "</div></div>";
+    if (!state.repCfg) {
+      if (state.repCfg == null) loadReplaceConfig().then(render);
+      return '<div class="lib-bpanel" data-replace="' + esc(r.id) + '"><p class="lib-msg' + (state.repCfg === false ? " err" : "") + '" role="status">' +
+        (state.repCfg === false ? "The replace step could not read its settings (kb/reference/library_replace_config.json). Reload the page and try again." : "") +
+        '</p><div class="lib-bwords">' + barWord("data-barmode", "view", "Close") + "</div></div>";
+    }
+    var d = repDraft(r), named = whoName(), warn = repWarn(r, d);
+    return '<form class="lib-bpanel" data-repform="' + esc(r.id) + '" data-replace="' + esc(r.id) + '" novalidate>' +
+      '<p class="lib-jobstep">' + esc(RW("heading")) + "</p><p>" + esc(RW("intro", { title: r.title })) + "</p>" +
+      '<div class="lib-grid"><div class="lib-field"><label for="lr-url">' + esc(RW("link_label")) + "</label>" +
+        '<input id="lr-url" type="url" required inputmode="url" value="' + esc(d.url) + '" aria-describedby="lr-url-h lr-warn">' +
+        '<span class="lib-hint" id="lr-url-h">' + esc(RW("link_hint", { hosts: state.repCfg.hosts_words || "" })) + "</span></div></div>" +
+      '<p class="lib-warn" id="lr-warn" role="status">' + esc(warn) + "</p>" +
+      '<div class="lib-rprev" id="lr-prev">' + previewCol("now", r.url, r) + previewCol("new", String(d.url || "").trim(), r, d) + "</div>" +
+      '<div class="lib-grid">' +
+        '<div class="lib-field"><label for="lr-label">' + esc(RW("label_label")) + '</label><input id="lr-label" type="text" required maxlength="120" value="' + esc(d.label) + '"></div>' +
+        '<div class="lib-field"><label for="lr-note">' + esc(RW("note_label")) + '</label><textarea id="lr-note" rows="2" maxlength="600">' + esc(d.note) + "</textarea></div>" +
+        (named ? "" : '<div class="lib-field"><label for="lr-by">' + esc(RW("by_label")) + '</label><input id="lr-by" type="text" required autocomplete="name" maxlength="120" value="' +
+          esc(d.by) + '" aria-describedby="lr-by-h"><span class="lib-hint" id="lr-by-h">' + esc(RW("by_hint")) + "</span></div>") +
+      "</div>" +
+      '<p id="lr-say">' + esc(RW("sentence")) + "</p>" +
+      (r.public_listed ? '<p class="lib-pubwarn" id="lr-listed">' + esc(RW("listed_sentence")) + "</p>" : "") +
+      (d.err ? '<p class="lib-msg err" role="alert" id="lr-err">' + esc(d.err) + "</p>" : "") +
+      '<div class="lib-bwords"><button type="submit" class="lib-act" id="lr-go"' + (repProblem(r, d) || state.busy ? " disabled" : "") + ">" +
+        esc(r.public_listed ? RW("button_listed") : RW("button")) + "</button>" + barWord("data-barmode", "view", RW("cancel")) + "</div></form>";
+  }
+  // Typing in the panel updates its draft, its warning, its New column (only when the link changed, so a page in the
+  // frame is not reloaded on each key) and whether the button is on.
+  function syncRepForm(form) {
+    var id = form.getAttribute("data-repform"), r = byId(id), d = state.rep;
+    if (!r || !d || d.id !== id || !state.repCfg) return;
+    var v = function (k) { var n = document.getElementById(k); return n ? n.value : ""; };
+    var was = String(d.url || "").trim();
+    d.url = v("lr-url"); d.label = v("lr-label"); d.note = v("lr-note");
+    if (document.getElementById("lr-by")) d.by = v("lr-by");
+    var u = String(d.url || "").trim();
+    if (u !== was) {
+      d.title = "";
+      var col = form.querySelector('[data-rcol="new"]');
+      if (col) col.outerHTML = previewCol("new", u, r, d);
+      readPageTitle(r, u);
+    }
+    var warn = document.getElementById("lr-warn"); if (warn) warn.textContent = repWarn(r, d);
+    var go = document.getElementById("lr-go"); if (go) go.disabled = !!repProblem(r, d) || state.busy;
+  }
+  // The page title, when the browser can read it: a page on this site's own origin.
+  function readPageTitle(r, u) {
+    if (!urlParts(u) || !/^https:\/\//i.test(u) || previewKind(u) !== "page") return;
+    try { if (new URL(u).origin !== window.location.origin) return; } catch (e) { return; }
+    window.fetch(u).then(function (res) { return res.ok ? res.text() : ""; }).then(function (t) {
+      var m = /<title[^>]*>([^<]*)<\/title>/i.exec(t || ""), d = state.rep;
+      if (!m || !d || d.id !== r.id || String(d.url || "").trim() !== u) return;
+      d.title = m[1].trim();
+      var col = document.querySelector('form[data-repform="' + r.id + '"] [data-rcol="new"]');
+      if (col) col.outerHTML = previewCol("new", u, r, d);
+    }, function () { /* the title stays unread */ });
+  }
+  // One call to a Library database function, with the reviewer sign-in when there is one, else the team phrase.
+  function libRpc(url, body, refusedKey) {
+    var token = reviewerToken();
+    if (!token && !teamPhrase()) return Promise.reject(new Error(RW("needs_phrase")));
+    state.busy = true; render();
+    return window.fetch(url, {
+      method: "POST",
+      headers: token ? { apikey: SUPABASE_ANON, Authorization: "Bearer " + token, "Content-Type": "application/json" }
+                     : headers({ "Content-Type": "application/json" }),
+      body: JSON.stringify(body)
+    }).then(function (res) {
+      state.busy = false;
+      if (!res.ok) return res.text().then(function (t) {
+        var why = String(t || "");
+        try { var j = JSON.parse(why); why = (j && (j.message || j.hint)) || why; } catch (e) { /* plain text */ }
+        if (/Someone changed this a moment ago/i.test(why)) throw new Error(RW("stale"));
+        if (res.status === 401 || res.status === 403 || /team phrase|reviewer sign-in/i.test(why)) throw new Error(RW("needs_phrase"));
+        throw new Error(RW(refusedKey, { status: res.status, why: why.slice(0, 200) }));
+      });
+      return res.json();
+    }, function (e) { state.busy = false; throw e; });
+  }
+  function submitReplace(id) {
+    var r = byId(id), d = state.rep;
+    if (!r || !d || d.id !== id || !state.repCfg) return;
+    var form = document.querySelector('form[data-repform="' + id + '"]');
+    if (form) syncRepForm(form);
+    var why = repProblem(r, d);
+    if (why) { d.err = why; render(); return; }
+    var by = whoName() || String(d.by).trim();
+    if (!signedInName() && !storedAuthor()) rememberAuthor(by);
+    var u = String(d.url).trim(), dk = detectKind(u, r);
+    d.err = "";
+    libRpc(REPLACE_URL, { p_id: id, p_expected_url: r.url, p_url: u, p_label: String(d.label).trim(),
+      p_note: String(d.note || "").trim() || null, p_by: by, p_kind: dk.kind && dk.kind !== r.kind ? dk.kind : null }, "refused")
+      .then(function () {
+        state.rep = null;
+        if (state.bar && state.bar.id === id) state.bar.mode = "view";
+        say(RW("saved"));
+        return load();
+      }).catch(function (e) { state.busy = false; if (state.rep) state.rep.err = e.message; render(); });
+  }
+  function restoreVersion(id, idx) {
+    var r = byId(id), v = versionsOf(r)[idx];
+    if (!r || !v) return;
+    var n = document.getElementById("lv-by-" + id), by = whoName() || (n ? n.value.trim() : "");
+    if (!by) { say(RW("need_name"), true); render(); return; }
+    if (!signedInName() && !storedAuthor()) rememberAuthor(by);
+    libRpc(RESTORE_URL, { p_id: id, p_index: idx, p_by: by }, "restore_refused").then(function () {
+      say(RW("restored", { label: v.label || RW("earlier_version") }));
+      return load();
+    }).catch(function (e) { state.busy = false; say(e.message, true); render(); });
+  }
+  function versionsOf(r) { return Array.isArray(r && r.versions) ? r.versions : []; }
+  // What the record names now, for the history's Current row: a "Current" entry filed after the last replace, else
+  // the label, person and note the last replace gave it, else the record's own version.
+  function nowInfo(r) {
+    var vs = versionsOf(r), cv = currentVersion(r), last = null;
+    for (var i = vs.length - 1; i >= 0; i--) if (vs[i] && vs[i].replaced_at) { last = vs[i]; break; }
+    if (cv) return { label: cv.label || "", date: filedWhen(cv), who: cv.by || "", changed: cv.change || "" };
+    if (last) return { label: last.new_label || "", date: fmtDate(last.replaced_at), who: last.replaced_by || "", changed: last.note || "" };
+    return { label: r.version ? (/^\d+$/.test(r.version) ? RW("version_n", { n: r.version }) : r.version) : "", date: fmtDate(r.made_on), who: "", changed: "" };
+  }
+  // Version history (item 4): Current first, then each earlier version, newest first, with its date, who put it in
+  // place, its label, what changed, Open and Restore. A "Current" entry that a later replace snapshotted again (same
+  // link) shows once, as the snapshot.
+  function versionHistory(r) {
+    var vs = versionsOf(r), cv = currentVersion(r), now = nowInfo(r);
+    if (!r.url && !vs.length) return "";
+    var cells = function (label, date, who, changed, open, restore, cur) {
+      return "<tr" + (cur ? ' class="lib-vcur"' : "") + '><th scope="row">' + label + "</th><td>" + esc(date) + "</td><td>" + esc(who) + "</td><td>" + esc(changed) +
+        "</td><td>" + open + "</td><td>" + restore + "</td></tr>";
+    };
+    var openA = function (u, label) {
+      return u && /^https:\/\//.test(u) ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(RW("open")) + '<span class="lib-vh"> ' + esc(label) + "</span></a>" : "";
+    };
+    var rows = r.url ? cells(esc(now.label ? now.label + " · " + RW("current") : RW("current")), now.date, now.who, now.changed, openA(r.url, now.label || RW("current")), "", true) : "";
+    var later = function (i, u) { return vs.slice(i + 1).some(function (x) { return x && x.replaced_at && x.url === u; }); };
+    for (var i = vs.length - 1; i >= 0; i--) {
+      var v = vs[i];
+      if (!v || v === cv) continue;
+      if (!v.replaced_at && /^Current/.test(String(v.status || "")) && later(i, v.url)) continue;
+      var label = v.label || RW("earlier_version");
+      var restore = v.url && /^https:\/\//.test(v.url) && v.url !== r.url
+        ? '<button type="button" class="lib-act" data-restore="' + esc(r.id) + '" data-vidx="' + i + '"' + (state.busy ? " disabled" : "") + ">" + esc(RW("restore")) +
+          '<span class="lib-vh"> ' + esc(label) + "</span></button>" : "";
+      rows += cells(esc(label), filedWhen(v), v.by || "", v.change || (v.replaced_at ? "" : v.status || ""), openA(v.url, label), restore, false);
+    }
+    var ask = whoName() ? "" : '<div class="lib-field"><label for="lv-by-' + esc(r.id) + '">' + esc(RW("restore_by_label")) + '</label><input id="lv-by-' + esc(r.id) +
+      '" type="text" autocomplete="name" maxlength="120"></div>';
+    return ask + '<div class="lib-vwrap" role="region" tabindex="0" aria-label="' + esc(RW("history_region", { title: r.title })) + '">' +
+      '<table class="lib-versions lib-history"><colgroup><col style="width:24%"><col style="width:14%"><col style="width:14%"><col style="width:24%"><col style="width:12%"><col style="width:12%"></colgroup>' +
+      '<thead><tr><th scope="col">' + esc(RW("col_version")) + '</th><th scope="col">' + esc(RW("col_date")) + '</th><th scope="col">' + esc(RW("col_who")) +
+      '</th><th scope="col">' + esc(RW("col_changed")) + '</th><th scope="col">' + esc(RW("col_open")) + '</th><th scope="col">' + esc(RW("col_restore")) + "</th></tr></thead><tbody>" +
+      rows + "</tbody></table></div>";
   }
   function barHtml() {
     var r = state.bar && byId(state.bar.id);
@@ -4540,11 +4810,13 @@
     var madeFor = readFor("le"), fp = forProblem(madeFor);
     if (fp) { say(fp, true); render(); return; }
     rememberAuthor(by);
-    var body = { status: g("le-status") || null, seen_by: g("le-seen") || null,
-      url: url || null, home: url ? homeForUrl(url) : "not_filed", updated_by: by,
+    var body = { status: g("le-status") || null, seen_by: g("le-seen") || null, updated_by: by,
       for_kind: madeFor.for_kind, for_category: madeFor.for_category, for_name: madeFor.for_name,
       knowledge: knowledgeValue(g("le-knowledge"), g("le-kbnote")), kb_note: g("le-kbnote") || null,
       project: g("le-project") || null };
+    // A record with a link keeps it: the field is read-only, and Replace with a new version changes the file (S782).
+    var lu = document.getElementById("le-url");
+    if (!(lu && lu.readOnly)) { body.url = url || null; body.home = url ? homeForUrl(url) : "not_filed"; }
     var tpl = document.getElementById("le-template");
     if (tpl) body.template = !!tpl.checked;
     // A piece started as a brief has no date until it is made; one that moves past Requested
@@ -4723,6 +4995,8 @@
     root.addEventListener("input", function (e) {
       var pf = e.target.closest ? e.target.closest("form[data-barpubform]") : null;
       if (pf) { syncPubForm(pf); return; }
+      var rf = e.target.closest ? e.target.closest("form[data-repform]") : null;
+      if (rf) { syncRepForm(rf); return; }
       if (e.target.getAttribute && e.target.getAttribute("data-picnum") && state.picEdit) { state.picEdit[e.target.getAttribute("data-picnum")] = parseFloat(e.target.value) || 0; clampPicEdit(); drawPicBox(); return; }
       if (e.target.id === "lib-q") { state.q = e.target.value; renderList(); }
       else if (e.target.id === "lc-piece") {
@@ -4848,6 +5122,7 @@
       else if (e.target.getAttribute("data-editform")) submitEdit(e.target.getAttribute("data-editform"));
       else if (e.target.getAttribute("data-pubform")) publishPublicPage(e.target.getAttribute("data-pubform"));
       else if ((v0 = e.target.getAttribute("data-barpubform"))) barPublish(v0);
+      else if ((v0 = e.target.getAttribute("data-repform"))) submitReplace(v0);
       else if ((v0 = e.target.getAttribute("data-regenokform"))) approveRegen(v0, state.pubAsk && state.pubAsk.id === v0 ? "public" : "internal");
       else if (e.target.getAttribute("data-draftnowform")) draftNow(e.target.getAttribute("data-draftnowform"));
       else if (e.target.getAttribute("data-cboxform")) submitCardBox(e.target.getAttribute("data-cboxform"));
@@ -4869,6 +5144,7 @@
       else if ((v = b.getAttribute("data-barfull"))) { if (!state.bar || state.bar.id !== v) openBar(v, "view"); state.full = true; render(); var ft = document.getElementById("lib-full-t"); if (ft) ft.focus(); }
       else if (b.getAttribute("data-fullclose")) { state.full = false; render(); focusBar(); }
       else if (b.getAttribute("data-barcopy")) barCopy(b);
+      else if ((v = b.getAttribute("data-restore"))) restoreVersion(v, +b.getAttribute("data-vidx"));
       else if (b.getAttribute("data-browse")) { var at0 = document.getElementById("lib-attach"); if (at0) at0.click(); }
       else if ((v = b.getAttribute("data-kind"))) { state.kind = v; render(); }
       else if ((v = b.getAttribute("data-madefor"))) { state.madeFor = v; render(); }
@@ -5095,6 +5371,7 @@
     _requestText: requestText,
     _sourcesText: sourcesText,
     _ensureSierraBar: ensureSierraBar,
-    _pageLink: pageLink, _safeWords: SAFE_WORDS, _copyToast: COPY_TOAST, _teamNote: TEAM_NOTE
+    _pageLink: pageLink, _safeWords: SAFE_WORDS, _copyToast: COPY_TOAST, _teamNote: TEAM_NOTE,
+    _replaceConfigUrl: REPLACE_CONFIG_URL, _currentVersion: currentVersion
   };
 })();

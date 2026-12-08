@@ -1,0 +1,87 @@
+{
+  "_about": "The Library's Replace with a new version step (docs/reference/library_mock/library-mock-spec.md, Replace a document (engineering), item 7): its wording, the hosts a new link may come from, how each kind of file previews, and the warning text. library.js reads this file and holds none of the wording itself. The database functions are cpl_library_replace_version and cpl_library_restore_version (kb/migrations/2026-12-08_library_replace_version.sql).",
+  "words": {
+    "heading": "Replace with a new version",
+    "intro": "This puts a new file in place of {title}. It is not the same as Ask a session to redraft, which sends the piece to a session to rewrite and puts no new file in place.",
+    "link_label": "Link to the new file",
+    "link_hint": "Paste an https link from {hosts}.",
+    "now": "Now",
+    "new": "New",
+    "new_empty": "Paste a link above to see the new version here.",
+    "kind_label": "Detected kind",
+    "kind_page": "A page. Its kind stays {kind}.",
+    "kind_same": "{kind}",
+    "page_title": "Page title",
+    "open_to_check": "Open to check",
+    "open_on_own": "If it does not show here, open it on its own site.",
+    "label_label": "Name this version",
+    "note_label": "What changed (optional)",
+    "by_label": "Your name",
+    "by_hint": "Asked once in this browser, so the history says who replaced it.",
+    "sentence": "The card opens the new version. The current one moves to Version history, and nothing is deleted.",
+    "listed_sentence": "This piece is in the Public Library. It comes off the Public Library until the new version passes its accessibility check.",
+    "button": "Replace with the new version",
+    "button_listed": "Replace it and take it off the Public Library until it passes",
+    "cancel": "Cancel",
+    "need_link": "Paste the link to the new file.",
+    "not_https": "The link must start with https://.",
+    "bad_host": "The Library takes links from {hosts}. Put the file in one of those places and paste that link.",
+    "same_link": "That is the link the card opens now. Paste the link to the new file.",
+    "need_label": "Name this version.",
+    "need_name": "Add your name, so the history says who replaced it.",
+    "busy": "Replacing it now.",
+    "saved": "Replaced. The card opens the new version, and the earlier one is in Version history.",
+    "stale": "Someone changed this a moment ago; reload.",
+    "refused": "The replace was refused ({status}). {why}",
+    "needs_phrase": "Replacing a file needs the team phrase or a reviewer sign-in. Enter the phrase, or sign in from About in the header, then try again.",
+    "edit_link_note": "To change the file, use Replace with a new version.",
+    "history_heading": "Version history",
+    "history_region": "Version history of {title}",
+    "col_version": "Version",
+    "col_date": "Date",
+    "col_who": "Who",
+    "col_changed": "What changed",
+    "col_open": "Open",
+    "col_restore": "Restore",
+    "current": "Current",
+    "open": "Open",
+    "restore": "Restore",
+    "restore_by_label": "Your name, for the history",
+    "restored": "Restored {label}. It is Current again, and the version it replaced is in Version history.",
+    "restore_refused": "The restore was refused ({status}). {why}",
+    "earlier_version": "Earlier version",
+    "version_n": "Version {n}"
+  },
+  "allowed_hosts": [
+    ".sharepoint.com",
+    "drive.google.com",
+    "docs.google.com",
+    "github.com",
+    "raw.githubusercontent.com",
+    "cpl-initiative.github.io",
+    "claude.ai"
+  ],
+  "hosts_words": "the team SharePoint, Google Drive, GitHub, the tracker site (cpl-initiative.github.io) or claude.ai",
+  "preview": {
+    "video": ["mp4", "m4v", "webm", "mov"],
+    "image": ["png", "jpg", "jpeg", "gif", "webp", "svg"],
+    "page": ["", "html", "htm"],
+    "page_hosts": ["cpl-initiative.github.io", "claude.ai"]
+  },
+  "kinds": {
+    "mp4": "film", "m4v": "film", "webm": "film", "mov": "film",
+    "png": "visual", "jpg": "visual", "jpeg": "visual", "gif": "visual", "webp": "visual", "svg": "visual",
+    "pdf": "document", "doc": "document", "docx": "document",
+    "ppt": "deck", "pptx": "deck",
+    "xls": "spreadsheet", "xlsx": "spreadsheet", "csv": "spreadsheet"
+  },
+  "warnings": {
+    "pinned_blob": {
+      "patterns": [
+        "^https://github\\.com/[^/]+/[^/]+/(blob|raw)/[0-9a-f]{7,40}/",
+        "^https://raw\\.githubusercontent\\.com/[^/]+/[^/]+/[0-9a-f]{40}/"
+      ],
+      "text": "This link is pinned to one commit, so it stays frozen at that commit even when the file changes later. It still opens."
+    }
+  }
+}

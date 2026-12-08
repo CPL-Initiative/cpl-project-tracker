@@ -8,8 +8,9 @@
 //   - the Cards count the List's rows: every piece draws a card;
 //   - Open puts a piece in the bottom bar; Copy link copies the view's own address (the viewFromHash form) and says
 //     "Link copied to clipboard" for about two seconds; the team note shows until the piece is published;
-//   - the Publish step's safety box in its exact words; Replace with a new version opens a panel that says the step
-//     ships next and writes nothing;
+//   - the Publish step's safety box in its exact words; Replace with a new version opens its panel for the piece clicked
+//     (S782: the real step, with Now and New side by side) and writes nothing until it is sent (tests/library_replace.test.js
+//     covers the step itself);
 //   - First Light leaves #library uncovered; the Knowledge Base wording names no "own sign-in"; nothing uploads to Storage;
 //   - the Ask Sierra chip keeps its seal-blue pill.
 //
@@ -24,6 +25,7 @@ const LIST = fs.readFileSync("commons_list.js", "utf8");
 const FL = fs.readFileSync("first_light.js", "utf8");
 const INDEX = fs.readFileSync("index.html", "utf8");
 const DASH = fs.readFileSync("CPL_Dashboard.html", "utf8");
+const REPLACE_CFG = JSON.parse(fs.readFileSync("kb/reference/library_replace_config.json", "utf8"));
 
 const P = "https://cpl-initiative.github.io/cpl-project-tracker/library/";
 const BASE = { occasion: "Summit", made_on: "2026-10-19", seen_by: "team", sources: [], versions: [], template: false, division: "cobi", publish_target: null };
@@ -61,6 +63,7 @@ function load(hash, opts) {
     url = String(url);
     calls.push({ url: url, method: (init && init.method) || "GET", body: init && init.body });
     if (init && init.method && init.method !== "GET") return response(200, [{}]);
+    if (/library_replace_config\.json/.test(url)) return response(200, REPLACE_CFG);
     if (/cpl_library_checks|cpl_library_drafts|cpl_library_division_settings|\/rpc\//.test(url)) return response(200, []);
     return response(200, ROWS);
   };
@@ -148,11 +151,13 @@ function load(hash, opts) {
   click(m.w, doc.getElementById("lib-full").querySelector("[data-fullclose]"));
   check("its Close returns to the bar", !doc.getElementById("lib-full") && !!doc.getElementById("lib-bar"));
 
-  // ── Replace with a new version: the step that ships next ──
+  // ── Replace with a new version: the real step (S782) ──
   click(m.w, doc.getElementById("lib-bar").querySelector('[data-barrep="k3"]'));
-  const rep = doc.querySelector('#lib-bar [data-replace="k3"]');
-  check("⭐ Replace with a new version opens its panel in the bar and says the step ships next", !!rep && /Replace with a new version/.test(rep.textContent) &&
-    /next change/i.test(rep.textContent));
+  const rep = doc.querySelector('#lib-bar form[data-repform="k3"]');
+  check("⭐ Replace with a new version opens its panel in the bar for the piece clicked, with a link to paste and Now beside New",
+    !!rep && /Replace with a new version/.test(rep.textContent) && !!rep.querySelector("#lr-url") &&
+    !!rep.querySelector('[data-rcol="now"]') && !!rep.querySelector('[data-rcol="new"]') && rep.textContent.indexOf(REPLACE_CFG.words.sentence) >= 0 &&
+    !/next change/i.test(rep.textContent));
   const writes = m.calls.filter(function (c) { return c.method !== "GET"; });
   check("and writes nothing", writes.length === 0, JSON.stringify(writes));
 
