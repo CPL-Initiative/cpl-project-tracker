@@ -1,0 +1,53 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2026-12-08_library_cerritos_iron_steel_pathway.sql",
+ "name": "library_cerritos_iron_steel_pathway",
+ "version": "20261208101018",
+ "sha256": "e75b3f2bc6f557d31c57563f5c1a5f579dcaf6217b7373dde45c27ba4b76721f",
+ "run": "48035243110",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {
+   "public.cpl_library": 1
+  },
+  "rewrites": [],
+  "backup_tables": {
+   "public.cpl_library": "public.cpl_library_backup_m20261208101018"
+  },
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source",
+  "declared_max": {
+   "public.cpl_library": {
+    "max": 1,
+    "key": [
+     "slug"
+    ],
+    "literal_rows": 1
+   }
+  },
+  "max_note": "add-only: any count from 0 to the max loads; each skipped row is named with its reason under load.skipped; rows past the max went to public.load_overflow, never the live table, and are named under load.overflow"
+ },
+ "status": 201,
+ "response": "[{\"migrate_report\":{\"max\":{\"public.cpl_library\":1},\"loaded\":{\"public.cpl_library\":1},\"skipped\":[],\"inserted\":[{\"key\":{\"slug\":\"cpl-pathways-cerritos-iron-and-steel\"},\"table\":\"public.cpl_library\"}],\"overflow\":[]}}]",
+ "load": {
+  "max": {
+   "public.cpl_library": 1
+  },
+  "loaded": {
+   "public.cpl_library": 1
+  },
+  "skipped": [],
+  "inserted": [
+   {
+    "key": {
+     "slug": "cpl-pathways-cerritos-iron-and-steel"
+    },
+    "table": "public.cpl_library"
+   }
+  ],
+  "overflow": []
+ },
+ "ledger_status": 201,
+ "ledger_response": "[]"
+}

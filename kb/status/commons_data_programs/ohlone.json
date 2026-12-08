@@ -1,4 +1,4 @@
-{"schema":1,"college":"Ohlone College","slug":"ohlone","basis":"live","census_at":"2026-12-08 05:51Z","correction_rules":true,"programs":[
+{"schema":1,"college":"Ohlone College","slug":"ohlone","basis":"live","census_at":"2026-12-08 10:08Z","correction_rules":true,"programs":[
 {"cn":"01244","title":"Accounting","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"01249","title":"Administrative Assistant","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"18803","title":"Biotechnology: Cell Production/Fermentation","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},

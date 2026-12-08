@@ -15,6 +15,7 @@ WHAT THIS GUARDS:
       name it (the conductor dispatches after the merge).
 Run from repo root: python3 tests/wexp_remint_s777_test.py
 """
+import glob
 import json
 import os
 import re
@@ -138,9 +139,10 @@ check("(3) CRIM M10HY is pinned and waits on the A2 delete, out of the receipt",
 seeds = json.load(open(os.path.join(ROOT, "kb", "reference", "area_hunt_seeds.json"), encoding="utf-8"))
 rows = {r["id"]: r for r in seeds["rows"]}
 cr = rows.get("hunt-subjects-wexp-crim-m10hy-after-a2") or {}
-check("(6) the CRIM M10HY row: Subjects, a placeholder recheck that moves with the A2 apply, the migration named",
+# The A2 apply ran on 2026-12-08 (run 48009079867, #4345); the recheck note now records it and the snapshot wait.
+check("(6) the CRIM M10HY row: Subjects, a recheck after the A2 apply (run named, waiting_on_a2), the migration named",
       cr.get("area") == "subjects" and cr.get("owner", "").startswith("Subjects") and cr.get("recheck_on")
-      and "moves" in cr.get("recheck_note", "") and "2026-12-07_s777_wexp_a2_unmerge.sql" in cr.get("reason", ""), cr)
+      and "48009079867" in cr.get("recheck_note", "") and "waiting_on_a2" in cr.get("recheck_note", "") and "2026-12-07_s777_wexp_a2_unmerge.sql" in cr.get("reason", ""), cr)
 a3 = rows.get("hunt-subjects-wexp-a3-mint") or {}
 check("(6) the A3 row: owner Sky, a recheck date, route (a) course moves then a pile-mint run, FSE 297 to MORT",
       a3.get("owner") == "Sky" and a3.get("recheck_on") and "CRS:<college>|<code>|<number>" in a3.get("reason", "")
@@ -148,7 +150,10 @@ check("(6) the A3 row: owner Sky, a recheck date, route (a) course moves then a 
 check("(6) the totals count the rows", seeds["totals"]["rows"] == len(seeds["rows"]))
 
 apply_ptr = open(os.path.join(ROOT, "kb", "migrations", ".apply"), encoding="utf-8").read()
-check("(5) .apply does not point at it (the conductor dispatches after the merge)", "s777_wexp" not in apply_ptr)
+# The A2 apply ran on 2026-12-08 (run 48009079867, #4345), so .apply names the migration until the next apply moves it.
+a2_receipts = glob.glob(os.path.join(ROOT, "kb", "receipts", "migration_s777_wexp_a2_unmerge_*.json"))
+check("(5) .apply points at it only once its apply receipt is filed (the conductor dispatches after the merge)",
+      "s777_wexp" not in apply_ptr or bool(a2_receipts), apply_ptr)
 
 fail = 0
 for n, ok, why in results:

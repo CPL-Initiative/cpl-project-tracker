@@ -37,7 +37,8 @@ colleges and logs `other_entity_students`; `rebuild_map_college_credit_summary()
 `map_dash_student_totals_daily`, so the published count and the credit figures describe different groups. Migration
 `kb/migrations/2026-12-07_s778_dash_student_count.sql` (function body and revoke only, no rows) applied through `.apply` (#4318).
 **NEXT:** (1) counts read two nights after the merge (statewide 61,695;
-the first promotion still reads the old totals); (2) a small follow-up PR for COBIx's two optional notes: print
-"headline scoped to the feed: no" in `report_lines`, and log the colleges that fell back to `map_student_credit`;
+the first promotion still reads the old totals); (2) COBIx's two notes (S781, `claude/s781-dash-count-lines`): `report_lines` prints
+"headline scoped to the feed: yes/no" and names the colleges whose dash count falls back to `map_student_credit`
+(0 on 2026-12-08 by a live read);
 (3) done: `map-custom-report-load.yml` run 47843732366 succeeded at 14:53Z Dec 7, and COBIx read its load in #4308
 (S781 found it; no hunt row owed).

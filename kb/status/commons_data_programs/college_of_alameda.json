@@ -1,4 +1,4 @@
-{"schema":1,"college":"College of Alameda","slug":"college_of_alameda","basis":"live","census_at":"2026-12-08 05:51Z","correction_rules":true,"programs":[
+{"schema":1,"college":"College of Alameda","slug":"college_of_alameda","basis":"live","census_at":"2026-12-08 10:08Z","correction_rules":true,"programs":[
 {"cn":"09013","title":"Automotive Electronics Specialist","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"01106","title":"Business: Accounting","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"19841","title":"Business: Accounting","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},

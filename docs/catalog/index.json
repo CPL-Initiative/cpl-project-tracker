@@ -17931,8 +17931,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 730,
+   "count": 731,
    "docs": [
+    {
+     "created": "2026-12-08",
+     "governs": [],
+     "n": 782,
+     "path": "docs/session_782_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 782 handoff (from S781 SkyPipit, 2026-12-08: WEXP A1 confirmed and A2 applied, main fixed for the ruled white background, dash-count and hand-over cover PRs cleared)",
+     "type": null,
+     "updated": "2026-12-08"
+    },
     {
      "created": "2026-12-08",
      "governs": [],
@@ -29925,5 +29939,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1644
+ "total": 1645
 }

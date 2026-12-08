@@ -46,6 +46,15 @@ grip.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Home", bubbles: true }
 check("(3) Home returns the panel's own width", panel.style.width === "476px", panel.style.width);
 w.innerWidth = 1000; w.dispatchEvent(new w.Event("resize"));
 check("(3) a narrower window narrows the panel to leave 360px", panel.style.width === "400px", panel.style.width);
+/* (5) COBIx on #4336 (S781): from 900px up, where the panel's minimum would leave the view under 360px (a 900px
+   window with a 260px left column), the panel covers the view as below 900px: the page keeps its full width. */
+w.innerWidth = 900; d.querySelector(".cmf-page").getBoundingClientRect = () => rect({ left: 260, width: 640 });
+w.dispatchEvent(new w.Event("resize"));
+check("(5) where the minimum cannot fit beside the view, the page gives up no width", host.style.getPropertyValue("--cho-pw") === "0px", host.style.getPropertyValue("--cho-pw"));
+check("(5) and the panel keeps a usable width over it", parseInt(panel.style.width, 10) >= 360 && parseInt(panel.style.width, 10) <= 876, panel.style.width);
+w.innerWidth = 1000; d.querySelector(".cmf-page").getBoundingClientRect = () => rect({ left: 240, width: 1040 });
+w.dispatchEvent(new w.Event("resize"));
+check("(5) a window that fits again lays the panel beside the view", host.style.getPropertyValue("--cho-pw") === "400px", host.style.getPropertyValue("--cho-pw"));
 H.panel.close();
 check("(2) Close gives the page its width back", !host.classList.contains("cho-open") && host.style.getPropertyValue("--cho-pw") === "");
 

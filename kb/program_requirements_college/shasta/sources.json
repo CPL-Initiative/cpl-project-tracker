@@ -1039,10 +1039,11 @@
    ],
    "extractor": "pypdf",
    "heading_named": false,
-   "text_sha": "65445d6aaf0c54ea"
+   "text_sha": "e240bd1b0d3ecb75"
   },
   "listed": 5,
-  "text_chars": 5638
+  "text_chars": 5636,
+  "text_truncated": false
  },
  {
   "control_number": "09513",
@@ -1202,10 +1203,11 @@
    ],
    "extractor": "pypdf",
    "heading_named": true,
-   "text_sha": "ff783f45d6f5d5be"
+   "text_sha": "ea4ef1e77f63576c"
   },
   "listed": 7,
-  "text_chars": 16000
+  "text_chars": 16000,
+  "text_truncated": true
  },
  {
   "control_number": "13483",
@@ -2286,10 +2288,11 @@
    ],
    "extractor": "pypdf",
    "heading_named": false,
-   "text_sha": "01d0acbce61b7368"
+   "text_sha": "aacfd77861a90b16"
   },
   "listed": 7,
-  "text_chars": 16000
+  "text_chars": 16000,
+  "text_truncated": true
  },
  {
   "control_number": "18096",
@@ -4020,10 +4023,11 @@
    ],
    "extractor": "pypdf",
    "heading_named": true,
-   "text_sha": "9043e5f03feab306"
+   "text_sha": "188fc398bff0ad38"
   },
   "listed": 8,
-  "text_chars": 10898
+  "text_chars": 10887,
+  "text_truncated": false
  },
  {
   "control_number": "31988",
@@ -4535,10 +4539,11 @@
    ],
    "extractor": "pypdf",
    "heading_named": true,
-   "text_sha": "68826e29acbd4f17"
+   "text_sha": "cb4c7ec9d641211b"
   },
   "listed": 16,
-  "text_chars": 16000
+  "text_chars": 16000,
+  "text_truncated": true
  },
  {
   "control_number": "34005",
@@ -4653,10 +4658,11 @@
    ],
    "extractor": "pypdf",
    "heading_named": true,
-   "text_sha": "6174adda68b42577"
+   "text_sha": "c14dad22a1864eab"
   },
   "listed": 12,
-  "text_chars": 16000
+  "text_chars": 16000,
+  "text_truncated": true
  },
  {
   "control_number": "35407",
@@ -5077,10 +5083,11 @@
    ],
    "extractor": "pypdf",
    "heading_named": false,
-   "text_sha": "ff783f45d6f5d5be"
+   "text_sha": "ea4ef1e77f63576c"
   },
   "listed": 11,
-  "text_chars": 16000
+  "text_chars": 16000,
+  "text_truncated": true
  },
  {
   "control_number": "39382",
@@ -5336,10 +5343,11 @@
    ],
    "extractor": "pypdf",
    "heading_named": true,
-   "text_sha": "7cc0422faf4a20a1"
+   "text_sha": "100752d74b77772a"
   },
   "listed": 8,
-  "text_chars": 16000
+  "text_chars": 16000,
+  "text_truncated": true
  },
  {
   "control_number": "41937",

@@ -275,3 +275,18 @@ its receipt), #4152 (the ESL monthly pass), and the carried #4122, #4120 and #41
 - **Done means live, on the receipt.** #4183's migration receipt was written `not applied` at merge; the apply
   (supabase-migrate run 47385210954) and the live SELECT (2026-12-04T17:30Z, 8 rows) are recorded on it at the
   checkpoint, so the receipt, not the chat, says the rows are there.
+
+## S781 (SkyPipit, 2026-12-08): a re-run keeps its merge base, a ruled literal pinned by a test, a showcase rebuild placed by job
+
+- **Re-running a PR's failed jobs reuses the original merge base.** #4348 went red because `main` was red; after
+  #4346 fixed `main`, the single re-run still tested the old merge (`34c0f777`) and failed the same way. Only
+  `update-branch` (once, explained on the PR) picked up the fixed `main`. A re-run answers "was it flaky", never
+  "is `main` fixed now".
+- **A ruled exception is pinned, then subtracted.** Sam's dark-mode call (Dec 7, 8:34 PM PT, relayed by COBIx) keeps
+  the dash's literal white background. #4346 checks each ruled declaration appears exactly once, then strips both
+  before the no-raw-hex scan, so the exception cannot grow and the look does not change.
+- **Put a rebuild in the job that owns its inputs.** The Innovation Showcase rebuild first went into
+  `commons-data-main.yml` and broke `commons_data_main_built_test.py`, which pins that job to the Commons files. It
+  moved to the daily build (#4348), before the dashboard copy step, with the block count pinned 57 to 58.
+- **Done means live, on the receipt.** WEXP A2 (#4345) applied in supabase-migrate 48009079867; receipt `2afcf132`
+  records the live SELECT (0 `merge_into` rows left, HORT M10KU kept, Feather River's 2 held).
