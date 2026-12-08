@@ -526,3 +526,9 @@ progress (steps, a bar, and the next `library-publish.yml` run, cron `41 */3 * *
 hours: `f-library-check-runs-every-3h-s736`) and offers *Add its public summary* while it waits. *File a new version* is
 gone (Sam: *"the file feature is not needed"*). A page under `library/` carries the vault's canonical header (`public-header/apply.py --tracker-logos ../../sierra/`), never the Catalog's adapted copy
 (`tests/library_pages.test.js`).
+
+## Moved from the lane (S780 checkpoint)
+
+The S765 OPEN line as it stood; #4095 (part A) has merged.
+
+**OPEN (S765): the Library tab to Sam's mock, part A (the UI), #4095** on `claude/focused-keller-s4nslm` (main merged in; its push pending at the checkpoint); the spec is `docs/reference/library_mock/` on that branch. **NEXT:** part B starts from `main` after A merges: the Replace engineering (a migration with `cpl_library_replace_version` and `cpl_library_restore_version`, `kb/reference/library_replace_config.json`, a Now/New preview, version history with Restore, and the optional "Your edits were saved; the listing was not made" message). COBIx's Film to Video blocker is fixed. **RULED (Sam, S765):** keep both departures from the mock: no Note field in Publish, and the Knowledge Base view keeps its magic-link sign-in.

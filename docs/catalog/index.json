@@ -17931,8 +17931,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 729,
+   "count": 730,
    "docs": [
+    {
+     "created": "2026-12-08",
+     "governs": [],
+     "n": 781,
+     "path": "docs/session_781_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 781 handoff (from S780 SkyMarten, 2026-12-08: Innovation Showcase pages live, Commons panels beside the view, migration header lint open)",
+     "type": null,
+     "updated": "2026-12-08"
+    },
     {
      "created": "2026-12-07",
      "governs": [],
@@ -29911,5 +29925,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1643
+ "total": 1644
 }

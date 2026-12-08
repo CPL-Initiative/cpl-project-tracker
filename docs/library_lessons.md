@@ -1030,3 +1030,26 @@ MAP accepts (the pattern and its limits: [`reference-map-landing-page-exhibit-pa
 the pick instruction is gone and the drafter is told in `cobi_data.mjs`. Four codes MAP itself refuses (Chaffey
 MAPICI-BP&C-1-001, Laney MAPICI-E&ET-1-001, Modesto Junior MAPICI-E3S--1-001, Cerritos MAPCXA-E&R-1-001) open the page
 alone; renamed, they would work, which is worth passing to Pedro. Cerritos's landing slug on file is `/www.cerritos.edu`.
+
+## S780 SkyMarten (2026-12-07 to 12-08): the Innovation Showcase pages and their Library records
+
+- **What shipped.** #4332 put two pages in the public Library for the CCCCO Innovation Showcase (Dec 8):
+  `library/cpl-innovation-showcase/` and `library/my-cpl-story/` (37 stories, self-hosted Caladea), built by
+  `scripts/innovation_showcase/build.py` with a `--check` mode. #4333 carried COBIx's dash and fact-sheet patches;
+  #4334 the follow-ups; #4337 the records.
+- **Read every figure at build time.** The page figures come from `live_metrics.json`, `kpi_history.json`,
+  `veteran_jst.json`, `fact_sheet_metrics.json` and the Commons statewide block. The programs-with-CPL figure comes
+  from the dash card's own call (`pathways_with_cpl.compute()`, 2,663 of 20,352 current programs), so the two never
+  disagree. The 22,335 harvested count belongs in the sentence about collecting catalogs, a different base. Sam asked to
+  leave the count to COBIx, then put it back in #4334 when COBIx could not correct it on its side.
+- **A public page that is not the public header must not use its class.** `tests/public_library.test.js` treats any
+  `class="cplh"` page as carrying the public header; the showcase's own header is `sc-head`.
+- **A migration that writes rows declares them.** The records took three files. v1 failed on
+  `cpl_memory_summary_check` (summary at most 400 characters; the long text goes in `detail`). v2 passed every lint
+  and rolled back at apply: the runner's safety nets refuse a write to a table that no `-- declared-rows:` header
+  names. v3 declares `public.cpl_library 2 max` and `public.cpl_memory 2 max`. #4339 adds the lint that fails a
+  writing migration with no header, so the third failure cannot recur. The first apply also raced GitHub linking the
+  merge commit to its PR; one re-run cleared it.
+- **a11y on a story slideshow.** A ghosted name failed at 2.92:1 until its opacity rose to .55; a gold star at 1.86:1
+  became an SVG star with a navy stroke; decorative signature masks carried text that read at 1:1 and lost it;
+  Prev and Next need a `targetSizeExempt` entry, since the slide itself is the equivalent control.
