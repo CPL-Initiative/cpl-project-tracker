@@ -11,8 +11,8 @@
   },
   "summary": {
     "files": 1663,
-    "bytes": 19482621,
-    "over_budget": 7,
+    "bytes": 19490133,
+    "over_budget": 8,
     "handoff_max": 782,
     "always_loaded_files": 1,
     "always_loaded_bytes": 59995,
@@ -26,12 +26,12 @@
       },
       "other": {
         "files": 180,
-        "bytes": 6913232,
+        "bytes": 6913458,
         "over": 2
       },
       "index": {
         "files": 1,
-        "bytes": 11462,
+        "bytes": 11805,
         "over": 0
       },
       "lessons": {
@@ -46,33 +46,32 @@
       },
       "roadmap_lane": {
         "files": 44,
-        "bytes": 570864,
-        "over": 3
+        "bytes": 571112,
+        "over": 4
       },
       "handoff": {
         "files": 731,
-        "bytes": 5992750,
+        "bytes": 5999445,
         "over": 1
       }
     },
     "by_rule": {
-      "oversized_doc": 7,
+      "oversized_doc": 8,
       "kb_note_dialect": 1,
       "vault_heavy_path": 108,
       "handoff_drops_active_lane": 1
     },
     "vault": {
-      "files": 33292,
-      "bytes": 1837567284,
-      "heavy_bytes": 1362835734,
-      "heavy_share": 0.742,
+      "files": 33301,
+      "bytes": 1838400309,
+      "heavy_bytes": 1347266354,
+      "heavy_share": 0.733,
       "ignore_filters": [
         "cpl-project-tracker/kb/program_requirements_college",
         "cpl-project-tracker/kb/regional_cpl_out",
         "cpl-project-tracker/kb/unclassified_fold",
         "cpl-project-tracker/cip_fitcheck",
         "cpl-project-tracker/kb/course_outcomes/laccd",
-        "cpl-project-tracker/library",
         "cpl-project-tracker/prototype/landing_page_video",
         "cpl-project-tracker/kb/cpl_ai",
         "cpl-project-tracker/tests",
@@ -80,6 +79,7 @@
         "cpl-project-tracker/tmc",
         "cpl-project-tracker/kb/status/subject_courses",
         "cpl-project-tracker/kb/course_outline_index",
+        "cpl-project-tracker/library/chancellor-summit-address",
         "cpl-project-tracker/kb/status/statewide_code_courses",
         "cpl-project-tracker/kb/status/commons_data_programs",
         "cpl-project-tracker/unified_courses_member_desc.js",
@@ -220,6 +220,19 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
+        "bytes": 20127,
+        "limit": 20000,
+        "lane": "roadmap_lane",
+        "over_by": 127,
+        "ratio": 1.01
+      },
+      "message": "20,127 B is 1.0× the roadmap_lane budget (20,000 B) — candidate for compaction",
+      "path": "docs/reference/lanes/commons.md"
+    },
+    {
+      "rule": "oversized_doc",
+      "fixable": false,
+      "detail": {
         "bytes": 27661,
         "limit": 20000,
         "lane": "roadmap_lane",
@@ -286,10 +299,10 @@
       "fixable": false,
       "path": "kb/program_requirements_college",
       "detail": {
-        "bytes": 163634836,
+        "bytes": 163661550,
         "kind": "dir"
       },
-      "message": "directory totals 163,634,836 B inside the vault"
+      "message": "directory totals 163,661,550 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -334,16 +347,6 @@
     {
       "rule": "vault_heavy_path",
       "fixable": false,
-      "path": "library",
-      "detail": {
-        "bytes": 29324855,
-        "kind": "dir"
-      },
-      "message": "directory totals 29,324,855 B inside the vault"
-    },
-    {
-      "rule": "vault_heavy_path",
-      "fixable": false,
       "path": "prototype/landing_page_video",
       "detail": {
         "bytes": 26846596,
@@ -366,20 +369,20 @@
       "fixable": false,
       "path": "tests",
       "detail": {
-        "bytes": 21681236,
+        "bytes": 21683541,
         "kind": "dir"
       },
-      "message": "directory totals 21,681,236 B inside the vault"
+      "message": "directory totals 21,683,541 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
       "fixable": false,
       "path": "kb/migrations",
       "detail": {
-        "bytes": 16099284,
+        "bytes": 16102091,
         "kind": "dir"
       },
-      "message": "directory totals 16,099,284 B inside the vault"
+      "message": "directory totals 16,102,091 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -410,6 +413,16 @@
         "kind": "dir"
       },
       "message": "directory totals 14,090,694 B inside the vault"
+    },
+    {
+      "rule": "vault_heavy_path",
+      "fixable": false,
+      "path": "library/chancellor-summit-address",
+      "detail": {
+        "bytes": 13723649,
+        "kind": "dir"
+      },
+      "message": "directory totals 13,723,649 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",

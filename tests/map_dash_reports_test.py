@@ -258,6 +258,17 @@ check(f"{len(FEED_COLLEGES) - 1} of {len(FEED_COLLEGES)} matched colleges agree"
       and "Grossmont" in lines2.split("matched colleges agree", 1)[1],
       "a per-college unit mismatch is named, not raised")
 check("report side only" in "\n".join(dash.report_lines(snap, {}, "no feed")), "no feed: report side only")
+# The two notes COBIx carried from #4311 on #4318 (S781): the headline's scope prints, and a college whose dash
+# count falls back to map_student_credit (in the summary, no row tonight) is named.
+ids = [r["college_id"] for r in snap[1:]]
+for scoped in (True, False):
+    ls = "\n".join(dash.report_lines(snap, feed, "fixture", stats={"feed_scoped": scoped}))
+    check(f"headline scoped to the feed: {'yes' if scoped else 'no'}" in ls, f"the headline scope prints ({scoped})")
+check("headline scoped to the feed" not in lines, "with no stats the scope line is not invented")
+ls = "\n".join(dash.report_lines(snap, feed, "fixture", summary_ids=set(ids) | {99901}))
+check("falls back to map_student_credit (no row tonight): 1 (99901)" in ls, "a summary college with no dash row is named")
+ls = "\n".join(dash.report_lines(snap, feed, "fixture", summary_ids=set(ids)))
+check("falls back to map_student_credit (no row tonight): 0" in ls, "none falls back: the line says 0")
 snapfile = {"feed_date": "2026-12-06", "all_colleges": FEED_ALL, "colleges": FEED_COLLEGES}
 check(dash.normalize_feed(snapfile) == feed, "dashboard_feed_snapshot.json reads the same as the raw reply")
 
