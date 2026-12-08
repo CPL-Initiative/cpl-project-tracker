@@ -20,6 +20,28 @@ try { built = execFileSync("python3", ["scripts/innovation_showcase/build.py", "
 catch (e) { built = String(e.stdout || "") + String(e.stderr || e.message); }
 check("(1) both pages match a fresh build", /both pages match/.test(built), built.trim());
 
+// (7) The Library's publish job stamps an accessibility line before </body> (scripts/library_check.py). On
+// 2026-12-08 that stamp turned main red: --check compared the stamped page with a fresh build byte for byte. The
+// line is the Library's: the check reads past it, a rebuild carries it over, and any other change still fails.
+let line = "";
+try {
+  line = execFileSync("python3", ["-c", [
+    "import sys; sys.path.insert(0, 'scripts/innovation_showcase'); sys.path.insert(0, 'scripts')",
+    "import build, library_check as lc",
+    "fresh = '<main>x</main></body></html>\\n'",
+    "block = lc.START + '\\n<div class=\"cpl-check-line\"><p>Accessibility: Not yet certified.</p></div>\\n' + lc.END",
+    "stamped = '<main>x</main>\\n' + block + '\\n</body></html>\\n'",
+    "print('past' if build.without_check_line(stamped) == fresh else 'not past')",
+    "print('carried' if build.carry_check_line(stamped, fresh) == stamped else 'not carried')",
+    "print('plain' if build.carry_check_line(fresh, fresh) == fresh else 'not plain')",
+    "print('edit caught' if build.without_check_line(stamped.replace('x', 'y')) != fresh else 'edit missed')",
+  ].join("\n")], { cwd: ROOT, encoding: "utf8" });
+} catch (e) { line = String(e.stdout || "") + String(e.stderr || ""); }
+check("(7) the check reads past the Library's accessibility line", /^past$/m.test(line), line.trim());
+check("(7) a rebuild carries the committed line over", /^carried$/m.test(line), line.trim());
+check("(7) a page with no line is written as built", /^plain$/m.test(line), line.trim());
+check("(7) a change outside the line still fails the check", /^edit caught$/m.test(line), line.trim());
+
 const pages = {
   show: path.join(ROOT, "library/cpl-innovation-showcase/index.html"),
   story: path.join(ROOT, "library/my-cpl-story/index.html"),

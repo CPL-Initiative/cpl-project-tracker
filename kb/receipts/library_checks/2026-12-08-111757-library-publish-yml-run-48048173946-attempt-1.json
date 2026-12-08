@@ -1,0 +1,29 @@
+{
+  "_about": "Library check receipt (scripts/library_check.py): the cpl_library_checks rows this run inserted and each listing's before-values, written before the listing's update. Roll back a listing by writing its before-values with the service key; roll back the rows with: delete from public.cpl_library_checks where created_by = '<created_by>' (the table's owner; no role may delete a check).",
+  "at": "2026-12-08T11:17:57.862586+00:00",
+  "created_by": "library-publish.yml run 48048173946 attempt 1",
+  "checks": [
+    {
+      "id": "737341df-f7d8-490e-8791-2102b9e49062",
+      "library_id": "d26fe02f-43e9-41b2-9c74-a90940320505",
+      "version_key": "version:1",
+      "url": "https://cpl-initiative.github.io/cpl-project-tracker/library/cpl-innovation-showcase/",
+      "result": "fail",
+      "findings": 8,
+      "checked_at": "2026-12-08T11:18:16.93849+00:00",
+      "report_url": "https://cpl-initiative.github.io/cpl-project-tracker/library/cpl-innovation-showcase/accessibility/20261208-111757Z.txt"
+    },
+    {
+      "id": "6e7d11f3-bf67-4373-8545-a861a82dae0a",
+      "library_id": "b3ef3d84-be20-4b44-af28-116418910315",
+      "version_key": "version:1",
+      "url": "https://cpl-initiative.github.io/cpl-project-tracker/library/my-cpl-story/",
+      "result": "fail",
+      "findings": 21,
+      "checked_at": "2026-12-08T11:18:16.93849+00:00",
+      "report_url": "https://cpl-initiative.github.io/cpl-project-tracker/library/my-cpl-story/accessibility/20261208-111757Z.txt"
+    }
+  ],
+  "listed": [],
+  "unlisted": []
+}
