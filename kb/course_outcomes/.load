@@ -1,2 +1,2 @@
-host=gavilan
-run=2026-12-07T21:06Z S779 Gavilan College, read 47839879771 (PDF outlines; expect 1,014 rows, flag pdf_outline_read, confidence 90; insert-only; reader fix #4307 merged)
+host=citruscollege
+run=2026-12-08T16:00Z S782 Citrus College, full read 48075657356 (3 parts; CourseLeaf outlines, objectives only, SLOs on hold per Sam 2026-12-07; expect 972 rows holding 6,967 objectives; insert-only; gate #4370 merged)
