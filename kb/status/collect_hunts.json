@@ -2,13 +2,13 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 339,
-  "frees": 48023,
+  "rows": 340,
+  "frees": 48080,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 4,
-   "courses": 48023,
+   "courses": 48080,
    "credentials": 1107,
    "other": 4455,
    "programs": 2155
@@ -20,7 +20,7 @@
    },
    "reader_fix": {
     "rows": 4,
-    "frees": 1743
+    "frees": 2772
    },
    "outline_source": {
     "rows": 46,
@@ -34,13 +34,13 @@
     "rows": 1,
     "frees": 1290
    },
-   "outline_verdict": {
-    "rows": 3,
-    "frees": 2151
-   },
    "courses_apply_deferred": {
     "rows": 1,
     "frees": 853
+   },
+   "outline_verdict": {
+    "rows": 2,
+    "frees": 1122
    },
    "credentials_review": {
     "rows": 8,
@@ -105,6 +105,10 @@
    "programs_unlanded_branch": {
     "rows": 4,
     "frees": 63
+   },
+   "outline_reread_404": {
+    "rows": 1,
+    "frees": 51
    },
    "pile_mint_course_moves": {
     "rows": 1,
@@ -185,6 +189,10 @@
    "subject_noncredit_category": {
     "rows": 2,
     "frees": 12
+   },
+   "outline_no_objectives": {
+    "rows": 1,
+    "frees": 6
    },
    "programs_item1_places_none": {
     "rows": 2,
@@ -781,40 +789,32 @@
    "key": "outline_source|San Joaquin Delta College"
   },
   {
-   "kind": "outline_verdict",
+   "area": "courses",
+   "id": "hunt-courses-citrus-objectives-load",
+   "key": "hunt-courses-citrus-objectives-load",
+   "kind": "reader_fix",
    "college": "Citrus College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "its CourseLeaf outlines (catalog.citruscollege.edu/course-outlines/{CODE}/) print Course Objectives and no SLOs. The reader fix (host_objectives_end) holds: trial 47862432988 files 9 of 9 counted pages right (ACCT 100: 21 objectives, as printed). Still held on two things the conductor rules on: only 9 pages answered (ARTH C1100, ECON 1001 and POLS C1000 answered 404, common course numbers the catalog does not address), below the gate's 12-page floor; and the recall gate and this script's trial verdict count SLO pages only, so an objectives-only host cannot pass them as written. Recheck 2026-12-08 (S778, 2026-12-07)",
+   "source": "Trials 47858970264 and 47862432988; kb/course_outcomes/citrus_recall.json; Sam, 2026-12-07, 8:20 AM PT (relayed by COBIx on #4307); trial 48073185785 (S782)",
+   "reason": "Citrus SLOs are on hold for now; Citrus course data comes from its public CourseLeaf outlines, which print Course Objectives. The gate now counts objectives for an objectives-only host (OBJECTIVES_ONLY_HOSTS, S782) and trial 48073185785 passes it, 22 of 22 counted pages right (kb/course_outcomes/citrus_recall.json). Full read 48075657356 filed 6,967 objectives at 972 of its 1,029 courses (51 answered 404, 6 printed none; each on its own hunt row). It leaves when that read loads and a live SELECT shows the rows.",
+   "examples": [
+    "ACCT 100 (21 objectives filed, as printed)",
+    "catalog.citruscollege.edu/course-outlines/{CODE}/ prints Course Objectives and no SLOs"
+   ],
    "found_on": "2026-12-07",
+   "recheck_on": "2026-12-09",
+   "owner": "COBI (Courses)",
    "frees": {
     "n": 1029,
     "what": "courses"
    },
-   "from": "kb/course_outcomes/queue.json",
-   "recheck_on": "2026-12-12",
-   "owner": "COBI (the nightly SLO read)",
-   "pillar": "Collect",
-   "examples": [
-    "ACCT 100",
-    "ACCT 101",
-    "ACCT 101H"
-   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_verdict|Citrus College",
-   "also": [
-    {
-     "key": "hunt-courses-citrus-common-number-404s",
-     "source": "Trial 47862432988; kb/course_outcomes/citrus_recall.json",
-     "reason": "Three Citrus outline pages answer 404: the catalog does not address these common course numbers at course-outlines/{CODE}/. It leaves when the address the catalog uses for a common-numbered course is found and the three read, or each carries a recorded reason.",
-     "owner": "COBI (Courses)",
-     "recheck_on": "2026-12-12"
-    }
-   ]
+   "pillar": "Collect",
+   "from": "S778, COBIx's review of #4307 (2026-12-07)"
   },
   {
    "kind": "outline_source",
@@ -3213,6 +3213,35 @@
    "key": "outline_read_fault|Orange Coast College"
   },
   {
+   "area": "courses",
+   "id": "hunt-courses-citrus-common-number-404s",
+   "key": "hunt-courses-citrus-common-number-404s",
+   "kind": "outline_reread_404",
+   "college": "Citrus College",
+   "source": "Trials 47862432988 and 48073185785; full read 48075657356 (S782); kb/course_outcomes/citrus_recall.json",
+   "reason": "51 Citrus outline pages answer 404 in full read 48075657356: the catalog does not address these codes at course-outlines/{CODE}/. Nearly all are the new common course numbers (C-prefix, as printed or run together, e.g. ENGLC 1001) and their honors (H) forms; the rest are ENGL 103, ENGL 103H, MATH 150, DRAF 190 and the lettered THEA 284 and 294 sections. It leaves when the address the catalog uses for these codes is found and those pages read, or each carries a recorded reason.",
+   "examples": [
+    "ARTH C1100",
+    "ARTH C1100H",
+    "ARTH C1200"
+   ],
+   "found_on": "2026-12-07",
+   "recheck_on": "2026-12-12",
+   "owner": "COBI (Courses)",
+   "frees": {
+    "n": 51,
+    "what": "courses"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S778, COBIx's review of #4307 (2026-12-07)"
+  },
+  {
    "kind": "outline_reread",
    "college": "East Los Angeles College",
    "source": "Course outlines (SLOs and objectives)",
@@ -5349,6 +5378,35 @@
    "rank": 18,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
    "note": "credentials: Advanced CAD Modeling and Applications; Introduction to Engineering Design and Graphics; Principles of Engineering; Public Health Career Experience Internship; Resume Review (Work Experience); Transportation Management"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-citrus-outline-stubs",
+   "key": "hunt-courses-citrus-outline-stubs",
+   "kind": "outline_no_objectives",
+   "college": "Citrus College",
+   "source": "Full read 48075657356 (S782); COBIx on #4370",
+   "reason": "Six Citrus outline pages answer 200 and file no objectives in full read 48075657356. Each is about 1,900 characters, where the shortest page that prints objectives is 3,351, so they look like outline stubs that print no Course Objectives; THEA 284 and THEA 294 are parents of lettered sections that answer 404. Not read by eye: this sandbox cannot reach catalog.citruscollege.edu. It leaves when a person opens each page and records whether it prints objectives (then a reread) or not (a recorded reason).",
+   "examples": [
+    "ART 152 (https://catalog.citruscollege.edu/course-outlines/ART-152/)",
+    "MUSC 134 (https://catalog.citruscollege.edu/course-outlines/MUSC-134/)",
+    "THEA 284 (https://catalog.citruscollege.edu/course-outlines/THEA-284/)"
+   ],
+   "found_on": "2026-12-08",
+   "recheck_on": "2026-12-12",
+   "owner": "COBI (Courses)",
+   "frees": {
+    "n": 6,
+    "what": "courses"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S782, the Citrus full read"
   },
   {
    "area": "programs",
@@ -9694,34 +9752,6 @@
    ],
    "key": "outline_by_hand|Victor Valley College",
    "examples_note": "one item"
-  },
-  {
-   "area": "courses",
-   "id": "hunt-courses-citrus-objectives-load",
-   "key": "hunt-courses-citrus-objectives-load",
-   "kind": "reader_fix",
-   "college": "Citrus College",
-   "source": "Trials 47858970264 and 47862432988; kb/course_outcomes/citrus_recall.json; Sam, 2026-12-07, 8:20 AM PT (relayed by COBIx on #4307)",
-   "reason": "Citrus SLOs are on hold for now; Citrus course data comes from its public CourseLeaf outlines, which print Course Objectives. The open item is loading those objectives: the reader files 9 of 9 answered trial pages right, and the recall gate and the trial verdict count SLO pages only, so an objectives-only host cannot pass them as written. It leaves when the gate (or a trial verdict) counts objectives for an objectives-only host, a larger trial passes it, and Citrus's objectives load.",
-   "examples": [
-    "ACCT 100 (21 objectives filed, as printed)",
-    "catalog.citruscollege.edu/course-outlines/{CODE}/ prints Course Objectives and no SLOs"
-   ],
-   "found_on": "2026-12-07",
-   "recheck_on": "2026-12-08",
-   "owner": "COBI (Courses)",
-   "frees": {
-    "n": 0,
-    "what": "courses"
-   },
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "pillar": "Collect",
-   "from": "S778, COBIx's review of #4307 (2026-12-07)"
   },
   {
    "area": "programs",
