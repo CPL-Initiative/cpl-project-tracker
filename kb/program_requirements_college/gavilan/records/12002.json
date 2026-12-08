@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 6935,
-    "output_tokens": 2116,
+    "output_tokens": 1873,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,43 +30,34 @@
     "model": null
    }
   ],
-  "output_tokens": 2116,
+  "output_tokens": 1873,
   "output_tokens_details": {
-   "thinking_tokens": 681
+   "thinking_tokens": 546
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.07006,
- "ms": 24201,
- "seconds": 24.6,
+ "cost_usd": 0.0652,
+ "ms": 15588,
+ "seconds": 19.9,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 15,
+   "placed": 17,
    "listed": 17,
-   "share": 0.882,
-   "missing": [
-    "COMMC1000",
-    "PSYCC1000"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
    "pass": true
   },
   "invented": {
-   "count": 2,
-   "codes": [
-    "CMUN1A",
-    "PSYC10"
-   ],
-   "flagged": [
-    "CMUN1A",
-    "PSYC10"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
@@ -156,11 +147,11 @@
     },
     "courses": [
      {
-      "code": "CMUN 1A",
+      "code": "COMM C1000",
       "units": 3,
       "units_max": null,
       "alternatives": [],
-      "catalog_addition": true
+      "catalog_addition": false
      },
      {
       "code": "CMUN 4",
@@ -184,16 +175,16 @@
       "catalog_addition": false
      },
      {
-      "code": "PSYC 10",
+      "code": "PSYC C1000",
       "units": 3,
       "units_max": null,
       "alternatives": [],
-      "catalog_addition": true
+      "catalog_addition": false
      }
     ]
    },
    {
-    "name": "ADDITIONAL REQUIREMENTS: Choose one from the following",
+    "name": "ADDITIONAL REQUIREMENTS: Choose one from the following (first list)",
     "rule": "choose_courses",
     "minimum": 1,
     "option_group": null,
@@ -238,7 +229,7 @@
     ]
    },
    {
-    "name": "ADDITIONAL REQUIREMENTS: Choose one from the following",
+    "name": "ADDITIONAL REQUIREMENTS: Choose one from the following (second list)",
     "rule": "choose_courses",
     "minimum": 1,
     "option_group": null,
@@ -297,22 +288,14 @@
    }
   ],
   "course_outcomes": [],
-  "missing_explained": [
-   {
-    "code": "COMM C1000",
-    "why": "not in the text; catalog prints CMUN 1A Introduction to Public Speaking instead"
-   },
-   {
-    "code": "PSYC C1000",
-    "why": "not in the text; catalog prints PSYC 10 Introduction to Psychology instead"
-   }
-  ],
+  "missing_explained": [],
   "notes": [
-   "The 'ADDITIONAL REQUIREMENTS' heading prints 'Units: 6' over two 'Choose one from the following' lists; recorded as two choose-one blocks (3 units each) with no per-block stated total.",
-   "In the first choose-one list, 'GUID 27 or PHIL 4' is printed as an or-pair, which is unusual; recorded as printed.",
-   "'Total: 56- 60' equals the 21 major units plus GE 35-39, so it is recorded as degree_total; the page prints no separate major total, so total_units is null. The text also says electives are added to meet a 60 unit total.",
-   "CMUN 1A and PSYC 10 are not on the closed list, which names COMM C1000 and PSYC C1000 with matching titles; reviewer should check whether the catalog page uses outdated codes for the 2026-2027 year."
+   "The 'ADDITIONAL REQUIREMENTS' heading prints 'Units: 6' covering both 'Choose one from the following' lists together; recorded as two choose-one blocks with stated null rather than assigning the 6 to either.",
+   "The catalog prints no major total; 'Total: 56- 60' includes general education (Core 15 + Additional 6 + GE 35-39) and is recorded as degree_total. Note it falls below the 60-unit minimum; the page says electives fill to a 60 unit total.",
+   "GE may be Gavilan College A.A./A.S. general education or Cal-GETC; double counting of major courses toward GE is allowed per the page.",
+   "Outcomes are printed under 'Learning Outcome(s)' for the program as a whole and recorded for this award."
   ]
  },
- "extracted_run": "38948144064"
+ "extracted_run": "48048836196",
+ "catalog_year": "2026-2027"
 }
