@@ -69,19 +69,24 @@ else:
     stamped = {k: r.get(W.STAMP) for k, r in ids.items() if r.get(W.STAMP)}
     check("(1) APPLIED: no old id stands and every new id stands", not (set(frozen) & set(ids))
           and set(frozen.values()) <= set(ids), (set(frozen) & set(ids), set(frozen.values()) - set(ids)))
-    check("(2) APPLIED: exactly the nine new ids carry the stamp, each from its old id",
-          stamped == {v: k for k, v in frozen.items()}, stamped)
+    # A2 (S784, kb/wexp_remint_out/2026-12-08) stamps a tenth id, WEXP M10HY from CRIM M10HY, under the same stamp.
+    a2 = {"WEXP M10HY": "CRIM M10HY"} if "WEXP M10HY" in stamped else {}
+    check("(2) APPLIED: exactly the nine new ids carry the stamp, each from its old id (plus A2's one, once applied)",
+          stamped == dict({v: k for k, v in frozen.items()}, **a2), stamped)
     check("(2) APPLIED: the receipt says so and counts 9 ids", "APPLIED" in receipt["_status"]
           and receipt["_counts"]["courses"] + receipt["_counts"]["singletons"] == 9, receipt.get("_counts"))
-    check("(2) APPLIED: ALIAS_MAPS names it once, last", [p for p in ac.ALIAS_MAPS if "wexp_remint_out" in p] == [RECEIPT]
-          and ac.ALIAS_MAPS[-1] == RECEIPT)
+    wexp = [p for p in ac.ALIAS_MAPS if "wexp_remint_out" in p]
+    check("(2) APPLIED: ALIAS_MAPS names it once, first of the WEXP maps, with only A2's after it",
+          wexp.count(RECEIPT) == 1 and wexp[0] == RECEIPT
+          and ac.ALIAS_MAPS[ac.ALIAS_MAPS.index(RECEIPT) + 1:] in ([], ["kb/wexp_remint_out/2026-12-08/alias_map.json"]))
     # Resolve from the era just before this map (ac.pending_maps): three old ids (BUSI M1091, BUSI M10QJ, FIRE M1320)
     # are also OLD keys of the 2026-06-12 subj4 fold, a simultaneous permutation that handed their strings to other
     # courses, so a from-era-0 resolve is the telescoping defect the era guard exists to stop.
-    pending, _ = ac.pending_maps(None, baseline_through=ac.ALIAS_MAPS[-2])
+    i = ac.ALIAS_MAPS.index(RECEIPT)
+    pending, _ = ac.pending_maps(None, baseline_through=ac.ALIAS_MAPS[i - 1])
     maps = ac.load_maps(pending)
     check("(2) APPLIED: from the era before it, each old id resolves through the chain to its new id",
-          pending == [RECEIPT] and all(ac.resolve_id(k, maps) == v for k, v in frozen.items()), pending)
+          pending[:1] == [RECEIPT] and all(ac.resolve_id(k, maps) == v for k, v in frozen.items()), pending)
 
 # (3)
 held = {"HORT M1106", "CRIM M1330", "WEXP M10CZ", "CRIM M10HY", "CRIM M10HX", "CRIM M10HZ", "IDST M1123",
@@ -137,7 +142,13 @@ check("(5) HORT M10KU and the Feather River pointers are untouched",
 check("(5) the overlay holds no person's row on the four ids",
       all(str((U.get(k) or {}).get("reviewed_by", "@bot")).endswith("@bot") for k in
           ("WEXP M10CZ", "HORT M1106", "CRIM M10HY", "CRIM M1330")))
-if A2_SYNCED:
+A2_APPLIED = any((r or {}).get(W.STAMP) == "CRIM M10HY" for r in list(C.values()) + list(S.values()))
+if A2_APPLIED:
+    # S784 applied A2 (kb/wexp_remint_out/2026-12-08): CRIM M10HY is gone, WEXP M10HY stands, the plan is empty.
+    check("(3) A2 APPLIED: CRIM M10HY is now WEXP M10HY, the plan carries nothing, and it stays out of the A1 receipt",
+          "CRIM M10HY" not in C and "CRIM M10HY" not in S and not plan["alias"] and not plan["waiting_on_a2"]
+          and "CRIM M10HY" not in frozen, (plan.get("waiting_on_a2"), plan.get("alias")))
+elif A2_SYNCED:
     # Once synced, CRIM M10HY waits on nothing: the plan carries it as the tenth move, keeping its number, and it
     # stays out of the applied A1 receipt (its own dry run and apply follow, hunt-subjects-wexp-crim-m10hy-after-a2).
     check("(3) A2 SYNCED: CRIM M10HY waits on nothing, plans to WEXP M10HY, and stays out of the A1 receipt",

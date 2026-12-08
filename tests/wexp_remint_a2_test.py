@@ -7,7 +7,7 @@ plan carries CRIM M10HY alone under scope wexp-cleanup-a2. WHAT THIS GUARDS, whi
       passes, and the nine A1 ids are not in it (P0 reads this plan's moves, not the applied nine);
   (2) the receipt is a DRY RUN and kb/alias_chain.py ALIAS_MAPS does not name it;
   (3) a rehearsal of the apply on a scratch copy passes P1, P3 and the post gates, and stamps WEXP M10HY from CRIM M10HY.
-Once applied, the apply PR moves these checks to the applied state (as tests/wexp_remint_s777_test.py does).
+Once applied (S784): the old id gone, WEXP M10HY stamped from it, the receipt APPLIED, the chain resolving it.
 Run from repo root: python3 tests/wexp_remint_a2_test.py
 """
 import json
@@ -70,7 +70,18 @@ if not receipt.get("_applied_at"):
         check("(3) after the rehearsal WEXP M10HY stands, stamped from CRIM M10HY",
               (after.get("WEXP M10HY") or {}).get(W.STAMP) == "CRIM M10HY" and "CRIM M10HY" not in after)
 else:
-    check("applied: the apply PR moves this test to the applied state", False, "update tests/wexp_remint_a2_test.py")
+    # APPLIED (S784, 2026-12-08): the old id is gone, the new one stands stamped, the chain carries it last.
+    ids = dict(C, **S)
+    check("(1) APPLIED: CRIM M10HY is gone and WEXP M10HY stands, stamped from it",
+          "CRIM M10HY" not in ids and (ids.get("WEXP M10HY") or {}).get(W.STAMP) == "CRIM M10HY")
+    check("(2) APPLIED: the receipt says so, scope A2, one singleton", "APPLIED" in receipt["_status"]
+          and receipt["_scope"] == [W.SCOPE_A2] and receipt.get("_counts", {}).get("singletons") == 1, receipt.get("_counts"))
+    check("(2) APPLIED: ALIAS_MAPS names it once", ac.ALIAS_MAPS.count(RECEIPT) == 1)
+    i = ac.ALIAS_MAPS.index(RECEIPT)
+    pending, _ = ac.pending_maps(None, baseline_through=ac.ALIAS_MAPS[i - 1])
+    check("(2) APPLIED: from the era before it, CRIM M10HY resolves through the chain to WEXP M10HY",
+          pending[:1] == [RECEIPT] and ac.resolve_id("CRIM M10HY", ac.load_maps(pending)) == "WEXP M10HY", pending)
+    check("(3) APPLIED: the plan now carries nothing", not W.compute_plan(C, S, M, U, rec.load_id_reservations())["alias"])
 
 for name, ok, why in results:
     print(("PASS " if ok else "FAIL ") + name + ("" if ok else "\n     " + json.dumps(why, default=str)[:600]))
