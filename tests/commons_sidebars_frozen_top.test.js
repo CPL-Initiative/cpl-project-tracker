@@ -81,7 +81,7 @@ function css(w, id) { const s = w.document.getElementById(id); return s ? s.text
     H.panel.step(1); await settle();
     check("(2) the width lasts the visit: the next course keeps it", d.getElementById("cho-panel").style.width === "436px" && grip().getAttribute("aria-valuenow") === "436");
     key("Home");
-    check("(2) Home returns the panel's own width", aside.style.width === "" && host.style.getPropertyValue("--cho-pw") === "" && grip().getAttribute("aria-valuenow") === "476");
+    check("(2) Home returns the panel's own width", aside.style.width === "476px" && host.style.getPropertyValue("--cho-pw") === "476px" && grip().getAttribute("aria-valuenow") === "476", aside.style.width);
     check("(2) nothing is stored", (w.localStorage.length || 0) === 0 && (w.sessionStorage.length || 0) === 0);
     const C = css(w, "cho-css");
     check("(3) ⭐ the head holds the eyebrow, Close, Previous and Next, inside the panel's one scroller",
@@ -89,7 +89,8 @@ function css(w, id) { const s = w.document.getElementById(id); return s ? s.text
     check("(3) ⭐ the head is sticky at the top, over its own background",
       /\.cho-panel-head \{ position:sticky; top:0;/.test(C) && /\.cho-panel-in \{[^}]*overflow-y:auto/.test(C) && /\.cho-panel-head \{[^}]*background:var\(/.test(C));
     check("(3) a narrow window keeps the full-row panel and hides the grip", /@media \(max-width: 560px\) \{[^\n]*\.cho-grip \{ display:none; \}/.test(C));
-    check("(3) the page's reserve beside the panel reads the panel's width", /padding-right:calc\(var\(--cho-pw, 476px\) \+ 24px\)/.test(C));
+    // Beside, never over (Sam, 2026-11-23): from 900px up the page gives up the panel's width as a margin (commons_panels_beside).
+    check("(3) the page's reserve beside the panel reads the panel's width", /@media \(min-width: 900px\) \{ \.cho-open \.cmf-page \{ margin-right:var\(--cho-pw, 476px\)/.test(C));
   }
   let fail = 0;
   for (const [n, ok, d] of results) { console.log((ok ? "PASS " : "FAIL ") + n + (ok ? "" : "  " + JSON.stringify(d))); if (!ok) fail++; }

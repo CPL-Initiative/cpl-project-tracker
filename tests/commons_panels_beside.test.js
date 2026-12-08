@@ -1,0 +1,60 @@
+// Every sidebar opens beside the view, never over it (Sam, 2026-11-23), starts below COBI's header bar, and a resize
+// stops where 360px of the view is left (Sam, 2026-11-24); below 900px a panel may cover the view.
+//
+// WHAT THIS GUARDS:
+//   (1) the course hand-over panel (commons_handover.js) starts below the header, not over it;
+//   (2) from 900px up the page gives up the panel's width (--cho-pw, a margin in the stylesheet) and takes it back on Close;
+//   (3) a drag or the arrow keys stop where 360px of the view is left; Home returns the panel's own width;
+//   (4) the Commons List panel (commons_list.js) caps its resize at its row's width less 360px.
+//
+// Run from repo root: `npm test` (or `node tests/commons_panels_beside.test.js`).
+const fs = require("fs");
+const { JSDOM } = require("jsdom");
+
+const results = [];
+function check(name, cond, why) { results.push([name, !!cond, why]); }
+
+const HO = fs.readFileSync("commons_handover.js", "utf8");
+function rect(o) { return Object.assign({ left: 0, top: 0, right: 0, bottom: 0, width: 0, height: 0, x: 0, y: 0 }, o); }
+
+const dom = new JSDOM('<!DOCTYPE html><body><div class="header"></div><div id="tab-commons"><div class="cmn-page cmf-page"></div></div></body>',
+  { runScripts: "outside-only", pretendToBeVisual: true, url: "https://example.org/#commons" });
+const w = dom.window, d = w.document;
+Object.defineProperty(w, "innerWidth", { configurable: true, writable: true, value: 1280 });
+d.querySelector(".header").getBoundingClientRect = () => rect({ bottom: 64, height: 64, width: 1280 });
+d.querySelector(".cmf-page").getBoundingClientRect = () => rect({ left: 240, width: 1040 });
+w.fetch = () => new Promise(() => {});
+w.eval(HO);
+const H = w.CPL_HANDOVER, host = d.getElementById("tab-commons");
+const list = [{ control_number: "CCC000111", course: "BIOL 1", title: "General Biology", college: "Example College", college_slug: "example" }];
+H.panel.set(list, { host });
+check("(1) the module exports the panel", !!(H && H.panel && H.panel.open));
+H.panel.open("CCC000111");
+const panel = d.getElementById("cho-panel");
+check("(1) the panel opens", panel && !panel.hasAttribute("hidden"));
+check("(1) the panel starts below the header bar", panel.style.top === "64px", panel.style.top);
+check("(2) the page gives up the panel's width", host.style.getPropertyValue("--cho-pw") === "476px", host.style.getPropertyValue("--cho-pw"));
+check("(2) the stylesheet turns --cho-pw into the page's margin from 900px up",
+  /@media \(min-width: 900px\) \{ \.cho-open \.cmf-page \{ margin-right:var\(--cho-pw/.test(HO));
+check("(2) no rule lays the panel over the page by padding alone", !/padding-right:calc\(var\(--cho-pw/.test(HO));
+const grip = d.getElementById("cho-grip");
+// 1280 wide, the view starting at 240: the panel may take 1280 - 240 - 360 = 680.
+check("(3) the grip names the cap that leaves 360px of the view", grip.getAttribute("aria-valuemax") === "680", grip.getAttribute("aria-valuemax"));
+for (let i = 0; i < 20; i++) grip.dispatchEvent(new w.KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }));
+check("(3) the arrow keys stop at the cap", panel.style.width === "680px" && host.style.getPropertyValue("--cho-pw") === "680px", panel.style.width);
+grip.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Home", bubbles: true }));
+check("(3) Home returns the panel's own width", panel.style.width === "476px", panel.style.width);
+w.innerWidth = 1000; w.dispatchEvent(new w.Event("resize"));
+check("(3) a narrower window narrows the panel to leave 360px", panel.style.width === "400px", panel.style.width);
+H.panel.close();
+check("(2) Close gives the page its width back", !host.classList.contains("cho-open") && host.style.getPropertyValue("--cho-pw") === "");
+
+// (4) the Commons List panel's cap, read from the source (its panel is drawn deep inside a list view).
+const LIST = fs.readFileSync("commons_list.js", "utf8");
+check("(4) the list panel's resize is capped by panelMax", /Math\.min\(cap, Math\.round\(w\)\)/.test(LIST) && /function panelMax\(aside\)/.test(LIST));
+check("(4) the cap leaves VIEW_MIN = 360 of the list", /VIEW_MIN = 360/.test(LIST) && /rw - VIEW_MIN/.test(LIST));
+
+let failed = 0;
+results.forEach(([name, ok, why]) => { if (!ok) failed++; console.log((ok ? "ok   " : "FAIL ") + name + (ok || why == null ? "" : "\n       " + String(why).slice(0, 300))); });
+console.log("\n" + (results.length - failed) + "/" + results.length + " checks passed");
+process.exit(failed ? 1 : 0);

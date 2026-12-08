@@ -1320,16 +1320,18 @@
        its own width). One width for every Commons List, kept across visits (a width is no filter). */
     function panelSize(aside) {
       var w = panelW();
+      if (w) w = Math.min(w, panelMax(aside));
       if (w) { aside.style.flex = "0 0 " + w + "px"; aside.style.maxWidth = "none"; aside.style.width = w + "px"; }
       else { aside.style.flex = ""; aside.style.maxWidth = ""; aside.style.width = ""; }
     }
     function panelGrip(aside) {
       var g = el("span", { cls: P + "pgrip", role: "separator", tabindex: "0", "aria-orientation": "vertical",
-        "aria-label": "Resize the panel", "aria-valuemin": String(PANEL_MIN), "aria-valuemax": String(PANEL_MAX),
+        "aria-label": "Resize the panel", "aria-valuemin": String(PANEL_MIN), "aria-valuemax": String(panelMax(aside)),
         "aria-valuenow": String(panelW() || Math.round(aside.getBoundingClientRect().width) || 420) });
       function set(w) {
-        w = Math.max(PANEL_MIN, Math.min(PANEL_MAX, Math.round(w)));
-        setPanelW(w); panelSize(aside); g.setAttribute("aria-valuenow", String(w));
+        var cap = panelMax(aside);
+        w = Math.max(PANEL_MIN, Math.min(cap, Math.round(w)));
+        setPanelW(w); panelSize(aside); g.setAttribute("aria-valuenow", String(w)); g.setAttribute("aria-valuemax", String(cap));
       }
       function now() { return panelW() || Math.round(aside.getBoundingClientRect().width) || 420; }
       g.addEventListener("keydown", function (e) {
@@ -1737,7 +1739,15 @@
   /* Whether the top of every Commons view is folded: one choice for all five (a fold is no filter, so it lasts across
      visits, CLAUDE.md "Tabs never remember a filter"). Storage may be blocked; the fold then lasts the page. */
   var arrivedAt = null;   // the List-filter address whose filter was last scrolled into view (once per arrival)
-  var PANEL_KEY = "cplCommonsPanelW", panelMem, PANEL_MIN = 300, PANEL_MAX = 1100;
+  var PANEL_KEY = "cplCommonsPanelW", panelMem, PANEL_MIN = 300, PANEL_MAX = 1100, VIEW_MIN = 360;
+  /* A resize stops where VIEW_MIN of the list is left beside the panel (Sam, 2026-11-24: "sidebar should not cover the
+     lower main window when resized. this is a rule for sidbars"); below 900px the window less a margin. */
+  function panelMax(aside) {
+    var vw = window.innerWidth || 1280, row = aside && aside.parentNode;
+    if (vw < 900) return Math.max(PANEL_MIN, Math.min(PANEL_MAX, vw - 24));
+    var rw = row && row.getBoundingClientRect ? Math.round(row.getBoundingClientRect().width) : 0;
+    return rw > 0 ? Math.max(PANEL_MIN, Math.min(PANEL_MAX, rw - VIEW_MIN)) : PANEL_MAX;
+  }
   function panelW() {
     if (panelMem === undefined) { try { panelMem = parseInt(window.localStorage.getItem(PANEL_KEY), 10) || null; } catch (e) { panelMem = null; } }
     return panelMem;
