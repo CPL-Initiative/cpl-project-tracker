@@ -100,3 +100,90 @@ receipt and a live SELECT. An apply PR updates any test that pins `.apply`.
 At sign-off S781 drops the PR subscriptions on #4350 and #4351. No check-in, artifact watch or watcher is left.
 
 Opening line: *Greetings, you are SkyWombat (Session 782), see SkyPipit's handoff — `docs/session_782_handoff.md` — let's keep rolling with our queue.*
+
+## Night run (S782n), 2026-12-08
+
+The 11:12Z firing (3:12 AM PT). One session, no worker agents. It claimed no moniker and no number: S781 wrote this
+handoff at 10:34Z and no session has opened as S782, so SkyWombat is still the next session's name.
+
+**The queue lock was stale.** The 09:12Z firing (S781n) held it from 09:13Z and never released it or wrote a night
+section; its last push was at 09:40Z and COBIx's last word on its PRs at 10:06Z. This run took the lock over at 11:13Z.
+The 09:12Z firing's work, read from its PRs: #4356 (`fixes-main`, merged 09:39Z), #4355 and #4357 (below).
+
+**Mode:** single. Due at the start: 24 programs the free wave `s781n` listed at six colleges (Fullerton 8, Santa Rosa
+8, Gavilan 5, Monterey Peninsula 1, Long Beach City 1, West Valley 1), College of the Desert's 23 behind robots.txt,
+Shasta's six kept rereads owed their reread step, 7 queue-owned hunt rows at or past their recheck date, and the outline
+queue led by Modesto (30 courses left). No two lanes hold 25 programs, so one session.
+
+**`main` is red from 11:18Z: #4360, open, `fixes-main`.** The scheduled Library publish job (48048173946, commit
+`0359c34b`) stamped its accessibility line before `</body>` of the two Innovation Showcase pages, and
+`scripts/innovation_showcase/build.py --check` compares each page with a fresh build byte for byte, so
+`tests/innovation_showcase_pages.test.js` fails on `main` (JS tests 48051348842) and on every PR that merges it. #4360
+has the check read past the Library's block and a rebuild carry it over; four new checks. `test` is green at `f23b9461`
+and the PR is ready. Every other PR below waits behind it.
+
+**The 09:12Z firing's two PRs, COBIx's blockers fixed.**
+- **#4355 merged (11:36Z, `0065bf83`).** COBIx's blocker was that no pull-request step ran
+  `tests/elumen_campus_prefix_test.py`; it now runs in shard 3 (`5f04d9fe`). De Anza's campus letter is dropped before
+  the code join.
+- **#4357, cleared at `48e7b833`, `test` red from `main`.** Added: `hunt-courses-deanza-code-rekey-apply` (owner the
+  CPL queue, recheck 2026-12-09), its test in shard 4, and `main` merged in. COBIx: No blockers. Its suite fails only
+  check (1) of the showcase test. After #4360 merges: `update-branch` once, with a word on the PR; the merge workflow
+  takes it when `test` is green. Then the apply on its own branch (`.apply` names
+  `kb/migrations/2026-12-08_s781n_deanza_course_code_rekey.sql`; both gates are met: #4355 merged, #4349's apply
+  finished in run 48035243110), a second reader first, then the file's read-back and
+  `python3 scripts/next_slo_colleges.py --college de_anza`.
+
+**Shasta's six rereads are live: #4359, open (the receipt).** `step=reread force=48010838482` on
+`claude/s782n-rereadload-shasta` (run 48048614369): posted 6, replaced 6, held 0. Before it, a live read showed all six
+unchecked and from run 39006384701. Live SELECT at 11:22Z: 6 Shasta rows carry `extracted_run` 48010838482 (13196,
+31846, 33929, 35244, 38138, 41811); the table holds 19,381 rows, unchanged. `test` is green at `fe44acd7`.
+
+**The Cerritos showcase is live** (#4349 merged 10:00Z, migrate 48035243110). Live SELECT at 11:21Z:
+`cpl-pathways-cerritos-iron-and-steel` is `draft`, seen by `team`; its page answers 200.
+
+**The free wave `s781n` is read; two paid reads, $0.56.**
+- **Fullerton, eight new records: #4363, open.** Read 48048832137 (`only=` the eight, $0.49). The wave found a page
+  for eight programs the filed capture read as not found, the drone and autonomous systems awards (41372, 42402, 44110,
+  46098, 46115, 46119, 46122, 46124). All eight pass, none invents a course, arithmetic equal. Keep-better: 8 new.
+  After its merge: `step=load only=` the eight from a branch cut from `main` (add-only, 8 max; Fullerton 321 to 329).
+- **Gavilan, one reread kept: #4362, open.** Read 48048836196 (`only=12002`, $0.07). Communication Studies places 17
+  of 17 against 15 of 17 filed. After its merge: `step=reread force=48048836196`, one row.
+- **Not sent, no gain in the capture:** Santa Rosa's 8, Gavilan 31444 and 33047, Monterey Peninsula 39294, West Valley
+  35588 (each a tie with its filed coverage); Gavilan 06111 and 36978 (coverage 0.0, as filed). Long Beach City 02686
+  ties at 1.0, and its capture now gives the catalog's root as its page where the filed one gives
+  `/degrees-certificates/fashion-design/`: not sent, a hunt row below.
+
+**Not started:** the outline read (no host was read tonight), the title-and-award lookup, the 23 listed rereads on
+`hunt-programs-unlanded-census-wave`, and steps 6 to 10.
+
+**The lint** names `map-custom-reports` as a lane this handoff leaves out: it waits on its NEXT (1), the counts read two
+nights after its merge; this run did not touch it.
+
+### Hunt rows
+
+`kb/reference/area_hunt_seeds.json` is in #4357, so a second PR on it would conflict. The firing that sees #4357
+merged files these there.
+
+| Source | What | Reason | Examples | Found | Owner | Recheck |
+|---|---|---|---|---|---|---|
+| #4360 | `main` is red | the fix waits on COBIx, then the merge workflow | `python3 scripts/innovation_showcase/build.py --check` on `main`; JS tests 48051348842 | 2026-12-08 | The CPL queue | next firing |
+| #4357 | De Anza's code re-key is cleared and unmerged | `test` is red from `main`; after #4360, `update-branch` once | suite (1), `innovation_showcase_pages.test.js` check (1) | 2026-12-08 | The CPL queue | next firing |
+| #4363 | Fullerton's eight new records are not live | waits on #4360, COBIx, then `step=load only=` the eight | 41372 Autonomous Systems Technician; 46098 Drone and Autonomous Systems B.S. | 2026-12-08 | The CPL queue | next firing |
+| #4362 | Gavilan 12002's reread is not live | waits on #4360, COBIx, then `step=reread force=48048836196` | 12002 Communication Studies, 17 of 17 | 2026-12-08 | The CPL queue | next firing |
+| #4359 | Shasta's reread receipt is not on `main` | waits on #4360 and COBIx; the rows are live | `kb/receipts/program_requirement_records_college_reread_shasta_48048614369.json` | 2026-12-08 | The CPL queue | next firing |
+| The 09:12Z firing of 2026-12-08 | It ended with the lock held and no night section | not known: no log of the run is in the repository | lock `S781n 2026-12-08T09:12Z` held 09:13Z to 11:13Z; the 10:12Z firing left no trace | 2026-12-08 | Sky | 2026-12-10 |
+| Long Beach City 02686 Fashion Design | The capture binds the catalog's root as its page | not read; the filed page is `/degrees-certificates/fashion-design/` | wave `s781n`, `would_extract`: `url` `https://lbcc-public.courseleaf.com/`, coverage 1.0 both | 2026-12-08 | Sky (Programs) | 2026-12-12 |
+| `scripts/library_check.py` and page builders | The Library's stamp can break another build's byte check | #4360 covers the two showcase pages only | `library/cpl-innovation-showcase/index.html`, `library/my-cpl-story/index.html` | 2026-12-08 | Sky | 2026-12-10 |
+| `library/cpl-innovation-showcase/cerritos-iron-steel/` | The page has no public header and uses its own colors | carried from the 07:12Z firing | the 2026-10-21 public-header rule | 2026-12-08 | Sky | 2026-12-10 |
+| `cobix-merge.yml` | A scheduled JS tests run that turns `main` green starts no sweep | carried from the 07:12Z firing | six cleared PRs waited 05:52Z to 07:14Z | 2026-12-08 | Sky | 2026-12-10 |
+| #4293 | The draft night handoff 777 PR is still open | handoffs 780 to 782 say it stays untouched | `kb/cer_procedures.json`, `kb/college_reads/desert_outline_index_not_in_read.json` | 2026-12-07 | Sam | 2026-12-09 |
+
+**Checkpoint:** light. Done: the lint (`kb/docs_audit/2026-12-08.md`), this section, the vault note, memory rows as
+`proposed` (`m-collection-s782n-1`, `p-library-stamp-breaks-byte-check-s782n`; undo: delete the two slugs). No lane
+file changed: the Shasta rows are a reread of live rows, and nothing else this run built is live.
+
+**Let go:** this run holds no PR subscription, no check-in and no artifact watch. It released the queue lock
+(`S782n 2026-12-08T11:12Z`).
+
+Mode: single (24 wave programs at six colleges, 6 rereads owed a step, 7 queue hunt rows due, Modesto's 30 outline courses). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0.56; 11:12-12:20 UTC. Collected: 0/6 rows (6 Shasta rereads replaced; 8 Fullerton records and 1 Gavilan reread wait in #4363 and #4362); outline rows 0. Substantive PRs merged: 1 (#4355, by the merge workflow). Waiting on COBIx: #4360 @ f23b9461, #4359 @ fe44acd7, #4363 and #4362 once `test` is green. Hunt rows added: 8.

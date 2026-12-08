@@ -11,7 +11,7 @@
   },
   "summary": {
     "files": 1663,
-    "bytes": 19490133,
+    "bytes": 19498694,
     "over_budget": 8,
     "handoff_max": 782,
     "always_loaded_files": 1,
@@ -51,19 +51,18 @@
       },
       "handoff": {
         "files": 731,
-        "bytes": 5999445,
+        "bytes": 6008006,
         "over": 1
       }
     },
     "by_rule": {
       "oversized_doc": 8,
       "kb_note_dialect": 1,
-      "vault_heavy_path": 108,
-      "handoff_drops_active_lane": 1
+      "vault_heavy_path": 108
     },
     "vault": {
       "files": 33306,
-      "bytes": 1838392671,
+      "bytes": 1838401232,
       "heavy_bytes": 1347266785,
       "heavy_share": 0.733,
       "ignore_filters": [
@@ -1373,18 +1372,6 @@
         "kind": "file"
       },
       "message": "2,014,560 B single file inside the vault"
-    },
-    {
-      "rule": "handoff_drops_active_lane",
-      "fixable": false,
-      "path": "docs/session_782_handoff.md",
-      "detail": {
-        "lanes": [
-          "map-custom-reports"
-        ],
-        "days": 7
-      },
-      "message": "`docs/session_782_handoff.md` never names 1 lane(s) worked in the last 7 days that still carry a NEXT: map-custom-reports. Build the open work from each lane's NEXT line, or say in the handoff why the lane waits (name it by slug). Copying the last handoff's list is how five firings found an empty queue (S583)."
     }
   ]
 }
