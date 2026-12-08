@@ -252,7 +252,7 @@ Mode: single (15 listed rereads at three colleges; one outline read). Serving mo
 ### The 13:12Z firing (5:12 AM PT)
 
 One session, no worker agents, still S782n: no session has opened as S782. The queue lock was free at 13:13Z and this
-firing took it as `S782n 2026-12-08T13:13Z`. It ran to about 14:55Z, so the 14:12Z firing met a held lock.
+firing took it as `S782n 2026-12-08T13:13Z`. It ran to 14:45Z, so the 14:12Z firing met a held lock.
 
 **Mode:** single. Due at the start: 578 title-and-award lookup candidates at 51 colleges by `main`'s filed captures
 (`python3 kb/_ncl_lookup_per_college.py`; most were already looked up on branches, and two colleges never were), the
@@ -321,7 +321,7 @@ CPL queue, recheck 2026-12-09).
 | #4382 | `main` is red | the fix waits on COBIx, then the merge workflow | `python3 tests/item1_round_test.py` on `main` | 2026-12-08 | The CPL queue | next firing |
 | #4372, #4373, #4374, #4377, #4378, #4379, #4363 | Seven cleared PRs are unmerged | the merge workflow holds them while `main` is red | #4372 is the De Anza apply | 2026-12-08 | The CPL queue | next firing |
 | The fast test set | It lets a records PR merge that turns `main` red | #4367 and #4368 ran `fast`, which skips `lints (5)`'s item 1 check | `kb/reference/item1_hunt_rows_2026-12-02.json` | 2026-12-08 | Sky | 2026-12-10 |
-| #4365 | San Francisco's outline read is filed and not loaded | this firing reached its lock limit | run 48058005429, parts 1 to 4 | 2026-12-08 | The CPL queue | next firing |
+| #4365 | San Francisco's outline read is filed and not loaded | this firing reached the lock's 90 minutes | run 48058005429, parts 1 to 4 | 2026-12-08 | The CPL queue | next firing |
 
 **Checkpoint:** light. Done: the lint, this section, the vault note, one memory row as `proposed`
 (`m-collection-s782n-3`; undo: delete the slug). No lane file changed.
@@ -329,4 +329,4 @@ CPL queue, recheck 2026-12-09).
 **Let go:** this firing holds no PR subscription, no check-in and no artifact watch. It released the queue lock
 (`S782n 2026-12-08T13:13Z`).
 
-Mode: single (578 lookup candidates at 51 colleges by filed captures, 32 wave programs, 9 kept records waiting). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $3.53; 13:13-14:55 UTC. Collected: 0/5 rows (5 rereads replaced; Fullerton's 8 and Mt. San Jacinto's 31 wait); outline rows 0. Substantive PRs merged: 5 (#4357, #4362, #4366, #4367, #4368). Waiting on COBIx: #4382 @ fc55ac09. Hunt rows added: 7.
+Mode: single (578 lookup candidates at 51 colleges by filed captures, 32 wave programs, 9 kept records waiting). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $3.53; 13:13-14:45 UTC. Collected: 0/5 rows (5 rereads replaced; Fullerton's 8 and Mt. San Jacinto's 31 wait); outline rows 0. Substantive PRs merged: 5 (#4357, #4362, #4366, #4367, #4368). Waiting on COBIx: #4382 @ fc55ac09. Hunt rows added: 7.
