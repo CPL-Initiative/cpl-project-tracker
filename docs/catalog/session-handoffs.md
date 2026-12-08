@@ -15,10 +15,11 @@ related:
 
 One per session, newest first. **Only the highest-numbered handoff is authoritative** — the rest are history.
 
-730 document(s).
+731 document(s).
 
 | N | Handoff | Created |
 |---|---|---|
+| 782 | [Session 782 handoff (from S781 SkyPipit, 2026-12-08: WEXP A1 confirmed and A2 applied, main fixed for the ruled white background, dash-count and hand-over cover PRs cleared)](../session_782_handoff.md) | 2026-12-08 |
 | 781 | [Session 781 handoff (from S780 SkyMarten, 2026-12-08: Innovation Showcase pages live, Commons panels beside the view, migration header lint open)](../session_781_handoff.md) | 2026-12-08 |
 | 780 | [Session 780 handoff (from S779 SkyRosella, 2026-12-07: Gavilan loaded, WEXP A1 applied, main red on a test fixture; #4326 then #4313)](../session_780_handoff.md) | 2026-12-07 |
 | 779 | [Session 779 handoff (from S778 SkyQuoll, 2026-12-07: red main fixed, six PRs merged; Dec 7 exhibit loads, Gavilan load, WEXP re-mint and the dash count wait on merges)](../session_779_handoff.md) | 2026-12-07 |
