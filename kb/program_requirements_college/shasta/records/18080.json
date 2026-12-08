@@ -9,7 +9,7 @@
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 13438,
+  "input_tokens": 13437,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 13438,
-    "output_tokens": 3938,
+    "input_tokens": 13437,
+    "output_tokens": 4040,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,17 +30,17 @@
     "model": null
    }
   ],
-  "output_tokens": 3938,
+  "output_tokens": 4040,
   "output_tokens_details": {
-   "thinking_tokens": 933
+   "thinking_tokens": 967
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.13251,
- "ms": 30332,
- "seconds": 31.3,
+ "cost_usd": 0.13455,
+ "ms": 28946,
+ "seconds": 29.2,
  "parts": null,
  "error": null,
  "score": {
@@ -107,7 +107,21 @@
     "the record names no degree total and no general education units"
    ]
   },
-  "pass": false
+  "pass": false,
+  "gaps": [
+   {
+    "gap": "pool_figure_not_read",
+    "label": "The catalog prints one figure over several lists or nested options together, and the record adds the parts instead, so its units cannot be checked against that figure.",
+    "words": "total_units of 18 taken from the section heading 'University Studies – 18 Unit Emphasis'; no separate total line is printed."
+   }
+  ],
+  "confidence": {
+   "unit_arithmetic": 40,
+   "course_list_match": 98,
+   "ge_pattern": null,
+   "catalog_year": 100,
+   "source": 80
+  }
  },
  "record": {
   "program": {
@@ -564,21 +578,21 @@
   "missing_explained": [
    {
     "code": "CHEM 1A",
-    "why": "not in the text"
+    "why": "not in the text; section lists CHEM 2A (printed as 'General Chemistry') instead"
    }
   ],
   "notes": [
-   "total_units of 18 taken from the section heading '18 Unit Emphasis'; the page prints no other total line for this emphasis.",
-   "Program learning outcomes are not printed here; the section refers to University Studies Degree Learning Outcomes on page 28, so outcomes are left empty.",
-   "The second list prints course numbers grouped by subject without units; units left null. Codes expanded with subject (e.g., 'AG 1, 6, 9A...' as AG 1, AG 6, AG 9A).",
-   "CHEM 2A is printed here as 'General Chemistry (5)' but elsewhere on the page as 'Introduction to Chemistry'; it is not in the closed list, so marked catalog_addition.",
-   "AG 94, AGEH 94 and AGNR 94 match closed-list entries AG94, AGEH94 and AGNR94 (spacing differs).",
-   "No general education pattern, degree total, or GE units are printed in this section; University Studies GE requirements are presumably described elsewhere in the catalog."
+   "total_units of 18 taken from the section heading 'University Studies – 18 Unit Emphasis'; no separate total line is printed.",
+   "Outcomes heading refers to 'University Studies Degree Learning Outcomes, see page 28'; no outcomes printed in this section, so outcomes left empty.",
+   "CHEM 2A is printed with title 'General Chemistry' (elsewhere on the page it is 'Introduction to Chemistry'); not on the closed list, which instead has CHEM 1A General Chemistry. Reviewer should check whether CHEM 1A was intended.",
+   "Second list printed codes with subject prefix and bare numbers (e.g., 'AG 1, 6, 9A, 71, 72, 94'); expanded each with its subject. No units printed beside these courses.",
+   "AG 94, AGEH 94, AGNR 94 and AGNR 51 matched to closed-list entries AG94, AGEH94, AGNR94, AGNR51 (spacing differs).",
+   "General education pattern and degree total are not printed in this section; the University Studies degree's GE requirements presumably appear elsewhere in the catalog."
   ]
  },
- "extracted_run": "48010838482",
+ "extracted_run": "44513230805",
  "catalog_year": "2026-2027",
- "source_sha": "0c88d8a33457bcf4",
+ "source_sha": "bd82f4f9cef0cdcc",
  "source_codes": [
   "AG1",
   "AG6",

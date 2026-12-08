@@ -9,7 +9,7 @@
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 13204,
+  "input_tokens": 13209,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 13204,
-    "output_tokens": 7158,
+    "input_tokens": 13209,
+    "output_tokens": 7320,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,17 +30,17 @@
     "model": null
    }
   ],
-  "output_tokens": 7158,
+  "output_tokens": 7320,
   "output_tokens_details": {
-   "thinking_tokens": 2954
+   "thinking_tokens": 3805
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.19598,
- "ms": 53500,
- "seconds": 54.0,
+ "cost_usd": 0.19924,
+ "ms": 56261,
+ "seconds": 56.4,
  "parts": null,
  "error": null,
  "score": {
@@ -84,11 +84,15 @@
    "program": 5,
    "courses": 0,
    "count": 5,
-   "not_verbatim": [],
-   "why": [],
+   "not_verbatim": [
+    "Demonstrate the interrelated aspects of our natural world through feedback loops across subsystems such as hydrosphere- atmosphere, atmosphere- biosphere, hydrosphere-atmosphere-biosphere connections or any of the planet's subsystems."
+   ],
+   "why": [
+    "not in the catalog text as printed: Demonstrate the interrelated aspects of our natural world through feedback loops"
+   ],
    "heading_printed": true,
    "heading_without_outcomes": false,
-   "pass": true
+   "pass": false
   },
   "careers": {
    "count": 0,
@@ -101,11 +105,25 @@
     "the record names no degree total and no general education units"
    ]
   },
-  "pass": false
+  "pass": false,
+  "gaps": [
+   {
+    "gap": "option_lists_read_apart",
+    "label": "An option the catalog prints takes more than one list under the option's own printed figure, and the record's one option group holds each list as an alternative of its own, so the program's units cannot be checked against the printed figures.",
+    "words": "Earth Sciences University Studies – 20-22 Unit Emphasis: SC Program: AA.1515"
+   }
+  ],
+  "confidence": {
+   "unit_arithmetic": 40,
+   "course_list_match": 100,
+   "ge_pattern": null,
+   "catalog_year": 100,
+   "source": 80
+  }
  },
  "record": {
   "program": {
-   "section_heading": "Earth Sciences University Studies – 20-22 Unit Emphasis (SC Program: AA.1515)",
+   "section_heading": "Earth Sciences University Studies – 20-22 Unit Emphasis: SC Program: AA.1515",
    "measure": "units",
    "total_units": {
     "min": 20,
@@ -127,7 +145,7 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
-    "Demonstrate the interrelated aspects of our natural world through feedback loops across subsystems such as hydrosphere-atmosphere, atmosphere-biosphere, hydrosphere-atmosphere-biosphere connections or any of the planet's subsystems.",
+    "Demonstrate the interrelated aspects of our natural world through feedback loops across subsystems such as hydrosphere- atmosphere, atmosphere- biosphere, hydrosphere-atmosphere-biosphere connections or any of the planet's subsystems.",
     "Explain life's connection to the abiotic world through the inclusion of evolution/natural selection and concepts in ecology/environmental quality and relate the dependence of life and the diversity of life to the abiotic world.",
     "Use the intersection of the hydrosphere, atmosphere and geosphere to define how they support the biosphere noting habitat qualities reliant on each within that intersection.",
     "Understand physical process that shape Earth's surface and the influence this has upon various aspects of the Earth system, including the anthrosphere.",
@@ -156,7 +174,7 @@
     ]
    },
    {
-    "name": "Degree Core (life science selection)",
+    "name": "Degree Core (choose one: BIOL 1 OR BOT 1 OR ZOOL 1 OR NHIS 5+5L OR NHIS 15+65 OR AGNR 60+61 OR ESCI 6)",
     "rule": "choose_courses",
     "minimum": 1,
     "option_group": null,
@@ -644,21 +662,11 @@
   ],
   "course_outcomes": [],
   "missing_explained": [],
-  "notes": [
-   "Section read is 'Earth Sciences – University Studies – 20-22 Unit Emphasis' (AA.1515); the text preceding it on page 74 (a teaching-oriented Earth Science program with its own outcomes and Core/Elective courses) belongs to a different program and was ignored.",
-   "total_units 20-22 taken from the heading '20-22 Unit Emphasis'; no degree total or GE pattern is printed in this section.",
-   "Degree Emphasis: the student chooses one of three emphases. All emphasis blocks share option_group 'Degree Emphasis', but the Geology and Earth History emphasis consists of two blocks (its required list plus 'At least 4 units' field-studies block) and the Earth Systems emphasis consists of four blocks (Geosphere, Hydrosphere, Atmosphere, Anthrosphere); a reviewer should treat each emphasis as the union of its blocks.",
-   "Life science selection in the Degree Core is printed as an OR list without a heading; recorded as choose one. Pairs printed with '+' (NHIS 5+5L, NHIS 15+65, AGNR 60+61) count together as one choice.",
-   "Paired 'and' options count as one choice: GEOG 1A and GEOG 1AL in the Geosphere requirement; ESCI 14 and ESCI 14L in the Atmosphere requirement. In the field-studies block each lecture is printed with its 'and' lab (e.g., ESCI 32 and ESCI 32L).",
-   "ESCI 6 appears both in the Degree Core life science selection and as an alternative to ESCI 2 in the Geology emphasis.",
-   "Closed list code 'SOCIC1000' (units not stored) was matched to the catalog's 'SOC C1000 Introduction to Sociology (3)'.",
-   "Catalog titles differ slightly from the closed list (e.g., ANTH 25 printed as 'Indigenous Peoples of North America'; ESCI 32 as 'Geology of the Northern Sierras').",
-   "Careers left empty: the description lists 'Examples of emphasis application in the degree' (conservation sciences, environmental law and policy, watershed studies, meteorology, natural resource management, science education, etc.), which read as fields of application rather than named careers; reviewer may wish to check."
-  ]
+  "notes": []
  },
- "extracted_run": "48010838482",
+ "extracted_run": 45841957622,
  "catalog_year": "2026-2027",
- "source_sha": "3ae7df876b07a72e",
+ "source_sha": "4fed824a6ddc4d56",
  "source_codes": [
   "AGNR11",
   "AGNR60",
@@ -708,8 +716,8 @@
   "NHIS65",
   "POLS25",
   "SOC25",
-  "SOCIC1000",
   "ZOOL1"
  ],
- "source_coverage": 1.0
+ "source_coverage": 0.98,
+ "read_run": "44513230805"
 }

@@ -1863,11 +1863,10 @@
    ],
    "extractor": "pypdf",
    "heading_named": false,
-   "text_sha": "0c88d8a33457bcf4"
+   "text_sha": "bd82f4f9cef0cdcc"
   },
   "listed": 57,
-  "text_chars": 16000,
-  "text_truncated": true
+  "text_chars": 16000
  },
  {
   "control_number": "18081",
@@ -2446,11 +2445,10 @@
    ],
    "extractor": "pypdf",
    "heading_named": false,
-   "text_sha": "ea4ef1e77f63576c"
+   "text_sha": "ff783f45d6f5d5be"
   },
   "listed": 41,
-  "text_chars": 16000,
-  "text_truncated": true
+  "text_chars": 16000
  },
  {
   "control_number": "18144",
@@ -2520,11 +2518,10 @@
    ],
    "extractor": "pypdf",
    "heading_named": false,
-   "text_sha": "1db3b033de87b180"
+   "text_sha": "e2320ef4a07c3ae2"
   },
   "listed": 59,
-  "text_chars": 12027,
-  "text_truncated": false
+  "text_chars": 12040
  },
  {
   "control_number": "18145",
@@ -2771,11 +2768,10 @@
    ],
    "extractor": "pypdf",
    "heading_named": false,
-   "text_sha": "ea4ef1e77f63576c"
+   "text_sha": "ff783f45d6f5d5be"
   },
   "listed": 54,
-  "text_chars": 16000,
-  "text_truncated": true
+  "text_chars": 16000
  },
  {
   "control_number": "18154",
@@ -3182,11 +3178,10 @@
    ],
    "extractor": "pypdf",
    "heading_named": false,
-   "text_sha": "e64cb98effd3c667"
+   "text_sha": "0c7f51898ca139ab"
   },
   "listed": 16,
-  "text_chars": 6187,
-  "text_truncated": false
+  "text_chars": 6189
  },
  {
   "control_number": "18626",
@@ -3255,11 +3250,10 @@
    ],
    "extractor": "pypdf",
    "heading_named": false,
-   "text_sha": "df5c90450f690793"
+   "text_sha": "ac19f7aa015a76c2"
   },
   "listed": 51,
-  "text_chars": 16000,
-  "text_truncated": true
+  "text_chars": 16000
  },
  {
   "control_number": "18655",
@@ -3267,7 +3261,7 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "pdf_pages",
-  "coverage": 1.0,
+  "coverage": 0.98,
   "codes_found": [
    "AGNR11",
    "AGNR60",
@@ -3317,7 +3311,6 @@
    "NHIS65",
    "POLS25",
    "SOC25",
-   "SOCIC1000",
    "ZOOL1"
   ],
   "source": {
@@ -3334,11 +3327,10 @@
    ],
    "extractor": "pypdf",
    "heading_named": false,
-   "text_sha": "3ae7df876b07a72e"
+   "text_sha": "4fed824a6ddc4d56"
   },
   "listed": 50,
-  "text_chars": 16000,
-  "text_truncated": true
+  "text_chars": 16000
  },
  {
   "control_number": "18657",
@@ -3485,11 +3477,10 @@
    ],
    "extractor": "pypdf",
    "heading_named": false,
-   "text_sha": "3ae7df876b07a72e"
+   "text_sha": "4fed824a6ddc4d56"
   },
   "listed": 47,
-  "text_chars": 16000,
-  "text_truncated": true
+  "text_chars": 16000
  },
  {
   "control_number": "19640",
@@ -4386,8 +4377,8 @@
   ],
   "source": {
    "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=94",
-   "title": "Transfer degree introduces students to English or English Education",
-   "h1": "Transfer degree introduces students to English or English Education",
+   "title": "Transfer degree  introduces students to English or English Education",
+   "h1": "Transfer degree  introduces students to English or English Education",
    "text_from": "pdf_pages",
    "label": null,
    "pages": [
@@ -4397,11 +4388,10 @@
    ],
    "extractor": "pypdf",
    "heading_named": true,
-   "text_sha": "a9428ab95b2524c5"
+   "text_sha": "99ba9422acc897ca"
   },
   "listed": 31,
-  "text_chars": 11521,
-  "text_truncated": false
+  "text_chars": 11534
  },
  {
   "control_number": "32573",
@@ -4506,11 +4496,10 @@
    ],
    "extractor": "pypdf",
    "heading_named": true,
-   "text_sha": "00d16e2e45f280b2"
+   "text_sha": "052c7b05c96d361b"
   },
   "listed": 6,
-  "text_chars": 16000,
-  "text_truncated": true
+  "text_chars": 16000
  },
  {
   "control_number": "33929",

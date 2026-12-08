@@ -9,7 +9,7 @@
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 13366,
+  "input_tokens": 13369,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 13366,
-    "output_tokens": 6808,
+    "input_tokens": 13369,
+    "output_tokens": 6644,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,17 +30,17 @@
     "model": null
    }
   ],
-  "output_tokens": 6808,
+  "output_tokens": 6644,
   "output_tokens_details": {
-   "thinking_tokens": 2238
+   "thinking_tokens": 2014
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.18962,
- "ms": 49059,
- "seconds": 49.4,
+ "cost_usd": 0.18636,
+ "ms": 47954,
+ "seconds": 48.1,
  "parts": null,
  "error": null,
  "score": {
@@ -107,11 +107,25 @@
     "the record names no degree total and no general education units"
    ]
   },
-  "pass": false
+  "pass": false,
+  "gaps": [
+   {
+    "gap": "option_lists_read_apart",
+    "label": "An option the catalog prints takes more than one list under the option's own printed figure, and the record's one option group holds each list as an alternative of its own, so the program's units cannot be checked against the printed figures.",
+    "words": "The student chooses one of three emphases (Geologic Technician, Weather Technician, Coastal Science Technician). Each emphasis spans two or three blocks; all emphasis blocks share option_group 'Degree Emphasis' and the blocks with the same emphasis-name prefix are completed together."
+   }
+  ],
+  "confidence": {
+   "unit_arithmetic": 40,
+   "course_list_match": 98,
+   "ge_pattern": null,
+   "catalog_year": 100,
+   "source": 80
+  }
  },
  "record": {
   "program": {
-   "section_heading": "Geosciences Technician General Studies – 26-30 Unit Emphasis",
+   "section_heading": "Geosciences Technician — General Studies – 26-30 Unit Emphasis (SC Program: AS.1602)",
    "measure": "units",
    "total_units": {
     "min": 26,
@@ -148,7 +162,7 @@
   },
   "blocks": [
    {
-    "name": "DEGREE CORE",
+    "name": "Degree Core",
     "rule": "all",
     "minimum": null,
     "option_group": null,
@@ -167,7 +181,7 @@
     ]
    },
    {
-    "name": "DEGREE CORE: Choose one of the following (mathematics)",
+    "name": "Degree Core: Choose one of the following (math/computing)",
     "rule": "choose_courses",
     "minimum": 1,
     "option_group": null,
@@ -228,7 +242,7 @@
     ]
    },
    {
-    "name": "DEGREE CORE: Choose one of the following (chemistry)",
+    "name": "Degree Core: Choose one of the following (chemistry)",
     "rule": "choose_courses",
     "minimum": 1,
     "option_group": null,
@@ -268,7 +282,7 @@
     ]
    },
    {
-    "name": "Emphasis in Geologic Technician",
+    "name": "Emphasis in Geologic Technician: Required",
     "rule": "all",
     "minimum": null,
     "option_group": "Degree Emphasis",
@@ -504,7 +518,7 @@
     ]
    },
    {
-    "name": "Emphasis in Weather Technician",
+    "name": "Emphasis in Weather Technician: Required",
     "rule": "all",
     "minimum": null,
     "option_group": "Degree Emphasis",
@@ -611,7 +625,7 @@
     ]
    },
    {
-    "name": "Emphasis in Coastal Science Technician",
+    "name": "Emphasis in Coastal Science Technician: Required",
     "rule": "all",
     "minimum": null,
     "option_group": "Degree Emphasis",
@@ -757,22 +771,21 @@
    }
   ],
   "notes": [
-   "The student chooses one of three emphases (Geologic, Weather, Coastal Science Technician); every block of each emphasis carries option_group 'Degree Emphasis' and the block name identifies which emphasis it belongs to.",
-   "total_units 26-30 taken from the heading 'General Studies – 26-30 Unit Emphasis'; no GE pattern, degree total or GE units are printed in this section.",
-   "Geologic Technician 'Select 3 units' lists ESCI 32, 32L, 33/33L, 34, 35/35L, 36, 37/37L, 38/38L without units; recorded with null units. Slash pairs (e.g., 33/33L) appear to be lecture/lab taken together.",
-   "In the 'Select 3 units' lists, GEOG 1A AND GEOG 1AL (and in Coastal, ESCI 37 AND 37L, ESCI 38 AND 38L) are printed as paired lecture/lab combinations; recorded as separate courses.",
-   "ESCI 7 printed with 4 units in the catalog; state file stores 3.",
-   "ESCI 16 printed as 'ESCI 16'; matched to closed-list 'ESCI16'.",
-   "NHIS 65 units printed as '1)' in the Geologic Technician list (typo); recorded as 1.",
-   "AGNR 12 Environmental Policy and Law is not in the closed list; recorded as catalog addition.",
-   "Description says at least one physics course is recommended for the degree but names no physics course, so no recommended block was recorded.",
-   "Careers recorded are the technician roles the description names (Geologic Technician, Weather Technician, Coastal Marine Science Technician, 'CMS Tech'); these also serve as emphasis names, reviewer should confirm.",
-   "Page 77 begins with the end of the A.S.-T in Geology section (its outcomes and core), which was not used."
+   "The student chooses one of three emphases (Geologic Technician, Weather Technician, Coastal Science Technician). Each emphasis spans two or three blocks; all emphasis blocks share option_group 'Degree Emphasis' and the blocks with the same emphasis-name prefix are completed together.",
+   "total_units 26-30 taken from the heading 'General Studies – 26-30 Unit Emphasis'. No degree total or GE pattern/units are printed for this award.",
+   "In the Geologic Technician 'Select 3 units' list, ESCI courses are printed as 'ESCI 32, 32L, 33/33L 34, 35/35L, 36, 37/37L, 38/38L' with no units; recorded individually with units null. No ESCI 34L or 36L is printed. Pairs marked AND (GEOG 1A AND GEOG 1AL; ESCI 37 AND 37L; ESCI 38 AND 38L) are recorded as separate courses; the catalog may intend them to be taken together.",
+   "ESCI 7 printed with 4 units in the catalog; closed list stores 3.",
+   "ESCI 16 printed as 'ESCI 16'; matched to closed-list entry 'ESCI16'.",
+   "AGNR 12 (Environmental Policy and Law) is not in the closed list; recorded as catalog addition.",
+   "The description says at least one physics course is recommended for the degree, but no specific physics course is named; no recommended block recorded.",
+   "Careers listed are the technician roles named in the description (Geologic Technician, Weather Technician, Coastal Marine Science Technician, 'CMS Tech'); they are also emphasis names — reviewer may judge whether they count as careers.",
+   "Each emphasis notes that specific GE (Social Science, Ethnic Studies, Humanities) courses can further support it; these are not requirements and are not recorded.",
+   "Page begins with the end of the A.S.-T Geology section (outcomes 3-4, requirements) which belongs to another award and was ignored."
   ]
  },
- "extracted_run": "48010838482",
+ "extracted_run": "44513230805",
  "catalog_year": "2026-2027",
- "source_sha": "df5c90450f690793",
+ "source_sha": "ac19f7aa015a76c2",
  "source_codes": [
   "AGNR1",
   "AGNR50",

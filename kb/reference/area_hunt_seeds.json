@@ -2,13 +2,13 @@
  "_what": "Area-bot hunt-row seeds (Exhibits, Subjects, Common CRs, Courses, Programs), Dec 2, 2026, normalized by COBIx to kb/_collect_hunts.py's row shape at 45c492b4. Drop in as kb/reference/area_hunt_seeds.json; nothing here is derived by machine, so each row needs its own leave rule (a read succeeds or Sam resolves it).",
  "schema_from": "origin/claude/s763-collect-hunts 45c492b4ce08f37246ea23e4b023fc323e645464 kb/_collect_hunts.py build()",
  "totals": {
-  "rows": 188,
+  "rows": 189,
   "by_area": {
    "exhibits": 88,
    "subjects": 8,
    "common_crs": 2,
    "courses": 28,
-   "programs": 47,
+   "programs": 48,
    "skyview": 4,
    "library": 2,
    "credentials": 8,
@@ -3518,7 +3518,7 @@
    "kind": "programs_unlanded_branch",
    "college": null,
    "source": "Branches of the S763n night run",
-   "reason": "Five colleges still hold a free capture (six when this row was written) of 2026-12-02 that listed programs to reread and was never sent; each is one commit on its branch (claude/s763n-wave-<college>) holding capture_preview.json alone. By capture run: Clovis 46824474424 (21 listed), Cuyamaca 46824500423 (4), Los Angeles Mission 46824477979 (3), Los Angeles Trade-Technical 46824481940 (8), Santa Rosa 46824488742 (8), Shasta 46824470938 (18): 62 programs, each with a filed record, so these are rereads (work order 3) and keep-better runs before any replaces a row. Golden West is read: the 12:12Z firing of 2026-12-06 filed its preview on claude/s776n-reread-goldenwest, read the 26 from the staged pages (run 47648641736, $2.13) and kept 25 by keep-better (#4254; 19380 is on hunt-programs-goldenwest-19380-live-run-differs); #4254 merged and step=reread run 47651147562 replaced the 25 rows (live read 12:47Z). Santa Monica is done (both filed records kept). The route that worked, a college a night: copy capture_preview.json from the wave branch (the contents API reads it in seconds; a git fetch of the old branch takes minutes) onto a branch cut from main, dispatch step=read with sources_from=<the capture run> and only=<the listed keys whose coverage is no lower than was_coverage>, then keep-better with a live read of checked rows and live runs, then a PR, then step=reread. Clovis 33431 reads worse in the new window (0.773 against 0.909 filed): leave it out of only=. Update, the 06:12Z firing of 2026-12-07: Clovis is read. Its preview was filed on claude/s776n-reread-clovis and read 47762680634 read 20 of its 21 from the staged pages ($1.57; 33431 left out). The extraction's guard kept 3 filed records; keep-better restored 33467 (the reread's heading names the transfer degree); six tied rereads were left on the filed record by hand because it carries a pin, a named gap, course_renumbers or a plan's work (33432, 33433, 33486, 33493, 37227, 39539; hunt-programs-keep-better-tie-drops-later-work); 10 are kept. One new passing program, 37949 Accounting A.S. PR #4283; after its merge, step=reread with force=47762680634 from a branch cut from main replaces 10 rows. Remaining: Cuyamaca 4, Los Angeles Mission 3, Los Angeles Trade-Technical 8, Santa Rosa 8, Shasta 18 (41 programs). Before a wave PR's first push, restore main's file for any kept reread whose filed record carries later work, run every tests/program_*test.py that names the college, and rebuild kb/status/program_ladders and kb/status/program_certs for it. Update, the 08:12Z firing of 2026-12-07: Clovis is live. #4283 merged (6e8c88c0) and step=reread run 47791821625 (force=47762680634, from claude/s776n-rereadload-clovis, cut from main) posted 10 and replaced 10, inserted none; the live read after shows the 10 rows at run 47762680634, 0 of the college's 109 checked, the table still at 19,381. Five colleges and 41 programs remain, a college a night: Shasta 18, Los Angeles Trade-Technical 8, Santa Rosa 8, Cuyamaca 4, Los Angeles Mission 3.",
+   "reason": "Five colleges still hold a free capture (six when this row was written) of 2026-12-02 that listed programs to reread and was never sent; each is one commit on its branch (claude/s763n-wave-<college>) holding capture_preview.json alone. By capture run: Clovis 46824474424 (21 listed), Cuyamaca 46824500423 (4), Los Angeles Mission 46824477979 (3), Los Angeles Trade-Technical 46824481940 (8), Santa Rosa 46824488742 (8), Shasta 46824470938 (18): 62 programs, each with a filed record, so these are rereads (work order 3) and keep-better runs before any replaces a row. Golden West is read: the 12:12Z firing of 2026-12-06 filed its preview on claude/s776n-reread-goldenwest, read the 26 from the staged pages (run 47648641736, $2.13) and kept 25 by keep-better (#4254; 19380 is on hunt-programs-goldenwest-19380-live-run-differs); #4254 merged and step=reread run 47651147562 replaced the 25 rows (live read 12:47Z). Santa Monica is done (both filed records kept). The route that worked, a college a night: copy capture_preview.json from the wave branch (the contents API reads it in seconds; a git fetch of the old branch takes minutes) onto a branch cut from main, dispatch step=read with sources_from=<the capture run> and only=<the listed keys whose coverage is no lower than was_coverage>, then keep-better with a live read of checked rows and live runs, then a PR, then step=reread. Clovis 33431 reads worse in the new window (0.773 against 0.909 filed): leave it out of only=. Update, the 06:12Z firing of 2026-12-07: Clovis is read. Its preview was filed on claude/s776n-reread-clovis and read 47762680634 read 20 of its 21 from the staged pages ($1.57; 33431 left out). The extraction's guard kept 3 filed records; keep-better restored 33467 (the reread's heading names the transfer degree); six tied rereads were left on the filed record by hand because it carries a pin, a named gap, course_renumbers or a plan's work (33432, 33433, 33486, 33493, 37227, 39539; hunt-programs-keep-better-tie-drops-later-work); 10 are kept. One new passing program, 37949 Accounting A.S. PR #4283; after its merge, step=reread with force=47762680634 from a branch cut from main replaces 10 rows. Remaining: Cuyamaca 4, Los Angeles Mission 3, Los Angeles Trade-Technical 8, Santa Rosa 8, Shasta 18 (41 programs). Before a wave PR's first push, restore main's file for any kept reread whose filed record carries later work, run every tests/program_*test.py that names the college, and rebuild kb/status/program_ladders and kb/status/program_certs for it. Update, the 08:12Z firing of 2026-12-07: Clovis is live. #4283 merged (6e8c88c0) and step=reread run 47791821625 (force=47762680634, from claude/s776n-rereadload-clovis, cut from main) posted 10 and replaced 10, inserted none; the live read after shows the 10 rows at run 47762680634, 0 of the college's 109 checked, the table still at 19,381. Five colleges and 41 programs remain, a college a night: Shasta 18, Los Angeles Trade-Technical 8, Santa Rosa 8, Cuyamaca 4, Los Angeles Mission 3. Update, the 07:12Z firing of 2026-12-08 (S781n): Shasta is read. Its preview was filed on claude/s781n-reread-shasta and read 48010838482 read all 18 from the staged pages ($1.96). The extraction's guard kept 2 filed records (09506, 18095). Six rereads are kept, each a tie with the filed record and the current catalog text (13196, 31846, 33929, 35244, 38138, 41811). Six tied rereads were left on the filed record by hand because it carries score.gaps (18080, 18143, 18144, 18626, 18655, 18659; hunt-programs-keep-better-tie-drops-later-work). Three more stay on the filed record because the S727 and S739 plans' tests pin their pages: 18625 and 32493, which the reread turns to passing, and 33268, a tie (hunt-programs-shasta-reread-gains-pinned-s781n). 18153 came back not found again and stays in held_for_person. After the PR merges, step=reread with force=48010838482 from a branch cut from main replaces 6 rows. Four colleges and 23 programs remain, a college a night: Los Angeles Trade-Technical 8, Santa Rosa 8, Cuyamaca 4, Los Angeles Mission 3.",
    "examples": [
     "Clovis 33431 Life Science A.S.: the new page window covers 77% of its list, the filed one 91%",
     "Golden West, read 2026-12-06: 31116 History A.A.-T 0.938 against 0.688 filed; 25 of 26 kept",
@@ -3526,10 +3526,10 @@
    ],
    "found_on": "2026-12-02",
    "owner": "The CPL queue (nightly)",
-   "recheck_on": "2026-12-08",
+   "recheck_on": "2026-12-09",
    "frees": {
-    "n": 5,
-    "what": "colleges (41 programs listed to reread)"
+    "n": 4,
+    "what": "colleges (23 programs listed to reread)"
    },
    "actions": [
     "Paste a URL",
@@ -3540,6 +3540,36 @@
    "pillar": "Build",
    "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky",
    "leaves_when": "each of the six captures is sent and kept-better, or closed with a recorded reason"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-shasta-reread-gains-pinned-s781n",
+   "key": "hunt-programs-shasta-reread-gains-pinned-s781n",
+   "kind": "programs_held_for_person",
+   "college": "Shasta College",
+   "source": "Shasta College's 2026-2027 catalog PDF, read 48010838482 (branch claude/s781n-reread-shasta, commit 7eee36a9)",
+   "reason": "Two Shasta rereads of 2026-12-08 pass where the filed record does not, and neither is live. The S727 and S739 plans' tests pin the pages these programs were read from: tests/program_piles_s727_shasta_test.py fails with \"18625: today's scorer does not pass the filed record\" once 18625 passes, and tests/program_piles_s739_shasta_test.py fails on 18098 and 18626 (\"its page is shared only where pinned\") once 32493 moves from page 95 to 94 and 33268 from page 77 to 76. The night run kept main's filed records for the three and changed no test. The fix is a plain session's: bring the two plans' pins up to the current pages, then post the three records from the filing commit with keep-better.",
+   "examples": [
+    "18625 General Studies - Coastal Oceanographic: the reread passes, coverage 0.75 against 0.312 filed",
+    "32493 English: the reread passes at coverage 1.0; the filed record does not pass",
+    "33268 Geology: a tie; the reread reads page 76, the filed record page 77"
+   ],
+   "found_on": "2026-12-08",
+   "owner": "Sky (Programs)",
+   "recheck_on": "2026-12-12",
+   "frees": {
+    "n": 2,
+    "what": "programs (two passing rereads; one tie)"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "Sky, the S781n night run (2026-12-08, the 07:12Z firing)",
+   "leaves_when": "the three rereads are live, or each is closed with a recorded reason"
   },
   {
    "area": "programs",
