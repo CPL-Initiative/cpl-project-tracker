@@ -1,7 +1,7 @@
 ---
 title: "Library / where decks, films and documents live — lane state"
 created: 2026-10-05
-updated: 2026-11-29
+updated: 2026-12-08
 tags: [reference, roadmap-lane, library, drive, deliverables]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -24,7 +24,7 @@ change except the replace step: the gold view tabs, one 13px size, Find a docume
 the Public tag, the bottom bar with Copy link, the Publish step on `cpl_library_set_public()`, and Ask a session to
 redraft. Replace with a new version opens a panel that says the step ships in PR B, which holds the database work.
 
-**LIVE (S780, #4332, #4334, #4337): the Innovation Showcase pages.** `library/cpl-innovation-showcase/` and `library/my-cpl-story/` (37 stories, Caladea self-hosted), built by `scripts/innovation_showcase/build.py` (`--check` in tests); figures read at build time, programs with CPL from `pathways_with_cpl.compute()` (2,663 of 20,352; Sam, Dec 7, after COBIx could not correct it on its side). Records `cpl-innovation-showcase` and `my-cpl-story` live in `cpl_library` (cohort `library-showcase-s780@bot`; v3 apply run 47968337220). **NEXT (Sam, Dec 8):** each trade shows its top program's units. **NEXT (S765 part B):** the Replace engineering starts from `main`; part A (#4095) merged; its line is in [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S780 checkpoint)*.
+**LIVE (S780, #4332, #4334, #4337): the Innovation Showcase pages.** `library/cpl-innovation-showcase/` and `library/my-cpl-story/` (37 stories, Caladea self-hosted), built by `scripts/innovation_showcase/build.py` (`--check` in tests); figures read at build time, programs with CPL from `pathways_with_cpl.compute()` (2,663 of 20,352; Sam, Dec 7, after COBIx could not correct it on its side). Records `cpl-innovation-showcase` and `my-cpl-story` live in `cpl_library` (cohort `library-showcase-s780@bot`; v3 apply run 47968337220). **NEXT (Sam, Dec 8):** each trade shows its top program's units. **LIVE (S782, #4384): part B, Replace with a new version, Version history and Restore.** Part A (#4095) is in [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S780 checkpoint)*. **NEXT (part B):** #4387 merges and `supabase-migrate.yml` applies `2026-12-08_library_replace_version.sql` (four functions, no rows); a session confirms the four functions and their grants live; then Sam presses Replace on CPL Funding in Motion (`8b406c1c-5834-4018-ab10-b7b54e363bf0`) with the n2 page link. No session makes that swap.
 
 **The check run, the S735 pitfalls and the publish prefill (#3865):** the check-run paragraph as it stood, verbatim in [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S765 checkpoint)*.
 
@@ -55,17 +55,11 @@ Deploying, Live (only once the page's own address answers), or Failed with the f
 
 ✅ **The tab is built** (`library.js`, under *Sierra & Team Tools*, 2026-10-05): it reads `cpl_library` live behind the team phrase; Add, File it, Edit and Retire write to the table, nothing deletes, and a trigger files every prior row in `cpl_library_history`. Schema `kb/supabase_cpl_library.sql`; test `tests/library.test.js`. The paragraph as it stood: [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S690 checkpoint)*.
 
-✅ **A piece's link beside a file** (2026-11-09, #3000): moved verbatim to the lessons, *Moved from the lane (tender-fermi, 2026-11-10)*.
-
-✅ **Any file, and a new piece drafted on its card** (#3077): `docs/library_lessons.md`, *Moved from the lane (S667 checkpoint)*.
-
-✅ **Start a piece is built** (2026-10-06): moved verbatim to [`docs/library_lessons.md`](../../library_lessons.md), *Moved from the lane (S686 light checkpoint)*.
+✅ **Four finished pointer lines** (a piece's link beside a file, any file, Start a piece, the team phrase lists publicly): verbatim in [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S783 checkpoint)*.
 
 ✅ **The public library is built** (2026-10-20): one record and a switch, never a copy; `cpl_library_set_public()` lists, `cpl_library_public()` (anon) serves `library/` and the Admin tab's panel. Schema `kb/supabase_cpl_library_public.sql`; test `tests/public_library.test.js`; `npm run a11y -- public-library public-library-dark` (a bare `library` is not a target). The paragraph as it stood: [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S690 checkpoint)*.
 
 ✅ **The page in Malone's look, the box's line beside its field, the public 25px target floor, the CPL Initiative overview, the JST guide, version stamps off Pages, Create as one form and DSP Version 3:** moved verbatim to [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S735 checkpoint)*.
-
-✅ **The team phrase lists publicly too** (Sam, 2026-10-23; `cpl_library_set_public()` takes `team_pass_ok()` or `is_allowed_reviewer()`): moved verbatim to the lessons, *Moved from the lane (SkyWhirlpool, 2026-11-11)*.
 
 ✅ **Who a piece is made for** (Sheet 120, built S459: `for_kind`, `for_category`, `for_name`; **Make a visual**): the paragraph as it stood, [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S690 checkpoint)*.
 

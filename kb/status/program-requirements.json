@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-08T14:53:15Z",
-  "session": 782,
-  "moniker": "SkyWombat",
+  "written_at": "2026-12-08T17:22:33Z",
+  "session": 783,
+  "moniker": "SkyHeron",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_783_handoff.md",
+  "handoff": "docs/session_784_handoff.md",
   "next_step": {
-    "title": "Load Citrus College's course objectives",
-    "text": "Once the objectives-only gate PR merges and its full read lands, a load PR files about 1,000 objective rows for Citrus College, with a receipt and a live check."
+    "title": "Land the Citrus receipt and the Library apply",
+    "text": "Once COBIx clears #4386 and #4387 and they merge, a session confirms the four Library functions are live, then the CRIM M10HY move to WEXP runs when the curation snapshot syncs."
   },
   "round": {
     "_what": "The Programs job's current round of Sam's rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -348,6 +348,10 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-08T17:45:00Z",
+      "text": "No harvest data moved in Sam's session 783 (a checkpoint of S782's afternoon: Citrus College's 972 objective rows loaded, the Library's Replace merged). The harvest stays with the night routine. Today's headline: 15,779 of 20,282 active programs have a complete record, at 118 colleges."
+    },
     {
       "at": "2026-12-08T15:05:00Z",
       "text": "No harvest data moved at the start of Sam's session 782 (the hand-over from the phone session and a light checkpoint). The harvest stays with the night routine. Today's headline: 15,779 of 20,282 active programs have a complete record, at 118 colleges."
