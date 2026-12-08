@@ -82,7 +82,11 @@ function SIFIX(extra) {
 function NSFIX(extra) {
   const W = nsWorklist(extra), C = JSON.parse(JSON.stringify(COMMONS));
   C.rows.find((r) => r.key === "exhibit").facts.no_subject = W.items.length;
-  return { "kb/exhibit_subject_out/worklist.json": W, "kb/status/commons.json": C };
+  /* N1 tests the job_ruling filing, not the rulings file: S781 filed the same 59 picks in
+     kb/reference/nosubj_subject_rulings.json, so the fixture reads that file without its Dec 7 rows. */
+  const R = JSON.parse(fs.readFileSync("kb/reference/nosubj_subject_rulings.json", "utf8"));
+  R.rulings = R.rulings.filter((r) => r.date < "2026-12-07");
+  return { "kb/exhibit_subject_out/worklist.json": W, "kb/status/commons.json": C, "kb/reference/nosubj_subject_rulings.json": R };
 }
 
 (async function () {
