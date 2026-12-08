@@ -181,7 +181,6 @@ OBJ_WORDS = re.compile(r"(course\s+)?objectives?\b", re.I)
 HEAD_TAG = re.compile(r"<h([1-6])\b[^>]*>(.*?)</h\1\s*>", re.I | re.S)
 TAG = re.compile(r"<[^>]+>")
 LI = re.compile(r"<li\b[^>]*>(.*?)</li\s*>", re.I | re.S)
-NUMBERED = re.compile(r"(?m)^\s*(?:\(?\d{1,2}[.)]|[A-Za-z][.)])\s+")
 BREAK = re.compile(r"<\s*(br|/p|/div|/li|/h[1-6]|/tr)\b[^>]*>", re.I)
 
 
@@ -217,28 +216,49 @@ def section(page: str, words: re.Pattern, exclude: re.Pattern | None = None) -> 
     return None, ""
 
 
+MARKER = re.compile(r"(?<![\w.,])(\d{1,2})[.)](?=[\s?\xa0]|$)")
+PART_LABEL = re.compile(r"\s+Part\s+\d+\s*:?\s*$", re.I)
+JUNK_Q = re.compile(r"\?(?=[A-Za-z0-9(])|(?<=[.;:])\?+(?=\s|$)|(?<=\s)\?+(?=\s)")
+
+
+def tidy(item: str) -> str:
+    """Collapse whitespace and drop the stray "?" Fresno's editor leaves for a non-breaking space ("style?and"); a "?"
+    that ends a question stays."""
+    return re.sub(r"(?<=[.;:])\s+\?+$", "", " ".join(JUNK_Q.sub(" ", item).split()))
+
+
+def numbered(text: str) -> list[str]:
+    """Items split at a run of item numbers printed inline ("1. ... 2. ... 3. ..."): a marker counts only when it is
+    the next number of the run, or a 1 that starts a new run (a second part). Each item keeps its marker."""
+    cuts, want = [], 1
+    for m in MARKER.finditer(text):
+        n = int(m.group(1))
+        if n == want or (n == 1 and cuts):
+            cuts.append(m.start())
+            want = n + 1
+    if len(cuts) < 2:
+        return []
+    out = [tidy(text[a:b]) for a, b in zip(cuts, cuts[1:] + [len(text)])]
+    # A run that restarts at 1 is a second part: the part's label ("Part 2") printed before it is no part of the item
+    # it follows.
+    return [PART_LABEL.sub("", x) if i + 1 < len(out) and MARKER.match(out[i + 1]).group(1) == "1" else x
+            for i, x in enumerate(out)]
+
+
 def items_of(fragment: str) -> list[str]:
-    """The items printed under a heading: <li> items where the section has them, else lines split on numbered or
-    lettered markers ("1.", "2)", "A)"), each kept as printed with its marker; text with no marker is one item per
-    line."""
-    lis = [text_of(x) for x in LI.findall(fragment or "")]
+    """The items printed under a heading: <li> items where the section has them; else a run of inline item numbers
+    (numbered); else one item per line. Each kept as printed, marker included."""
+    lis = [tidy(text_of(x)) for x in LI.findall(fragment or "")]
     lis = [x for x in lis if LETTER.search(x)]
     if lis:
         return lis
     lines = lines_of(fragment)
     if not lines:
         return []
-    joined = "\n".join(lines)
-    starts = [m.start() for m in NUMBERED.finditer(joined)]
-    if not starts:
-        return [x for x in lines if LETTER.search(x)]
-    out = []
-    lead = joined[:starts[0]].strip()
-    for a, b in zip(starts, starts[1:] + [len(joined)]):
-        item = " ".join(joined[a:b].split())
-        if LETTER.search(item):
-            out.append(item)
-    return out if out else ([lead] if LETTER.search(lead) else [])
+    split = numbered(" ".join(lines))
+    if split:
+        return [x for x in split if LETTER.search(x)]
+    return [tidy(x) for x in lines if LETTER.search(x)]
 
 
 LETTER = re.compile(r"[^\W\d_]")

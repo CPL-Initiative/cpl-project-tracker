@@ -1,4 +1,5 @@
 # Each line is one kb/_simple_syllabus_read.py call on the runner (.github/workflows/simple-syllabus-read.yml).
 # A push that changes this file from main's runs it; to run the same lines again, change this comment.
---tenant cerritos --fixtures pnbwtwblq,hcue1dvgk,eqgr6drg4,dwqlv9kxj,p78vjobgw
---tenant fresnocitycollege --fixtures dw8sxleqp,eeufyqitq,oucgtd6kk,scyr7eh4j,zbehj6u73
+# S785 full reads (#4409): one representative syllabus per course.
+--tenant cerritos --full
+--tenant fresnocitycollege --full
