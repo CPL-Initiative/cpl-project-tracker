@@ -3123,6 +3123,11 @@ jobs:
       - name: eLumen outline reads (LACCD library, public view, whitelist, no-drop, load)
         if: matrix.shard == 3
         run: python3 tests/laccd_elumen_read_test.py
+      # De Anza's eLumen tenant prints a campus letter before the number (ACCT D001A for the records' ACCT 1A); the
+      # join drops it for that college only and flags the row (S781n). Replays the filed read 46312672023 by code.
+      - name: eLumen campus letter (De Anza's printed code joins the records' code)
+        if: matrix.shard == 3
+        run: python3 tests/elumen_campus_prefix_test.py
       # Objectives with every SLO read (S649; Sam, 2026-11-13): each outline system's
       # trial pages file objectives where they print them, a read with SLOs and no
       # objectives is named by the reread plan, and the objectives load posts only
