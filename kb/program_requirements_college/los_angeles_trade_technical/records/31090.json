@@ -9,7 +9,7 @@
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 13084,
+  "input_tokens": 13097,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 13084,
-    "output_tokens": 3141,
+    "input_tokens": 13097,
+    "output_tokens": 3544,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,17 +30,17 @@
     "model": null
    }
   ],
-  "output_tokens": 3141,
+  "output_tokens": 3544,
   "output_tokens_details": {
-   "thinking_tokens": 1323
+   "thinking_tokens": 1679
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.11516,
- "ms": 26151,
- "seconds": 27.3,
+ "cost_usd": 0.12327,
+ "ms": 28106,
+ "seconds": 28.9,
  "parts": null,
  "error": null,
  "score": {
@@ -79,7 +79,8 @@
    ],
    "against": "program",
    "why": [],
-   "short_high": true
+   "short_high": true,
+   "rescored": "Sam's ruling of 2026-11-17, short high end"
   },
   "repeated": {
    "codes": [],
@@ -103,11 +104,18 @@
   "degree": {
    "status": "read"
   },
-  "pass": true
+  "pass": true,
+  "course_renumbers": [
+   {
+    "printed": "PLUMBING 028",
+    "listed": "PLUMBNG28",
+    "block": "Required Courses"
+   }
+  ]
  },
  "record": {
   "program": {
-   "section_heading": "ENERGY EFFICIENCY TECHNICIAN",
+   "section_heading": "ENERGY EFFICIENCY TECHNICIAN ▌ Associate in Science Degree",
    "measure": "units",
    "total_units": {
     "min": 40,
@@ -134,13 +142,13 @@
     "Recommend alternative energy methods to reduce utility costs and provide green energy substitutes for fossil fuel energy forms."
    ],
    "careers": [
-    "energy/utility sector",
-    "residential and commercial renewable energy-related occupations"
+    "residential and commercial renewable energy-related occupations",
+    "renewable energy and/or energy efficiency occupations"
    ]
   },
   "blocks": [
    {
-    "name": "REQUIRED COURSES",
+    "name": "Required Courses",
     "rule": "all",
     "minimum": null,
     "option_group": null,
@@ -267,13 +275,13 @@
     ]
    },
    {
-    "name": "MAJOR ELECTIVES",
+    "name": "Major Electives",
     "rule": "choose_units",
     "minimum": 4,
     "option_group": null,
     "stated": {
-     "min": null,
-     "max": null
+     "min": 4,
+     "max": 4
     },
     "courses": [
      {
@@ -324,38 +332,14 @@
   "course_outcomes": [],
   "missing_explained": [],
   "notes": [
-   "Section prose names the award 'Renewable Energy Technician W/ Energy Efficiency Emphasis' while the heading reads 'Energy Efficiency Technician'; the summary table row at top of page 138 is cut off ('Technician T031090C A.S. 21* 36-38 4 40-42').",
-   "ge_units 21 taken from the summary table row; the catalog says any General Education Pattern may fulfill it, so ge_pattern is null. 'At least 60 degree applicable units' is a generic statement, not recorded as degree_total.",
-   "MATH 115 alternative is printed as 'MATH 115 or higher Elementary Algebra (3-5)'; recorded with units 3 (low end), and the required block's stated 36-38 reflects this range.",
-   "PLUMBING 028 in the catalog is treated as closed-list PLUMBNG 28; BLDGCTQ 010/007/009/012 treated as closed-list BLDGCTQ 10/7/9/012; REF A/C 105 as REFAC105.",
-   "Major electives: intro and table state 4 units of Major Electives, while the list header says '1 or more courses'; recorded as choose_units 4. The semester plan shows three 'Elective(s) 2' lines (6 units), inconsistent with the 4-unit major elective requirement.",
-   "BLDGCTQ 921 printed at 4 units in catalog; state file stores 2."
+   "The award table row at the top of page 138 is cut off; only 'Technician T031090C A.S. 21* 36-38 4 40-42' is visible (GE 21*, required 36-38, major electives 4, major 40-42). GE units of 21 taken from that row; the footnote says any GE pattern may be used, so ge_pattern is null.",
+   "Narrative calls the degree 'Renewable Energy Technician W/ Energy Efficiency Emphasis' while the heading is 'Energy Efficiency Technician'.",
+   "Major Electives heading says '1 or more courses from the following list'; recorded as choose_units 4 based on the narrative '4 unit of Major Electives' and the table's 4 elective units. The semester plan, however, shows three 'Elective(s) 2' lines (6 units), inconsistent with 4; reviewer should check. These semester elective lines were treated as the major electives, not open electives.",
+   "MATH 115 is printed as 'MATH 115 or higher Elementary Algebra (3-5)'; recorded as an alternative with 3 units (low end); 'or higher' allows higher math courses.",
+   "Required courses are printed by semester (I-IV); combined into one 'all' block. Stated 36-38 reflects the MATH alternative's unit range.",
+   "BLDGCTQ 921 is printed with 4 units though the state file stores 2.",
+   "'At least 60 degree applicable units are required to earn an Associate degree' is a generic statement, not recorded as degree_total."
   ]
  },
- "extracted_run": "48058926652",
- "catalog_year": "2026-2027",
- "source_sha": "39f071eb5f946522",
- "source_codes": [
-  "BLDGCTQ10",
-  "BLDGCTQ12",
-  "BLDGCTQ7",
-  "BLDGCTQ9",
-  "BLDGCTQ921",
-  "CRPNTRY148",
-  "ECONMT100",
-  "ECONMT105",
-  "ECONMT110",
-  "ECONMT115",
-  "ECONMT116",
-  "ECONMT119",
-  "ECONMT129",
-  "ECONMT171",
-  "ECONMT173",
-  "ECONMT205",
-  "PLUMBNG28",
-  "REFA/C100",
-  "REFA/C110",
-  "REFA/C165"
- ],
- "source_coverage": 0.952
+ "extracted_run": "39115770293"
 }
