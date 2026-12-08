@@ -1,0 +1,114 @@
+{
+ "college": "Gavilan College",
+ "run": "48048836196",
+ "written": "2026-12-08T11:59:37Z",
+ "rule": "a checked live row restores, or is held where the base files none; then own program (a heading sharing a title word, or a generic heading on a page the address or the capture shows is the program's own; then heading_award_check), where a failing re-read is restored, or held where the base files none or the live row already holds this run; then a live row holding this run keeps its record and names no dispatch; then a supplied live run other than the filed record's is held for a person; then first difference decides: score.pass, passes_live, coverage.pass, none_placed false, higher share, arithmetic equal / unstated passing / unequal / unstated failing / incomplete; a tie keeps the re-read; no filed record keeps the new one (d-reread-keep-the-better-s683; COBIx on #3544 and #3547)",
+ "checked": [],
+ "live_runs": {
+  "12002": "38948144064"
+ },
+ "live_read_at": "2026-12-08T12:00:00Z",
+ "dispatch": [
+  {
+   "workflow": "program-requirements-college.yml",
+   "ref": "claude/s782n-read-gavilan",
+   "inputs": {
+    "college": "Gavilan College",
+    "step": "reread",
+    "force": "48048836196"
+   },
+   "posts": 1,
+   "control_numbers": [
+    "12002"
+   ],
+   "not_live_at_run": [
+    "12002"
+   ]
+  }
+ ],
+ "carried_runs": {},
+ "counts": {
+  "reread": 1,
+  "kept": 1,
+  "restored": 0,
+  "restored_filed_pass": 0,
+  "restored_not_own_program": 0,
+  "held_for_person": 0,
+  "held_checked": 0,
+  "held_live_run": 0,
+  "new": 0,
+  "already_live": 0,
+  "kept_on_own_page": 0,
+  "plain_reread_would_lose_pass": 0,
+  "kept_by_extraction_guard": 0,
+  "run_places_none_after": 0,
+  "folder_places_none_after": 1,
+  "records_after": 110,
+  "dropped_by_filing": 0,
+  "dropped_filed_passes": 0
+ },
+ "runs": {
+  "48048836196": {
+   "base": "origin/main",
+   "base_sha": "0065bf83953df71dcfcc66d34731035ccfa005f7",
+   "decided": "2026-12-08T11:59:37Z",
+   "counts": {
+    "reread": 1,
+    "kept": 1,
+    "restored": 0,
+    "restored_filed_pass": 0,
+    "restored_not_own_program": 0,
+    "held_for_person": 0,
+    "held_checked": 0,
+    "held_live_run": 0,
+    "new": 0,
+    "already_live": 0,
+    "kept_on_own_page": 0,
+    "plain_reread_would_lose_pass": 0,
+    "kept_by_extraction_guard": 0,
+    "run_places_none_after": 0,
+    "folder_places_none_after": 1,
+    "records_after": 110,
+    "dropped_by_filing": 0,
+    "dropped_filed_passes": 0
+   },
+   "kept_by_extraction_guard": {},
+   "next_read_pays": [],
+   "dropped_by_filing": [],
+   "programs": [
+    {
+     "control_number": "12002",
+     "title": "Communication Studies",
+     "award": "A.A. Degree",
+     "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4100/3983",
+     "filed_source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4100/3983",
+     "filed_run": "38948144064",
+     "reread": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 1.0,
+      "placed": 17,
+      "listed": 17,
+      "arithmetic": "equal"
+     },
+     "live_run": "38948144064",
+     "filed": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 0.882,
+      "placed": 15,
+      "listed": 17,
+      "arithmetic": "equal"
+     },
+     "plain_reread_loses_pass": false,
+     "outcome": "kept",
+     "why": "the re-read covers more (share 1.0 against 0.882)"
+    }
+   ]
+  }
+ }
+}
