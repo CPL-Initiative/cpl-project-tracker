@@ -3059,7 +3059,7 @@ module.exports = {
      first story and on its closing slide (?still=1, ?cta=1), so the measurement is of a fixed frame. */
   "library-innovation-showcase": { file: "library/cpl-innovation-showcase/index.html", title: "CPL Innovation Showcase (public Library page)",
     /* The event tag and "Take this page with you" QR are for the laptop screen; a phone already has the page. */
-    mayHideBelow: [".cplh .tag", ".bottom .qr"] },
+    mayHideBelow: [".sc-head .tag", ".bottom .qr"] },
   "library-my-cpl-story": { file: "library/my-cpl-story/index.html", query: "?still=1", title: "My CPL Story slideshow (public Library page)",
     targetSizeExempt: STORY_STEP_EXEMPT, mayHideBelow: STORY_MOBILE_SWAP },
   "library-my-cpl-story-cta": { file: "library/my-cpl-story/index.html", query: "?cta=1&still=1&t=9", title: "My CPL Story, the closing slide (public Library page)",

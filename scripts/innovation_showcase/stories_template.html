@@ -9,7 +9,7 @@ body{height:100vh;display:flex;flex-direction:column;overflow:hidden}
 .eyebrow{font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;color:var(--pill-fg);font-weight:700}
 .hero #name{font-size:clamp(6rem,3rem + 9vw,12rem);line-height:.85;letter-spacing:-.04em;color:rgba(7,44,102,.55);white-space:nowrap}
 .namerow{display:flex;align-items:center;gap:20px;min-width:0}.namerow .kpis{flex:none}.namerow .kpi{align-items:center}.namerow .kpi span{max-width:9.5em;line-height:1.2}
-.cplh{position:relative}.mast{position:absolute;left:50%;transform:translateX(-50%);font-family:var(--serif);font-weight:700;font-size:1.7rem;color:var(--title);letter-spacing:-.01em}
+.sc-head{position:relative}.mast{position:absolute;left:50%;transform:translateX(-50%);font-family:var(--serif);font-weight:700;font-size:1.7rem;color:var(--title);letter-spacing:-.01em}
 .ghost{opacity:.4}
 .college{font-family:var(--serif);font-size:clamp(1.4rem,1rem + 1.2vw,2.1rem);color:var(--navy);font-weight:700;margin-top:8px}
 .hero-content .kpis .kpi{padding:10px 18px;flex-direction:row;align-items:baseline;gap:12px}.hero-content .kpis .kpi b{font-size:clamp(2.6rem,1.6rem + 2.4vw,4rem);line-height:1}.hero-content .kpis .kpi span{font-size:clamp(1.05rem,.85rem + .5vw,1.35rem);color:var(--heading);font-weight:600}
@@ -71,7 +71,7 @@ footer .qc,footer .tc{display:none}body.ctaon footer .qc,body.ctaon footer .tc{d
 
 /* a11y + mobile pass (Dec 7) */
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.cplh .maplogo{height:34px;width:auto}.cpllogo{width:auto}
+.sc-head .maplogo{height:34px;width:auto}.cpllogo{width:auto}
 :focus-visible{outline:3px solid #0D5BC6;outline-offset:3px;border-radius:4px}
 footer :focus-visible{outline-color:#F4B300}
 .ctrls{display:flex;align-items:center;gap:4px;flex:none}
@@ -89,7 +89,7 @@ footer :focus-visible{outline-color:#F4B300}
 a.qrbig{text-decoration:none;border-radius:16px}.qrbig .qm{display:none}
 @media (max-width:1200px) and (min-width:901px){.cta{grid-template-columns:minmax(200px,24vw) minmax(0,1fr) auto;gap:28px;padding:32px 40px}.ctaface{margin:-32px 0 -32px -40px}.cta h2{font-size:clamp(2.6rem,1rem + 4vw,4.6rem);margin-bottom:16px}.cta p{font-size:clamp(1.1rem,.7rem + .9vw,1.55rem)}.cta .qrbig img{width:min(28vh,230px)}.cta .gold{margin-bottom:18px}}
 @media (max-width:900px){
- .cplh{flex-wrap:nowrap;padding:8px 14px;gap:10px}.cplh>.cpllogo{height:32px;flex:none}.cplh .tag{margin-left:auto;flex:none;gap:10px!important}.cplh .maplogo{height:24px}#count{white-space:nowrap}
+ .sc-head{flex-wrap:nowrap;padding:8px 14px;gap:10px}.sc-head>.cpllogo{height:32px;flex:none}.sc-head .tag{margin-left:auto;flex:none;gap:10px!important}.sc-head .maplogo{height:24px}#count{white-space:nowrap}
  .mast2{display:none}
  #name{top:0!important}
  .story{font-size:1.2rem!important}
@@ -105,9 +105,9 @@ a.qrbig{text-decoration:none;border-radius:16px}.qrbig .qm{display:none}
  .ctrls{right:14px;bottom:14px}
 }
 @media (max-width:900px) and (pointer:fine){.ctl{min-height:36px;min-width:36px}}
-@media (max-width:360px){.cplh>.cpllogo{height:26px}.cplh .maplogo{height:20px}.cplh{gap:6px;padding:8px 10px}}
+@media (max-width:360px){.sc-head>.cpllogo{height:26px}.sc-head .maplogo{height:20px}.sc-head{gap:6px;padding:8px 10px}}
 </style></head><body>
-<header class="cplh"><img class="cpllogo" src="../../sierra/cpl-initiative-logo-navy.png" alt="California Community Colleges Credit for Prior Learning Initiative, at the Chancellor's Office"><span class="tag" style="display:flex;align-items:center;gap:16px"><span id="count" aria-hidden="true"></span><img class="maplogo" src="assets/map_logo_header.png" alt="MAP, the Mapping Articulated Pathways platform"></span></header>
+<header class="sc-head"><img class="cpllogo" src="../../sierra/cpl-initiative-logo-navy.png" alt="California Community Colleges Credit for Prior Learning Initiative, at the Chancellor's Office"><span class="tag" style="display:flex;align-items:center;gap:16px"><span id="count" aria-hidden="true"></span><img class="maplogo" src="assets/map_logo_header.png" alt="MAP, the Mapping Articulated Pathways platform"></span></header>
 <main class="hero" id="main" aria-roledescription="slideshow" aria-label="My CPL Story"><h1 class="sr-only">My CPL Story: California community college students on the credit they earned for what they already knew</h1><div class="mast2" aria-hidden="true"></div>
  <div class="hero-content content-fade" id="c">
   <div class="namerow"><h2 id="name"></h2></div>
@@ -127,7 +127,7 @@ a.qrbig{text-decoration:none;border-radius:16px}.qrbig .qm{display:none}
  <div class="dots" id="dots" aria-hidden="true"></div><div class="ctrls" role="group" aria-label="Slideshow controls"><button type="button" class="ctl aux" id="prev" aria-label="Previous story">&#8249;</button><button class="hero-pause ctl" id="pause" type="button">Pause</button><button type="button" class="ctl aux" id="nextb" aria-label="Next story">&#8250;</button></div></footer>
 <script>
 function inkBox(el){var cs=getComputedStyle(el),cv=inkBox.c||(inkBox.c=document.createElement("canvas")),x=cv.getContext("2d");x.font=cs.fontStyle+" "+cs.fontWeight+" "+cs.fontSize+" "+cs.fontFamily;var m=x.measureText(el.textContent);var s=document.createElement("span");s.style.cssText="display:inline-block;width:0;height:0;vertical-align:baseline";el.appendChild(s);var b=s.getBoundingClientRect().top;el.removeChild(s);return{top:b-m.actualBoundingBoxAscent,bottom:b+m.actualBoundingBoxDescent};}
-function centerName(){var nm=document.getElementById("name"),col=document.getElementById("college"),hd=document.querySelector(".cplh");nm.style.position="relative";nm.style.top="0px";var hb=hd.getBoundingClientRect().bottom,n=inkBox(nm),cl=col.firstChild&&col.firstChild.nodeType===3?inkBoxFirstLine(col):col.getBoundingClientRect().top;var d=((cl-n.bottom)-(n.top-hb))/2;nm.style.top=d+"px";}
+function centerName(){var nm=document.getElementById("name"),col=document.getElementById("college"),hd=document.querySelector(".sc-head");nm.style.position="relative";nm.style.top="0px";var hb=hd.getBoundingClientRect().bottom,n=inkBox(nm),cl=col.firstChild&&col.firstChild.nodeType===3?inkBoxFirstLine(col):col.getBoundingClientRect().top;var d=((cl-n.bottom)-(n.top-hb))/2;nm.style.top=d+"px";}
 function inkBoxFirstLine(el){var cs=getComputedStyle(el),x=(inkBox.c||(inkBox.c=document.createElement("canvas"))).getContext("2d");x.font=cs.fontStyle+" "+cs.fontWeight+" "+cs.fontSize+" "+cs.fontFamily;var m=x.measureText("H");var r=document.createRange();r.setStart(el.firstChild,0);r.setEnd(el.firstChild,1);var s=document.createElement("span");s.style.cssText="display:inline-block;width:0;height:0;vertical-align:baseline";r.insertNode(s);var b=s.getBoundingClientRect().top;s.parentNode.removeChild(s);el.normalize();return b-m.actualBoundingBoxAscent;}
 
 var S=__STORIES__;
