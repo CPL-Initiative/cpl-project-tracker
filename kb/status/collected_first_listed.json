@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "what": "Each program ever listed in the gap census's collected_with_gaps: the UTC day of the first census that listed it, and 1 when that listing named a gap (checks.gaps), 0 when it carried only flags and a bar.",
- "census_day": "2026-12-07",
+ "census_day": "2026-12-08",
  "first": {
   "Allan Hancock College|05874": [
    "2026-11-28",
