@@ -7525,10 +7525,10 @@
    "also": [
     {
      "key": "hunt-courses-citrus-common-number-404s",
-     "source": "Trials 47862432988 and 48073185785; full read 48075657356 (S782); kb/course_outcomes/citrus_recall.json",
-     "reason": "51 Citrus outline pages answer 404 in full read 48075657356: the catalog does not address these codes at course-outlines/{CODE}/. Nearly all are the new common course numbers (C-prefix, as printed or run together, e.g. ENGLC 1001) and their honors (H) forms; the rest are ENGL 103, ENGL 103H, MATH 150, DRAF 190 and the lettered THEA 284 and 294 sections. It leaves when the address the catalog uses for these codes is found and those pages read, or each carries a recorded reason.",
+     "source": "Trials 47862432988 and 48073185785; full read 48075657356 (S782); discover run 48119182712, read 48120213385 and load run 48123222618 (S783); kb/course_outcomes/citrus_recall.json",
+     "reason": "51 Citrus outline pages answered 404 in full read 48075657356 at course-outlines/{CODE}/. The catalog's own outline list (outline index discover run 48119182712, S783) addresses its common course numbers without the C: ENGL C1000 is at ENGL-1000/. The 29 records codes in the C spelling were read there (read 48120213385) and loaded (run 48123222618, 29 rows, ids 117747 to 117775); #4389 makes the reader try that address after a 404. 22 remain. Six are a records spelling with the C run into the subject (ARTHC 1100, 1100H, 1200, 1200H; ENGLC 1001, 1001H): each is the same course as its C-spelling twin, now loaded. Sixteen are not on the catalog's outline list of 1,381 as of run 48119182712: BIOL C1000 and C1000H, DRAF 190 (the catalog lists DRAF 190A and 190B), ECON 1001, ECON C2002H, ENGL 103 and 103H, MATH 150 (MATH 151 is listed), and THEA 284A to D and 294A to D (the parents THEA 284 and 294 are on hunt-courses-citrus-outline-stubs). It leaves when a recheck finds each of the sixteen on the list, or a person records that Citrus publishes no outline for it; the six leave when the records' spelling is corrected.",
      "owner": "COBI (Courses)",
-     "recheck_on": "2026-12-12"
+     "recheck_on": "2026-12-15"
     },
     {
      "key": "hunt-courses-citrus-outline-stubs",

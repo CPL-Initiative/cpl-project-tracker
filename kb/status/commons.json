@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-08T20:11:37Z",
+ "written_at": "2026-12-08T20:34:40Z",
  "rows": [
   {
    "key": "requirements",
@@ -346,7 +346,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-08T00:51:25Z",
+    "at": "2026-12-08T00:58:03Z",
     "every_hours": null
    },
    "facts": {
@@ -629,11 +629,11 @@
      "west_los_angeles",
      "west_valley"
     ],
-    "reads": 134
+    "reads": 132
    },
    "machine": {
     "what": "the last outline read",
-    "at": "2026-12-08T15:09:03Z",
+    "at": "2026-12-08T17:50:22Z",
     "every_hours": null
    },
    "sources": [

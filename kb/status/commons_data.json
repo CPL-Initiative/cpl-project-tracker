@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-08T16:02:52Z",
+ "written_at": "2026-12-08T20:34:18Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -4886,11 +4886,11 @@
      "platform": "courseleaf"
     },
     "slo_read": {
-     "run": "48075657356",
-     "at": "2026-12-08T15:09:03Z",
+     "run": "48120213385",
+     "at": "2026-12-08T17:50:22Z",
      "system": "courseleaf",
      "source_kind": "course_outline",
-     "file": "kb/course_outcomes/citruscollege/read_48075657356_p3of3.json"
+     "file": "kb/course_outcomes/citruscollege/read_48120213385_p1of1.json"
     },
     "plo_programs": 182,
     "ppm_member": null,
