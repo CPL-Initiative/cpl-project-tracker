@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""Build the two Innovation Showcase pages (CCCCO Innovation Showcase, Dec 8, 2026) into the public Library.
+
+    python3 scripts/innovation_showcase/build.py           # write both pages
+    python3 scripts/innovation_showcase/build.py --check   # fail if either page differs from a fresh build
+
+Screen 1, library/cpl-innovation-showcase/index.html: one laptop screen on what the CPL Initiative has done and
+where it is going. Every figure is read from the repo at build time (live_metrics.json, kpi_history.json,
+veteran_jst.json, fact_sheet_metrics.json, kb/status/commons_data.json); the few that are not on main yet come
+from showcase_inputs.json, each with its source and date, and the page's source line says "as of" for them.
+Rerun after a scrape to refresh the figures.
+
+Screen 2, library/my-cpl-story/index.html: the My CPL Story slideshow, stories_template.html plus stories.json.
+stories.json keeps only the stories on map.rccd.edu/cplstories (each shared with a release); add a story there and
+its photo at library/my-cpl-story/photos/<k>.jpg, then rerun. The page carries only the fields it shows: a story's
+src note and full name stay in stories.json.
+
+The pages' images, QR codes and the self-hosted Caladea font live beside each page under library/; this folder
+holds the sources and is not published. Guard: tests/innovation_showcase_pages.test.js.
+"""
+import json
+import re
+import sys
+from datetime import date
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent.parent
+OUT_SHOW = ROOT / "library" / "cpl-innovation-showcase" / "index.html"
+OUT_STORY = ROOT / "library" / "my-cpl-story" / "index.html"
+SHOWN = ("k", "name", "college", "path", "units", "unitsLabel", "unitsNote", "head", "story", "quote", "fit", "photo")
+AUG8 = "2026-08-08"
+
+
+def n(x):
+    return f"{int(round(float(x))):,}"
+
+
+def day(iso):
+    d = date.fromisoformat(iso[:10])
+    return f"{d.strftime('%b')} {d.day}, {d.year}"
+
+
+def units(u):
+    return f"{u:g}"
+
+
+def showcase():
+    lm = json.load(open(ROOT / "live_metrics.json"))
+    raw = lm["raw"]
+    hist = json.load(open(ROOT / "kpi_history.json"))
+    now, aug8 = hist[-1], next(r for r in hist if r["date"] == AUG8)
+    vet = json.load(open(ROOT / "veteran_jst.json"))["statewide"]
+    fs = json.load(open(ROOT / "fact_sheet_metrics.json"))
+    commons = json.load(open(ROOT / "kb" / "status" / "commons_data.json"))["statewide"]
+    inp = json.load(open(HERE / "showcase_inputs.json"))
+    ap, pw, inv = inp["apprenticeship"], inp["pathways"], inp["investment"]
+
+    trades = []
+    for t in ap["trades_30plus"]:
+        p = sorted(t["pairs"], key=lambda x: -x["units"])
+        if len(p) == 1:
+            txt = f"{units(p[0]['units'])} units, {p[0]['college']}"
+        elif len(p) == 2:
+            txt = f"up to {units(p[0]['units'])} units, {p[0]['college']}"
+        else:
+            txt = f"{units(p[-1]['units'])} to {units(p[0]['units'])} units at {len(p)} colleges"
+        trades.append(f"   <li><b>{t['label']}</b> {txt}</li>")
+
+    scraped = day(lm["scraped_at"])
+    sources = (f"Sources: MAP dashboard feed, {scraped}; COBI Commons and the CPL Fact Sheet data, {scraped}; "
+               f"apprenticeship figures and programs with CPL as of {day(ap['as_of'])}. "
+               "Aug 8, 2026 is the date from which unduplicated headcount is measured in MAP.")
+    v = {
+        "built": scraped,
+        "students": n(now["students"]), "students_delta": n(now["students"] - aug8["students"]),
+        "units": n(raw["Units"]), "transcribed": n(raw["TranscribedUnits"]),
+        "savings_m": n(raw["Savings"] / 1e6), "active": n(lm["active_college_count"]),
+        "jst": n(vet["jst"]), "vets": n(vet["vets"]), "jst_delta": n(vet["jst"] - aug8["students_military"]),
+        "stars": n(vet["star_colleges"]), "stars_aug8": n(aug8["star_colleges"]),
+        "units_military": n(now["units_military"]),
+        "pairs_30": n(sum(len(t["pairs"]) for t in ap["trades_30plus"])),
+        "apprentices": n(now["students_apprentice"]), "apprentice_colleges": n(ap["apprentice_colleges"]),
+        "appr_exhibits": n(ap["exhibits_tagged"]),
+        "pw_programs": n(pw["programs_with_cpl"]), "pw_colleges": n(pw["colleges"]),
+        "programs": n(commons["programs"]), "harvested": n(commons["harvested"]),
+        "credit_recs": n(str(fs["credit_recommendations"]["total"]).replace(",", "")),
+        "titles": n(str(fs["map_exhibits"]["total"]).replace(",", "")),
+        "invest_last": inv["last_year"], "invest_this": inv["this_year"],
+        "trades": "\n".join(trades), "sources": sources,
+    }
+    t = (HERE / "showcase_template.html").read_text()
+    t = t.replace("/*COMMON*/", (HERE / "common.css").read_text().strip())
+    t = re.sub(r"\{\{(\w+)\}\}", lambda m: v[m.group(1)], t)
+    return t
+
+
+def stories():
+    S = json.load(open(HERE / "stories.json"))
+    photos = OUT_STORY.parent / "photos"
+    out = []
+    for p in S:
+        q = {k: p[k] for k in SHOWN if k in p and p[k] not in (None, "")}
+        if (photos / f"{p['k']}.jpg").exists():
+            q["photo"] = f"photos/{p['k']}.jpg"
+        else:
+            print(f"build: no photo for {p['k']}; the slide shows 'Photo coming'", file=sys.stderr)
+        out.append(q)
+    t = (HERE / "stories_template.html").read_text()
+    t = t.replace("/*COMMON*/", (HERE / "common.css").read_text().strip())
+    return t.replace("__STORIES__", json.dumps(out, ensure_ascii=False)), len(out), sum(1 for q in out if "photo" in q)
+
+
+def main():
+    show = showcase()
+    story, total, with_photo = stories()
+    left = re.findall(r"\{\{\w+\}\}|__STORIES__|/\*COMMON\*/", show + story)
+    if left:
+        raise SystemExit(f"build: placeholders left unfilled: {sorted(set(left))}")
+    if "--check" in sys.argv:
+        bad = [str(p.relative_to(ROOT)) for p, s in ((OUT_SHOW, show), (OUT_STORY, story))
+               if not p.exists() or p.read_text() != s]
+        if bad:
+            raise SystemExit("build --check: out of date, rerun scripts/innovation_showcase/build.py: " + ", ".join(bad))
+        print("build --check: both pages match")
+        return
+    OUT_SHOW.write_text(show)
+    OUT_STORY.write_text(story)
+    print(f"wrote {OUT_SHOW.relative_to(ROOT)} and {OUT_STORY.relative_to(ROOT)} ({total} stories, {with_photo} with photos)")
+
+
+if __name__ == "__main__":
+    main()

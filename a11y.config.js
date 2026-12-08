@@ -2660,6 +2660,18 @@ async function seedMyCollegePage(page, theme) {
    the 24px floor, so if anyone ever deletes the directory lists — the thing
    that makes the pins optional — this stops being exempt and the run fails.
    Measured: 115 college rows + 44 installation rows at 362x28 on a phone. */
+/* My CPL Story (Dec 8, 2026): Previous and Next are clipped to nothing until keyboard focus, then 36px (the approved
+   design: the slideshow shows only Pause to a pointer). Clipped, they are no pointer target; the runner reads their
+   1x1 box. The equivalent a pointer has is Pause, beside them, and the arrow keys step the slides. On a phone the
+   page shows either a story or the closing slide, and the desktop-only "Scan for more stories" label gives way to
+   "Read more stories". */
+const STORY_STEP_EXEMPT = [{
+  selector: "button#prev.ctl.aux, button#nextb.ctl.aux",
+  reason: "Previous and Next are keyboard-only (clipped until focus, 36px focused; the arrow keys step slides)",
+  equivalent: [{ sel: "footer button#pause", what: "Pause, the slideshow's pointer control" }],
+}];
+const STORY_MOBILE_SWAP = ["#cta", "#c", ".hero-visual", ".qd"];
+
 const VETERAN_PIN_EXEMPT = [{
   selector: "#g-colleges .mk, #g-bases .mk",
   reason: "geographic pin — size and position are essential (SC 2.5.8 Essential)",
@@ -3043,6 +3055,15 @@ module.exports = {
   /* The public Library's own pages (S469; Sam, 2026-10-25: "GitHub Pages now"): a piece made
      as a Claude artifact, copied under library/<slug>/ by scripts/library_page.py. */
   "library-ell-iet": { file: "library/ell-iet-cpl-starting-points/index.html", title: "ELL IET CPL Starting Points (public Library page)" },
+  /* The Innovation Showcase pages (Dec 8, 2026; scripts/innovation_showcase/build.py). The slideshow is read paused on its
+     first story and on its closing slide (?still=1, ?cta=1), so the measurement is of a fixed frame. */
+  "library-innovation-showcase": { file: "library/cpl-innovation-showcase/index.html", title: "CPL Innovation Showcase (public Library page)",
+    /* The event tag and "Take this page with you" QR are for the laptop screen; a phone already has the page. */
+    mayHideBelow: [".cplh .tag", ".bottom .qr"] },
+  "library-my-cpl-story": { file: "library/my-cpl-story/index.html", query: "?still=1", title: "My CPL Story slideshow (public Library page)",
+    targetSizeExempt: STORY_STEP_EXEMPT, mayHideBelow: STORY_MOBILE_SWAP },
+  "library-my-cpl-story-cta": { file: "library/my-cpl-story/index.html", query: "?cta=1&still=1&t=9", title: "My CPL Story, the closing slide (public Library page)",
+    targetSizeExempt: STORY_STEP_EXEMPT, mayHideBelow: STORY_MOBILE_SWAP },
   "library-ell-hp": { file: "library/ell-healthcare-pathways-cpl-starting-points/index.html", title: "ELL Healthcare Pathways CPL Starting Points (public Library page)" },
   "library-ell-hp-dark": { file: "library/ell-healthcare-pathways-cpl-starting-points/index.html", title: "ELL Healthcare Pathways CPL Starting Points, dark", widths: [390, 1280],
     seed: (page) => page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark")) },

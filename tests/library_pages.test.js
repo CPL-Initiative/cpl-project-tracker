@@ -39,7 +39,10 @@ const LIB = path.join(ROOT, "library");
 // browser builds per college, not a copy library_page.py writes; tests/college_cpl_workbook.test.js guards it.
 // The public adoption page (library/adopt/, Sheet 147, 2026-10-31) is live too: it reads adopt_data.json and
 // carries the Library's own adapted header; tests/public_adopt.test.js guards it.
-const LIVE = ["cpl-opportunity", "adopt"];
+// The two Innovation Showcase pages (Dec 8, 2026) are built by scripts/innovation_showcase/build.py and carry their own
+// approved header and an inline Ask Sierra link (the My CPL Story slideshow is script-driven, the showcase one laptop
+// screen); tests/innovation_showcase_pages.test.js guards them.
+const LIVE = ["cpl-opportunity", "adopt", "cpl-innovation-showcase", "my-cpl-story"];
 const pages = fs.readdirSync(LIB, { withFileTypes: true })
   .filter((d) => d.isDirectory() && !LIVE.includes(d.name) && fs.existsSync(path.join(LIB, d.name, "index.html")))
   .map((d) => ({ slug: d.name, html: fs.readFileSync(path.join(LIB, d.name, "index.html"), "utf8") }));

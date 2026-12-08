@@ -1,0 +1,76 @@
+// The Innovation Showcase pages (CCCCO Innovation Showcase, Dec 8, 2026), built by scripts/innovation_showcase/build.py:
+// library/cpl-innovation-showcase/ (one laptop screen) and library/my-cpl-story/ (the My CPL Story slideshow).
+// Guards: (1) both pages match a fresh build, so no figure is hand-typed into the HTML; (2) every Credit for Being You
+// link and label uses creditforbeingyou.org (cfby.org does not resolve); (3) the slideshow's a11y contract from the
+// approved mock: in <main>, one h1 always present, the closing slide inert and aria-hidden until it shows, a polite
+// live region, Pause in the footer; (4) every story has a photo with name-and-college alt text and the page carries no
+// internal field (src notes, full names); (5) every local asset a page names exists.
+// Run from repo root: `node tests/innovation_showcase_pages.test.js`.
+const fs = require("fs");
+const path = require("path");
+const { execFileSync } = require("child_process");
+const { JSDOM } = require("jsdom");
+
+const ROOT = path.join(__dirname, "..");
+const results = [];
+function check(name, cond, why) { results.push([name, !!cond, why]); }
+
+let built = "";
+try { built = execFileSync("python3", ["scripts/innovation_showcase/build.py", "--check"], { cwd: ROOT, encoding: "utf8" }); }
+catch (e) { built = String(e.stdout || "") + String(e.stderr || e.message); }
+check("(1) both pages match a fresh build", /both pages match/.test(built), built.trim());
+
+const pages = {
+  show: path.join(ROOT, "library/cpl-innovation-showcase/index.html"),
+  story: path.join(ROOT, "library/my-cpl-story/index.html"),
+};
+for (const [k, f] of Object.entries(pages)) {
+  const html = fs.readFileSync(f, "utf8");
+  const doc = new JSDOM(html).window.document;
+  const links = [...doc.querySelectorAll("a")];
+  check(`(2) ${k}: no cfby.org link or label`, !/cfby\.org/i.test(html.replace(/<!--[\s\S]*?-->/g, "")));
+  check(`(2) ${k}: every Credit for Being You link is https://creditforbeingyou.org/`,
+    links.filter((a) => /creditforbeingyou/i.test(a.href + a.textContent)).every((a) => a.href === "https://creditforbeingyou.org/"));
+  check(`(2) ${k}: no "proposed" address left from the mock`, !/proposed/i.test(doc.body.textContent));
+  check(`(1) ${k}: no unfilled placeholder`, !/\{\{\w+\}\}|__STORIES__|\/\*COMMON\*\//.test(html));
+  check(`(1) ${k}: the seal as its icon`, !!doc.querySelector('link[rel="icon"][href="../../cccco_seal.png"]'));
+  const dir = path.dirname(f);
+  const refs = [...html.matchAll(/(?:src|href)="([^"#:?]+\.(?:png|jpg|woff2))"|url\(([^):?]+\.(?:png|jpg|woff2))\)/g)].map((m) => m[1] || m[2]);
+  const missing = refs.filter((r) => !fs.existsSync(path.join(dir, r)));
+  check(`(5) ${k}: every local asset it names exists`, refs.length > 0 && missing.length === 0, missing.join(", "));
+}
+
+{
+  const sd = new JSDOM(fs.readFileSync(pages.show, "utf8")).window.document;
+  check("(6) the showcase links to the My CPL Story page",
+    [...sd.querySelectorAll("nav.links a")].some((a) => a.getAttribute("href") === "../my-cpl-story/" && /My CPL Story/.test(a.textContent)));
+}
+
+const html = fs.readFileSync(pages.story, "utf8");
+const doc = new JSDOM(html).window.document;
+const main = doc.querySelector("main");
+check("(3) the slideshow is in <main>", main && main.contains(doc.getElementById("slides")));
+check("(3) one h1, present when the closing slide shows", doc.querySelectorAll("h1").length === 1 &&
+  doc.querySelector("h1").classList.contains("sr-only") && !doc.getElementById("cta").contains(doc.querySelector("h1")));
+const cta = doc.getElementById("cta");
+check("(3) the closing slide starts inert and aria-hidden", cta.hasAttribute("inert") && cta.getAttribute("aria-hidden") === "true");
+check("(3) the closing slide: Valencia's photo, the headline, Ask Sierra and creditforbeingyou.org in a new tab",
+  /valencia_cta\.jpg$/.test(cta.querySelector(".ctaface img").getAttribute("src")) &&
+  cta.querySelector("h2").textContent === "Your CPL story starts here" &&
+  /\/sierra\/$/.test(cta.querySelector("a.askchip").href) &&
+  cta.querySelector("a.cfby").getAttribute("target") === "_blank");
+check("(3) the footer QR switches to the creditforbeingyou.org QR", !!doc.querySelector('footer img.qc[src="assets/qr-cfby.png"]'));
+check("(3) a polite live region", doc.getElementById("live").getAttribute("aria-live") === "polite");
+check("(3) Pause sits in the footer", !!doc.querySelector("footer button#pause"));
+const S = JSON.parse(html.match(/var S=(\[.*?\]);\n/)[1]);
+const src = JSON.parse(fs.readFileSync(path.join(ROOT, "scripts/innovation_showcase/stories.json"), "utf8"));
+check("(4) every story in stories.json is on the page, Valencia first", S.length === src.length && S[0].k === "valencia");
+check("(4) every story has its photo", S.every((p) => p.photo && fs.existsSync(path.join(ROOT, "library/my-cpl-story", p.photo))),
+  S.filter((p) => !p.photo).map((p) => p.k).join(", "));
+check("(4) the page carries no src note or full name", S.every((p) => !("src" in p) && !("fullName" in p)));
+check("(4) photo alt text is name and college", /im\.alt=p\.name\+", "\+p\.college/.test(html));
+
+let fail = 0;
+for (const [name, ok, why] of results) { if (!ok) fail++; console.log((ok ? "PASS " : "FAIL ") + name + (ok || !why ? "" : "  -- " + why)); }
+console.log(`\n${results.length - fail}/${results.length} passed`);
+process.exit(fail ? 1 : 0);
