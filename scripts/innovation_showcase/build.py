@@ -29,7 +29,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 OUT_SHOW = ROOT / "library" / "cpl-innovation-showcase" / "index.html"
 OUT_STORY = ROOT / "library" / "my-cpl-story" / "index.html"
-SHOWN = ("k", "name", "college", "path", "units", "unitsLabel", "unitsNote", "head", "story", "quote", "fit", "photo")
+SHOWN = ("k", "name", "college", "path", "units", "unitsLabel", "unitsNote", "head", "story", "quote", "fit", "photo", "pos")
 AUG8 = "2026-08-08"
 
 
