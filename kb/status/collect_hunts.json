@@ -2,7 +2,7 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 335,
+  "rows": 334,
   "frees": 46994,
   "frees_by_unit": {
    "CR rows": 31055,
@@ -10,7 +10,7 @@
    "colleges": 4,
    "courses": 46994,
    "credentials": 1107,
-   "other": 4455,
+   "other": 4454,
    "programs": 2155
   },
   "kinds": {
@@ -171,8 +171,8 @@
     "frees": 15
    },
    "subject_code_remint": {
-    "rows": 2,
-    "frees": 13
+    "rows": 1,
+    "frees": 12
    },
    "programs_item1_weak_heading": {
     "rows": 1,
@@ -8299,31 +8299,6 @@
     "No source"
    ],
    "key": "outline_by_hand|Santa Barbara City College",
-   "examples_note": "one item"
-  },
-  {
-   "area": "subjects",
-   "id": "hunt-subjects-wexp-crim-m10hy-after-a2",
-   "key": "hunt-subjects-wexp-crim-m10hy-after-a2",
-   "kind": "subject_code_remint",
-   "college": "Santa Barbara City College",
-   "source": "kb/_wexp_remint.py AFTER_A2 (CRIM M10HY pinned); kb/migrations/2026-12-07_s777_wexp_a2_unmerge.sql; kb/wexp_remint_out/2026-12-07/report.md",
-   "reason": "Sam's WEXP cleanup A2 (Dec 7 2026, 5:52 AM PT, Subjects' chat) pulls Santa Barbara AJ 290, Work Exp: Admin of Justice (CCC000596981), out of CRIM M1330 into WEXP. The course is its own stand-alone CRIM M10HY, held in CRIM M1330 by a merge_into row automerge-titlelane-v1@bot saved on 2026-06-13. It waits on the A2 delete (kb/migrations/2026-12-07_s777_wexp_a2_unmerge.sql) applying; until then a re-key would carry the merge row with it. kb/_wexp_remint.py pins it and reports it as waiting. The recheck date is a placeholder: it moves to the day after the A2 delete applies.",
-   "found_on": "2026-12-07",
-   "recheck_on": "2026-12-09",
-   "recheck_note": "A2 applied 2026-12-08 (supabase-migrate 48009079867, #4345); the snapshot synced the same day, so waiting_on_a2 is empty. S784 filed the A2 dry run (kb/wexp_remint_out/2026-12-08: CRIM M10HY to WEXP M10HY, kept number, every gate passing, apply rehearsed); next the apply under the playbook",
-   "owner": "Subjects (COBI runs the fresh dry run and the apply)",
-   "examples": [
-    "CRIM M10HY Work Exp: Admin of Justice (Santa Barbara City College AJ 290), merged into CRIM M1330"
-   ],
-   "frees": {
-    "n": 1,
-    "what": "M-IDs"
-   },
-   "actions": [
-    "After the A2 delete applies and the next curation sync: rerun python3 kb/_wexp_remint.py for a fresh dry run (CRIM M10HY joins as WEXP M10HY or a gap-filled id), then the apply under the playbook"
-   ],
-   "from": "S777, COBIx's blocker on #4300 (head 898a84aa)",
    "examples_note": "one item"
   },
   {

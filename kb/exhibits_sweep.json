@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-05T03:29:53Z",
+ "generated_at": "2026-12-08T21:47:33Z",
  "generated_by": "kb/_sweep_exhibit_titles.py",
  "rules": [
   {
@@ -54,14 +54,41 @@
  ],
  "counts": {
   "ase": 0,
-  "numerals": 0,
+  "numerals": 1,
   "language": 0,
   "course-code": 1,
   "level": 0,
   "fold": 6
  },
- "local_titles": 8,
+ "local_titles": 9,
  "cards": [
+  {
+   "current": "Accelerated Academic English for Nonnative Speakers III",
+   "proposed": "Accelerated Academic English for Nonnative Speakers 3",
+   "rules": [
+    "numerals"
+   ],
+   "why": [
+    "Roman numerals become Arabic"
+   ],
+   "locals": [
+    {
+     "raw": "ESOL 570 Accelerated Academic English for Nonnative Speakers III (Non-credit version for ESOL 70)",
+     "colleges": [
+      "Woodland Community College"
+     ],
+     "course": "ESOL 70",
+     "credit": "6 hours in Accelerated Academic English for Nonnative Speakers III"
+    }
+   ],
+   "id": "4cdac1de6ee4",
+   "issuer": "California Community Colleges",
+   "proposed_exists": false,
+   "proposed_locals": 0,
+   "proposed_issuer": "",
+   "current_locals": 1,
+   "moves_all": true
+  },
   {
    "current": "Artificial Intelligence Portfolio Review",
    "proposed": "Artificial Intelligence",
