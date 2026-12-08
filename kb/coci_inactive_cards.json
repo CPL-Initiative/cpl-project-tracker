@@ -1,6 +1,6 @@
 {
 "_about":"Inactive shared courses, kept for the record and out of every count, waiting pile, to-do and fetch plan (Sam, 2026-11-17: flag the record, never delete it). Built by kb/_build_inactive_cards.py; read through kb/_flags.py.",
-"_ids_current_through":"kb/wexp_remint_out/2026-12-07/alias_map.json",
+"_ids_current_through":"kb/wexp_remint_out/2026-12-08/alias_map.json",
 "_inputs":{
 "articulations":{
 "path":"kb/coci_articulations.json",
@@ -28,7 +28,7 @@
 },
 "one_course_cards":{
 "path":"kb/coci_minted_singletons.json",
-"sha256":"f30cbf8de5f23f2161d79b4c1284f26d0abda61920911d3a8a0895b55b86296a"
+"sha256":"ce4f075ff190cd929969e20c50e36c8e22a9db26c3511e6bd73871f98e0f5fb6"
 }
 },
 "_note":"Inactive: no college's course sits on this shared course any more, and no exhibit points to it. Kept for the record; nothing to do.",
@@ -84387,6 +84387,19 @@
 "never_had_a_course":false,
 "one_course_card":true
 },
+"WEXP M10HY":{
+"former_courses":[
+[
+"Santa Barbara City College",
+"CCC000596981",
+[
+"CRIM M10HY"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
 "WMST M1069":{
 "former_courses":[
 [
@@ -84498,7 +84511,7 @@
 "never_had_a_course":false
 }
 },
-"count":3450,
+"count":3451,
 "never_had_a_course":4,
-"one_course_cards":2335
+"one_course_cards":2336
 }
