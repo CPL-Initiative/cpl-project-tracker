@@ -8061,7 +8061,7 @@
    "reason": "Sam's WEXP cleanup A2 (Dec 7 2026, 5:52 AM PT, Subjects' chat) pulls Santa Barbara AJ 290, Work Exp: Admin of Justice (CCC000596981), out of CRIM M1330 into WEXP. The course is its own stand-alone CRIM M10HY, held in CRIM M1330 by a merge_into row automerge-titlelane-v1@bot saved on 2026-06-13. It waits on the A2 delete (kb/migrations/2026-12-07_s777_wexp_a2_unmerge.sql) applying; until then a re-key would carry the merge row with it. kb/_wexp_remint.py pins it and reports it as waiting. The recheck date is a placeholder: it moves to the day after the A2 delete applies.",
    "found_on": "2026-12-07",
    "recheck_on": "2026-12-09",
-   "recheck_note": "placeholder; moves with the A2 delete's apply to the day after it",
+   "recheck_note": "A2 applied 2026-12-08 (supabase-migrate 48009079867, #4345); kb/_wexp_remint.py reads waiting_on_a2 until the daily build syncs the curation snapshot, then the dry run",
    "owner": "Subjects (COBI runs the fresh dry run and the apply)",
    "examples": [
     "CRIM M10HY Work Exp: Admin of Justice (Santa Barbara City College AJ 290), merged into CRIM M1330"
