@@ -1,0 +1,21 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2026-12-08_library_replace_version.sql",
+ "name": "s782_library_replace_version",
+ "version": "20261208174153",
+ "sha256": "4294f34d25214d3c15aa9bed1f047e1e55d4ac9e7a98b49b2c60318b55507f53",
+ "run": "48120024046",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {},
+  "rewrites": [],
+  "backup_tables": {},
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source"
+ },
+ "status": 201,
+ "response": "[{\"library_replace\":{\"replace\":true,\"restore\":true}}]",
+ "ledger_status": 201,
+ "ledger_response": "[]"
+}
