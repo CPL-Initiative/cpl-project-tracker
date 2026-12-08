@@ -730,6 +730,13 @@ step "Build the Commons status" <<'STEP'
 python3 kb/_build_commons_status.py --quiet || echo "::warning title=Commons status not rebuilt::kb/_build_commons_status.py failed; the Commons tab reads the previous file until the next run. Check the step log."
 STEP
 
+# The Innovation Showcase pages (S781; COBIx on #4346): their figures read the dash's own feed (live_metrics.json,
+# kpi_history.json, veteran_jst.json, fact_sheet_metrics.json) and the Commons data, so they are rebuilt here, after
+# the refresh, or JS tests' build --check turns main red the next time the data moves.
+step "Rebuild the Innovation Showcase pages" <<'STEP'
+python3 scripts/innovation_showcase/build.py || echo "::warning title=Showcase pages not rebuilt::scripts/innovation_showcase/build.py failed; the pages keep their previous figures and JS tests' --check reads them stale. Check the step log."
+STEP
+
 step "Copy dashboard to index.html" <<'STEP'
 cp CPL_Dashboard.html index.html
 STEP
