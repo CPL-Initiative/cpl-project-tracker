@@ -16,7 +16,7 @@ files (commons, library), the two lessons docs, the index, this handoff, two mem
 file. Skipped: 2, 3, 5 and 7 (no KB structure, user surface, durable kb-note or pipeline move). Rule 9a: read only
 these first 150 lines at start.
 
-Spend: not available; 2026-12-08T17:18Z to 2026-12-08T17:50Z (checkpoint time; the session continues).
+Spend: not available; 2026-12-08T17:18Z to 2026-12-08T17:25Z (checkpoint time; the session continues).
 
 ## Open with the standing block (Sam, 2026-12-03)
 
@@ -56,10 +56,15 @@ Spend: not available; 2026-12-08T17:18Z to 2026-12-08T17:50Z (checkpoint time; t
    skip (`hunt-exhibits-g1346-subject-skip`, recheck 2026-12-10).
 4. **Citrus hunt rows (`commons`):** `hunt-courses-citrus-common-number-404s` (51 codes) and
    `hunt-courses-citrus-outline-stubs` (6 pages).
-5. **Showcase (`library`, Sam Dec 8):** each trade shows its top program's units.
-6. **WEXP A3 (`common-subjects-reference`):** 49+1 course moves in `kb_curation`, then the pile mint (route (a),
+5. **Showcase (`library`, Sam Dec 8):** each trade shows its highest-unit program's total. Blocked on its source:
+   the trade figures in `scripts/innovation_showcase/showcase_inputs.json` come from `apprenticeship_launch_data.js`
+   (the Dec 7 brief), which is on no branch and in no table; the roster (`kb/_college_apprenticeship_cpl_roster.js`)
+   is a lower bound, so no public figure from it. Builds once that file lands on `main`.
+6. **Citrus 404s:** S783's discover run (branch `claude/s783-citrus-outline-discover`) reads the catalog's
+   course-outlines index for the address the 51 codes use.
+7. **WEXP A3 (`common-subjects-reference`):** 49+1 course moves in `kb_curation`, then the pile mint (route (a),
    `d-wexp-a3-route-a-s777`; `hunt-subjects-wexp-a3-mint`, recheck 2026-12-14).
-7. **Other lanes:** Gavilan's skips (recheck 2026-12-12); Butte's report-ID probe; `repo-size` recheck 2026-12-11.
+8. **Other lanes:** Gavilan's skips (recheck 2026-12-12); Butte's report-ID probe; `repo-size` recheck 2026-12-11.
    `map-custom-reports` waits on Pedro (CollegeID2 on the views) and on the MAP team or Pierce for the August drop.
 
 ## Decisions and memory rows
