@@ -7,7 +7,8 @@
 //   (3) a drag or the arrow keys stop where 360px of the view is left; Home returns the panel's own width;
 //   (4) the Commons List panel (commons_list.js) caps its resize at its row's width less 360px;
 //   (5) the hand-over panel covers the view where its minimum would leave under 360px of it;
-//   (6) the List panel's row stacks where its width less the panel's minimum leaves under 360px of list.
+//   (6) the List panel's row stacks where its width less the panel's minimum leaves under 360px of list;
+//   (7) the List's split row re-stacks through a ResizeObserver when something other than the window narrows it.
 //
 // Run from repo root: `npm test` (or `node tests/commons_panels_beside.test.js`).
 const fs = require("fs");
@@ -89,6 +90,32 @@ rowAt(1040);
 check("(6) a 1040px row keeps the panel beside the list", !split.classList.contains("cl-cover"), split.className);
 rowAt(660);
 check("(6) a row of exactly 300 + 360 stays beside", !split.classList.contains("cl-cover"), split.className);
+
+// (7) COBIx on #4369 (S782): a row narrowed with no window resize (the hand-over panel opening beside the page)
+// re-stacks through a ResizeObserver, and a redraw leaves the observer holding only the live row.
+const RD = new JSDOM('<!doctype html><html><head></head><body><div id="mount"></div></body></html>', { runScripts: "outside-only", pretendToBeVisual: true });
+const rw7 = RD.window, rd7 = rw7.document;
+Object.defineProperty(rw7, "innerWidth", { configurable: true, writable: true, value: 1280 });
+const observed = new Set(); let roCb = null;
+rw7.ResizeObserver = function (cb) { roCb = cb; this.observe = (n) => observed.add(n); this.unobserve = (n) => observed.delete(n); };
+rw7.eval(LIST);
+const rstate = { panel: "Alpha" }, rrows = [{ ut: "Alpha" }];
+let rapi = null;
+function rrender() { const m = rd7.getElementById("mount"); m.innerHTML = ""; rapi.render(m); }
+rapi = rw7.CPL_COMMONS_LIST.create({ state: () => rstate, rows: () => rrows, render: rrender,
+  cols: () => [{ h: "Name", w: 30, v: (r) => r.ut }], filters: [["", "All"]], panel: { body: (r) => [r.ut + " detail"] } });
+rrender();
+let split7 = rd7.querySelector(".cl-split");
+check("(7) the split row is observed", observed.has(split7) && observed.size === 1, observed.size);
+split7.getBoundingClientRect = () => rect({ width: 600 });
+roCb([{ target: split7 }]);
+check("(7) a row narrowed with no window resize stacks", split7.classList.contains("cl-cover"), split7.className);
+split7.getBoundingClientRect = () => rect({ width: 1040 });
+roCb([{ target: split7 }]);
+check("(7) widened again, the panel returns beside the list", !split7.classList.contains("cl-cover"), split7.className);
+rrender();
+split7 = rd7.querySelector(".cl-split");
+check("(7) after a redraw the observer holds only the live row", observed.size === 1 && observed.has(split7), observed.size);
 
 let failed = 0;
 results.forEach(([name, ok, why]) => { if (!ok) failed++; console.log((ok ? "ok   " : "FAIL ") + name + (ok || why == null ? "" : "\n       " + String(why).slice(0, 300))); });

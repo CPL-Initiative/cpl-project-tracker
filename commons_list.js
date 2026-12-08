@@ -1246,22 +1246,24 @@
         open: function (k) { L.panel = k; L.open = null; L.edit = null; redrawList(); focusId(P + "panel-t"); }
       };
     }
-    /* The side panel for the row L.panel names, or null when none is open or its row has left the List. */
     /* The table and its side panel share one flex row. Where the row cannot hold the panel's minimum and VIEW_MIN of
        the list, the row stacks (the panel takes the full row width under the table), as below 900px (COBIx on #4336,
-       S782); fitSplit sets it once the row is on the page and on each window resize. */
+       S782); fitSplit sets it once the row is on the page, on each window resize, and whenever the row's own width
+       changes without one (the hand-over panel opening beside the page narrows it; COBIx on #4369). */
     function splitRow(region) {
       var pn = listPanel();
       if (!pn) return region;
       if (S.panel.below) return el("div", { cls: P + "stackb" }, [region, pn]);
       var row = el("div", { cls: P + "split", "data-cl-split": P }, [region, pn]);
       setTimeout(function () { fitSplit(row); }, 0);
+      watchSplit(row);
       return row;
     }
     function coverCss(at) {
       return at + "." + P + "panel{flex:1 1 100% !important;width:auto !important;max-width:none !important;position:relative;max-height:none}" +
         at + "." + P + "panel > ." + P + "pbody{overflow-y:visible}" + at + "." + P + "panel > ." + P + "pgrip{display:none}";
     }
+    /* The side panel for the row L.panel names, or null when none is open or its row has left the List. */
     function listPanel() {
       var L = listState();
       if (!S.panel || L.panel == null) return null;
@@ -1775,6 +1777,18 @@
   window.addEventListener("resize", function () {
     Array.prototype.forEach.call(document.querySelectorAll("[data-cl-split]"), fitSplit);
   });
+  /* One ResizeObserver for every split row: a row narrowed by something other than the window (the hand-over panel
+     taking its width beside the page) re-stacks too. Where the browser has none (jsdom), the window resize carries it. */
+  var splitObs = typeof window.ResizeObserver === "function" ? new window.ResizeObserver(function (entries) {
+    entries.forEach(function (e) { fitSplit(e.target); });
+  }) : null;
+  var splitRows = [];
+  function watchSplit(row) {
+    if (!splitObs) return;
+    // A redraw replaces the row: drop the ones that have left the page, so the observer holds only live rows.
+    splitRows = splitRows.filter(function (r) { if (r.isConnected) return true; splitObs.unobserve(r); return false; });
+    splitObs.observe(row); splitRows.push(row);
+  }
   function panelW() {
     if (panelMem === undefined) { try { panelMem = parseInt(window.localStorage.getItem(PANEL_KEY), 10) || null; } catch (e) { panelMem = null; } }
     return panelMem;
