@@ -87,5 +87,40 @@ for host, path in R.recall_files():
         check("%s keeps the parser its recall file counted" % host, R.parser_fingerprint(host) == want,
               (R.parser_fingerprint(host), want))
 
+# The gate for an objectives-only host (S782). The failure it guards: rows_recall judged every trial by its pages with
+# outcomes, so Citrus, whose outlines print no SLOs, was refused "parsed outcomes on 0 of 12 pages" however right its
+# objectives parsed. Its host now counts the pages it parsed objectives on; every other host still counts outcomes,
+# and the 12-page floor and 90% share stay.
+import tempfile
+check("Citrus is an objectives-only host with a recall file",
+      "catalog.citruscollege.edu" in R.OBJECTIVES_ONLY_HOSTS
+      and R.recall_path("catalog.citruscollege.edu", "citrus") == R.CITRUS_RECALL)
+rc = R.rows_recall(R.CITRUS_RECALL)
+check("Citrus's committed count passes the parsed-pages check and is held by the 12-page floor alone",
+      rc.get("right") == rc.get("pages") and "at least 12" in (rc.get("why") or "")
+      and "parsed" not in (rc.get("why") or "") if not rc.get("ok") else rc.get("pages", 0) >= 12, rc)
+
+def fake_trial(host, objectives, outcomes):
+    d = tempfile.mkdtemp()
+    os.makedirs(os.path.join(d, "trial_1"))
+    rows = [{"code": "X %d" % i, "status": 200, "report": "https://%s/x/" % host,
+             "objectives": ["o"] * objectives, "outcomes": ["s"] * outcomes} for i in range(12)]
+    json.dump({"rows": rows, "parser_fingerprint": R.parser_fingerprint(host)},
+              open(os.path.join(d, "trial_1", "read.json"), "w"))
+    want = {"trial": "1", "parser_fingerprint": R.parser_fingerprint(host),
+            "pages": {r["code"]: {"slo": outcomes, "objective": objectives, "from": "eye", "at": "now"} for r in rows}}
+    path = os.path.join(d, "count.json")
+    json.dump(want, open(path, "w"))
+    return R.rows_recall(path, out_dir=d, host=host)
+
+ok_obj = fake_trial("catalog.citruscollege.edu", 3, 0)
+check("an objectives-only trial with objectives on 12 of 12 pages, counted right, passes", ok_obj.get("ok"), ok_obj)
+no_obj = fake_trial("catalog.citruscollege.edu", 0, 0)
+check("an objectives-only trial that parsed no objectives is refused",
+      not no_obj.get("ok") and "parsed objectives on 0 of 12" in (no_obj.get("why") or ""), no_obj)
+other = fake_trial("www.gavilan.edu", 3, 0)
+check("another host's trial with objectives and no outcomes is still refused",
+      not other.get("ok") and "parsed outcomes on 0 of 12" in (other.get("why") or ""), other)
+
 print("\ncitrus_courseleaf_objectives_test: %s" % ("all passed" if not fails else "%d FAILED" % len(fails)))
 sys.exit(1 if fails else 0)

@@ -1106,10 +1106,18 @@ IRVINE_VALLEY_RECALL = os.path.join(HERE, "course_outcomes", "irvine_valley_reca
 PERALTA_RECALL = os.path.join(HERE, "course_outcomes", "peralta_recall.json")
 # Gavilan's outlines are PDFs (PDF_HOSTS), each page's text filed beside its trial and counted by eye (S777).
 GAVILAN_RECALL = os.path.join(HERE, "course_outcomes", "gavilan_recall.json")
+# Citrus College's CourseLeaf outlines print Course Objectives and no SLOs (S778), and Citrus SLOs are on hold (Sam,
+# 2026-12-07, 8:20 AM PT, relayed by COBIx on #4307): its count opens an objectives load.
+CITRUS_RECALL = os.path.join(HERE, "course_outcomes", "citrus_recall.json")
 RECALL_BY_HOST = {"ccsf.curricunet.com": CCSF_RECALL, "riohondo.curriqunet.com": RIO_HONDO_RECALL,
                   "saddleback.curriqunet.com": {"saddleback": SADDLEBACK_RECALL,
                                                 "irvine_valley": IRVINE_VALLEY_RECALL},
-                  "lan.curriqunet.com": PERALTA_RECALL, "www.gavilan.edu": GAVILAN_RECALL}
+                  "lan.curriqunet.com": PERALTA_RECALL, "www.gavilan.edu": GAVILAN_RECALL,
+                  "catalog.citruscollege.edu": CITRUS_RECALL}
+# An objectives-only host: its outline prints objectives and no SLOs, so a trial of it is judged by the pages it parsed
+# objectives on, where every other host's is judged by its pages with outcomes (S782). The counts, the 12-page floor
+# and the 90% share stay as they are.
+OBJECTIVES_ONLY_HOSTS = {"catalog.citruscollege.edu"}
 
 
 def recall_path(host: str, slugs: str | None = None) -> str | None:
@@ -1590,10 +1598,16 @@ def rows_recall(path: str, out_dir: str = OUT_DIR, host: str | None = None) -> d
                 wrong.append((code, count, seen))
     pages = len(want["pages"])
     # A page parsed as groups (SDCCD's colleges, Irvine Valley's untitled entries) files its outcomes in its groups.
-    parsed = sum(1 for r in filed["rows"] if r.get("status") == 200
-                 and (r.get("outcomes") or any(g.get("outcomes") for g in r.get("groups") or [])))
+    # An objectives-only host's pages print no outcomes, so its trial counts the pages it parsed objectives on.
+    if (host or "") in OBJECTIVES_ONLY_HOSTS:
+        kind = "objectives"
+        parsed = sum(1 for r in filed["rows"] if r.get("status") == 200 and r.get("objectives"))
+    else:
+        kind = "outcomes"
+        parsed = sum(1 for r in filed["rows"] if r.get("status") == 200
+                     and (r.get("outcomes") or any(g.get("outcomes") for g in r.get("groups") or [])))
     if 2 * parsed < len(filed["rows"]):
-        return refuse("trial %s parsed outcomes on %d of %d pages" % (want["trial"], parsed, len(filed["rows"])),
+        return refuse("trial %s parsed %s on %d of %d pages" % (want["trial"], kind, parsed, len(filed["rows"])),
                       pages, right, wrong)
     ok = pages >= MTSAC_RECALL_PAGES and right >= MTSAC_RECALL_SHARE * pages
     return {"pages": pages, "right": right, "wrong": wrong, "ok": ok,
@@ -1763,6 +1777,14 @@ def main(argv=None) -> int:
             raise SystemExit("%s: no full read before the self-recall count passes (%s). Run a trial, count its "
                              "parsed rows by eye into the host's recall file, then python3 "
                              "tests/ccsf_outcomes_only_test.py." % (index["url"], rc["why"]))
+    # An objectives-only host's full read waits on its count too. Its route addresses each outline by code (a catalog
+    # read files "catalog:<slug>", no committed index), so there is no index to bind and none is passed (S782).
+    if urllib.parse.urlparse(index["url"]).netloc.lower() in OBJECTIVES_ONLY_HOSTS and not a.trial:
+        rc = recall_for(urllib.parse.urlparse(index["url"]).netloc.lower(), a.slugs)
+        if not rc["ok"]:
+            raise SystemExit("%s: no full read before the self-recall count passes (%s). Run a trial, count its "
+                             "parsed objectives by eye into the host's recall file, then python3 "
+                             "tests/citrus_courseleaf_objectives_test.py." % (index["url"], rc["why"]))
     courses = wanted_courses(index, [s for s in a.slugs.split(",") if s])
     if a.trial:
         todo = spread(courses, a.trial)

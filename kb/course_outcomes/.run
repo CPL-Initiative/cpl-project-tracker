@@ -1,3 +1,3 @@
 catalog=citrus
-trial=12
-run=2026-12-07T16:04Z S778 Citrus College trial again, after the reader ends its objectives at Major Course Content (host_objectives_end); recount citrus_recall.json against it
+trial=24
+run=2026-12-08T14:10Z S782 Citrus College larger trial (24 pages) for the objectives-only gate (OBJECTIVES_ONLY_HOSTS); recount citrus_recall.json against it, 12 answered pages at least
