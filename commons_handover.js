@@ -613,22 +613,52 @@
   }
   /* The panel's width: dragged from its left edge, or set on the grip from the keyboard (Left widens, Right narrows,
      Home returns its own width). The width lasts the visit; nothing is stored. */
-  var PW = { min: 360, start: 476, step: 40 };
-  function pwMax() { return Math.max(PW.min, (window.innerWidth || 1280) - 24); }
+  /* A sidebar opens beside the view, never over it (Sam, 2026-11-23), and a resize stops where VIEW_MIN of the view is
+     left (Sam, 2026-11-24); below 900px the panel covers the view by design. The Subjects panel's rule, applied here. */
+  var PW = { min: 360, start: 476, step: 40 }, VIEW_MIN = 360, BESIDE_AT = 900;
+  function viewLeft() {
+    var r = (P.host && P.host.querySelector && P.host.querySelector(".cmf-page")) || document.getElementById("commons-root") || P.host;
+    return r && r.getBoundingClientRect ? Math.max(0, Math.round(r.getBoundingClientRect().left)) : 0;
+  }
+  function pwMax() {
+    var vw = window.innerWidth || 1280;
+    return vw < BESIDE_AT ? Math.max(PW.min, vw - 24) : Math.max(PW.min, vw - viewLeft() - VIEW_MIN);
+  }
+  /* The panel starts below COBI's header bar, read from the page; once the bar scrolls away it runs to the top. */
+  function headerBottom() {
+    var h = document.querySelector("body > .header") || document.querySelector(".header");
+    var b = h && h.getBoundingClientRect ? h.getBoundingClientRect().bottom : 0;
+    return b > 0 ? Math.round(b) : 0;
+  }
+  function pwWidth() { return Math.min(P.w || PW.start, pwMax(), Math.max(PW.min, (window.innerWidth || 1280) - 24)); }
+  /* Lay the open panel beside the view: its top under the header, its width within the cap, and the view giving up
+     that width on its right (the stylesheet's margin, from 900px up, reads --cho-pw). */
+  function layout() {
+    var box_ = P.el;
+    if (!box_ || P.at < 0) return;
+    var w = pwWidth();
+    box_.style.top = headerBottom() + "px";
+    box_.style.width = w + "px";
+    if (P.host && P.host.style) P.host.style.setProperty("--cho-pw", w + "px");
+    var g = box_.querySelector(".cho-grip");
+    if (g) { g.setAttribute("aria-valuemax", String(pwMax())); g.setAttribute("aria-valuenow", String(w)); g.setAttribute("aria-valuetext", w + " pixels wide"); }
+  }
+  var LAYOUT_ON = false;
+  function layoutOn() {
+    if (LAYOUT_ON) return;
+    LAYOUT_ON = true;
+    window.addEventListener("scroll", layout, { passive: true });
+    window.addEventListener("resize", layout);
+  }
   function pwSet(box_, w) {
     P.w = w == null ? null : Math.max(PW.min, Math.min(pwMax(), Math.round(w)));
-    box_.style.width = P.w ? P.w + "px" : "";
-    /* The page beside the panel keeps its list in view at the panel's width. */
-    if (P.host) { if (P.w) P.host.style.setProperty("--cho-pw", P.w + "px"); else P.host.style.removeProperty("--cho-pw"); }
-    var g = box_.querySelector(".cho-grip");
-    if (g) { var v = P.w || PW.start; g.setAttribute("aria-valuenow", String(v)); g.setAttribute("aria-valuetext", v + " pixels wide"); }
+    layout();
   }
   function panelGrip(box_) {
     var now = function () { return P.w || Math.round(box_.getBoundingClientRect().width) || PW.start; };
     var v = P.w || PW.start;
     var g = el("div", { cls: "cho-grip", id: "cho-grip", role: "separator", tabindex: "0", "aria-orientation": "vertical", "aria-label": "Resize the panel",
       "aria-valuemin": String(PW.min), "aria-valuemax": String(pwMax()), "aria-valuenow": String(v), "aria-valuetext": v + " pixels wide" });
-    if (P.w) box_.style.width = P.w + "px";
     g.addEventListener("keydown", function (e) {
       if (e.key === "ArrowLeft") pwSet(box_, now() + PW.step);
       else if (e.key === "ArrowRight") pwSet(box_, now() - PW.step);
@@ -656,6 +686,7 @@
     P.at = i;
     panelDraw();
     P.host.classList.add("cho-open");
+    layoutOn(); layout();
     document.removeEventListener("keydown", onKey, true);
     document.addEventListener("keydown", onKey, true);
     if (P.onAddress) P.onAddress(courseKey(P.list[i]));
@@ -669,7 +700,7 @@
     var c = P.list[P.at];
     P.at = -1;
     panelDraw();
-    if (P.host) P.host.classList.remove("cho-open");
+    if (P.host) { P.host.classList.remove("cho-open"); if (P.host.style) P.host.style.removeProperty("--cho-pw"); }
     document.removeEventListener("keydown", onKey, true);
     if (P.onAddress) P.onAddress("");
     var back = P.from && P.from.isConnected ? P.from : (P.host && c ? P.host.querySelector('a[data-course="' + courseKey(c) + '"]') : null);
@@ -776,8 +807,10 @@
     ".cho-panel a:focus-visible { outline:2px solid var(--cmn-accent); outline-offset:2px; border-radius:2px; }",
     ".cho-pos { font-size:.9rem; color:var(--cmn-ink-2); }",
     ".cho-standing { color:var(--cmn-muted); font-size:.86rem; }",
-    /* Beside the panel the page keeps its list in view on a wide screen; on a narrow one the panel covers it. */
-    "@media (min-width: 1100px) { #tab-commons.cho-open .cmf-page { padding-right:calc(var(--cho-pw, 476px) + 24px); } }",
+    /* Beside, never over: from 900px up the page gives up the panel's width and takes it back on Close; below 900px
+       the panel covers it. */
+    "@media (min-width: 900px) { .cho-open .cmf-page { margin-right:var(--cho-pw, 476px); transition:margin-right .15s ease; } }",
+    "@media (prefers-reduced-motion: reduce) { .cho-open .cmf-page { transition:none; } }",
     "@media (prefers-reduced-motion: no-preference) { .cho-drop { transition:background-color .12s ease; } }"
   ].join("\n");
   function ensureCss() {
