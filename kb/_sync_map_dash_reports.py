@@ -497,10 +497,12 @@ def _differs(a, b) -> bool:
 
 
 def report_lines(snapshot: list, feed: dict, feed_label: str, stats: dict | None = None,
-                 kinds: dict | None = None) -> list[str]:
+                 kinds: dict | None = None, summary_ids: set | None = None) -> list[str]:
     """The night's comparison, as lines. Read-only: a mismatch is printed, never raised.
 
-    stats: compute_snapshot's; kinds: {college_id: map_colleges.entity_kind}, for the other entities."""
+    stats: compute_snapshot's; kinds: {college_id: map_colleges.entity_kind}, for the other entities;
+    summary_ids: the college_ids in map_college_credit_summary, so a college whose dash count falls back
+    to map_student_credit (no row tonight) is named (COBIx on #4318, carried from #4311)."""
     L = []
     sw = snapshot[0]
     colleges = snapshot[1:]
@@ -521,6 +523,7 @@ def report_lines(snapshot: list, feed: dict, feed_label: str, stats: dict | None
              f"({sw['students_potential']:,} potential; {sw['students'] - sw['students_potential']:,} without them)"
              + (f" vs feed Students {_f(fs.get('students'), 0)}" if fs else ""))
     if stats is not None:
+        L.append(f"   headline scoped to the feed: {'yes' if stats.get('feed_scoped') else 'no (no feed college list; every SAV row counts)'}")
         L.append(f"   left out: {stats.get('test_students', 0):,} test student(s), "
                  f"{stats.get('no_college_id_rows', 0):,} row(s) with no college_id")
         ents = stats.get("other_entities") or []
@@ -538,6 +541,11 @@ def report_lines(snapshot: list, feed: dict, feed_label: str, stats: dict | None
         ok = not diff and not missing and fs is not None and not _differs(sw["students"], fs.get("students"))
         L.append(f"   students match the feed: {'yes' if ok else 'no'} ({n_feed - len(diff) - len(missing)} of "
                  f"{n_feed} colleges equal; {len(diff) + len(missing)} colleges differ)")
+    if summary_ids is not None:
+        have = {c["college_id"] for c in colleges}
+        fb = sorted(i for i in summary_ids if i and i not in have)
+        L.append(f"   colleges whose dash count falls back to map_student_credit (no row tonight): {len(fb)}"
+                 + (" (" + ", ".join(str(i) for i in fb) + ")" if fb else ""))
     L.append(f"   JST students: {sw['jst_students']:,}"
              + (f" vs feed MilitaryStudents {_f(fs.get('military_students'), 0)}" if fs else ""))
 
@@ -736,9 +744,17 @@ def run(report: list, details_rows: list | None, key: str | None, dry_run: bool 
 
     if snapshot:
         kinds = (_step("map_colleges read", lambda: read_entity_kinds(key)) if key and not dry_run else None) or {}
-        for line in report_lines(snapshot, feed, label, stats=snap_stats, kinds=kinds):
+        summary_ids = (_step("map_college_credit_summary read", lambda: read_summary_ids(key))
+                       if key and not dry_run else None)
+        for line in report_lines(snapshot, feed, label, stats=snap_stats, kinds=kinds, summary_ids=summary_ids):
             print(line)
     return done
+
+
+def read_summary_ids(key: str) -> set:
+    """The college_ids map_college_credit_summary publishes, to name the ones with no dash row."""
+    _, raw = sync._request("GET", "map_college_credit_summary?select=college_id&limit=1000", key)
+    return {int(r["college_id"]) for r in json.loads(raw or b"[]") if r.get("college_id") is not None}
 
 
 def read_entity_kinds(key: str) -> dict:
