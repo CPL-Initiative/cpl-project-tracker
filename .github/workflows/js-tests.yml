@@ -3117,6 +3117,11 @@ jobs:
       - name: Outcome read order (the newer read wins by date)
         if: matrix.shard == 4
         run: python3 tests/outcome_read_order_test.py
+      # De Anza's live outlines move from eLumen's printed code to the records' code (S781n): the guarded UPDATE, its
+      # rollback and the plan agree with each other and with the filed read 46312672023. No network.
+      - name: De Anza code re-key (the SQL, the rollback and the plan agree with the filed read)
+        if: matrix.shard == 4
+        run: python3 tests/deanza_code_rekey_s781n_test.py
       # The eLumen roads (Sam, 2026-11-28 and 2026-11-29): LACCD's public outline library and the eLumen public
       # view. No staff field, email or guest token is filed, no outline is dropped, the join reads its confidence,
       # and the load takes the read. Made-up records, no network. Pure-stdlib python.
