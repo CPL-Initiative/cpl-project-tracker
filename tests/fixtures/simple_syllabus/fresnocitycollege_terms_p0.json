@@ -1,0 +1,310 @@
+{
+ "pagination": {
+  "total": 52,
+  "returned": 50,
+  "page": 0,
+  "page_size": 50
+ },
+ "items": [
+  {
+   "entity_id": "55b353a7-d148-4640-98c7-74bff286c835",
+   "name": "2010FA",
+   "start_date": "2010-08-09",
+   "end_date": "2010-12-17"
+  },
+  {
+   "entity_id": "942aaaf2-03a7-4a07-83ab-fe4bc9cd92d6",
+   "name": "2010SP",
+   "start_date": "2010-01-04",
+   "end_date": "2010-05-14"
+  },
+  {
+   "entity_id": "9680356e-72f9-471c-9dce-9fb0870cf614",
+   "name": "2010SU",
+   "start_date": "2010-05-24",
+   "end_date": "2010-07-30"
+  },
+  {
+   "entity_id": "677b0c9f-0ae1-4cc4-b5f0-da87a146035d",
+   "name": "2011FA",
+   "start_date": "2011-08-08",
+   "end_date": "2011-12-16"
+  },
+  {
+   "entity_id": "569241bd-b5b2-4b24-b615-11f13cb67c6c",
+   "name": "2011SP",
+   "start_date": "2011-01-10",
+   "end_date": "2011-05-20"
+  },
+  {
+   "entity_id": "4e2b8610-2c99-4c0c-834e-014c09e7791a",
+   "name": "2011SU",
+   "start_date": "2011-05-23",
+   "end_date": "2011-07-29"
+  },
+  {
+   "entity_id": "c8a44720-9bc6-4312-bbff-bce815e46254",
+   "name": "2012FA",
+   "start_date": "2012-08-06",
+   "end_date": "2012-12-14"
+  },
+  {
+   "entity_id": "ec10aa48-5cc3-4ca4-a32f-46fc0b305534",
+   "name": "2012SP",
+   "start_date": "2012-01-09",
+   "end_date": "2012-05-18"
+  },
+  {
+   "entity_id": "515308ef-4485-4975-bdb1-3531a90abc5a",
+   "name": "2012SU",
+   "start_date": "2012-05-21",
+   "end_date": "2012-08-03"
+  },
+  {
+   "entity_id": "5fb0d7b6-f147-45c0-98da-ac221c039bdb",
+   "name": "2013FA",
+   "start_date": "2013-08-12",
+   "end_date": "2013-12-13"
+  },
+  {
+   "entity_id": "e1de96d3-01ab-4478-ad3b-b31275f6b711",
+   "name": "2013SP",
+   "start_date": "2013-01-07",
+   "end_date": "2013-05-17"
+  },
+  {
+   "entity_id": "f45fe2c5-5ce4-4d93-b49a-ada0bba0984e",
+   "name": "2013SU",
+   "start_date": "2013-05-20",
+   "end_date": "2013-08-02"
+  },
+  {
+   "entity_id": "b942f6c7-193d-484d-96ae-a7dd90c1322f",
+   "name": "2014FA",
+   "start_date": "2014-08-11",
+   "end_date": "2014-12-19"
+  },
+  {
+   "entity_id": "5051a2b6-4d2e-4f5a-822b-e3f97066a4f9",
+   "name": "2014SP",
+   "start_date": "2014-01-06",
+   "end_date": "2014-05-23"
+  },
+  {
+   "entity_id": "f91bb916-9f8a-4c41-b041-07cadea64f50",
+   "name": "2014SU",
+   "start_date": "2014-05-26",
+   "end_date": "2014-08-01"
+  },
+  {
+   "entity_id": "1409a88a-c225-451d-9ba7-c71e5593e4b5",
+   "name": "2015FA",
+   "start_date": "2015-08-10",
+   "end_date": "2015-12-18"
+  },
+  {
+   "entity_id": "67e8aa07-68eb-4ae1-aa1f-f447ae26f320",
+   "name": "2015SP",
+   "start_date": "2015-01-12",
+   "end_date": "2015-05-22"
+  },
+  {
+   "entity_id": "876372a9-e5cd-46ce-9d20-6c21b22180a4",
+   "name": "2015SU",
+   "start_date": "2015-05-26",
+   "end_date": "2015-07-31"
+  },
+  {
+   "entity_id": "80fde097-7c0b-48a8-9c13-8f5f61ee5793",
+   "name": "2016FA",
+   "start_date": "2016-08-08",
+   "end_date": "2016-12-16"
+  },
+  {
+   "entity_id": "5c2829cb-c462-4941-91c7-36060a668246",
+   "name": "2016SP",
+   "start_date": "2016-01-11",
+   "end_date": "2016-05-20"
+  },
+  {
+   "entity_id": "04cedfdb-6c08-4850-bb47-4813cd966b14",
+   "name": "2016SU",
+   "start_date": "2016-05-24",
+   "end_date": "2016-07-29"
+  },
+  {
+   "entity_id": "2532dfb0-cb2e-424f-89b1-5cb0d7fa564e",
+   "name": "2017FA",
+   "start_date": "2017-08-07",
+   "end_date": "2017-12-15"
+  },
+  {
+   "entity_id": "bc43cb7f-6417-47a4-b198-93d6a8244fcd",
+   "name": "2017SP",
+   "start_date": "2017-01-09",
+   "end_date": "2017-05-19"
+  },
+  {
+   "entity_id": "4c0fa27e-f908-4259-ac75-e4612f4abe98",
+   "name": "2017SU",
+   "start_date": "2017-05-22",
+   "end_date": "2017-08-04"
+  },
+  {
+   "entity_id": "d38e00e0-2992-4b58-8620-9c9ccd0251d3",
+   "name": "2018FA",
+   "start_date": "2018-08-06",
+   "end_date": "2018-12-14"
+  },
+  {
+   "entity_id": "299c7305-2427-41da-8a68-e81eb1617bc0",
+   "name": "2018SP",
+   "start_date": "2018-01-08",
+   "end_date": "2018-05-18"
+  },
+  {
+   "entity_id": "06571d61-e42d-4bf6-a499-cacf91ae93e9",
+   "name": "2018SU",
+   "start_date": "2018-05-21",
+   "end_date": "2018-08-03"
+  },
+  {
+   "entity_id": "a87aca30-7f87-4f2f-8d58-b49a2fef258d",
+   "name": "2019FA",
+   "start_date": "2019-08-12",
+   "end_date": "2019-12-27"
+  },
+  {
+   "entity_id": "b4ed0c56-9b14-4c61-abfe-eb4bd32c5063",
+   "name": "2019SP",
+   "start_date": "2019-01-07",
+   "end_date": "2019-05-24"
+  },
+  {
+   "entity_id": "bb06adc9-883c-4431-abb5-90284a16630d",
+   "name": "2019SU",
+   "start_date": "2019-05-27",
+   "end_date": "2019-08-02"
+  },
+  {
+   "entity_id": "4efb0896-154d-4367-a8ea-b1e0ced97e4e",
+   "name": "2020FA",
+   "start_date": "2020-08-03",
+   "end_date": "2020-12-18"
+  },
+  {
+   "entity_id": "0e8826ff-4518-4e65-b910-ea903a505e95",
+   "name": "2020SP",
+   "start_date": "2020-01-13",
+   "end_date": "2020-05-22"
+  },
+  {
+   "entity_id": "aedc64f9-e81d-4510-99cf-1e342ccac03b",
+   "name": "2020SU",
+   "start_date": "2020-05-25",
+   "end_date": "2020-07-31"
+  },
+  {
+   "entity_id": "9dd2b543-6eb4-46f6-b6cf-83b52805189f",
+   "name": "2021FA",
+   "start_date": "2021-08-02",
+   "end_date": "2021-12-17"
+  },
+  {
+   "entity_id": "ebc6a4d6-13d8-4240-8efd-595025ca90e8",
+   "name": "2021SP",
+   "start_date": "2021-01-11",
+   "end_date": "2021-06-11"
+  },
+  {
+   "entity_id": "a2bb9166-089b-4e11-a0ee-3ff33065ac82",
+   "name": "2021SU",
+   "start_date": "2021-05-24",
+   "end_date": "2021-08-06"
+  },
+  {
+   "entity_id": "c58f1b3b-fff6-42b9-9467-6c69d6f925c8",
+   "name": "2022FA",
+   "start_date": "2022-08-08",
+   "end_date": "2022-12-16"
+  },
+  {
+   "entity_id": "ce7682ed-82f7-4f49-80ac-4b9f7148c965",
+   "name": "2022SP",
+   "start_date": "2022-01-10",
+   "end_date": "2022-05-20"
+  },
+  {
+   "entity_id": "312a4f4d-e947-4066-a141-1eef29d0bf77",
+   "name": "2022SU",
+   "start_date": "2022-05-23",
+   "end_date": "2022-07-29"
+  },
+  {
+   "entity_id": "5f01ee40-313f-4e74-9cf2-cc528b9e5b6f",
+   "name": "2023FA",
+   "start_date": "2023-08-07",
+   "end_date": "2023-12-15"
+  },
+  {
+   "entity_id": "685cc78a-0917-41f8-95ec-8def02629f4f",
+   "name": "2023SP",
+   "start_date": "2023-01-09",
+   "end_date": "2023-05-19"
+  },
+  {
+   "entity_id": "44b073bf-2e59-4352-952b-a8026cf5db6e",
+   "name": "2023SU",
+   "start_date": "2023-05-22",
+   "end_date": "2023-07-28"
+  },
+  {
+   "entity_id": "30ecbc2b-2448-404d-9e97-bff162f73c22",
+   "name": "2024FA",
+   "start_date": "2024-08-05",
+   "end_date": "2024-12-13"
+  },
+  {
+   "entity_id": "f8a5b7c0-4e45-4b9b-8b87-19e4cc8f1dc4",
+   "name": "2024SP",
+   "start_date": "2024-01-08",
+   "end_date": "2024-05-17"
+  },
+  {
+   "entity_id": "4c5631b2-f904-4b82-aa45-76557e18050f",
+   "name": "2024SU",
+   "start_date": "2024-05-20",
+   "end_date": "2024-08-02"
+  },
+  {
+   "entity_id": "9191eba2-22be-47f3-8aaf-56080527bc22",
+   "name": "2025FA",
+   "start_date": "2025-08-11",
+   "end_date": "2025-12-19"
+  },
+  {
+   "entity_id": "223ea901-0d71-4276-8191-4b1da5c906fa",
+   "name": "2025SP",
+   "start_date": "2025-01-13",
+   "end_date": "2025-05-23"
+  },
+  {
+   "entity_id": "a0176e71-8810-4f66-aca9-c5304deea9b2",
+   "name": "2025SU",
+   "start_date": "2025-05-27",
+   "end_date": "2025-08-01"
+  },
+  {
+   "entity_id": "7a0d54f9-03d0-4ac7-93cc-6ca87bb561cf",
+   "name": "2026FA",
+   "start_date": "2026-08-10",
+   "end_date": "2026-12-11"
+  },
+  {
+   "entity_id": "bd937f71-7ace-4f98-8e1f-40ba95886f42",
+   "name": "2026SP",
+   "start_date": "2026-01-12",
+   "end_date": "2026-05-22"
+  }
+ ]
+}

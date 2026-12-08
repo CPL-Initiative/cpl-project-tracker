@@ -1,0 +1,88 @@
+{
+ "pagination": {
+  "total": 13,
+  "returned": 13,
+  "page": 0,
+  "page_size": 50
+ },
+ "items": [
+  {
+   "entity_id": "ac6daa1c-4e51-47df-a476-a5f8bf863ff0",
+   "name": "2024 Fall",
+   "start_date": "2024-08-19",
+   "end_date": "2024-12-21"
+  },
+  {
+   "entity_id": "b0123bca-9036-45a3-9e95-2a9b9842258b",
+   "name": "2024 Spring",
+   "start_date": "2024-01-07",
+   "end_date": "2024-05-18"
+  },
+  {
+   "entity_id": "2726e6db-68f4-416a-9c2e-72f47a24b096",
+   "name": "2024 Summer",
+   "start_date": "2024-05-20",
+   "end_date": "2024-08-10"
+  },
+  {
+   "entity_id": "f79ae20e-df26-4a32-973c-a15b51f50831",
+   "name": "2025 Fall",
+   "start_date": "2025-08-18",
+   "end_date": "2025-12-20"
+  },
+  {
+   "entity_id": "745e2137-1d76-4f54-ad97-844a2d92d859",
+   "name": "2025 Spring",
+   "start_date": "2025-01-12",
+   "end_date": "2025-05-24"
+  },
+  {
+   "entity_id": "5a11e627-19dd-4d76-ae45-976f2c471878",
+   "name": "2025 Summer",
+   "start_date": "2025-05-27",
+   "end_date": "2025-08-22"
+  },
+  {
+   "entity_id": "ce3043b5-174a-425d-b39b-a145e636ac62",
+   "name": "2026 Fall",
+   "start_date": "2026-08-17",
+   "end_date": "2026-12-19"
+  },
+  {
+   "entity_id": "036c8758-283e-442d-95bb-62bbcc87e6d4",
+   "name": "2026 Spring",
+   "start_date": "2026-01-11",
+   "end_date": "2026-05-23"
+  },
+  {
+   "entity_id": "a17b4f19-222b-4e24-9510-e3161a5282f3",
+   "name": "2026 Summer",
+   "start_date": "2026-05-25",
+   "end_date": "2026-08-15"
+  },
+  {
+   "entity_id": "98695056-25f7-4818-b1ec-42d986169947",
+   "name": "2027 Spring",
+   "start_date": "2027-01-11",
+   "end_date": "2027-05-23"
+  },
+  {
+   "entity_id": "18048545-8b91-455a-b65b-a106bb7f1eb1",
+   "name": "Demo Term",
+   "start_date": "2025-07-01",
+   "end_date": "2035-07-17"
+  },
+  {
+   "entity_id": "96d976ec-030f-448b-a3b7-1a2afc7ed041",
+   "name": "Initial Term (Do Not Deactivate)",
+   "start_date": "2023-12-01",
+   "end_date": "2023-12-31"
+  },
+  {
+   "entity_id": "43704d50-48e0-4b1c-8fff-3e62592dca34",
+   "name": "SPRING 2024",
+   "start_date": "2024-01-08",
+   "end_date": "2024-05-17"
+  }
+ ]
+}
