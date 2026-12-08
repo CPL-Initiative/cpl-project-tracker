@@ -27,8 +27,9 @@ Spend: not available; 2026-12-08T19:40Z to 2026-12-08T21:30Z.
    ([`branch_policy`](reference/branch_policy.md#ending-the-reviewmerge-loop-sam-2026-12-03)). Vault PRs auto-merge.
 2a. **Work order (2026-11-20):** collection first, data waves before fixes (`r-collection-first-sam-2026-11-20`,
    `r-collect-for-mids-work-order-sam-2026-11-20`).
-3. **Merge order now:** `main` is green. #4406 (retires hunt row `hunt-subjects-wexp-crim-m10hy-after-a2`) is open;
-   then this checkpoint's PR. The night run's own PRs (#4363, #4365, #4364, #4293) belong to the CPL Queue routine.
+3. **Merge order now:** `main` is green; #4406 (the CRIM M10HY hunt row retired) merged. #4407 (`check_generated.sh`
+   checks the four era-keyed files a re-mint apply must rebuild; COBIx No blockers on 3690cb3d), then this checkpoint's
+   PR. S783's #4399 is closed as folded into this checkpoint. The night run's own PRs (#4363, #4365, #4364, #4293) belong to the CPL Queue routine.
 
 ## What S784 shipped
 
@@ -99,7 +100,8 @@ pre-sync state.
 
 ## Let go
 
-S784 drops what it holds at sign-off: the COBIx watcher and its PR subscriptions (#4404, #4406). At start,
+S784 drops what it holds at sign-off: the COBIx watcher and its PR subscriptions (#4407 and this checkpoint's PR);
+#4404 and #4406 merged and dropped on their own. At start,
 `list_sessions` (or the open PRs and `main`'s commits since this handoff) and agree one writer.
 
 Opening line: *Greetings, you are SkyKiwi (Session 785), see SkyTakahe's handoff — `docs/session_785_handoff.md` — let's keep rolling with our queue.*

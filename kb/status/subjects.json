@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 781,
-  "moniker": "SkyPipit",
+  "session": 784,
+  "moniker": "SkyTakahe",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_782_handoff.md",
+  "handoff": "docs/session_785_handoff.md",
   "calls": [
     {
       "title": "The noncredit subject title list",
@@ -62,13 +62,17 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-08T09:36:24Z",
+  "written_at": "2026-12-08T21:37:55Z",
   "project": "subjects",
   "next_step": {
-    "title": "Move the Santa Barbara administration of justice course onto WEXP, then the course moves",
-    "text": "The un-merge is live, so the dry run for Santa Barbara AJ 290 runs once the daily build refreshes the curation snapshot, about Dec 9. Then the 50 course moves and the pile mint."
+    "title": "Check the WEXP daily build, then the WEXP course moves",
+    "text": "WEXP M10HY replaced CRIM M10HY (Santa Barbara AJ 290) and the live re-key ran. Next the daily build should drop WEXP M10HY from the inactive list; then the 49 course moves and the pile mint, recheck Dec 14."
   },
   "changes": [
+    {
+      "at": "2026-12-08T21:35:00Z",
+      "text": "The WEXP A2 move applied: CRIM M10HY is now WEXP M10HY (4404), the live re-key found no rows to move (run 48163732068), and its hunt row retired (4406)."
+    },
     {
       "at": "2026-12-08T07:15:00Z",
       "text": "The WEXP un-merge applied (4345): no merge rows left, HORT M10KU kept, two Feather River rows held. The inactive-cards file lists none of the nine re-minted M-IDs."
