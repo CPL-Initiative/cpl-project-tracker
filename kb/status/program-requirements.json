@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-05T01:36:26Z",
-  "session": 775,
-  "moniker": "SkyQuokka",
+  "written_at": "2026-12-08T02:14:22Z",
+  "session": 780,
+  "moniker": "SkyMarten",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_776_handoff.md",
+  "handoff": "docs/session_781_handoff.md",
   "next_step": {
     "title": "Let the lookup take the pin",
     "text": "The title-and-award lookup does not look at a capture's pins, so 146 pins for programs with no closed course list stay unread. The night routine owns that follow-up, with a second reader and its own self-recall test, before more item 1 paid reads. Its hunt row is rechecked on Dec 8."
@@ -348,6 +348,10 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-08T02:20:00Z",
+      "text": "No harvest data moved in Sam's session 780 (the Innovation Showcase pages and the Commons panels). The harvest stays with the night routine. Today's headline: 15,779 of 20,282 active programs have a complete record, at 118 colleges."
+    },
     {
       "at": "2026-12-05T01:36:00Z",
       "text": "No harvest data moved in Sam's session 775. The pin follow-up stays with the night routine so the lane has one writer. Today's headline: 15,777 of 20,282 active programs have a complete record, at 118 colleges."
@@ -1464,12 +1468,19 @@
       "complete": 15779,
       "colleges": 118,
       "gaps_noted": 2206
+    },
+    {
+      "day": "2026-12-08",
+      "active": 20282,
+      "complete": 15779,
+      "colleges": 118,
+      "gaps_noted": 2206
     }
   ],
   "next_run": {
     "name": "CPL Queue",
     "every_hours": 1,
-    "at": "2026-12-05T06:12:00Z"
+    "at": "2026-12-08T06:12:00Z"
   },
   "harvest": {
     "day": "2026-12-05",

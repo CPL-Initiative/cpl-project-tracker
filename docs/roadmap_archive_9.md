@@ -451,3 +451,7 @@ rows whose filing diverges from the printed title (`f-nov24-subject-filings-dive
 ## Moved from docs/INDEX.md Update history (S779 checkpoint)
 
 - 2026-12-04 (S772 SkyQuokka, Sam's session, full checkpoint): #4149 (fixes-main: a test's own fixture), #4151 (the Ready comment starts a COBIx sweep), #4154, #4150 (the three held Subjects codes live), #4147, #4148 and #4153 (noncredit chip PR B live, display run 47251765331), #4156, #4152 (ESL monthly pass), #4122, #4120, #4145; refreshed after #4158 (noncredit chip PR C live: the Adult Ed page's exam credit through the credit version of a course; Sam's Teachout ruling) with #4159 (approved COCI programs count) in flight; handoff `session_773_handoff.md`; lessons `ci_merge_lessons.md` *S772*.
+
+## Moved from docs/INDEX.md (S780 checkpoint), the oldest update-history line
+
+- 2026-12-04 (S773 SkyPotoroo, Sam's session, light checkpoint): #4162 (orphan hunt-seed gaps out; the totals test checks every gap names a row), #4163 ("nearly the same title" for stopword and fuzzy pairs), #4101 (C-ID pattern folds, merged after S773 merged `main` in), #4164, #4165, CPLBrain#908 (#4159's wording in the Adult Ed page source); the routine ran beside it as S773n; handoff `session_774_handoff.md`; lessons `ci_merge_lessons.md` *S773*.
