@@ -1,0 +1,25 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2026-12-07_s777_wexp_a2_unmerge.sql",
+ "name": "s777_wexp_a2_unmerge",
+ "version": "20261208072226",
+ "sha256": "38bfadeda7f0cbc57ded778dd6a221c19aca5e04bbd0839d8890702f541f0bf4",
+ "run": "48009079867",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {
+   "public.kb_curation": 2
+  },
+  "rewrites": [],
+  "backup_tables": {
+   "public.kb_curation": "public.kb_curation_backup_m20261208072226"
+  },
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source"
+ },
+ "status": 201,
+ "response": "[{\"deleted\":[{\"field\":\"merge_into\",\"value\":\"CRIM M1330\",\"course_id\":\"CRIM M10HY\",\"reviewed_at\":\"2026-06-13T17:47:56.243497+00:00\",\"validated_at\":null,\"validated_by\":null,\"reviewer_email\":\"automerge-titlelane-v1@bot\",\"reviewer_label\":\"automerge-titlelane-v1@bot\"},{\"field\":\"merge_into\",\"value\":\"HORT M1106\",\"course_id\":\"WEXP M10CZ\",\"reviewed_at\":\"2026-06-13T17:47:56.243497+00:00\",\"validated_at\":null,\"validated_by\":null,\"reviewer_email\":\"automerge-titlelane-v1@bot\",\"reviewer_label\":\"automerge-titlelane-v1@bot\"}]}]",
+ "ledger_status": 201,
+ "ledger_response": "[]"
+}
