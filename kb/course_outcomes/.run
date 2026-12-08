@@ -1,3 +1,4 @@
-catalog=citrus
-trial=12
-run=2026-12-07T16:04Z S778 Citrus College trial again, after the reader ends its objectives at Major Course Content (host_objectives_end); recount citrus_recall.json against it
+index=kb/course_outline_index/index_44696736058.json
+slugs=city_of_san_francisco
+parts=4
+run=2026-12-08T12:40Z S782n City College of San Francisco read again: 248 Active-program courses hold no SLO (live count 2026-12-08T10:00:58Z); the last read was 45128775065 of 2026-11-23
