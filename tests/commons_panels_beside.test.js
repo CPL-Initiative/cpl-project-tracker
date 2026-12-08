@@ -5,7 +5,9 @@
 //   (1) the course hand-over panel (commons_handover.js) starts below the header, not over it;
 //   (2) from 900px up the page gives up the panel's width (--cho-pw, a margin in the stylesheet) and takes it back on Close;
 //   (3) a drag or the arrow keys stop where 360px of the view is left; Home returns the panel's own width;
-//   (4) the Commons List panel (commons_list.js) caps its resize at its row's width less 360px.
+//   (4) the Commons List panel (commons_list.js) caps its resize at its row's width less 360px;
+//   (5) the hand-over panel covers the view where its minimum would leave under 360px of it;
+//   (6) the List panel's row stacks where its width less the panel's minimum leaves under 360px of list.
 //
 // Run from repo root: `npm test` (or `node tests/commons_panels_beside.test.js`).
 const fs = require("fs");
@@ -62,6 +64,31 @@ check("(2) Close gives the page its width back", !host.classList.contains("cho-o
 const LIST = fs.readFileSync("commons_list.js", "utf8");
 check("(4) the list panel's resize is capped by panelMax", /Math\.min\(cap, Math\.round\(w\)\)/.test(LIST) && /function panelMax\(aside\)/.test(LIST));
 check("(4) the cap leaves VIEW_MIN = 360 of the list", /VIEW_MIN = 360/.test(LIST) && /rw - VIEW_MIN/.test(LIST));
+
+// (6) COBIx on #4336 (S782): the List panel sits in a flex row beside the table. From 900px up, where the row less the
+// panel's minimum (300) would leave under 360px of list, the row stacks (cl-cover): the panel takes the full row width
+// and the grip hides, the rule below 900px shares. A wide row stays side by side.
+check("(6) the stacked row shares the below-900px rule",
+  /"@media \(max-width: 900px\)\{" \+ coverCss\(""\) \+ "\}", coverCss\("\." \+ P \+ "cover > "\)/.test(LIST));
+const LD = new JSDOM('<!doctype html><html><head></head><body><div id="mount"></div></body></html>', { runScripts: "outside-only", pretendToBeVisual: true });
+const lw = LD.window, ld = lw.document;
+Object.defineProperty(lw, "innerWidth", { configurable: true, writable: true, value: 1280 });
+lw.eval(LIST);
+const lstate = { panel: "Alpha" }, lrows = [{ ut: "Alpha" }, { ut: "Bravo" }];
+let lapi = null;
+function lrender() { const m = ld.getElementById("mount"); m.innerHTML = ""; lapi.render(m); }
+lapi = lw.CPL_COMMONS_LIST.create({ state: () => lstate, rows: () => lrows, render: lrender,
+  cols: () => [{ h: "Name", w: 30, v: (r) => r.ut }], filters: [["", "All"]], panel: { body: (r) => [r.ut + " detail"] } });
+lrender();
+const split = ld.querySelector(".cl-split");
+check("(6) an open panel sits in the split row", !!(split && split.querySelector(".cl-panel")));
+function rowAt(width) { split.getBoundingClientRect = () => rect({ width }); lw.dispatchEvent(new lw.Event("resize")); }
+rowAt(640);
+check("(6) at a 1280px window, a 640px row (under 300 + 360) stacks", split.classList.contains("cl-cover"), split.className);
+rowAt(1040);
+check("(6) a 1040px row keeps the panel beside the list", !split.classList.contains("cl-cover"), split.className);
+rowAt(660);
+check("(6) a row of exactly 300 + 360 stays beside", !split.classList.contains("cl-cover"), split.className);
 
 let failed = 0;
 results.forEach(([name, ok, why]) => { if (!ok) failed++; console.log((ok ? "ok   " : "FAIL ") + name + (ok || why == null ? "" : "\n       " + String(why).slice(0, 300))); });

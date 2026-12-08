@@ -17931,8 +17931,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 731,
+   "count": 732,
    "docs": [
+    {
+     "created": "2026-12-08",
+     "governs": [],
+     "n": 783,
+     "path": "docs/session_783_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 783 handoff (from S782 SkyWombat, 2026-12-08: the web session took the S782 queue over from the phone session; light checkpoint at start)",
+     "type": null,
+     "updated": "2026-12-08"
+    },
     {
      "created": "2026-12-08",
      "governs": [],
@@ -29939,5 +29953,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1645
+ "total": 1646
 }
