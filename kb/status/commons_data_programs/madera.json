@@ -1,4 +1,4 @@
-{"schema":1,"college":"Madera College","slug":"madera","basis":"live","census_at":"2026-12-08 10:08Z","correction_rules":false,"programs":[
+{"schema":1,"college":"Madera College","slug":"madera","basis":"live","census_at":"2026-12-08 13:31Z","correction_rules":false,"programs":[
 {"cn":"45445","title":"Addiction and Drug Studies, AS","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
 {"cn":"46525","title":"Agriculture Business","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"45913","title":"Instrumental Performance","award":"Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
