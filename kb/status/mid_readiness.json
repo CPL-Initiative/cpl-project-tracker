@@ -13,11 +13,11 @@
   "calls": "kb/status/statewide_subject_codes.json",
   "confident_from": 0.9,
   "state_list": "coci_lookup_data.js (band and category where a catalog is not filed)",
-  "outcomes_compare": "kb/status/mid_outcomes_compare_2026-12-07.json.gz",
-  "outcomes_compare_rows": 103881,
+  "outcomes_compare": "kb/status/mid_outcomes_compare_2026-12-08.json.gz",
+  "outcomes_compare_rows": 104853,
   "outcomes_reads_rows": 105504,
-  "outcomes_current": false,
-  "outcomes_stale_mids": 2
+  "outcomes_current": true,
+  "outcomes_stale_mids": 0
  },
  "folds_not_applied": {
   "n": 3,
@@ -2743,13 +2743,15 @@
       "COUN": 1
      },
      "shape": "splits along code",
-     "outcomes": null,
+     "outcomes": {
+      "class": "Split",
+      "level": "limited"
+     },
      "reasons": [
       "19 college not read",
       "17 call below Confident",
       "2 category has no common code",
-      "110 no noncredit category",
-      "the outcomes comparison has not run on the current reads (12 members read since)"
+      "110 no noncredit category"
      ],
      "held": [
       [
@@ -2970,11 +2972,13 @@
       "BSKL": 1
      },
      "shape": "splits along code",
-     "outcomes": null,
+     "outcomes": {
+      "class": "Split",
+      "level": "limited"
+     },
      "reasons": [
       "14 college not read",
-      "54 no noncredit category",
-      "the outcomes comparison has not run on the current reads (4 members read since)"
+      "54 no noncredit category"
      ],
      "held": [
       [
