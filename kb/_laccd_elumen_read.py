@@ -204,6 +204,22 @@ def join_key(code: str | None) -> str | None:
     return "%s|%s" % (subj, num) if subj else None
 
 
+# A college whose eLumen tenant prints a campus letter before a zero-padded number, and a period where the number has
+# no letter suffix: De Anza's "ACCT D001A" and "ACCT D052." are the catalog's and the program records' "ACCT 1A" and
+# "ACCT 52" (read 46312672023: 853 of its 1,280 no_code_match rows join an Active-program course once it is dropped).
+CAMPUS_PREFIX = {"de_anza": "D"}
+
+
+def campus_key(code: str | None, slug: str) -> str | None:
+    """join_key of the code without the college's campus letter, or None when the college has none or the code does
+    not carry it. Only a letter standing directly before a digit, after a space, is dropped."""
+    letter = CAMPUS_PREFIX.get(slug)
+    if not letter:
+        return None
+    m = re.match(r"^(.*\S)\s+%s(\d.*?)\.?$" % letter, (code or "").upper().strip())
+    return join_key("%s %s" % (m.group(1), m.group(2))) if m else None
+
+
 class Active(dict):
     """slug -> {"by_key": {join_key: record code}, "by_norm": {norm_code: record code}}: every course the loaded
     program records name (the regex index_mod.record_codes reads them with). A slug is read the first time it is
@@ -366,9 +382,12 @@ def confidence_of(code: str | None, title: str | None, control: str | None, slug
     elif not c_mis:
         flags.append("control_number_unknown")
     no_control = not ctrl or not c_mis
-    k, n = join_key(code), norm_code(code or "")
+    k, n, ck2 = join_key(code), norm_code(code or ""), campus_key(code, slug)
     if k and k in act["by_key"]:
         matched, how = act["by_key"][k], "code"
+    elif ck2 and ck2 in act["by_key"]:
+        matched, how = act["by_key"][ck2], "code"
+        flags.append("campus_prefix_dropped")
     elif n and n in act["by_norm"]:
         matched, how = act["by_norm"][n], "norm_code"
         flags.append("code_norm_only")
