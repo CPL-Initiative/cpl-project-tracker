@@ -1,3 +1,3 @@
 catalog=citrus
-trial=12
-run=2026-12-07T16:04Z S778 Citrus College trial again, after the reader ends its objectives at Major Course Content (host_objectives_end); recount citrus_recall.json against it
+parts=3
+run=2026-12-08T14:30Z S782 Citrus College full read (1,029 courses, objectives only), after trial 48073185785 passed the objectives-only gate 22 of 22 (citrus_recall.json)
