@@ -2,12 +2,12 @@
  "_what": "Area-bot hunt-row seeds (Exhibits, Subjects, Common CRs, Courses, Programs), Dec 2, 2026, normalized by COBIx to kb/_collect_hunts.py's row shape at 45c492b4. Drop in as kb/reference/area_hunt_seeds.json; nothing here is derived by machine, so each row needs its own leave rule (a read succeeds or Sam resolves it).",
  "schema_from": "origin/claude/s763-collect-hunts 45c492b4ce08f37246ea23e4b023fc323e645464 kb/_collect_hunts.py build()",
  "totals": {
-  "rows": 203,
+  "rows": 202,
   "by_area": {
    "exhibits": 88,
    "subjects": 8,
    "common_crs": 2,
-   "courses": 32,
+   "courses": 31,
    "programs": 56,
    "skyview": 4,
    "library": 4,
@@ -5829,34 +5829,6 @@
     "If Workforce Preparation gains a common code, file that code on the decision instead"
    ],
    "from": "S777, COBIx's blocker on #4298 (head 5e0997d2)"
-  },
-  {
-   "area": "courses",
-   "id": "hunt-courses-citrus-objectives-load",
-   "key": "hunt-courses-citrus-objectives-load",
-   "kind": "reader_fix",
-   "college": "Citrus College",
-   "source": "Trials 47858970264 and 47862432988; kb/course_outcomes/citrus_recall.json; Sam, 2026-12-07, 8:20 AM PT (relayed by COBIx on #4307); trial 48073185785 (S782)",
-   "reason": "Citrus SLOs are on hold for now; Citrus course data comes from its public CourseLeaf outlines, which print Course Objectives. The gate now counts objectives for an objectives-only host (OBJECTIVES_ONLY_HOSTS, S782) and trial 48073185785 passes it, 22 of 22 counted pages right (kb/course_outcomes/citrus_recall.json). Full read 48075657356 filed 6,967 objectives at 972 of its 1,029 courses (51 answered 404, 6 printed none; each on its own hunt row). It leaves when that read loads and a live SELECT shows the rows.",
-   "examples": [
-    "ACCT 100 (21 objectives filed, as printed)",
-    "catalog.citruscollege.edu/course-outlines/{CODE}/ prints Course Objectives and no SLOs"
-   ],
-   "found_on": "2026-12-07",
-   "recheck_on": "2026-12-09",
-   "owner": "Sky (Courses)",
-   "frees": {
-    "n": 1029,
-    "what": "courses"
-   },
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "pillar": "Collect",
-   "from": "S778, COBIx's review of #4307 (2026-12-07)"
   },
   {
    "area": "courses",
