@@ -1,18 +1,18 @@
 {
-  "scraped_at": "2026-12-08T01:36:57.299289+00:00",
+  "scraped_at": "2026-12-08T17:18:20.927426+00:00",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "star_threshold": 0.75,
   "statewide": {
     "vets": 34565,
-    "jst": 33492,
-    "star_colleges": 79
+    "jst": 33528,
+    "star_colleges": 80
   },
-  "computed_star_colleges": 79,
+  "computed_star_colleges": 80,
   "colleges": {
     "Chaffey College": {
       "vets": 207,
-      "jst": 423,
+      "jst": 439,
       "star": true
     },
     "Los Angeles Pierce College": {
@@ -102,8 +102,8 @@
     },
     "Saddleback College": {
       "vets": 807,
-      "jst": 595,
-      "star": false
+      "jst": 613,
+      "star": true
     },
     "Southwestern College": {
       "vets": 675,
@@ -132,7 +132,7 @@
     },
     "Modesto Junior College": {
       "vets": 223,
-      "jst": 170,
+      "jst": 171,
       "star": true
     },
     "Santa Ana College": {
@@ -242,7 +242,7 @@
     },
     "Golden West College": {
       "vets": 227,
-      "jst": 177,
+      "jst": 178,
       "star": true
     },
     "Evergreen Valley College": {

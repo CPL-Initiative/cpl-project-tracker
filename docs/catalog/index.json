@@ -17083,7 +17083,7 @@
      ],
      "title": "Library / where decks, films and documents live \u2014 lane state",
      "type": null,
-     "updated": "2026-11-29"
+     "updated": "2026-12-08"
     },
     {
      "created": "2026-08-28",
@@ -17368,7 +17368,7 @@
      ],
      "title": "The Commons \u2014 one tracking system for the common references, and a Commons dash \u2014 lane state",
      "type": null,
-     "updated": "2026-12-07"
+     "updated": "2026-12-08"
     },
     {
      "created": "2026-08-28",
@@ -17931,8 +17931,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 732,
+   "count": 733,
    "docs": [
+    {
+     "created": "2026-12-08",
+     "governs": [],
+     "n": 784,
+     "path": "docs/session_784_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 784 handoff (from S783 SkyHeron, 2026-12-08: a checkpoint of S782's afternoon, taken at start)",
+     "type": null,
+     "updated": "2026-12-08"
+    },
     {
      "created": "2026-12-08",
      "governs": [],
@@ -29953,5 +29967,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1646
+ "total": 1647
 }

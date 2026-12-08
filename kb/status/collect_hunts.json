@@ -2,13 +2,13 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 336,
-  "frees": 48023,
+  "rows": 335,
+  "frees": 46994,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 4,
-   "courses": 48023,
+   "courses": 46994,
    "credentials": 1107,
    "other": 4455,
    "programs": 2155
@@ -19,8 +19,8 @@
     "frees": 31055
    },
    "reader_fix": {
-    "rows": 4,
-    "frees": 2772
+    "rows": 3,
+    "frees": 1743
    },
    "outline_source": {
     "rows": 46,
@@ -779,34 +779,6 @@
     "No source"
    ],
    "key": "outline_source|San Joaquin Delta College"
-  },
-  {
-   "area": "courses",
-   "id": "hunt-courses-citrus-objectives-load",
-   "key": "hunt-courses-citrus-objectives-load",
-   "kind": "reader_fix",
-   "college": "Citrus College",
-   "source": "Trials 47858970264 and 47862432988; kb/course_outcomes/citrus_recall.json; Sam, 2026-12-07, 8:20 AM PT (relayed by COBIx on #4307); trial 48073185785 (S782)",
-   "reason": "Citrus SLOs are on hold for now; Citrus course data comes from its public CourseLeaf outlines, which print Course Objectives. The gate now counts objectives for an objectives-only host (OBJECTIVES_ONLY_HOSTS, S782) and trial 48073185785 passes it, 22 of 22 counted pages right (kb/course_outcomes/citrus_recall.json). Full read 48075657356 filed 6,967 objectives at 972 of its 1,029 courses (51 answered 404, 6 printed none; each on its own hunt row). It leaves when that read loads and a live SELECT shows the rows.",
-   "examples": [
-    "ACCT 100 (21 objectives filed, as printed)",
-    "catalog.citruscollege.edu/course-outlines/{CODE}/ prints Course Objectives and no SLOs"
-   ],
-   "found_on": "2026-12-07",
-   "recheck_on": "2026-12-09",
-   "owner": "COBI (Courses)",
-   "frees": {
-    "n": 1029,
-    "what": "courses"
-   },
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "pillar": "Collect",
-   "from": "S778, COBIx's review of #4307 (2026-12-07)"
   },
   {
    "kind": "outline_source",

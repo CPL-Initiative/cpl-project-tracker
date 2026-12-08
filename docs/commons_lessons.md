@@ -879,3 +879,11 @@ What shipped: #4132 (`0c2240fa`): the doubt row and Courses card read Sam's ruli
   M1320, so the new map sits last in `ALIAS_MAPS` and a lookup that starts after it misreads them.
 - **A PDF cut belongs in its own module.** The outline cut moved to `kb/_course_outcomes_pdf_cut.py` so the build
   graph's tree-walk lint reads it (#4307); `commons_cor_still_needed` accepts outlines that print none (Citrus).
+
+## S783 (SkyHeron, Sam's session, 2026-12-08): checkpoint for S782's afternoon
+
+- **Retired from the lane:** the Citrus NEXT that read "the gate PR that counts objectives for an objectives-only
+  host, a larger trial, then the load". #4370 shipped the gate (22 of 22 on the trial), and S782 loaded 972 objective
+  rows in run 48100000869 (#4386, receipt with its live SELECT).
+- **"Marked ready" is two acts.** S782 took #4386 and #4387 out of draft but never posted the "Ready for COBIx review
+  on <head>" comment, so neither drew a review for an hour. Out of draft is not the Ready line; post both.

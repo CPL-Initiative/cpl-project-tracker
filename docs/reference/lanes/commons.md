@@ -1,7 +1,7 @@
 ---
 title: "The Commons — one tracking system for the common references, and a Commons dash — lane state"
 created: 2026-10-18
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [reference, roadmap-lane, commons, program-requirements, cer, ccr, cr-reference, csr]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -66,9 +66,11 @@ The 13 skips (11 C-numbered common courses, SPAN 23, PHIL 23 cut by `pdf_items_c
 `select public.course_outcomes_delete_by_flag('pdf_outline_read', true)` (confirms 1,014 ids), then `false`.
 **Pitfall (S779):** a receipt commit by github-actions[bot] starts no `test`; push a real follow-up commit
 ([`branch_policy`](../branch_policy.md), S491). **Sam's ruling (Dec 7, 8:20 AM PT, relayed by COBIx on #4307):** Citrus
-SLOs on hold; objectives only, from its public CourseLeaf outlines. **NEXT (Citrus):** the gate PR that counts
-objectives for an objectives-only host (the 12-page trial floor stays), a larger trial, then the load; fill `frees.n`
-on `hunt-courses-citrus-objectives-load`; `hunt-courses-citrus-common-number-404s`.
+SLOs on hold; objectives only, from its public CourseLeaf outlines. **LIVE (S782, #4370, #4386): Citrus objectives
+loaded,** 972 rows (6,967 objectives at 972 of 1,029 courses, 0 SLOs), load run 48100000869, receipt
+`kb/receipts/course_outcomes_citruscollege_48100000869.json` with its live SELECT (ids 116775 to 117746);
+`hunt-courses-citrus-objectives-load` retired. **NEXT (Citrus):** #4386 merges (the receipt PR; the rows are live);
+`hunt-courses-citrus-common-number-404s` (51 codes) and `hunt-courses-citrus-outline-stubs` (6 pages).
 **Known, not addressed:** the nightly Commons click-through check has failed every night since Dec 1
 (`#coci-lookup/list/nomid`, `#exhibits/list/nosubj`); it is a scheduled monitor, not the merge gate. **Needs a
 person:** delete the never-merge branch `claude/priority-list-screens` (head 5165a8249) on GitHub.

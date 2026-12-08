@@ -59,12 +59,31 @@ def course_url(template: str, code: str) -> str:
 ZERO_PAD = re.compile(r"^0+(?=\d)")
 
 
+# A common course number: a C before a four-digit number (ENGL C1000), with an optional honors or other letter after
+# it. The C run into the subject (ARTHC 1100, a records spelling) is left alone: a subject that ends in C (MUSC) would
+# read as another course.
+COMMON_NUMBER = re.compile(r"^(?P<subj>[A-Z]{2,6})\s+C(?P<num>\d{4}[A-Z]{0,2})$")
+
+
+def common_number_bare(code: str) -> str | None:
+    """A common course number without its C (ENGL C1000 -> ENGL 1000, STAT C1000H -> STAT 1000H): Citrus College's
+    catalog prints and addresses its common courses so (course-outlines/ENGL-1000/; outline index discover run
+    48119182712, S783). None for any other code."""
+    m = COMMON_NUMBER.match(re.sub(r"[^A-Za-z0-9 ]", "", code).upper().strip())
+    if not m:
+        return None
+    return "%s %s" % (m.group("subj"), m.group("num"))
+
+
 def course_url_alternates(template: str, code: str) -> list[str]:
     """The other spellings of one course's address, tried in order when the first answers 404: the number's
     leading zeros dropped (Foothill's records name ART 015A where its outline lives at ART-15A; read 47057296881,
-    all 50 zero-padded codes answered 404). Empty when the code has no padded number."""
+    all 50 zero-padded codes answered 404), and a common course number without its C (Citrus College prints ENGL
+    C1000 at ENGL-1000; read 48075657356 answered 404 on 35 such codes, S783). Empty when neither applies."""
     words = re.sub(r"[^A-Za-z0-9 ]", "", code).split()
     bare = [ZERO_PAD.sub("", w) for w in words]
-    if bare == words:
-        return []
-    return [course_url(template, " ".join(bare))]
+    out = [] if bare == words else [course_url(template, " ".join(bare))]
+    common = common_number_bare(code)
+    if common:
+        out.append(course_url(template, common))
+    return out

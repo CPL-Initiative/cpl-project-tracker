@@ -306,6 +306,22 @@ check("8 Saddleback's own filter on the same rows keeps its two and none of Irvi
       and [e["course_id"] for e in idx.build_index(ivc_rows, base_s, idx.LEGACY_FORM, idx.REPORT_TITLE, None,
                                                    IVC_STATUS, r"^Saddleback College$")["ACCT 1A"]] == [21001])
 
+# 9. outline_links (S783): a CourseLeaf index's whole list, below the discover URL's path, each address once.
+cl = "https://catalog.citruscollege.edu/course-outlines/"
+cl_links = [{"href": cl + "#a4114317", "text": "A"}, {"href": cl, "text": "Course Outlines of Record"},
+            {"href": cl + "ACCT-100/", "text": "ACCT 100: Accounting"},
+            {"href": cl + "ACCT-100/#text", "text": "ACCT 100: Accounting"},
+            {"href": cl + "ENGL-C1000/", "text": "ENGL C1000: Academic Reading and Writing"},
+            {"href": "https://catalog.citruscollege.edu/programs/", "text": "Programs"},
+            {"href": "https://www.citruscollege.edu/course-outlines/X-1/", "text": "X 1"}]
+got9 = idx.outline_links(cl_links, cl)
+check("9 outline_links keeps the outline addresses under the page's path, once each, with their codes, and drops "
+      "the page itself, its letter anchors, other paths and other hosts",
+      [(g["href"].rsplit("/", 2)[1], g["code"]) for g in got9] == [("ACCT-100", "ACCT 100"),
+                                                                  ("ENGL-C1000", "ENGL C1000")], got9)
+check("9 outline_links takes the discover URL with or without its trailing slash",
+      idx.outline_links(cl_links, cl.rstrip("/")) == got9)
+
 passed = sum(1 for _, ok, _ in results if ok)
 for name, ok, why in results:
     print(("  ok   " if ok else "  FAIL ") + name + ("" if ok or not why else " — " + str(why)))

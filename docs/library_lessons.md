@@ -1053,3 +1053,9 @@ alone; renamed, they would work, which is worth passing to Pedro. Cerritos's lan
 - **a11y on a story slideshow.** A ghosted name failed at 2.92:1 until its opacity rose to .55; a gold star at 1.86:1
   became an SVG star with a navy stroke; decorative signature masks carried text that read at 1:1 and lost it;
   Prev and Next need a `targetSizeExempt` entry, since the slide itself is the equivalent control.
+
+## S783 (SkyHeron, 2026-12-08): part B merged
+
+- **Retired from the lane:** "the Replace engineering starts from `main`". S782 shipped it (#4384, Replace with a new
+  version, Version history and Restore); its apply, #4387, adds four functions and writes no rows. The Funding in
+  Motion swap stays Sam's press.
