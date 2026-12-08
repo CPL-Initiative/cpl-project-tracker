@@ -5836,17 +5836,17 @@
    "key": "hunt-courses-citrus-objectives-load",
    "kind": "reader_fix",
    "college": "Citrus College",
-   "source": "Trials 47858970264 and 47862432988; kb/course_outcomes/citrus_recall.json; Sam, 2026-12-07, 8:20 AM PT (relayed by COBIx on #4307)",
-   "reason": "Citrus SLOs are on hold for now; Citrus course data comes from its public CourseLeaf outlines, which print Course Objectives. The open item is loading those objectives: the reader files 9 of 9 answered trial pages right, and the recall gate and the trial verdict count SLO pages only, so an objectives-only host cannot pass them as written. It leaves when the gate (or a trial verdict) counts objectives for an objectives-only host, a larger trial passes it, and Citrus's objectives load.",
+   "source": "Trials 47858970264 and 47862432988; kb/course_outcomes/citrus_recall.json; Sam, 2026-12-07, 8:20 AM PT (relayed by COBIx on #4307); trial 48073185785 (S782)",
+   "reason": "Citrus SLOs are on hold for now; Citrus course data comes from its public CourseLeaf outlines, which print Course Objectives. The gate now counts objectives for an objectives-only host (OBJECTIVES_ONLY_HOSTS, S782) and trial 48073185785 passes it, 22 of 22 counted pages right (kb/course_outcomes/citrus_recall.json). It leaves when the full read of the 1,029 courses with an outline loads and a live SELECT shows the rows.",
    "examples": [
     "ACCT 100 (21 objectives filed, as printed)",
     "catalog.citruscollege.edu/course-outlines/{CODE}/ prints Course Objectives and no SLOs"
    ],
    "found_on": "2026-12-07",
-   "recheck_on": "2026-12-08",
+   "recheck_on": "2026-12-09",
    "owner": "Sky (Courses)",
    "frees": {
-    "n": 0,
+    "n": 1029,
     "what": "courses"
    },
    "actions": [
@@ -5894,11 +5894,12 @@
    "kind": "outline_reread_404",
    "college": "Citrus College",
    "source": "Trial 47862432988; kb/course_outcomes/citrus_recall.json",
-   "reason": "Three Citrus outline pages answer 404: the catalog does not address these common course numbers at course-outlines/{CODE}/. It leaves when the address the catalog uses for a common-numbered course is found and the three read, or each carries a recorded reason.",
+   "reason": "Citrus outline pages answer 404: the catalog does not address these course numbers (three common numbers, and ENGL 103 in trial 48073185785) at course-outlines/{CODE}/. It leaves when the address the catalog uses for a common-numbered course is found and those pages read, or each carries a recorded reason.",
    "examples": [
     "ARTH C1100 (404)",
     "ECON 1001 (404)",
-    "POLS C1000 (404)"
+    "POLS C1000 (404)",
+    "ENGL 103 (404, trial 48073185785)"
    ],
    "found_on": "2026-12-07",
    "recheck_on": "2026-12-12",
