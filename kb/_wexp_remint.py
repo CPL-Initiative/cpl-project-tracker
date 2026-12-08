@@ -59,6 +59,10 @@ STAMP = "_wexp_remint_from"
 TARGET = "WEXP"
 DISCIPLINE = "Work Experience Instructors"
 SCOPE = "wexp-cleanup-a1"
+# Once the nine are applied (S779), a fresh dry run carries only AFTER_A2 (CRIM M10HY) under its own scope and receipt.
+SCOPE_A2 = "wexp-cleanup-a2"
+RULING_A2 = ("Sam, Dec 7 2026, 5:52 AM PT, Subjects' chat (\"as recommended, with the holds kept\"): WEXP cleanup "
+             "section A2, CRIM M10HY re-minted under WEXP once the A2 unmerge applied (run 48009079867, #4345)")
 RULING = ("Sam, Dec 7 2026, 5:52 AM PT, Subjects' chat (\"as recommended, with the holds kept\"): WEXP cleanup "
           "section A1, nine whole M-IDs re-minted under WEXP through the re-mint playbook")
 
@@ -154,26 +158,33 @@ def compute_plan(courses, singletons, memberships, curations, reservations):
     alias = {k: v["new_id"] for k, v in moves.items() if v.get("new_id")}
     new_ids = list(alias.values())
     applied = sorted(k for k in stamps_from if k in PINNED)
+    # Phase: A1 until the nine are applied; then A2, the tenth move alone. P0 guards THIS plan's moves either way.
+    phase_a2 = len(applied) == len(PINNED)
     validation = {
         "V0_pinned_nine": {"pass": not v0_bad and (len(set(found) & set(PINNED)) + len(applied)) == len(PINNED),
                            "problems": v0_bad, "found": len(found)},
         "V0b_nothing_merged_into_them": {"pass": not into, "pointers": into},
-        "P0_not_applied": {"pass": not applied, "applied": applied},
+        "P0_not_applied": ({"pass": not (set(moves) & set(stamps_from)) and set(moves) <= set(AFTER_A2),
+                            "applied_before": applied} if phase_a2 else {"pass": not applied, "applied": applied}),
         "V2_new_ids_unique_and_free": {"pass": len(set(new_ids)) == len(new_ids) == len(moves)
                                        and not (set(new_ids) & (real - set(moves))),
                                        "unplaced": sorted(set(moves) - set(alias))},
         "V3_codes_and_bands": {"pass": all(v["new_id"].startswith(TARGET + " ") and rec.SUBJ4_RE.match(TARGET)
                                            for v in moves.values() if v.get("new_id"))},
     }
-    return {"scopes": [SCOPE], "moves": moves, "alias": alias, "validation": validation,
+    return {"scopes": [SCOPE_A2 if phase_a2 else SCOPE], "moves": moves, "alias": alias, "validation": validation,
             "gapfilled": alloc.gapfilled, "waiting_on_a2": waiting}
+
+
+def label(plan):
+    return "A2" if plan["scopes"] == [SCOPE_A2] else "A1"
 
 
 def fresh_read_sql(plan):
     """The one SELECT the apply's P3 reads: every kb_curation row on a moved id and every pointer row naming one."""
     ids = sorted(plan["alias"])
     arr = ",\n    ".join(f"'{i}'" for i in ids)
-    return ("-- WEXP cleanup A1 re-mint (S777), the fresh read P3 needs: every kb_curation row on an M-ID this re-mint\n"
+    return (f"-- WEXP cleanup {label(plan)} re-mint (S777), the fresh read P3 needs: every kb_curation row on an M-ID this re-mint\n"
             "-- moves, and every pointer row (merge_into, honors_of) naming one. One SELECT, one JSON value; the WHERE\n"
             "-- bounds it, so no Range paging. Save the value as live.json and pass it as --fresh-read.\n"
             f"with ids(id) as (select unnest(array[\n    {arr}\n]))\n"
@@ -186,8 +197,9 @@ def fresh_read_sql(plan):
 
 
 def render_report(plan, today, receipt):
-    L = [f"# WEXP cleanup A1 re-mint: nine work-experience M-IDs to WEXP - dry run {today}", "",
-         f"The ruling: {RULING}. The re-mint runs under the playbook (docs/coursecontrolnumber_remint.md, "
+    what = "nine work-experience M-IDs" if label(plan) == "A1" else "the A2 work-experience M-ID (CRIM M10HY)"
+    L = [f"# WEXP cleanup {label(plan)} re-mint: {what} to WEXP - dry run {today}", "",
+         f"The ruling: {RULING_A2 if label(plan) == 'A2' else RULING}. The re-mint runs under the playbook (docs/coursecontrolnumber_remint.md, "
          "docs/reference/mid_lifecycle.md). Nothing is applied.", "", "## Validation", ""]
     for k, v in plan["validation"].items():
         L.append(f"- **{k}**: {'pass' if v.get('pass') else 'FAIL'}"
@@ -251,7 +263,7 @@ def main(argv=None):
     memberships = docs["memberships"]["memberships"]
     plan = compute_plan(courses, singletons, memberships, curations, rec.load_id_reservations())
     plan["reused_retired_ids"] = sorted(set(plan["alias"].values()) & er.ever_minted_ids())
-    print(f"WEXP cleanup A1 re-mint - moving {len(plan['moves'])} to {TARGET}")
+    print(f"WEXP cleanup {label(plan)} re-mint - moving {len(plan['moves'])} to {TARGET}")
     for k, v in plan["validation"].items():
         print(f"  {k}: {'ok' if v.get('pass') else 'FAIL'}")
 
@@ -265,8 +277,8 @@ def main(argv=None):
         os.makedirs(out, exist_ok=True)
         er.dump(os.path.join(out, "plan.json"), plan)
         er.dump(rp, {
-            "_status": "WEXP cleanup A1 re-mint old->new alias (receipt + rollback inverse) - DRY RUN, not applied",
-            "_at": today, "_scope": [SCOPE], "_count": len(plan["alias"]), "_ruling": RULING,
+            "_status": f"WEXP cleanup {label(plan)} re-mint old->new alias (receipt + rollback inverse) - DRY RUN, not applied",
+            "_at": today, "_scope": plan["scopes"], "_count": len(plan["alias"]), "_ruling": RULING_A2 if label(plan) == "A2" else RULING,
             "aliases": {k: {"new_id": v, "route": TARGET, "discipline": DISCIPLINE}
                         for k, v in sorted(plan["alias"].items())}})
         rel = os.path.relpath(rp, ROOT).replace(os.sep, "/")
@@ -281,7 +293,7 @@ def main(argv=None):
     with open(args.receipt, encoding="utf-8") as f:
         receipt = json.load(f)
     frozen = {k: (v["new_id"] if isinstance(v, dict) else v) for k, v in receipt.get("aliases", {}).items()}
-    plan["validation"]["P1_matches_receipt"] = {"pass": frozen == plan["alias"] and receipt.get("_scope") == [SCOPE]}
+    plan["validation"]["P1_matches_receipt"] = {"pass": frozen == plan["alias"] and receipt.get("_scope") == plan["scopes"]}
     with open(args.fresh_read, encoding="utf-8") as f:
         plan["validation"]["P3_fresh_read"] = er.fresh_read_check(json.load(f), curations, plan)
     before = {n: {k: (dict(v) if isinstance(v, dict) else v) for k, v in d.items()} for n, d in docs.items()}
@@ -301,8 +313,8 @@ def main(argv=None):
                  json.dumps({k: plan["validation"][k] for k in bad})[:600])
     for name, f in er.FILES.items():
         er.dump(os.path.join(er.KB_DIR, f), docs[name])
-    receipt.update({"_status": "WEXP cleanup A1 re-mint old->new alias (receipt + rollback inverse) - APPLIED",
-                    "_applied_at": date.today().isoformat(), "_applied_ruling": RULING, "_counts": dict(counts)})
+    receipt.update({"_status": f"WEXP cleanup {label(plan)} re-mint old->new alias (receipt + rollback inverse) - APPLIED",
+                    "_applied_at": date.today().isoformat(), "_applied_ruling": RULING_A2 if label(plan) == "A2" else RULING, "_counts": dict(counts)})
     er.dump(args.receipt, receipt)
     print(f"APPLIED - {dict(counts)}. Next: register the receipt in kb/alias_chain.py ALIAS_MAPS, run "
           f"kb/_post_apply_chain.py and --rekey-skyview, commit, then dispatch supabase-rekey.yml with the receipt.")
