@@ -255,12 +255,12 @@ for ln in body_lines[start_i:]:
         stray.append(ln)
 check("build script: every command sits in a `step` block (none runs outside the secrets wrapper)",
       not stray and not inside, stray[:3])
-check("build script: 57 blocks (the 41 former steps less the shard upload, which runs after the push, "
+check("build script: 58 blocks (the 41 former steps less the shard upload, which runs after the push, "
       "plus the exhibit table refresh of 2026-11-12, the titles that have left MAP of S679, the side by side of S679, "
       "the row audit prune of S680, the course flags of S683, the closest M-ID of S694, the Subjects card's two "
       "files of S695, the Subjects recommendations the courses by code and the noncredit title list of S700, and "
-      "the Subjects page's saved decisions of #3655, the re-mint readiness count of S709, the program ladders of S744, the program certifications of S745, and the generated subject titles' second pass of 2026-12-03, and the MAP dashboard feed of 2026-12-06)",
-      len(blocks) == 57 and blocks[0][0] == "Fetch CustomReport from MAP API"
+      "the Subjects page's saved decisions of #3655, the re-mint readiness count of S709, the program ladders of S744, the program certifications of S745, and the generated subject titles' second pass of 2026-12-03, and the MAP dashboard feed of 2026-12-06, and the Innovation Showcase pages of S781)",
+      len(blocks) == 58 and blocks[0][0] == "Fetch CustomReport from MAP API"
       and blocks[-1][0] == "Copy dashboard to index.html", len(blocks))
 check("build script: each block takes exactly the secrets its step declared, and the rest none",
       {n: s for n, s in blocks if s} == SECRETS_BY_STEP, {n: s for n, s in blocks if s})
