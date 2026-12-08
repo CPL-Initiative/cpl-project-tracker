@@ -26,7 +26,7 @@ Spend: not available; 2026-12-08T02:58Z to 2026-12-08T09:40Z.
    ([`branch_policy`](reference/branch_policy.md#ending-the-reviewmerge-loop-sam-2026-12-03)). Vault PRs auto-merge.
 2a. **Work order (2026-11-20):** collection first, data waves before fixes (`r-collection-first-sam-2026-11-20`,
    `r-collect-for-mids-work-order-sam-2026-11-20`).
-3. **Merge order now:** **#4356** (`fixes-main`, night run S781n: `main` red since 07:15Z because
+3. **Merge order now:** #4356 merged (`fixes-main`, night run S781n: `main` was red from 07:15Z because
    `tests/wexp_remint_s777_test.py` check (5) forbade `.apply` naming the A2 migration #4345 pointed it at), then
    **#4350** and **#4351** (both cleared by COBIx; they merge once `main` is green), then the night run's #4349, #4352,
    #4355, #4354, then this checkpoint's PR. #4357 is the night run's draft; #4293 stays untouched.
