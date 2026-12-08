@@ -1,0 +1,2678 @@
+{
+ "college": "Long Beach City College",
+ "catalog_url": "https://lbcc-public.courseleaf.com/",
+ "platform": "courseleaf",
+ "catalog_year": "2026-2027",
+ "programs": 391,
+ "with_closed_list": 385,
+ "started": "2026-12-08T07:38:01Z",
+ "scope": null,
+ "sitemap": {
+  "url": "https://lbcc-public.courseleaf.com/sitemap.xml",
+  "status": 200,
+  "listed": 2504,
+  "nested": 0,
+  "program_pages": 635,
+  "refused": null,
+  "errors": null,
+  "failed": null,
+  "challenged": null
+ },
+ "listing_failed": 0,
+ "pages_read": 635,
+ "pages_listed": 635,
+ "pages_answered": 635,
+ "child_pages": 0,
+ "banner_h1": null,
+ "catalog_lookup": {
+  "self_test": {
+   "tested": 324,
+   "hits": 232,
+   "recall": 0.716,
+   "false": 0,
+   "false_off_own": 87,
+   "false_no_claims": 88,
+   "shared": 28,
+   "false_matches": [
+    {
+     "control_number": "35951",
+     "title": "Reading Skills for ESL Students-Level 1",
+     "award": "Noncredit program",
+     "page": "https://lbcc-public.courseleaf.com//noncredit/programs-of-study/english-second-language/reading-skills-esl-students-level-1-certificate-competency/",
+     "h1": "Reading Skills for ESL Students – Level 1 - Certificate of Competency"
+    },
+    {
+     "control_number": "36104",
+     "title": "English for Everyday-Level 2",
+     "award": "Noncredit program",
+     "page": "https://lbcc-public.courseleaf.com//noncredit/programs-of-study/english-second-language/english-everyday-level-2-certificate-competency/",
+     "h1": "English for Every Day – Level 2 - Certificate of Competency"
+    },
+    {
+     "control_number": "36105",
+     "title": "English for Everyday-Level 1",
+     "award": "Noncredit program",
+     "page": "https://lbcc-public.courseleaf.com//noncredit/programs-of-study/english-second-language/english-everyday-level-1-certificate-competency/",
+     "h1": "English for Every Day – Level 1 - Certificate of Competency"
+    },
+    {
+     "control_number": "36106",
+     "title": "English for Everyday-Level 3",
+     "award": "Noncredit program",
+     "page": "https://lbcc-public.courseleaf.com//noncredit/programs-of-study/english-second-language/english-everyday-level-3-certificate-competency/",
+     "h1": "English for Every Day – Level 3 - Certificate of Competency"
+    },
+    {
+     "control_number": "36845",
+     "title": "Office Technologies-Microsoft PowerPoint",
+     "award": "Noncredit program",
+     "page": "https://lbcc-public.courseleaf.com//noncredit/programs-of-study/business-information-worker/office-technologies--microsoft-powerpoint-certificate-completion/",
+     "h1": "Office Technologies – Microsoft PowerPoint - Certificate of Completion"
+    },
+    {
+     "control_number": "36846",
+     "title": "Office Technologies- Microsoft Outlook",
+     "award": "Noncredit program",
+     "page": "https://lbcc-public.courseleaf.com//noncredit/programs-of-study/business-information-worker/office-technologies--microsoft-outlook-certificate-completion/",
+     "h1": "Office Technologies – Microsoft Outlook - Certificate of Completion"
+    },
+    {
+     "control_number": "36967",
+     "title": "Home Remodeling",
+     "award": "Noncredit program",
+     "page": "https://lbcc-public.courseleaf.com//noncredit/programs-of-study/construction-technology/home-remodeling-certificate-completion/",
+     "h1": "Home Remodeling - Certificate of Completion"
+    },
+    {
+     "control_number": "37086",
+     "title": "Computer Hardware Technician",
+     "award": "Noncredit program",
+     "page": "https://lbcc-public.courseleaf.com//noncredit/programs-of-study/business-information-worker/computer-hardware-technician-certificate-completion/",
+     "h1": "Computer Hardware Technician - Certificate of Completion"
+    },
+    {
+     "control_number": "37266",
+     "title": "Workplace Language Skills for ESL Level 1",
+     "award": "Noncredit program",
+     "page": "https://lbcc-public.courseleaf.com//noncredit/programs-of-study/english-second-language/workplace-language-skills-esl-level-1-certificate-competency/",
+     "h1": "Workplace Language Skills for ESL – Level 1 - Certificate of Competency"
+    },
+    {
+     "control_number": "37267",
+     "title": "Workplace Language Skills for ESL Level 2",
+     "award": "Noncredit program",
+     "page": "https://lbcc-public.courseleaf.com//noncredit/programs-of-study/english-second-language/workplace-language-skills-esl-level-2-certificate-competency/",
+     "h1": "Workplace Language Skills for ESL – Level 2 - Certificate of Competency"
+    },
+    {
+     "control_number": "37268",
+     "title": "Workplace Language Skills for ESL Level 3",
+     "award": "Noncredit program",
+     "page": "https://lbcc-public.courseleaf.com//noncredit/programs-of-study/english-second-language/workplace-language-skills-esl-level-3-certificate-competency/",
+     "h1": "Workplace Language Skills for ESL – Level 3 - Certificate of Competency"
+    },
+    {
+     "control_number": "37269",
+     "title": "Intermediate Oral Skills",
+     "award": "Noncredit program",
+     "page": "https://lbcc-public.courseleaf.com//noncredit/programs-of-study/english-second-language/intermediate-oral-skills-certificate-competency/",
+     "h1": "Intermediate Oral Skills - Certificate of Competency"
+    },
+    {
+     "control_number": "37270",
+     "title": "Intermediate Grammar",
+     "award": "Noncredit program",
+     "page": "https://lbcc-public.courseleaf.com//noncredit/programs-of-study/english-second-language/intermediate-grammar-certificate-competency/",
+     "h1": "Intermediate Grammar - Certificate of Competency"
+    },
+    {
+     "control_number": "37271",
+     "title": "Intermediate Reading and Writing",
+     "award": "Noncredit program",
+     "page": "https://lbcc-public.courseleaf.com//noncredit/programs-of-study/english-second-language/intermediate-reading-writing-certificate-competency/",
+     "h1": "Intermediate Reading and Writing - Certificate of Competency"
+    },
+    {
+     "control_number": "37449",
+     "title": "Automotive Quick Service",
+     "award": "Noncredit program",
+     "page": "https://lbcc-public.courseleaf.com//noncredit/programs-of-study/automotive-technology/automotive-quick-service-certificate-completion/",
+     "h1": "Automotive Quick Service - Certificate of Completion"
+    },
+    {
+     "control_number": "37451",
+     "title": "Construction Apprenticeship Readiness",
+     "award": "Noncredit program",
+     "page": "https://lbcc-public.courseleaf.com//noncredit/programs-of-study/construction-technology/construction-apprenticeship-readiness-certificate-completion/",
+     "h1": "Construction Apprenticeship Readiness - Certificate of Completion"
+    },
+    {
+     "control_number": "37469",
+     "title": "Office Technologies-Job Search Skills",
+     "award": "Noncredit program",
+     "page": "https://lbcc-public.courseleaf.com//noncredit/programs-of-study/business-information-worker/office-technologies--job-search-skills-certificate-completion/",
+     "h1": "Office Technologies – Job Search Skills - Certificate of Completion"
+    },
+    {
+     "control_number": "37509",
+     "title": "Forklift Fundamentals",
+     "award": "Noncredit program",
+     "page": "https://lbcc-public.courseleaf.com//noncredit/programs-of-study/construction-technology/forklift-fundamentals-certificate-completion/",
+     "h1": "Forklift Fundamentals - Certificate of Completion"
+    },
+    {
+     "control_number": "37562",
+     "title": "Office Technologies-Microsoft Access",
+     "award": "Noncredit program",
+     "page": "https://lbcc-public.courseleaf.com//noncredit/programs-of-study/business-information-worker/office-technologies-microsoft-access-certificate-completion/",
+     "h1": "Office Technologies – Microsoft Access - Certificate of Completion"
+    },
+    {
+     "control_number": "37563",
+     "title": "Office Technologies-Microsoft Excel",
+     "award": "Noncredit program",
+     "page": "https://lbcc-public.courseleaf.com//noncredit/programs-of-study/business-information-worker/office-technologies--microsoft-excel-certificate-completion/",
+     "h1": "Office Technologies – Microsoft Excel - Certificate of Completion"
+    }
+   ],
+   "no_claims_matches": [
+    {
+     "control_number": "35951",
+     "title": "Reading Skills for ESL Students-Level 1",
+     "award": "Noncredit program",
+     "page": "https://lbcc-public.courseleaf.com//noncredit/programs-of-study/english-second-language/reading-skills-esl-students-level-1-certificate-competency/",
+     "h1": "Reading Skills for ESL Students – Level 1 - Certificate of Competency"
+    },
+    {
+     "control_number": "36104",
+     "title": "English for Everyday-Level 2",
+     "award": "Noncredit program",
+     "page": "https://lbcc-public.courseleaf.com//noncredit/programs-of-study/english-second-language/english-everyday-level-2-certificate-competency/",
+     "h1": "English for Every Day – Level 2 - Certificate of Competency"
+    },
+    {
+     "control_number": "36105",
+     "title": "English for Everyday-Level 1",
+     "award": "Noncredit program",
+     "page": "https://lbcc-public.courseleaf.com//noncredit/programs-of-study/english-second-language/english-everyday-level-1-certificate-competency/",
+     "h1": "English for Every Day – Level 1 - Certificate of Competency"
+    },
+    {
+     "control_number": "36106",
+     "title": "English for Everyday-Level 3",
+     "award": "Noncredit program",
+     "page": "https://lbcc-public.courseleaf.com//noncredit/programs-of-study/english-second-language/english-everyday-level-3-certificate-competency/",
+     "h1": "English for Every Day – Level 3 - Certificate of Competency"
+    },
+    {
+     "control_number": "36845",
+     "title": "Office Technologies-Microsoft PowerPoint",
+     "award": "Noncredit program",
+     "page": "https://lbcc-public.courseleaf.com//noncredit/programs-of-study/business-information-worker/office-technologies--microsoft-powerpoint-certificate-completion/",
+     "h1": "Office Technologies – Microsoft PowerPoint - Certificate of Completion"
+    },
+    {
+     "control_number": "36846",
+     "title": "Office Technologies- Microsoft Outlook",
+     "award": "Noncredit program",
+     "page": "https://lbcc-public.courseleaf.com//noncredit/programs-of-study/business-information-worker/office-technologies--microsoft-outlook-certificate-completion/",
+     "h1": "Office Technologies – Microsoft Outlook - Certificate of Completion"
+    },
+    {
+     "control_number": "36967",
+     "title": "Home Remodeling",
+     "award": "Noncredit program",
+     "page": "https://lbcc-public.courseleaf.com//noncredit/programs-of-study/construction-technology/home-remodeling-certificate-completion/",
+     "h1": "Home Remodeling - Certificate of Completion"
+    },
+    {
+     "control_number": "37086",
+     "title": "Computer Hardware Technician",
+     "award": "Noncredit program",
+     "page": "https://lbcc-public.courseleaf.com//noncredit/programs-of-study/business-information-worker/computer-hardware-technician-certificate-completion/",
+     "h1": "Computer Hardware Technician - Certificate of Completion"
+    },
+    {
+     "control_number": "37266",
+     "title": "Workplace Language Skills for ESL Level 1",
+     "award": "Noncredit program",
+     "page": "https://lbcc-public.courseleaf.com//noncredit/programs-of-study/english-second-language/workplace-language-skills-esl-level-1-certificate-competency/",
+     "h1": "Workplace Language Skills for ESL – Level 1 - Certificate of Competency"
+    },
+    {
+     "control_number": "37267",
+     "title": "Workplace Language Skills for ESL Level 2",
+     "award": "Noncredit program",
+     "page": "https://lbcc-public.courseleaf.com//noncredit/programs-of-study/english-second-language/workplace-language-skills-esl-level-2-certificate-competency/",
+     "h1": "Workplace Language Skills for ESL – Level 2 - Certificate of Competency"
+    },
+    {
+     "control_number": "37268",
+     "title": "Workplace Language Skills for ESL Level 3",
+     "award": "Noncredit program",
+     "page": "https://lbcc-public.courseleaf.com//noncredit/programs-of-study/english-second-language/workplace-language-skills-esl-level-3-certificate-competency/",
+     "h1": "Workplace Language Skills for ESL – Level 3 - Certificate of Competency"
+    },
+    {
+     "control_number": "37269",
+     "title": "Intermediate Oral Skills",
+     "award": "Noncredit program",
+     "page": "https://lbcc-public.courseleaf.com//noncredit/programs-of-study/english-second-language/intermediate-oral-skills-certificate-competency/",
+     "h1": "Intermediate Oral Skills - Certificate of Competency"
+    },
+    {
+     "control_number": "37270",
+     "title": "Intermediate Grammar",
+     "award": "Noncredit program",
+     "page": "https://lbcc-public.courseleaf.com//noncredit/programs-of-study/english-second-language/intermediate-grammar-certificate-competency/",
+     "h1": "Intermediate Grammar - Certificate of Competency"
+    },
+    {
+     "control_number": "37271",
+     "title": "Intermediate Reading and Writing",
+     "award": "Noncredit program",
+     "page": "https://lbcc-public.courseleaf.com//noncredit/programs-of-study/english-second-language/intermediate-reading-writing-certificate-competency/",
+     "h1": "Intermediate Reading and Writing - Certificate of Competency"
+    },
+    {
+     "control_number": "37449",
+     "title": "Automotive Quick Service",
+     "award": "Noncredit program",
+     "page": "https://lbcc-public.courseleaf.com//noncredit/programs-of-study/automotive-technology/automotive-quick-service-certificate-completion/",
+     "h1": "Automotive Quick Service - Certificate of Completion"
+    },
+    {
+     "control_number": "37451",
+     "title": "Construction Apprenticeship Readiness",
+     "award": "Noncredit program",
+     "page": "https://lbcc-public.courseleaf.com//noncredit/programs-of-study/construction-technology/construction-apprenticeship-readiness-certificate-completion/",
+     "h1": "Construction Apprenticeship Readiness - Certificate of Completion"
+    },
+    {
+     "control_number": "37469",
+     "title": "Office Technologies-Job Search Skills",
+     "award": "Noncredit program",
+     "page": "https://lbcc-public.courseleaf.com//noncredit/programs-of-study/business-information-worker/office-technologies--job-search-skills-certificate-completion/",
+     "h1": "Office Technologies – Job Search Skills - Certificate of Completion"
+    },
+    {
+     "control_number": "37509",
+     "title": "Forklift Fundamentals",
+     "award": "Noncredit program",
+     "page": "https://lbcc-public.courseleaf.com//noncredit/programs-of-study/construction-technology/forklift-fundamentals-certificate-completion/",
+     "h1": "Forklift Fundamentals - Certificate of Completion"
+    },
+    {
+     "control_number": "37562",
+     "title": "Office Technologies-Microsoft Access",
+     "award": "Noncredit program",
+     "page": "https://lbcc-public.courseleaf.com//noncredit/programs-of-study/business-information-worker/office-technologies-microsoft-access-certificate-completion/",
+     "h1": "Office Technologies – Microsoft Access - Certificate of Completion"
+    },
+    {
+     "control_number": "37563",
+     "title": "Office Technologies-Microsoft Excel",
+     "award": "Noncredit program",
+     "page": "https://lbcc-public.courseleaf.com//noncredit/programs-of-study/business-information-worker/office-technologies--microsoft-excel-certificate-completion/",
+     "h1": "Office Technologies – Microsoft Excel - Certificate of Completion"
+    }
+   ],
+   "searches": false,
+   "score": 45,
+   "sample": 1.0,
+   "catalog_list": null
+  },
+  "programs": 6,
+  "by_result": {
+   "not_matched": 6
+  },
+  "found": 0,
+  "found_active": 0,
+  "found_pages": 0,
+  "found_programs": [],
+  "other_programs": [
+   {
+    "control_number": "15514",
+    "title": "Customer Support",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "20905",
+    "title": "Advanced Transportation Technology-Alternative Fuels",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active - Teachout Only",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "20908",
+    "title": "Advanced Transportation Technology--Electric Vehicles",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active - Teachout Only",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "24005",
+    "title": "College and Workplace Readiness",
+    "award": "Noncredit program",
+    "status": "Active - Teachout Only",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "35950",
+    "title": "Reading Skills for ESL Students-Level 3",
+    "award": "Noncredit program",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "two pages name it: https://lbcc-public.courseleaf.com//degrees-certificates/english-second-language/reading-skills-esl-students-level-3-certificate-competency/, https://lbcc-public.courseleaf.com//noncredit/programs-of-study/english-second-language/reading-skills-esl-students-level-3-certificate-competency/"
+   },
+   {
+    "control_number": "35952",
+    "title": "Reading Skills for ESL Students-Level 2",
+    "award": "Noncredit program",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "two pages name it: https://lbcc-public.courseleaf.com//degrees-certificates/english-second-language/reading-skills-esl-students-level-2-certificate-competency/, https://lbcc-public.courseleaf.com//noncredit/programs-of-study/english-second-language/reading-skills-esl-students-level-2-certificate-competency/"
+   }
+  ],
+  "yields": [],
+  "yield_unjudged": 0,
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 327,
+   "right": 227,
+   "wrong": 7,
+   "not_found": 93,
+   "recall": 0.694,
+   "wrongs": [
+    {
+     "control_number": "11315",
+     "title": "Medical Assisting: Clinical Option",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "found": "https://lbcc-public.courseleaf.com//degrees-certificates/medical-assisting-program/medical-assisting-clinical-option-certificate-achievement/",
+     "read_from": "https://lbcc-public.courseleaf.com//degrees-certificates/medical-assisting-program/medical-assisting-administrative-clinical-certificate-achievement/"
+    },
+    {
+     "control_number": "21014",
+     "title": "Baking & Pastry Arts",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "found": "https://lbcc-public.courseleaf.com//degrees-certificates/baking-pastry-arts/baking--pastry-arts-certificate-achievement/",
+     "read_from": "https://lbcc-public.courseleaf.com//degrees-certificates/baking-pastry-arts/advanced-baking-pastry-arts-certificate-achievement/"
+    },
+    {
+     "control_number": "37308",
+     "title": "High Voltage Test Technician",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "found": "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology-high-voltage-test-technician/high-voltage-test-technician-certificate-achievement/",
+     "read_from": "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology-high-voltage-test-technician/electrical-technology-high-voltage-test-technician-certificate-achievement/"
+    },
+    {
+     "control_number": "37346",
+     "title": "Engineering Technology",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "found": "https://lbcc-public.courseleaf.com//degrees-certificates/engineering-technology/engineering-technology-certificate-achievement/",
+     "read_from": "https://lbcc-public.courseleaf.com//degrees-certificates/engineering-technology/engineering-technology-advanced-certificate-achievement/"
+    },
+    {
+     "control_number": "37497",
+     "title": "General Industrial Electrician",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "found": "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology-general-industrial-electrician/general-industrial-electrician-certificate-achievement/",
+     "read_from": "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology-general-industrial-electrician/electrical-technology-general-industrial-electrician-certificate-achievement/"
+    },
+    {
+     "control_number": "37767",
+     "title": "Traffic Signal Technician",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "found": "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology-traffic-signal-technician/traffic-signal-technician-certificate-achievement/",
+     "read_from": "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology-traffic-signal-technician/electrical-technology-traffic-signal-technician-certificate-achievement/"
+    },
+    {
+     "control_number": "37770",
+     "title": "Solar Installation and Maintenance",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "found": "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology-solar-installation-maintenance/solar-installation-maintenance-certificate-achievement/",
+     "read_from": "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology-solar-installation-maintenance/electrical-technology-solar-installation-maintenance-certificate-achievement/"
+    }
+   ],
+   "not_read": 0,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [
+    {
+     "control_number": "11315",
+     "title": "Medical Assisting: Clinical Option",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "found": "https://lbcc-public.courseleaf.com//degrees-certificates/medical-assisting-program/medical-assisting-clinical-option-certificate-achievement/",
+     "read_from": "https://lbcc-public.courseleaf.com//degrees-certificates/medical-assisting-program/medical-assisting-administrative-clinical-certificate-achievement/"
+    },
+    {
+     "control_number": "21014",
+     "title": "Baking & Pastry Arts",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "found": "https://lbcc-public.courseleaf.com//degrees-certificates/baking-pastry-arts/baking--pastry-arts-certificate-achievement/",
+     "read_from": "https://lbcc-public.courseleaf.com//degrees-certificates/baking-pastry-arts/advanced-baking-pastry-arts-certificate-achievement/"
+    },
+    {
+     "control_number": "37308",
+     "title": "High Voltage Test Technician",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "found": "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology-high-voltage-test-technician/high-voltage-test-technician-certificate-achievement/",
+     "read_from": "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology-high-voltage-test-technician/electrical-technology-high-voltage-test-technician-certificate-achievement/"
+    },
+    {
+     "control_number": "37346",
+     "title": "Engineering Technology",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "found": "https://lbcc-public.courseleaf.com//degrees-certificates/engineering-technology/engineering-technology-certificate-achievement/",
+     "read_from": "https://lbcc-public.courseleaf.com//degrees-certificates/engineering-technology/engineering-technology-advanced-certificate-achievement/"
+    },
+    {
+     "control_number": "37497",
+     "title": "General Industrial Electrician",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "found": "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology-general-industrial-electrician/general-industrial-electrician-certificate-achievement/",
+     "read_from": "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology-general-industrial-electrician/electrical-technology-general-industrial-electrician-certificate-achievement/"
+    },
+    {
+     "control_number": "37767",
+     "title": "Traffic Signal Technician",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "found": "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology-traffic-signal-technician/traffic-signal-technician-certificate-achievement/",
+     "read_from": "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology-traffic-signal-technician/electrical-technology-traffic-signal-technician-certificate-achievement/"
+    },
+    {
+     "control_number": "37770",
+     "title": "Solar Installation and Maintenance",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "found": "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology-solar-installation-maintenance/solar-installation-maintenance-certificate-achievement/",
+     "read_from": "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology-solar-installation-maintenance/electrical-technology-solar-installation-maintenance-certificate-achievement/"
+    }
+   ],
+   "raw_wrong": 7,
+   "oracle_errors_dropped": [],
+   "clears": false,
+   "reads": true,
+   "bar": 69,
+   "filed": 0,
+   "unfiled": {}
+  }
+ },
+ "loads": 645,
+ "seconds": 10333.2,
+ "found": 354,
+ "by_method": {
+  "link_search": 1,
+  "no_closed_list": 6,
+  "not_found": 16,
+  "page_claimed": 15,
+  "sitemap_page": 353
+ },
+ "shared_pages": {
+  "https://lbcc-public.courseleaf.com//degrees-certificates/registered-nursing/registered-nursing-as/": [
+   "02677",
+   "43021"
+  ],
+  "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology-general-industrial-electrician/-electrical-technology-general-industrial-electrician-as/": [
+   "08810",
+   "37659"
+  ],
+  "https://lbcc-public.courseleaf.com//degrees-certificates/medical-assisting-program/medical-assisting-administrative-clinical-certificate-achievement/": [
+   "11314",
+   "11315",
+   "20936"
+  ],
+  "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology-general-industrial-electrician/electrical-technology-general-industrial-electrician-certificate-achievement/": [
+   "20897",
+   "37496",
+   "37497"
+  ],
+  "https://lbcc-public.courseleaf.com//degrees-certificates/baking-pastry-arts/advanced-baking-pastry-arts-certificate-achievement/": [
+   "21014",
+   "42166"
+  ],
+  "https://lbcc-public.courseleaf.com//degrees-certificates/communication-studies/communication-studies-2.0-aat/": [
+   "30676",
+   "43106"
+  ],
+  "https://lbcc-public.courseleaf.com//degrees-certificates/business/business-administration-2.0-ast/": [
+   "31215",
+   "41830"
+  ],
+  "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology-high-voltage-test-technician/electrical-technology-high-voltage-test-technician-certificate-achievement/": [
+   "37308",
+   "37498"
+  ],
+  "https://lbcc-public.courseleaf.com//degrees-certificates/engineering-technology/engineering-technology-advanced-certificate-achievement/": [
+   "37346",
+   "43482"
+  ],
+  "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology-traffic-signal-technician/electrical-technology-traffic-signal-technician-certificate-achievement/": [
+   "37767",
+   "37873"
+  ],
+  "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology-solar-installation-maintenance/electrical-technology-solar-installation-maintenance-certificate-achievement/": [
+   "37770",
+   "37883"
+  ],
+  "https://lbcc-public.courseleaf.com//degrees-certificates/physical-sciences/physics-uctp/": [
+   "39570",
+   "42047"
+  ],
+  "https://lbcc-public.courseleaf.com//degrees-certificates/trauma-studies/": [
+   "43802",
+   "46290"
+  ]
+ },
+ "not_found": [
+  {
+   "control_number": "02659",
+   "title": "Drafting -- Architectural (Occupational Program)",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "why": "no page read names the program",
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "08831",
+   "title": "Film",
+   "award": "A.A. Degree",
+   "near_miss": {
+    "url": "https://lbcc-public.courseleaf.com//degrees-certificates/film-production/film-production-certificate-achievement/",
+    "label": {
+     "award": 0,
+     "title": 1.0
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.545,
+    "body": 0.0,
+    "content": 1.0,
+    "net": 11,
+    "listed": 11,
+    "why": "a candidate, lost to a program the page names more fully",
+    "error": null,
+    "chars": {
+     "body": 7747,
+     "content": 118813,
+     "tabs": 865
+    },
+    "tab_panels": [
+     [
+      "Program Requirements",
+      837
+     ],
+     [
+      "Close this window",
+      101
+     ]
+    ],
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "08832",
+   "title": "Foreign Languages",
+   "award": "A.A. Degree",
+   "near_miss": {
+    "url": "https://lbcc-public.courseleaf.com//degrees-certificates/world-languages/french-aa/",
+    "label": {
+     "award": 1,
+     "title": 0.5
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.292,
+    "body": 0.0,
+    "content": 1.0,
+    "net": 24,
+    "listed": 24,
+    "why": "coverage 0.29 in innerText+tabs, below 0.50",
+    "error": null,
+    "chars": {
+     "body": 8522,
+     "content": 119467,
+     "tabs": 1090
+    },
+    "tab_panels": [
+     [
+      "Program Requirements",
+      1062
+     ],
+     [
+      "Close this window",
+      101
+     ]
+    ],
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "08835",
+   "title": "Floral Design",
+   "award": "A.A. Degree",
+   "near_miss": {
+    "url": "https://lbcc-public.courseleaf.com//degrees-certificates/advanced-manufacturing/advanced-manufacturing-design-technology-certificate-achievement/",
+    "label": {
+     "award": 0,
+     "title": 0.5
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 1.0,
+    "net": 14,
+    "listed": 14,
+    "why": "coverage 0.00 in innerText+tabs, below 0.50",
+    "error": null,
+    "chars": {
+     "body": 7994,
+     "content": 118341,
+     "tabs": 433
+    },
+    "tab_panels": [
+     [
+      "Program Requirements",
+      405
+     ],
+     [
+      "Close this window",
+      101
+     ]
+    ],
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "08837",
+   "title": "Fashion Merchandising",
+   "award": "A.A. Degree",
+   "near_miss": {
+    "url": "https://lbcc-public.courseleaf.com//degrees-certificates/fashion-merchandising/fashion-merchandising-as/",
+    "label": {
+     "award": 0,
+     "title": 1.0
+    },
+    "field": "innerText+tabs",
+    "coverage": 1.0,
+    "body": 0.0,
+    "content": 1.0,
+    "net": 9,
+    "listed": 9,
+    "why": "a candidate, lost to a program the page names more fully",
+    "error": null,
+    "chars": {
+     "body": 7869,
+     "content": 119189,
+     "tabs": 1229
+    },
+    "tab_panels": [
+     [
+      "Program Requirements",
+      1201
+     ],
+     [
+      "Close this window",
+      101
+     ]
+    ],
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "11311",
+   "title": "Journalism- Public Relations",
+   "award": "A.A. Degree",
+   "near_miss": {
+    "why": "no page read names the program",
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "12778",
+   "title": "Advanced Transportation Technology--Alternative Fuels",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "url": "https://lbcc-public.courseleaf.com//degrees-certificates/advanced-transportation/advanced-transportation-technology-as/",
+    "label": {
+     "award": 1,
+     "title": 0.6
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 1.0,
+    "net": 1,
+    "listed": 1,
+    "why": "coverage 0.00 in innerText+tabs, below 0.50",
+    "error": null,
+    "chars": {
+     "body": 8105,
+     "content": 119123,
+     "tabs": 1080
+    },
+    "tab_panels": [
+     [
+      "Program Requirements",
+      1052
+     ],
+     [
+      "Close this window",
+      101
+     ]
+    ],
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "12779",
+   "title": "Advanced Transportation Technology--Electric Vehicles",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "url": "https://lbcc-public.courseleaf.com//degrees-certificates/advanced-transportation/advanced-transportation-technology-as/",
+    "label": {
+     "award": 1,
+     "title": 0.6
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 1.0,
+    "net": 1,
+    "listed": 1,
+    "why": "coverage 0.00 in innerText+tabs, below 0.50",
+    "error": null,
+    "chars": {
+     "body": 8105,
+     "content": 119123,
+     "tabs": 1080
+    },
+    "tab_panels": [
+     [
+      "Program Requirements",
+      1052
+     ],
+     [
+      "Close this window",
+      101
+     ]
+    ],
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "14898",
+   "title": "Drafting Architectural -- Core Skills",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "near_miss": {
+    "url": "https://lbcc-public.courseleaf.com//degrees-certificates/advanced-manufacturing/advanced-manufacturing-technology-core-skills-certificate-achievement/",
+    "label": {
+     "award": 1,
+     "title": 0.5
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 0.833,
+    "net": 5,
+    "listed": 6,
+    "why": "coverage 0.00 in innerText+tabs, below 0.50",
+    "error": null,
+    "chars": {
+     "body": 8058,
+     "content": 118365,
+     "tabs": 391
+    },
+    "tab_panels": [
+     [
+      "Program Requirements",
+      363
+     ],
+     [
+      "Close this window",
+      101
+     ]
+    ],
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "19426",
+   "title": "Metal Fabrication Technology Advanced Skills",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "near_miss": {
+    "url": "https://lbcc-public.courseleaf.com//degrees-certificates/advanced-manufacturing/advanced-manufacturing-technology-core-skills-certificate-achievement/",
+    "label": {
+     "award": 1,
+     "title": 0.6
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 1.0,
+    "net": 9,
+    "listed": 9,
+    "why": "coverage 0.00 in innerText+tabs, below 0.50",
+    "error": null,
+    "chars": {
+     "body": 8058,
+     "content": 118365,
+     "tabs": 391
+    },
+    "tab_panels": [
+     [
+      "Program Requirements",
+      363
+     ],
+     [
+      "Close this window",
+      101
+     ]
+    ],
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "20751",
+   "title": "Floral Design",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "near_miss": {
+    "url": "https://lbcc-public.courseleaf.com//degrees-certificates/advanced-manufacturing/advanced-manufacturing-design-technology-certificate-achievement/",
+    "label": {
+     "award": 1,
+     "title": 0.5
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 1.0,
+    "net": 14,
+    "listed": 14,
+    "why": "coverage 0.00 in innerText+tabs, below 0.50",
+    "error": null,
+    "chars": {
+     "body": 7994,
+     "content": 118341,
+     "tabs": 433
+    },
+    "tab_panels": [
+     [
+      "Program Requirements",
+      405
+     ],
+     [
+      "Close this window",
+      101
+     ]
+    ],
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "20888",
+   "title": "Digital Design and Publication",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "near_miss": {
+    "url": "https://lbcc-public.courseleaf.com//degrees-certificates/digital-media-arts/digital-media-graphic-design-certificate-achievement/",
+    "label": {
+     "award": 1,
+     "title": 0.667
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 1.0,
+    "net": 2,
+    "listed": 2,
+    "why": "coverage 0.00 in innerText+tabs, below 0.50",
+    "error": null,
+    "chars": {
+     "body": 7785,
+     "content": 118353,
+     "tabs": 607
+    },
+    "tab_panels": [
+     [
+      "Program Requirements",
+      579
+     ],
+     [
+      "Close this window",
+      101
+     ]
+    ],
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "20915",
+   "title": "Drafting Architectural- Advanced Skills",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "near_miss": {
+    "url": "https://lbcc-public.courseleaf.com//degrees-certificates/advanced-manufacturing/advanced-manufacturing-technology-core-skills-certificate-achievement/",
+    "label": {
+     "award": 1,
+     "title": 0.5
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 0.973,
+    "net": 36,
+    "listed": 37,
+    "why": "coverage 0.00 in innerText+tabs, below 0.50",
+    "error": null,
+    "chars": {
+     "body": 8058,
+     "content": 118365,
+     "tabs": 391
+    },
+    "tab_panels": [
+     [
+      "Program Requirements",
+      363
+     ],
+     [
+      "Close this window",
+      101
+     ]
+    ],
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "35183",
+   "title": "Business Information Worker",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "url": "https://lbcc-public.courseleaf.com//degrees-certificates/business-information-worker/business-digital-literacy-certificate-accomplishment/",
+    "label": {
+     "award": 0,
+     "title": 1.0
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 1.0,
+    "net": 18,
+    "listed": 18,
+    "why": "coverage 0.00 in innerText+tabs, below 0.50",
+    "error": null,
+    "chars": {
+     "body": 8024,
+     "content": 117641,
+     "tabs": 165
+    },
+    "tab_panels": [
+     [
+      "Program Requirements",
+      137
+     ],
+     [
+      "Close this window",
+      101
+     ]
+    ],
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "43258",
+   "title": "Barbering",
+   "award": "Noncredit program",
+   "near_miss": {
+    "why": "no page read names the program"
+   },
+   "status": "Approved"
+  },
+  {
+   "control_number": "43837",
+   "title": "Barbering",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "near_miss": {
+    "why": "no page read names the program"
+   },
+   "status": "Active"
+  }
+ ],
+ "page_claimed": [
+  {
+   "control_number": "02684",
+   "title": "Family and Consumer Studies",
+   "award": "A.A. Degree",
+   "pages": [
+    "https://lbcc-public.courseleaf.com//degrees-certificates/fashion-design/fashion-design-as/",
+    "https://lbcc-public.courseleaf.com//degrees-certificates/fashion-design/fashion-design-certificate-achievement/",
+    "https://lbcc-public.courseleaf.com//degrees-certificates/fashion-design/fashion-design-patternmakertechnical-design-certificate-achievement/",
+    "https://lbcc-public.courseleaf.com//degrees-certificates/fashion-design/",
+    "https://lbcc-public.courseleaf.com//degrees-certificates/fashion-merchandising/fashion-merchandising-as/",
+    "https://lbcc-public.courseleaf.com//degrees-certificates/fashion-merchandising/fashion-merchandising-certificate-achievement/",
+    "https://lbcc-public.courseleaf.com//degrees-certificates/fashion-merchandising/"
+   ],
+   "status": "Active"
+  },
+  {
+   "control_number": "02696",
+   "title": "Physical Sciences",
+   "award": "A.S. Degree",
+   "pages": [
+    "https://lbcc-public.courseleaf.com//academic-requirements/general-education-transfer-degree-certificate-requirements/general-education-plans/plan-a/"
+   ],
+   "status": "Active"
+  },
+  {
+   "control_number": "10082",
+   "title": "Physical Sciences",
+   "award": "A.A. Degree",
+   "pages": [
+    "https://lbcc-public.courseleaf.com//academic-requirements/general-education-transfer-degree-certificate-requirements/general-education-plans/plan-a/"
+   ],
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "11308",
+   "title": "Digital Design and Publication",
+   "award": "A.A. Degree",
+   "pages": [
+    "https://lbcc-public.courseleaf.com//degrees-certificates/journalism/journalism-aa/",
+    "https://lbcc-public.courseleaf.com//degrees-certificates/journalism/",
+    "https://lbcc-public.courseleaf.com//degrees-certificates/journalism/journalism-aat/"
+   ],
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "11312",
+   "title": "Journalism- Publications Specialist",
+   "award": "A.A. Degree",
+   "pages": [
+    "https://lbcc-public.courseleaf.com//degrees-certificates/journalism/journalism-aa/",
+    "https://lbcc-public.courseleaf.com//degrees-certificates/journalism/"
+   ],
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "13842",
+   "title": "Fashion Design: Assistant Designer/Stylist",
+   "award": "A.A. Degree",
+   "pages": [
+    "https://lbcc-public.courseleaf.com//degrees-certificates/fashion-design/fashion-design-certificate-achievement/",
+    "https://lbcc-public.courseleaf.com//degrees-certificates/fashion-design/",
+    "https://lbcc-public.courseleaf.com//degrees-certificates/fashion-design/fashion-design-as/",
+    "https://lbcc-public.courseleaf.com//degrees-certificates/fashion-design/fashion-design-patternmakertechnical-design-certificate-achievement/",
+    "https://lbcc-public.courseleaf.com//degrees-certificates/fashion-design/fashion-design-custom-apparel-design-certificate-achievement/",
+    "https://lbcc-public.courseleaf.com//degrees-certificates/fashion-merchandising/",
+    "https://lbcc-public.courseleaf.com//degrees-certificates/fashion-merchandising/fashion-merchandising-certificate-achievement/",
+    "https://lbcc-public.courseleaf.com//degrees-certificates/fashion-merchandising/fashion-merchandising-as/"
+   ],
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "20872",
+   "title": "Computer Support Specialist",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "pages": [
+    "https://lbcc-public.courseleaf.com//degrees-certificates/administrative-assistant-customer-support/administrative-assistant-customer-support-certificate-achievement/",
+    "https://lbcc-public.courseleaf.com//degrees-certificates/administrative-assistant-office-support/administrative-assistant-office-support-certificate-achievement/",
+    "https://lbcc-public.courseleaf.com//degrees-certificates/computer-security-networking/computer-security-networking-certificate-achievement/",
+    "https://lbcc-public.courseleaf.com//degrees-certificates/administrative-assistant-customer-support/administrative-assistant-customer-support-as/"
+   ],
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "20934",
+   "title": "Foreign Languages",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "pages": [
+    "https://lbcc-public.courseleaf.com//academic-requirements/general-education-transfer-degree-certificate-requirements/general-education-plans/plan-a/",
+    "https://lbcc-public.courseleaf.com//degrees-certificates/world-languages/",
+    "https://lbcc-public.courseleaf.com//degrees-certificates/linguistics/linguistics-aa/"
+   ],
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "20941",
+   "title": "Family and Consumer Studies",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "pages": [
+    "https://lbcc-public.courseleaf.com//degrees-certificates/fashion-design/fashion-design-certificate-achievement/",
+    "https://lbcc-public.courseleaf.com//degrees-certificates/fashion-design/fashion-design-patternmakertechnical-design-certificate-achievement/",
+    "https://lbcc-public.courseleaf.com//degrees-certificates/fashion-merchandising/fashion-merchandising-certificate-achievement/",
+    "https://lbcc-public.courseleaf.com//degrees-certificates/fashion-design/fashion-design-as/",
+    "https://lbcc-public.courseleaf.com//degrees-certificates/fashion-design/",
+    "https://lbcc-public.courseleaf.com//degrees-certificates/fashion-merchandising/fashion-merchandising-as/",
+    "https://lbcc-public.courseleaf.com//degrees-certificates/fashion-merchandising/"
+   ],
+   "status": "Active"
+  },
+  {
+   "control_number": "32811",
+   "title": "Database Management",
+   "award": "A.S. Degree",
+   "pages": [
+    "https://lbcc-public.courseleaf.com//degrees-certificates/computer-technology/"
+   ],
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "33841",
+   "title": "Database Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "pages": [
+    "https://lbcc-public.courseleaf.com//degrees-certificates/computer-technology/"
+   ],
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "35192",
+   "title": "Business Information Worker",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "pages": [
+    "https://lbcc-public.courseleaf.com//degrees-certificates/administrative-assistant-office-support/administrative-assistant-office-support-certificate-achievement/",
+    "https://lbcc-public.courseleaf.com//degrees-certificates/business-information-worker/",
+    "https://lbcc-public.courseleaf.com//degrees-certificates/administrative-assistant-customer-support/",
+    "https://lbcc-public.courseleaf.com//degrees-certificates/administrative-assistant-office-support/administrative-assistant-office-support-as/"
+   ],
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "36433",
+   "title": "Computer Support Specialist",
+   "award": "A.S. Degree",
+   "pages": [
+    "https://lbcc-public.courseleaf.com//degrees-certificates/administrative-assistant-customer-support/administrative-assistant-customer-support-as/",
+    "https://lbcc-public.courseleaf.com//degrees-certificates/administrative-assistant-office-support/administrative-assistant-office-support-as/",
+    "https://lbcc-public.courseleaf.com//degrees-certificates/computer-security-networking/computer-security-networking-as/",
+    "https://lbcc-public.courseleaf.com//degrees-certificates/administrative-assistant-customer-support/administrative-assistant-customer-support-certificate-achievement/",
+    "https://lbcc-public.courseleaf.com//degrees-certificates/administrative-assistant-customer-support/",
+    "https://lbcc-public.courseleaf.com//degrees-certificates/administrative-assistant-office-support/administrative-assistant-office-support-certificate-achievement/",
+    "https://lbcc-public.courseleaf.com//degrees-certificates/computer-security-networking/computer-security-networking-certificate-achievement/"
+   ],
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "37214",
+   "title": "IGETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "pages": [
+    "https://lbcc-public.courseleaf.com//academic-requirements/general-education-transfer-degree-certificate-requirements/general-education-plans/plan-c/",
+    "https://lbcc-public.courseleaf.com//academic-requirements/general-education-transfer-degree-certificate-requirements/general-education-plans/plan-a/"
+   ],
+   "status": "Active"
+  },
+  {
+   "control_number": "38542",
+   "title": "Advanced Arc Welding (SMAW and FCAW)",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "pages": [
+    "https://lbcc-public.courseleaf.com//degrees-certificates/welding-technology/shielded-metal-arc-welding-smaw-certificate-achievement/"
+   ],
+   "status": "Active - Teachout Only"
+  }
+ ],
+ "page_challenged": [],
+ "coverage_bands": {
+  "0.5-0.8": 30,
+  "0.8-1.0": 52,
+  "1.0": 272
+ },
+ "would_extract": {
+  "against": "kb/program_requirements_college/long_beach_city",
+  "kept": 353,
+  "kept_moved": 0,
+  "programs": 1,
+  "list": [
+   {
+    "control_number": "02686",
+    "title": "Fashion Design",
+    "award": "A.A. Degree",
+    "url": "https://lbcc-public.courseleaf.com/",
+    "coverage": 1.0,
+    "was_url": "https://lbcc-public.courseleaf.com//degrees-certificates/fashion-design/",
+    "was_coverage": 1.0,
+    "was_method": "sitemap_page"
+   }
+  ],
+  "held_worse_window": [],
+  "held_no_gain": [],
+  "held_opens_on_list": [],
+  "refused_passing": [],
+  "forced_unbound": []
+ },
+ "fingerprints": {
+  "02616": {
+   "sha256": "f6549ed2b348538247c71567a23cabbd6f6c25b91ac9601f0b9983682015fc01",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/horticulture/horticulture-as/"
+  },
+  "02617": {
+   "sha256": "2877f76d30067ca608a756d3a3869f913cce083f0c7a5c5544ed7157c2ee9ea2",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/architectural-design/architectural-design-as/"
+  },
+  "02618": {
+   "sha256": "474326075af7c1d86043fef40a4e3897bee1024be946963fb717dd328da2d5fd",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/biological-sciences/biological-sciences-as/"
+  },
+  "02619": {
+   "sha256": "01c6b92c3679bb47120a86f92d21489aba3ee2a045331ead96e6ea50a687b5c1",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/business/business-general-business-concentration-aa/"
+  },
+  "02620": {
+   "sha256": "f1f560ede59303b30ca2b0c21cc81b49f6a8debd6ade11b25abedf4b310ae38d",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/business/business-acconting-concentration-aa/"
+  },
+  "02625": {
+   "sha256": "d6fe6696d9bde9cade12810d59b5a19def1fbebacd3dcebcbfa7caae99727d02",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/business/business-marketing-concentration-aa/"
+  },
+  "02626": {
+   "sha256": "61ce3cb22c830b8baaa951533468cb02bda8be010da9c56a427f7afe16bf44b6",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/business/business-global-trade-logistics-concentration-aa/"
+  },
+  "02631": {
+   "sha256": "b46b1306f68824b74ab6894ec060272ad83679cc84af67e1b7dc027dcd0280c0",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/journalism/journalism-aa/"
+  },
+  "02632": {
+   "sha256": "d2173b4e5a6a0bb31a9d65fe2750db703ee3dc3a3a3657c61b2e1e49680c3753",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/television-producer/television-producer-aa/"
+  },
+  "02635": {
+   "sha256": "97024cf2641656303ba609f3c8b903b3f1f9e6b7a0efe8260a000038bb21c9b2",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/child-development-special-education-assistant/child-development-special-education-assistant-aa/"
+  },
+  "02636": {
+   "sha256": "d7ed23b06211ed1132a514011c343fb5535ab57cdc2dd051d9173fe708adc64c",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/kinesiology/kinesiology-aa/"
+  },
+  "02638": {
+   "sha256": "6ddaf9d61ac715b897c1f139488549e42a3e34af3ef3f7bfe01c2a8aef6f4a2e",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/engineering/engineering-as/"
+  },
+  "02663": {
+   "sha256": "b05c96ba386eda0782ff95478b9737a9bed260d908e2ef4e4113147b967f25af",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/metal-fabrication-technology/metal-fabrication-technology-as/"
+  },
+  "02668": {
+   "sha256": "d736f2f58166427538e70a782211b3801da04d5c15144c39cbf53964b2f78187",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/music/music-aa/"
+  },
+  "02670": {
+   "sha256": "4a31b29b8bd9446c2800623865dd6c7d9598ed841da740a630f08be652794c5e",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/theatre-arts/theatre-general-aa/"
+  },
+  "02671": {
+   "sha256": "8b189e560c26c1d3356269af1dbfef049659b83be805bffc0c6b46067ba722ea",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/dance/dance-aa/"
+  },
+  "02677": {
+   "sha256": "8d1b2186290ea7dfc11250ec69e9c38d3a9c684983ad8429dec268004318b513",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/registered-nursing/registered-nursing-as/"
+  },
+  "02678": {
+   "sha256": "727c57fb5d34f127946fffb86aa6e18ae4cff87ad93bc79d1032c563603c272d",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/nursing-vocational-practical/nursing-vocationalpractical-as/"
+  },
+  "02680": {
+   "sha256": "5636a19dd2aaba552c5e2a7cf20f9b0ed855023065fb0ef9c38a4928a635ee07",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/medical-assisting-program/medical-assisting-administrativec-linical-as/"
+  },
+  "02683": {
+   "sha256": "a5fae25fb9a0b0250dd939d827ecd54a44c4b228f980800fc8f2a9e0e615b0da",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/diagnostic-medical-imaging/diagnostic-medical-imaging-radiologic-technology/"
+  },
+  "02686": {
+   "sha256": "a33e9cf1dde29891123fece7b61a8960d3e486a5dfe63d61a331e4e7585dffc9",
+   "url": "https://lbcc-public.courseleaf.com/"
+  },
+  "02690": {
+   "sha256": "20b29447017e96f5de060be4c79b9d979af6eedb0e799c7e6a54be0afed7b9c7",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/nutrition-dietetics/dietetic-service-supervisor-aa/"
+  },
+  "02691": {
+   "sha256": "fbc7f973172218449fac9e62d0cf49158ea46aa7d2db8ad1dfe8ec9e8941e18a",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/english/english-language-literature-aa/"
+  },
+  "02693": {
+   "sha256": "1c8c13df25ef9cf401d5a9e4a6d117ca10bf2d12c0da5e3fe0dc9c4a6020c2ad",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/communication-studies/communication-studies-aa/"
+  },
+  "02695": {
+   "sha256": "73382fcc5df555569e7729fcfa67301b7e20e782c2ae935dd11849b086f57394",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/mathematics/mathematics-as/"
+  },
+  "02700": {
+   "sha256": "5ac22e98ae24fc4c6e5700feea054b9e7d4afd71f3eaeed1102197a3557d4b5a",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/social-work/social-work-aa/"
+  },
+  "02701": {
+   "sha256": "b166b9e73d0fd364ea37e69023f2d38480fc29e31ae4abc382d83fabf045dc14",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/administration-justice/administration-justice-aa/"
+  },
+  "02705": {
+   "sha256": "3751079bbbe952620c2c98c65ab194398a5f8d5858522c0662c6a1a69ccdd071",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/fire-science/fire-science-as/"
+  },
+  "02713": {
+   "sha256": "087d0bc34736a8ceb4082ff99d62dff483154f856be612cf63a029d7c6521608",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/culinary-arts/culinary-arts-as/"
+  },
+  "08803": {
+   "sha256": "3c1775f8226e7c859c62cc248aad00aef807e13cc040508b114f76fff12869ec",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/journalism/photojournalism-certificate-achievement/"
+  },
+  "08804": {
+   "sha256": "cf5f96fbe1c612f15dbfcf7ae38296d00a08b14723b974637fa3029a2cb63c94",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/television-broadcast-news/television-broadcast-news-aa/"
+  },
+  "08805": {
+   "sha256": "b51187a3077afd25f71e051f5fe36edd2ca3096c00b1db068bb59d16b96db19d",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/television-performance/television-performance-aa/"
+  },
+  "08808": {
+   "sha256": "85c60ebefc18fcd7d6d9608475088dac2170de6ca73324c6959aca7a81e5e462",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/computer-science/computer-science-as/"
+  },
+  "08810": {
+   "sha256": "a5c591d48212c105768bc7395afec812a784540c8a56c7c6dc0f8b540d7d092d",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology-general-industrial-electrician/-electrical-technology-general-industrial-electrician-as/"
+  },
+  "08818": {
+   "sha256": "c2016acabfe7d761b07e616edefb89b850bbb4d2340b3f4b3d5755dd075b1f12",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/art/art-aa/"
+  },
+  "08829": {
+   "sha256": "ade849c9a886b18ea7f31c76281f53ccd85cabddd3cc091513db328447f19cac",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/theatre-arts/theatre-acting-academy-aa/"
+  },
+  "08834": {
+   "sha256": "d2558ec35dc09bdce9c8286d04d0cd8deff66836348e1f7e2b61d3b4be14e6a1",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/nursing-lvn-rn-career-ladder-program/lvn-rn-career-ladder-as/"
+  },
+  "08838": {
+   "sha256": "5cd658926145050bdb22b6725a3adc0998e4b7d5df4d138c557b9da5df8aa080",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/child-development-early-childhood-education/child-development-early-childhood-education-aa/"
+  },
+  "08840": {
+   "sha256": "a2613c86b0a7a0eb50e80a92c97de26a7f1ce93d8a2fcb1b36cfc714746ae29a",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/nutrition-dietetics/"
+  },
+  "08841": {
+   "sha256": "6d5ac1d00af337ebf1af9fc80cd40acd2896ec75577c767b370ec853cdadaa19",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/baking-pastry-arts/baking-pastry-arts-as/"
+  },
+  "08844": {
+   "sha256": "a43ad90594a5a3057c90888fe566405bea21c3a36953ce352516f7d1baf2d76e",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/english/english-creative-writing-aa/"
+  },
+  "11314": {
+   "sha256": "aaae0d49e9d2f1acb4be4c621628c6bca88bcf692cb7238159d656f628c71aa3",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/medical-assisting-program/medical-assisting-administrative-clinical-certificate-achievement/"
+  },
+  "11315": {
+   "sha256": "aaae0d49e9d2f1acb4be4c621628c6bca88bcf692cb7238159d656f628c71aa3",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/medical-assisting-program/medical-assisting-administrative-clinical-certificate-achievement/"
+  },
+  "12003": {
+   "sha256": "16e026fcef488944b40d7886805d74510fa95a9ace4d65a183e2d469a757523f",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/television-producer/television-multimedia-production-certificate-achievement/"
+  },
+  "13843": {
+   "sha256": "e80484a8bfc8f955e387aeec89c8d0cea29f2f3af62e2520457ba9da6b95b10b",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/fashion-design/fashion-design-patternmakertechnical-design-certificate-achievement/"
+  },
+  "13844": {
+   "sha256": "37b796315529b4117171e7f604891b0c897f840b5ca8acda9e5040ab7cd49b10",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/fashion-design/fashion-design-custom-apparel-design-certificate-achievement/"
+  },
+  "14904": {
+   "sha256": "ca4c1a7e92943e821ca4a7213b96053e8ec1f0fab599ea1ca03fbdec6719d323",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/computer-aided-design-mechanical/computer-aided-design-mechanical-certificate-achievement/"
+  },
+  "14905": {
+   "sha256": "512122d1ca979213a360e8bb0b05735cde7675681dd1175deaede06822906a87",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/computer-aided-design-mechanical/computer-aided-design-mechanical-as/"
+  },
+  "15577": {
+   "sha256": "85bede79a49408ef378aa0b494b995179476c4e0decded47e667a2ba56b8e6f2",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/addiction-treatment-counseling-mental-health-studies/human-services-addiction-studies-aa/"
+  },
+  "19427": {
+   "sha256": "c7756dca14906207c27910fb326b860b0bc587d043472c490f69d5ae47c2acf6",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/metal-fabrication-technology/metal-fabrication-technology-certificate-achievement/"
+  },
+  "20750": {
+   "sha256": "45c08676136ac5e3ef59f0614f9d4494f1a02ba7cf2edd929a3a57fe0105f6e1",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/horticulture/horticulture-certificate-achievement/"
+  },
+  "20752": {
+   "sha256": "c9e71703f170c54f4394a5a0380a7de97463b8db7d41c6c22c9f9484aef1b5a3",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/architectural-design/architectural-design-certificate-achievement/"
+  },
+  "20753": {
+   "sha256": "15183b3089f1b2ff6b760d981ae51e756cbbcab4ec0007778834f59a6fd4c341",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/business/business-general-business-certificate-achievement/"
+  },
+  "20754": {
+   "sha256": "32e4f36c95eff8cef2122400f098251493e547d828362ea6d37f57fb0412a73c",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/business/business-accounting-certificate-achievement/"
+  },
+  "20757": {
+   "sha256": "7272fc3be457c8da45d722d0334e7a89e6a69aca72f5fe3a76519e0987dbee7d",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/business/business-management-certificate-achievement/"
+  },
+  "20758": {
+   "sha256": "afbc189e1146f5d22c4206e3372ad143a4eebf085a84ed7053ed21dad21b6d57",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/business/business-global-trade-logistics-certificate-achievement/"
+  },
+  "20759": {
+   "sha256": "9c79b1af979435683d7d5b1c20f2a19e2a8529f1df1df7001fa24f39e94b3486",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/business/business-marketing-certificate-achievement/"
+  },
+  "20875": {
+   "sha256": "06d6fc40ccf6e14c83a2cceeee662f5e9ba832a6f461b30fdb23956ec35fa9f8",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/television-producer/television-producer-certificate-achievement/"
+  },
+  "20878": {
+   "sha256": "941643020c714f6b05f7ee586300116c21d1372025803e9c9691e08f3b728abd",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/television-performance/television-performance-certificate-achievement/"
+  },
+  "20880": {
+   "sha256": "d2c3c2552a975ce5f0a9187a19cd2ba867b91ab558301c941e0508fdf8be8ee6",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/television-broadcast-news/television-broadcast-news-certificate-achievement/"
+  },
+  "20892": {
+   "sha256": "1a6aa8146ec332ab6cf12c569872cd44d3f061b16e87c753a25ef8737cc153e0",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/computer-security-networking/computer-security-networking-certificate-achievement/"
+  },
+  "20895": {
+   "sha256": "7d6e066dac5056494c1d54195f3b8509ffe1320b76cc32199a31aaa2adcf8be9",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/child-development-special-education-assistant/child-development-special-education-assistant-certificate-achievement/"
+  },
+  "20897": {
+   "sha256": "8bd22bf5e48ba8e3a10462c51127ada11b8a400e615f3f949af088c5918aca08",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology-general-industrial-electrician/electrical-technology-general-industrial-electrician-certificate-achievement/"
+  },
+  "20936": {
+   "sha256": "aaae0d49e9d2f1acb4be4c621628c6bca88bcf692cb7238159d656f628c71aa3",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/medical-assisting-program/medical-assisting-administrative-clinical-certificate-achievement/"
+  },
+  "20937": {
+   "sha256": "0f8d3237cf416d0bb391c30932e3927a56b55cbec4f60f4a75b513ca948eef58",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/diagnostic-medical-imaging/diagnostic-medical-imaging-radiologic-technology-certificate-achievement/"
+  },
+  "20938": {
+   "sha256": "d2d1036db6f7eff8aeeba0b152e0f9cc71a23ee68cc5a73273a87c1e4da86fd4",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/nursing-lvn-rn-career-ladder-program/lvn-rn-career-ladder-29-unit-option-certificate-achievement/"
+  },
+  "20940": {
+   "sha256": "352f29087e0b67a17e7450c976ee5ad092af0ee0872ccb81e56ccbdd189fb88d",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/nursing-vocational-practical/nursing-vocationalpractical-certificate-achievement/"
+  },
+  "20944": {
+   "sha256": "7f1aa44d08ad6d2bbdb8089113b60c14f84af8ff556986e924da7aa78e535f52",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/fashion-design/fashion-design-certificate-achievement/"
+  },
+  "21006": {
+   "sha256": "9b2cd6e4e0c169289e6176cb88077bcf9ad547e81c9418312b0c98ed49e1629b",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/fashion-design/fashion-design-wardrobe-designer-stylist-certificate-achievement/"
+  },
+  "21008": {
+   "sha256": "8ac04a635d7b0667c07e6dcfef3531a1942d30505e638e51e7220b4c7d5eb106",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/fashion-merchandising/fashion-merchandising-certificate-achievement/"
+  },
+  "21010": {
+   "sha256": "4d7961425f86ccfd46115aecb27f257c61a584089d320fc41a0f3116247941bc",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/child-development-early-childhood-education/child-development-early-childhood-education-certificate-achievement/"
+  },
+  "21013": {
+   "sha256": "b88a0fe5387204cd73f4a716bafbda69b3c19b488edf2a01ed94b1e4437fd2f7",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/nutrition-dietetics/dietetic-service-supervisor-certificate-achievement/"
+  },
+  "21014": {
+   "sha256": "01754be88d255bad5e25518f0b65368a6e0cffb1f874d1e3a65c1a23502cd0ae",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/baking-pastry-arts/advanced-baking-pastry-arts-certificate-achievement/"
+  },
+  "21017": {
+   "sha256": "9d20aa11fbd71580d4abe3a7ae322433e89b8717bdba2286c46d2e681554ff54",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/culinary-arts/culinary-arts-certificate-achievement/"
+  },
+  "21024": {
+   "sha256": "89f7d05e0b97cf3b4b63226f6a75c62887a8c51b2c57f5f8c46624571942f336",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/library-technician/library-technician-certificate-achievement/"
+  },
+  "21025": {
+   "sha256": "9b6ab86e1d0fe41e6794c938e91505784cf34d2e74cd81ced2c0d23f80a41986",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/social-work/social-work-certificate-achievement/"
+  },
+  "21027": {
+   "sha256": "d24736c62cec0e3d4f6fd87ade571fdf0d0029a16264011666f75cb8e3dab90c",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/addiction-treatment-counseling-mental-health-studies/addiction-studies-certificate-achievement/"
+  },
+  "21028": {
+   "sha256": "5c75211fbb36387aba4813a65b8f5c05e193be79bf8a1b002f109f164e16cc81",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/administration-justice/administration-justice-certificate-achievement/"
+  },
+  "21029": {
+   "sha256": "19896f12d028948f716d2c27fee31570138e2342896376ac8fe9134ead3472e4",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/fire-science/fire-science-certificate-achievement/"
+  },
+  "30650": {
+   "sha256": "4ce9056cf1df1fb45a89df74afebdcbef2c3957c12bc05ad5b439baa09e4b9bb",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/psychology/psychology-aat/"
+  },
+  "30676": {
+   "sha256": "08fe1e45ad0e821e20354121510efe148327319db71c76d36270ce81a7176b2a",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/communication-studies/communication-studies-2.0-aat/"
+  },
+  "30745": {
+   "sha256": "31582e2bad5c84cca100ec1e73f54b6afddf0f3e5d67f0448f2096f14dcb6633",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/sociology/sociology-aat/"
+  },
+  "31123": {
+   "sha256": "1c8c102c14159975342e787ad9990d6b700c56a66c84eb8d9250914c09d2314d",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/child-development-early-childhood-education/early-childhood-education-ast/"
+  },
+  "31215": {
+   "sha256": "cbfc2945b9015031d204b2574abb209b38349f20ab8251de8649cd6d9653be60",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/business/business-administration-2.0-ast/"
+  },
+  "31223": {
+   "sha256": "943fa964f5a61307f9f59e26198d2e10abcdbdd3544a6f166904ba64f75c394f",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/geology/geology-ast/"
+  },
+  "31289": {
+   "sha256": "ae0849bcfd2aca0fb7a1f58f6d3be3ad7ea5ec763e1546e16e3e685b64134b0c",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/english/english-aat/"
+  },
+  "31665": {
+   "sha256": "26c6fadc0c7897e6a7fb3f53ec3ff0abb9b08c6cc5e9c24b58d554ec92f252f8",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/kinesiology/kinesiology-aat/"
+  },
+  "31812": {
+   "sha256": "3eb40dd4d39c867de906236579abe720a27b24c8db0f5b3c48af581e1fa7df45",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/political-science/political-science-aat/"
+  },
+  "31888": {
+   "sha256": "1f0fd6d3c3717e13fb08db5d1ae410be3bbcde0920500ea0a4af45c647cb2dcb",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/history/history-aat/"
+  },
+  "32634": {
+   "sha256": "e76455fa69aa79ef45f30273f6c50c8c08556eb2eef2a3aad51265fe0723054b",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/music/music-aat/"
+  },
+  "32907": {
+   "sha256": "a3a4cfb03fa7a6d725397a44c7e6650460bb865eb9861de32b14010915f12c5d",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/computer-technology/computer-technology-as/"
+  },
+  "32979": {
+   "sha256": "664b751891a3f0c314da26b958ef7c5338184d2e2a194e5594aa79a4e482c4dd",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/geography/geography-aat/"
+  },
+  "33190": {
+   "sha256": "10163ae830a32f2b4f036e2f4b9c71bddb02f64d74649d8f7223e6ac596856fe",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/web-development/web-development-as/"
+  },
+  "33302": {
+   "sha256": "069c9f331a6e8f115d5e067462cdde9c120b0d7c67fadb4c2f7ff0d64807e78e",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/world-languages/spanish-aat/"
+  },
+  "33303": {
+   "sha256": "ec0004ddb45ec3d5276a6f1aebaff4d257681ba98c862a3f79debf871adf7a15",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/anthropology/anthropology-aat/"
+  },
+  "33390": {
+   "sha256": "6f86ea52d7397337ac0d1e445d63046e22f4f4399a1d94cf8964319652a64e23",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/philosophy/philosophy-aat/"
+  },
+  "33600": {
+   "sha256": "8a872dd2c28850082619f8e7b5316bf435a408b38684716d3070b418266fdab2",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/web-development/web-development-full-stack-certificate-achievement/"
+  },
+  "33668": {
+   "sha256": "e43d2d2d12fb2ea4f9ad1c4d4e09f5309e98c5bcca3ff8e5ac44a6ef416181d7",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/art/studio-arts-aat/"
+  },
+  "33670": {
+   "sha256": "604b6be905f3c2423341f73c6a800425e7b0f42b4ae6487be43b5706d93dd799",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/journalism/journalism-aat/"
+  },
+  "33671": {
+   "sha256": "b02da77ed3bfc3ed4ba5e162db1c583e94dcb5a9356160a9504c90bb53c277a1",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/art/art-history-aat/"
+  },
+  "33811": {
+   "sha256": "b8ff058aae5367536fdc84dde50581d8ee0732938a8b807f2b79abe6935c04f2",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/administration-justice/administration-justice-ast/"
+  },
+  "33849": {
+   "sha256": "4cda967966b11af654c6955fce535383e71d1487879261fccc1f72b69bd54732",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/computer-technology/computer-technology-certificate-achievement/"
+  },
+  "33850": {
+   "sha256": "a7deeb70d8f5a713b94b0a397b2f415fe42471bd8e2d7343267c4db0804a250c",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/computer-science/computer-science-certificate-achievement/"
+  },
+  "35386": {
+   "sha256": "b5055bdd8de607308d42013958fc2e0e1f707d57699ffb090f3ca82a2cb76fe9",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/film-production/film-production-certificate-achievement/"
+  },
+  "35418": {
+   "sha256": "20087acad669fb9e2b9921046b990c97af3b2cf174c19be3dda06bef1147ca56",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/digital-media-arts/digital-media-multimedia-interaction-game-design-certificate-achievement/"
+  },
+  "35419": {
+   "sha256": "55424844468e8b6828caa2be7cbf84299c9336364639ca4cb4597f8a58ad0a57",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/digital-media-arts/photography-certificate-achievement/"
+  },
+  "35420": {
+   "sha256": "2dec62f3fc7195f7b0ff3931b1fd069fa4ba8b6f6b9106fed1e951f9599d36fd",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/linguistics/linguistics-aa/"
+  },
+  "35539": {
+   "sha256": "ab412b29796d3a7b70edf01649907f5817d64d14380aaabe43d556a88492edf9",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/film-television-electronic-media/film-television-electronic-media-ast/"
+  },
+  "35540": {
+   "sha256": "ed4537aea4f8084d6ea82b5fef8b3911ed64451f79f1c84a9b72cfdf1da95ffa",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/nutrition-dietetics/nutrition-dietetics-ast/"
+  },
+  "35556": {
+   "sha256": "99883c917132b65fbdefde72ed3537a641ca2e9ab093727ca146c0667e04612a",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/biological-sciences/biology-ast/"
+  },
+  "35803": {
+   "sha256": "97a7c50e3e5079c16150844ffcf546e74bfe78bf4904374f17222b8ad8ac2322",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/theatre-arts/theatre-arts-aat/"
+  },
+  "35914": {
+   "sha256": "41ad655ff0e472721d3ccb11b34ceedf5e3453b0c6bca4b006872ea99023e788",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/business/economics-aat/"
+  },
+  "35951": {
+   "sha256": "32be61f2305d38bb9701343af6182e0062131c6948442ff9e43fd874204aecbf",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/english-second-language/reading-skills-esl-students-level-1-certificate-competency/"
+  },
+  "36104": {
+   "sha256": "e33a76d4b11ca2bbe9f252e4c2657b26cd4c005b7c1851ea4c297c1250e07005",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/english-second-language/english-everyday-level-2-certificate-competency/"
+  },
+  "36105": {
+   "sha256": "ca0c97baf1ccd7a25deb7f910febef3fca4c96d2f8458de97e2c60a8fa29c5d6",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/english-second-language/english-everyday-level-1-certificate-competency/"
+  },
+  "36106": {
+   "sha256": "5b469cd9de197b22283c8295061c0ef68e06c635f3b93e75bb2f812f12f9a68f",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/english-second-language/english-everyday-level-3-certificate-competency/"
+  },
+  "36430": {
+   "sha256": "641ce6bc5d93359beccdc5aaabbd3a8814ba15712e385137923352dbb964b686",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/business/business-management-concentration-aa/"
+  },
+  "36432": {
+   "sha256": "883bca4a5bd02f42e80ed24cc34bcfa09f979a717c069bd3b5ddcd8bfdf7ba36",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/computer-security-networking/computer-security-networking-as/"
+  },
+  "36845": {
+   "sha256": "308b21c7035b84e687038f6df77f8c39954fd6d73c01693955bbb4ebca9f3e9b",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/business-information-worker/office-technologies--microsoft-powerpoint-certificate-completion/"
+  },
+  "36846": {
+   "sha256": "820717906d98a1d115a803b52d87489502ede1de4f12d0f52bb2b5c731939487",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/business-information-worker/office-technologies--microsoft-outlook-certificate-completion/"
+  },
+  "36967": {
+   "sha256": "d400875097200e4aa4eb4b9195e721dc75d94dab4c1f03e977007ed6d4bc39e5",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/construction-technology/home-remodeling-certificate-completion/"
+  },
+  "37086": {
+   "sha256": "35af7d8bf1bb5f301e75edefb8134edb5ea0c529942b10a1170d1b250a86cf93",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/business-information-worker/computer-hardware-technician-certificate-completion/"
+  },
+  "37189": {
+   "sha256": "de7dc88fe28152dd99dbf4c59fe8c0f975ed88fc40f40f1f7b74ac5bc03964bc",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/welding-technology/welding-technology-as/"
+  },
+  "37213": {
+   "sha256": "d60c4e81375c0d4c6321a59776e658a45e9d93c91a38232c3f6fc548efd07c11",
+   "url": "https://lbcc-public.courseleaf.com//academic-requirements/general-education-transfer-degree-certificate-requirements/general-education-plans/plan-a/"
+  },
+  "37222": {
+   "sha256": "5011ead56fef01cfe543492a02517ba4b4d1c3be44d7e54c0387a3d47e32b3c6",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/nutrition-dietetics/formula-room-technician-certificate-achievement/"
+  },
+  "37266": {
+   "sha256": "dc21eaeee8e3064bb82e8756cd38b5958e572cf5049a469ef163bfa7e8f75b90",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/english-second-language/workplace-language-skills-esl-level-1-certificate-competency/"
+  },
+  "37267": {
+   "sha256": "275333d050e98e8ba70baec6e885a0fa24d0f5fdeebce825153f72af5e16fbb4",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/english-second-language/workplace-language-skills-esl-level-2-certificate-competency/"
+  },
+  "37268": {
+   "sha256": "d81e1ac26c0e03f1cb8b57b87f4b3676399b3b3459a6e597fb1e16a45c3f1f6f",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/english-second-language/workplace-language-skills-esl-level-3-certificate-competency/"
+  },
+  "37269": {
+   "sha256": "b8768ba6ef90e429171ad097fd92559e379bfe18c002a01023f0a832b73bdf6d",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/english-second-language/intermediate-oral-skills-certificate-competency/"
+  },
+  "37270": {
+   "sha256": "907205a32788f4b34c7cd50829d843c9ae389a2fc46af4490cd461468182bbe4",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/english-second-language/intermediate-grammar-certificate-competency/"
+  },
+  "37271": {
+   "sha256": "3a3ad6ec8b1928d53cdf63d650a7966664877bffe2b2cc33bbc98b41dd77fe5a",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/english-second-language/intermediate-reading-writing-certificate-competency/"
+  },
+  "37284": {
+   "sha256": "e290d1841300023680114dfcc686f1786bf850ceb6361e77ccb45ea3a0a92389",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/american-sign-language-deaf-studies/american-sign-language-deaf-studies-aa/"
+  },
+  "37293": {
+   "sha256": "aabdc803f5f52045d9e6d5ca1f5fa58123001626a0d820fc1ee8bd4188de1b83",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/welding-technology/welding-technology-certificate-achievement/"
+  },
+  "37301": {
+   "sha256": "702037a05e9051685cac0c8675b3086d1ac780fc2e1bbbdca195efc9daf2a708",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/automotive-technology/automotive-technology-certificate-achievement/"
+  },
+  "37302": {
+   "sha256": "0c2d74dd1852450df4af1eec19d18e78c4a80fd29594b12b529f8ae83fecc312",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/advanced-transportation/electric--hybrid-vehicles-certificate-achievement/"
+  },
+  "37303": {
+   "sha256": "994d78f973bc2d6c8b385c94c90fd162df8e815782e264dc62a3555b01d12671",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/automotive-technology/automotive-technology-as/"
+  },
+  "37304": {
+   "sha256": "f8bce7cf97335fe949eca26b6002374860132f3529023380f3e0cfcbf933c68b",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/automotive-technology/automotive-engine-performance-service-certificate-achievement/"
+  },
+  "37305": {
+   "sha256": "1f7ab1f6184228c23feae87a6b2be32cb45ff5989392e1408a671f4a880ff41f",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/automotive-technology/automotive-engine-transmission-service-certificate-achievement/"
+  },
+  "37307": {
+   "sha256": "8c3f627bb7f4b4beb54a6e162d40e3d935d214102836a1f9b882ad9026ad8de1",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/advanced-transportation/alternative-fuel-vehicles-certificate-achievement/"
+  },
+  "37308": {
+   "sha256": "a06c3ee0ad867980ef7d89152808a3e55b9044bb6bb9fc1612b48ce2eb1bcec0",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology-high-voltage-test-technician/electrical-technology-high-voltage-test-technician-certificate-achievement/"
+  },
+  "37324": {
+   "sha256": "f8661fc7fca8174027ed6150e769f057012a39aa56d0fb705715a34339ec6c4a",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/advanced-manufacturing/advanced-manufacturing-design-technology-certificate-achievement/"
+  },
+  "37336": {
+   "sha256": "9029c5701912b166b7d091bbf99317238d92ed5ef8b7e6cd3a465f1df83c67e4",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/automotive-technology/automotive-maintenance-service-certificate-achievement/"
+  },
+  "37341": {
+   "sha256": "cd99405354164ef57b3d2317d6a6df16a106d8e198277bcdd9b3b6705b0b0ee2",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/construction-technology/construction-technology-certificate-achievement/"
+  },
+  "37343": {
+   "sha256": "db2d3b07a2b8c719a260cf73fd108dd3a1ec76022c0a359360582548152fa42b",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/computer-security-networking/cloud-computing-certificate-achievement/"
+  },
+  "37344": {
+   "sha256": "ef88aba4768de5fabd6573de57b3f5b4df75a590eb9b0b01a35aa4afdb1c9bc9",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/construction-technology/construction-technology-as/"
+  },
+  "37345": {
+   "sha256": "77740d0c9365d22daea10e6ea0645fb1e97da1ea3c613f58f1f904bf69b7b404",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/construction-technology/home-remodeling-certificate-achievement/"
+  },
+  "37346": {
+   "sha256": "2f07934ad0ce258fb3fd30f8a1d30d497e995156b29b4320c0a5c2ac8bd9d2ff",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/engineering-technology/engineering-technology-advanced-certificate-achievement/"
+  },
+  "37347": {
+   "sha256": "b39a4fd6e67c5f13695a3a7e95ec23f8b6dc1c47f7b5d2a95eb1d5f3e5ff3154",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/engineering-technology/engineering-automation-technology-certificate-achievement/"
+  },
+  "37348": {
+   "sha256": "6e8252a18f112cafe285e69319a8115ae214e41fa8e81b3c815c6260966fade9",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/library-technician/library-technician-as/"
+  },
+  "37349": {
+   "sha256": "4dc4ecbc04c3d20999081fbc28f7a3dff314cc9fb5ac07a5911dc90a1fd96c70",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/advanced-manufacturing/advanced-manufacturing-technology-core-skills-certificate-achievement/"
+  },
+  "37350": {
+   "sha256": "a4864ddf86a7b3351a053d4a0ed7ee94a9f78c5ae08aa9a25bdc3f657b9ef258",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/engineering-technology/engineering-technology-as/"
+  },
+  "37354": {
+   "sha256": "a8dac07aae4e57c19e652153eee0727865fa495b9353c3b471ba5866bc817a76",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/advanced-manufacturing/advanced-manufacturing-technology/"
+  },
+  "37401": {
+   "sha256": "17f559c69a660ee2c8011a79983bd48db805aa1f877490612bb4e5e7629dd864",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/advanced-transportation/advanced-transportation-technology-as/"
+  },
+  "37402": {
+   "sha256": "7af96548fc6b357c61b385daded496884f40234cf38e91d19da6ed216b42c0ad",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/advanced-manufacturing/advanced-manufacturing-technology-certificate-achievement/"
+  },
+  "37449": {
+   "sha256": "f67a737a38b66a17ade06574bc16e623d85c0ebc4da7ea9b07a1fb287503caab",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/automotive-technology/automotive-quick-service-certificate-completion/"
+  },
+  "37451": {
+   "sha256": "75c029f6e44e99944c83534581671cd91a8ba1f3c856adb5a1bf334da9234d33",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/construction-technology/construction-apprenticeship-readiness-certificate-completion/"
+  },
+  "37469": {
+   "sha256": "57b06b37c29ba9656fb0c32f11d1bc987bfa4de8f5d10312a1eb4d04823748d3",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/business-information-worker/office-technologies--job-search-skills-certificate-completion/"
+  },
+  "37485": {
+   "sha256": "356ec09883ce09192f78d5bb25fdc359207d7057c356fd1f40c7fb0bc77e2a19",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology/electrical-apprenticeship-preparation-certificate-achievement/"
+  },
+  "37495": {
+   "sha256": "93eb7e45a65d00ee780d3371f2b5349f807eef7dae922d74a95ae21c17e73d4b",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology-cisco-certified-network-installation-associate/electrical-technology-cisco-certified-network-installation-associate-certificate-achievement/"
+  },
+  "37496": {
+   "sha256": "8bd22bf5e48ba8e3a10462c51127ada11b8a400e615f3f949af088c5918aca08",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology-general-industrial-electrician/electrical-technology-general-industrial-electrician-certificate-achievement/"
+  },
+  "37497": {
+   "sha256": "facb447b2d315de5630754a533a12dbb7bd2db50d896752e2e076e62f215e0be",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology-general-industrial-electrician/electrical-technology-general-industrial-electrician-certificate-achievement/"
+  },
+  "37498": {
+   "sha256": "6e2a06fe12f652a1d5e5c7001060f023f6798d39f504421624f6f5868d0830f8",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology-high-voltage-test-technician/electrical-technology-high-voltage-test-technician-certificate-achievement/"
+  },
+  "37509": {
+   "sha256": "26b4d907880a971a5c923f0dc654d713fd94525cad237fa330599f8a75e785fc",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/construction-technology/forklift-fundamentals-certificate-completion/"
+  },
+  "37562": {
+   "sha256": "6515906b527888cefbe3748d8b9690e74c0e0499c07d39954a422a951c641ced",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/business-information-worker/office-technologies-microsoft-access-certificate-completion/"
+  },
+  "37563": {
+   "sha256": "70d3b228581941103d8b5044b5bd3279013a94b01f7e6e7fe1c11e7727c30390",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/business-information-worker/office-technologies--microsoft-excel-certificate-completion/"
+  },
+  "37564": {
+   "sha256": "60ec301c91b2a736a49b12d66a3cb61c7bbdf54f58ee10b78a3a0346f1fb7ca8",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/business-information-worker/office-technologies--microsoft-word-certificate-completion/"
+  },
+  "37655": {
+   "sha256": "759c11307409e7c17424b466bed98073f1d80f50243c10a9d57fbc64860d6eaf",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/advanced-transportation/advanced-transportation-technology-certifcate-achievement/"
+  },
+  "37656": {
+   "sha256": "36c61318d623aa8ed1116aec184fa531a5e5af10cfd1abb9a186388814e24ec4",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology-cisco-certified-network-installation-associate/electrical-technology-cisco-certified-network-installation-associate-as/"
+  },
+  "37658": {
+   "sha256": "e5085704ebff3ca3193d51a6e31ad17b26ad25172a153d541ed8b8210ba21798",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology-automation-technician/electrical-technology-automation-technician-as/"
+  },
+  "37659": {
+   "sha256": "a5c591d48212c105768bc7395afec812a784540c8a56c7c6dc0f8b540d7d092d",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology-general-industrial-electrician/-electrical-technology-general-industrial-electrician-as/"
+  },
+  "37660": {
+   "sha256": "b0742fd2149adaa5b06ef503384e0fea0c4fa33c2ada5438f7a59c2c0216e0cf",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology-high-voltage-test-technician/electrical-technology-high-voltage-test-technician-as/"
+  },
+  "37661": {
+   "sha256": "6aba29891e485206f2e75cc42430ab542d849052be3c28700c93d8b3bc6c0a9b",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology-solar-installation-maintenance/electrical-technology-solar-installation-maintenance-as/"
+  },
+  "37663": {
+   "sha256": "9ba14b39f4c302261d80945da9d332984973dd883d35e3bb4ef2f64818a1bd60",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology-automation-technician/electrical-technology-automation-technician-certificate-achievement/"
+  },
+  "37729": {
+   "sha256": "8c1237045fa1d504899f4c2e3a4363cec1a3f9ed219ef7f1995f2e7268e9b90c",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology-automation-technician/automation-technician-certificate-achievement/"
+  },
+  "37730": {
+   "sha256": "2248b0c319c5f42c8a83c5c49899531c07d41313acfbc3739cda43060b53b159",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology-cisco-certified-network-installation-associate/cisco-certified-network-installation-associate-certificate-achievement/"
+  },
+  "37763": {
+   "sha256": "3f0848525b97ffb00e0a976b98578b1879d3f7e839c950a228c713f8bf586fa1",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/construction-technology/construction-apprenticeship-readiness-certificate-achievement/"
+  },
+  "37767": {
+   "sha256": "fd41418eda37cf549183d5d76718742b8b2ebd91831f2413d464fd2ce593f3d2",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology-traffic-signal-technician/electrical-technology-traffic-signal-technician-certificate-achievement/"
+  },
+  "37770": {
+   "sha256": "ed99e9e880101c6067409a7417312743557d6228708862f58fbf452d61701612",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology-solar-installation-maintenance/electrical-technology-solar-installation-maintenance-certificate-achievement/"
+  },
+  "37873": {
+   "sha256": "bcd0aa5ccb6d3a69f62216f5ce41ce4704b580bbe12a38e3a90662f4ac38f4ae",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology-traffic-signal-technician/electrical-technology-traffic-signal-technician-certificate-achievement/"
+  },
+  "37875": {
+   "sha256": "c0f59e307f3a8a7b5edf6d03370617f0e4f380140ed2511c7549b8cbbb3baa05",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology-traffic-signal-technician/electrical-technology-traffic-signal-technician-as/"
+  },
+  "37883": {
+   "sha256": "cef3768a2f0a59ba0b1d6c47af894d1d29f2236058e799ec822418c93f59d1ff",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology-solar-installation-maintenance/electrical-technology-solar-installation-maintenance-certificate-achievement/"
+  },
+  "38286": {
+   "sha256": "60050b4c90437e217935e36565620f478039fe0595994bb1620028306b984e6d",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/english-second-language/esl-literacy-certificate-competency/"
+  },
+  "38453": {
+   "sha256": "88993ccfb0d9a0ff5e75ae00acf4d3560e4b50f5b917981fd7378ee3dbcafce0",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/world-languages/japanese-aa/"
+  },
+  "38454": {
+   "sha256": "c722297da9cf63efaeb9923aaf2e44167d7bbf362aa673cb099cdeeaa6950b3e",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/world-languages/japanese-certificate-achievement/"
+  },
+  "38455": {
+   "sha256": "84bb49fcab151a5a0f7046f7e5a87aff9b03e73ebbf07a3101a56660b9cf097a",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/world-languages/spanish-certificate-achievement/"
+  },
+  "38456": {
+   "sha256": "a2b4bab0014d46043cc2ac281c7e287d69ed173bfa1833f02b9da4f35ed85cd8",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/world-languages/french-certificate-achievement/"
+  },
+  "38457": {
+   "sha256": "aab0c92ab7e93b73528b32044feb302fa3d90c82d6eae83c98ed00b2b72c1cef",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/gender-sexuality-studies/gender-sexuality-studies-certificate-achievement/"
+  },
+  "38536": {
+   "sha256": "7d5370dbccaca690e106cfc4d720d5d7244a8b20a416504c8be205ef3b6c55dd",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/metal-fabrication-technology/robotic-welding-automation-certificate-achievement/"
+  },
+  "38540": {
+   "sha256": "7646639a87322738bb575a2948e5adfcd56a07c5199a66abd1c201cb3b8dee47",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/welding-technology/shielded-metal-arc-welding-smaw-certificate-achievement/"
+  },
+  "38541": {
+   "sha256": "1b048a4484ea8401184c59e988660ddc92e6d0f09b021eaf7ed2afcb6f2d2baf",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/welding-technology/gas-tungsten-arc-welding-gtaw-certificate-achievement/"
+  },
+  "38558": {
+   "sha256": "f70c7dcfe990642a4858d7a9759829d93635253e9b695c055abdb5aeeabcebd8",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/nutrition-dietetics/cake-decorating-techniques-certificate-completion/"
+  },
+  "38559": {
+   "sha256": "46fe9988e617df114e746e5994d3c2dd55214badf972a4bd04e1d513ec2406f0",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/library-technician/library-technician-certificate-completion/"
+  },
+  "38560": {
+   "sha256": "af86f58389aa7150c37932de3eafd3b68cac80f062f7689abeb68b35b3a4436a",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/library-technician/library-technician-public-services-certificate-completion/"
+  },
+  "38561": {
+   "sha256": "e99f9eb99447a4d1a9dbdb64ddf4645ef5acf74901a25bd1f65db8b86d5c9cd4",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/library-technician/library-technician-technical-services-certificate-completion/"
+  },
+  "38562": {
+   "sha256": "3e99d9a5b7803a3570b3188cde5da6684f8816d04067706621d793584a255455",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/english-second-language/esl-reading-citizenship-certificate-competency/"
+  },
+  "38564": {
+   "sha256": "775a302302175cfdd7338629a90f28f8b7f7cc855db250d6ac1d7d06d3e889e6",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/child-development-early-childhood-education/family-child-care-management-certificate-completion/"
+  },
+  "38622": {
+   "sha256": "17da1bd04a01a4a69c1efe5ba1ee7fb4676252a98ebf8b5add3844a434d0aed4",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/reading/reading-health-sciences-certificate-completion/"
+  },
+  "38669": {
+   "sha256": "570af913bb652c283eca7bbf045e4213c660a1c935b0d77d358e53121b9bcee8",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/administration-justice/security-guard-training-certificate-completion/"
+  },
+  "38675": {
+   "sha256": "d1767ae4b82ffa77fcaeda1c7af8b7ea64ee15d1984067e71bbb7162710b742b",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/fashion-design/fashion-design-advanced-apparel-construction-certificate-completion/"
+  },
+  "38676": {
+   "sha256": "ed263c150f3cd84c404b581d1e741856507843908f2297ac9625971b3085ad33",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/fashion-design/fashion-design-industrial-sewing-factory-production-methods-certificate-completion/"
+  },
+  "38678": {
+   "sha256": "0a86c78cdfc6bb936756b9392907e559dfe8cd4fc3704a2db0146a1e15f80658",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/fashion-design/fashion-design-swimwear-construction-certificate-completion/"
+  },
+  "38679": {
+   "sha256": "aeea1966e51517e39e58a11a71df0666f796705259e03c8b5dd0b5e1654fa5b6",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/fashion-design/fashion-design-textile-surface-design-certificate-completion/"
+  },
+  "38861": {
+   "sha256": "49ed44f175c449f7fe673462078fdcae9d82315db36cf826264007e039f8330f",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/theatre-arts/show-business-commercials-voice-over-film-acting-certificate-achievement/"
+  },
+  "38996": {
+   "sha256": "0b9dd81a6121bab93f3908db85729b45658c4eb5f2bc91e958f28febf8670370",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/computer-technology/computer-information-competency-certificate-completion/"
+  },
+  "38997": {
+   "sha256": "c31738b4e8192bbe81cf612159b0aeb7331b84797d872be267d45cb982914c4d",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/counseling-student-development/social-competency-skills-certificate-completion/"
+  },
+  "38998": {
+   "sha256": "d63d340f208997e2fa880cedb5b13d4ac3a30b3cc93d6babeedf3eac054be0ae",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/counseling-student-development/adult-learning-skills-certificate-competency/"
+  },
+  "38999": {
+   "sha256": "549be9ac1347637fc154b8b647e96c4c5c6dfb0b27cc4e3aac46777f5aa210fc",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/counseling-student-development/transitioning-higher-learning-certificate-completion/"
+  },
+  "39127": {
+   "sha256": "701f048d96c2814743662ef600f33237a2598bb445763c7ea01e0f7dec46b6ff",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/nutrition-dietetics/certified-dietary-manager-cdm-board-exam-preparation-certificate-completion/"
+  },
+  "39377": {
+   "sha256": "ac2d4ab31aee04865504770ed68030d8455d97286d81275ac5b7964a9e77bca4",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/library-technician/foundations-academic-research-certificate-competency/"
+  },
+  "39454": {
+   "sha256": "111ad8b4ae04c2ffda038f2caa3525e378549bebef48e84f5de171faed63f5fc",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/art/jewelry-entrepreneurship-certificate-achievement/"
+  },
+  "39495": {
+   "sha256": "9caf07aac85a99e5ef7fed9134d32dcd5efddcb9c4aca11dc2beb65fa0414557",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/foundational-skills/foundational-skills-certificate-competency/"
+  },
+  "39497": {
+   "sha256": "d735c7df9a9673174fcc7b59aad7a4da2333622b8e6066c5a18bf7dd761b44fa",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/ged-hiset-preparation/ged-hiset-preparation-spanish-certificate-competency/"
+  },
+  "39498": {
+   "sha256": "0997a13940681c3c4ec69c8b3a7cbd253d35264f89253b7e9203ee172e926cb6",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/financial-literacy/financial-literacy-certificate-competency/"
+  },
+  "39499": {
+   "sha256": "62bc17fb96beaa965fc742c1c533d402f36d68f21a40675f6f682865e017a72b",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/teas-preparation/teas-preparation-certificate-competency/"
+  },
+  "39500": {
+   "sha256": "9e5834e2e532e57bc392a16e74e49a44d6d839c56ddff3b442f643917911c18a",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/ged-hiset-preparation/ged-hiset-preparation-certificate-competency/"
+  },
+  "39570": {
+   "sha256": "b4bad5f9fdd64e28c262bdb3b24bed842db06db70a3af2ad2d37014dc07e0e61",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/physical-sciences/physics-uctp/"
+  },
+  "39922": {
+   "sha256": "7e9c4ce4a2b36bcbdcbbeb78e58ff5ef313f3a43032136445a3a896f0381cd8b",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/business/economics-certificate-achievement/"
+  },
+  "39955": {
+   "sha256": "91afa251574a83b8ade7bf3d6f138e2fede0560071f41371a6e6a500138787d9",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/reading/adult-literacy-certificate-competency/"
+  },
+  "40028": {
+   "sha256": "0439a39f1c857d0a005d03f6b69080140bb9bdd94ef126e8a022e53aa952ef3d",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/art/applied-design-3d-certificate-achievement/"
+  },
+  "40029": {
+   "sha256": "d69e560dcb0cc4d6f121dbf4ded6f8f68b9be45acea0526e1b9196d4a61ae262",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/elementary-teacher-education/educational-aide2-certificate-achievement/"
+  },
+  "40031": {
+   "sha256": "19f874c728b44ddde1fc44f7c990632453d0557ae8028c92997418f5ff947d64",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/elementary-teacher-education/educational-aide1-certificate-achievement/"
+  },
+  "40218": {
+   "sha256": "0b6e5f8c298c550c1843340d1c89d2ebe7339ce5f5b85b6eb2565305e62703ca",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/social-justice-studies/social-justice-studies-aat/"
+  },
+  "40229": {
+   "sha256": "64bde660c209a43e18118d7cd6ab7cd42be7bbd093384b411aad77758fe498fb",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/global-studies/global-studies-aat/"
+  },
+  "40399": {
+   "sha256": "31c80b2729b612462bd858320402e017d7b6ec50bb104b51e700c5812817b6b7",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/art/sculptural-design-3d-certificate-achievement/"
+  },
+  "40401": {
+   "sha256": "056c543df0c67e0e8028fb552f1ab9bf906f26ff6ae0a7829177d416cae58264",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology/electrical-program-preparation-certificate-completion/"
+  },
+  "40402": {
+   "sha256": "e65c21e5af3e27b263de7f4b11b90f8ea12d038c3f3df81d7988a0c12c15e5de",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/welding-technology/basic-oxy-acetylene-welding-certificate-completion/"
+  },
+  "40403": {
+   "sha256": "b0b533b738c4d11734da3e5376aaaa51c9712205b67da7a4206f6d5facca0c7a",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/welding-technology/basic-gas-tungsten-arc-welding-certificate-completion/"
+  },
+  "40483": {
+   "sha256": "58a55df6f48c3be2e604c7e45ee3d6252f104c2d54161ce37a4266bd97ad3d13",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/welding-technology/basic-arc-welding-certificate-completion/"
+  },
+  "40500": {
+   "sha256": "5ed918b353df07334bd20d84eb12ab37c9f1edb03384ee12b0eb9d1bfa88b966",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/television-sports-broadcasting/television-sports-broadcasting-aa/"
+  },
+  "40660": {
+   "sha256": "c516685a84aa6e407f5225f6f90c20afb01e8e5461c6ac2d709b1b1c885aa49c",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/computer-security-networking/cyber-security-certificate-achievement/"
+  },
+  "40674": {
+   "sha256": "76bcfb78d8ee992cf1349d954a6adda72fd3a07a7c42b35b5bf6876a1f50dec5",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/computer-security-networking/information-technology-cybersecurity-certificate-achievement/"
+  },
+  "40727": {
+   "sha256": "c73e97929f54b04b0d6a617333ad2ee38a99f848bfc555c8fa615b3efa9667cd",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/television-sports-broadcasting/television-sports-broadcasting-certificate-achievement/"
+  },
+  "40756": {
+   "sha256": "a2794350a6640a2a1b794db69d4fef45a96fdeca4a06e89ff3d46c43be12ff80",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/hospitality-management/hospitality-management-ast/"
+  },
+  "40807": {
+   "sha256": "d8ecaa7c4c56d1b48a88853541070194ed0e2880b0656cbca9e45e1057411f6f",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/computer-security-networking/information-technology-cybersecurity-as/"
+  },
+  "40915": {
+   "sha256": "cdc3bbd1bc850349a5bd19f94c8dc19c4282fd32a91a7b5e6c6b0213d0ed5a1b",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/fashion-design/fashion-design-as/"
+  },
+  "40982": {
+   "sha256": "c2ce3064fd637fdf65fc7b95e834fbf40188589bcb1e81ef5f9d396e50278dbd",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/architectural-design/building-information-modeling-certificate-achievement/"
+  },
+  "40983": {
+   "sha256": "e13479b6f4926ae883da26e92617925f8f01fb418940e9cabac873869bb2c4d9",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/kinesiology/personal-trainer-certificate-achievement/"
+  },
+  "40984": {
+   "sha256": "8a760d38af74e4e7c02a81716de4720ad68b22f927b2c4d248a5b62073a361ab",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/nutrition-dietetics/nutrition-assistant-as/"
+  },
+  "41028": {
+   "sha256": "62dc1c8d38a9faa45d56f05a6a7320dced510d0fda819e24fb54b8b57a14dbd0",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/fashion-merchandising/fashion-merchandising-as/"
+  },
+  "41195": {
+   "sha256": "b73f59336cc0acf8cb7b7e93dd34d2196dfcc48a0babdbc19cb9ebcaef2885c8",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/business-information-worker/telecommuting-fundamentals-certificate-completion/"
+  },
+  "41220": {
+   "sha256": "4bf2f359a888f37c3d54d1427b3dc62813ff650477df61be125a78b8a1b1811b",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/computer-security-networking/cloud-computing-as/"
+  },
+  "41552": {
+   "sha256": "9c973a334a54d4231ec1cbafcc7a8be4e7feb1f90cdd804786104ba982137030",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/business-information-worker/microsoft-essentials-certificate-achievement/"
+  },
+  "41553": {
+   "sha256": "0d2f58dd4afd24594d4bc94689b4482043d0c1fc88bb730e4760a52fb9b6d6a7",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/computer-security-networking/computer-hardware-technician-certificate-achievement/"
+  },
+  "41567": {
+   "sha256": "8c04fa025f7fe83175b1db8f758a803a7d0284c2acef2bd587a5044f95c1f85d",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/business-information-worker/telecommuting-fundamentals-certificate-achievement/"
+  },
+  "41649": {
+   "sha256": "85e36983f9f2266bf4a408f2b1c75dc4cf093258de5c1443bf17036611d4ca8f",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/business-information-worker/digital-social-media-certificate-achievement/"
+  },
+  "41799": {
+   "sha256": "74e87c300ee6e01fef16619f786402ea3dfd75b4df6342c15e6a7038922aff11",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/computer-security-networking/microsoft-windows-networking-technician-certificate-achievement/"
+  },
+  "41818": {
+   "sha256": "abd393b353e7f1f943541c187c92c7a6b17ee1c0d6da632fbbd974f3aba9ee17",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/computer-security-networking/unix-network-administrator-certificate-achievement/"
+  },
+  "41830": {
+   "sha256": "cbfc2945b9015031d204b2574abb209b38349f20ab8251de8649cd6d9653be60",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/business/business-administration-2.0-ast/"
+  },
+  "41835": {
+   "sha256": "9e498260e86d660fd81d9be40b1b0f02a772f8fa50f7377b2baac3f17206a137",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/design-management/design-management-as/"
+  },
+  "41877": {
+   "sha256": "230229e14bc46d18d8acb2e7b6c0b05e0fec11fe2ab6197144c0ece7d57e40c4",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/business/dre-exam-preparation-certificate-completion/"
+  },
+  "41878": {
+   "sha256": "deab59df3d2cf126693cf3c9c43b336a38fca6ccd0c623c74345927d12f9fbe1",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/architectural-design/are-exam-prep-certificate-completion/"
+  },
+  "41879": {
+   "sha256": "1f6d02f9bc75ec0829791f491422458efed0b043ba14bbf26bcbe70ebd9e7738",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/welding-technology/basic-semi-automatic-welding-certificate-completion/"
+  },
+  "41880": {
+   "sha256": "1294d3044314e66691cc6d68be9d1f3db82a0339bd1239dfc0e7bb533b5e88fc",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology/ipc-620-wire-harness-assembly-inspection-certificate-completion/"
+  },
+  "41881": {
+   "sha256": "3dfd67d7360a01fa74b419b9cc6d98fc52d8551b6eb01ab1c5b765f58785252f",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/computer-technology/cryptocurrency-fundamentals-certificate-completion/"
+  },
+  "41882": {
+   "sha256": "9cb014dd36b9bcd6edc1fe7413160b7366ab9ddbd4f0c667a043436e356cef97",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/child-development-early-childhood-education/parent-educator-certificate-completion/"
+  },
+  "41883": {
+   "sha256": "ec7031aa9a619789aaf3d6b9a6cde6b059602e7c7b7d4260077466d1a53dcb6d",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/welding-technology/exploring-welding-metal-fabrication-certificate-completion/"
+  },
+  "41900": {
+   "sha256": "23b47063a55b89ece42f930b00c64483416bd4f0fe4f26499cb6d00122a721c3",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/web-development/php-web-programmer-certificate-achievement/"
+  },
+  "41901": {
+   "sha256": "cf2db1e4e5450bb6aaee808ec30a946bd46792a19c131e77753108327ca2ed78",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/web-development/front-end-web-developer-certificate-achievement/"
+  },
+  "42047": {
+   "sha256": "53672f451d8a48fd9671333a1beecc4607bb2548bcc3808e6fdde499e090471f",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/physical-sciences/physics-uctp/"
+  },
+  "42150": {
+   "sha256": "1a7a5f8607807f7aebc2e872c3bd1e0fdbba8d6dd857294e73967f3f7333b876",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/child-development-early-childhood-education/special-education-paraprofessional-certificate-achievement/"
+  },
+  "42151": {
+   "sha256": "d649103c1739a0b360ed90d4f5a47176fd3535cf0d3ac9078a936ff7ae70fa0c",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/welding-technology/semi-automatic-welding-certificate-achievement/"
+  },
+  "42156": {
+   "sha256": "d2c827554595ef4602fc57dbd71f9c5c8b603f3912032bf4e931bf1b0b9e1c1e",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/music/commercial-music-certificate-achievement/"
+  },
+  "42161": {
+   "sha256": "b7af351075e88498f900a669fdf923c71872c96f39c66d3207cf02884b1283ac",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/interior-design/interior-design-as/"
+  },
+  "42166": {
+   "sha256": "01754be88d255bad5e25518f0b65368a6e0cffb1f874d1e3a65c1a23502cd0ae",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/baking-pastry-arts/advanced-baking-pastry-arts-certificate-achievement/"
+  },
+  "42190": {
+   "sha256": "1bc52f6eb73fe4f14fb94ec8c0a9735ce9b60a3c101dbdf79cd45196d490e429",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/library-technician/library-technician-school-youth-services-certificate-completion/"
+  },
+  "42304": {
+   "sha256": "163cc673af5ad6eee972479c85ed4112ee6bf7ea758f071d5876302b891fa001",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/automotive-technology/light-duty-diesel-generator-engine-maintenance-certificate-completion/"
+  },
+  "42324": {
+   "sha256": "82349fd86a845d0ee35f44b70c0d11e4ebbf44e2f35f185456d9d0cc492a0593",
+   "url": "https://lbcc-public.courseleaf.com//noncredit/programs-of-study/library-technician/foundations-academic-research-certificate-competency/"
+  },
+  "42401": {
+   "sha256": "7d7606db90a5c2ffde944de9ca2c1bae8161115f058f1b32e691d2b569c50053",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/administration-justice/criminal-forensics-certificate-achievement/"
+  },
+  "42500": {
+   "sha256": "e8fd54d765cf6d1cc1ebcda2ac10964d61225037efb40a3615d62c7633051c07",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/digital-media-arts/digital-media-comics-animation-certificate-achievement/"
+  },
+  "42501": {
+   "sha256": "00c1a8dea17e5bdace3192a4792deec9c4a2eb4602acee204d4632b247d3d598",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/digital-media-arts/digital-media-graphic-design-certificate-achievement/"
+  },
+  "42825": {
+   "sha256": "d980d9834c3de86a45f62afab7f7abc25975f9d30fa3b27b893010926366dac9",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/world-languages/spanish-medical-professionals-certificate-achievement/"
+  },
+  "42961": {
+   "sha256": "b1afe6681214dc39c86dc11fa9cae17322b9b8a9c892f8330ba9435506fa709b",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/architectural-design/design-basics-certificate-achievement/"
+  },
+  "42968": {
+   "sha256": "b6349d3e6d00fbb49ddb16d354dff52c2c9e81932ba000c09db915b6afe16c9b",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/welding-technology/introduction-gas-tungsten-arc-welding-gtaw-certificate-achievement/"
+  },
+  "42969": {
+   "sha256": "ed4ff5585a498eedbd2c9646517ae9cfa43be8e565c640a743a39159a0f89c63",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/welding-technology/introduction-shielded-metal-arc-welding-smaw-certificate-achievement/"
+  },
+  "42970": {
+   "sha256": "a0d5dd0bf9e8168793cb3e7b9df1c5f5911e0873f39ac834f065247c30a4d575",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/administrative-assistant-customer-support/administrative-assistant-customer-relations-specialist-certificate-achievement/"
+  },
+  "42995": {
+   "sha256": "5b7bc0b2c72092d586842be0236c627846d63b61114d83eace32c6cd49bb13c9",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/kinesiology/yoga-teacher-training-certificate-achievement/"
+  },
+  "43008": {
+   "sha256": "ced13fee90bd1d38fc5f270faa36f61a4da45c5514b2752243880c97b556fdcf",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/administrative-assistant-customer-support/administrative-assistant-customer-support-certificate-achievement/"
+  },
+  "43009": {
+   "sha256": "e77545514b95c51f2980e5ada5547cd162c9f1b8069f7c083d7e38b0c95d801a",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/administrative-assistant-office-support/administrative-assistant-office-support-certificate-achievement/"
+  },
+  "43021": {
+   "sha256": "29f7adaa49b68bb737caea28513ef3a45692236c5ac00b642a9a123c0872c4a1",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/registered-nursing/registered-nursing-as/"
+  },
+  "43065": {
+   "sha256": "18c8e104564707e46ffdaaa99e9f6b4a2728c9b5dcc1174a44b2a17ac6c73238",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/administrative-assistant-human-resources-support/administrative-assistant-human-resources-support-certificate-achievement/"
+  },
+  "43070": {
+   "sha256": "d5b584581055d14fb7d9a74f3238edae9c617f785966e8d0d480ecb660be471a",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/digital-media-arts/photography-aa/"
+  },
+  "43106": {
+   "sha256": "08fe1e45ad0e821e20354121510efe148327319db71c76d36270ce81a7176b2a",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/communication-studies/communication-studies-2.0-aat/"
+  },
+  "43249": {
+   "sha256": "2e188c6e6e620f2ddadab46883a372fe2acaca8aeddd8988de8861128edf98d1",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/architectural-design/sketchup-essentials-certificate-completion/"
+  },
+  "43250": {
+   "sha256": "d28df2fc45c628ecdefea08318cf89cdd6df97b2ba3e31786ceb85fec751d613",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/architectural-design/revit-essentials-certificate-completion/"
+  },
+  "43251": {
+   "sha256": "4683b43ecd09e570e540c0cd0a05da4c0c8932569f8def77cd62408047cc6b2f",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/architectural-design/adobe-designers-certificate-completion/"
+  },
+  "43252": {
+   "sha256": "2c3948946db3d97588ddda0d8ce38a2d7f1f35cf2035fe5a825d8fc19795dc07",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/architectural-design/autocad-essentials-certificate-completion/"
+  },
+  "43285": {
+   "sha256": "20ba01132e63b686cfedbde8296b55da69581f3da0c3299b9d9bd4aa61412131",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/elementary-teacher-education/educator-workforce-preparation-certificate-competency/"
+  },
+  "43286": {
+   "sha256": "98e4027acad1a4eeef16c077eabd2c03fae5cd09b0ec9182d7958593eae12d66",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology/fcc-amateur-radio-technician-preparation-certificate-completion/"
+  },
+  "43287": {
+   "sha256": "d3cf9fad765d6bef3db966f7bbc8a2597c012f31894d3ab39655861a5b94bf94",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/architectural-design/design-introduction-certificate-completion/"
+  },
+  "43288": {
+   "sha256": "fbffca532933367e18d156d85ae12b39bedf7d0721745bf2625e3eb43ad8b732",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology/robotics-exploration-certificate-completion/"
+  },
+  "43289": {
+   "sha256": "f544982aaf1f84eaede92cbb8c10c30e975a2eabab9bf8fc5022f77a8830d319",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology/power-generation-technician-electrical-certificate-completion/"
+  },
+  "43290": {
+   "sha256": "ab3cd7bd9f0bfda58f5359958963c13ae0cfb435a964a43fdaccaaa658d5bbf1",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/architectural-design/designing-rhinoceros-certificate-completion/"
+  },
+  "43291": {
+   "sha256": "ab1340222281a34af3675472bbbcf711355a91e6f0557b5cb4eb04b2307a4f24",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/industrial-design/solidworks-essentials-certificate-completion/"
+  },
+  "43303": {
+   "sha256": "fe815d91d811982c5129d9ba30cc82fbe7f37944da12363a0a4788990acfdae6",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/administrative-assistant-customer-support/administrative-assistant-customer-support-as/"
+  },
+  "43304": {
+   "sha256": "5848b8a7b9c258e3ba9ebf354908858fd7692ae882dd3f0e69296db89bea0747",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/administrative-assistant-office-support/administrative-assistant-office-support-as/"
+  },
+  "43305": {
+   "sha256": "94bab03991195ed5081b927357ba33510bdf268707cc0384cb08b342d3ee7d05",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/administrative-assistant-virtual-support/administrative-assistant-virtual-support-as/"
+  },
+  "43331": {
+   "sha256": "7b2a5e9f9cb2ed315c7cc596dbdbeb31b9662ebe7c8a2f6ca46c2c40f85f37ae",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/construction-technology/construction-management-fundamentals-certificate-completion/"
+  },
+  "43332": {
+   "sha256": "2802c0037acd643738067f68b6d6e0ee8a9f843ef5e27cae8541cb3a0896fd07",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/administrative-assistant-office-technologies/networking-fundamentals/"
+  },
+  "43363": {
+   "sha256": "db573bc7ccce2f9a4df9dac72c121caf45881dc760472586c6538d7a61a00338",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/social-work/family-violence-specialist-certificate-achievement/"
+  },
+  "43371": {
+   "sha256": "358274cc26128887e551bb98f446f5d7917a493a76f2369fc70d9e3f13717e4f",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/administrative-assistant-virtual-support/administrative-assistant-virtual-support-certificate-achievement/"
+  },
+  "43372": {
+   "sha256": "aab6641f6da057b7cd0954f485c317687c36a6780da141e3fbdf95790d086c62",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/administrative-assistant-human-resources-support/administrative-assistant-human-resources-support-as/"
+  },
+  "43384": {
+   "sha256": "7f7a72c0ec879c2065121a2808160e4fcede2bac98508fd048e733900b476e28",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/interior-design/interior-design-certificate-achievement/"
+  },
+  "43407": {
+   "sha256": "61c9058f2a6b94272cab81e3c3d9a0742e562d0acf0e5d251f27d6e8a665f96f",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/social-work/aides-assistants-caregivers-certificate-achievement/"
+  },
+  "43408": {
+   "sha256": "5ef143b7bbae95737ac2821d7ff66a34636c1ee218db66a163924f36845aaecb",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/administrative-assistant-office-technologies/microsoft-access-windows/"
+  },
+  "43409": {
+   "sha256": "ca31798b836a9190f17005f595d1a90cb26b00adc007f5a56b6193eb454a83c0",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/administrative-assistant-office-technologies/microsoft-excel/"
+  },
+  "43410": {
+   "sha256": "d459048cd80b2475b5b0dad46c12ed310b731337c22ca6b6eb33bad71ed425b7",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/administrative-assistant-office-technologies/microsoft-office/"
+  },
+  "43415": {
+   "sha256": "01c5aeb0479ecba5316d8243e5d84718043740c54bd6cd2ebdddf5e254490097",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/administrative-assistant-office-technologies/microsoft-outlook/"
+  },
+  "43416": {
+   "sha256": "d0111638a56066cb4c8b093ddc48a305509bc215b4bc4661c8271a311fa7a967",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/administrative-assistant-office-technologies/microsoft-power-point/"
+  },
+  "43417": {
+   "sha256": "16bb9286fba3bc993945460062ba0228dca31b0bb0a5b9a9f2b16c359e77a30a",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/administrative-assistant-office-technologies/microsoft-word-windows/"
+  },
+  "43418": {
+   "sha256": "cded696c87097cbf327cf389e966e4cd22865d778c7b827688349e0a08c21468",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/administrative-assistant-office-technologies/introduction-computers/"
+  },
+  "43438": {
+   "sha256": "b1b70e15f1774948497c2fe5377e81ed26c0cddc3cfb687d7b84e697cbee99d5",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/industrial-design/industrial-design-as/"
+  },
+  "43482": {
+   "sha256": "2f07934ad0ce258fb3fd30f8a1d30d497e995156b29b4320c0a5c2ac8bd9d2ff",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/engineering-technology/engineering-technology-advanced-certificate-achievement/"
+  },
+  "43662": {
+   "sha256": "feed82aada2b6ab85659e04c0339c0d165aa0dac0c0776737140a476018342c7",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/metal-fabrication-technology/metal-fabrication-technology-certificate-completion/"
+  },
+  "43689": {
+   "sha256": "faf21521ff0522c2d39f216787fcb28754df8342a9a59ea86ceacb5dcbf0ad58",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/data-analytics/data-analytics-certificate-achievement/"
+  },
+  "43800": {
+   "sha256": "fef9d2e2c4c5da585024158fd499e4f5bd1980b47f90300cf3922341871fd5bb",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/ethnic-studies/ethnic-studies-aa/"
+  },
+  "43801": {
+   "sha256": "5c3bfba34456bf9c996d5dfd18e124314f992f93e6a0c7f2c4c041f5d264afd7",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/anthropology/archaeology-field-technician-certificate-achievement/"
+  },
+  "43802": {
+   "sha256": "ff5c654c4b6d230f9192417fb7f1db6e3d862ee762997f508bbcd1e23479cb21",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/trauma-studies/"
+  },
+  "43868": {
+   "sha256": "cc45157e064964861116fab8a8ebfc6686d37a575328ea37c5edaf0256fe373b",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/architectural-design/design-build-certificate-completion/"
+  },
+  "43869": {
+   "sha256": "295a8b26a9f3563ed615d6bfbd08bcba28b89c7a26e9bfd1a62800787c10150b",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/fashion-design/digital-fashion-design-certificate-completion/"
+  },
+  "43875": {
+   "sha256": "60c1a61fc8224841f0706425756091ee12b13c40e4cb692e3f9eb2b25797ac41",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/social-work/skills-professional-helpers-certificate-completion/"
+  },
+  "43895": {
+   "sha256": "82ee2463f270132107c5495afcad504edaffaaf215cd439026deef6f5c048290",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/library-technician/library-technician-basic-digitization-certificate-completion/"
+  },
+  "43941": {
+   "sha256": "f546c50a577d6721684c4502e7f104196413a395a89ab7bc63ed52a86336de72",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/administrative-assistant-human-resources-support/human-resources-essential-certificate-achievement/"
+  },
+  "43942": {
+   "sha256": "f0477b057b59a404f9c95882b799c22d84187d4638e1c735e2f5a9b17c6b5c52",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/business/human-resources-management-certificate-achievement/"
+  },
+  "43943": {
+   "sha256": "2145e342b96dd1a3ebdf9750ede39ff248df83679be08ce6235ad04a4ad978fb",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/urban-planning/urban-planning-as/"
+  },
+  "44166": {
+   "sha256": "9d6fe393b620ec4c6ff67eb956729e1d02900c21793e0d5193a74cd55ca22150",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/data-analytics/data-analytics-as/"
+  },
+  "44315": {
+   "sha256": "80a47a46e356b177336a1b1d1a1e653e659a021fb743ea3a0d64709d3bfbdf09",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/communication-studies/communication-studies-certificate-achievement/"
+  },
+  "44316": {
+   "sha256": "d9cff3bd389e41b2ba2c17b2f7630c106dc2bdfc9d791cbb990ce3eab0a3c5bb",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/world-languages/french-aa/"
+  },
+  "44317": {
+   "sha256": "8335e81154941fca27fba518867e47f73bd5562242dda073e27d9ea2bff09e97",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/sociology/cultural-diversity-awareness-certificate-achievement/"
+  },
+  "44318": {
+   "sha256": "6643f7f86d22f0154a6873f77ec083f7fe92bd3e51f9c702cb2a01ed9ebd5c8b",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/public-health-science/health-education-promotion-certificate-achievement/"
+  },
+  "44324": {
+   "sha256": "3932f0bedd87b32baf52c5c6655ff75fc091d34a262c1e23c190814936949be8",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/mathematics/vocational-nursing-program-preparation-certificate-competency/"
+  },
+  "44330": {
+   "sha256": "e55cf36ccd19a65d54b34fa390da483309056adc94fa150d83cc307d1cc411ce",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/nutrition-dietetics/breastfeeding-nutrition-certificate-completion/"
+  },
+  "44435": {
+   "sha256": "3f92b33adee887b4290b7b7f0ae67041deb79221b4ed629709316cb974cf6d96",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/public-health-science/community-health-worker-certificate-achievement/"
+  },
+  "44550": {
+   "sha256": "7441561dda1b2edbb0c54189a51bb973ecea2be683e6ab0c85ac8cd42c502b66",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/baking-pastry-arts/basic-baking-skills-certificate-completion/"
+  },
+  "44747": {
+   "sha256": "3d97b55aab10626dbae5efc855500f7c7b87d98f5ddcd628944cd25315ff4ee8",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/social-work/social-work-and-human-services-aat/"
+  },
+  "44752": {
+   "sha256": "cc6183b6fbaf9b99ea319e30f9d5324f126e760427408187d013456d0ac14ace",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/dance/dance-certificate-achievement/"
+  },
+  "44848": {
+   "sha256": "834849572efd5f8fcf750ce733d3dc12e34adbfa1af6da05c590c1a99c51c1ad",
+   "url": "https://lbcc-public.courseleaf.com//academic-requirements/general-education-transfer-degree-certificate-requirements/general-education-plans/plan-c/"
+  },
+  "45575": {
+   "sha256": "986063dbba81698ac081c5decff2e97ce8a4d1e87858aeba5bcd0e43a00985cd",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/culinary-arts/catering-mobile-food-operations-certificate-completion/"
+  },
+  "45840": {
+   "sha256": "fbd2d6c7c53d9a1149fca2c3262c288dff2dd493387a38af3b3452a5fefa546a",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/nutrition-dietetics/nutrition-wellness-healthy-cooking-certificate-achievement/"
+  },
+  "45848": {
+   "sha256": "59b2688c2828f7e668d506642f46119cae17deefae2e83abe0d6742f3bd3d52a",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/nutrition-dietetics/child-nutrition-management-certificate-achievement/"
+  },
+  "45849": {
+   "sha256": "f2a1c275487f7468ee9164a386100c25fffb7e273e97c6949f387038b94c9130",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/nutrition-dietetics/nutrition-technology-certificate-achievement/"
+  },
+  "45850": {
+   "sha256": "f63c92bb4fbd840f96ced312170c0bda642b31b7876ce4d4bf09b418b938958d",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/nutrition-dietetics/nutrition-fitness-eduction-certificate-achievement/"
+  },
+  "45851": {
+   "sha256": "0fc7a71eea0e5d0f721505c95e8e79856fbe9c595312c0dea5d73b3dbdbfa07f",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/nutrition-dietetics/nutrition-wellness-healthy-aging-certificate-achievement/"
+  },
+  "45899": {
+   "sha256": "f665efab85888202a29648da04cd322883e1188e38a469c93267e1cf806ec76b",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/kinesiology/athletic-coaching-certificate-achievement/"
+  },
+  "45949": {
+   "sha256": "413ffda523f0ebdbd26c25b6efb0a8127d4407979124164bbc5773a8c4ed23b5",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/artificial-intelligence/ai-literacy-certificate-completion/"
+  },
+  "46002": {
+   "sha256": "d962b69f940577892ea9d7dd8eb0ca5b936988db428f4ce994744e57df49dfe8",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/physical-sciences/sustainability-certificate-achievement/"
+  },
+  "46039": {
+   "sha256": "032593b21d8cde155cedb53cf64492de267c305b59782fd509632d6e6dca1b1e",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/architectural-design/sustainable-design-build-certificate-completion/"
+  },
+  "46203": {
+   "sha256": "db8ff47568c40f03654bdc51b39f507dad456b64c10464a4aa55406ceb0e990b",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/construction-technology/adu-remodeling-certificate-achievement/"
+  },
+  "46204": {
+   "sha256": "513e90f371143f391a1ba5c5d425cc175947cf85398631c3ef8ce4211ab38ea3",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/construction-technology/carpentry-certificate-achievement/"
+  },
+  "46205": {
+   "sha256": "61ba4863993371e541866200ec04e8f6cced4a76d2bbfbc5544659ce91d6136f",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/construction-technology/construction-inspection-certificate-achievement/"
+  },
+  "46206": {
+   "sha256": "03e04e8aef2d57d76c868452aa6000dfb23a959ac3a44068dba3858439ecbba6",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/construction-technology/construction-inspection-as/"
+  },
+  "46207": {
+   "sha256": "dc44ed7f6673e782f1a1a1bbdbe68523c6a484fad22724a8a79ec4414a771c91",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/construction-technology/construction-management-as/"
+  },
+  "46208": {
+   "sha256": "d9a9687f3ed2c39174d5bae69ac82c225787d172e05b27cbc665c26f0e6e8365",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/construction-technology/construction-management-certificate-achievement/"
+  },
+  "46279": {
+   "sha256": "c04bb9e71046a090c981f270956f078839286396321e620d2d20ccf5a28f1e43",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/artificial-intelligence/artificial-intelligence-digital-transformation-as/"
+  },
+  "46290": {
+   "sha256": "ff5c654c4b6d230f9192417fb7f1db6e3d862ee762997f508bbcd1e23479cb21",
+   "url": "https://lbcc-public.courseleaf.com//degrees-certificates/trauma-studies/"
+  }
+ },
+ "run": "48010551569"
+}
