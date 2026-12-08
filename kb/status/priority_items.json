@@ -1,7 +1,7 @@
 {
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, jobActs) over the committed files, on main after each merge. items is the list in the page's order; card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2026-12-08T00:58:03Z",
- "head": "461518a018ec9634657395df80f6b4ed1c55d7c0",
+ "generated_at": "2026-12-08T01:51:17Z",
+ "head": "8b68743d1ca2f2b111bbc2c25f601e22d759d6d1",
  "items": [
   {
    "id": "stuck",
@@ -865,8 +865,8 @@
      "label": "Local titles reviewed and filed",
      "metric": "titles_filed",
      "n": 3306,
-     "of": 6357,
-     "value": "3306 of 6357 local titles",
+     "of": 6360,
+     "value": "3306 of 6360 local titles",
      "met": false
     },
     {
