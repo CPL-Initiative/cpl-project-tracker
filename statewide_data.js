@@ -251049,6 +251049,118 @@ window.CPL_STATEWIDE = {
       "rec_units_total": 59.5
     },
     {
+      "exhibit_id": "MAPCXS-B2CB-1-001",
+      "exhibit_ids": [
+        "MAPCXS-B2CB-1-001"
+      ],
+      "title": "BAKE 241 Credit By Exam",
+      "unified_title": "BAKE 241 Credit By Exam",
+      "is_classified": false,
+      "issuing_agency": "",
+      "training_agency": "",
+      "confidence_title": 0.0,
+      "confidence_issuer": 0.0,
+      "quality_flag": "",
+      "raw_titles": [
+        "BAKE 241 Credit By Exam"
+      ],
+      "cpl_type": "Credit By Exam",
+      "discipline": "Family and Consumer Sciences",
+      "sector": "Retail, Hospitality & Tourism",
+      "cip_sector": "19",
+      "top_codes": [
+        "108"
+      ],
+      "collaborative_type": "Local",
+      "adopters": 1,
+      "adopter_names": [
+        "Long Beach City College"
+      ],
+      "potential": 50,
+      "potential_names": [
+        "American River College",
+        "Bakersfield College",
+        "Cabrillo College",
+        "Cerritos College",
+        "Chaffey College",
+        "City College of San Francisco",
+        "Coastline Community College",
+        "College of the Canyons",
+        "College of the Desert",
+        "College of the Sequoias",
+        "College of the Siskiyous",
+        "Columbia College",
+        "Contra Costa College",
+        "Copper Mountain College",
+        "Cuesta College",
+        "Cypress College",
+        "Diablo Valley College",
+        "Fresno City College",
+        "Gavilan College",
+        "Glendale Community College",
+        "Grossmont College",
+        "Lake Tahoe Community College",
+        "Laney College",
+        "Lemoore College",
+        "Los Angeles Harbor College",
+        "Los Angeles Mission College",
+        "Los Angeles Trade Technical College",
+        "Mendocino College",
+        "Merced College",
+        "Mission College",
+        "Monterey Peninsula College",
+        "Mt. San Antonio College",
+        "Mt. San Jacinto College",
+        "Napa Valley College",
+        "Orange Coast College",
+        "Pasadena City College",
+        "Porterville College",
+        "Riverside City College",
+        "Saddleback College",
+        "San Bernardino Valley College",
+        "San Diego College of Continuing Education",
+        "San Diego Mesa College",
+        "San Joaquin Delta College",
+        "Santa Ana College",
+        "Santa Barbara City College",
+        "Santa Rosa Junior College",
+        "Santiago Canyon College",
+        "Shasta College",
+        "Southwestern College",
+        "Woodland Community College"
+      ],
+      "total_addressable": 51,
+      "credit_recs": [
+        {
+          "course": "BAKE 241",
+          "credit": "4 hours in Baking Skills and Principles"
+        }
+      ],
+      "authoritative_recs": [],
+      "exhibit_records": [
+        {
+          "id": "MAPCXS-B2CB-1-001",
+          "title": "BAKE 241 Credit By Exam",
+          "units": 4.0,
+          "lines": 1
+        }
+      ],
+      "adopter_units": {
+        "Long Beach City College": 4.0
+      },
+      "adopter_lines": {
+        "Long Beach City College": 1
+      },
+      "adopter_rec_idx": {
+        "Long Beach City College": [
+          0
+        ]
+      },
+      "peer_units_median": 4.0,
+      "peer_units_max": 4.0,
+      "rec_units_total": 4.0
+    },
+    {
       "exhibit_id": "MAPICA-CO2C2-1-001|MAPICI-CFCO1-1-001|MAPICI-CO2G-1-001",
       "exhibit_ids": [
         "MAPICA-CO2C2-1-001",
@@ -294845,6 +294957,297 @@ window.CPL_STATEWIDE = {
       "peer_units_median": 1.0,
       "peer_units_max": 1.0,
       "rec_units_total": 1.0
+    },
+    {
+      "exhibit_id": "MAPCXS-RCF-1-001",
+      "exhibit_ids": [
+        "MAPCXS-RCF-1-001"
+      ],
+      "title": "Residential Construction Framing",
+      "unified_title": "Residential Construction Framing",
+      "is_classified": false,
+      "issuing_agency": "",
+      "training_agency": "",
+      "confidence_title": 0.0,
+      "confidence_issuer": 0.0,
+      "quality_flag": "",
+      "raw_titles": [
+        "Residential Construction Framing"
+      ],
+      "cpl_type": "Credit By Exam",
+      "discipline": "Engineering and Industrial Technologies",
+      "sector": "Energy, Construction & Utilities",
+      "cip_sector": "46",
+      "top_codes": [
+        "60"
+      ],
+      "collaborative_type": "Local",
+      "adopters": 1,
+      "adopter_names": [
+        "San Jose City College"
+      ],
+      "potential": 35,
+      "potential_names": [
+        "American River College",
+        "Bakersfield College",
+        "Butte College",
+        "City College of San Francisco",
+        "College of the Canyons",
+        "College of the Sequoias",
+        "Copper Mountain College",
+        "Cosumnes River College",
+        "Cuesta College",
+        "Diablo Valley College",
+        "El Camino College",
+        "Fresno City College",
+        "Fullerton College",
+        "Imperial Valley College",
+        "Laney College",
+        "Las Positas College",
+        "Long Beach City College",
+        "Los Angeles Mission College",
+        "Los Angeles Southwest College",
+        "Los Angeles Trade Technical College",
+        "Los Medanos College",
+        "Mendocino College",
+        "Mt. San Antonio College",
+        "Mt. San Jacinto College",
+        "Orange Coast College",
+        "Palo Verde College",
+        "Pasadena City College",
+        "Santa Ana College",
+        "Santa Barbara City College",
+        "Santa Rosa Junior College",
+        "Santiago Canyon College",
+        "Sierra College",
+        "Southwestern College",
+        "Victor Valley College",
+        "West Los Angeles College"
+      ],
+      "total_addressable": 36,
+      "credit_recs": [
+        {
+          "course": "Construction (CNSTR) 101B",
+          "credit": "3 hours in Residential Construction Framing"
+        }
+      ],
+      "authoritative_recs": [],
+      "exhibit_records": [
+        {
+          "id": "MAPCXS-RCF-1-001",
+          "title": "Residential Construction Framing",
+          "units": 3.0,
+          "lines": 1
+        }
+      ],
+      "adopter_units": {
+        "San Jose City College": 3.0
+      },
+      "adopter_lines": {
+        "San Jose City College": 1
+      },
+      "adopter_rec_idx": {
+        "San Jose City College": [
+          0
+        ]
+      },
+      "peer_units_median": 3.0,
+      "peer_units_max": 3.0,
+      "rec_units_total": 3.0
+    },
+    {
+      "exhibit_id": "MAPCXS-CC1-1-001",
+      "exhibit_ids": [
+        "MAPCXS-CC1-1-001"
+      ],
+      "title": "Concrete Construction",
+      "unified_title": "Concrete Construction",
+      "is_classified": false,
+      "issuing_agency": "",
+      "training_agency": "",
+      "confidence_title": 0.0,
+      "confidence_issuer": 0.0,
+      "quality_flag": "",
+      "raw_titles": [
+        "Concrete Construction"
+      ],
+      "cpl_type": "Credit By Exam",
+      "discipline": "Engineering and Industrial Technologies",
+      "sector": "Energy, Construction & Utilities",
+      "cip_sector": "46",
+      "top_codes": [
+        "60"
+      ],
+      "collaborative_type": "Local",
+      "adopters": 1,
+      "adopter_names": [
+        "San Jose City College"
+      ],
+      "potential": 35,
+      "potential_names": [
+        "American River College",
+        "Bakersfield College",
+        "Butte College",
+        "City College of San Francisco",
+        "College of the Canyons",
+        "College of the Sequoias",
+        "Copper Mountain College",
+        "Cosumnes River College",
+        "Cuesta College",
+        "Diablo Valley College",
+        "El Camino College",
+        "Fresno City College",
+        "Fullerton College",
+        "Imperial Valley College",
+        "Laney College",
+        "Las Positas College",
+        "Long Beach City College",
+        "Los Angeles Mission College",
+        "Los Angeles Southwest College",
+        "Los Angeles Trade Technical College",
+        "Los Medanos College",
+        "Mendocino College",
+        "Mt. San Antonio College",
+        "Mt. San Jacinto College",
+        "Orange Coast College",
+        "Palo Verde College",
+        "Pasadena City College",
+        "Santa Ana College",
+        "Santa Barbara City College",
+        "Santa Rosa Junior College",
+        "Santiago Canyon College",
+        "Sierra College",
+        "Southwestern College",
+        "Victor Valley College",
+        "West Los Angeles College"
+      ],
+      "total_addressable": 36,
+      "credit_recs": [
+        {
+          "course": "Construction (CNSTR) 105",
+          "credit": "3 hours in Concrete Construction"
+        }
+      ],
+      "authoritative_recs": [],
+      "exhibit_records": [
+        {
+          "id": "MAPCXS-CC1-1-001",
+          "title": "Concrete Construction",
+          "units": 3.0,
+          "lines": 1
+        }
+      ],
+      "adopter_units": {
+        "San Jose City College": 3.0
+      },
+      "adopter_lines": {
+        "San Jose City College": 1
+      },
+      "adopter_rec_idx": {
+        "San Jose City College": [
+          0
+        ]
+      },
+      "peer_units_median": 3.0,
+      "peer_units_max": 3.0,
+      "rec_units_total": 3.0
+    },
+    {
+      "exhibit_id": "MAPCXS-PMFC-1-001",
+      "exhibit_ids": [
+        "MAPCXS-PMFC-1-001"
+      ],
+      "title": "Project Management for Construction",
+      "unified_title": "Project Management for Construction",
+      "is_classified": false,
+      "issuing_agency": "",
+      "training_agency": "",
+      "confidence_title": 0.0,
+      "confidence_issuer": 0.0,
+      "quality_flag": "",
+      "raw_titles": [
+        "Project Management for Construction"
+      ],
+      "cpl_type": "Credit By Exam",
+      "discipline": "Engineering and Industrial Technologies",
+      "sector": "Energy, Construction & Utilities",
+      "cip_sector": "46",
+      "top_codes": [
+        "60"
+      ],
+      "collaborative_type": "Local",
+      "adopters": 1,
+      "adopter_names": [
+        "San Jose City College"
+      ],
+      "potential": 35,
+      "potential_names": [
+        "American River College",
+        "Bakersfield College",
+        "Butte College",
+        "City College of San Francisco",
+        "College of the Canyons",
+        "College of the Sequoias",
+        "Copper Mountain College",
+        "Cosumnes River College",
+        "Cuesta College",
+        "Diablo Valley College",
+        "El Camino College",
+        "Fresno City College",
+        "Fullerton College",
+        "Imperial Valley College",
+        "Laney College",
+        "Las Positas College",
+        "Long Beach City College",
+        "Los Angeles Mission College",
+        "Los Angeles Southwest College",
+        "Los Angeles Trade Technical College",
+        "Los Medanos College",
+        "Mendocino College",
+        "Mt. San Antonio College",
+        "Mt. San Jacinto College",
+        "Orange Coast College",
+        "Palo Verde College",
+        "Pasadena City College",
+        "Santa Ana College",
+        "Santa Barbara City College",
+        "Santa Rosa Junior College",
+        "Santiago Canyon College",
+        "Sierra College",
+        "Southwestern College",
+        "Victor Valley College",
+        "West Los Angeles College"
+      ],
+      "total_addressable": 36,
+      "credit_recs": [
+        {
+          "course": "Construction Technology (CNSTR) 118",
+          "credit": "3 hours in Project Management for Construction"
+        }
+      ],
+      "authoritative_recs": [],
+      "exhibit_records": [
+        {
+          "id": "MAPCXS-PMFC-1-001",
+          "title": "Project Management for Construction",
+          "units": 3.0,
+          "lines": 1
+        }
+      ],
+      "adopter_units": {
+        "San Jose City College": 3.0
+      },
+      "adopter_lines": {
+        "San Jose City College": 1
+      },
+      "adopter_rec_idx": {
+        "San Jose City College": [
+          0
+        ]
+      },
+      "peer_units_median": 3.0,
+      "peer_units_max": 3.0,
+      "rec_units_total": 3.0
     },
     {
       "exhibit_id": "MAPSAH-AS2-1-001|MAPSAH-ASE-1-001|MAPSAS-A-S1-1-001|MAPSAS-A:S1-1-001|MAPSAS-AE-S2-1-001|MAPSAS-AES2-1-001|MAPSAS-AES4-1-001|MAPSAS-AES6-1-001|MAPSAS-AS(C-1-001|MAPSAS-AS(C1-1-001|MAPSAS-AS(O-1-001|MAPSAS-AS(O2-1-001|MAPSAS-AS-A2-1-001|MAPSAS-AS-E-1-001|MAPSAS-AS-H-1-001|MAPSAS-AS-M-1-001|MAPSAS-AS-P-1-001|MAPSAS-AS-S-1-001|MAPSAS-AS-S1-1-001|MAPSAS-AS-S2-1-001|MAPSAS-AS-S3-1-001|MAPSAS-AS-S4-1-001|MAPSAS-AS-S5-1-001|MAPSAS-AS-S6-1-001|MAPSAS-AS-S8-1-001|MAPSAS-AS-S9-1-001|MAPSAS-AS1-1-001|MAPSAS-AS10-1-001|MAPSAS-AS12-1-001|MAPSAS-AS13-1-001|MAPSAS-AS14-1-001|MAPSAS-AS15-1-001|MAPSAS-AS16-1-001|MAPSAS-AS17-1-001|MAPSAS-AS18-1-001|MAPSAS-AS19-1-001|MAPSAS-AS2-1-001|MAPSAS-AS20-1-001|MAPSAS-AS22-1-001|MAPSAS-AS23-1-001|MAPSAS-AS24-1-001|MAPSAS-AS25-1-001|MAPSAS-AS3-1-001|MAPSAS-AS4-1-001|MAPSAS-AS5-1-001|MAPSAS-AS6-1-001|MAPSAS-AS7-1-001|MAPSAS-ASA23-1-001|MAPSAS-A (O-1-001|MAPSAS-A 1-1-001",
@@ -389720,6 +390123,162 @@ window.CPL_STATEWIDE = {
       "rec_units_total": 4.0
     },
     {
+      "exhibit_id": "MAPCXS-BIM(-1-001",
+      "exhibit_ids": [
+        "MAPCXS-BIM(-1-001"
+      ],
+      "title": "Building Information Modeling (BIM)",
+      "unified_title": "Building Information Modeling (BIM)",
+      "is_classified": false,
+      "issuing_agency": "",
+      "training_agency": "",
+      "confidence_title": 0.0,
+      "confidence_issuer": 0.0,
+      "quality_flag": "",
+      "raw_titles": [
+        "Building Information Modeling (BIM)"
+      ],
+      "cpl_type": "Credit By Exam",
+      "discipline": "Engineering and Industrial Technologies",
+      "sector": "Advanced Manufacturing",
+      "cip_sector": "15",
+      "top_codes": [
+        "63"
+      ],
+      "collaborative_type": "Local",
+      "adopters": 1,
+      "adopter_names": [
+        "San Jose City College"
+      ],
+      "potential": 16,
+      "potential_names": [
+        "Allan Hancock College",
+        "Cabrillo College",
+        "Chaffey College",
+        "Citrus College",
+        "College of the Canyons",
+        "Cuyamaca College",
+        "Evergreen Valley College",
+        "Fullerton College",
+        "Napa Valley College",
+        "Norco College",
+        "Palomar College",
+        "Pasadena City College",
+        "Rio Hondo College",
+        "Sacramento City College",
+        "Sierra College",
+        "Victor Valley College"
+      ],
+      "total_addressable": 17,
+      "credit_recs": [
+        {
+          "course": "Construction Technology (CNSTR) 110",
+          "credit": "3 hours in Building Information Modeling (BIM) 101"
+        }
+      ],
+      "authoritative_recs": [],
+      "exhibit_records": [
+        {
+          "id": "MAPCXS-BIM(-1-001",
+          "title": "Building Information Modeling (BIM)",
+          "units": 3.0,
+          "lines": 1
+        }
+      ],
+      "adopter_units": {
+        "San Jose City College": 3.0
+      },
+      "adopter_lines": {
+        "San Jose City College": 1
+      },
+      "adopter_rec_idx": {
+        "San Jose City College": [
+          0
+        ]
+      },
+      "peer_units_median": 3.0,
+      "peer_units_max": 3.0,
+      "rec_units_total": 3.0
+    },
+    {
+      "exhibit_id": "MAPICI-BIM(-1-001",
+      "exhibit_ids": [
+        "MAPICI-BIM(-1-001"
+      ],
+      "title": "Building Information Modeling (BIM)",
+      "unified_title": "Building Information Modeling (BIM)",
+      "is_classified": false,
+      "issuing_agency": "",
+      "training_agency": "",
+      "confidence_title": 0.0,
+      "confidence_issuer": 0.0,
+      "quality_flag": "",
+      "raw_titles": [
+        "Building Information Modeling (BIM)"
+      ],
+      "cpl_type": "Industry Certification",
+      "discipline": "Engineering and Industrial Technologies",
+      "sector": "Advanced Manufacturing",
+      "cip_sector": "15",
+      "top_codes": [
+        "63"
+      ],
+      "collaborative_type": "Local",
+      "adopters": 1,
+      "adopter_names": [
+        "San Jose City College"
+      ],
+      "potential": 16,
+      "potential_names": [
+        "Allan Hancock College",
+        "Cabrillo College",
+        "Chaffey College",
+        "Citrus College",
+        "College of the Canyons",
+        "Cuyamaca College",
+        "Evergreen Valley College",
+        "Fullerton College",
+        "Napa Valley College",
+        "Norco College",
+        "Palomar College",
+        "Pasadena City College",
+        "Rio Hondo College",
+        "Sacramento City College",
+        "Sierra College",
+        "Victor Valley College"
+      ],
+      "total_addressable": 17,
+      "credit_recs": [
+        {
+          "course": "Construction Technology (CNSTR) 110",
+          "credit": "3 hours in Building Information Modeling (BIM) 101"
+        }
+      ],
+      "authoritative_recs": [],
+      "exhibit_records": [
+        {
+          "id": "MAPICI-BIM(-1-001",
+          "title": "Building Information Modeling (BIM)",
+          "units": 3.0,
+          "lines": 1
+        }
+      ],
+      "adopter_units": {
+        "San Jose City College": 3.0
+      },
+      "adopter_lines": {
+        "San Jose City College": 1
+      },
+      "adopter_rec_idx": {
+        "San Jose City College": [
+          0
+        ]
+      },
+      "peer_units_median": 3.0,
+      "peer_units_max": 3.0,
+      "rec_units_total": 3.0
+    },
+    {
       "exhibit_id": "MAPICI-F1SA-1-001|MAPICI-FAAA-1-001|MAPICI-FCM--1-001|MAPICI-FMCW-1-001",
       "exhibit_ids": [
         "MAPICI-F1SA-1-001",
@@ -448686,8 +449245,8 @@ window.CPL_STATEWIDE = {
       },
       {
         "college": "Long Beach City College",
-        "credit_recs": 196,
-        "exhibits": 171,
+        "credit_recs": 197,
+        "exhibits": 172,
         "disciplines": 13,
         "ccc_collaborative": 6,
         "industry_certs": 33,
@@ -448910,6 +449469,15 @@ window.CPL_STATEWIDE = {
         "pct": 0.7
       },
       {
+        "college": "San Jose City College",
+        "credit_recs": 130,
+        "exhibits": 114,
+        "disciplines": 14,
+        "ccc_collaborative": 2,
+        "industry_certs": 13,
+        "pct": 0.7
+      },
+      {
         "college": "College of the Desert",
         "credit_recs": 127,
         "exhibits": 67,
@@ -448925,15 +449493,6 @@ window.CPL_STATEWIDE = {
         "disciplines": 3,
         "ccc_collaborative": 42,
         "industry_certs": 48,
-        "pct": 0.7
-      },
-      {
-        "college": "San Jose City College",
-        "credit_recs": 125,
-        "exhibits": 109,
-        "disciplines": 14,
-        "ccc_collaborative": 2,
-        "industry_certs": 12,
         "pct": 0.7
       },
       {
@@ -449435,9 +449994,9 @@ window.CPL_STATEWIDE = {
       },
       {
         "discipline": "Engineering and Industrial Technologies",
-        "credit_recs": 3843,
-        "exhibits": 1279,
-        "courses": 1652,
+        "credit_recs": 3848,
+        "exhibits": 1284,
+        "courses": 1656,
         "colleges": 60,
         "ccc_collaborative": 593,
         "pct": 21.6
@@ -449525,9 +450084,9 @@ window.CPL_STATEWIDE = {
       },
       {
         "discipline": "Family and Consumer Sciences",
-        "credit_recs": 257,
-        "exhibits": 154,
-        "courses": 130,
+        "credit_recs": 258,
+        "exhibits": 155,
+        "courses": 131,
         "colleges": 29,
         "ccc_collaborative": 18,
         "pct": 1.4
@@ -449642,15 +450201,15 @@ window.CPL_STATEWIDE = {
       },
       {
         "cpl_type": "Industry Certification",
-        "credit_recs": 6220,
-        "exhibits": 1565,
+        "credit_recs": 6221,
+        "exhibits": 1566,
         "colleges": 85,
         "pct": 34.9
       },
       {
         "cpl_type": "Credit By Exam",
-        "credit_recs": 2532,
-        "exhibits": 2003,
+        "credit_recs": 2537,
+        "exhibits": 2008,
         "colleges": 68,
         "pct": 14.2
       },
@@ -449679,8 +450238,8 @@ window.CPL_STATEWIDE = {
     "by_mode_of_learning": [
       {
         "mode": "Self-study, exam preparation, other (S)",
-        "credit_recs": 9795,
-        "exhibits": 4673,
+        "credit_recs": 9800,
+        "exhibits": 4678,
         "colleges": 95,
         "pct": 55.0
       },
@@ -449693,8 +450252,8 @@ window.CPL_STATEWIDE = {
       },
       {
         "mode": "Industry training (I)",
-        "credit_recs": 3194,
-        "exhibits": 1322,
+        "credit_recs": 3195,
+        "exhibits": 1323,
         "colleges": 80,
         "pct": 17.9
       },
@@ -449751,8 +450310,8 @@ window.CPL_STATEWIDE = {
     "collaborative_analysis": [
       {
         "category": "Local",
-        "credit_recs": 15942,
-        "exhibits": 7313,
+        "credit_recs": 15948,
+        "exhibits": 7319,
         "colleges": 100,
         "disciplines": 23,
         "pct": 89.5
@@ -450177,8 +450736,8 @@ window.CPL_STATEWIDE = {
       }
     ]
   },
-  "generated_at": "2026-12-08T01:36:06",
-  "total_credit_recs": 17806,
+  "generated_at": "2026-12-08T17:17:26",
+  "total_credit_recs": 17812,
   "cip_sectors": {
     "01": "Agricultural/Animal/Plant/Veterinary Science and Related Fields",
     "03": "Natural Resources and Conservation",

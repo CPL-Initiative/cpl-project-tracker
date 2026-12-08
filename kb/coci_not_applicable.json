@@ -27,11 +27,11 @@
 },
 "curation":{
 "path":"kb/coci_curation.json",
-"sha256":"1d88efcf6a703c4af713fd63aa8a3490721cea62c30d58152648b85d9d9e86e7"
+"sha256":"eae1b688f102c29a839533a1b412c2c4de0fd32b1c14696008ba12b33d7db4a8"
 },
 "list_members":{
 "path":"unified_courses_members.js",
-"sha256":"791c328a9489590ebd8e6eb2958a518c4991ca767ffac7a4aca9130ab0c6a534"
+"sha256":"64e7c066cb1a5d2d82375c01b40fa207bc3b4d3be0f34c5abdc1618699bfaaf4"
 },
 "one_course_cards":{
 "path":"kb/coci_minted_singletons.json",
@@ -246,6 +246,13 @@
 "kind":"code_only",
 "titles":[
 "CORS-46.01"
+]
+},
+"CRIM M10HY":{
+"courses":1,
+"kind":"internship",
+"titles":[
+"Work Exp: Admin Of Justice"
 ]
 },
 "CULN M10KV":{
@@ -1106,6 +1113,13 @@
 "General Work Exp - 1st Sem"
 ]
 },
+"WEXP M10CZ":{
+"courses":1,
+"kind":"internship",
+"titles":[
+"Retail Floristry Work Exp"
+]
+},
 "WEXP M10DC":{
 "courses":1,
 "kind":"internship",
@@ -1157,11 +1171,11 @@
 }
 },
 "counts":{
-"cards":156,
+"cards":158,
 "cards_by_kind":{
 "code_only":86,
 "independent":58,
-"internship":11,
+"internship":13,
 "placeholder":1
 },
 "courses":6282,

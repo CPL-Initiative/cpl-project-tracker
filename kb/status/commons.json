@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-08T16:46:46Z",
+ "written_at": "2026-12-08T17:41:06Z",
  "rows": [
   {
    "key": "requirements",
@@ -91,8 +91,8 @@
    "pair": [
     {
      "n": 3306,
-     "of": 6360,
-     "words": "titles carry a review stamp, counting 24 titles MAP carries with no entry yet; 2,868 credentials, 2,520 of 3,274 records stamped",
+     "of": 6365,
+     "words": "titles carry a review stamp, counting 29 titles MAP carries with no entry yet; 2,868 credentials, 2,520 of 3,274 records stamped",
      "open": "#exhibits/list"
     }
    ],
@@ -143,12 +143,12 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2026-12-08T01:37:45Z",
+    "at": "2026-12-08T17:30:28Z",
     "every_hours": 24
    },
    "facts": {
     "titles": 6336,
-    "backlog": 24,
+    "backlog": 29,
     "stamped": 3306,
     "person": 1582,
     "cohort": 1724,
@@ -157,9 +157,9 @@
     "records": 3274,
     "records_stamped": 2520,
     "saved_at": "2026-12-05T16:40:46Z",
-    "fold_at": "2026-12-08T01:37:45Z",
-    "map_titles": 5544,
-    "unclassified": 24,
+    "fold_at": "2026-12-08T17:30:28Z",
+    "map_titles": 5549,
+    "unclassified": 29,
     "left_map": 816,
     "below_80": 1117,
     "below_60": 235,
@@ -203,7 +203,7 @@
     {
      "n": 4016,
      "of": 15873,
-     "words": "cards the auditor scores 0.85 or better; 9,672 at needs review, 2,185 at needs repair, 0 not ready",
+     "words": "cards the auditor scores 0.85 or better; 9,673 at needs review, 2,184 at needs repair, 0 not ready",
      "open": "#coci-lookup/courses"
     }
    ],
@@ -236,7 +236,7 @@
    "procedures": [
     {
      "n": 16388,
-     "words": "identities and 33,417 stand-alone courses on the canvas (the 2026-11-06 layout); 33,373 stand-alone in today's build",
+     "words": "identities and 33,417 stand-alone courses on the canvas (the 2026-11-06 layout); 33,375 stand-alone in today's build",
      "open": "https://cpl-initiative.github.io/cpl-project-tracker/prototype/skyview.html",
      "error": null
     },
@@ -254,14 +254,14 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-12-08T01:42:36+00:00",
+    "at": "2026-12-08T17:38:04+00:00",
     "every_hours": 24
    },
    "facts": {
     "total": 15873,
     "ready": 4016,
-    "needs_review": 9672,
-    "needs_repair": 2185,
+    "needs_review": 9673,
+    "needs_repair": 2184,
     "not_ready": 0,
     "cap": 0.79,
     "kept_not_counted": {
@@ -346,7 +346,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-07T21:21:40Z",
+    "at": "2026-12-04T06:33:26Z",
     "every_hours": null
    },
    "facts": {
@@ -472,7 +472,7 @@
    ],
    "machine": {
     "what": "the daily sync of the picks and the daily scan",
-    "at": "2026-12-08T01:37:42Z",
+    "at": "2026-12-08T17:30:24Z",
     "every_hours": 24
    },
    "facts": {
@@ -1162,7 +1162,7 @@
   "eleven": 40,
   "max": 32,
   "lines": 4228,
-  "at": "2026-12-08T01:38:51+00:00",
+  "at": "2026-12-08T17:31:56+00:00",
   "source": "credential_reference_data.js"
  },
  "membership": {
