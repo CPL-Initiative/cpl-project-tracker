@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-08T00:58:00Z",
+ "written_at": "2026-12-08T01:05:56Z",
  "rows": [
   {
    "key": "requirements",
@@ -346,7 +346,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-06T23:54:25Z",
+    "at": "2026-12-07T00:10:44Z",
     "every_hours": null
    },
    "facts": {
