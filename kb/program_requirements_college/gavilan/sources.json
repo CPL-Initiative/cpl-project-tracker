@@ -837,7 +837,7 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.882,
+  "coverage": 1.0,
   "codes_found": [
    "ANTH3",
    "CMUN10",
@@ -845,11 +845,13 @@
    "CMUN5",
    "CMUN6",
    "CMUN8",
+   "COMMC1000",
    "GUID27",
    "JOUR10",
    "PHIL4",
    "POLS6",
    "PSYC6",
+   "PSYCC1000",
    "SOC10",
    "SOC1A",
    "SOC21",
@@ -865,11 +867,13 @@
     "title": 1.0,
     "section": "aa",
     "section_line": "communication studies - a.a. degree",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 17,
-  "text_chars": 2335
+  "text_chars": 2341,
+  "text_truncated": false
  },
  {
   "control_number": "13715",
