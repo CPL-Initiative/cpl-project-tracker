@@ -1,15 +1,20 @@
 {
-  "scraped_at": "2026-12-07T22:01:15.790860+00:00",
+  "scraped_at": "2026-12-08T01:36:57.299289+00:00",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "star_threshold": 0.75,
   "statewide": {
     "vets": 34565,
-    "jst": 33323,
-    "star_colleges": 78
+    "jst": 33492,
+    "star_colleges": 79
   },
-  "computed_star_colleges": 78,
+  "computed_star_colleges": 79,
   "colleges": {
+    "Chaffey College": {
+      "vets": 207,
+      "jst": 423,
+      "star": true
+    },
     "Los Angeles Pierce College": {
       "vets": 286,
       "jst": 179,
@@ -18,11 +23,6 @@
     "Santiago Canyon College": {
       "vets": 232,
       "jst": 374,
-      "star": true
-    },
-    "Chaffey College": {
-      "vets": 207,
-      "jst": 424,
       "star": true
     },
     "City College of San Francisco": {
@@ -100,6 +100,11 @@
       "jst": 1087,
       "star": true
     },
+    "Saddleback College": {
+      "vets": 807,
+      "jst": 595,
+      "star": false
+    },
     "Southwestern College": {
       "vets": 675,
       "jst": 973,
@@ -114,11 +119,6 @@
       "vets": 729,
       "jst": 733,
       "star": true
-    },
-    "Saddleback College": {
-      "vets": 807,
-      "jst": 486,
-      "star": false
     },
     "San Bernardino Valley College": {
       "vets": 1078,
@@ -162,7 +162,7 @@
     },
     "Santa Rosa Junior College": {
       "vets": 591,
-      "jst": 450,
+      "jst": 452,
       "star": true
     },
     "Irvine Valley College": {
@@ -487,8 +487,8 @@
     },
     "Yuba College": {
       "vets": 78,
-      "jst": 55,
-      "star": false
+      "jst": 79,
+      "star": true
     },
     "MiraCosta College": {
       "vets": 725,
@@ -525,15 +525,15 @@
       "jst": 123,
       "star": false
     },
+    "Gavilan College": {
+      "vets": 269,
+      "jst": 96,
+      "star": false
+    },
     "Santa Barbara City College": {
       "vets": 0,
       "jst": 86,
       "star": true
-    },
-    "Gavilan College": {
-      "vets": 269,
-      "jst": 61,
-      "star": false
     },
     "College of the Siskiyous": {
       "vets": 65,

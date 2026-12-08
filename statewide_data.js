@@ -237060,6 +237060,122 @@ window.CPL_STATEWIDE = {
       "rec_units_total": 3.0
     },
     {
+      "exhibit_id": "MAPMM-DCAA-1-001",
+      "exhibit_ids": [
+        "MAPMM-DCAA-1-001"
+      ],
+      "title": "DAN-120 Conditioning and Alignment",
+      "unified_title": "DAN-120 Conditioning and Alignment",
+      "is_classified": false,
+      "issuing_agency": "",
+      "training_agency": "",
+      "confidence_title": 0.0,
+      "confidence_issuer": 0.0,
+      "quality_flag": "",
+      "raw_titles": [
+        "DAN-120 Conditioning and Alignment"
+      ],
+      "cpl_type": "Military",
+      "discipline": "Fine and Applied Arts",
+      "sector": "ICT/Digital Media",
+      "cip_sector": "50",
+      "top_codes": [
+        "76"
+      ],
+      "collaborative_type": "Local",
+      "adopters": 1,
+      "adopter_names": [
+        "Mt. San Jacinto College"
+      ],
+      "potential": 54,
+      "potential_names": [
+        "Allan Hancock College",
+        "American River College",
+        "Antelope Valley College",
+        "Cabrillo College",
+        "Cañada College",
+        "Cerritos College",
+        "Citrus College",
+        "City College of San Francisco",
+        "College of Alameda",
+        "College of Marin",
+        "College of San Mateo",
+        "College of the Canyons",
+        "College of the Sequoias",
+        "Cypress College",
+        "Diablo Valley College",
+        "El Camino College",
+        "Evergreen Valley College",
+        "Folsom Lake College",
+        "Fresno City College",
+        "Fullerton College",
+        "Glendale Community College",
+        "Golden West College",
+        "Grossmont College",
+        "Irvine Valley College",
+        "Laney College",
+        "Long Beach City College",
+        "Los Angeles Pierce College",
+        "Los Angeles Southwest College",
+        "Mendocino College",
+        "MiraCosta College",
+        "Modesto Junior College",
+        "Monterey Peninsula College",
+        "Moorpark College",
+        "Mt. San Antonio College",
+        "Napa Valley College",
+        "Orange Coast College",
+        "Palomar College",
+        "Pasadena City College",
+        "Rio Hondo College",
+        "Riverside City College",
+        "Saddleback College",
+        "San Diego City College",
+        "San Diego Mesa College",
+        "San Joaquin Delta College",
+        "San Jose City College",
+        "Santa Ana College",
+        "Santa Barbara City College",
+        "Santa Monica College",
+        "Santa Rosa Junior College",
+        "Skyline College",
+        "Solano Community College",
+        "Southwestern College",
+        "Ventura College",
+        "Victor Valley College"
+      ],
+      "total_addressable": 55,
+      "credit_recs": [
+        {
+          "course": "DAN 120",
+          "credit": "1.5 hours in Conditioning and Alignment"
+        }
+      ],
+      "authoritative_recs": [],
+      "exhibit_records": [
+        {
+          "id": "MAPMM-DCAA-1-001",
+          "title": "DAN-120 Conditioning and Alignment",
+          "units": 1.5,
+          "lines": 1
+        }
+      ],
+      "adopter_units": {
+        "Mt. San Jacinto College": 1.5
+      },
+      "adopter_lines": {
+        "Mt. San Jacinto College": 1
+      },
+      "adopter_rec_idx": {
+        "Mt. San Jacinto College": [
+          0
+        ]
+      },
+      "peer_units_median": 1.5,
+      "peer_units_max": 1.5,
+      "rec_units_total": 1.5
+    },
+    {
       "exhibit_id": "MAPICA-SFI11-1-001|MAPICA-SFI14-1-001|MAPICI-CSFM2-1-001|MAPICI-FI1C-1-001|MAPICI-FPEA-1-001",
       "exhibit_ids": [
         "MAPICA-SFI11-1-001",
@@ -430225,6 +430341,138 @@ window.CPL_STATEWIDE = {
       "rec_units_total": 5.0
     },
     {
+      "exhibit_id": "MAPPRA-HA&P-1-001",
+      "exhibit_ids": [
+        "MAPPRA-HA&P-1-001"
+      ],
+      "title": "Human Anatomy & Physiology I",
+      "unified_title": "Human Anatomy & Physiology I",
+      "is_classified": false,
+      "issuing_agency": "",
+      "training_agency": "",
+      "confidence_title": 0.0,
+      "confidence_issuer": 0.0,
+      "quality_flag": "",
+      "raw_titles": [
+        "Human Anatomy & Physiology I"
+      ],
+      "cpl_type": "Portfolio Review",
+      "discipline": "Biological Sciences",
+      "sector": "Life Sciences/Biotechnology",
+      "cip_sector": "26",
+      "top_codes": [
+        "167"
+      ],
+      "collaborative_type": "Local",
+      "adopters": 1,
+      "adopter_names": [
+        "Foothill College"
+      ],
+      "potential": 4,
+      "potential_names": [
+        "Fresno City College",
+        "Glendale Community College",
+        "Golden West College",
+        "Mt. San Antonio College"
+      ],
+      "total_addressable": 5,
+      "credit_recs": [
+        {
+          "course": "BIOL 040A",
+          "credit": "5 hours in HUMAN ANATOMY & PHYSIOLOGY I"
+        }
+      ],
+      "authoritative_recs": [],
+      "exhibit_records": [
+        {
+          "id": "MAPPRA-HA&P-1-001",
+          "title": "Human Anatomy & Physiology I",
+          "units": 5.0,
+          "lines": 1
+        }
+      ],
+      "adopter_units": {
+        "Foothill College": 5.0
+      },
+      "adopter_lines": {
+        "Foothill College": 1
+      },
+      "adopter_rec_idx": {
+        "Foothill College": [
+          0
+        ]
+      },
+      "peer_units_median": 5.0,
+      "peer_units_max": 5.0,
+      "rec_units_total": 5.0
+    },
+    {
+      "exhibit_id": "MAPPRA-HA&P1-1-001",
+      "exhibit_ids": [
+        "MAPPRA-HA&P1-1-001"
+      ],
+      "title": "BIOL 40B: Human Anatomy & Physiology II",
+      "unified_title": "BIOL 40B: Human Anatomy & Physiology II",
+      "is_classified": false,
+      "issuing_agency": "",
+      "training_agency": "",
+      "confidence_title": 0.0,
+      "confidence_issuer": 0.0,
+      "quality_flag": "",
+      "raw_titles": [
+        "BIOL 40B: Human Anatomy & Physiology II"
+      ],
+      "cpl_type": "Portfolio Review",
+      "discipline": "Biological Sciences",
+      "sector": "Life Sciences/Biotechnology",
+      "cip_sector": "26",
+      "top_codes": [
+        "167"
+      ],
+      "collaborative_type": "Local",
+      "adopters": 1,
+      "adopter_names": [
+        "Foothill College"
+      ],
+      "potential": 4,
+      "potential_names": [
+        "Fresno City College",
+        "Glendale Community College",
+        "Golden West College",
+        "Mt. San Antonio College"
+      ],
+      "total_addressable": 5,
+      "credit_recs": [
+        {
+          "course": "BIOL 040B",
+          "credit": "5 hours in HUMAN ANATOMY & PHYSIOLOGY II"
+        }
+      ],
+      "authoritative_recs": [],
+      "exhibit_records": [
+        {
+          "id": "MAPPRA-HA&P1-1-001",
+          "title": "BIOL 40B: Human Anatomy & Physiology II",
+          "units": 5.0,
+          "lines": 1
+        }
+      ],
+      "adopter_units": {
+        "Foothill College": 5.0
+      },
+      "adopter_lines": {
+        "Foothill College": 1
+      },
+      "adopter_rec_idx": {
+        "Foothill College": [
+          0
+        ]
+      },
+      "peer_units_median": 5.0,
+      "peer_units_max": 5.0,
+      "rec_units_total": 5.0
+    },
+    {
       "exhibit_id": "MAPCXS-IRL-1-001",
       "exhibit_ids": [
         "MAPCXS-IRL-1-001"
@@ -448285,8 +448533,8 @@ window.CPL_STATEWIDE = {
       },
       {
         "college": "Foothill College",
-        "credit_recs": 544,
-        "exhibits": 177,
+        "credit_recs": 546,
+        "exhibits": 179,
         "disciplines": 13,
         "ccc_collaborative": 0,
         "industry_certs": 399,
@@ -449005,8 +449253,8 @@ window.CPL_STATEWIDE = {
       },
       {
         "college": "Mt. San Jacinto College",
-        "credit_recs": 58,
-        "exhibits": 53,
+        "credit_recs": 59,
+        "exhibits": 54,
         "disciplines": 12,
         "ccc_collaborative": 1,
         "industry_certs": 23,
@@ -449201,7 +449449,7 @@ window.CPL_STATEWIDE = {
         "courses": 732,
         "colleges": 58,
         "ccc_collaborative": 546,
-        "pct": 9.3
+        "pct": 9.2
       },
       {
         "discipline": "Information Technology",
@@ -449250,9 +449498,9 @@ window.CPL_STATEWIDE = {
       },
       {
         "discipline": "Fine and Applied Arts",
-        "credit_recs": 380,
-        "exhibits": 328,
-        "courses": 296,
+        "credit_recs": 381,
+        "exhibits": 329,
+        "courses": 297,
         "colleges": 47,
         "ccc_collaborative": 0,
         "pct": 2.1
@@ -449322,9 +449570,9 @@ window.CPL_STATEWIDE = {
       },
       {
         "discipline": "Biological Sciences",
-        "credit_recs": 101,
-        "exhibits": 88,
-        "courses": 66,
+        "credit_recs": 103,
+        "exhibits": 90,
+        "courses": 68,
         "colleges": 40,
         "ccc_collaborative": 0,
         "pct": 0.6
@@ -449408,15 +449656,15 @@ window.CPL_STATEWIDE = {
       },
       {
         "cpl_type": "Portfolio Review",
-        "credit_recs": 471,
-        "exhibits": 395,
+        "credit_recs": 473,
+        "exhibits": 397,
         "colleges": 36,
-        "pct": 2.6
+        "pct": 2.7
       },
       {
         "cpl_type": "Military",
-        "credit_recs": 164,
-        "exhibits": 79,
+        "credit_recs": 165,
+        "exhibits": 80,
         "colleges": 39,
         "pct": 0.9
       },
@@ -449438,8 +449686,8 @@ window.CPL_STATEWIDE = {
       },
       {
         "mode": "Apprenticeships, internships, work-based learning, industry-based experiential learning (A)",
-        "credit_recs": 3554,
-        "exhibits": 644,
+        "credit_recs": 3556,
+        "exhibits": 646,
         "colleges": 47,
         "pct": 20.0
       },
@@ -449466,8 +449714,8 @@ window.CPL_STATEWIDE = {
       },
       {
         "mode": "Military training (M)",
-        "credit_recs": 245,
-        "exhibits": 96,
+        "credit_recs": 246,
+        "exhibits": 97,
         "colleges": 41,
         "pct": 1.4
       },
@@ -449503,8 +449751,8 @@ window.CPL_STATEWIDE = {
     "collaborative_analysis": [
       {
         "category": "Local",
-        "credit_recs": 15939,
-        "exhibits": 7310,
+        "credit_recs": 15942,
+        "exhibits": 7313,
         "colleges": 100,
         "disciplines": 23,
         "pct": 89.5
@@ -449929,8 +450177,8 @@ window.CPL_STATEWIDE = {
       }
     ]
   },
-  "generated_at": "2026-12-07T22:00:19",
-  "total_credit_recs": 17803,
+  "generated_at": "2026-12-08T01:36:06",
+  "total_credit_recs": 17806,
   "cip_sectors": {
     "01": "Agricultural/Animal/Plant/Veterinary Science and Related Fields",
     "03": "Natural Resources and Conservation",

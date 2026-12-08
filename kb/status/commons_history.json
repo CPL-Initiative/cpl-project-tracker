@@ -256,6 +256,11 @@
    "course|#coci-lookup/list/nodesc|blank descriptions": 5303,
    "requirements|#program-requirements/list/fail|active programs whose record fails a check": 2050,
    "requirements|#program-requirements/list/unread|active programs with no record yet": 2458
+  },
+  "2026-12-08": {
+   "course|#coci-lookup/list/nodesc|blank descriptions": 5303,
+   "requirements|#program-requirements/list/fail|active programs whose record fails a check": 2050,
+   "requirements|#program-requirements/list/unread|active programs with no record yet": 2458
   }
  },
  "outcomes": {
@@ -1774,7 +1779,7 @@
    ],
    "exhibit": [
     3306,
-    6357,
+    6360,
     null
    ],
    "requirements": [

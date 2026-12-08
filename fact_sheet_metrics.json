@@ -1,22 +1,22 @@
 {
  "_about": "Snapshot-tier metrics for the public CPL Fact Sheet (fact-sheet/). Sourced from the same MAP Custom Reporting Module exhibit data as COBI's headline KPI cards, so the two never diverge. Refreshed by the daily dashboard cron.",
- "_as_of": "2026-12-07T22:01:15.351Z",
+ "_as_of": "2026-12-08T01:36:57.057Z",
  "credit_recommendations": {
-  "total": "17,803",
+  "total": "17,806",
   "ccc": "1,518",
-  "local": "16,285",
+  "local": "16,288",
   "by_type": [
    "Standardized Assessment: 8,312",
    "Industry Certification: 6,220",
    "Credit By Exam: 2,532",
-   "Portfolio Review: 471",
-   "Military: 164"
+   "Portfolio Review: 473",
+   "Military: 165"
   ]
  },
  "map_exhibits": {
-  "total": "2,638",
+  "total": "2,641",
   "ccc": "159",
-  "local": "2,479",
+  "local": "2,482",
   "originating_colleges": "91"
  },
  "statewide_exhibits": {
@@ -129,7 +129,7 @@
   "adopting_ccc": "69"
  },
  "veteran_sprint": {
-  "star_colleges": "78",
+  "star_colleges": "79",
   "basic_training_colleges": "94 Colleges"
  }
 }

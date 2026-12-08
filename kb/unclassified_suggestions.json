@@ -1,8 +1,28 @@
 {
  "_about": "Identity-anchored title suggestions for the CER unclassified-triage worklist (kb/_suggest_unclassified.py). Precedence per skill Rule 5c: CCN > C-ID > (M-ID once stable) > modal local course title; plus CareerOneStop authority matches when the registry is synced. One-click FILL chips — the curator always confirms; never auto-applied. `aligned` names each title's aligned course: the course its exhibit's credit recommendation names, as CCN > C-ID > M-ID > the college's course title (Sam, 2026-10-30); exam brands keep their names.",
- "_generated_at": "2026-12-07T22:10:18Z",
- "count": 1,
+ "_generated_at": "2026-12-08T01:43:05Z",
+ "count": 3,
  "suggestions": {
+  "BIOL 40B: Human Anatomy & Physiology II": [
+   {
+    "kind": "course",
+    "title": "HUMAN ANATOMY & PHYSIOLOGY II",
+    "code": "BIOL 40B",
+    "share": 1.0,
+    "colleges": 2,
+    "scoped": true
+   }
+  ],
+  "DAN-120 Conditioning and Alignment": [
+   {
+    "kind": "course",
+    "title": "Conditioning and Alignment",
+    "code": "DAN 120",
+    "share": 1.0,
+    "colleges": 1,
+    "scoped": true
+   }
+  ],
   "ESOL 570 Accelerated Academic English for Nonnative Speakers III (Non-credit version for ESOL 70)": [
    {
     "kind": "course",
@@ -21,6 +41,13 @@
    "title": "Adult Nursing Laboratory",
    "code": "ADN 221L",
    "college": "Southwestern College"
+  },
+  "DAN-120 Conditioning and Alignment": {
+   "kind": "mid",
+   "id": "DANC M1047",
+   "title": "Conditioning and Alignment",
+   "code": "DAN 120",
+   "college": "Mt. San Jacinto College"
   },
   "Foundations of Photography": {
    "kind": "mid",
@@ -70,6 +97,20 @@
    "title": "ADULT NURSING",
    "code": "ADN 221",
    "college": "Southwestern College"
+  },
+  "Human Anatomy & Physiology I": {
+   "kind": "cid",
+   "id": "BIOL 115 S",
+   "title": "Human Anatomy and Physiology with Lab",
+   "code": "BIOL 040A",
+   "college": "Foothill College"
+  },
+  "BIOL 40B: Human Anatomy & Physiology II": {
+   "kind": "cid",
+   "id": "BIOL 115 S",
+   "title": "Human Anatomy and Physiology with Lab",
+   "code": "BIOL 040B",
+   "college": "Foothill College"
   }
  }
 }
