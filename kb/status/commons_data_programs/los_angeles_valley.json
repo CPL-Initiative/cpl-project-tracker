@@ -1,4 +1,4 @@
-{"schema":1,"college":"Los Angeles Valley College","slug":"los_angeles_valley","basis":"live","census_at":"2026-12-08 13:57Z","correction_rules":true,"programs":[
+{"schema":1,"college":"Los Angeles Valley College","slug":"los_angeles_valley","basis":"live","census_at":"2026-12-08 14:14Z","correction_rules":true,"programs":[
 {"cn":"24283","title":"ESL Civics 1","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"24139","title":"ESL Civics 2","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"02969","title":"Registered Nurse","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
