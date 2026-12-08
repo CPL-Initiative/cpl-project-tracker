@@ -10,10 +10,10 @@
     "other": 150000
   },
   "summary": {
-    "files": 1663,
-    "bytes": 19490133,
+    "files": 1664,
+    "bytes": 19495971,
     "over_budget": 8,
-    "handoff_max": 782,
+    "handoff_max": 783,
     "always_loaded_files": 1,
     "always_loaded_bytes": 59995,
     "superseded_files": 0,
@@ -50,21 +50,20 @@
         "over": 4
       },
       "handoff": {
-        "files": 731,
-        "bytes": 5999445,
+        "files": 732,
+        "bytes": 6005283,
         "over": 1
       }
     },
     "by_rule": {
       "oversized_doc": 8,
       "kb_note_dialect": 1,
-      "vault_heavy_path": 108,
-      "handoff_drops_active_lane": 1
+      "vault_heavy_path": 108
     },
     "vault": {
-      "files": 33301,
-      "bytes": 1838400309,
-      "heavy_bytes": 1347266354,
+      "files": 33316,
+      "bytes": 1838830144,
+      "heavy_bytes": 1347448418,
       "heavy_share": 0.733,
       "ignore_filters": [
         "cpl-project-tracker/kb/program_requirements_college",
@@ -299,10 +298,10 @@
       "fixable": false,
       "path": "kb/program_requirements_college",
       "detail": {
-        "bytes": 163661550,
+        "bytes": 163694572,
         "kind": "dir"
       },
-      "message": "directory totals 163,661,550 B inside the vault"
+      "message": "directory totals 163,694,572 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -369,20 +368,20 @@
       "fixable": false,
       "path": "tests",
       "detail": {
-        "bytes": 21683541,
+        "bytes": 21694132,
         "kind": "dir"
       },
-      "message": "directory totals 21,683,541 B inside the vault"
+      "message": "directory totals 21,694,132 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
       "fixable": false,
       "path": "kb/migrations",
       "detail": {
-        "bytes": 16102091,
+        "bytes": 16238854,
         "kind": "dir"
       },
-      "message": "directory totals 16,102,091 B inside the vault"
+      "message": "directory totals 16,238,854 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -439,10 +438,10 @@
       "fixable": false,
       "path": "kb/status/commons_data_programs",
       "detail": {
-        "bytes": 10103277,
+        "bytes": 10104965,
         "kind": "dir"
       },
-      "message": "directory totals 10,103,277 B inside the vault"
+      "message": "directory totals 10,104,965 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1373,18 +1372,6 @@
         "kind": "file"
       },
       "message": "2,014,560 B single file inside the vault"
-    },
-    {
-      "rule": "handoff_drops_active_lane",
-      "fixable": false,
-      "path": "docs/session_782_handoff.md",
-      "detail": {
-        "lanes": [
-          "map-custom-reports"
-        ],
-        "days": 7
-      },
-      "message": "`docs/session_782_handoff.md` never names 1 lane(s) worked in the last 7 days that still carry a NEXT: map-custom-reports. Build the open work from each lane's NEXT line, or say in the handoff why the lane waits (name it by slug). Copying the last handoff's list is how five firings found an empty queue (S583)."
     }
   ]
 }
