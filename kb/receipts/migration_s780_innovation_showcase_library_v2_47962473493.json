@@ -1,0 +1,19 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2026-12-08_s780_innovation_showcase_library_v2.sql",
+ "name": "s780_innovation_showcase_library_v2",
+ "version": "20261208013122",
+ "sha256": "f10cc66b23879d6e60e3837ddb7186204ba78a4df25475fb41bb424f5c115d2c",
+ "run": "47962473493",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {},
+  "rewrites": [],
+  "backup_tables": {},
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source"
+ },
+ "status": 400,
+ "response": "{\"message\":\"Failed to run sql query: ERROR:  P0001: supabase-migrate safety nets, rolled back: public.cpl_memory touched 2 rows, declared none; public.cpl_library touched 2 rows, declared none; \\nCONTEXT:  PL/pgSQL function inline_code_block line 60 at RAISE\\n\"}"
+}
