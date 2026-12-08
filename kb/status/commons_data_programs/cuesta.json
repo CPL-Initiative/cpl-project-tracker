@@ -1,4 +1,4 @@
-{"schema":1,"college":"Cuesta College","slug":"cuesta","basis":"live","census_at":"2026-12-08 13:31Z","correction_rules":true,"programs":[
+{"schema":1,"college":"Cuesta College","slug":"cuesta","basis":"live","census_at":"2026-12-08 13:57Z","correction_rules":true,"programs":[
 {"cn":"35717","title":"Agriculture Plant Science","award":"A.S. T Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"36981","title":"GED PREPARATION","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"32132","title":"Philosophy","award":"A.A- T Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},

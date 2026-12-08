@@ -1,4 +1,4 @@
-{"schema":1,"college":"Taft College","slug":"taft","basis":"live","census_at":"2026-12-08 13:31Z","correction_rules":true,"programs":[
+{"schema":1,"college":"Taft College","slug":"taft","basis":"live","census_at":"2026-12-08 13:57Z","correction_rules":true,"programs":[
 {"cn":"30282","title":"Associate Teacher in Early Care, Education, and Family Studies","award":"Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"17861","title":"Direct Support Education","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"30010","title":"Liberal Arts Arts and Humanities","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},

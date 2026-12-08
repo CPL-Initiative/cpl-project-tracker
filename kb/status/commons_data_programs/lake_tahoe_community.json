@@ -1,4 +1,4 @@
-{"schema":1,"college":"Lake Tahoe Community College","slug":"lake_tahoe_community","basis":"live","census_at":"2026-12-08 13:31Z","correction_rules":false,"programs":[
+{"schema":1,"college":"Lake Tahoe Community College","slug":"lake_tahoe_community","basis":"live","census_at":"2026-12-08 13:57Z","correction_rules":false,"programs":[
 {"cn":"19202","title":"Liberal Arts: Mathematics and Science","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"19201","title":"Liberal Arts: Social Sciences","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"41705","title":"Real Estate Salesperson","award":"Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},

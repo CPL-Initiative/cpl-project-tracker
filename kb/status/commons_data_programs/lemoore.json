@@ -1,4 +1,4 @@
-{"schema":1,"college":"Lemoore College","slug":"lemoore","basis":"live","census_at":"2026-12-08 13:31Z","correction_rules":false,"programs":[
+{"schema":1,"college":"Lemoore College","slug":"lemoore","basis":"live","census_at":"2026-12-08 13:57Z","correction_rules":false,"programs":[
 {"cn":"20342","title":"Business: Business Management","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"35663","title":"Introduction to Programming","award":"Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ","cause":"no_closed_list","lever":"program_course_file_refresh","url":null,"not_in_catalog":"D","bar":20,"flags":["coci_only_not_in_catalog"]},
 {"cn":"15291","title":"Psychology","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
