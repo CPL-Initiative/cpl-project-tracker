@@ -2,13 +2,13 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 326,
-  "frees": 47170,
+  "rows": 327,
+  "frees": 48023,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 4,
-   "courses": 47170,
+   "courses": 48023,
    "credentials": 1107,
    "other": 2732,
    "programs": 2094
@@ -33,6 +33,10 @@
    "outline_verdict": {
     "rows": 3,
     "frees": 2151
+   },
+   "courses_apply_deferred": {
+    "rows": 1,
+    "frees": 853
    },
    "credentials_review": {
     "rows": 8,
@@ -1000,6 +1004,36 @@
     "No source"
    ],
    "key": "outline_source|Moorpark College"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-deanza-code-rekey-apply",
+   "key": "hunt-courses-deanza-code-rekey-apply",
+   "kind": "courses_apply_deferred",
+   "college": "De Anza College",
+   "source": "kb/migrations/2026-12-08_s781n_deanza_course_code_rekey.sql (#4357), over public.course_outcomes rows of read 46312672023",
+   "reason": "The guarded move of 1,705 live De Anza course_outcomes rows at 853 courses from eLumen's printed code to the records' code is filed and not applied: #4357 leaves kb/migrations/.apply untouched. Gate order: #4355 (the matcher that drops the campus letter) merged; #4349's Cerritos Library record apply finished; then .apply points at this file on its own branch, one apply at a time, and supabase-migrate.yml runs it from main after that PR merges.",
+   "examples": [
+    "ACCT D001A becomes ACCT 1A (Financial Accounting I)",
+    "ACCT D052. becomes ACCT 52 (Advanced Accounting)",
+    "ACCT D064. becomes ACCT 64 (Payroll and Business Tax Accounting)"
+   ],
+   "found_on": "2026-12-08",
+   "owner": "The CPL queue",
+   "recheck_on": "2026-12-09",
+   "frees": {
+    "n": 853,
+    "what": "courses whose filed outlines join their Active-program course"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "Sky, the S781n night run (2026-12-08, the 09:12Z firing); filed by the 11:12Z firing on COBIx's review of #4357",
+   "leaves_when": "the file's read-back shows 1,705 rows moved and 0 planned rows left at a printed code, and python3 scripts/next_slo_colleges.py --college de_anza gives the new count"
   },
   {
    "kind": "outline_source",
