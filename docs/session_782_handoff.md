@@ -248,3 +248,85 @@ Still not in `kb/reference/area_hunt_seeds.json`, for the reason above: the file
 (`S782n 2026-12-08T12:13Z`).
 
 Mode: single (15 listed rereads at three colleges; one outline read). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $1.48; 12:13-12:40 UTC. Collected: 0/0 rows (8 kept rereads wait in #4366, #4367 and #4368); outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: #4360 @ f23b9461, #4359 @ fe44acd7; #4363, #4362, #4366, #4367 and #4368 once `test` is green. Hunt rows added: 5.
+
+### The 13:12Z firing (5:12 AM PT)
+
+One session, no worker agents, still S782n: no session has opened as S782. The queue lock was free at 13:13Z and this
+firing took it as `S782n 2026-12-08T13:13Z`. It ran to about 14:55Z, so the 14:12Z firing met a held lock.
+
+**Mode:** single. Due at the start: 578 title-and-award lookup candidates at 51 colleges by `main`'s filed captures
+(`python3 kb/_ncl_lookup_per_college.py`; most were already looked up on branches, and two colleges never were), the
+census's next wave of 32 programs at 8 colleges (23 behind robots.txt, the rest read as ties at 11:12Z), 9 kept
+records waiting on their merge, and no outline host (San Francisco's read was in flight). One lane holds 25 programs,
+so one session.
+
+**`main` went green at 12:35Z (#4360) and red again at 13:50Z: #4382, open, `fixes-main`.** #4367 and #4368 filed the
+Dec 2 captures of two Los Angeles colleges, and `kb/reference/item1_hunt_rows_2026-12-02.json` prints the capture's
+date in two rows, so `lints (5)` fails on `main`. The fast test set those PRs ran does not run that check. #4382 is the
+builder's output (`python3 kb/_item1_round.py`, two rows). The merge workflow holds every cleared PR until it merges.
+
+**Merged this firing, by the merge workflow:** #4357 (De Anza's re-key file), #4366, #4367, #4368, #4362.
+
+**COBIx blocked three PRs on one fault, and each is fixed.** Keep-better kept rereads over filed records that tests pin.
+- #4367: 44849 Cal-GETC keeps its filed record (`819ecc91`); one reread kept, 08372.
+- #4368: 31280, 31090 and 41150 keep their filed records (`2e6450d9`); two rereads kept, 02892 and 21839.
+- #4363 (Fullerton's eight): the S748c capture pin for 18749 and 36863 moves to run 48048832137, their `sources.json`
+  entries unchanged, and three status files rebuilt (`f9bbaab5`). Cleared; its `lints (5)` is red from `main` and it
+  takes `update-branch` once after #4382 merges.
+- #4362: Gavilan's program ladder rebuilt (`38b21d3b`).
+The fix owed is in keep-better itself: `hunt-programs-keep-better-replaces-pinned-record`.
+
+**Five rereads are live, by four `step=reread` runs.** Each ran on a branch cut from `main` after its PR merged, after a
+live read showed the row unchecked and from an earlier run. `program_requirement_records` holds 19,381 rows, unchanged.
+| College | Rows | Reread run | Live SELECT | Receipt PR |
+|---|---|---|---|---|
+| Cuyamaca | 32363 | 48069812081 | 14:00Z, run 48057993131 | #4373, cleared |
+| Los Angeles Mission | 08372 | 48076678109 | 14:08Z, run 48058916026 | #4374, cleared |
+| Los Angeles Trade-Technical | 02892, 21839 | 48076682809 | 14:13Z, run 48058926652 | #4378, cleared |
+| Gavilan | 12002 | 48077793609 | 14:13Z, run 48048836196 | #4379, cleared |
+
+**De Anza's apply: #4372, cleared at `6603020e`, `test` green, held by the red `main`.** `kb/migrations/.apply` names
+`2026-12-08_s781n_deanza_course_code_rekey.sql` and nothing else changes. Live pre-read at 13:17Z: 3,571 De Anza rows,
+all from read 46312672023; 2,559 at confidence 30 with `no_code_match`; none moved. A second reader ran the wrapped SQL
+on a local Postgres 16: forward 1,705 with a 1,705-row backup, a second forward refused, rollback restored all; no
+collision in the 853 pairs; verdict APPLY, two minors (`hunt-courses-deanza-rekey-rollback-where`). **After it
+merges:** confirm the `supabase-migrate` run, run the read-back in the file's last lines (expect 1,705 and 0), then
+`python3 scripts/next_slo_colleges.py --college de_anza`, and close `hunt-courses-deanza-code-rekey-apply`.
+
+**The title-and-award lookup, two free captures at the colleges never looked up.**
+- **Mt. San Jacinto** (capture 48069076381, `claude/s782n-lookup-mtsanjacinto`): self-test 98 of 104, none false; 22
+  programs searched, none matched. The capture, the first since October, lists 31 filed programs whose page now covers
+  more of the state's list. Their paid read is done: 48077888187 on `claude/s782n-reread-mtsanjacinto`, $3.53. Live at
+  14:08Z: all 31 unchecked, none of the college's 116 rows checked. **Next:** keep-better, the pin tests, a PR, then
+  `step=reread force=48077888187`.
+- **San Diego Mesa** (capture 48069080642, `claude/s782n-lookup-sdmesa`): self-test 154 of 160, none false; 18
+  searched, 8 found. **Next:** read the preview's found pages, then a paid read with `only=` and a `step=load`.
+
+**The outline read finished: San Francisco, #4365.** Run 48058005429, four parts filed on
+`claude/slo-city_of_san_francisco`. **Next:** the standing test, then `.load` with `host=ccsf`. No preparation run.
+
+**The Library's two requested rows** are Ally Barker's one piece: Draft 2 waits on her *Publish it* and the duplicate
+is hers to retire (the library lane). Nothing to do.
+
+#### Hunt rows (this firing)
+
+All of the night's rows are now in `kb/reference/area_hunt_seeds.json` by #4377 (cleared at `3b4a3860`): twelve rows,
+190 to 202. The tables above in this section stay as written; #4377 is the record. Added by this firing:
+`hunt-programs-keep-better-replaces-pinned-record`, `hunt-courses-deanza-rekey-rollback-where`,
+`hunt-programs-s782n-unlanded` (Mt. San Jacinto's 31, San Diego Mesa's 18, the receipts, Fullerton's eight; owner the
+CPL queue, recheck 2026-12-09).
+
+| Source | What | Reason | Examples | Found | Owner | Recheck |
+|---|---|---|---|---|---|---|
+| #4382 | `main` is red | the fix waits on COBIx, then the merge workflow | `python3 tests/item1_round_test.py` on `main` | 2026-12-08 | The CPL queue | next firing |
+| #4372, #4373, #4374, #4377, #4378, #4379, #4363 | Seven cleared PRs are unmerged | the merge workflow holds them while `main` is red | #4372 is the De Anza apply | 2026-12-08 | The CPL queue | next firing |
+| The fast test set | It lets a records PR merge that turns `main` red | #4367 and #4368 ran `fast`, which skips `lints (5)`'s item 1 check | `kb/reference/item1_hunt_rows_2026-12-02.json` | 2026-12-08 | Sky | 2026-12-10 |
+| #4365 | San Francisco's outline read is filed and not loaded | this firing reached its lock limit | run 48058005429, parts 1 to 4 | 2026-12-08 | The CPL queue | next firing |
+
+**Checkpoint:** light. Done: the lint, this section, the vault note, one memory row as `proposed`
+(`m-collection-s782n-3`; undo: delete the slug). No lane file changed.
+
+**Let go:** this firing holds no PR subscription, no check-in and no artifact watch. It released the queue lock
+(`S782n 2026-12-08T13:13Z`).
+
+Mode: single (578 lookup candidates at 51 colleges by filed captures, 32 wave programs, 9 kept records waiting). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $3.53; 13:13-14:55 UTC. Collected: 0/5 rows (5 rereads replaced; Fullerton's 8 and Mt. San Jacinto's 31 wait); outline rows 0. Substantive PRs merged: 5 (#4357, #4362, #4366, #4367, #4368). Waiting on COBIx: #4382 @ fc55ac09. Hunt rows added: 7.
