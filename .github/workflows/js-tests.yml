@@ -2532,6 +2532,10 @@ jobs:
       - name: WEXP cleanup re-mint guard (kb/_wexp_remint.py)
         if: matrix.shard == 3
         run: python3 tests/wexp_remint_s777_test.py
+      # WEXP cleanup A2 (S784): CRIM M10HY to WEXP M10HY, the dry-run receipt recomputed and the apply rehearsed.
+      - name: WEXP cleanup A2 re-mint guard (kb/_wexp_remint.py)
+        if: matrix.shard == 3
+        run: python3 tests/wexp_remint_a2_test.py
       # crnc_mirrors re-key (Session 225) — the 6th id-keyed artifact class,
       # missing from the post-apply chain until the recode left 398 of its
       # keys on retired ids: one lookup per map (never iterated within a map),
