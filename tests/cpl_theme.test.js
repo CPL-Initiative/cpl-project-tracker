@@ -200,7 +200,15 @@ check("a storage event also re-syncs this window's selector", sel.value === "dar
 // light sweep held at 18 across all three passes; that is what makes it safe and
 // also what makes it easy for a future edit to slip a raw #fff back in.
 // ─────────────────────────────────────────────────────────────────────────────
-const styleBlocks = (cpl.match(/<style>[\s\S]*?<\/style>/g) || []).join("\n");
+/* RULED WHITE (Sam, 2026-12-07 8:34 PM PT, relayed by COBIx on #3358): he does not care about dark mode on the dash,
+   so the dash keeps its literal white root (under the white-to-blue wash) and its white print page, as they are. Only
+   these two declarations are exempt, each must still be there (an exemption that matches nothing is stale), and any
+   other literal white background still fails. */
+const RULED_WHITE = ["html { background: #FFFFFF; }", "body { background-color: #FFFFFF; }"];
+const styleBlocksRaw = (cpl.match(/<style>[\s\S]*?<\/style>/g) || []).join("\n");
+RULED_WHITE.forEach((d) => check("the ruled white declaration is still there: " + d, styleBlocksRaw.split(d).length === 2,
+  styleBlocksRaw.split(d).length - 1));
+const styleBlocks = RULED_WHITE.reduce((b, d) => b.split(d).join(""), styleBlocksRaw);
 check("⭐ no literal white background survives in the HTML stylesheets",
   !/background(-color)?:\s*(#fff(fff)?|white)\b/i.test(styleBlocks));
 check("⭐ no literal white background survives in the HTML markup either",
