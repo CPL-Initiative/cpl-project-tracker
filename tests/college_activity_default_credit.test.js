@@ -1,7 +1,7 @@
 // college_activity.js — the "No default credit set up" chip (dash source fix 2, Sam 2026-12-06).
 //
 // Guards: the chip draws only on a row whose no_default_credit is true AND whose
-// default_credit_units is a number (the KPI hold: the generator leaves both fields
+// default_credit_units is a number (the stale-row guard, still on after the KPI hold lifted 2026-12-07: the generator leaves both fields
 // off a stale or missing map_dash_student_totals_daily row, and a row carrying the
 // flag without the units must not show it either). A set-up college already
 // carrying applied default credit (El Camino) arrives with no_default_credit false
@@ -73,12 +73,14 @@ check("set up with applied default credit (El Camino): no chip", rowOf("El Camin
 check("unknown setup: no chip", rowOf("Unknown College") && !chipOf("Unknown College"));
 check("KPI hold: flag without default_credit_units draws no chip", rowOf("Held College") && !chipOf("Held College"));
 check("KPI hold: no default-credit fields draws no chip", rowOf("Stale College") && !chipOf("Stale College"));
-check("the chip is the placeholder words", /^No default credit set up$/.test((chipOf("Grossmont College") || {}).textContent || ""));
+check("the chip words are final (Sam, 2026-12-07)", /^No default credit set up$/.test((chipOf("Grossmont College") || {}).textContent || ""));
 check("the chip sits in the college cell", chipOf("Grossmont College")
   && chipOf("Grossmont College").closest("td").textContent.startsWith("Grossmont College"));
 check("a flagged row keeps the same cell count as a clean one",
   rowOf("Grossmont College").querySelectorAll("td").length === rowOf("El Camino College").querySelectorAll("td").length);
 check("the chip uses tokens, not a raw hex", !/#[0-9a-fA-F]{3,6}/.test(chipOf("Grossmont College").getAttribute("style")));
+check("the chip is 12px (0.75rem)", /font-size:0\.75rem/.test(chipOf("Grossmont College").getAttribute("style")));
+check("the chip is a word only: no glyph or emoji", !/[^\x00-\x7F]/.test(chipOf("Grossmont College").textContent));
 check("exactly two chips on the page", window.document.querySelectorAll(".ca-no-default-credit").length === 2);
 
 let pass = 0;

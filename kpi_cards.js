@@ -33,7 +33,11 @@
 
   var GRID_SEL = ".kpi-section";
   var CARD_SEL = ".kpi-card";
-  var KEY = "cplKpiCards.v1"; // { hidden: [labelKey...], expanded: [labelKey...] }
+  var KEY = "cplKpiCards.v1"; // { hidden: [labelKey...], expanded: [labelKey...] } (expanded is the old store, read once)
+  // The card collapse (Sam, 2026-12-06): one key per card, cplCommons.cardFold.v2.<scope>.<key>, "collapsed" or
+  // "expanded"; a missing key reads collapsed. The dash's scope is dash and the key is the card's data-card-key
+  // (a stable name that survives a label change), or the label as camelCase when a card has none.
+  var FOLD = "cplCommons.cardFold.v2.dash.";
 
   function norm(s) { return (s || "").replace(/\s+/g, " ").trim().toLowerCase(); }
 
@@ -61,6 +65,25 @@
   function without(arr, v) { return arr.filter(function (x) { return x !== v; }); }
   function withVal(arr, v) { return arr.indexOf(v) === -1 ? arr.concat([v]) : arr; }
 
+  function foldId(card) {
+    var k = card.getAttribute("data-card-key");
+    if (k) return k;
+    return norm(cardKey(card)).replace(/[^a-z0-9]+(.)?/g, function (m, c) { return c ? c.toUpperCase() : ""; });
+  }
+  function foldGet(card) {
+    try { return localStorage.getItem(FOLD + foldId(card)); } catch (e) { return null; }
+  }
+  function foldPut(card, expanded) {
+    try { localStorage.setItem(FOLD + foldId(card), expanded ? "expanded" : "collapsed"); } catch (e) {}
+  }
+  // Open or closed: the fold key if set, else the old per-label list (read, never written again), else closed.
+  function isExpanded(card, state) {
+    var v = foldGet(card);
+    if (v === "expanded") return true;
+    if (v === "collapsed") return false;
+    return state.expanded.indexOf(cardKey(card)) !== -1;
+  }
+
   function ensureCss() {
     if (document.getElementById("kpi-cards-css")) return;
     var st = document.createElement("style");
@@ -75,8 +98,16 @@
       // The collapsible body (everything below the title row).
       CARD_SEL + " .kc-body { margin-top: 0.5rem; text-align: left; }",
       CARD_SEL + ".kc-collapsed > .kc-body { display: none; }",
+      // Visible "open" / "close" control at the top of every card (Sam, 2026-12-07 11:33).
+      CARD_SEL + " .kc-open { display: flex; align-items: center; justify-content: center; gap: 0.3rem; margin: 0 auto 0.35rem; "
+        + "background: none; border: none; padding: 2px 6px; min-height: 24px; cursor: pointer; font: inherit; font-size: 0.72rem; "
+        + "color: var(--text-muted, #5C5C55); border-radius: 4px; }",
+      CARD_SEL + " .kc-open:hover { color: var(--navy-primary, #1C1C1A); background: rgba(28,28,26,0.05); }",
+      CARD_SEL + " .kc-open svg { width: 11px; height: 11px; transition: transform 0.2s ease; }",
+      CARD_SEL + ":not(.kc-collapsed) .kc-open svg { transform: rotate(90deg); }",
+      CARD_SEL + " .kc-head .kpi-sub, " + CARD_SEL + " .kc-head .kpi-trend { text-align: center; }",
       // Caret indicator (left corner) — rotates when collapsed.
-      CARD_SEL + " .kc-caret { position: absolute; top: 0.55rem; left: 0.6rem; font-size: 0.6rem; "
+      CARD_SEL + " .kc-caret { display: none; position: absolute; top: 0.55rem; left: 0.6rem; font-size: 0.6rem; "
         + "color: var(--text-muted, #5C5C55); opacity: 0; transition: opacity 0.15s ease, transform 0.2s ease; "
         + "pointer-events: none; }",
       CARD_SEL + ":hover .kc-caret { opacity: 0.6; }",
@@ -133,9 +164,18 @@
     // Snapshot the original direct children, then partition into head/body.
     var kids = Array.prototype.slice.call(card.children);
     kids.forEach(function (kid) {
-      if (kid === num || kid === label) head.appendChild(kid);
+      // kpi-keep marks a line that stays in the head while the card is closed (the 20-year impact on Estimated savings).
+      if (kid === num || kid === label || (kid.classList && kid.classList.contains("kpi-keep"))) head.appendChild(kid);
       else body.appendChild(kid);
     });
+    var opener = document.createElement("button");
+    opener.type = "button";
+    opener.className = "kc-open";
+    opener.innerHTML = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2l4 4-4 4"/></svg><span class="kc-open-t">open</span>';
+    opener.addEventListener("mousedown", function (e) { e.stopPropagation(); });
+    opener.addEventListener("click", function (e) { e.stopPropagation(); toggleCard(card); });
+    card.appendChild(opener);
+
     card.appendChild(head);
     card.appendChild(body);
 
@@ -172,20 +212,50 @@
     var k = cardKey(card);
     card.classList.toggle("kc-hidden", state.hidden.indexOf(k) !== -1);
     // Default = collapsed (only the title row shows). Expanded only if saved so.
-    card.classList.toggle("kc-collapsed", state.expanded.indexOf(k) === -1);
+    var open = isExpanded(card, state);
+    card.classList.toggle("kc-collapsed", !open);
+    card.setAttribute("data-fold", open ? "expanded" : "collapsed");
+    syncOpener(card, open);
+    equalizeClosed();
+  }
+
+  function syncOpener(card, open) {
+    var b = card.querySelector(":scope > .kc-open");
+    if (!b) return;
+    b.setAttribute("aria-expanded", open ? "true" : "false");
+    var t = b.querySelector(".kc-open-t");
+    if (t) t.textContent = open ? "close" : "open";
   }
 
   function toggleCard(card) {
     var k = cardKey(card);
     var state = readState();
-    if (card.classList.contains("kc-collapsed")) {
-      state.expanded = withVal(state.expanded, k);
-      card.classList.remove("kc-collapsed");
-    } else {
-      state.expanded = without(state.expanded, k);
-      card.classList.add("kc-collapsed");
-    }
+    var open = card.classList.contains("kc-collapsed");
+    card.classList.toggle("kc-collapsed", !open);
+    card.setAttribute("data-fold", open ? "expanded" : "collapsed");
+    foldPut(card, open);
+    syncOpener(card, open);
+    state.expanded = without(state.expanded, k); // the old list no longer decides this card
     writeState(state);
+    equalizeClosed();
+  }
+
+  // Equal height for closed cards (Sam, 2026-12-07 1:25): every closed card takes the height of the
+  // tallest closed card's own content. An opened card is not measured and grows on its own; the grid is
+  // align-items:start, so its row-mates keep the closed height.
+  function equalizeClosed() {
+    if (!grid) return;
+    grid.style.removeProperty("--kc-closed-h");
+    var max = 0;
+    cards(grid).forEach(function (c) {
+      if (!c.classList.contains("kc-collapsed") || c.classList.contains("kc-hidden")) return;
+      if (!c.getClientRects().length) return;
+      var prev = c.style.minHeight;
+      c.style.minHeight = "0px";
+      max = Math.max(max, c.getBoundingClientRect().height);
+      c.style.minHeight = prev;
+    });
+    if (max > 0) grid.style.setProperty("--kc-closed-h", Math.ceil(max) + "px");
   }
 
   function hideCard(card) {
@@ -194,6 +264,7 @@
     state.hidden = withVal(state.hidden, k);
     writeState(state);
     card.classList.add("kc-hidden");
+    equalizeClosed();
     refreshBar();
   }
 
@@ -211,9 +282,15 @@
 
   function setAll(expand) {
     var state = readState();
-    state.expanded = expand ? allKeys().slice() : [];
+    state.expanded = [];
     writeState(state);
-    cards(grid).forEach(function (c) { c.classList.toggle("kc-collapsed", !expand); });
+    cards(grid).forEach(function (c) {
+      c.classList.toggle("kc-collapsed", !expand);
+      c.setAttribute("data-fold", expand ? "expanded" : "collapsed");
+      syncOpener(c, expand);
+      foldPut(c, expand);
+    });
+    equalizeClosed();
     refreshBar();
   }
 
@@ -324,6 +401,9 @@
       bar = grid.previousElementSibling;
     }
     refreshBar();
+    equalizeClosed();
+    window.addEventListener("resize", equalizeClosed);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(equalizeClosed);
 
     // Close the tray on an outside click.
     document.addEventListener("click", function (e) {
@@ -334,6 +414,8 @@
   // Exposed for tests (jsdom can run the core; drag geometry is kpi_reorder's).
   window.CPL_KPI_CARDS = {
     KEY: KEY,
+    FOLD: FOLD,
+    foldId: foldId,
     cardKey: cardKey,
     readState: readState,
     writeState: writeState,

@@ -60,6 +60,9 @@
   --hunter-edge:  rgba(44,96,26,.25);
   --mustard-tint: rgba(139,104,0,.10);     /* the stale chip */
   --mustard-edge: rgba(139,104,0,.30);
+  --chg-up:       #095A26;   /* an increase: deep green, 7:1 or better on white */
+  --chg-down:     #9C1219;   /* a decrease: deep red, 7:1 or better on white */
+  --head-wash:    #E6EEF7;   /* the light head band of the sortable tables, so the cobalt sort buttons keep their contrast */
   --radius: 12px;
   --radius-sm: 8px;
   --shadow: 0 1px 3px rgba(28,28,26,.08), 0 8px 24px rgba(28,28,26,.06);
@@ -97,6 +100,7 @@
     --bar-bg: rgba(30,30,28,.92);
     --hunter-tint: rgba(137,166,127,.12); --hunter-edge: rgba(137,166,127,.35);
     --mustard-tint: rgba(227,179,65,.10); --mustard-edge: rgba(227,179,65,.35);
+    --chg-up: #8FD0A4; --chg-down: #F0A3A8; --head-wash: var(--surface-muted);
     color-scheme: dark;
   }
 }
@@ -472,6 +476,125 @@ footer.foot { border-top: 4px solid var(--seal-blue-text); background: var(--sur
 footer.foot .wrap { padding: 22px; color: var(--muted); font-size: .9rem; }
 footer.foot strong { color: var(--ink); }
 
+/* ── Student-first data tables (#students-units) ───────────────────────────
+   Opt-in modifier on the existing table.data, so the funding table is untouched.
+     table.data.fs-dash   centered figure columns, centered headers; the first
+                          column and any .txt column stay left (Sam's rule).
+     .fs-stack            below 800px each row becomes a card: the row header is
+                          the card title and every figure carries its own label,
+                          read from data-label through ::before so the label stays
+                          OUT of textContent (the Word export reads bare figures).
+                          Cards are a label-over-value grid that fits as many 96px+ columns as the width allows (2 at 320px, 3 at 390px, 6 at 700px); a change cell stacks its percent over its number.
+   No horizontal scrolling at any width: the columns are sized to fit 940px and
+   letter paper, and the phone layout drops the table geometry entirely.
+   Changes use deep colors (>= 7:1 on white) through --chg-up and --chg-down; zero is plain. */
+table.data.fs-dash th, table.data.fs-dash td { text-align: center; vertical-align: middle; }
+table.data.fs-dash thead th { line-height: 1.2; text-align: center; }
+table.data.fs-dash tbody th, table.data.fs-dash td.txt { text-align: left; }
+table.data.fs-dash td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+table.data.fs-dash td.txt { white-space: normal; }
+table.data.fs-dash tbody th.sub { padding-left: 26px; color: var(--muted); }
+.chg.up   { color: var(--chg-up); font-weight: 700; }
+.chg.down { color: var(--chg-down); font-weight: 700; }
+.chg.zero { color: var(--ink); }
+.chg .chg-n { font-weight: 400; }
+h3.fs-dash-title { margin: 26px 0 8px; }
+/* "Not on file yet": plain muted words at 12px (4.5:1 or better), no icon. */
+.fs-na { font-size: 12px; font-weight: 400; color: var(--muted); }
+/* One short source line under each table, always 12px. */
+p.fs-src  { font-size: 12px; line-height: 1.4; color: var(--faint); margin: 6px 0 0; }
+p.fs-note { font-size: 12px; line-height: 1.4; color: var(--muted); margin: 6px 0 0; }
+p.fs-fn   { font-size: 12px; line-height: 1.4; color: var(--muted); margin: 14px 0 0; }
+
+
+/* Sortable colleges table: light header so the cobalt sort buttons meet contrast
+   (navy fill + #0047AB would fail). Active direction is a thin CSS line arrow, no emoji. */
+table.data.fs-sortable thead th { background: var(--head-wash); color: var(--ink); }
+table.data.fs-sortable thead th, table.data.fs-sortable thead th .fs-sort {
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+button.fs-sort {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  margin: 0; padding: 0; border: 0; background: none; cursor: pointer;
+  font: inherit; font-weight: 700; color: var(--cobalt); text-decoration: none;
+  text-align: center; white-space: inherit; max-width: 100%;
+}
+button.fs-sort:hover, button.fs-sort:focus-visible { text-decoration: none; }
+button.fs-sort:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; border-radius: 2px; }
+.fs-sort-arrow {
+  display: inline-block; flex: 0 0 auto; width: 6px; height: 9px; position: relative;
+}
+.fs-sort-arrow[hidden] { display: none !important; }
+.fs-sort-arrow::before {
+  content: ""; position: absolute; left: 2px; top: 0; width: 0; height: 8px;
+  border-left: 1px solid currentColor;
+}
+.fs-sort-arrow[data-dir="down"]::after {
+  content: ""; position: absolute; left: 0; bottom: 0;
+  width: 5px; height: 5px;
+  border-right: 1px solid currentColor; border-bottom: 1px solid currentColor;
+  transform: rotate(45deg); transform-origin: 50% 80%;
+}
+.fs-sort-arrow[data-dir="up"]::after {
+  content: ""; position: absolute; left: 0; top: 0;
+  width: 5px; height: 5px;
+  border-right: 1px solid currentColor; border-bottom: 1px solid currentColor;
+  transform: rotate(-135deg); transform-origin: 50% 20%;
+}
+
+/* Show all / Show top 10: a real button, normal-weight blue at body size. */
+button.fs-show-all {
+  display: inline-block; margin: 10px 0 0; padding: 0; border: 0; background: none;
+  font: inherit; font-weight: 400; font-size: 1rem; line-height: 1.4;
+  color: var(--cobalt); text-decoration: none; cursor: pointer;
+}
+button.fs-show-all:hover, button.fs-show-all:focus-visible { text-decoration: none; }
+button.fs-show-all:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; border-radius: 2px; }
+button.fs-show-all[hidden] { display: none !important; }
+
+@media (max-width: 800px) {
+  table.data.fs-dash.fs-stack { background: none; display: block; }
+  /* Headers stay in the accessibility tree (visually hidden), as the labels come from data-label.
+     The sortable colleges table is the exception: its header is a visible sort bar, because a
+     clipped thead would hide the sort buttons. */
+  table.data.fs-dash.fs-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  table.data.fs-dash.fs-stack.fs-sortable thead {
+    position: static; width: auto; height: auto; overflow: visible; clip: auto; clip-path: none;
+    white-space: normal; display: block; margin: 0 0 10px;
+  }
+  table.data.fs-dash.fs-stack.fs-sortable thead tr {
+    display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 0; padding: 8px 10px;
+    background: var(--head-wash); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  }
+  table.data.fs-dash.fs-stack.fs-sortable thead th {
+    display: block; padding: 0; border: 0; background: none; text-align: center;
+  }
+  /* display:grid on the card rows would otherwise defeat the hidden attribute. */
+  table.data.fs-dash.fs-stack tbody tr[hidden] { display: none !important; }
+  table.data.fs-dash.fs-stack tbody { display: block; }
+  table.data.fs-dash.fs-stack tbody tr, table.data.fs-dash.fs-stack tbody tr:nth-child(even) {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px 6px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
+    margin: 0 0 8px; padding: 10px 12px;
+  }
+  table.data.fs-dash.fs-stack tbody tr.total { background: var(--surface-muted); border-top: 2px solid var(--border-strong); }
+  table.data.fs-dash.fs-stack tbody th { grid-column: 1 / -1; display: block; padding: 0; border: 0; font-weight: 700; color: var(--seal-blue-text); }
+  table.data.fs-dash.fs-stack tbody tr.total th { color: var(--ink); }
+  table.data.fs-dash.fs-stack tbody th.sub { padding-left: 14px; font-weight: 600; }
+  table.data.fs-dash.fs-stack td { display: flex; flex-direction: column; justify-content: space-between; padding: 0; border: 0; text-align: left; font-weight: 700; color: var(--ink); min-width: 0; white-space: normal; }
+  /* A card cell sits at the top of its grid row, so a tall neighbour cannot push its figure to the bottom. */
+  table.data.fs-dash.fs-stack td { align-self: start; }
+  table.data.fs-dash.fs-stack td.txt { display: block; grid-column: 1 / -1; font-weight: 400; color: var(--muted); }
+  table.data.fs-dash.fs-stack td::before { content: attr(data-label); display: block; font: 600 .72rem/1.25 var(--font-data); color: var(--muted); margin-bottom: 1px; }
+  table.data.fs-dash.fs-stack td.txt::before { display: inline; margin-right: 6px; }
+  table.data.fs-dash.fs-stack td.txt::before { content: attr(data-label) ":"; }
+  /* Change cells stack the percent over the number so three fit across a phone card. */
+  .fs-stack .chg .chg-pct, .fs-stack .chg .chg-n { display: block; }
+  /* A cell marked "Not on file yet" repeats on every card, so the card leaves it out; the section note says it once. */
+  table.data.fs-dash.fs-stack td.fs-na-cell { display: none; }
+  table.data.fs-dash.fs-stack.fs-sortable thead th.fs-na-head { display: none; }
+}
+
 /* ===========================================================================
    PRINT — "Save as PDF" produces a clean, letter-size journalist fact sheet.
    =========================================================================== */
@@ -545,4 +668,35 @@ footer.foot strong { color: var(--ink); }
   .story img { max-height: 2.6in; }
   thead { display: table-header-group; }
   footer.foot { break-inside: avoid; }
+  /* Student-first tables: keep the green/red change colors and the Example tag on paper; one 9pt source line. */
+  .chg { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table.data.fs-dash { font-size: 9.5pt; }
+  table.data.fs-dash th, table.data.fs-dash td { padding: 4pt 5pt; }
+  table.data.fs-dash thead th { font-size: 8.5pt; }
+  p.fs-src, p.fs-note, p.fs-fn { font-size: 12px; break-before: avoid; }
+  h3.fs-dash-title { break-after: avoid; }
+  /* Long colleges table: let it flow across pages, repeat the header, never split a row.
+     Overflow on .tbl-wrap and break-inside:avoid on table.data / [data-fsk] would keep
+     all 116 rows on one page or stop the header from repeating. */
+  .fs-dash-long, .fs-dash-long[data-fsk] { break-inside: auto !important; overflow: visible !important; break-before: page; }
+  table.data.fs-sortable {
+    display: table !important; border-collapse: separate; border-spacing: 0;
+    break-inside: auto !important; overflow: visible !important;
+  }
+  table.data.fs-sortable thead { display: table-header-group !important; break-inside: avoid; }
+  table.data.fs-sortable tbody { display: table-row-group !important; }
+  table.data.fs-sortable tr { break-inside: avoid; page-break-inside: avoid; }
+  table.data.fs-sortable tbody tr[hidden] { display: table-row !important; }
+  table.data.fs-sortable thead th { background: var(--head-wash); color: var(--ink); }
+  /* Inline-flex on the sort button can stop Chrome from repeating the thead; print as inline text. */
+  table.data.fs-sortable button.fs-sort { display: contents; color: var(--cobalt); font-weight: 700; }
+  button.fs-sort { color: var(--cobalt); font-weight: 700; }
+  table.data.fs-sortable thead th { background: var(--head-wash); color: var(--ink); }
+}
+
+/* Trend lines on Progress over time: Chancellor's Office blue, no hover-only action. */
+.fs-spark { display: block; margin: 0 auto; color: var(--seal-blue-text); }
+td.fs-spark-cell, th.fs-spark-head { width: 6.5rem; vertical-align: middle; }
+@media print {
+  .fs-spark { color: var(--seal-blue-text); width: 80px; height: 22px; }
 }

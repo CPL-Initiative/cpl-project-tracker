@@ -138,6 +138,10 @@ HISTORY_FILE = os.path.join(SCRIPT_DIR, "kpi_history.json")
 # Star, written by fetch_veteran_jst.py on the daily runner. Optional — the
 # generator degrades gracefully (no Vets/JST column / proxy retained) when absent.
 VETERAN_JST_FILE = os.path.join(SCRIPT_DIR, "veteran_jst.json")
+# The Aug 8, 2026 baseline for population units, population savings, 20-year impact and the Veteran
+# Sprint figures (read once from git history; see the file's _about). Optional: a missing file
+# shows no change line for those rows (nothing is invented).
+AUG8_BASELINE_FILE = os.path.join(SCRIPT_DIR, "kb", "reference", "dash_aug8_baseline.json")
 # The MAP dashboard feed kept whole (fetch_dashboard_feed.py on the daily runner,
 # dash source fix 1, 2026-12-06). Optional: kpi_history's six population-unit
 # keys are recorded only on a day the file's feed_date is today.
@@ -315,15 +319,15 @@ ALGO_DESCRIPTIONS = {
     },
     "eligible_units": {
         "source":      "CCCCO MAP CPL Dashboard (live scrape).",
-        "formula":     "Direct value pull of the ELIGIBLE UNITS metric.",
-        "assumptions": "Population breakdowns mirror the CCCCO dashboard.",
+        "formula":     "Direct value pull of MAP's own units figure (the Units field of the dashboard feed), shown as Applied units: credit units applied to students' CPL plans. It equals the Applied Credits total of View_CreditDistributionByCollege_APIDataset, unduplicated. The headline is the whole number; the change line compares with Aug 8, 2026 in kpi_history.json.",
+        "assumptions": "Population breakdowns are the feed's Military, Non-military and Apprenticeship units, in whole units (kpi_history.json units_military, units_workforce, units_apprentice).",
         "caveats":     "Falls back to the Excel KPI metric on project 3.2 if the live scrape is unavailable.",
         "last_modified": "2026-04-19",
     },
     "transcripted_units": {
         "source":      "CCCCO MAP CPL Dashboard (live scrape).",
-        "formula":     "Direct value pull of the TRANSCRIBED UNITS metric. 'Applied Credits' is a secondary number posted to student records.",
-        "assumptions": "Transcribed = credits actually posted to a student record (distinct from 'eligible').",
+        "formula":     "Direct value pull of the TRANSCRIBED UNITS metric, rounded to a whole number. It equals the Transcribed Credits total of View_CreditDistributionByCollege_APIDataset.",
+        "assumptions": "Transcribed = units posted to a student's transcript (distinct from applied units).",
         "caveats":     "Population breakdowns are reported directly by CCCCO.",
         "last_modified": "2026-04-19",
     },
@@ -363,18 +367,25 @@ ALGO_DESCRIPTIONS = {
         "last_modified": "2026-04-19",
     },
     "estimated_savings": {
-        "source":      "CCCCO MAP CPL Dashboard (live scrape). Fallback: {SAVINGS_DEFAULT} from KPI_Config sheet.",
-        "formula":     "Live value pull. CCCCO computes savings using the Beacon Economics per-unit factor (≈ ${BEACON_PER_UNIT_SAVINGS}/unit).",
-        "assumptions": "Per-population breakdowns (Military/Workforce/Apprentice) are proportional splits by eligible-unit share, not independent calculations.",
-        "caveats":     "BEACON_PER_UNIT_SAVINGS is a reference value; the actual savings math happens at CCCCO.",
-        "last_modified": "2026-04-19",
+        "source":      "CCCCO MAP CPL Dashboard feed (Savings and YearImpact, ALL COLLEGES). Aug 8 totals are the exact figures in kpi_history.json and live_metrics.json on Aug 8, 2026; the Aug 8 population figures are the MAP card's own display strings (kb/reference/dash_aug8_baseline.json).",
+        "formula":     "Estimated savings is MAP's own dollar figure for the student cost of the applied units, computed at CCCCO with the Beacon Economics per-unit factor (the reference value kept here is about ${BEACON_PER_UNIT_SAVINGS} per unit; today's feed implies the ratio shown on the card). The 20-year impact is MAP's own long-run earnings figure, shown inside this card; today's feed gives it as a multiple of the savings figure, shown on the card. Each change compares today with Aug 8, 2026.",
+        "assumptions": "Per-population figures (Military, Workforce and other, Apprentice) are MAP's own split. The Aug 8 population figures are rounded to the nearest $1 million, so those rows show whole-percent changes and are approximate.",
+        "caveats":     "The per-unit factor and the multiple are applied at CCCCO and are not recomputed here; the ratios on the card are read from the feed and move as MAP's college mix moves.",
+        "last_modified": "2026-12-07",
+    },
+    "pathways_with_cpl": {
+        "source":      "credential_reference_data.js (the Common Exhibit Reference: which course each college articulates an exhibit to), kb/reference/coci_program_course_file.csv.gz (COCI program-to-course membership), tmc/source_data/coci_program_export_2026-06-17.csv (program titles and awards) and kb/reference/cb_course_basic_fall2025.csv (college codes). Built by pathways_with_cpl.py.",
+        "formula":     "A COCI program (a degree or certificate in the Chancellor's Office Curriculum Inventory) counts when at least one course in it carries CPL at the same college. A course carries CPL when the Common Exhibit Reference lists it as that college's own course on an articulation, so the college grants credit for prior learning in it. A program counts once however many of its courses carry CPL. Programs and courses count when their COCI status is Active or Approved, the same rule as kb/_build_program_course_graph.py.",
+        "assumptions": "Course matching is by college and course ID (subject plus number, spaces removed). General education pattern certificates are programs like any other.",
+        "caveats":     "The program-course file does not list every program's courses, so the count is a lower bound.",
+        "last_modified": "2026-12-07",
     },
     "veteran_sprint": {
-        "source":      "Live CCCCO MAP CPL Dashboard scrape (star_college_count) + military data from the same scrape + View_StudentAggregatedValues (Custom Reporting Module).",
-        "formula":     "Headline = live star_college_count from the CCCCO scrape (the gold ⭐). JSTs Uploaded = military students (from cumulative_students breakdowns — every MAP military student has an uploaded JST) against the 30,000 Vet Sprint goal. Basic Training Credit = colleges with at least one student carrying JST military credits (View_StudentAggregatedValues, Military Credits > 0). Eligible CPL = military eligible units (from eligible_units breakdowns).",
-        "assumptions": "Vet Sprint goal = 30,000 JSTs uploaded. Having a JST on file is the qualifying signal for basic-training credit — every service member with a JST has completed basic training.",
-        "caveats":     "Headline value is the number of colleges participating, not students served. The colleges-with-a-JST count requires the student to carry eligible military credits; the MilStudents ACE-exhibit dataset will widen this to the full JST-upload universe once it lands in the Custom Reports module.",
-        "last_modified": "2026-06-12",
+        "source":      "Live CCCCO MAP CPL Dashboard feed (StarCollegeCount) and veteran_jst.json (veterans reported to MIS and JSTs uploaded to MAP, statewide and by college), plus View_StudentAggregatedValues (Custom Reporting Module) for the colleges with basic training credit. The Aug 8 values are the exact counts in veteran_jst.json and kpi_history.json on Aug 8, 2026.",
+        "formula":     "Headline = the number of Star Colleges. A college earns a star when the JSTs (Joint Services Transcripts, the military record of training and experience) uploaded to MAP are at least 75% of the veterans the college reported to MIS. JSTs uploaded is shown against the 30,000 Veteran Sprint goal. Colleges with basic training credit = colleges with at least one student whose JST carries military credit. Military applied units = the feed's military population units. Each change compares today with Aug 8, 2026.",
+        "assumptions": "Vet Sprint goal = 30,000 JSTs uploaded. Having a JST on file is the qualifying signal for basic-training credit. The Aug 8 military applied units are the MAP card's own figure rounded to the nearest 1,000, so that row's change is approximate.",
+        "caveats":     "The headline counts colleges, not students. The colleges-with-basic-training-credit count has no stored Aug 8 value, so it shows no change.",
+        "last_modified": "2026-12-07",
     },
     "twenty_year_impact": {
         "source":      "CCCCO MAP CPL Dashboard (live scrape).",
@@ -387,9 +398,9 @@ ALGO_DESCRIPTIONS = {
     # ── KPI Trends card ────────────────────────────────────────────
     "kpi_trends": {
         "source":      "kpi_history.json — one snapshot appended per day (idempotent; same-day runs overwrite).",
-        "formula":     "For each metric, render: today's value, deltas at 1d/7d/30d/QTD/1yr, and a 30-day sparkline.",
-        "assumptions": "QTD resets at the start of each academic quarter (Jul/Oct/Jan/Apr). Deltas are % for volumetric metrics and absolute counts for Active Colleges, MAP Exhibits, CCC Collaborative, Articulating Colleges, and Star Colleges.",
-        "caveats":     "A dash (—) means no historical value exists yet for that period; tracking begins the first time the pipeline ran. Sparklines need 2+ snapshots to render.",
+        "formula":     "For each metric, render today's value, the 30-day increase and the quarterly increase from Aug 8, 2026 (the first snapshot after the August duplicate-record cleanup). Students and units come first.",
+        "assumptions": "Each change shows the number and the percent. Counts of colleges and titles show the number only.",
+        "caveats":     "'Not on file yet' means no value exists for that date; tracking begins the first time the pipeline ran. Today's students and units are MAP's feed values; the snapshot file stores units truncated, so its latest transcribed value can read 1 lower.",
         "last_modified": "2026-04-19",
     },
 
@@ -1980,6 +1991,399 @@ def build_activity_kpis(projects, activities=None):
     return [groups[k] for k in sorted(groups.keys()) if k in groups]
 
 
+# ── Headline students and units, and the change since Aug 8 (Sam, 2026-12-07) ──
+# Headline numbers are MAP's own feed (live_metrics.json "raw", ALL COLLEGES):
+# students, Units (labelled Applied units) and TranscribedUnits, as whole numbers.
+# The Units and TranscribedUnits totals equal the Applied and Transcribed Credits
+# of View_CreditDistributionByCollege_APIDataset. Never a map_student_credit sum
+# and never the student-by-student ledger count.
+TREND_BASELINE_DATE = "2026-08-08"   # first snapshot after the August duplicate-record cleanup
+TREND_BASELINE_LABEL = "Aug 8"
+RETIRED_HEADLINE_KPIS = ("credit_recommendations", "twenty_year_impact")
+# Stable card keys for the dash's saved open/closed state: cplCommons.cardFold.v2.dash.<key>
+CARD_KEYS = {
+    "cumulative_students": "cplHeadcount", "eligible_units": "appliedUnits",
+    "transcripted_units": "transcribedUnits", "map_exhibits": "commonExhibitTitles",
+    "statewide_exhibits": "statewideExhibits", "active_colleges": "activeColleges",
+    "articulation_colleges": "articulatingColleges", "estimated_savings": "estimatedSavings",
+    "veteran_sprint": "veteranSprint", "pathways_with_cpl": "pathwaysWithCpl",
+}
+STAR_ICON = ('<svg class="kpi-star" role="img" aria-label="Star colleges" viewBox="0 0 24 24" width="18" height="18" '
+             'fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">'
+             '<path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.6l6.1-.8z"/></svg>')
+
+
+def _public_units_words(text):
+    """The public term is Applied units, never Eligible units (Sam, 2026-12-06). Display only:
+    data keys and MAP field names keep their names."""
+    return (str(text).replace("Avg Eligible Units", "Avg Applied units")
+            .replace("Eligible Units", "Applied units").replace("Eligible units", "Applied units"))
+
+
+def _fmt_whole(v):
+    return f"{int(round(float(v))):,}"
+
+
+def _trend_change(today, base):
+    """(diff, pct) against a baseline, or None when there is no usable baseline."""
+    if today is None or not base:
+        return None
+    diff = today - base
+    return diff, diff / base * 100
+
+
+def _signed(n, pct=False):
+    """+1,234 / −1,234 / 0 (a true minus sign; no sign at zero)."""
+    v = round(n, 1) if pct else int(round(n))
+    if v == 0:
+        return "0.0%" if pct else "0"
+    sign = "+" if v > 0 else "\u2212"
+    body = f"{abs(v):.1f}%" if pct else f"{abs(v):,}"
+    return sign + body
+
+
+def _chg_class(diff):
+    return "up" if diff > 0 else ("down" if diff < 0 else "zero")
+
+
+def apply_headline_units(kpis, live_data, history):
+    """Whole-number headlines, Applied units / Transcribed units labels, population
+    units in whole numbers, and the change since Aug 8 on the three headline cards."""
+    raw = (live_data or {}).get("raw") or {}
+    history = history or []
+    last = history[-1] if history else {}
+
+    def base(key):
+        return _history_lookup(history, key, date_str=TREND_BASELINE_DATE)
+
+    def base30(key):
+        return _history_lookup(history, key, days_ago=30)
+
+    def trend(card, today, key):
+        ch = _trend_change(today, base(key))
+        if card in kpis and ch:
+            kpis[card]["trend"] = {"from": base(key), "to": today, "diff": ch[0], "pct": ch[1],
+                                   "d30": _trend_change(today, base30(key))}
+
+    students = raw.get("Students")
+    if students and "cumulative_students" in kpis:
+        trend("cumulative_students", int(round(students)), "students")
+
+    # The headcount card: renamed (Sam, 2026-12-07) and footnoted with what Aug 8 means in MAP.
+    if "cumulative_students" in kpis:
+        kpis["cumulative_students"]["label"] = HEADCOUNT_LABEL
+        kpis["cumulative_students"]["footnote"] = [AUG8_HEADCOUNT_NOTE]
+        # Each population's headcount change since Aug 8, from kpi_history.json (exact counts).
+        raw_pop = (("Military", "students_military", raw.get("MilitaryStudents")),
+                   ("Workforce/Other", "students_workforce", raw.get("NonMilitaryStudents")),
+                   ("Apprentice", "students_apprentice", raw.get("AprenticeStudents")))
+        for bd in kpis["cumulative_students"].get("breakdowns", []):
+            for lab, hkey, today in raw_pop:
+                if bd.get("label") == lab and today:
+                    b0 = base(hkey)
+                    bd["chg"] = _row_change(today, b0, _fmt_whole(b0), base30=base30(hkey)) if b0 else None
+
+    pops = [("Military", "military"), ("Workforce/Other", "workforce"), ("Apprentice", "apprentice")]
+    aug8 = read_aug8_baseline()
+    students_today = raw.get("Students")
+    students_base = base("students")
+    for card, raw_key, label, hist_prefix, hist_key, b_key in (
+            ("eligible_units", "Units", "Applied units", "units", "eligible_units", "units"),
+            ("transcripted_units", "TranscribedUnits", "Transcribed units", "transcribed_units", "transcribed_units", "transcribed_units")):
+        total = raw.get(raw_key)
+        if not total or card not in kpis:
+            continue
+        k = kpis[card]
+        k["label"] = label
+        k["value"] = _fmt_whole(total)
+        if all(last.get(f"{hist_prefix}_{p}") for _, p in pops):
+            bds = []
+            for lab, p in pops:
+                today_v = last[f"{hist_prefix}_{p}"]
+                # Aug 8 population units: exact from kpi_history.json when it holds them, otherwise the
+                # MAP card's own rounded figure from kb/reference/dash_aug8_baseline.json.
+                exact = base(f"{hist_prefix}_{p}")
+                rounded = _parse_rounded((aug8.get(b_key) or {}).get(p))
+                if exact:
+                    chg = _row_change(today_v, exact, _fmt_whole(exact), base30=base30(f"{hist_prefix}_{p}"))
+                elif rounded:
+                    chg = _row_change(today_v, rounded, (aug8.get(b_key) or {}).get(p), approx=True)
+                else:
+                    chg = None
+                bds.append({"label": lab, "value": _fmt_whole(today_v), "chg": chg})
+            # Per student: units divided by students, today and on Aug 8 (both from stored totals).
+            b_total = base(hist_key)
+            if students_today and students_base and b_total:
+                per_now = total / students_today
+                per_then = b_total / students_base
+                s30, t30 = base30("students"), base30(hist_key)
+                per_30 = (t30 / s30) if (s30 and t30) else None
+                bds.append({"label": "Per student", "value": f"{per_now:.2f}",
+                            "chg": _row_change(per_now, per_then, f"{per_then:.2f}", base30=per_30)})
+            k["breakdowns"] = bds
+        trend(card, int(round(total)), hist_key)
+
+    # One line under the population rows: the three groups overlap (a student can be in more than one).
+    for card in ("cumulative_students", "eligible_units", "transcripted_units"):
+        if card in kpis:
+            fn = kpis[card].get("footnote") or []
+            if POPULATION_OVERLAP_NOTE not in fn:
+                fn.append(POPULATION_OVERLAP_NOTE)
+            kpis[card]["footnote"] = fn
+    return kpis
+
+
+HEADCOUNT_LABEL = "CPL headcount in MAP"
+POPULATION_OVERLAP_NOTE = "The Military, Workforce and other, and Apprentice populations overlap, so their figures add to more than the total."
+AUG8_HEADCOUNT_NOTE = ("Aug 8, 2026 is the date from which unduplicated headcount in MAP is measured, "
+                       "and the quarterly increase is measured from that date.")
+
+
+def _fmt_diff(v, kind=None):
+    """A signed change: +1,234, or +$16M / +$0.06B for the dollar cards."""
+    if kind == "m":
+        return ("+" if v > 0 else "\u2212") + f"${abs(v):,.0f}M" if round(v) else "0"
+    if kind == "b":
+        return ("+" if v > 0 else "\u2212") + f"${abs(v):.2f}B" if round(v, 2) else "0"
+    return _signed(v)
+
+
+def _inc_html(label, num, pct, diff):
+    """One increase line: the label, then the number and percent, kept together on one line."""
+    return (f'<div class="kpi-inc"><span class="kpi-inc-l">{label}</span> '
+            f'<span class="kpi-chg {_chg_class(diff)}">{num} \u00b7 {_signed(pct, pct=True)}</span></div>')
+
+
+def _trend_line_html(kpi, trend=None):
+    """The card's change block (Sam, 2026-12-07 1:25): "30-day increase" (today against 30 days ago in
+    kpi_history.json), then "Quarterly increase" (today against Aug 8, 2026). A missing 30-day value
+    leaves only the quarterly line."""
+    t = trend if trend is not None else kpi.get("trend")
+    if not t:
+        return ""
+    lines = ""
+    d30 = t.get("d30")
+    if d30:
+        num = _fmt_diff(d30[0], t.get("fmt"))
+        lines += _inc_html("30-day increase", num, d30[1], d30[0])
+    num = t["diff_s"] if t.get("text") else _signed(t["diff"])
+    lines += _inc_html("Quarterly increase", num, t["pct"], t["diff"])
+    return f'<div class="kpi-trend kpi-keep">{lines}</div>'
+
+
+def read_aug8_baseline(path=None):
+    """kb/reference/dash_aug8_baseline.json, or {} when absent or unreadable."""
+    path = path or AUG8_BASELINE_FILE
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            d = json.load(f)
+        return d if isinstance(d, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def _parse_rounded(text):
+    """'123k' -> 123000.0, '$178M' -> 178000000.0, '$1.7B' -> 1.7e9; None when it is not that shape."""
+    m = re.fullmatch(r"\$?\s*([0-9][0-9,]*\.?[0-9]*)\s*([kKmMbB]?)", str(text or "").strip())
+    if not m:
+        return None
+    mult = {"": 1.0, "k": 1e3, "m": 1e6, "b": 1e9}[m.group(2).lower()]
+    return float(m.group(1).replace(",", "")) * mult
+
+
+def _row_change(today, base, from_text, approx=False, base30=None):
+    """The per-row change since Aug 8: {from, pct, dir, approx}, or None without a usable baseline.
+    approx=True is for a baseline the MAP card rounded (to 1,000 units or $1 million): the percent
+    then shows as a whole number."""
+    if today is None or not base:
+        return None
+    diff = today - base
+    pct = diff / base * 100
+    out = {"from": from_text, "diff": diff, "pct": pct, "approx": bool(approx),
+           "dir": 1 if round(pct, 1) > 0 else (-1 if round(pct, 1) < 0 else 0)}
+    if base30 and not approx:
+        d = today - base30
+        out["d30"] = (d, d / base30 * 100)
+    return out
+
+
+def _chg_line_html(c):
+    """The quiet change lines under a breakdown row: '30-day increase +2,147 \u00b7 +6.9%', then
+    'Quarterly increase +6,582 \u00b7 +24.7%'. A row whose Aug 8 base is MAP's rounded card figure has no 30-day
+    value, so it shows the quarterly line only, as a whole percent. A ratio (per student) shows the percent only."""
+    if not c:
+        return ""
+    def cls(p):
+        return "up" if round(p, 1) > 0 else ("down" if round(p, 1) < 0 else "zero")
+    def num(d):
+        return "" if abs(d) < 1 and d != int(d) else _fmt_diff(d) + " \u00b7 "
+    out = ""
+    if c.get("d30"):
+        d30, p30 = c["d30"]
+        out += (f'<div class="kpi-bd-chg"><span class="kpi-inc-l">30-day increase</span> '
+                f'<span class="kpi-chg {cls(p30)}">{num(d30)}{_signed(p30, pct=True)}</span></div>')
+    if c.get("approx"):
+        r = round(c["pct"])
+        pct = "0%" if r == 0 else (("+" if r > 0 else "\u2212") + f"{abs(r)}%")
+    else:
+        pct = _signed(c["pct"], pct=True)
+    q = pct if c.get("approx") else f'{num(c["diff"])}{pct}'
+    out += (f'<div class="kpi-bd-chg"><span class="kpi-inc-l">Quarterly increase</span> '
+            f'<span class="kpi-chg {cls(c["pct"])}">{q}</span></div>')
+    return out
+
+
+def _money_short(v):
+    """$422M, $1.7B."""
+    return f"${v / 1e9:.1f}B" if v >= 1e9 else f"${v / 1e6:,.0f}M"
+
+
+def apply_headline_cards(kpis, live_data, history, veteran_jst=None, pathways=None):
+    """Veteran Sprint and Estimated savings in the same slim format as the headcount card, with the
+    20-year impact folded into Estimated savings, and the College Pathways with CPL count card
+    (Sam, 2026-12-07). Every figure is a feed or repo value; a row with no stored Aug 8 value shows
+    no change. Run after apply_headline_units."""
+    raw = (live_data or {}).get("raw") or {}
+    history = history or []
+    aug8 = read_aug8_baseline()
+    POP = {"Military": "military", "Workforce/Other": "workforce", "Apprentice": "apprentice"}
+
+    def hbase(key):
+        return _history_lookup(history, key, date_str=TREND_BASELINE_DATE)
+
+    # ── Estimated savings, with the 20-year impact inside ──
+    sav = raw.get("Savings"); yi = raw.get("YearImpact")
+    if sav and "estimated_savings" in kpis:
+        card = kpis["estimated_savings"]
+        sav_m = round(sav / 1e6, 1)
+        b_m = hbase("savings_m")
+        card["label"] = "Estimated savings"
+        card["value"] = _money_short(sav)
+        card["breakdowns"] = [dict(b) for b in (card.get("breakdowns") or [])]
+        if b_m:
+            ch = _trend_change(sav_m, b_m)
+            card["trend"] = {"text": True, "from_s": f"${b_m:,.0f}M", "to_s": f"${sav_m:,.0f}M", "diff": ch[0],
+                             "diff_s": _fmt_diff(ch[0], "m"), "pct": ch[1],
+                             "d30": _trend_change(sav_m, _history_lookup(history, "savings_m", days_ago=30)), "fmt": "m"}
+        s_base = aug8.get("savings") or {}
+        for bd in card["breakdowns"]:
+            p = POP.get(bd.get("label"))
+            if p:
+                bd["chg"] = _row_change(_parse_rounded(bd["value"]), _parse_rounded(s_base.get(p)), s_base.get(p), approx=True)
+        if yi:
+            yi_b = round(yi / 1e9, 2)
+            yb = hbase("year_impact_b")
+            e_bds = [dict(b) for b in (kpis.get("twenty_year_impact", {}).get("breakdowns") or [])]
+            y_base = aug8.get("year_impact") or {}
+            for bd in e_bds:
+                p = POP.get(bd.get("label"))
+                if p:
+                    bd["chg"] = _row_change(_parse_rounded(bd["value"]), _parse_rounded(y_base.get(p)), y_base.get(p), approx=True)
+            extra = {"label": "20-year impact", "value": _money_short(yi), "breakdowns": e_bds}
+            if yb:
+                ch = _trend_change(yi_b, yb)
+                extra["trend"] = {"text": True, "from_s": f"${yb:.2f}B", "to_s": f"${yi_b:.2f}B", "diff": ch[0],
+                                  "diff_s": _fmt_diff(ch[0], "b"), "pct": ch[1],
+                                  "d30": _trend_change(yi_b, _history_lookup(history, "year_impact_b", days_ago=30)), "fmt": "b"}
+            card["extra"] = extra
+        units = raw.get("Units")
+        calc = []
+        if units:
+            calc.append(f"Estimated savings, {_money_short(sav)}: MAP's own figure (${sav:,.0f}) for the cost to students of the "
+                        f"{units:,.0f} applied units, worked out at the Chancellor's Office with the Beacon Economics per-unit factor. "
+                        f"Today's feed implies ${sav / units:,.0f} per unit.")
+        a_sav = (aug8.get("savings") or {}).get("total_exact"); a_yi = (aug8.get("year_impact") or {}).get("total_exact")
+        if sav and yi:
+            then = f"; on Aug 8 it was {a_yi / a_sav:.2f} times" if (a_sav and a_yi) else ""
+            calc.append(f"20-year impact, {_money_short(yi)}: MAP's own long-run earnings figure (${yi:,.0f}). Today it is "
+                        f"{yi / sav:.2f} times the savings figure{then}.")
+        calc.append("The 30-day increase compares today with 30 days ago and the quarterly increase compares today with Aug 8, 2026. Savings use kpi_history.json (whole dollar millions); the 20-year impact uses its two-decimal dollar billions. "
+                    "The population rows have no 30-day value; their quarterly increase compares with the MAP card's own Aug 8 figures, which round to the nearest $1 million, so their percents are whole numbers and approximate.")
+        card["calc"] = calc
+        card["footnote"] = ["Source: MAP CPL Dashboard feed (Savings and YearImpact), the same figures as MAP's own dashboard.", POPULATION_OVERLAP_NOTE]
+
+    # ── Veteran Sprint ──
+    if "veteran_sprint" in kpis:
+        card = kpis["veteran_sprint"]
+        sw = (veteran_jst or {}).get("statewide") or {}
+        vets = int(sw.get("vets") or 0); jst = int(sw.get("jst") or 0)
+        stars = int((live_data or {}).get("star_college_count") or sw.get("star_colleges") or 0)
+        vb = aug8.get("veteran_sprint") or {}
+        card["label"] = "Veteran Sprint"
+        card["sub"] = "Star colleges"
+        if stars:
+            card["value"] = str(stars)
+            b_star = hbase("star_colleges") or vb.get("star_colleges")
+            if b_star:
+                ch = _trend_change(stars, b_star)
+                card["trend"] = {"text": True, "from_s": f"{b_star:,}", "to_s": f"{stars:,}", "diff": ch[0],
+                                 "diff_s": _signed(ch[0]), "pct": ch[1],
+                                 "d30": _trend_change(stars, _history_lookup(history, "star_colleges", days_ago=30))}
+        basic = next((dict(b) for b in (card.get("breakdowns") or []) if str(b.get("label", "")).startswith("Basic Training Credit")), None)
+        mil_units = ((history[-1] if history else {}).get("units_military"))
+        rows = []
+        if jst:
+            b = vb.get("jsts_uploaded")
+            rows.append({"label": "JSTs uploaded", "value": f"{jst:,}",
+                         "note": "of the 30,000 Veteran Sprint goal",
+                         "chg": _row_change(jst, b, f"{b:,}") if b else None})
+        if vets:
+            b = vb.get("vets_reported")
+            rows.append({"label": "Veterans reported", "value": f"{vets:,}", "note": "reported to MIS by colleges",
+                         "chg": _row_change(vets, b, f"{b:,}") if b else None})
+        if basic:
+            basic["label"] = "Basic training credit"
+            rows.append(basic)
+        if mil_units:
+            r = _parse_rounded((aug8.get("units") or {}).get("military"))
+            rows.append({"label": "Military applied units", "value": _fmt_whole(mil_units),
+                         "chg": _row_change(mil_units, r, (aug8.get("units") or {}).get("military"), approx=True) if r else None})
+        card["breakdowns"] = rows
+        card["star"] = True
+        calc = []
+        if stars:
+            calc.append(f"Star colleges, {stars}: a college earns a star when the JSTs uploaded to MAP are at least 75% of the veterans it reported to MIS. "
+                        f"The headline is MAP's own count of those colleges.")
+        if jst and vets:
+            b_cov = (vb.get("jsts_uploaded") or 0) / vb["vets_reported"] * 100 if vb.get("vets_reported") else None
+            calc.append(f"JSTs uploaded, {jst:,}, against the 30,000 goal ({jst / 30000 * 100:.0f}%). Statewide, JSTs per veteran reported is {jst / vets * 100:.0f}% "
+                        f"({jst:,} divided by {vets:,})" + (f", up from {b_cov:.0f}% on Aug 8." if b_cov else "."))
+        if basic:
+            calc.append(f"Basic training credit, {basic['value']}: colleges with at least one student whose JST carries military credit (View_StudentAggregatedValues). No Aug 8 value is stored, so no change shows.")
+        if mil_units:
+            calc.append(f"Military applied units, {_fmt_whole(mil_units)}: the feed's military population units. The Aug 8 figure is the MAP card's own, rounded to the nearest 1,000, so that percent is whole and approximate.")
+        calc.append("Veterans reported, JSTs uploaded and the star count on Aug 8 are exact counts from veteran_jst.json and kpi_history.json.")
+        card["calc"] = calc
+        card["footnote"] = ["A star marks a college whose JSTs uploaded are at least 75% of the veterans it reported to MIS."]
+
+    # ── College Pathways with CPL ──
+    if pathways:
+        n = pathways["programs_with_cpl"]
+        cur = pathways["programs_current"]
+        grp = pathways.get("by_award", {})
+        card = {
+            "value": f"{n:,}", "label": "College Pathways with CPL",
+            "sub": "COCI programs with a course that carries CPL",
+            "breakdowns": [
+                {"label": "Colleges", "value": f"{pathways['colleges']:,}", "note": "with at least one such program"},
+                {"label": "Certificates", "value": f"{grp.get('Certificate', 0):,}"},
+                {"label": "Degrees", "value": f"{grp.get('Degree', 0):,}"},
+                {"label": "Associate degrees for transfer", "value": f"{grp.get('Associate degree for transfer', 0):,}"},
+                {"label": "Share of current programs", "value": f"{n / cur * 100:.1f}%", "note": f"of {cur:,}"},
+            ],
+            "calc": [
+                f"College Pathways with CPL, {n:,}: COCI programs (degrees and certificates in the Chancellor's Office Curriculum Inventory) with at least one course that carries CPL at the same college. A program counts once.",
+                f"A course carries CPL when the Common Exhibit Reference lists it as the college's own course on an articulation. {pathways['cpl_courses_in_programs']:,} such courses sit inside these programs, at {pathways['colleges']:,} of the {pathways['colleges_with_cpl_courses']:,} colleges that articulate any course.",
+                f"The base is the {cur:,} COCI programs with Active or Approved status that the program-course file lists. {pathways.get('active_only_programs_with_cpl', 0):,} of the {n:,} are Active programs.",
+            ],
+            "footnote": ["The program-course file does not list every program's courses, so this is a lower bound."],
+        }
+        if pathways.get("programs_with_cpl_without_flagged"):
+            card["calc"].append(f"Leaving out the exhibit titles flagged as courses mistaken for exhibits gives {pathways['programs_with_cpl_without_flagged']:,}.")
+        kpis["pathways_with_cpl"] = card
+    return kpis
+
+
 def render_kpi_section_html(kpis, kpi_display_order=None, kpi_params=None):
     """
     Generate static HTML for the headline KPI cards section,
@@ -1989,11 +2393,14 @@ def render_kpi_section_html(kpis, kpi_display_order=None, kpi_params=None):
                 interpolate placeholders in algo descriptions).
     """
     default_order = ['cumulative_students', 'eligible_units', 'transcripted_units',
-                     'credit_recommendations', 'map_exhibits',
+                     'map_exhibits',
                      'statewide_exhibits',
                      'active_colleges', 'articulation_colleges',
-                     'estimated_savings', 'veteran_sprint', 'twenty_year_impact']
+                     'estimated_savings', 'veteran_sprint', 'pathways_with_cpl']
     display_keys = kpi_display_order if kpi_display_order else default_order
+    # Credit Recommendations is dropped from the headline cards (Sam, 2026-12-07) and the 20-year
+    # impact lives inside Estimated savings. Their data stays in kpis for the workplan sync and exports.
+    display_keys = [k for k in display_keys if k not in RETIRED_HEADLINE_KPIS]
 
     cards_html = ""
     for key in display_keys:
@@ -2004,7 +2411,9 @@ def render_kpi_section_html(kpis, kpi_display_order=None, kpi_params=None):
         # ── Standard KPI card rendering ──
         sub_html = ""
         if kpi.get("sub"):
-            sub_html = f'<div class="kpi-sub" style="font-size:0.75rem;opacity:0.85;margin-top:2px;color:var(--text-muted);">{kpi["sub"]}</div>'
+            keep = " kpi-keep" if (str(kpi["sub"]).startswith("Target:") or key == "veteran_sprint") else ""
+            sub_html = f'<div class="kpi-sub{keep}" style="font-size:0.75rem;opacity:0.85;margin-top:2px;color:var(--text-muted);">{kpi["sub"]}</div>'
+        trend_html = _trend_line_html(kpi)
         bd_html = ""
         if kpi.get("breakdowns"):
             rows = ""
@@ -2013,13 +2422,31 @@ def render_kpi_section_html(kpis, kpi_display_order=None, kpi_params=None):
                 rows += (f'<div class="kpi-bd-row">'
                          f'<span class="kpi-bd-label">{bd["label"]}{note_html}</span>'
                          f'<span class="kpi-bd-value">{bd["value"]}</span>'
-                         f'</div>\n')
+                         f'</div>\n' + _chg_line_html(bd.get("chg")))
             bd_html = f'<div class="kpi-breakdowns">{rows}</div>'
+        # A second figure folded into the card (Estimated savings carries the 20-year impact): its line
+        # stays in the card's head (kpi-keep) and its own change and rows open with the details.
+        extra = kpi.get("extra")
+        extra_head = extra_html = ""
+        if extra:
+            extra_head = (f'<div class="kpi-keep kpi-extra"><span class="kpi-extra-l">{extra["label"]}</span> '
+                          f'<span class="kpi-extra-v">{extra["value"]}</span></div>')
+            ex_rows = "".join(
+                f'<div class="kpi-bd-row"><span class="kpi-bd-label">{b["label"]}</span>'
+                f'<span class="kpi-bd-value">{b["value"]}</span></div>\n' + _chg_line_html(b.get("chg"))
+                for b in extra.get("breakdowns", []))
+            extra_html = (f'<div class="kpi-breakdowns kpi-extra-body"><div class="kpi-extra-title">{extra["label"]}: '
+                          f'{extra["value"]}</div>{_trend_line_html(kpi, extra.get("trend"))}{ex_rows}</div>')
+        calc_html = ""
+        if kpi.get("calc"):
+            items = "".join(f'<li>{c}</li>' for c in kpi["calc"])
+            calc_html = (f'<div class="kpi-calc"><div class="kpi-calc-title">How each number is calculated</div>'
+                         f'<ul>{items}</ul></div>')
 
         # Footnote (e.g. tier criteria for Active Colleges)
         fn_html = ""
         if kpi.get("footnote"):
-            fn_items = "".join(f'<div class="kpi-fn-item">{item}</div>' for item in kpi["footnote"])
+            fn_items = "".join(f'<div class="kpi-fn-item">{_public_units_words(item)}</div>' for item in kpi["footnote"])
             fn_html = f'<div class="kpi-footnote">{fn_items}</div>'
 
         algo_html = render_algo_details(key, params=kpi_params)
@@ -2031,16 +2458,19 @@ def render_kpi_section_html(kpis, kpi_display_order=None, kpi_params=None):
         # Sprint — Star Colleges; same glyph the College Activity table uses
         # for MAP Star College status). Decorative — kept out of kpi["value"]
         # so exports/reports that read the value stay clean.
-        star_html = ('<span class="kpi-star" aria-hidden="true" title="MAP Star Colleges"'
-                     ' style="font-size:0.5em;vertical-align:0.35em;margin-left:0.12em;">⭐</span>'
-                     if kpi.get("star") else "")
+        star_html = f'<span class="kpi-star-wrap" title="MAP Star Colleges">{STAR_ICON}</span>' if kpi.get("star") else ""
+        card_key = CARD_KEYS.get(key, re.sub(r"[^a-z0-9]+", "", key.title().replace("_", "")))
         cards_html += (
-            f'        <div class="{card_cls}">\n'
+            f'        <div class="{card_cls}" data-card-key="{card_key}">\n'
             f'            <div class="kpi-number">{kpi["value"]}{star_html}</div>\n'
             f'            <div class="kpi-label">{kpi["label"]}</div>\n'
+            f'            {extra_head}\n'
             f'            {sub_html}\n'
+            f'            {trend_html}\n'
             f'            {bd_html}\n'
+            f'            {extra_html}\n'
             f'            {fn_html}\n'
+            f'            {calc_html}\n'
             f'            {algo_html}\n'
             f'        </div>\n'
         )
@@ -3893,7 +4323,7 @@ def compute_headline_kpis(projects, budget, config_overrides=None, live_data=Non
         "estimated_savings": {
             "value": savings,
             "label": "Estimated Savings",
-            "sub": "Eligible units, Beacon Economics"
+            "sub": "Applied units, Beacon Economics"
         },
         "veteran_sprint": (lambda: {
             "value": (lambda v: str(v) if v else "—")(int((live_data or {}).get("star_college_count", 0))),
@@ -3935,6 +4365,27 @@ def _quarter_start(dt):
     else:                   return dt.replace(month=4,  day=1)
 
 
+_PATHWAYS_RESULT = {}
+
+
+def compute_pathways_with_cpl():
+    """pathways_with_cpl.compute() for the repo's own files; {} (the card is left out) on any failure."""
+    global _PATHWAYS_RESULT
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("pathways_with_cpl", os.path.join(SCRIPT_DIR, "pathways_with_cpl.py"))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        res = mod.compute(SCRIPT_DIR)
+        res.pop("rows", None)
+        res["programs_with_cpl_without_flagged"] = mod.compute(SCRIPT_DIR, skip_flagged=True)["programs_with_cpl"]
+        _PATHWAYS_RESULT = res
+    except Exception as e:  # fails soft: a missing source file leaves the card out
+        print(f"WARNING: College Pathways with CPL not computed: {e}")
+        _PATHWAYS_RESULT = {}
+    return _PATHWAYS_RESULT
+
+
 def log_daily_snapshot(live_data, exhibit_data):
     """Append today's metric snapshot to kpi_history.json (idempotent — overwrites same-day entry).
     Returns the full sorted history list.
@@ -3950,8 +4401,8 @@ def log_daily_snapshot(live_data, exhibit_data):
         "students_military":     int(raw.get("MilitaryStudents", 0)),
         "students_workforce":    int(raw.get("NonMilitaryStudents", 0)),
         "students_apprentice":   int(raw.get("AprenticeStudents", 0)),   # API typo preserved
-        "eligible_units":        int(raw.get("Units", 0)),
-        "transcribed_units":     int(raw.get("TranscribedUnits", 0)),
+        "eligible_units":        int(round(raw.get("Units", 0))),
+        "transcribed_units":     int(round(raw.get("TranscribedUnits", 0))),   # round, never truncate: 88,941.65 is 88,942 (Sam, 2026-12-07)
         "savings_m":             round(raw.get("Savings", 0) / 1_000_000, 1),
         "year_impact_b":         round(raw.get("YearImpact", 0) / 1_000_000_000, 2),
         "active_colleges":       int((live_data or {}).get("active_college_count", 0))
@@ -3990,6 +4441,9 @@ def log_daily_snapshot(live_data, exhibit_data):
     # Population units from the dashboard feed (dash source fix 1, 2026-12-06): NEW keys, after the
     # existing ones, so no existing key or its 1d/7d/30d delta changes. No KPI card reads them yet.
     snapshot.update(feed_unit_history_keys(today=today))
+    # College Pathways with CPL (COCI programs with a CPL course): a NEW key, so no existing series moves.
+    if _PATHWAYS_RESULT.get("programs_with_cpl"):
+        snapshot["pathways_with_cpl"] = int(_PATHWAYS_RESULT["programs_with_cpl"])
 
     history = _write_kpi_history(HISTORY_FILE, snapshot, _committed_history_length(HISTORY_FILE))
     print(f"  Logged daily KPI snapshot ({len(history)} total entries in kpi_history.json)")
@@ -4083,9 +4537,14 @@ def _write_kpi_history(path, snapshot, committed_len=None):
     return history
 
 
-def _sparkline_svg(values, width=110, height=30, color="#E3B341"):
-    """Return an inline SVG sparkline for a list of numeric values."""
-    vals = [v for v in values if v is not None and v > 0]
+def _sparkline_svg(values, width=110, height=28, color="#002F6D", sid="s"):
+    """Return an inline SVG sparkline for a list of numeric values.
+
+    Chancellor's Office blue is the default (Sam, 2026-12-07). Zeros stay in the
+    series so a dip to zero is visible; only missing values are dropped. Each
+    call needs its own `sid` so gradient ids do not collide on the page.
+    """
+    vals = [v for v in values if v is not None]
     if len(vals) < 2:
         return f'<svg width="{width}" height="{height}"></svg>'
     mn, mx = min(vals), max(vals)
@@ -4102,11 +4561,11 @@ def _sparkline_svg(values, width=110, height=30, color="#E3B341"):
     cx, cy = pts[-1]
     return (
         f'<svg width="{width}" height="{height}" style="display:block;overflow:visible">'
-        f'<defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1">'
+        f'<defs><linearGradient id="sg-{sid}" x1="0" y1="0" x2="0" y2="1">'
         f'<stop offset="0%" stop-color="{color}" stop-opacity="0.25"/>'
         f'<stop offset="100%" stop-color="{color}" stop-opacity="0.02"/>'
         f'</linearGradient></defs>'
-        f'<path d="{area}" fill="url(#sg)" stroke="none"/>'
+        f'<path d="{area}" fill="url(#sg-{sid})" stroke="none"/>'
         f'<path d="{line}" fill="none" stroke="{color}" stroke-width="1.8" '
         f'stroke-linejoin="round" stroke-linecap="round"/>'
         f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="3" fill="{color}"/>'
@@ -4145,149 +4604,116 @@ def _delta_badge(current, previous, abs_format=False):
     return badge, pct
 
 
-def render_kpi_history_card(history, kpi_params=None):
-    """Render a full-width KPI Trends card from kpi_history.json data."""
+def render_kpi_history_card(history, kpi_params=None, live_raw=None):
+    """Render the full-width KPI Trends panel from kpi_history.json.
+
+    Slim style (Sam, 2026-12-07): the normal 1px card border and no thick top bar.
+    Columns are Today, 30-day increase and Quarterly increase (from Aug 8, 2026); students and units come first.
+    Each change shows the number and the percent, deep green for an increase, deep
+    red for a decrease and neutral at zero. Today's students and units are MAP's
+    feed values when live_raw is given (whole numbers)."""
     if not history:
         return ""
 
     today_entry = history[-1]
-    today_str   = today_entry.get("date", "")
-    today_dt    = datetime.strptime(today_str, "%Y-%m-%d") if today_str else _now_pt()
+    today_str = today_entry.get("date", "")
+    raw = live_raw or {}
+    live_today = {
+        "students": raw.get("Students"),
+        "eligible_units": raw.get("Units"),
+        "transcribed_units": raw.get("TranscribedUnits"),
+    }
 
-    # Academic quarter start date for current quarter
-    q_start = _quarter_start(today_dt).strftime("%Y-%m-%d")
+    PERIODS = [("30-day increase", 30, None), ("Quarterly increase", None, TREND_BASELINE_DATE)]
 
-    # Periods: label → days_ago (None means use date_str for quarter)
-    PERIODS = [
-        ("1d",  1,   None),
-        ("7d",  7,   None),
-        ("30d", 30,  None),
-        ("QTD", None, q_start),
-        ("1yr", 365, None),
-    ]
+    def _int(v): return f"{int(round(v)):,}"
+    def _money(v): return f"${v:,.0f}M"
 
-    # Metrics to display: (key, display_label, format_fn, abs_delta?)
-    def _fmt_students(v): return f"{v:,}"
-    def _fmt_units(v):    return f"{int(v/1000)}k" if v >= 1000 else str(v)
-    def _fmt_savings(v):  return f"${v:.0f}M"
-    def _fmt_int(v):      return f"{v:,}"
-    def _fmt_recs(v):     return f"{v:,}"
-
-    def _fmt_sub(v): return f"  {v:,}"   # indented to signal sub-row
-
+    # (key, label, formatter, show percent, indent)
     METRICS = [
-        ("students",              "CPL Students",           _fmt_students, False),
-        ("students_military",     "↳ Military",             _fmt_sub,      False),
-        ("students_workforce",    "↳ Workforce / Other",    _fmt_sub,      False),
-        ("students_apprentice",   "↳ Apprentice",           _fmt_sub,      False),
-        ("credit_recs",           "Credit Recs",            _fmt_recs,    False),
-        ("active_colleges",       "Active Colleges",        _fmt_int,      True),
-        ("savings_m",             "Est. Savings",           _fmt_savings,  False),
-        # Re-grained to COMMON EXHIBIT TITLES (2026-07-09, Sam's call) — the
-        # rows read the NEW history keys (Session-88 pattern: never repoint a
-        # label onto a different grain's series; deltas read "—" until the new
-        # series accrues). The old group-grain keys (map_exhibits,
-        # ccc_exhibits) keep recording for provenance but leave Trends.
-        ("common_titles",         "Common Exhibit Titles",  _fmt_int,      True),
-        ("ccc_common_titles",     "CCC Common Titles",      _fmt_int,      True),
-        ("articulating_colleges", "Articulating Colleges",  _fmt_int,      True),
-        ("star_colleges",         "Veteran Star Colleges",  _fmt_int,      True),
+        ("students",              HEADCOUNT_LABEL,             _int,   True,  False),
+        ("students_military",     "Military",                  _int,   True,  True),
+        ("students_workforce",    "Workforce and other",       _int,   True,  True),
+        ("students_apprentice",   "Apprentice",                _int,   True,  True),
+        ("eligible_units",        "Applied units",             _int,   True,  False),
+        ("transcribed_units",     "Transcribed units",         _int,   True,  False),
+        ("credit_recs",           "Credit recommendations",    _int,   True,  False),
+        ("active_colleges",       "Active colleges",           _int,   False, False),
+        ("savings_m",             "Estimated savings",         _money, True,  False),
+        # Common titles re-grained 2026-07-09 (Session-88 pattern: never repoint a
+        # label onto a different grain's series).
+        ("common_titles",         "Common exhibit titles",     _int,   False, False),
+        ("ccc_common_titles",     "CCC common titles",         _int,   False, False),
+        ("articulating_colleges", "Articulating colleges",     _int,   False, False),
+        ("star_colleges",         "Veteran Star colleges",     _int,   False, False),
     ]
 
-    # Build sparkline values (last 30 entries) for each metric
-    recent = history[-30:]
-
-    # Header row
-    period_headers = "".join(
-        f'<th style="font-size:0.65rem;color:var(--text-muted);font-weight:600;'
-        f'text-transform:uppercase;padding:0.2rem 0.5rem;text-align:center;'
-        f'white-space:nowrap;">{p[0]}</th>'
-        for p in PERIODS
-    )
-    header = (
-        f'<tr>'
-        f'<th style="font-size:0.65rem;color:var(--text-muted);font-weight:600;'
-        f'text-transform:uppercase;padding:0.2rem 0.5rem;text-align:left;">Metric</th>'
-        f'<th style="font-size:0.65rem;color:var(--text-muted);font-weight:600;'
-        f'text-transform:uppercase;padding:0.2rem 0.5rem;text-align:right;">Today</th>'
-        f'{period_headers}'
-        f'<th style="font-size:0.65rem;color:var(--text-muted);font-weight:600;'
-        f'text-transform:uppercase;padding:0.2rem 0.5rem;text-align:center;">30-Day Trend</th>'
-        f'</tr>'
-    )
+    th = ('padding:0.4rem 0.6rem;font-size:0.8rem;font-weight:600;color:var(--text-body);'
+          'text-align:center;white-space:nowrap;border-bottom:1px solid var(--border);')
+    header = (f'<tr><th scope="col" style="{th}text-align:left;">Measure</th>'
+              f'<th scope="col" style="{th}">Today</th>'
+              + "".join(f'<th scope="col" style="{th}">{p[0]}</th>' for p in PERIODS)
+              + f'<th scope="col" style="{th}">Trend</th></tr>')
 
     rows_html = ""
-    for key, label, fmt_fn, use_abs in METRICS:
-        current = today_entry.get(key, 0)
-        if current == 0:
+    for key, label, fmt_fn, show_pct, indent in METRICS:
+        current = live_today.get(key) or today_entry.get(key, 0)
+        if not current:
             continue
-        current_str = fmt_fn(current)
-
-        is_sub = label.startswith("↳")
-        row_style    = "border-top:1px solid rgba(28,28,26,0.05);" if is_sub else "border-top:1px solid var(--border);"
-        label_style  = (f"padding:0.15rem 0.5rem 0.15rem 1.2rem;font-size:0.68rem;"
-                        f"color:var(--text-muted);white-space:nowrap;{row_style}") if is_sub else \
-                       (f"padding:0.3rem 0.5rem;font-size:0.75rem;"
-                        f"color:var(--text-body);white-space:nowrap;{row_style}")
-        value_style  = (f"padding:0.15rem 0.5rem;font-size:0.68rem;font-weight:600;"
-                        f"color:var(--text-muted);text-align:right;white-space:nowrap;{row_style}") if is_sub else \
-                       (f"padding:0.3rem 0.5rem;font-size:0.8rem;font-weight:700;"
-                        f"color:var(--mustard-text);text-align:right;white-space:nowrap;{row_style}")
-        cell_style   = f"padding:{'0.15rem' if is_sub else '0.3rem'} 0.5rem;text-align:center;{row_style}"
-        spark_style  = f"padding:{'0.15rem' if is_sub else '0.3rem'} 0.8rem;{row_style}"
-
-        # Delta badges for each period
-        delta_cells = ""
+        current = int(round(current)) if key in live_today else current
+        rs = "border-top:1px solid var(--border);"
+        lab_style = (f"padding:{'0.25rem' if indent else '0.4rem'} 0.6rem {'0.25rem' if indent else '0.4rem'} "
+                     f"{'1.6rem' if indent else '0.6rem'};font-size:0.85rem;"
+                     f"color:{'var(--text-muted)' if indent else 'var(--text-strong)'};text-align:left;"
+                     f"font-weight:{'400' if indent else '600'};{rs}")
+        cell = f"padding:{'0.25rem' if indent else '0.4rem'} 0.6rem;font-size:0.85rem;text-align:center;{rs}"
+        cells = ""
         for _, days_ago, date_str in PERIODS:
             prev = _history_lookup(history, key, days_ago=days_ago, date_str=date_str)
-            badge, _ = _delta_badge(current, prev, abs_format=use_abs)
-            if is_sub:
-                badge = badge.replace("font-size:0.68rem", "font-size:0.62rem")
-            delta_cells += f'<td style="{cell_style}">{badge}</td>'
+            ch = _trend_change(current, prev)
+            if ch is None:
+                cells += f'<td style="{cell}"><span style="color:var(--text-muted);">Not on file yet</span></td>'
+                continue
+            diff, pct = ch
+            if key == "savings_m":
+                num = ("+" if diff > 0 else "\u2212") + f"${abs(diff):,.0f}M" if round(diff) else "0"
+            else:
+                num = _signed(diff)
+            inner = f'<span class="kpi-chg {_chg_class(diff)}">{num}</span>'
+            if show_pct:
+                inner += f'<br><span class="kpi-chg {_chg_class(diff)}">{_signed(pct, pct=True)}</span>'
+            cells += f'<td style="{cell}">{inner}</td>'
+        series = [e.get(key) for e in history if e.get("date", "") >= TREND_BASELINE_DATE]
+        if series:
+            series = list(series)
+            series[-1] = current
+        spark = _sparkline_svg(series, width=96 if indent else 110, height=22 if indent else 28, sid=key)
+        rows_html += (f'<tr><th scope="row" style="{lab_style}">{label}</th>'
+                      f'<td style="{cell}font-weight:600;color:var(--text-strong);">{fmt_fn(current)}</td>'
+                      f'{cells}'
+                      f'<td style="{cell}">{spark}</td></tr>')
 
-        # Sparkline (smaller for sub-rows) — darkened gold for contrast on the
-        # now-light trend card (#E3B341 was a dark-card stroke).
-        spark_vals = [e.get(key, 0) for e in recent]
-        spark_color = "rgba(139,104,0,0.55)" if is_sub else "#8B6800"
-        spark_svg   = _sparkline_svg(spark_vals, height=20 if is_sub else 30, color=spark_color)
-
-        rows_html += (
-            f'<tr>'
-            f'<td style="{label_style}">{label}</td>'
-            f'<td style="{value_style}">{current_str}</td>'
-            f'{delta_cells}'
-            f'<td style="{spark_style}">'
-            f'{spark_svg}</td>'
-            f'</tr>'
-        )
-
-    n_entries = len(history)
     first_date = history[0].get("date", "") if history else ""
-    since_note = f"Tracking since {first_date} &nbsp;·&nbsp; {n_entries} daily snapshot{'s' if n_entries != 1 else ''}" if first_date else ""
-    aq_label   = _academic_quarter(today_dt)
+    since_note = (f"Tracking since {first_date} · {len(history)} daily snapshot"
+                  f"{'s' if len(history) != 1 else ''}") if first_date else ""
 
     html = f"""
-    <div style="grid-column:1/-1;background:var(--surface-opaque);border:1px solid var(--border);border-radius:8px;
-                border-top:4px solid var(--gold-accent);padding:1.2rem 1.5rem;
-                box-shadow:0 8px 30px rgba(20,20,30,0.08);">
-      <div style="display:flex;align-items:baseline;justify-content:space-between;
-                  margin-bottom:0.8rem;">
-        <div>
-          <span style="font-family:Georgia,serif;font-size:1rem;font-weight:bold;
-                       color:var(--mustard-text);">KPI Trends</span>
-          <span style="font-size:0.7rem;color:var(--text-muted);margin-left:0.8rem;">
-            Academic {aq_label} &nbsp;·&nbsp; QTD resets each academic quarter (Jul/Oct/Jan/Apr)
-          </span>
-        </div>
-        <span style="font-size:0.65rem;color:var(--text-muted);">{since_note}</span>
+    <div class="kpi-trends-panel" style="grid-column:1/-1;background:var(--surface-opaque);border:1px solid var(--border);border-radius:8px;
+                padding:0;overflow:hidden;box-shadow:0 8px 30px rgba(20,20,30,0.08);">
+      <div class="kpi-trends-head" style="display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:0.3rem 1rem;
+                  padding:0.9rem 1.5rem;border-bottom:1px solid var(--border);
+                  background:radial-gradient(circle at 60% 55%, rgba(205,226,245,.45), rgba(205,226,245,0) 32%), linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 55%, #F5FAFF 76%, #EAF4FB 100%);">
+        <span style="font-family:Georgia,serif;font-size:1.05rem;font-weight:bold;color:#002F6D;">CPL Headcount in MAP and Units: 30-day and Quarterly Increase</span>
+        <span style="font-size:0.75rem;color:#4A5565;">{since_note}</span>
       </div>
-      <div style="overflow-x:auto;" tabindex="0" role="region" aria-label="KPI Trends">
+      <div class="kpi-trends-body" style="overflow-x:auto;padding:0.4rem 1.2rem 0.2rem;" tabindex="0" role="region" aria-label="KPI Trends">
         <table style="width:100%;border-collapse:collapse;">
           <thead>{header}</thead>
           <tbody>{rows_html}</tbody>
         </table>
       </div>
-      {render_algo_details("kpi_trends", params=kpi_params)}
+      <p class="kpi-trends-fn" style="margin:0;padding:0.4rem 1.5rem 0.8rem;font-size:0.75rem;line-height:1.4;color:#4A5565;">The 30-day increase compares today with the value 30 days ago, and the quarterly increase compares today with Aug 8, 2026, the first snapshot after August&rsquo;s duplicate-record cleanup. Each change shows the number and the percent; green is an increase and red a decrease. The trend line is the daily value from Aug 8 to today, in Chancellor&rsquo;s Office blue. Applied units are credit units applied to students&rsquo; CPL plans; transcribed units are units posted to the transcript. Aug 8, 2026 is the date from which unduplicated headcount in MAP is measured, and the quarterly increase is measured from that date.</p>
+      <div style="padding:0 1.5rem 1rem;">{render_algo_details("kpi_trends", params=kpi_params)}</div>
     </div>
 """
     return html
@@ -5708,22 +6134,10 @@ def merge_exhibit_metrics(kpis, exhibit_data):
         fn = [f"{name}: {_fmt_int(count)}" for name, count in sorted_types[:5]]
         kpis["credit_recommendations"]["footnote"] = fn
 
-    # ── Enrich with credit distribution data if available ──
-    cd = exhibit_data.get("credit_distribution")
-    if cd:
-        # Add Applied Credits breakdown to Transcribed Units card (if it exists)
-        if "transcripted_units" in kpis:
-            existing_bds = kpis["transcripted_units"].get("breakdowns", [])
-            # Add applied credits as a breakdown if not already present
-            has_applied = any("applied" in (b.get("label", "").lower()) for b in existing_bds)
-            if not has_applied:
-                existing_bds.append({
-                    "label": "Applied Credits",
-                    "value": _fmt_int(int(cd["total_applied_credits"])),
-                    "note": "posted to student records",
-                })
-                kpis["transcripted_units"]["breakdowns"] = existing_bds
-
+    # The Transcribed card used to carry an "Applied Credits (posted to student
+    # records)" row. Applied units are not posted to records (transcribed units
+    # are), and the number repeated the Applied units card, so the row is gone
+    # (Sam, 2026-12-07; apply_headline_units sets both unit cards).
     kpis["_exhibit_updated"] = exhibit_data.get("generated_at", "")
     kpis["_exhibit_source"] = exhibit_data.get("source_file", "")
     kpis["_exhibit_datasets"] = exhibit_data.get("datasets_found", [])
@@ -11299,6 +11713,78 @@ EXHIBIT_ANALYSIS_CSS = """
     .kpi-card-wide { grid-column: auto; }
     .kpi-card-wide .kpi-footnote { display: block; }
 }
+/* ─── Change since Aug 8 on the headline cards and the Trends panel (2026-12-07) ───
+   Deep green and deep red clear 4.5:1 on white; the dark theme gets lighter inks. */
+.kpi-trend, .kpi-trends-panel { --chg-up:#095A26; --chg-down:#9C1219; --chg-zero:var(--text-muted); }
+.kpi-trend { font-size:0.75rem; margin-top:4px; color:var(--text-body); }
+.kpi-trend .kpi-inc { margin-top:3px; display:flex; flex-direction:column; align-items:center; line-height:1.35; }
+.kpi-inc-l { white-space:nowrap; }
+.kpi-inc .kpi-chg, .kpi-bd-chg .kpi-chg { white-space:nowrap; }
+/* A row never stretches to an opened card (align-items:start); kpi_cards.js gives every closed card the
+   same height, and only an opened card grows (Sam, 2026-12-07 1:25; COBIx nit). */
+.kpi-section { align-items:start; }
+.kpi-card.kc-collapsed { min-height:var(--kc-closed-h, auto); box-sizing:border-box; }
+/* The white-to-blue wash runs down the whole page, behind every section to the bottom (Sam, 2026-12-07 1:25).
+   It is painted on a body ::before that spans the body's full height, because a background on the root
+   element is sized to the viewport only. Dark mode gets the same wash in dark inks. */
+html { background: #FFFFFF; }
+body { background-color: transparent; position: relative; }
+body::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(circle at 60% 55%, rgba(205,226,245,.45), rgba(205,226,245,0) 32%), linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 55%, #F5FAFF 76%, #EAF4FB 100%);
+}
+:root[data-theme="dark"] html, :root[data-theme="dark"] { background: #14181F; }
+:root[data-theme="dark"] body::before {
+    background: radial-gradient(circle at 60% 55%, rgba(40,78,120,.35), rgba(40,78,120,0) 32%), linear-gradient(90deg, #14181F 0%, #14181F 55%, #16202C 76%, #18283A 100%);
+}
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { background: #14181F; }
+    :root:not([data-theme="light"]) body::before {
+        background: radial-gradient(circle at 60% 55%, rgba(40,78,120,.35), rgba(40,78,120,0) 32%), linear-gradient(90deg, #14181F 0%, #14181F 55%, #16202C 76%, #18283A 100%);
+    }
+}
+@media print {
+    body::before { display: none; }
+    body { background-color: #FFFFFF; }
+}
+.kpi-chg.up { color:var(--chg-up); font-weight:600; }
+.kpi-chg.down { color:var(--chg-down); font-weight:600; }
+.kpi-chg.zero { color:var(--chg-zero); }
+/* Slim card extras: a change line under a population row, the folded 20-year impact, the star icon, one small footnote font */
+.kpi-bd-chg { text-align:right; font-size:0.75rem; color:var(--text-muted); margin:-0.05rem 0 0.2rem; }
+.kpi-bd-chg .kpi-chg { font-weight:600; }
+.kpi-bd-chg .kpi-chg.zero { font-weight:400; }
+.kpi-card .kpi-extra { text-align:center; font-size:0.78rem; color:var(--text-body); margin:-0.2rem 0 0.35rem; }
+.kpi-card .kpi-extra-v { font-family:'Playfair Display', Georgia, serif; font-weight:700; font-size:1.05rem; color:var(--text-strong); }
+.kpi-extra-body { margin-top:0.6rem; }
+.kpi-extra-title { font-weight:600; font-size:0.78rem; color:var(--text-body); }
+.kpi-star-wrap { display:inline-block; margin-left:0.2em; vertical-align:0.3em; color:var(--mustard-text, #7A5B00); line-height:1; }
+.kpi-star-wrap .kpi-star { display:block; }
+.kpi-card .kpi-footnote .kpi-fn-item, .kpi-card-wide .kpi-fn-item { font-size:0.75rem; line-height:1.4; }
+.kpi-calc { margin-top:0.6rem; border-top:1px solid var(--border); padding-top:0.4rem; text-align:left; }
+.kpi-calc-title { font-size:0.78rem; font-weight:600; color:var(--text-body); }
+.kpi-calc ul { margin:0.2rem 0 0; padding-left:1.1rem; }
+.kpi-calc li { font-size:0.75rem; line-height:1.4; color:var(--text-muted); margin:0.15rem 0; }
+@media (max-width: 520px) {
+    .kpi-trends-panel .kpi-trends-body { padding-left:0.4rem !important; padding-right:0.4rem !important; }
+    .kpi-trends-panel th, .kpi-trends-panel td { padding-left:0.3rem !important; padding-right:0.3rem !important; font-size:0.8rem !important; }
+    .kpi-trends-panel th[scope="row"] { white-space:normal !important; }
+    .kpi-trends-panel .kpi-trends-head, .kpi-trends-panel .kpi-trends-fn { padding-left:1rem !important; padding-right:1rem !important; }
+}
+@media (max-width: 520px) {
+    .ca-no-default-credit { display:table !important; margin:0.25rem 0 0 0 !important; }
+}
+/* Navy sparklines need a light ink on the dark theme. */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .kpi-trends-panel svg path[fill="none"] { stroke:#9CC3F0; }
+    :root:not([data-theme="light"]) .kpi-trends-panel svg circle { fill:#9CC3F0; }
+}
+:root[data-theme="dark"] .kpi-trends-panel svg path[fill="none"] { stroke:#9CC3F0; }
+:root[data-theme="dark"] .kpi-trends-panel svg circle { fill:#9CC3F0; }
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .kpi-trend, :root:not([data-theme="light"]) .kpi-trends-panel { --chg-up:#7FD79A; --chg-down:#FF9AA0; }
+}
+:root[data-theme="dark"] .kpi-trend, :root[data-theme="dark"] .kpi-trends-panel { --chg-up:#7FD79A; --chg-down:#FF9AA0; }
 .cpl-analytics-body,
 .activity-kpi-body {
     background-color: var(--surface-opaque);
@@ -13329,10 +13815,10 @@ def main():
         kpi_order_pairs.sort(key=lambda x: x[0])
         kpi_display_order = [k for _, k in kpi_order_pairs]
         default_keys = ['cumulative_students', 'eligible_units', 'transcripted_units',
-                        'credit_recommendations', 'map_exhibits',
+                        'map_exhibits',
                         'statewide_exhibits',
                         'active_colleges', 'articulation_colleges',
-                        'estimated_savings', 'veteran_sprint', 'twenty_year_impact']
+                        'estimated_savings', 'veteran_sprint', 'pathways_with_cpl']
         for dk in default_keys:
             if dk not in kpi_display_order:
                 kpi_display_order.append(dk)
@@ -13391,8 +13877,15 @@ def main():
     apply_live_activity_current(activity_kpis, annual_goals, kpis, live_data)
 
     # Log daily snapshot and render trends + activity cards
+    compute_pathways_with_cpl()
     kpi_history = log_daily_snapshot(live_data, exhibit_data)
-    trends_card_html   = render_kpi_history_card(kpi_history, kpi_params=kpi_params)
+    # Headline cards: MAP's own whole-number students and units, Applied units
+    # label, change since Aug 8. After the workplan syncs above on purpose, so the
+    # Annual Workplan Current keeps reading the values it read before.
+    apply_headline_units(kpis, live_data, kpi_history)
+    apply_headline_cards(kpis, live_data, kpi_history, veteran_jst=veteran_jst, pathways=_PATHWAYS_RESULT)
+    trends_card_html   = render_kpi_history_card(kpi_history, kpi_params=kpi_params,
+                                                 live_raw=(live_data or {}).get("raw"))
     college_last_activity    = exhibit_data.get("college_last_activity",    {}) if exhibit_data else {}
     college_military_students = exhibit_data.get("college_military_students", {}) if exhibit_data else {}
 

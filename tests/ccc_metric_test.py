@@ -90,14 +90,14 @@ def _trends_with(ccc_common_titles, ccc_exhibits, ccc_collaborative):
 
 
 # Anchor on the label cell marker; the card legend may name metrics in prose.
-ROW = ">CCC Common Titles<"
+ROW = ">CCC common titles<"
 OLD_ROW = ">CCC Collaborative<"
 html = _trends_with(47, 132, 61)
 row = html.split(ROW, 1)[1][:400] if ROW in html else ""
-check("Trends data row renders 'CCC Common Titles'", ROW in html, True)
-check("Trends 'CCC Common Titles' shows 47 (ccc_common_titles)", ">47<" in row, True)
-check("Trends 'CCC Common Titles' does NOT show 132 (ccc_exhibits)", ">132<" in row, False)
-check("Trends 'CCC Common Titles' does NOT show 61 (adopting cols)", ">61<" in row, False)
+check("Trends data row renders 'CCC common titles'", ROW in html, True)
+check("Trends 'CCC common titles' shows 47 (ccc_common_titles)", ">47<" in row, True)
+check("Trends 'CCC common titles' does NOT show 132 (ccc_exhibits)", ">132<" in row, False)
+check("Trends 'CCC common titles' does NOT show 61 (adopting cols)", ">61<" in row, False)
 check("the group-grain 'CCC Collaborative' row left Trends", OLD_ROW in html, False)
 
 # With ccc_common_titles 0/absent (a pre-re-grain history row) the data row is
