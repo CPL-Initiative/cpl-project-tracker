@@ -49,7 +49,7 @@ h1{font-size:clamp(1.7rem,1.1rem + 1.9vw,2.6rem);line-height:1.05;letter-spacing
 </section>
 <section class="grid">
  <article class="card"><div class="k">Results in MAP</div><h2>Students earning credit</h2>
-  <div class="big">{{students}}<small>students with CPL in MAP, up {{students_delta}} since Aug 8, 2026</small></div>
+  <div class="big">{{students}}<small>CPL headcount in MAP, up {{students_delta}} since Aug 8, 2026</small></div>
   <p>Colleges have applied {{units}} units of credit for prior learning, and {{transcribed}} are already on transcripts.</p>
   <div class="mini"><div class="kpi"><b>${{savings_m}}M</b><span>estimated student savings</span></div><div class="kpi"><b>{{active}}</b><span>colleges active in MAP</span></div></div></article>
  <article class="card"><div class="k">Veteran Sprint</div><h2>Veterans' training counts</h2>
@@ -64,8 +64,8 @@ h1{font-size:clamp(1.7rem,1.1rem + 1.9vw,2.6rem);line-height:1.05;letter-spacing
   <div class="mini"><div class="kpi"><b>{{apprentices}}</b><span>apprentices with CPL, {{apprentice_colleges}} colleges</span></div><div class="kpi"><b>{{appr_exhibits}}</b><span>apprenticeship exhibits tagged</span></div></div></article>
  <article class="card vision"><div class="k">The big project</div><h2>All the data, in one place</h2>
   <div class="ccc"><span>Collect</span><span>Curate</span><span>Connect</span></div>
-  <div class="big">{{pw_programs}} <span class="of">of {{programs}}</span><small>programs already include a course you can earn by CPL, at {{pw_colleges}} colleges (a floor, still growing)</small></div>
-  <p>We've collected every program from all {{harvested}} colleges' catalogs, so we can show anyone which programs their experience counts toward.</p>
+  <div class="big">{{pw_programs}} <span class="of">of {{pw_current}}</span><small>college programs already include a course you can earn by CPL, at {{pw_colleges}} colleges (a floor, still growing)</small></div>
+  <p>We've collected all {{programs}} programs from {{harvested}} colleges' catalogs, so we can show anyone which programs their experience counts toward.</p>
   <div class="mini"><div class="kpi"><b>{{credit_recs}}</b><span>credit recommendations in MAP</span></div><div class="kpi"><b>{{titles}}</b><span>credential titles in MAP</span></div></div></article>
 </section>
 <section class="bottom">

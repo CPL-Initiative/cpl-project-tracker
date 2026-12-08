@@ -8,6 +8,7 @@ Screen 1, library/cpl-innovation-showcase/index.html: one laptop screen on what 
 where it is going. Every figure is read from the repo at build time (live_metrics.json, kpi_history.json,
 veteran_jst.json, fact_sheet_metrics.json, kb/status/commons_data.json); the few that are not on main yet come
 from showcase_inputs.json, each with its source and date, and the page's source line says "as of" for them.
+Programs with CPL come from pathways_with_cpl.compute(), the same call as the dash's card.
 Rerun after a scrape to refresh the figures.
 
 Screen 2, library/my-cpl-story/index.html: the My CPL Story slideshow, stories_template.html plus stories.json.
@@ -54,7 +55,10 @@ def showcase():
     fs = json.load(open(ROOT / "fact_sheet_metrics.json"))
     commons = json.load(open(ROOT / "kb" / "status" / "commons_data.json"))["statewide"]
     inp = json.load(open(HERE / "showcase_inputs.json"))
-    ap, pw, inv = inp["apprenticeship"], inp["pathways"], inp["investment"]
+    ap, inv = inp["apprenticeship"], inp["investment"]
+    sys.path.insert(0, str(ROOT))
+    import pathways_with_cpl  # the dash's College Pathways with CPL card, same computation
+    pw = pathways_with_cpl.compute(str(ROOT))
 
     trades = []
     for t in ap["trades_30plus"]:
@@ -69,7 +73,7 @@ def showcase():
 
     scraped = day(lm["scraped_at"])
     sources = (f"Sources: MAP dashboard feed, {scraped}; COBI Commons and the CPL Fact Sheet data, {scraped}; "
-               f"apprenticeship figures and programs with CPL as of {day(ap['as_of'])}. "
+               f"apprenticeship figures as of {day(ap['as_of'])}. "
                "Aug 8, 2026 is the date from which unduplicated headcount is measured in MAP.")
     v = {
         "built": scraped,
@@ -82,7 +86,7 @@ def showcase():
         "pairs_30": n(sum(len(t["pairs"]) for t in ap["trades_30plus"])),
         "apprentices": n(now["students_apprentice"]), "apprentice_colleges": n(ap["apprentice_colleges"]),
         "appr_exhibits": n(ap["exhibits_tagged"]),
-        "pw_programs": n(pw["programs_with_cpl"]), "pw_colleges": n(pw["colleges"]),
+        "pw_programs": n(pw["programs_with_cpl"]), "pw_colleges": n(pw["colleges"]), "pw_current": n(pw["programs_current"]),
         "programs": n(commons["programs"]), "harvested": n(commons["harvested"]),
         "credit_recs": n(str(fs["credit_recommendations"]["total"]).replace(",", "")),
         "titles": n(str(fs["map_exhibits"]["total"]).replace(",", "")),
