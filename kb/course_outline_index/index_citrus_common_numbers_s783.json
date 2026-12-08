@@ -1,0 +1,269 @@
+{
+ "_about": "Citrus College's common course numbers, each at the address the catalog's own outline list gives it (discover run 48119182712: the C is dropped, ENGL C1000 at course-outlines/ENGL-1000/). Read 48075657356 answered 404 on these at the C spelling. S783; hunt-courses-citrus-common-number-404s.",
+ "url": "https://catalog.citruscollege.edu/course-outlines/",
+ "host": "citruscollege",
+ "source": "kb/course_outline_index/discover_48119182712.json",
+ "index": {
+  "ARTH C1100": [
+   {
+    "title": "Survey of Art from Prehistory to the Medieval Era",
+    "course_id": null,
+    "reports": [
+     "https://catalog.citruscollege.edu/course-outlines/ARTH-1100/"
+    ]
+   }
+  ],
+  "ARTH C1100H": [
+   {
+    "title": "Survey of Art from Prehistory to the Medieval Era - Honors",
+    "course_id": null,
+    "reports": [
+     "https://catalog.citruscollege.edu/course-outlines/ARTH-1100H/"
+    ]
+   }
+  ],
+  "ARTH C1200": [
+   {
+    "title": "Survey of Art from the Renaissance to Contemporary",
+    "course_id": null,
+    "reports": [
+     "https://catalog.citruscollege.edu/course-outlines/ARTH-1200/"
+    ]
+   }
+  ],
+  "ARTH C1200H": [
+   {
+    "title": "Survey of Art from the Renaissance to Contemporary - Honors",
+    "course_id": null,
+    "reports": [
+     "https://catalog.citruscollege.edu/course-outlines/ARTH-1200H/"
+    ]
+   }
+  ],
+  "COMM C1000": [
+   {
+    "title": "Introduction to Public Speaking",
+    "course_id": null,
+    "reports": [
+     "https://catalog.citruscollege.edu/course-outlines/COMM-1000/"
+    ]
+   }
+  ],
+  "COMM C1000H": [
+   {
+    "title": "Introduction to Public Speaking - Honors",
+    "course_id": null,
+    "reports": [
+     "https://catalog.citruscollege.edu/course-outlines/COMM-1000H/"
+    ]
+   }
+  ],
+  "COMM C1004": [
+   {
+    "title": "Interpersonal Communication",
+    "course_id": null,
+    "reports": [
+     "https://catalog.citruscollege.edu/course-outlines/COMM-1004/"
+    ]
+   }
+  ],
+  "COMM C1004H": [
+   {
+    "title": "Interpersonal Communication - Honors",
+    "course_id": null,
+    "reports": [
+     "https://catalog.citruscollege.edu/course-outlines/COMM-1004H/"
+    ]
+   }
+  ],
+  "ECON C2001": [
+   {
+    "title": "Principles of Microeconomics",
+    "course_id": null,
+    "reports": [
+     "https://catalog.citruscollege.edu/course-outlines/ECON-2001/"
+    ]
+   }
+  ],
+  "ECON C2002": [
+   {
+    "title": "Principles of Macroeconomics",
+    "course_id": null,
+    "reports": [
+     "https://catalog.citruscollege.edu/course-outlines/ECON-2002/"
+    ]
+   }
+  ],
+  "ENGL C1000": [
+   {
+    "title": "Academic Reading and Writing",
+    "course_id": null,
+    "reports": [
+     "https://catalog.citruscollege.edu/course-outlines/ENGL-1000/"
+    ]
+   }
+  ],
+  "ENGL C1000E": [
+   {
+    "title": "Academic Reading and Writing",
+    "course_id": null,
+    "reports": [
+     "https://catalog.citruscollege.edu/course-outlines/ENGL-1000E/"
+    ]
+   }
+  ],
+  "ENGL C1000H": [
+   {
+    "title": "Academic Reading and Writing - Honors",
+    "course_id": null,
+    "reports": [
+     "https://catalog.citruscollege.edu/course-outlines/ENGL-1000H/"
+    ]
+   }
+  ],
+  "ENGL C1001": [
+   {
+    "title": "Critical Thinking and Writing",
+    "course_id": null,
+    "reports": [
+     "https://catalog.citruscollege.edu/course-outlines/ENGL-1001/"
+    ]
+   }
+  ],
+  "ENGL C1001H": [
+   {
+    "title": "Critical Thinking and Writing - Honors",
+    "course_id": null,
+    "reports": [
+     "https://catalog.citruscollege.edu/course-outlines/ENGL-1001H/"
+    ]
+   }
+  ],
+  "ENGL C1002": [
+   {
+    "title": "Introduction to Literature",
+    "course_id": null,
+    "reports": [
+     "https://catalog.citruscollege.edu/course-outlines/ENGL-1002/"
+    ]
+   }
+  ],
+  "ENGL C1002H": [
+   {
+    "title": "Introduction to Literature - Honors",
+    "course_id": null,
+    "reports": [
+     "https://catalog.citruscollege.edu/course-outlines/ENGL-1002H/"
+    ]
+   }
+  ],
+  "ENGL C1003": [
+   {
+    "title": "Critical Thinking and Writing through Literature",
+    "course_id": null,
+    "reports": [
+     "https://catalog.citruscollege.edu/course-outlines/ENGL-1003/"
+    ]
+   }
+  ],
+  "ENGL C1003H": [
+   {
+    "title": "Critical Thinking and Writing through Literature - Honors",
+    "course_id": null,
+    "reports": [
+     "https://catalog.citruscollege.edu/course-outlines/ENGL-1003H/"
+    ]
+   }
+  ],
+  "HIST C1001": [
+   {
+    "title": "United States History to 1877",
+    "course_id": null,
+    "reports": [
+     "https://catalog.citruscollege.edu/course-outlines/HIST-1001/"
+    ]
+   }
+  ],
+  "HIST C1001H": [
+   {
+    "title": "United States History to 1877 - Honors",
+    "course_id": null,
+    "reports": [
+     "https://catalog.citruscollege.edu/course-outlines/HIST-1001H/"
+    ]
+   }
+  ],
+  "HIST C1002": [
+   {
+    "title": "United States History since 1865",
+    "course_id": null,
+    "reports": [
+     "https://catalog.citruscollege.edu/course-outlines/HIST-1002/"
+    ]
+   }
+  ],
+  "HIST C1002H": [
+   {
+    "title": "United States History since 1865 - Honors",
+    "course_id": null,
+    "reports": [
+     "https://catalog.citruscollege.edu/course-outlines/HIST-1002H/"
+    ]
+   }
+  ],
+  "POLS C1000": [
+   {
+    "title": "American Government and Politics",
+    "course_id": null,
+    "reports": [
+     "https://catalog.citruscollege.edu/course-outlines/POLS-1000/"
+    ]
+   }
+  ],
+  "POLS C1000H": [
+   {
+    "title": "American Government and Politics - Honors",
+    "course_id": null,
+    "reports": [
+     "https://catalog.citruscollege.edu/course-outlines/POLS-1000H/"
+    ]
+   }
+  ],
+  "PSYC C1000": [
+   {
+    "title": "Introduction to Psychology",
+    "course_id": null,
+    "reports": [
+     "https://catalog.citruscollege.edu/course-outlines/PSYC-1000/"
+    ]
+   }
+  ],
+  "PSYC C1000H": [
+   {
+    "title": "Introduction to Psychology - Honors",
+    "course_id": null,
+    "reports": [
+     "https://catalog.citruscollege.edu/course-outlines/PSYC-1000H/"
+    ]
+   }
+  ],
+  "STAT C1000": [
+   {
+    "title": "Introduction to Statistics",
+    "course_id": null,
+    "reports": [
+     "https://catalog.citruscollege.edu/course-outlines/STAT-1000/"
+    ]
+   }
+  ],
+  "STAT C1000H": [
+   {
+    "title": "Introduction to Statistics - Honors",
+    "course_id": null,
+    "reports": [
+     "https://catalog.citruscollege.edu/course-outlines/STAT-1000H/"
+    ]
+   }
+  ]
+ }
+}

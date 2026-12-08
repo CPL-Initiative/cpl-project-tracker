@@ -1,3 +1,4 @@
-catalog=citrus
-parts=3
-run=2026-12-08T14:30Z S782 Citrus College full read (1,029 courses, objectives only), after trial 48073185785 passed the objectives-only gate 22 of 22 (citrus_recall.json)
+index=kb/course_outline_index/index_citrus_common_numbers_s783.json
+slugs=citrus
+parts=1
+run=2026-12-08T18:00Z S783 Citrus College common course numbers: the 29 records codes in the C spelling that answered 404 in read 48075657356, each at the address the catalog's own outline list gives it (discover run 48119182712); objectives only
