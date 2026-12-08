@@ -10,7 +10,7 @@
    "colleges": 5,
    "courses": 47170,
    "credentials": 1107,
-   "other": 2740,
+   "other": 2732,
    "programs": 2092
   },
   "kinds": {
@@ -178,10 +178,6 @@
     "rows": 2,
     "frees": 12
    },
-   "remint_apply": {
-    "rows": 1,
-    "frees": 9
-   },
    "programs_item1_places_none": {
     "rows": 2,
     "frees": 10
@@ -259,6 +255,10 @@
     "frees": 1
    },
    "coci_cn_collision": {
+    "rows": 1,
+    "frees": 1
+   },
+   "exhibit_subject_skipped_on_load": {
     "rows": 1,
     "frees": 1
    },
@@ -5050,32 +5050,6 @@
    "note": "credentials: Adobe Illustrator 2; Construction Industry Certification; DSLR and Lighting for Professional Production 1 Beginning; English as a Second Language; Human Anatomy and Physiology 3; Introduction to Energy Surveying; Marine Technology Apprenticeship Work Experience; Photography (PHOT 5 — local); Photography (PHOT 6A — local)"
   },
   {
-   "area": "subjects",
-   "id": "hunt-subjects-wexp-a1-remint-apply",
-   "key": "hunt-subjects-wexp-a1-remint-apply",
-   "kind": "remint_apply",
-   "college": "Statewide (nine M-IDs to WEXP, 11 courses)",
-   "source": "#4300 (41195d14): kb/wexp_remint_out/2026-12-07/alias_map.json, the A1 dry run; docs/coursecontrolnumber_remint.md",
-   "reason": "Sam's WEXP cleanup A1 (Dec 7 2026, 5:52 AM PT, Subjects' chat) re-mints nine M-IDs to WEXP. #4300 merged the dry run and nothing is applied: S778 held the apply because its context was near the WARN line. The apply, its receipt and the ALIAS_MAPS entry in kb/alias_chain.py land in one cron window (the daily ladder 06:17, 09:17, 12:17 UTC), per the mandatory playbook.",
-   "found_on": "2026-12-07",
-   "recheck_on": "2026-12-09",
-   "owner": "COBI",
-   "examples": [
-    "the nine A1 M-IDs in kb/wexp_remint_out/2026-12-07/alias_map.json"
-   ],
-   "frees": {
-    "n": 9,
-    "what": "M-IDs"
-   },
-   "actions": [
-    "fresh_read.sql through Supabase saved as live.json; kb/_wexp_remint.py --apply with the receipt and the fresh read; ALIAS_MAPS entry in the same commit",
-    "_post_apply_chain.py, --rekey-skyview, supabase-rekey.yml and the daily build, all inside one cron window"
-   ],
-   "leaves_when": "the apply, its receipt and the ALIAS_MAPS entry land in one cron window",
-   "from": "S779, COBIx's blocker on #4314 (head 6e721bd7)",
-   "examples_note": "one item"
-  },
-  {
    "area": "programs",
    "id": "hunt-programs-item1-fullerton",
    "key": "programs_item1_page_not_found|fullerton",
@@ -9259,6 +9233,31 @@
    "pillar": "Collect",
    "rank": 81,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
+   "examples_note": "one item"
+  },
+  {
+   "area": "exhibits",
+   "id": "hunt-exhibits-g1346-subject-skip",
+   "key": "hunt-exhibits-g1346-subject-skip",
+   "kind": "exhibit_subject_skipped_on_load",
+   "college": "Statewide",
+   "source": "kb/reference/exhibits_corrections_2026-12-07_emergency_smpl/emergency_prep.csv (G1346); the load's receipt kb/exhibit_subject_out/production/saved_2026-12-07T20-58-55Z.json, skipped",
+   "reason": "Sam set G1346, Hazardous Materials First Responder Operational: Decontamination, to FIRE/HLMS (Dec 7, 6:15 AM PT). The emergency_smpl filing expected the title's current subject to be BIOL, but the Catalog derives ENVS from its articulations, so the Dec 7 load (run 47916692926) skipped it and wrote nothing. A live read on 2026-12-08 finds no exhibit subject row for the title, so Sam's FIRE is still unwritten. The fix is a one-title follow-up filing whose current_code is ENVS, run through kb/_exhibit_common_subjects_load.py.",
+   "found_on": "2026-12-07",
+   "recheck_on": "2026-12-10",
+   "owner": "COBI (Exhibits)",
+   "examples": [
+    "G1346 Hazardous Materials First Responder Operational: Decontamination: Sam FIRE/HLMS, filing expected BIOL, Catalog reads ENVS"
+   ],
+   "frees": {
+    "n": 1,
+    "what": "exhibit titles"
+   },
+   "actions": [
+    "a one-title follow-up filing with current_code ENVS and new_code FIRE (cross-reference HLMS), previewed, then loaded with a receipt and a live SELECT"
+   ],
+   "leaves_when": "a live read shows G1346's title with FIRE as its subject",
+   "from": "S781, the S779 NEXT line in lanes/cer-procedures.md",
    "examples_note": "one item"
   },
   {
