@@ -4,12 +4,12 @@
  "shape": "certificate",
  "title": "IGETC",
  "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
- "source_url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=212",
+ "source_url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=55",
  "record_shape": 6,
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 12890,
+  "input_tokens": 10704,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 12890,
-    "output_tokens": 4223,
+    "input_tokens": 10704,
+    "output_tokens": 5478,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,17 +30,17 @@
     "model": null
    }
   ],
-  "output_tokens": 4223,
+  "output_tokens": 5478,
   "output_tokens_details": {
-   "thinking_tokens": 818
+   "thinking_tokens": 1273
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.13602,
- "ms": 29495,
- "seconds": 30.0,
+ "cost_usd": 0.15238,
+ "ms": 39056,
+ "seconds": 39.6,
  "parts": null,
  "error": null,
  "score": {
@@ -182,8 +182,8 @@
    "count": 0,
    "not_verbatim": [],
    "why": [],
-   "heading_printed": true,
-   "heading_without_outcomes": true,
+   "heading_printed": false,
+   "heading_without_outcomes": false,
    "pass": true
   },
   "careers": {
@@ -198,7 +198,7 @@
  },
  "record": {
   "program": {
-   "section_heading": "Not found: the supplied text has no IGETC Certificate of Achievement section",
+   "section_heading": "TYPES OF GENERAL EDUCATION",
    "measure": "units",
    "total_units": {
     "min": null,
@@ -227,402 +227,485 @@
   "missing_explained": [
    {
     "code": "ADM JUS004",
-    "why": "no IGETC section in text"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "ANTHRO 101",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "ANTHRO 102",
-    "why": "no IGETC section in text"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "ART 101",
-    "why": "no IGETC section in text"
+    "why": "IGETC section not in the text"
    },
    {
     "code": "ART 102",
-    "why": "no IGETC section in text"
+    "why": "IGETC section not in the text"
    },
    {
     "code": "ART 103",
-    "why": "no IGETC section in text"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "ASL001",
-    "why": "no IGETC section in text"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "ASL002",
-    "why": "no IGETC section in text"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "ASL003",
-    "why": "no IGETC section in text"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "ASL004",
-    "why": "no IGETC section in text"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "ASTRON 1",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "ASTRON 5",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text"
    },
    {
     "code": "BIOLOGY 3",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "BIOLOGY 6",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "BIOLOGY 7",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "CHDEV001",
-    "why": "no IGETC section in text"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "CHEM 101",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "CHEM 102",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "CHEM 211",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "CHEM 212",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "CHEM 221",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "CHEM 51",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "CHEM 70",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "COMM C1000",
-    "why": "no IGETC section in text"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "ECON 1",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text"
    },
    {
     "code": "ECON 2",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text"
    },
    {
     "code": "ENGL C1000",
-    "why": "no IGETC section in text"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "ENGL C1001",
-    "why": "no IGETC section in text"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "ENGLISH 102",
-    "why": "no IGETC section in text"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "ENGLISH 203",
-    "why": "no IGETC section in text"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "ENGLISH 205",
-    "why": "no IGETC section in text"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "ENGLISH 206",
-    "why": "no IGETC section in text"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "ENGLISH 207",
-    "why": "no IGETC section in text"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "ENGLISH 208",
-    "why": "no IGETC section in text"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "ENGLISH 212",
-    "why": "no IGETC section in text"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "ENGLISH 215",
-    "why": "no IGETC section in text"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "ENGLISH 240",
-    "why": "no IGETC section in text"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "ENV SCI 1",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "FRENCH 1",
-    "why": "no IGETC section in text"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "FRENCH 2",
-    "why": "no IGETC section in text"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "GEOG 1",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "GEOG 2",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "GEOLOGY 1",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "GEOLOGY 6",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text"
    },
    {
     "code": "HISTORY 11",
-    "why": "no IGETC section in text"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "HISTORY 12",
-    "why": "no IGETC section in text"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "HISTORY 41",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "HISTORY 42",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "HISTORY 43",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "HISTORY 44",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "HISTORY 52",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "HISTORY 86",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "HISTORY 87",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "HUMAN 1",
-    "why": "no IGETC section in text"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "HUMAN 2",
-    "why": "no IGETC section in text"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "HUMAN 60",
-    "why": "no IGETC section in text"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "LABR ST 1",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "LABR ST 4",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "LABR ST021",
-    "why": "no IGETC section in text"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "MATH 235",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "MATH 236",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "MATH 245",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "MATH 260",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "MATH 265",
-    "why": "no IGETC section in text"
+    "why": "IGETC section not in the text"
    },
    {
     "code": "MATH 266",
-    "why": "no IGETC section in text"
+    "why": "IGETC section not in the text"
    },
    {
     "code": "MATH 267",
-    "why": "no IGETC section in text"
+    "why": "IGETC section not in the text"
    },
    {
     "code": "MATH 270",
-    "why": "no IGETC section in text; appears only in other programs' lists"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "MATH 275",
-    "why": "no IGETC section in text; appears only in other programs' lists"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "MICRO 20",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "MUSIC 101",
-    "why": "no IGETC section in text"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "MUSIC 116",
-    "why": "no IGETC section in text"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "MUSIC 141",
-    "why": "no IGETC section in text"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "PHILOS 1",
-    "why": "no IGETC section in text"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "PHYSICS 101",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "PHYSICS 102",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "PHYSICS 103",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "PHYSICS 11",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "PHYSICS 12",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "PHYSICS 14",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text"
    },
    {
     "code": "PHYSICS 6",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "PHYSICS 7",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "POLS C1000",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "POLSCI002",
-    "why": "no IGETC section in text"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "POLSCI007",
-    "why": "no IGETC section in text"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "PSYC C1000",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "PSYCH 14",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "PSYCH 2",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "PSYCH 32",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "PSYCH 69",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "SOC 1",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "SOC 2",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "SOC 28",
-    "why": "no IGETC section in text; appears only in another program's list"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "SPANISH 1",
-    "why": "no IGETC section in text"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "SPANISH 2",
-    "why": "no IGETC section in text"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "SPANISH 35",
-    "why": "no IGETC section in text"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "SPANISH 36",
-    "why": "no IGETC section in text"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "STAT C1000",
-    "why": "no IGETC section in text; appears only in other programs' lists"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    },
    {
     "code": "THEATER 100",
-    "why": "no IGETC section in text"
+    "why": "IGETC section not in the text (only LACCD GE plan printed)"
    }
   ],
   "notes": [
-   "The supplied catalog text (pages 212-215) contains the end of a Liberal Arts emphasis list (social/behavioral sciences), the Liberal Arts & Sciences: Emphasis in Mathematics, Physical and Natural Sciences AA, and the Mathematics AS-T. None of these is the IGETC Certificate of Achievement, so no blocks, totals, outcomes or careers were recorded.",
-   "IGETC is mentioned only as a GE pattern option for continuing students in the degree sections; the IGETC certificate's own requirements page was not in the text. A reviewer should locate the correct page for this award.",
-   "Many closed-list courses appear in other programs' lists on these pages; they were not placed because those sections belong to other awards."
+   "The supplied text (catalog pages 55-56) contains no section for the IGETC Certificate of Achievement. It prints general graduation-requirement policy and the LACCD General Education plan (areas 1A-7) for associate degrees, which is a different pattern. No blocks were recorded.",
+   "The text states that the LACCD colleges offer the LACCD General Education Plan and Cal-GETC. IGETC is mentioned only for students with catalog rights prior to Fall 2025 and as a prior certification, so the IGETC certificate may not be described in the 2026-2027 catalog. A reviewer should check the following catalog pages for an IGETC certificate section.",
+   "Many closed-list courses appear in the LACCD GE area lists printed here. They were not placed because those lists define the LACCD GE plan, not the IGETC certificate.",
+   "No total, outcomes or careers are printed for the IGETC certificate in the supplied text."
   ]
  },
- "extracted_run": "39054673977"
+ "extracted_run": "48058926652",
+ "catalog_year": "2026-2027",
+ "source_sha": "753d027d387a969e",
+ "source_codes": [
+  "ANTHRO101",
+  "ANTHRO102",
+  "ART103",
+  "ASL1",
+  "ASL2",
+  "ASL3",
+  "ASL4",
+  "ASTRON1",
+  "BIOLOGY3",
+  "BIOLOGY6",
+  "BIOLOGY7",
+  "CHDEV1",
+  "CHEM101",
+  "CHEM102",
+  "CHEM211",
+  "CHEM212",
+  "CHEM221",
+  "CHEM51",
+  "CHEM70",
+  "ENGLISH102",
+  "ENGLISH203",
+  "ENGLISH205",
+  "ENGLISH206",
+  "ENGLISH207",
+  "ENGLISH208",
+  "ENGLISH212",
+  "ENGLISH215",
+  "ENGLISH240",
+  "ENVSCI1",
+  "FRENCH1",
+  "FRENCH2",
+  "GEOG1",
+  "GEOG2",
+  "HISTORY11",
+  "HISTORY12",
+  "HISTORY41",
+  "HISTORY42",
+  "HISTORY43",
+  "HISTORY44",
+  "HISTORY52",
+  "HISTORY86",
+  "HISTORY87",
+  "HUMAN1",
+  "HUMAN2",
+  "HUMAN60",
+  "LABRST1",
+  "LABRST21",
+  "LABRST4",
+  "MICRO20",
+  "MUSIC101",
+  "MUSIC116",
+  "MUSIC141",
+  "PHILOS1",
+  "PHYSICS101",
+  "PHYSICS102",
+  "PHYSICS103",
+  "PHYSICS11",
+  "PHYSICS12",
+  "PHYSICS6",
+  "PHYSICS7",
+  "POLSC1000",
+  "POLSCI2",
+  "POLSCI7",
+  "PSYCC1000",
+  "PSYCH14",
+  "PSYCH2",
+  "PSYCH32",
+  "PSYCH69",
+  "SOC1",
+  "SOC2",
+  "SOC28",
+  "SPANISH1",
+  "SPANISH2",
+  "SPANISH35",
+  "SPANISH36",
+  "STATC1000",
+  "THEATER100"
+ ],
+ "source_coverage": 0.786
 }
