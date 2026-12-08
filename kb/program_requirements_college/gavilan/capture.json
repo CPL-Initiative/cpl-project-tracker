@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 135,
  "with_closed_list": 120,
- "started": "2026-11-30T21:12:31Z",
+ "started": "2026-12-08T11:24:34Z",
  "curriqunet": {
   "catalog": 19344,
   "view_prefix": "https://gavilan.curriqunet.com/catalog/iq/",
@@ -373,7 +373,7 @@
   }
  },
  "loads": 196,
- "seconds": 1031.7,
+ "seconds": 863.5,
  "found": 111,
  "by_method": {
   "catalog_lookup": 8,
@@ -626,110 +626,43 @@
  "page_challenged": [],
  "coverage_bands": {
   "0.5-0.8": 8,
-  "0.8-1.0": 23,
-  "1.0": 71
+  "0.8-1.0": 22,
+  "1.0": 72
  },
  "would_extract": {
   "against": "kb/program_requirements_college/gavilan",
-  "kept": 100,
+  "kept": 106,
   "kept_moved": 0,
-  "programs": 8,
+  "programs": 1,
   "list": [
    {
-    "control_number": "06111",
-    "title": "Biological Science",
-    "award": "A.S. Degree",
-    "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4096/4156",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "06137",
-    "title": "Mathematics",
-    "award": "A.S. Degree",
-    "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4139/3991",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "08461",
-    "title": "Health Science",
-    "award": "A.S. Degree",
-    "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4136/4194",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "14947",
-    "title": "School Age Child Care",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4099/4124",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "18460",
-    "title": "Liberal Arts: Administration of Justice",
+    "control_number": "12002",
+    "title": "Communication Studies",
     "award": "A.A. Degree",
-    "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4091/3980",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "19655",
-    "title": "Early Intervention Assistant",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4099/4123",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "19656",
-    "title": "Biotechnology",
-    "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
-    "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4096/4206",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "21277",
-    "title": "Business, General",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4097/4118",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
+    "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4100/3983",
+    "coverage": 1.0,
+    "was_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4100/3983",
+    "was_coverage": 0.882,
+    "was_method": "sitemap_page"
    }
   ],
   "held_worse_window": [],
   "held_no_gain": [],
   "held_opens_on_list": [],
   "only": [
-   "06111",
-   "06137",
-   "08461",
-   "14947",
-   "18460",
-   "19655",
-   "19656",
-   "21277"
+   "12002"
   ],
   "not_named": [
+   {
+    "control_number": "06111",
+    "title": "Biological Science",
+    "award": "A.S. Degree",
+    "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4096/4156",
+    "coverage": 0.0,
+    "was_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4096/4156",
+    "was_coverage": 0.0,
+    "was_method": "catalog_lookup"
+   },
    {
     "control_number": "31444",
     "title": "Mathematics",
@@ -786,7 +719,7 @@
    "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4095/4112"
   },
   "06127": {
-   "sha256": "052f9284e72016d2bb64e0fa1aba2562d6b8d4ecb12297d365b83b1200c1b432",
+   "sha256": "58d7826d82562c5bcf12dad6be8783fa5b2c51900c5330adc7899239cc139461",
    "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4094/4232"
   },
   "06128": {
@@ -838,7 +771,7 @@
    "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4097/4117"
   },
   "12002": {
-   "sha256": "404a44487619c23934ffad8c17a0be54dbbde768e39e73d315b74cbce9984f38",
+   "sha256": "02e27492a10041020b8265c855d2f8d977e56b6505b0e7c773a3f987d05ed6a9",
    "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4100/3983"
   },
   "13715": {
@@ -974,7 +907,7 @@
    "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4141/3993"
   },
   "30577": {
-   "sha256": "124cd6e24789b9f417f31105aca2cfb2350d9fe08f6e9c43516ad24a43c182ff",
+   "sha256": "ff38b10ce398017c80139500266329f0aa55bfb64223fecef88325bac2890626",
    "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4100/4340"
   },
   "30652": {
@@ -1070,7 +1003,7 @@
    "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4132/4349"
   },
   "36289": {
-   "sha256": "6ccc8122da6b95cc4dbf93557ee041b21b8731e980dbfff84b1c30ab540d09c5",
+   "sha256": "683b6d12aef923970157a56f55f52af34af3aaafe207685e8d941f30011d785a",
    "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4132/4071"
   },
   "36844": {
@@ -1126,7 +1059,7 @@
    "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4066/4065"
   },
   "39753": {
-   "sha256": "4f427437945d4ffff1faf1648a911044f3eae19e52eaad8aa4b0502ba0614bae",
+   "sha256": "69a823bb9d3b16a3b5488162db918a764ed99e075db250359f6851c8278cfeea",
    "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4132/4072"
   },
   "39754": {
@@ -1154,7 +1087,7 @@
    "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4097/4252"
   },
   "44470": {
-   "sha256": "124cd6e24789b9f417f31105aca2cfb2350d9fe08f6e9c43516ad24a43c182ff",
+   "sha256": "ff38b10ce398017c80139500266329f0aa55bfb64223fecef88325bac2890626",
    "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4100/4340"
   },
   "44672": {
@@ -1186,7 +1119,7 @@
    "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4108/4353"
   },
   "45357": {
-   "sha256": "9029e66cb6cbf436108d3cb9a6630f28561496c0839f3da69f28eb7f6748d4a8",
+   "sha256": "53cdb39891a628bead05967c7610045b9e654b16f98b6926f5eebb3cc7baa36d",
    "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4135/4166"
   },
   "45683": {
@@ -1210,10 +1143,5 @@
    "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4139/4395"
   }
  },
- "staged_from": {
-  "run": "46512927921",
-  "proof": "text sha256 of 111 programs",
-  "pages_loaded": 0
- },
- "run": "46524199888"
+ "run": "48048836196"
 }
