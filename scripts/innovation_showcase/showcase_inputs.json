@@ -94,6 +94,12 @@
    }
   ]
  },
+ "pathways": {
+  "as_of": "2026-12-07",
+  "source": "pathways_with_cpl.py output (PW fixture in the Clarity pr-ready 0001 patch; not yet on main)",
+  "programs_with_cpl": 2663,
+  "colleges": 77
+ },
  "investment": {
   "source": "Sam Lee, the state investment in the CPL Initiative (not in the repo)",
   "last_year": "$15M",
