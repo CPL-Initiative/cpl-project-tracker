@@ -116,11 +116,17 @@ if not APPLIED:
 mig = open(os.path.join(ROOT, "kb", "migrations", "2026-12-07_s777_wexp_a2_unmerge.sql"), encoding="utf-8").read()
 rb = open(os.path.join(ROOT, "kb", "migrations", "2026-12-07_s777_wexp_a2_unmerge_rollback.sql"), encoding="utf-8").read()
 pairs = {("WEXP M10CZ", "HORT M1106"), ("CRIM M10HY", "CRIM M1330")}
+# The A2 delete applied on 2026-12-08 (run 48009079867, #4345) and the daily build synced the curation snapshot the
+# same day, so the overlay reads the post-delete state: neither bot row stands. Before the sync it held both.
+A2_SYNCED = not any((U.get(k) or {}).get("merge_into") for k, _ in pairs)
 for k, v in sorted(pairs):
     e = U.get(k) or {}
-    check("(5) the overlay holds (%s, merge_into, %s) by the title bot" % (k, v),
-          e.get("merge_into") == v and e.get("reviewed_by") == "automerge-titlelane-v1@bot"
-          and e.get("reviewed_at") == "2026-06-13T17:47:56.243497+00:00", e)
+    if A2_SYNCED:
+        check("(5) A2 SYNCED: the overlay no longer holds (%s, merge_into, %s)" % (k, v), not e.get("merge_into"), e)
+    else:
+        check("(5) the overlay holds (%s, merge_into, %s) by the title bot" % (k, v),
+              e.get("merge_into") == v and e.get("reviewed_by") == "automerge-titlelane-v1@bot"
+              and e.get("reviewed_at") == "2026-06-13T17:47:56.243497+00:00", e)
     check("(5) the migration guards and the rollback restores %s" % k,
           f"t.course_id = '{k}' and t.value = '{v}'" in mig and f"('{k}', 'merge_into', '{v}'" in rb)
 check("(5) the migration declares two kb_curation rows", mig.startswith("-- declared-rows: public.kb_curation 2\n"))
@@ -131,9 +137,16 @@ check("(5) HORT M10KU and the Feather River pointers are untouched",
 check("(5) the overlay holds no person's row on the four ids",
       all(str((U.get(k) or {}).get("reviewed_by", "@bot")).endswith("@bot") for k in
           ("WEXP M10CZ", "HORT M1106", "CRIM M10HY", "CRIM M1330")))
-check("(3) CRIM M10HY is pinned and waits on the A2 delete, out of the receipt",
-      "CRIM M10HY" in W.AFTER_A2 and "CRIM M10HY" in plan["waiting_on_a2"] and "CRIM M10HY" not in frozen,
-      plan.get("waiting_on_a2"))
+if A2_SYNCED:
+    # Once synced, CRIM M10HY waits on nothing: the plan carries it as the tenth move, keeping its number, and it
+    # stays out of the applied A1 receipt (its own dry run and apply follow, hunt-subjects-wexp-crim-m10hy-after-a2).
+    check("(3) A2 SYNCED: CRIM M10HY waits on nothing, plans to WEXP M10HY, and stays out of the A1 receipt",
+          "CRIM M10HY" in W.AFTER_A2 and not plan["waiting_on_a2"] and plan["alias"].get("CRIM M10HY") == "WEXP M10HY"
+          and "CRIM M10HY" not in frozen, (plan.get("waiting_on_a2"), plan.get("alias")))
+else:
+    check("(3) CRIM M10HY is pinned and waits on the A2 delete, out of the receipt",
+          "CRIM M10HY" in W.AFTER_A2 and "CRIM M10HY" in plan["waiting_on_a2"] and "CRIM M10HY" not in frozen,
+          plan.get("waiting_on_a2"))
 
 # (6) the two deferrals each have a hunt row with an owner and a recheck date
 seeds = json.load(open(os.path.join(ROOT, "kb", "reference", "area_hunt_seeds.json"), encoding="utf-8"))
