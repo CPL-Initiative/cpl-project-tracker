@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 8141,
-    "output_tokens": 1795,
+    "output_tokens": 2048,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,40 +30,41 @@
     "model": null
    }
   ],
-  "output_tokens": 1795,
+  "output_tokens": 2048,
   "output_tokens_details": {
-   "thinking_tokens": 676
+   "thinking_tokens": 845
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.06846,
- "ms": 14692,
- "seconds": 16.0,
+ "cost_usd": 0.07352,
+ "ms": 17208,
+ "seconds": 18.6,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 14,
+   "placed": 15,
    "listed": 15,
-   "share": 0.933,
-   "missing": [
-    "ECON202"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "ECONC2001",
+     "listed": "ECON202",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 1,
-   "codes": [
-    "ECONC2001"
-   ],
-   "flagged": [
-    "ECONC2001"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
@@ -282,17 +283,19 @@
   "missing_explained": [
    {
     "code": "ECON 202",
-    "why": "not in the text; catalog lists ECON-C2001 in its place"
+    "why": "not in the text; catalog lists ECON-C2001 instead"
    }
   ],
   "notes": [
-   "MGT/ENGR-505 is printed as one cross-listed course; recorded as MGT-505 with ENGR-505 as alternative.",
-   "ECON-C2001 is not in the closed list (closed list has ECON 202 and ECON C2001H); recorded as catalog addition.",
-   "Required block stated 18 and elective 6 taken from the summary table; Total Units 24 is the major total; degree total 60 includes MSJC Local General Education 27 and electives as needed to reach 60 units.",
-   "The description says the degree and certificate share the same required coursework; only the A.S. section was read.",
-   "Program Map tab shows a recommended sequence (including GE courses) and was not used for requirement blocks.",
-   "Career Exploration tab content not present in text; no careers or outcomes printed."
+   "The Required Courses block is shown in the requirements summary as 'Required Management/Supervision Courses 18' and the electives as 'Management/Supervision Elective Courses 6'; the major total is printed as 'Total Units 24'.",
+   "MGT/ENGR-505 is a cross-listed course printed as one row; recorded as MGT-505 with ENGR-505 as its alternative.",
+   "Degree total of 60 is taken from the overview ('The Associate degree in Management/Supervision requires completing 60 units') and the requirements text; general electives are 'as needed to reach 60 units' with no units printed.",
+   "Units are not printed beside individual elective courses or honors alternatives; left null.",
+   "The Program Map tab is a recommended sequence including GE and other courses (e.g., MGT-520, ECON-C2002); it is not treated as requirements.",
+   "The overview states the A.S. and the Certificate share the same required coursework lists.",
+   "No program learning outcomes or careers are printed in the provided text; the Career Exploration tab content was not included."
   ]
  },
- "extracted_run": "39779328144"
+ "extracted_run": "48077888187",
+ "catalog_year": "2026-2027"
 }

@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 9759,
-    "output_tokens": 4447,
+    "output_tokens": 4407,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,48 +30,56 @@
     "model": null
    }
   ],
-  "output_tokens": 4447,
+  "output_tokens": 4407,
   "output_tokens_details": {
-   "thinking_tokens": 1036
+   "thinking_tokens": 965
   },
   "service_tier": "standard",
-  "inference_geo": "global"
+  "inference_geo": "global",
+  "speed": "standard"
  },
- "cost_usd": 0.12798,
- "ms": 32651,
- "seconds": 33.2,
+ "cost_usd": 0.12718,
+ "ms": 32494,
+ "seconds": 32.7,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 67,
+   "placed": 70,
    "listed": 70,
-   "share": 0.957,
-   "missing": [
-    "BIOL115",
-    "MATH211",
-    "MATH212"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "BIOLC1000",
+     "listed": "BIOL115",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "MATHC2210",
+     "listed": "MATH211",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "MATHC2220",
+     "listed": "MATH212",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 5,
+   "count": 2,
    "codes": [
-    "BIOLC1000",
     "GEOL106",
-    "GEOL109",
-    "MATHC2210",
-    "MATHC2220"
+    "GEOL109"
    ],
    "flagged": [
-    "BIOLC1000",
     "GEOL106",
-    "GEOL109",
-    "MATHC2210",
-    "MATHC2220"
+    "GEOL109"
    ],
    "pass": true
   },
@@ -163,7 +171,7 @@
   },
   "blocks": [
    {
-    "name": "Cal-GETC - Math and Science",
+    "name": "Areas of Emphasis",
     "rule": "choose_units",
     "minimum": 18,
     "option_group": null,
@@ -668,21 +676,23 @@
    },
    {
     "code": "MATH 211",
-    "why": "not in the text (catalog lists MATH-C2210 instead)"
+    "why": "not in the text (page lists MATH-C2210 instead)"
    },
    {
     "code": "MATH 212",
-    "why": "not in the text (catalog lists MATH-C2220 instead)"
+    "why": "not in the text (page lists MATH-C2220 instead)"
    }
   ],
   "notes": [
-   "One block holds the whole Area of Emphasis list (Cal-GETC Areas 2, 5A, 5B, 5C); the rule is a minimum of 18 units with at least two courses from the same discipline (depth requirement not encoded).",
-   "Area 5C (Laboratory) says 'Select one lab activity associated with a course in 5A or 5B'; this appears to be a Cal-GETC certification rule, so the lab courses were kept in the same 18-unit choose block rather than a separate required block.",
-   "ASTR/GEOL-111 is printed under both Astronomy and Geology; recorded once as ASTR-111 with GEOL-111 as alternative. PSYC/SOCI-121 recorded as PSYC-121 with SOCI-121 as alternative.",
+   "The 18-unit Area of Emphasis is one pool across subheadings 2 (Mathematical Concepts & Quantitative Reasoning), 5A (Physical Science), 5B (Biological Science) and 5C (Laboratory); recorded as a single choose_units block in catalog order.",
+   "Depth rule: at least two courses from the same discipline are required within the 18 units.",
+   "5C Laboratory says 'Select one lab activity associated with a course in 5A or 5B'; this reads as a Cal-GETC certification rule, not a separate emphasis requirement.",
    "The trailing '1' after many course titles is a footnote marker ('Laboratory science courses'), not units.",
-   "total_units taken from 'Area of Emphasis 18'; degree_total 60 from 'Total Units: 60 transferable units'; Cal-GETC 34 units; electives 'as needed to reach 60 units' with no units printed.",
-   "No program learning outcomes or careers are printed in the text."
+   "ASTR/GEOL-111 is printed twice (under Astronomy and under Geology as GEOL/ASTR-111); recorded once as ASTR-111 with GEOL-111 as alternative. PSYC/SOCI-121 recorded as PSYC-121 with SOCI-121 alternative.",
+   "Major total 18 recorded as total_units; 'Total Units: 60 transferable units' recorded as degree_total; Cal-GETC 34 units as ge_units; electives 'as needed to reach 60 units' set electives_fill_degree true.",
+   "No program learning outcomes or careers printed in the text."
   ]
  },
- "extracted_run": "38748837644"
+ "extracted_run": "48077888187",
+ "catalog_year": "2026-2027"
 }

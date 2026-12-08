@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 9576,
-    "output_tokens": 2619,
+    "output_tokens": 2602,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,43 +30,46 @@
     "model": null
    }
   ],
-  "output_tokens": 2619,
+  "output_tokens": 2602,
   "output_tokens_details": {
-   "thinking_tokens": 978
+   "thinking_tokens": 871
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.09068,
- "ms": 19732,
- "seconds": 20.3,
+ "cost_usd": 0.09034,
+ "ms": 20565,
+ "seconds": 20.8,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 22,
+   "placed": 24,
    "listed": 24,
-   "share": 0.917,
-   "missing": [
-    "ECON201",
-    "ECON202"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "ECONC2001",
+     "listed": "ECON202",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "ECONC2002",
+     "listed": "ECON201",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 2,
-   "codes": [
-    "ECONC2001",
-    "ECONC2002"
-   ],
-   "flagged": [
-    "ECONC2001",
-    "ECONC2002"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
@@ -350,21 +353,24 @@
   "missing_explained": [
    {
     "code": "ECON 201",
-    "why": "not in the text; catalog lists ECON-C2002 instead"
+    "why": "not in the text; catalog prints ECON-C2002 (Principles of Macroeconomics) instead"
    },
    {
     "code": "ECON 202",
-    "why": "not in the text; catalog lists ECON-C2001 instead"
+    "why": "not in the text; catalog prints ECON-C2001 (Principles of Microeconomics) instead"
    }
   ],
   "notes": [
-   "Cross-listed codes JOUR/COMM-111, JOUR/COMM-150 and PSYC/SOCI-121 recorded as one entry with the cross-listed code as alternative.",
-   "List A and List B courses print no individual units; only the list totals (3 and 6) are printed.",
-   "Footnote 1: only one of the ECON courses can be used in List B. Footnote 2: only one of STAT-C1000 or PSYC-121/SOCI-121 can be used in List B.",
-   "Page prints 'Possible double counting: 12' with Cal-GETC Pattern 34 and 'Transferable Electives (as need to reach 60 transferable units)'; no numeric degree total printed for this award, so degree_total left null (the 60-unit figure appears only in the generic ADT requirements).",
-   "Program Map tab shows a recommended sequence totaling 62 units; not used as a requirement total.",
+   "Total Units 18 and Units for Major 18 recorded as total_units; Cal-GETC Pattern 34 recorded as ge_units; possible double counting of 12 units noted on page.",
+   "Transferable electives 'as need to reach 60 transferable units' with no units printed: electives_fill_degree true; the 60-unit ADT requirement is a generic statement, not recorded as degree_total.",
+   "List B footnotes: only one ECON course may be used; only one of STAT-C1000 or PSYC-121/SOCI-121 may be used.",
+   "JOUR/COMM-111 and JOUR/COMM-150 are cross-listed; recorded as JOUR code with COMM alternative.",
+   "List B and List A courses print no individual units; block totals (3 and 6) recorded in stated.",
+   "ECON-C2001 and ECON-C2002 are not in the closed list (closed list has ECON 201/202 and the C2001H/C2002H honors versions); likely renumbered courses.",
+   "Program Map tab (62 units sample sequence) is a recommended sequence including GE and was not used for requirements.",
    "No program learning outcomes printed in the text."
   ]
  },
- "extracted_run": "39779328144"
+ "extracted_run": "48077888187",
+ "catalog_year": "2026-2027"
 }

@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 8149,
-    "output_tokens": 2188,
+    "output_tokens": 2039,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,40 +30,41 @@
     "model": null
    }
   ],
-  "output_tokens": 2188,
+  "output_tokens": 2039,
   "output_tokens_details": {
-   "thinking_tokens": 615
+   "thinking_tokens": 509
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.07636,
- "ms": 16745,
- "seconds": 17.1,
+ "cost_usd": 0.07338,
+ "ms": 15885,
+ "seconds": 16.7,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 23,
+   "placed": 24,
    "listed": 24,
-   "share": 0.958,
-   "missing": [
-    "MATH211"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "MATHC2210",
+     "listed": "MATH211",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 1,
-   "codes": [
-    "MATHC2210"
-   ],
-   "flagged": [
-    "MATHC2210"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
@@ -132,7 +133,7 @@
   },
   "blocks": [
    {
-    "name": "Required Core Courses (9 Units)",
+    "name": "Required Core Courses",
     "rule": "all",
     "minimum": null,
     "option_group": null,
@@ -177,7 +178,7 @@
     ]
    },
    {
-    "name": "Social and Behavioral Sciences (3 Units)",
+    "name": "Social and Behavioral Sciences",
     "rule": "choose_courses",
     "minimum": 1,
     "option_group": null,
@@ -210,7 +211,7 @@
     ]
    },
    {
-    "name": "Humanities (3 Units)",
+    "name": "Humanities",
     "rule": "choose_courses",
     "minimum": 1,
     "option_group": null,
@@ -261,7 +262,7 @@
     ]
    },
    {
-    "name": "Math/Quantitative Reasoning (3-4 Units)",
+    "name": "Math/Quantitative Reasoning",
     "rule": "choose_courses",
     "minimum": 1,
     "option_group": null,
@@ -345,16 +346,17 @@
   "missing_explained": [
    {
     "code": "MATH 211",
-    "why": "not in the text; catalog lists MATH-C2210 instead"
+    "why": "not in the text; catalog lists MATH-C2210 instead (likely its replacement)"
    }
   ],
   "notes": [
-   "Blocks read from the Requirements tab; the Program Map tab repeats the same courses as a recommended sequence (18-19 units) and was not recorded separately.",
-   "Units in the choose-one blocks are printed only for the block (3 or 3-4), not beside each course, so course units are null; honors alternatives print no units of their own.",
-   "PSYC/SOCI-121 is printed as a cross-listed single choice; recorded as PSYC-121 with SOCI-121 as alternative.",
-   "MATH-C2210 is not on the closed list (closed list has MATH C2210H and MATH 211); recorded as catalog addition.",
-   "No program learning outcomes or careers appear in the supplied text; the Career Exploration tab content was not included."
+   "Read from the Requirements tab; the Program Map tab shows the same courses as a recommended sequence (total 18-19).",
+   "Units are printed only for the core courses and for each 'Select one of the following' line (3 or 3-4); individual elective course units are not printed, so left null.",
+   "PSYC/SOCI-121 is a cross-listed course recorded as PSYC-121 with SOCI-121 as alternative.",
+   "MATH-C2210 is not in the closed list (closed list has MATH 211 and MATH C2210H); recorded as catalog addition.",
+   "No program learning outcomes or careers are printed; the Career Exploration tab has no content in the text."
   ]
  },
- "extracted_run": "39779328144"
+ "extracted_run": "48077888187",
+ "catalog_year": "2026-2027"
 }
