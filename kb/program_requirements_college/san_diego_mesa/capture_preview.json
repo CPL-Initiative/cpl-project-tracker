@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 202,
  "with_closed_list": 184,
- "started": "2026-11-29T08:35:41Z",
+ "started": "2026-12-08T13:21:40Z",
  "curriqunet": {
   "catalog": 70,
   "view_prefix": "https://sdccd.curriqunet.com/catalog/iq/",
@@ -349,7 +349,7 @@
   }
  },
  "loads": 1016,
- "seconds": 4828.8,
+ "seconds": 4772.5,
  "found": 175,
  "by_method": {
   "no_closed_list": 18,
@@ -572,7 +572,7 @@
    "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17710"
   },
   "05313": {
-   "sha256": "3c02be223f0505c9968a809d0c4c6ea88591bcefb71de2201b8ab754fb0df907",
+   "sha256": "1f1a9438ab8ff33172c0d1f9585459a21e68e00dc5e2b5ac79eec931b65620c0",
    "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17579"
   },
   "05314": {
@@ -628,7 +628,7 @@
    "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17636"
   },
   "05352": {
-   "sha256": "f3a119802f9ea2bfe4fa98e9c1f0310b5154d17717db24c13fa92bec88b51557",
+   "sha256": "f7f2969dd936f38c871f76590e31cc7a713c9cc1429013881f5526803fa7c791",
    "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17573"
   },
   "05354": {
@@ -840,7 +840,7 @@
    "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17663"
   },
   "18279": {
-   "sha256": "439ccfb06c0caefb5749c32ba2482e894a91bb5a947686c33a1509cb4ae5c8ec",
+   "sha256": "612f196bd0a0d1dec9a83bf31134fcf572d35b202ae3fdcfc7ba1229f744ea13",
    "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17664"
   },
   "18280": {
@@ -892,7 +892,7 @@
    "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17672"
   },
   "22306": {
-   "sha256": "2067d598361b41fd15d041b4fc399cc25d19e9b73194773a4a1f50918acb8597",
+   "sha256": "cbd71de36efeb870e91daf3001a3507ed2af68ac1f0531c50d6d68c20e41945a",
    "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17580"
   },
   "22307": {
@@ -1232,7 +1232,7 @@
    "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/22276"
   },
   "45553": {
-   "sha256": "301cf384a8a17c69c0ef7859e618db4e515c6fd1091851a16d9fd8382fc1063b",
+   "sha256": "be259bb8164cc305e6503cae749cfa16d38906ad4a7ab5273d453d7276696406",
    "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/22317"
   },
   "45835": {
@@ -1240,5 +1240,5 @@
    "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17583"
   }
  },
- "run": "46243273174"
+ "run": "48069080642"
 }
