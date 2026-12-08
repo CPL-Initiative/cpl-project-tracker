@@ -16,6 +16,21 @@
      {
       "college": "Santiago Canyon",
       "units": 39
+     },
+     {
+      "college": "Norco",
+      "units": null,
+      "source": "Sam Lee, Dec 8, 2026 (in session)"
+     }
+    ]
+   },
+   {
+    "label": "Construction",
+    "pairs": [
+     {
+      "college": "Norco",
+      "units": null,
+      "source": "Sam Lee, Dec 8, 2026 (in session)"
      }
     ]
    },
