@@ -187,3 +187,64 @@ file changed: the Shasta rows are a reread of live rows, and nothing else this r
 (`S782n 2026-12-08T11:12Z`).
 
 Mode: single (24 wave programs at six colleges, 6 rereads owed a step, 7 queue hunt rows due, Modesto's 30 outline courses). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0.56; 11:12-12:20 UTC. Collected: 0/6 rows (6 Shasta rereads replaced; 8 Fullerton records and 1 Gavilan reread wait in #4363 and #4362); outline rows 0. Substantive PRs merged: 1 (#4355, by the merge workflow). Waiting on COBIx: #4360 @ f23b9461, #4359 @ fe44acd7, #4363 and #4362 once `test` is green. Hunt rows added: 8.
+
+### The 12:12Z firing (4:12 AM PT)
+
+One session, no worker agents, still S782n: no session has opened as S782, so no moniker and no number. The queue
+lock was free at 12:13Z (the 11:12Z firing released it at 12:06Z) and this firing took it as
+`S782n 2026-12-08T12:13Z`. That firing's PRs were updated inside the last half hour; this one went ahead because the
+released lock shows the run that updated them had ended.
+
+**Mode:** single. Due at the start: 15 listed rereads at three colleges on `hunt-programs-unlanded-census-wave`
+(Cuyamaca 4, Los Angeles Mission 3, Los Angeles Trade-Technical 8), no found page to read, the title-and-award lookup
+not counted, and the outline queue's next read. No two lanes hold 25 programs, so one session.
+
+**`main` is still red and nothing merged.** COBIx has not reviewed since 11:20Z; #4360 (`fixes-main`, ready, green at
+`f23b9461`) and #4359 (ready, green at `fe44acd7`) wait on that review, as the 12:05Z word on issue #3358 says. #4357
+is cleared at `48e7b833` and red from `main`; #4363 and #4362 are drafts and red from `main`. The dashboard ran today
+(47969289165), so no dispatch. #4293 was left untouched (owner Sam, recheck 2026-12-09).
+
+**Three rereads by the Dec 2 capture's route, $1.48, none live yet.** Each: the capture's preview copied from its
+`claude/s763n-wave-<college>` branch, `step=read` with `sources_from=` the capture run and `only=` the listed keys
+(every listed key's coverage is no lower than filed), a live read at 12:18Z or 12:22Z (no checked row at any of the
+three; each key from the run its filed record names), then keep-better. Every tie was read by hand: no filed record
+it replaces holds a pin, a named gap, a renumber or a plan's work.
+- **Cuyamaca, #4366 (draft).** Read 48057993131, $0.22. Kept 1: 32363 Physics (6 of 6, none invented, against four
+  invented codes filed). Restored 10418; the guard kept 05061 and 18633. After its merge: `step=reread
+  force=48057993131`, one row.
+- **Los Angeles Mission, #4367 (draft).** Read 48058916026, $0.40. Kept 2, both ties: 08372 Chicano Studies and 44849
+  Cal-GETC (still places none). The guard kept 43091. After its merge: `step=reread force=48058916026`, two rows.
+- **Los Angeles Trade-Technical, #4368 (draft).** Read 48058926652, $0.86. Kept 5: 31280 (17 of 25 against 16), and
+  ties 02892, 21839, 31090, 41150. Restored 31089 and 36231; the guard kept 32948. After its merge: `step=reread
+  force=48058926652`, five rows.
+
+With these read, `hunt-programs-unlanded-census-wave` holds only Santa Rosa's 8 from the Dec 2 capture, which the
+11:12Z firing read as ties in wave `s781n` and did not send.
+
+**The outline read: City College of San Francisco, #4365 (draft).** `next_slo_colleges.py --next --skip de_anza`
+names it (SLOs on 1,315 of 1,563 Active-program courses, 248 left, live count 10:00Z); De Anza is passed over until
+#4357's re-key is applied. Read 48058005429, four slices, was on slice 1 at 12:30Z. Its last read (45128775065,
+2026-11-23) read 1,420 pages, all HTTP 200, and loaded 3 rows. The trigger's `run=` line says 12:40Z; the push was
+at 12:17Z. No preparation run was started.
+
+**Not started:** the title-and-award lookup, and steps 6 to 10.
+
+#### Hunt rows (this firing)
+
+Still not in `kb/reference/area_hunt_seeds.json`, for the reason above: the file is in #4357.
+
+| Source | What | Reason | Examples | Found | Owner | Recheck |
+|---|---|---|---|---|---|---|
+| #4366, #4367, #4368 | Eight kept rereads are not live | each waits on #4360, COBIx, then its `step=reread force=` | Cuyamaca 32363 Physics; Los Angeles Mission 08372; Los Angeles Trade-Technical 31280 | 2026-12-08 | The CPL queue | next firing |
+| #4365 | San Francisco's outline read is in flight | run 48058005429, four slices of about 40 minutes | after every slice files complete: the standing test, then `.load` with `host=ccsf` | 2026-12-08 | The CPL queue | next firing |
+| Cuyamaca 10418 Infants and Toddlers, A.S. | The capture gives it another program's page | the page is headed *Administration Certificate of Specialization*; the filed record places 0 of 16 | capture 46824500423, `.../child-development/administration-certificate-specialization/`; 05061 Preschool Children sits on `.../early-childhood-intervention-certificate-specialization/` the same way | 2026-12-08 | Sky (Programs) | 2026-12-12 |
+| Los Angeles Trade-Technical 36231 IGETC | The capture gives it a general page | the page read is headed *TYPES OF GENERAL EDUCATION*; the filed record places 0 of 98 | capture 46824481940; Los Angeles Mission 44849 Cal-GETC places 0 of 146 | 2026-12-08 | Sky (Programs) | 2026-12-12 |
+| `kb/_program_reread_keep_better.py` | It prints a `step=load` dispatch where the run found no new program | not known; not run | Cuyamaca run 48057993131 and Los Angeles Trade-Technical run 48058926652, each "new 0" | 2026-12-08 | Sky | 2026-12-10 |
+
+**Checkpoint:** light. Done: the lint, this section, the vault note, one memory row as `proposed`
+(`m-collection-s782n-2`; undo: delete the slug). No lane file changed: no row this firing built is live.
+
+**Let go:** this firing holds no PR subscription, no check-in and no artifact watch. It released the queue lock
+(`S782n 2026-12-08T12:13Z`).
+
+Mode: single (15 listed rereads at three colleges; one outline read). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $1.48; 12:13-12:40 UTC. Collected: 0/0 rows (8 kept rereads wait in #4366, #4367 and #4368); outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: #4360 @ f23b9461, #4359 @ fe44acd7; #4363, #4362, #4366, #4367 and #4368 once `test` is green. Hunt rows added: 5.
