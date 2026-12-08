@@ -91,9 +91,8 @@ hidden exhibit-pick subject count is 58. **NEXT:** the Hancock WEEX hold's hunt 
 M1320. `supabase-rekey` 47917075577 succeeded; a live SELECT finds 0 `kb_curation` rows naming the nine old ids.
 **OPEN:** daily-dashboard 47917095210 failed at its push (rebase conflicts on `kb/status/mid_readiness.json` and
 `outline_hunt.json`), so `kb/coci_inactive_cards.json` on `main` still lists the nine; re-dispatched as 47927444134
-(21:50Z), outcome pending. **NEXT:** (1) confirm that run or the 00:17Z cron rung, then that the inactive file no longer
-lists WEXP M1091 M10QJ M10TB M10FR M1320 M11PO M10DR M10DS M10RN, and retire `hunt-subjects-wexp-a1-remint-apply`;
-(2) A2: point `kb/migrations/.apply` at `2026-12-07_s777_wexp_a2_unmerge.sql`; (3) CRIM M10HY to WEXP; (4) A3 (49+1
+(21:50Z), outcome pending. **DONE (S781):** the inactive file on `main` (ids through the 12-07 alias map) lists none of the nine under old or new
+ids; `hunt-subjects-wexp-a1-remint-apply` retired. **NEXT:** (2) A2: point `kb/migrations/.apply` at `2026-12-07_s777_wexp_a2_unmerge.sql`; (3) CRIM M10HY to WEXP; (4) A3 (49+1
 course moves, then the pile mint; `hunt-subjects-wexp-a3-mint`, recheck 2026-12-14).
 **DECIDED (S777) `d-wexp-a3-route-a-s777`:** A3's 50 mints (ARC FSE 297 goes to funeral service, not
 WEXP) take route (a), one course-move row per course in `kb_curation`, then a pile-mint run (a follow-up PR after #4300).
