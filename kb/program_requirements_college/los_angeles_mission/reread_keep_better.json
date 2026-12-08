@@ -1,39 +1,54 @@
 {
  "college": "Los Angeles Mission College",
- "run": "44475511939",
- "written": "2026-11-19T07:45:43Z",
- "rule": "own program first (a heading sharing a title word, heading_award_check); then first difference decides: score.pass, passes_live, coverage.pass, none_placed false, higher share, arithmetic equal / unstated passing / unequal / unstated failing / incomplete; a tie keeps the re-read; no filed record keeps the new one unless its heading names another program (held for a person); a checked live row restores (d-reread-keep-the-better-s683)",
+ "run": "48058916026",
+ "written": "2026-12-08T12:24:51Z",
+ "rule": "a checked live row restores, or is held where the base files none; then own program (a heading sharing a title word, or a generic heading on a page the address or the capture shows is the program's own; then heading_award_check), where a failing re-read is restored, or held where the base files none or the live row already holds this run; then a live row holding this run keeps its record and names no dispatch; then a supplied live run other than the filed record's is held for a person; then first difference decides: score.pass, passes_live, coverage.pass, none_placed false, higher share, arithmetic equal / unstated passing / unequal / unstated failing / incomplete; a tie keeps the re-read; no filed record keeps the new one (d-reread-keep-the-better-s683; COBIx on #3544 and #3547)",
  "checked": [],
+ "live_runs": {
+  "08372": "39054675770",
+  "43091": "39054675770",
+  "44849": "44475511939"
+ },
+ "live_read_at": "2026-12-08T12:22:34Z",
  "dispatch": [
   {
    "workflow": "program-requirements-college.yml",
-   "ref": "claude/harvest-wave-s683",
+   "ref": "claude/s782n-reread-lamission",
    "inputs": {
     "college": "Los Angeles Mission College",
     "step": "reread",
-    "force": "44475511939"
+    "force": "48058916026"
    },
    "posts": 1,
    "control_numbers": [
-    "44849"
+    "08372"
+   ],
+   "not_live_at_run": [
+    "08372"
    ]
   }
  ],
- "carried_runs": {},
+ "carried_runs": {
+  "44475511939": []
+ },
  "counts": {
-  "reread": 1,
-  "kept": 0,
-  "restored": 0,
+  "reread": 2,
+  "kept": 1,
+  "restored": 1,
   "restored_filed_pass": 0,
   "restored_not_own_program": 0,
   "held_for_person": 0,
-  "new": 1,
+  "held_checked": 0,
+  "held_live_run": 0,
+  "new": 0,
+  "already_live": 0,
+  "kept_on_own_page": 0,
   "plain_reread_would_lose_pass": 0,
   "kept_by_extraction_guard": 1,
   "run_places_none_after": 1,
   "folder_places_none_after": 2,
   "records_after": 127,
-  "dropped_by_filing": 2,
+  "dropped_by_filing": 0,
   "dropped_filed_passes": 0
  },
  "runs": {
@@ -91,6 +106,103 @@
      },
      "outcome": "new",
      "why": "no filed record on origin/main"
+    }
+   ]
+  },
+  "48058916026": {
+   "base": "origin/main",
+   "base_sha": "8a66218833ac12f25a00af06e4b54aed0e46a49e",
+   "decided": "2026-12-08T12:24:51Z",
+   "counts": {
+    "reread": 2,
+    "kept": 1,
+    "restored": 1,
+    "restored_filed_pass": 0,
+    "restored_not_own_program": 0,
+    "held_for_person": 0,
+    "held_checked": 0,
+    "held_live_run": 0,
+    "new": 0,
+    "already_live": 0,
+    "kept_on_own_page": 0,
+    "plain_reread_would_lose_pass": 0,
+    "kept_by_extraction_guard": 1,
+    "run_places_none_after": 1,
+    "folder_places_none_after": 2,
+    "records_after": 127,
+    "dropped_by_filing": 0,
+    "dropped_filed_passes": 0
+   },
+   "kept_by_extraction_guard": {
+    "43091": "passes_less"
+   },
+   "next_read_pays": [],
+   "dropped_by_filing": [],
+   "programs": [
+    {
+     "control_number": "08372",
+     "title": "Chicano Studies",
+     "award": "A.A. Degree",
+     "source_url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=57",
+     "filed_source_url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=58",
+     "filed_run": "39054675770",
+     "reread": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 1.0,
+      "placed": 14,
+      "listed": 14,
+      "arithmetic": "equal"
+     },
+     "live_run": "39054675770",
+     "filed": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 1.0,
+      "placed": 14,
+      "listed": 14,
+      "arithmetic": "equal"
+     },
+     "plain_reread_loses_pass": false,
+     "outcome": "kept",
+     "why": "equal on every step: the re-read is the current catalog text"
+    },
+    {
+     "control_number": "44849",
+     "title": "Cal-GETC",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "source_url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=220",
+     "filed_source_url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=220",
+     "filed_run": "44475511939",
+     "reread": {
+      "pass": false,
+      "passes_live": false,
+      "coverage_pass": false,
+      "none_placed": true,
+      "share": 0.0,
+      "placed": 0,
+      "listed": 146,
+      "arithmetic": "incomplete"
+     },
+     "live_run": "44475511939",
+     "filed": {
+      "pass": false,
+      "passes_live": false,
+      "coverage_pass": false,
+      "none_placed": true,
+      "share": 0.0,
+      "placed": 0,
+      "listed": 146,
+      "arithmetic": "incomplete"
+     },
+     "plain_reread_loses_pass": false,
+     "outcome": "restored",
+     "why": "restored by hand: tests/program_piles_s739_persons_test.py pins 44849 to its filed run and note, and the re-read is a tie at 0 of 146 (COBIx on #4367)",
+     "restored_by_hand": true
     }
    ]
   }
