@@ -4,12 +4,12 @@
  "shape": "adt",
  "title": "Geology",
  "award": "A.S. T Degree",
- "source_url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=77",
+ "source_url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=76",
  "record_shape": 6,
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 12364,
+  "input_tokens": 12381,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 12364,
-    "output_tokens": 1822,
+    "input_tokens": 12381,
+    "output_tokens": 1956,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,17 +30,17 @@
     "model": null
    }
   ],
-  "output_tokens": 1822,
+  "output_tokens": 1956,
   "output_tokens_details": {
-   "thinking_tokens": 519
+   "thinking_tokens": 590
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.0859,
- "ms": 14466,
- "seconds": 14.9,
+ "cost_usd": 0.08864,
+ "ms": 15930,
+ "seconds": 16.2,
  "parts": null,
  "error": null,
  "score": {
@@ -118,9 +118,9 @@
    "pass": true
   },
   "outcomes": {
-   "program": 2,
+   "program": 4,
    "courses": 0,
-   "count": 2,
+   "count": 4,
    "not_verbatim": [],
    "why": [],
    "heading_printed": true,
@@ -139,7 +139,7 @@
  },
  "record": {
   "program": {
-   "section_heading": "ASSOCIATE IN SCIENCE IN GEOLOGY FOR TRANSFER DEGREE REQUIREMENTS",
+   "section_heading": "Geology — Associate in Science for Transfer (SC Program: AS-T.1005)",
    "measure": "units",
    "total_units": {
     "min": 27,
@@ -161,6 +161,8 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
+    "Describe major concepts and provide theoretical perspectives in geology utilizing appropriate vocabulary.",
+    "Develop and apply basic research methods as required in field and laboratory studies in geology.",
     "Practice critical thinking to evaluate internal and surface Earth processes and their results.",
     "Utilize geologic concepts and theory to analyze and interpret field situations supported by lab and field-collected evidence."
    ],
@@ -300,13 +302,23 @@
   "course_outcomes": [],
   "missing_explained": [],
   "notes": [
-   "The excerpt begins mid-section on page 77: the program heading, description and program learning outcomes 1-2 are on the previous page and not in the text; only outcomes 3 and 4 are recorded. Section heading taken from the requirements summary table.",
-   "Degree total recorded as 60 from 'Degree Total Will Not Exceed 60 Units'; the summary lists Major 27, Cal-GETC 34, Additional Electives 6* (marked as varying with double-counted units).",
-   "Additional Electives 6 recorded as degree_elective_units since they count toward the degree outside the 27-unit major.",
-   "Recommended 'PHYS 2A/B' and 'PHYS 4A/B' split into PHYS 2A, PHYS 2B, PHYS 4A, PHYS 4B; no units printed beside recommended courses.",
-   "Sum of required core courses is 27 units, matching the printed major total."
+   "Section begins on page 76 under 'Geology / Associate in Science for Transfer'; text above it belongs to the Geography AS-T and was ignored.",
+   "Recommended preparation courses are printed without units; 'PHYS 2A/B' and 'PHYS 4A/B' were split into PHYS 2A, PHYS 2B, PHYS 4A and PHYS 4B.",
+   "Degree summary prints 'Major 27', 'General Education (Cal-GETC) 34', 'Additional Electives 6*' and 'Degree Total Will Not Exceed 60 Units'; degree_total recorded as 60 from that line, which is phrased as a ceiling. 27+34+6 = 67 exceeds 60, presumably due to double counting per the footnote.",
+   "The elective line is marked '6*' but the footnote below uses '♦' ('Number will vary depending on units that double count'); the elective count may vary.",
+   "No careers are named in the Geology section."
   ]
  },
- "extracted_run": "39006384701",
- "catalog_year": "2026-2027"
+ "extracted_run": "48010838482",
+ "catalog_year": "2026-2027",
+ "source_sha": "00d16e2e45f280b2",
+ "source_codes": [
+  "CHEM1A",
+  "CHEM1B",
+  "ESCI1",
+  "ESCI2",
+  "MATHC2210",
+  "MATHC2220"
+ ],
+ "source_coverage": 1.0
 }

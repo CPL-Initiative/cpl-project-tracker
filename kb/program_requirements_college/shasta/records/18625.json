@@ -9,7 +9,7 @@
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 8639,
+  "input_tokens": 8636,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 8639,
-    "output_tokens": 3393,
+    "input_tokens": 8636,
+    "output_tokens": 6451,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,99 +30,121 @@
     "model": null
    }
   ],
-  "output_tokens": 3393,
+  "output_tokens": 6451,
   "output_tokens_details": {
-   "thinking_tokens": 1434
+   "thinking_tokens": 2548
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.10242,
- "ms": 27038,
- "seconds": 27.2,
+ "cost_usd": 0.16356,
+ "ms": 48825,
+ "seconds": 49.3,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 5,
+   "placed": 12,
    "listed": 16,
-   "share": 0.312,
+   "share": 0.75,
    "missing": [
-    "AGNR60",
-    "AGNR61",
-    "BIOL1",
     "BIOL10",
-    "BIOL12",
     "CIS1",
-    "ESCI1",
-    "ESCI10",
     "ESCI17",
-    "GEOG5",
-    "PHYS2B"
+    "GEOG5"
    ],
    "unexplained": [],
    "none_placed": false,
    "pass": true
   },
   "invented": {
-   "count": 12,
+   "count": 26,
    "codes": [
-    "AGNR12",
-    "AGNR64",
+    "AGPS25",
+    "ARCH4A",
+    "ARCH5A",
+    "BIOL12L",
+    "BOT1",
+    "CHEM1A",
+    "CHEM1B",
+    "CHEM2A",
+    "ESCI14",
+    "ESCI14L",
     "ESCI16L",
+    "ESCI18",
+    "ESCI2",
     "ESCI37",
     "ESCI37L",
     "ESCI38",
     "ESCI38L",
-    "GEOG1A",
-    "GEOG1AL",
-    "GEOG25",
-    "GEOG2A",
-    "NHIS65"
+    "ESCI6",
+    "ESCI7",
+    "GEOG15",
+    "GEOG9",
+    "NHIS5",
+    "NHIS5L",
+    "NHIS65",
+    "PHYS2A",
+    "ZOOL1"
    ],
    "flagged": [
-    "AGNR12",
-    "AGNR64",
+    "AGPS25",
+    "ARCH4A",
+    "ARCH5A",
+    "BIOL12L",
+    "BOT1",
+    "CHEM1A",
+    "CHEM1B",
+    "CHEM2A",
+    "ESCI14",
+    "ESCI14L",
     "ESCI16L",
+    "ESCI18",
+    "ESCI2",
     "ESCI37",
     "ESCI37L",
     "ESCI38",
     "ESCI38L",
-    "GEOG1A",
-    "GEOG1AL",
-    "GEOG25",
-    "GEOG2A",
-    "NHIS65"
+    "ESCI6",
+    "ESCI7",
+    "GEOG15",
+    "GEOG9",
+    "NHIS5",
+    "NHIS5L",
+    "NHIS65",
+    "PHYS2A",
+    "ZOOL1"
    ],
    "pass": true
   },
   "arithmetic": {
-   "pass": false,
-   "status": "incomplete",
+   "pass": true,
+   "status": "equal",
    "computed": [
-    14.0,
-    14.0
+    25.0,
+    25.0
    ],
-   "stated": null,
-   "against": null,
-   "why": [
-    "the record names no total"
-   ]
+   "stated": [
+    25.0,
+    25.0
+   ],
+   "against": "program",
+   "why": []
   },
   "repeated": {
    "codes": [],
    "pass": true
   },
   "outcomes": {
-   "program": 0,
+   "program": 6,
    "courses": 0,
-   "count": 0,
+   "count": 6,
    "not_verbatim": [],
    "why": [],
    "heading_printed": true,
-   "heading_without_outcomes": true,
+   "heading_without_outcomes": false,
    "pass": true
   },
   "careers": {
@@ -136,15 +158,15 @@
     "the record names no degree total and no general education units"
    ]
   },
-  "pass": false
+  "pass": true
  },
  "record": {
   "program": {
-   "section_heading": "Emphasis in Coastal Science Technician",
+   "section_heading": "Oceanography and Marine Sciences University Studies – 25 Unit Emphasis (SC Program: AA.1498)",
    "measure": "units",
    "total_units": {
-    "min": null,
-    "max": null
+    "min": 25,
+    "max": 25
    },
    "open_elective_units": null,
    "degree_elective_units": {
@@ -161,12 +183,19 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Explain the role of plate tectonics on ocean basin formation and destruction, inclusive of processes that operate at mid ocean ridges and deep sea trenches.",
+    "Describe the chemical qualities of the marine environment (seawater) ranging from salinity and pH to available gases, noting the controls on such qualities as they span physical and biologic interactions.",
+    "Illustrate and explain the origin of coastal landforms and how they define nearshore and shoreline habitats inclusive of currents, sediment transport and deposition, and tidal influences.",
+    "Using environmental and taxonomic categorizations, classify different types of marine life with descriptive qualities of organisms and their habitats.",
+    "Explain the role of the oceans on a planetary scale, starting with their role within the hydrosphere and as they interact with the geosphere, atmosphere and biosphere.",
+    "Apply ecologic principles to marine environments, noting physical, chemical and biologic interactions that define a given ecosystem."
+   ],
    "careers": []
   },
   "blocks": [
    {
-    "name": "Emphasis in Coastal Science Technician",
+    "name": "CORE COURSES",
     "rule": "all",
     "minimum": null,
     "option_group": null,
@@ -176,12 +205,31 @@
     },
     "courses": [
      {
-      "code": "ESCI 15",
+      "code": "ESCI 1",
       "units": 4,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
+     {
+      "code": "ESCI 15",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Choose 4 units of a Lec/Lab combination below: ESCI 16 and ESCI 16L",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "Lec/Lab combination",
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
      {
       "code": "ESCI 16",
       "units": 3,
@@ -195,49 +243,19 @@
       "units_max": null,
       "alternatives": [],
       "catalog_addition": true
-     },
-     {
-      "code": "AGNR 1",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "AGNR 64",
-        "units": 3,
-        "catalog_addition": true
-       },
-       {
-        "code": "GEOG 10",
-        "units": 3,
-        "catalog_addition": false
-       },
-       {
-        "code": "NHIS 15",
-        "units": 3,
-        "catalog_addition": false
-       }
-      ],
-      "catalog_addition": false
      }
     ]
    },
    {
-    "name": "Select 3 units from the following",
-    "rule": "choose_units",
-    "minimum": 3,
-    "option_group": null,
+    "name": "Choose 4 units of a Lec/Lab combination below: ESCI 37, 37L, 38 and 38L",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "Lec/Lab combination",
     "stated": {
      "min": null,
      "max": null
     },
     "courses": [
-     {
-      "code": "AGNR 12",
-      "units": 2,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
      {
       "code": "ESCI 37",
       "units": 1.5,
@@ -265,38 +283,349 @@
       "units_max": null,
       "alternatives": [],
       "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "RESTRICTED ELECTIVES (LIFE SCIENCES)",
+    "rule": "choose_units",
+    "minimum": 4,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "BIOL 1",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
      },
      {
-      "code": "GEOG 1A",
+      "code": "BOT 1",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ESCI 6",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ZOOL 1",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL 12",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOL 12L",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NHIS 5",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": true
      },
      {
-      "code": "GEOG 1AL",
+      "code": "NHIS 5L",
       "units": 1,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": true
      },
      {
-      "code": "GEOG 2A",
-      "units": 1,
+      "code": "NHIS 15",
+      "units": 3,
       "units_max": null,
       "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "GEOG 25",
-      "units": 1,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
+      "catalog_addition": false
      },
      {
       "code": "NHIS 65",
       "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AGNR 60",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AGNR 61",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "ELECTIVE COURSES",
+    "rule": "choose_units",
+    "minimum": 9,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "AGNR 1",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AGNR 60",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AGNR 61",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AGPS 25",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ARCH 4A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ARCH 5A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL 1",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOL 12",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOL 12L",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BOT 1",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHEM 1A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHEM 1B",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHEM 2A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ESCI 2",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ESCI 6",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ESCI 7",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ESCI 10",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESCI 14",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ESCI 14L",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ESCI 18",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ESCI 37",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ESCI 37L",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ESCI 38",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ESCI 38L",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOG 9",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOG 10",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOG 15",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NHIS 5",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NHIS 5L",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NHIS 15",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "NHIS 65",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHYS 2A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHYS 2B",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ZOOL 1",
+      "units": null,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": true
@@ -307,36 +636,12 @@
   "course_outcomes": [],
   "missing_explained": [
    {
-    "code": "AGNR 60",
-    "why": "not in the Coastal Science Technician emphasis; appears only in the separate Oceanography and Marine Sciences University Studies section (AA.1498)"
-   },
-   {
-    "code": "AGNR 61",
-    "why": "not in the Coastal Science Technician emphasis; appears only in the separate Oceanography and Marine Sciences University Studies section (AA.1498)"
-   },
-   {
-    "code": "BIOL 1",
-    "why": "not in the Coastal Science Technician emphasis; appears only in the separate Oceanography and Marine Sciences University Studies section (AA.1498)"
-   },
-   {
     "code": "BIOL 10",
     "why": "not in the text"
    },
    {
-    "code": "BIOL 12",
-    "why": "not in the Coastal Science Technician emphasis; appears only in the separate Oceanography and Marine Sciences University Studies section (AA.1498)"
-   },
-   {
     "code": "CIS 1",
     "why": "not in the text"
-   },
-   {
-    "code": "ESCI 1",
-    "why": "not in the Coastal Science Technician emphasis; appears only in the separate Oceanography and Marine Sciences University Studies section (AA.1498)"
-   },
-   {
-    "code": "ESCI 10",
-    "why": "not in the Coastal Science Technician emphasis; appears only in the electives list of the separate Oceanography and Marine Sciences section"
    },
    {
     "code": "ESCI 17",
@@ -345,24 +650,23 @@
    {
     "code": "GEOG 5",
     "why": "not in the text"
-   },
-   {
-    "code": "PHYS 2B",
-    "why": "not in the Coastal Science Technician emphasis; appears only in the electives list of the separate Oceanography and Marine Sciences section"
    }
   ],
   "notes": [
-   "The excerpt starts mid-program on page 78; the General Studies - Coastal Oceanographic Studies heading, description, total units, outcomes and any other emphases are presumably on the preceding page, which was not provided. The record reads the 'Emphasis in Coastal Science Technician' section, which best matches the closed list (ESCI 15, ESCI 16, AGNR 1, GEOG 10, NHIS 15).",
-   "The opening 'Select 3 units from the following' list (ESCI 18, GEOG 1A/1AL, GEOG 2A, GEOG 15, GEOG 25, GEOG 8) belongs to a preceding emphasis whose name and other requirements are cut off; it was not recorded. Missing closed-list courses (CIS 1, GEOG 5, ESCI 17, ESCI 10, BIOL 10, etc.) likely belong to that or other emphases on the previous page; reviewer should check.",
-   "The program learning outcomes printed on this page belong to the Oceanography and Marine Sciences University Studies emphasis (SC Program AA.1498), a different program, so they were not recorded.",
-   "Closed list stores 'ESCI16' without a space; treated as the same course as catalog's ESCI 16.",
-   "AND pairs (ESCI 37/37L, ESCI 38/38L, GEOG 1A/1AL) in the 3-unit choice list are listed as separate entries; they are meant to be taken together.",
-   "No total units, degree total, or GE pattern is printed in the visible text for this emphasis."
+   "Section choice needs review: the text has no section titled 'Coastal Oceanographic Studies'. I read 'Oceanography and Marine Sciences University Studies – 25 Unit Emphasis' (SC Program: AA.1498) because it holds most closed-list courses (ESCI 1, ESCI 15, ESCI 16, BIOL 1, BIOL 12, AGNR 60/61, NHIS 15, AGNR 1, GEOG 10, ESCI 10, PHYS 2B). The catalog labels it a University Studies emphasis with an AA program code, while the award is listed as A.S.",
+   "The page also shows the tail of another emphasis, 'Emphasis in Coastal Science Technician' (ESCI 15, ESCI 16/16L, one of AGNR 1/AGNR 64/GEOG 10/NHIS 15, and 3 units from a list). Its parent degree heading is on the previous page and is not in the text. It could instead be the intended program.",
+   "Closed-list 'ESCI16' is recorded as the catalog's ESCI 16 (not a catalog addition).",
+   "Total 25 is taken from the heading '25 Unit Emphasis'. Core 8 + Lec/Lab 4 + restricted 4 + electives 9 = 25. No GE pattern or degree total is printed in this section.",
+   "Lec/Lab combination: 'Choose 4 units' of either ESCI 16 + ESCI 16L or ESCI 37 + 37L + 38 + 38L, recorded as two option blocks.",
+   "Restricted electives are offered as lecture/lab pairs: BIOL 12+12L, NHIS 5+5L, NHIS 15+NHIS 65 and AGNR 60+61, or single 4-unit courses BIOL 1, BOT 1, ZOOL 1 and ESCI 6. They must include a laboratory or field component.",
+   "BIOL 1* and ESCI 6# carry footnote markers whose footnotes are not in the text.",
+   "The elective list prints no units. 'ESCI 37/37L, 38/38L' is recorded as separate codes.",
+   "The specializations paragraph names transfer fields such as Oceanography and Marine Biology/Marine Ecology. These are academic programs, not careers, so careers is left empty."
   ]
  },
- "extracted_run": "44513230805",
+ "extracted_run": "48010838482",
  "catalog_year": "2026-2027",
- "source_sha": "0c7f51898ca139ab",
+ "source_sha": "e64cb98effd3c667",
  "source_codes": [
   "AGNR1",
   "AGNR60",

@@ -4,12 +4,12 @@
  "shape": "certificate",
  "title": "Level 2 Case Management",
  "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
- "source_url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=89",
+ "source_url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=90",
  "record_shape": 6,
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 12584,
+  "input_tokens": 12455,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 12584,
-    "output_tokens": 1525,
+    "input_tokens": 12455,
+    "output_tokens": 1337,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,17 +30,17 @@
     "model": null
    }
   ],
-  "output_tokens": 1525,
+  "output_tokens": 1337,
   "output_tokens_details": {
-   "thinking_tokens": 486
+   "thinking_tokens": 321
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.08084,
- "ms": 12796,
- "seconds": 13.2,
+ "cost_usd": 0.07656,
+ "ms": 11359,
+ "seconds": 11.7,
  "parts": null,
  "error": null,
  "score": {
@@ -220,16 +220,28 @@
   "missing_explained": [
    {
     "code": "HUSV95A",
-    "why": "named only in the Human Services A.S. Social Work/Family Studies pathway, not in the Level 2 certificate section"
+    "why": "not in the text; the certificate lists HUSV 94 Human Services WEE instead"
    }
   ],
   "notes": [
-   "SOCI C1000 in the catalog is matched to closed-list entry 'SOCIC1000' (same course, code stored without a space); marked catalog_addition false.",
-   "ECE 1 and HUSV 94 (printed 'Human Services WEE 1-3') are not in the closed list and are recorded as catalog additions.",
-   "Total 26-28 units is printed as 'TOTAL UNITS FOR CERTIFICATE 26-28'; the range comes from HUSV 94 being 1-3 units.",
-   "Career entry taken from the program description: 'prepares students to work in the community as a Human Services professional.'"
+   "SOCI C1000 is matched to the closed-list code 'SOCIC1000' (same code without a space), so it is not marked as a catalog addition.",
+   "ECE 1 and HUSV 94 are not in the closed list and are recorded as catalog additions.",
+   "HUSV 94 is printed with a 1-3 unit range, which accounts for the stated 26-28 total.",
+   "The page opens with the end of the Level 1 Case Management certificate (13 units); that section was not used.",
+   "The catalog lists both SOCI C1000 and SOC 25 with different subject prefixes as printed."
   ]
  },
- "extracted_run": "39006384701",
- "catalog_year": "2026-2027"
+ "extracted_run": "48010838482",
+ "catalog_year": "2026-2027",
+ "source_sha": "100752d74b77772a",
+ "source_codes": [
+  "ENGLC1000",
+  "HUSV12",
+  "HUSV14",
+  "HUSV70",
+  "PSYCC1000",
+  "SOC25",
+  "SOCIC1000"
+ ],
+ "source_coverage": 0.875
 }

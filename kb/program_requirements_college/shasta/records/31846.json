@@ -4,12 +4,12 @@
  "shape": "certificate",
  "title": "Early Childhood Education",
  "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
- "source_url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=71",
+ "source_url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=72",
  "record_shape": 6,
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 11805,
+  "input_tokens": 9857,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 11805,
-    "output_tokens": 1499,
+    "input_tokens": 9857,
+    "output_tokens": 1335,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,17 +30,17 @@
     "model": null
    }
   ],
-  "output_tokens": 1499,
+  "output_tokens": 1335,
   "output_tokens_details": {
-   "thinking_tokens": 508
+   "thinking_tokens": 351
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.0772,
- "ms": 11717,
- "seconds": 12.1,
+ "cost_usd": 0.06613,
+ "ms": 11410,
+ "seconds": 12.0,
  "parts": null,
  "error": null,
  "score": {
@@ -131,7 +131,7 @@
    ],
    "careers": [
     "teacher in licensed childcare settings",
-    "K -12 teachers",
+    "K-12 teachers",
     "counselors",
     "social workers"
    ]
@@ -209,11 +209,24 @@
   "course_outcomes": [],
   "missing_explained": [],
   "notes": [
-   "Read the 'Early Childhood Education Certificate' section (SC Program: CT.3451), whose course list matches the closed list exactly. The adjacent 'Early Childhood Education – Competency Based Certificate' (CT.3460) is also 24 units but substitutes ECE 52 for ECE 15, so it was not used.",
-   "The 'TOTAL UNITS FOR CERTIFICATE 24' line is recorded as both the certificate total and the block's stated total.",
-   "Careers taken from the certificate description: 'qualify for employment as a teacher in licensed childcare settings' and 'advanced professional roles, such as K -12 teachers, counselors, and social workers'. 'K -12' is copied with the spacing printed in the source."
+   "The excerpt begins mid-section at 'PROGRAM DESCRIPTION: The Early Childhood Education Certificate'; the section's own heading and SC Program code are cut off before page 72, so section_heading is inferred from the description.",
+   "Read the first (traditional) ECE certificate, which lists exactly the closed-list courses and totals 24 units. The following 'Early Childhood Education – Competency Based' certificate (CT.3460) also totals 24 units but substitutes ECE 52 for ECE 15 and was not used.",
+   "The 16 General Education units mentioned relate to the Child Development Teacher Permit, not to this certificate's requirements.",
+   "All certificate requirements must be completed with a C grade or better."
   ]
  },
- "extracted_run": "39006384701",
- "catalog_year": "2026-2027"
+ "extracted_run": "48010838482",
+ "catalog_year": "2026-2027",
+ "source_sha": "188fc398bff0ad38",
+ "source_codes": [
+  "ECE15",
+  "ECE17",
+  "ECE2",
+  "ECE20",
+  "ECE28",
+  "ECE7",
+  "ECE8",
+  "ECE9"
+ ],
+ "source_coverage": 1.0
 }
