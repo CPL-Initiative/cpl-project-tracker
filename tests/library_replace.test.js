@@ -80,7 +80,8 @@ function load(opts) {
       return response(200, row);
     }
     if (/rpc\/cpl_library_restore_version$/.test(url)) {
-      const e = row && row.versions[body.p_index];
+      if (!row || row.url !== body.p_expected_url) return response(400, { code: "P0001", message: "Someone changed this a moment ago; reload." });
+      const e = row.versions[body.p_index];
       if (!e) return response(400, { message: "No earlier version with a link at that place in the history." });
       row.versions = row.versions.concat([{ label: row.version, url: row.url, replaced_by: body.p_by, replaced_at: "2026-12-08T15:05:00Z", note: "Restored " + e.label, new_label: e.label }]);
       row.url = e.url;
@@ -120,6 +121,9 @@ const rowOf = (m, t) => Array.prototype.filter.call(m.doc.querySelectorAll("#lib
   // ── Funding in Motion's shape: the row, the panel, Now and New ──
   const m = load();
   await m.M.activate(); await settle();
+  check("⭐ spec item 6: a tracker github.io page reads as the public tracker repo, as the database reads it",
+    m.M._homeForUrl(N2) === "public_repo" && m.M._homeForUrl("https://example.org/x.html") === "web" &&
+    /cpl-initiative\\\.github\\\.io\/cpl-project-tracker\/' then 'public_repo'/.test(MIG));
   const doc = m.doc;
   const fimRow = rowOf(m, "CPL Funding in Motion");
   check("⭐ the row offers Replace with a new version", !!fimRow && !!fimRow.querySelector('[data-barrep="' + FIM + '"]'));
@@ -183,7 +187,7 @@ const rowOf = (m, t) => Array.prototype.filter.call(m.doc.querySelectorAll("#lib
   click(m.w, v11.querySelector("button[data-restore]"));
   await settle();
   const rs = rpcCalls(m, "cpl_library_restore_version")[0];
-  check("⭐ Restore is a recorded replace through cpl_library_restore_version, at the entry's place", !!rs && rs.body.p_id === FIM && rs.body.p_index === 1 && rs.body.p_by === "Sam",
+  check("⭐ Restore is a recorded replace through cpl_library_restore_version, at the entry's place, guarded by the link the card opened", !!rs && rs.body.p_id === FIM && rs.body.p_index === 1 && rs.body.p_by === "Sam" && rs.body.p_expected_url === N2,
     JSON.stringify(rs && rs.body));
   check("and says it is Current again", doc.getElementById("lib-bar").textContent.indexOf(CFG.words.restored.replace("{label}", "v11")) >= 0);
 

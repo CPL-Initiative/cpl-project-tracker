@@ -4,16 +4,19 @@
 -- library-mock-spec.md, "Replace a document (engineering)", COBIx's Dec 2 note, items 1-9). Item 3: the tab saves a
 -- new version through database functions, never a browser read-then-write:
 --   cpl_library_replace_version(p_id, p_expected_url, p_url, p_label, p_note, p_by, p_kind)
---   cpl_library_restore_version(p_id, p_index, p_by)
+--   cpl_library_restore_version(p_id, p_expected_url, p_index, p_by)
 --
 -- What each does:
 --   * It runs as the caller (security invoker), so cpl_library's own RLS gates it, and it states the same gate first:
 --     the team phrase or a reviewer sign-in (team_pass_ok() or is_allowed_reviewer()); the service role passes.
---   * Replace refuses a stale p_expected_url with "Someone changed this a moment ago; reload."
+--   * Replace and Restore refuse a stale p_expected_url with "Someone changed this a moment ago; reload."
+--   * The history names the person: a reviewer sign-in's email when there is one, else the typed p_by (team phrase).
 --   * It snapshots the record's current state (url, label, file_name, version, poster, date, size, kind) into
 --     cpl_library.versions, appended last, with replaced_by, replaced_at and note, and the label it was replaced by.
 --     A record with empty versions gets that snapshot as its first entry. Earlier entries are left exactly as they are.
---   * Then it sets url, home, version, file_name, kind (only when p_kind names another valid kind) and updated_by.
+--   * Then it sets url, home (tracker github.io pages read as the public tracker repo, spec item 6), version (the
+--     next integer when the record is numbered and the label is not), file_name, kind (only when p_kind names another
+--     valid kind) and updated_by.
 --     The id and the slug stay. Restore is the same recorded replace, back to entry p_index (0-based), and also brings
 --     back that entry's file_name, version and poster.
 --   * The existing triggers do the rest unchanged: cpl_library_history_trg files the row as it was, and
@@ -39,6 +42,7 @@ create or replace function public.cpl_library_home_for_url(p_url text) returns t
     when p_url ~* '^https://[a-z0-9-]+\.sharepoint\.com/' then 'drive'
     when p_url ~* '^https://(drive|docs)\.google\.com/' then 'drive'
     when p_url ~* '^https://(github\.com|raw\.githubusercontent\.com)/CPL-Initiative/cpl-project-tracker/' then 'public_repo'
+    when p_url ~* '^https://cpl-initiative\.github\.io/cpl-project-tracker/' then 'public_repo'
     when p_url ~* '^https://github\.com/samueltlee/CPLBrain/' then 'vault'
     else 'web' end
 $$;
@@ -107,7 +111,9 @@ begin
   if v_url = l.url then raise exception 'That is the link the card opens now.'; end if;
   v_label := left(btrim(coalesce(p_label, '')), 120);
   if v_label = '' then raise exception 'Name this version.'; end if;
-  v_by := left(coalesce(nullif(btrim(p_by), ''), auth.jwt() ->> 'email'), 120);
+  -- A reviewer sign-in names the person from the sign-in itself; the typed name serves the team-phrase path only.
+  v_by := left(case when public.is_allowed_reviewer() then coalesce(nullif(btrim(auth.jwt() ->> 'email'), ''), nullif(btrim(p_by), ''))
+                    else coalesce(nullif(btrim(p_by), ''), auth.jwt() ->> 'email') end, 120);
   if v_by is null then raise exception 'Add your name, so the history says who replaced it.'; end if;
 
   v_snap := public.cpl_library_version_now(l) || jsonb_strip_nulls(jsonb_build_object(
@@ -116,7 +122,10 @@ begin
   update public.cpl_library set
     url        = v_url,
     home       = public.cpl_library_home_for_url(v_url),
-    version    = left(nullif(btrim(regexp_replace(v_label, '[^A-Za-z0-9 ._-]+', ' ', 'g')), ''), 40),
+    -- A numbered record keeps its numbering (scripts/library_publish.py next_version): a label that is not a number
+    -- moves version to the next integer, and the snapshot keeps the full label.
+    version    = case when l.version ~ '^\d+$' and v_label !~ '^\d+$' then (l.version::numeric + 1)::text
+                      else left(nullif(btrim(regexp_replace(v_label, '[^A-Za-z0-9 ._-]+', ' ', 'g')), ''), 40) end,
     file_name  = left(nullif(substring(split_part(split_part(v_url, '#', 1), '?', 1) from '[^/]+$'), ''), 600),
     kind       = case when p_kind in ('deck', 'film', 'document', 'spreadsheet', 'visual') then p_kind else kind end,
     versions   = coalesce(versions, '[]'::jsonb) || jsonb_build_array(v_snap),
@@ -130,7 +139,10 @@ end $$;
 revoke execute on function public.cpl_library_replace_version(uuid, text, text, text, text, text, text) from public, anon, authenticated;
 grant execute on function public.cpl_library_replace_version(uuid, text, text, text, text, text, text) to anon, authenticated, service_role;
 
-create or replace function public.cpl_library_restore_version(p_id uuid, p_index integer, p_by text default null)
+-- An earlier draft of this file had no p_expected_url; drop that signature so only the guarded one stays.
+drop function if exists public.cpl_library_restore_version(uuid, integer, text);
+create or replace function public.cpl_library_restore_version(
+  p_id uuid, p_expected_url text, p_index integer, p_by text default null)
 returns jsonb
   language plpgsql security invoker set search_path = public as $$
 declare
@@ -146,11 +158,16 @@ begin
   end if;
   select * into l from public.cpl_library where id = p_id and retired_at is null for update;
   if not found then raise exception 'No current Library piece with id %', p_id; end if;
+  if l.url is distinct from nullif(btrim(coalesce(p_expected_url, '')), '') then
+    raise exception 'Someone changed this a moment ago; reload.';
+  end if;
   e := case when p_index >= 0 then l.versions -> p_index end;
   v_url := btrim(coalesce(e ->> 'url', ''));
   if e is null or v_url !~ '^https://' then raise exception 'No earlier version with a link at that place in the history.'; end if;
   if v_url = l.url then raise exception 'That version is the one the card opens now.'; end if;
-  v_by := left(coalesce(nullif(btrim(p_by), ''), auth.jwt() ->> 'email'), 120);
+  -- A reviewer sign-in names the person from the sign-in itself; the typed name serves the team-phrase path only.
+  v_by := left(case when public.is_allowed_reviewer() then coalesce(nullif(btrim(auth.jwt() ->> 'email'), ''), nullif(btrim(p_by), ''))
+                    else coalesce(nullif(btrim(p_by), ''), auth.jwt() ->> 'email') end, 120);
   if v_by is null then raise exception 'Add your name, so the history says who restored it.'; end if;
   v_label := left(coalesce(nullif(btrim(e ->> 'label'), ''), 'Earlier version'), 120);
 
@@ -172,9 +189,9 @@ begin
   returning * into l;
   return to_jsonb(l);
 end $$;
-revoke execute on function public.cpl_library_restore_version(uuid, integer, text) from public, anon, authenticated;
-grant execute on function public.cpl_library_restore_version(uuid, integer, text) to anon, authenticated, service_role;
+revoke execute on function public.cpl_library_restore_version(uuid, text, integer, text) from public, anon, authenticated;
+grant execute on function public.cpl_library_restore_version(uuid, text, integer, text) to anon, authenticated, service_role;
 
 select json_build_object(
   'replace', to_regprocedure('public.cpl_library_replace_version(uuid, text, text, text, text, text, text)') is not null,
-  'restore', to_regprocedure('public.cpl_library_restore_version(uuid, integer, text)') is not null) as library_replace;
+  'restore', to_regprocedure('public.cpl_library_restore_version(uuid, text, integer, text)') is not null) as library_replace;

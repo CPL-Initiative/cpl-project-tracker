@@ -54,10 +54,13 @@ create schema if not exists auth;
 grant usage on schema auth to anon, authenticated, service_role;
 create or replace function auth.role() returns text language sql stable as
   $f$ select nullif(current_setting('test.role', true), '') $f$;
-create or replace function auth.jwt() returns jsonb language sql stable as $f$ select '{}'::jsonb $f$;
+create or replace function auth.jwt() returns jsonb language sql stable as
+  $f$ select case when coalesce(current_setting('test.email', true), '') = '' then '{}'::jsonb
+                  else jsonb_build_object('email', current_setting('test.email', true)) end $f$;
 create or replace function public.team_pass_ok() returns boolean language sql stable as
   $f$ select coalesce(current_setting('test.team_pass', true), '') = 'on' $f$;
-create or replace function public.is_allowed_reviewer() returns boolean language sql stable as $f$ select false $f$;
+create or replace function public.is_allowed_reviewer() returns boolean language sql stable as
+  $f$ select coalesce(current_setting('test.reviewer', true), '') = 'on' $f$;
 grant execute on function auth.role(), auth.jwt() to anon, authenticated, service_role;
 """
 
@@ -119,7 +122,7 @@ def main():
 
         ok, _, err = replace(FIM, PINNED, N2, setup=ANON)
         check("without the team phrase, replace is refused", not ok, err)
-        ok, _, err = c.psql("select public.cpl_library_restore_version(%s, 0, 'Sam');" % q(FIM), ANON)
+        ok, _, err = c.psql("select public.cpl_library_restore_version(%s, %s, 0, 'Sam');" % (q(FIM), q(PINNED)), ANON)
         check("without the team phrase, restore is refused", not ok, err)
         check("and nothing changes", json.loads(row(FIM, ["url"]))["url"] == PINNED)
 
@@ -135,7 +138,7 @@ def main():
         check("with the team phrase, as anon, replace succeeds and returns the row", ok and json.loads(out or "{}").get("url") == N2, err)
         r = json.loads(row(FIM, ["id", "slug", "url", "home", "version", "file_name", "kind", "updated_by", "versions", "poster"]))
         check("the id and the slug stay", r["id"] == FIM and r["slug"] == "cpl-funding-in-motion")
-        check("url, home, version and file_name follow the new link", r["url"] == N2 and r["home"] == "web" and r["version"] == "v14"
+        check("url, home (the tracker site reads as public_repo, spec item 6), version and file_name follow the new link", r["url"] == N2 and r["home"] == "public_repo" and r["version"] == "v14"
               and r["file_name"] == "funding_in_motion_n2.html", json.dumps(r)[:400])
         check("kind stays film for a built page (p_kind null)", r["kind"] == "film")
         check("updated_by names the person", r["updated_by"] == "Sam")
@@ -164,6 +167,24 @@ def main():
               and f["versions"][0]["url"].endswith("/flyer/") and f["versions"][0]["date"] == "2026-11-02", err + json.dumps(f)[:300])
         check("p_kind names another valid kind and it takes", f["kind"] == "deck" and f["version"] == "2")
 
+        # A numbered record keeps its numbering when the label is words (scripts/library_publish.py next_version).
+        c.psql("insert into public.cpl_library (slug, title, kind, version, home, url, versions, added_by) values ('a-deck', 'A deck', "
+               "'deck', '4', 'web', 'https://claude.ai/artifact/deck4', '[]', 'Sam');")
+        did = c.psql("select id from public.cpl_library where slug = 'a-deck';")[1]
+        ok, _, err = replace(did, "https://claude.ai/artifact/deck4", "https://claude.ai/artifact/deck5", label="Music cut, with captions")
+        dk = json.loads(row(did, ["version", "versions"]))
+        check("a numbered record moves to the next integer when the label is words, and the snapshot keeps the full label",
+              ok and dk["version"] == "5" and dk["versions"][-1]["new_label"] == "Music cut, with captions" and dk["versions"][-1]["version"] == "4",
+              err + json.dumps(dk)[:300])
+
+        # A reviewer sign-in names the person from the sign-in, ahead of a typed name.
+        ok, _, err = c.psql("select public.cpl_library_replace_version(%s, %s, %s, 'v6', null, 'Someone typed', null);" % (
+            q(did), q("https://claude.ai/artifact/deck5"), q("https://claude.ai/artifact/deck6")),
+            ANON + "set test.reviewer = 'on'; set test.email = 'reviewer@example.org';")
+        check("with a reviewer sign-in, the history names the sign-in's email, not the typed name",
+              ok and json.loads(row(did, ["updated_by", "versions"]))["updated_by"] == "reviewer@example.org"
+              and json.loads(row(did, ["versions"]))["versions"][-1]["replaced_by"] == "reviewer@example.org", err)
+
         # A listed piece: listed through the service role (no check tables here), then replaced.
         ok, _, err = c.psql("select public.cpl_library_set_public('a-flyer', true, 'A flyer for colleges.');", "set test.role = 'service_role'; set test.team_pass = 'on';")
         check("(setup) the flyer lists", ok and json.loads(row(fid, ["public_listed"]))["public_listed"] is True, err)
@@ -172,7 +193,9 @@ def main():
         g = json.loads(row(fid, ["public_listed", "url"]))
         check("a listed piece comes off the Public Library when its url changes", ok and g["public_listed"] is False, err + json.dumps(g))
 
-        ok, out, err = c.psql("select public.cpl_library_restore_version(%s, 3, 'Sam');" % q(FIM), PHRASE)
+        ok, _, err = c.psql("select public.cpl_library_restore_version(%s, %s, 3, 'Sam');" % (q(FIM), q(PINNED)), PHRASE)
+        check("a stale p_expected_url on restore is refused with the reload words", not ok and "Someone changed this a moment ago; reload." in err, err)
+        ok, out, err = c.psql("select public.cpl_library_restore_version(%s, %s, 3, 'Sam');" % (q(FIM), q(N2)), PHRASE)
         r2 = json.loads(row(FIM, ["url", "version", "file_name", "poster", "kind", "versions"]))
         check("restore puts an earlier entry back", ok and r2["url"] == PINNED, err)
         check("restore is a recorded replace: another snapshot, of the n2 page", len(r2["versions"]) == 6
@@ -181,15 +204,15 @@ def main():
               json.dumps(r2["versions"][5:])[:500])
         check("a legacy entry restores its label as the version and its file name from the link",
               r2["version"] == "v13" and r2["file_name"] == "funding_in_motion_v13.mp4" and r2["kind"] == "film", json.dumps(r2)[:300])
-        ok, out, err = c.psql("select public.cpl_library_restore_version(%s, 4, 'Sam');" % q(FIM), PHRASE)
+        ok, out, err = c.psql("select public.cpl_library_restore_version(%s, %s, 4, 'Sam');" % (q(FIM), q(PINNED)), PHRASE)
         check("restoring the link the card opens now is refused", not ok and "the one the card opens now" in err, err)
         c.psql("update public.cpl_library set poster = null where id = %s;" % q(FIM), "set test.role = 'service_role';")
-        ok, out, err = c.psql("select public.cpl_library_restore_version(%s, 5, 'Sam');" % q(FIM), PHRASE)
+        ok, out, err = c.psql("select public.cpl_library_restore_version(%s, %s, 5, 'Sam');" % (q(FIM), q(PINNED)), PHRASE)
         r3 = json.loads(row(FIM, ["url", "version", "file_name", "poster"]))
         check("restoring a snapshot brings back its file_name, version and poster", ok and r3 == {
             "url": N2, "version": "v14", "file_name": "funding_in_motion_n2.html", "poster": "prototype/funding_video/poster.png"}, err + json.dumps(r3))
         check("a place in the history with no entry is refused",
-              not c.psql("select public.cpl_library_restore_version(%s, 99, 'Sam');" % q(FIM), PHRASE)[0])
+              not c.psql("select public.cpl_library_restore_version(%s, %s, 99, 'Sam');" % (q(FIM), q(N2)), PHRASE)[0])
 
         for sig in ("cpl_library_replace_version", "cpl_library_restore_version"):
             ok, out, _ = c.psql("select string_agg(case when a.grantee = 0 then 'PUBLIC' else r.rolname end, ',' order by 1) "
@@ -205,7 +228,7 @@ def main():
         ok, out, err = c.psql(open(ROLLBACK).read())
         check("the rollback loads", ok, err)
         check("the rollback drops the functions", c.psql("select to_regprocedure('public.cpl_library_replace_version(uuid, text, text, text, text, text, text)') is null "
-                                                          "and to_regprocedure('public.cpl_library_restore_version(uuid, integer, text)') is null;")[1] == "t")
+                                                          "and to_regprocedure('public.cpl_library_restore_version(uuid, text, integer, text)') is null;")[1] == "t")
         check("and keeps the rows", c.psql("select count(*) from public.cpl_library;")[1] == rows_before)
         check("the rollback is re-runnable", c.psql(open(ROLLBACK).read())[0])
     finally:

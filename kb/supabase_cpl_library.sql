@@ -299,6 +299,6 @@ alter table public.cpl_library add constraint cpl_library_remediation_ck check (
 
 -- ── Replace with a new version (Library part B; S782, 2026-12-08) ──────────────────────────────────
 -- cpl_library_replace_version(p_id, p_expected_url, p_url, p_label, p_note, p_by, p_kind) puts a new link in place and
--- snapshots what the record named before into versions; cpl_library_restore_version(p_id, p_index, p_by) is the same
+-- snapshots what the record named before into versions; cpl_library_restore_version(p_id, p_expected_url, p_index, p_by) is the same
 -- recorded replace back to an earlier entry. Both run as the caller, under this table's RLS, and refuse a stale link:
 -- kb/migrations/2026-12-08_library_replace_version.sql (rollback beside it; proof: tests/library_replace_sql_proof.py).

@@ -247,6 +247,8 @@
     if (/^https:\/\/[a-z0-9-]+\.sharepoint\.com\//i.test(url)) return "drive";
     if (/^https:\/\/(drive|docs)\.google\.com\//i.test(url)) return "drive";
     if (/^https:\/\/(github\.com|raw\.githubusercontent\.com)\/CPL-Initiative\/cpl-project-tracker\//i.test(url)) return "public_repo";
+    // The tracker's own site serves the same public repo (spec item 6, S782): its pages are the public tracker site.
+    if (/^https:\/\/cpl-initiative\.github\.io\/cpl-project-tracker\//i.test(url)) return "public_repo";
     if (/^https:\/\/github\.com\/samueltlee\/CPLBrain\//i.test(url)) return "vault";
     return "web";
   }
@@ -4410,7 +4412,7 @@
     var n = document.getElementById("lv-by-" + id), by = whoName() || (n ? n.value.trim() : "");
     if (!by) { say(RW("need_name"), true); render(); return; }
     if (!signedInName() && !storedAuthor()) rememberAuthor(by);
-    libRpc(RESTORE_URL, { p_id: id, p_index: idx, p_by: by }, "restore_refused").then(function () {
+    libRpc(RESTORE_URL, { p_id: id, p_expected_url: r.url, p_index: idx, p_by: by }, "restore_refused").then(function () {
       say(RW("restored", { label: v.label || RW("earlier_version") }));
       return load();
     }).catch(function (e) { state.busy = false; say(e.message, true); render(); });
