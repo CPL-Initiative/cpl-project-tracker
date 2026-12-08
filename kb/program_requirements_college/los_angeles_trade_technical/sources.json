@@ -56,7 +56,8 @@
    "text_sha": "7c9c78c43026e778"
   },
   "listed": 4,
-  "text_chars": 4780
+  "text_chars": 4780,
+  "text_truncated": false
  },
  {
   "control_number": "02893",
@@ -2759,7 +2760,8 @@
    "text_sha": "77c3562777b2d1ff"
   },
   "listed": 22,
-  "text_chars": 4567
+  "text_chars": 4567,
+  "text_truncated": false
  },
  {
   "control_number": "21840",
@@ -4280,10 +4282,13 @@
   "award": "A.S. Degree",
   "shape": "degree",
   "method": "pdf_pages",
-  "coverage": 0.696,
+  "coverage": 0.87,
   "codes_found": [
    "BLDGCTQ10",
    "BLDGCTQ12",
+   "BLDGCTQ7",
+   "BLDGCTQ8",
+   "BLDGCTQ9",
    "CRPNTRY111A",
    "CRPNTRY111B",
    "CRPNTRY148",
@@ -4295,6 +4300,7 @@
    "ECONMT171",
    "ECONMT173",
    "ECONMT205",
+   "PLUMBNG28",
    "REFA/C100",
    "REFA/C110",
    "REFA/C165"
@@ -4314,7 +4320,8 @@
    "text_sha": "b15b5e4cfad80169"
   },
   "listed": 23,
-  "text_chars": 5706
+  "text_chars": 5706,
+  "text_truncated": false
  },
  {
   "control_number": "31090",
@@ -4322,7 +4329,7 @@
   "award": "A.S. Degree",
   "shape": "degree",
   "method": "pdf_pages",
-  "coverage": 0.905,
+  "coverage": 0.952,
   "codes_found": [
    "BLDGCTQ10",
    "BLDGCTQ12",
@@ -4340,6 +4347,7 @@
    "ECONMT171",
    "ECONMT173",
    "ECONMT205",
+   "PLUMBNG28",
    "REFA/C100",
    "REFA/C110",
    "REFA/C165"
@@ -4361,7 +4369,8 @@
    "text_sha": "39f071eb5f946522"
   },
   "listed": 21,
-  "text_chars": 16000
+  "text_chars": 16000,
+  "text_truncated": true
  },
  {
   "control_number": "31182",
@@ -4495,10 +4504,12 @@
   "award": "A.S. Degree",
   "shape": "degree",
   "method": "pdf_pages",
-  "coverage": 0.72,
+  "coverage": 0.84,
   "codes_found": [
    "BLDGCTQ10",
    "BLDGCTQ12",
+   "BLDGCTQ7",
+   "BLDGCTQ9",
    "CRPNTRY111A",
    "CRPNTRY111B",
    "CRPNTRY148",
@@ -4512,6 +4523,7 @@
    "ECONMT171",
    "ECONMT173",
    "ECONMT205",
+   "PLUMBNG28",
    "REFA/C100",
    "REFA/C110",
    "REFA/C165"
@@ -4533,7 +4545,8 @@
    "text_sha": "3cc32c2f066ebb60"
   },
   "listed": 25,
-  "text_chars": 12067
+  "text_chars": 12067,
+  "text_truncated": false
  },
  {
   "control_number": "31396",
@@ -4679,12 +4692,12 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "pdf_pages",
-  "coverage": 0.824,
+  "coverage": 0.961,
   "codes_found": [
    "ANATOMY1",
    "CHEM101",
    "CHEM51",
-   "HEALTH12",
+   "HEALTH11",
    "KIN180",
    "KIN237",
    "KIN3001",
@@ -4713,21 +4726,28 @@
    "KIN3502",
    "KIN3511",
    "KIN3512",
+   "KIN3513",
    "KIN3661",
    "KIN3662",
    "KIN387",
    "KIN3911",
+   "KIN47",
+   "KINATH504",
+   "KINATH516",
    "KINMAJ100",
    "KINMAJ101",
+   "PHYSICS101",
    "PHYSICS6",
    "PHYSIOL1",
+   "PSYCC1000",
+   "SOC1",
    "STATC1000",
    "STATC1000E"
   ],
   "source": {
    "url": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=193",
-   "title": "Kinesiology T032948G AA-T Cal- GETC 21-24 - 21-24",
-   "h1": "Kinesiology T032948G AA-T Cal- GETC 21-24 - 21-24",
+   "title": "Kinesiology T032948G AA-T Cal- GETC 20-24.5 - 20-24.5",
+   "h1": "Kinesiology T032948G AA-T Cal- GETC 20-24.5 - 20-24.5",
    "text_from": "pdf_pages",
    "label": null,
    "pages": [
@@ -4736,10 +4756,11 @@
    ],
    "extractor": "pypdf",
    "heading_named": true,
-   "text_sha": "2310c7df707c9cd4"
+   "text_sha": "9f22c0e07221a87c"
   },
   "listed": 51,
-  "text_chars": 4632
+  "text_chars": 4889,
+  "text_truncated": false
  },
  {
   "control_number": "33225",
@@ -5417,7 +5438,8 @@
    "text_sha": "753d027d387a969e"
   },
   "listed": 98,
-  "text_chars": 6434
+  "text_chars": 6434,
+  "text_truncated": false
  },
  {
   "control_number": "36614",
@@ -6635,10 +6657,11 @@
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
   "method": "pdf_pages",
-  "coverage": 0.9,
+  "coverage": 1.0,
   "codes_found": [
    "DIGLMD100",
    "DIGLMD101",
+   "DIGLMD104",
    "FASHDSN147",
    "FASHDSN244",
    "FASHDSN270",
@@ -6662,7 +6685,8 @@
    "text_sha": "10c1f914b34ec17e"
   },
   "listed": 10,
-  "text_chars": 8525
+  "text_chars": 8525,
+  "text_truncated": false
  },
  {
   "control_number": "41754",

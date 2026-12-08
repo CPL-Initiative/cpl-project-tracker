@@ -1,4 +1,4 @@
-{"schema":1,"college":"Rio Hondo College","slug":"rio_hondo","basis":"live","census_at":"2026-12-08 10:08Z","correction_rules":true,"programs":[
+{"schema":1,"college":"Rio Hondo College","slug":"rio_hondo","basis":"live","census_at":"2026-12-08 13:57Z","correction_rules":true,"programs":[
 {"cn":"37723","title":"American Sign Language","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"24090","title":"California Conditional Real Estate License Certificate of Completion","award":null,"cause":"no_closed_list","lever":"program_course_file_refresh","url":null,"not_in_catalog":"D","bar":20,"flags":["coci_only_not_in_catalog"]},
 {"cn":"03200","title":"Carpenter Apprenticeship Program","award":null,"cause":"no_closed_list","lever":"program_course_file_refresh","url":null,"not_in_catalog":"D","bar":20,"flags":["coci_only_not_in_catalog"]},
