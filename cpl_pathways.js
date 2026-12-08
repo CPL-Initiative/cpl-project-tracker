@@ -1579,7 +1579,13 @@
   var ROEP_COUNTS_SELECT = "college,control_number,counts:display->counts";
   var ROEP_RECORD_SELECT = "college,control_number,program_title,award,catalog_year,source_url,measure,record,checked,display";
   var ROEP_READ_MS = 10000;
-  var roepTable = { index: null, error: null, platforms: {}, reviewer: false, records: {} };
+  var roepTable = { index: null, error: null, reading: false, platforms: {}, reviewer: false, records: {} };
+  // Which read of the list owns roepTable: a session change starts a new one, and an older read that answers late
+  // writes nothing.
+  var roepReads = 0;
+  // While the list is still being read (no index and no error), a college's card and List say so instead of showing
+  // the pilot file's records (#4391: Cerritos read 7 for about 20 seconds, then 308).
+  function roepReading() { return !!roepTable.reading && !roepTable.index && !roepTable.error; }
 
   function roepId(college, control) { return String(college || "") + "|" + String(control || ""); }
   function roepSession() {
@@ -1669,9 +1675,13 @@
     });
   }
   // The list of programs, and each college's catalog platform for the record's
-  // provenance line. Resolves either way; a failure leaves the index null.
+  // provenance line. Resolves when the list is in, or failed; a failure leaves the index null.
+  // The list shows as soon as its pages are in: the counts (CPL here, Could adopt, For consideration) are read after
+  // it, and their landing re-renders the tab (#4391: the counts pages held the whole list about 12 seconds).
   function readRoepIndex() {
     if (typeof window.fetch !== "function") return Promise.resolve();
+    var token = ++roepReads;
+    roepTable.reading = true;
     var S = window.CPL_SESSION;
     var ready = roepSession() && S && typeof S.ensureFresh === "function"
       ? Promise.resolve(S.ensureFresh()).catch(function () { return null; }) : Promise.resolve(null);
@@ -1681,18 +1691,23 @@
         roepGetAll("/program_requirement_records?select=" + ROEP_INDEX_SELECT + "&order=college,control_number"),
         roepGet("/program_source_registry?select=college,catalog_platform").catch(function () { return []; })
       ]).then(function (got) {
+        if (token !== roepReads) return;
         var plat = {};
         (got[1] || []).forEach(function (r) { if (r && r.college) plat[r.college] = r.catalog_platform; });
         var index = (got[0] || []).filter(function (r) { return r && r.college && r.control_number; });
-        return readRoepCounts(index).then(function () {
-          roepTable.index = index;
-          roepTable.platforms = plat;
-          roepTable.reviewer = reviewer;
-          roepTable.error = null;
+        roepTable.index = index;
+        roepTable.platforms = plat;
+        roepTable.reviewer = reviewer;
+        roepTable.error = null;
+        roepTable.reading = false;
+        roepTable.counting = readRoepCounts(index).then(function () {
+          if (token === roepReads && roepTable.index === index) roepIndexLanded();
         });
       }, function (e) {
+        if (token !== roepReads) return;
         roepTable.index = null;
         roepTable.error = (e && e.message) || "the read failed";
+        roepTable.reading = false;
       });
     });
   }
@@ -1729,8 +1744,10 @@
     return !!(p && p.display && p.display.checks && p.display.checks.checked);
   }
 
-  // The selector's catalog records: the table's list when it answered, else the pilot file.
+  // The selector's catalog records: the table's list when it answered, none while it is still being read, else the
+  // pilot file.
   function roepPrograms() {
+    if (roepReading()) return [];
     if (!roepTable.index) return roepFilePrograms();
     return roepTable.index.map(function (r) {
       var id = roepId(r.college, r.control_number);
@@ -4826,7 +4843,7 @@
     directory.forEach(function (p) { items.push({ kind: "directory", prog: p }); });
     roepPrograms().forEach(function (p) { items.push({ kind: "roep", prog: p }); });
     lastRender.first = items[0] || null;
-    if (!items.length) {
+    if (!items.length && !roepReading()) {
       clearNode(root);
       root.appendChild(el("div", "cplpw-empty", "No pathway definitions found (cpl_pathways_data.js)."));
       return;
@@ -4911,6 +4928,9 @@
         return;
       }
       paintCollege(body, pickedCollege, idxsFor(pickedCollege));
+      // The pilot file's note counts the records it shows for the college now picked.
+      var rn = container.querySelector(".cplpw-rnote");
+      if (rn) rn.textContent = roepNoteText(pickedCollege);
     }
     /* The statewide head's photos: the Credential Catalog's cycle (library/adopt/adopt.js heroInit). One photo loads with
        the head and the next ahead of its turn; a reader can pause; reduced motion keeps the first photo still; the cycle
@@ -5014,6 +5034,10 @@
       if (!state) mountMine();
 
       var recs = null, recsErr = null, rowsMemo = null;
+      // While the table's list is being read, the college's own programs are not shown yet; its course maps and
+      // directory entries are (#4391).
+      var reading = roepReading();
+      var readingLine = "Reading " + (state ? "every college's" : college + "'s") + " programs…";
       function rows() {
         if (!rowsMemo) rowsMemo = pathwayRows(items, idxs, dir, directory, recs);
         return rowsMemo;
@@ -5052,7 +5076,7 @@
       function paintLens() {
         clearNode(lens);
         lens.appendChild(el("span", "cplpw-lens-l", "Show"));
-        [["programs", "Programs (" + statNum(rows().length) + ")"], ["creds", credLensWord()]].forEach(function (x) {
+        [["programs", reading ? "Programs (reading…)" : "Programs (" + statNum(rows().length) + ")"], ["creds", credLensWord()]].forEach(function (x) {
           var b = document.createElement("button");
           b.type = "button"; b.textContent = x[1];
           b.setAttribute("aria-pressed", L.lens === x[0] ? "true" : "false");
@@ -5083,8 +5107,9 @@
         paintLens();
         paintRecs(recsHost, college, credSet(college));
         if (L.lens === "creds") { if (!state) getBar.host = listBarHost; paintCreds(); paintCards(); return; }
+        if (reading) listHost.appendChild(el("p", "cplpw-nopath", readingLine));
         if (!idxs.length) {
-          listHost.appendChild(el("p", "cplpw-nopath", college + " has no pathway on record yet: the catalog sweep has not read its programs."));
+          if (!reading) listHost.appendChild(el("p", "cplpw-nopath", college + " has no pathway on record yet: the catalog sweep has not read its programs."));
         } else if (engine) engine.render(listHost);
         else listHost.appendChild(el("p", "cplpw-nopath", "The List could not be loaded on this page."));
         paintCards();
@@ -5096,7 +5121,7 @@
         var maps = rs.length - roeps.length;
         // A figure the records hold only once read waits for the read; a failed read says so, never a zero.
         var unread = !recs && roeps.some(function (r) { return r.h == null; });
-        function fig(n) { return recsErr && unread ? "TBA" : unread ? "Reading" : statNum(n); }
+        function fig(n) { return reading ? "Reading" : recsErr && unread ? "TBA" : unread ? "Reading" : statNum(n); }
         function card(n, label, sub, f) {
           var b = document.createElement("button");
           b.type = "button"; b.className = "cplpw-card";
@@ -5114,7 +5139,8 @@
         }
         var parts = [statNum(roeps.length) + (roeps.length === 1 ? " catalog record" : " catalog records")];
         if (maps) parts.push(statNum(maps) + (maps === 1 ? " course map or directory entry" : " course maps and directory entries"));
-        card(statNum(rs.length), "Pathways", parts.join(" and "), "");
+        if (reading) card("Reading", "Pathways", readingLine, "");
+        else card(statNum(rs.length), "Pathways", parts.join(" and "), "");
         var cs = credSet(college);
         card(cs ? statNum(cs.here.length) : adoptState.error ? "TBA" : "Reading", "Credentials", state
           ? "Earn credit at a California community college"
@@ -5146,7 +5172,7 @@
       } else stat.hidden = true;
     }
     if (!single) container.appendChild(picker.row);
-    var rnote = roepFallbackNote();
+    var rnote = roepFallbackNote(pickedCollege);
     if (rnote) container.appendChild(rnote);
     container.appendChild(body);
     clearNode(root);
@@ -5161,23 +5187,27 @@
     show(start);
   }
   // The note a failed list read leaves above the pathway: the catalog records shown
-  // are the pilot file's.
-  function roepFallbackNote() {
-    if (!roepTable.error) return null;
-    return el("div", "cplpw-note cplpw-rnote", roepFilePrograms().length
-      ? "Catalog records come from the pilot file for now: the table could not be read (" + roepTable.error + ")."
-      : "Catalog records could not be read just now (" + roepTable.error + ").");
+  // are the pilot file's, and how many of them are the picked college's (#4391).
+  function roepNoteText(college) {
+    var file = roepFilePrograms();
+    if (!file.length) return "Catalog records could not be read just now (" + roepTable.error + ").";
+    var n = college ? file.filter(function (p) { return choiceKey(p.college) === choiceKey(college); }).length : file.length;
+    var shown = !n ? "The pilot file holds no record for " + college + "."
+      : "Showing the " + (n === 1 ? "one pilot record" : statNum(n) + " pilot records") + (college ? " for " + college : "") + ".";
+    return "Catalog records come from the pilot file for now: the table could not be read (" + roepTable.error + "). " + shown;
   }
-  // When the table's list lands after the first render: re-render with it, keeping the
-  // pathway shown, or, when the read failed, add the note without disturbing the view.
+  function roepFallbackNote(college) {
+    if (!roepTable.error) return null;
+    return el("div", "cplpw-note cplpw-rnote", roepNoteText(college));
+  }
+  // When the table's list, its counts or a failed read land after the first render: re-render, keeping the pathway
+  // shown. A failed read re-renders too, since the List said Reading until then and now shows the pilot file.
   function roepIndexLanded() {
     var L = lastRender;
     if (!L || !L.root || L.root.isConnected === false) return;
-    if (roepTable.index) { render(L.root, L.data, L.live, L.dir, L.liveNote); return; }
-    var box = L.root.querySelector(".cplpw");
-    var n = box && !box.querySelector(".cplpw-rnote") ? roepFallbackNote() : null;
-    if (n) box.insertBefore(n, box.lastChild);
+    render(L.root, L.data, L.live, L.dir, L.liveNote);
   }
+
   // A change of session re-reads the list under the new session's policy. Records already
   // read are dropped too, so none outlives the session that read it.
   var roepSessionWired = false;
