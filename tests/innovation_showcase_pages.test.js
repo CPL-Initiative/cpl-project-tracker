@@ -91,6 +91,13 @@ check("(4) every story has its photo", S.every((p) => p.photo && fs.existsSync(p
   S.filter((p) => !p.photo).map((p) => p.k).join(", "));
 check("(4) the page carries no src note or full name", S.every((p) => !("src" in p) && !("fullName" in p)));
 check("(4) photo alt text is name and college", /im\.alt=p\.name\+", "\+p\.college/.test(html));
+// (8) Sam, Dec 8 (#4395): six photos sit higher in the frame; every other slide keeps the CSS default (50% 30%).
+const POS = {ismael: "50% 55%", koa: "50% 55%", brandon: "50% 100%", haley: "50% 100%", marth: "50% 55%", david: "50% 70%"};
+check("(8) the six repositioned photos carry their object-position and no other story carries one",
+  S.every((p) => (POS[p.k] || undefined) === p.pos), S.filter((p) => (POS[p.k] || undefined) !== p.pos).map((p) => p.k).join(", "));
+check("(8) the slide builder writes a story's pos to the photo's object-position",
+  /if\(p\.pos\)im\.style\.objectPosition=p\.pos;/.test(html));
+check("(8) the ellipse and the fade are unchanged", (html.match(/clip-path:ellipse\(67% 60% at 75% 50%\)/g) || []).length === 3);
 
 let fail = 0;
 for (const [name, ok, why] of results) { if (!ok) fail++; console.log((ok ? "PASS " : "FAIL ") + name + (ok || !why ? "" : "  -- " + why)); }

@@ -23,7 +23,8 @@
   "story": "Ismael served eight years in the U.S. Navy. When he enrolled at Riverside City College, his Joint Service Transcript was worth 14 units: 5 for basic military training and 9 in air conditioning, refrigeration and chiller maintenance.",
   "quote": "",
   "src": "web + deck s58",
-  "fullName": "Ismael M."
+  "fullName": "Ismael M.",
+  "pos": "50% 55%"
  },
  {
   "k": "brody",
@@ -146,7 +147,8 @@
   "story": "Koa was an Airborne Cryptologic Language Analyst who specialized in Korean. His military language test scores, listed on his JST, earned 6 units of Korean at Cerritos College. That met his language requirement, saved him a year of repeat study, and helped him transfer to UC Riverside.",
   "quote": "",
   "src": "web + deck s32",
-  "fullName": "Koa M."
+  "fullName": "Koa M.",
+  "pos": "50% 55%"
  },
  {
   "k": "santiagojr",
@@ -195,7 +197,8 @@
   "story": "Brandon was a Marine Corps cryptologic linguist trained at the Defense Language Institute. He mentioned that to his community college advisor, and his military language training met his foreign language requirement for his UC Riverside transfer application.",
   "quote": "It saved me a lot of time and effort by knocking out my foreign language requirement.",
   "src": "web + deck s63",
-  "fullName": "Brandon K."
+  "fullName": "Brandon K.",
+  "pos": "50% 100%"
  },
  {
   "k": "josias",
@@ -219,7 +222,8 @@
   "story": "Haley started college at Crafton Hills in 2009, then stepped away for years. She re-enrolled at SBVC in 2024, and a friend told her about CPL. Her International Code Council certification earned 15 units in five inspection courses toward her A.S. in Inspection Technology.",
   "quote": "",
   "src": "web + deck s4",
-  "fullName": "Haley M."
+  "fullName": "Haley M.",
+  "pos": "50% 100%"
  },
  {
   "k": "marth",
@@ -231,7 +235,8 @@
   "story": "Marth started in Cabrillo’s noncredit program, but money stood between her and credit classes. CPL moved her into credit courses without retaking classes, with 8 units in two health science courses. Through an apprenticeship program she got a job and started her Community Health Worker certificate.",
   "quote": "",
   "src": "web + deck s46",
-  "fullName": "Marth A."
+  "fullName": "Marth A.",
+  "pos": "50% 55%"
  },
  {
   "k": "matthewh",
@@ -317,7 +322,8 @@
   "story": "David spent eight years in the Army as a wheeled vehicle mechanic. At SBVC he uploaded his JST to MAP with a CPL counselor and earned 16 units, including brakes, suspension and leadership courses, toward an A.S. in Automotive Technology. He saved a semester and is transferring to a CSU.",
   "quote": "",
   "src": "web (16) = deck course list; deck text says 13",
-  "fullName": "David B."
+  "fullName": "David B.",
+  "pos": "50% 70%"
  },
  {
   "k": "joey",
