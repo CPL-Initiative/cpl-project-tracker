@@ -92,7 +92,9 @@ M1320. `supabase-rekey` 47917075577 succeeded; a live SELECT finds 0 `kb_curatio
 **OPEN:** daily-dashboard 47917095210 failed at its push (rebase conflicts on `kb/status/mid_readiness.json` and
 `outline_hunt.json`), so `kb/coci_inactive_cards.json` on `main` still lists the nine; re-dispatched as 47927444134
 (21:50Z), outcome pending. **DONE (S781):** the inactive file on `main` (ids through the 12-07 alias map) lists none of the nine under old or new
-ids; `hunt-subjects-wexp-a1-remint-apply` retired. **NEXT:** (2) A2: point `kb/migrations/.apply` at `2026-12-07_s777_wexp_a2_unmerge.sql`; (3) CRIM M10HY to WEXP; (4) A3 (49+1
+ids; `hunt-subjects-wexp-a1-remint-apply` retired. **LIVE (#4345, S781): A2 applied** (supabase-migrate 48009079867, receipt `2afcf132`); a live SELECT finds 0
+`merge_into` rows left, HORT M10KU kept, Feather River's 2 held. **NEXT:** (3) CRIM M10HY to WEXP: `kb/_wexp_remint.py`
+reads `waiting_on_a2` until the daily build syncs the curation snapshot (about 2026-12-09), then the dry run; (4) A3 (49+1
 course moves, then the pile mint; `hunt-subjects-wexp-a3-mint`, recheck 2026-12-14).
 **DECIDED (S777) `d-wexp-a3-route-a-s777`:** A3's 50 mints (ARC FSE 297 goes to funeral service, not
 WEXP) take route (a), one course-move row per course in `kb_curation`, then a pile-mint run (a follow-up PR after #4300).
