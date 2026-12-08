@@ -17,7 +17,8 @@
 //   (5) every code in the rulings file is four capital letters;
 //   (6) a live save the worklist build already saw, or an empty one, is not a load. Red when nosubjApply ignores the
 //       build time or the value;
-//   (7) the Priority List data names the overlay (LIVE_OVERLAY.nosubj), and needsSam still asks for Sam's ruling.
+//   (7) the Priority List data names the overlay (LIVE_OVERLAY.nosubj), and needsSam still asks for Sam's ruling;
+//   (8) the committed file holds Sam's 59 Dec 7 picks, so no worklist title awaits a ruling; counts match the rows.
 // Run from repo root: node tests/commons_nosubj_subject_rulings.test.js
 const fs = require("fs");
 const B = require("../scripts/build_priority_items.js");
@@ -25,7 +26,10 @@ const B = require("../scripts/build_priority_items.js");
 const results = [];
 function check(name, cond, why) { results.push([name, !!cond, why]); }
 const J = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
-const RULINGS = J("kb/reference/nosubj_subject_rulings.json");
+/* The Dec 5 fixture predates Sam's 59 picks of Dec 7 (S781 filed them in the rulings file), so the page reads the
+   rulings as they stood on Dec 5; (8) below guards the committed file. */
+const RULINGS_ALL = J("kb/reference/nosubj_subject_rulings.json");
+const RULINGS = Object.assign({}, RULINGS_ALL, { rulings: RULINGS_ALL.rulings.filter((r) => r.date < "2026-12-07") });
 const WORK = J("tests/fixtures/nosubj_2026-12-05/worklist.json");
 const COMMONS = J("kb/status/commons.json");
 COMMONS.rows.forEach((r) => { if (r.facts && "no_subject" in r.facts) r.facts.no_subject = WORK.no_subject; });
@@ -33,7 +37,7 @@ COMMONS.rows.forEach((r) => { if (r.facts && "no_subject" in r.facts) r.facts.no
    read with its job rulings taken out; tests/priority_job_rulings.test.js guards the filing. */
 const WAITING = J("kb/reference/rulings_waiting.json");
 WAITING.rulings = WAITING.rulings.filter((e) => e.field !== "job_ruling");
-const FILES = { "kb/exhibit_subject_out/worklist.json": WORK, "kb/status/commons.json": COMMONS, "kb/reference/rulings_waiting.json": WAITING };
+const FILES = { "kb/reference/nosubj_subject_rulings.json": RULINGS, "kb/exhibit_subject_out/worklist.json": WORK, "kb/status/commons.json": COMMONS, "kb/reference/rulings_waiting.json": WAITING };
 const SPEC = "231 credentials: 56 await your ruling, 68 you assigned a subject, 107 you accepted an Exhibits guess; a loaded subject clears a row";
 const LOADED_AT = "2026-12-06T14:47:52Z";   /* the 6:47 AM PT Dec 6 production load */
 
@@ -106,6 +110,16 @@ const LOADED_AT = "2026-12-06T14:47:52Z";   /* the 6:47 AM PT Dec 6 production l
   /* ── (7) the data file and needsSam ── */
   check("(7) LIVE_OVERLAY names the nosubj overlay", /subj_override/.test(B.LIVE_OVERLAY.nosubj || "") && item && item.live_overlay === B.LIVE_OVERLAY.nosubj);
   check("(7) needsSam still asks for Sam's ruling", item && item.needs_sam.ruling === true);
+
+  /* ── (8) the committed file holds Sam's Dec 7 picks: all 56 worklist titles that awaited a ruling are ruled ── */
+  const ruled = new Set(RULINGS_ALL.rulings.map((r) => r.title));
+  const dec7 = RULINGS_ALL.rulings.filter((r) => r.date === "2026-12-07");
+  check("(8) ⭐ the 59 Dec 7 picks are filed, each Sam's assign_subject with its receipt", dec7.length === 59
+    && dec7.every((r) => r.who === "Sam" && r.ruling === "assign_subject" && /saved_2026-12-07T20-20-03Z/.test(r.receipt)), dec7.length);
+  check("(8) ⭐ no worklist title awaits a ruling now", WORK.items.every((it) => ruled.has(it.title))
+    && RULINGS_ALL.counts.awaiting_ruling_in_worklist === 0, RULINGS_ALL.counts);
+  check("(8) the counts match the rows", RULINGS_ALL.counts.rows === RULINGS_ALL.rulings.length
+    && RULINGS_ALL.counts.in_worklist === RULINGS_ALL.rulings.filter((r) => r.in_worklist).length, RULINGS_ALL.counts);
 
   page.w.close();
   let fail = 0;
