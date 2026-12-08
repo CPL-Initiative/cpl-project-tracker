@@ -1,4 +1,4 @@
-run=2026-12-08T17:55Z S783 Citrus College discover: the course-outlines index page, to find the address the catalog uses for the 51 codes that answer 404 (hunt-courses-citrus-common-number-404s)
+run=2026-12-08T17:45Z S783 Citrus College discover, again: outline_links keeps the whole course-outlines list (the first run, 48118527628, kept 40 of 1,407 links)
 discover=https://catalog.citruscollege.edu/course-outlines/
 index=
 pdflist=
