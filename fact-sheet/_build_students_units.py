@@ -267,7 +267,7 @@ T1 = table(
     f"CPL headcount in MAP, applied units and transcribed units today, with the 30-day increase and the quarterly increase (from Aug 8, 2026). As of {ASOF}.",
     [("Measure", "txt"), ("Today", ""), ("30-day increase", ""), ("Quarterly increase", ""), ("Trend", "fs-spark-head")],
     t1_rows, tid="fs-t1",
-    src=f"Source: MAP CPL Dashboard daily snapshots, as of {ASOF}. Each change shows percent and number; green is an increase, red a decrease. The trend line is the daily value from Aug 8 to today. Aug 8, 2026 is the date from which unduplicated headcount is measured in MAP.")
+    src=f"Source: MAP CPL Dashboard daily snapshots, as of {ASOF}. Each change shows percent and number; green is an increase, red a decrease. The trend line is the daily value from Aug 8 to today. Aug 8, 2026 is the date from which unduplicated headcount is measured in MAP, and the quarterly increase is measured from that date.")
 
 # ── Tables 4 and 5: by CPL type and by mode of learning ─────────────────────
 ALL = data["all"]
