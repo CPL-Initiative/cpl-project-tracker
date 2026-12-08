@@ -30,7 +30,12 @@ Spend: not available; 2026-12-08T17:18Z to 2026-12-08T19:45Z.
    ([`branch_policy`](reference/branch_policy.md#ending-the-reviewmerge-loop-sam-2026-12-03)). Vault PRs auto-merge.
 2a. **Work order (2026-11-20):** collection first, data waves before fixes (`r-collection-first-sam-2026-11-20`,
    `r-collect-for-mids-work-order-sam-2026-11-20`).
-3. **Merge order now:** `main` is green; #4386, #4387, #4388 and #4389 merged. S783's open PRs, all COBIx-cleared:
+2b. **`main` is RED (19:3xZ): fix it first, label `fixes-main`.** `lints (3)` fails `tests/wexp_remint_s777_test.py`
+   checks (3) and (5): CRIM M10HY "waits on the A2 delete" and the two title-bot overlay holds (CRIM M10HY into
+   CRIM M1330, WEXP M10CZ into HORT M1106). The curation snapshot synced, so the pins are past; that is item 2's
+   trigger. Move the test to the synced state (and run `kb/_wexp_remint.py`'s dry run), then item 2. Separately,
+   #4397's `fast` died on `tests/csm_workspace.test.js` heap out of memory (commented there); rerun once main is green.
+3. **Merge order now:** `main` was green at 17:2xZ; #4386, #4387, #4388 and #4389 merged. S783's open PRs, all COBIx-cleared:
    #4390 (Citrus 29-row receipt; `test` green, Ready posted), #4396 (showcase card: "star colleges", the word gold off;
    Sam Dec 8) and #4397 (six story photos sit higher; Sam Dec 8, #4395). For #4396 and #4397, post "Ready for COBIx
    review on <head>" once `test` passes on the head (580728ec, f1cd7fcd), then subscribe. A worker was building #4391's
