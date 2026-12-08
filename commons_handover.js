@@ -620,9 +620,16 @@
     var r = (P.host && P.host.querySelector && P.host.querySelector(".cmf-page")) || document.getElementById("commons-root") || P.host;
     return r && r.getBoundingClientRect ? Math.max(0, Math.round(r.getBoundingClientRect().left)) : 0;
   }
+  /* Beside the view only where the panel's minimum still leaves VIEW_MIN of it; otherwise (below 900px, or a window
+     from 900px up with a wide left column) the panel covers the view, as below 900px, rather than squeeze it under
+     360px (COBIx on #4336, S781). */
+  function fitsBeside() {
+    var vw = window.innerWidth || 1280;
+    return vw >= BESIDE_AT && vw - viewLeft() - VIEW_MIN >= PW.min;
+  }
   function pwMax() {
     var vw = window.innerWidth || 1280;
-    return vw < BESIDE_AT ? Math.max(PW.min, vw - 24) : Math.max(PW.min, vw - viewLeft() - VIEW_MIN);
+    return fitsBeside() ? vw - viewLeft() - VIEW_MIN : Math.max(PW.min, vw - 24);
   }
   /* The panel starts below COBI's header bar, read from the page; once the bar scrolls away it runs to the top. */
   function headerBottom() {
@@ -639,7 +646,7 @@
     var w = pwWidth();
     box_.style.top = headerBottom() + "px";
     box_.style.width = w + "px";
-    if (P.host && P.host.style) P.host.style.setProperty("--cho-pw", w + "px");
+    if (P.host && P.host.style) P.host.style.setProperty("--cho-pw", (fitsBeside() ? w : 0) + "px");
     var g = box_.querySelector(".cho-grip");
     if (g) { g.setAttribute("aria-valuemax", String(pwMax())); g.setAttribute("aria-valuenow", String(w)); g.setAttribute("aria-valuetext", w + " pixels wide"); }
   }
