@@ -1,0 +1,71 @@
+name: Simple Syllabus read
+# Each course's SLOs and objectives from one representative public syllabus in a college's Simple Syllabus library
+# (Sam, 2026-12-08: 2:06 PM PT Cerritos, 2:22 PM PT one syllabus per course, ~2:29 PM PT Fresno City; issue #4409).
+# kb/_simple_syllabus_read.py reads public pages only and writes no table; it files
+# kb/course_outcomes/<tenant>_simplesyllabus/..., which this job commits back to the branch that ran it. The load is
+# kb/course_outcomes/.load after the PR merges, as for every read. Its own trigger file, so the course outline read
+# (course-outcomes-read.yml, kb/course_outcomes/.run) is untouched.
+on:
+  push:
+    branches: ['claude/**']
+    paths:
+      - 'kb/course_outcomes/simple_syllabus.run'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: simple-syllabus-read-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  read:
+    # Runs only when the pushed trigger file differs from main's, never on a merge commit or the bot's own push.
+    if: github.actor != 'github-actions[bot]' && !startsWith(github.event.head_commit.message, 'Merge')
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Gate on the trigger file
+        id: gate
+        run: |
+          git fetch -q --depth=1 origin main
+          if git diff --quiet FETCH_HEAD -- kb/course_outcomes/simple_syllabus.run; then
+            echo "go=0" >> "$GITHUB_OUTPUT"; echo "simple_syllabus.run matches main's: nothing to run."
+          else
+            echo "go=1" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Read
+        if: steps.gate.outputs.go == '1'
+        run: |
+          grep -v '^\s*#' kb/course_outcomes/simple_syllabus.run | grep -v '^\s*$' | while read -r line; do
+            echo "::group::kb/_simple_syllabus_read.py $line"
+            python3 kb/_simple_syllabus_read.py $line --run "${{ github.run_id }}"
+            echo "::endgroup::"
+          done
+
+      - name: Commit the result to this branch
+        if: steps.gate.outputs.go == '1'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          changed=$( (git ls-files --others --modified --exclude-standard kb/course_outcomes/ | grep simplesyllabus;
+                     git ls-files --others --modified --exclude-standard tests/fixtures/simple_syllabus/) || true)
+          if [ -z "$changed" ]; then echo "Nothing new."; exit 0; fi
+          tar -czf "$RUNNER_TEMP/read.tgz" $changed
+          for i in 1 2 3 4; do
+            git fetch -q --depth=1 origin ${{ github.ref_name }} &&
+            git checkout -q -f -B land FETCH_HEAD &&
+            tar -xzf "$RUNNER_TEMP/read.tgz" &&
+            git add kb/course_outcomes/ tests/fixtures/ &&
+            { git diff --cached --quiet || git commit -q -m "Simple Syllabus read (run ${{ github.run_id }})"; } &&
+            git push origin HEAD:${{ github.ref_name }} && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
