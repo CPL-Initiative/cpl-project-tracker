@@ -41,6 +41,17 @@ Object.keys(RM.m).forEach((id) => RM.m[id].forEach((r) => {
 }));
 const before = Object.keys(raw).filter((cn) => raw[cn].size > 1).length;
 
+// One synthetic key naming one code at two genuinely different colleges, so (6) always has a
+// case: the build drops the pinned Citrus rows, which were today's only such keys (S786, #4454).
+// It joins the page's payload only; `raw` and the counts in (5) are the real data's.
+const SYN_CN = 999999901;
+{
+  const ci = (name) => RM.colleges.findIndex((c) => String(c).trim() === name);
+  const a = ci("Citrus College"), b = ci("College of the Desert"), host = Object.keys(RM.m)[0];
+  if (a < 0 || b < 0) throw new Error("fixture colleges missing from ccr_universe_members.json");
+  RM.m[host].push([SYN_CN, "SYNTH 1", a], [SYN_CN, "SYNTH 1", b]);
+}
+
 const tpl = fs.readFileSync(P("ccr_atlas_v1.html"), "utf8");
 const ujs = fs.readFileSync(P("ccr_universe.js"), "utf8");
 const safe = (o) => JSON.stringify(o).replace(/<\//g, "<\\/");
@@ -94,18 +105,15 @@ const CN = (n) => "CCC" + String(n).padStart(9, "0");
     (before === 1761 && after === 439) || (before === 1652 && after === 330), `${before} -> ${after}`);
 
   // One code at two genuinely different colleges still refuses, in words that say so.
-  const same = Object.keys(raw).find((cn) => {
+  const real = Object.keys(raw).find((cn) => {
     const codes = new Set([...raw[cn]].map((s) => s.split("\u0001")[0]));
     return codes.size === 1 && !cm(CN(cn)).ok;
   });
-  // The pinned Citrus rows were the only such keys; a payload the build cleaned has none left.
-  if (same === undefined) {
-    console.log("  (6) skipped: no key names one code under two college labels in this payload");
-  } else {
+  const same = real === undefined ? SYN_CN : real;
+  check("(6a) the shared-code key it tries is refused", !st().canMove(CN(same)).ok, JSON.stringify(st().canMove(CN(same))));
   w.__ccrApplyMove(CN(same), "KINE M1417");
   const h2 = d.querySelector("#u-hint").textContent;
   check("(6) a key naming one code under two college labels says so, never \"also  ()\"",
     /names this course twice under two college labels/.test(h2) && !/also\s+\(\)/.test(h2) && !/also\s+\./.test(h2), h2);
-  }
   done();
 })().catch((e) => { console.error(e); process.exit(1); });
