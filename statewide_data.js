@@ -450569,7 +450569,7 @@ window.CPL_STATEWIDE = {
       }
     ]
   },
-  "generated_at": "2026-12-09T06:19:20",
+  "generated_at": "2026-12-09T15:02:30",
   "total_credit_recs": 17815,
   "cip_sectors": {
     "01": "Agricultural/Animal/Plant/Veterinary Science and Related Fields",

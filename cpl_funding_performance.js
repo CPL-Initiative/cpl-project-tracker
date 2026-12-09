@@ -8,8 +8,8 @@ window.CPL_FUNDING_PERF = {
  "basis": "MAP View_StudentAggregatedValues_APIDataset — distinct students per college; Test students and test colleges excluded; P2 = transcribed CPL units >= 6, P3 = any transcribed CPL, PE = any eligible CPL units identified, PA = any APPLIED CPL units (the middle funnel rung: eligible -> applied -> transcribed; unlike eligible it does not carry the ACE/JST skill-level duplication, and unlike eligible it is an action the college took), PP = portal-origin (Potential Student = Yes) with any transcribed CPL (the CPL Student Portal / Landing Page metric; small & mostly test until launch), PPA = APPLIED units among those same portal-origin students — the measure the Access metric asks for, and NOT a subset of PA: pe/pa/p2/p3 all EXCLUDE Potential Student = Yes, so PA and PPA describe disjoint cohorts (per MAP). PAC/PTC = APPLIED/TRANSCRIBED units for students whose Counselor step is checked (Counselor_Verified), both cohorts; present only when the pull carries that column. NC_PE/NC_PA/NC_PT = the same three rungs among students whose LocID2 resolves to a known noncredit origin (present only when the pull carries LocID2; see the `origination` block for the per-origin scoped cuts). *_u keys are UNIT sums over exactly the same students as their count (first row per college+student, matching the count dedupe); statewide unit sums are the plain sum of the per-college sums, NOT sid-deduped, because units are awarded per college",
  "suppress_below": 10,
  "statewide": {
-  "pe": 56164,
-  "pa": 50711,
+  "pe": 56267,
+  "pa": 50814,
   "ppa": 122,
   "p2": 5390,
   "p3": 20640,
@@ -17,8 +17,8 @@ window.CPL_FUNDING_PERF = {
   "ppe": 134,
   "pac": 9031,
   "ptc": 8316,
-  "pe_u": 1726166.75,
-  "pa_u": 311384.7,
+  "pe_u": 1732575.75,
+  "pa_u": 312086.7,
   "ppa_u": 754.0,
   "ppe_u": 7389.0,
   "pac_u": 72413.7,
@@ -1839,10 +1839,10 @@ window.CPL_FUNDING_PERF = {
    "nc_cdcp": 85
   },
   "Riverside": {
-   "pe": 980,
-   "pe_u": 42817.0,
-   "pa": 960,
-   "pa_u": 4810.0,
+   "pe": 1083,
+   "pe_u": 49226.0,
+   "pa": 1063,
+   "pa_u": 5512.0,
    "ppa": 0,
    "ppa_u": 0.0,
    "p2": 22,
@@ -3944,8 +3944,8 @@ window.CPL_FUNDING_PERF = {
     "p3_suppressed": true
    },
    "Military": {
-    "pe": 957,
-    "pa": 937,
+    "pe": 1060,
+    "pa": 1040,
     "p3": 907
    }
   },
@@ -4617,8 +4617,8 @@ window.CPL_FUNDING_PERF = {
    "p3_suppressed": true
   },
   "Military": {
-   "pe": 32771,
-   "pa": 29095,
+   "pe": 32874,
+   "pa": 29198,
    "p3": 2750
   },
   "Military | Other": {
@@ -4674,13 +4674,13 @@ window.CPL_FUNDING_PERF = {
   "source": "View_CreditDistributionByCollege_APIDataset",
   "note": "MAP's own per-college totals, which include Test/Potential rows we exclude — so a small positive gap is expected. A ratio near 2.0 would mean our per-student rows are partitions, not repeats, and the first-seen reducer is dropping units.",
   "ours": {
-   "pe_u": 1726166.75,
-   "pa_u": 311384.7,
+   "pe_u": 1732575.75,
+   "pa_u": 312086.7,
    "p3_u": 119571.15
   },
   "map": {
-   "pe_u": 1733555.75,
-   "pa_u": 312138.7,
+   "pe_u": 1739964.75,
+   "pa_u": 312840.7,
    "p3_u": 119624.65
   },
   "ratio": {
@@ -4882,8 +4882,8 @@ window.CPL_FUNDING_PERF = {
   },
   "Riverside": {
    "vets": 1508,
-   "jst": 1005,
-   "pct": 0.6664
+   "jst": 1063,
+   "pct": 0.7049
   },
   "De Anza": {
    "vets": 273,
