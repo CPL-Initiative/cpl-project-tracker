@@ -2539,6 +2539,11 @@ jobs:
       - name: WEXP re-mint names the era-keyed flag builders (kb/_wexp_remint.py)
         if: matrix.shard == 3
         run: python3 tests/wexp_remint_flag_builders_test.py
+      # The mapped remint dry run (S786, #4419; Sam's rulings of Dec 8 2026): the 564 pinned ids refuse a drifted
+      # catalog (V0), the DENT M1105 and COMP M1038 splits conserve every member (V1), the receipt recomputes.
+      - name: Mapped remint dry run guard (kb/_mapped_remint.py)
+        if: matrix.shard == 3
+        run: python3 tests/mapped_remint_test.py
       # crnc_mirrors re-key (Session 225) — the 6th id-keyed artifact class,
       # missing from the post-apply chain until the recode left 398 of its
       # keys on retired ids: one lookup per map (never iterated within a map),

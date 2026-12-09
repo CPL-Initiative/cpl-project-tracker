@@ -1,0 +1,92 @@
+{
+  "_status": "Mapped remint (S786, #4419) id-level moves (receipt) - DRY RUN, not applied. Each split id maps to itself (the kept part); its parts ride in `splits`.",
+  "_at": "2026-12-09",
+  "_scope": [
+    "mapped-remint-4419"
+  ],
+  "_count": 2,
+  "_rulings": [
+    {
+      "at": "2026-12-08 17:25 PT",
+      "by": "Sam",
+      "where": "Courses chat",
+      "ruling": "DENT M1105 splits by TOP code into nursing/LVN, dental hygiene and other."
+    },
+    {
+      "at": "2026-12-08 17:25 PT",
+      "by": "Sam",
+      "where": "Courses chat",
+      "ruling": "COMP M1038 splits by language into C, C++ and C#."
+    }
+  ],
+  "_decisions": {
+    "D1": "DENT M1105 keeps its id with the dental hygiene part; nursing/LVN mints under NRSR (Nursing); other mints under PHMT (Pharmacy Technology), the choice most worth a look. Signals beside TOP: the local subject codes separate the same way, and 0 of 3 nursing-to-dental-hygiene outline pairs link.",
+    "D2": "The 25 DENT M1105 members folded into C-ID HIT 107 X stay members of DENT M1105, and so does a member whose display routes to a C-ID by its one approval (Moorpark HS M15; six COMP M1038 C++ members).",
+    "D3": "COMP M1038 keeps its id with C++; C and C# mint under COMP. The two C-ID/CCN carriers go to C++ by title; the pipeline's carrier rule keeps a course with two approvals in its M-ID and assigns no part."
+  },
+  "_decision_status": "Sky's default, S786, under the ask test; COBIx may bring to Sam",
+  "aliases": {
+    "DENT M1105": {
+      "new_id": "DENT M1105",
+      "kept_part": "dental hygiene",
+      "route": "DENT",
+      "splits": [
+        {
+          "part": "nursing/LVN",
+          "new_id": "NRSR M1298",
+          "is_plurality": false,
+          "route": "NRSR",
+          "discipline": "Nursing",
+          "members": 6
+        },
+        {
+          "part": "dental hygiene",
+          "new_id": "DENT M1105",
+          "is_plurality": true,
+          "route": "DENT",
+          "discipline": "Dental Technology",
+          "members": 32
+        },
+        {
+          "part": "other",
+          "new_id": "PHMT M1105",
+          "is_plurality": false,
+          "route": "PHMT",
+          "discipline": "Pharmacy Technology",
+          "members": 3
+        }
+      ]
+    },
+    "COMP M1038": {
+      "new_id": "COMP M1038",
+      "kept_part": "C++",
+      "route": "COMP",
+      "splits": [
+        {
+          "part": "C",
+          "new_id": "COMP M1115",
+          "is_plurality": false,
+          "route": "COMP",
+          "discipline": "Computer Science",
+          "members": 9
+        },
+        {
+          "part": "C++",
+          "new_id": "COMP M1038",
+          "is_plurality": true,
+          "route": "COMP",
+          "discipline": "Computer Science",
+          "members": 19
+        },
+        {
+          "part": "C#",
+          "new_id": "COMP M1116",
+          "is_plurality": false,
+          "route": "COMP",
+          "discipline": "Computer Science",
+          "members": 13
+        }
+      ]
+    }
+  }
+}

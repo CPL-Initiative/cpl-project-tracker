@@ -1,0 +1,864 @@
+{
+  "_status": "Mapped remint (S786, #4419) member-level split manifest - DRY RUN, not applied",
+  "_at": "2026-12-09",
+  "_rules": {
+    "DENT M1105": "TOP code's first four digits: 1230 or 1201 is nursing/LVN, 1240 is dental hygiene, anything else is other (#4419 section 3)",
+    "COMP M1038": "lower-case the title and remove spaces; 'c#' is C#, else 'c++' is C++, else C (#4419 section 4)"
+  },
+  "_kept": {
+    "DENT M1105": "dental hygiene",
+    "COMP M1038": "C++"
+  },
+  "new_ids": {
+    "DENT M1105 [nursing/LVN]": "NRSR M1298",
+    "DENT M1105 [other]": "PHMT M1105",
+    "COMP M1038 [C]": "COMP M1115",
+    "COMP M1038 [C#]": "COMP M1116"
+  },
+  "members": {
+    "DENT M1105": [
+      {
+        "college": "Allan Hancock College",
+        "code": "NURS 310",
+        "control_number": "CCC000189064",
+        "title": "Pharmacology",
+        "top_code": "1230.20",
+        "part": null,
+        "why": "pattern-folded into HIT 107 X; stays on the kept id (D2)",
+        "approvals": []
+      },
+      {
+        "college": "Butte College",
+        "code": "NSG 61",
+        "control_number": "CCC000004182",
+        "title": "Pharmacology",
+        "top_code": "1230.10",
+        "part": null,
+        "why": "pattern-folded into HIT 107 X; stays on the kept id (D2)",
+        "approvals": []
+      },
+      {
+        "college": "Cerritos College",
+        "code": "DH 127",
+        "control_number": "CCC000400865",
+        "title": "Pharmacology",
+        "top_code": "1240.20",
+        "part": null,
+        "why": "pattern-folded into HIT 107 X; stays on the kept id (D2)",
+        "approvals": []
+      },
+      {
+        "college": "Chabot College",
+        "code": "DHYG 54",
+        "control_number": "CCC000359716",
+        "title": "Pharmacology",
+        "top_code": "1240.20",
+        "part": null,
+        "why": "pattern-folded into HIT 107 X; stays on the kept id (D2)",
+        "approvals": []
+      },
+      {
+        "college": "City College of San Francisco",
+        "code": "VOCN 41D",
+        "control_number": "CCC000581190",
+        "title": "Pharmacology",
+        "top_code": "1230.20",
+        "part": "nursing/LVN",
+        "why": "the ruling's rule",
+        "approvals": []
+      },
+      {
+        "college": "City College of San Francisco",
+        "code": "VOCN 51D",
+        "control_number": "CCC000634557",
+        "title": "Pharmacology",
+        "top_code": "1230.00",
+        "part": null,
+        "why": "pattern-folded into HIT 107 X; stays on the kept id (D2)",
+        "approvals": []
+      },
+      {
+        "college": "College of Marin",
+        "code": "NE 188",
+        "control_number": "CCC000569863",
+        "title": "Pharmacology",
+        "top_code": "1230.10",
+        "part": "nursing/LVN",
+        "why": "the ruling's rule",
+        "approvals": []
+      },
+      {
+        "college": "Cypress College",
+        "code": "DH 250 C",
+        "control_number": "CCC000604105",
+        "title": "Pharmacology",
+        "top_code": "1240.20",
+        "part": "dental hygiene",
+        "why": "the ruling's rule",
+        "approvals": []
+      },
+      {
+        "college": "Cypress College",
+        "code": "DH 423 C",
+        "control_number": "CCC000660296",
+        "title": "Pharmacology",
+        "top_code": "1240.20",
+        "part": "dental hygiene",
+        "why": "the ruling's rule",
+        "approvals": []
+      },
+      {
+        "college": "Fresno City College",
+        "code": "AHLTH 12",
+        "control_number": "CCC000307585",
+        "title": "Pharmacology",
+        "top_code": "1208.00",
+        "part": null,
+        "why": "pattern-folded into HIT 107 X; stays on the kept id (D2)",
+        "approvals": []
+      },
+      {
+        "college": "Fresno City College",
+        "code": "DH 6B",
+        "control_number": "CCC000611393",
+        "title": "Pharmacology",
+        "top_code": "1240.20",
+        "part": null,
+        "why": "pattern-folded into HIT 107 X; stays on the kept id (D2)",
+        "approvals": []
+      },
+      {
+        "college": "Fresno City College",
+        "code": "DH 716",
+        "control_number": "CCC000641944",
+        "title": "Pharmacology",
+        "top_code": "1240.20",
+        "part": "dental hygiene",
+        "why": "the ruling's rule",
+        "approvals": []
+      },
+      {
+        "college": "Glendale Community College",
+        "code": "EMS 242",
+        "control_number": "CCC000642892",
+        "title": "Pharmacology",
+        "top_code": "1251.00",
+        "part": "other",
+        "why": "the ruling's rule",
+        "approvals": []
+      },
+      {
+        "college": "Imperial Valley College",
+        "code": "NURS 109",
+        "control_number": "CCC000583213",
+        "title": "Pharmacology",
+        "top_code": "1230.10",
+        "part": "nursing/LVN",
+        "why": "the ruling's rule",
+        "approvals": []
+      },
+      {
+        "college": "Lassen College",
+        "code": "VN 50",
+        "control_number": "CCC000576641",
+        "title": "Pharmacology",
+        "top_code": "1201.00",
+        "part": "nursing/LVN",
+        "why": "the ruling's rule",
+        "approvals": []
+      },
+      {
+        "college": "Lassen College",
+        "code": "NURS 1",
+        "control_number": "CCC000639734",
+        "title": "Pharmacology",
+        "top_code": "1230.10",
+        "part": null,
+        "why": "pattern-folded into HIT 107 X; stays on the kept id (D2)",
+        "approvals": []
+      },
+      {
+        "college": "Long Beach City College",
+        "code": "ADN 225",
+        "control_number": "CCC000413969",
+        "title": "Pharmacology",
+        "top_code": "1230.00",
+        "part": null,
+        "why": "pattern-folded into HIT 107 X; stays on the kept id (D2)",
+        "approvals": []
+      },
+      {
+        "college": "Long Beach City College",
+        "code": "VN 225",
+        "control_number": "CCC000589777",
+        "title": "Pharmacology",
+        "top_code": "1230.00",
+        "part": null,
+        "why": "pattern-folded into HIT 107 X; stays on the kept id (D2)",
+        "approvals": []
+      },
+      {
+        "college": "Los Angeles Harbor College",
+        "code": "NURSING 364",
+        "control_number": "CCC000101494",
+        "title": "PHARMACOLOGY",
+        "top_code": "1230.10",
+        "part": null,
+        "why": "pattern-folded into HIT 107 X; stays on the kept id (D2)",
+        "approvals": []
+      },
+      {
+        "college": "Los Angeles Mission College",
+        "code": "BIOLOGY 408",
+        "control_number": "CCC000640027",
+        "title": "Pharmacology",
+        "top_code": "0401.00",
+        "part": null,
+        "why": "pattern-folded into HIT 107 X; stays on the kept id (D2)",
+        "approvals": []
+      },
+      {
+        "college": "Los Angeles Pierce College",
+        "code": "NURSING 402",
+        "control_number": "CCC000064872",
+        "title": "Pharmacology",
+        "top_code": "1230.10",
+        "part": "nursing/LVN",
+        "why": "the ruling's rule",
+        "approvals": []
+      },
+      {
+        "college": "Los Angeles Southwest College",
+        "code": "NURSING 523",
+        "control_number": "CCC000336512",
+        "title": "PHARMACOLOGY",
+        "top_code": "1230.10",
+        "part": null,
+        "why": "pattern-folded into HIT 107 X; stays on the kept id (D2)",
+        "approvals": []
+      },
+      {
+        "college": "Los Angeles Valley College",
+        "code": "BIOLOGY 408",
+        "control_number": "CCC000644593",
+        "title": "Pharmacology",
+        "top_code": "0401.00",
+        "part": null,
+        "why": "pattern-folded into HIT 107 X; stays on the kept id (D2)",
+        "approvals": []
+      },
+      {
+        "college": "Madera College",
+        "code": "LVN 140",
+        "control_number": "CCC000615500",
+        "title": "Pharmacology",
+        "top_code": "1230.20",
+        "part": null,
+        "why": "pattern-folded into HIT 107 X; stays on the kept id (D2)",
+        "approvals": []
+      },
+      {
+        "college": "Madera College",
+        "code": "LVN 113",
+        "control_number": "CCC000640965",
+        "title": "Pharmacology",
+        "top_code": "1230.20",
+        "part": "nursing/LVN",
+        "why": "the ruling's rule",
+        "approvals": []
+      },
+      {
+        "college": "Moorpark College",
+        "code": "HS M15",
+        "control_number": "CCC000624720",
+        "title": "Pharmacology",
+        "top_code": "1201.00",
+        "part": null,
+        "why": "routed to HIT 107 X by its one ASCCC approval; stays on the kept id (D2)",
+        "approvals": [
+          "HIT 107 X"
+        ]
+      },
+      {
+        "college": "Moorpark College",
+        "code": "NS M20",
+        "control_number": "CCC000638004",
+        "title": "Pharmacology",
+        "top_code": "1230.00",
+        "part": null,
+        "why": "pattern-folded into HIT 107 X; stays on the kept id (D2)",
+        "approvals": []
+      },
+      {
+        "college": "Mt. San Antonio College",
+        "code": "NURS 102",
+        "control_number": "CCC000547584",
+        "title": "Pharmacology",
+        "top_code": "1230.10",
+        "part": null,
+        "why": "pattern-folded into HIT 107 X; stays on the kept id (D2)",
+        "approvals": []
+      },
+      {
+        "college": "Mt. San Antonio College",
+        "code": "NURS 2",
+        "control_number": "CCC000547584",
+        "title": "Pharmacology",
+        "top_code": "1230.10",
+        "part": null,
+        "why": "pattern-folded into HIT 107 X; stays on the kept id (D2)",
+        "approvals": []
+      },
+      {
+        "college": "Napa Valley College",
+        "code": "HEOC 101",
+        "control_number": "CCC000244518",
+        "title": "Pharmacology",
+        "top_code": "1260.00",
+        "part": null,
+        "why": "pattern-folded into HIT 107 X; stays on the kept id (D2)",
+        "approvals": []
+      },
+      {
+        "college": "Oxnard College",
+        "code": "DH R322",
+        "control_number": "CCC000652778",
+        "title": "Pharmacology",
+        "top_code": "1240.20",
+        "part": "dental hygiene",
+        "why": "the ruling's rule",
+        "approvals": []
+      },
+      {
+        "college": "Pasadena City College",
+        "code": "DH 108",
+        "control_number": "CCC000407872",
+        "title": "Pharmacology",
+        "top_code": "1240.20",
+        "part": null,
+        "why": "pattern-folded into HIT 107 X; stays on the kept id (D2)",
+        "approvals": []
+      },
+      {
+        "college": "Rio Hondo College",
+        "code": "ADN 154",
+        "control_number": "CCC000603503",
+        "title": "Pharmacology",
+        "top_code": "1230.10",
+        "part": null,
+        "why": "pattern-folded into HIT 107 X; stays on the kept id (D2)",
+        "approvals": []
+      },
+      {
+        "college": "Sacramento City College",
+        "code": "DHYG 139",
+        "control_number": "CCC000252749",
+        "title": "Pharmacology",
+        "top_code": "1240.20",
+        "part": null,
+        "why": "pattern-folded into HIT 107 X; stays on the kept id (D2)",
+        "approvals": []
+      },
+      {
+        "college": "San Bernardino Valley College",
+        "code": "HUMSV 133",
+        "control_number": "CCC000608871",
+        "title": "Pharmacology",
+        "top_code": "2104.00",
+        "part": "other",
+        "why": "the ruling's rule",
+        "approvals": []
+      },
+      {
+        "college": "Santa Rosa Junior College",
+        "code": "PHT 155",
+        "control_number": "CCC000193405",
+        "title": "Pharmacology",
+        "top_code": "1221.00",
+        "part": "other",
+        "why": "the ruling's rule",
+        "approvals": []
+      },
+      {
+        "college": "Shasta College",
+        "code": "DNTL 31",
+        "control_number": "CCC000376194",
+        "title": "Pharmacology",
+        "top_code": "1240.20",
+        "part": "dental hygiene",
+        "why": "the ruling's rule",
+        "approvals": []
+      },
+      {
+        "college": "Taft College",
+        "code": "DNTL 2131",
+        "control_number": "CCC000385786",
+        "title": "Pharmacology",
+        "top_code": "1240.20",
+        "part": "dental hygiene",
+        "why": "the ruling's rule",
+        "approvals": []
+      },
+      {
+        "college": "Victor Valley College",
+        "code": "ALDH 80",
+        "control_number": "CCC000257240",
+        "title": "Pharmacology",
+        "top_code": "1201.00",
+        "part": null,
+        "why": "pattern-folded into HIT 107 X; stays on the kept id (D2)",
+        "approvals": []
+      },
+      {
+        "college": "West Los Angeles College",
+        "code": "BIOLOGY 408",
+        "control_number": "CCC000573963",
+        "title": "PHARMACOLOGY",
+        "top_code": "0401.00",
+        "part": null,
+        "why": "pattern-folded into HIT 107 X; stays on the kept id (D2)",
+        "approvals": []
+      },
+      {
+        "college": "Yuba College",
+        "code": "NURS 26",
+        "control_number": "CCC000191590",
+        "title": "Pharmacology",
+        "top_code": "1230.10",
+        "part": null,
+        "why": "pattern-folded into HIT 107 X; stays on the kept id (D2)",
+        "approvals": []
+      }
+    ],
+    "COMP M1038": [
+      {
+        "college": "College of Marin",
+        "code": "COMP 235",
+        "control_number": "CCC000363115",
+        "title": "PROGRAMMING IN C++",
+        "top_code": "0706.00",
+        "part": "C++",
+        "why": "the ruling's rule",
+        "approvals": []
+      },
+      {
+        "college": "East Los Angeles College",
+        "code": "CS 116",
+        "control_number": "CCC000605906",
+        "title": "Programming in C++",
+        "top_code": "0707.10",
+        "part": null,
+        "why": "routed to COMP 122 by its one ASCCC approval; stays on the kept id (D2)",
+        "approvals": [
+          "COMP 122"
+        ]
+      },
+      {
+        "college": "El Camino College",
+        "code": "CSCI 25",
+        "control_number": "CCC000180396",
+        "title": "PROGRAMMING IN C",
+        "top_code": "0706.00",
+        "part": "C",
+        "why": "the ruling's rule",
+        "approvals": []
+      },
+      {
+        "college": "Evergreen Valley College",
+        "code": "COMSC 079C",
+        "control_number": "CCC000605059",
+        "title": "Programming in C",
+        "top_code": "0706.00",
+        "part": "C",
+        "why": "the ruling's rule",
+        "approvals": []
+      },
+      {
+        "college": "Foothill College",
+        "code": "C S 020A",
+        "control_number": "CCC000567776",
+        "title": "PROGRAMMING IN C#",
+        "top_code": "0707.00",
+        "part": "C#",
+        "why": "the ruling's rule",
+        "approvals": []
+      },
+      {
+        "college": "Fullerton College",
+        "code": "CIS 223 F",
+        "control_number": "CCC000588957",
+        "title": "Programming in C++",
+        "top_code": "0702.00",
+        "part": "C++",
+        "why": "the ruling's rule",
+        "approvals": []
+      },
+      {
+        "college": "Imperial Valley College",
+        "code": "CIS 210",
+        "control_number": "CCC000524273",
+        "title": "Programming in C++",
+        "top_code": "0707.10",
+        "part": "C++",
+        "why": "the ruling's rule",
+        "approvals": []
+      },
+      {
+        "college": "Los Angeles City College",
+        "code": "CS 116",
+        "control_number": "CCC000616471",
+        "title": "Programming in C++",
+        "top_code": "0707.10",
+        "part": "C++",
+        "why": "the ruling's rule",
+        "approvals": [
+          "COMP 122",
+          "ITIS 130"
+        ]
+      },
+      {
+        "college": "Los Angeles Mission College",
+        "code": "CS 116",
+        "control_number": "CCC000610378",
+        "title": "PROGRAMMING IN C++",
+        "top_code": "0701.00",
+        "part": null,
+        "why": "routed to COMP 112 by its one ASCCC approval; stays on the kept id (D2)",
+        "approvals": [
+          "COMP 112"
+        ]
+      },
+      {
+        "college": "Los Angeles Pierce College",
+        "code": "CS 114",
+        "control_number": "CCC000608079",
+        "title": "Programming in C",
+        "top_code": "0701.00",
+        "part": "C",
+        "why": "the ruling's rule",
+        "approvals": []
+      },
+      {
+        "college": "Los Angeles Pierce College",
+        "code": "CS 116",
+        "control_number": "CCC000608080",
+        "title": "Programming in C++",
+        "top_code": "0707.10",
+        "part": null,
+        "why": "routed to COMP 122 by its one ASCCC approval; stays on the kept id (D2)",
+        "approvals": [
+          "COMP 122"
+        ]
+      },
+      {
+        "college": "Los Angeles Southwest College",
+        "code": "CS 114",
+        "control_number": "CCC000134987",
+        "title": "PROGRAMMING IN C",
+        "top_code": "0701.00",
+        "part": "C",
+        "why": "the ruling's rule",
+        "approvals": []
+      },
+      {
+        "college": "Los Angeles Southwest College",
+        "code": "CS 116",
+        "control_number": "CCC000643663",
+        "title": "Programming in C++",
+        "top_code": "0707.10",
+        "part": "C++",
+        "why": "the ruling's rule",
+        "approvals": []
+      },
+      {
+        "college": "Los Angeles Trade Technical College",
+        "code": "CS 115",
+        "control_number": "CCC000615000",
+        "title": "Programming in C#",
+        "top_code": "0707.10",
+        "part": "C#",
+        "why": "the ruling's rule",
+        "approvals": []
+      },
+      {
+        "college": "Los Angeles Trade Technical College",
+        "code": "CS 116",
+        "control_number": "CCC000615001",
+        "title": "Programming in C++",
+        "top_code": "0707.10",
+        "part": null,
+        "why": "routed to COMP 112 by its one ASCCC approval; stays on the kept id (D2)",
+        "approvals": [
+          "COMP 112"
+        ]
+      },
+      {
+        "college": "Los Angeles Valley College",
+        "code": "CO SCI 895",
+        "control_number": "CCC000419891",
+        "title": "PROGRAMMING IN C#",
+        "top_code": "0701.00",
+        "part": "C#",
+        "why": "the ruling's rule",
+        "approvals": []
+      },
+      {
+        "college": "Los Angeles Valley College",
+        "code": "CS 115",
+        "control_number": "CCC000608134",
+        "title": "PROGRAMMING IN C#",
+        "top_code": "0707.10",
+        "part": "C#",
+        "why": "the ruling's rule",
+        "approvals": []
+      },
+      {
+        "college": "Mt. San Antonio College",
+        "code": "CISP 41",
+        "control_number": "CCC000534716",
+        "title": "Programming in C#",
+        "top_code": "0707.10",
+        "part": "C#",
+        "why": "the ruling's rule",
+        "approvals": []
+      },
+      {
+        "college": "Mt. San Antonio College",
+        "code": "CISP 31",
+        "control_number": "CCC000535368",
+        "title": "Programming in C++",
+        "top_code": "0707.10",
+        "part": "C++",
+        "why": "the ruling's rule",
+        "approvals": []
+      },
+      {
+        "college": "San Bernardino Valley College",
+        "code": "CS 190",
+        "control_number": "CCC000428183",
+        "title": "Programming in C++",
+        "top_code": "0707.10",
+        "part": null,
+        "why": "routed to COMP 122 by its one ASCCC approval; stays on the kept id (D2)",
+        "approvals": [
+          "COMP 122"
+        ]
+      },
+      {
+        "college": "West Los Angeles College",
+        "code": "CS 116",
+        "control_number": "CCC000608345",
+        "title": "Programming in C++",
+        "top_code": "0707.10",
+        "part": "C++",
+        "why": "the ruling's rule",
+        "approvals": []
+      },
+      {
+        "college": "Berkeley City College",
+        "code": "CIS 23",
+        "control_number": "CCC000347996",
+        "title": "C# Programming",
+        "top_code": "0707.10",
+        "part": "C#",
+        "why": "the ruling's rule",
+        "approvals": []
+      },
+      {
+        "college": "Cabrillo College",
+        "code": "CS 19",
+        "control_number": "CCC000359470",
+        "title": "C++ Programming",
+        "top_code": "0706.00",
+        "part": "C++",
+        "why": "the ruling's rule",
+        "approvals": []
+      },
+      {
+        "college": "City College of San Francisco",
+        "code": "CS 114B",
+        "control_number": "CCC000576757",
+        "title": "C# Programming",
+        "top_code": "0707.10",
+        "part": "C#",
+        "why": "the ruling's rule",
+        "approvals": []
+      },
+      {
+        "college": "College of Alameda",
+        "code": "CIS 23",
+        "control_number": "CCC000440244",
+        "title": "C# PROGRAMMING",
+        "top_code": "0707.10",
+        "part": "C#",
+        "why": "the ruling's rule",
+        "approvals": []
+      },
+      {
+        "college": "College of the Canyons",
+        "code": "CMPSCI 235",
+        "control_number": "CCC000606057",
+        "title": "C Programming",
+        "top_code": "0706.00",
+        "part": "C",
+        "why": "the ruling's rule",
+        "approvals": []
+      },
+      {
+        "college": "Irvine Valley College",
+        "code": "CS 37",
+        "control_number": "CCC000555872",
+        "title": "C++ PROGRAMMING",
+        "top_code": "0706.00",
+        "part": "C++",
+        "why": "the ruling's rule",
+        "approvals": []
+      },
+      {
+        "college": "Irvine Valley College",
+        "code": "CS 36",
+        "control_number": "CCC000555873",
+        "title": "C PROGRAMMING",
+        "top_code": "0706.00",
+        "part": "C",
+        "why": "the ruling's rule",
+        "approvals": []
+      },
+      {
+        "college": "Mission College",
+        "code": "CIS 40",
+        "control_number": "CCC000525060",
+        "title": "C++ Programming",
+        "top_code": "0707.10",
+        "part": "C++",
+        "why": "the ruling's rule",
+        "approvals": [
+          "COMP 112",
+          "ITIS 130"
+        ]
+      },
+      {
+        "college": "Pasadena City College",
+        "code": "CIS 14",
+        "control_number": "CCC000579342",
+        "title": "C++ Programming",
+        "top_code": "0707.10",
+        "part": "C++",
+        "why": "the ruling's rule",
+        "approvals": []
+      },
+      {
+        "college": "San Joaquin Delta College",
+        "code": "CSP 32A",
+        "control_number": "CCC000636716",
+        "title": "C# Programming",
+        "top_code": "0707.10",
+        "part": "C#",
+        "why": "the ruling's rule",
+        "approvals": []
+      },
+      {
+        "college": "Santa Ana College",
+        "code": "CMPR 213",
+        "control_number": "CCC000602482",
+        "title": "C# Programming",
+        "top_code": "0707.10",
+        "part": "C#",
+        "why": "the ruling's rule",
+        "approvals": []
+      },
+      {
+        "college": "Santa Barbara City College",
+        "code": "CS 137",
+        "control_number": "CCC000418300",
+        "title": "C Programming",
+        "top_code": "0707.00",
+        "part": "C",
+        "why": "the ruling's rule",
+        "approvals": []
+      },
+      {
+        "college": "Santa Monica College",
+        "code": "CS 33",
+        "control_number": "CCC000589182",
+        "title": "C # Programming",
+        "top_code": "0707.10",
+        "part": "C#",
+        "why": "the ruling's rule",
+        "approvals": []
+      },
+      {
+        "college": "Santa Monica College",
+        "code": "CS 50",
+        "control_number": "CCC000601177",
+        "title": "C Programming",
+        "top_code": "0707.10",
+        "part": "C",
+        "why": "the ruling's rule",
+        "approvals": []
+      },
+      {
+        "college": "Santa Monica College",
+        "code": "CS 52",
+        "control_number": "CCC000601178",
+        "title": "C++ Programming",
+        "top_code": "0707.10",
+        "part": "C++",
+        "why": "the ruling's rule",
+        "approvals": []
+      },
+      {
+        "college": "Santiago Canyon College",
+        "code": "CMPR 213",
+        "control_number": "CCC000343531",
+        "title": "C# Programming",
+        "top_code": "0701.00",
+        "part": "C#",
+        "why": "the ruling's rule",
+        "approvals": []
+      },
+      {
+        "college": "Southwestern College",
+        "code": "CIS 166",
+        "control_number": "CCC000436305",
+        "title": "C# PROGRAMMING",
+        "top_code": "0707.10",
+        "part": "C#",
+        "why": "the ruling's rule",
+        "approvals": []
+      },
+      {
+        "college": "West Valley College",
+        "code": "CIST 37",
+        "control_number": "CCC000615203",
+        "title": "C Programming",
+        "top_code": "0707.10",
+        "part": "C",
+        "why": "the ruling's rule",
+        "approvals": []
+      },
+      {
+        "college": "Golden West College",
+        "code": "CS G175",
+        "control_number": "CCC000636551",
+        "title": "C++ Programming 1",
+        "top_code": "0707.10",
+        "part": null,
+        "why": "routed to COMP 122 by its one ASCCC approval; stays on the kept id (D2)",
+        "approvals": [
+          "COMP 122"
+        ]
+      },
+      {
+        "college": "Orange Coast College",
+        "code": "CS A150",
+        "control_number": "CCC000097293",
+        "title": "C++ Programming 1",
+        "top_code": "0707.10",
+        "part": "C++",
+        "why": "the ruling's rule",
+        "approvals": []
+      }
+    ]
+  }
+}
