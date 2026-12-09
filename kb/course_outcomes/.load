@@ -1,2 +1,2 @@
 host=cerritos_simplesyllabus
-run=2026-12-09T01:45Z S785 Cerritos College, Simple Syllabus read 48193440338 (1 part; one public syllabus per course, Sam 2026-12-08 2:06 and 2:22 PM PT; dry run 947 rows, 13 skipped with no SLO section; insert-only)
+run=2026-12-09T02:05Z S785 Cerritos College, Simple Syllabus read 48193440338, second try: source_kind "other" (the table check refused "syllabus"; run 48207283889 inserted 0). One public syllabus per course, Sam 2026-12-08 2:06 and 2:22 PM PT; dry run 947 rows, 13 skipped with no SLO section; insert-only
