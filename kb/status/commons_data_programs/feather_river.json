@@ -1,4 +1,4 @@
-{"schema":1,"college":"Feather River College","slug":"feather_river","basis":"live","census_at":"2026-12-08 14:14Z","correction_rules":false,"programs":[
+{"schema":1,"college":"Feather River College","slug":"feather_river","basis":"live","census_at":"2026-12-09 02:59Z","correction_rules":false,"programs":[
 {"cn":"32763","title":"English as a Second Language","award":null,"cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"12244","title":"Equine Studies: Horse Training Skills","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"12243","title":"Equine Studies: Ranch Skills","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},

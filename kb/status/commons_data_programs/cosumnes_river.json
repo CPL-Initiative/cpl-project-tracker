@@ -1,4 +1,4 @@
-{"schema":1,"college":"Cosumnes River College","slug":"cosumnes_river","basis":"live","census_at":"2026-12-08 14:14Z","correction_rules":true,"programs":[
+{"schema":1,"college":"Cosumnes River College","slug":"cosumnes_river","basis":"live","census_at":"2026-12-09 02:59Z","correction_rules":true,"programs":[
 {"cn":"31318","title":"ADT: Building Information Modeling (BIM)","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"35365","title":"Automotive Brakes","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"35377","title":"Automotive Emission Control","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
