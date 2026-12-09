@@ -47,4 +47,9 @@ returning l.slug, l.regen, l.updated_at, b.before_regen, b.before_versions, b.be
 --   where slug = 'ell-healthcare-pathways-cpl-starting-points-mw9tepdk' and updated_by = 'library-hp-s786@bot';
 --   and revert the tracker commit that added library/ell-healthcare-pathways-cpl-starting-points-v2-draft/.
 --
--- RESULT: (the conductor pastes the returned row here)
+-- RESULT: Run 2026-12-09T17:11:56Z by the S786 conductor through the Supabase MCP: 1 row. slug
+--   ell-healthcare-pathways-cpl-starting-points-mw9tepdk; regen after = {publish:show, ready_at:2026-12-09T17:11:56Z,
+--   draft_url:.../library/ell-healthcare-pathways-cpl-starting-points-v2-draft/, drafted_by:'S786 (session)',
+--   drafted_with:session, requested_at:2026-12-09T16:00:40.730Z, requested_by:Sam}; before_regen = {publish:show,
+--   requested_at:2026-12-09T16:00:40.730Z, requested_by:Sam}; before versions: 1 entry (full row in
+--   cpl_library_history); before_updated_by Sam; before_updated_at 2026-12-09 16:00:41.592449+00.

@@ -1059,3 +1059,14 @@ alone; renamed, they would work, which is worth passing to Pedro. Cerritos's lan
 - **Retired from the lane:** "the Replace engineering starts from `main`". S782 shipped it (#4384, Replace with a new
   version, Version history and Restore); its apply, #4387, adds four functions and writes no rows. The Funding in
   Motion swap stays Sam's press.
+
+## S786 (SkyFalcon, Sam's session, 2026-12-09): sign-in, the showcase check, the ELL v2 draft
+
+- **#4441:** a reviewer's magic-link sign-in opens the Library without the team phrase (COBIx's #4417). The lock for a
+  signed-in person who is not a reviewer is COBIx's non-blocking follow-up; the lock text should name sign-in.
+- **#4442:** `scripts/library_check.py` finds a showcase record's page from its url, in the showcase folder only, and
+  checks 24px minimum targets (#4415). The library-publish globs are a follow-up.
+- **#4440:** the Cerritos showcase Rev 52. The record's public summary and Publish are Sam's press.
+- **#4457 (cleared, open):** the ELL Healthcare Pathways v2 draft; its receipt
+  `kb/receipts/library_ell_hp_v2_draft_2026-12-09.sql` runs after the merge. CPLBrain #951: the ELL `make_brief.py`
+  reads the adult-ed page's `caep_core.json`.

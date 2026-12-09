@@ -500,3 +500,53 @@ ids; `hunt-subjects-wexp-a1-remint-apply` retired.
 ## Moved from docs/INDEX.md update history (S785 checkpoint)
 
 - 2026-12-07 (S777 SkyNumbat, Sam's session, full checkpoint): #4295 (ASE bundle title through a plan that overrules Sam's Nov 17 save; apply run 47837175470, 5 applied), #4296 (Sam's Citrus common-subject batch), #4297 (a ruled job waits on its PR, off Sam's list) merged; #4298 to #4301 open; Gavilan and Citrus outlines in flight. Lanes `common-subjects-reference` and `commons` compacted; handoff `session_778_handoff.md`.
+
+## Moved from lanes/program-requirements-harvest (S786 checkpoint)
+
+**The lookup's found pages at a curriQunet college (S786n, 2026-12-09, #4437 open):** rule B typed a no-closed-list program's entry whole, so San Diego Mesa's 8 found pages (free capture 48069080642) filed no source; a runner read three (run 48289776105) and the Courses tab alone is descriptions. #4437 types a looked-up entry by its other tabs when they print a units total and a course. After its merge: one free capture of San Diego Mesa, then a paid read of what it files (`hunt-programs-sdmesa-lookup-found-rule-b`; Imperial Valley 45036 may be the same case). Madera's address serves the 2026-2027 catalog (run 48290051898).
+
+**S766's posts** (SkyQuoll, 2026-12-02): **#4094 open** (head `2d7597e2`): the paid read is a hunt row (`hunt-programs-unlanded-item1-paid-read`) and `_item1_round` is fixed; it waits on COBIx and merges before #4096. **The weekly census (Sam, 3:43 PM PT, `r-weekly-outline-census-sam-2026-12-02`: no wait to Dec 9):** `claude/s766-weekly-census` schedules the census Sundays 10:13 UTC with a dispatch, and a hunt row's recheck is the Sunday after the newest census; `.run` run=6 started a full census (run 46997695085); the PR opens after the census commits back, then main is merged in. **Allan Hancock's paid read:** 34 dispatches left at about 2 hours each; recommended: reuse `sources_from`. S765's posts: verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md).
+
+From NEXT (2): **S773n (2026-12-04):** the land PR `claude/s773n-item1-land` carries those 9 and 24 more read tonight (Foothill 1, Moreno Valley 3, Orange Coast 20: 18998 and 19 older filed records; 19,220 to 19,244 live); six free captures on `claude/s773n-item1-<slug>` are unread and 8 colleges are not started (handoff 773, *Night run (S773n)*); **before more paid reads, read why a capture drops the pins it is handed** (26 of 35 absent from `site_pins` at six colleges, `f-item1-capture-reports-few-pins-s773n`); rule A keeps 95.1% of right pages against its 0.95 floor, San Diego City 84 of 152 (`f-rule-a-keeps-95-1-of-right-pages-s773n`); Mission's address is being read from a runner (run 47280882512). **S773n, the 08:12Z firing:** 23 more records are live (19,244 to 19,267) and De Anza's reread replaced 27; #4171 lands 11 (Laney, Antelope Valley, Sequoias, Las Positas, Mission), Redwoods's 5 are held out under rule A's floor (94.7% with them, `f-rule-a-under-floor-with-redwoods-s773n`), and De Anza's and Palomar's wait for a land PR; a capture drops a pin whose program has no closed course list, with no account (`f-pin-passed-over-without-closed-list-s773n`): fix that and rule A's heading test before more item 1 reads (handoff 773, *The 08:12Z firing*). **S773n, the 11:12Z firing:** #4171 merged; rule A reads San Diego CCD's heading tail (#4175 merged; 4,765 of 4,902 right pages, 97.2%, `f-rule-a-site-tail-sdccd-s773n`), so Redwoods's 5 land with De Anza's and Palomar's in #4176 (12 inserted and 28 replaced, all live); Merritt's capture lists nothing to send and Saddleback's lists one program, 38813; the passed-over pins are still the fix owed before more item 1 reads, and 137 right pages still fail rule A by form (`hunt-programs-rulea-heading-forms`; handoff 773, *The 11:12Z firing*). **S773n, the 13:12Z firing:** the capture's account now names every pin it is handed (#4179 merged, `b76f8ed0`); on `main`'s filed captures 163 of the 167 pins it left out are programs with no closed course list, and the title-and-award lookup that reads them does not look at the pin, so 146 stay unread: the lookup taking the pin is the next PR, with a second reader and its own self-recall test (`f-absent-pins-are-no-closed-list-programs-s773n`, `hunt-programs-i1read-pins-not-tried-s773n`; handoff 773, *The 13:12Z firing*).
+
+From NEXT: **The 30-day artifact** `course-outcomes-45026998155-part1` (`p-lan-not-outcomes-only-filed-names-s703`): owner Sky, recheck 2026-12-03; it expires on its own 30 days after its run. **Golden West's 476 header rows** (`f-golden-west-476-header-rows-s690`; plan on `claude/s690-goldenwest-header` 0995d8b5): a hunt row, owner Sky (the next plain session), recheck 2026-12-03.
+
+From NEXT: **Next (S768n):** #4094 merged (`162b7be9`); item 1's paid reads loaded 48 records at nine colleges (39 in the land #4115; 9 at Mt. San Antonio, Santa Ana and San Diego City wait for a second land PR), three captures are unread, three run and 14 colleges are not started (handoff 768, *The 12:12Z firing*); the paid read takes a free capture first on `claude/s768n-item1-<college>` (handoff 768, *Night run (S768n)*); the hunt rows recheck 2026-12-09; reconcile the blocked counts (10, 9, 9 against 1, 15, 13) once the item 1 CSV settles them.
+
+From NEXT: **Stale rereads:** of S759's 17 colleges only Mission is owed, and its saved address may be current (47 of 108 filed pages end `-2026fa`; the sandbox proxy refused both Mission hosts, so a runner or a person checks it, `f-mission-saved-address-may-be-current-s763n`). **A hunt row, owner Sky, recheck 2026-12-03:** Hartnell's capture found 72 pages against October's 94 and 23 filed records stay unread (`f-hartnell-capture-reads-short-s763n`).
+
+From NEXT: (10) **Holds S748 did not reach** stand as the moved text lists them (lessons, *Moved from the lane (S748 checkpoint)*, NEXT (3) to (5)): San Jose City 18449; San Diego City 22352, 38732; Cabrillo 11293; Contra Costa 33660; East Los Angeles 31017 (54-61 around the printed 60; **DECIDED** `d-list-minimum-units-refused-s748`); Santa Barbara City 30746; Sierra 21525 (a tie, **DECIDED** `d-sierra-21525-not-reread-s748`); West Valley 35588; Southwestern 30344 and 32693 (read worse, not reread), Antelope Valley; Saddleback's `repeat` window before its next read (`f-saddleback-repeat-window-s731`); College of the Desert behind robots.txt; Glendale 44488 the college's call. Then a fresh census's wave over its largest gaps (`f-yield-from-census-gaps-s748`).
+
+## Moved from lanes/common-subjects-reference.md (S786 checkpoint)
+
+**NEXT, the re-mint readiness, in order:** (1) after #4096 merges, rerun `kb/_mid_outcomes_compare.py --source live` without writing (expect ready 259 to 280, 8 needs-text to ready) and confirm `mid_readiness.json`; (2) credit M-IDs count only COCI type C members, and C-ID or CCN carriers leave the scoring (191 in 111 M-IDs); (3) Collect hunt rows for the 151 M-IDs that need outline text (American River, El Camino, Santa Rosa, Canyons, Cypress, Monterey Peninsula, then Santa Barbara, San Joaquin Delta, Southwestern, Gavilan; owner, 2026-12-09 recheck, examples); (4) HELD for Sam, as Collect hunt row `hunt-subjects-remint-evidence-bar` (owner Subjects, Sam rules; recheck 2026-12-09; examples ADS 190 X, AG-AB 104, AG-EH 132 X): the re-mint evidence records wait for him to adopt the bar; the 49 C-ID/CCN candidates are review-only.
+
+**NEXT (S719), in order:** (1) re-point the folded local codes (the Accounting codes' dry run is #3867, item 4 above), a re-mint under
+[`docs/coursecontrolnumber_remint.md`](../../coursecontrolnumber_remint.md), dry run first: ACCT, ACCTG, ACC and ACTG
+to ACCT under Accounting, LING, HOSP, the religion codes (RLST, RELS, RELG) to RLST, MCOM, AERO (its AFROTC courses
+to MILS); `kb/reference/subject_discipline_map.json` still sends ACC, ACCT and ACCTG to Business; AT and INS are
+homonyms (Automotive, tutoring), read college by college; (2) test CIP in place of TOP for MQ type, on the September 2026 taxonomy (#3948); (3) collect the
+outline's MQ discipline in the SLO pass ([`data_sources`](../data_sources.md)); (4) re-read `kb/reference/mq_sections.json`
+from the 20th edition. The MQ view and the local subject-title collection live in [`commons`](commons.md).
+
+## Moved from lanes/sierra-retrieval-corpus.md (S786 checkpoint)
+
+**Statewide exhibits in full (S398-S399, live).** For a request for the whole set, Sierra receives the Fact Sheet's 164 statewide exhibits by program area (`fact-sheet/statewide_catalog.json`, rebuilt daily): #2164, deployed 2026-10-16 on Sam's go (Open Asks Sheet 85 card 7; deploy run 38943025631, production smoke 38943211844 green with mode 7w). **NEXT:** render the Fact Sheet's baked title lists from the catalog (132 baked, 50 current titles missing); retire the April vault note `map-exhibit-analysis.md`; curate the 22 "Other Statewide" exhibits into program areas.
+
+## Moved from lanes/library.md (S786 checkpoint)
+
+**Adult Ed CPL Starting Points, with noncredit and ROPs (#3970, S753), passed its check** (run 46212552579, 0
+findings, 01:45Z 2026-11-29); its first check had failed with 19 findings, fixed in #3868, so a card must say a failed
+first check plainly. 68 credentials, 1,733 adult school and 1,550 noncredit programs; the page's state is in the
+[NC lane](nc-learning-partners.md). The published copy is now its source (the S735 build never reached the vault);
+CPLBrain#884, stacked on #870, carries `add_noncredit.py` and `split_families.py`. **The listing waits on Sam's
+press:** the public summary (`public_summary` is still NULL) and the record title *Adult Education and Noncredit CPL
+Starting Points*, both set with *Publish to Public Library* on the card; then the next library-publish run lists it.
+
+**LIVE: Publish now shows one status line (#3562, `0159aacb`; Sam's test of Nov 19, COBIx on #3560).** Publishing,
+Deploying, Live (only once the page's own address answers), or Failed with the function's reason (`not_configured`,
+`token_refused` named). Guard `tests/library_publish_now.test.js`.
+
+## Moved from docs/INDEX.md update history (S786 checkpoint)
+
+- 2026-12-07 (S778 SkyQuoll, Sam's session, full checkpoint): #4301 (fixes-main after the ASE rename), #4302, #4303, #4304 (emergency prep and sheet metal and plumbing filing), #4306 (the cr card's live-fail line), #4300 (WEXP A1 dry run, A2 migration; nothing applied) merged by the COBIx workflow; #4299, #4307, #4311, #4312, #4298 and #4313 open. Lanes `cer-procedures`, `commons`, `common-subjects-reference`, `map-custom-reports`, `governance-team-enablement`; handoff 779.

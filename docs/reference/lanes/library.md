@@ -1,7 +1,7 @@
 ---
 title: "Library / where decks, films and documents live — lane state"
 created: 2026-10-05
-updated: 2026-12-08
+updated: 2026-12-09
 tags: [reference, roadmap-lane, library, drive, deliverables]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -26,6 +26,8 @@ redraft. Replace with a new version opens a panel that says the step ships in PR
 
 **LIVE (S780, #4332, #4334, #4337): the Innovation Showcase pages.** `library/cpl-innovation-showcase/` and `library/my-cpl-story/` (37 stories, Caladea self-hosted), built by `scripts/innovation_showcase/build.py` (`--check` in tests); figures read at build time, programs with CPL from `pathways_with_cpl.compute()` (2,663 of 20,352; Sam, Dec 7, after COBIx could not correct it on its side). Records `cpl-innovation-showcase` and `my-cpl-story` live in `cpl_library` (cohort `library-showcase-s780@bot`; v3 apply run 47968337220). #4396 and #4397 merged (Sam, Dec 8: star colleges, no *gold*; photos higher). **NEXT (Sam, Dec 8):** each trade shows its top program's units, blocked until `apprenticeship_launch_data.js` lands on `main`. **LIVE (S782, #4384): part B, Replace with a new version, Version history and Restore.** Part A (#4095) is in [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S780 checkpoint)*. **Applied (#4387, `e16cf495`):** `supabase-migrate` 48120024046, its receipt reads replace and restore true. **NEXT (part B):** Sam presses Replace on CPL Funding in Motion (`8b406c1c-5834-4018-ab10-b7b54e363bf0`) with the n2 page link. No session makes that swap.
 
+**S786 (2026-12-09):** #4441 (#4417): a reviewer's magic-link sign-in opens the Library without the team phrase; Sam's browser check is open. #4442: `scripts/library_check.py` reads a showcase record's page by its url, showcase folder only, 24px targets (#4415). #4440: Cerritos showcase Rev 52; Sam owes the Cerritos record's public summary and Publish. **DONE: #4457 merged (17:11Z):** the ELL Healthcare Pathways v2 draft at `library/ell-healthcare-pathways-cpl-starting-points-v2-draft/`; its receipt ran 17:11:56Z, 1 row. **NEXT (COBIx, non-blocking):** a signed-in non-reviewer's lock, its text naming sign-in; the README's screenshots line; library-publish's globs.
+
 **The check run, the S735 pitfalls and the publish prefill (#3865):** the check-run paragraph as it stood, verbatim in [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S765 checkpoint)*.
 
 **PITFALL (S735): a session cannot write `public_summary` or any other public field.** `cpl_library_guard_public`
@@ -35,17 +37,9 @@ needs the team phrase or a reviewer sign-in"*). The S735 summary migration was w
 `adult-ed-cpl-starting-points` holds `public_summary` NULL; a person signed in adds it from the card's *Publish to
 Public Library* form, which #3865 prefills from the internal summary.
 
-**Adult Ed CPL Starting Points, with noncredit and ROPs (#3970, S753), passed its check** (run 46212552579, 0
-findings, 01:45Z 2026-11-29); its first check had failed with 19 findings, fixed in #3868, so a card must say a failed
-first check plainly. 68 credentials, 1,733 adult school and 1,550 noncredit programs; the page's state is in the
-[NC lane](nc-learning-partners.md). The published copy is now its source (the S735 build never reached the vault);
-CPLBrain#884, stacked on #870, carries `add_noncredit.py` and `split_families.py`. **The listing waits on Sam's
-press:** the public summary (`public_summary` is still NULL) and the record title *Adult Education and Noncredit CPL
-Starting Points*, both set with *Publish to Public Library* on the card; then the next library-publish run lists it.
+**Adult Ed CPL Starting Points (#3970, S753) passed its check; the listing waits on Sam's press** (public summary and title on the card): verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/library.md (S786 checkpoint)*.
 
-**LIVE: Publish now shows one status line (#3562, `0159aacb`; Sam's test of Nov 19, COBIx on #3560).** Publishing,
-Deploying, Live (only once the page's own address answers), or Failed with the function's reason (`not_configured`,
-`token_refused` named). Guard `tests/library_publish_now.test.js`.
+**LIVE: Publish now shows one status line (#3562):** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/library.md (S786 checkpoint)*.
 
 **LIVE: the publishing model and the check run (#3560 parts 1 and 2; #3572, #3577, #3581):** a listing needs a passing check at the page's current version key and url; the paragraph as it stood, with its DECIDED lines and guards: [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S744 checkpoint)*.
 

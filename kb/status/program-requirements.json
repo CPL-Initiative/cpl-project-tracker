@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-09T08:04:37Z",
-  "session": 785,
-  "moniker": "SkyKiwi",
+  "written_at": "2026-12-09T17:03:35Z",
+  "session": 786,
+  "moniker": "SkyFalcon",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_786_handoff.md",
+  "handoff": "docs/session_787_handoff.md",
   "next_step": {
-    "title": "COBIx's notes for Sky, then the exhibit subject recheck",
-    "text": "Work the newest COBIx notes for Sky on issue 3358 (four PRs and the mapped re-mint); WEXP A3 waits on its course list being committed. The harvest stays with the night routine."
+    "title": "Merge the cleared PRs, then load Delta and Monterey Peninsula outlines",
+    "text": "Merge 4450 and 4451 (then the Sierra deploy on Sam's go), then land the Delta outline load before Monterey Peninsula's; the weekly collection targets for Jan 15 are on issue 4453."
   },
   "round": {
     "_what": "The Programs job's current round of Sam's rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -348,6 +348,10 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-09T17:03:00Z",
+      "text": "Sam's session 786 posted a plan for his collect-by-January-15 target on issue 4453: at the rates seen, no type closes by then, so it proposes weekly targets of 300 programs, 8,000 courses with SLOs or objectives, and 900 PLOs. Delta's and Monterey Peninsula's outline loads are on their branches, Delta first. Today's headline: 15,789 of 20,282 active programs have a complete record, at 118 colleges."
+    },
     {
       "at": "2026-12-09T08:05:00Z",
       "text": "No harvest data moved in Sam's session 785; the night routine read on as S785n. The other S785 session loaded Cerritos and Fresno City course outcomes from Simple Syllabus. Today's headline: 15,779 of 20,282 active programs have a complete record, at 118 colleges."
@@ -1507,11 +1511,11 @@
   "next_run": {
     "name": "CPL Queue",
     "every_hours": 1,
-    "at": "2026-12-09T08:12:00Z"
+    "at": "2026-12-10T06:12:00Z"
   },
   "harvest": {
-    "day": "2026-12-08",
-    "gaps": 2932,
+    "day": "2026-12-09",
+    "gaps": 2931,
     "parts": {
       "links": {
         "catalog": [
@@ -1532,21 +1536,21 @@
         20282
       ],
       "coci": [
-        17790,
+        17802,
         20282
       ],
       "outcomes": {
         "slo": [
-          43347,
+          45008,
           88736
         ],
         "plo": [
-          17790,
+          17802,
           20282
         ]
       },
       "careers": [
-        16822,
+        16834,
         20282
       ]
     }
