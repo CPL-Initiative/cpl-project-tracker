@@ -14608,7 +14608,7 @@
   },
   {
    "blurb": "Scopes, plans, specs, briefs and workstream handoffs \u2014 everything in `docs/` that is not a lessons doc or a session handoff.",
-   "count": 116,
+   "count": 117,
    "docs": [
     {
      "created": "2026-05-30",
@@ -15738,6 +15738,20 @@
      "title": "Military (ACE) CR Reference \u2014 scope, measured before building",
      "type": null,
      "updated": ""
+    },
+    {
+     "created": "2026-12-09",
+     "governs": [],
+     "path": "docs/session_786n_2026-12-09.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session",
+      "night-run"
+     ],
+     "title": "Night run S786n, the 11:12Z firing of 2026-12-09 (San Diego Mesa's lookup pages; Madera's catalog edition)",
+     "type": null,
+     "updated": "2026-12-09"
     },
     {
      "created": "2026-08-05",
@@ -30013,5 +30027,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1650
+ "total": 1651
 }

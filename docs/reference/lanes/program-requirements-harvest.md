@@ -81,6 +81,8 @@ The plan is a Claude Doc Sam edits and comments on:
 
 **S764's posts** (SkyPrion: #4084 rule A's matcher, #4087 the three held colleges, #4089 blocked docs): verbatim in [`roadmap_archive_8`](../../roadmap_archive_8.md), *Moved from lanes/program-requirements-harvest (S765 checkpoint)*.
 
+**The lookup's found pages at a curriQunet college (S786n, 2026-12-09, #4437 open):** rule B typed a no-closed-list program's entry whole, so San Diego Mesa's 8 found pages (free capture 48069080642) filed no source; a runner read three (run 48289776105) and the Courses tab alone is descriptions. #4437 types a looked-up entry by its other tabs when they print a units total and a course. After its merge: one free capture of San Diego Mesa, then a paid read of what it files (`hunt-programs-sdmesa-lookup-found-rule-b`; Imperial Valley 45036 may be the same case). Madera's address serves the 2026-2027 catalog (run 48290051898).
+
 
 **S766's posts** (SkyQuoll, 2026-12-02): **#4094 open** (head `2d7597e2`): the paid read is a hunt row (`hunt-programs-unlanded-item1-paid-read`) and `_item1_round` is fixed; it waits on COBIx and merges before #4096. **The weekly census (Sam, 3:43 PM PT, `r-weekly-outline-census-sam-2026-12-02`: no wait to Dec 9):** `claude/s766-weekly-census` schedules the census Sundays 10:13 UTC with a dispatch, and a hunt row's recheck is the Sunday after the newest census; `.run` run=6 started a full census (run 46997695085); the PR opens after the census commits back, then main is merged in. **Allan Hancock's paid read:** 34 dispatches left at about 2 hours each; recommended: reuse `sources_from`. S765's posts: verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md).
 

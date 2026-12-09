@@ -1,0 +1,22 @@
+{
+ "_readme": "S786n night run, 2026-12-09 (the 11:12Z firing). San Diego Mesa's free capture (run 48069080642, 2026-12-08) looked up 18 programs with no closed list by title and award and found 8, each on an entry whose heading is the program's title with its award (05335 French - Associate of Arts Degree: Mesa; 22295 Accounting - Certificate of Achievement: Mesa; 22322 Chemistry - Certificate of Achievement: Mesa). All 8 came back unfiled, 'rule B: a course-descriptions or general-education page'. kb/_reader_page_checks.py entry_less_descriptions() sets a descriptions child page aside only when the program has a closed list, and these have none, so the entry is typed whole. This read asks how rule B types three of the eight entries, whole and page by page, as the capture reads them. The section id is not in the capture (its addresses read .../iq/17540/programs/<node>), so the root stands in for it: the navigation call may list no entry, and the page, its child pages and their types are read by node. Three entries, no render, no model call, nothing written. The session container cannot reach the host (proxy 403).",
+ "college": "San Diego Mesa College",
+ "questions": {
+  "rule_b_type": "Is the entry the program's own page, which of its pages does rule B type as descriptions or general education, and do its other pages print the required courses and a units total?"
+ },
+ "keywords": [
+  "COURSES REQUIRED[^\\n]{0,60}",
+  "Total Units[^\\n]{0,30}",
+  "Grading:",
+  "Prerequisite[^\\n]{0,60}",
+  "general\\s+education[^\\n]{0,40}"
+ ],
+ "pages": [
+  {"url": "https://sdccd.curriqunet.com/catalog/iq/17540/17540/17544", "answers": ["rule_b_type"], "cq_view": true, "cq_catalog": 70, "why": "22295 Accounting, Certificate of Achievement (found at .../iq/17540/programs/17544)"},
+  {"url": "https://sdccd.curriqunet.com/catalog/iq/17540/17540/17617", "answers": ["rule_b_type"], "cq_view": true, "cq_catalog": 70, "why": "05335 French, A.A. Degree (found at .../iq/17540/programs/17617)"},
+  {"url": "https://sdccd.curriqunet.com/catalog/iq/17540/17540/17571", "answers": ["rule_b_type"], "cq_view": true, "cq_catalog": 70, "why": "22322 Chemistry, Certificate of Achievement (found at .../iq/17540/programs/17571)"}
+ ],
+ "outside_hosts": {
+  "curriqunet.com": "San Diego Mesa College (sdccd.curriqunet.com): the college's own 2026-2027 catalog, served on its catalog vendor's domain"
+ }
+}
