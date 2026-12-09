@@ -2,7 +2,7 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 338,
+  "rows": 342,
   "frees": 45486,
   "frees_by_unit": {
    "CR rows": 31055,
@@ -11,7 +11,7 @@
    "courses": 45486,
    "credentials": 1061,
    "other": 4605,
-   "programs": 2211
+   "programs": 2227
   },
   "kinds": {
    "cr_map_cr_id": {
@@ -19,8 +19,8 @@
     "frees": 31055
    },
    "reader_fix": {
-    "rows": 3,
-    "frees": 1743
+    "rows": 4,
+    "frees": 1744
    },
    "outline_source": {
     "rows": 45,
@@ -83,8 +83,8 @@
     "frees": 151
    },
    "programs_item1_pin_untried": {
-    "rows": 2,
-    "frees": 175
+    "rows": 4,
+    "frees": 189
    },
    "outline_code_not_matched": {
     "rows": 1,
@@ -99,8 +99,8 @@
     "frees": 121
    },
    "programs_item1_page_held": {
-    "rows": 1,
-    "frees": 98
+    "rows": 2,
+    "frees": 99
    },
    "outline_read_fault": {
     "rows": 5,
@@ -5382,6 +5382,35 @@
    "note": "credentials: Art History; Construction Apprenticeship; Dance; Heat Pump Inverters; High Performance Electric Water Heaters; Internship and Work Experience; Portrait Photography"
   },
   {
+   "area": "programs",
+   "id": "hunt-programs-diablo-valley-pinned-pages-not-listed",
+   "key": "hunt-programs-diablo-valley-pinned-pages-not-listed",
+   "kind": "programs_item1_pin_untried",
+   "college": "Diablo Valley College",
+   "source": "The S785n page-finder worker's report on issue #3358 (2026-12-09T08:08Z); not read again by the 09:12Z firing of S786n",
+   "reason": "As the S785n finder worker reported: 13 pinned eLumen catalog pages at Los Medanos and Diablo Valley were never read because the catalog's publish calls do not list them. Los Medanos's six are hunt-programs-los-medanos-six-pins-not-read; the rest are Diablo Valley's. The count and the control numbers beyond 31151 are the worker's and have no committed capture account in this row: the recheck reads Diablo Valley's capture and names each pin. It leaves when a capture reads a pinned page the publish calls do not list, or each pin is named as not printed in the current catalog.",
+   "examples": [
+    "Diablo Valley 31151 (pinned page never read)",
+    "Los Medanos 36611 (same fault, its own row)",
+    "Los Medanos 42909 (same fault, its own row)"
+   ],
+   "found_on": "2026-12-09",
+   "recheck_on": "2026-12-16",
+   "owner": "COBI (Programs)",
+   "frees": {
+    "n": 7,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S786n night run, the 09:12Z firing of 2026-12-09"
+  },
+  {
    "area": "exhibits",
    "id": "hunt-exhibits-nosig-ccc-los-angeles-pierce-college",
    "kind": "exhibit_no_signal",
@@ -5412,6 +5441,35 @@
    "rank": 17,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
    "note": "credentials: Applications in Crime Analysis; Career Exploration in Criminal Justice; Criminal Intelligence and Data Analysis; Foundations of Design 1; Foundations of Design 2; Offender Profiling in Criminal Investigations; Research Methods & Statistics in Criminal Justice"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-los-medanos-six-pins-not-read",
+   "key": "hunt-programs-los-medanos-six-pins-not-read",
+   "kind": "programs_item1_pin_untried",
+   "college": "Los Medanos College",
+   "source": "#4424 (head 124df453), free capture 48244781719: kb/program_requirements_college/los_medanos/capture_preview.json, site_pins",
+   "reason": "The free capture was handed seven page pins on lmc.elumenapp.com/catalog/26-27 and read one. Six pinned pages were not read (36611, 36616, 38619, 39636, 39637, 42909: each site_pins entry says 'the pinned page was not read'; the S785n worker reports the catalog's publish calls do not list them), so six noncredit English certificates of competency have a pinned page and no record. The seventh, 45774 Business Communications, bound; its paid read is step=read extract=1, college=Los Medanos College, sources_from=48244781719, only=45774 (about $0.10), dispatched by the 09:12Z firing of S786n on a sibling branch. It leaves when 45774's record is filed and loaded with its receipt, and the six pins are either read by a capture that fetches a pinned page the publish calls do not list or each named as not printed in the 2026-27 catalog.",
+   "examples": [
+    "36611 Foundational Grammar for General Communication (pinned page not read)",
+    "42909 College of ESL Success (pinned page not read)",
+    "45774 Business Communications (bound; paid read owed)"
+   ],
+   "found_on": "2026-12-09",
+   "recheck_on": "2026-12-10",
+   "owner": "The CPL queue (nightly)",
+   "frees": {
+    "n": 7,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S786n night run, the 09:12Z firing of 2026-12-09"
   },
   {
    "area": "exhibits",
@@ -7852,6 +7910,34 @@
    "examples_note": "one item"
   },
   {
+   "area": "programs",
+   "id": "hunt-programs-diablo-valley-12143-pin-address-form",
+   "key": "hunt-programs-diablo-valley-12143-pin-address-form",
+   "kind": "reader_fix",
+   "college": "Diablo Valley College",
+   "source": "The S785n page-finder worker's report on issue #3358 (2026-12-09T08:08Z); not read again by the 09:12Z firing of S786n",
+   "reason": "As the S785n finder worker reported: Diablo Valley's pin for 12143 misses on the form of the address. The capture reads the page as program,<slug> and the pin names it program/<slug>, so the pin never binds; 15839 holds the page. A reader build item: compare a pin and a read page on one address form, with a test, then a free capture. It leaves when 12143's pin binds or the capture account says why 15839 keeps the page.",
+   "examples": [
+    "12143 (pinned as program/<slug>, read as program,<slug>)",
+    "15839 (holds the page)"
+   ],
+   "found_on": "2026-12-09",
+   "recheck_on": "2026-12-16",
+   "owner": "COBI (Programs)",
+   "frees": {
+    "n": 1,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S786n night run, the 09:12Z firing of 2026-12-09"
+  },
+  {
    "kind": "outline_by_hand",
    "college": "Fresno City College",
    "source": "The course outline of record for AUTOT 282A",
@@ -7956,6 +8042,35 @@
    ],
    "key": "outline_by_hand|Imperial Valley College",
    "examples_note": "one item"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-imperial-valley-38186-page-claimed",
+   "key": "hunt-programs-imperial-valley-38186-page-claimed",
+   "kind": "programs_item1_page_held",
+   "college": "Imperial Valley College",
+   "source": "#4425 (head 2e6a302e), free capture 48244929056: kb/program_requirements_college/imperial_valley/capture_preview.json, 38186",
+   "reason": "38186 Microsoft Office & Windows (Approved) has a filed record read from imperial.curriqunet.com/catalog/iq/8518/8606/8641. The Dec 9 free capture did not read that page and now reports the program as page claimed, with two candidate pages, .../8606/8619 and .../8580/8309. #4425 does not act on it, and the filed record stays as filed. What decides it: a free read of the three addresses. If 8641 still answers under the program's title, the filed record keeps its page and the capture's claim is a reader item; if it does not, the record binds to the candidate whose heading is the program's title and is reread from it (keep-better first). It leaves when the capture account names one page for 38186 and the record's page agrees with it.",
+   "examples": [
+    "38186 filed page .../8518/8606/8641 (not read on Dec 9)",
+    "candidate .../8518/8606/8619",
+    "candidate .../8518/8580/8309"
+   ],
+   "found_on": "2026-12-09",
+   "recheck_on": "2026-12-10",
+   "owner": "The CPL queue (nightly)",
+   "frees": {
+    "n": 1,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S786n night run, the 09:12Z firing of 2026-12-09"
   },
   {
    "kind": "outline_by_hand",
