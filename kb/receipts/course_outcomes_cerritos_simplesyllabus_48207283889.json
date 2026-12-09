@@ -1,0 +1,113 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "cerritos_simplesyllabus",
+ "load_run": "48207283889",
+ "reads": [
+  "kb/course_outcomes/cerritos_simplesyllabus/read_48193440338_p1of1.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "posted": 200,
+ "inserted": 0,
+ "kept": 0,
+ "skipped": 13,
+ "skipped_rows": [
+  {
+   "course_code": "AED 36.01",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "ASAM 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "ATH 201LC",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "ETHN 281",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "FILM 103",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "IWAP 40.10",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "IWAP 40.50",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "KIN 106",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "MUS 158",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "MUS 280",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "MUS 281",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "MUS 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "PSYC 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  }
+ ],
+ "error": "batch 1: HTTP Error 400: Bad Request",
+ "inserted_keys": [],
+ "rollback": null,
+ "rollback_by_key_if_error": "-- also removes rows an earlier load of these read runs inserted\ndelete from public.course_outcomes where kind in ('objective', 'slo') and (college, read_run) in (('Cerritos College', 48193440338));",
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted.",
+ "superseded_by": "course_outcomes_cerritos_simplesyllabus_48207785293.json: this run inserted 0 (course_outcomes_source_kind_check refused source_kind 'syllabus'); the second run loaded all 947 rows after the reads took source_kind 'other' (S785)"
+}

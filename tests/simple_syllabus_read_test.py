@@ -287,6 +287,15 @@ check("(11) the Citrus queue row names a recheck date and its hunt row",
 check("(11) the Citrus hunt seed has an owner, a recheck and a leave rule",
       len(seed) == 1 and seed[0].get("recheck_on") and seed[0].get("owner") and seed[0].get("leaves_when"), seed)
 
+# (12) source_kind is one course_outcomes admits (its check: course_outline, catalog, other); "syllabus" stopped the
+# first Cerritos load with HTTP 400 (S785, run 48207283889)
+ALLOWED_KINDS = {"course_outline", "catalog", "other"}
+filed = sorted(glob.glob(os.path.join(ROOT, "kb", "course_outcomes", "*_simplesyllabus", "read_*.json")))
+bad = [(os.path.basename(f), k) for f in filed for d in [json.load(open(f))]
+       for k in {d.get("source_kind")} | {r.get("source_kind") for r in d.get("rows", [])} if k not in ALLOWED_KINDS]
+check("(12) the reader's source_kind is one the table admits", S.SOURCE_KIND in ALLOWED_KINDS, S.SOURCE_KIND)
+check("(12) every filed Simple Syllabus read carries an admitted source_kind", filed and not bad, bad[:3])
+
 fails = [r for r in results if not r[1]]
 for name, ok, detail in results:
     print(("PASS " if ok else "FAIL ") + name + ("" if ok else "  -> %s" % (detail,)))
