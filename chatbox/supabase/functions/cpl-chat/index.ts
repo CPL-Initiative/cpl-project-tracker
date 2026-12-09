@@ -6501,6 +6501,9 @@ const LIBRARY_MAX_PIECES = 3;
 // 6,000 it always left a second piece.
 const LIBRARY_TEXT_MAX = 34000;
 const LIBRARY_TEXT_TOTAL = 40000;
+// What the instance keeps of a page, so the passage a question names survives to the cut
+// buildLibraryContext makes with the question in hand (ELL Healthcare Pathways reads 68,287).
+const LIBRARY_PAGE_MAX = 150000;
 const LIBRARY_STOP = new Set([
   "what", "where", "which", "when", "how", "does", "have", "about", "their", "they",
   "with", "from", "that", "this", "there", "here", "could", "would", "should", "will",
@@ -6562,10 +6565,77 @@ function libraryHosted(url: string): boolean {
   return /^https:\/\/cpl-initiative\.github\.io\/cpl-project-tracker\/library\/[a-z0-9-]+\/?$/.test(String(url || ""));
 }
 
-function libraryCut(text: string, max: number): string {
+function libraryCut(text: string, max: number, query = ""): string {
   if (text.length <= max) return text;
-  const head = Math.floor(max * 0.6), tail = max - head;
-  return text.slice(0, head) + "\n …\n" + text.slice(text.length - tail);
+  // A long page loses its middle, but not the passage the question names (S787, 2026-12-09:
+  // a student at Los Angeles Regional Adult Education Consortium got nothing, because that
+  // consortium's card sat in the middle of ELL Healthcare Pathways CPL Starting Points).
+  const at = libraryPassageAt(text, query);
+  const head0 = Math.floor(max * 0.6);
+  if (at > head0) {
+    const head = Math.floor(max * 0.4), focus = Math.floor(max * 0.35), tail = max - head - focus;
+    const from = Math.max(head, at - 300);
+    const to = Math.min(text.length - tail, from + focus);
+    if (to > from) {
+      return text.slice(0, head) + "\n …\n" + text.slice(from, to) + "\n …\n" + text.slice(text.length - tail);
+    }
+  }
+  return text.slice(0, head0) + "\n …\n" + text.slice(text.length - (max - head0));
+}
+
+// Where a page names what the question names: the longest run of the question's words, in
+// order, that the page holds, at least three words with two of them not words every piece
+// shares (so "Los Angeles Regional Adult Education Consortium" wins over the "Adult Education
+// Consortium" every consortium's card carries). Past the opening when the page repeats it there,
+// since the opening's mention is usually a list of names. -1 when none.
+function libraryQueryWords(query: string): string[] {
+  return String(query || "").toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length >= 2);
+}
+function libraryDistinct(words: string[]): number {
+  return words.filter((w) => w.length >= 3 && !LIBRARY_STOP.has(w) && !LIBRARY_GENERIC.has(w)).length;
+}
+function libraryPhrases(query: string): string[] {
+  const words = libraryQueryWords(query);
+  const out: string[] = [];
+  for (let n = Math.min(words.length, 12); n >= 3; n--) {
+    for (let i = 0; i + n <= words.length; i++) {
+      const run = words.slice(i, i + n);
+      if (libraryDistinct(run) >= 2) out.push(run.join(" "));
+    }
+  }
+  return out;
+}
+function libraryPassageAt(text: string, query: string): number {
+  // One pass to words, then plain indexOf per phrase: a long question makes a few hundred phrases.
+  const raw = String(text || "").toLowerCase();
+  let norm = "";
+  const back: number[] = [];   // norm index -> raw index, so the passage cut lands on the raw text
+  let gap = true;
+  for (let i = 0; i < raw.length; i++) {
+    const c = raw.charCodeAt(i);
+    const word = (c >= 48 && c <= 57) || (c >= 97 && c <= 122);
+    if (word) { norm += raw[i]; back.push(i); gap = false; }
+    else if (!gap) { norm += " "; back.push(i); gap = true; }
+  }
+  const head = Math.floor(LIBRARY_TEXT_MAX * 0.6);
+  for (const ph of libraryPhrases(query).slice(0, 400)) {
+    let at = norm.indexOf(ph), first = -1;
+    while (at >= 0) {
+      if (first < 0) first = back[at];
+      if (back[at] > head) return back[at];
+      at = norm.indexOf(ph, at + 1);
+    }
+    if (first >= 0) return first;
+  }
+  return -1;
+}
+
+// The hosted pieces whose page text names the question (a consortium, a project, a course
+// the piece's title and topics never say), for a turn matchLibrary found nothing for.
+function matchLibraryByText(query: string, pieces: any[], texts: Map<string, string> | null): any[] {
+  if (!texts || texts.size === 0) return [];
+  return (pieces || []).filter((p: any) => p && p.url && texts.has(p.url)
+    && libraryPassageAt(texts.get(p.url) || "", query) >= 0).slice(0, LIBRARY_MAX_PIECES);
 }
 
 const LIBRARY_ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: "\"", apos: "'", nbsp: " ", middot: "·", ndash: "–", mdash: "—", rsquo: "’", lsquo: "‘", rdquo: "”", ldquo: "“", hellip: "…" };
@@ -6575,6 +6645,11 @@ const LIBRARY_ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", q
 // the page's own header, which carries its title, stays. Tags to spaces, entities to
 // characters, whitespace folded, capped.
 function libraryPageText(html: string): string {
+  return libraryCut(libraryPageFull(html), LIBRARY_TEXT_MAX);
+}
+// The same reading text, whole up to LIBRARY_PAGE_MAX: the instance keeps this, and the
+// turn's cut (buildLibraryContext) keeps the passage its question names.
+function libraryPageFull(html: string): string {
   const body = String(html || "")
     .replace(/<!-- cpl-public-header:start[\s\S]*?<!-- cpl-public-header:end -->/g, " ")
     .replace(/<header\b[^>]*\bclass="cplh"[\s\S]*?<\/header>/gi, " ")
@@ -6587,7 +6662,7 @@ function libraryPageText(html: string): string {
     .replace(/&#x([0-9a-f]+);/gi, (_m, n) => String.fromCodePoint(parseInt(n, 16)))
     .replace(/&([a-z]+);/gi, (m, n) => LIBRARY_ENTITIES[n.toLowerCase()] ?? m);
   const text = body.split("\n").map((l) => l.replace(/\s+/g, " ").trim()).filter(Boolean).join("\n");
-  return libraryCut(text, LIBRARY_TEXT_MAX);
+  return text.slice(0, LIBRARY_PAGE_MAX);
 }
 
 const LIBRARY_RULE = `
@@ -6597,7 +6672,7 @@ HOW TO USE THE CPL LIBRARY SECTION. The CPL Initiative made each piece listed th
 - Copy names and figures as the piece writes them, and add nothing to what it says. Your own general guidance may follow, after what the piece says.
 - When the visitor asked about the library itself, list its pieces with their links and link the [CPL Library](${LIBRARY_PAGE}).`;
 
-function buildLibraryContext(matched: any[], texts: Map<string, string> | null, all: any[] | null): string {
+function buildLibraryContext(matched: any[], texts: Map<string, string> | null, all: any[] | null, query = ""): string {
   const listAll = Array.isArray(all) && all.length > 0;
   if ((!matched || matched.length === 0) && !listAll) return "";
   let out = `\n\n--- CPL LIBRARY: PUBLISHED PIECES THAT FIT THIS QUESTION (the public CPL Library, ${LIBRARY_PAGE}) ---\n`;
@@ -6608,7 +6683,7 @@ function buildLibraryContext(matched: any[], texts: Map<string, string> | null, 
     out += `- "${p.title}" (${made}). ${p.summary || ""} Link: ${p.url}\n`;
     const text = texts ? texts.get(p.url) : "";
     if (text && budget > 0) {
-      const shown = libraryCut(text, budget);
+      const shown = libraryCut(text, Math.min(budget, LIBRARY_TEXT_MAX), query);
       budget -= shown.length;
       out += `  What the piece says, from its published page:\n${shown}\n`;
     }
@@ -6648,7 +6723,7 @@ async function fetchLibraryTexts(pieces: any[]): Promise<Map<string, string>> {
     if (hit && Date.now() - hit.at < LIBRARY_TTL_MS) { if (hit.text) out.set(p.url, hit.text); return; }
     try {
       const res = await fetch(p.url, { signal: AbortSignal.timeout(4000) });
-      const text = res.ok ? libraryPageText(await res.text()) : "";
+      const text = res.ok ? libraryPageFull(await res.text()) : "";
       libraryTextCache.set(p.url, { at: Date.now(), text });
       if (text) out.set(p.url, text);
     } catch {
@@ -7699,10 +7774,17 @@ Deno.serve(async (req: Request) => {
     // drafting caller read no library above, so it gets no block here.
     const libraryColleges = (Array.isArray(resolvedProfile) ? resolvedProfile : resolvedProfile ? [resolvedProfile] : [])
       .map((p: any) => String((p && p.college) || "")).filter(Boolean);
-    const libraryMatched = matchLibrary(searchText, libraryRows || [], libraryColleges);
-    const libraryTexts = libraryMatched.length > 0 ? await fetchLibraryTexts(libraryMatched) : null;
+    let libraryMatched = matchLibrary(searchText, libraryRows || [], libraryColleges);
+    let libraryTexts = libraryMatched.length > 0 ? await fetchLibraryTexts(libraryMatched) : null;
+    if (libraryMatched.length === 0 && libraryPhrases(trimmedQuery).length > 0 && !libraryAsk(trimmedQuery)) {
+      // Nothing in a title or topic fit: a hosted piece whose text names the question does (S787).
+      const hosted = (libraryRows || []).filter((p: any) => p && libraryHosted(p.url));
+      const allTexts = hosted.length > 0 ? await fetchLibraryTexts(hosted) : null;
+      libraryMatched = matchLibraryByText(trimmedQuery, hosted, allTexts);
+      libraryTexts = libraryMatched.length > 0 ? allTexts : null;
+    }
     const libraryContext = buildLibraryContext(libraryMatched, libraryTexts,
-      libraryAsk(trimmedQuery) ? (libraryRows || []) : null);
+      libraryAsk(trimmedQuery) ? (libraryRows || []) : null, trimmedQuery);
     // The funding FAQ (S518): the entries this question names, every question when it asks
     // for the FAQ. It rides beside the library's section.
     const faqMatched = matchFaq(searchText, faqGroups || []);
