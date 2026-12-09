@@ -233,3 +233,8 @@ was not read. COBIx's notes for Sky on #3358 (#4414, #4415, #4417, #4419) are da
 Mode: single (32 programs on next_wave, 23 behind a robots hold; no outline host due). Serving model: not measured:
 no get_session; configured: claude-fable-5-2. Cost: not measured + $0 paid reads; 10:13-10:40 UTC. Collected: 0/0
 rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: this section's PR. Hunt rows added: 0.
+
+### The 11:12Z firing (11:13Z to about 11:55Z)
+
+Its section is [`session_786n_2026-12-09.md`](session_786n_2026-12-09.md): San Diego Mesa's 8 looked-up program pages
+that rule B refused (the fix is #4437), Madera's catalog edition confirmed, hunt rows 154 to 153.
