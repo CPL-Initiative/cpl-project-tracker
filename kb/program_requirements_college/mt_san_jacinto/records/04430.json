@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 10461,
-    "output_tokens": 6327,
+    "output_tokens": 6859,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,45 +30,51 @@
     "model": null
    }
   ],
-  "output_tokens": 6327,
+  "output_tokens": 6859,
   "output_tokens_details": {
-   "thinking_tokens": 1883
+   "thinking_tokens": 2275
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.16838,
- "ms": 46429,
- "seconds": 47.0,
+ "cost_usd": 0.17902,
+ "ms": 49233,
+ "seconds": 50.7,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 87,
+   "placed": 89,
    "listed": 91,
-   "share": 0.956,
+   "share": 0.978,
    "missing": [
-    "ECON201",
-    "ECON202",
     "ED135",
     "ED136"
    ],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "ECONC2001",
+     "listed": "ECON202",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "ECONC2002",
+     "listed": "ECON201",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 3,
+   "count": 1,
    "codes": [
-    "ECONC2001",
-    "ECONC2002",
     "ETHS101"
    ],
    "flagged": [
-    "ECONC2001",
-    "ECONC2002",
     "ETHS101"
    ],
    "pass": true
@@ -161,7 +167,7 @@
   },
   "blocks": [
    {
-    "name": "Required Social/Behavioral Science Courses (B1 and B2)",
+    "name": "Required Social/Behavioral Science Courses (Area B: B1 and B2)",
     "rule": "choose_units",
     "minimum": 18,
     "option_group": null,
@@ -798,31 +804,32 @@
   "missing_explained": [
    {
     "code": "ECON 201",
-    "why": "not in the text; catalog lists ECON-C2002 Principles of Macroeconomics instead"
+    "why": "not in text; catalog lists ECON-C2002 Principles of Macroeconomics instead"
    },
    {
     "code": "ECON 202",
-    "why": "not in the text; catalog lists ECON-C2001 Principles of Microeconomics instead"
+    "why": "not in text; catalog lists ECON-C2001 Principles of Microeconomics instead"
    },
    {
     "code": "ED 135",
-    "why": "not in the text"
+    "why": "not in text"
    },
    {
     "code": "ED 136",
-    "why": "not in the text"
+    "why": "not in text"
    }
   ],
   "notes": [
-   "The catalog divides the course list into B1 (HIST-C1001, HIST-C1002, POLS-C1000) and B2 (all other courses) but states no separate unit requirement for each; the only rule is 'Required Social/Behavioral Science Courses 18' and the overview's 'at least 18 units in Area B'. Recorded as one choose_units block of 18; reviewer should check whether B1 courses carry a distinct requirement.",
-   "HIST-C1001, HIST-C1002 and POLS-C1000 appear in both B1 and B2 lists; recorded once each.",
-   "Cross-listed courses printed under multiple subjects (ANTH/HIST-121, BIOL/HIST-128, COMM/JOUR-111, DAN-100/HIST-151, ETHS/PS-103, ETHS/HIST-160, HIST/THA-136, PSYC/SOCI-105, PSYC/SOCI-112) recorded once with the other code as an alternative.",
-   "degree_total 60 taken from the Requirements tab ('An Associate Degree in this program requires ... an overall total of 60 degree applicable units') and the overview; no total row is printed in the course table. Electives are 'as needed to reach 60 units' with no units printed.",
-   "MSJC Local General Education printed as 27 units.",
-   "All MSJC Honors course sections may be used in lieu of the regular approved course.",
-   "ECON-C2001 and ECON-C2002 (new common course numbers) and ETHS-101 are not on the closed list; marked as catalog additions.",
-   "A 'Career Exploration' tab heading appears but no careers are printed in the text; no program learning outcomes are printed."
+   "The catalog prints the course list under sub-headings B1 (HIST-C1001, HIST-C1002, POLS-C1000) and B2 (all others), with the requirement '60 degree-applicable units including at least 18 units in Area B' and 'Required Social/Behavioral Science Courses 18'. No separate minimum is printed for B1 or B2, so they are recorded as one choose-18-units block; reviewer should check whether a B1 minimum applies.",
+   "HIST-C1001, HIST-C1002 and POLS-C1000 are printed under both B1 and B2 (and History/Political Science in B2); each is listed once.",
+   "Cross-listed courses (ANTH/HIST-121, BIOL/HIST-128, COMM/JOUR-111, DAN-100/HIST-151, ETHS/PS-103, ETHS/HIST-160, HIST/THA-136, PSYC/SOCI-105, PSYC/SOCI-112) are recorded once with the other code as an alternative; the catalog repeats them under each subject heading.",
+   "degree_total 60 taken from 'complete an overall total of 60 degree applicable units' for an Associate Degree in this program and 'Electives (as needed to reach 60 units)'; no 'Total' line is printed in the table. Reviewer should confirm this is read as the award's total.",
+   "ge_units 27 is the printed 'MSJC Local General Education 27'. The Area B courses may also satisfy local GE; the page does not state double-counting rules.",
+   "ECON-C2001 and ECON-C2002 and ETHS-101 are not in the closed list and are marked as catalog additions. Note the closed list's ECON 201 is Macroeconomics and ECON 202 Microeconomics, while the catalog's C2001 is Microeconomics and C2002 Macroeconomics.",
+   "All MSJC Honors course sections may be used in lieu of the regular approved course; no specific honors codes are printed.",
+   "No program learning outcomes are printed in the text. A 'Career Exploration' tab is named but no career content is printed; careers left empty."
   ]
  },
- "extracted_run": "39779328144"
+ "extracted_run": "48077888187",
+ "catalog_year": "2026-2027"
 }

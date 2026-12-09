@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 9202,
-    "output_tokens": 1812,
+    "output_tokens": 1958,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,36 +30,46 @@
     "model": null
    }
   ],
-  "output_tokens": 1812,
+  "output_tokens": 1958,
   "output_tokens_details": {
-   "thinking_tokens": 568
+   "thinking_tokens": 581
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.07305,
- "ms": 14237,
- "seconds": 14.6,
+ "cost_usd": 0.07597,
+ "ms": 15393,
+ "seconds": 15.7,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 6,
+   "placed": 8,
    "listed": 9,
-   "share": 0.667,
+   "share": 0.889,
    "missing": [
-    "CSIS101",
-    "ECON201",
-    "ECON202"
+    "CSIS101"
    ],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "ECONC2001",
+     "listed": "ECON202",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "ECONC2002",
+     "listed": "ECON201",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 11,
+   "count": 9,
    "codes": [
     "ACCT124",
     "ACCT124H",
@@ -67,9 +77,7 @@
     "ACCT125H",
     "BADM104",
     "BADM104H",
-    "ECONC2001",
     "ECONC2001H",
-    "ECONC2002",
     "MATHC2210",
     "STATC1000H"
    ],
@@ -80,9 +88,7 @@
     "ACCT125H",
     "BADM104",
     "BADM104H",
-    "ECONC2001",
     "ECONC2001H",
-    "ECONC2002",
     "MATHC2210",
     "STATC1000H"
    ],
@@ -328,25 +334,26 @@
   "missing_explained": [
    {
     "code": "CSIS 101",
-    "why": "named only in the program map (as an option to BADM-104), not in the requirements"
+    "why": "named only in the Program Map as an alternative to BADM-104, not in the Requirements list"
    },
    {
     "code": "ECON 201",
-    "why": "not in the text; catalog uses ECON-C2002"
+    "why": "not in the text; requirements list ECON-C2002 (Macroeconomics) instead"
    },
    {
     "code": "ECON 202",
-    "why": "not in the text; catalog uses ECON-C2001"
+    "why": "not in the text; requirements list ECON-C2001 (Microeconomics) instead"
    }
   ],
   "notes": [
-   "The first 'Select One Course' list prints an extra row 'or MATH-C2210 Calculus I: Early Transcendentals' after MATH-C2210; read as a duplicate and recorded MATH-C2210 once.",
-   "Honors alternatives print no units of their own; recorded as null.",
-   "Page prints 'Possible double counting: 6 units' between the major and Cal-GETC; not recorded in any field.",
-   "Transferable electives fill the degree to 60 units with no units printed.",
-   "No program learning outcomes or careers are printed; the Career Exploration tab has no content in the text.",
-   "Program map lists a 62-63 unit sample plan; not used as a requirement total."
+   "The first 'Select One Course' list prints MATH-C2210 followed by a duplicate row 'or MATH-C2210 Calculus I: Early Transcendentals'; recorded MATH-C2210 once.",
+   "Honors alternatives print no units of their own; units left null.",
+   "Requirements print 'Units for Major 24-25', 'Cal-GETC Pattern 34', 'Possible double counting: 6 units', and 'Transferable Electives (as needed to reach 60 transferable units)'; 'Total Units for A.S.-T Degree: 60 units' recorded as degree_total.",
+   "The Program Map tab (recommended sequence, Total Units 62-63) was not used for requirements.",
+   "A 'Career Exploration' tab heading appears but no career content is printed; no program learning outcomes are printed.",
+   "Closed list uses older codes ECON 201/202 while the catalog uses C-ID style ECON-C2001/C2002; reviewer may wish to confirm the mapping."
   ]
  },
- "extracted_run": "39779328144"
+ "extracted_run": "48077888187",
+ "catalog_year": "2026-2027"
 }

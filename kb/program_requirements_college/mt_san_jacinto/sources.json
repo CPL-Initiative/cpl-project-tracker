@@ -5,13 +5,15 @@
   "award": "A.S. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.818,
+  "coverage": 1.0,
   "codes_found": [
    "ACCT628",
    "BADM103",
    "BADM103H",
    "BADM201",
    "BADM530",
+   "ECON201",
+   "ECON202",
    "ECONC2001H",
    "ECONC2002H",
    "MGT500",
@@ -27,11 +29,13 @@
     "title": 1.0,
     "section": "as",
     "section_line": "business/​business administration business administration 2.0, a.s.-​t",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 11,
-  "text_chars": 5331
+  "text_chars": 5331,
+  "text_truncated": false
  },
  {
   "control_number": "04389",
@@ -39,7 +43,7 @@
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
   "method": "sitemap_page",
-  "coverage": 0.917,
+  "coverage": 1.0,
   "codes_found": [
    "ACCT124",
    "ACCT124H",
@@ -50,6 +54,7 @@
    "BADM201",
    "BADM530",
    "BADM545",
+   "ECON201",
    "ECONC2002H",
    "MGT520"
   ],
@@ -63,11 +68,13 @@
     "title": 1.0,
     "section": null,
     "section_line": null,
-    "section_fit": 0.0
+    "section_fit": 0.0,
+    "exact": 0
    }
   },
   "listed": 12,
-  "text_chars": 3600
+  "text_chars": 3600,
+  "text_truncated": false
  },
  {
   "control_number": "04390",
@@ -75,7 +82,7 @@
   "award": "A.S. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.867,
+  "coverage": 0.933,
   "codes_found": [
    "ACCT740",
    "BADM103",
@@ -84,6 +91,7 @@
    "BADM104H",
    "BADM545",
    "BADM730",
+   "ECON202",
    "ECONC2001H",
    "ENGR505",
    "MGT500",
@@ -101,11 +109,13 @@
     "title": 1.0,
     "section": "as",
     "section_line": "management/​supervision management/​supervision, a.s.",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 15,
-  "text_chars": 5110
+  "text_chars": 5110,
+  "text_truncated": false
  },
  {
   "control_number": "04391",
@@ -367,8 +377,10 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.929,
+  "coverage": 1.0,
   "codes_found": [
+   "ART101",
+   "ART102",
    "ART103",
    "ART103H",
    "ART104",
@@ -406,11 +418,13 @@
     "title": 1.0,
     "section": "aa",
     "section_line": "art, a.a.",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 28,
-  "text_chars": 5593
+  "text_chars": 5659,
+  "text_truncated": false
  },
  {
   "control_number": "04404",
@@ -687,7 +701,7 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.945,
+  "coverage": 0.967,
   "codes_found": [
    "AJ101",
    "AJ102",
@@ -712,6 +726,8 @@
    "COMM516",
    "DAN100",
    "DAN133",
+   "ECON201",
+   "ECON202",
    "ETHS103",
    "ETHS104",
    "ETHS112",
@@ -786,11 +802,13 @@
     "title": 1.0,
     "section": "aa",
     "section_line": "social/​behavioral science, a.a.",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 91,
-  "text_chars": 6740
+  "text_chars": 6740,
+  "text_truncated": false
  },
  {
   "control_number": "08675",
@@ -1374,8 +1392,10 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.9,
+  "coverage": 1.0,
   "codes_found": [
+   "ART101",
+   "ART102",
    "ART108",
    "ART120",
    "ART122",
@@ -1405,11 +1425,13 @@
     "title": 1.0,
     "section": "aa",
     "section_line": "visual design, a.a.",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 20,
-  "text_chars": 5479
+  "text_chars": 5479,
+  "text_truncated": false
  },
  {
   "control_number": "16765",
@@ -1516,7 +1538,7 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.943,
+  "coverage": 0.986,
   "codes_found": [
    "ANAT101",
    "ANAT102",
@@ -1527,6 +1549,7 @@
    "ASTRC1000",
    "BIOL100",
    "BIOL100H",
+   "BIOL115",
    "BIOL117",
    "BIOL125",
    "BIOL125H",
@@ -1569,6 +1592,8 @@
    "MATH110",
    "MATH115",
    "MATH135",
+   "MATH211",
+   "MATH212",
    "MATH213",
    "MATH215",
    "MATH215H",
@@ -1595,11 +1620,13 @@
     "title": 1.0,
     "section": "aa",
     "section_line": "liberal arts liberal arts: mathematics &​ science, a.a.",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 70,
-  "text_chars": 5683
+  "text_chars": 5683,
+  "text_truncated": false
  },
  {
   "control_number": "17907",
@@ -1607,7 +1634,7 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.974,
+  "coverage": 0.991,
   "codes_found": [
    "AJ102",
    "ANTH102",
@@ -1626,6 +1653,8 @@
    "CDEVC1000H",
    "COMM108",
    "COMM108H",
+   "ECON201",
+   "ECON202",
    "ECONC2001H",
    "ECONC2002H",
    "ETHS103",
@@ -1731,11 +1760,13 @@
     "title": 1.0,
     "section": "aa",
     "section_line": "liberal arts: social &​ behavioral sciences, a.a.",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 114,
-  "text_chars": 7760
+  "text_chars": 7760,
+  "text_truncated": false
  },
  {
   "control_number": "18192",
@@ -1791,7 +1822,7 @@
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
   "method": "sitemap_page",
-  "coverage": 0.87,
+  "coverage": 0.957,
   "codes_found": [
    "ACCT124",
    "ACCT124H",
@@ -1807,6 +1838,8 @@
    "BADM545",
    "BADM730",
    "CSIS101",
+   "ECON201",
+   "ECON202",
    "ECONC2001H",
    "ECONC2002H",
    "ENGR505",
@@ -1824,11 +1857,13 @@
     "title": 1.0,
     "section": null,
     "section_line": null,
-    "section_fit": 0.0
+    "section_fit": 0.0,
+    "exact": 0
    }
   },
   "listed": 23,
-  "text_chars": 4190
+  "text_chars": 4190,
+  "text_truncated": false
  },
  {
   "control_number": "22123",
@@ -1836,7 +1871,7 @@
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
   "method": "sitemap_page",
-  "coverage": 0.867,
+  "coverage": 0.933,
   "codes_found": [
    "ACCT740",
    "BADM103",
@@ -1845,6 +1880,7 @@
    "BADM104H",
    "BADM545",
    "BADM730",
+   "ECON202",
    "ECONC2001H",
    "ENGR505",
    "MGT500",
@@ -1862,11 +1898,13 @@
     "title": 1.0,
     "section": null,
     "section_line": null,
-    "section_fit": 0.0
+    "section_fit": 0.0,
+    "exact": 0
    }
   },
   "listed": 15,
-  "text_chars": 3747
+  "text_chars": 3747,
+  "text_truncated": false
  },
  {
   "control_number": "22124",
@@ -2604,10 +2642,12 @@
   "award": "A.S. T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.846,
+  "coverage": 1.0,
   "codes_found": [
    "CSIS113A",
    "CSIS123A",
+   "MATH211",
+   "MATH212",
    "MATH213",
    "MATH215",
    "MATH215H",
@@ -2628,11 +2668,13 @@
     "title": 1.0,
     "section": "adt",
     "section_line": "mathematics› mathematics, a.s.-t",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 13,
-  "text_chars": 7749
+  "text_chars": 7893,
+  "text_truncated": false
  },
  {
   "control_number": "31140",
@@ -2640,12 +2682,14 @@
   "award": "A.S. T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.778,
+  "coverage": 1.0,
   "codes_found": [
    "BADM103",
    "BADM103H",
    "BADM201",
    "CSIS101",
+   "ECON201",
+   "ECON202",
    "ECONC2002H",
    "MATH135",
    "STATC1000"
@@ -2660,11 +2704,13 @@
     "title": 1.0,
     "section": "adt",
     "section_line": "business/business administration› business administration 2.0, a.s.-t",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 9,
-  "text_chars": 8368
+  "text_chars": 8368,
+  "text_truncated": false
  },
  {
   "control_number": "31716",
@@ -3097,10 +3143,11 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.852,
+  "coverage": 0.889,
   "codes_found": [
    "BIOL100",
    "BIOL100H",
+   "BIOL115",
    "BIOL150",
    "BIOL150H",
    "BIOLC1000H",
@@ -3133,11 +3180,13 @@
     "title": 1.0,
     "section": "adt",
     "section_line": "psychology› psychology, a.a-t",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 27,
-  "text_chars": 9247
+  "text_chars": 9247,
+  "text_truncated": false
  },
  {
   "control_number": "32473",
@@ -3190,8 +3239,10 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.895,
+  "coverage": 1.0,
   "codes_found": [
+   "ART101",
+   "ART102",
    "ART104",
    "ART104H",
    "ART108",
@@ -3220,11 +3271,13 @@
     "title": 1.0,
     "section": "adt",
     "section_line": "studio arts, a.a.-t",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 19,
-  "text_chars": 7899
+  "text_chars": 7965,
+  "text_truncated": false
  },
  {
   "control_number": "32492",
@@ -3232,7 +3285,7 @@
   "award": "A.S. T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.846,
+  "coverage": 1.0,
   "codes_found": [
    "BIOL150",
    "BIOL150H",
@@ -3241,6 +3294,8 @@
    "CSIS118B",
    "CSIS211",
    "CSIS213",
+   "MATH211",
+   "MATH212",
    "MATHC2210H",
    "MATHC2220H",
    "PHY201",
@@ -3256,11 +3311,13 @@
     "title": 1.0,
     "section": "adt",
     "section_line": "computer science a.s.-t",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 13,
-  "text_chars": 8221
+  "text_chars": 8221,
+  "text_truncated": false
  },
  {
   "control_number": "32494",
@@ -3268,7 +3325,7 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.942,
+  "coverage": 0.981,
   "codes_found": [
    "ANTH102",
    "ANTH102H",
@@ -3279,6 +3336,8 @@
    "ANTH125",
    "ANTH125H",
    "ART100",
+   "ART101",
+   "ART102",
    "ART103",
    "ART103H",
    "ART104",
@@ -3330,11 +3389,13 @@
     "title": 1.0,
     "section": "adt",
     "section_line": "art history, a.a.-t",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 52,
-  "text_chars": 9365
+  "text_chars": 9791,
+  "text_truncated": false
  },
  {
   "control_number": "32553",
@@ -3366,7 +3427,7 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.789,
+  "coverage": 1.0,
   "codes_found": [
    "ACCT124",
    "ACCT124H",
@@ -3374,9 +3435,13 @@
    "ACCT125H",
    "BADM104",
    "BADM104H",
+   "ECON201",
+   "ECON202",
    "ECONC2001H",
    "ECONC2002H",
    "MATH135",
+   "MATH211",
+   "MATH212",
    "MATH213",
    "MATH218",
    "MATHC2210H",
@@ -3394,11 +3459,13 @@
     "title": 1.0,
     "section": "adt",
     "section_line": "economics› economics, a.a.-t",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 19,
-  "text_chars": 8816
+  "text_chars": 8816,
+  "text_truncated": false
  },
  {
   "control_number": "35043",
@@ -3526,7 +3593,7 @@
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
   "method": "sitemap_page",
-  "coverage": 0.889,
+  "coverage": 1.0,
   "codes_found": [
    "ACCT626",
    "ACCT628",
@@ -3535,6 +3602,7 @@
    "BADM103H",
    "BADM201",
    "BADM530",
+   "ECON201",
    "ECONC2002H"
   ],
   "source": {
@@ -3547,11 +3615,13 @@
     "title": 1.0,
     "section": null,
     "section_line": null,
-    "section_fit": 0.0
+    "section_fit": 0.0,
+    "exact": 0
    }
   },
   "listed": 9,
-  "text_chars": 3771
+  "text_chars": 3771,
+  "text_truncated": false
  },
  {
   "control_number": "35689",
@@ -3750,12 +3820,13 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.976,
+  "coverage": 1.0,
   "codes_found": [
    "ANTH102",
    "ANTH102H",
    "BIOL100",
    "BIOL100H",
+   "BIOL115",
    "BIOL150",
    "BIOL150H",
    "BIOL151",
@@ -3803,11 +3874,13 @@
     "title": 1.0,
     "section": "adt",
     "section_line": "child and adolescent development, a.a.-t",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 41,
-  "text_chars": 8615
+  "text_chars": 8615,
+  "text_truncated": false
  },
  {
   "control_number": "38019",
@@ -3815,10 +3888,12 @@
   "award": "A.S. T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.833,
+  "coverage": 1.0,
   "codes_found": [
    "CSIS113A",
    "CSIS113B",
+   "MATH211",
+   "MATH212",
    "MATH213",
    "MATH215",
    "MATH218",
@@ -3838,11 +3913,13 @@
     "title": 1.0,
     "section": "adt",
     "section_line": "physics› physics, a.s-t",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 12,
-  "text_chars": 7507
+  "text_chars": 7922,
+  "text_truncated": false
  },
  {
   "control_number": "38818",
@@ -3886,7 +3963,7 @@
   "award": "A.S. T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.929,
+  "coverage": 1.0,
   "codes_found": [
    "ANAT101",
    "ANAT102",
@@ -3906,6 +3983,8 @@
    "CHEM113H",
    "GEOG101",
    "MATH135",
+   "MATH211",
+   "MATH212",
    "MATHC2210H",
    "MATHC2220H",
    "PHY101",
@@ -3925,11 +4004,13 @@
     "title": 1.0,
     "section": "adt",
     "section_line": "biology› biology, a.s.-t",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 28,
-  "text_chars": 8481
+  "text_chars": 8530,
+  "text_truncated": false
  },
  {
   "control_number": "38881",
@@ -3937,7 +4018,7 @@
   "award": "A.S. T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.857,
+  "coverage": 0.952,
   "codes_found": [
    "BIOL150",
    "BIOL150H",
@@ -3946,6 +4027,7 @@
    "CHEM101",
    "CHEM101H",
    "CHEM102",
+   "ECON202",
    "ECONC2001H",
    "ENVS101",
    "ENVS101H",
@@ -3953,6 +4035,7 @@
    "GEOG104",
    "GEOL100",
    "MATH135",
+   "MATH211",
    "PHY201",
    "PHY202",
    "STATC1000",
@@ -3968,11 +4051,13 @@
     "title": 1.0,
     "section": "adt",
     "section_line": "environmental science, a.s.-t",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 21,
-  "text_chars": 7397
+  "text_chars": 7446,
+  "text_truncated": false
  },
  {
   "control_number": "38903",
@@ -3980,12 +4065,14 @@
   "award": "A.S. T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.714,
+  "coverage": 1.0,
   "codes_found": [
    "CHEM101",
    "CHEM102",
    "GEOL100",
    "GEOL105",
+   "MATH211",
+   "MATH212",
    "MATHC2220H"
   ],
   "source": {
@@ -3998,11 +4085,13 @@
     "title": 1.0,
     "section": "adt",
     "section_line": "geology› geology, a.s.-t",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 7,
-  "text_chars": 7223
+  "text_chars": 7272,
+  "text_truncated": false
  },
  {
   "control_number": "38950",
@@ -4218,13 +4307,15 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.875,
+  "coverage": 0.958,
   "codes_found": [
    "COMM104",
    "COMM104H",
    "COMM111",
    "COMM120",
    "COMM150",
+   "ECON201",
+   "ECON202",
    "ECONC2001H",
    "ECONC2002H",
    "ENGLC1001",
@@ -4252,11 +4343,13 @@
     "title": 1.0,
     "section": "adt",
     "section_line": "journalism› journalism, a.a.-t",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 24,
-  "text_chars": 8476
+  "text_chars": 8476,
+  "text_truncated": false
  },
  {
   "control_number": "39357",
@@ -4264,7 +4357,7 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.906,
+  "coverage": 0.938,
   "codes_found": [
    "AJ101",
    "AJ102",
@@ -4289,6 +4382,8 @@
    "CORR101",
    "CSCR100",
    "CWE549",
+   "ECON201",
+   "ECON202",
    "ECONC2001H",
    "ECONC2002H",
    "ENGLC1000",
@@ -4335,11 +4430,13 @@
     "title": 1.0,
     "section": "adt",
     "section_line": "law, public policy and society› law, public policy and society, a.a.-t",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 64,
-  "text_chars": 10374
+  "text_chars": 10374,
+  "text_truncated": false
  },
  {
   "control_number": "39455",
@@ -4347,10 +4444,11 @@
   "award": "A.S. T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.737,
+  "coverage": 0.789,
   "codes_found": [
    "ANAT101",
    "ANAT102",
+   "BIOL115",
    "BIOLC1000H",
    "CHEM100",
    "CHEM101",
@@ -4374,11 +4472,13 @@
     "title": 0.667,
     "section": "adt",
     "section_line": "public health science› public health science, a.s.-t",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 19,
-  "text_chars": 8269
+  "text_chars": 8269,
+  "text_truncated": false
  },
  {
   "control_number": "39466",
@@ -4386,12 +4486,13 @@
   "award": "A.S. T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.933,
+  "coverage": 0.967,
   "codes_found": [
    "ANAT101",
    "ANAT102",
    "BIOL100",
    "BIOL100H",
+   "BIOL115",
    "BIOL125",
    "BIOL125H",
    "BIOL150",
@@ -4427,11 +4528,13 @@
     "title": 1.0,
     "section": "adt",
     "section_line": "nutrition and dietetics› nutrition and dietetics, a.s.-t",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 30,
-  "text_chars": 8284
+  "text_chars": 8284,
+  "text_truncated": false
  },
  {
   "control_number": "39486",
@@ -4651,7 +4754,7 @@
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
   "method": "sitemap_page",
-  "coverage": 0.917,
+  "coverage": 0.958,
   "codes_found": [
    "ANTH107",
    "CSCR100",
@@ -4671,6 +4774,7 @@
    "MATH115",
    "MATH135",
    "MATH155",
+   "MATH211",
    "MATHC2210H",
    "SOCI115",
    "SOCI121",
@@ -4686,11 +4790,13 @@
     "title": 1.0,
     "section": null,
     "section_line": null,
-    "section_fit": 0.0
+    "section_fit": 0.0,
+    "exact": 0
    }
   },
   "listed": 24,
-  "text_chars": 4669
+  "text_chars": 4669,
+  "text_truncated": false
  },
  {
   "control_number": "40385",
@@ -4832,7 +4938,7 @@
   "award": "A.S. T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.778,
+  "coverage": 0.944,
   "codes_found": [
    "ACCT124",
    "ACCT124H",
@@ -4843,9 +4949,12 @@
    "BADM104",
    "BADM104H",
    "BADM201",
+   "ECON201",
+   "ECON202",
    "ECONC2001H",
    "ECONC2002H",
    "MATH135",
+   "MATH211",
    "STATC1000",
    "STATC1000H"
   ],
@@ -4859,11 +4968,13 @@
     "title": 1.0,
     "section": "adt",
     "section_line": "business/business administration› business administration 2.0, a.s.-t",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 18,
-  "text_chars": 8368
+  "text_chars": 8368,
+  "text_truncated": false
  },
  {
   "control_number": "41764",
@@ -5420,7 +5531,7 @@
   "award": "A.S. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.926,
+  "coverage": 1.0,
   "codes_found": [
    "CHEM101",
    "CHEM101H",
@@ -5438,6 +5549,8 @@
    "ENGR184",
    "ENGR185",
    "ENGR756",
+   "MATH211",
+   "MATH212",
    "MATH213",
    "MATH215",
    "MATH215H",
@@ -5458,11 +5571,13 @@
     "title": 1.0,
     "section": "as",
     "section_line": "engineering, a.s.",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 27,
-  "text_chars": 5820
+  "text_chars": 5869,
+  "text_truncated": false
  },
  {
   "control_number": "44847",
