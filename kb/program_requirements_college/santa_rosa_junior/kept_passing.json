@@ -1,5 +1,5 @@
 {
- "run": "44701011374",
+ "run": "48272647026",
  "programs": [
   {
    "control_number": "13887",
@@ -7,7 +7,7 @@
    "award": "A.A. Degree",
    "source_url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=206",
    "filed_source_url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=205",
-   "cost_usd": 0.08662,
+   "cost_usd": 0.08614,
    "usage": {
     "input_tokens": 8069,
     "cache_creation_input_tokens": 0,
@@ -19,7 +19,7 @@
     "iterations": [
      {
       "input_tokens": 8069,
-      "output_tokens": 2717,
+      "output_tokens": 2693,
       "cache_read_input_tokens": 0,
       "cache_creation_input_tokens": 0,
       "cache_creation": {
@@ -30,9 +30,9 @@
       "model": null
      }
     ],
-    "output_tokens": 2717,
+    "output_tokens": 2693,
     "output_tokens_details": {
-     "thinking_tokens": 728
+     "thinking_tokens": 727
     },
     "service_tier": "standard",
     "inference_geo": "global",
@@ -196,7 +196,7 @@
    "award": "A.S. Degree",
    "source_url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=191",
    "filed_source_url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=190",
-   "cost_usd": 0.0893,
+   "cost_usd": 0.06858,
    "usage": {
     "input_tokens": 9281,
     "cache_creation_input_tokens": 0,
@@ -208,7 +208,7 @@
     "iterations": [
      {
       "input_tokens": 9281,
-      "output_tokens": 2609,
+      "output_tokens": 1573,
       "cache_read_input_tokens": 0,
       "cache_creation_input_tokens": 0,
       "cache_creation": {
@@ -219,71 +219,69 @@
       "model": null
      }
     ],
-    "output_tokens": 2609,
+    "output_tokens": 1573,
     "output_tokens_details": {
-     "thinking_tokens": 1577
+     "thinking_tokens": 1041
     },
     "service_tier": "standard",
     "inference_geo": "global",
     "speed": "standard"
    },
-   "reason": "covers_less",
+   "reason": "passes_less",
    "score": {
     "measure": "units",
     "coverage": {
-     "placed": 5,
+     "placed": 0,
      "listed": 11,
-     "share": 0.455,
+     "share": 0.0,
      "missing": [
       "CHEM3A",
       "CHEM3AL",
       "LIR10",
+      "MATH1C",
       "MATH2",
       "MATHC2210",
-      "MATHC2220"
+      "MATHC2220",
+      "PHYS40",
+      "PHYS41",
+      "PHYS42",
+      "PHYS43"
      ],
      "unexplained": [],
-     "none_placed": false,
-     "pass": true
+     "none_placed": true,
+     "pass": false
     },
     "invented": {
-     "count": 2,
-     "codes": [
-      "MATH1A",
-      "MATH1B"
-     ],
-     "flagged": [
-      "MATH1A",
-      "MATH1B"
-     ],
+     "count": 0,
+     "codes": [],
+     "flagged": [],
      "pass": true
     },
     "arithmetic": {
-     "pass": true,
-     "status": "equal",
+     "pass": false,
+     "status": "incomplete",
      "computed": [
-      30.0,
-      30.0
+      0.0,
+      0.0
      ],
-     "stated": [
-      30.0,
-      30.0
-     ],
-     "against": "program",
-     "why": []
+     "stated": null,
+     "against": null,
+     "why": [
+      "the record names no total"
+     ]
     },
     "repeated": {
      "codes": [],
      "pass": true
     },
     "outcomes": {
-     "program": 4,
+     "program": 0,
      "courses": 0,
-     "count": 4,
+     "count": 0,
      "not_verbatim": [],
      "why": [],
      "heading_printed": true,
-     "heading_without_outcomes": false,
+     "heading_without_outcomes": true,
      "pass": true
     },
     "careers": {
@@ -297,7 +295,7 @@
       "the record names no degree total and no general education units"
      ]
     },
-    "pass": true
+    "pass": false
    },
    "filed_score": {
     "measure": "units",
@@ -377,7 +375,7 @@
    "award": "A.A. Degree",
    "source_url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=168",
    "filed_source_url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=166",
-   "cost_usd": 0.27133,
+   "cost_usd": 0.22477,
    "usage": {
     "input_tokens": 14803,
     "cache_creation_input_tokens": 0,
@@ -389,7 +387,7 @@
     "iterations": [
      {
       "input_tokens": 14803,
-      "output_tokens": 10606,
+      "output_tokens": 8278,
       "cache_read_input_tokens": 0,
       "cache_creation_input_tokens": 0,
       "cache_creation": {
@@ -400,22 +398,23 @@
       "model": null
      }
     ],
-    "output_tokens": 10606,
+    "output_tokens": 8278,
     "output_tokens_details": {
-     "thinking_tokens": 2562
+     "thinking_tokens": 2489
     },
     "service_tier": "standard",
     "inference_geo": "global",
     "speed": "standard"
    },
-   "reason": "covers_less",
+   "reason": "passes_less",
    "score": {
     "measure": "units",
     "coverage": {
-     "placed": 97,
+     "placed": 0,
      "listed": 155,
-     "share": 0.626,
+     "share": 0.0,
      "missing": [
+      "ANAT1",
       "ATHL1",
       "ATHL10",
       "ATHL10L",
@@ -451,10 +450,57 @@
       "ATHL45L",
       "ATHL8",
       "ATHL9",
+      "BIO10",
+      "CHEM3A",
+      "CHEM3AL",
       "CHEM60",
       "FDNT10",
+      "KAQUA102",
+      "KFIT101",
+      "KFIT11",
+      "KFIT111",
+      "KFIT12",
+      "KFIT121",
       "KFIT151",
+      "KFIT161",
+      "KFIT171",
+      "KFIT201",
+      "KFIT21",
+      "KFIT211",
+      "KFIT22",
+      "KFIT251",
+      "KFIT261",
+      "KFIT301",
+      "KFIT31",
+      "KFIT311",
+      "KFIT32",
+      "KFIT321",
+      "KFIT322",
+      "KFIT323",
+      "KFIT33",
+      "KFIT351",
+      "KFIT361",
+      "KFIT37",
+      "KFIT371",
+      "KFIT41",
+      "KFIT5",
+      "KFIT50",
+      "KFIT51",
+      "KFIT52",
+      "KFIT53",
+      "KFIT6",
+      "KFIT61",
+      "KFIT62",
       "KFIT63",
+      "KFIT71",
+      "KFIT72",
+      "KFIT8",
+      "KFIT81",
+      "KFIT82",
+      "KFIT9",
+      "KFIT91",
+      "KFIT92",
+      "KFIT93",
       "KIN49",
       "KIN5",
       "KIN501",
@@ -462,6 +508,7 @@
       "KIN503",
       "KIN504",
       "KIN505",
+      "KIN53",
       "KIN62A",
       "KIN62B",
       "KIN62C",
@@ -470,136 +517,94 @@
       "KIN81",
       "KIN82",
       "KIN83",
+      "KINA1",
+      "KINA101",
+      "KINA11",
+      "KINA12",
+      "KINA121",
+      "KINA123",
       "KINA13",
       "KINA14",
+      "KINA21",
+      "KINA23",
+      "KINA31",
+      "KINA32",
+      "KINA41",
+      "KINC10",
+      "KINC11",
+      "KINC12",
+      "KINC13",
+      "KINC14",
+      "KINC21",
+      "KINC22",
+      "KINC23",
+      "KINC41",
+      "KINC42",
+      "KINC43",
+      "KINI21",
+      "KINI22",
+      "KINI23",
+      "KINI31",
+      "KINI32",
+      "KINI33",
+      "KINI41",
+      "KINI42",
+      "KINI43",
+      "KINT11",
+      "KINT21",
+      "KINT4",
+      "KINT41",
+      "KINT42",
+      "KINT43",
+      "KINT61",
+      "KINT62",
       "KINT63",
-      "LIR10"
+      "KINT7",
+      "KINT71",
+      "KINT72",
+      "KINT73",
+      "KINT81",
+      "KINT82",
+      "KINT83",
+      "KINT91",
+      "LIR10",
+      "PHYZ1"
      ],
      "unexplained": [],
-     "none_placed": false,
-     "course_id": [
-      {
-       "printed": "KINA102",
-       "listed": "KAQUA102",
-       "matched_by": "course_id"
-      }
-     ],
-     "pass": true
+     "none_placed": true,
+     "pass": false
     },
     "invented": {
-     "count": 39,
-     "codes": [
-      "DANC101",
-      "DANC102",
-      "DANC111",
-      "DANC112",
-      "DANC113",
-      "DANC114",
-      "DANC131",
-      "DANC132",
-      "DANC134",
-      "DANC141",
-      "DANC142",
-      "DANC143",
-      "DANC144",
-      "DANC161",
-      "DANC162",
-      "DANC163",
-      "DANC164",
-      "DANC211",
-      "DANC212",
-      "DANC213",
-      "DANC214",
-      "DANC35",
-      "DANC371",
-      "DANC372",
-      "DANC881",
-      "DANC882",
-      "DANC883",
-      "DANC884",
-      "KIN1",
-      "KINC4",
-      "KINI791",
-      "KINI792",
-      "KINI793",
-      "PHYS20A",
-      "PHYS40",
-      "PSYC1000(PSYCC1000)",
-      "PSYC9",
-      "SOC1",
-      "STAT1000(STATC1000)"
-     ],
-     "flagged": [
-      "DANC101",
-      "DANC102",
-      "DANC111",
-      "DANC112",
-      "DANC113",
-      "DANC114",
-      "DANC131",
-      "DANC132",
-      "DANC134",
-      "DANC141",
-      "DANC142",
-      "DANC143",
-      "DANC144",
-      "DANC161",
-      "DANC162",
-      "DANC163",
-      "DANC164",
-      "DANC211",
-      "DANC212",
-      "DANC213",
-      "DANC214",
-      "DANC35",
-      "DANC371",
-      "DANC372",
-      "DANC881",
-      "DANC882",
-      "DANC883",
-      "DANC884",
-      "KIN1",
-      "KINC4",
-      "KINI791",
-      "KINI792",
-      "KINI793",
-      "PHYS20A",
-      "PHYS40",
-      "PSYC1000(PSYCC1000)",
-      "PSYC9",
-      "SOC1",
-      "STAT1000(STATC1000)"
-     ],
+     "count": 0,
+     "codes": [],
+     "flagged": [],
      "pass": true
     },
     "arithmetic": {
-     "pass": true,
-     "status": "equal",
+     "pass": false,
+     "status": "incomplete",
      "computed": [
-      22.0,
-      22.0
+      0.0,
+      0.0
      ],
-     "stated": [
-      22.0,
-      22.0
-     ],
-     "against": "program",
-     "why": []
+     "stated": null,
+     "against": null,
+     "why": [
+      "the record names no total"
+     ]
     },
     "repeated": {
-     "codes": [
-      "KFIT32 in 'Area Courses'"
-     ],
-     "pass": false
+     "codes": [],
+     "pass": true
     },
     "outcomes": {
-     "program": 4,
+     "program": 0,
      "courses": 0,
-     "count": 4,
+     "count": 0,
      "not_verbatim": [],
      "why": [],
      "heading_printed": true,
-     "heading_without_outcomes": false,
+     "heading_without_outcomes": true,
      "pass": true
     },
     "careers": {
@@ -719,7 +724,7 @@
    "award": "A.A. Degree",
    "source_url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=213",
    "filed_source_url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=212",
-   "cost_usd": 0.09804,
+   "cost_usd": 0.06302,
    "usage": {
     "input_tokens": 9159,
     "cache_creation_input_tokens": 0,
@@ -731,7 +736,7 @@
     "iterations": [
      {
       "input_tokens": 9159,
-      "output_tokens": 3070,
+      "output_tokens": 1319,
       "cache_read_input_tokens": 0,
       "cache_creation_input_tokens": 0,
       "cache_creation": {
@@ -742,91 +747,64 @@
       "model": null
      }
     ],
-    "output_tokens": 3070,
+    "output_tokens": 1319,
     "output_tokens_details": {
-     "thinking_tokens": 959
+     "thinking_tokens": 655
     },
     "service_tier": "standard",
     "inference_geo": "global",
     "speed": "standard"
    },
-   "reason": "covers_less",
+   "reason": "passes_less",
    "score": {
     "measure": "units",
     "coverage": {
-     "placed": 4,
+     "placed": 0,
      "listed": 6,
-     "share": 0.667,
+     "share": 0.0,
      "missing": [
       "LIR10",
+      "THAR1",
+      "THAR20",
+      "THAR251",
+      "THAR252",
       "THAR6"
      ],
      "unexplained": [],
-     "none_placed": false,
-     "pass": true
+     "none_placed": true,
+     "pass": false
     },
     "invented": {
-     "count": 14,
-     "codes": [
-      "ENGL11",
-      "THAR10A",
-      "THAR10B",
-      "THAR111",
-      "THAR112",
-      "THAR21A",
-      "THAR22",
-      "THAR24",
-      "THAR25",
-      "THAR253",
-      "THAR254",
-      "THAR255",
-      "THAR26",
-      "THAR28"
-     ],
-     "flagged": [
-      "ENGL11",
-      "THAR10A",
-      "THAR10B",
-      "THAR111",
-      "THAR112",
-      "THAR21A",
-      "THAR22",
-      "THAR24",
-      "THAR25",
-      "THAR253",
-      "THAR254",
-      "THAR255",
-      "THAR26",
-      "THAR28"
-     ],
+     "count": 0,
+     "codes": [],
+     "flagged": [],
      "pass": true
     },
     "arithmetic": {
-     "pass": true,
-     "status": "equal",
+     "pass": false,
+     "status": "incomplete",
      "computed": [
-      18.0,
-      18.0
+      0.0,
+      0.0
      ],
-     "stated": [
-      18.0,
-      18.0
-     ],
-     "against": "program",
-     "why": []
+     "stated": null,
+     "against": null,
+     "why": [
+      "the record names no total"
+     ]
     },
     "repeated": {
      "codes": [],
      "pass": true
     },
     "outcomes": {
-     "program": 8,
+     "program": 0,
      "courses": 0,
-     "count": 8,
+     "count": 0,
      "not_verbatim": [],
      "why": [],
      "heading_printed": true,
-     "heading_without_outcomes": false,
+     "heading_without_outcomes": true,
      "pass": true
     },
     "careers": {
@@ -840,7 +818,7 @@
       "the record names no degree total and no general education units"
      ]
     },
-    "pass": true
+    "pass": false
    },
    "filed_score": {
     "measure": "units",

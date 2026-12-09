@@ -1527,7 +1527,8 @@
    "text_sha": "9549231a16abbb43"
   },
   "listed": 18,
-  "text_chars": 4975
+  "text_chars": 4975,
+  "text_truncated": false
  },
  {
   "control_number": "13898",
@@ -2967,7 +2968,8 @@
    "text_sha": "5bbaa50fae1f01a3"
   },
   "listed": 19,
-  "text_chars": 4157
+  "text_chars": 4157,
+  "text_truncated": false
  },
  {
   "control_number": "17620",
@@ -3522,7 +3524,8 @@
    "text_sha": "904d565de91b3bb5"
   },
   "listed": 11,
-  "text_chars": 9148
+  "text_chars": 9148,
+  "text_truncated": false
  },
  {
   "control_number": "19289",
@@ -3842,7 +3845,8 @@
    "text_sha": "52180d477c027efe"
   },
   "listed": 157,
-  "text_chars": 12104
+  "text_chars": 12104,
+  "text_truncated": false
  },
  {
   "control_number": "19599",
@@ -5197,7 +5201,8 @@
    "text_sha": "1b2ad577214673e1"
   },
   "listed": 6,
-  "text_chars": 8861
+  "text_chars": 8861,
+  "text_truncated": false
  },
  {
   "control_number": "30732",
@@ -6514,7 +6519,8 @@
    "text_sha": "77d5ad892b3801a4"
   },
   "listed": 136,
-  "text_chars": 12647
+  "text_chars": 12647,
+  "text_truncated": false
  },
  {
   "control_number": "32559",
@@ -7858,7 +7864,8 @@
    "text_sha": "3ca75f9974ad533f"
   },
   "listed": 235,
-  "text_chars": 16000
+  "text_chars": 16000,
+  "text_truncated": true
  },
  {
   "control_number": "37015",
@@ -8154,7 +8161,8 @@
    "text_sha": "4bf37265f0add7db"
   },
   "listed": 442,
-  "text_chars": 16000
+  "text_chars": 16000,
+  "text_truncated": true
  },
  {
   "control_number": "37040",

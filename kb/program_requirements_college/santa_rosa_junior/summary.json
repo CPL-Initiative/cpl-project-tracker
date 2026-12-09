@@ -5,18 +5,18 @@
  "found": 259,
  "extracted": 259,
  "errors": 0,
- "passed_machine_checks": 226,
+ "passed_machine_checks": 231,
  "failed": {
-  "coverage": 11,
-  "invented": 9,
+  "coverage": 4,
+  "invented": 2,
   "arithmetic": 26,
   "repeated": 1,
   "outcomes": 1
  },
- "cost_usd_run": 4.22,
- "cost_usd_filed": 22.74,
- "cost_per_program": 0.0878,
- "extract_calls": 37,
+ "cost_usd_run": 1.95,
+ "cost_usd_filed": 22.84,
+ "cost_per_program": 0.0882,
+ "extract_calls": 8,
  "extract_failed": [],
  "not_found": [
   {
@@ -247,5 +247,5 @@
    "status": "Active"
   }
  ],
- "run": "44701011374"
+ "run": "48272647026"
 }

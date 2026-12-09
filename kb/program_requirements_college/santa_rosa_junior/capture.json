@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 283,
  "with_closed_list": 279,
- "started": "2026-11-20T08:15:45Z",
+ "started": "2026-12-09T09:28:44Z",
  "pdf": {
   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf",
   "access": "ok",
@@ -13,7 +13,7 @@
   "bytes": 7142426,
   "pages_total": 571,
   "error": null,
-  "chars_total": 3029333,
+  "chars_total": 3029362,
   "pypdf_accepted": 273,
   "sample": [
    "p172: '172  Mchtroncs:IndustrlMntnncTchncn (AS)\\nMATH\\xa02 Calculus, Fourth Course-Differential Equations\\nMATH\\xa05 Introduction to Linear Algebra\\nMathematics for Transfer List B Requirements\\nSelect any combination totaling at least 4.00 units from the\\nf'",
@@ -279,16 +279,16 @@
    {
     "control_number": "09605",
     "pages": [
-     240,
-     241,
-     242
+     109,
+     110,
+     111
     ],
-    "named": true,
+    "named": false,
     "code": null,
     "cn_printed": false,
     "titled": true,
     "coverage": 1.0,
-    "opens": "[page 240] 240 AGVI: Viticulture (Certiﬁcate of Achievement) NRM 173 Range Plants of Sonoma County Total Hours/Units 11.5 PROGRAM STUDENT LEARNING OUTCOMES 1. Describe common ecosystem structure and function in Sonoma C"
+    "opens": "[page 109] SRJC 2026-2027 Catalog 109 AGME 50 Agricultural Machinery and Equipment Skills Total Hours/Units 21 Notes A course used to satisfy the requirements in one category (List A, B, or C) cannot also be used to sati"
    },
    {
     "control_number": "09613",
@@ -308,15 +308,17 @@
    {
     "control_number": "09616",
     "pages": [
-     262,
-     263
+     259,
+     260,
+     261,
+     262
     ],
-    "named": true,
+    "named": false,
     "code": null,
     "cn_printed": false,
     "titled": true,
     "coverage": 1.0,
-    "opens": "[page 262] 262 Business: Bookkeeper (Certiﬁcate of Achievement) 4. Explain and ensure compliance with complex banking and SBA lending regulations, “Banker’s Alphabet” and other fair lending laws, and ethics of banking. "
+    "opens": "[page 259] SRJC 2026-2027 Catalog 259 Payroll is a specialized area of accounting with complicated federal and state government reporting and legal requirements. Employment opportunities exist in various business and gov"
    },
    {
     "control_number": "09626",
@@ -814,15 +816,14 @@
    {
     "control_number": "16937",
     "pages": [
-     243,
-     244
+     104
     ],
-    "named": true,
+    "named": false,
     "code": null,
     "cn_printed": false,
     "titled": true,
     "coverage": 1.0,
-    "opens": "[page 243] AMT: CNC Machining II Tech (Certiﬁcate of Achievement) For questions about this program, please contact the Department Chair (https://academicaffairs.santarosa.edu/department-chairs). Department websites: http"
+    "opens": "[page 104] 104 Advanced Manufacturing Tech (AS) Select any combination totaling at least 3.00 units from the following: 3 BBK 50 Computerized Bookkeeping and Accounting 1 BGN 81 Practical Business Math Skills BMG 55 Fun"
    },
    {
     "control_number": "16965",
@@ -1124,15 +1125,15 @@
    {
     "control_number": "21706",
     "pages": [
-     241,
-     242
+     110,
+     111
     ],
-    "named": true,
+    "named": false,
     "code": null,
     "cn_printed": false,
     "titled": true,
     "coverage": 1.0,
-    "opens": "[page 241] AGWS: Enology (Certiﬁcate of Achievement) For questions about this program, please contact the Department Chair (https://academicaffairs.santarosa.edu/department-chairs). Department websites: https://www.santa"
+    "opens": "[page 110] 110 AGWS: Enology (AS) 4. Demonstrate a working knowledge of the latest technological advances in vineyard management and incorporate current technology into their farming plans and budgets; 5. Work cooperati"
    },
    {
     "control_number": "21708",
@@ -1149,15 +1150,16 @@
    {
     "control_number": "21710",
     "pages": [
-     238,
-     239
+     106,
+     107,
+     108
     ],
-    "named": true,
+    "named": false,
     "code": null,
     "cn_printed": false,
     "titled": true,
     "coverage": 0.867,
-    "opens": "[page 238] 238 AGEH: Landscape Design (Certiﬁcate of Achievement) AGEH: Landscape Design (Certiﬁcate of Achievement) For questions about this program, please contact the Department Chair (https://academicaffairs.santaro"
+    "opens": "[page 106] 106 AGEH: Landscape Design (AS) 4. Develop proper water efﬁcient practices in the landscape; and 5. Assess plants for landscape purposes. AGEH: Landscape Design (AS) For questions about this program, please c"
    },
    {
     "control_number": "21712",
@@ -1214,15 +1216,15 @@
    {
     "control_number": "21719",
     "pages": [
-     361,
-     362
+     209,
+     210
     ],
-    "named": true,
+    "named": false,
     "code": null,
     "cn_printed": false,
     "titled": true,
     "coverage": 1.0,
-    "opens": "[page 361] Sustainable Agriculture (Certiﬁcate of Achievement) For questions about this program, please contact the Department Chair (https://academicaffairs.santarosa.edu/department-chairs). Department websites: https:/"
+    "opens": "[page 209] SRJC 2026-2027 Catalog 209 CEST 192 Non-Technical Skills for the Civil Engineering Technician 3 SURV 53 Route Surveying & Design 4 SURV 56 Introduction to GPS Land Surveying 4 SURV 58 Evidence and Procedures f"
    },
    {
     "control_number": "21720",
@@ -1239,15 +1241,15 @@
    {
     "control_number": "21724",
     "pages": [
-     221,
-     222
+     104,
+     105
     ],
-    "named": true,
+    "named": false,
     "code": null,
     "cn_printed": false,
     "titled": true,
     "coverage": 1.0,
-    "opens": "[page 221] Advanced Manufacturing Tech (Certiﬁcate of Achievement) For questions about this program, please contact the Department Chair (https://academicaffairs.santarosa.edu/department-chairs). Department websites: htt"
+    "opens": "[page 104] 104 Advanced Manufacturing Tech (AS) Select any combination totaling at least 3.00 units from the following: 3 BBK 50 Computerized Bookkeeping and Accounting 1 BGN 81 Practical Business Math Skills BMG 55 Fun"
    },
    {
     "control_number": "21726",
@@ -1302,30 +1304,26 @@
    {
     "control_number": "21734",
     "pages": [
-     348,
-     349
+     188
     ],
-    "named": true,
+    "named": false,
     "code": null,
     "cn_printed": false,
     "titled": true,
     "coverage": 1.0,
-    "opens": "[page 348] 348 Pharmacy Technician (Certiﬁcate of Achievement) Residence Requirement 1. A student must complete at least six units or 20 percent of the total units (whichever is greater) of the certiﬁcate program at San"
+    "opens": "[page 188] 188 Philosophy (AA) A licensed pharmacy technician can ﬁnd employment in retail pharmacies, hospital pharmacies, home health care pharmacies, nursing home pharmacies, clinic pharmacies, mail order prescriptio"
    },
    {
     "control_number": "21737",
     "pages": [
-     329,
-     330,
-     331,
-     332
+     162
     ],
-    "named": true,
+    "named": false,
     "code": null,
     "cn_printed": false,
     "titled": true,
     "coverage": 1.0,
-    "opens": "[page 329] Interior Design (Certiﬁcate of Achievement) For questions about this program, please contact the Department Chair (https://academicaffairs.santarosa.edu/department-chairs). Department websites: https://www.san"
+    "opens": "[page 162] 162 Interior Design (AA) 4. Explain the career pathways and business opportunities for residential HVACR technicians. Interior Design (AA) For questions about this program, please contact the Department Chair"
    },
    {
     "control_number": "21738",
@@ -1367,15 +1365,14 @@
    {
     "control_number": "21742",
     "pages": [
-     275,
-     276
+     127
     ],
-    "named": true,
+    "named": false,
     "code": null,
     "cn_printed": false,
     "titled": true,
-    "coverage": 0.897,
-    "opens": "[page 275] SRJC 2026-2027 Catalog 275 Child Development: Associate Teacher Requirements - Complete 12.00 Units Code Title Hours/ Units CHLD 51 Principles and Practices of Early Childhood Education 3 CHLD 90.4 Introduc"
+    "coverage": 0.828,
+    "opens": "[page 127] SRJC 2026-2027 Catalog 127 Information Learning Resources Requirement LIR 10 Introduction to Information Literacy 1 Total Hours/Units 40 Program Student Learning Outcomes 1. Relate observable phenomena to mole"
    },
    {
     "control_number": "21743",
@@ -1493,15 +1490,14 @@
    {
     "control_number": "30732",
     "pages": [
-     319,
-     320
+     482
     ],
-    "named": true,
+    "named": false,
     "code": null,
     "cn_printed": false,
     "titled": true,
-    "coverage": 1.0,
-    "opens": "[page 319] Film & Media Arts Production (Certiﬁcate of Achievement) For questions about this program, please contact the Department Chair (https://academicaffairs.santarosa.edu/department-chairs). Department websites: ht"
+    "coverage": 0.875,
+    "opens": "[page 482] 482 Film and Media Arts (FMA) FMA 15 Modern Film History (4 Units) In this course, students will survey international ﬁlm history from the 1950s to the present with emphasis on the New Waves and the New H"
    },
    {
     "control_number": "30750",
@@ -1599,17 +1595,14 @@
    {
     "control_number": "30923",
     "pages": [
-     375,
-     376,
-     377,
-     378
+     214
     ],
-    "named": true,
+    "named": false,
     "code": null,
     "cn_printed": false,
     "titled": true,
     "coverage": 1.0,
-    "opens": "[page 375] SRJC 2026-2027 Catalog 375 ANSC 61 Livestock Feeding and Nutrition ANSC 134 Livestock Reproduction ANSC 171 Livestock Behavior and Humane Management EQSC 25 Equine Science EQSC 60 Equine Anatomy and Physiology"
+    "opens": "[page 214] 214 Wastewater Treatment Operatns (AS) 7. Demonstrate an understanding and awareness of the racial, ethnic, and cultural diversity of U.S. and world theatre; and 8. Utilize current theatrical technology. Wast"
    },
    {
     "control_number": "31035",
@@ -1981,15 +1974,14 @@
    {
     "control_number": "35252",
     "pages": [
-     310,
-     311
+     475
     ],
-    "named": true,
+    "named": false,
     "code": null,
     "cn_printed": false,
     "titled": true,
-    "coverage": 0.9,
-    "opens": "[page 310] 310 EMLS Credit: Advanced (Certiﬁcate of Achievement) EMLS Credit: Advanced (Certiﬁcate of Achievement) For questions about this program, please contact the Department Chair (https://academicaffairs.santarosa"
+    "coverage": 0.7,
+    "opens": "[page 475] SRJC 2026-2027 Catalog 475 EMLS 372A High-Interm Reading/Writing/Grammar for Multiling Ss Part 1 (4.5 Units) In the ﬁrst half of this high-intermediate reading, writing, and grammar course, students focus "
    },
    {
     "control_number": "35400",
@@ -2462,16 +2454,14 @@
    {
     "control_number": "39418",
     "pages": [
-     298,
-     299,
-     300
+     137
     ],
-    "named": true,
+    "named": false,
     "code": null,
     "cn_printed": false,
     "titled": true,
     "coverage": 1.0,
-    "opens": "[page 298] 298 CS Web and Mobile Full-Stack (Certiﬁcate of Achievement) Program Description The Computer Studies: Web and Mobile Front-End Developer Non-Credit Certiﬁcate of Completion is designed to provide students wi"
+    "opens": "[page 137] SRJC 2026-2027 Catalog 137 1. The California Intersegmental General Education Transfer Curriculum (Cal-GETC) Requirements. 2. A minimum of 18 semester units in a major or area of emphasis, as determined by the"
    },
    {
     "control_number": "39472",
@@ -2501,59 +2491,50 @@
    {
     "control_number": "39901",
     "pages": [
-     380,
-     381,
-     382
+     215
     ],
-    "named": true,
+    "named": false,
     "code": null,
     "cn_printed": false,
     "titled": true,
     "coverage": 1.0,
-    "opens": "[page 380] 380 Weld: Gas Tungsten Arc: GTAW (Certiﬁcate of Achievement) 3. A set number of units that can be fulﬁlled from a list of courses (e.g., “3 units in any combination from the following: NRM 1, 2, 3, 4, 10, 22,"
+    "opens": "[page 215] SRJC 2026-2027 Catalog 215 all of the following requirements must be met in order for the degree to be conferred: • A General Education Pattern (https://curriculum.santarosa.edu/ about-associate-degrees#ge) • "
    },
    {
     "control_number": "39902",
     "pages": [
-     381,
-     382
+     215
     ],
-    "named": true,
+    "named": false,
     "code": null,
     "cn_printed": false,
     "titled": true,
     "coverage": 1.0,
-    "opens": "[page 381] Weld: Shielded Metal Arc: SMAW (Certiﬁcate of Achievement) For questions about this program, please contact the Department Chair (https://academicaffairs.santarosa.edu/department-chairs). Department websites: "
+    "opens": "[page 215] SRJC 2026-2027 Catalog 215 all of the following requirements must be met in order for the degree to be conferred: • A General Education Pattern (https://curriculum.santarosa.edu/ about-associate-degrees#ge) • "
    },
    {
     "control_number": "39903",
     "pages": [
-     378,
-     379,
-     380,
-     381
+     215
     ],
-    "named": true,
+    "named": false,
     "code": null,
     "cn_printed": false,
     "titled": true,
     "coverage": 1.0,
-    "opens": "[page 378] Weld: Flux Cored Arc: FCAW (Certiﬁcate of Achievement) For questions about this program, please contact the Department Chair (https://academicaffairs.santarosa.edu/department-chairs). Department websites: http"
+    "opens": "[page 215] SRJC 2026-2027 Catalog 215 all of the following requirements must be met in order for the degree to be conferred: • A General Education Pattern (https://curriculum.santarosa.edu/ about-associate-degrees#ge) • "
    },
    {
     "control_number": "39904",
     "pages": [
-     379,
-     380,
-     381,
-     382
+     215
     ],
-    "named": true,
+    "named": false,
     "code": null,
     "cn_printed": false,
     "titled": true,
     "coverage": 1.0,
-    "opens": "[page 379] SRJC 2026-2027 Catalog 379 construction, automobile and related industries where metal must be joined together. Developments in metallurgy have created many types of metals which require new techniques to join"
+    "opens": "[page 215] SRJC 2026-2027 Catalog 215 all of the following requirements must be met in order for the degree to be conferred: • A General Education Pattern (https://curriculum.santarosa.edu/ about-associate-degrees#ge) • "
    },
    {
     "control_number": "39943",
@@ -2782,16 +2763,15 @@
    {
     "control_number": "42872",
     "pages": [
-     326,
-     327,
-     328
+     497,
+     498
     ],
-    "named": true,
+    "named": false,
     "code": null,
     "cn_printed": false,
     "titled": true,
-    "coverage": 1.0,
-    "opens": "[page 326] 326 Hospitality Management (Certiﬁcate of Achievement) Hemp Agriculture - Complete 24.00 Units Code Title Hours/ Units AGRI 20 Introduction to Plant Science 4 AGRI 30 Introduction to Soil Science 3 AGRI 70 In"
+    "coverage": 0.778,
+    "opens": "[page 497] SRJC 2026-2027 Catalog 497 HORT 91 Landscape Construction/Estimation (3 Units) Introduction to the ﬁeld of landscape contracting, including cost estimating and bidding procedures. Course includes hands-on "
    },
    {
     "control_number": "42873",
@@ -2809,15 +2789,14 @@
    {
     "control_number": "43236",
     "pages": [
-     245,
-     246
+     114
     ],
-    "named": true,
+    "named": false,
     "code": null,
     "cn_printed": false,
     "titled": true,
     "coverage": 1.0,
-    "opens": "[page 245] ArlRmotSnsng&Photogrammtry (Certiﬁcate of Achievement) For questions about this program, please contact the Department Chair (https://academicaffairs.santarosa.edu/department-chairs). Department websites: http"
+    "opens": "[page 114] 114 ArlRmotSnsng&Photogrammtry (AS) INDE 73 Portfolio Development 2 Select any combination totaling at least 3.00 units from the following: 3 CONS 103 Construction Materials, Methods and Equipment ARCH 26B Di"
    },
    {
     "control_number": "43237",
@@ -3037,16 +3016,15 @@
    {
     "control_number": "44248",
     "pages": [
-     327,
-     328,
-     329
+     161,
+     162
     ],
-    "named": true,
+    "named": false,
     "code": null,
     "cn_printed": false,
     "titled": true,
     "coverage": 1.0,
-    "opens": "[page 327] HVACR Fundamentals (Certiﬁcate of Achievement) For questions about this program, please contact the Department Chair (https://academicaffairs.santarosa.edu/department-chairs). Department websites: https://www."
+    "opens": "[page 161] SRJC 2026-2027 Catalog 161 APED 367 Apprentice Plumbers, HVAC/Refrigeration, Eighth Semester 4 APED 368 Apprentice Plumbers, HVAC/Refrigeration, Ninth Semester 4 APED 369 Apprentice Plumbers, HVAC/Refrigeratio"
    },
    {
     "control_number": "44269",
@@ -3127,31 +3105,27 @@
    {
     "control_number": "44303",
     "pages": [
-     251,
-     252,
-     253,
-     254
+     118,
+     119
     ],
-    "named": true,
+    "named": false,
     "code": null,
     "cn_printed": false,
-    "titled": true,
+    "titled": false,
     "coverage": 1.0,
-    "opens": "[page 251] Automotive Fundamental (Certiﬁcate of Achievement) For questions about this program, please contact the Department Chair (https://academicaffairs.santarosa.edu/department-chairs). Department websites: https://"
+    "opens": "[page 118] 118 Automotive Technology (AS) Major Requirements Code Title Hours/ Units Automotive Diagnostic Technician Major ATL 101 Transportation Information Systems and Shop Practices 3 ATL 105 Service Writing and Sho"
    },
    {
     "control_number": "44304",
     "pages": [
-     253,
-     254,
-     255
+     119
     ],
-    "named": true,
+    "named": false,
     "code": null,
     "cn_printed": false,
     "titled": true,
     "coverage": 1.0,
-    "opens": "[page 253] SRJC 2026-2027 Catalog 253 students receive timely, clear, and consistent information about the requirement. Policy 3.2,Revised December 2012 Automotive Maintenance and Light Repair - Complete 32 Units Code Ti"
+    "opens": "[page 119] SRJC 2026-2027 Catalog 119 able to ﬁnd employment as advanced entry-level apprentice automotive technicians. Associate Degree Requirements The major is one of several requirements students need to fulﬁll in or"
    },
    {
     "control_number": "44305",
@@ -3398,8 +3372,8 @@
    }
   ],
   "page_checks": {
-   "read": 37,
-   "own_page": 24,
+   "read": 14,
+   "own_page": 1,
    "no_own_page": 13,
    "not_printed": 0
   },
@@ -3408,7 +3382,7 @@
  "loads": 1,
  "pages_listed": 1,
  "pages_answered": 1,
- "seconds": 258.7,
+ "seconds": 453.4,
  "found": 259,
  "by_method": {
   "no_closed_list": 4,
@@ -3437,6 +3411,18 @@
    "06590",
    "21728"
   ],
+  "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=104": [
+   "06591",
+   "16937",
+   "21724"
+  ],
+  "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=215": [
+   "06592",
+   "39901",
+   "39902",
+   "39903",
+   "39904"
+  ],
   "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=129": [
    "06593",
    "21726"
@@ -3448,6 +3434,14 @@
   "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=321": [
    "06626",
    "21747"
+  ],
+  "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=109": [
+   "09605",
+   "16562"
+  ],
+  "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=259": [
+   "09616",
+   "37929"
   ],
   "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=174": [
    "09626",
@@ -3467,6 +3461,10 @@
    "09704",
    "19402"
   ],
+  "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=127": [
+   "09772",
+   "21742"
+  ],
   "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=155": [
    "09791",
    "21714"
@@ -3483,6 +3481,14 @@
    "13887",
    "32559"
   ],
+  "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=188": [
+   "14416",
+   "21734"
+  ],
+  "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=106": [
+   "14662",
+   "21710"
+  ],
   "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=189": [
    "14703",
    "32770"
@@ -3493,6 +3499,7 @@
   ],
   "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=114": [
    "15494",
+   "43236",
    "43237"
   ],
   "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=120": [
@@ -3501,12 +3508,21 @@
   ],
   "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=162": [
    "15579",
+   "21737",
    "32299"
+  ],
+  "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=209": [
+   "16567",
+   "21719"
   ],
   "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=111": [
    "16694",
    "16695",
    "21708"
+  ],
+  "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=110": [
+   "16696",
+   "21706"
   ],
   "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=192": [
    "16699",
@@ -3523,16 +3539,13 @@
   "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=137": [
    "17620",
    "21720",
+   "39418",
    "39472"
   ],
   "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=271": [
    "17638",
    "21743",
    "21744"
-  ],
-  "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=378": [
-   "18478",
-   "39903"
   ],
   "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=145": [
    "19289",
@@ -3570,13 +3583,14 @@
    "30768",
    "30769"
   ],
+  "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=214": [
+   "30923",
+   "31104",
+   "39900"
+  ],
   "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=153": [
    "31096",
    "31097"
-  ],
-  "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=214": [
-   "31104",
-   "39900"
   ],
   "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=144": [
    "32298",
@@ -3598,16 +3612,11 @@
   ],
   "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=326": [
    "33164",
-   "42872",
    "44902"
   ],
   "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=113": [
    "33166",
    "45782"
-  ],
-  "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=310": [
-   "35248",
-   "35252"
   ],
   "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=108": [
    "35400",
@@ -3636,10 +3645,6 @@
   "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=151": [
    "39242",
    "39244"
-  ],
-  "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=298": [
-   "39418",
-   "45234"
   ],
   "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=200": [
    "39943",
@@ -3670,6 +3675,18 @@
    "44203",
    "44277",
    "44788"
+  ],
+  "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=161": [
+   "44248",
+   "44276"
+  ],
+  "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=119": [
+   "44294",
+   "44304"
+  ],
+  "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=118": [
+   "44295",
+   "44303"
   ]
  },
  "not_found": [
@@ -3904,36 +3921,16 @@
  "page_claimed": [],
  "page_challenged": [],
  "coverage_bands": {
-  "0.5-0.8": 19,
+  "0.5-0.8": 21,
   "0.8-1.0": 77,
-  "1.0": 163
+  "1.0": 161
  },
  "would_extract": {
   "against": "kb/program_requirements_college/santa_rosa_junior",
-  "kept": 215,
+  "kept": 221,
   "kept_moved": 0,
-  "programs": 37,
+  "programs": 8,
   "list": [
-   {
-    "control_number": "09605",
-    "title": "AGVI: Viticulture",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=240",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "09616",
-    "title": "Business: Bookkeeper",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=262",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
    {
     "control_number": "13887",
     "title": "Spanish",
@@ -3943,16 +3940,6 @@
     "was_url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=206",
     "was_coverage": 0.833,
     "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "16937",
-    "title": "AMT: CNC Machining II Tech",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=243",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
    },
    {
     "control_number": "16986",
@@ -3985,76 +3972,6 @@
     "was_method": "pdf_pages"
    },
    {
-    "control_number": "21706",
-    "title": "AGWS: Enology",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=241",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "21710",
-    "title": "AGEH: Landscape Design",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=238",
-    "coverage": 0.867,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "21719",
-    "title": "Sustainable Agriculture",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=361",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "21724",
-    "title": "Advanced Manufacturing Tech",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=221",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "21734",
-    "title": "Pharmacy Technician",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=348",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "21737",
-    "title": "Interior Design",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=329",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "21742",
-    "title": "Child Development: Teacher",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=275",
-    "coverage": 0.897,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
     "control_number": "30635",
     "title": "Theatre Arts",
     "award": "A.A. Degree",
@@ -4065,46 +3982,6 @@
     "was_method": "pdf_pages"
    },
    {
-    "control_number": "30732",
-    "title": "Film & Media Arts Production",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=319",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "30923",
-    "title": "Wastewater Treatment Operatns",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=375",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "31463",
-    "title": "Political Science",
-    "award": "A.A- T Degree",
-    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=192",
-    "coverage": 0.957,
-    "was_url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=192",
-    "was_coverage": 0.957,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "32299",
-    "title": "Journalism",
-    "award": "A.A- T Degree",
-    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=162",
-    "coverage": 1.0,
-    "was_url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=162",
-    "was_coverage": 1.0,
-    "was_method": "pdf_pages"
-   },
-   {
     "control_number": "32357",
     "title": "Kinesiology",
     "award": "A.A- T Degree",
@@ -4112,36 +3989,6 @@
     "coverage": 0.726,
     "was_url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=164",
     "was_coverage": 0.726,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "35252",
-    "title": "EMLS Credit: Intermediate",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=310",
-    "coverage": 0.9,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "36088",
-    "title": "Native American Studies",
-    "award": "A.A. Degree",
-    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=178",
-    "coverage": 1.0,
-    "was_url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=178",
-    "was_coverage": 1.0,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "36633",
-    "title": "Hospitality Management",
-    "award": "A.S. T Degree",
-    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=157",
-    "coverage": 1.0,
-    "was_url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=157",
-    "was_coverage": 1.0,
     "was_method": "pdf_pages"
    },
    {
@@ -4163,126 +4010,6 @@
     "was_url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=94",
     "was_coverage": 0.582,
     "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "39418",
-    "title": "CS Web and Mobile Full-Stack",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=298",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "39900",
-    "title": "Welding Technology",
-    "award": "A.S. Degree",
-    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=214",
-    "coverage": 1.0,
-    "was_url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=214",
-    "was_coverage": 1.0,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "39901",
-    "title": "Weld: Gas Tungsten Arc: GTAW",
-    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=380",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "39902",
-    "title": "Weld: Shielded Metal Arc: SMAW",
-    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=381",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "39903",
-    "title": "Weld: Flux Cored Arc: FCAW",
-    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=378",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "39904",
-    "title": "Weld: Gas Metal Arc: GMAW",
-    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=379",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "42872",
-    "title": "Hospitality Management",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=326",
-    "coverage": 1.0,
-    "was_url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=497",
-    "was_coverage": 0.778,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "43236",
-    "title": "ArlRmotSnsng&Photogrammtry",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=245",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "44248",
-    "title": "HVACR Fundamentals",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=327",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "44303",
-    "title": "Automotive Fundamental",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=251",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "44304",
-    "title": "Automotive Transmission",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=253",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "45601",
-    "title": "Communication Studies 2.0",
-    "award": "A.A- T Degree",
-    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=130",
-    "coverage": 0.905,
-    "was_url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=130",
-    "was_coverage": 0.905,
-    "was_method": "pdf_pages"
    }
   ],
   "held_worse_window": [
@@ -4300,6 +4027,38 @@
     "award": "A.S. Degree",
     "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=114",
     "coverage": 0.833,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "21742",
+    "title": "Child Development: Teacher",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=127",
+    "coverage": 0.828,
+    "was_coverage": 0.897
+   },
+   {
+    "control_number": "30732",
+    "title": "Film & Media Arts Production",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=482",
+    "coverage": 0.875,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "35252",
+    "title": "EMLS Credit: Intermediate",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=475",
+    "coverage": 0.7,
+    "was_coverage": 0.9
+   },
+   {
+    "control_number": "42872",
+    "title": "Hospitality Management",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=497",
+    "coverage": 0.778,
     "was_coverage": 1.0
    }
   ],
@@ -4321,12 +4080,92 @@
     "was_coverage": 0.933
    },
    {
+    "control_number": "09605",
+    "title": "AGVI: Viticulture",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=109",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "09616",
+    "title": "Business: Bookkeeper",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=259",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
     "control_number": "14704",
     "title": "Mathematics",
     "award": "A.S. Degree",
     "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=171",
     "coverage": 0.714,
     "was_coverage": 0.714
+   },
+   {
+    "control_number": "16937",
+    "title": "AMT: CNC Machining II Tech",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=104",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "21706",
+    "title": "AGWS: Enology",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=110",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "21710",
+    "title": "AGEH: Landscape Design",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=106",
+    "coverage": 0.867,
+    "was_coverage": 0.867
+   },
+   {
+    "control_number": "21719",
+    "title": "Sustainable Agriculture",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=209",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "21724",
+    "title": "Advanced Manufacturing Tech",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=104",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "21734",
+    "title": "Pharmacy Technician",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=188",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "21737",
+    "title": "Interior Design",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=162",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "30923",
+    "title": "Wastewater Treatment Operatns",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=214",
+    "coverage": 1.0,
+    "was_coverage": 1.0
    },
    {
     "control_number": "31201",
@@ -4343,9 +4182,92 @@
     "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=190",
     "coverage": 0.714,
     "was_coverage": 0.714
+   },
+   {
+    "control_number": "39418",
+    "title": "CS Web and Mobile Full-Stack",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=137",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "39901",
+    "title": "Weld: Gas Tungsten Arc: GTAW",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=215",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "39902",
+    "title": "Weld: Shielded Metal Arc: SMAW",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=215",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "39903",
+    "title": "Weld: Flux Cored Arc: FCAW",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=215",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "39904",
+    "title": "Weld: Gas Metal Arc: GMAW",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=215",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "43236",
+    "title": "ArlRmotSnsng&Photogrammtry",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=114",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "44248",
+    "title": "HVACR Fundamentals",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=161",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "44303",
+    "title": "Automotive Fundamental",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=118",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "44304",
+    "title": "Automotive Transmission",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=119",
+    "coverage": 1.0,
+    "was_coverage": 1.0
    }
   ],
   "held_opens_on_list": [],
+  "only": [
+   "13887",
+   "16986",
+   "19288",
+   "19598",
+   "30635",
+   "32357",
+   "37014",
+   "37016"
+  ],
+  "not_named": [],
   "refused_passing": [],
   "forced_unbound": []
  },
@@ -4427,16 +4349,16 @@
    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=124"
   },
   "09605": {
-   "sha256": "be04b443a59a7cd0c48014baac9dee392ceba15089fb94e8dbdedb9a58e4dba0",
-   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=240"
+   "sha256": "69636a735a5cc4024bbc74c61305bdf03d2c5875d6c5d69540175bbb03ca2f4a",
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=109"
   },
   "09613": {
    "sha256": "f5b1964e7654beddc6f98cc9de966815c315ed29bf379876c367c167ea86067e",
    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=264"
   },
   "09616": {
-   "sha256": "cc2d627e91206e771803e625b33a040fb274ff8e7778abc08dec38eaa4ffdf43",
-   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=262"
+   "sha256": "3d451a6a4278655a3d9c0187510f7ce41e2c8c81d06cf26b56307e86ae5ed9e0",
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=259"
   },
   "09626": {
    "sha256": "083eac2b648a2b881756d89098da7784a9f581be1ad68f7261ec0a77d5a7c3a0",
@@ -4591,8 +4513,8 @@
    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=148"
   },
   "16937": {
-   "sha256": "78e3bf84347b2f87841719c4de2be394b3837ac64d78de7df6b0cee7fac25d2e",
-   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=243"
+   "sha256": "6eed9f4a6a7e5e0519d25c162e7f8ce780bf4d8a1e8d5daf1cfb03a5df97b58e",
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=104"
   },
   "16965": {
    "sha256": "ada4ba9e3d5e58bba0b914e5ae169b11fb29eb853f3fd66b102aa54a150bf530",
@@ -4687,16 +4609,16 @@
    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=130"
   },
   "21706": {
-   "sha256": "46e5bdd62694a787ab1597ef9b8964d7df306a1d929f35312ebad7595316fb7a",
-   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=241"
+   "sha256": "d509e9d4562c401915254c303a0b1e5a0483dbe1f490912774f61f4b3ac2e8de",
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=110"
   },
   "21708": {
    "sha256": "32deffbb85a015342b204d820909c3371d677277b88ac5c0785a2e49a9d71176",
    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=111"
   },
   "21710": {
-   "sha256": "0686ed03f36c719506fcc62b0f9ae9ddf5f844b93dff6c3f05cda2e1fc7bccf5",
-   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=238"
+   "sha256": "f45609785a73f80d16735b4e2cb8c26a0c3cbf579b09295b8dc52cbf6c8203d1",
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=106"
   },
   "21712": {
    "sha256": "3ccd720824b4066e86d804d9a707d077e4e33ae0c330957327774f0b09639583",
@@ -4715,16 +4637,16 @@
    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=345"
   },
   "21719": {
-   "sha256": "e2f1bd50198926b120e20c5ddbbcf55da3e6e1003303c54d14ce6ae6aff4f96c",
-   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=361"
+   "sha256": "82c0b5ca4bd83dd3369635586c58f677e116534aab988b20f20a6bacb423685f",
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=209"
   },
   "21720": {
    "sha256": "ef6f46ce3542d5177a400e0a877311e9e9f16f9cf7e356718b1198cc63519334",
    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=137"
   },
   "21724": {
-   "sha256": "0bbd06efe40f815d909a1d95101d600b7ec0d9d1261b7af125a278eb756c4e90",
-   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=221"
+   "sha256": "0b7b7f001290998232d14cedb824f0b6695f072fc0ceb7a5d8bf1653ea3d4888",
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=104"
   },
   "21726": {
    "sha256": "e644185a1591831a78a780d68a4e31fda4dfe0dc19a218deab414f02d79bc7d6",
@@ -4743,12 +4665,12 @@
    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=174"
   },
   "21734": {
-   "sha256": "ec1c07163258831b3833dcbea737c52b2e20db1f38c6620d5439db200996b210",
-   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=348"
+   "sha256": "53baa53a2563dc0dcc59b156cbf43693f693e7aad82cf260799fd3928ff88ee2",
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=188"
   },
   "21737": {
-   "sha256": "e0ced6ba6c3a76ef18f7be3a68cfb9b091374092807e9627f644f728a9a9247d",
-   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=329"
+   "sha256": "b4a3cff864809d2ccb9d6b9c160f38755cae94b00a27375ceb3f04e4bcb9c3d6",
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=162"
   },
   "21738": {
    "sha256": "f4283046996300ef746b8ce91ebce9f4cad574e60103714c80f838a9bbdf6f4a",
@@ -4763,8 +4685,8 @@
    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=318"
   },
   "21742": {
-   "sha256": "84e79f227d9c4afaffe316b0422547b7a1456dd77ccb905db5a91b31aa5d6d03",
-   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=275"
+   "sha256": "7f0ec4517934a73067391e3d9815f200e912b87ff2a04e61899c02d25e13216e",
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=127"
   },
   "21743": {
    "sha256": "44ee61bc0edf629609307c517a7767a1e7c21764799c31e1d00cc21e22300b80",
@@ -4803,8 +4725,8 @@
    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=213"
   },
   "30732": {
-   "sha256": "747bef22ec5fd0dbfc512733694b0db27ef230be9a7c9a9b8be71eae0c2cebe8",
-   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=319"
+   "sha256": "1173b74afb0dec92b8e336d470c0f3bdf1a66d13e3f3c06d89b7bb297a1564ff",
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=482"
   },
   "30750": {
    "sha256": "675076c31622d062b1821bdec9ea370e0f5b5c55ba82589edb268d19d6bf219c",
@@ -4835,8 +4757,8 @@
    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=141"
   },
   "30923": {
-   "sha256": "0069cee5dfe5c24deeb27c3d6547745e68644db11ff90f309ea2d1d39d535e7a",
-   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=375"
+   "sha256": "e51d14eaa4c197fedc13c8cce7121971019658845ed435b8ae6d3ff22ba9f639",
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=214"
   },
   "31035": {
    "sha256": "a42a223b61c4e02806e1641df6dc1f1e8981e42051f1cde5d11a8d615ab77daf",
@@ -4951,8 +4873,8 @@
    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=310"
   },
   "35252": {
-   "sha256": "1df43edcad8cb0f5b981cc1b64471b1d502d229c41ec0b61ce373e282d8d79cb",
-   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=310"
+   "sha256": "fda26fd12da9c8b0f176bec1da79272a6cf76398438a0aeae593b5e0b28b0e99",
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=475"
   },
   "35400": {
    "sha256": "9747230a9b337c30b3de68e2bad82d7194a1c69e6e010d1a24d62f368ba4a472",
@@ -5095,8 +5017,8 @@
    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=151"
   },
   "39418": {
-   "sha256": "0d7c35e0655c3c81fa878093750dcd120849a292ada097eb4102db31fa0d5394",
-   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=298"
+   "sha256": "ef6f46ce3542d5177a400e0a877311e9e9f16f9cf7e356718b1198cc63519334",
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=137"
   },
   "39472": {
    "sha256": "ef6f46ce3542d5177a400e0a877311e9e9f16f9cf7e356718b1198cc63519334",
@@ -5107,20 +5029,20 @@
    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=214"
   },
   "39901": {
-   "sha256": "1bf6e82752ecb9b55f0eb1a8abfe8e4506628ce5b76b02872dac41ed5e9f2d69",
-   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=380"
+   "sha256": "e2f0e50d782b7bac3ae30552d889bac4da254c895cdaf5e59dd0eecae221de05",
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=215"
   },
   "39902": {
-   "sha256": "4395ffc11ece3af321ffca32c8e054a3ad21a4ba07590f24cc93a92b1e4cd458",
-   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=381"
+   "sha256": "e2f0e50d782b7bac3ae30552d889bac4da254c895cdaf5e59dd0eecae221de05",
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=215"
   },
   "39903": {
-   "sha256": "27caa0617d28d05d09095b79705105ee46c1895e799904d4cbd172e3fcd3f048",
-   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=378"
+   "sha256": "e2f0e50d782b7bac3ae30552d889bac4da254c895cdaf5e59dd0eecae221de05",
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=215"
   },
   "39904": {
-   "sha256": "e693421d77b787f117daebc0842e240ef781cfbd1e2486dbe66c7cd2acfd41a7",
-   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=379"
+   "sha256": "e2f0e50d782b7bac3ae30552d889bac4da254c895cdaf5e59dd0eecae221de05",
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=215"
   },
   "39943": {
    "sha256": "d07dcf5133b983068ead2cba796015f3f000a98070ae9334ae0dc33bb56c8278",
@@ -5195,16 +5117,16 @@
    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=330"
   },
   "42872": {
-   "sha256": "52a0821396111a1c6f3d87cf75b62b2e7409ffe3fb9a6b1f9e19406c4b515903",
-   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=326"
+   "sha256": "974b55cb0a69abdfb834427f02102554e7807ef65bcc258c527f5396a2a71ebd",
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=497"
   },
   "42873": {
    "sha256": "3fdb8ccae2db8f317861781f7395fe2c0b1b3911cd269074fcca529545bb8c37",
    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=285"
   },
   "43236": {
-   "sha256": "aaf40d527aa3cd0db5bb8f5c1b63b92be61f7655b31259cb8f7b3e55eee2361d",
-   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=245"
+   "sha256": "476c9f49c3c1ae5a5e3bfaf3d15feb2caad98cea37047d93a0ff63a8feadb822",
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=114"
   },
   "43237": {
    "sha256": "476c9f49c3c1ae5a5e3bfaf3d15feb2caad98cea37047d93a0ff63a8feadb822",
@@ -5275,8 +5197,8 @@
    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=136"
   },
   "44248": {
-   "sha256": "f9596157c750cfd05ec3e34cb1d16336ed09f7edeabc356b526b99248d3c751e",
-   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=327"
+   "sha256": "604ceb4fe46d09e9c8440a0ff6a4f5a6199f4ea8fe04b728a866828c702f0375",
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=161"
   },
   "44269": {
    "sha256": "51cac566a6f87d1dac0f8a9f353e807aaed569e9bd73d726e1180651716fd844",
@@ -5303,12 +5225,12 @@
    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=118"
   },
   "44303": {
-   "sha256": "7f850ea8d39f2f9ec24e3c6cf33999738dd83dca16a282b000489631fd5826a9",
-   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=251"
+   "sha256": "b533bf4a20f7020d50df808f7839780f32cbc3aae8fc908b2c87640f00764d3e",
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=118"
   },
   "44304": {
-   "sha256": "f431164e05210a0c3b1761e4315b50bc3ac2702eeceaa1f6b5b2121ccc3046ce",
-   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=253"
+   "sha256": "0089c7713f1f09f64147d15f8bcfb39f15552c390f5b511cfd16dcd0b1e98939",
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=119"
   },
   "44305": {
    "sha256": "71f79fa608192558748cc33462b958161437fad35f660002e4aaff1b61354b27",
@@ -5387,5 +5309,10 @@
    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=144"
   }
  },
- "run": "44701011374"
+ "staged_from": {
+  "run": "48270892886",
+  "proof": "text sha256 of 259 programs",
+  "pages_loaded": 0
+ },
+ "run": "48272647026"
 }
