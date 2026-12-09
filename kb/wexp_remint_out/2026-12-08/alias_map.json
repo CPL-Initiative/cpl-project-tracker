@@ -1,0 +1,22 @@
+{
+  "_status": "WEXP cleanup A2 re-mint old->new alias (receipt + rollback inverse) - APPLIED",
+  "_at": "2026-12-08",
+  "_scope": [
+    "wexp-cleanup-a2"
+  ],
+  "_count": 1,
+  "_ruling": "Sam, Dec 7 2026, 5:52 AM PT, Subjects' chat (\"as recommended, with the holds kept\"): WEXP cleanup section A2, CRIM M10HY re-minted under WEXP once the A2 unmerge applied (run 48009079867, #4345)",
+  "aliases": {
+    "CRIM M10HY": {
+      "new_id": "WEXP M10HY",
+      "route": "WEXP",
+      "discipline": "Work Experience Instructors"
+    }
+  },
+  "_applied_at": "2026-12-08",
+  "_applied_ruling": "Sam, Dec 7 2026, 5:52 AM PT, Subjects' chat (\"as recommended, with the holds kept\"): WEXP cleanup section A2, CRIM M10HY re-minted under WEXP once the A2 unmerge applied (run 48009079867, #4345)",
+  "_counts": {
+    "singletons": 1,
+    "pointers": 0
+  }
+}

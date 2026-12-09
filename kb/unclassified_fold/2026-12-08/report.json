@@ -1,12 +1,90 @@
 {
-  "_generated_at": "2026-12-08T01:37:45Z",
+  "_generated_at": "2026-12-08T21:39:29Z",
   "mode": "apply",
   "gates": {
     "V2_target_credential": true,
     "V3_additive_plus_declared": true
   },
   "apply_safe": true,
-  "clean": [],
+  "clean": [
+    {
+      "raw": "BAKE 241 Credit By Exam",
+      "assigned": "Baking Skills and Principles",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-course-identity@bot",
+      "reviewed_at": "2026-12-08T19:51:55.387707+00:00"
+    },
+    {
+      "raw": "BIOL 40B: Human Anatomy & Physiology II",
+      "assigned": "Human Anatomy & Physiology Ii",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-course-identity@bot",
+      "reviewed_at": "2026-12-08T19:51:55.387707+00:00"
+    },
+    {
+      "raw": "Black and White Photography I",
+      "assigned": "Black and White Photography 1",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-08T19:51:55.387707+00:00"
+    },
+    {
+      "raw": "Black and White Photography II",
+      "assigned": "Black and White Photography 2",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-08T19:51:55.387707+00:00"
+    },
+    {
+      "raw": "Building Information Modeling (BIM)",
+      "assigned": "Building Information Modeling (BIM)",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-08T19:51:55.387707+00:00"
+    },
+    {
+      "raw": "Concrete Construction",
+      "assigned": "Concrete Construction",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-08T19:51:55.387707+00:00"
+    },
+    {
+      "raw": "DAN-120 Conditioning and Alignment",
+      "assigned": "Conditioning and Alignment",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-course-identity@bot",
+      "reviewed_at": "2026-12-08T19:51:55.387707+00:00"
+    },
+    {
+      "raw": "ESOL 570 Accelerated Academic English for Nonnative Speakers III (Non-credit version for ESOL 70)",
+      "assigned": "Accelerated Academic English for Nonnative Speakers III",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-course-identity@bot",
+      "reviewed_at": "2026-12-08T19:51:55.387707+00:00"
+    },
+    {
+      "raw": "Foundations of Photography",
+      "assigned": "Foundations of Photography",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-08T19:51:55.387707+00:00"
+    },
+    {
+      "raw": "Introduction to Digital Photography",
+      "assigned": "Introduction to Digital Photography",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-08T19:51:55.387707+00:00"
+    },
+    {
+      "raw": "Project Management for Construction",
+      "assigned": "Project Management for Construction",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-08T19:51:55.387707+00:00"
+    }
+  ],
   "skip": [
     {
       "raw": "1st Receiver Ops & Decon",
@@ -25265,7 +25343,71 @@
   ],
   "conflict": [],
   "held": [],
-  "credential_adds": [],
+  "credential_adds": [
+    {
+      "raw": "BAKE 241 Credit By Exam",
+      "assigned": "Baking Skills and Principles",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-course-identity@bot",
+      "reviewed_at": "2026-12-08T19:51:55.387707+00:00"
+    },
+    {
+      "raw": "BIOL 40B: Human Anatomy & Physiology II",
+      "assigned": "Human Anatomy & Physiology Ii",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-course-identity@bot",
+      "reviewed_at": "2026-12-08T19:51:55.387707+00:00"
+    },
+    {
+      "raw": "Black and White Photography I",
+      "assigned": "Black and White Photography 1",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-08T19:51:55.387707+00:00"
+    },
+    {
+      "raw": "Black and White Photography II",
+      "assigned": "Black and White Photography 2",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-08T19:51:55.387707+00:00"
+    },
+    {
+      "raw": "Building Information Modeling (BIM)",
+      "assigned": "Building Information Modeling (BIM)",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-08T19:51:55.387707+00:00"
+    },
+    {
+      "raw": "Concrete Construction",
+      "assigned": "Concrete Construction",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-08T19:51:55.387707+00:00"
+    },
+    {
+      "raw": "DAN-120 Conditioning and Alignment",
+      "assigned": "Conditioning and Alignment",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-course-identity@bot",
+      "reviewed_at": "2026-12-08T19:51:55.387707+00:00"
+    },
+    {
+      "raw": "ESOL 570 Accelerated Academic English for Nonnative Speakers III (Non-credit version for ESOL 70)",
+      "assigned": "Accelerated Academic English for Nonnative Speakers III",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-course-identity@bot",
+      "reviewed_at": "2026-12-08T19:51:55.387707+00:00"
+    },
+    {
+      "raw": "Project Management for Construction",
+      "assigned": "Project Management for Construction",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-08T19:51:55.387707+00:00"
+    }
+  ],
   "credential_issuer_fills": [],
   "credential_issuer_adds": [
     {

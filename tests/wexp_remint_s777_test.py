@@ -69,19 +69,24 @@ else:
     stamped = {k: r.get(W.STAMP) for k, r in ids.items() if r.get(W.STAMP)}
     check("(1) APPLIED: no old id stands and every new id stands", not (set(frozen) & set(ids))
           and set(frozen.values()) <= set(ids), (set(frozen) & set(ids), set(frozen.values()) - set(ids)))
-    check("(2) APPLIED: exactly the nine new ids carry the stamp, each from its old id",
-          stamped == {v: k for k, v in frozen.items()}, stamped)
+    # A2 (S784, kb/wexp_remint_out/2026-12-08) stamps a tenth id, WEXP M10HY from CRIM M10HY, under the same stamp.
+    a2 = {"WEXP M10HY": "CRIM M10HY"} if "WEXP M10HY" in stamped else {}
+    check("(2) APPLIED: exactly the nine new ids carry the stamp, each from its old id (plus A2's one, once applied)",
+          stamped == dict({v: k for k, v in frozen.items()}, **a2), stamped)
     check("(2) APPLIED: the receipt says so and counts 9 ids", "APPLIED" in receipt["_status"]
           and receipt["_counts"]["courses"] + receipt["_counts"]["singletons"] == 9, receipt.get("_counts"))
-    check("(2) APPLIED: ALIAS_MAPS names it once, last", [p for p in ac.ALIAS_MAPS if "wexp_remint_out" in p] == [RECEIPT]
-          and ac.ALIAS_MAPS[-1] == RECEIPT)
+    wexp = [p for p in ac.ALIAS_MAPS if "wexp_remint_out" in p]
+    check("(2) APPLIED: ALIAS_MAPS names it once, first of the WEXP maps, with only A2's after it",
+          wexp.count(RECEIPT) == 1 and wexp[0] == RECEIPT
+          and ac.ALIAS_MAPS[ac.ALIAS_MAPS.index(RECEIPT) + 1:] in ([], ["kb/wexp_remint_out/2026-12-08/alias_map.json"]))
     # Resolve from the era just before this map (ac.pending_maps): three old ids (BUSI M1091, BUSI M10QJ, FIRE M1320)
     # are also OLD keys of the 2026-06-12 subj4 fold, a simultaneous permutation that handed their strings to other
     # courses, so a from-era-0 resolve is the telescoping defect the era guard exists to stop.
-    pending, _ = ac.pending_maps(None, baseline_through=ac.ALIAS_MAPS[-2])
+    i = ac.ALIAS_MAPS.index(RECEIPT)
+    pending, _ = ac.pending_maps(None, baseline_through=ac.ALIAS_MAPS[i - 1])
     maps = ac.load_maps(pending)
     check("(2) APPLIED: from the era before it, each old id resolves through the chain to its new id",
-          pending == [RECEIPT] and all(ac.resolve_id(k, maps) == v for k, v in frozen.items()), pending)
+          pending[:1] == [RECEIPT] and all(ac.resolve_id(k, maps) == v for k, v in frozen.items()), pending)
 
 # (3)
 held = {"HORT M1106", "CRIM M1330", "WEXP M10CZ", "CRIM M10HY", "CRIM M10HX", "CRIM M10HZ", "IDST M1123",
@@ -116,11 +121,17 @@ if not APPLIED:
 mig = open(os.path.join(ROOT, "kb", "migrations", "2026-12-07_s777_wexp_a2_unmerge.sql"), encoding="utf-8").read()
 rb = open(os.path.join(ROOT, "kb", "migrations", "2026-12-07_s777_wexp_a2_unmerge_rollback.sql"), encoding="utf-8").read()
 pairs = {("WEXP M10CZ", "HORT M1106"), ("CRIM M10HY", "CRIM M1330")}
+# The A2 delete applied on 2026-12-08 (run 48009079867, #4345) and the daily build synced the curation snapshot the
+# same day, so the overlay reads the post-delete state: neither bot row stands. Before the sync it held both.
+A2_SYNCED = not any((U.get(k) or {}).get("merge_into") for k, _ in pairs)
 for k, v in sorted(pairs):
     e = U.get(k) or {}
-    check("(5) the overlay holds (%s, merge_into, %s) by the title bot" % (k, v),
-          e.get("merge_into") == v and e.get("reviewed_by") == "automerge-titlelane-v1@bot"
-          and e.get("reviewed_at") == "2026-06-13T17:47:56.243497+00:00", e)
+    if A2_SYNCED:
+        check("(5) A2 SYNCED: the overlay no longer holds (%s, merge_into, %s)" % (k, v), not e.get("merge_into"), e)
+    else:
+        check("(5) the overlay holds (%s, merge_into, %s) by the title bot" % (k, v),
+              e.get("merge_into") == v and e.get("reviewed_by") == "automerge-titlelane-v1@bot"
+              and e.get("reviewed_at") == "2026-06-13T17:47:56.243497+00:00", e)
     check("(5) the migration guards and the rollback restores %s" % k,
           f"t.course_id = '{k}' and t.value = '{v}'" in mig and f"('{k}', 'merge_into', '{v}'" in rb)
 check("(5) the migration declares two kb_curation rows", mig.startswith("-- declared-rows: public.kb_curation 2\n"))
@@ -131,17 +142,33 @@ check("(5) HORT M10KU and the Feather River pointers are untouched",
 check("(5) the overlay holds no person's row on the four ids",
       all(str((U.get(k) or {}).get("reviewed_by", "@bot")).endswith("@bot") for k in
           ("WEXP M10CZ", "HORT M1106", "CRIM M10HY", "CRIM M1330")))
-check("(3) CRIM M10HY is pinned and waits on the A2 delete, out of the receipt",
-      "CRIM M10HY" in W.AFTER_A2 and "CRIM M10HY" in plan["waiting_on_a2"] and "CRIM M10HY" not in frozen,
-      plan.get("waiting_on_a2"))
+A2_APPLIED = any((r or {}).get(W.STAMP) == "CRIM M10HY" for r in list(C.values()) + list(S.values()))
+if A2_APPLIED:
+    # S784 applied A2 (kb/wexp_remint_out/2026-12-08): CRIM M10HY is gone, WEXP M10HY stands, the plan is empty.
+    check("(3) A2 APPLIED: CRIM M10HY is now WEXP M10HY, the plan carries nothing, and it stays out of the A1 receipt",
+          "CRIM M10HY" not in C and "CRIM M10HY" not in S and not plan["alias"] and not plan["waiting_on_a2"]
+          and "CRIM M10HY" not in frozen, (plan.get("waiting_on_a2"), plan.get("alias")))
+elif A2_SYNCED:
+    # Once synced, CRIM M10HY waits on nothing: the plan carries it as the tenth move, keeping its number, and it
+    # stays out of the applied A1 receipt (its own dry run and apply follow, hunt-subjects-wexp-crim-m10hy-after-a2).
+    check("(3) A2 SYNCED: CRIM M10HY waits on nothing, plans to WEXP M10HY, and stays out of the A1 receipt",
+          "CRIM M10HY" in W.AFTER_A2 and not plan["waiting_on_a2"] and plan["alias"].get("CRIM M10HY") == "WEXP M10HY"
+          and "CRIM M10HY" not in frozen, (plan.get("waiting_on_a2"), plan.get("alias")))
+else:
+    check("(3) CRIM M10HY is pinned and waits on the A2 delete, out of the receipt",
+          "CRIM M10HY" in W.AFTER_A2 and "CRIM M10HY" in plan["waiting_on_a2"] and "CRIM M10HY" not in frozen,
+          plan.get("waiting_on_a2"))
 
 # (6) the two deferrals each have a hunt row with an owner and a recheck date
 seeds = json.load(open(os.path.join(ROOT, "kb", "reference", "area_hunt_seeds.json"), encoding="utf-8"))
 rows = {r["id"]: r for r in seeds["rows"]}
 cr = rows.get("hunt-subjects-wexp-crim-m10hy-after-a2") or {}
+# A2 applied S784 (#4404, rekey run 48163732068), so the row retired; before that it had to carry the checks below.
+A2_DONE = "WEXP M10HY" in S or "WEXP M10HY" in C
 # The A2 apply ran on 2026-12-08 (run 48009079867, #4345); the recheck note now records it and the snapshot wait.
-check("(6) the CRIM M10HY row: Subjects, a recheck after the A2 apply (run named, waiting_on_a2), the migration named",
-      cr.get("area") == "subjects" and cr.get("owner", "").startswith("Subjects") and cr.get("recheck_on")
+check("(6) the CRIM M10HY row: Subjects, a recheck after the A2 apply (run named, waiting_on_a2), the migration named"
+      if not A2_DONE else "(6) A2 APPLIED: the CRIM M10HY row has retired",
+      (not cr) if A2_DONE else cr.get("area") == "subjects" and cr.get("owner", "").startswith("Subjects") and cr.get("recheck_on")
       and "48009079867" in cr.get("recheck_note", "") and "waiting_on_a2" in cr.get("recheck_note", "") and "2026-12-07_s777_wexp_a2_unmerge.sql" in cr.get("reason", ""), cr)
 a3 = rows.get("hunt-subjects-wexp-a3-mint") or {}
 check("(6) the A3 row: owner Sky, a recheck date, route (a) course moves then a pile-mint run, FSE 297 to MORT",

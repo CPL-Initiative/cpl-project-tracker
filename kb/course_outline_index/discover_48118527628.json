@@ -1,0 +1,287 @@
+{
+ "run": "48118527628",
+ "at": "2026-12-08T17:29:35Z",
+ "loads": 1,
+ "wanted": {
+  "citrus": 1029
+ },
+ "wanted_union": 1029,
+ "sample_rows_with_code": 16,
+ "discover": {
+  "url": "https://catalog.citruscollege.edu/course-outlines/",
+  "final_url": "https://catalog.citruscollege.edu/course-outlines/",
+  "status": 200,
+  "title": "Course Outlines of Record | Citrus College Academic Catalog",
+  "access": "ok",
+  "rows_at_load": {
+   "count": 1407,
+   "rows": [
+    {
+     "href": "https://catalog.citruscollege.edu/course-outlines/#contentarea",
+     "text": "Skip to Content",
+     "row": "Skip to Content"
+    },
+    {
+     "href": "https://catalog.citruscollege.edu/course-outlines/",
+     "text": "Course Outlines of Record",
+     "row": "Course Outlines of Record"
+    },
+    {
+     "href": "https://catalog.citruscollege.edu/course-outlines/#a4114317",
+     "text": "A",
+     "row": "A"
+    },
+    {
+     "href": "https://catalog.citruscollege.edu/course-outlines/#b4114317",
+     "text": "B",
+     "row": "B"
+    },
+    {
+     "href": "https://catalog.citruscollege.edu/course-outlines/#c4114317",
+     "text": "C",
+     "row": "C"
+    },
+    {
+     "href": "https://catalog.citruscollege.edu/course-outlines/#d4114317",
+     "text": "D",
+     "row": "D"
+    },
+    {
+     "href": "https://catalog.citruscollege.edu/course-outlines/#e4114317",
+     "text": "E",
+     "row": "E"
+    },
+    {
+     "href": "https://catalog.citruscollege.edu/course-outlines/#f4114317",
+     "text": "F",
+     "row": "F"
+    },
+    {
+     "href": "https://catalog.citruscollege.edu/course-outlines/#g4114317",
+     "text": "G",
+     "row": "G"
+    },
+    {
+     "href": "https://catalog.citruscollege.edu/course-outlines/#h4114317",
+     "text": "H",
+     "row": "H"
+    },
+    {
+     "href": "https://catalog.citruscollege.edu/course-outlines/#i4114317",
+     "text": "I",
+     "row": "I"
+    },
+    {
+     "href": "https://catalog.citruscollege.edu/course-outlines/#j4114317",
+     "text": "J",
+     "row": "J"
+    },
+    {
+     "href": "https://catalog.citruscollege.edu/course-outlines/#k4114317",
+     "text": "K",
+     "row": "K"
+    },
+    {
+     "href": "https://catalog.citruscollege.edu/course-outlines/#l4114317",
+     "text": "L",
+     "row": "L"
+    },
+    {
+     "href": "https://catalog.citruscollege.edu/course-outlines/#m4114317",
+     "text": "M",
+     "row": "M"
+    },
+    {
+     "href": "https://catalog.citruscollege.edu/course-outlines/#n4114317",
+     "text": "N",
+     "row": "N"
+    },
+    {
+     "href": "https://catalog.citruscollege.edu/course-outlines/#o4114317",
+     "text": "O",
+     "row": "O"
+    },
+    {
+     "href": "https://catalog.citruscollege.edu/course-outlines/#p4114317",
+     "text": "P",
+     "row": "P"
+    },
+    {
+     "href": "https://catalog.citruscollege.edu/course-outlines/#r4114317",
+     "text": "R",
+     "row": "R"
+    },
+    {
+     "href": "https://catalog.citruscollege.edu/course-outlines/#s4114317",
+     "text": "S",
+     "row": "S"
+    },
+    {
+     "href": "https://catalog.citruscollege.edu/course-outlines/#t4114317",
+     "text": "T",
+     "row": "T"
+    },
+    {
+     "href": "https://catalog.citruscollege.edu/course-outlines/#u4114317",
+     "text": "U",
+     "row": "U"
+    },
+    {
+     "href": "https://catalog.citruscollege.edu/course-outlines/#v4114317",
+     "text": "V",
+     "row": "V"
+    },
+    {
+     "href": "https://catalog.citruscollege.edu/course-outlines/#w4114317",
+     "text": "W",
+     "row": "W"
+    },
+    {
+     "href": "https://catalog.citruscollege.edu/course-outlines/ACCT-100/",
+     "text": "ACCT 100: Accounting",
+     "row": "ACCT 100: Accounting"
+    },
+    {
+     "href": "https://catalog.citruscollege.edu/course-outlines/ACCT-101/",
+     "text": "ACCT 101: Financial Accounting",
+     "row": "ACCT 101: Financial Accounting"
+    },
+    {
+     "href": "https://catalog.citruscollege.edu/course-outlines/ACCT-101H/",
+     "text": "ACCT 101H: Financial Accounting - Honors",
+     "row": "ACCT 101H: Financial Accounting - Honors"
+    },
+    {
+     "href": "https://catalog.citruscollege.edu/course-outlines/ACCT-102/",
+     "text": "ACCT 102: Managerial Accounting",
+     "row": "ACCT 102: Managerial Accounting"
+    },
+    {
+     "href": "https://catalog.citruscollege.edu/course-outlines/ACCT-102H/",
+     "text": "ACCT 102H: Managerial Accounting - Honors",
+     "row": "ACCT 102H: Managerial Accounting - Honors"
+    },
+    {
+     "href": "https://catalog.citruscollege.edu/course-outlines/ACCT-110/",
+     "text": "ACCT 110: Income Tax Accounting",
+     "row": "ACCT 110: Income Tax Accounting"
+    },
+    {
+     "href": "https://catalog.citruscollege.edu/course-outlines/ACCT-111/",
+     "text": "ACCT 111: Taxation of Business Entities",
+     "row": "ACCT 111: Taxation of Business Entities"
+    },
+    {
+     "href": "https://catalog.citruscollege.edu/course-outlines/ACCT-112/",
+     "text": "ACCT 112: Computerized Income Tax Preparation",
+     "row": "ACCT 112: Computerized Income Tax Preparation"
+    },
+    {
+     "href": "https://catalog.citruscollege.edu/course-outlines/ACCT-113/",
+     "text": "ACCT 113: Volunteer Income Tax Assistance I",
+     "row": "ACCT 113: Volunteer Income Tax Assistance I"
+    },
+    {
+     "href": "https://catalog.citruscollege.edu/course-outlines/ACCT-114/",
+     "text": "ACCT 114: Volunteer Income Tax Assistance II",
+     "row": "ACCT 114: Volunteer Income Tax Assistance II"
+    },
+    {
+     "href": "https://catalog.citruscollege.edu/course-outlines/ACCT-115/",
+     "text": "ACCT 115: QuickBooks",
+     "row": "ACCT 115: QuickBooks"
+    },
+    {
+     "href": "https://catalog.citruscollege.edu/course-outlines/ACCT-116/",
+     "text": "ACCT 116: Tax Practices and Procedures",
+     "row": "ACCT 116: Tax Practices and Procedures"
+    },
+    {
+     "href": "https://catalog.citruscollege.edu/course-outlines/ACCT-118/",
+     "text": "ACCT 118: Payroll Accounting",
+     "row": "ACCT 118: Payroll Accounting"
+    },
+    {
+     "href": "https://catalog.citruscollege.edu/course-outlines/ACCT-203/",
+     "text": "ACCT 203: Intermediate Accounting I",
+     "row": "ACCT 203: Intermediate Accounting I"
+    },
+    {
+     "href": "https://catalog.citruscollege.edu/course-outlines/ACCT-204/",
+     "text": "ACCT 204: Intermediate Accounting II",
+     "row": "ACCT 204: Intermediate Accounting II"
+    },
+    {
+     "href": "https://catalog.citruscollege.edu/course-outlines/ACCT-205/",
+     "text": "ACCT 205: Cost Accounting",
+     "row": "ACCT 205: Cost Accounting"
+    }
+   ]
+  },
+  "structure": {
+   "headers": [],
+   "tables": [],
+   "controls": [
+    {
+     "tag": "SPAN",
+     "text": "\u203a",
+     "cls": "crumbsep",
+     "href": null
+    },
+    {
+     "tag": "LI",
+     "text": "Send Page to Printer Print this page.",
+     "cls": "",
+     "href": null
+    },
+    {
+     "tag": "A",
+     "text": "Send Page to Printer",
+     "cls": "option-name",
+     "href": "https://catalog.citruscollege.edu/course-outlines/#"
+    },
+    {
+     "tag": "LI",
+     "text": "Download Page (PDF)The PDF will include all information uniq",
+     "cls": "",
+     "href": null
+    },
+    {
+     "tag": "A",
+     "text": "Download Page (PDF)",
+     "cls": "option-name",
+     "href": "https://catalog.citruscollege.edu/course-outlines/course-outlines.pdf"
+    }
+   ],
+   "inputs": [
+    {
+     "tag": "INPUT",
+     "type": "text",
+     "name": "search",
+     "id": "cat-search-term",
+     "placeholder": "Search Catalog",
+     "options": null
+    }
+   ],
+   "forms": [
+    {
+     "action": "https://catalog.citruscollege.edu/search/",
+     "method": "get",
+     "id": ""
+    }
+   ],
+   "scripts": [
+    "https://catalog.citruscollege.edu/js/jquery.js",
+    "https://catalog.citruscollege.edu/js/lfjs.js",
+    "https://catalog.citruscollege.edu/js/lfjs_any.js",
+    "https://catalog.citruscollege.edu/js/courseleaf.js?v=1786710151000",
+    "https://catalog.citruscollege.edu/js/multitables.js?v=1786710151000",
+    "https://catalog.citruscollege.edu/js/custom.js?v=1786710151000"
+   ]
+  },
+  "rows_after_scroll": 1407,
+  "calls_at_load": [],
+  "calls_after_scroll": [],
+  "body_head": "Skip to Content\nmy.citruscollege.edu\nCanvas\nWelcome Center\nApply\nContact\nCatalog A\u2013Z Index\n2026-2027 Catalog\nADMISSIONS\nACADEMICS\nCAMPUS LIFE\nABOUT US\nVISIT\nCourse Outlines of Record\nHome\n\u203a\nCourse Outlines of Record\nSearch catalog\nSubmit search\nWelcome to Citrus College\nToggle Welcome to Citrus College\nAdmission and Registration\nToggle Admission and Registration\nMatriculation\nToggle Matriculation\nAcademic Policies and Requirements\nToggle Academic Policies and Requirements\nStudent Services and Student Life\nCampus Facilities and Learning Resources\nCareer and Academic Pathways (CAPs)\nToggle Career and Academic Pathways (CAPs)\nDisciplines\nToggle Disciplines\nPrograms of Study\nToggle Programs of Study\nCourse Descriptions\nToggle Course Descriptions\nCourse Outlines of Record\nCollege Policies and Notices\nDefinitions\nCatalog A-\u200bZ Index\nAddendum\nPRINT OPTIONS\n(OPENS MODAL)\n\nThis page contains an alphabetical listing of all active courses. Click the course title to view the full Course Outline of Record (COR) for the course.\n\n\n\n#\nA\nB\nC\nD\nE\nF\nG\nH\nI\nJ\nK\nL\nM\nN\nO\nP\nQ\nR\nS\nT\nU\nV\nW\nX\nY\nZ\nA\nACCT 100: Accounting\nACCT 101: Financial Accounting\nACCT 101H: Financial Accounting - Honors\nACCT 102: Managerial Accounting\nACCT 102H: Managerial Accounting - Honors\nACCT 110: Income Tax Accounting\nACCT 111: Taxation of Business Entities\nACCT 112: Computerized Income Tax Preparation\nACCT 113: Volunteer Income Tax Assistance I\nACCT 114: Volunteer Income Tax Assistance II\nACCT 115: QuickBooks\nACCT 116: Tax Practices and Procedures\nACCT 118: Payroll Accounting\nACCT 203: Intermediate Accounting I\nACCT 204: Intermediate Accounting II\nACCT 205: Cost Accounting\nACCT 206: Auditing\nACCT 207: Fraud Examination\nACCT 208: Accounting Ethics\nAJ 101: Introduction to the Administration of Justice\nAJ 102: Concepts of Criminal Law\nAJ 103: Legal Aspects of Evidence\nAJ 105: Criminal Investigation\nAJ 108: Juvenile Procedures\nAJ 109: Criminal Court Process\nAJ 112: Community and the Justice System\nAJ 121: Death Investigation\nAJ 130: Introduction to Probation and Parole\nAJ 131: Introduction to Corrections\nAJ 135: Control and Supervision in Corrections\nAJ 136: Correctional Interviewing and Counseling\nAJ 137: Legal Aspects of Corrections\nAJ 150: Introduction to Forensics\nANTH 210: Introduction to Cultural Anthropology\nANTH 210H: Introduction to Cultural Anthropology - Honors\nANTH 212: Introduction to Physical Anthropology\nANTH 212L: Introduction to Physical Anthropology Lab\nANTH 216: Sex and Gender in Cross Cultural Perspectives\nANTH 216H: Sex and Gender in a Cross Cultural Perspective - Honors\nANTH 220: Introduction to Archaeology\nANTH 222: Introduction to Linguistic Anthropology\nANTH 224: Anthropology of Religion, Magic, and Witchcraft\nARCH 100: Introduction to Architecture and Environmental Design Foundations\nARCH 102: Visual Communication\nARCH 110: Introduction to Design Fundamentals and Communication\nARCH 111: Foundation Design\nARCH 200: Portfolio Preparation\nARCH 201: Architectural Design I\nARCH 202: Architectural Design II\nARCH 242: Building Construction\nARCH 250: History of Architecture: Prehistory to Mannerism\nARCH 251: History of Architecture: Baroque to the Present Day\nART 100: Art History - Fundamentals of Global Art History\nART 101: Art History - Ancient Art\nART 102: Art History - Western Medieval Art\nART 103: Art History - Renaissance and Baroque Art in Western Europe\nART 104: Art History - Modern and Contemporary Art\nART 105: Art History - Topics in Contemporary Art\nART 106: Art History - Ancient Latin American Art\nART 106H: Art History - Ancient Latin American Art - Honors\nART 108: History of Photography\nART 109: Survey of Arts of Africa, Oceania, and Indigenous North America\nART 110: Introduction to the Visual Arts\nART 111: Beginning Drawing\nART 112: Intermediate Drawing\nART 115: Figure Drawing I\nART 116: Figure Drawing II\nART 117: Figure Drawing III\nART 120: Two-Dimensional Design\nART 121: Three-Dimensional Design\nART 127: Display and Exhibition Design\nART 130: Begin"
+ }
+}

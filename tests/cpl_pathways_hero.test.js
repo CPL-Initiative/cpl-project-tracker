@@ -62,9 +62,11 @@ function load(opts) {
   b.click();
   check("Play photos starts it again", txt(b) === "Pause photos" && t.timers.filter((x) => x.on).length === 1);
 
-  t.seen[0]([{ isIntersecting: false }]);
+  // The head on screen is the newest render's: a failed table read re-renders the tab with the pilot file (#4391).
+  const io = t.seen[t.seen.length - 1];
+  io([{ isIntersecting: false }]);
   check("scrolled off screen, the cycle stops; back on, it runs", t.timers.every((x) => !x.on) &&
-    (t.seen[0]([{ isIntersecting: true }]), t.timers.filter((x) => x.on).length === 1));
+    (io([{ isIntersecting: true }]), t.timers.filter((x) => x.on).length === 1));
 
   DRIVE.chooseCollege(t.w, t.root, "Mt. San Antonio College");
   await settle();

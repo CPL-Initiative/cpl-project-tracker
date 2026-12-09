@@ -1,5 +1,5 @@
 {
- "run": "44475511939",
+ "run": "48058916026",
  "programs": [
   {
    "control_number": "43091",
@@ -7,7 +7,7 @@
    "award": "A.S. T Degree",
    "source_url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=71",
    "filed_source_url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=72",
-   "cost_usd": 0.10736,
+   "cost_usd": 0.10608,
    "usage": {
     "input_tokens": 10690,
     "cache_creation_input_tokens": 0,
@@ -19,7 +19,7 @@
     "iterations": [
      {
       "input_tokens": 10690,
-      "output_tokens": 3230,
+      "output_tokens": 3166,
       "cache_read_input_tokens": 0,
       "cache_creation_input_tokens": 0,
       "cache_creation": {
@@ -30,9 +30,9 @@
       "model": null
      }
     ],
-    "output_tokens": 3230,
+    "output_tokens": 3166,
     "output_tokens_details": {
-     "thinking_tokens": 1435
+     "thinking_tokens": 1255
     },
     "service_tier": "standard",
     "inference_geo": "global",

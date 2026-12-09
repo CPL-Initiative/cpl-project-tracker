@@ -68240,5 +68240,93 @@
     "classified_by": "curator (CER unclassified-triage)",
     "reviewed_at": "2026-12-05T16:40:47.292953+00:00",
     "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "BAKE 241 Credit By Exam": {
+    "unified_title": "Baking Skills and Principles",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-08",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-08T19:51:55.387707+00:00",
+    "reviewed_by": "cer-procedure-course-identity@bot"
+  },
+  "BIOL 40B: Human Anatomy & Physiology II": {
+    "unified_title": "Human Anatomy & Physiology Ii",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-08",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-08T19:51:55.387707+00:00",
+    "reviewed_by": "cer-procedure-course-identity@bot"
+  },
+  "Black and White Photography I": {
+    "unified_title": "Black and White Photography 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-08",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-08T19:51:55.387707+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Black and White Photography II": {
+    "unified_title": "Black and White Photography 2",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-08",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-08T19:51:55.387707+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Building Information Modeling (BIM)": {
+    "unified_title": "Building Information Modeling (BIM)",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-08",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-08T19:51:55.387707+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "Concrete Construction": {
+    "unified_title": "Concrete Construction",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-08",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-08T19:51:55.387707+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "DAN-120 Conditioning and Alignment": {
+    "unified_title": "Conditioning and Alignment",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-08",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-08T19:51:55.387707+00:00",
+    "reviewed_by": "cer-procedure-course-identity@bot"
+  },
+  "ESOL 570 Accelerated Academic English for Nonnative Speakers III (Non-credit version for ESOL 70)": {
+    "unified_title": "Accelerated Academic English for Nonnative Speakers III",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-08",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-08T19:51:55.387707+00:00",
+    "reviewed_by": "cer-procedure-course-identity@bot"
+  },
+  "Foundations of Photography": {
+    "unified_title": "Foundations of Photography",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-08",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-08T19:51:55.387707+00:00",
+    "reviewed_by": "cer-procedure-brand-family@bot"
+  },
+  "Introduction to Digital Photography": {
+    "unified_title": "Introduction to Digital Photography",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-08",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-08T19:51:55.387707+00:00",
+    "reviewed_by": "cer-procedure-brand-family@bot"
+  },
+  "Project Management for Construction": {
+    "unified_title": "Project Management for Construction",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-08",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-08T19:51:55.387707+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
   }
 }

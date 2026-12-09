@@ -730,6 +730,8 @@ window.COBI_ADMIN_SURFACE = {
         "cpl_library_pictures"
       ],
       "rpcs": [
+        "cpl_library_replace_version",
+        "cpl_library_restore_version",
         "cpl_library_set_public"
       ],
       "measured": true

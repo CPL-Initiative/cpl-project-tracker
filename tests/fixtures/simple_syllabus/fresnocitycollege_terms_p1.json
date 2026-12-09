@@ -1,0 +1,22 @@
+{
+ "pagination": {
+  "total": 52,
+  "returned": 2,
+  "page": 1,
+  "page_size": 50
+ },
+ "items": [
+  {
+   "entity_id": "34fce68d-bc30-478f-a6cf-e4904320eece",
+   "name": "2026SU",
+   "start_date": "2026-05-26",
+   "end_date": "2026-07-31"
+  },
+  {
+   "entity_id": "876ab562-8307-4490-9473-482ab785255f",
+   "name": "2027SP",
+   "start_date": "2027-01-11",
+   "end_date": "2027-05-21"
+  }
+ ]
+}

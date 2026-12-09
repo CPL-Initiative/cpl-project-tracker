@@ -2,21 +2,25 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 326,
-  "frees": 47170,
+  "rows": 331,
+  "frees": 46222,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 4,
-   "courses": 47170,
-   "credentials": 1107,
-   "other": 2732,
-   "programs": 2094
+   "courses": 46222,
+   "credentials": 1061,
+   "other": 4454,
+   "programs": 2155
   },
   "kinds": {
    "cr_map_cr_id": {
     "rows": 1,
     "frees": 31055
+   },
+   "reader_fix": {
+    "rows": 3,
+    "frees": 1743
    },
    "outline_source": {
     "rows": 46,
@@ -24,15 +28,19 @@
    },
    "outline_reread": {
     "rows": 37,
-    "frees": 6788
+    "frees": 6016
    },
    "programs_source_stale": {
     "rows": 1,
     "frees": 1290
    },
+   "courses_apply_deferred": {
+    "rows": 1,
+    "frees": 853
+   },
    "outline_verdict": {
-    "rows": 3,
-    "frees": 2151
+    "rows": 2,
+    "frees": 1122
    },
    "credentials_review": {
     "rows": 8,
@@ -59,8 +67,8 @@
     "frees": 235
    },
    "count_fix": {
-    "rows": 2,
-    "frees": 241
+    "rows": 4,
+    "frees": 244
    },
    "programs_no_current_catalog": {
     "rows": 1,
@@ -94,6 +102,10 @@
     "rows": 1,
     "frees": 71
    },
+   "programs_unlanded_branch": {
+    "rows": 4,
+    "frees": 63
+   },
    "pile_mint_course_moves": {
     "rows": 1,
     "frees": 50
@@ -123,12 +135,8 @@
     "frees": 29
    },
    "exhibit_no_signal": {
-    "rows": 81,
-    "frees": 349
-   },
-   "reader_fix": {
-    "rows": 3,
-    "frees": 38
+    "rows": 79,
+    "frees": 303
    },
    "source_field": {
     "rows": 1,
@@ -163,8 +171,8 @@
     "frees": 15
    },
    "subject_code_remint": {
-    "rows": 2,
-    "frees": 13
+    "rows": 1,
+    "frees": 12
    },
    "programs_item1_weak_heading": {
     "rows": 1,
@@ -178,6 +186,10 @@
     "rows": 2,
     "frees": 12
    },
+   "outline_by_hand": {
+    "rows": 28,
+    "frees": 50
+   },
    "programs_item1_places_none": {
     "rows": 2,
     "frees": 10
@@ -186,9 +198,9 @@
     "rows": 1,
     "frees": 6
    },
-   "outline_by_hand": {
-    "rows": 31,
-    "frees": 50
+   "programs_tool_gap": {
+    "rows": 5,
+    "frees": 17
    },
    "exhibit_no_articulated_course": {
     "rows": 1,
@@ -202,20 +214,12 @@
     "rows": 2,
     "frees": 7
    },
-   "programs_tool_gap": {
-    "rows": 1,
-    "frees": 5
-   },
    "noncredit_program_not_in_coci": {
     "rows": 1,
     "frees": 4
    },
    "programs_item1_empty_blocks": {
     "rows": 1,
-    "frees": 4
-   },
-   "programs_unlanded_branch": {
-    "rows": 2,
     "frees": 4
    },
    "programs_rule_a_recall": {
@@ -235,8 +239,8 @@
     "frees": 2
    },
    "programs_wrong_section": {
-    "rows": 1,
-    "frees": 2
+    "rows": 4,
+    "frees": 7
    },
    "subject_reader_miss": {
     "rows": 1,
@@ -325,6 +329,33 @@
    "pillar": "Collect",
    "rank": null,
    "what_is_unreachable": "A MAP CR ID for each credit recommendation; the view has no ID column"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-deanza-rekey-rollback-where",
+   "key": "hunt-courses-deanza-rekey-rollback-where",
+   "kind": "reader_fix",
+   "college": "De Anza College",
+   "source": "kb/migrations/2026-12-08_s781n_deanza_course_code_rekey_rollback.sql, lines 860 to 872 (the second reader on #4372)",
+   "reason": "The rollback matches on read, source system and new code alone. Today De Anza holds one read, so it reaches the 1,705 moved rows and no other. A later load at the same codes under read 46312672023, or a person's edit of confidence or flags, would be reverted too. The fix adds: 'campus_prefix_dropped' = any(flags) or confidence = 95.",
+   "examples": [
+    "ACCT 1A",
+    "ACCT 52",
+    "F/TV 44A"
+   ],
+   "found_on": "2026-12-08",
+   "owner": "COBI (Courses)",
+   "recheck_on": "2026-12-10",
+   "frees": {
+    "n": 1705,
+    "what": "rows the rollback reaches"
+   },
+   "actions": [
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "Sky, the S782n night run (2026-12-08)",
+   "leaves_when": "the rollback file carries the extra test, or the runner's backup table is named the only undo"
   },
   {
    "kind": "outline_source",
@@ -469,33 +500,6 @@
     "No source"
    ],
    "key": "outline_source|Santa Monica College"
-  },
-  {
-   "kind": "outline_reread",
-   "college": "Cerritos College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "no SLO is on an Active-program course yet (a load receipt names it), and the census found no course outline system",
-   "found_on": "2026-12-06",
-   "frees": {
-    "n": 1345,
-    "what": "courses"
-   },
-   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
-   "pillar": "Collect",
-   "examples": [
-    "A&P 120",
-    "A&P 150",
-    "A&P 151"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_reread|Cerritos College"
   },
   {
    "area": "programs",
@@ -750,42 +754,6 @@
    "key": "outline_source|San Joaquin Delta College"
   },
   {
-   "kind": "outline_verdict",
-   "college": "Citrus College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "its CourseLeaf outlines (catalog.citruscollege.edu/course-outlines/{CODE}/) print Course Objectives and no SLOs. The reader fix (host_objectives_end) holds: trial 47862432988 files 9 of 9 counted pages right (ACCT 100: 21 objectives, as printed). Still held on two things the conductor rules on: only 9 pages answered (ARTH C1100, ECON 1001 and POLS C1000 answered 404, common course numbers the catalog does not address), below the gate's 12-page floor; and the recall gate and this script's trial verdict count SLO pages only, so an objectives-only host cannot pass them as written. Recheck 2026-12-08 (S778, 2026-12-07)",
-   "found_on": "2026-12-07",
-   "frees": {
-    "n": 1029,
-    "what": "courses"
-   },
-   "from": "kb/course_outcomes/queue.json",
-   "recheck_on": "2026-12-12",
-   "owner": "COBI (the nightly SLO read)",
-   "pillar": "Collect",
-   "examples": [
-    "ACCT 100",
-    "ACCT 101",
-    "ACCT 101H"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_verdict|Citrus College",
-   "also": [
-    {
-     "key": "hunt-courses-citrus-common-number-404s",
-     "source": "Trial 47862432988; kb/course_outcomes/citrus_recall.json",
-     "reason": "Three Citrus outline pages answer 404: the catalog does not address these common course numbers at course-outlines/{CODE}/. It leaves when the address the catalog uses for a common-numbered course is found and the three read, or each carries a recorded reason.",
-     "owner": "COBI (Courses)",
-     "recheck_on": "2026-12-12"
-    }
-   ]
-  },
-  {
    "kind": "outline_source",
    "college": "El Camino College",
    "source": "Course outlines (SLOs and objectives)",
@@ -1000,6 +968,36 @@
     "No source"
    ],
    "key": "outline_source|Moorpark College"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-deanza-code-rekey-apply",
+   "key": "hunt-courses-deanza-code-rekey-apply",
+   "kind": "courses_apply_deferred",
+   "college": "De Anza College",
+   "source": "kb/migrations/2026-12-08_s781n_deanza_course_code_rekey.sql (#4357), over public.course_outcomes rows of read 46312672023",
+   "reason": "The guarded move of 1,705 live De Anza course_outcomes rows at 853 courses from eLumen's printed code to the records' code is filed and not applied: #4357 leaves kb/migrations/.apply untouched. Gate order: #4355 (the matcher that drops the campus letter) merged; #4349's Cerritos Library record apply finished; then .apply points at this file on its own branch, one apply at a time, and supabase-migrate.yml runs it from main after that PR merges.",
+   "examples": [
+    "ACCT D001A becomes ACCT 1A (Financial Accounting I)",
+    "ACCT D052. becomes ACCT 52 (Advanced Accounting)",
+    "ACCT D064. becomes ACCT 64 (Payroll and Business Tax Accounting)"
+   ],
+   "found_on": "2026-12-08",
+   "owner": "The CPL queue",
+   "recheck_on": "2026-12-09",
+   "frees": {
+    "n": 853,
+    "what": "courses whose filed outlines join their Active-program course"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "Sky, the S781n night run (2026-12-08, the 09:12Z firing); filed by the 11:12Z firing on COBIx's review of #4357",
+   "leaves_when": "the file's read-back shows 1,705 rows moved and 0 planned rows left at a printed code, and python3 scripts/next_slo_colleges.py --college de_anza gives the new count"
   },
   {
    "kind": "outline_source",
@@ -1392,6 +1390,33 @@
     "No source"
    ],
    "key": "outline_source|Hartnell College"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Cerritos College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+   "found_on": "2026-12-06",
+   "frees": {
+    "n": 573,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-12-13",
+   "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
+   "examples": [
+    "A&P 120",
+    "A&P 150",
+    "A&P 151"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Cerritos College"
   },
   {
    "kind": "outline_source",
@@ -2961,6 +2986,33 @@
    "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766"
   },
   {
+   "area": "programs",
+   "id": "hunt-programs-s782n-unlanded",
+   "key": "hunt-programs-s782n-unlanded",
+   "kind": "programs_unlanded_branch",
+   "college": "Statewide",
+   "source": "Branches of the S782n night run, 2026-12-08",
+   "reason": "What the 13:12Z firing left in flight. (1) Mt. San Jacinto: the free capture 48069076381 (claude/s782n-lookup-mtsanjacinto) found no page by title and award for its 22 programs with no closed list (self-test 98 of 104, none false), and listed 31 filed programs whose page now covers more of the state's list; the paid read of those 31 runs on claude/s782n-reread-mtsanjacinto (sources_from=48069076381). Next: a live read of checked rows, keep-better, the pin tests named on hunt-programs-keep-better-replaces-pinned-record, a PR, then step=reread. (2) San Diego Mesa: free capture 48069080642 on claude/s782n-lookup-sdmesa, 18 programs to look up; read its capture_preview.json. (3) Receipts owed a PR: the reread steps on claude/s782n-rereadload-latradetech (02892, 21839) and claude/s782n-rereadload-gavilan (12002). (4) Fullerton's eight new records (#4363): after its merge, step=load only= the eight from a branch cut from main, 8 max.",
+   "examples": [
+    "Mt. San Jacinto 04388 Business Administration, coverage 0.818 filed, 1.0 now",
+    "San Diego Mesa, 18 programs with no closed list",
+    "Fullerton 41372 Autonomous Systems Technician"
+   ],
+   "found_on": "2026-12-08",
+   "owner": "The CPL queue",
+   "recheck_on": "2026-12-09",
+   "frees": {
+    "n": 58,
+    "what": "programs read or captured and not yet live (31, 18, 1 and 8)"
+   },
+   "actions": [
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "Sky, the S782n night run (2026-12-08)",
+   "leaves_when": "each of the four is live with its receipt on main, or carries its own row"
+  },
+  {
    "kind": "outline_reread",
    "college": "San Diego Miramar College",
    "source": "Course outlines (SLOs and objectives)",
@@ -3175,7 +3227,8 @@
     "Write the 50 CRS course moves as an INSERT-only migration with its receipt and rollback, read the list's course numbers from the state list",
     "After it applies: a pile-mint dry run, then its apply under the playbook"
    ],
-   "from": "S777, COBIx's blocker on #4300 (head 898a84aa)"
+   "from": "S777, COBIx's blocker on #4300 (head 898a84aa)",
+   "recheck_note": "S785, 2026-12-09: A2 is complete and the daily build dropped WEXP M10HY from the inactive cards, so A3 is next. Its 50-course list (wexp_cleanup.csv, A3_no_today_mid rows) is not in this repo, GitHub or cpl_memory. A rebuild from the state list (no M-ID, coop status C or a work-experience title) does not match the ruling's counts (El Camino 26 against 24, Grossmont 42 against 2), so no course move is written from it. Waits on the list being committed under kb/reference/ by the Subjects bot, the one owner of that step (it holds the list); Sky then writes the course moves."
   },
   {
    "area": "programs",
@@ -3757,38 +3810,6 @@
    ]
   },
   {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-international-association-of-bridge-structural-ornamental-an",
-   "kind": "exhibit_no_signal",
-   "college": "Statewide",
-   "source": "International Association of Bridge, Structural, Ornamental and Reinforcing Iron Workers",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). No MAP exhibit is on file, so the hunt is the issuer's public credential or program page.",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "Iron Workers Apprenticeship — Work Experience",
-    "Ironworker Apprenticeship — Reinforcing, Period 1 (MAPICA-RA4P-1-001)",
-    "Ironworker Apprenticeship — Reinforcing, Period 2 (MAPICA-RA4P1-1-001)"
-   ],
-   "frees": {
-    "n": 26,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-issuer-international-association-of-bridge-structural-ornamental-an",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 2,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "note": "credentials: Iron Workers Apprenticeship — Work Experience; Ironworker Apprenticeship — Reinforcing, Period 1; Ironworker Apprenticeship — Reinforcing, Period 2; Ironworker Apprenticeship — Reinforcing, Period 3; Ironworker Apprenticeship — Reinforcing, Period 4; Ironworker Apprenticeship — Reinforcing, Period 5; Ironworker Apprenticeship — Reinforcing, Period 6; Ironworker Apprenticeship — Reinforcing, Period 7; Ironworker Apprenticeship — Reinforcing, Period 8; Ironworker Apprenticeship — Structural, Period 1; Ironworker Apprenticeship — Structural, Period 2; Ironworker Apprenticeship — Structural, Period 3; Ironworker Apprenticeship — Structural, Period 4; Ironworker Apprenticeship — Structural, Period 5; Ironworker Apprenticeship — Structural, Period 6; Ironworker Apprenticeship — Structural, Period 7; Ironworker Apprenticeship — Structural, Period 8; Ironworker Apprenticeship — Welding 1; Ironworker Architectural 2; Ironworker Architectural 3; Ironworker Structural Precast Concrete; Ironworker Structural Steel 1; Ironworker Structural Steel 2; Ironworker Structural, Architectural and Ornamental 1; Ironworker Welding 3; Metal Building Erection 1 / Foreman Training"
-  },
-  {
    "kind": "outline_read_fault",
    "college": "Coastline Community College",
    "source": "Course outlines, read run 43984094171",
@@ -3990,38 +4011,6 @@
   },
   {
    "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-united-association-ua-local-342",
-   "kind": "exhibit_no_signal",
-   "college": "Statewide",
-   "source": "United Association (UA) Local 342",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). No MAP exhibit is on file, so the hunt is the issuer's public credential or program page.",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "UA Local 342 Plumbers and Pipefitters Apprenticeship Work Experience",
-    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 100",
-    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 101"
-   ],
-   "frees": {
-    "n": 20,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-issuer-united-association-ua-local-342",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 4,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "note": "credentials: UA Local 342 Plumbers and Pipefitters Apprenticeship Work Experience; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 100; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 101; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 110; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 111; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 120; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 121; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 130; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 131; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 140; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 141; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 100; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 101; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 110; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 111; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 120; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 121; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 130; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 131; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 140"
-  },
-  {
-   "area": "exhibits",
    "id": "hunt-exhibits-subject-held-dec4-filing",
    "key": "exhibit_subject_held_dec4_filing|hunt-exhibits-subject-held-dec4-filing",
    "kind": "exhibit_subject_held_dec4_filing",
@@ -4207,7 +4196,7 @@
    "kind": "programs_item1_page_not_found",
    "college": "Los Angeles Trade Technical College",
    "source": "Sam's item 1 sort (kb/reference/programs/item1_sort_20261202.csv, bucket c, code R: LACCD blocks) against the harvest's committed capture",
-   "reason": "15 Active programs with no page found. The sort's own reader was stopped at this host (LACCD blocks); the harvest's capture of 2026-11-19 read the 376-page PDF catalog, so the catalog is on file: 15 with a closed list no page bound.",
+   "reason": "15 Active programs with no page found. The sort's own reader was stopped at this host (LACCD blocks); the harvest's capture of 2026-12-02 read the 376-page PDF catalog, so the catalog is on file: 15 with a closed list no page bound.",
    "examples": [
     "08493 Visual Communications",
     "08469 Small Business Entrepreneurship",
@@ -4620,7 +4609,7 @@
    "kind": "programs_item1_page_not_found",
    "college": "Los Angeles Mission College",
    "source": "Sam's item 1 sort (kb/reference/programs/item1_sort_20261202.csv, bucket c, code R: LACCD blocks) against the harvest's committed capture",
-   "reason": "11 Active programs with no page found. The sort's own reader was stopped at this host (LACCD blocks); the harvest's capture of 2026-11-19 read the 238-page PDF catalog, so the catalog is on file: 11 with a closed list no page bound.",
+   "reason": "11 Active programs with no page found. The sort's own reader was stopped at this host (LACCD blocks); the harvest's capture of 2026-12-02 read the 238-page PDF catalog, so the catalog is on file: 11 with a closed list no page bound.",
    "examples": [
     "18463 General Studies: Arts and Humanities",
     "43930 ESL Pathway to Health Occupations Careers",
@@ -5167,6 +5156,33 @@
    "note": "credentials: 3D Digital Modeling; Computer-Aided Drafting 2; Concept Art and Design for Entertainment Media; Game Design; History of Games; Introduction to Engineering and Architectural Design; Revit 1-Architectural Drafting; Robotics for Manufacturing"
   },
   {
+   "kind": "outline_by_hand",
+   "college": "Allan Hancock College",
+   "source": "The course outline of record for LE 428, WFT 307, BUS 363, LE 427, FTEC 306 and 2 more",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (BSOT M1226, BUSI M1251, CRIM M1097)",
+   "found_on": "2026-12-09",
+   "frees": {
+    "n": 7,
+    "what": "courses"
+   },
+   "examples": [
+    "LE 428 (CRIM M1101)",
+    "WFT 307 (FIRE M1020)",
+    "BUS 363 (BUSI M1251)"
+   ],
+   "from": "kb/status/outline_hunt.json",
+   "recheck_on": "2026-12-16",
+   "owner": "Sam's lightning round",
+   "pillar": "Collect",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_by_hand|Allan Hancock College"
+  },
+  {
    "area": "exhibits",
    "id": "hunt-exhibits-nosig-ccc-cabrillo-college",
    "kind": "exhibit_no_signal",
@@ -5261,6 +5277,33 @@
    "rank": 18,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
    "note": "credentials: Advanced CAD Modeling and Applications; Introduction to Engineering Design and Graphics; Principles of Engineering; Public Health Career Experience Internship; Resume Review (Work Experience); Transportation Management"
+  },
+  {
+   "kind": "outline_by_hand",
+   "college": "City College of San Francisco",
+   "source": "The course outline of record for FASH 48, F SC 34B, F SC 125, DMI 151, DMI 152 and 1 more",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (CNST M1049, FASH M1079, FIRE M1044)",
+   "found_on": "2026-12-09",
+   "frees": {
+    "n": 6,
+    "what": "courses"
+   },
+   "examples": [
+    "FASH 48 (FASH M1079)",
+    "F SC 34B (FIRE M1044)",
+    "F SC 125 (FIRE M1436)"
+   ],
+   "from": "kb/status/outline_hunt.json",
+   "recheck_on": "2026-12-16",
+   "owner": "Sam's lightning round",
+   "pillar": "Collect",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_by_hand|City College of San Francisco"
   },
   {
    "area": "programs",
@@ -5411,31 +5454,30 @@
    "note": "suggested owner in the Programs check: Sky fix 4f (routed, not landed)"
   },
   {
-   "kind": "outline_by_hand",
-   "college": "Allan Hancock College",
-   "source": "The course outline of record for LE 351, WFT 307, BUS 363, LE 427, FTEC 306",
-   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (BUSI M1251, CRIM M1097, CRIM M1234)",
-   "found_on": "2026-12-07",
-   "frees": {
-    "n": 5,
-    "what": "courses"
-   },
+   "area": "programs",
+   "id": "hunt-queue-cobix-merge-no-sweep-on-scheduled-green",
+   "key": "hunt-queue-cobix-merge-no-sweep-on-scheduled-green",
+   "kind": "programs_tool_gap",
+   "college": "Statewide",
+   "source": ".github/workflows/cobix-merge.yml",
+   "reason": "A scheduled JS tests run that turns main green starts no merge sweep, so cleared PRs wait for the next comment or the backstop cron.",
    "examples": [
-    "LE 351 (CRIM M1234)",
-    "WFT 307 (FIRE M1020)",
-    "BUS 363 (BUSI M1251)"
+    "six cleared PRs waited 05:52Z to 07:14Z on 2026-12-08"
    ],
-   "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
-   "owner": "Sam's lightning round",
-   "pillar": "Collect",
+   "found_on": "2026-12-08",
+   "owner": "COBI",
+   "recheck_on": "2026-12-10",
+   "frees": {
+    "n": 6,
+    "what": "cleared PRs that waited"
+   },
    "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_by_hand|Allan Hancock College"
+   "pillar": "Build",
+   "from": "Sky, the S782n night run (2026-12-08)",
+   "leaves_when": "the merge workflow sweeps when a JS tests run on main succeeds, with a test",
+   "examples_note": "one item"
   },
   {
    "area": "exhibits",
@@ -5494,33 +5536,6 @@
    ],
    "pillar": "Build",
    "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
-  },
-  {
-   "kind": "outline_by_hand",
-   "college": "City College of San Francisco",
-   "source": "The course outline of record for FASH 48, F SC 34B, F SC 125, DMI 151, DMI 152",
-   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (FASH M1079, FIRE M1044, FIRE M1436)",
-   "found_on": "2026-12-07",
-   "frees": {
-    "n": 5,
-    "what": "courses"
-   },
-   "examples": [
-    "FASH 48 (FASH M1079)",
-    "F SC 34B (FIRE M1044)",
-    "F SC 125 (FIRE M1436)"
-   ],
-   "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
-   "owner": "Sam's lightning round",
-   "pillar": "Collect",
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_by_hand|City College of San Francisco"
   },
   {
    "area": "skyview",
@@ -5768,7 +5783,7 @@
    "college": "Cabrillo College",
    "source": "The course outline of record for CJ 108, FT 165, FT 9, FT 166",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (CRIM M1036, FIRE M1036, FIRE M1051)",
-   "found_on": "2026-12-07",
+   "found_on": "2026-12-09",
    "frees": {
     "n": 4,
     "what": "courses"
@@ -5779,7 +5794,7 @@
     "FT 9 (FIRE M1342)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
+   "recheck_on": "2026-12-16",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -6191,7 +6206,7 @@
    "kind": "programs_unlanded_branch",
    "college": "Statewide",
    "source": "Branches of the S763n night run",
-   "reason": "Five colleges still hold a free capture (six when this row was written) of 2026-12-02 that listed programs to reread and was never sent; each is one commit on its branch (claude/s763n-wave-<college>) holding capture_preview.json alone. By capture run: Clovis 46824474424 (21 listed), Cuyamaca 46824500423 (4), Los Angeles Mission 46824477979 (3), Los Angeles Trade-Technical 46824481940 (8), Santa Rosa 46824488742 (8), Shasta 46824470938 (18): 62 programs, each with a filed record, so these are rereads (work order 3) and keep-better runs before any replaces a row. Golden West is read: the 12:12Z firing of 2026-12-06 filed its preview on claude/s776n-reread-goldenwest, read the 26 from the staged pages (run 47648641736, $2.13) and kept 25 by keep-better (#4254; 19380 is on hunt-programs-goldenwest-19380-live-run-differs); #4254 merged and step=reread run 47651147562 replaced the 25 rows (live read 12:47Z). Santa Monica is done (both filed records kept). The route that worked, a college a night: copy capture_preview.json from the wave branch (the contents API reads it in seconds; a git fetch of the old branch takes minutes) onto a branch cut from main, dispatch step=read with sources_from=<the capture run> and only=<the listed keys whose coverage is no lower than was_coverage>, then keep-better with a live read of checked rows and live runs, then a PR, then step=reread. Clovis 33431 reads worse in the new window (0.773 against 0.909 filed): leave it out of only=. Update, the 06:12Z firing of 2026-12-07: Clovis is read. Its preview was filed on claude/s776n-reread-clovis and read 47762680634 read 20 of its 21 from the staged pages ($1.57; 33431 left out). The extraction's guard kept 3 filed records; keep-better restored 33467 (the reread's heading names the transfer degree); six tied rereads were left on the filed record by hand because it carries a pin, a named gap, course_renumbers or a plan's work (33432, 33433, 33486, 33493, 37227, 39539; hunt-programs-keep-better-tie-drops-later-work); 10 are kept. One new passing program, 37949 Accounting A.S. PR #4283; after its merge, step=reread with force=47762680634 from a branch cut from main replaces 10 rows. Remaining: Cuyamaca 4, Los Angeles Mission 3, Los Angeles Trade-Technical 8, Santa Rosa 8, Shasta 18 (41 programs). Before a wave PR's first push, restore main's file for any kept reread whose filed record carries later work, run every tests/program_*test.py that names the college, and rebuild kb/status/program_ladders and kb/status/program_certs for it. Update, the 08:12Z firing of 2026-12-07: Clovis is live. #4283 merged (6e8c88c0) and step=reread run 47791821625 (force=47762680634, from claude/s776n-rereadload-clovis, cut from main) posted 10 and replaced 10, inserted none; the live read after shows the 10 rows at run 47762680634, 0 of the college's 109 checked, the table still at 19,381. Five colleges and 41 programs remain, a college a night: Shasta 18, Los Angeles Trade-Technical 8, Santa Rosa 8, Cuyamaca 4, Los Angeles Mission 3. Update, the 07:12Z firing of 2026-12-08 (S781n): Shasta is read. Its preview was filed on claude/s781n-reread-shasta and read 48010838482 read all 18 from the staged pages ($1.96). The extraction's guard kept 2 filed records (09506, 18095). Six rereads are kept, each a tie with the filed record and the current catalog text (13196, 31846, 33929, 35244, 38138, 41811). Six tied rereads were left on the filed record by hand because it carries score.gaps (18080, 18143, 18144, 18626, 18655, 18659; hunt-programs-keep-better-tie-drops-later-work). Three more stay on the filed record because the S727 and S739 plans' tests pin their pages: 18625 and 32493, which the reread turns to passing, and 33268, a tie (hunt-programs-shasta-reread-gains-pinned-s781n). 18153 came back not found again and stays in held_for_person. After the PR merges, step=reread with force=48010838482 from a branch cut from main replaces 6 rows. Four colleges and 23 programs remain, a college a night: Los Angeles Trade-Technical 8, Santa Rosa 8, Cuyamaca 4, Los Angeles Mission 3.",
+   "reason": "Five colleges still hold a free capture (six when this row was written) of 2026-12-02 that listed programs to reread and was never sent; each is one commit on its branch (claude/s763n-wave-<college>) holding capture_preview.json alone. By capture run: Clovis 46824474424 (21 listed), Cuyamaca 46824500423 (4), Los Angeles Mission 46824477979 (3), Los Angeles Trade-Technical 46824481940 (8), Santa Rosa 46824488742 (8), Shasta 46824470938 (18): 62 programs, each with a filed record, so these are rereads (work order 3) and keep-better runs before any replaces a row. Golden West is read: the 12:12Z firing of 2026-12-06 filed its preview on claude/s776n-reread-goldenwest, read the 26 from the staged pages (run 47648641736, $2.13) and kept 25 by keep-better (#4254; 19380 is on hunt-programs-goldenwest-19380-live-run-differs); #4254 merged and step=reread run 47651147562 replaced the 25 rows (live read 12:47Z). Santa Monica is done (both filed records kept). The route that worked, a college a night: copy capture_preview.json from the wave branch (the contents API reads it in seconds; a git fetch of the old branch takes minutes) onto a branch cut from main, dispatch step=read with sources_from=<the capture run> and only=<the listed keys whose coverage is no lower than was_coverage>, then keep-better with a live read of checked rows and live runs, then a PR, then step=reread. Clovis 33431 reads worse in the new window (0.773 against 0.909 filed): leave it out of only=. Update, the 06:12Z firing of 2026-12-07: Clovis is read. Its preview was filed on claude/s776n-reread-clovis and read 47762680634 read 20 of its 21 from the staged pages ($1.57; 33431 left out). The extraction's guard kept 3 filed records; keep-better restored 33467 (the reread's heading names the transfer degree); six tied rereads were left on the filed record by hand because it carries a pin, a named gap, course_renumbers or a plan's work (33432, 33433, 33486, 33493, 37227, 39539; hunt-programs-keep-better-tie-drops-later-work); 10 are kept. One new passing program, 37949 Accounting A.S. PR #4283; after its merge, step=reread with force=47762680634 from a branch cut from main replaces 10 rows. Remaining: Cuyamaca 4, Los Angeles Mission 3, Los Angeles Trade-Technical 8, Santa Rosa 8, Shasta 18 (41 programs). Before a wave PR's first push, restore main's file for any kept reread whose filed record carries later work, run every tests/program_*test.py that names the college, and rebuild kb/status/program_ladders and kb/status/program_certs for it. Update, the 08:12Z firing of 2026-12-07: Clovis is live. #4283 merged (6e8c88c0) and step=reread run 47791821625 (force=47762680634, from claude/s776n-rereadload-clovis, cut from main) posted 10 and replaced 10, inserted none; the live read after shows the 10 rows at run 47762680634, 0 of the college's 109 checked, the table still at 19,381. Five colleges and 41 programs remain, a college a night: Shasta 18, Los Angeles Trade-Technical 8, Santa Rosa 8, Cuyamaca 4, Los Angeles Mission 3. Update, the 07:12Z firing of 2026-12-08 (S781n): Shasta is read. Its preview was filed on claude/s781n-reread-shasta and read 48010838482 read all 18 from the staged pages ($1.96). The extraction's guard kept 2 filed records (09506, 18095). Six rereads are kept, each a tie with the filed record and the current catalog text (13196, 31846, 33929, 35244, 38138, 41811). Six tied rereads were left on the filed record by hand because it carries score.gaps (18080, 18143, 18144, 18626, 18655, 18659; hunt-programs-keep-better-tie-drops-later-work). Three more stay on the filed record because the S727 and S739 plans' tests pin their pages: 18625 and 32493, which the reread turns to passing, and 33268, a tie (hunt-programs-shasta-reread-gains-pinned-s781n). 18153 came back not found again and stays in held_for_person. After the PR merges, step=reread with force=48010838482 from a branch cut from main replaces 6 rows. Four colleges and 23 programs remain, a college a night: Los Angeles Trade-Technical 8, Santa Rosa 8, Cuyamaca 4, Los Angeles Mission 3. Update, the firings of 2026-12-08 (S782n): Shasta's six kept rereads are live (run 48048614369, #4359). Cuyamaca (4 listed), Los Angeles Mission (3) and Los Angeles Trade-Technical (8) are read; keep-better and COBIx's review kept 1, 1 and 2, and the reread steps ran (Cuyamaca 32363 and Los Angeles Mission 08372 live; Los Angeles Trade-Technical 02892 and 21839 dispatched, run 48076682809). Santa Rosa's 8 are the only programs left: wave s781n read them as ties and sent none.",
    "examples": [
     "Clovis 33431 Life Science A.S.: the new page window covers 77% of its list, the filed one 91%",
     "Golden West, read 2026-12-06: 31116 History A.A.-T 0.938 against 0.688 filed; 25 of 26 kept",
@@ -6216,48 +6231,21 @@
   },
   {
    "kind": "outline_by_hand",
-   "college": "De Anza College",
-   "source": "The course outline of record for ACCT 67, HTEC 082A, CIS 5",
-   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (BUSI M1343, HTEC M1050, ITIS M1065)",
-   "found_on": "2026-12-07",
-   "frees": {
-    "n": 3,
-    "what": "courses"
-   },
-   "examples": [
-    "ACCT 67 (BUSI M1343)",
-    "HTEC 082A (HTEC M1050)",
-    "CIS 5 (ITIS M1065)"
-   ],
-   "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
-   "owner": "Sam's lightning round",
-   "pillar": "Collect",
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_by_hand|De Anza College"
-  },
-  {
-   "kind": "outline_by_hand",
    "college": "Gavilan College",
-   "source": "The course outline of record for AJ 229A, JFT 206, JFT 230",
-   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (CRIM M1007, FIRE M1179, FIRE M1253)",
-   "found_on": "2026-12-07",
+   "source": "The course outline of record for JFT 206, JFT 230, JLE 140",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (CRIM M1310, FIRE M1179, FIRE M1253)",
+   "found_on": "2026-12-09",
    "frees": {
     "n": 3,
     "what": "courses"
    },
    "examples": [
-    "AJ 229A (CRIM M1007)",
     "JFT 206 (FIRE M1253)",
-    "JFT 230 (FIRE M1179)"
+    "JFT 230 (FIRE M1179)",
+    "JLE 140 (CRIM M1310)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
+   "recheck_on": "2026-12-16",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -6509,6 +6497,33 @@
    "from": "S775 (SkyQuokka), COBIx's blocker 1 on #4204"
   },
   {
+   "area": "programs",
+   "id": "hunt-programs-keep-better-replaces-pinned-record",
+   "key": "hunt-programs-keep-better-replaces-pinned-record",
+   "kind": "programs_tool_gap",
+   "college": "Statewide",
+   "source": "kb/_program_reread_keep_better.py; COBIx's blockers on #4363, #4367 and #4368 (2026-12-08)",
+   "reason": "Keep-better compares stored scores, and a tie keeps the reread. It does not know which filed records a test pins. Three PRs of one night went red on the merge: four kept rereads replaced records that carry pin, renumber or plan work, and a new capture moved a run two records' receipts name. Each was restored by hand. The Clovis finding of Dec 7 (f-keep-better-tie-drops-later-work-s776n) is the same fault. The fix: keep-better restores a filed record whose key a pin test or a plan names, and prints the tests to run before the PR.",
+   "examples": [
+    "Los Angeles Mission 44849: tests/program_piles_s739_persons_test.py",
+    "Los Angeles Trade-Technical 31280, 31090, 41150: the S730, S739 and S740 tests",
+    "Fullerton 18749 and 36863: CAPTURE_SINCE in tests/program_piles_s748c_test.py"
+   ],
+   "found_on": "2026-12-08",
+   "owner": "COBI",
+   "recheck_on": "2026-12-10",
+   "frees": {
+    "n": 3,
+    "what": "PRs of one night blocked by a record keep-better should have restored"
+   },
+   "actions": [
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "Sky, the S782n night run (2026-12-08)",
+   "leaves_when": "keep-better restores a pinned filed record on its own, with a self-test on the three examples"
+  },
+  {
    "area": "subjects",
    "pillar": "Collect",
    "kind": "subject_not_read",
@@ -6595,19 +6610,19 @@
   {
    "kind": "outline_by_hand",
    "college": "Chabot College",
-   "source": "The course outline of record for ADMJ 79, KINE 7",
-   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (CRIM M1261, KINE M1962)",
-   "found_on": "2026-12-07",
+   "source": "The course outline of record for GNST 1, KINE 7",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (BUSI M1365, KINE M1962)",
+   "found_on": "2026-12-09",
    "frees": {
     "n": 2,
     "what": "courses"
    },
    "examples": [
-    "ADMJ 79 (CRIM M1261)",
+    "GNST 1 (BUSI M1365)",
     "KINE 7 (KINE M1962)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
+   "recheck_on": "2026-12-16",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -6707,7 +6722,7 @@
    "college": "College of the Redwoods",
    "source": "The course outline of record for AJ 170, FT 137",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (CRIM M1085, FIRE M1287)",
-   "found_on": "2026-12-07",
+   "found_on": "2026-12-09",
    "frees": {
     "n": 2,
     "what": "courses"
@@ -6717,7 +6732,7 @@
     "FT 137 (FIRE M1287)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
+   "recheck_on": "2026-12-16",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -6733,7 +6748,7 @@
    "college": "Crafton Hills College",
    "source": "The course outline of record for CIS 121, HEALTH 105",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (COMP M1105, HLTH M1204)",
-   "found_on": "2026-12-07",
+   "found_on": "2026-12-09",
    "frees": {
     "n": 2,
     "what": "courses"
@@ -6743,7 +6758,7 @@
     "HEALTH 105 (HLTH M1204)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
+   "recheck_on": "2026-12-16",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -6753,6 +6768,32 @@
     "No source"
    ],
    "key": "outline_by_hand|Crafton Hills College"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-cuyamaca-10418-other-program-page",
+   "key": "hunt-programs-cuyamaca-10418-other-program-page",
+   "kind": "programs_wrong_section",
+   "college": "Cuyamaca College",
+   "source": "Capture 46824500423 (2026-12-02), read 48057993131",
+   "reason": "The capture hands 10418 Infants and Toddlers, A.S. another program's page: the page is headed Administration Certificate of Specialization, and the filed record places 0 of 16. Keep-better restored the filed record. 05061 Preschool Children sits on the early childhood intervention certificate's page the same way.",
+   "examples": [
+    "10418 on .../child-development/administration-certificate-specialization/",
+    "05061 on .../early-childhood-intervention-certificate-specialization/"
+   ],
+   "found_on": "2026-12-08",
+   "owner": "COBI (Programs)",
+   "recheck_on": "2026-12-12",
+   "frees": {
+    "n": 2,
+    "what": "programs bound to another program's page"
+   },
+   "actions": [
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "Sky, the S782n night run (2026-12-08)",
+   "leaves_when": "each of the two is bound to its own page and read, or named not in the current catalog"
   },
   {
    "area": "exhibits",
@@ -6817,19 +6858,19 @@
   {
    "kind": "outline_by_hand",
    "college": "Las Positas College",
-   "source": "The course outline of record for ECE 83, FST 165",
-   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (FCSH M1004, FIRE M1141)",
-   "found_on": "2026-12-07",
+   "source": "The course outline of record for FST 165, AUTO SDR",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (AUTO M1166, FIRE M1141)",
+   "found_on": "2026-12-09",
    "frees": {
     "n": 2,
     "what": "courses"
    },
    "examples": [
-    "ECE 83 (FCSH M1004)",
-    "FST 165 (FIRE M1141)"
+    "FST 165 (FIRE M1141)",
+    "AUTO SDR (AUTO M1166)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
+   "recheck_on": "2026-12-16",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -6839,6 +6880,58 @@
     "No source"
    ],
    "key": "outline_by_hand|Las Positas College"
+  },
+  {
+   "kind": "outline_by_hand",
+   "college": "Lassen College",
+   "source": "The course outline of record for GSS 75.02, BUS 34A",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (BUSI M1137, ENVS M1065)",
+   "found_on": "2026-12-09",
+   "frees": {
+    "n": 2,
+    "what": "courses"
+   },
+   "examples": [
+    "GSS 75.02 (ENVS M1065)",
+    "BUS 34A (BUSI M1137)"
+   ],
+   "from": "kb/status/outline_hunt.json",
+   "recheck_on": "2026-12-16",
+   "owner": "Sam's lightning round",
+   "pillar": "Collect",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_by_hand|Lassen College"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-lattc-36231-general-page",
+   "key": "hunt-programs-lattc-36231-general-page",
+   "kind": "programs_wrong_section",
+   "college": "Los Angeles Trade-Technical College",
+   "source": "Capture 46824481940 (2026-12-02), read 48058926652; Los Angeles Mission 44849 beside it",
+   "reason": "The capture gives 36231 IGETC a general page headed TYPES OF GENERAL EDUCATION; the filed record places 0 of 98. Los Angeles Mission 44849 Cal-GETC places 0 of 146 the same way and keeps its filed record (#4367). A general education pattern needs its own reading, not a program page.",
+   "examples": [
+    "Los Angeles Trade-Technical 36231 IGETC, 0 of 98",
+    "Los Angeles Mission 44849 Cal-GETC, 0 of 146"
+   ],
+   "found_on": "2026-12-08",
+   "owner": "COBI (Programs)",
+   "recheck_on": "2026-12-12",
+   "frees": {
+    "n": 2,
+    "what": "general education certificates that place none"
+   },
+   "actions": [
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "Sky, the S782n night run (2026-12-08)",
+   "leaves_when": "the reader places a general education pattern's courses, or both are named gaps with their reason"
   },
   {
    "area": "subjects",
@@ -6925,6 +7018,32 @@
    "pillar": "Collect",
    "rank": 38,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+  },
+  {
+   "kind": "outline_by_hand",
+   "college": "Napa Valley College",
+   "source": "The course outline of record for VWT 232, CFS 161",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (AGPR M1020, CDEV M1200)",
+   "found_on": "2026-12-09",
+   "frees": {
+    "n": 2,
+    "what": "courses"
+   },
+   "examples": [
+    "VWT 232 (AGPR M1020)",
+    "CFS 161 (CDEV M1200)"
+   ],
+   "from": "kb/status/outline_hunt.json",
+   "recheck_on": "2026-12-16",
+   "owner": "Sam's lightning round",
+   "pillar": "Collect",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_by_hand|Napa Valley College"
   },
   {
    "area": "subjects",
@@ -7073,6 +7192,32 @@
    "leaves_when": "the three rereads are live, or each is closed with a recorded reason"
   },
   {
+   "area": "library",
+   "id": "hunt-library-stamp-breaks-byte-check",
+   "key": "hunt-library-stamp-breaks-byte-check",
+   "kind": "count_fix",
+   "college": "Statewide",
+   "source": "scripts/library_check.py and the page builders; #4360",
+   "reason": "The Library publish job stamps its accessibility line before </body> of a built page, and a builder's --check compares the page with a fresh build byte for byte. On 2026-12-08 that turned main red for two hours (commit 0359c34b). #4360 covers the two Innovation Showcase pages only.",
+   "examples": [
+    "library/cpl-innovation-showcase/index.html",
+    "library/my-cpl-story/index.html"
+   ],
+   "found_on": "2026-12-08",
+   "owner": "COBI",
+   "recheck_on": "2026-12-10",
+   "frees": {
+    "n": 2,
+    "what": "built pages covered so far"
+   },
+   "actions": [
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "Sky, the S782n night run (2026-12-08)",
+   "leaves_when": "every builder's check reads past the Library's block, with one test over all built pages under library/"
+  },
+  {
    "area": "exhibits",
    "id": "hunt-exhibits-nosig-issuer-american-red-cross-american-heart-association",
    "kind": "exhibit_no_signal",
@@ -7129,6 +7274,32 @@
    ],
    "pillar": "Build",
    "from": "S773n night run, the 08:12Z firing, 2026-12-04 (docs/session_773_handoff.md, Night run (S773n))"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-keep-better-prints-load-dispatch",
+   "key": "hunt-programs-keep-better-prints-load-dispatch",
+   "kind": "programs_tool_gap",
+   "college": "Statewide",
+   "source": "kb/_program_reread_keep_better.py, the dispatch list it writes",
+   "reason": "It prints a step=load dispatch where the run found no new program. Not known why; the dispatch was not run.",
+   "examples": [
+    "Cuyamaca run 48057993131, new 0",
+    "Los Angeles Trade-Technical run 48058926652, new 0"
+   ],
+   "found_on": "2026-12-08",
+   "owner": "COBI",
+   "recheck_on": "2026-12-10",
+   "frees": {
+    "n": 2,
+    "what": "accounts that name a load with nothing to load"
+   },
+   "actions": [
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "Sky, the S782n night run (2026-12-08)",
+   "leaves_when": "the account names a load only when the run filed a new program"
   },
   {
    "area": "programs",
@@ -7217,7 +7388,7 @@
    "college": "Cañada College",
    "source": "The course outline of record for BUS. 150",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (BUSI M1167)",
-   "found_on": "2026-12-07",
+   "found_on": "2026-12-09",
    "frees": {
     "n": 1,
     "what": "courses"
@@ -7226,7 +7397,7 @@
     "BUS. 150 (BUSI M1167)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
+   "recheck_on": "2026-12-16",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -7239,20 +7410,46 @@
    "examples_note": "one item"
   },
   {
-   "kind": "outline_by_hand",
+   "area": "library",
+   "id": "hunt-library-cerritos-iron-steel-no-public-header",
+   "key": "hunt-library-cerritos-iron-steel-no-public-header",
+   "kind": "count_fix",
    "college": "Cerritos College",
-   "source": "The course outline of record for CIS 160",
-   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (ITIS M1329)",
-   "found_on": "2026-12-07",
+   "source": "library/cpl-innovation-showcase/cerritos-iron-steel/ (#4349)",
+   "reason": "The page has no public header and uses its own colors. The 2026-10-21 rule gives every public page the public header. Its Library record is team-only and draft today.",
+   "examples": [
+    "python3 04-projects/cpl-initiative/public-header/apply.py PAGE.html, in the vault"
+   ],
+   "found_on": "2026-12-08",
+   "owner": "COBI",
+   "recheck_on": "2026-12-10",
+   "frees": {
+    "n": 1,
+    "what": "page to bring under the public header before it is listed"
+   },
+   "actions": [
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "Sky, the S782n night run (2026-12-08)",
+   "leaves_when": "the page carries the public header, or the record stays team-only by a recorded decision",
+   "examples_note": "one item"
+  },
+  {
+   "kind": "outline_by_hand",
+   "college": "Citrus College",
+   "source": "The course outline of record for RNRS 191",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (NRSR M1120)",
+   "found_on": "2026-12-09",
    "frees": {
     "n": 1,
     "what": "courses"
    },
    "examples": [
-    "CIS 160 (ITIS M1329)"
+    "RNRS 191 (NRSR M1120)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
+   "recheck_on": "2026-12-12",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -7261,7 +7458,30 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_by_hand|Cerritos College",
+   "key": "outline_by_hand|Citrus College",
+   "also": [
+    {
+     "key": "hunt-courses-citrus-common-number-404s",
+     "source": "Trials 47862432988 and 48073185785; full read 48075657356 (S782); discover run 48119182712, read 48120213385 and load run 48123222618 (S783); kb/course_outcomes/citrus_recall.json",
+     "reason": "51 Citrus outline pages answered 404 in full read 48075657356 at course-outlines/{CODE}/. The catalog's own outline list (outline index discover run 48119182712, S783) addresses its common course numbers without the C: ENGL C1000 is at ENGL-1000/. The 29 records codes in the C spelling were read there (read 48120213385) and loaded (run 48123222618, 29 rows, ids 117747 to 117775); #4389 makes the reader try that address after a 404. 22 remain. Six are a records spelling with the C run into the subject (ARTHC 1100, 1100H, 1200, 1200H; ENGLC 1001, 1001H): each is the same course as its C-spelling twin, now loaded. Sixteen are not on the catalog's outline list of 1,381 as of run 48119182712: BIOL C1000 and C1000H, DRAF 190 (the catalog lists DRAF 190A and 190B), ECON 1001, ECON C2002H, ENGL 103 and 103H, MATH 150 (MATH 151 is listed), and THEA 284A to D and 294A to D (the parents THEA 284 and 294 are on hunt-courses-citrus-outline-stubs). It leaves when a recheck finds each of the sixteen on the list, or a person records that Citrus publishes no outline for it; the six leave when the records' spelling is corrected.",
+     "owner": "COBI (Courses)",
+     "recheck_on": "2026-12-15"
+    },
+    {
+     "key": "hunt-courses-citrus-outline-stubs",
+     "source": "Full read 48075657356 (S782); COBIx on #4370",
+     "reason": "Six Citrus outline pages answer 200 and file no objectives in full read 48075657356. Each is about 1,900 characters, where the shortest page that prints objectives is 3,351, so they look like outline stubs that print no Course Objectives; THEA 284 and THEA 294 are parents of lettered sections that answer 404. Not read by eye: this sandbox cannot reach catalog.citruscollege.edu. It leaves when a person opens each page and records whether it prints objectives (then a reread) or not (a recorded reason).",
+     "owner": "COBI (Courses)",
+     "recheck_on": "2026-12-12"
+    },
+    {
+     "key": "hunt-courses-citrus-slos-wait-courseleaf-api",
+     "source": "catalog.citruscollege.edu/course-outlines/{CODE}/ (CourseLeaf); queue.json citrus row",
+     "reason": "Citrus SLOs wait on a CourseLeaf API (Sam, 2026-12-08, 2:15 PM PT: \"When we get a courseleaf api we can come back to citrus SLOs.\"). Its CourseLeaf outlines print Course Objectives and no SLOs; objectives are loaded (972+29).",
+     "owner": "COBI (the nightly SLO read)",
+     "recheck_on": "2027-03-09"
+    }
+   ],
    "examples_note": "one item"
   },
   {
@@ -7269,7 +7489,7 @@
    "college": "College of the Siskiyous",
    "source": "The course outline of record for EMS 9060",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (EMST M1064)",
-   "found_on": "2026-12-07",
+   "found_on": "2026-12-09",
    "frees": {
     "n": 1,
     "what": "courses"
@@ -7278,7 +7498,7 @@
     "EMS 9060 (EMST M1064)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
+   "recheck_on": "2026-12-16",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -7295,7 +7515,7 @@
    "college": "Contra Costa College",
    "source": "The course outline of record for BOT 228",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (BSOT M1006)",
-   "found_on": "2026-12-07",
+   "found_on": "2026-12-09",
    "frees": {
     "n": 1,
     "what": "courses"
@@ -7304,7 +7524,7 @@
     "BOT 228 (BSOT M1006)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
+   "recheck_on": "2026-12-16",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -7314,6 +7534,32 @@
     "No source"
    ],
    "key": "outline_by_hand|Contra Costa College",
+   "examples_note": "one item"
+  },
+  {
+   "kind": "outline_by_hand",
+   "college": "Cosumnes River College",
+   "source": "The course outline of record for NUTRI 370",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (CULN M1123)",
+   "found_on": "2026-12-09",
+   "frees": {
+    "n": 1,
+    "what": "courses"
+   },
+   "examples": [
+    "NUTRI 370 (CULN M1123)"
+   ],
+   "from": "kb/status/outline_hunt.json",
+   "recheck_on": "2026-12-16",
+   "owner": "Sam's lightning round",
+   "pillar": "Collect",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_by_hand|Cosumnes River College",
    "examples_note": "one item"
   },
   {
@@ -7351,7 +7597,7 @@
    "college": "Diablo Valley College",
    "source": "The course outline of record for HORT 150",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (HORT M1058)",
-   "found_on": "2026-12-07",
+   "found_on": "2026-12-09",
    "frees": {
     "n": 1,
     "what": "courses"
@@ -7360,7 +7606,7 @@
     "HORT 150 (HORT M1058)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
+   "recheck_on": "2026-12-16",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -7374,19 +7620,19 @@
   },
   {
    "kind": "outline_by_hand",
-   "college": "Foothill College",
-   "source": "The course outline of record for D H 326A",
-   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (DENT M1052)",
-   "found_on": "2026-12-07",
+   "college": "Fresno City College",
+   "source": "The course outline of record for AUTOT 282A",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (AUTO M1037)",
+   "found_on": "2026-12-09",
    "frees": {
     "n": 1,
     "what": "courses"
    },
    "examples": [
-    "D H 326A (DENT M1052)"
+    "AUTOT 282A (AUTO M1037)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
+   "recheck_on": "2026-12-16",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -7395,7 +7641,33 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_by_hand|Foothill College",
+   "key": "outline_by_hand|Fresno City College",
+   "examples_note": "one item"
+  },
+  {
+   "kind": "outline_by_hand",
+   "college": "Fullerton College",
+   "source": "The course outline of record for CSTR 038 F",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (CNST M1030)",
+   "found_on": "2026-12-09",
+   "frees": {
+    "n": 1,
+    "what": "courses"
+   },
+   "examples": [
+    "CSTR 038 F (CNST M1030)"
+   ],
+   "from": "kb/status/outline_hunt.json",
+   "recheck_on": "2026-12-16",
+   "owner": "Sam's lightning round",
+   "pillar": "Collect",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_by_hand|Fullerton College",
    "examples_note": "one item"
   },
   {
@@ -7431,7 +7703,7 @@
    "college": "Imperial Valley College",
    "source": "The course outline of record for WELD 230",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (WELD M1060)",
-   "found_on": "2026-12-07",
+   "found_on": "2026-12-09",
    "frees": {
     "n": 1,
     "what": "courses"
@@ -7440,7 +7712,7 @@
     "WELD 230 (WELD M1060)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
+   "recheck_on": "2026-12-16",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -7457,7 +7729,7 @@
    "college": "Lake Tahoe Community College",
    "source": "The course outline of record for CUL 128",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (CULN M1067)",
-   "found_on": "2026-12-07",
+   "found_on": "2026-12-09",
    "frees": {
     "n": 1,
     "what": "courses"
@@ -7466,7 +7738,7 @@
     "CUL 128 (CULN M1067)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
+   "recheck_on": "2026-12-16",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -7479,30 +7751,30 @@
    "examples_note": "one item"
   },
   {
-   "kind": "outline_by_hand",
-   "college": "Lassen College",
-   "source": "The course outline of record for GSS 75.02",
-   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (ENVS M1065)",
-   "found_on": "2026-12-07",
+   "area": "programs",
+   "id": "hunt-programs-lbcc-02686-capture-binds-root",
+   "key": "hunt-programs-lbcc-02686-capture-binds-root",
+   "kind": "programs_wrong_section",
+   "college": "Long Beach City College",
+   "source": "Free wave s781n (branch claude/harvest-wave-s781n), would_extract for 02686 Fashion Design",
+   "reason": "The capture gives the catalog's root as the program's page, where the filed record's page is /degrees-certificates/fashion-design/. Coverage is 1.0 on both, so nothing was sent. Not read by hand.",
+   "examples": [
+    "url https://lbcc-public.courseleaf.com/ in the wave's would_extract",
+    "filed page https://lbcc-public.courseleaf.com/degrees-certificates/fashion-design/"
+   ],
+   "found_on": "2026-12-08",
+   "owner": "COBI (Programs)",
+   "recheck_on": "2026-12-12",
    "frees": {
     "n": 1,
-    "what": "courses"
+    "what": "program whose capture page is checked"
    },
-   "examples": [
-    "GSS 75.02 (ENVS M1065)"
-   ],
-   "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
-   "owner": "Sam's lightning round",
-   "pillar": "Collect",
    "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_by_hand|Lassen College",
-   "examples_note": "one item"
+   "pillar": "Build",
+   "from": "Sky, the S782n night run (2026-12-08)",
+   "leaves_when": "a capture binds 02686 to its own page, or the reader change that stops a root page from being bound has merged"
   },
   {
    "area": "subjects",
@@ -7677,7 +7949,7 @@
    "college": "Mt. San Antonio College",
    "source": "The course outline of record for R TV 14",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (BRDC M1062)",
-   "found_on": "2026-12-07",
+   "found_on": "2026-12-09",
    "frees": {
     "n": 1,
     "what": "courses"
@@ -7686,7 +7958,7 @@
     "R TV 14 (BRDC M1062)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
+   "recheck_on": "2026-12-16",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -7703,7 +7975,7 @@
    "college": "Mt. San Jacinto College",
    "source": "The course outline of record for THA 124",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (THTR M1279)",
-   "found_on": "2026-12-07",
+   "found_on": "2026-12-09",
    "frees": {
     "n": 1,
     "what": "courses"
@@ -7712,7 +7984,7 @@
     "THA 124 (THTR M1279)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
+   "recheck_on": "2026-12-16",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -7722,32 +7994,6 @@
     "No source"
    ],
    "key": "outline_by_hand|Mt. San Jacinto College",
-   "examples_note": "one item"
-  },
-  {
-   "kind": "outline_by_hand",
-   "college": "Napa Valley College",
-   "source": "The course outline of record for VWT 232",
-   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (AGPR M1020)",
-   "found_on": "2026-12-07",
-   "frees": {
-    "n": 1,
-    "what": "courses"
-   },
-   "examples": [
-    "VWT 232 (AGPR M1020)"
-   ],
-   "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
-   "owner": "Sam's lightning round",
-   "pillar": "Collect",
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_by_hand|Napa Valley College",
    "examples_note": "one item"
   },
   {
@@ -7814,7 +8060,7 @@
    "college": "Orange Coast College",
    "source": "The course outline of record for CHT A281",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (ITIS M1201)",
-   "found_on": "2026-12-07",
+   "found_on": "2026-12-09",
    "frees": {
     "n": 1,
     "what": "courses"
@@ -7823,7 +8069,7 @@
     "CHT A281 (ITIS M1201)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
+   "recheck_on": "2026-12-16",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -7837,19 +8083,19 @@
   },
   {
    "kind": "outline_by_hand",
-   "college": "Reedley College",
-   "source": "The course outline of record for AUTOT 114",
-   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (AUTO M1154)",
-   "found_on": "2026-12-07",
+   "college": "Palomar College",
+   "source": "The course outline of record for PHOT 222",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (CRIM M1252)",
+   "found_on": "2026-12-09",
    "frees": {
     "n": 1,
     "what": "courses"
    },
    "examples": [
-    "AUTOT 114 (AUTO M1154)"
+    "PHOT 222 (CRIM M1252)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
+   "recheck_on": "2026-12-16",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -7858,24 +8104,24 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_by_hand|Reedley College",
+   "key": "outline_by_hand|Palomar College",
    "examples_note": "one item"
   },
   {
    "kind": "outline_by_hand",
    "college": "Rio Hondo College",
-   "source": "The course outline of record for PHTO 200",
-   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (PHOT M1111)",
-   "found_on": "2026-12-07",
+   "source": "The course outline of record for PAC 78",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (CRIM M1086)",
+   "found_on": "2026-12-09",
    "frees": {
     "n": 1,
     "what": "courses"
    },
    "examples": [
-    "PHTO 200 (PHOT M1111)"
+    "PAC 78 (CRIM M1086)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
+   "recheck_on": "2026-12-16",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -7885,32 +8131,6 @@
     "No source"
    ],
    "key": "outline_by_hand|Rio Hondo College",
-   "examples_note": "one item"
-  },
-  {
-   "kind": "outline_by_hand",
-   "college": "Saddleback College",
-   "source": "The course outline of record for N 238",
-   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (NRSR M1178)",
-   "found_on": "2026-12-07",
-   "frees": {
-    "n": 1,
-    "what": "courses"
-   },
-   "examples": [
-    "N 238 (NRSR M1178)"
-   ],
-   "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
-   "owner": "Sam's lightning round",
-   "pillar": "Collect",
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_by_hand|Saddleback College",
    "examples_note": "one item"
   },
   {
@@ -7941,32 +8161,6 @@
    "pillar": "Collect",
    "rank": 51,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "examples_note": "one item"
-  },
-  {
-   "kind": "outline_by_hand",
-   "college": "San Joaquin Delta College",
-   "source": "The course outline of record for NURSADN 2",
-   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (NRSR M1120)",
-   "found_on": "2026-12-07",
-   "frees": {
-    "n": 1,
-    "what": "courses"
-   },
-   "examples": [
-    "NURSADN 2 (NRSR M1120)"
-   ],
-   "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
-   "owner": "Sam's lightning round",
-   "pillar": "Collect",
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_by_hand|San Joaquin Delta College",
    "examples_note": "one item"
   },
   {
@@ -8001,36 +8195,10 @@
   },
   {
    "kind": "outline_by_hand",
-   "college": "Santa Ana College",
-   "source": "The course outline of record for AUTO 200",
-   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (AUTO M1242)",
-   "found_on": "2026-12-07",
-   "frees": {
-    "n": 1,
-    "what": "courses"
-   },
-   "examples": [
-    "AUTO 200 (AUTO M1242)"
-   ],
-   "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
-   "owner": "Sam's lightning round",
-   "pillar": "Collect",
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_by_hand|Santa Ana College",
-   "examples_note": "one item"
-  },
-  {
-   "kind": "outline_by_hand",
    "college": "Santa Barbara City College",
    "source": "The course outline of record for MUS 156",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (MUSI M1601)",
-   "found_on": "2026-12-07",
+   "found_on": "2026-12-09",
    "frees": {
     "n": 1,
     "what": "courses"
@@ -8039,7 +8207,7 @@
     "MUS 156 (MUSI M1601)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
+   "recheck_on": "2026-12-16",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -8052,36 +8220,11 @@
    "examples_note": "one item"
   },
   {
-   "area": "subjects",
-   "id": "hunt-subjects-wexp-crim-m10hy-after-a2",
-   "key": "hunt-subjects-wexp-crim-m10hy-after-a2",
-   "kind": "subject_code_remint",
-   "college": "Santa Barbara City College",
-   "source": "kb/_wexp_remint.py AFTER_A2 (CRIM M10HY pinned); kb/migrations/2026-12-07_s777_wexp_a2_unmerge.sql; kb/wexp_remint_out/2026-12-07/report.md",
-   "reason": "Sam's WEXP cleanup A2 (Dec 7 2026, 5:52 AM PT, Subjects' chat) pulls Santa Barbara AJ 290, Work Exp: Admin of Justice (CCC000596981), out of CRIM M1330 into WEXP. The course is its own stand-alone CRIM M10HY, held in CRIM M1330 by a merge_into row automerge-titlelane-v1@bot saved on 2026-06-13. It waits on the A2 delete (kb/migrations/2026-12-07_s777_wexp_a2_unmerge.sql) applying; until then a re-key would carry the merge row with it. kb/_wexp_remint.py pins it and reports it as waiting. The recheck date is a placeholder: it moves to the day after the A2 delete applies.",
-   "found_on": "2026-12-07",
-   "recheck_on": "2026-12-09",
-   "recheck_note": "A2 applied 2026-12-08 (supabase-migrate 48009079867, #4345); kb/_wexp_remint.py reads waiting_on_a2 until the daily build syncs the curation snapshot, then the dry run",
-   "owner": "Subjects (COBI runs the fresh dry run and the apply)",
-   "examples": [
-    "CRIM M10HY Work Exp: Admin of Justice (Santa Barbara City College AJ 290), merged into CRIM M1330"
-   ],
-   "frees": {
-    "n": 1,
-    "what": "M-IDs"
-   },
-   "actions": [
-    "After the A2 delete applies and the next curation sync: rerun python3 kb/_wexp_remint.py for a fresh dry run (CRIM M10HY joins as WEXP M10HY or a gap-filled id), then the apply under the playbook"
-   ],
-   "from": "S777, COBIx's blocker on #4300 (head 898a84aa)",
-   "examples_note": "one item"
-  },
-  {
    "kind": "outline_by_hand",
    "college": "Shasta College",
    "source": "The course outline of record for FIRS 106",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (FIRE M1045)",
-   "found_on": "2026-12-07",
+   "found_on": "2026-12-09",
    "frees": {
     "n": 1,
     "what": "courses"
@@ -8090,7 +8233,7 @@
     "FIRS 106 (FIRE M1045)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
+   "recheck_on": "2026-12-16",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -8107,7 +8250,7 @@
    "college": "Skyline College",
    "source": "The course outline of record for HTM. 140",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (FCSH M1043)",
-   "found_on": "2026-12-07",
+   "found_on": "2026-12-09",
    "frees": {
     "n": 1,
     "what": "courses"
@@ -8116,7 +8259,7 @@
     "HTM. 140 (FCSH M1043)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
+   "recheck_on": "2026-12-16",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -9291,6 +9434,58 @@
    "examples_note": "one item"
   },
   {
+   "area": "programs",
+   "id": "hunt-queue-firing-0912z-lock-left-held",
+   "key": "hunt-queue-firing-0912z-lock-left-held",
+   "kind": "programs_tool_gap",
+   "college": "Statewide",
+   "source": "The 09:12Z firing of 2026-12-08 (S781n); branch claude/queue-lock",
+   "reason": "The firing ended with the queue lock held and no night section. Why is not known: no log of the run is in the repository. The 11:12Z firing took the stale lock over; the 10:12Z firing left no trace.",
+   "examples": [
+    "lock S781n 2026-12-08T09:12Z held 09:13Z to 11:13Z",
+    "its last push 09:40Z"
+   ],
+   "found_on": "2026-12-08",
+   "owner": "COBI",
+   "recheck_on": "2026-12-10",
+   "frees": {
+    "n": 1,
+    "what": "firing that ended without releasing"
+   },
+   "actions": [
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "Sky, the S782n night run (2026-12-08)",
+   "leaves_when": "the cause is named, or a second night passes with every firing releasing its lock"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-pr-4293-night-handoff-777-open",
+   "key": "hunt-courses-pr-4293-night-handoff-777-open",
+   "kind": "programs_unlanded_branch",
+   "college": "Statewide",
+   "source": "#4293, branch claude/relaxed-pasteur-yg1ip2 (the 12:12Z firing of 2026-12-07)",
+   "reason": "The draft PR holds a night section for handoff 777 and two not-in-index files. Handoffs 780 to 782 say it stays untouched. It is a person's call whether its two data files land or the PR closes.",
+   "examples": [
+    "kb/cer_procedures.json",
+    "kb/college_reads/desert_outline_index_not_in_read.json"
+   ],
+   "found_on": "2026-12-07",
+   "owner": "Sam",
+   "recheck_on": "2026-12-10",
+   "frees": {
+    "n": 1,
+    "what": "draft PR to land or close"
+   },
+   "actions": [
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "Sky, the S782n night run (2026-12-08)",
+   "leaves_when": "#4293 is merged or closed"
+  },
+  {
    "area": "exhibits",
    "id": "hunt-exhibits-nosig-ccc-ventura-college",
    "kind": "exhibit_no_signal",
@@ -9319,60 +9514,6 @@
    "rank": 53,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
    "examples_note": "one item"
-  },
-  {
-   "kind": "outline_by_hand",
-   "college": "Victor Valley College",
-   "source": "The course outline of record for AUTO 60",
-   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (AUTO M1037)",
-   "found_on": "2026-12-07",
-   "frees": {
-    "n": 1,
-    "what": "courses"
-   },
-   "examples": [
-    "AUTO 60 (AUTO M1037)"
-   ],
-   "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-14",
-   "owner": "Sam's lightning round",
-   "pillar": "Collect",
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_by_hand|Victor Valley College",
-   "examples_note": "one item"
-  },
-  {
-   "area": "courses",
-   "id": "hunt-courses-citrus-objectives-load",
-   "key": "hunt-courses-citrus-objectives-load",
-   "kind": "reader_fix",
-   "college": "Citrus College",
-   "source": "Trials 47858970264 and 47862432988; kb/course_outcomes/citrus_recall.json; Sam, 2026-12-07, 8:20 AM PT (relayed by COBIx on #4307)",
-   "reason": "Citrus SLOs are on hold for now; Citrus course data comes from its public CourseLeaf outlines, which print Course Objectives. The open item is loading those objectives: the reader files 9 of 9 answered trial pages right, and the recall gate and the trial verdict count SLO pages only, so an objectives-only host cannot pass them as written. It leaves when the gate (or a trial verdict) counts objectives for an objectives-only host, a larger trial passes it, and Citrus's objectives load.",
-   "examples": [
-    "ACCT 100 (21 objectives filed, as printed)",
-    "catalog.citruscollege.edu/course-outlines/{CODE}/ prints Course Objectives and no SLOs"
-   ],
-   "found_on": "2026-12-07",
-   "recheck_on": "2026-12-08",
-   "owner": "COBI (Courses)",
-   "frees": {
-    "n": 0,
-    "what": "courses"
-   },
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "pillar": "Collect",
-   "from": "S778, COBIx's review of #4307 (2026-12-07)"
   },
   {
    "area": "programs",

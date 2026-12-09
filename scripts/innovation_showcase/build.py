@@ -29,7 +29,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 OUT_SHOW = ROOT / "library" / "cpl-innovation-showcase" / "index.html"
 OUT_STORY = ROOT / "library" / "my-cpl-story" / "index.html"
-SHOWN = ("k", "name", "college", "path", "units", "unitsLabel", "unitsNote", "head", "story", "quote", "fit", "photo")
+SHOWN = ("k", "name", "college", "path", "units", "unitsLabel", "unitsNote", "head", "story", "quote", "fit", "photo", "pos")
 AUG8 = "2026-08-08"
 
 
@@ -62,14 +62,14 @@ def showcase():
 
     trades = []
     for t in ap["trades_30plus"]:
-        p = sorted(t["pairs"], key=lambda x: -x["units"])
-        if len(p) == 1:
-            txt = f"{units(p[0]['units'])} units, {p[0]['college']}"
-        elif len(p) == 2:
-            txt = f"up to {units(p[0]['units'])} units, {p[0]['college']}"
+        # Sam, Dec 8: trade and colleges, no units; more than one college shows a count whose names show on hover or focus.
+        cs = [x["college"] for x in t["pairs"]]
+        if len(cs) == 1:
+            where = cs[0]
         else:
-            txt = f"{units(p[-1]['units'])} to {units(p[0]['units'])} units at {len(p)} colleges"
-        trades.append(f"   <li><b>{t['label']}</b> {txt}</li>")
+            names = ", ".join(cs)
+            where = f'<span class="cols" tabindex="0" title="{names}">{len(cs)} colleges<span class="vh">: {names}</span></span>'
+        trades.append(f"   <li><b>{t['label']}</b> at {where}</li>")
 
     scraped = day(lm["scraped_at"])
     sources = (f"Sources: MAP dashboard feed, {scraped}; COBI Commons and the CPL Fact Sheet data, {scraped}; "

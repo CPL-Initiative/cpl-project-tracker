@@ -1,0 +1,36 @@
+Accessibility check of a CPL Library page
+
+Piece: My CPL Story
+Page: https://cpl-initiative.github.io/cpl-project-tracker/library/my-cpl-story/
+Version: version:1
+Standard: WCAG 2.1 AA and Section 508
+Reviewer or tool: axe-core automated check
+Engine: scripts/a11y.js, the same check npm run a11y runs: contrast of every painted pair, target size, headings, focus, reduced motion and sideways scroll at 320, 360, 390, 430, 560, 561, 768, 1024, 1440 px in Light and at 390 and 1280 px in Dark; and axe-core 4.10.2 with the rules tagged wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa.
+Checked: 2026-12-08 23:47 UTC
+Result: Did not pass
+Findings: 21
+Run: https://github.com/CPL-Initiative/cpl-project-tracker/actions/runs/48189847606/attempts/1
+
+What the check found:
+  Light: 1440px  2 target(s) under 24x24 in 2 kind(s): button#prev.ctl.aux "Previous story" 1x1 · button#nextb.ctl.aux "Next story" 1x1
+  Light: contrast  2.88:1 (needs 3) #6784AB on #CDE2F5 h2#name 209.6px [gradient (worst of 7 stops)] "Valencia"
+  Light: 1024px  2 target(s) under 24x24 in 2 kind(s): button#prev.ctl.aux "Previous story" 1x1 · button#nextb.ctl.aux "Next story" 1x1
+  Light: 768px  2 panel(s) dropped by a breakpoint: div#cta.cta, span.qd
+  Light: 768px  2 target(s) under 24x24 in 2 kind(s): button#prev.ctl.aux "Previous story" 1x1 · button#nextb.ctl.aux "Next story" 1x1
+  Light: 561px  2 panel(s) dropped by a breakpoint: div#cta.cta, span.qd
+  Light: 561px  2 target(s) under 24x24 in 2 kind(s): button#prev.ctl.aux "Previous story" 1x1 · button#nextb.ctl.aux "Next story" 1x1
+  Light: 560px  2 panel(s) dropped by a breakpoint: div#cta.cta, span.qd
+  Light: 560px  2 target(s) under 24x24 in 2 kind(s): button#prev.ctl.aux "Previous story" 1x1 · button#nextb.ctl.aux "Next story" 1x1
+  Light: 430px  2 panel(s) dropped by a breakpoint: div#cta.cta, span.qd
+  Light: 430px  2 target(s) under 24x24 in 2 kind(s): button#prev.ctl.aux "Previous story" 1x1 · button#nextb.ctl.aux "Next story" 1x1
+  Light: 390px  2 panel(s) dropped by a breakpoint: div#cta.cta, span.qd
+  Light: 390px  2 target(s) under 24x24 in 2 kind(s): button#prev.ctl.aux "Previous story" 1x1 · button#nextb.ctl.aux "Next story" 1x1
+  Light: 360px  2 panel(s) dropped by a breakpoint: div#cta.cta, span.qd
+  Light: 360px  2 target(s) under 24x24 in 2 kind(s): button#prev.ctl.aux "Previous story" 1x1 · button#nextb.ctl.aux "Next story" 1x1
+  Light: 320px  2 panel(s) dropped by a breakpoint: div#cta.cta, span.qd
+  Light: 320px  2 target(s) under 24x24 in 2 kind(s): button#prev.ctl.aux "Previous story" 1x1 · button#nextb.ctl.aux "Next story" 1x1
+  Dark: 1280px  2 target(s) under 24x24 in 2 kind(s): button#prev.ctl.aux "Previous story" 1x1 · button#nextb.ctl.aux "Next story" 1x1
+  Dark: contrast  2.77:1 (needs 3) #6A87AE on #CDE2F5 h2#name 193.2px [gradient (worst of 7 stops)] "Valencia"
+  Dark: 390px  2 panel(s) dropped by a breakpoint: div#cta.cta, span.qd
+  Dark: 390px  2 target(s) under 24x24 in 2 kind(s): button#prev.ctl.aux "Previous story" 1x1 · button#nextb.ctl.aux "Next story" 1x1
+Page content sha256 (the accessibility line taken out): ccb183eba85ec0b82bbfc7634484603f18e9b8d2a8aee7c4b895ee06d3b4b359

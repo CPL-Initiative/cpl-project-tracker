@@ -865,7 +865,7 @@
         (rows.length > shown.length ? ", the first " + fmt(shown.length) + " shown" : "") });
       // quiet (the Library, Sam's mock of 2026-12-02): the count alone above the table, no row of tool words.
       var out = S.quiet ? el("div", null, [el("div", { cls: P + "count" }, [countWords]),
-        (function () { var pn = listPanel(); return pn ? el("div", { cls: P + (S.panel.below ? "stackb" : "split") }, [region, pn]) : region; })()])
+        splitRow(region)])
         : el("div", null, [el("div", { cls: P + "count" }, [countWords,
         el("span", { cls: CL.muted + " " + CL.small, id: P + "selcount", text: listSelWords() }),
         el("span", { cls: CL.note + " " + CL.small, id: P + "cellnote", role: "status", text: L.cellNote || "", hidden: L.cellNote ? null : "" }),
@@ -884,7 +884,7 @@
         word("Clear the selection", function () { L.sel = {}; redrawList(); }), wrapBtn,
         !S.fr || frState().open ? null : word("Find and replace", function () {
           frState().open = true; render(); var n = document.getElementById(FP + "find"); if (n) n.focus(); }, { id: FP + "open" }), dl]),
-        (function () { var pn = listPanel(); return pn ? el("div", { cls: P + (S.panel.below ? "stackb" : "split") }, [region, pn]) : region; })()]);
+        splitRow(region)]);
       var selKeys = Object.keys(L.sel);
       if (gi && selKeys.length) out.appendChild(listMovePanel(selKeys));
       if (rows.length > shown.length) out.appendChild(word("Show " + fmt(Math.min(LIST_LIMIT, rows.length - shown.length)) + " more",
@@ -1245,6 +1245,23 @@
         },
         open: function (k) { L.panel = k; L.open = null; L.edit = null; redrawList(); focusId(P + "panel-t"); }
       };
+    }
+    /* The table and its side panel share one flex row. Where the row cannot hold the panel's minimum and VIEW_MIN of
+       the list, the row stacks (the panel takes the full row width under the table), as below 900px (COBIx on #4336,
+       S782); fitSplit sets it once the row is on the page, on each window resize, and whenever the row's own width
+       changes without one (the hand-over panel opening beside the page narrows it; COBIx on #4369). */
+    function splitRow(region) {
+      var pn = listPanel();
+      if (!pn) return region;
+      if (S.panel.below) return el("div", { cls: P + "stackb" }, [region, pn]);
+      var row = el("div", { cls: P + "split", "data-cl-split": P }, [region, pn]);
+      setTimeout(function () { fitSplit(row); }, 0);
+      watchSplit(row);
+      return row;
+    }
+    function coverCss(at) {
+      return at + "." + P + "panel{flex:1 1 100% !important;width:auto !important;max-width:none !important;position:relative;max-height:none}" +
+        at + "." + P + "panel > ." + P + "pbody{overflow-y:visible}" + at + "." + P + "panel > ." + P + "pgrip{display:none}";
     }
     /* The side panel for the row L.panel names, or null when none is open or its row has left the List. */
     function listPanel() {
@@ -1632,7 +1649,8 @@
         "." + P + "pgrip:hover,." + P + "pgrip:focus-visible{background:var(--border-strong)}",
         "." + P + "pgrip:focus-visible{outline:2px solid var(--seal-blue);outline-offset:-2px}",
         // On a narrow window the panel wraps below the table at the full width, so a stored width never scrolls the page.
-        "@media (max-width: 900px){." + P + "panel{flex:1 1 100% !important;width:auto !important;max-width:none !important;position:relative;max-height:none}." + P + "panel > ." + P + "pbody{overflow-y:visible}." + P + "pgrip{display:none}}",
+        // A row too narrow for the panel's minimum beside 360px of list stacks the same way (P + "cover", fitSplit).
+        "@media (max-width: 900px){" + coverCss("") + "}", coverCss("." + P + "cover > "),
         "." + P + "trail{padding:6px 12px 0;font-size:.82rem;color:var(--text-muted);overflow-wrap:anywhere}",
         "." + P + "trail a{display:inline-block;min-height:24px;line-height:24px;color:var(--cobalt);text-underline-offset:3px}",
         "." + P + "trail-here{color:var(--text-strong)}",
@@ -1744,9 +1762,32 @@
      lower main window when resized. this is a rule for sidbars"); below 900px the window less a margin. */
   function panelMax(aside) {
     var vw = window.innerWidth || 1280, row = aside && aside.parentNode;
-    if (vw < 900) return Math.max(PANEL_MIN, Math.min(PANEL_MAX, vw - 24));
+    if (vw < 900 || (row && row.classList && row.classList.contains((row.getAttribute("data-cl-split") || "cl-") + "cover"))) {
+      return Math.max(PANEL_MIN, Math.min(PANEL_MAX, vw - 24));
+    }
     var rw = row && row.getBoundingClientRect ? Math.round(row.getBoundingClientRect().width) : 0;
     return rw > 0 ? Math.max(PANEL_MIN, Math.min(PANEL_MAX, rw - VIEW_MIN)) : PANEL_MAX;
+  }
+  /* Stack the row where its width less the panel's minimum leaves under VIEW_MIN of list (fitSplit, S782). */
+  function fitSplit(row) {
+    if (!row || !row.isConnected || !row.getBoundingClientRect) return;
+    var rw = Math.round(row.getBoundingClientRect().width);
+    row.classList.toggle((row.getAttribute("data-cl-split") || "cl-") + "cover", rw > 0 && rw - PANEL_MIN < VIEW_MIN);
+  }
+  window.addEventListener("resize", function () {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-cl-split]"), fitSplit);
+  });
+  /* One ResizeObserver for every split row: a row narrowed by something other than the window (the hand-over panel
+     taking its width beside the page) re-stacks too. Where the browser has none (jsdom), the window resize carries it. */
+  var splitObs = typeof window.ResizeObserver === "function" ? new window.ResizeObserver(function (entries) {
+    entries.forEach(function (e) { fitSplit(e.target); });
+  }) : null;
+  var splitRows = [];
+  function watchSplit(row) {
+    if (!splitObs) return;
+    // A redraw replaces the row: drop the ones that have left the page, so the observer holds only live rows.
+    splitRows = splitRows.filter(function (r) { if (r.isConnected) return true; splitObs.unobserve(r); return false; });
+    splitObs.observe(row); splitRows.push(row);
   }
   function panelW() {
     if (panelMem === undefined) { try { panelMem = parseInt(window.localStorage.getItem(PANEL_KEY), 10) || null; } catch (e) { panelMem = null; } }

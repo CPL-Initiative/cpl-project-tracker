@@ -1,0 +1,235 @@
+{
+ "pagination": {
+  "total": 3990,
+  "returned": 1000,
+  "page": 0,
+  "page_size": 1000
+ },
+ "items": [
+  {
+   "code": "3qsffk6f5",
+   "title": "AED 42.03B 33437",
+   "sub_title": "ESL Conversation B",
+   "term_name": "2027 Spring",
+   "term_id": "98695056-25f7-4818-b1ec-42d986169947",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  },
+  {
+   "code": "lkgsasz40",
+   "title": "AJ 221 30589",
+   "sub_title": "Narcotics & Vice Control",
+   "term_name": "2027 Spring",
+   "term_id": "98695056-25f7-4818-b1ec-42d986169947",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  },
+  {
+   "code": "hcue1dvgk",
+   "title": "A&P 120 30968",
+   "sub_title": "Intro Human Anat & Phys",
+   "term_name": "2027 Spring",
+   "term_id": "98695056-25f7-4818-b1ec-42d986169947",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  },
+  {
+   "code": "d1ryto4w7",
+   "title": "ARCH 111 32356",
+   "sub_title": "Arch Drafting and Design I",
+   "term_name": "2027 Spring",
+   "term_id": "98695056-25f7-4818-b1ec-42d986169947",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  },
+  {
+   "code": "yptme5uie",
+   "title": "ARCH 113 32362",
+   "sub_title": "Building Codes",
+   "term_name": "2027 Spring",
+   "term_id": "98695056-25f7-4818-b1ec-42d986169947",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  },
+  {
+   "code": "5uy0f8dp5",
+   "title": "ARCH 122 33385",
+   "sub_title": "Architectural Delineation",
+   "term_name": "2027 Spring",
+   "term_id": "98695056-25f7-4818-b1ec-42d986169947",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  },
+  {
+   "code": "509lh74f0",
+   "title": "ART 110 31476",
+   "sub_title": "Freehand Drawing",
+   "term_name": "2027 Spring",
+   "term_id": "98695056-25f7-4818-b1ec-42d986169947",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  },
+  {
+   "code": "348zg325e",
+   "title": "ART 110 31477",
+   "sub_title": "Freehand Drawing",
+   "term_name": "2027 Spring",
+   "term_id": "98695056-25f7-4818-b1ec-42d986169947",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  },
+  {
+   "code": "v6jgglbb5",
+   "title": "ART 112 31492",
+   "sub_title": "Life Drawing",
+   "term_name": "2027 Spring",
+   "term_id": "98695056-25f7-4818-b1ec-42d986169947",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  },
+  {
+   "code": "qv0gveqi6",
+   "title": "ART 112 31493",
+   "sub_title": "Life Drawing",
+   "term_name": "2027 Spring",
+   "term_id": "98695056-25f7-4818-b1ec-42d986169947",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  },
+  {
+   "code": "5tf9iz3p3",
+   "title": "ART 120 31518",
+   "sub_title": "Two-Dimensional Design",
+   "term_name": "2027 Spring",
+   "term_id": "98695056-25f7-4818-b1ec-42d986169947",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  },
+  {
+   "code": "ejy6kez9t",
+   "title": "ART 120 31519",
+   "sub_title": "Two-Dimensional Design",
+   "term_name": "2027 Spring",
+   "term_id": "98695056-25f7-4818-b1ec-42d986169947",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  },
+  {
+   "code": "hxwhdt1s9",
+   "title": "ART 130A 31524",
+   "sub_title": "Fundamentals of Painting",
+   "term_name": "2027 Spring",
+   "term_id": "98695056-25f7-4818-b1ec-42d986169947",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  },
+  {
+   "code": "4elqyc01d",
+   "title": "ART 130A 31525",
+   "sub_title": "Fundamentals of Painting",
+   "term_name": "2027 Spring",
+   "term_id": "98695056-25f7-4818-b1ec-42d986169947",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  },
+  {
+   "code": "0wioke2co",
+   "title": "ART 130B 31528",
+   "sub_title": "Fundamentals Of Painting",
+   "term_name": "2027 Spring",
+   "term_id": "98695056-25f7-4818-b1ec-42d986169947",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  },
+  {
+   "code": "fclgxt2lq",
+   "title": "ART 130B 31529",
+   "sub_title": "Fundamentals Of Painting",
+   "term_name": "2027 Spring",
+   "term_id": "98695056-25f7-4818-b1ec-42d986169947",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  },
+  {
+   "code": "pb0q7ueog",
+   "title": "ART 136 31536",
+   "sub_title": "Painting For Art Majors",
+   "term_name": "2027 Spring",
+   "term_id": "98695056-25f7-4818-b1ec-42d986169947",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  },
+  {
+   "code": "wft5dlsfg",
+   "title": "ART 136 31537",
+   "sub_title": "Painting For Art Majors",
+   "term_name": "2027 Spring",
+   "term_id": "98695056-25f7-4818-b1ec-42d986169947",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  },
+  {
+   "code": "xof2kuic2",
+   "title": "ART 213 31498",
+   "sub_title": "Intermediate Life Drawing",
+   "term_name": "2027 Spring",
+   "term_id": "98695056-25f7-4818-b1ec-42d986169947",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  },
+  {
+   "code": "dxws1zsmg",
+   "title": "ART 213 31499",
+   "sub_title": "Intermediate Life Drawing",
+   "term_name": "2027 Spring",
+   "term_id": "98695056-25f7-4818-b1ec-42d986169947",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  },
+  {
+   "code": "jxk3e1zf6",
+   "title": "ART 214 31500",
+   "sub_title": "ART213/214 Life Drawing",
+   "term_name": "2027 Spring",
+   "term_id": "98695056-25f7-4818-b1ec-42d986169947",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  },
+  {
+   "code": "trmbjbcw1",
+   "title": "ART 214 31501",
+   "sub_title": "Spec Studies In Life Draw",
+   "term_name": "2027 Spring",
+   "term_id": "98695056-25f7-4818-b1ec-42d986169947",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  },
+  {
+   "code": "o7gi96gkx",
+   "title": "ART 231 31532",
+   "sub_title": "Intermediate Painting",
+   "term_name": "2027 Spring",
+   "term_id": "98695056-25f7-4818-b1ec-42d986169947",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  },
+  {
+   "code": "m0iikeaoo",
+   "title": "ART 231 31533",
+   "sub_title": "Intermediate Painting",
+   "term_name": "2027 Spring",
+   "term_id": "98695056-25f7-4818-b1ec-42d986169947",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  },
+  {
+   "code": "vzh5l6hzw",
+   "title": "ASL 111 33114",
+   "sub_title": "American Sign Language II",
+   "term_name": "2027 Spring",
+   "term_id": "98695056-25f7-4818-b1ec-42d986169947",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  }
+ ]
+}

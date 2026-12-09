@@ -1,7 +1,7 @@
 ---
 title: "The Commons — lessons"
 date: 2026-10-18
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [lessons, commons, program-requirements, cer-procedures, skyview, common-cr-reference]
 artifacts:
   - commons_progress.js
@@ -879,3 +879,34 @@ What shipped: #4132 (`0c2240fa`): the doubt row and Courses card read Sam's ruli
   M1320, so the new map sits last in `ALIAS_MAPS` and a lookup that starts after it misreads them.
 - **A PDF cut belongs in its own module.** The outline cut moved to `kb/_course_outcomes_pdf_cut.py` so the build
   graph's tree-walk lint reads it (#4307); `commons_cor_still_needed` accepts outlines that print none (Citrus).
+
+## S783 (SkyHeron, Sam's session, 2026-12-08): checkpoint for S782's afternoon
+
+- **Retired from the lane:** the Citrus NEXT that read "the gate PR that counts objectives for an objectives-only
+  host, a larger trial, then the load". #4370 shipped the gate (22 of 22 on the trial), and S782 loaded 972 objective
+  rows in run 48100000869 (#4386, receipt with its live SELECT).
+- **"Marked ready" is two acts.** S782 took #4386 and #4387 out of draft but never posted the "Ready for COBIx review
+  on <head>" comment, so neither drew a review for an hour. Out of draft is not the Ready line; post both.
+
+## S784 (SkyTakahe, Sam's session, 2026-12-08): main fixed, WEXP A2 applied, the Pathways Reading line
+
+- **A test that pins a pre-sync state goes red when the sync lands.** `tests/wexp_remint_s777_test.py` (3) and (5)
+  read CRIM M10HY as still waiting on the A2 delete; once the daily build synced the curation snapshot they failed on
+  `main`. #4400 (`fixes-main`) branches each check on the overlay, so the test reads whichever state is live.
+- **A new alias map moves the era: rebuild the era-keyed flag files in the apply PR.** COBIx blocked #4404's first
+  head: registering the A2 map in `ALIAS_MAPS` sets aside every flag file stamped before it, so
+  `kb/_build_not_applicable.py`, `_build_inactive_cards.py`, `_build_retired_cards.py` and
+  `_build_noncredit_mirror_pairs.py` rerun in the same PR (A1's #4320 did). `kb/_wexp_remint.py`'s "Next:" line names
+  the chain and the SkyView re-key but not these four; the playbook now does
+  ([`coursecontrolnumber_remint`](coursecontrolnumber_remint.md#register-the-alias-map-before-the-post-apply-chain)).
+- **WEXP A2 is live.** CRIM M10HY (Santa Barbara City College AJ 290, Work Exp: Admin of Justice) is WEXP M10HY, number
+  kept (dry run #4401, apply #4404, receipt `kb/wexp_remint_out/2026-12-08/`); fresh read 0 rows; `supabase-rekey`
+  48163732068 succeeded and a live SELECT finds 0 `kb_curation` rows on either id. The next daily build should drop
+  WEXP M10HY from `kb/coci_inactive_cards.json` (COBIx); check it.
+- **A re-run tests the old merge, the second time in two days.** A PR whose `test` started before #4400 merged failed
+  again on rerun-failed-jobs, because the re-run tests the original merge SHA. Merging `main` into the branch once
+  fixed it, and a merge-only commit keeps COBIx's clear. S781 found the same
+  ([`ci_merge_lessons`](ci_merge_lessons.md)); now a KB note,
+  [`methodology-a-rerun-tests-the-original-merge`](kb-notes/methodology-a-rerun-tests-the-original-merge.md).
+- **One worker per issue.** S783's worker PR #4402 fixed #4391 (CPL Pathways showed the pilot count while the table
+  loaded); S784 stopped its own duplicate worker on finding it.

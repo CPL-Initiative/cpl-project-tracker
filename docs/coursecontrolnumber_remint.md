@@ -155,6 +155,11 @@ sitting further down the same list.
   stamped before it is set aside until the daily build rebuilds it (COBIx on
   #3519). A map registered late leaves the old flag files in force over the
   re-keyed ids, and a re-mint reuses slots, so a flag would hide a live card.
+- **Rebuild the era-keyed flag files in the apply PR (COBIx on #4404, S784, 2026-12-08).** Do not leave them to the
+  daily build: rerun `kb/_build_not_applicable.py`, `kb/_build_inactive_cards.py`, `kb/_build_retired_cards.py` and
+  `kb/_build_noncredit_mirror_pairs.py` after registering the map, and commit their output with the re-keyed files
+  (WEXP A1 #4320 and A2 #4404 both did). `kb/_wexp_remint.py`'s "Next:" message names them (`FLAG_BUILDERS`, S785); another
+  re-mint script's may not.
 
 ### Curation: alias, do NOT regenerate
 

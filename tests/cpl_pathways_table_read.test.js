@@ -22,7 +22,12 @@
 //   (g) a reviewer signing in re-reads the list and keeps the pathway shown, and the
 //       records already read are dropped;
 //   (h) the tab never waits on the table: it renders at once, and a list that lands
-//       later re-renders it with the reader's pick kept.
+//       later re-renders it with the reader's pick kept;
+//   (l) a slow table: until the list answers, a college's Pathways card and List say
+//       "Reading <college>'s programs…" and never show the pilot file's count or rows
+//       (Cerritos read 7 for about 20 seconds, then 308: #4391); its course maps stay;
+//   (m) the list shows as soon as its pages are in, before the counts; the CPL here
+//       figure says Reading until the counts land, then fills (#4391).
 
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
@@ -233,6 +238,14 @@ function pickRecord(w, root, title) {
     const note = root.querySelector(".cplpw-rnote");
     check("(e) and the page says why", !!note && /pilot file for now: the table could not be read \(program_requirement_records answered 500\)/.test(note.textContent), note && note.textContent);
     check("(e) once", root.querySelectorAll(".cplpw-rnote").length === 1);
+    // The note counts the pilot records shown for the picked college (#4391).
+    const nCerritos = FILE.filter((p) => p.college === "Cerritos College").length;
+    DRIVE.chooseCollege(w, root, "Cerritos College");
+    const note2 = root.querySelector(".cplpw-rnote");
+    check("(e) the note counts the pilot records shown for the college", !!note2 && nCerritos > 1
+      && note2.textContent.indexOf("Showing the " + nCerritos + " pilot records for Cerritos College.") >= 0, note2 && note2.textContent);
+    check("(e) and the college's card counts them, with no Reading line", !/Reading/.test((root.querySelector(".cplpw-card-n") || {}).textContent || "")
+      && !/Reading Cerritos College's programs/.test(root.textContent), root.querySelector(".cplpw-card-n") && root.querySelector(".cplpw-card-n").textContent);
   }
 
   // ── (e) with no pilot file either, the page still says so ──
@@ -311,7 +324,7 @@ function pickRecord(w, root, title) {
     w.CPL_PATHWAYS_TAB.activate();
     const root = w.document.getElementById("cpl-pathways-root");
     check("(h) the tab renders before the list answers", !!root.querySelector("select.cplpw-colsel"));
-    check("(h) meanwhile the file's programs stand in", recordTexts(w, root).length === FILE.length);
+    check("(h) meanwhile no pilot record stands in for the table's list (#4391)", recordTexts(w, root).length === 0, recordTexts(w, root));
     // the reader opens a featured map before the list lands
     DRIVE.openPathway(w, root, "Cerritos College", "Field Ironworker Supervisor");
     await settle();
@@ -441,6 +454,73 @@ function pickRecord(w, root, title) {
     DRIVE.chooseCollege(w, root, "Chaffey College");
     check("(k) Chaffey's List loads its programs", root.querySelector(".cplpw-card-n") && root.querySelector(".cplpw-card-n").textContent === "700",
       root.querySelector(".cplpw-card-n") && root.querySelector(".cplpw-card-n").textContent);
+  }
+
+  // ── (l) a slow table: the Reading line, never the pilot file's count (#4391) ──
+  {
+    const indexHold = [];
+    const rows = [];
+    for (let i = 0; i < 12; i++) rows.push({ college: "Cerritos College", control_number: String(80000 + i), program_title: "Cerritos Table Program " + i, award: "Associate in Science", checked: true });
+    const f = tableStub({ anonIndex: rows, indexHold });
+    const w = freshWindow(f);
+    w.CPL_PATHWAYS_TAB.activate();
+    await settle();
+    const root = w.document.getElementById("cpl-pathways-root");
+    check("(l) the list read is still waiting", indexHold.length >= 1, indexHold.length);
+    DRIVE.chooseCollege(w, root, "Cerritos College");
+    const pilot = FILE.filter((p) => p.college === "Cerritos College");
+    const cardN = () => (root.querySelector(".cplpw-card-n") || {}).textContent;
+    const cardS = () => (root.querySelector(".cplpw-card-s") || {}).textContent;
+    const maps = DRIVE.listTitles(root);
+    check("(l) before the table answers, the Pathways card does not read the pilot count", cardN() === "Reading" && cardN() !== String(pilot.length + maps.length), cardN());
+    check("(l) the card says it is reading the college's programs", cardS() === "Reading Cerritos College's programs…", cardS());
+    const lines = [...root.querySelectorAll("#cplpw-list .cplpw-nopath")].map((n) => n.textContent);
+    check("(l) the List says so too", lines.indexOf("Reading Cerritos College's programs…") >= 0, lines);
+    check("(l) no pilot record is listed", !pilot.some((p) => maps.indexOf(p.title) >= 0) && maps.length === 2, maps);
+    check("(l) the college's course maps stay", maps.indexOf("Field Ironworker Supervisor") >= 0, maps);
+    check("(l) the CPL here figure waits too", (root.querySelector('.cplpw-card[data-filter="here"] .cplpw-card-n') || {}).textContent === "Reading");
+    check("(l) the Programs word says it is reading", [...root.querySelectorAll(".cplpw-lens button")].some((b) => b.textContent === "Programs (reading…)"));
+    check("(l) no note says the table failed", !root.querySelector(".cplpw-rnote"));
+    indexHold.forEach((go) => go());
+    await settle(12);
+    check("(l) after the table answers, the card shows the table's count", cardN() === String(rows.length + maps.length), cardN());
+    check("(l) and the Reading line is gone", !/Reading Cerritos College's programs/.test(root.textContent));
+    check("(l) the List holds the table's programs", DRIVE.listTitles(root).indexOf("Cerritos Table Program 11") >= 0, DRIVE.listTitles(root).length);
+  }
+
+  // ── (m) the list before its counts (#4391: the counts pages held the list about 12 seconds) ──
+  {
+    const idx = [
+      { college: "Chaffey College", control_number: "91001", program_title: "Counted Program A", award: "Associate in Science", checked: true },
+      { college: "Chaffey College", control_number: "91002", program_title: "Counted Program B", award: "Associate in Science", checked: true },
+      { college: "Norco College", control_number: "91003", program_title: "Counted Program C", award: "Associate in Science", checked: true },
+    ];
+    const countsHold = [];
+    const json = (body) => ({ ok: true, status: 200, json: () => Promise.resolve(body) });
+    const f = function (url) {
+      if (/program_source_registry/.test(url)) return Promise.resolve(json([]));
+      if (!/program_requirement_records/.test(url)) return Promise.resolve(json([]));
+      const sel = new URLSearchParams(url.split("?")[1]).get("select") || "";
+      if (/counts:display->counts/.test(sel) && !/loaded_at/.test(sel)) {
+        const body = idx.map((r) => ({ college: r.college, control_number: r.control_number, counts: { courses: 4, here: r.control_number === "91002" ? 0 : 2, adopt: 0, consider: 0 } }));
+        return new Promise((res) => countsHold.push(() => res(json(body))));
+      }
+      if (/college=eq\./.test(url)) return Promise.resolve(json([]));
+      return Promise.resolve(json(idx));
+    };
+    const w = freshWindow(f);
+    w.CPL_PATHWAYS_TAB.activate();
+    await settle(12);
+    const root = w.document.getElementById("cpl-pathways-root");
+    const here = () => (root.querySelector('.cplpw-card[data-filter="here"] .cplpw-card-n') || {}).textContent;
+    const T = w.CPL_PATHWAYS_TAB._roepTable;
+    check("(m) the counts are still being read", countsHold.length >= 1, countsHold.length);
+    check("(m) the list is in before its counts", !!T.index && T.index.length === 3 && !T.index.some((r) => r.counts), T.index && T.index.length);
+    check("(m) the Pathways card counts the table's list", (root.querySelector(".cplpw-card-n") || {}).textContent === "3", (root.querySelector(".cplpw-card-n") || {}).textContent);
+    check("(m) the CPL here figure says Reading until the counts land", here() === "Reading", here());
+    countsHold.forEach((go) => go());
+    await settle(12);
+    check("(m) the counts fill the figure when they land", here() === "2", here());
   }
 
   let failed = 0;

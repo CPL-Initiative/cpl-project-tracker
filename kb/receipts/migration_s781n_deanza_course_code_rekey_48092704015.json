@@ -1,0 +1,25 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2026-12-08_s781n_deanza_course_code_rekey.sql",
+ "name": "s781n_deanza_course_code_rekey",
+ "version": "20261208153142",
+ "sha256": "05d18261cf5aefa5047fba4c30a6cd0beeede8d8c8199a18a60cece2bd449ff7",
+ "run": "48092704015",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {
+   "public.course_outcomes": 1705
+  },
+  "rewrites": [],
+  "backup_tables": {
+   "public.course_outcomes": "public.course_outcomes_backup_m20261208153142"
+  },
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source"
+ },
+ "status": 201,
+ "response": "[{\"result\":{\"max_id\":84287,\"min_id\":80723,\"updated\":1705}}]",
+ "ledger_status": 201,
+ "ledger_response": "[]"
+}

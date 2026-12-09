@@ -24418,8 +24418,9 @@
   "kb/anchor_rekey_out/2026-11-08/alias_map.json",
   "kb/stray_code_remint_out/2026-11-25/applied/alias_map.json",
   "kb/alignment_remint_out/2026-11-28/alias_map.json",
-  "kb/wexp_remint_out/2026-12-07/alias_map.json"
+  "kb/wexp_remint_out/2026-12-07/alias_map.json",
+  "kb/wexp_remint_out/2026-12-08/alias_map.json"
  ],
- "_rekeyed_at": "2026-12-07",
+ "_rekeyed_at": "2026-12-08",
  "_rekeyed_by": "kb/_rekey_crnc_mirrors.py"
 }

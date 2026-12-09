@@ -154,6 +154,32 @@ def record_code_suffixes(slugs: list[str]) -> dict[str, set[str]]:
     return out
 
 
+# Every link on the page, for outline_links (S783): ROWS_JS keeps 40 report-like rows, which shows a CourseLeaf
+# index's shape but not its list (Citrus College's course-outlines page links 1,407).
+LINKS_JS = """() => Array.from(document.querySelectorAll('a[href]'))
+  .map(a => ({href: a.href, text: (a.innerText || '').trim()}))"""
+
+
+def outline_links(links: list[dict], url: str) -> list[dict]:
+    """The page's links one level or more below the discover URL's own path, on its host: a catalog's outline list
+    (catalog.citruscollege.edu/course-outlines/ACCT-100/ under /course-outlines/). Fragments are dropped and each
+    address is kept once, with its code read from the link text."""
+    base = urllib.parse.urlsplit(url)
+    root = base.path if base.path.endswith("/") else base.path + "/"
+    out, seen = [], set()
+    for link in links:
+        u = urllib.parse.urlsplit(link.get("href") or "")
+        if u.netloc != base.netloc or not u.path.startswith(root) or u.path.rstrip("/") == root.rstrip("/"):
+            continue
+        href = urllib.parse.urlunsplit((u.scheme, u.netloc, u.path, u.query, ""))
+        if href in seen:
+            continue
+        seen.add(href)
+        text = (link.get("text") or "").strip()
+        out.append({"href": href, "text": text[:200], "code": norm_code(text[:60])})
+    return out
+
+
 def discover(reader, url: str) -> dict:
     seen = []  # responses; bodies are read after the load, never inside the handler
 
@@ -187,6 +213,7 @@ def discover(reader, url: str) -> dict:
         out["calls"] = calls_from(seen)
         return out
     out["rows_at_load"] = reader.page.evaluate(ROWS_JS)
+    out["outline_links"] = outline_links(reader.page.evaluate(LINKS_JS) or [], url)
     out["structure"] = reader.page.evaluate(STRUCTURE_JS)
     at_load = len(seen)
     try:

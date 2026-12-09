@@ -1,10 +1,10 @@
 {
  "_about": "Pre-fills for the CER's unclassified titles, written each night by kb/_cer_procedures.py from the procedures in kb/cer_procedures.json and the classifier. credential_reference.js pre-fills each row. A pre-fill no reason holds is also saved to kb_curation under its procedure's cohort (Open Asks Sheet 94 card 2, 2026-10-18); a held one waits for the curator's Save. Rows with a saved assignment are never here.",
- "_generated_at": "2026-12-07T21:07:41Z",
- "_queue_count": 14,
+ "_generated_at": "2026-12-08T19:51:53Z",
+ "_queue_count": 29,
  "_counts": {
-  "staged": 10,
-  "needs_you": 14,
+  "staged": 25,
+  "needs_you": 18,
   "not_yet_asked": 0
  },
  "_residual": [],
@@ -40,6 +40,60 @@
    ],
    "trainer": "U.S. Armed Forces"
   },
+  "BAKE 241 Credit By Exam": {
+   "title": "Baking Skills and Principles",
+   "issuer": "California Community Colleges",
+   "via": "identity",
+   "confidence": 0.8,
+   "note": "Rule 5c: the college's own title for BAKE 241; issuer = CCC.",
+   "procedure": "course-identity"
+  },
+  "BIOL 40B: Human Anatomy & Physiology II": {
+   "title": "Human Anatomy & Physiology Ii",
+   "issuer": "California Community Colleges",
+   "via": "identity",
+   "confidence": 0.8,
+   "note": "Rule 5c: the college's own title for BIOL 40B; issuer = CCC.",
+   "procedure": "course-identity"
+  },
+  "Black and White Photography I": {
+   "title": "Black and White Photography 1",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.88,
+   "note": "Accepted the cx hint and changed the Roman level numeral to Arabic. No CCN or C-ID was confirmed, so the title is the college's own course title.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "arabic-level-numerals",
+    "Rule 5c"
+   ]
+  },
+  "Black and White Photography II": {
+   "title": "Black and White Photography 2",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.88,
+   "note": "Accepted the cx hint and changed the Roman level numeral to Arabic. No CCN or C-ID was confirmed, so the title is the college's own course title.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "arabic-level-numerals",
+    "Rule 5c"
+   ]
+  },
+  "Building Information Modeling (BIM)": {
+   "title": "Building Information Modeling (BIM)",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.88,
+   "note": "",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c"
+   ]
+  },
   "California Department of Insurance Variable Life and Annuity": {
    "title": "California Variable Life and Variable Annuity Agent License",
    "issuer": "California Department of Insurance (CDI)",
@@ -52,6 +106,49 @@
     "Rule 6",
     "issuer-issues-the-card"
    ]
+  },
+  "Concrete Construction": {
+   "title": "Concrete Construction",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.85,
+   "note": "Set aside the cos hint naming NCCER as issuer. This is a local credit-by-exam course at San Jose City College, not an NCCER credential, so the issuer is California Community Colleges (Rule 8c-2).",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c",
+    "Rule 8c"
+   ]
+  },
+  "DAN-120 Conditioning and Alignment": {
+   "title": "Conditioning and Alignment",
+   "issuer": "California Community Colleges",
+   "via": "identity",
+   "confidence": 0.8,
+   "note": "Rule 5c: the college's own title for DAN 120; issuer = CCC.",
+   "procedure": "course-identity"
+  },
+  "ESOL 505 Advanced Reading and Writing for College Preparation": {
+   "title": "Reading and Writing for College Preparation Advanced",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.7,
+   "note": "Stripped the ESOL 505 course code and moved the leading 'Advanced' to the end. This looks like a Woodland noncredit ESOL course with CPL type Other, and no school is named, so the issuer is California Community Colleges. Not joined to the house family 'ESL Academic Reading and Writing Advanced', since it is not clearly the same course.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "level-words-last",
+    "Rule 5c"
+   ]
+  },
+  "ESOL 570 Accelerated Academic English for Nonnative Speakers III (Non-credit version for ESOL 70)": {
+   "title": "Accelerated Academic English for Nonnative Speakers III",
+   "issuer": "California Community Colleges",
+   "via": "identity",
+   "confidence": 0.8,
+   "note": "Rule 5c: the college's own title for ESOL 570; issuer = CCC.",
+   "procedure": "course-identity"
   },
   "FINRA Series 63 – Uniform Securities State Law Examination": {
    "title": "Series 63: Uniform Securities Agent State Law Examination",
@@ -66,6 +163,14 @@
     "issuer-issues-the-card"
    ]
   },
+  "Foundations of Photography": {
+   "title": "Foundations of Photography",
+   "issuer": "California Community Colleges",
+   "via": "family",
+   "confidence": 0.8,
+   "note": "Matched the existing house family 'Foundations of Photography'; issuer from the curated credential KB.",
+   "procedure": "brand-family"
+  },
   "GD&T Measurement Machine Technology": {
    "title": "GD&T Measurement Machine Technology",
    "issuer": "California Community Colleges",
@@ -75,6 +180,19 @@
    "procedure": "classifier",
    "rests_on": [
     "course-identity",
+    "Rule 5c"
+   ]
+  },
+  "Human Anatomy & Physiology I": {
+   "title": "Human Anatomy and Physiology 1",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.82,
+   "note": "Used an Arabic level numeral and wrote '&' as 'and'. Kept this separate from the unnumbered family 'Human Anatomy and Physiology', because the first course of a sequence is a narrower competency. No CCN or C-ID was confirmed.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "arabic-level-numerals",
     "Rule 5c"
    ]
   },
@@ -90,6 +208,14 @@
     "issuer-issues-the-card"
    ]
   },
+  "Introduction to Digital Photography": {
+   "title": "Introduction to Digital Photography",
+   "issuer": "California Community Colleges",
+   "via": "family",
+   "confidence": 0.8,
+   "note": "Matched the existing house family 'Introduction to Digital Photography'; issuer from the curated credential KB.",
+   "procedure": "brand-family"
+  },
   "KIA University Certification Service Technician Maintenance": {
    "title": "Kia Service Technician: Maintenance",
    "issuer": "Kia America",
@@ -103,6 +229,19 @@
     "Rule 7"
    ],
    "trainer": "Kia University"
+  },
+  "Lighting for Photography": {
+   "title": "Photographic Lighting",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.72,
+   "note": "Joined to the existing California Community Colleges family 'Photographic Lighting' as likely the same course content. Faculty may split it back out to 'Lighting for Photography'.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "join-when-likely-one",
+    "Rule 5c"
+   ]
   },
   "Linux Operating System and Apache Web Server - CompTIA": {
    "title": "CompTIA Linux+",
@@ -129,6 +268,31 @@
     "issuer-issues-the-card",
     "join-when-likely-one",
     "Rule 1"
+   ]
+  },
+  "Project Management for Construction": {
+   "title": "Project Management for Construction",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.88,
+   "note": "",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c"
+   ]
+  },
+  "Residential Construction Framing": {
+   "title": "Residential Framing",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.74,
+   "note": "Joined to the existing California Community Colleges family 'Residential Framing' as likely the same competency. Faculty may split it back out to 'Residential Construction Framing'.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "join-when-likely-one",
+    "Rule 5c"
    ]
   },
   "WST 235 Advanced Water Treatment Operator - CA-NV American Waterworks Association Advanced Water Treatment Operator Grade III Level Certification": {

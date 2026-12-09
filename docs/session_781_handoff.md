@@ -71,6 +71,18 @@ S780 spent the run on Sam's showcase and panel asks, so S779's queue carries ove
 side (`d-showcase-programs-with-cpl-from-dash-2026-12-08`, verified_by Sam). Written as `proposed`:
 `p-migration-without-declared-rows-rolls-back-s780`, plus the two showcase decision rows the apply loaded.
 
+## S780 late addendum (2026-12-08 ~14:40Z, EMERGENCY checkpoint)
+
+Sam's showcase edits are in **#4381** (draft; mark it ready and post "Ready for COBIx review on <head>" once `test`
+passes): "Veterans earning credit"; "Aug 8" reads "this quarter"; a gold-star college has collected at least 75% of its
+enrolled veterans' JSTs; "Journeyworkers and apprentices can earn 30+ credits"; Credential Catalog (beta) and CPL
+Pathways (beta) links. **Open, Sam's ask:** each apprenticeship trade should show its highest-unit program's total, not
+the college's summed units (American River Carpentry's 175.5 sums ~120 exhibits over several programs). The figures are
+typed in `scripts/innovation_showcase/showcase_inputs.json`; computing one program's total needs each program's course
+list joined to exhibit units (`kb/apprentice_roster_out/american-river-college.json` lists the programs). Measure it,
+then rebuild with `build.py`. Not refreshed in this addendum: INDEX, lessons doc, KB notes, vault note, status files,
+pipeline tab, READMEs.
+
 ## Read in order
 
 1. `docs/reference/lanes/library.md`, the S780 LIVE line.

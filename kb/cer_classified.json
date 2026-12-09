@@ -8749,6 +8749,42 @@
    "hints": "6c5d871936",
    "asked": "2026-10-31"
   },
+  "Black and White Photography I": {
+   "raw_title": "Black and White Photography I",
+   "unified_title": "Black and White Photography 1",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "arabic-level-numerals",
+    "Rule 5c"
+   ],
+   "_notes": "Accepted the cx hint and changed the Roman level numeral to Arabic. No CCN or C-ID was confirmed, so the title is the college's own course title.",
+   "rules": "75e72fb99f8c",
+   "hints": "e61b895271",
+   "asked": "2026-12-08"
+  },
+  "Black and White Photography II": {
+   "raw_title": "Black and White Photography II",
+   "unified_title": "Black and White Photography 2",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "arabic-level-numerals",
+    "Rule 5c"
+   ],
+   "_notes": "Accepted the cx hint and changed the Roman level numeral to Arabic. No CCN or C-ID was confirmed, so the title is the college's own course title.",
+   "rules": "75e72fb99f8c",
+   "hints": "3a63e05e25",
+   "asked": "2026-12-08"
+  },
   "Boatworks 101 Apprenticeship Industry Recognized Training": {
    "raw_title": "Boatworks 101 Apprenticeship Industry Recognized Training",
    "unified_title": "Boatworks 101 Apprenticeship",
@@ -8783,6 +8819,23 @@
    "rules": "e9d6bb7f8641",
    "hints": "71d53b27b2",
    "asked": "2026-10-31"
+  },
+  "Building Information Modeling (BIM)": {
+   "raw_title": "Building Information Modeling (BIM)",
+   "unified_title": "Building Information Modeling (BIM)",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "e4e5834981",
+   "asked": "2026-12-08"
   },
   "Building Trades & Construction 2 HS-SBCUSD": {
    "raw_title": "Building Trades & Construction 2 HS-SBCUSD",
@@ -12028,6 +12081,25 @@
    "hints": "7c70785926",
    "asked": "2026-10-31"
   },
+  "Concrete Construction": {
+   "raw_title": "Concrete Construction",
+   "unified_title": "Concrete Construction",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.86,
+   "confidence_issuer": 0.85,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "mechanism-collapses",
+    "Rule 5c",
+    "Rule 8c"
+   ],
+   "_notes": "Set aside the cos hint naming NCCER as issuer. This is a local credit-by-exam course at San Jose City College, not an NCCER credential, so the issuer is California Community Colleges (Rule 8c-2).",
+   "rules": "75e72fb99f8c",
+   "hints": "a548da8ba6",
+   "asked": "2026-12-08"
+  },
   "Construction Documentation I - Credit by Exam (ARCH 251 )": {
    "raw_title": "Construction Documentation I - Credit by Exam (ARCH 251 )",
    "unified_title": "Construction Documentation 1",
@@ -14361,6 +14433,24 @@
    "_notes": "New title. The ampersand was normalized to 'and'.",
    "rules": "575c290d755b",
    "asked": "2026-10-18"
+  },
+  "ESOL 505 Advanced Reading and Writing for College Preparation": {
+   "raw_title": "ESOL 505 Advanced Reading and Writing for College Preparation",
+   "unified_title": "Reading and Writing for College Preparation Advanced",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.72,
+   "confidence_issuer": 0.7,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "level-words-last",
+    "Rule 5c"
+   ],
+   "_notes": "Stripped the ESOL 505 course code and moved the leading 'Advanced' to the end. This looks like a Woodland noncredit ESOL course with CPL type Other, and no school is named, so the issuer is California Community Colleges. Not joined to the house family 'ESL Academic Reading and Writing Advanced', since it is not clearly the same course.",
+   "rules": "75e72fb99f8c",
+   "hints": "dcd0149603",
+   "asked": "2026-12-08"
   },
   "ESRI Technical Certification - GEOG 025": {
    "raw_title": "ESRI Technical Certification - GEOG 025",
@@ -18319,6 +18409,24 @@
    "rules": "575c290d755b",
    "hints": "b4d2b73c26",
    "asked": "2026-10-18"
+  },
+  "Human Anatomy & Physiology I": {
+   "raw_title": "Human Anatomy & Physiology I",
+   "unified_title": "Human Anatomy and Physiology 1",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.82,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "arabic-level-numerals",
+    "Rule 5c"
+   ],
+   "_notes": "Used an Arabic level numeral and wrote '&' as 'and'. Kept this separate from the unnumbered family 'Human Anatomy and Physiology', because the first course of a sequence is a narrower competency. No CCN or C-ID was confirmed.",
+   "rules": "75e72fb99f8c",
+   "hints": "c741f2054e",
+   "asked": "2026-12-08"
   },
   "Human Anatomy & Physiology III": {
    "raw_title": "Human Anatomy & Physiology III",
@@ -23718,6 +23826,24 @@
    "_notes": null,
    "rules": "575c290d755b",
    "asked": "2026-10-18"
+  },
+  "Lighting for Photography": {
+   "raw_title": "Lighting for Photography",
+   "unified_title": "Photographic Lighting",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.72,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "join-when-likely-one",
+    "Rule 5c"
+   ],
+   "_notes": "Joined to the existing California Community Colleges family 'Photographic Lighting' as likely the same course content. Faculty may split it back out to 'Lighting for Photography'.",
+   "rules": "75e72fb99f8c",
+   "hints": "ecbd903a97",
+   "asked": "2026-12-08"
   },
   "Linux Operating System and Apache Web Server - CompTIA": {
    "raw_title": "Linux Operating System and Apache Web Server - CompTIA",
@@ -30647,6 +30773,23 @@
    "hints": "85e550e37b",
    "asked": "2026-10-31"
   },
+  "Project Management for Construction": {
+   "raw_title": "Project Management for Construction",
+   "unified_title": "Project Management for Construction",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.88,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "Rule 5c"
+   ],
+   "_notes": null,
+   "rules": "75e72fb99f8c",
+   "hints": "98310225b3",
+   "asked": "2026-12-08"
+  },
   "Public Safety First Aid (PSFA)": {
    "raw_title": "Public Safety First Aid (PSFA)",
    "unified_title": "Public Safety First Aid (PSFA)",
@@ -31191,6 +31334,24 @@
    "_notes": "The cx hint is mended by stripping 'High School Articulation'. No school is named, so the issuer is Local High School.",
    "rules": "575c290d755b",
    "asked": "2026-10-18"
+  },
+  "Residential Construction Framing": {
+   "raw_title": "Residential Construction Framing",
+   "unified_title": "Residential Framing",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.74,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "course-identity",
+    "join-when-likely-one",
+    "Rule 5c"
+   ],
+   "_notes": "Joined to the existing California Community Colleges family 'Residential Framing' as likely the same competency. Faculty may split it back out to 'Residential Construction Framing'.",
+   "rules": "75e72fb99f8c",
+   "hints": "e75f0114d1",
+   "asked": "2026-12-08"
   },
   "Residential Electrical DAS Journeyman": {
    "raw_title": "Residential Electrical DAS Journeyman",

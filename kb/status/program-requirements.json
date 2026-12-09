@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-08T09:36:20Z",
-  "session": 781,
-  "moniker": "SkyPipit",
+  "written_at": "2026-12-08T21:37:55Z",
+  "session": 784,
+  "moniker": "SkyTakahe",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_782_handoff.md",
+  "handoff": "docs/session_785_handoff.md",
   "next_step": {
-    "title": "Let the lookup take the pin",
-    "text": "The title-and-award lookup does not look at a capture's pins, so 146 pins for programs with no closed course list stay unread. The night routine owns that follow-up, with a second reader and its own self-recall test, before more item 1 paid reads. Its hunt row is rechecked on Dec 8."
+    "title": "Check the WEXP daily build, then the nosubj rechecks",
+    "text": "The build after the CRIM M10HY move should drop WEXP M10HY from the inactive list; then the Dec 9 hunt rechecks. The harvest stays with the night routine."
   },
   "round": {
     "_what": "The Programs job's current round of Sam's rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -348,6 +348,18 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-08T21:35:00Z",
+      "text": "No harvest data moved in Sam's session 784 (main fixed, the WEXP A2 move applied, the CPL Pathways Reading line). The harvest stays with the night routine. Today's headline: 15,779 of 20,282 active programs have a complete record, at 118 colleges."
+    },
+    {
+      "at": "2026-12-08T17:22:00Z",
+      "text": "No harvest data moved in Sam's session 783 (a checkpoint of S782's afternoon: Citrus College's 972 objective rows loaded, the Library's Replace merged). The harvest stays with the night routine. Today's headline: 15,779 of 20,282 active programs have a complete record, at 118 colleges."
+    },
+    {
+      "at": "2026-12-08T15:05:00Z",
+      "text": "No harvest data moved at the start of Sam's session 782 (the hand-over from the phone session and a light checkpoint). The harvest stays with the night routine. Today's headline: 15,779 of 20,282 active programs have a complete record, at 118 colleges."
+    },
     {
       "at": "2026-12-08T09:35:00Z",
       "text": "No harvest data moved in Sam's session 781 (the WEXP un-merge, main's test fix and the dash count log). The harvest stays with the night routine. Today's headline: 15,779 of 20,282 active programs have a complete record, at 118 colleges."
@@ -1479,16 +1491,23 @@
       "complete": 15779,
       "colleges": 118,
       "gaps_noted": 2206
+    },
+    {
+      "day": "2026-12-09",
+      "active": 20282,
+      "complete": 15779,
+      "colleges": 118,
+      "gaps_noted": 2206
     }
   ],
   "next_run": {
     "name": "CPL Queue",
     "every_hours": 1,
-    "at": "2026-12-08T10:12:00Z"
+    "at": "2026-12-09T06:12:00Z"
   },
   "harvest": {
-    "day": "2026-12-05",
-    "gaps": 2927,
+    "day": "2026-12-08",
+    "gaps": 2932,
     "parts": {
       "links": {
         "catalog": [
@@ -1509,21 +1528,21 @@
         20282
       ],
       "coci": [
-        17718,
+        17790,
         20282
       ],
       "outcomes": {
         "slo": [
-          38440,
+          43347,
           88736
         ],
         "plo": [
-          17718,
+          17790,
           20282
         ]
       },
       "careers": [
-        16750,
+        16822,
         20282
       ]
     }

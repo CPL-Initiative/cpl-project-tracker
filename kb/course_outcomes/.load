@@ -1,2 +1,2 @@
-host=gavilan
-run=2026-12-07T21:06Z S779 Gavilan College, read 47839879771 (PDF outlines; expect 1,014 rows, flag pdf_outline_read, confidence 90; insert-only; reader fix #4307 merged)
+host=citruscollege
+run=2026-12-08T18:00Z S783 Citrus College common course numbers, read 48120213385 (1 part; 29 courses at the catalog's own addresses, objectives only, SLOs on hold per Sam 2026-12-07; dry run 29 rows holding 209 objectives; insert-only)

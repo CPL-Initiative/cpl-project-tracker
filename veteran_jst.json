@@ -1,23 +1,23 @@
 {
-  "scraped_at": "2026-12-08T01:36:57.299289+00:00",
+  "scraped_at": "2026-12-08T21:27:25.720389+00:00",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "star_threshold": 0.75,
   "statewide": {
     "vets": 34565,
-    "jst": 33492,
-    "star_colleges": 79
+    "jst": 33580,
+    "star_colleges": 81
   },
-  "computed_star_colleges": 79,
+  "computed_star_colleges": 81,
   "colleges": {
     "Chaffey College": {
       "vets": 207,
-      "jst": 423,
+      "jst": 439,
       "star": true
     },
     "Los Angeles Pierce College": {
       "vets": 286,
-      "jst": 179,
+      "jst": 195,
       "star": false
     },
     "Santiago Canyon College": {
@@ -57,7 +57,7 @@
     },
     "Norco College": {
       "vets": 686,
-      "jst": 588,
+      "jst": 591,
       "star": true
     },
     "Cabrillo College": {
@@ -102,8 +102,8 @@
     },
     "Saddleback College": {
       "vets": 807,
-      "jst": 595,
-      "star": false
+      "jst": 613,
+      "star": true
     },
     "Southwestern College": {
       "vets": 675,
@@ -132,12 +132,12 @@
     },
     "Modesto Junior College": {
       "vets": 223,
-      "jst": 170,
+      "jst": 171,
       "star": true
     },
     "Santa Ana College": {
       "vets": 392,
-      "jst": 398,
+      "jst": 399,
       "star": true
     },
     "Barstow Community College": {
@@ -167,7 +167,7 @@
     },
     "Irvine Valley College": {
       "vets": 247,
-      "jst": 220,
+      "jst": 246,
       "star": true
     },
     "Sierra College": {
@@ -242,7 +242,7 @@
     },
     "Golden West College": {
       "vets": 227,
-      "jst": 177,
+      "jst": 178,
       "star": true
     },
     "Evergreen Valley College": {
@@ -257,7 +257,7 @@
     },
     "Los Angeles Mission College": {
       "vets": 103,
-      "jst": 152,
+      "jst": 153,
       "star": true
     },
     "Napa Valley College": {
@@ -362,8 +362,8 @@
     },
     "Palo Verde College": {
       "vets": 15,
-      "jst": 9,
-      "star": false
+      "jst": 12,
+      "star": true
     },
     "Hartnell College": {
       "vets": 122,
@@ -422,7 +422,7 @@
     },
     "American River College": {
       "vets": 311,
-      "jst": 57,
+      "jst": 58,
       "star": false
     },
     "Compton College": {
@@ -437,7 +437,7 @@
     },
     "Los Medanos College": {
       "vets": 154,
-      "jst": 263,
+      "jst": 264,
       "star": true
     },
     "Cañada College": {
