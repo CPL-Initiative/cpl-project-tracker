@@ -1134,3 +1134,20 @@ Riverside's Colleague is the only other schedule system on file; no other colleg
   the 2024-25 PDF; the reader had read the 2026-27 eLumen catalog since 2026-11-25 (run 45630168042). The row left the
   seeds with the Bakersfield one (160 to 158). Code-only titles with no recorded print form stay for a person: Barstow
   ARTS, San Jose City ART, DANCE, MUSIC.
+
+## S786 (SkyFalcon, Sam's session, 2026-12-09): the mapped re-mint and its readiness card
+
+- **Applied (#4445; dry run #4443; COBIx's #4419).** `kb/_mapped_remint.py` pins the 564 mapped M-IDs
+  (`kb/reference/mapped_mids.json`) and splits DENT M1105 (nursing/LVN to NRSR M1298; Glendale EMS 242, SBVC HUMSV 133,
+  Santa Rosa PHT 155 to PHMT M1105) and COMP M1038 (C and C# to COMP M1115 and M1116). Pierce's 2 articulations moved;
+  `supabase-rekey` 48329080621 moved 0 pairs. The record: `docs/reference/mid_lifecycle.md`, newest instance.
+- **Lesson: an apply that moves articulations or adds an island rebuilds SkyView in the same PR.** #4445 did not, and
+  `main` stayed red about two hours until #4454 rebuilt `prototype/ccr_cpl.json`, the three `ccr_universe*.json`
+  files and `ccr_sky.json`, and fixed three tests. Run every `tests/ccr_*` test, JS and Python, before the land
+  (the playbook, `docs/coursecontrolnumber_remint.md`).
+- **Lesson: never let a check skip when its data moves.** CI's runner fails a test whose check count falls, so #4454
+  gave `ccr_skyview_shared_key` a synthetic Citrus and Desert key (its live count fell from 1,652 to 330), and
+  `ccr_skyview_false_college_cn` check 10 accepts a payload the build already cleaned (`drop_false_college_rows`
+  drops the 110 pinned Citrus rows). `mid_mapped_readiness_test` check 9 had read a shadowed `keys`.
+- **The Ready-to-remint-as-mapped card (#4444):** counts eligible members only; only paired outlines count toward the
+  bar. After the apply: ready 552, pool 2,622, needs text 1,243, held 827, 202 on the bar.

@@ -76,6 +76,11 @@ def readers():
     return _READERS
 
 
+def census_blocked_entry(url: str) -> dict | None:
+    """The kb/reference/blocked_hosts.json entry covering url, or None (kb/_blocked_hosts.py)."""
+    return readers()["census"]._blocked_entry(url)
+
+
 # ── what a parse found, as counts and heading words only ──
 def counts_of(page_html: str, text: str, url: str | None = None) -> dict:
     """The outline parser's count for a page or a file's text: outcomes, objectives, and the section headings the
@@ -305,6 +310,9 @@ def fetch_api(address: str, ua: str, robots_allows, opener=None):
     """One GET under the reader's name, robots.txt first. Returns (status, headers, body, error, refused)."""
     opener = opener or urllib.request.urlopen
     root = "%s://%s/" % urllib.parse.urlparse(address)[:2]
+    if census_blocked_entry(address):
+        # Listed in kb/reference/blocked_hosts.json: no request, robots.txt included (Courses, 2026-12-09).
+        return None, {}, b"", None, True
     try:
         with opener(urllib.request.Request(root + "robots.txt", headers={"User-Agent": ua}), timeout=20) as r:
             robots = r.read().decode("utf-8", "replace") if r.status == 200 else None

@@ -16931,7 +16931,7 @@
      ],
      "title": "Common Subjects Reference (CSR) \u2014 one Common SUBJ per MQ discipline \u2014 lane state",
      "type": null,
-     "updated": "2026-12-07"
+     "updated": "2026-12-09"
     },
     {
      "created": "2026-08-28",
@@ -17115,7 +17115,7 @@
      ],
      "title": "Library / where decks, films and documents live \u2014 lane state",
      "type": null,
-     "updated": "2026-12-08"
+     "updated": "2026-12-09"
     },
     {
      "created": "2026-08-28",
@@ -17258,7 +17258,7 @@
      ],
      "title": "Program requirements harvest \u2014 lane state",
      "type": null,
-     "updated": "2026-12-04"
+     "updated": "2026-12-09"
     },
     {
      "created": "2026-08-28",
@@ -17340,7 +17340,7 @@
      ],
      "title": "Sierra retrieval + corpus \u2014 lane state",
      "type": null,
-     "updated": "2026-11-14"
+     "updated": "2026-12-09"
     },
     {
      "created": "2026-10-08",
@@ -17465,7 +17465,7 @@
      ],
      "title": "Blocked sources: what a session does before a refused read becomes a hunt row",
      "type": null,
-     "updated": "2026-12-02"
+     "updated": "2026-12-09"
     },
     {
      "created": "2026-08-28",
@@ -17963,8 +17963,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 735,
+   "count": 736,
    "docs": [
+    {
+     "created": "2026-12-09",
+     "governs": [],
+     "n": 787,
+     "path": "docs/session_787_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 787 handoff (from S786 SkyFalcon, 2026-12-09: the mapped re-mint applied, main fixed, the Jan 15 collection plan, three cleared PRs to merge)",
+     "type": null,
+     "updated": "2026-12-09"
+    },
     {
      "created": "2026-12-09",
      "governs": [],
@@ -30027,5 +30041,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1651
+ "total": 1652
 }

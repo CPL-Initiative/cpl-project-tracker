@@ -76,8 +76,11 @@ event: done
 data: {}
 ```
 
-Rate limit: 20 requests / minute / IP (HTTP 429 on exceed). Every turn is logged
-to `chat_interactions` (anon-INSERT, no SELECT) — **don't put PII in queries.**
+Rate limit: 20 requests / minute / IP, plus a durable daily quota of 150 turns per IP
+and 600 statewide (HTTP 429 on exceed; the daily one carries `code: "daily_ip"` or
+`"daily_global"`). Every turn is logged to `chat_interactions` (no public SELECT); a
+database trigger redacts email, phone, SSN and student-ID patterns, but names and
+addresses stay, and rows are kept 90 days — **don't put PII in queries.**
 
 ## Secrets (already set on the project — not in this repo)
 

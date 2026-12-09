@@ -202,12 +202,15 @@ block("(3)", function () {
     /await Promise\.all\(\[[\s\S]*?deriveViewer\(req\.headers\)[\s\S]*?\]\);/.test(HANDLER_CODE),
     "so recognizing a reviewer costs no latency a public reader pays for");
   const viewerMentions = (HANDLER_CODE.match(/\bviewer\b/g) || []).length;
-  check("(3) ⭐ the viewer reaches exactly two places — the log row and the meta frame",
-    viewerMentions === 5
+  // The third place is the daily quota gate (#4439; Sam, 2026-12-09 5:31 AM PT: the caps count public visitors only).
+  // It reads the kind to decide whether a turn is counted, never what the prompt or retrieval sees.
+  check("(3) ⭐ the viewer reaches exactly three places — the log row, the meta frame and the daily quota gate",
+    viewerMentions === 6
       && /, viewer\] = await Promise\.all\(/.test(HANDLER_CODE)
-      && (HANDLER_CODE.match(/viewer: viewer\.kind/g) || []).length === 2,
-    "found " + viewerMentions + " code mentions, expected 5 (1 binding + 2 in the meta frame + 2 in the log insert). "
-    + "A prompt or retrieval consumer is the SECOND build and routes through Governance first");
+      && (HANDLER_CODE.match(/viewer: viewer\.kind/g) || []).length === 2
+      && /if \(viewer\.kind === "public"\) \{\s*const quota = await takeDailyQuota\(sb, ip\);/.test(HANDLER_CODE),
+    "found " + viewerMentions + " code mentions, expected 6 (1 binding + 2 in the meta frame + 2 in the log insert + 1 "
+    + "in the quota gate). A prompt or retrieval consumer is the SECOND build and routes through Governance first");
   check("(3) …the log insert carries both the viewer and the surface",
     /\.from\("chat_interactions"\)\.insert\(\{[\s\S]*?viewer: viewer\.kind,[\s\S]*?surface: hostSurface,[\s\S]*?\}\);/.test(HANDLER));
   check("(3) …and the meta frame names exactly {surface, viewer}",

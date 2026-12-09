@@ -326,6 +326,7 @@
     "sierra_model_choice.test.js": 20,
     "sierra_offerings_retrieval.test.js": 19,
     "sierra_one_cobi.test.js": 60,
+    "sierra_origin_and_quota.test.js": 105,
     "sierra_page.test.js": 32,
     "sierra_place_anchor.test.js": 96,
     "sierra_program_search.test.js": 37,

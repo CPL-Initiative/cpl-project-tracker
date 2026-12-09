@@ -72,8 +72,8 @@ Every document in `docs/`, by lane. Rebuild with `python3 kb/_build_docs_index.p
 | Lessons docs | 96 | [`catalog/lessons.md`](catalog/lessons.md) |
 | Workstream docs | 117 | [`catalog/workstream-docs.md`](catalog/workstream-docs.md) |
 | Reference (pull-side) | 80 | [`catalog/reference.md`](catalog/reference.md) |
-| Session handoffs | 735 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
-| **total** | **1651** | |
+| Session handoffs | 736 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
+| **total** | **1652** | |
 <!-- /generated:corpus -->
 
 Not covered by a lane catalog:
@@ -124,6 +124,7 @@ Authoritative external sources we've cached:
 - [`reference/`](reference/) — ASCCC / COCI / CCN-CID source documents
 
 ## Update history
+- 2026-12-09 (S786 SkyFalcon, Sam's session, full checkpoint): #4440 (Cerritos showcase Rev 52), #4441 (Library on a magic-link sign-in), #4442 (library_check reads a showcase page), #4443 and #4445 (the mapped re-mint, dry run and apply: 564 pinned, DENT M1105 and COMP M1038 split), #4444 (the Ready-to-remint-as-mapped card), #4454 (fixes-main: SkyView payloads rebuilt). Lanes `program-requirements-harvest`, `common-subjects-reference`, `library` and `sierra-retrieval-corpus` compacted; handoff `session_787_handoff.md`.
 - 2026-12-09 (S785 SkyKiwi, Sam's session, light checkpoint): A2's daily build verified; #4416 (UA Local 342 and Iron Workers hunt rows retired; A3 waits on its list); the other S785 session's #4410 and #4418 (the Simple Syllabus reader). Handoff 786.
 - 2026-12-08 (S784 SkyTakahe, Sam's session, full checkpoint): #4400 (fixes-main, the WEXP pins read the synced state), #4401 (WEXP A2 dry run) and #4404 (applied: CRIM M10HY to WEXP M10HY; rekey run 48163732068, 0 rows live), #4402 (CPL Pathways Reading line, issue #4391), #4396 and #4397 (showcase); #4406 open; one KB note (a re-run tests the original merge); handoff 785 (SkyKiwi).
 - 2026-12-08 (S783 SkyHeron, Sam's session, light checkpoint at start): a checkpoint of S782's afternoon: #4370 and #4386 (Citrus objectives, 972 rows live), #4384 (Library part B) with apply #4387, #4385 (List panel follow-up). Lanes `commons`, `library`; handoff 784.
@@ -131,4 +132,3 @@ Authoritative external sources we've cached:
 - 2026-12-08 (S781 SkyPipit, Sam's session, full checkpoint): #4343 (hunt rows), #4345 (WEXP A2 applied, run 48009079867), #4346 (fixes-main, the ruled white background), #4347 (59 nosubj picks), #4348 (showcase rebuild in the daily build) merged; #4350 and #4351 cleared. Lane `common-subjects-reference`; Pipeline re-mint card; handoff 782.
 - 2026-12-08 (S780 SkyMarten, Sam's session, full checkpoint): #4332 (Innovation Showcase pages), #4333 (dash and fact sheet), #4334 (follow-ups, the programs-with-CPL count back in), #4336 (Commons panels beside the view), #4337 (Library records applied, run 47968337220) merged; #4339 (migration header lint) open. Lanes `library`, `commons`; handoff 781.
 - 2026-12-07 (S779 SkyRosella, Sam's session, full checkpoint): #4307 (the PDF outline cut in its own module), #4323 (Gavilan loaded, 1,014 rows, run 47919429196), #4320 (WEXP A1 applied; the daily push lost, re-dispatched 47927444134), #4318 (dash student-count migration applied), #4319, #4314; the dec7 and emergency_smpl exhibit loads; #4326 (fixes-main) and #4313 open. Lanes `commons`, `common-subjects-reference`, `cer-procedures`, `map-custom-reports`; Pipeline re-mint card; handoff 780.
-- 2026-12-07 (S778 SkyQuoll, Sam's session, full checkpoint): #4301 (fixes-main after the ASE rename), #4302, #4303, #4304 (emergency prep and sheet metal and plumbing filing), #4306 (the cr card's live-fail line), #4300 (WEXP A1 dry run, A2 migration; nothing applied) merged by the COBIx workflow; #4299, #4307, #4311, #4312, #4298 and #4313 open. Lanes `cer-procedures`, `commons`, `common-subjects-reference`, `map-custom-reports`, `governance-team-enablement`; handoff 779.

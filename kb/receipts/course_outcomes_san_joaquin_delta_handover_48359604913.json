@@ -1,0 +1,8847 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "san_joaquin_delta_handover",
+ "load_run": "48359604913",
+ "reads": [
+  "kb/course_outcomes/san_joaquin_delta_handover/read_20261209162753_p1of1.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "posted": 1469,
+ "inserted": 1469,
+ "kept": 0,
+ "skipped": 0,
+ "skipped_rows": [],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 121563,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ACCT 1A"
+  },
+  {
+   "id": 121564,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ACCT 1B"
+  },
+  {
+   "id": 121565,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ACCT 3"
+  },
+  {
+   "id": 121566,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ACCT 4"
+  },
+  {
+   "id": 121567,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ACCT 10A"
+  },
+  {
+   "id": 121568,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ACCT 67"
+  },
+  {
+   "id": 121569,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ACCT 70"
+  },
+  {
+   "id": 121570,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ACCT 87"
+  },
+  {
+   "id": 121571,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ACCT 89"
+  },
+  {
+   "id": 121572,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ALTW 9031"
+  },
+  {
+   "id": 121573,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ALTW 9032"
+  },
+  {
+   "id": 121574,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ALTW 9033"
+  },
+  {
+   "id": 121575,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ALTW 9034"
+  },
+  {
+   "id": 121576,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AJ 15"
+  },
+  {
+   "id": 121577,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AJ 21"
+  },
+  {
+   "id": 121578,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AJ 22"
+  },
+  {
+   "id": 121579,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AJ 23"
+  },
+  {
+   "id": 121580,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AJ 24"
+  },
+  {
+   "id": 121581,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AJ 25"
+  },
+  {
+   "id": 121582,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AJ 28"
+  },
+  {
+   "id": 121583,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AJ 30"
+  },
+  {
+   "id": 121584,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AJ 31"
+  },
+  {
+   "id": 121585,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AJ 35"
+  },
+  {
+   "id": 121586,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AJ 40"
+  },
+  {
+   "id": 121587,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AJ 41"
+  },
+  {
+   "id": 121588,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AJ 51"
+  },
+  {
+   "id": 121589,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AJ 53"
+  },
+  {
+   "id": 121590,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AJ 54"
+  },
+  {
+   "id": 121591,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AJ 55"
+  },
+  {
+   "id": 121592,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AJ 57"
+  },
+  {
+   "id": 121593,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AJ 70SS"
+  },
+  {
+   "id": 121594,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AJ 89A"
+  },
+  {
+   "id": 121595,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AJ 90"
+  },
+  {
+   "id": 121596,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AJ 92V"
+  },
+  {
+   "id": 121597,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AJ 94"
+  },
+  {
+   "id": 121598,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AJ 95A"
+  },
+  {
+   "id": 121599,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AJ 95B"
+  },
+  {
+   "id": 121600,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AJ 95C"
+  },
+  {
+   "id": 121601,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AJ 9096A"
+  },
+  {
+   "id": 121602,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AJ 9096B"
+  },
+  {
+   "id": 121603,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AERO 30"
+  },
+  {
+   "id": 121604,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AERO 32"
+  },
+  {
+   "id": 121605,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AERO 33"
+  },
+  {
+   "id": 121606,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AERO 36"
+  },
+  {
+   "id": 121607,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AGEGR 15"
+  },
+  {
+   "id": 121608,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AGEGR 30C"
+  },
+  {
+   "id": 121609,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AGEGR 33"
+  },
+  {
+   "id": 121610,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AGEGR 74"
+  },
+  {
+   "id": 121611,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AGEGR 75"
+  },
+  {
+   "id": 121612,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AGEGR 88"
+  },
+  {
+   "id": 121613,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AGBUS 5"
+  },
+  {
+   "id": 121614,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AGBUS 10"
+  },
+  {
+   "id": 121615,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AGBUS 12"
+  },
+  {
+   "id": 121616,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AGBUS 15"
+  },
+  {
+   "id": 121617,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AGBUS 17"
+  },
+  {
+   "id": 121618,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AGBUS 46"
+  },
+  {
+   "id": 121619,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AGBUS 49"
+  },
+  {
+   "id": 121620,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AGBUS 50SS"
+  },
+  {
+   "id": 121621,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AGBUS 69V"
+  },
+  {
+   "id": 121622,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AGBUS 75"
+  },
+  {
+   "id": 121623,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AGBUS 96V"
+  },
+  {
+   "id": 121624,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ASCI 10"
+  },
+  {
+   "id": 121625,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ASCI 10L"
+  },
+  {
+   "id": 121626,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ASCI 11A"
+  },
+  {
+   "id": 121627,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ASCI 15"
+  },
+  {
+   "id": 121628,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ASCI 19"
+  },
+  {
+   "id": 121629,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ASCI 25A"
+  },
+  {
+   "id": 121630,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ASCI 25B"
+  },
+  {
+   "id": 121631,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ASCI 25C"
+  },
+  {
+   "id": 121632,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ASCI 25D"
+  },
+  {
+   "id": 121633,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ASCI 34"
+  },
+  {
+   "id": 121634,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ASCI 47"
+  },
+  {
+   "id": 121635,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ASCI 50SS"
+  },
+  {
+   "id": 121636,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ASCI 57"
+  },
+  {
+   "id": 121637,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ASCI 67"
+  },
+  {
+   "id": 121638,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ASCI 69V"
+  },
+  {
+   "id": 121639,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ASCI 75"
+  },
+  {
+   "id": 121640,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ASCI 96V"
+  },
+  {
+   "id": 121641,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ANTH 1"
+  },
+  {
+   "id": 121642,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ANTH 2"
+  },
+  {
+   "id": 121643,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ANTH 2L"
+  },
+  {
+   "id": 121644,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ANTH 4"
+  },
+  {
+   "id": 121645,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ANTH 10"
+  },
+  {
+   "id": 121646,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ANTH 13"
+  },
+  {
+   "id": 121647,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ANTH 15"
+  },
+  {
+   "id": 121648,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ANTH 50SS"
+  },
+  {
+   "id": 121649,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ANTH 75"
+  },
+  {
+   "id": 121650,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-CON 87A"
+  },
+  {
+   "id": 121651,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-CON 87B"
+  },
+  {
+   "id": 121652,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-CON 88A"
+  },
+  {
+   "id": 121653,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-CON 88B"
+  },
+  {
+   "id": 121654,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-CON 89A"
+  },
+  {
+   "id": 121655,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-CON 89B"
+  },
+  {
+   "id": 121656,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-CON 90A"
+  },
+  {
+   "id": 121657,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-CON 90B"
+  },
+  {
+   "id": 121658,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-CON 90C"
+  },
+  {
+   "id": 121659,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-CON 90D"
+  },
+  {
+   "id": 121660,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-CON 95A"
+  },
+  {
+   "id": 121661,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-CON 95B"
+  },
+  {
+   "id": 121662,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-CON 98V"
+  },
+  {
+   "id": 121663,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-ELE 70A"
+  },
+  {
+   "id": 121664,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-ELE 70B"
+  },
+  {
+   "id": 121665,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-ELE 71A"
+  },
+  {
+   "id": 121666,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-ELE 71B"
+  },
+  {
+   "id": 121667,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-ELE 72A"
+  },
+  {
+   "id": 121668,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-ELE 72B"
+  },
+  {
+   "id": 121669,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-ELE 73A"
+  },
+  {
+   "id": 121670,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-ELE 73B"
+  },
+  {
+   "id": 121671,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-ELE 74A"
+  },
+  {
+   "id": 121672,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-ELE 74B"
+  },
+  {
+   "id": 121673,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-ELE 75A"
+  },
+  {
+   "id": 121674,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-ELE 75B"
+  },
+  {
+   "id": 121675,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-ELE 75C"
+  },
+  {
+   "id": 121676,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-ELE 75D"
+  },
+  {
+   "id": 121677,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-ELE 75E"
+  },
+  {
+   "id": 121678,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-ELE 75F"
+  },
+  {
+   "id": 121679,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-ELE 76"
+  },
+  {
+   "id": 121680,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-IND 72A"
+  },
+  {
+   "id": 121681,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-IND 76"
+  },
+  {
+   "id": 121682,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-IND 77A"
+  },
+  {
+   "id": 121683,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-IND 77B"
+  },
+  {
+   "id": 121684,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-IND 77C"
+  },
+  {
+   "id": 121685,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-IND 77D"
+  },
+  {
+   "id": 121686,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-IND 77E"
+  },
+  {
+   "id": 121687,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A IND 77F"
+  },
+  {
+   "id": 121688,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-IND 77G"
+  },
+  {
+   "id": 121689,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-IND 77H"
+  },
+  {
+   "id": 121690,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-IND 77J"
+  },
+  {
+   "id": 121691,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-IND 77K"
+  },
+  {
+   "id": 121692,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-IND 77L"
+  },
+  {
+   "id": 121693,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-IND 77M"
+  },
+  {
+   "id": 121694,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-IND 77N"
+  },
+  {
+   "id": 121695,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-IND 78A"
+  },
+  {
+   "id": 121696,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-IND 78B"
+  },
+  {
+   "id": 121697,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-IND 78C"
+  },
+  {
+   "id": 121698,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-IND 78D"
+  },
+  {
+   "id": 121699,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-IND 78E"
+  },
+  {
+   "id": 121700,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-IND 78F"
+  },
+  {
+   "id": 121701,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-IND 78G"
+  },
+  {
+   "id": 121702,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-IND 78H"
+  },
+  {
+   "id": 121703,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-IND 78J"
+  },
+  {
+   "id": 121704,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-IND 78K"
+  },
+  {
+   "id": 121705,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-IND 78L"
+  },
+  {
+   "id": 121706,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-IND 78M"
+  },
+  {
+   "id": 121707,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-IND 78N"
+  },
+  {
+   "id": 121708,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-IND 78P"
+  },
+  {
+   "id": 121709,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-MEC 74A"
+  },
+  {
+   "id": 121710,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-MEC 74B"
+  },
+  {
+   "id": 121711,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-TRN 71"
+  },
+  {
+   "id": 121712,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-TRN 72"
+  },
+  {
+   "id": 121713,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-TRN 73"
+  },
+  {
+   "id": 121714,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-TRN 74"
+  },
+  {
+   "id": 121715,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-TRN 75"
+  },
+  {
+   "id": 121716,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-TRN 76"
+  },
+  {
+   "id": 121717,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "A-TRN 98V"
+  },
+  {
+   "id": 121718,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ARCH 1"
+  },
+  {
+   "id": 121719,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ARCH 5"
+  },
+  {
+   "id": 121720,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ARCH 6"
+  },
+  {
+   "id": 121721,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ARCH 8"
+  },
+  {
+   "id": 121722,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ARCH 14"
+  },
+  {
+   "id": 121723,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ARCH 15"
+  },
+  {
+   "id": 121724,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ARCH 20"
+  },
+  {
+   "id": 121725,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ARCH 21"
+  },
+  {
+   "id": 121726,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ARCH 76"
+  },
+  {
+   "id": 121727,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ARCH 78"
+  },
+  {
+   "id": 121728,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ART 6"
+  },
+  {
+   "id": 121729,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ART 7A"
+  },
+  {
+   "id": 121730,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ART 7B"
+  },
+  {
+   "id": 121731,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ART 7C"
+  },
+  {
+   "id": 121732,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ART 7D"
+  },
+  {
+   "id": 121733,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ART 9"
+  },
+  {
+   "id": 121734,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ART 9H"
+  },
+  {
+   "id": 121735,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ART 12"
+  },
+  {
+   "id": 121736,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ART 20A"
+  },
+  {
+   "id": 121737,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ART 20B"
+  },
+  {
+   "id": 121738,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ART 20C"
+  },
+  {
+   "id": 121739,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ART 20D"
+  },
+  {
+   "id": 121740,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ART 33A"
+  },
+  {
+   "id": 121741,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ART 33B"
+  },
+  {
+   "id": 121742,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ART 33C"
+  },
+  {
+   "id": 121743,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ART 40A"
+  },
+  {
+   "id": 121744,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ART 40B"
+  },
+  {
+   "id": 121745,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ART 40C"
+  },
+  {
+   "id": 121746,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ART 40D"
+  },
+  {
+   "id": 121747,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ART 64A"
+  },
+  {
+   "id": 121748,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ART 64B"
+  },
+  {
+   "id": 121749,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ART 64C"
+  },
+  {
+   "id": 121750,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ART 64D"
+  },
+  {
+   "id": 121751,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ART 75"
+  },
+  {
+   "id": 121752,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ARTH 1C"
+  },
+  {
+   "id": 121753,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ARTH 2"
+  },
+  {
+   "id": 121754,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ARTH 3"
+  },
+  {
+   "id": 121755,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ARTH C1100"
+  },
+  {
+   "id": 121756,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ARTH C1200"
+  },
+  {
+   "id": 121757,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ASTRO 1"
+  },
+  {
+   "id": 121758,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ASTRO 1L"
+  },
+  {
+   "id": 121759,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ASTRO 11"
+  },
+  {
+   "id": 121760,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ASTRO 12"
+  },
+  {
+   "id": 121761,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ATH 1"
+  },
+  {
+   "id": 121762,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ATH 15"
+  },
+  {
+   "id": 121763,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ATH 30"
+  },
+  {
+   "id": 121764,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ATH 37"
+  },
+  {
+   "id": 121765,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ATH 38"
+  },
+  {
+   "id": 121766,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ATH 39"
+  },
+  {
+   "id": 121767,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ATH 40"
+  },
+  {
+   "id": 121768,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ATH 41"
+  },
+  {
+   "id": 121769,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ATH 42"
+  },
+  {
+   "id": 121770,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ATH 43"
+  },
+  {
+   "id": 121771,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ATH 44"
+  },
+  {
+   "id": 121772,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ATH 45"
+  },
+  {
+   "id": 121773,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ATH 46"
+  },
+  {
+   "id": 121774,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ATH 47"
+  },
+  {
+   "id": 121775,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ATH 48"
+  },
+  {
+   "id": 121776,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ATH 49"
+  },
+  {
+   "id": 121777,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ATH 50"
+  },
+  {
+   "id": 121778,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ATH 51"
+  },
+  {
+   "id": 121779,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ATH 52"
+  },
+  {
+   "id": 121780,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ATH 53"
+  },
+  {
+   "id": 121781,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ATH 54"
+  },
+  {
+   "id": 121782,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ATH 55"
+  },
+  {
+   "id": 121783,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ATH 56"
+  },
+  {
+   "id": 121784,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ATH 57"
+  },
+  {
+   "id": 121785,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ATH 58"
+  },
+  {
+   "id": 121786,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ATH 60"
+  },
+  {
+   "id": 121787,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ATH 61"
+  },
+  {
+   "id": 121788,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ATH 62"
+  },
+  {
+   "id": 121789,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ATH 63"
+  },
+  {
+   "id": 121790,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ATH 64"
+  },
+  {
+   "id": 121791,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ATH 65"
+  },
+  {
+   "id": 121792,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ATH 67"
+  },
+  {
+   "id": 121793,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ATH 68"
+  },
+  {
+   "id": 121794,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ATH 69"
+  },
+  {
+   "id": 121795,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ATH 75"
+  },
+  {
+   "id": 121796,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AUTOBODY 75"
+  },
+  {
+   "id": 121797,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AUTOBODY 84A"
+  },
+  {
+   "id": 121798,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AUTOBODY 84B"
+  },
+  {
+   "id": 121799,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AUTOBODY 84C"
+  },
+  {
+   "id": 121800,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AUTOBODY 84D"
+  },
+  {
+   "id": 121801,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AUTOBODY 87C"
+  },
+  {
+   "id": 121802,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AUTOBODY 87D"
+  },
+  {
+   "id": 121803,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AUTOBODY 88A"
+  },
+  {
+   "id": 121804,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AUTOBODY 88B"
+  },
+  {
+   "id": 121805,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AUTOMECH 60"
+  },
+  {
+   "id": 121806,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AUTOMECH 72"
+  },
+  {
+   "id": 121807,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AUTOMECH 73"
+  },
+  {
+   "id": 121808,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AUTOMECH 74"
+  },
+  {
+   "id": 121809,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AUTOMECH 75"
+  },
+  {
+   "id": 121810,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AUTOMECH 87A"
+  },
+  {
+   "id": 121811,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AUTOMECH 87B"
+  },
+  {
+   "id": 121812,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AUTOMECH 90A"
+  },
+  {
+   "id": 121813,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AUTOMECH 90B"
+  },
+  {
+   "id": 121814,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AUTOMECH 91"
+  },
+  {
+   "id": 121815,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AUTOMECH 92"
+  },
+  {
+   "id": 121816,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AUTOMECH 93"
+  },
+  {
+   "id": 121817,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AUTOMECH 94"
+  },
+  {
+   "id": 121818,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AUTOMECH 95"
+  },
+  {
+   "id": 121819,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AUTOMECH 96A"
+  },
+  {
+   "id": 121820,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AUTOMECH 96B"
+  },
+  {
+   "id": 121821,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AUTOMECH 97"
+  },
+  {
+   "id": 121822,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AUTOMECH 98V"
+  },
+  {
+   "id": 121823,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "AUTOMECH 99"
+  },
+  {
+   "id": 121824,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BIOL 1"
+  },
+  {
+   "id": 121825,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BIOL 2"
+  },
+  {
+   "id": 121826,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BIOL 3"
+  },
+  {
+   "id": 121827,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BIOL 10"
+  },
+  {
+   "id": 121828,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BIOL 11"
+  },
+  {
+   "id": 121829,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BIOL 15"
+  },
+  {
+   "id": 121830,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BIOL 22"
+  },
+  {
+   "id": 121831,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BIOL 23"
+  },
+  {
+   "id": 121832,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BIOL 30"
+  },
+  {
+   "id": 121833,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BIOL 31"
+  },
+  {
+   "id": 121834,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BIOL 32"
+  },
+  {
+   "id": 121835,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BIOL 33"
+  },
+  {
+   "id": 121836,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BIOL 50SS"
+  },
+  {
+   "id": 121837,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BIOT 10"
+  },
+  {
+   "id": 121838,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 2"
+  },
+  {
+   "id": 121839,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 7"
+  },
+  {
+   "id": 121840,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 8"
+  },
+  {
+   "id": 121841,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 8H"
+  },
+  {
+   "id": 121842,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 11"
+  },
+  {
+   "id": 121843,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 12"
+  },
+  {
+   "id": 121844,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 15"
+  },
+  {
+   "id": 121845,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 17"
+  },
+  {
+   "id": 121846,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 18A"
+  },
+  {
+   "id": 121847,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 18B"
+  },
+  {
+   "id": 121848,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 19"
+  },
+  {
+   "id": 121849,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 20"
+  },
+  {
+   "id": 121850,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 21"
+  },
+  {
+   "id": 121851,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 22"
+  },
+  {
+   "id": 121852,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 23"
+  },
+  {
+   "id": 121853,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 24"
+  },
+  {
+   "id": 121854,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 26"
+  },
+  {
+   "id": 121855,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 28"
+  },
+  {
+   "id": 121856,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 29"
+  },
+  {
+   "id": 121857,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 30"
+  },
+  {
+   "id": 121858,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 31"
+  },
+  {
+   "id": 121859,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 32"
+  },
+  {
+   "id": 121860,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 33"
+  },
+  {
+   "id": 121861,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 35"
+  },
+  {
+   "id": 121862,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 36"
+  },
+  {
+   "id": 121863,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 37"
+  },
+  {
+   "id": 121864,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 50SS"
+  },
+  {
+   "id": 121865,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 51"
+  },
+  {
+   "id": 121866,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 55"
+  },
+  {
+   "id": 121867,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 57"
+  },
+  {
+   "id": 121868,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 60"
+  },
+  {
+   "id": 121869,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 68V"
+  },
+  {
+   "id": 121870,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 84"
+  },
+  {
+   "id": 121871,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 86"
+  },
+  {
+   "id": 121872,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 88"
+  },
+  {
+   "id": 121873,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 94A"
+  },
+  {
+   "id": 121874,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 94B"
+  },
+  {
+   "id": 121875,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 94C"
+  },
+  {
+   "id": 121876,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 94D"
+  },
+  {
+   "id": 121877,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 94E"
+  },
+  {
+   "id": 121878,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 94F"
+  },
+  {
+   "id": 121879,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 98V"
+  },
+  {
+   "id": 121880,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 9094E"
+  },
+  {
+   "id": 121881,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BIM 1A"
+  },
+  {
+   "id": 121882,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BIM 1B"
+  },
+  {
+   "id": 121883,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BIM 9"
+  },
+  {
+   "id": 121884,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BIM 15"
+  },
+  {
+   "id": 121885,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BIM 38"
+  },
+  {
+   "id": 121886,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BIM 39"
+  },
+  {
+   "id": 121887,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BIM 73"
+  },
+  {
+   "id": 121888,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BIM 76"
+  },
+  {
+   "id": 121889,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BIM 79"
+  },
+  {
+   "id": 121890,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BIM 80"
+  },
+  {
+   "id": 121891,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BIM 81"
+  },
+  {
+   "id": 121892,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BIM 9001A"
+  },
+  {
+   "id": 121893,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BIM 9001B"
+  },
+  {
+   "id": 121894,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BIM 9009"
+  },
+  {
+   "id": 121895,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BIM 9038"
+  },
+  {
+   "id": 121896,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BIM 9039"
+  },
+  {
+   "id": 121897,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BIM 9079"
+  },
+  {
+   "id": 121898,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BIM 9080"
+  },
+  {
+   "id": 121899,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BIM 9081"
+  },
+  {
+   "id": 121900,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CAT 21"
+  },
+  {
+   "id": 121901,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CAT 69V"
+  },
+  {
+   "id": 121902,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CAT 80"
+  },
+  {
+   "id": 121903,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CAT 81"
+  },
+  {
+   "id": 121904,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CAT 82"
+  },
+  {
+   "id": 121905,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CAT 83"
+  },
+  {
+   "id": 121906,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CAT 84"
+  },
+  {
+   "id": 121907,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CAT 85"
+  },
+  {
+   "id": 121908,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CAT 86"
+  },
+  {
+   "id": 121909,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CAT 87"
+  },
+  {
+   "id": 121910,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CAT 90"
+  },
+  {
+   "id": 121911,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CAT 91"
+  },
+  {
+   "id": 121912,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CAT 92"
+  },
+  {
+   "id": 121913,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CAT 93"
+  },
+  {
+   "id": 121914,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CAT 94"
+  },
+  {
+   "id": 121915,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CHEM 1A"
+  },
+  {
+   "id": 121916,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CHEM 1B"
+  },
+  {
+   "id": 121917,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CHEM 3A"
+  },
+  {
+   "id": 121918,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CHEM 3B"
+  },
+  {
+   "id": 121919,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CHEM 10"
+  },
+  {
+   "id": 121920,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CHEM 12A"
+  },
+  {
+   "id": 121921,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CHEM 12B"
+  },
+  {
+   "id": 121922,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CHEM 50SS"
+  },
+  {
+   "id": 121923,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CHEM 51SS"
+  },
+  {
+   "id": 121924,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "COMM DIS 1A"
+  },
+  {
+   "id": 121925,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "COMM DIS 1B"
+  },
+  {
+   "id": 121926,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "COMM DIS 3"
+  },
+  {
+   "id": 121927,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "COMM DIS 5"
+  },
+  {
+   "id": 121928,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "COMM DIS 7"
+  },
+  {
+   "id": 121929,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "COMM DIS 9"
+  },
+  {
+   "id": 121930,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "COMM DIS 15"
+  },
+  {
+   "id": 121931,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "COMM 2"
+  },
+  {
+   "id": 121932,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "COMM 3"
+  },
+  {
+   "id": 121933,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "COMM 4"
+  },
+  {
+   "id": 121934,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "COMM 5"
+  },
+  {
+   "id": 121935,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "COMM 7"
+  },
+  {
+   "id": 121936,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "COMM 8"
+  },
+  {
+   "id": 121937,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "COMM 11"
+  },
+  {
+   "id": 121938,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "COMM 12"
+  },
+  {
+   "id": 121939,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "COMM 14"
+  },
+  {
+   "id": 121940,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "COMM 15"
+  },
+  {
+   "id": 121941,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "COMM 50SS"
+  },
+  {
+   "id": 121942,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "COMM 52"
+  },
+  {
+   "id": 121943,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "COMM C1000"
+  },
+  {
+   "id": 121944,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CNT 30A"
+  },
+  {
+   "id": 121945,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CNT 30B"
+  },
+  {
+   "id": 121946,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CNT 30C"
+  },
+  {
+   "id": 121947,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CNT 30D"
+  },
+  {
+   "id": 121948,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CNT 30E"
+  },
+  {
+   "id": 121949,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CNT 32A"
+  },
+  {
+   "id": 121950,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CNT 34"
+  },
+  {
+   "id": 121951,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CNT 35"
+  },
+  {
+   "id": 121952,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CS 11"
+  },
+  {
+   "id": 121953,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CS 12"
+  },
+  {
+   "id": 121954,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CS 15"
+  },
+  {
+   "id": 121955,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CS 16"
+  },
+  {
+   "id": 121956,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CS 22"
+  },
+  {
+   "id": 121957,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CS 32"
+  },
+  {
+   "id": 121958,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CS 33"
+  },
+  {
+   "id": 121959,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CS 42"
+  },
+  {
+   "id": 121960,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CS 50SS"
+  },
+  {
+   "id": 121961,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CS 55"
+  },
+  {
+   "id": 121962,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CS 56"
+  },
+  {
+   "id": 121963,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CS 69V"
+  },
+  {
+   "id": 121964,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CS 76"
+  },
+  {
+   "id": 121965,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CS 98V"
+  },
+  {
+   "id": 121966,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CSA 15"
+  },
+  {
+   "id": 121967,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CSA 20"
+  },
+  {
+   "id": 121968,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CSA 35"
+  },
+  {
+   "id": 121969,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CSA 75"
+  },
+  {
+   "id": 121970,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CSN 15"
+  },
+  {
+   "id": 121971,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CSN 15A"
+  },
+  {
+   "id": 121972,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CSN 34"
+  },
+  {
+   "id": 121973,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CSN 36"
+  },
+  {
+   "id": 121974,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CSN 40"
+  },
+  {
+   "id": 121975,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CSN 44"
+  },
+  {
+   "id": 121976,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CSN 46"
+  },
+  {
+   "id": 121977,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CSN 60"
+  },
+  {
+   "id": 121978,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CSN 75"
+  },
+  {
+   "id": 121979,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CSP 4"
+  },
+  {
+   "id": 121980,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CSP 15"
+  },
+  {
+   "id": 121981,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CSP 17"
+  },
+  {
+   "id": 121982,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CSP 25"
+  },
+  {
+   "id": 121983,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CSP 26A"
+  },
+  {
+   "id": 121984,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CSP 26B"
+  },
+  {
+   "id": 121985,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CSP 31A"
+  },
+  {
+   "id": 121986,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CSP 31B"
+  },
+  {
+   "id": 121987,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CSP 32A"
+  },
+  {
+   "id": 121988,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CSP 43A"
+  },
+  {
+   "id": 121989,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CSP 43B"
+  },
+  {
+   "id": 121990,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CSP 51"
+  },
+  {
+   "id": 121991,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CSW 15"
+  },
+  {
+   "id": 121992,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CSW 21"
+  },
+  {
+   "id": 121993,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CSW 23"
+  },
+  {
+   "id": 121994,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CSW 38"
+  },
+  {
+   "id": 121995,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CSW 45"
+  },
+  {
+   "id": 121996,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CSW 75"
+  },
+  {
+   "id": 121997,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "COUN 1A"
+  },
+  {
+   "id": 121998,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "COUN 1B"
+  },
+  {
+   "id": 121999,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "COUN 3"
+  },
+  {
+   "id": 122000,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "COUN 5"
+  },
+  {
+   "id": 122001,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "COUN 8"
+  },
+  {
+   "id": 122002,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "COUN 11"
+  },
+  {
+   "id": 122003,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "COUN 13"
+  },
+  {
+   "id": 122004,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "COUN 18A"
+  },
+  {
+   "id": 122005,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "COUN 18B"
+  },
+  {
+   "id": 122006,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "COUN 18C"
+  },
+  {
+   "id": 122007,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "COUN 19"
+  },
+  {
+   "id": 122008,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "COUN 20"
+  },
+  {
+   "id": 122009,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "COUN 30"
+  },
+  {
+   "id": 122010,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "COUN 31"
+  },
+  {
+   "id": 122011,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "COUN 32"
+  },
+  {
+   "id": 122012,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "COUN 33"
+  },
+  {
+   "id": 122013,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "COUN 80"
+  },
+  {
+   "id": 122014,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "COUN 9001A"
+  },
+  {
+   "id": 122015,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "COUN 9001B"
+  },
+  {
+   "id": 122016,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "COUN 9003"
+  },
+  {
+   "id": 122017,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "COUN 9019"
+  },
+  {
+   "id": 122018,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "COUN 9020"
+  },
+  {
+   "id": 122019,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "COUN 9030"
+  },
+  {
+   "id": 122020,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "COUN 9031"
+  },
+  {
+   "id": 122021,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "COUN 9032"
+  },
+  {
+   "id": 122022,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CUL ART 1"
+  },
+  {
+   "id": 122023,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CUL ART 3"
+  },
+  {
+   "id": 122024,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CUL ART 4"
+  },
+  {
+   "id": 122025,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CUL ART 5"
+  },
+  {
+   "id": 122026,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CUL ART 7"
+  },
+  {
+   "id": 122027,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CUL ART 8"
+  },
+  {
+   "id": 122028,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CUL ART 9"
+  },
+  {
+   "id": 122029,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CUL ART 11"
+  },
+  {
+   "id": 122030,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CUL ART 13"
+  },
+  {
+   "id": 122031,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CUL ART 15"
+  },
+  {
+   "id": 122032,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CUL ART 16"
+  },
+  {
+   "id": 122033,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CUL ART 19"
+  },
+  {
+   "id": 122034,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CUL ART 25"
+  },
+  {
+   "id": 122035,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CUL ART 29"
+  },
+  {
+   "id": 122036,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CUL ART 30A"
+  },
+  {
+   "id": 122037,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CUL ART 31"
+  },
+  {
+   "id": 122038,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CUL ART 32"
+  },
+  {
+   "id": 122039,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CUL ART 50SS"
+  },
+  {
+   "id": 122040,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CUL ART 71"
+  },
+  {
+   "id": 122041,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CUL ART 72A"
+  },
+  {
+   "id": 122042,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CUL ART 72B"
+  },
+  {
+   "id": 122043,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CUL ART 73"
+  },
+  {
+   "id": 122044,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CUL ART 74"
+  },
+  {
+   "id": 122045,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CUL ART 80"
+  },
+  {
+   "id": 122046,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CUL ART 85"
+  },
+  {
+   "id": 122047,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CUL ART 86A"
+  },
+  {
+   "id": 122048,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CUL ART 86B"
+  },
+  {
+   "id": 122049,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CUL ART 87"
+  },
+  {
+   "id": 122050,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CUL ART 88"
+  },
+  {
+   "id": 122051,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CUL ART 90"
+  },
+  {
+   "id": 122052,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CUL ART 91"
+  },
+  {
+   "id": 122053,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CUL ART 92"
+  },
+  {
+   "id": 122054,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CUL ART 93"
+  },
+  {
+   "id": 122055,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CUL ART 93V"
+  },
+  {
+   "id": 122056,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DANCE 2"
+  },
+  {
+   "id": 122057,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DANCE 3"
+  },
+  {
+   "id": 122058,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DANCE 4"
+  },
+  {
+   "id": 122059,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DANCE 5A"
+  },
+  {
+   "id": 122060,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DANCE 5B"
+  },
+  {
+   "id": 122061,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DANCE 5C"
+  },
+  {
+   "id": 122062,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DANCE 5D"
+  },
+  {
+   "id": 122063,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DANCE 6A"
+  },
+  {
+   "id": 122064,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DANCE 6B"
+  },
+  {
+   "id": 122065,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DANCE 7A"
+  },
+  {
+   "id": 122066,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DANCE 7B"
+  },
+  {
+   "id": 122067,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DANCE 10A"
+  },
+  {
+   "id": 122068,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DANCE 10B"
+  },
+  {
+   "id": 122069,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DANCE 11A"
+  },
+  {
+   "id": 122070,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DANCE 11B"
+  },
+  {
+   "id": 122071,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DANCE 12A"
+  },
+  {
+   "id": 122072,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DANCE 12B"
+  },
+  {
+   "id": 122073,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DANCE 13A"
+  },
+  {
+   "id": 122074,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DANCE 13B"
+  },
+  {
+   "id": 122075,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DANCE 20A"
+  },
+  {
+   "id": 122076,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DANCE 20B"
+  },
+  {
+   "id": 122077,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DANCE 20C"
+  },
+  {
+   "id": 122078,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DANCE 20D"
+  },
+  {
+   "id": 122079,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DANCE 29"
+  },
+  {
+   "id": 122080,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DANCE 30"
+  },
+  {
+   "id": 122081,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DANCE 32"
+  },
+  {
+   "id": 122082,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DANCE 34A"
+  },
+  {
+   "id": 122083,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DANCE 34B"
+  },
+  {
+   "id": 122084,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DANCE 35A"
+  },
+  {
+   "id": 122085,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DANCE 35B"
+  },
+  {
+   "id": 122086,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DANCE 36A"
+  },
+  {
+   "id": 122087,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DANCE 36B"
+  },
+  {
+   "id": 122088,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DANCE 36C"
+  },
+  {
+   "id": 122089,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DANCE 36D"
+  },
+  {
+   "id": 122090,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DANCE 37A"
+  },
+  {
+   "id": 122091,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DANCE 37B"
+  },
+  {
+   "id": 122092,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DANCE 37C"
+  },
+  {
+   "id": 122093,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DANCE 40A"
+  },
+  {
+   "id": 122094,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DANCE 40B"
+  },
+  {
+   "id": 122095,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DANCE 40C"
+  },
+  {
+   "id": 122096,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DANCE 40D"
+  },
+  {
+   "id": 122097,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DANCE 41A"
+  },
+  {
+   "id": 122098,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DANCE 41B"
+  },
+  {
+   "id": 122099,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DANCE 41C"
+  },
+  {
+   "id": 122100,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DANCE 41D"
+  },
+  {
+   "id": 122101,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DANCE 50SS"
+  },
+  {
+   "id": 122102,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DANCE 75"
+  },
+  {
+   "id": 122103,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DANCE 9001"
+  },
+  {
+   "id": 122104,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DV ED 9020"
+  },
+  {
+   "id": 122105,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DIESL 50SS"
+  },
+  {
+   "id": 122106,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DIESL 75"
+  },
+  {
+   "id": 122107,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DIESL 89"
+  },
+  {
+   "id": 122108,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DIESL 91"
+  },
+  {
+   "id": 122109,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DIESL 92"
+  },
+  {
+   "id": 122110,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DIESL 93"
+  },
+  {
+   "id": 122111,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DIESL 94"
+  },
+  {
+   "id": 122112,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DIESL 95"
+  },
+  {
+   "id": 122113,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DIESL 96"
+  },
+  {
+   "id": 122114,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DIESL 97"
+  },
+  {
+   "id": 122115,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DIESL 98"
+  },
+  {
+   "id": 122116,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DIESL 98V"
+  },
+  {
+   "id": 122117,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DIESL 99"
+  },
+  {
+   "id": 122118,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DMEDIA 1"
+  },
+  {
+   "id": 122119,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DMEDIA 2"
+  },
+  {
+   "id": 122120,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DMEDIA 5"
+  },
+  {
+   "id": 122121,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DMEDIA 11"
+  },
+  {
+   "id": 122122,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DMEDIA 21"
+  },
+  {
+   "id": 122123,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DMEDIA 24"
+  },
+  {
+   "id": 122124,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DMEDIA 25A"
+  },
+  {
+   "id": 122125,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DMEDIA 25B"
+  },
+  {
+   "id": 122126,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DMEDIA 31"
+  },
+  {
+   "id": 122127,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DMEDIA 50SS"
+  },
+  {
+   "id": 122128,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DMEDIA 69V"
+  },
+  {
+   "id": 122129,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DMEDIA 75"
+  },
+  {
+   "id": 122130,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DMEDIA 98V"
+  },
+  {
+   "id": 122131,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DMEDIA 9011"
+  },
+  {
+   "id": 122132,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DMEDIA 9021"
+  },
+  {
+   "id": 122133,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DMEDIA 9031"
+  },
+  {
+   "id": 122134,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 5"
+  },
+  {
+   "id": 122135,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 6A"
+  },
+  {
+   "id": 122136,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 6B"
+  },
+  {
+   "id": 122137,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 10"
+  },
+  {
+   "id": 122138,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 14A"
+  },
+  {
+   "id": 122139,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 14B"
+  },
+  {
+   "id": 122140,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 15A"
+  },
+  {
+   "id": 122141,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 15B"
+  },
+  {
+   "id": 122142,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 15C"
+  },
+  {
+   "id": 122143,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 16A"
+  },
+  {
+   "id": 122144,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 19A"
+  },
+  {
+   "id": 122145,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 19B"
+  },
+  {
+   "id": 122146,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 20A"
+  },
+  {
+   "id": 122147,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 20B"
+  },
+  {
+   "id": 122148,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 21A"
+  },
+  {
+   "id": 122149,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 21B"
+  },
+  {
+   "id": 122150,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 21C"
+  },
+  {
+   "id": 122151,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 22A"
+  },
+  {
+   "id": 122152,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 22B"
+  },
+  {
+   "id": 122153,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 22C"
+  },
+  {
+   "id": 122154,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 23A"
+  },
+  {
+   "id": 122155,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 23B"
+  },
+  {
+   "id": 122156,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 23C"
+  },
+  {
+   "id": 122157,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 24A"
+  },
+  {
+   "id": 122158,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 24B"
+  },
+  {
+   "id": 122159,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 25A"
+  },
+  {
+   "id": 122160,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 25B"
+  },
+  {
+   "id": 122161,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 27A"
+  },
+  {
+   "id": 122162,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 27B"
+  },
+  {
+   "id": 122163,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 27C"
+  },
+  {
+   "id": 122164,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 27D"
+  },
+  {
+   "id": 122165,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 29A"
+  },
+  {
+   "id": 122166,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 29B"
+  },
+  {
+   "id": 122167,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 29C"
+  },
+  {
+   "id": 122168,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 29D"
+  },
+  {
+   "id": 122169,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 31"
+  },
+  {
+   "id": 122170,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 32"
+  },
+  {
+   "id": 122171,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 33"
+  },
+  {
+   "id": 122172,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 34"
+  },
+  {
+   "id": 122173,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 35"
+  },
+  {
+   "id": 122174,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 36A"
+  },
+  {
+   "id": 122175,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 38"
+  },
+  {
+   "id": 122176,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 39A"
+  },
+  {
+   "id": 122177,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 39B"
+  },
+  {
+   "id": 122178,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 39C"
+  },
+  {
+   "id": 122179,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 40A"
+  },
+  {
+   "id": 122180,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 40B"
+  },
+  {
+   "id": 122181,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 40C"
+  },
+  {
+   "id": 122182,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 41"
+  },
+  {
+   "id": 122183,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 42"
+  },
+  {
+   "id": 122184,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 43"
+  },
+  {
+   "id": 122185,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 44A"
+  },
+  {
+   "id": 122186,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 44B"
+  },
+  {
+   "id": 122187,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 46"
+  },
+  {
+   "id": 122188,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 47A"
+  },
+  {
+   "id": 122189,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 47B"
+  },
+  {
+   "id": 122190,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 50SS"
+  },
+  {
+   "id": 122191,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 51"
+  },
+  {
+   "id": 122192,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 75"
+  },
+  {
+   "id": 122193,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 9001"
+  },
+  {
+   "id": 122194,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 9015A"
+  },
+  {
+   "id": 122195,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 9015B"
+  },
+  {
+   "id": 122196,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 9015C"
+  },
+  {
+   "id": 122197,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 9019A"
+  },
+  {
+   "id": 122198,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 9023A"
+  },
+  {
+   "id": 122199,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 9023B"
+  },
+  {
+   "id": 122200,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 9023C"
+  },
+  {
+   "id": 122201,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 9025A"
+  },
+  {
+   "id": 122202,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 9025B"
+  },
+  {
+   "id": 122203,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 9044A"
+  },
+  {
+   "id": 122204,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 9044B"
+  },
+  {
+   "id": 122205,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 9047A"
+  },
+  {
+   "id": 122206,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 9047B"
+  },
+  {
+   "id": 122207,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DRAMA 9052"
+  },
+  {
+   "id": 122208,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ECE 15"
+  },
+  {
+   "id": 122209,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ECE 21"
+  },
+  {
+   "id": 122210,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ECE 24"
+  },
+  {
+   "id": 122211,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ECE 25"
+  },
+  {
+   "id": 122212,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ECE 26"
+  },
+  {
+   "id": 122213,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ECE 27"
+  },
+  {
+   "id": 122214,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ECE 28"
+  },
+  {
+   "id": 122215,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ECE 29"
+  },
+  {
+   "id": 122216,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ECE 30"
+  },
+  {
+   "id": 122217,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ECE 31A"
+  },
+  {
+   "id": 122218,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ECE 31B"
+  },
+  {
+   "id": 122219,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ECE 32A"
+  },
+  {
+   "id": 122220,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ECE 32B"
+  },
+  {
+   "id": 122221,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ECE 33"
+  },
+  {
+   "id": 122222,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ECE 34"
+  },
+  {
+   "id": 122223,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ECE 35"
+  },
+  {
+   "id": 122224,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ECE 37"
+  },
+  {
+   "id": 122225,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ECE 38"
+  },
+  {
+   "id": 122226,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ECE 40"
+  },
+  {
+   "id": 122227,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ECE 50SS"
+  },
+  {
+   "id": 122228,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ECE 63"
+  },
+  {
+   "id": 122229,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ECE 72"
+  },
+  {
+   "id": 122230,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ECE 73"
+  },
+  {
+   "id": 122231,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ECE 93V"
+  },
+  {
+   "id": 122232,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ECON 15"
+  },
+  {
+   "id": 122233,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ECON 50SS"
+  },
+  {
+   "id": 122234,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 122235,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ECON C2002"
+  },
+  {
+   "id": 122236,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "EDUC 10"
+  },
+  {
+   "id": 122237,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "EDUC 12"
+  },
+  {
+   "id": 122238,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "EDUC 13"
+  },
+  {
+   "id": 122239,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "EDUC 14"
+  },
+  {
+   "id": 122240,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "EDUC 70"
+  },
+  {
+   "id": 122241,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ELEC 15"
+  },
+  {
+   "id": 122242,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ELEC 29A"
+  },
+  {
+   "id": 122243,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ELEC 29B"
+  },
+  {
+   "id": 122244,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ELEC 30"
+  },
+  {
+   "id": 122245,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ELEC 31"
+  },
+  {
+   "id": 122246,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ELEC 32"
+  },
+  {
+   "id": 122247,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ELEC 34"
+  },
+  {
+   "id": 122248,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ELEC 36"
+  },
+  {
+   "id": 122249,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ELEC 37"
+  },
+  {
+   "id": 122250,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ELEC 41"
+  },
+  {
+   "id": 122251,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ELEC 42"
+  },
+  {
+   "id": 122252,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ELEC 52"
+  },
+  {
+   "id": 122253,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ELEC 70"
+  },
+  {
+   "id": 122254,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ELEC 71"
+  },
+  {
+   "id": 122255,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ELEC 73"
+  },
+  {
+   "id": 122256,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ELEC 75"
+  },
+  {
+   "id": 122257,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ELEC 77"
+  },
+  {
+   "id": 122258,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ELEC 80"
+  },
+  {
+   "id": 122259,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ELEC 87A"
+  },
+  {
+   "id": 122260,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "E M 70"
+  },
+  {
+   "id": 122261,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "E M 71"
+  },
+  {
+   "id": 122262,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "E M 73M"
+  },
+  {
+   "id": 122263,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "E M 74"
+  },
+  {
+   "id": 122264,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "E M 75B"
+  },
+  {
+   "id": 122265,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "E M 76"
+  },
+  {
+   "id": 122266,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "E M 77"
+  },
+  {
+   "id": 122267,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "E M 78"
+  },
+  {
+   "id": 122268,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "E M 80"
+  },
+  {
+   "id": 122269,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "E M 82B"
+  },
+  {
+   "id": 122270,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "E M 83M"
+  },
+  {
+   "id": 122271,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "E M 84B"
+  },
+  {
+   "id": 122272,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "E M 85M"
+  },
+  {
+   "id": 122273,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "E M 86M"
+  },
+  {
+   "id": 122274,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "E M 87A"
+  },
+  {
+   "id": 122275,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "E M 87B"
+  },
+  {
+   "id": 122276,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "E M 88"
+  },
+  {
+   "id": 122277,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "E M 89"
+  },
+  {
+   "id": 122278,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "E M 90"
+  },
+  {
+   "id": 122279,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "E M 95SS"
+  },
+  {
+   "id": 122280,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "E M 96"
+  },
+  {
+   "id": 122281,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "E M 99"
+  },
+  {
+   "id": 122282,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ELECT 11"
+  },
+  {
+   "id": 122283,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ELECT 12"
+  },
+  {
+   "id": 122284,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ELECT 13A"
+  },
+  {
+   "id": 122285,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ELECT 14B"
+  },
+  {
+   "id": 122286,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ELECT 14C"
+  },
+  {
+   "id": 122287,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ELECT 17"
+  },
+  {
+   "id": 122288,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ELECT 18"
+  },
+  {
+   "id": 122289,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ELECT 50SS"
+  },
+  {
+   "id": 122290,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ELECT 75"
+  },
+  {
+   "id": 122291,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ELECT 98V"
+  },
+  {
+   "id": 122292,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ELECT 9011"
+  },
+  {
+   "id": 122293,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ELECT 9012"
+  },
+  {
+   "id": 122294,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ELECT 9013A"
+  },
+  {
+   "id": 122295,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ELECT 9014B"
+  },
+  {
+   "id": 122296,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ELECT 9017"
+  },
+  {
+   "id": 122297,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ELECT 9018"
+  },
+  {
+   "id": 122298,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "E TECH 11"
+  },
+  {
+   "id": 122299,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "E TECH 12"
+  },
+  {
+   "id": 122300,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "E TECH 15"
+  },
+  {
+   "id": 122301,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "E TECH 20"
+  },
+  {
+   "id": 122302,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "E TECH 22"
+  },
+  {
+   "id": 122303,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "E TECH 31"
+  },
+  {
+   "id": 122304,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "E TECH 34"
+  },
+  {
+   "id": 122305,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "E TECH 41"
+  },
+  {
+   "id": 122306,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "E TECH 46"
+  },
+  {
+   "id": 122307,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "E TECH 47"
+  },
+  {
+   "id": 122308,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "E TECH 75"
+  },
+  {
+   "id": 122309,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "E TECH 78"
+  },
+  {
+   "id": 122310,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "E TECH 80"
+  },
+  {
+   "id": 122311,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "E TECH 9047"
+  },
+  {
+   "id": 122312,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ENGR 1"
+  },
+  {
+   "id": 122313,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ENGR 2"
+  },
+  {
+   "id": 122314,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ENGR 4"
+  },
+  {
+   "id": 122315,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ENGR 6"
+  },
+  {
+   "id": 122316,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ENGR 8"
+  },
+  {
+   "id": 122317,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ENGR 10"
+  },
+  {
+   "id": 122318,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ENGR 15"
+  },
+  {
+   "id": 122319,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ENGR 29"
+  },
+  {
+   "id": 122320,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ENGR 50SS"
+  },
+  {
+   "id": 122321,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ENGR 75"
+  },
+  {
+   "id": 122322,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ENGL 15"
+  },
+  {
+   "id": 122323,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ENGL 30"
+  },
+  {
+   "id": 122324,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ENGL 32N"
+  },
+  {
+   "id": 122325,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ENGL 33A"
+  },
+  {
+   "id": 122326,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ENGL 35"
+  },
+  {
+   "id": 122327,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ENGL 36"
+  },
+  {
+   "id": 122328,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ENGL 37"
+  },
+  {
+   "id": 122329,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ENGL 38"
+  },
+  {
+   "id": 122330,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ENGL 42A"
+  },
+  {
+   "id": 122331,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ENGL 42B"
+  },
+  {
+   "id": 122332,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ENGL 43C"
+  },
+  {
+   "id": 122333,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ENGL 43D"
+  },
+  {
+   "id": 122334,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ENGL 45"
+  },
+  {
+   "id": 122335,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ENGL 46A"
+  },
+  {
+   "id": 122336,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ENGL 46B"
+  },
+  {
+   "id": 122337,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ENGL 49A"
+  },
+  {
+   "id": 122338,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ENGL 49B"
+  },
+  {
+   "id": 122339,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ENGL 49C"
+  },
+  {
+   "id": 122340,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ENGL 49D"
+  },
+  {
+   "id": 122341,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ENGL 50SS"
+  },
+  {
+   "id": 122342,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ENGL 52"
+  },
+  {
+   "id": 122343,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ENGL 57"
+  },
+  {
+   "id": 122344,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ENGL 61"
+  },
+  {
+   "id": 122345,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ENGL 62B"
+  },
+  {
+   "id": 122346,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ENGL 62C"
+  },
+  {
+   "id": 122347,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ENGL 62D"
+  },
+  {
+   "id": 122348,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ENGL 62E"
+  },
+  {
+   "id": 122349,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ENGL 88"
+  },
+  {
+   "id": 122350,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 122351,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ENGL C1000E"
+  },
+  {
+   "id": 122352,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 122353,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ENGL C1002"
+  },
+  {
+   "id": 122354,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ENGL C1003"
+  },
+  {
+   "id": 122355,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ESL 59"
+  },
+  {
+   "id": 122356,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ESL 75"
+  },
+  {
+   "id": 122357,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ESL 80"
+  },
+  {
+   "id": 122358,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ESL 81"
+  },
+  {
+   "id": 122359,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ESL 82"
+  },
+  {
+   "id": 122360,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ESL 83"
+  },
+  {
+   "id": 122361,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ESL 84"
+  },
+  {
+   "id": 122362,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ESL 85"
+  },
+  {
+   "id": 122363,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ESL 86"
+  },
+  {
+   "id": 122364,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ESL 87"
+  },
+  {
+   "id": 122365,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ESL 88"
+  },
+  {
+   "id": 122366,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ESL 89"
+  },
+  {
+   "id": 122367,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ESL 9059"
+  },
+  {
+   "id": 122368,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ESL 9080"
+  },
+  {
+   "id": 122369,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ESL 9081"
+  },
+  {
+   "id": 122370,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ESL 9082"
+  },
+  {
+   "id": 122371,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ESL 9083"
+  },
+  {
+   "id": 122372,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ESL 9084"
+  },
+  {
+   "id": 122373,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ESL 9085"
+  },
+  {
+   "id": 122374,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ESL 9086"
+  },
+  {
+   "id": 122375,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ESL 9087"
+  },
+  {
+   "id": 122376,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ESL 9088"
+  },
+  {
+   "id": 122377,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ESL 9089"
+  },
+  {
+   "id": 122378,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ETHNS 30"
+  },
+  {
+   "id": 122379,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ETHNS 33"
+  },
+  {
+   "id": 122380,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ETHNS 34"
+  },
+  {
+   "id": 122381,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ETHNS 35"
+  },
+  {
+   "id": 122382,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ETHNS 36"
+  },
+  {
+   "id": 122383,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ETHNS 43"
+  },
+  {
+   "id": 122384,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ETHNS 44"
+  },
+  {
+   "id": 122385,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ETHNS 45"
+  },
+  {
+   "id": 122386,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ETHNS 46"
+  },
+  {
+   "id": 122387,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ETHNS 54"
+  },
+  {
+   "id": 122388,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ETHNS 55"
+  },
+  {
+   "id": 122389,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ETHNS 56"
+  },
+  {
+   "id": 122390,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "FCS 2"
+  },
+  {
+   "id": 122391,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "FCS 3"
+  },
+  {
+   "id": 122392,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "FCS 6"
+  },
+  {
+   "id": 122393,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "FCS 19"
+  },
+  {
+   "id": 122394,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "FCS 23"
+  },
+  {
+   "id": 122395,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "FASHION 2"
+  },
+  {
+   "id": 122396,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "FASHION 4"
+  },
+  {
+   "id": 122397,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "FASHION 6"
+  },
+  {
+   "id": 122398,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "FASHION 8"
+  },
+  {
+   "id": 122399,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "FASHION 9"
+  },
+  {
+   "id": 122400,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "FASHION 10"
+  },
+  {
+   "id": 122401,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "FASHION 15"
+  },
+  {
+   "id": 122402,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "FASHION 18"
+  },
+  {
+   "id": 122403,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "FASHION 19"
+  },
+  {
+   "id": 122404,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "FASHION 21"
+  },
+  {
+   "id": 122405,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "FASHION 22"
+  },
+  {
+   "id": 122406,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "FASHION 24"
+  },
+  {
+   "id": 122407,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "FASHION 28A"
+  },
+  {
+   "id": 122408,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "FASHION 28B"
+  },
+  {
+   "id": 122409,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "FASHION 30"
+  },
+  {
+   "id": 122410,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "FASHION 31"
+  },
+  {
+   "id": 122411,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "FASHION 32"
+  },
+  {
+   "id": 122412,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "FASHION 33"
+  },
+  {
+   "id": 122413,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "FASHION 36"
+  },
+  {
+   "id": 122414,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "FASHION 37"
+  },
+  {
+   "id": 122415,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "FASHION 38"
+  },
+  {
+   "id": 122416,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "FASHION 42"
+  },
+  {
+   "id": 122417,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "FASHION 50SS"
+  },
+  {
+   "id": 122418,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "FASHION 51"
+  },
+  {
+   "id": 122419,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "FASHION 52"
+  },
+  {
+   "id": 122420,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "FASHION 54"
+  },
+  {
+   "id": 122421,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "FASHION 55"
+  },
+  {
+   "id": 122422,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "FASHION 75"
+  },
+  {
+   "id": 122423,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "FREN 1"
+  },
+  {
+   "id": 122424,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "FREN 2"
+  },
+  {
+   "id": 122425,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "FREN 3"
+  },
+  {
+   "id": 122426,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "FREN 4"
+  },
+  {
+   "id": 122427,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "FREN 15"
+  },
+  {
+   "id": 122428,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "FREN 50SS"
+  },
+  {
+   "id": 122429,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "GEOG 1"
+  },
+  {
+   "id": 122430,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "GEOG 1L"
+  },
+  {
+   "id": 122431,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "GEOG 2"
+  },
+  {
+   "id": 122432,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "GEOG 3"
+  },
+  {
+   "id": 122433,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "GEOG 4"
+  },
+  {
+   "id": 122434,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "GEOG 10"
+  },
+  {
+   "id": 122435,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "GEOL 1A"
+  },
+  {
+   "id": 122436,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "GEOL 1B"
+  },
+  {
+   "id": 122437,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "GEOL 2"
+  },
+  {
+   "id": 122438,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "GEOL 3"
+  },
+  {
+   "id": 122439,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "GEOL 5"
+  },
+  {
+   "id": 122440,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "GEOL 5A"
+  },
+  {
+   "id": 122441,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "GEOL 15"
+  },
+  {
+   "id": 122442,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "GEOL 16"
+  },
+  {
+   "id": 122443,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "GEOL 75"
+  },
+  {
+   "id": 122444,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "GERM 1"
+  },
+  {
+   "id": 122445,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "GERM 2"
+  },
+  {
+   "id": 122446,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "GRART 1A"
+  },
+  {
+   "id": 122447,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "GRART 1B"
+  },
+  {
+   "id": 122448,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "GRART 2A"
+  },
+  {
+   "id": 122449,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "GRART 2B"
+  },
+  {
+   "id": 122450,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "GRART 3A"
+  },
+  {
+   "id": 122451,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "GRART 3B"
+  },
+  {
+   "id": 122452,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "GRART 4A"
+  },
+  {
+   "id": 122453,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "GRART 4B"
+  },
+  {
+   "id": 122454,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "GRART 5"
+  },
+  {
+   "id": 122455,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "GRART 6A"
+  },
+  {
+   "id": 122456,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "GRART 6B"
+  },
+  {
+   "id": 122457,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "GRART 8"
+  },
+  {
+   "id": 122458,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "GRART 9A"
+  },
+  {
+   "id": 122459,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "GRART 50SS"
+  },
+  {
+   "id": 122460,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "GRART 69V"
+  },
+  {
+   "id": 122461,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "GRART 98V"
+  },
+  {
+   "id": 122462,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "GRART 9001A"
+  },
+  {
+   "id": 122463,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "GRART 9001B"
+  },
+  {
+   "id": 122464,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "H ED 1"
+  },
+  {
+   "id": 122465,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "H ED 15"
+  },
+  {
+   "id": 122466,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "H ED 30"
+  },
+  {
+   "id": 122467,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "H ED 31"
+  },
+  {
+   "id": 122468,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "H ED 32"
+  },
+  {
+   "id": 122469,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "H ED 50SS"
+  },
+  {
+   "id": 122470,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "H ED 75"
+  },
+  {
+   "id": 122471,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HVACR 70A"
+  },
+  {
+   "id": 122472,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HVACR 70B"
+  },
+  {
+   "id": 122473,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HVACR 70C"
+  },
+  {
+   "id": 122474,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HVACR 71A"
+  },
+  {
+   "id": 122475,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HVACR 71B"
+  },
+  {
+   "id": 122476,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HVACR 71C"
+  },
+  {
+   "id": 122477,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HVACR 71D"
+  },
+  {
+   "id": 122478,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HVACR 72A"
+  },
+  {
+   "id": 122479,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HVACR 72B"
+  },
+  {
+   "id": 122480,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HVACR 72C"
+  },
+  {
+   "id": 122481,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HIST 2A"
+  },
+  {
+   "id": 122482,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HIST 2B"
+  },
+  {
+   "id": 122483,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HIST 4A"
+  },
+  {
+   "id": 122484,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HIST 4B"
+  },
+  {
+   "id": 122485,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HIST 6A"
+  },
+  {
+   "id": 122486,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HIST 6C"
+  },
+  {
+   "id": 122487,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HIST 7"
+  },
+  {
+   "id": 122488,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HIST 15"
+  },
+  {
+   "id": 122489,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HIST 27"
+  },
+  {
+   "id": 122490,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HIST 30A"
+  },
+  {
+   "id": 122491,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HIST 30B"
+  },
+  {
+   "id": 122492,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HIST 31"
+  },
+  {
+   "id": 122493,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HIST 34"
+  },
+  {
+   "id": 122494,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HIST 37"
+  },
+  {
+   "id": 122495,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HIST 50SS"
+  },
+  {
+   "id": 122496,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HIST 69V"
+  },
+  {
+   "id": 122497,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HIST 75"
+  },
+  {
+   "id": 122498,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 122499,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HIST C1002"
+  },
+  {
+   "id": 122500,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HORT 1"
+  },
+  {
+   "id": 122501,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HORT 2"
+  },
+  {
+   "id": 122502,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HORT 3"
+  },
+  {
+   "id": 122503,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HORT 4"
+  },
+  {
+   "id": 122504,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HORT 5"
+  },
+  {
+   "id": 122505,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HORT 10"
+  },
+  {
+   "id": 122506,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HORT 12"
+  },
+  {
+   "id": 122507,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HORT 14"
+  },
+  {
+   "id": 122508,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HORT 15"
+  },
+  {
+   "id": 122509,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HORT 20"
+  },
+  {
+   "id": 122510,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HORT 21"
+  },
+  {
+   "id": 122511,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HORT 22"
+  },
+  {
+   "id": 122512,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HORT 23"
+  },
+  {
+   "id": 122513,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HORT 24"
+  },
+  {
+   "id": 122514,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HORT 26"
+  },
+  {
+   "id": 122515,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HORT 50SS"
+  },
+  {
+   "id": 122516,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HORT 75"
+  },
+  {
+   "id": 122517,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HORT 96V"
+  },
+  {
+   "id": 122518,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "H S 10"
+  },
+  {
+   "id": 122519,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "H S 11"
+  },
+  {
+   "id": 122520,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "H S 19"
+  },
+  {
+   "id": 122521,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "H S 36"
+  },
+  {
+   "id": 122522,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "H S 39"
+  },
+  {
+   "id": 122523,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "H S 43"
+  },
+  {
+   "id": 122524,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "H S 70"
+  },
+  {
+   "id": 122525,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "H S 71"
+  },
+  {
+   "id": 122526,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "H S 72"
+  },
+  {
+   "id": 122527,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "H S 80"
+  },
+  {
+   "id": 122528,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "H S 84"
+  },
+  {
+   "id": 122529,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "H S 85"
+  },
+  {
+   "id": 122530,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "H S 87"
+  },
+  {
+   "id": 122531,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "H S 88"
+  },
+  {
+   "id": 122532,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "H S 89A"
+  },
+  {
+   "id": 122533,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "H S 89B"
+  },
+  {
+   "id": 122534,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "H S 89C"
+  },
+  {
+   "id": 122535,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "H S 89D"
+  },
+  {
+   "id": 122536,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "H S 89E"
+  },
+  {
+   "id": 122537,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "H S 89F"
+  },
+  {
+   "id": 122538,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "H S 93V"
+  },
+  {
+   "id": 122539,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "H S 95"
+  },
+  {
+   "id": 122540,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "H S 96"
+  },
+  {
+   "id": 122541,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "H S 9036"
+  },
+  {
+   "id": 122542,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "H S 9039"
+  },
+  {
+   "id": 122543,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "H S 9070"
+  },
+  {
+   "id": 122544,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "H S 9071"
+  },
+  {
+   "id": 122545,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HUM 3"
+  },
+  {
+   "id": 122546,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HUM 66"
+  },
+  {
+   "id": 122547,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "INDUS 15"
+  },
+  {
+   "id": 122548,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "INDUS 20"
+  },
+  {
+   "id": 122549,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "INDUS 31"
+  },
+  {
+   "id": 122550,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "INDUS 35"
+  },
+  {
+   "id": 122551,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "INDUS 45"
+  },
+  {
+   "id": 122552,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "INDUS 69V"
+  },
+  {
+   "id": 122553,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "INDUS 94"
+  },
+  {
+   "id": 122554,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "INDUS 9094"
+  },
+  {
+   "id": 122555,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ID 2"
+  },
+  {
+   "id": 122556,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ID 3"
+  },
+  {
+   "id": 122557,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ID 6"
+  },
+  {
+   "id": 122558,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ID 8"
+  },
+  {
+   "id": 122559,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ID 9"
+  },
+  {
+   "id": 122560,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ID 10"
+  },
+  {
+   "id": 122561,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ID 11"
+  },
+  {
+   "id": 122562,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ID 13"
+  },
+  {
+   "id": 122563,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ID 18"
+  },
+  {
+   "id": 122564,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ID 19"
+  },
+  {
+   "id": 122565,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ID 21"
+  },
+  {
+   "id": 122566,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ID 50SS"
+  },
+  {
+   "id": 122567,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ITAL 1"
+  },
+  {
+   "id": 122568,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ITAL 2"
+  },
+  {
+   "id": 122569,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "JAPAN 1"
+  },
+  {
+   "id": 122570,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "JAPAN 2"
+  },
+  {
+   "id": 122571,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "LAW 2"
+  },
+  {
+   "id": 122572,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "LAW 3"
+  },
+  {
+   "id": 122573,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "LAW 4"
+  },
+  {
+   "id": 122574,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "LAW 5"
+  },
+  {
+   "id": 122575,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "LAW 6"
+  },
+  {
+   "id": 122576,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "LAW 7"
+  },
+  {
+   "id": 122577,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "LAW 8"
+  },
+  {
+   "id": 122578,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "LAW 9"
+  },
+  {
+   "id": 122579,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "LAW 10"
+  },
+  {
+   "id": 122580,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "LAW 11"
+  },
+  {
+   "id": 122581,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "LAW 13"
+  },
+  {
+   "id": 122582,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "LAW 14"
+  },
+  {
+   "id": 122583,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "LAW 15"
+  },
+  {
+   "id": 122584,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "LAW 16"
+  },
+  {
+   "id": 122585,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "LAW 20"
+  },
+  {
+   "id": 122586,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "LAW 25"
+  },
+  {
+   "id": 122587,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "LAW 26"
+  },
+  {
+   "id": 122588,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "LAW 35A"
+  },
+  {
+   "id": 122589,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "LAW 50SS"
+  },
+  {
+   "id": 122590,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "LAW 68V"
+  },
+  {
+   "id": 122591,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "LAW 75"
+  },
+  {
+   "id": 122592,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "LS 72"
+  },
+  {
+   "id": 122593,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "LS 73"
+  },
+  {
+   "id": 122594,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "LS 77"
+  },
+  {
+   "id": 122595,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "LS 78"
+  },
+  {
+   "id": 122596,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "LS 90A"
+  },
+  {
+   "id": 122597,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "LS 90B"
+  },
+  {
+   "id": 122598,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "LIBRY 1"
+  },
+  {
+   "id": 122599,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "LIBRY 2"
+  },
+  {
+   "id": 122600,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "LIBRY 3"
+  },
+  {
+   "id": 122601,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MACH 5"
+  },
+  {
+   "id": 122602,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MACH 16"
+  },
+  {
+   "id": 122603,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MACH 70A"
+  },
+  {
+   "id": 122604,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MACH 70B"
+  },
+  {
+   "id": 122605,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MACH 73A"
+  },
+  {
+   "id": 122606,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MACH 73B"
+  },
+  {
+   "id": 122607,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MACH 74A"
+  },
+  {
+   "id": 122608,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MACH 74B"
+  },
+  {
+   "id": 122609,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MACH 75"
+  },
+  {
+   "id": 122610,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MACH 76A"
+  },
+  {
+   "id": 122611,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MACH 76B"
+  },
+  {
+   "id": 122612,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MACH 87A"
+  },
+  {
+   "id": 122613,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MACH 98V"
+  },
+  {
+   "id": 122614,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MCOM 1"
+  },
+  {
+   "id": 122615,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MCOM 5"
+  },
+  {
+   "id": 122616,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MCOM 7"
+  },
+  {
+   "id": 122617,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MCOM 8"
+  },
+  {
+   "id": 122618,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MCOM 9"
+  },
+  {
+   "id": 122619,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MCOM 10"
+  },
+  {
+   "id": 122620,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MCOM 11"
+  },
+  {
+   "id": 122621,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MCOM 12A"
+  },
+  {
+   "id": 122622,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MCOM 12B"
+  },
+  {
+   "id": 122623,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MCOM 12C"
+  },
+  {
+   "id": 122624,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MCOM 12D"
+  },
+  {
+   "id": 122625,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MCOM 13"
+  },
+  {
+   "id": 122626,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MCOM 15"
+  },
+  {
+   "id": 122627,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MCOM 50SS"
+  },
+  {
+   "id": 122628,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MCOM 69V"
+  },
+  {
+   "id": 122629,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MCOM 75"
+  },
+  {
+   "id": 122630,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MCOM 9005"
+  },
+  {
+   "id": 122631,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MCOM 9008"
+  },
+  {
+   "id": 122632,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MCOM 9009"
+  },
+  {
+   "id": 122633,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MCOM 9013"
+  },
+  {
+   "id": 122634,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MATH 1"
+  },
+  {
+   "id": 122635,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MATH 1EX"
+  },
+  {
+   "id": 122636,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MATH 2"
+  },
+  {
+   "id": 122637,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MATH 3"
+  },
+  {
+   "id": 122638,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MATH 4"
+  },
+  {
+   "id": 122639,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MATH 5"
+  },
+  {
+   "id": 122640,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MATH 10"
+  },
+  {
+   "id": 122641,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MATH 13"
+  },
+  {
+   "id": 122642,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MATH 13EX"
+  },
+  {
+   "id": 122643,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MATH 14"
+  },
+  {
+   "id": 122644,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MATH 15"
+  },
+  {
+   "id": 122645,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MATH 15EX"
+  },
+  {
+   "id": 122646,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MATH 17A"
+  },
+  {
+   "id": 122647,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MATH 17B"
+  },
+  {
+   "id": 122648,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MATH 20"
+  },
+  {
+   "id": 122649,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MATH 20EX"
+  },
+  {
+   "id": 122650,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MATH 37"
+  },
+  {
+   "id": 122651,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MATH 37EX"
+  },
+  {
+   "id": 122652,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MATH 38A"
+  },
+  {
+   "id": 122653,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MATH 38AEX"
+  },
+  {
+   "id": 122654,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MATH 38B"
+  },
+  {
+   "id": 122655,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MATH 38BEX"
+  },
+  {
+   "id": 122656,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MATH 39"
+  },
+  {
+   "id": 122657,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MATH 40EX"
+  },
+  {
+   "id": 122658,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MATH 71"
+  },
+  {
+   "id": 122659,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MATH 90"
+  },
+  {
+   "id": 122660,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MATH 9001"
+  },
+  {
+   "id": 122661,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MATH 9002"
+  },
+  {
+   "id": 122662,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 1"
+  },
+  {
+   "id": 122663,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 3A"
+  },
+  {
+   "id": 122664,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 3B"
+  },
+  {
+   "id": 122665,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 3C"
+  },
+  {
+   "id": 122666,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 3D"
+  },
+  {
+   "id": 122667,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 4"
+  },
+  {
+   "id": 122668,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 5"
+  },
+  {
+   "id": 122669,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 7"
+  },
+  {
+   "id": 122670,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 8"
+  },
+  {
+   "id": 122671,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 9"
+  },
+  {
+   "id": 122672,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 12A"
+  },
+  {
+   "id": 122673,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 15"
+  },
+  {
+   "id": 122674,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 17"
+  },
+  {
+   "id": 122675,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 20A"
+  },
+  {
+   "id": 122676,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 20B"
+  },
+  {
+   "id": 122677,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 20C"
+  },
+  {
+   "id": 122678,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 20D"
+  },
+  {
+   "id": 122679,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 26"
+  },
+  {
+   "id": 122680,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 27"
+  },
+  {
+   "id": 122681,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 28"
+  },
+  {
+   "id": 122682,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 29"
+  },
+  {
+   "id": 122683,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 30A"
+  },
+  {
+   "id": 122684,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 30B"
+  },
+  {
+   "id": 122685,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 32"
+  },
+  {
+   "id": 122686,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 36A"
+  },
+  {
+   "id": 122687,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 36B"
+  },
+  {
+   "id": 122688,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 36C"
+  },
+  {
+   "id": 122689,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 36D"
+  },
+  {
+   "id": 122690,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 38A"
+  },
+  {
+   "id": 122691,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 38B"
+  },
+  {
+   "id": 122692,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 38C"
+  },
+  {
+   "id": 122693,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 38D"
+  },
+  {
+   "id": 122694,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 40A"
+  },
+  {
+   "id": 122695,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 40B"
+  },
+  {
+   "id": 122696,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 40C"
+  },
+  {
+   "id": 122697,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 40D"
+  },
+  {
+   "id": 122698,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 41"
+  },
+  {
+   "id": 122699,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 42A"
+  },
+  {
+   "id": 122700,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 42B"
+  },
+  {
+   "id": 122701,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 50SS"
+  },
+  {
+   "id": 122702,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 51"
+  },
+  {
+   "id": 122703,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 51A"
+  },
+  {
+   "id": 122704,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 51B"
+  },
+  {
+   "id": 122705,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 51C"
+  },
+  {
+   "id": 122706,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 51D"
+  },
+  {
+   "id": 122707,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 52A"
+  },
+  {
+   "id": 122708,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 52B"
+  },
+  {
+   "id": 122709,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 52C"
+  },
+  {
+   "id": 122710,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 52D"
+  },
+  {
+   "id": 122711,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 53A"
+  },
+  {
+   "id": 122712,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 53B"
+  },
+  {
+   "id": 122713,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 53C"
+  },
+  {
+   "id": 122714,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 53D"
+  },
+  {
+   "id": 122715,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 56"
+  },
+  {
+   "id": 122716,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 57A"
+  },
+  {
+   "id": 122717,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 57B"
+  },
+  {
+   "id": 122718,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 57C"
+  },
+  {
+   "id": 122719,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 57D"
+  },
+  {
+   "id": 122720,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 58A"
+  },
+  {
+   "id": 122721,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 58B"
+  },
+  {
+   "id": 122722,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 58C"
+  },
+  {
+   "id": 122723,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 58D"
+  },
+  {
+   "id": 122724,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 61"
+  },
+  {
+   "id": 122725,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 63A"
+  },
+  {
+   "id": 122726,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 63B"
+  },
+  {
+   "id": 122727,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 63C"
+  },
+  {
+   "id": 122728,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 63D"
+  },
+  {
+   "id": 122729,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 64A"
+  },
+  {
+   "id": 122730,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 64B"
+  },
+  {
+   "id": 122731,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 64C"
+  },
+  {
+   "id": 122732,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 64D"
+  },
+  {
+   "id": 122733,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 75"
+  },
+  {
+   "id": 122734,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 9001"
+  },
+  {
+   "id": 122735,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 9002"
+  },
+  {
+   "id": 122736,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 9015"
+  },
+  {
+   "id": 122737,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 9017"
+  },
+  {
+   "id": 122738,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 9026"
+  },
+  {
+   "id": 122739,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 9028"
+  },
+  {
+   "id": 122740,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 9032"
+  },
+  {
+   "id": 122741,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 9040"
+  },
+  {
+   "id": 122742,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 9052"
+  },
+  {
+   "id": 122743,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MUSIC 9061"
+  },
+  {
+   "id": 122744,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "N R 2"
+  },
+  {
+   "id": 122745,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "NURSADN 1"
+  },
+  {
+   "id": 122746,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "NURSADN 2"
+  },
+  {
+   "id": 122747,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "NURSADN 4"
+  },
+  {
+   "id": 122748,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "NURSADN 5"
+  },
+  {
+   "id": 122749,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "NURSADN 6"
+  },
+  {
+   "id": 122750,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "NURSADN 7"
+  },
+  {
+   "id": 122751,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "NURSADN 8"
+  },
+  {
+   "id": 122752,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "NURSADN 9"
+  },
+  {
+   "id": 122753,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "NURSPT 10"
+  },
+  {
+   "id": 122754,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "NURSPT 10L"
+  },
+  {
+   "id": 122755,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "NURSPT 11"
+  },
+  {
+   "id": 122756,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "NURSPT 11L"
+  },
+  {
+   "id": 122757,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "NURSPT 12"
+  },
+  {
+   "id": 122758,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "NURSPT 12L"
+  },
+  {
+   "id": 122759,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "NURSPT 20"
+  },
+  {
+   "id": 122760,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "NURSPT 21"
+  },
+  {
+   "id": 122761,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "NURSPT 22"
+  },
+  {
+   "id": 122762,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "NURSPT 30"
+  },
+  {
+   "id": 122763,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "NURSPT 30L"
+  },
+  {
+   "id": 122764,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "NURSPT 31"
+  },
+  {
+   "id": 122765,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "NURSPT 31L"
+  },
+  {
+   "id": 122766,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "NURSPT 40"
+  },
+  {
+   "id": 122767,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "NURSPT 40L"
+  },
+  {
+   "id": 122768,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "NURSPT 41"
+  },
+  {
+   "id": 122769,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "NURSPT 41L"
+  },
+  {
+   "id": 122770,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "NURSPT 50"
+  },
+  {
+   "id": 122771,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "NURSPT 51"
+  },
+  {
+   "id": 122772,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "NURSPT 52A"
+  },
+  {
+   "id": 122773,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "NURSPT 52B"
+  },
+  {
+   "id": 122774,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "NURSPT 53"
+  },
+  {
+   "id": 122775,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "NURSPT 54"
+  },
+  {
+   "id": 122776,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "NURSPT 9086"
+  },
+  {
+   "id": 122777,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PHILO 6"
+  },
+  {
+   "id": 122778,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PHILO 30"
+  },
+  {
+   "id": 122779,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PHILO 40"
+  },
+  {
+   "id": 122780,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PHILO 45"
+  },
+  {
+   "id": 122781,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PHILO 50"
+  },
+  {
+   "id": 122782,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PHOTO 1A"
+  },
+  {
+   "id": 122783,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PHOTO 1B"
+  },
+  {
+   "id": 122784,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PHOTO 3A"
+  },
+  {
+   "id": 122785,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PHOTO 3B"
+  },
+  {
+   "id": 122786,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PHOTO 15"
+  },
+  {
+   "id": 122787,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PHOTO 34"
+  },
+  {
+   "id": 122788,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PHOTO 50SS"
+  },
+  {
+   "id": 122789,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 1A"
+  },
+  {
+   "id": 122790,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 1B"
+  },
+  {
+   "id": 122791,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 1C"
+  },
+  {
+   "id": 122792,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 1D"
+  },
+  {
+   "id": 122793,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 2A"
+  },
+  {
+   "id": 122794,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 2B"
+  },
+  {
+   "id": 122795,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 2C"
+  },
+  {
+   "id": 122796,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 2D"
+  },
+  {
+   "id": 122797,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 3A"
+  },
+  {
+   "id": 122798,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 3B"
+  },
+  {
+   "id": 122799,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 3C"
+  },
+  {
+   "id": 122800,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 3D"
+  },
+  {
+   "id": 122801,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 4A"
+  },
+  {
+   "id": 122802,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 4B"
+  },
+  {
+   "id": 122803,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 4C"
+  },
+  {
+   "id": 122804,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 4D"
+  },
+  {
+   "id": 122805,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 8"
+  },
+  {
+   "id": 122806,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 10A"
+  },
+  {
+   "id": 122807,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 10B"
+  },
+  {
+   "id": 122808,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 10C"
+  },
+  {
+   "id": 122809,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 10D"
+  },
+  {
+   "id": 122810,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 11A"
+  },
+  {
+   "id": 122811,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 11B"
+  },
+  {
+   "id": 122812,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 11C"
+  },
+  {
+   "id": 122813,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 11D"
+  },
+  {
+   "id": 122814,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 12A"
+  },
+  {
+   "id": 122815,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 12B"
+  },
+  {
+   "id": 122816,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 12C"
+  },
+  {
+   "id": 122817,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 12D"
+  },
+  {
+   "id": 122818,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 14A"
+  },
+  {
+   "id": 122819,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 14B"
+  },
+  {
+   "id": 122820,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 14C"
+  },
+  {
+   "id": 122821,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 14D"
+  },
+  {
+   "id": 122822,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 15"
+  },
+  {
+   "id": 122823,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 18A"
+  },
+  {
+   "id": 122824,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 18B"
+  },
+  {
+   "id": 122825,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 19A"
+  },
+  {
+   "id": 122826,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 19B"
+  },
+  {
+   "id": 122827,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 24A"
+  },
+  {
+   "id": 122828,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 24B"
+  },
+  {
+   "id": 122829,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 24C"
+  },
+  {
+   "id": 122830,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 24D"
+  },
+  {
+   "id": 122831,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 25A"
+  },
+  {
+   "id": 122832,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 25B"
+  },
+  {
+   "id": 122833,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 25C"
+  },
+  {
+   "id": 122834,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 25D"
+  },
+  {
+   "id": 122835,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 26A"
+  },
+  {
+   "id": 122836,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 26B"
+  },
+  {
+   "id": 122837,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 26C"
+  },
+  {
+   "id": 122838,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 26D"
+  },
+  {
+   "id": 122839,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 30A"
+  },
+  {
+   "id": 122840,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 30B"
+  },
+  {
+   "id": 122841,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 30C"
+  },
+  {
+   "id": 122842,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 30D"
+  },
+  {
+   "id": 122843,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 32A"
+  },
+  {
+   "id": 122844,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 32B"
+  },
+  {
+   "id": 122845,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 34A"
+  },
+  {
+   "id": 122846,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 34B"
+  },
+  {
+   "id": 122847,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 34C"
+  },
+  {
+   "id": 122848,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 34D"
+  },
+  {
+   "id": 122849,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 39E"
+  },
+  {
+   "id": 122850,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 39F"
+  },
+  {
+   "id": 122851,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PEACTIV 75"
+  },
+  {
+   "id": 122852,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PETHEORY 15"
+  },
+  {
+   "id": 122853,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PETHEORY 20"
+  },
+  {
+   "id": 122854,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PETHEORY 40"
+  },
+  {
+   "id": 122855,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PETHEORY 41"
+  },
+  {
+   "id": 122856,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PETHEORY 42A"
+  },
+  {
+   "id": 122857,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PETHEORY 42B"
+  },
+  {
+   "id": 122858,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PETHEORY 42J"
+  },
+  {
+   "id": 122859,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PETHEORY 42K"
+  },
+  {
+   "id": 122860,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PETHEORY 42L"
+  },
+  {
+   "id": 122861,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PETHEORY 42M"
+  },
+  {
+   "id": 122862,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PETHEORY 42N"
+  },
+  {
+   "id": 122863,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PETHEORY 42O"
+  },
+  {
+   "id": 122864,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PETHEORY 42P"
+  },
+  {
+   "id": 122865,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PETHEORY 42Q"
+  },
+  {
+   "id": 122866,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PETHEORY 42R"
+  },
+  {
+   "id": 122867,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PETHEORY 42T"
+  },
+  {
+   "id": 122868,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PETHEORY 42U"
+  },
+  {
+   "id": 122869,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PETHEORY 42V"
+  },
+  {
+   "id": 122870,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PETHEORY 42W"
+  },
+  {
+   "id": 122871,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PETHEORY 42X"
+  },
+  {
+   "id": 122872,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PETHEORY 44A"
+  },
+  {
+   "id": 122873,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PETHEORY 44B"
+  },
+  {
+   "id": 122874,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PETHEORY 45"
+  },
+  {
+   "id": 122875,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PETHEORY 48"
+  },
+  {
+   "id": 122876,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PETHEORY 49"
+  },
+  {
+   "id": 122877,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PETHEORY 50SS"
+  },
+  {
+   "id": 122878,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PETHEORY 51"
+  },
+  {
+   "id": 122879,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PETHEORY 52"
+  },
+  {
+   "id": 122880,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PETHEORY 53A"
+  },
+  {
+   "id": 122881,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PETHEORY 54A"
+  },
+  {
+   "id": 122882,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PETHEORY 55A"
+  },
+  {
+   "id": 122883,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PETHEORY 56A"
+  },
+  {
+   "id": 122884,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PETHEORY 69V"
+  },
+  {
+   "id": 122885,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PETHEORY 70"
+  },
+  {
+   "id": 122886,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PETHEORY 71"
+  },
+  {
+   "id": 122887,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PETHEORY 75"
+  },
+  {
+   "id": 122888,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PETHEORY 83B"
+  },
+  {
+   "id": 122889,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PETHEORY 84B"
+  },
+  {
+   "id": 122890,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PETHEORY 85B"
+  },
+  {
+   "id": 122891,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PETHEORY 86B"
+  },
+  {
+   "id": 122892,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PETHEORY 87A"
+  },
+  {
+   "id": 122893,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PETHEORY 87B"
+  },
+  {
+   "id": 122894,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PHSCI 1"
+  },
+  {
+   "id": 122895,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PHYSC 2A"
+  },
+  {
+   "id": 122896,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PHYSC 2B"
+  },
+  {
+   "id": 122897,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PHYSC 4A"
+  },
+  {
+   "id": 122898,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PHYSC 4B"
+  },
+  {
+   "id": 122899,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PHYSC 4C"
+  },
+  {
+   "id": 122900,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PHYSC 10"
+  },
+  {
+   "id": 122901,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PLANT 10"
+  },
+  {
+   "id": 122902,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PLANT 10L"
+  },
+  {
+   "id": 122903,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PLANT 11"
+  },
+  {
+   "id": 122904,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PLANT 14"
+  },
+  {
+   "id": 122905,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PLANT 15"
+  },
+  {
+   "id": 122906,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PLANT 20"
+  },
+  {
+   "id": 122907,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PLANT 21"
+  },
+  {
+   "id": 122908,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PLANT 26"
+  },
+  {
+   "id": 122909,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PLANT 30"
+  },
+  {
+   "id": 122910,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PLANT 31"
+  },
+  {
+   "id": 122911,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PLANT 32"
+  },
+  {
+   "id": 122912,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PLANT 33"
+  },
+  {
+   "id": 122913,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PLANT 34"
+  },
+  {
+   "id": 122914,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PLANT 40"
+  },
+  {
+   "id": 122915,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PLANT 41"
+  },
+  {
+   "id": 122916,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PLANT 50SS"
+  },
+  {
+   "id": 122917,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PLANT 75"
+  },
+  {
+   "id": 122918,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "POLS 2"
+  },
+  {
+   "id": 122919,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "POLS 3"
+  },
+  {
+   "id": 122920,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "POLS 4"
+  },
+  {
+   "id": 122921,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "POLS 5"
+  },
+  {
+   "id": 122922,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "POLS 6"
+  },
+  {
+   "id": 122923,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "POLS 14"
+  },
+  {
+   "id": 122924,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "POLS 15"
+  },
+  {
+   "id": 122925,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "POLS 15A"
+  },
+  {
+   "id": 122926,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "POLS 35A"
+  },
+  {
+   "id": 122927,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "POLS 50SS"
+  },
+  {
+   "id": 122928,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "POLS 69V"
+  },
+  {
+   "id": 122929,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "POLS C1000"
+  },
+  {
+   "id": 122930,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "POLS C1000H"
+  },
+  {
+   "id": 122931,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PSYC 2"
+  },
+  {
+   "id": 122932,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PSYC 3"
+  },
+  {
+   "id": 122933,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PSYC 4"
+  },
+  {
+   "id": 122934,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PSYC 5"
+  },
+  {
+   "id": 122935,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PSYC 6"
+  },
+  {
+   "id": 122936,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PSYC 7"
+  },
+  {
+   "id": 122937,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PSYC 11"
+  },
+  {
+   "id": 122938,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PSYC 13"
+  },
+  {
+   "id": 122939,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PSYC 15"
+  },
+  {
+   "id": 122940,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PSYC 16"
+  },
+  {
+   "id": 122941,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PSYC 17"
+  },
+  {
+   "id": 122942,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PSYC 26"
+  },
+  {
+   "id": 122943,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PSYC 30"
+  },
+  {
+   "id": 122944,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PSYC 31"
+  },
+  {
+   "id": 122945,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PSYC 40"
+  },
+  {
+   "id": 122946,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PSYC 45A"
+  },
+  {
+   "id": 122947,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PSYC 45B"
+  },
+  {
+   "id": 122948,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PSYC 50SS"
+  },
+  {
+   "id": 122949,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PSYC 52"
+  },
+  {
+   "id": 122950,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PSYC 53"
+  },
+  {
+   "id": 122951,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PSYC 70"
+  },
+  {
+   "id": 122952,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PSYC 75"
+  },
+  {
+   "id": 122953,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 122954,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "RAD 10"
+  },
+  {
+   "id": 122955,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "RAD 10A"
+  },
+  {
+   "id": 122956,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "RAD 10B"
+  },
+  {
+   "id": 122957,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "RAD 11"
+  },
+  {
+   "id": 122958,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "RAD 12"
+  },
+  {
+   "id": 122959,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "RAD 13"
+  },
+  {
+   "id": 122960,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "RAD 14"
+  },
+  {
+   "id": 122961,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "RAD 20"
+  },
+  {
+   "id": 122962,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "RAD 20A"
+  },
+  {
+   "id": 122963,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "RAD 21"
+  },
+  {
+   "id": 122964,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "RAD 22"
+  },
+  {
+   "id": 122965,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "RAD 23"
+  },
+  {
+   "id": 122966,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "RAD 30"
+  },
+  {
+   "id": 122967,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "RAD 30A"
+  },
+  {
+   "id": 122968,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "RAD 30B"
+  },
+  {
+   "id": 122969,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "RAD 31"
+  },
+  {
+   "id": 122970,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "RAD 32"
+  },
+  {
+   "id": 122971,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "RAD 40"
+  },
+  {
+   "id": 122972,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "RAD 40A"
+  },
+  {
+   "id": 122973,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "RAD 41"
+  },
+  {
+   "id": 122974,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "RAD 43"
+  },
+  {
+   "id": 122975,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "REAL 40"
+  },
+  {
+   "id": 122976,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "REAL 41"
+  },
+  {
+   "id": 122977,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "REAL 42"
+  },
+  {
+   "id": 122978,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "REAL 43"
+  },
+  {
+   "id": 122979,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "REAL 44"
+  },
+  {
+   "id": 122980,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "REAL 45"
+  },
+  {
+   "id": 122981,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "REAL 46"
+  },
+  {
+   "id": 122982,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "RELGN 14A"
+  },
+  {
+   "id": 122983,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "RELGN 14B"
+  },
+  {
+   "id": 122984,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "SL 1"
+  },
+  {
+   "id": 122985,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "SL 2"
+  },
+  {
+   "id": 122986,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "SL 3"
+  },
+  {
+   "id": 122987,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "SL 4"
+  },
+  {
+   "id": 122988,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "SL 31"
+  },
+  {
+   "id": 122989,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "SL 32"
+  },
+  {
+   "id": 122990,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "SL 33"
+  },
+  {
+   "id": 122991,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "SL 34"
+  },
+  {
+   "id": 122992,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "SOCIO 1A"
+  },
+  {
+   "id": 122993,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "SOCIO 1B"
+  },
+  {
+   "id": 122994,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "SOCIO 5"
+  },
+  {
+   "id": 122995,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "SOCIO 15"
+  },
+  {
+   "id": 122996,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "SOCIO 17"
+  },
+  {
+   "id": 122997,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "SOCIO 27"
+  },
+  {
+   "id": 122998,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "SOCIO 33"
+  },
+  {
+   "id": 122999,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "SOCIO 45A"
+  },
+  {
+   "id": 123000,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "SOCIO 45B"
+  },
+  {
+   "id": 123001,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "SOCIO 50SS"
+  },
+  {
+   "id": 123002,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "SOCIO 75"
+  },
+  {
+   "id": 123003,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "SPAN 1"
+  },
+  {
+   "id": 123004,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "SPAN 1H"
+  },
+  {
+   "id": 123005,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "SPAN 2"
+  },
+  {
+   "id": 123006,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "SPAN 3"
+  },
+  {
+   "id": 123007,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "SPAN 3A"
+  },
+  {
+   "id": 123008,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "SPAN 4"
+  },
+  {
+   "id": 123009,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "SPAN 4A"
+  },
+  {
+   "id": 123010,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "SPAN 5"
+  },
+  {
+   "id": 123011,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "SPAN 6"
+  },
+  {
+   "id": 123012,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "SPAN 11"
+  },
+  {
+   "id": 123013,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "SPAN 12"
+  },
+  {
+   "id": 123014,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "SPAN 20"
+  },
+  {
+   "id": 123015,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "SPAN 20H"
+  },
+  {
+   "id": 123016,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "SPAN 9011"
+  },
+  {
+   "id": 123017,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "SPAN 9012"
+  },
+  {
+   "id": 123018,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 123019,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "STAT C1000E"
+  },
+  {
+   "id": 123020,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "WELDING 10"
+  },
+  {
+   "id": 123021,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "WELDING 15"
+  },
+  {
+   "id": 123022,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "WELDING 75"
+  },
+  {
+   "id": 123023,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "WELDING 75A"
+  },
+  {
+   "id": 123024,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "WELDING 82"
+  },
+  {
+   "id": 123025,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "WELDING 84"
+  },
+  {
+   "id": 123026,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "WELDING 86"
+  },
+  {
+   "id": 123027,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "WELDING 88"
+  },
+  {
+   "id": 123028,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "WELDING 90"
+  },
+  {
+   "id": 123029,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "WELDING 92"
+  },
+  {
+   "id": 123030,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "WELDING 94"
+  },
+  {
+   "id": 123031,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "WELDING 98"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (121563, 121564, 121565, 121566, 121567, 121568, 121569, 121570, 121571, 121572, 121573, 121574, 121575, 121576, 121577, 121578, 121579, 121580, 121581, 121582, 121583, 121584, 121585, 121586, 121587, 121588, 121589, 121590, 121591, 121592, 121593, 121594, 121595, 121596, 121597, 121598, 121599, 121600, 121601, 121602, 121603, 121604, 121605, 121606, 121607, 121608, 121609, 121610, 121611, 121612, 121613, 121614, 121615, 121616, 121617, 121618, 121619, 121620, 121621, 121622, 121623, 121624, 121625, 121626, 121627, 121628, 121629, 121630, 121631, 121632, 121633, 121634, 121635, 121636, 121637, 121638, 121639, 121640, 121641, 121642, 121643, 121644, 121645, 121646, 121647, 121648, 121649, 121650, 121651, 121652, 121653, 121654, 121655, 121656, 121657, 121658, 121659, 121660, 121661, 121662, 121663, 121664, 121665, 121666, 121667, 121668, 121669, 121670, 121671, 121672, 121673, 121674, 121675, 121676, 121677, 121678, 121679, 121680, 121681, 121682, 121683, 121684, 121685, 121686, 121687, 121688, 121689, 121690, 121691, 121692, 121693, 121694, 121695, 121696, 121697, 121698, 121699, 121700, 121701, 121702, 121703, 121704, 121705, 121706, 121707, 121708, 121709, 121710, 121711, 121712, 121713, 121714, 121715, 121716, 121717, 121718, 121719, 121720, 121721, 121722, 121723, 121724, 121725, 121726, 121727, 121728, 121729, 121730, 121731, 121732, 121733, 121734, 121735, 121736, 121737, 121738, 121739, 121740, 121741, 121742, 121743, 121744, 121745, 121746, 121747, 121748, 121749, 121750, 121751, 121752, 121753, 121754, 121755, 121756, 121757, 121758, 121759, 121760, 121761, 121762, 121763, 121764, 121765, 121766, 121767, 121768, 121769, 121770, 121771, 121772, 121773, 121774, 121775, 121776, 121777, 121778, 121779, 121780, 121781, 121782, 121783, 121784, 121785, 121786, 121787, 121788, 121789, 121790, 121791, 121792, 121793, 121794, 121795, 121796, 121797, 121798, 121799, 121800, 121801, 121802, 121803, 121804, 121805, 121806, 121807, 121808, 121809, 121810, 121811, 121812, 121813, 121814, 121815, 121816, 121817, 121818, 121819, 121820, 121821, 121822, 121823, 121824, 121825, 121826, 121827, 121828, 121829, 121830, 121831, 121832, 121833, 121834, 121835, 121836, 121837, 121838, 121839, 121840, 121841, 121842, 121843, 121844, 121845, 121846, 121847, 121848, 121849, 121850, 121851, 121852, 121853, 121854, 121855, 121856, 121857, 121858, 121859, 121860, 121861, 121862, 121863, 121864, 121865, 121866, 121867, 121868, 121869, 121870, 121871, 121872, 121873, 121874, 121875, 121876, 121877, 121878, 121879, 121880, 121881, 121882, 121883, 121884, 121885, 121886, 121887, 121888, 121889, 121890, 121891, 121892, 121893, 121894, 121895, 121896, 121897, 121898, 121899, 121900, 121901, 121902, 121903, 121904, 121905, 121906, 121907, 121908, 121909, 121910, 121911, 121912, 121913, 121914, 121915, 121916, 121917, 121918, 121919, 121920, 121921, 121922, 121923, 121924, 121925, 121926, 121927, 121928, 121929, 121930, 121931, 121932, 121933, 121934, 121935, 121936, 121937, 121938, 121939, 121940, 121941, 121942, 121943, 121944, 121945, 121946, 121947, 121948, 121949, 121950, 121951, 121952, 121953, 121954, 121955, 121956, 121957, 121958, 121959, 121960, 121961, 121962, 121963, 121964, 121965, 121966, 121967, 121968, 121969, 121970, 121971, 121972, 121973, 121974, 121975, 121976, 121977, 121978, 121979, 121980, 121981, 121982, 121983, 121984, 121985, 121986, 121987, 121988, 121989, 121990, 121991, 121992, 121993, 121994, 121995, 121996, 121997, 121998, 121999, 122000, 122001, 122002, 122003, 122004, 122005, 122006, 122007, 122008, 122009, 122010, 122011, 122012, 122013, 122014, 122015, 122016, 122017, 122018, 122019, 122020, 122021, 122022, 122023, 122024, 122025, 122026, 122027, 122028, 122029, 122030, 122031, 122032, 122033, 122034, 122035, 122036, 122037, 122038, 122039, 122040, 122041, 122042, 122043, 122044, 122045, 122046, 122047, 122048, 122049, 122050, 122051, 122052, 122053, 122054, 122055, 122056, 122057, 122058, 122059, 122060, 122061, 122062, 122063, 122064, 122065, 122066, 122067, 122068, 122069, 122070, 122071, 122072, 122073, 122074, 122075, 122076, 122077, 122078, 122079, 122080, 122081, 122082, 122083, 122084, 122085, 122086, 122087, 122088, 122089, 122090, 122091, 122092, 122093, 122094, 122095, 122096, 122097, 122098, 122099, 122100, 122101, 122102, 122103, 122104, 122105, 122106, 122107, 122108, 122109, 122110, 122111, 122112, 122113, 122114, 122115, 122116, 122117, 122118, 122119, 122120, 122121, 122122, 122123, 122124, 122125, 122126, 122127, 122128, 122129, 122130, 122131, 122132, 122133, 122134, 122135, 122136, 122137, 122138, 122139, 122140, 122141, 122142, 122143, 122144, 122145, 122146, 122147, 122148, 122149, 122150, 122151, 122152, 122153, 122154, 122155, 122156, 122157, 122158, 122159, 122160, 122161, 122162, 122163, 122164, 122165, 122166, 122167, 122168, 122169, 122170, 122171, 122172, 122173, 122174, 122175, 122176, 122177, 122178, 122179, 122180, 122181, 122182, 122183, 122184, 122185, 122186, 122187, 122188, 122189, 122190, 122191, 122192, 122193, 122194, 122195, 122196, 122197, 122198, 122199, 122200, 122201, 122202, 122203, 122204, 122205, 122206, 122207, 122208, 122209, 122210, 122211, 122212, 122213, 122214, 122215, 122216, 122217, 122218, 122219, 122220, 122221, 122222, 122223, 122224, 122225, 122226, 122227, 122228, 122229, 122230, 122231, 122232, 122233, 122234, 122235, 122236, 122237, 122238, 122239, 122240, 122241, 122242, 122243, 122244, 122245, 122246, 122247, 122248, 122249, 122250, 122251, 122252, 122253, 122254, 122255, 122256, 122257, 122258, 122259, 122260, 122261, 122262, 122263, 122264, 122265, 122266, 122267, 122268, 122269, 122270, 122271, 122272, 122273, 122274, 122275, 122276, 122277, 122278, 122279, 122280, 122281, 122282, 122283, 122284, 122285, 122286, 122287, 122288, 122289, 122290, 122291, 122292, 122293, 122294, 122295, 122296, 122297, 122298, 122299, 122300, 122301, 122302, 122303, 122304, 122305, 122306, 122307, 122308, 122309, 122310, 122311, 122312, 122313, 122314, 122315, 122316, 122317, 122318, 122319, 122320, 122321, 122322, 122323, 122324, 122325, 122326, 122327, 122328, 122329, 122330, 122331, 122332, 122333, 122334, 122335, 122336, 122337, 122338, 122339, 122340, 122341, 122342, 122343, 122344, 122345, 122346, 122347, 122348, 122349, 122350, 122351, 122352, 122353, 122354, 122355, 122356, 122357, 122358, 122359, 122360, 122361, 122362, 122363, 122364, 122365, 122366, 122367, 122368, 122369, 122370, 122371, 122372, 122373, 122374, 122375, 122376, 122377, 122378, 122379, 122380, 122381, 122382, 122383, 122384, 122385, 122386, 122387, 122388, 122389, 122390, 122391, 122392, 122393, 122394, 122395, 122396, 122397, 122398, 122399, 122400, 122401, 122402, 122403, 122404, 122405, 122406, 122407, 122408, 122409, 122410, 122411, 122412, 122413, 122414, 122415, 122416, 122417, 122418, 122419, 122420, 122421, 122422, 122423, 122424, 122425, 122426, 122427, 122428, 122429, 122430, 122431, 122432, 122433, 122434, 122435, 122436, 122437, 122438, 122439, 122440, 122441, 122442, 122443, 122444, 122445, 122446, 122447, 122448, 122449, 122450, 122451, 122452, 122453, 122454, 122455, 122456, 122457, 122458, 122459, 122460, 122461, 122462, 122463, 122464, 122465, 122466, 122467, 122468, 122469, 122470, 122471, 122472, 122473, 122474, 122475, 122476, 122477, 122478, 122479, 122480, 122481, 122482, 122483, 122484, 122485, 122486, 122487, 122488, 122489, 122490, 122491, 122492, 122493, 122494, 122495, 122496, 122497, 122498, 122499, 122500, 122501, 122502, 122503, 122504, 122505, 122506, 122507, 122508, 122509, 122510, 122511, 122512, 122513, 122514, 122515, 122516, 122517, 122518, 122519, 122520, 122521, 122522, 122523, 122524, 122525, 122526, 122527, 122528, 122529, 122530, 122531, 122532, 122533, 122534, 122535, 122536, 122537, 122538, 122539, 122540, 122541, 122542, 122543, 122544, 122545, 122546, 122547, 122548, 122549, 122550, 122551, 122552, 122553, 122554, 122555, 122556, 122557, 122558, 122559, 122560, 122561, 122562, 122563, 122564, 122565, 122566, 122567, 122568, 122569, 122570, 122571, 122572, 122573, 122574, 122575, 122576, 122577, 122578, 122579, 122580, 122581, 122582, 122583, 122584, 122585, 122586, 122587, 122588, 122589, 122590, 122591, 122592, 122593, 122594, 122595, 122596, 122597, 122598, 122599, 122600, 122601, 122602, 122603, 122604, 122605, 122606, 122607, 122608, 122609, 122610, 122611, 122612, 122613, 122614, 122615, 122616, 122617, 122618, 122619, 122620, 122621, 122622, 122623, 122624, 122625, 122626, 122627, 122628, 122629, 122630, 122631, 122632, 122633, 122634, 122635, 122636, 122637, 122638, 122639, 122640, 122641, 122642, 122643, 122644, 122645, 122646, 122647, 122648, 122649, 122650, 122651, 122652, 122653, 122654, 122655, 122656, 122657, 122658, 122659, 122660, 122661, 122662, 122663, 122664, 122665, 122666, 122667, 122668, 122669, 122670, 122671, 122672, 122673, 122674, 122675, 122676, 122677, 122678, 122679, 122680, 122681, 122682, 122683, 122684, 122685, 122686, 122687, 122688, 122689, 122690, 122691, 122692, 122693, 122694, 122695, 122696, 122697, 122698, 122699, 122700, 122701, 122702, 122703, 122704, 122705, 122706, 122707, 122708, 122709, 122710, 122711, 122712, 122713, 122714, 122715, 122716, 122717, 122718, 122719, 122720, 122721, 122722, 122723, 122724, 122725, 122726, 122727, 122728, 122729, 122730, 122731, 122732, 122733, 122734, 122735, 122736, 122737, 122738, 122739, 122740, 122741, 122742, 122743, 122744, 122745, 122746, 122747, 122748, 122749, 122750, 122751, 122752, 122753, 122754, 122755, 122756, 122757, 122758, 122759, 122760, 122761, 122762, 122763, 122764, 122765, 122766, 122767, 122768, 122769, 122770, 122771, 122772, 122773, 122774, 122775, 122776, 122777, 122778, 122779, 122780, 122781, 122782, 122783, 122784, 122785, 122786, 122787, 122788, 122789, 122790, 122791, 122792, 122793, 122794, 122795, 122796, 122797, 122798, 122799, 122800, 122801, 122802, 122803, 122804, 122805, 122806, 122807, 122808, 122809, 122810, 122811, 122812, 122813, 122814, 122815, 122816, 122817, 122818, 122819, 122820, 122821, 122822, 122823, 122824, 122825, 122826, 122827, 122828, 122829, 122830, 122831, 122832, 122833, 122834, 122835, 122836, 122837, 122838, 122839, 122840, 122841, 122842, 122843, 122844, 122845, 122846, 122847, 122848, 122849, 122850, 122851, 122852, 122853, 122854, 122855, 122856, 122857, 122858, 122859, 122860, 122861, 122862, 122863, 122864, 122865, 122866, 122867, 122868, 122869, 122870, 122871, 122872, 122873, 122874, 122875, 122876, 122877, 122878, 122879, 122880, 122881, 122882, 122883, 122884, 122885, 122886, 122887, 122888, 122889, 122890, 122891, 122892, 122893, 122894, 122895, 122896, 122897, 122898, 122899, 122900, 122901, 122902, 122903, 122904, 122905, 122906, 122907, 122908, 122909, 122910, 122911, 122912, 122913, 122914, 122915, 122916, 122917, 122918, 122919, 122920, 122921, 122922, 122923, 122924, 122925, 122926, 122927, 122928, 122929, 122930, 122931, 122932, 122933, 122934, 122935, 122936, 122937, 122938, 122939, 122940, 122941, 122942, 122943, 122944, 122945, 122946, 122947, 122948, 122949, 122950, 122951, 122952, 122953, 122954, 122955, 122956, 122957, 122958, 122959, 122960, 122961, 122962, 122963, 122964, 122965, 122966, 122967, 122968, 122969, 122970, 122971, 122972, 122973, 122974, 122975, 122976, 122977, 122978, 122979, 122980, 122981, 122982, 122983, 122984, 122985, 122986, 122987, 122988, 122989, 122990, 122991, 122992, 122993, 122994, 122995, 122996, 122997, 122998, 122999, 123000, 123001, 123002, 123003, 123004, 123005, 123006, 123007, 123008, 123009, 123010, 123011, 123012, 123013, 123014, 123015, 123016, 123017, 123018, 123019, 123020, 123021, 123022, 123023, 123024, 123025, 123026, 123027, 123028, 123029, 123030, 123031);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted.",
+ "live_select": {
+  "at": "2026-12-09T17:37Z",
+  "by": "S787 SkyOsprey via Supabase MCP",
+  "sql": "select count(*), count(distinct course_code), min(id), max(id) from course_outcomes where college='San Joaquin Delta College' and read_run='20261209162753'",
+  "result": {
+   "rows": 1469,
+   "courses": 1469,
+   "min_id": 121563,
+   "max_id": 123031
+  },
+  "matches_receipt": true
+ }
+}

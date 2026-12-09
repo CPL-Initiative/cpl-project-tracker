@@ -393,6 +393,14 @@ PRs:
   semantic, say so. We band by `credit_status` only (not transferability)
   because that's all we know. The `M` prefix is loud enough to disclaim CCN
   equivalence.
+- **A split or a moved articulation rebuilds SkyView in the same PR** (2026-12-09, S786, the mapped re-mint).
+  #4445 moved Pierce's two articulations and split DENT M1105 and COMP M1038 without rebuilding the SkyView
+  payloads, and `main` stayed red for about two hours until #4454. A re-mint apply that moves articulations or
+  adds an island rebuilds, in the same PR, `prototype/ccr_cpl.json`, `ccr_universe.json`, `ccr_universe_cid.json`,
+  `ccr_universe_members.json`, `ccr_sky.json` (`kb/_build_ccr_sky.py`) and the side-by-side files
+  (`kb/_build_side_by_side.py`), then runs every `tests/ccr_*` test, JS and Python, before it lands. And CI's
+  runner fails a test whose check count falls: never make a check skip when its data moves; give it a synthetic
+  case (#4454 runs the shared-key check on a synthetic Citrus and Desert key).
 - **Cron-window discipline.** The daily cron is itself a write to shared
   state. If your land touches files the cron also touches, do it within one
   cron-cycle window (here: 10:17 UTC fire-to-fire) and verify the intervening
