@@ -24,8 +24,13 @@ THE RULES (#4452's ask, all decided):
   filename_says_removed on EMMS 270R, flagged and loaded.
 - ENGL 2 (its only file is a screen print, no units, SLOs or objectives) and POLS 90 (a Spring 2005 outline, one SLO,
   no objectives) are held: filed with why_none, so the loader counts and prints them as skips.
-- BUSI 120A, BUSI 70, LNSK 331F, MEDA 105 and THEA 40A keep their SLOs only in an older, superseded file: the newer
-  outline's objectives load, and the five are listed as a pending decision. The older file's SLOs are not loaded.
+- BUSI 120A, BUSI 70, LNSK 331F, MEDA 105 and THEA 40A keep their SLOs only in an older, superseded file. Sam's Dec 8
+  newest-outline rule settles them: the newest outline's objectives load and the older file's SLOs do not. With
+  CSIS 178A, ENGL 18 and THEA 57 (no SLOs in any file), the receipt lists them as newest_outline_prints_no_slos, and
+  the hunt row "SLOs for the current outline" (kb/reference/area_hunt_seeds.json) looks for a current outline's SLOs.
+  The five rows' note in the committed read still says "pending decision": the read is frozen (it loaded as read
+  20261209163629, and --check rebuilds it byte for byte), the loader does not load the note, and NOTE_OLDER_FILE keeps
+  the text the read holds.
 - Match on kb/course_key.py's key, keeping decimal points (ATHL 20.1 and ATHL 20.10 are two courses). A matched course
   carries named_by [monterey_peninsula]; an unmatched one carries college_from_file, so the loader adds
   not_in_program_records. Unmatched courses on both sides are listed in the receipt, never guessed.
@@ -73,6 +78,12 @@ HELD = {"ENGL 2": "held (#4452): its only file is a screen print of a CurricUNET
         "POLS 90": "held (#4452): a Spring 2005 outline with one SLO and no objectives or description, confidence 55"}
 REMOVED_COURSES = {"EMMS 270R"}
 SLO_IN_OLDER_FILE = ("BUSI 120A", "BUSI 70", "LNSK 331F", "MEDA 105", "THEA 40A")
+# The receipt's name for the eight courses whose newest outline prints no SLOs (settled by Sam's Dec 8 rule; COBIx on
+# #4459 and #4461). It replaced slos_only_in_older_file_pending, which read as an open hold.
+NO_SLOS_KEY = "newest_outline_prints_no_slos"
+# Frozen with the committed read (see the docstring): the row note is metadata the loader does not load.
+NOTE_OLDER_FILE = ("pending decision (#4452): SLOs only in an older, superseded outline; the newer outline's "
+                   "objectives load, the older SLOs do not")
 LEAD_BULLET = re.compile(r"^\s*")
 TERM = re.compile(r"(Winter|Spring|Summer|Fall)\s+(\d{4})", re.I)
 FILE_TERM = re.compile(r"Eff\.?\s*(Winter|Spring|Summer|Fall)\s*(\d{4})", re.I)
@@ -181,8 +192,7 @@ def convert(courses: list[dict], records: set[str]) -> tuple[list[dict], dict]:
         if printed in HELD:
             held.append({"course_code": printed, "why": HELD[printed]})
         if printed in SLO_IN_OLDER_FILE:
-            row["note"] = ("pending decision (#4452): SLOs only in an older, superseded outline; the newer outline's "
-                           "objectives load, the older SLOs do not")
+            row["note"] = NOTE_OLDER_FILE
         elif not slos and printed not in HELD:
             no_slo.append(printed)
         for kind, items in (("slo", slos), ("objective", objs)):
@@ -201,7 +211,7 @@ def convert(courses: list[dict], records: set[str]) -> tuple[list[dict], dict]:
              "not_in_program_records": sum(1 for r in live if not r["named_by"]),
              "leading_bullets_stripped": bullets, "bullet_inside_an_item_kept": sorted(set(mid_bullet)),
              STALE: stale_rows, REMOVED: sorted(REMOVED_COURSES),
-             "slos_only_in_older_file_pending": list(SLO_IN_OLDER_FILE),
+             NO_SLOS_KEY: sorted(set(SLO_IN_OLDER_FILE) | set(no_slo)),
              "no_slos_in_any_file": [c for c in no_slo if c not in SLO_IN_OLDER_FILE],
              "repeated_items_kept_as_printed": repeats, "record_codes": len(records),
              "record_codes_unmatched": sorted(c for c in records
@@ -254,7 +264,7 @@ def build(root: str, run: str, at: str) -> dict[str, str]:
         "counts": {k: (len(v) if isinstance(v, list) else v) for k, v in facts.items()},
         "flags": {"every_row": [FLAG], STALE: len(facts[STALE]), REMOVED: facts[REMOVED],
                   "not_in_program_records": "%d, added by the loader" % facts["not_in_program_records"]},
-        **{k: facts[k] for k in ("held", "slos_only_in_older_file_pending", "no_slos_in_any_file",
+        **{k: facts[k] for k in ("held", NO_SLOS_KEY, "no_slos_in_any_file",
                                  "repeated_items_kept_as_printed", "bullet_inside_an_item_kept",
                                  "record_codes_unmatched", "handover_courses_not_in_program_records", STALE)},
         "undo": "delete from public.course_outcomes where college='%s' and read_run = '%s' and '%s' = any(flags);"

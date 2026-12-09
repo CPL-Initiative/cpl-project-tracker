@@ -5,7 +5,7 @@ The failure modes these checks pin: the committed CSV drifting from Sam's hand-o
 file names (one holds a person's first name), the committed read or receipt drifting from the converter, the U+F0B7
 bullet loading or more than the leading marker being cut, a confidence above 85 or a lower own score raised, ENGL 2 or
 POLS 90 loading, EMMS 270R or a stale outline dropped instead of flagged, an older file's SLOs loading for the five
-pending courses, a decimal course folded into another (ATHL 20.1 and ATHL 20.10), and a course no record names
+newest-outline courses, the receipt naming them a pending decision again, a decimal course folded into another (ATHL 20.1 and ATHL 20.10), and a course no record names
 guessed into a match. Made-up rows and the committed files; no network. Pure-stdlib python.
 Run from repo root: python3 tests/mpc_handover_convert_test.py
 """
@@ -109,11 +109,16 @@ def _():
     assert conv.STALE in r["REAL 53"]["flags"]
 
 
-@check("the five pending courses load the newer outline's objectives only")
+@check("the five older-file courses load the newest outline's objectives only, listed with the no-SLO courses")
 def _():
-    rows, facts = conv.convert([row("BUSI 70", objs="o1 | o2")], set())
-    assert rows[0]["outcomes"] == [] and rows[0]["objectives"] == ["o1", "o2"] and "pending" in rows[0]["note"]
-    assert facts["slos_only_in_older_file_pending"] == list(conv.SLO_IN_OLDER_FILE)
+    rows, facts = conv.convert([row("BUSI 70", objs="o1 | o2"), row("ZZ 1", objs="o")], set())
+    assert rows[0]["outcomes"] == [] and rows[0]["objectives"] == ["o1", "o2"]
+    # The row note is frozen with the committed read (the loader does not load it); see the converter's docstring.
+    assert rows[0]["note"] == conv.NOTE_OLDER_FILE and "note" not in rows[1]
+    assert conv.NO_SLOS_KEY == "newest_outline_prints_no_slos"
+    assert facts[conv.NO_SLOS_KEY] == sorted(list(conv.SLO_IN_OLDER_FILE) + ["ZZ 1"])
+    assert facts["no_slos_in_any_file"] == ["ZZ 1"]
+    assert not any("pending" in k for k in facts)
 
 
 @check("decimal points keep courses apart; a match takes the records' spelling; an unmatched course is flagged")
@@ -140,7 +145,11 @@ def _():
     assert not any(x.startswith("") for r in d["rows"] for x in r["outcomes"])
     rc = json.load(open(RECEIPT[0]))
     assert [h["course_code"] for h in rc["held"]] == ["ENGL 2", "POLS 90"]
-    assert rc["slos_only_in_older_file_pending"] == ["BUSI 120A", "BUSI 70", "LNSK 331F", "MEDA 105", "THEA 40A"]
+    assert rc["newest_outline_prints_no_slos"] == ["BUSI 120A", "BUSI 70", "CSIS 178A", "ENGL 18", "LNSK 331F",
+                                                   "MEDA 105", "THEA 40A", "THEA 57"]
+    assert rc["counts"]["newest_outline_prints_no_slos"] == 8 and rc["no_slos_in_any_file"] == [
+        "CSIS 178A", "ENGL 18", "THEA 57"]
+    assert "pending" not in json.dumps({k: v for k, v in rc.items() if k != "source"})
     assert {x["course_code"] for x in rc["repeated_items_kept_as_printed"]} == {
         "DANC 10D", "DNTL 101", "DNTL 104", "ENGR 2", "ENGR 4", "LETP 144A", "SPAN 18"}
     assert rc["counts"]["leading_bullets_stripped"] == 203
