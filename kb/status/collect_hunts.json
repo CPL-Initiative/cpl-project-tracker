@@ -2,7 +2,7 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 283,
+  "rows": 284,
   "frees": 44633,
   "frees_by_unit": {
    "CR rows": 31055,
@@ -10,7 +10,7 @@
    "colleges": 4,
    "courses": 44633,
    "credentials": 881,
-   "other": 4604,
+   "other": 4674,
    "programs": 2197
   },
   "kinds": {
@@ -63,8 +63,8 @@
     "frees": 235
    },
    "count_fix": {
-    "rows": 4,
-    "frees": 244
+    "rows": 5,
+    "frees": 314
    },
    "programs_no_current_catalog": {
     "rows": 1,
@@ -2934,6 +2934,35 @@
    "what_is_unreachable": null,
    "note": "suggested owner in the Programs check: Sky fix 4e (routed, not landed)",
    "examples_note": "one item"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-outlines-not-in-pairs",
+   "key": "hunt-courses-outlines-not-in-pairs",
+   "kind": "count_fix",
+   "college": "Statewide",
+   "source": "python3 kb/_mid_mapped_readiness.py on 2026-12-09 (members file 2026-12-09 06:33, compare 2026-12-09); COBIx's blocker on #4444",
+   "reason": "The mapped remint readiness count reads which outlines an M-ID has from the nightly compare, which reads the live table, and pairs them from the committed reads. 400 outlines in 325 M-IDs are in the compare and not in the committed reads, so they cannot be paired. The builder counts them per M-ID (outlines_not_in_pairs) and gives a ready verdict on paired outlines alone, which moves 70 M-IDs that pass the bar only with unpaired outlines to needs more text. It leaves when every outline the compare counts is in the committed reads, or the builder takes the compare's own links.",
+   "examples": [
+    "KINE M1492: 4 of its 10 outlines are not in the committed reads",
+    "ARTS M1025: 9 outlines, 1 unpaired; it passes the bar only with that one",
+    "CHIN M1022: 3 of its 6 outlines are not in the committed reads"
+   ],
+   "found_on": "2026-12-09",
+   "recheck_on": "2026-12-16",
+   "owner": "COBI (Courses)",
+   "frees": {
+    "n": 70,
+    "what": "M-IDs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Curate",
+   "from": "S786, COBIx's review of #4444 (comment 7553842583)"
   },
   {
    "area": "credentials",

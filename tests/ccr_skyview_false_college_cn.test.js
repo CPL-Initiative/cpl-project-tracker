@@ -172,9 +172,16 @@ const desertOn = (ms, cn) => ms.some((m) => m.cn === cn && String(m.c).trim() ==
     console.log(`  real members: ${got.length} Citrus / Desert numbers dropped to Desert; independent count ${pair.length}`);
     const pinDigits = pinned.map((c) => String(parseInt(c.slice(3), 10)));
     const want = pair.filter((k) => pinDigits.includes(k));
-    check("(10) ⭐ real data: the page drops exactly the pinned numbers that pair in ccr_universe_members.json",
-      got.length === want.length && want.length > 0 && JSON.stringify(got.sort()) === JSON.stringify(want.sort()),
-      `page ${got.length}, pinned and paired ${want.length}, paired ${pair.length}`);
+    // The generator now drops the pinned Citrus rows at build (drop_false_college_rows in
+    // excel_to_dashboard.py), so a fresh payload may carry no pair at all. Then every pinned
+    // number the payload holds must be Desert's alone, and the page has nothing left to drop.
+    const byS = new Map([...by].map(([k, s]) => [String(k), s]));
+    const pinHeld = pinDigits.filter((k) => byS.has(k));
+    const builtClean = want.length === 0 && pinHeld.length > 0 &&
+      pinHeld.every((k) => byS.get(k).size === 1 && byS.get(k).has("College of the Desert"));
+    check("(10) ⭐ real data: the page drops exactly the pinned numbers that pair in ccr_universe_members.json, or the build already dropped them",
+      JSON.stringify(got.sort()) === JSON.stringify(want.sort()) && (want.length > 0 || builtClean),
+      `page ${got.length}, pinned and paired ${want.length}, paired ${pair.length}, pinned held ${pinHeld.length}, built clean ${builtClean}`);
     const ok = ["CCC000184388", "CCC000631399", "CCC000140168"].map((cn) => rst().canMove(cn));
     check("(11) ⭐ real data: MUS 2, PSY 23 and CM 1 can be re-homed", ok.every((g) => g.ok === true), JSON.stringify(ok));
     check("(12) ⭐ real data: San Jose City's CIS number stays refused", rst().canMove("CCC000591769").ok === false);

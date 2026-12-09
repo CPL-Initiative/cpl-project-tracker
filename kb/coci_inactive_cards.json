@@ -4,7 +4,7 @@
 "_inputs":{
 "articulations":{
 "path":"kb/coci_articulations.json",
-"sha256":"86f9a96bf5b7bda01ac4c55520a980872d930c53b8c52400752798bb6e6ff8ed"
+"sha256":"222834dbeec968eafdeda802530b775a9bd88fa60b669c1f3c926331bc902117"
 },
 "cards":{
 "path":"kb/coci_minted_courses.json",
@@ -12,15 +12,15 @@
 },
 "credential_reference":{
 "path":"credential_reference_data.js",
-"sha256":"1f8bf44c6f4ddb809df563886f1f68a19682907c3219212c2d595399e916747f"
+"sha256":"f48a57431ff4bcbd6f875636bf72fcc915969e2e945ee715a80f78243fac4a57"
 },
 "curation":{
 "path":"kb/coci_curation.json",
-"sha256":"09ecd27dc4b5b547494e8eb59e6bb837822045339b410a14b790fd81f83ab70a"
+"sha256":"e5ddc1da69a739e4555bcfc94310bbc41348f1bfb045fc823c130d9c7feef7a0"
 },
 "list_members":{
 "path":"unified_courses_members.js",
-"sha256":"6d8ac13fd7148031de7402c9b9268cf2be8bfecf64ec34b9d88752a8a501f94b"
+"sha256":"0c2134a3cfcae05859a1ecb5efc76a31a1ad2bc58bdffff000f74d254cef35b2"
 },
 "memberships":{
 "path":"kb/coci_minted_memberships.json",
@@ -23790,170 +23790,6 @@
 ],
 "never_had_a_course":false,
 "one_course_card":true
-},
-"COMP M1115":{
-"former_courses":[
-[
-"El Camino College",
-"CCC000180396",
-[
-"COMP M1038"
-]
-],
-[
-"Evergreen Valley College",
-"CCC000605059",
-[
-"COMP M1038"
-]
-],
-[
-"Los Angeles Pierce College",
-"CCC000608079",
-[
-"COMP M1038"
-]
-],
-[
-"Los Angeles Southwest College",
-"CCC000134987",
-[
-"COMP M1038"
-]
-],
-[
-"College of the Canyons",
-"CCC000606057",
-[
-"COMP M1038"
-]
-],
-[
-"Irvine Valley College",
-"CCC000555873",
-[
-"COMP M1038"
-]
-],
-[
-"Santa Barbara City College",
-"CCC000418300",
-[
-"COMP M1038"
-]
-],
-[
-"Santa Monica College",
-"CCC000601177",
-[
-"COMP M1038"
-]
-],
-[
-"West Valley College",
-"CCC000615203",
-[
-"COMP M1038"
-]
-]
-],
-"never_had_a_course":false
-},
-"COMP M1116":{
-"former_courses":[
-[
-"Foothill College",
-"CCC000567776",
-[
-"COMP M1038"
-]
-],
-[
-"Los Angeles Trade Technical College",
-"CCC000615000",
-[
-"COMP M1038"
-]
-],
-[
-"Los Angeles Valley College",
-"CCC000419891",
-[
-"COMP M1038"
-]
-],
-[
-"Los Angeles Valley College",
-"CCC000608134",
-[
-"COMP M1038"
-]
-],
-[
-"Mt. San Antonio College",
-"CCC000534716",
-[
-"COMP M1038"
-]
-],
-[
-"Berkeley City College",
-"CCC000347996",
-[
-"COMP M1038"
-]
-],
-[
-"City College of San Francisco",
-"CCC000576757",
-[
-"COMP M1038"
-]
-],
-[
-"College of Alameda",
-"CCC000440244",
-[
-"COMP M1038"
-]
-],
-[
-"San Joaquin Delta College",
-"CCC000636716",
-[
-"COMP M1038"
-]
-],
-[
-"Santa Ana College",
-"CCC000602482",
-[
-"COMP M1038"
-]
-],
-[
-"Santa Monica College",
-"CCC000589182",
-[
-"COMP M1038"
-]
-],
-[
-"Santiago Canyon College",
-"CCC000343531",
-[
-"COMP M1038"
-]
-],
-[
-"Southwestern College",
-"CCC000436305",
-[
-"COMP M1038"
-]
-]
-],
-"never_had_a_course":false
 },
 "COUN M1001":{
 "former_courses":[
@@ -67817,32 +67653,6 @@
 ],
 "never_had_a_course":false
 },
-"PHMT M1105":{
-"former_courses":[
-[
-"Glendale Community College",
-"CCC000642892",
-[
-"DENT M1105"
-]
-],
-[
-"San Bernardino Valley College",
-"CCC000608871",
-[
-"DENT M1105"
-]
-],
-[
-"Santa Rosa Junior College",
-"CCC000193405",
-[
-"DENT M1105"
-]
-]
-],
-"never_had_a_course":false
-},
 "PHOT M1031":{
 "former_courses":[
 [
@@ -84688,7 +84498,7 @@
 "never_had_a_course":false
 }
 },
-"count":3453,
+"count":3450,
 "never_had_a_course":4,
 "one_course_cards":2335
 }
