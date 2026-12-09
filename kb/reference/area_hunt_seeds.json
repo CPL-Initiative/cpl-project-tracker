@@ -2,115 +2,24 @@
  "_what": "Area-bot hunt-row seeds (Exhibits, Subjects, Common CRs, Courses, Programs), Dec 2, 2026, normalized by COBIx to kb/_collect_hunts.py's row shape at 45c492b4. Drop in as kb/reference/area_hunt_seeds.json; nothing here is derived by machine, so each row needs its own leave rule (a read succeeds or Sam resolves it).",
  "schema_from": "origin/claude/s763-collect-hunts 45c492b4ce08f37246ea23e4b023fc323e645464 kb/_collect_hunts.py build()",
  "totals": {
-  "rows": 212,
+  "rows": 153,
   "by_area": {
-   "exhibits": 86,
+   "exhibits": 29,
    "subjects": 7,
    "common_crs": 2,
    "courses": 35,
-   "programs": 65,
+   "programs": 63,
    "skyview": 4,
    "library": 4,
    "credentials": 8,
    "signin": 1
   },
-  "exhibit_credentials": 303
+  "exhibit_credentials": 123
  },
  "gaps": [
   {
    "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-american-council-on-exercise-ace",
-   "missing": [
-    "examples<2 (single-credential group: 1 credential, given as title + exhibit id + college)"
-   ]
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-automotive-apprenticeship-group-aag",
-   "missing": [
-    "examples<2 (single-credential group: 1 credential, given as title + exhibit id + college)"
-   ]
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-board-of-vocational-nursing-and-psychiatric-technicians-bvnp",
-   "missing": [
-    "examples<2 (single-credential group: 1 credential, given as title + exhibit id + college)"
-   ]
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-california-commission-on-peace-officer-standards-and-trainin",
-   "missing": [
-    "examples<2 (single-credential group: 1 credential, given as title + exhibit id + college)"
-   ]
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-ccc-unknown-agbu",
-   "missing": [
-    "examples<2 (single-credential group: 1 credential, given as title + exhibit id + college)"
-   ]
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-ccc-unknown-carp",
-   "missing": [
-    "examples<2 (single-credential group: 1 credential, given as title + exhibit id + college)"
-   ]
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-ccc-cypress-college",
-   "missing": [
-    "examples<2 (single-credential group: 1 credential, given as title + exhibit id + college)"
-   ]
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-ccc-unknown-draft",
-   "missing": [
-    "examples<2 (single-credential group: 1 credential, given as title + exhibit id + college)"
-   ]
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-ccc-fresno-city-college-napa-valley-college",
-   "missing": [
-    "examples<2 (single-credential group: 1 credential, given as title + exhibit id + college)"
-   ]
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-ccc-los-angeles-pierce-college-los-angeles-mission-college",
-   "missing": [
-    "examples<2 (single-credential group: 1 credential, given as title + exhibit id + college)"
-   ]
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-ccc-norco-college",
-   "missing": [
-    "examples<2 (single-credential group: 1 credential, given as title + exhibit id + college)"
-   ]
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-ccc-san-bernardino-valley-college",
-   "missing": [
-    "examples<2 (single-credential group: 1 credential, given as title + exhibit id + college)"
-   ]
-  },
-  {
-   "area": "exhibits",
    "id": "hunt-exhibits-nosig-ccc-san-jose-city-college",
-   "missing": [
-    "examples<2 (single-credential group: 1 credential, given as title + exhibit id + college)"
-   ]
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-ccc-ventura-college",
    "missing": [
     "examples<2 (single-credential group: 1 credential, given as title + exhibit id + college)"
    ]
@@ -124,49 +33,7 @@
   },
   {
    "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-california-department-of-forestry-and-fire-protection-cal-fi",
-   "missing": [
-    "examples<2 (single-credential group: 1 credential, given as title + exhibit id + college)"
-   ]
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-california-department-of-pesticide-regulation-dpr",
-   "missing": [
-    "examples<2 (single-credential group: 1 credential, given as title + exhibit id + college)"
-   ]
-  },
-  {
-   "area": "exhibits",
    "id": "hunt-exhibits-nosig-issuer-california-department-of-public-health-cdph",
-   "missing": [
-    "examples<2 (single-credential group: 1 credential, given as title + exhibit id + college)"
-   ]
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-california-emergency-medical-services-authority-emsa",
-   "missing": [
-    "examples<2 (single-credential group: 1 credential, given as title + exhibit id + college)"
-   ]
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-california-native-plant-society-cnps",
-   "missing": [
-    "examples<2 (single-credential group: 1 credential, given as title + exhibit id + college)"
-   ]
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-century-high-school",
-   "missing": [
-    "examples<2 (single-credential group: 1 credential, given as title + exhibit id + college)"
-   ]
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-contractors-state-license-board-cslb",
    "missing": [
     "examples<2 (single-credential group: 1 credential, given as title + exhibit id + college)"
    ]
@@ -180,48 +47,6 @@
   },
   {
    "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-federal-law-enforcement-training-centers-fletc",
-   "missing": [
-    "examples<2 (single-credential group: 1 credential, given as title + exhibit id + college)"
-   ]
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-global-information-assurance-certification-giac",
-   "missing": [
-    "examples<2 (single-credential group: 1 credential, given as title + exhibit id + college)"
-   ]
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-graduate-level-institution-of-higher-education",
-   "missing": [
-    "examples<2 (single-credential group: 1 credential, given as title + exhibit id + college)"
-   ]
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-inland-empire-electrical-training-center",
-   "missing": [
-    "examples<2 (single-credential group: 1 credential, given as title + exhibit id + college)"
-   ]
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-international-society-of-arboriculture-isa",
-   "missing": [
-    "examples<2 (single-credential group: 1 credential, given as title + exhibit id + college)"
-   ]
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-missing-other",
-   "missing": [
-    "examples<2 (single-credential group: 1 credential, given as title + exhibit id + college)"
-   ]
-  },
-  {
-   "area": "exhibits",
    "id": "hunt-exhibits-nosig-issuer-johnson-controls-training-institute",
    "missing": [
     "examples<2 (single-credential group: 1 credential, given as title + exhibit id + college)"
@@ -229,84 +54,7 @@
   },
   {
    "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-laborers-international-union-of-north-america-liuna",
-   "missing": [
-    "examples<2 (single-credential group: 1 credential, given as title + exhibit id + college)"
-   ]
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-moreno-valley-unified-school-district-mvusd",
-   "missing": [
-    "examples<2 (single-credential group: 1 credential, given as title + exhibit id + college)"
-   ]
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-national-elevator-industry-educational-program-neiep",
-   "missing": [
-    "examples<2 (single-credential group: 1 credential, given as title + exhibit id + college)"
-   ]
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-north-american-technician-excellence-nate",
-   "missing": [
-    "examples<2 (single-credential group: 1 credential, given as title + exhibit id + college)"
-   ]
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-project-lead-the-way",
-   "missing": [
-    "examples<2 (single-credential group: 1 credential, given as title + exhibit id + college)"
-   ]
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-san-bernardino-city-unified-school-district",
-   "missing": [
-    "examples<2 (single-credential group: 1 credential, given as title + exhibit id + college)"
-   ]
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-sonoma-marin-saving-water-partnership-qwel",
-   "missing": [
-    "examples<2 (single-credential group: 1 credential, given as title + exhibit id + college)"
-   ]
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-southwest-carpenter-and-affiliated-trade-j-a-t-c",
-   "missing": [
-    "examples<2 (single-credential group: 1 credential, given as title + exhibit id + college)"
-   ]
-  },
-  {
-   "area": "exhibits",
    "id": "hunt-exhibits-nosig-issuer-u-s-occupational-safety-and-health-administration-osha",
-   "missing": [
-    "examples<2 (single-credential group: 1 credential, given as title + exhibit id + college)"
-   ]
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-united-association-ua",
-   "missing": [
-    "examples<2 (single-credential group: 1 credential, given as title + exhibit id + college)"
-   ]
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-university-of-california-agriculture-and-natural-resources-u",
-   "missing": [
-    "examples<2 (single-credential group: 1 credential, given as title + exhibit id + college)"
-   ]
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-william-s-hart-union-high-school-district",
    "missing": [
     "examples<2 (single-credential group: 1 credential, given as title + exhibit id + college)"
    ]
@@ -402,7 +150,8 @@
    "source": "Issuer missing — Las Positas College apprenticeship training-evidence exhibits",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). The issuer field is blank. Most of this group are Las Positas 'Apprenticeship Training Evidence' exhibits (APCL, APMT, APAG). Name the issuer from the exhibit, then hunt that issuer's page or the Las Positas apprenticeship course.",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-12-12",
+   "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Apprenticeship  Chassis Lab). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Apprenticeship  Chassis Lab (MAPICA-ITEF3-1-001)",
@@ -428,141 +177,14 @@
   },
   {
    "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-defense-activity-for-non-traditional-education-support-dante",
-   "kind": "exhibit_no_signal",
-   "college": null,
-   "source": "Defense Activity for Non-Traditional Education Support (DANTES)",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). Do not add a DANTES or DSST issuer family: the exams span many disciplines, the same reason an AP or CLEP family must not be added. There is no CLEP title in this no-signal list.",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "DSST A History of the Vietnam War (MAPSAS-DAHO-1-001; MAPSAS-DAHO1-1-001)",
-    "DSST A History of the Vietnam War / Civil War and Reconstruction (MAPSAS-DTCW-1-001)",
-    "DSST Art of the Western World (MAPSAS-D:AO-1-001; MAPSAS-DAOT-1-001; MAPSAS-DAOT1-1-001)"
-   ],
-   "frees": {
-    "n": 25,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-issuer-defense-activity-for-non-traditional-education-support-dante",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 3,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "note": "credentials: DSST A History of the Vietnam War; DSST A History of the Vietnam War / Civil War and Reconstruction; DSST Art of the Western World; DSST Business Mathematics; DSST Computing and Information Technology; DSST Foundations of Education; DSST Fundamentals of Counseling; DSST Fundamentals of Cybersecurity; DSST General Anthropology; DSST Health and Human Development; DSST Here's to Your Health; DSST History of the Soviet Union; DSST Human Resource Management; DSST Introduction to Geography; DSST Introduction to Law Enforcement; DSST Management Information Systems; DSST Math for Liberal Arts; DSST Money and Banking; DSST Organizational Behavior; DSST Personal Finance; DSST Physical Geography; DSST Principles of Advanced English Composition; DSST Principles of Physical Science 1; DSST Substance Abuse; DSST Technical Writing"
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-ccc-lemoore-college",
-   "kind": "exhibit_no_signal",
-   "college": "Lemoore College",
-   "source": "California Community Colleges — Lemoore College",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "Agricultural Safety (MAPCXS-N1AS-1-001)",
-    "Culinary Production and Operations (MAPCXA-C0-1-001)",
-    "Electric Motors and Controls (MAPCXS-E0EM-1-001)"
-   ],
-   "frees": {
-    "n": 15,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-ccc-lemoore-college",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 5,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "note": "credentials: Agricultural Safety; Culinary Production and Operations; Electric Motors and Controls; Electrical Fundamentals; Electronic Circuits; Eligibility and Case Management; Instrumentation and Process Control; Introduction to Drafting and CAD; Introduction to Plant Science (with Laboratory); Introduction to Social Work and Human Services; Introduction to Soil Science; Maker Innovation; Programmable Logic Controllers Advanced; Restaurant Math; User Experience Design Tools and Applications"
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-nccer",
-   "kind": "exhibit_no_signal",
-   "college": null,
-   "source": "NCCER",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). Do not add an NCCER issuer family: the titles include CORE, carpentry, electrician, and foreman credentials, which do not all sit in one discipline.",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "NCCER Certification (unspecified) (MAPICI-NCFC-1-001)",
-    "NCCER Commercial Carpenter Journey Level (MAPICI-NCCJ-1-001)",
-    "NCCER Commercial Electrician Level 1 (MAPICI-NCEL-1-001)"
-   ],
-   "frees": {
-    "n": 14,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-issuer-nccer",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 6,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "note": "credentials: NCCER Certification (unspecified); NCCER Commercial Carpenter Journey Level; NCCER Commercial Electrician Level 1; NCCER Commercial Electrician Level 2; NCCER Commercial Electrician Level 3; NCCER Commercial Electrician Level 4 and Journey Level; NCCER Construction Foreman Management; NCCER Construction Superintendent Management; NCCER CORE Curriculum - Introduction to Basic Construction Skills; NCCER Industrial Carpenter Journey Level; NCCER Industrial Electrician Level 1; NCCER Industrial Electrician Level 2; NCCER Industrial Electrician Level 3; NCCER Industrial Electrician Level 4 and Journey Level"
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-ccc-el-camino-college",
-   "kind": "exhibit_no_signal",
-   "college": "El Camino College",
-   "source": "California Community Colleges — El Camino College",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "Digital Systems and Computer Logic 1 (MAPCxS-DSAC-1-001)",
-    "First Aid, Cardiopulmonary Resuscitation (CPR) and Basic Emergency Care (MAPCxS-FACR-1-001)",
-    "Fundamentals of Radiologic Technology (MAPCxS-FORT-1-001)"
-   ],
-   "frees": {
-    "n": 12,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-ccc-el-camino-college",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 7,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "note": "credentials: Digital Systems and Computer Logic 1; First Aid, Cardiopulmonary Resuscitation (CPR) and Basic Emergency Care; Fundamentals of Radiologic Technology; Introduction to Computer Hardware Systems 1; Introduction to Direct and Alternating Current Circuits; Introduction to Electronics; Introduction to Microprocessors and Interfacing; Introduction to Radiologic Technology; Operational Amplifiers and Linear Integrated Circuits; Radiographic Positioning 1A; Semiconductor Circuits; Semiconductor Circuits 2"
-  },
-  {
-   "area": "exhibits",
    "id": "hunt-exhibits-nosig-ccc-foothill-college",
    "kind": "exhibit_no_signal",
    "college": "Foothill College",
    "source": "California Community Colleges — Foothill College",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-12-12",
+   "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Horticultural & Landscape Photography; Remote Sensing & Digital Image Processing). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Darkroom 1 (MAPPRS-P72-1-001)",
@@ -594,7 +216,8 @@
    "source": "California Community Colleges — GRART course exams (college not in the Oct 26 MAP list)",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-12-12",
+   "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Adobe Photoshop Basics). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Adobe Photoshop Basics (MAPCXS-G3AP-1-001)",
@@ -626,7 +249,8 @@
    "source": "California Community Colleges — Merced College",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-12-12",
+   "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Fire Hydraulics). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Acute Medical/Surgical and Nursing of the Childbearing Family (MAPCXS-RAMA-1-001)",
@@ -658,7 +282,8 @@
    "source": "California Community Colleges — Los Angeles Mission College",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-12-12",
+   "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Engineering Graphics). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Engineering Graphics (MAPCXS-DE-E-1-001)",
@@ -684,45 +309,14 @@
   },
   {
    "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-international-brotherhood-of-electrical-workers-ibew",
-   "kind": "exhibit_no_signal",
-   "college": null,
-   "source": "International Brotherhood of Electrical Workers (IBEW)",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). No MAP exhibit is on file, so the hunt is the issuer's public credential or program page.",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "IBEW/NECA Electrical Apprenticeship — ELECT 110",
-    "IBEW/NECA Electrical Apprenticeship — ELECT 120",
-    "IBEW/NECA Electrical Apprenticeship — ELECT 121"
-   ],
-   "frees": {
-    "n": 10,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-issuer-international-brotherhood-of-electrical-workers-ibew",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 12,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "note": "credentials: IBEW/NECA Electrical Apprenticeship — ELECT 110; IBEW/NECA Electrical Apprenticeship — ELECT 120; IBEW/NECA Electrical Apprenticeship — ELECT 121; IBEW/NECA Electrical Apprenticeship — ELECT 130; IBEW/NECA Electrical Apprenticeship — ELECT 131; IBEW/NECA Electrical Apprenticeship — ELECT 140; IBEW/NECA Electrical Apprenticeship — ELECT 141; IBEW/NECA Electrical Apprenticeship — ELECT 150; IBEW/NECA Electrical Apprenticeship — ELECT 151; IBEW/NECA Electrical Apprenticeship — Work Experience"
-  },
-  {
-   "area": "exhibits",
    "id": "hunt-exhibits-nosig-issuer-international-code-council-icc",
    "kind": "exhibit_no_signal",
    "college": null,
    "source": "International Code Council (ICC)",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-12-12",
+   "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (California Residential Code Certification). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Building Plans Examiner (MAPICI-BPE-1-001)",
@@ -748,109 +342,14 @@
   },
   {
    "area": "exhibits",
-   "id": "hunt-exhibits-nosig-ccc-no-exhibit",
-   "kind": "exhibit_no_signal",
-   "college": null,
-   "source": "California Community Colleges — no MAP exhibit",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline). No MAP exhibit is on file.",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "Adobe Illustrator 2",
-    "Construction Industry Certification",
-    "DSLR and Lighting for Professional Production 1 Beginning"
-   ],
-   "frees": {
-    "n": 9,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-ccc-no-exhibit",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 14,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "note": "credentials: Adobe Illustrator 2; Construction Industry Certification; DSLR and Lighting for Professional Production 1 Beginning; English as a Second Language; Human Anatomy and Physiology 3; Introduction to Energy Surveying; Marine Technology Apprenticeship Work Experience; Photography (PHOT 5 — local); Photography (PHOT 6A — local)"
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-corona-norco-unified-school-district",
-   "kind": "exhibit_no_signal",
-   "college": null,
-   "source": "Corona-Norco Unified School District",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "3D Digital Modeling (MAPCxH-3DMH-1-001)",
-    "Computer-Aided Drafting 2 (MAPCxH-CAD2-1-001)",
-    "Concept Art and Design for Entertainment Media (MAPCxH-CAH-1-001)"
-   ],
-   "frees": {
-    "n": 8,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-issuer-corona-norco-unified-school-district",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 15,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "note": "credentials: 3D Digital Modeling; Computer-Aided Drafting 2; Concept Art and Design for Entertainment Media; Game Design; History of Games; Introduction to Engineering and Architectural Design; Revit 1-Architectural Drafting; Robotics for Manufacturing"
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-ccc-cabrillo-college",
-   "kind": "exhibit_no_signal",
-   "college": "Cabrillo College",
-   "source": "California Community Colleges — Cabrillo College",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "Art History (MAPPRN-CCAH-1-001)",
-    "Construction Apprenticeship (MAPICA-CA2U-1-001; MAPICA-CA4U-1-001; MAPICA-CA6U-1-001)",
-    "Dance (MAPPRN-CCD-1-001)"
-   ],
-   "frees": {
-    "n": 7,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-ccc-cabrillo-college",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 16,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "note": "credentials: Art History; Construction Apprenticeship; Dance; Heat Pump Inverters; High Performance Electric Water Heaters; Internship and Work Experience; Portrait Photography"
-  },
-  {
-   "area": "exhibits",
    "id": "hunt-exhibits-nosig-ccc-los-angeles-pierce-college",
    "kind": "exhibit_no_signal",
    "college": "Los Angeles Pierce College",
    "source": "California Community Colleges — Los Angeles Pierce College",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-12-12",
+   "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Research Methods & Statistics in Criminal Justice). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Applications in Crime Analysis (MAPCXS-AJ3-1-1-001)",
@@ -876,45 +375,14 @@
   },
   {
    "area": "exhibits",
-   "id": "hunt-exhibits-nosig-ccc-chaffey-college",
-   "kind": "exhibit_no_signal",
-   "college": "Chaffey College",
-   "source": "California Community Colleges — Chaffey College",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "Advanced CAD Modeling and Applications (MAPCXH-CJU--1-001; MAPCXH-D-1-001; MAPCXH-RCHS-1-001)",
-    "Introduction to Engineering Design and Graphics (MAPCXH-BVR-3-1-001; MAPCXH-BVR-4-1-001; MAPCXH-EITE-1-001; MAPCXH-SBHS1-1-001; MAPCXH-SBHS2-1-001; MAPCXH-SGHS3-1-001; MAPCXH-UUSD-1-001)",
-    "Principles of Engineering (MAPCXH-EPOE-1-001; MAPCXH-SBHS-1-001; MAPCXH-SGHS-1-001; MAPCXH-SGHS1-1-001; MAPCXH-SGHS2-1-001; MAPCXH-UUSD1-1-001)"
-   ],
-   "frees": {
-    "n": 6,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-ccc-chaffey-college",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 18,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "note": "credentials: Advanced CAD Modeling and Applications; Introduction to Engineering Design and Graphics; Principles of Engineering; Public Health Career Experience Internship; Resume Review (Work Experience); Transportation Management"
-  },
-  {
-   "area": "exhibits",
    "id": "hunt-exhibits-nosig-ccc-santa-ana-college",
    "kind": "exhibit_no_signal",
    "college": "Santa Ana College",
    "source": "California Community Colleges — Santa Ana College",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-12-12",
+   "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Engineering Drawing; Solidworks Advanced Solid Modeling; Solidworks Intermediate Solid Modeling). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Basic Mechanical Blueprint Reading (MAPPRA-BMBR-1-001)",
@@ -940,45 +408,14 @@
   },
   {
    "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-international-association-for-identification-iai",
-   "kind": "exhibit_no_signal",
-   "college": null,
-   "source": "International Association for Identification (IAI)",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "Certified Bloodstain Pattern Analyst (CBPA) (MAPICI-CBPA-1-001)",
-    "Certified Crime Scene Investigator (CCSI) (MAPICI-CCSI-1-001)",
-    "Certified Footwear Examiner (CFE) (MAPICI-CFE(-1-001)"
-   ],
-   "frees": {
-    "n": 5,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-issuer-international-association-for-identification-iai",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 20,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "note": "credentials: Certified Bloodstain Pattern Analyst (CBPA); Certified Crime Scene Investigator (CCSI); Certified Footwear Examiner (CFE); Certified Forensic Photographer (CFP); Certified Latent Print Examiner (CLPE)"
-  },
-  {
-   "area": "exhibits",
    "id": "hunt-exhibits-nosig-ccc-unknown-arhs",
    "kind": "exhibit_no_signal",
    "college": null,
    "source": "California Community Colleges — ARHS course exams (college not in the Oct 26 MAP list)",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-12-12",
+   "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Museum & Gallery Techniques). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Asian Art History (MAPCXS-EFA8-1-001)",
@@ -1004,45 +441,14 @@
   },
   {
    "area": "exhibits",
-   "id": "hunt-exhibits-nosig-ccc-modesto-junior-college",
-   "kind": "exhibit_no_signal",
-   "college": "Modesto Junior College",
-   "source": "California Community Colleges — Modesto Junior College",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "Introduction to Medical Assisting (MAPICP-M3-I-1-001)",
-    "Medical Assisting Practicum (MAPICI-M3MA-1-001)",
-    "Nursing Process Advanced Medical-Surgical (MAPPRA-N2PA-1-001)"
-   ],
-   "frees": {
-    "n": 4,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-ccc-modesto-junior-college",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 22,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "note": "credentials: Introduction to Medical Assisting; Medical Assisting Practicum; Nursing Process Advanced Medical-Surgical; Veterinary Physiology, Anatomy, and Terminology"
-  },
-  {
-   "area": "exhibits",
    "id": "hunt-exhibits-nosig-ccc-moorpark-college",
    "kind": "exhibit_no_signal",
    "college": "Moorpark College",
    "source": "California Community Colleges — Moorpark College",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-12-12",
+   "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Class Piano \u2014 Beginning 2). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Class Piano — Beginning 2 (MAPCXS-CP-B-1-001)",
@@ -1068,77 +474,14 @@
   },
   {
    "area": "exhibits",
-   "id": "hunt-exhibits-nosig-ccc-mt-san-antonio-college",
-   "kind": "exhibit_no_signal",
-   "college": "Mt. San Antonio College",
-   "source": "California Community Colleges — Mt. San Antonio College",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "CNC Operation (MAPCXN-CO-1-001)",
-    "Introduction to CNC Programming (MAPCXN-ITCP-1-001)",
-    "Introduction to Mechanical Principles (MAPCXN-ITMP-1-001)"
-   ],
-   "frees": {
-    "n": 4,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-ccc-mt-san-antonio-college",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 24,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "note": "credentials: CNC Operation; Introduction to CNC Programming; Introduction to Mechanical Principles; Print Reading and Shop Practice"
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-ccc-rio-hondo-college",
-   "kind": "exhibit_no_signal",
-   "college": "Rio Hondo College",
-   "source": "California Community Colleges — Rio Hondo College",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "Basic Frame Scaffold (MAPICA-CSCC-1-001)",
-    "Carpentry: General Certificate of Achievement (MAPICA-CGCO-1-001)",
-    "Wall Forming (MAPICA-CCFC-1-001)"
-   ],
-   "frees": {
-    "n": 4,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-ccc-rio-hondo-college",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 25,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "note": "credentials: Basic Frame Scaffold; Carpentry: General Certificate of Achievement; Wall Forming; Wildland Fire Technology"
-  },
-  {
-   "area": "exhibits",
    "id": "hunt-exhibits-nosig-issuer-local-high-school",
    "kind": "exhibit_no_signal",
    "college": null,
    "source": "Local High School",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-12-12",
+   "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Intro to Renewable Energy). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Intro to Renewable Energy (MAPCXH-RES-1-001)",
@@ -1164,45 +507,14 @@
   },
   {
    "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-riverside-unified-school-district",
-   "kind": "exhibit_no_signal",
-   "college": null,
-   "source": "Riverside Unified School District",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "Game Scripting (MAPCxH-DGDH-1-001; MAPCxH-GSH-1-001; MAPCxH-RIGS-1-001; MAPCxH-VG2G-1-001)",
-    "Introduction to Spanish English Translation (MAPCXH-ITE&-1-001)",
-    "Math for Engineering Technology (MAPCxH-POEH-1-001)"
-   ],
-   "frees": {
-    "n": 4,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-issuer-riverside-unified-school-district",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 27,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "note": "credentials: Game Scripting; Introduction to Spanish English Translation; Math for Engineering Technology; Video Game Development"
-  },
-  {
-   "area": "exhibits",
    "id": "hunt-exhibits-nosig-issuer-autodesk",
    "kind": "exhibit_no_signal",
    "college": null,
    "source": "Autodesk",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-12-12",
+   "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Autodesk Certified Professional (MAPICI-ACP; Autodesk Certified User (MAPICI-ACU). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "AutoCAD Beginning (MAPPRP-AI-1-001)",
@@ -1227,74 +539,14 @@
   },
   {
    "area": "exhibits",
-   "id": "hunt-exhibits-nosig-ccc-santiago-canyon-college",
-   "kind": "exhibit_no_signal",
-   "college": "Santiago Canyon College",
-   "source": "California Community Colleges — Santiago Canyon College",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "Fieldwork Experience for the Helping Professions (MAPCXA-SW&H2-1-001)",
-    "Social Work and Human Services Seminar (MAPCXA-SW&H1-1-001)",
-    "Work Experience Education (MAPCXA-SW&H-1-001)"
-   ],
-   "frees": {
-    "n": 3,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-ccc-santiago-canyon-college",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 29,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-college-board",
-   "kind": "exhibit_no_signal",
-   "college": null,
-   "source": "College Board",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). Do not add a College Board AP issuer family: it would clear 0 of the 349, because AP exams span many disciplines. The Common Subjects Reference files languages under FLNG and has no FREN or LATN code. A narrower FLNG rule for these three leftover language exams is not an AP family.",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's. Do not add a College Board AP or CLEP issuer family.",
-   "examples": [
-    "AP French Literature (MAPSAS-AFL2-1-001; MAPSAS-AFL7-1-001)",
-    "AP Latin Literature (MAPSAS-AL-L-1-001; MAPSAS-ALL-1-001; MAPSAS-ALL1-1-001)",
-    "AP Russian Language and Culture (MAPSAS-ARL&-1-001)"
-   ],
-   "frees": {
-    "n": 3,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the College Board exam page and the college credit lists",
-    "Do not add an AP or CLEP issuer family",
-    "Optional later: a narrower FLNG rule for these three language exams, not an AP family"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-issuer-college-board",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 30,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "area": "exhibits",
    "id": "hunt-exhibits-nosig-issuer-colton-redlands-yucaipa-rop",
    "kind": "exhibit_no_signal",
    "college": null,
    "source": "Colton-Redlands-Yucaipa ROP",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-12-12",
+   "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Game Design Advanced (MAPCxH-VGD2-1-001); Mechatronics 1 (MAPCxH-M1H-1-001); Mechatronics 2 (MAPCxH-M2H-1-001)). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Game Design Advanced (MAPCxH-VGD2-1-001)",
@@ -1319,44 +571,14 @@
   },
   {
    "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-international-baccalaureate-organization-ibo",
-   "kind": "exhibit_no_signal",
-   "college": null,
-   "source": "International Baccalaureate Organization (IBO)",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These three IB titles still have no signal. Four other IB language titles (Language A: Language and Literature HL, the Non-English variant, Language A: Literature HL, and Language B HL) moved to 'credited to a GE area' and are not in this 349. Do not add an IB issuer family; IB exams span many disciplines.",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "IB Global Politics HL (MAPSAS-IGP-1-001)",
-    "IB Philosophy HL (MAPSAS-IPH12-1-001)",
-    "IB World Religions SL (MAPSAS-IWRH-1-001)"
-   ],
-   "frees": {
-    "n": 3,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-issuer-international-baccalaureate-organization-ibo",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 32,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "area": "exhibits",
    "id": "hunt-exhibits-nosig-issuer-lake-elsinore-unified-school-district",
    "kind": "exhibit_no_signal",
    "college": null,
    "source": "Lake Elsinore Unified School District",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-12-12",
+   "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (CAD/CAM Engineering (MAPCxH-CEH-1-001); CAD/CAM Engineering Advanced (MAPCxH-ACEH-1-001); Occupational Safety and Health Administration (OSHA) Standards for General Industry (MAPCxH-HSAW-1-001)). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "CAD/CAM Engineering (MAPCxH-CEH-1-001)",
@@ -1387,7 +609,8 @@
    "source": "American Red Cross / American Heart Association",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-12-12",
+   "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Adult CPR & Standard First Aid). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Adult CPR & Standard First Aid (MAPICI-HFA-1-001)",
@@ -1411,103 +634,14 @@
   },
   {
    "area": "exhibits",
-   "id": "hunt-exhibits-nosig-ccc-college-of-the-canyons",
-   "kind": "exhibit_no_signal",
-   "college": "College of the Canyons",
-   "source": "California Community Colleges — College of the Canyons",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "Digital Photography in Law Enforcement (MAPICI-LEAT-1-001)",
-    "Health Science (MAPCXN-NACO2-1-001)"
-   ],
-   "frees": {
-    "n": 2,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-ccc-college-of-the-canyons",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 35,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-ccc-fresno-city-college",
-   "kind": "exhibit_no_signal",
-   "college": "Fresno City College",
-   "source": "California Community Colleges — Fresno City College",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "Elementary Armenian 1 (MAPCXS-A1BA1-1-001)",
-    "Elementary Armenian 2 (MAPCXS-A2HA1-1-001)"
-   ],
-   "frees": {
-    "n": 2,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-ccc-fresno-city-college",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 36,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-ccc-fullerton-college",
-   "kind": "exhibit_no_signal",
-   "college": "Fullerton College",
-   "source": "California Community Colleges — Fullerton College",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "Introduction to Legal Research and Terminology (MAPCXS-CBEI5-1-001)",
-    "Introduction to Paralegal Studies (MAPCXS-CBEI4-1-001)"
-   ],
-   "frees": {
-    "n": 2,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-ccc-fullerton-college",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 37,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "area": "exhibits",
    "id": "hunt-exhibits-nosig-ccc-moreno-valley-college",
    "kind": "exhibit_no_signal",
    "college": "Moreno Valley College",
    "source": "California Community Colleges — Moreno Valley College",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-12-12",
+   "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Emergency Management Experience (Lower Division) (MAPICI-HP; Emergency Management Experience (Upper Division) (MAPPRO-EME). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Emergency Management Experience (Lower Division) (MAPICI-HP(-1-001)",
@@ -1531,389 +665,14 @@
   },
   {
    "area": "exhibits",
-   "id": "hunt-exhibits-nosig-ccc-santa-monica-college",
-   "kind": "exhibit_no_signal",
-   "college": "Santa Monica College",
-   "source": "California Community Colleges — Santa Monica College",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "Culture and Zero Waste (MAPCXS-S2CA-1-001)",
-    "Sustainable Materials Management and Zero Waste in Business (MAPICI-S4SM-1-001)"
-   ],
-   "frees": {
-    "n": 2,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-ccc-santa-monica-college",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 39,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-american-council-on-exercise-ace",
-   "kind": "exhibit_no_signal",
-   "college": null,
-   "source": "American Council on Exercise credential page for ACE Certified Personal Trainer; MAP exhibit MAPICI-ACOE-1-001 at Los Angeles Pierce College",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). An American Council on Exercise family mapped to KINE would clear only this one credential (MAPICI-ACOE-1-001), and only after Sky confirms every ACE Exercise credential sits in Kinesiology. This is the Exercise ACE, not military ACE.",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Sky (one-discipline check, then an American Council on Exercise family mapped to KINE if every ACE Exercise credential sits in Kinesiology); Exhibits rechecks the worklist",
-   "examples": [
-    "ACE Certified Personal Trainer; exhibit MAPICI-ACOE-1-001; at Los Angeles Pierce College"
-   ],
-   "frees": {
-    "n": 1,
-    "what": "credentials"
-   },
-   "actions": [
-    "Sky: one-discipline check, then add ACE Exercise → KINE only if it holds",
-    "Recheck the worklist on 2026-12-09"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-issuer-american-council-on-exercise-ace",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 40,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-automotive-apprenticeship-group-aag",
-   "kind": "exhibit_no_signal",
-   "college": null,
-   "source": "Automotive Apprenticeship Group (AAG) public training or issuer page; no MAP exhibit is on file",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). No MAP exhibit is on file, so there is no course signal and no college source to read by machine. Sam already set the issuer (1 November 2026).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "AAG Industry Recognized Training"
-   ],
-   "frees": {
-    "n": 1,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-issuer-automotive-apprenticeship-group-aag",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 41,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-board-of-vocational-nursing-and-psychiatric-technicians-bvnp",
-   "kind": "exhibit_no_signal",
-   "college": null,
-   "source": "Board of Vocational Nursing and Psychiatric Technicians (BVNPT) issuer or credential page for this title; the catalog or credited-course page at Los Angeles Mission College; MAP exhibit MAPICI-LVN(1-1-001",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "Licensed Vocation Nurse (LVN) Certification; exhibit MAPICI-LVN(1-1-001; at Los Angeles Mission College"
-   ],
-   "frees": {
-    "n": 1,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-issuer-board-of-vocational-nursing-and-psychiatric-technicians-bvnp",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 42,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-california-commission-on-peace-officer-standards-and-trainin",
-   "kind": "exhibit_no_signal",
-   "college": null,
-   "source": "California Commission on Peace Officer Standards and Training (POST) issuer or credential page for this title; the catalog or credited-course page at San Bernardino Valley College; MAP exhibit MAPPRS-A13-1-001",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "Principles of Investigation; exhibit MAPPRS-A13-1-001; at San Bernardino Valley College"
-   ],
-   "frees": {
-    "n": 1,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-issuer-california-commission-on-peace-officer-standards-and-trainin",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 43,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-ccc-unknown-agbu",
-   "kind": "exhibit_no_signal",
-   "college": null,
-   "source": "The MAP exhibit MAPPRI-AP-1-001 (local title: AGBU-059B Portfolio), whose college is not in the 26 October 2026 MAP opportunities list",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "Careers; exhibit MAPPRI-AP-1-001"
-   ],
-   "frees": {
-    "n": 1,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-ccc-unknown-agbu",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 44,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-ccc-unknown-carp",
-   "kind": "exhibit_no_signal",
-   "college": null,
-   "source": "The MAP exhibit MAPCXS-C2MF-1-001 (local title: CARP 207 Math for Construction Trades), whose college is not in the 26 October 2026 MAP opportunities list",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "Math for Construction Trades; exhibit MAPCXS-C2MF-1-001"
-   ],
-   "frees": {
-    "n": 1,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-ccc-unknown-carp",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 45,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-ccc-cypress-college",
-   "kind": "exhibit_no_signal",
-   "college": "Cypress College",
-   "source": "The credited course or credit-by-exam page in the catalog at Cypress College; MAP exhibit MAPPRS-CTT3-1-001 (local title: CE Teacher Training 3: Practicum (CE 295 C))",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "Teacher Training Practicum; exhibit MAPPRS-CTT3-1-001; at Cypress College"
-   ],
-   "frees": {
-    "n": 1,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-ccc-cypress-college",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 46,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-ccc-unknown-draft",
-   "kind": "exhibit_no_signal",
-   "college": null,
-   "source": "The MAP exhibit MAPCXS-D2MD-1-001 (local title: DRAFT 21: Mechanical Design I CX), whose college is not in the 26 October 2026 MAP opportunities list",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "Mechanical Design 1; exhibit MAPCXS-D2MD-1-001"
-   ],
-   "frees": {
-    "n": 1,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-ccc-unknown-draft",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 47,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-ccc-fresno-city-college-napa-valley-college",
-   "kind": "exhibit_no_signal",
-   "college": null,
-   "source": "The credited course or credit-by-exam page in the catalog at Fresno City College; Napa Valley College; MAP exhibit MAPICA-F1WE-1-001, MAPOH-WEHS-1-001 (local title: FSM 19: Work Experience; Work Experience High School to College Articulation)",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "Work Experience; exhibit MAPICA-F1WE-1-001, MAPOH-WEHS-1-001; at Fresno City College; Napa Valley College"
-   ],
-   "frees": {
-    "n": 1,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-ccc-fresno-city-college-napa-valley-college",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 48,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-ccc-los-angeles-pierce-college-los-angeles-mission-college",
-   "kind": "exhibit_no_signal",
-   "college": null,
-   "source": "The credited course or credit-by-exam page in the catalog at Los Angeles Pierce College; Los Angeles Mission College; MAP exhibit MAPCXS-AJ1-1-1-001, MAPCXS-DE-A9-1-001 (local title: ADM JUS 104 - Introduction to Forensic Science; Discipline Exam - ADM JUS 104)",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "Introduction to Forensic Science; exhibit MAPCXS-AJ1-1-1-001, MAPCXS-DE-A9-1-001; at Los Angeles Pierce College; Los Angeles Mission College"
-   ],
-   "frees": {
-    "n": 1,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-ccc-los-angeles-pierce-college-los-angeles-mission-college",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 49,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-ccc-norco-college",
-   "kind": "exhibit_no_signal",
-   "college": "Norco College",
-   "source": "The credited course or credit-by-exam page in the catalog at Norco College; MAP exhibit MAPPRA-AWE-1-001 (local title: Apprenticeship Work Experience)",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "Apprenticeship Work Experience; exhibit MAPPRA-AWE-1-001; at Norco College"
-   ],
-   "frees": {
-    "n": 1,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-ccc-norco-college",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 50,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-ccc-san-bernardino-valley-college",
-   "kind": "exhibit_no_signal",
-   "college": "San Bernardino Valley College",
-   "source": "The credited course or credit-by-exam page in the catalog at San Bernardino Valley College; MAP exhibit MAPPRI-PR-P-1-001 (local title: Portfolio Review - Pharmacology and Pharmacy Calculations)",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "Pharmacology and Pharmacy Calculations; exhibit MAPPRI-PR-P-1-001; at San Bernardino Valley College"
-   ],
-   "frees": {
-    "n": 1,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-ccc-san-bernardino-valley-college",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 51,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "area": "exhibits",
    "id": "hunt-exhibits-nosig-ccc-san-jose-city-college",
    "kind": "exhibit_no_signal",
    "college": "San Jose City College",
    "source": "The credited course or credit-by-exam page in the catalog at San Jose City College; MAP exhibit MAPCXS-C1CB-1-001 (local title: CNSTR 101A Credit by Exam)",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-12-12",
+   "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Generic Credit by Exam \u2014 San Jose City College). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Generic Credit by Exam — San Jose City College; exhibit MAPCXS-C1CB-1-001; at San Jose City College"
@@ -1936,42 +695,14 @@
   },
   {
    "area": "exhibits",
-   "id": "hunt-exhibits-nosig-ccc-ventura-college",
-   "kind": "exhibit_no_signal",
-   "college": "Ventura College",
-   "source": "The credited course or credit-by-exam page in the catalog at Ventura College; MAP exhibit MAPCXS-CBED4-1-001 (local title: Credit by Exam- Diesel Electrical/Electronic Systems)",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). These are local course exams or credit-by-exam records filed under California Community Colleges as the issuer; the hunt is the college's credited course, not a CCC issuer family (CCC is not one discipline).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "Diesel Electrical and Electronic Systems; exhibit MAPCXS-CBED4-1-001; at Ventura College"
-   ],
-   "frees": {
-    "n": 1,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-ccc-ventura-college",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 53,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "area": "exhibits",
    "id": "hunt-exhibits-nosig-issuer-california-consortium-of-addiction-programs-and-professional",
    "kind": "exhibit_no_signal",
    "college": null,
    "source": "California Consortium of Addiction Programs and Professionals (CCAPP) issuer or credential page for this title; the catalog or credited-course page at Cuesta College; MAP exhibit MAPICI-ATSC-1-001",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-12-12",
+   "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Intro to Addiction Studies: Addiction and the Community). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Intro to Addiction Studies: Addiction and the Community; exhibit MAPICI-ATSC-1-001; at Cuesta College"
@@ -1994,71 +725,14 @@
   },
   {
    "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-california-department-of-forestry-and-fire-protection-cal-fi",
-   "kind": "exhibit_no_signal",
-   "college": null,
-   "source": "California Department of Forestry and Fire Protection (CAL FIRE) issuer or credential page for this title; MAP exhibit MAPICI-CFBF-1-001 (local title: Cal Fire Basic Firefighter (219 hour) Training)",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "CAL FIRE Basic Firefighter Training (219-hour); exhibit MAPICI-CFBF-1-001"
-   ],
-   "frees": {
-    "n": 1,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-issuer-california-department-of-forestry-and-fire-protection-cal-fi",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 55,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-california-department-of-pesticide-regulation-dpr",
-   "kind": "exhibit_no_signal",
-   "college": null,
-   "source": "California Department of Pesticide Regulation (DPR) issuer or credential page for this title; the catalog or credited-course page at Los Angeles Pierce College; MAP exhibit MAPICI-PCA(-1-001",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "Pest Control Adviser (PCA) License; exhibit MAPICI-PCA(-1-001; at Los Angeles Pierce College"
-   ],
-   "frees": {
-    "n": 1,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-issuer-california-department-of-pesticide-regulation-dpr",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 56,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "area": "exhibits",
    "id": "hunt-exhibits-nosig-issuer-california-department-of-public-health-cdph",
    "kind": "exhibit_no_signal",
    "college": null,
    "source": "California Department of Public Health (CDPH) issuer or credential page for this title; the catalog or credited-course page at Los Angeles Pierce College; MAP exhibit MAPICI-CNA(-1-001",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-12-12",
+   "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Certified Nursing Assistant (CNA)). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Certified Nursing Assistant (CNA); exhibit MAPICI-CNA(-1-001; at Los Angeles Pierce College"
@@ -2081,129 +755,14 @@
   },
   {
    "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-california-emergency-medical-services-authority-emsa",
-   "kind": "exhibit_no_signal",
-   "college": null,
-   "source": "California Emergency Medical Services Authority (EMSA) issuer or credential page for this title; no MAP exhibit is on file",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). No MAP exhibit is on file, so the hunt is the issuer's public credential or program page.",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "Emergency Medical Technician (EMT) Certification"
-   ],
-   "frees": {
-    "n": 1,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-issuer-california-emergency-medical-services-authority-emsa",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 58,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-california-native-plant-society-cnps",
-   "kind": "exhibit_no_signal",
-   "college": null,
-   "source": "California Native Plant Society (CNPS) issuer or credential page for this title; the catalog or credited-course page at Los Angeles Pierce College; MAP exhibit MAPICI-CFBC-1-001",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "CNPS Certified Field Botanist; exhibit MAPICI-CFBC-1-001; at Los Angeles Pierce College"
-   ],
-   "frees": {
-    "n": 1,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-issuer-california-native-plant-society-cnps",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 59,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-century-high-school",
-   "kind": "exhibit_no_signal",
-   "college": null,
-   "source": "Century High School issuer or credential page for this title; the catalog or credited-course page at Santa Ana College; MAP exhibit MAPCXH-PIEO-1-001",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "Professional Internship Education; exhibit MAPCXH-PIEO-1-001; at Santa Ana College"
-   ],
-   "frees": {
-    "n": 1,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-issuer-century-high-school",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 60,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-contractors-state-license-board-cslb",
-   "kind": "exhibit_no_signal",
-   "college": null,
-   "source": "Contractors State License Board (CSLB) issuer or credential page for this title; the catalog or credited-course page at San Bernardino Valley College; MAP exhibit MAPICI-CBHW-1-001",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "C-4 Boiler, Hot Water Heating and Steam Fitting Contractor; exhibit MAPICI-CBHW-1-001; at San Bernardino Valley College"
-   ],
-   "frees": {
-    "n": 1,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-issuer-contractors-state-license-board-cslb",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 61,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "area": "exhibits",
    "id": "hunt-exhibits-nosig-issuer-defense-language-institute-dli",
    "kind": "exhibit_no_signal",
    "college": null,
    "source": "Defense Language Institute (DLI) issuer or credential page for this title; the catalog or credited-course page at City College of San Francisco; MAP exhibit MAPSAM-RDLP-1-001, MAPSAM-RDLP1-1-001, MAPSAM-RDLP4-1-001, MAPSAM-RDLP5-1-001",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-12-12",
+   "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Defense Language Proficiency Test (DLPT) \u2014 Russian). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Defense Language Proficiency Test (DLPT) — Russian; exhibit MAPSAM-RDLP-1-001, MAPSAM-RDLP1-1-001, MAPSAM-RDLP4-1-001; at City College of San Francisco"
@@ -2226,187 +785,14 @@
   },
   {
    "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-federal-law-enforcement-training-centers-fletc",
-   "kind": "exhibit_no_signal",
-   "college": null,
-   "source": "Federal Law Enforcement Training Centers (FLETC) issuer or credential page for this title; the catalog or credited-course page at College of the Canyons; MAP exhibit MAPICI-FLET-1-001",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "Electronic Surveillance and Tracking; exhibit MAPICI-FLET-1-001; at College of the Canyons"
-   ],
-   "frees": {
-    "n": 1,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-issuer-federal-law-enforcement-training-centers-fletc",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 63,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-global-information-assurance-certification-giac",
-   "kind": "exhibit_no_signal",
-   "college": null,
-   "source": "Global Information Assurance Certification (GIAC) issuer or credential page for this title; the catalog or credited-course page at College of the Canyons; MAP exhibit MAPICI-SCFF-1-001",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "GIAC Certified Forensic Examiner (GCFE) or Certified Forensic Analyst (GCFA); exhibit MAPICI-SCFF-1-001; at College of the Canyons"
-   ],
-   "frees": {
-    "n": 1,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-issuer-global-information-assurance-certification-giac",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 64,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-graduate-level-institution-of-higher-education",
-   "kind": "exhibit_no_signal",
-   "college": null,
-   "source": "Graduate Level Institution of Higher Education issuer or credential page for this title; the catalog or credited-course page at Los Angeles Pierce College; MAP exhibit MAPICI-CPP2-1-001",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "Clinical Psychology Doctorate; exhibit MAPICI-CPP2-1-001; at Los Angeles Pierce College"
-   ],
-   "frees": {
-    "n": 1,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-issuer-graduate-level-institution-of-higher-education",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 65,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-inland-empire-electrical-training-center",
-   "kind": "exhibit_no_signal",
-   "college": null,
-   "source": "Inland Empire Electrical Training Center issuer or credential page for this title; the catalog or credited-course page at Chaffey College; MAP exhibit MAPICI-IIEE-1-001",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "Introduction to Workplace Safety; exhibit MAPICI-IIEE-1-001; at Chaffey College"
-   ],
-   "frees": {
-    "n": 1,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-issuer-inland-empire-electrical-training-center",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 66,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-international-society-of-arboriculture-isa",
-   "kind": "exhibit_no_signal",
-   "college": null,
-   "source": "International Society of Arboriculture (ISA) issuer or credential page for this title; the catalog or credited-course page at Los Angeles Pierce College; MAP exhibit MAPICI-ICA-1-001",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "ISA Certified Arborist; exhibit MAPICI-ICA-1-001; at Los Angeles Pierce College"
-   ],
-   "frees": {
-    "n": 1,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-issuer-international-society-of-arboriculture-isa",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 67,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-missing-other",
-   "kind": "exhibit_no_signal",
-   "college": null,
-   "source": "The MAP exhibit MAPICI-PSL&-1-001 to name the issuer and the college (local title: Public Safety Leadership & Administration Experience BSEM-LD8)",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). The issuer field is blank. Most of this group are Las Positas 'Apprenticeship Training Evidence' exhibits (APCL, APMT, APAG). Name the issuer from the exhibit, then hunt that issuer's page or the Las Positas apprenticeship course.",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "Public Safety Leadership and Administration Experience; exhibit MAPICI-PSL&-1-001"
-   ],
-   "frees": {
-    "n": 1,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-issuer-missing-other",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 68,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "area": "exhibits",
    "id": "hunt-exhibits-nosig-issuer-johnson-controls-training-institute",
    "kind": "exhibit_no_signal",
    "college": null,
    "source": "Johnson Controls Training Institute issuer or credential page for this title; the catalog or credited-course page at San Bernardino Valley College; MAP exhibit MAPICI-MSBA-1-001",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-12-12",
+   "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (Building Automation System (BAS) Certification \u2014 Manufacturer and Vendor). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "Building Automation System (BAS) Certification — Manufacturer and Vendor; exhibit MAPICI-MSBA-1-001; at San Bernardino Valley College"
@@ -2429,245 +815,14 @@
   },
   {
    "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-laborers-international-union-of-north-america-liuna",
-   "kind": "exhibit_no_signal",
-   "college": null,
-   "source": "Laborers' International Union of North America (LiUNA) issuer or credential page for this title; no MAP exhibit is on file",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). No MAP exhibit is on file, so the hunt is the issuer's public credential or program page.",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "LiUNA Laborers' Construction Apprenticeship"
-   ],
-   "frees": {
-    "n": 1,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-issuer-laborers-international-union-of-north-america-liuna",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 70,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-moreno-valley-unified-school-district-mvusd",
-   "kind": "exhibit_no_signal",
-   "college": null,
-   "source": "Moreno Valley Unified School District (MVUSD) issuer or credential page for this title; the catalog or credited-course page at Norco College; MAP exhibit MAPCxH-VG1P-1-001",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "Video Gaming 1 / Computer Programming and Game Design; exhibit MAPCxH-VG1P-1-001; at Norco College"
-   ],
-   "frees": {
-    "n": 1,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-issuer-moreno-valley-unified-school-district-mvusd",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 71,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-national-elevator-industry-educational-program-neiep",
-   "kind": "exhibit_no_signal",
-   "college": null,
-   "source": "National Elevator Industry Educational Program (NEIEP) issuer or credential page for this title; no MAP exhibit is on file",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). No MAP exhibit is on file, so the hunt is the issuer's public credential or program page.",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "Elevator Constructor Apprenticeship — Work Experience"
-   ],
-   "frees": {
-    "n": 1,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-issuer-national-elevator-industry-educational-program-neiep",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 72,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-north-american-technician-excellence-nate",
-   "kind": "exhibit_no_signal",
-   "college": null,
-   "source": "North American Technician Excellence (NATE) issuer or credential page for this title; the catalog or credited-course page at San Bernardino Valley College; MAP exhibit MAPICI-NGSH-1-001",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "NATE Ground Source Heat Pump Loop Installer; exhibit MAPICI-NGSH-1-001; at San Bernardino Valley College"
-   ],
-   "frees": {
-    "n": 1,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-issuer-north-american-technician-excellence-nate",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 73,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-project-lead-the-way",
-   "kind": "exhibit_no_signal",
-   "college": null,
-   "source": "Project Lead The Way issuer or credential page for this title; the catalog or credited-course page at Norco College; MAP exhibit MAPCxH-DEH-1-001, MAPCxH-DEH1-1-001, MAPCxH-DEH2-1-001",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "Digital Techniques; exhibit MAPCxH-DEH-1-001, MAPCxH-DEH1-1-001, MAPCxH-DEH2-1-001; at Norco College"
-   ],
-   "frees": {
-    "n": 1,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-issuer-project-lead-the-way",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 74,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-san-bernardino-city-unified-school-district",
-   "kind": "exhibit_no_signal",
-   "college": null,
-   "source": "San Bernardino City Unified School District issuer or credential page for this title; the catalog or credited-course page at Norco College; MAP exhibit MAPCxH-BT&C-1-001, MAPCxH-CT1&-1-001, MAPCxH-CT1H-1-001, MAPCxH-RCTL-1-001",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "Introduction to Construction; exhibit MAPCxH-BT&C-1-001, MAPCxH-CT1&-1-001, MAPCxH-CT1H-1-001; at Norco College"
-   ],
-   "frees": {
-    "n": 1,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-issuer-san-bernardino-city-unified-school-district",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 75,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-sonoma-marin-saving-water-partnership-qwel",
-   "kind": "exhibit_no_signal",
-   "college": null,
-   "source": "Sonoma-Marin Saving Water Partnership (QWEL) issuer or credential page for this title; the catalog or credited-course page at Los Angeles Pierce College; MAP exhibit MAPICI-QWEL-1-001",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "Water Resources and Conservation; exhibit MAPICI-QWEL-1-001; at Los Angeles Pierce College"
-   ],
-   "frees": {
-    "n": 1,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-issuer-sonoma-marin-saving-water-partnership-qwel",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 76,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-southwest-carpenter-and-affiliated-trade-j-a-t-c",
-   "kind": "exhibit_no_signal",
-   "college": null,
-   "source": "Southwest Carpenter And Affiliated Trade J.A.T.C. issuer or credential page for this title; the catalog or credited-course page at Santiago Canyon College; MAP exhibit MAPICA-ACMA-1-001, MAPICA-ACMC-1-001, MAPICA-JCAC1-1-001, MAPICA-JCAC2-1-001",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "Journeyman Certificate- Apprenticeship Carpentry, Millwrighting; exhibit MAPICA-ACMA-1-001, MAPICA-ACMC-1-001, MAPICA-JCAC1-1-001; at Santiago Canyon College"
-   ],
-   "frees": {
-    "n": 1,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-issuer-southwest-carpenter-and-affiliated-trade-j-a-t-c",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 77,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "area": "exhibits",
    "id": "hunt-exhibits-nosig-issuer-u-s-occupational-safety-and-health-administration-osha",
    "kind": "exhibit_no_signal",
    "college": null,
    "source": "U.S. Occupational Safety and Health Administration (OSHA) issuer or credential page for this title; the catalog or credited-course page at San Jose City College; MAP exhibit MAPICI-C1IC-1-001, MAPICI-OC1-1-001",
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
    "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-12-12",
+   "recheck_note": "Rechecked 2026-12-09 (S786n): the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0, but a live kb_curation read at 2026-12-09T09:24Z found no subj_override under at least one of this row's titles as the row spells it (OSHA Safety Training). The row stays until a read by exhibit id shows the subject on each credential: outcome not recorded for those titles.",
    "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
    "examples": [
     "OSHA Safety Training; exhibit MAPICI-C1IC-1-001, MAPICI-OC1-1-001; at San Jose City College"
@@ -2686,93 +841,6 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 78,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-united-association-ua",
-   "kind": "exhibit_no_signal",
-   "college": null,
-   "source": "United Association (UA) issuer or credential page for this title; the catalog or credited-course page at Chabot College; MAP exhibit MAPCXA-SFA-1-001",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "Sprinkler Fitter Apprenticeship; exhibit MAPCXA-SFA-1-001; at Chabot College"
-   ],
-   "frees": {
-    "n": 1,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-issuer-united-association-ua",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 79,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-university-of-california-agriculture-and-natural-resources-u",
-   "kind": "exhibit_no_signal",
-   "college": null,
-   "source": "University of California Agriculture and Natural Resources (UC ANR) issuer or credential page for this title; the catalog or credited-course page at Los Angeles Pierce College; MAP exhibit MAPICI-UOCM-1-001",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "University of California Master Gardener Certification; exhibit MAPICI-UOCM-1-001; at Los Angeles Pierce College"
-   ],
-   "frees": {
-    "n": 1,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-issuer-university-of-california-agriculture-and-natural-resources-u",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 80,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-william-s-hart-union-high-school-district",
-   "kind": "exhibit_no_signal",
-   "college": null,
-   "source": "William S. Hart Union High School District issuer or credential page for this title; the catalog or credited-course page at College of the Canyons; MAP exhibit MAPCXH-CHAT-1-001, MAPCXH-CHAT1-1-001",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal).",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "Prevention and Care of Athletic Injuries Lab; exhibit MAPCXH-CHAT-1-001, MAPCXH-CHAT1-1-001; at College of the Canyons"
-   ],
-   "frees": {
-    "n": 1,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-issuer-william-s-hart-union-high-school-district",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 81,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
   },
   {
@@ -6607,63 +4675,6 @@
   },
   {
    "area": "programs",
-   "id": "hunt-programs-fullerton-eight-load-owed",
-   "key": "hunt-programs-fullerton-eight-load-owed",
-   "kind": "load_owed",
-   "college": "Fullerton College",
-   "source": "#4363, merged 2026-12-09T06:43Z (its section After the merge)",
-   "reason": "#4363 merged Fullerton's eight new program records and its load has not run, so none of the eight is live. The load is step=load, college=Fullerton College, only=41372,42402,44110,46098,46115,46119,46122,46124, add-only, 8 max, from a branch cut from main, then the live count (321 to 329 at Fullerton) and the receipt. The 06:12Z firing closed at the queue lock's 90 minutes without writing the apply. It leaves when the load's receipt records the live SELECT.",
-   "examples": [
-    "44110 Drone and Autonomous Systems",
-    "46122 Drone and Precision Agriculture Technician",
-    "46124 Solar Panel Inspection Technician"
-   ],
-   "found_on": "2026-12-09",
-   "recheck_on": "2026-12-09",
-   "owner": "The CPL queue (nightly)",
-   "frees": {
-    "n": 8,
-    "what": "programs"
-   },
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "pillar": "Collect",
-   "from": "S785n night run, the 06:12Z firing of 2026-12-09"
-  },
-  {
-   "area": "programs",
-   "id": "hunt-programs-mt-san-jacinto-30-rereads-owed",
-   "key": "hunt-programs-mt-san-jacinto-30-rereads-owed",
-   "kind": "load_owed",
-   "college": "Mt. San Jacinto College",
-   "source": "#4427 (head e041ef08), paid read 48077888187 of Dec 8 ($3.53)",
-   "reason": "#4427 files 30 rereads keep-better kept at Mt. San Jacinto (29 cover more of the program, 44742 now passes); 44847 ran past the model's output limit and keeps its filed record. None is live. After the merge: python3 -I scripts/reread_live_compare_sql.py origin/main mt_san_jacinto <out.sql> for the live compare (the worker could not read live), then step=reread, college=Mt. San Jacinto College, force=48077888187, 30 rows. It leaves when the reread's receipt records the live SELECT.",
-   "examples": [
-    "44742 (passes after the reread)",
-    "44847 (output limit, filed record kept)"
-   ],
-   "found_on": "2026-12-09",
-   "recheck_on": "2026-12-09",
-   "owner": "The CPL queue (nightly)",
-   "frees": {
-    "n": 30,
-    "what": "programs"
-   },
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "pillar": "Collect",
-   "from": "S785n night run, the 06:12Z firing of 2026-12-09"
-  },
-  {
-   "area": "programs",
    "id": "hunt-programs-noce-four-records-lose-page",
    "key": "hunt-programs-noce-four-records-lose-page",
    "kind": "page_check_refuses_filed_source",
@@ -6864,5 +4875,5 @@
    "from": "S786n night run, the 09:12Z firing of 2026-12-09"
   }
  ],
- "_edits": "S763, per COBIx's note of 2026-12-02 (after #4075): dropped hunt-courses-elumen-8 (the 8 live eLumen colleges are loaded) and hunt-subjects-3 (Hancock, released by #4075); split hunt-courses-elumen-5-shells into one row per college (Calbright 30, Coalinga 271, Compton 491, Glendale 1,004, Merced about 618), which the builder folds into a college's outline row when one exists. A null frees.n reads 0; a row with no owner takes its area bot, and one with no recheck date takes 2026-12-09. Added 2026-12-02 by Sky, from COBIx's 6:35 AM PT note on the S763n night run: 12 rows (rule A recall at Hartnell, Citrus, Moreno Valley; Santa Monica's timed-out PDF; Mission's unchecked 2026-27 link; the unlanded branches; the page finder's 75 page-not-found programs plus Hancock's 17 rule-B pages). S764 (COBIx on #4087, 2026-12-02): dropped hunt-programs-rulea-citrus and hunt-programs-rulea-morenovalley (#4084 and the land #4087 clear both: Citrus 160 of 160, Moreno Valley 77 of 77); rewrote hunt-programs-rulea-hartnell to its three 'Info' for 'Information' pages (08871, 31592, 31593), recheck 2026-12-09. Added 2026-12-03 by Sky (S767), from COBIx's 2026-12-02 note on the Citrus / College of the Desert shared control numbers: three skyview rows (confirm the 98 unsampled numbers on live COCI; CCC000572195, a live COCI collision to flag upstream; CCC000546118, a Riverside City / Norco check before any drop rule). COBIx's review of #4108: hunt-skyview-citrus-desert-confirm-98 narrowed to the five numbers neither MIS CB fall 2025 nor the live COCI sample confirms, renamed hunt-skyview-citrus-desert-confirm. S768 (COBIx on #4103, 2026-12-03): added hunt-subjects-remint-evidence-bar, the re-mint evidence hold from the S766 lane's NEXT (4), owner Subjects (Sam rules), recheck 2026-12-09. S765 (COBIx's Mt. SAC WebCMS load note, 2026-12-02): added hunt-courses-mtsac-outline-42543, the one outline whose blank subject COCI does not resolve, recheck 2026-12-09. S765 (COBIx on #4096, 2026-12-02): retired hunt-courses-mtsac-webcms (Pedro delivered the extract on 2026-12-02, #4096); added hunt-courses-mtsac-slo-fetch, which rewords Mt. SAC's outline_reread row to the SLO fetch, and hunt-courses-mid-compare-mtsac (6 AED M-IDs held until the nightly compare). S768n (night run, 2026-12-03): added hunt-courses-rule-w-wrong-accept (area skyview, owner Sky), held rule W's one wrong auto-accept on the decided cards (KINE M1663) after the nightly sync carried Sam's Dec 2 saves, recheck 2026-12-05. S768n (the 12:12Z firing, 2026-12-03; COBIx on #4116 and #4115): moved the night section's waiting hunt rows here, 12 new rows (nine item 1 rows, Foothill's 20 pages that answer 404, the unlanded #4101 and #4102, the unlanded #4106), and rewrote hunt-programs-unlanded-item1-paid-read to the per-college road, recheck 2026-12-04. Not carried: the second census run 47053682171 (it belongs to #4110) and the meta row for this move. S768n (later the same firing): added hunt-programs-i1read-pins-not-tried (12 pins untried and 1 refused at five colleges) and brought hunt-programs-unlanded-item1-paid-read to the second land PR owed. S766 (#4107): added two library rows from the Adult Ed CPL Starting Points student link (the MAP landing page's slow exhibit search; no course parameter on the landing page). S766 (COBIx's credential audit, 2026-12-02): added 8 credentials rows, hunt-credentials-issuer-review, -x1-review, -recs-ghosts, -links-unverified, -cer-dups, -bundles, -issuer-missing and -cdi-issuer; hunt-credentials-ghost-held is held back until the chatbox ghost apply holds any. Subjects not_read follow-up (2026-12-03): added hunt-subjects-reader-miss-bakersfield-art and -marin-elumen, the two reader misses of the job 6 note C3. S765 (COBIx on #4148): added hunt-exhibits-mode-of-learning-per-exhibit, asking the statewide builder to write each exhibit's CPL Mode of Learning from View_ArticulatedMAPExhibits_APIDataset. S772 (noncredit chip PR C, 2026-12-04): added hunt-exhibits-cabrillo-noncredit-no-articulated-course, Cabrillo's five noncredit exhibits with no articulated course in MAP. S772 (COBIx on #4158, 2026-12-04): added hunt-exhibits-noncredit-page-rows-no-coci-program, the four Adult Ed page noncredit rows at colleges with exam credit that join no COCI noncredit program once Approved programs count. S773 (handoff item 1b, 2026-12-04): removed the three gap entries whose rows were retired (hunt-courses-mtsac-webcms, S765, #4096; hunt-courses-elumen-8 and hunt-courses-elumen-5-shells, S763); every gap now names a row, and tests/area_hunt_seeds_totals_test.py checks it. S773n night run, 2026-12-04: rewrote hunt-programs-unlanded-item1-paid-read and hunt-programs-mission-2026-27 (a runner capture started), and added three rows (item 1 pins not tried at six colleges, Orange Coast's older filed records, rule A's recall at San Diego City). Also S773n: removed hunt-courses-unlanded-4101-4102 and hunt-exhibits-unlanded-4106 (#4101 merged 2026-12-04, #4102 and #4106 merged 2026-12-03) and added the CER procedure request of 2026-11-19 that no run has built. S773n night run, the 08:12Z firing of 2026-12-04: rewrote hunt-programs-unlanded-item1-paid-read (11 records at five colleges and Mission's five loaded; Merritt's capture unread; De Anza's and Palomar's reads live and waiting for a land PR), hunt-programs-mission-2026-27 (the runner capture read) and hunt-programs-i1read-pins-not-tried-s773n (the cause: a pinned program with no closed course list is passed over with no account), and added five rows: Long Beach City's 25 pages that answer 404, the two price-step refusals at Norco and College of the Sequoias, Reedley's index run, Antelope Valley 16468 (an A.S. filed from its certificate's page), and College of the Redwoods's five live records held out of the land under rule A's floor. S773n night run, the 11:12Z firing of 2026-12-04: rewrote hunt-programs-unlanded-item1-paid-read (De Anza's and Palomar's records land in claude/s773n-item1-land3; Merritt's capture is read and lists nothing to send; College of the Redwoods and College of the Desert stay out). It also rewrote hunt-programs-unlanded-saddleback: the capture is read and lists one program to send, 38813 Home Health Aide. With #4175 merged, College of the Redwoods's five land too: hunt-programs-rulea-redwoods-held-land became hunt-programs-rulea-heading-forms (the 137 right pages rule A still refuses, by form), and hunt-programs-rulea-san-diego-city left (152 of 152). S773n night run, the 13:12Z firing of 2026-12-04: rewrote hunt-programs-i1read-pins-not-tried-s773n with the measured cause (163 of 167 absent pins are no-closed-list programs; the account is fixed, the read by pin is owed, 146 programs) and folded hunt-programs-i1read-pins-not-tried into it. The same firing, after the second reader of #4179: added hunt-programs-i1read-pins-refused-on-heading (19 pins a filed capture refused on the page's heading), so Santa Ana 04197 and Foothill 40239 and 40240 keep a row. The same firing, on COBIx's finding 2 on #4179: the six pins the folded row named as never tried (Mt. San Antonio 11595, 11596, 24402; Golden West 03911, 11432, 19385) are examples on hunt-programs-i1read-pins-not-tried-s773n; each has no closed course list. S775 (SkyQuokka, 2026-12-04; COBIx on #4196, finding 1): added hunt-signin-magic-link-template, the person step that pastes the Magic Link template text (the 6-digit code and the #signin-confirm link) into the Supabase dashboard, recheck 2026-12-07. S775 (SkyQuokka, 2026-12-05): removed hunt-subjects-reader-miss-bakersfield-art; its read succeeded: the filer takes Bakersfield's \"Art - ART\" index entry (CODE_ONLY_ALLOW in kb/_file_found_subject_titles.py), and kb/status/local_subject_titles.json reads Bakersfield 90 of 90 codes named, none not_in_catalog. The same session removed hunt-subjects-reader-miss-marin-elumen: the reader has read the 2026-27 eLumen catalog since 2026-11-25 (run 45630168042; kb/hand_filed_catalogs/subjects/college_of_marin.json), and Sam's saves title ESLV, ESBS, PEN and VOCH; H ED, a second state-list spelling the catalog prints only as HED, shows the generated Health Education (88), the catalog's own title. S775 checkpoint (COBIx on #4204, blocker 1; note 3 on #4202): added hunt-nc-standalone-institutions-map-zero (recheck 2026-12-19) and hunt-subjects-marin-h-ed-generated (recheck 2026-12-12). S776n night run, the 06:12Z firing of 2026-12-05: rewrote hunt-courses-reedley-index-run (the trial ran, 12 of 12 parsed; the full read is next) and added two courses rows: Santiago Canyon's outlines are not on sac.curriqunet.com (the index names 251 of 1,079 wanted codes), and the Riverside district's three colleges still show a gap after two complete reads, cause not recorded. S776n night run, the 10:12Z firing of 2026-12-05: rewrote hunt-courses-rccd-gap-after-two-complete-reads (the cause is recorded: programs list sister colleges' courses and the loader filed each outline only where it is offered; #4218) and added hunt-courses-rccd-renamed-subject-codes (about 137 courses left: renamed subject codes and codes the index lacks; recheck 2026-12-08). S776n night run, the 12:12Z firing of 2026-12-05: rewrote hunt-courses-rccd-gap-after-two-complete-reads (the sister-college load is live, #4221: 1,563 rows inserted, 1,556 flagged; it stays until the live count shows the gap near 137). S776, COR wave 1 (#4225, 2026-12-05): added six courses rows for the wave's remainder (Long Beach City's 26 remainder courses; not in the public outline index at Cerro Coso 20, College of the Desert 172, Evergreen Valley 14, Lassen 31 and Mt. San Jacinto 41) and rewrote hunt-courses-foothill-404-pages (20 of its 31 remainder outlines answer 404; recheck 2026-12-06). Then (COBIx on #4225, note 3) split Long Beach City's row: hunt-courses-lbcc-cor-w1-remainder keeps the 18 pages that answer 404, and hunt-courses-lbcc-cor-w1-empty-pages holds the 8 that answer 200 with no SLOs or objectives. S776, Exhibits production note 2 (#4228, 2026-12-05): added hunt-exhibits-subject-held-dec4-filing (exhibit title subject held from the Dec 4 filing): the six titles the filing gives two Common SUBJ codes, and the titles where a 60+ or 90+ guess meets a person's saved subject (counted at the preview), held from the load. S776n night run, the 13:12Z firing of 2026-12-05: added hunt-courses-cor-wave-w1-not-landed on #4224, which never merged; #4223 landed and loaded (run 47534698743) and #4226 fixed both causes, so the row is not on main and #4224 is closed with a pointer (COBIx's note 1 on #4224). S776n night run, the 06:12Z firing of 2026-12-06: rewrote hunt-courses-reedley-index-run (the full read is running, run 47617130972, #4238), hunt-courses-santiago-canyon-outline-host (in #4239 itself: the eLumen guest trial 47617658150 read 12 of 12 with SLOs; recheck 2026-12-07) and hunt-courses-rccd-gap-after-two-complete-reads (the census's live counts took an upstream HTTP 500 on 2026-12-05T23:27Z; the census rerun 47618060291 shows 137 courses left, as expected; the row stays for the load's conflict-test follow-up, owner Sky, recheck 2026-12-13). The same firing, after the load: rewrote hunt-courses-reedley-index-run again (the full read is loaded, 1,444 rows, #4238; the row stays for the 26 codes the index does not name, recheck 2026-12-13). S776n night run, the 08:12Z firing of 2026-12-06: rewrote hunt-courses-mid-compare-mtsac (the objectives are live, run 47627038398, #4243; the next nightly compare reads them, recheck 2026-12-07) and hunt-courses-mtsac-slo-fetch (objectives loaded; the SLO fetch is not started, recheck 2026-12-09 unchanged). The same firing added hunt-programs-job4-item2-filed-not-live (the committed record files exceed the live rows by 189 at 50 colleges, a floor by counts; the add-only load Sam approved on 2026-12-02 is not built; owner the CPL queue, recheck 2026-12-07). It also added one sentence to hunt-courses-mid-compare-mtsac: compare run 47627262831 followed the load at 08:19Z; whether it read the six M-IDs is the recheck's. S776n night run, the 09:12Z firing of 2026-12-06: rewrote hunt-programs-job4-item2-filed-not-live (49 filed records loaded at four colleges by the workflow's own add-only load, 19,267 to 19,316 live; 36 listed at College of the Desert and Los Angeles Valley and about 81 at 43 colleges remain), added hunt-programs-filed-not-live-places-none (23 records the loader's places-none rule leaves out; owner Sky, recheck 2026-12-10), and rewrote hunt-programs-santa-monica-pdf (free capture 47632336668 started) and hunt-programs-unlanded-saddleback (free capture 47632338349 started), both recheck 2026-12-07. S776n night run, the 10:12Z firing of 2026-12-06: rewrote hunt-programs-job4-item2-filed-not-live (every college is listed by control number; 23 Active records loaded at 14 colleges, 19,316 to 19,339 live; 12 Active held, 18 non-Active listed, Los Angeles Valley and College of the Desert as before; next an only-these-keys option on step=load; recheck 2026-12-08) and hunt-programs-filed-not-live-places-none (23 to 45), and added hunt-programs-filed-not-live-error-records (7 files that are not records; owner Sky, recheck 2026-12-10). Removed hunt-programs-santa-monica-pdf: free capture 47632336668 read the catalog PDF whole from a runner (472 pages, HTTP 200), the priced read 47633705206 ($0.14) reread the two programs it listed, and keep-better kept both filed records (19605 by the extraction's guard, 21026 restored: the reread covers 59% of its list against 100%), so nothing lands from claude/s776n-capture-santamonica. Removed hunt-courses-mid-compare-mtsac: compare run 47627262831 read the Mt. San Antonio objective rows (kb/status/mid_readiness.json reads outcomes_current true, 0 stale M-IDs, and the six AED M-IDs read ready). S776n, the 11:12Z firing of 2026-12-06: added hunt-programs-load-dispatch-refused-s776n (the session's permission check refused a step=load dispatch; nine loads, 17 Active records, with the command; owner the CPL queue, recheck 2026-12-07). Removed hunt-programs-unlanded-imperial-valley: its branch holds one capture preview of 2026-12-02 that lists nothing to extract, and 45036 (the Cal-GETC certificate rule B refuses) is collected in the census as a general education pattern certificate, bar 70. Rewrote hunt-programs-unlanded-census-wave (seven capture-only colleges named with their runs and 88 listed rereads; the route is sources_from and only=; owner the CPL queue, recheck 2026-12-07), hunt-programs-unlanded-saddleback (38813 read and merged in #4250, its load waits), hunt-programs-filed-not-live-error-records (7 to 4: Monterey Peninsula's three read by run 47643034868, #4252) and hunt-programs-job4-item2-filed-not-live (the only= option is #4249). Added hunt-programs-program-course-file-refresh (the census's free lever under 1,290 no-course-list programs has not run since 2026-07-16; owner Sky, recheck 2026-12-10). Added hunt-programs-reconcile-note-cites-wrong-words (COBIx on #4252, note 2; owner Sky, recheck 2026-12-10). The load row counts 16 records, not 17: Monterey Peninsula 40936 stays held (COBIx on #4252, note 4). S776n, the 12:12Z firing of 2026-12-06: eight of the nine only= loads ran (13 records live, 19,339 to 19,352), so hunt-programs-load-dispatch-refused-s776n now names Monterey Peninsula's load alone and hunt-programs-unlanded-saddleback is removed (38813 is live by load 47648231480; the 13 programs the lookup matched to no page stay on the lookup's rows). Rewrote hunt-programs-job4-item2-filed-not-live (class (a) is live), hunt-programs-unlanded-census-wave (Golden West read, kept-better in #4254 and live by reread 47651147562; six colleges and the working route remain) and hunt-programs-e (San Jose City 22225 left). Added hunt-programs-mpc-36656-chemistry-two-pages (the recall test's third open-setting pair, #4252) and hunt-programs-goldenwest-19380-live-run-differs (held by keep-better), both owner Sky, recheck 2026-12-10. Later in the same firing: removed hunt-programs-load-dispatch-refused-s776n; the ninth load ran after #4252 merged (Monterey Peninsula 47653021079, 3 inserted; 19,352 to 19,355 by the live read of 13:09Z), so all 16 are live. S776, 2026-12-06 (Sam's ruling of 5:14 AM PT, relayed by COBIx: item 3d's \"Active\" means still offered): rewrote hunt-programs-job4-item2-filed-not-live; the Active-only filter is dropped, the 18 non-Active records of its class (c) are live (19,355 to 19,373), and its frees and leaves_when name the three statuses. S776, 2026-12-06 (COBIx, Exhibits delta note 2): hunt-exhibits-subject-held-dec4-filing gains a third kind, the 4 titles the Dec 4 filing names that the Catalog does not hold yet (Adult Nursing, Adult Nursing Laboratory, Agricultural Practices for Food Safety, Environment Effects on Food Borne Pathogens); frees 16 to 20 groups. No new row. S776, 2026-12-06 (COBIx on #4259): the reason reads \"Three kinds:\" and names the 4 titles as three Exhibits 60+ rows and one Sam row (G1052). S776, 2026-12-06 (COBIx's blocker 1 on #4264): hunt-subjects-trvl-tour-remint records the held TRVL to TOUR swap of the Subjects bot's audit, 12 M-IDs waiting on a re-mint; it reverses S749's TRVL ruling on Sam's newer approval. S776, 2026-12-06 (COBIx's blocker 1 on #4278): hunt-commons-refresh-worker-deploy records the Worker redeploy the Commons Refresh button waits on (owner COBIx, recheck 2026-12-08); it exits when GET /trigger/status answers 403 instead of 405. S776, 2026-12-07: hunt-commons-refresh-worker-deploy closed, its exit met: COBIx redeployed the cpl-proxy Worker at 4:31 PM PT Dec 6, 2026 from main 9aa83157012045b89fd7bb05fcbc827cf78c20cd (Cloudflare version c2998faf), and GET /trigger/status?workflow=commons-data-main.yml with the cpl-initiative.github.io Origin answers 403 reviewer-only (was 405). S776n, the 06:12Z firing of 2026-12-07: hunt-programs-job4-item2-filed-not-live (Los Angeles Valley's 8 live; 28 left that a load would post), hunt-programs-unlanded-census-wave (Clovis read, #4283; five colleges remain) and hunt-courses-santiago-canyon-outline-host (the full guest read is running, 47765423972) rewritten; hunt-programs-clovis-33467-transfer-section added (owner Sky, recheck 2026-12-14). Same firing: hunt-programs-keep-better-tie-drops-later-work added (owner Sky, recheck 2026-12-10): a tied reread replaces a filed record that carries a pin, a named gap or a plan's work; Clovis's six were restored by hand (#4283). S776n, the 08:12Z firing of 2026-12-07: hunt-courses-santiago-canyon-outline-host rewritten as the read's remainder (the full guest read is loaded, 2,883 rows, #4287; 1 unread course the walk does not name and PBLC 115 with no SLOs remain; recheck 2026-12-14). Same firing: hunt-programs-unlanded-census-wave updated (Clovis's 10 rereads are live, reread 47791821625; five colleges, 41 programs remain; recheck 2026-12-08 unchanged). S776n, the 10:12Z firing of 2026-12-07: the Mt. San Jacinto, Cerro Coso and Lassen wave 1 not-in-index rows rewritten from a live read against each college's wave 1 file (Mt. San Jacinto: 292 left after #4290, 201 with an outline that prints no SLOs, 91 not in the read; recheck 2026-12-10). Three rows added: hunt-courses-wave-reader-files-crosslisted-outline-under-partner (owner COBIx, recheck 2026-12-09; #4290 loaded the 25), hunt-courses-gap-counts-outlines-printing-no-slos (owner Sky, recheck 2026-12-12) and hunt-courses-active-programs-name-renumbered-codes (owner Sky, recheck 2026-12-12). S777, 2026-12-07, COBIx's blocker on #4300: two rows added, hunt-subjects-wexp-crim-m10hy-after-a2 (owner Subjects, recheck 2026-12-09, a placeholder that moves with the A2 delete's apply) and hunt-subjects-wexp-a3-mint (owner Sky, recheck 2026-12-14; route (a), CRS course moves then a pile-mint run). S777, 2026-12-07, COBIx's blocker on #4298: one row added, hunt-subjects-hancock-weex-noncredit (owner Subjects, recheck 2026-12-14): Hancock WEEX, held from Sam's WEXP cleanup section C, waits on a noncredit category decision. S779, 2026-12-07, COBIx's blocker on #4314: hunt-subjects-wexp-a1-remint-apply added (owner Sky, recheck 2026-12-09; leaves when the A1 apply, its receipt and the ALIAS_MAPS entry land in one cron window). S778 (#4307, per COBIx's review of 2026-12-07): added hunt-courses-citrus-objectives-load, hunt-courses-gavilan-pdf-outlines-skipped and hunt-courses-citrus-common-number-404s. S779 (COBIx on #4323, note 3): hunt-courses-gavilan-pdf-outlines-skipped names PHIL 23, the 13th skip of load 47919429196. S778, 2026-12-07: one row added, hunt-programs-job4-item4-shared-pages (owner Sky (Programs), recheck 2026-12-12), the hunt row Sam's Programs item 4 ruling (the shared-page programs, \"keep\" 7:23 AM PT Dec 2) waits on; frees 249, the Active page_claimed programs with no record file in the committed captures (handoff 764 counted 178). S781, 2026-12-08: retired hunt-subjects-wexp-a1-remint-apply (A1 applied in #4320; the inactive-cards file, ids through the 12-07 alias map, lists none of the nine under old or new ids); added hunt-exhibits-g1346-subject-skip (owner Sky (Exhibits), recheck 2026-12-10). S781 checkpoint: hunt-subjects-wexp-crim-m10hy-after-a2's recheck note records the A2 apply (run 48009079867); recheck 2026-12-09 holds. S782n night, 2026-12-08 (the 13:12Z firing): twelve rows added, the hunt rows the night's three firings kept in handoff 782 while #4357 held this file (owners Sky, Sky (Programs), Sky (Courses), Sam and the CPL queue; rechecks 2026-12-09 to 2026-12-12), and hunt-programs-unlanded-census-wave's reason records the Dec 8 reads. S783, 2026-12-08 (COBIx's note 2 on #4389): rewrote hunt-courses-citrus-common-number-404s from 51 to 22 courses; the 29 C-spelling codes are read at the catalog's own addresses and loaded (run 48123222618), and each of the 22 left carries its reason; recheck 2026-12-15. S785, 2026-12-09: retired hunt-exhibits-nosig-issuer-united-association-ua-local-342 and hunt-exhibits-nosig-issuer-international-association-of-bridge-structural-ornamental-an at their Dec 9 recheck; the subject-fill worklist (live read 2026-12-08T19:51Z, run 48146283394) reads no_subject 0, and a live kb_curation read finds a subj_override on every UA Local 342 title (SMTL or PLMB) and every Ironworker title (CNST, WELD, INDT or WEXP), saved Dec 5 to 7. S785: hunt-subjects-wexp-a3-mint gains a recheck_note: A3 waits on its 50-course list being committed. S785n (the 06:12Z firing of 2026-12-09): added three courses rows, hunt-courses-ccsf-248-no-slo-split (COBIx's ask on #4365, the 248 split by cause from a live read), hunt-courses-ccsf-two-new-outlines-unlanded (BIO 32L and SC 11L from the closed #4365) and hunt-courses-reread-repeats-loaded-read (the queue's reread repeats a loaded read; Diablo Valley's reread not started). S785n close: five programs rows (Fullerton's load owed after #4363, Mt. San Jacinto's 30 rereads owed after #4427, four North Orange Continuing Education records that lose their page, the page-finder lane open at close with #4424 and #4425, and the 151 rechecks due Dec 9 that the firing did not run). S786n (the 09:12Z firing of 2026-12-09; COBIx's blockers on #4424 and #4425): four programs rows added, hunt-programs-los-medanos-six-pins-not-read (six pinned pages not read and the 45774 paid read, owner the CPL queue, recheck 2026-12-10), hunt-programs-imperial-valley-38186-page-claimed (the filed record whose page the capture now reads as claimed, owner the CPL queue, recheck 2026-12-10), and the two the S785n finder worker reported on #3358, hunt-programs-diablo-valley-pinned-pages-not-listed and hunt-programs-diablo-valley-12143-pin-address-form (owner Sky (Programs), recheck 2026-12-16)."
+ "_edits": "S763, per COBIx's note of 2026-12-02 (after #4075): dropped hunt-courses-elumen-8 (the 8 live eLumen colleges are loaded) and hunt-subjects-3 (Hancock, released by #4075); split hunt-courses-elumen-5-shells into one row per college (Calbright 30, Coalinga 271, Compton 491, Glendale 1,004, Merced about 618), which the builder folds into a college's outline row when one exists. A null frees.n reads 0; a row with no owner takes its area bot, and one with no recheck date takes 2026-12-09. Added 2026-12-02 by Sky, from COBIx's 6:35 AM PT note on the S763n night run: 12 rows (rule A recall at Hartnell, Citrus, Moreno Valley; Santa Monica's timed-out PDF; Mission's unchecked 2026-27 link; the unlanded branches; the page finder's 75 page-not-found programs plus Hancock's 17 rule-B pages). S764 (COBIx on #4087, 2026-12-02): dropped hunt-programs-rulea-citrus and hunt-programs-rulea-morenovalley (#4084 and the land #4087 clear both: Citrus 160 of 160, Moreno Valley 77 of 77); rewrote hunt-programs-rulea-hartnell to its three 'Info' for 'Information' pages (08871, 31592, 31593), recheck 2026-12-09. Added 2026-12-03 by Sky (S767), from COBIx's 2026-12-02 note on the Citrus / College of the Desert shared control numbers: three skyview rows (confirm the 98 unsampled numbers on live COCI; CCC000572195, a live COCI collision to flag upstream; CCC000546118, a Riverside City / Norco check before any drop rule). COBIx's review of #4108: hunt-skyview-citrus-desert-confirm-98 narrowed to the five numbers neither MIS CB fall 2025 nor the live COCI sample confirms, renamed hunt-skyview-citrus-desert-confirm. S768 (COBIx on #4103, 2026-12-03): added hunt-subjects-remint-evidence-bar, the re-mint evidence hold from the S766 lane's NEXT (4), owner Subjects (Sam rules), recheck 2026-12-09. S765 (COBIx's Mt. SAC WebCMS load note, 2026-12-02): added hunt-courses-mtsac-outline-42543, the one outline whose blank subject COCI does not resolve, recheck 2026-12-09. S765 (COBIx on #4096, 2026-12-02): retired hunt-courses-mtsac-webcms (Pedro delivered the extract on 2026-12-02, #4096); added hunt-courses-mtsac-slo-fetch, which rewords Mt. SAC's outline_reread row to the SLO fetch, and hunt-courses-mid-compare-mtsac (6 AED M-IDs held until the nightly compare). S768n (night run, 2026-12-03): added hunt-courses-rule-w-wrong-accept (area skyview, owner Sky), held rule W's one wrong auto-accept on the decided cards (KINE M1663) after the nightly sync carried Sam's Dec 2 saves, recheck 2026-12-05. S768n (the 12:12Z firing, 2026-12-03; COBIx on #4116 and #4115): moved the night section's waiting hunt rows here, 12 new rows (nine item 1 rows, Foothill's 20 pages that answer 404, the unlanded #4101 and #4102, the unlanded #4106), and rewrote hunt-programs-unlanded-item1-paid-read to the per-college road, recheck 2026-12-04. Not carried: the second census run 47053682171 (it belongs to #4110) and the meta row for this move. S768n (later the same firing): added hunt-programs-i1read-pins-not-tried (12 pins untried and 1 refused at five colleges) and brought hunt-programs-unlanded-item1-paid-read to the second land PR owed. S766 (#4107): added two library rows from the Adult Ed CPL Starting Points student link (the MAP landing page's slow exhibit search; no course parameter on the landing page). S766 (COBIx's credential audit, 2026-12-02): added 8 credentials rows, hunt-credentials-issuer-review, -x1-review, -recs-ghosts, -links-unverified, -cer-dups, -bundles, -issuer-missing and -cdi-issuer; hunt-credentials-ghost-held is held back until the chatbox ghost apply holds any. Subjects not_read follow-up (2026-12-03): added hunt-subjects-reader-miss-bakersfield-art and -marin-elumen, the two reader misses of the job 6 note C3. S765 (COBIx on #4148): added hunt-exhibits-mode-of-learning-per-exhibit, asking the statewide builder to write each exhibit's CPL Mode of Learning from View_ArticulatedMAPExhibits_APIDataset. S772 (noncredit chip PR C, 2026-12-04): added hunt-exhibits-cabrillo-noncredit-no-articulated-course, Cabrillo's five noncredit exhibits with no articulated course in MAP. S772 (COBIx on #4158, 2026-12-04): added hunt-exhibits-noncredit-page-rows-no-coci-program, the four Adult Ed page noncredit rows at colleges with exam credit that join no COCI noncredit program once Approved programs count. S773 (handoff item 1b, 2026-12-04): removed the three gap entries whose rows were retired (hunt-courses-mtsac-webcms, S765, #4096; hunt-courses-elumen-8 and hunt-courses-elumen-5-shells, S763); every gap now names a row, and tests/area_hunt_seeds_totals_test.py checks it. S773n night run, 2026-12-04: rewrote hunt-programs-unlanded-item1-paid-read and hunt-programs-mission-2026-27 (a runner capture started), and added three rows (item 1 pins not tried at six colleges, Orange Coast's older filed records, rule A's recall at San Diego City). Also S773n: removed hunt-courses-unlanded-4101-4102 and hunt-exhibits-unlanded-4106 (#4101 merged 2026-12-04, #4102 and #4106 merged 2026-12-03) and added the CER procedure request of 2026-11-19 that no run has built. S773n night run, the 08:12Z firing of 2026-12-04: rewrote hunt-programs-unlanded-item1-paid-read (11 records at five colleges and Mission's five loaded; Merritt's capture unread; De Anza's and Palomar's reads live and waiting for a land PR), hunt-programs-mission-2026-27 (the runner capture read) and hunt-programs-i1read-pins-not-tried-s773n (the cause: a pinned program with no closed course list is passed over with no account), and added five rows: Long Beach City's 25 pages that answer 404, the two price-step refusals at Norco and College of the Sequoias, Reedley's index run, Antelope Valley 16468 (an A.S. filed from its certificate's page), and College of the Redwoods's five live records held out of the land under rule A's floor. S773n night run, the 11:12Z firing of 2026-12-04: rewrote hunt-programs-unlanded-item1-paid-read (De Anza's and Palomar's records land in claude/s773n-item1-land3; Merritt's capture is read and lists nothing to send; College of the Redwoods and College of the Desert stay out). It also rewrote hunt-programs-unlanded-saddleback: the capture is read and lists one program to send, 38813 Home Health Aide. With #4175 merged, College of the Redwoods's five land too: hunt-programs-rulea-redwoods-held-land became hunt-programs-rulea-heading-forms (the 137 right pages rule A still refuses, by form), and hunt-programs-rulea-san-diego-city left (152 of 152). S773n night run, the 13:12Z firing of 2026-12-04: rewrote hunt-programs-i1read-pins-not-tried-s773n with the measured cause (163 of 167 absent pins are no-closed-list programs; the account is fixed, the read by pin is owed, 146 programs) and folded hunt-programs-i1read-pins-not-tried into it. The same firing, after the second reader of #4179: added hunt-programs-i1read-pins-refused-on-heading (19 pins a filed capture refused on the page's heading), so Santa Ana 04197 and Foothill 40239 and 40240 keep a row. The same firing, on COBIx's finding 2 on #4179: the six pins the folded row named as never tried (Mt. San Antonio 11595, 11596, 24402; Golden West 03911, 11432, 19385) are examples on hunt-programs-i1read-pins-not-tried-s773n; each has no closed course list. S775 (SkyQuokka, 2026-12-04; COBIx on #4196, finding 1): added hunt-signin-magic-link-template, the person step that pastes the Magic Link template text (the 6-digit code and the #signin-confirm link) into the Supabase dashboard, recheck 2026-12-07. S775 (SkyQuokka, 2026-12-05): removed hunt-subjects-reader-miss-bakersfield-art; its read succeeded: the filer takes Bakersfield's \"Art - ART\" index entry (CODE_ONLY_ALLOW in kb/_file_found_subject_titles.py), and kb/status/local_subject_titles.json reads Bakersfield 90 of 90 codes named, none not_in_catalog. The same session removed hunt-subjects-reader-miss-marin-elumen: the reader has read the 2026-27 eLumen catalog since 2026-11-25 (run 45630168042; kb/hand_filed_catalogs/subjects/college_of_marin.json), and Sam's saves title ESLV, ESBS, PEN and VOCH; H ED, a second state-list spelling the catalog prints only as HED, shows the generated Health Education (88), the catalog's own title. S775 checkpoint (COBIx on #4204, blocker 1; note 3 on #4202): added hunt-nc-standalone-institutions-map-zero (recheck 2026-12-19) and hunt-subjects-marin-h-ed-generated (recheck 2026-12-12). S776n night run, the 06:12Z firing of 2026-12-05: rewrote hunt-courses-reedley-index-run (the trial ran, 12 of 12 parsed; the full read is next) and added two courses rows: Santiago Canyon's outlines are not on sac.curriqunet.com (the index names 251 of 1,079 wanted codes), and the Riverside district's three colleges still show a gap after two complete reads, cause not recorded. S776n night run, the 10:12Z firing of 2026-12-05: rewrote hunt-courses-rccd-gap-after-two-complete-reads (the cause is recorded: programs list sister colleges' courses and the loader filed each outline only where it is offered; #4218) and added hunt-courses-rccd-renamed-subject-codes (about 137 courses left: renamed subject codes and codes the index lacks; recheck 2026-12-08). S776n night run, the 12:12Z firing of 2026-12-05: rewrote hunt-courses-rccd-gap-after-two-complete-reads (the sister-college load is live, #4221: 1,563 rows inserted, 1,556 flagged; it stays until the live count shows the gap near 137). S776, COR wave 1 (#4225, 2026-12-05): added six courses rows for the wave's remainder (Long Beach City's 26 remainder courses; not in the public outline index at Cerro Coso 20, College of the Desert 172, Evergreen Valley 14, Lassen 31 and Mt. San Jacinto 41) and rewrote hunt-courses-foothill-404-pages (20 of its 31 remainder outlines answer 404; recheck 2026-12-06). Then (COBIx on #4225, note 3) split Long Beach City's row: hunt-courses-lbcc-cor-w1-remainder keeps the 18 pages that answer 404, and hunt-courses-lbcc-cor-w1-empty-pages holds the 8 that answer 200 with no SLOs or objectives. S776, Exhibits production note 2 (#4228, 2026-12-05): added hunt-exhibits-subject-held-dec4-filing (exhibit title subject held from the Dec 4 filing): the six titles the filing gives two Common SUBJ codes, and the titles where a 60+ or 90+ guess meets a person's saved subject (counted at the preview), held from the load. S776n night run, the 13:12Z firing of 2026-12-05: added hunt-courses-cor-wave-w1-not-landed on #4224, which never merged; #4223 landed and loaded (run 47534698743) and #4226 fixed both causes, so the row is not on main and #4224 is closed with a pointer (COBIx's note 1 on #4224). S776n night run, the 06:12Z firing of 2026-12-06: rewrote hunt-courses-reedley-index-run (the full read is running, run 47617130972, #4238), hunt-courses-santiago-canyon-outline-host (in #4239 itself: the eLumen guest trial 47617658150 read 12 of 12 with SLOs; recheck 2026-12-07) and hunt-courses-rccd-gap-after-two-complete-reads (the census's live counts took an upstream HTTP 500 on 2026-12-05T23:27Z; the census rerun 47618060291 shows 137 courses left, as expected; the row stays for the load's conflict-test follow-up, owner Sky, recheck 2026-12-13). The same firing, after the load: rewrote hunt-courses-reedley-index-run again (the full read is loaded, 1,444 rows, #4238; the row stays for the 26 codes the index does not name, recheck 2026-12-13). S776n night run, the 08:12Z firing of 2026-12-06: rewrote hunt-courses-mid-compare-mtsac (the objectives are live, run 47627038398, #4243; the next nightly compare reads them, recheck 2026-12-07) and hunt-courses-mtsac-slo-fetch (objectives loaded; the SLO fetch is not started, recheck 2026-12-09 unchanged). The same firing added hunt-programs-job4-item2-filed-not-live (the committed record files exceed the live rows by 189 at 50 colleges, a floor by counts; the add-only load Sam approved on 2026-12-02 is not built; owner the CPL queue, recheck 2026-12-07). It also added one sentence to hunt-courses-mid-compare-mtsac: compare run 47627262831 followed the load at 08:19Z; whether it read the six M-IDs is the recheck's. S776n night run, the 09:12Z firing of 2026-12-06: rewrote hunt-programs-job4-item2-filed-not-live (49 filed records loaded at four colleges by the workflow's own add-only load, 19,267 to 19,316 live; 36 listed at College of the Desert and Los Angeles Valley and about 81 at 43 colleges remain), added hunt-programs-filed-not-live-places-none (23 records the loader's places-none rule leaves out; owner Sky, recheck 2026-12-10), and rewrote hunt-programs-santa-monica-pdf (free capture 47632336668 started) and hunt-programs-unlanded-saddleback (free capture 47632338349 started), both recheck 2026-12-07. S776n night run, the 10:12Z firing of 2026-12-06: rewrote hunt-programs-job4-item2-filed-not-live (every college is listed by control number; 23 Active records loaded at 14 colleges, 19,316 to 19,339 live; 12 Active held, 18 non-Active listed, Los Angeles Valley and College of the Desert as before; next an only-these-keys option on step=load; recheck 2026-12-08) and hunt-programs-filed-not-live-places-none (23 to 45), and added hunt-programs-filed-not-live-error-records (7 files that are not records; owner Sky, recheck 2026-12-10). Removed hunt-programs-santa-monica-pdf: free capture 47632336668 read the catalog PDF whole from a runner (472 pages, HTTP 200), the priced read 47633705206 ($0.14) reread the two programs it listed, and keep-better kept both filed records (19605 by the extraction's guard, 21026 restored: the reread covers 59% of its list against 100%), so nothing lands from claude/s776n-capture-santamonica. Removed hunt-courses-mid-compare-mtsac: compare run 47627262831 read the Mt. San Antonio objective rows (kb/status/mid_readiness.json reads outcomes_current true, 0 stale M-IDs, and the six AED M-IDs read ready). S776n, the 11:12Z firing of 2026-12-06: added hunt-programs-load-dispatch-refused-s776n (the session's permission check refused a step=load dispatch; nine loads, 17 Active records, with the command; owner the CPL queue, recheck 2026-12-07). Removed hunt-programs-unlanded-imperial-valley: its branch holds one capture preview of 2026-12-02 that lists nothing to extract, and 45036 (the Cal-GETC certificate rule B refuses) is collected in the census as a general education pattern certificate, bar 70. Rewrote hunt-programs-unlanded-census-wave (seven capture-only colleges named with their runs and 88 listed rereads; the route is sources_from and only=; owner the CPL queue, recheck 2026-12-07), hunt-programs-unlanded-saddleback (38813 read and merged in #4250, its load waits), hunt-programs-filed-not-live-error-records (7 to 4: Monterey Peninsula's three read by run 47643034868, #4252) and hunt-programs-job4-item2-filed-not-live (the only= option is #4249). Added hunt-programs-program-course-file-refresh (the census's free lever under 1,290 no-course-list programs has not run since 2026-07-16; owner Sky, recheck 2026-12-10). Added hunt-programs-reconcile-note-cites-wrong-words (COBIx on #4252, note 2; owner Sky, recheck 2026-12-10). The load row counts 16 records, not 17: Monterey Peninsula 40936 stays held (COBIx on #4252, note 4). S776n, the 12:12Z firing of 2026-12-06: eight of the nine only= loads ran (13 records live, 19,339 to 19,352), so hunt-programs-load-dispatch-refused-s776n now names Monterey Peninsula's load alone and hunt-programs-unlanded-saddleback is removed (38813 is live by load 47648231480; the 13 programs the lookup matched to no page stay on the lookup's rows). Rewrote hunt-programs-job4-item2-filed-not-live (class (a) is live), hunt-programs-unlanded-census-wave (Golden West read, kept-better in #4254 and live by reread 47651147562; six colleges and the working route remain) and hunt-programs-e (San Jose City 22225 left). Added hunt-programs-mpc-36656-chemistry-two-pages (the recall test's third open-setting pair, #4252) and hunt-programs-goldenwest-19380-live-run-differs (held by keep-better), both owner Sky, recheck 2026-12-10. Later in the same firing: removed hunt-programs-load-dispatch-refused-s776n; the ninth load ran after #4252 merged (Monterey Peninsula 47653021079, 3 inserted; 19,352 to 19,355 by the live read of 13:09Z), so all 16 are live. S776, 2026-12-06 (Sam's ruling of 5:14 AM PT, relayed by COBIx: item 3d's \"Active\" means still offered): rewrote hunt-programs-job4-item2-filed-not-live; the Active-only filter is dropped, the 18 non-Active records of its class (c) are live (19,355 to 19,373), and its frees and leaves_when name the three statuses. S776, 2026-12-06 (COBIx, Exhibits delta note 2): hunt-exhibits-subject-held-dec4-filing gains a third kind, the 4 titles the Dec 4 filing names that the Catalog does not hold yet (Adult Nursing, Adult Nursing Laboratory, Agricultural Practices for Food Safety, Environment Effects on Food Borne Pathogens); frees 16 to 20 groups. No new row. S776, 2026-12-06 (COBIx on #4259): the reason reads \"Three kinds:\" and names the 4 titles as three Exhibits 60+ rows and one Sam row (G1052). S776, 2026-12-06 (COBIx's blocker 1 on #4264): hunt-subjects-trvl-tour-remint records the held TRVL to TOUR swap of the Subjects bot's audit, 12 M-IDs waiting on a re-mint; it reverses S749's TRVL ruling on Sam's newer approval. S776, 2026-12-06 (COBIx's blocker 1 on #4278): hunt-commons-refresh-worker-deploy records the Worker redeploy the Commons Refresh button waits on (owner COBIx, recheck 2026-12-08); it exits when GET /trigger/status answers 403 instead of 405. S776, 2026-12-07: hunt-commons-refresh-worker-deploy closed, its exit met: COBIx redeployed the cpl-proxy Worker at 4:31 PM PT Dec 6, 2026 from main 9aa83157012045b89fd7bb05fcbc827cf78c20cd (Cloudflare version c2998faf), and GET /trigger/status?workflow=commons-data-main.yml with the cpl-initiative.github.io Origin answers 403 reviewer-only (was 405). S776n, the 06:12Z firing of 2026-12-07: hunt-programs-job4-item2-filed-not-live (Los Angeles Valley's 8 live; 28 left that a load would post), hunt-programs-unlanded-census-wave (Clovis read, #4283; five colleges remain) and hunt-courses-santiago-canyon-outline-host (the full guest read is running, 47765423972) rewritten; hunt-programs-clovis-33467-transfer-section added (owner Sky, recheck 2026-12-14). Same firing: hunt-programs-keep-better-tie-drops-later-work added (owner Sky, recheck 2026-12-10): a tied reread replaces a filed record that carries a pin, a named gap or a plan's work; Clovis's six were restored by hand (#4283). S776n, the 08:12Z firing of 2026-12-07: hunt-courses-santiago-canyon-outline-host rewritten as the read's remainder (the full guest read is loaded, 2,883 rows, #4287; 1 unread course the walk does not name and PBLC 115 with no SLOs remain; recheck 2026-12-14). Same firing: hunt-programs-unlanded-census-wave updated (Clovis's 10 rereads are live, reread 47791821625; five colleges, 41 programs remain; recheck 2026-12-08 unchanged). S776n, the 10:12Z firing of 2026-12-07: the Mt. San Jacinto, Cerro Coso and Lassen wave 1 not-in-index rows rewritten from a live read against each college's wave 1 file (Mt. San Jacinto: 292 left after #4290, 201 with an outline that prints no SLOs, 91 not in the read; recheck 2026-12-10). Three rows added: hunt-courses-wave-reader-files-crosslisted-outline-under-partner (owner COBIx, recheck 2026-12-09; #4290 loaded the 25), hunt-courses-gap-counts-outlines-printing-no-slos (owner Sky, recheck 2026-12-12) and hunt-courses-active-programs-name-renumbered-codes (owner Sky, recheck 2026-12-12). S777, 2026-12-07, COBIx's blocker on #4300: two rows added, hunt-subjects-wexp-crim-m10hy-after-a2 (owner Subjects, recheck 2026-12-09, a placeholder that moves with the A2 delete's apply) and hunt-subjects-wexp-a3-mint (owner Sky, recheck 2026-12-14; route (a), CRS course moves then a pile-mint run). S777, 2026-12-07, COBIx's blocker on #4298: one row added, hunt-subjects-hancock-weex-noncredit (owner Subjects, recheck 2026-12-14): Hancock WEEX, held from Sam's WEXP cleanup section C, waits on a noncredit category decision. S779, 2026-12-07, COBIx's blocker on #4314: hunt-subjects-wexp-a1-remint-apply added (owner Sky, recheck 2026-12-09; leaves when the A1 apply, its receipt and the ALIAS_MAPS entry land in one cron window). S778 (#4307, per COBIx's review of 2026-12-07): added hunt-courses-citrus-objectives-load, hunt-courses-gavilan-pdf-outlines-skipped and hunt-courses-citrus-common-number-404s. S779 (COBIx on #4323, note 3): hunt-courses-gavilan-pdf-outlines-skipped names PHIL 23, the 13th skip of load 47919429196. S778, 2026-12-07: one row added, hunt-programs-job4-item4-shared-pages (owner Sky (Programs), recheck 2026-12-12), the hunt row Sam's Programs item 4 ruling (the shared-page programs, \"keep\" 7:23 AM PT Dec 2) waits on; frees 249, the Active page_claimed programs with no record file in the committed captures (handoff 764 counted 178). S781, 2026-12-08: retired hunt-subjects-wexp-a1-remint-apply (A1 applied in #4320; the inactive-cards file, ids through the 12-07 alias map, lists none of the nine under old or new ids); added hunt-exhibits-g1346-subject-skip (owner Sky (Exhibits), recheck 2026-12-10). S781 checkpoint: hunt-subjects-wexp-crim-m10hy-after-a2's recheck note records the A2 apply (run 48009079867); recheck 2026-12-09 holds. S782n night, 2026-12-08 (the 13:12Z firing): twelve rows added, the hunt rows the night's three firings kept in handoff 782 while #4357 held this file (owners Sky, Sky (Programs), Sky (Courses), Sam and the CPL queue; rechecks 2026-12-09 to 2026-12-12), and hunt-programs-unlanded-census-wave's reason records the Dec 8 reads. S783, 2026-12-08 (COBIx's note 2 on #4389): rewrote hunt-courses-citrus-common-number-404s from 51 to 22 courses; the 29 C-spelling codes are read at the catalog's own addresses and loaded (run 48123222618), and each of the 22 left carries its reason; recheck 2026-12-15. S785, 2026-12-09: retired hunt-exhibits-nosig-issuer-united-association-ua-local-342 and hunt-exhibits-nosig-issuer-international-association-of-bridge-structural-ornamental-an at their Dec 9 recheck; the subject-fill worklist (live read 2026-12-08T19:51Z, run 48146283394) reads no_subject 0, and a live kb_curation read finds a subj_override on every UA Local 342 title (SMTL or PLMB) and every Ironworker title (CNST, WELD, INDT or WEXP), saved Dec 5 to 7. S785: hunt-subjects-wexp-a3-mint gains a recheck_note: A3 waits on its 50-course list being committed. S785n (the 06:12Z firing of 2026-12-09): added three courses rows, hunt-courses-ccsf-248-no-slo-split (COBIx's ask on #4365, the 248 split by cause from a live read), hunt-courses-ccsf-two-new-outlines-unlanded (BIO 32L and SC 11L from the closed #4365) and hunt-courses-reread-repeats-loaded-read (the queue's reread repeats a loaded read; Diablo Valley's reread not started). S785n close: five programs rows (Fullerton's load owed after #4363, Mt. San Jacinto's 30 rereads owed after #4427, four North Orange Continuing Education records that lose their page, the page-finder lane open at close with #4424 and #4425, and the 151 rechecks due Dec 9 that the firing did not run). S786n (the 09:12Z firing of 2026-12-09; COBIx's blockers on #4424 and #4425): four programs rows added, hunt-programs-los-medanos-six-pins-not-read (six pinned pages not read and the 45774 paid read, owner the CPL queue, recheck 2026-12-10), hunt-programs-imperial-valley-38186-page-claimed (the filed record whose page the capture now reads as claimed, owner the CPL queue, recheck 2026-12-10), and the two the S785n finder worker reported on #3358, hunt-programs-diablo-valley-pinned-pages-not-listed and hunt-programs-diablo-valley-12143-pin-address-form (owner Sky (Programs), recheck 2026-12-16). S786n (the 09:12Z firing of 2026-12-09), the Dec 9 rechecks: retired 57 exhibit no-signal rows; the subject-fill worklist (live read 2026-12-08T19:51Z) reads no_subject 0 and a live kb_curation read at 2026-12-09T09:24Z finds a subj_override on every title each row names (272 of the 303 titles on the 79 rows; cohorts exhibit-common-subjects-s776@bot 226, exhibit-subject-dec7-s777@bot 29, exhibit-subject-s638@bot 12, exhibit-subject-corrections-s776@bot 5). The other 22 no-signal rows stay with a recheck_note and recheck 2026-12-12: 31 of their titles matched no subj_override as the row spells them. Retired hunt-programs-fullerton-eight-load-owed (load 48268950877 inserted the eight, live SELECT 09:21:32Z, 321 to 329; receipt in #4431) and hunt-programs-mt-san-jacinto-30-rereads-owed (reread 48268955034 replaced 30, same SELECT; receipt in #4431)."
 }
