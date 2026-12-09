@@ -2,14 +2,14 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 334,
+  "rows": 332,
   "frees": 46994,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 4,
    "courses": 46994,
-   "credentials": 1107,
+   "credentials": 1061,
    "other": 4454,
    "programs": 2155
   },
@@ -135,8 +135,8 @@
     "frees": 29
    },
    "exhibit_no_signal": {
-    "rows": 81,
-    "frees": 349
+    "rows": 79,
+    "frees": 303
    },
    "source_field": {
     "rows": 1,
@@ -3227,7 +3227,8 @@
     "Write the 50 CRS course moves as an INSERT-only migration with its receipt and rollback, read the list's course numbers from the state list",
     "After it applies: a pile-mint dry run, then its apply under the playbook"
    ],
-   "from": "S777, COBIx's blocker on #4300 (head 898a84aa)"
+   "from": "S777, COBIx's blocker on #4300 (head 898a84aa)",
+   "recheck_note": "S785, 2026-12-09: A2 is complete and the daily build dropped WEXP M10HY from the inactive cards, so A3 is next. Its 50-course list (wexp_cleanup.csv, A3_no_today_mid rows) is not in this repo, GitHub or cpl_memory. A rebuild from the state list (no M-ID, coop status C or a work-experience title) does not match the ruling's counts (El Camino 26 against 24, Grossmont 42 against 2), so no course move is written from it. Waits on the list being committed under kb/reference/ by the Subjects bot, the one owner of that step (it holds the list); Sky then writes the course moves."
   },
   {
    "area": "programs",
@@ -3809,38 +3810,6 @@
    ]
   },
   {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-international-association-of-bridge-structural-ornamental-an",
-   "kind": "exhibit_no_signal",
-   "college": "Statewide",
-   "source": "International Association of Bridge, Structural, Ornamental and Reinforcing Iron Workers",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). No MAP exhibit is on file, so the hunt is the issuer's public credential or program page.",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "Iron Workers Apprenticeship — Work Experience",
-    "Ironworker Apprenticeship — Reinforcing, Period 1 (MAPICA-RA4P-1-001)",
-    "Ironworker Apprenticeship — Reinforcing, Period 2 (MAPICA-RA4P1-1-001)"
-   ],
-   "frees": {
-    "n": 26,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-issuer-international-association-of-bridge-structural-ornamental-an",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 2,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "note": "credentials: Iron Workers Apprenticeship — Work Experience; Ironworker Apprenticeship — Reinforcing, Period 1; Ironworker Apprenticeship — Reinforcing, Period 2; Ironworker Apprenticeship — Reinforcing, Period 3; Ironworker Apprenticeship — Reinforcing, Period 4; Ironworker Apprenticeship — Reinforcing, Period 5; Ironworker Apprenticeship — Reinforcing, Period 6; Ironworker Apprenticeship — Reinforcing, Period 7; Ironworker Apprenticeship — Reinforcing, Period 8; Ironworker Apprenticeship — Structural, Period 1; Ironworker Apprenticeship — Structural, Period 2; Ironworker Apprenticeship — Structural, Period 3; Ironworker Apprenticeship — Structural, Period 4; Ironworker Apprenticeship — Structural, Period 5; Ironworker Apprenticeship — Structural, Period 6; Ironworker Apprenticeship — Structural, Period 7; Ironworker Apprenticeship — Structural, Period 8; Ironworker Apprenticeship — Welding 1; Ironworker Architectural 2; Ironworker Architectural 3; Ironworker Structural Precast Concrete; Ironworker Structural Steel 1; Ironworker Structural Steel 2; Ironworker Structural, Architectural and Ornamental 1; Ironworker Welding 3; Metal Building Erection 1 / Foreman Training"
-  },
-  {
    "kind": "outline_read_fault",
    "college": "Coastline Community College",
    "source": "Course outlines, read run 43984094171",
@@ -4039,38 +4008,6 @@
     "No source"
    ],
    "key": "outline_reread|Merritt College"
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-nosig-issuer-united-association-ua-local-342",
-   "kind": "exhibit_no_signal",
-   "college": "Statewide",
-   "source": "United Association (UA) Local 342",
-   "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). No MAP exhibit is on file, so the hunt is the issuer's public credential or program page.",
-   "found_on": "2026-12-01",
-   "recheck_on": "2026-12-09",
-   "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
-   "examples": [
-    "UA Local 342 Plumbers and Pipefitters Apprenticeship Work Experience",
-    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 100",
-    "UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 101"
-   ],
-   "frees": {
-    "n": 20,
-    "what": "credentials"
-   },
-   "actions": [
-    "Hunt the source named in this row (issuer page or the college's credited course)",
-    "Do not contact colleges",
-    "A title-word suggestion is never a decision (ASE MIL7)",
-    "Recheck the worklist on 2026-12-09; if still no signal, keep the row and record 'outcome not recorded'"
-   ],
-   "key": "exhibit_no_signal|hunt-exhibits-nosig-issuer-united-association-ua-local-342",
-   "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
-   "pillar": "Collect",
-   "rank": 4,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "note": "credentials: UA Local 342 Plumbers and Pipefitters Apprenticeship Work Experience; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 100; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 101; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 110; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 111; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 120; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 121; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 130; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 131; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 140; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 141; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 100; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 101; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 110; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 111; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 120; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 121; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 130; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 131; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 140"
   },
   {
    "area": "exhibits",
