@@ -137,6 +137,14 @@ jobs:
             python3 kb/_mid_readiness.py >/dev/null || { echo "::error::kb/_mid_readiness.py failed"; exit 1; }
             git add kb/status/mid_readiness.json
           fi
+      # Ready to remint as mapped (#4414) reads the members file and the committed reads too, so the same rule holds.
+      - name: Rebuild the mapped remint readiness when it is behind this tree
+        run: |
+          set -euo pipefail
+          if ! python3 kb/_mid_mapped_readiness.py --check >/dev/null 2>&1; then
+            python3 kb/_mid_mapped_readiness.py >/dev/null || { echo "::error::kb/_mid_mapped_readiness.py failed"; exit 1; }
+            git add kb/status/mapped_remint_readiness.json
+          fi
 
       - name: Rebuild the Commons data from this tree and commit it when it changed
         env:
