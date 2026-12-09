@@ -59,7 +59,9 @@ PILES = {"Orange Coast College": M.OCC, "Fullerton College": M.FULLERTON}
 # on file now, which finds the same on 43100's page.
 CAPTURE_SINCE = {"43100": ("45858495107", "47280171486"),
                  # S763 night: Fullerton's lookup capture and paid read (46828853894) replaced the capture on file.
-                 "18749": ("46010143379", "46828853894"), "36863": ("46010143379", "46828853894")}
+                 # S782n: the read of eight new programs (48048832137, only= the eight) filed its capture in turn; the
+                 # sources.json entries of 18749 and 36863 are byte for byte the ones 46828853894 filed.
+                 "18749": ("46010143379", "48048832137"), "36863": ("46010143379", "48048832137")}
 checks, failures = [0], []
 
 

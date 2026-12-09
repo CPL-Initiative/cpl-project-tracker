@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 332,
  "with_closed_list": 326,
- "started": "2026-12-02T06:22:37Z",
+ "started": "2026-12-08T11:26:50Z",
  "scope": "/fullerton-college/",
  "sitemap": {
   "url": "https://catalog.nocccd.edu/sitemap.xml",
@@ -217,7 +217,7 @@
   }
  },
  "loads": 436,
- "seconds": 2074.7,
+ "seconds": 2085.6,
  "found": 330,
  "by_method": {
   "catalog_lookup": 6,
@@ -302,83 +302,10 @@
  },
  "would_extract": {
   "against": "kb/program_requirements_college/fullerton",
-  "kept": 316,
+  "kept": 322,
   "kept_moved": 0,
-  "programs": 6,
+  "programs": 8,
   "list": [
-   {
-    "control_number": "03821",
-    "title": "Microbiology",
-    "award": "A.S. Degree",
-    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/microbiology/microbiology-associate-science-degree/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "03829",
-    "title": "Journalism",
-    "award": "A.A. Degree",
-    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/journalism/journalism-associate-arts-degree/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "08397",
-    "title": "Radio Production",
-    "award": "A.A. Degree",
-    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/cinema-radio-tv/radio-production-associate-arts-degree/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "21258",
-    "title": "International Business Skills",
-    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/business/international-business-skills-certificate/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "40648",
-    "title": "Automotive Maintenance",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/automotive-technology/automotive-maintenance-certificate/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "40655",
-    "title": "Automotive Manual Drive Train",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/automotive-technology/automotive-manual-drive-train-certificate/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   }
-  ],
-  "held_worse_window": [],
-  "held_no_gain": [],
-  "held_opens_on_list": [],
-  "only": [
-   "03821",
-   "03829",
-   "08397",
-   "21258",
-   "40648",
-   "40655"
-  ],
-  "not_named": [
    {
     "control_number": "41372",
     "title": "Autonomous Systems Technician",
@@ -460,6 +387,20 @@
     "was_method": "not_found"
    }
   ],
+  "held_worse_window": [],
+  "held_no_gain": [],
+  "held_opens_on_list": [],
+  "only": [
+   "41372",
+   "42402",
+   "44110",
+   "46098",
+   "46115",
+   "46119",
+   "46122",
+   "46124"
+  ],
+  "not_named": [],
   "refused_passing": [],
   "forced_unbound": []
  },
@@ -1785,10 +1726,5 @@
    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/theatre-arts-drama/musical-theatre-level-2-certificate/"
   }
  },
- "staged_from": {
-  "run": "46824012790",
-  "proof": "text sha256 of 330 programs",
-  "pages_loaded": 0
- },
- "run": "46828853894"
+ "run": "48048832137"
 }
