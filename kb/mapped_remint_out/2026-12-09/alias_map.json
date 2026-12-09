@@ -1,5 +1,5 @@
 {
-  "_status": "Mapped remint (S786, #4419) id-level moves (receipt) - DRY RUN, not applied. Each split id maps to itself (the kept part); its parts ride in `splits`.",
+  "_status": "Mapped remint (S786, #4419) id-level moves (receipt) - APPLIED. Each split id maps to itself (the kept part); its parts ride in `splits`.",
   "_at": "2026-12-09",
   "_scope": [
     "mapped-remint-4419"
@@ -88,5 +88,12 @@
         }
       ]
     }
-  }
+  },
+  "_applied_at": "2026-12-09",
+  "_counts": {
+    "records_added": 4,
+    "members_moved": 31,
+    "articulations_moved": 2
+  },
+  "_reviewed": "COBIx, No blockers on 123927db (#4443, comment 7553463832)"
 }

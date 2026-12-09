@@ -1,5 +1,5 @@
 {
-  "_status": "Mapped remint (S786, #4419) member-level split manifest - DRY RUN, not applied",
+  "_status": "Mapped remint (S786, #4419) member-level split manifest - APPLIED",
   "_at": "2026-12-09",
   "_rules": {
     "DENT M1105": "TOP code's first four digits: 1230 or 1201 is nursing/LVN, 1240 is dental hygiene, anything else is other (#4419 section 3)",
@@ -860,5 +860,6 @@
         "approvals": []
       }
     ]
-  }
+  },
+  "_applied_at": "2026-12-09"
 }

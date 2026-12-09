@@ -15905,7 +15905,7 @@
       "title": "Pharmacology",
       "discipline": "Dental Technology",
       "confidence": 0.72,
-      "subject_spread": 20,
+      "subject_spread": 16,
       "over_merged": true,
       "is_singleton": false,
       "credit_status": "Credit",
@@ -15918,16 +15918,12 @@
         "Cerritos College",
         "Chabot College",
         "City College of San Francisco",
-        "College of Marin",
         "Cypress College",
         "Fresno City College",
-        "Glendale Community College",
-        "Imperial Valley College",
         "Lassen College",
         "Long Beach City College",
         "Los Angeles Harbor College",
         "Los Angeles Mission College",
-        "Los Angeles Pierce College",
         "Los Angeles Southwest College",
         "Los Angeles Valley College",
         "Madera College",
@@ -15938,16 +15934,15 @@
         "Pasadena City College",
         "Rio Hondo College",
         "Sacramento City College",
-        "San Bernardino Valley College",
-        "Santa Rosa Junior College",
         "Shasta College",
         "Taft College",
         "Victor Valley College",
         "West Los Angeles College",
         "Yuba College"
       ],
-      "colleges_offering_count": 32,
-      "_identities_rekeyed_from": "DH M1039"
+      "colleges_offering_count": 26,
+      "_identities_rekeyed_from": "DH M1039",
+      "_identities_rebuilt_at": "2026-12-09T14:08:43Z"
     },
     "DRAF M1001": {
       "identity_system": "M-ID",
@@ -35900,7 +35895,7 @@
     "FDNT M10EZ": {
       "identity_system": "M-ID",
       "title": "Nutrition for Culinary Professionals",
-      "discipline": "Dietetics/Nutritional Science",
+      "discipline": "Nutritional Science/Dietetics",
       "confidence": null,
       "subject_spread": 1,
       "over_merged": false,
@@ -35914,12 +35909,12 @@
       ],
       "colleges_offering_count": 1,
       "_identities_rekeyed_from": "FN M10AH",
-      "_identities_rebuilt_at": "2026-11-14T12:23:27Z"
+      "_identities_rebuilt_at": "2026-12-09T14:08:43Z"
     },
     "FDNT M10DG": {
       "identity_system": "M-ID",
       "title": "Sustainable Meals",
-      "discipline": "Dietetics/Nutritional Science",
+      "discipline": "Nutritional Science/Dietetics",
       "confidence": null,
       "subject_spread": 1,
       "over_merged": false,
@@ -35933,7 +35928,7 @@
       ],
       "colleges_offering_count": 1,
       "_identities_rekeyed_from": "FN M10AL",
-      "_identities_rebuilt_at": "2026-11-14T12:23:27Z"
+      "_identities_rebuilt_at": "2026-12-09T14:08:43Z"
     },
     "OCTA M1002": {
       "identity_system": "M-ID",
@@ -39707,7 +39702,7 @@
     "TRVL M10AB": {
       "identity_system": "M-ID",
       "title": "Airline Computer Training",
-      "discipline": null,
+      "discipline": "Travel Services",
       "confidence": null,
       "subject_spread": 1,
       "over_merged": false,
@@ -39720,12 +39715,12 @@
         "Saddleback College"
       ],
       "colleges_offering_count": 1,
-      "_identities_rebuilt_at": "2026-11-14T12:23:27Z"
+      "_identities_rebuilt_at": "2026-12-09T14:08:43Z"
     },
     "TRVL M10AC": {
       "identity_system": "M-ID",
       "title": "Introduction to the Exciting World of Travel & Tourism",
-      "discipline": null,
+      "discipline": "Travel Services",
       "confidence": null,
       "subject_spread": 1,
       "over_merged": false,
@@ -39738,7 +39733,7 @@
         "Saddleback College"
       ],
       "colleges_offering_count": 1,
-      "_identities_rebuilt_at": "2026-11-14T12:23:27Z"
+      "_identities_rebuilt_at": "2026-12-09T14:08:43Z"
     },
     "TRNS M1001": {
       "identity_system": "M-ID",
@@ -52362,7 +52357,7 @@
     "FDNT M10GD": {
       "identity_system": "M-ID",
       "title": "Foods for Healthy Lifestyles",
-      "discipline": "Dietetics/Nutritional Science",
+      "discipline": "Nutritional Science/Dietetics",
       "confidence": null,
       "subject_spread": 1,
       "over_merged": false,
@@ -52375,12 +52370,12 @@
         "San Diego Mesa College"
       ],
       "colleges_offering_count": 1,
-      "_identities_rebuilt_at": "2026-11-14T12:23:27Z"
+      "_identities_rebuilt_at": "2026-12-09T14:08:43Z"
     },
     "FDNT M10DA": {
       "identity_system": "M-ID",
       "title": "Rotations in Supervised Practice, Level A",
-      "discipline": "Dietetics/Nutritional Science",
+      "discipline": "Nutritional Science/Dietetics",
       "confidence": null,
       "subject_spread": 1,
       "over_merged": false,
@@ -52393,7 +52388,7 @@
         "Merritt College"
       ],
       "colleges_offering_count": 1,
-      "_identities_rebuilt_at": "2026-11-14T12:23:27Z"
+      "_identities_rebuilt_at": "2026-12-09T14:08:43Z"
     },
     "OSHA M10BC": {
       "identity_system": "M-ID",
@@ -54469,6 +54464,29 @@
       ],
       "colleges_offering_count": 2,
       "_identities_rebuilt_at": "2026-11-14T12:23:27Z"
+    },
+    "NRSR M1298": {
+      "identity_system": "M-ID",
+      "title": "Pharmacology",
+      "discipline": "Nursing",
+      "confidence": 0.72,
+      "subject_spread": 6,
+      "over_merged": false,
+      "is_singleton": false,
+      "credit_status": "Credit",
+      "credit_status_mixed": false,
+      "top_code_mixed": true,
+      "noncredit_category_mixed": false,
+      "colleges_offering": [
+        "City College of San Francisco",
+        "College of Marin",
+        "Imperial Valley College",
+        "Lassen College",
+        "Los Angeles Pierce College",
+        "Madera College"
+      ],
+      "colleges_offering_count": 6,
+      "_identities_rebuilt_at": "2026-12-09T14:08:43Z"
     }
   },
   "articulations": [
@@ -137613,7 +137631,7 @@
       "_remint_from": "M-ID DFT 112"
     },
     {
-      "course_id": "DENT M1105",
+      "course_id": "NRSR M1298",
       "identity_system": "M-ID",
       "over_merged": true,
       "identity_confidence": 0.72,
@@ -137675,7 +137693,7 @@
       "_remint_from": "M-ID DH 176"
     },
     {
-      "course_id": "DENT M1105",
+      "course_id": "NRSR M1298",
       "identity_system": "M-ID",
       "over_merged": true,
       "identity_confidence": 0.72,
@@ -245242,6 +245260,14 @@
       "refresh": 0,
       "orphans_dropped": 625,
       "ruling": "Sam, in session S652, 2026-11-14: '1. apply 2 drop', then 'drop' (Open Asks Sheet 196 card 4, question 2; the sheet's picker showed him no options, so he answered in session)"
+    },
+    {
+      "at": "2026-12-09T14:08:43Z",
+      "plan": "kb/identities_rebuild_out/2026-12-09/plan.json",
+      "fill": 1,
+      "refresh": 7,
+      "orphans_dropped": 0
     }
-  ]
+  ],
+  "_mapped_remint_split_applied_at": "2026-12-09 (S786, mapped-remint-4419)"
 }

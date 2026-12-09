@@ -76,9 +76,10 @@ else:
     check("(2) APPLIED: the receipt says so and counts 9 ids", "APPLIED" in receipt["_status"]
           and receipt["_counts"]["courses"] + receipt["_counts"]["singletons"] == 9, receipt.get("_counts"))
     wexp = [p for p in ac.ALIAS_MAPS if "wexp_remint_out" in p]
-    check("(2) APPLIED: ALIAS_MAPS names it once, first of the WEXP maps, with only A2's after it",
+    check("(2) APPLIED: ALIAS_MAPS names it once, first of the WEXP maps, with only A2's after it among the WEXP maps",
           wexp.count(RECEIPT) == 1 and wexp[0] == RECEIPT
-          and ac.ALIAS_MAPS[ac.ALIAS_MAPS.index(RECEIPT) + 1:] in ([], ["kb/wexp_remint_out/2026-12-08/alias_map.json"]))
+          and [p for p in ac.ALIAS_MAPS[ac.ALIAS_MAPS.index(RECEIPT) + 1:] if "wexp_remint_out" in p]
+          in ([], ["kb/wexp_remint_out/2026-12-08/alias_map.json"]))
     # Resolve from the era just before this map (ac.pending_maps): three old ids (BUSI M1091, BUSI M10QJ, FIRE M1320)
     # are also OLD keys of the 2026-06-12 subj4 fold, a simultaneous permutation that handed their strings to other
     # courses, so a from-era-0 resolve is the telescoping defect the era guard exists to stop.
