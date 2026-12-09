@@ -140,6 +140,13 @@ fi
 # An error is a single JSON object ({"error":...}); a real answer is an SSE stream.
 case "$(printf '%s' "$raw" | head -c 1)" in
   "{")
+    # The durable daily quota (#4439) answers 429 with code "daily_global" (the statewide cap is spent) or "daily_ip"
+    # (this runner's address is). The function is up and answering; this probe and the smoke test are public callers
+    # and count toward the cap, so a spent cap must not also raise an outage.
+    if printf '%s' "$raw" | grep -Eq '"code"[[:space:]]*:[[:space:]]*"daily_(global|ip)"'; then
+      emit up "Sierra is up and capped: the daily quota is spent until the next UTC day. Raw: $(printf '%s' "$raw" | head -c 200)"
+      exit 0
+    fi
     # Name the billing case explicitly — it is the one that has actually happened,
     # and it is the one whose remedy (top up the Anthropic account) is a person's
     # job rather than an engineering fix.

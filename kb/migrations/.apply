@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-08_library_replace_version.sql
-name=s782_library_replace_version
+file=kb/migrations/2026-12-09_sierra_chat_quota_and_privacy.sql
+name=s786_sierra_chat_quota_and_privacy

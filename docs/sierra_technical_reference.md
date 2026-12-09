@@ -90,7 +90,7 @@ Student Portal).
                           │  route: general | college | topic | college_topic
                           │  buildSystemPrompt(...)
                           ▼
-             Anthropic API  claude-sonnet-4-6  (stream, max_tokens 2048)
+             Anthropic API  claude-sonnet-5  (stream, max_tokens 8192)
                           │
                           ▼  SSE:  event:sources → event:text* → event:done
                 Browser renders token-by-token (escape-first markdown-lite)
@@ -176,18 +176,34 @@ failure.
 
 ### 3.5 CORS and rate limiting
 
-- **`ALLOWED_ORIGINS`** (in `index.ts`): `https://map.rccd.edu`,
-  `https://cpl-initiative.github.io`, `http://localhost`,
-  `http://localhost:3000`, `http://localhost:8000`, and `"null"` (file:// —
-  flagged in-code for removal before wider production use). Matching is
-  currently prefix-based. A disallowed origin is not rejected server-side —
-  the response simply lacks the `Access-Control-Allow-Origin` header, so the
-  *browser* blocks it. Non-browser callers are unaffected (CORS is not a
-  security boundary; see §8).
+- **`ALLOWED_ORIGINS`** (in `index.ts`): `https://map.rccd.edu` and
+  `https://cpl-initiative.github.io`, nothing else. Sam dropped the localhost
+  entries from production on 2026-12-09 (#4439). Matching is **exact**:
+  `isAllowedOrigin()` parses the Origin header as scheme://host[:port] and
+  compares it whole; there is no prefix test and no `"null"` entry. Every
+  response sends `Vary: Origin`. A disallowed origin is not rejected
+  server-side: the response carries no `Access-Control-Allow-Origin` header,
+  so the *browser* blocks it. Non-browser callers are unaffected (CORS is not
+  a security boundary; see §8).
 - **Rate limit:** 20 requests/minute/IP, tracked in an in-memory `Map` inside
   the function isolate (fixed 60s window; resets on cold start; not shared
   across scaled-out isolates). IP comes from `x-forwarded-for` /
   `cf-connecting-ip`.
+- **Daily quota** (durable, in Postgres, #4439): `chat_quota_take()` counts
+  public turns per salted IP digest and statewide, per UTC day. Sam set the
+  defaults on 2026-12-09: 150 per IP and 600 statewide. The
+  `CPL_CHAT_DAILY_IP_LIMIT` and `CPL_CHAT_DAILY_GLOBAL_LIMIT` secrets change
+  them without a deploy; `CPL_CHAT_QUOTA_SALT` salts the digest. Over a limit
+  the function answers 429 with a plain `error`, a `code` of `daily_ip` or
+  `daily_global`, and `Retry-After` (seconds to the next UTC midnight); the
+  widgets show the server's words. Reviewers and team-phrase holders are not
+  counted. A database error fails open (logged).
+- **Chat log privacy** (#4439): a database trigger replaces emails, SSN-like,
+  phone-like and student-ID-like strings with `[email]`, `[ssn]`, `[phone]` and
+  `[id]` before `chat_interactions` or `sierra_feedback` stores a row, for every
+  writer. Names and street addresses cannot be found by pattern and stay.
+  `chat_interactions` rows are kept 90 days (Sam, 2026-12-09); the nightly
+  delete is `kb/migrations/2026-12-09_sierra_chat_retention.sql`.
 
 ### 3.6 Companion RPC — feedback (optional, browser-called)
 
@@ -239,9 +255,9 @@ review queue).
    metrics → college context → topic context → offerings context → standing
    rules (§5) → mode instruction (+ follow-up rule if multi-turn) → audience
    rule → team guidance.
-7. **Model call:** `claude-sonnet-4-6` (deliberately an unversioned alias —
-   a pinned dated snapshot caused a 4-day outage when Anthropic retired it),
-   `max_tokens: 2048`, streaming. Messages = sanitized history + the current
+7. **Model call:** `claude-sonnet-5` (the `MODEL` default in `index.ts`; the
+   `CPL_CHAT_MODEL` secret overrides it without a deploy; thinking is off),
+   `max_tokens: 8192` (Sam, 2026-09-11), streaming. Messages = sanitized history + the current
    query.
 8. **Stream out:** `sources` event, then `text` deltas, then `done`.
 9. **Log:** best-effort INSERT into `chat_interactions` — `session_id`,
@@ -364,6 +380,7 @@ They share byte-identical core logic (asserted by tests):
 |---|---|---|
 | Browser → function | CORS allowlist | Which *web pages* can call the endpoint from a browser. **Not a security boundary** — non-browser clients bypass CORS entirely. |
 | Any caller → function | Rate limit 20/min/IP (in-memory) | Basic flood protection (per-isolate; resets on cold start) |
+| Public caller → function | Daily quota in Postgres (150 per IP digest, 600 statewide, per UTC day) | The model bill: a durable ceiling a cold start does not reset |
 | Function → Anthropic | `ANTHROPIC_API_KEY` Edge Function secret | Never exposed to the browser; the model bill rides on this key |
 | Function → Postgres | Service-role key (Edge Function secret) | Function reads bypass RLS — treat *everything the function can query* as public-equivalent |
 | Browser → feedback/guidance/logs | RLS + `SECURITY DEFINER` RPCs | Anon can write feedback (write-only) and read nothing back; guidance/log reads are gated to the reviewer allowlist or the shared team phrase |
@@ -429,14 +446,6 @@ scale-out).
 
 - **Shared blast radius:** one function, four surfaces — no per-surface
   versioning or staging tier. Every change ships everywhere at once.
-- **Rate limit is porous at scale:** in-memory, per-isolate, resets on cold
-  start. Fine for current traffic; needs a durable counter or WAF before a
-  high-traffic embed.
-- **No cost ceiling:** there is no daily token/spend breaker on the function.
-  A scripted flood is an open Anthropic bill. (Flagged as the mandatory
-  guardrail before wider exposure.)
-- **CORS list contains `"null"`** (file:// origins) and uses prefix matching
-  — both flagged for tightening before broader production use.
 - **RAG corpus provenance:** the 41 indexed docs currently come from a
   private working vault; roughly half are internal notes. A re-point to the
   curated public knowledge base is planned but not yet executed.
