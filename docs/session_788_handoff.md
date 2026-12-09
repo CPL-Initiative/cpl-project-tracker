@@ -56,9 +56,10 @@ Spend: not available; 2026-12-09T17:26Z to 2026-12-09T22:15Z.
 
 ## Waiting on Sam (no card holds the queue)
 
-- **`CPL_CHAT_QUOTA_SALT`:** the MCP asks him to enter it in the dashboard (timed out ~17:35Z). Then one deploy
-  covers both: he replies *deploy Sierra* or runs `cpl-chat-deploy.yml` from Actions with DEPLOY. S787's redeploy
-  after #4464 was denied by its permission check, not routed around.
+- **The Sierra redeploy:** Sam saved `CPL_CHAT_QUOTA_SALT` at about 22:30Z Dec 9 ("salt saved!"). One
+  `cpl-chat-deploy.yml` run from Actions with DEPLOY makes the salt take effect and ships #4464; S787's dispatch
+  was denied twice by its permission check, not routed around. After it: an allowed origin replies, a lookalike is
+  refused, the quota counts (#4466's salt row).
 - **The 11 AM PT ELL IET grantee presentation:** outcome not recorded.
 - **Library topics:** the guard refused a session's write of the ELL record's `public_topics`; he can add them
   (*adult education consortium*) in the Library tab.
