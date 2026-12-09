@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-08T20:34:18Z",
+ "written_at": "2026-12-09T01:47:19Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -158,8 +158,8 @@
   "coe": "The regional labor market crosswalk is committed but not yet read per college here.",
   "loaded": "The load time is a column of the live program requirements table, which this file does not carry.",
   "owners": "The gap census names the change that would move each program, not who makes it; an owner joins each ask when the asks are filed with one.",
-  "slo": "Course SLO reads are committed for 48 hosts under kb/course_outcomes/<host>/, not yet read per college here; the SLO queue's state shows where the queue holds a college.",
-  "objectives": "Course objectives are committed for 40 hosts (ccc, cccd, chabot, citruscollege, craftonhills, cuesta, elumen_avc, elumen_bakersfield, elumen_deanza, elumen_marin, elumen_porterville, elumen_sccollege, elumen_solano, elumen_westhillslemoore, elumen_westvalley, foothill, gavilan, grok_cerro_coso_community, grok_college_of_the_desert, grok_evergreen_valley, grok_foothill, grok_lassen, grok_mt_san_jacinto, hancockcollege, laccd, lan, laspositas, lbcc_public, msjc_crosslist, mtsac_webcms, palomar, rccd, redwoods, reedley, riohondo, sac, saddleback, sdccd, shasta, siskiyous) under kb/course_outcomes/<host>/, not yet read per college here."
+  "slo": "Course SLO reads are committed for 50 hosts under kb/course_outcomes/<host>/, not yet read per college here; the SLO queue's state shows where the queue holds a college.",
+  "objectives": "Course objectives are committed for 42 hosts (ccc, cccd, cerritos_simplesyllabus, chabot, citruscollege, craftonhills, cuesta, elumen_avc, elumen_bakersfield, elumen_deanza, elumen_marin, elumen_porterville, elumen_sccollege, elumen_solano, elumen_westhillslemoore, elumen_westvalley, foothill, fresnocitycollege_simplesyllabus, gavilan, grok_cerro_coso_community, grok_college_of_the_desert, grok_evergreen_valley, grok_foothill, grok_lassen, grok_mt_san_jacinto, hancockcollege, laccd, lan, laspositas, lbcc_public, msjc_crosslist, mtsac_webcms, palomar, rccd, redwoods, reedley, riohondo, sac, saddleback, sdccd, shasta, siskiyous) under kb/course_outcomes/<host>/, not yet read per college here."
  },
  "statewide": {
   "colleges": 118,
@@ -4430,7 +4430,8 @@
    "programs_file": "kb/status/commons_data_programs/cerritos.json",
    "outcomes_file": "kb/status/commons_data_programs/cerritos.outcomes.json",
    "outline_system": [
-    "elumen"
+    "elumen",
+    "simple_syllabus"
    ],
    "objectives_printed": null,
    "read_at": "2026-12-02T06:26:13Z",
@@ -4483,11 +4484,11 @@
      "platform": "courseleaf"
     },
     "slo_read": {
-     "run": "46277024152",
-     "at": "2026-11-29T17:37:56Z",
-     "system": "elumen",
-     "source_kind": "course_outline",
-     "file": "kb/course_outcomes/laccd/read_46277024152_p1of9.json"
+     "run": "48193440338",
+     "at": "2026-12-09T00:25:24Z",
+     "system": "simple_syllabus",
+     "source_kind": "syllabus",
+     "file": "kb/course_outcomes/cerritos_simplesyllabus/read_48193440338_p1of1.json"
     },
     "plo_programs": 289,
     "ppm_member": {
@@ -4841,9 +4842,9 @@
    "passed_at_read": 163,
    "slo_queue": {
     "state": "held",
-    "why": "its CourseLeaf outlines (catalog.citruscollege.edu/course-outlines/{CODE}/) print Course Objectives and no SLOs. The reader fix (host_objectives_end) holds: trial 47862432988 files 9 of 9 counted pages right (ACCT 100: 21 objectives, as printed). Still held on two things the conductor rules on: only 9 pages answered (ARTH C1100, ECON 1001 and POLS C1000 answered 404, common course numbers the catalog does not address), below the gate's 12-page floor; and the recall gate and this script's trial verdict count SLO pages only, so an objectives-only host cannot pass them as written. Recheck 2026-12-08",
-    "on": "2026-12-07",
-    "by": "S778"
+    "why": "objectives loaded (972+29); SLOs on hold until a CourseLeaf API. Sam: \"When we get a courseleaf api we can come back to citrus SLOs.\" Recheck 2027-03-09, then every 90 days, on whether CourseLeaf offers Citrus an API (hunt row hunt-courses-citrus-slos-wait-courseleaf-api; COBIx on #4418)",
+    "on": "2026-12-08",
+    "by": "S785"
    },
    "scout": null,
    "spot_check": null,
@@ -7790,7 +7791,9 @@
    },
    "programs_file": "kb/status/commons_data_programs/fresno_city.json",
    "outcomes_file": "kb/status/commons_data_programs/fresno_city.outcomes.json",
-   "outline_system": null,
+   "outline_system": [
+    "simple_syllabus"
+   ],
    "objectives_printed": null,
    "read_at": "2026-12-03T07:10:47Z",
    "read_kind": "capture",
@@ -7845,7 +7848,13 @@
      "cost_usd": 14.02,
      "platform": "curriqunet"
     },
-    "slo_read": null,
+    "slo_read": {
+     "run": "48193440338",
+     "at": "2026-12-09T00:49:49Z",
+     "system": "simple_syllabus",
+     "source_kind": "syllabus",
+     "file": "kb/course_outcomes/fresnocitycollege_simplesyllabus/read_48193440338_p1of1.json"
+    },
     "plo_programs": 231,
     "ppm_member": null,
     "maps": {

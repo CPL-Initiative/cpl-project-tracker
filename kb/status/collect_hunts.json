@@ -7473,6 +7473,13 @@
      "reason": "Six Citrus outline pages answer 200 and file no objectives in full read 48075657356. Each is about 1,900 characters, where the shortest page that prints objectives is 3,351, so they look like outline stubs that print no Course Objectives; THEA 284 and THEA 294 are parents of lettered sections that answer 404. Not read by eye: this sandbox cannot reach catalog.citruscollege.edu. It leaves when a person opens each page and records whether it prints objectives (then a reread) or not (a recorded reason).",
      "owner": "COBI (Courses)",
      "recheck_on": "2026-12-12"
+    },
+    {
+     "key": "hunt-courses-citrus-slos-wait-courseleaf-api",
+     "source": "catalog.citruscollege.edu/course-outlines/{CODE}/ (CourseLeaf); queue.json citrus row",
+     "reason": "Citrus SLOs wait on a CourseLeaf API (Sam, 2026-12-08, 2:15 PM PT: \"When we get a courseleaf api we can come back to citrus SLOs.\"). Its CourseLeaf outlines print Course Objectives and no SLOs; objectives are loaded (972+29).",
+     "owner": "COBI (the nightly SLO read)",
+     "recheck_on": "2027-03-09"
     }
    ],
    "examples_note": "one item"
