@@ -1,11 +1,11 @@
 {
  "_about": "The CER procedures run (kb/_cer_procedures.py): what each procedure settled and held, and the titles that need a person. A pre-fill no reason holds saves under its procedure (Open Asks Sheet 94 card 2); a held one pre-fills the tab and waits for a person.",
- "_generated_at": "2026-12-08T19:51:53Z",
+ "_generated_at": "2026-12-09T22:49:51Z",
  "procedures_hash": "75e72fb99f8c",
- "queue": 29,
+ "queue": 18,
  "saved_not_folded": 0,
- "waiting": 29,
- "proposed": 25,
+ "waiting": 18,
+ "proposed": 14,
  "needs_you_count": 18,
  "not_yet_asked": 0,
  "fold_held": 0,
@@ -21,18 +21,9 @@
     "words": "it would be helpful to have a procedure that pre-seeds the common exhibit titles and issuing agencies -- all the APs should be an easy win, right?",
     "skill": "Rule 5d"
    },
-   "settled": 2,
+   "settled": 0,
    "held": 2,
-   "sample": [
-    [
-     "Foundations of Photography",
-     "Foundations of Photography"
-    ],
-    [
-     "Introduction to Digital Photography",
-     "Introduction to Digital Photography"
-    ]
-   ]
+   "sample": []
   },
   {
    "id": "statewide-catalog",
@@ -120,26 +111,9 @@
     "words": "Sam's Cx procedure: CCN title, then C-ID, then the course's own title",
     "skill": "Rule 5c"
    },
-   "settled": 9,
+   "settled": 0,
    "held": 9,
-   "sample": [
-    [
-     "BAKE 241 Credit By Exam",
-     "Baking Skills and Principles"
-    ],
-    [
-     "BIOL 40B: Human Anatomy & Physiology II",
-     "Human Anatomy & Physiology Ii"
-    ],
-    [
-     "DAN-120 Conditioning and Alignment",
-     "Conditioning and Alignment"
-    ],
-    [
-     "ESOL 570 Accelerated Academic English for Nonnative Speakers III (Non-credit version for ESOL 70)",
-     "Accelerated Academic English for Nonnative Speakers III"
-    ]
-   ]
+   "sample": []
   },
   {
    "id": "high-school-rop",
@@ -228,7 +202,7 @@
     "words": "Many exhibits use I, II, III and I skipped adjusting some of those to 1,2,3 for consistency.",
     "skill": "Rule 5h"
    },
-   "settled": 2,
+   "settled": 0,
    "held": 2,
    "sample": []
   },
@@ -258,7 +232,7 @@
     "words": "the credential-merge doctrine: what folds and what stays distinct",
     "skill": "Rule 8c"
    },
-   "settled": 1,
+   "settled": 0,
    "held": 2,
    "sample": []
   },
@@ -287,51 +261,12 @@
     "date": "2026-10-18",
     "words": "have you classify and complete common exhibit titles"
    },
-   "settled": 5,
+   "settled": 0,
    "held": 18,
-   "sample": [
-    [
-     "Black and White Photography I",
-     "Black and White Photography 1"
-    ],
-    [
-     "Black and White Photography II",
-     "Black and White Photography 2"
-    ],
-    [
-     "Building Information Modeling (BIM)",
-     "Building Information Modeling (BIM)"
-    ],
-    [
-     "Concrete Construction",
-     "Concrete Construction"
-    ],
-    [
-     "Project Management for Construction",
-     "Project Management for Construction"
-    ]
-   ]
+   "sample": []
   }
  ],
- "classifier_run": {
-  "calls": 1,
-  "answered": 1,
-  "errors": [],
-  "cost_usd": 0.43,
-  "spend": {
-   "estimate_usd": 5.8,
-   "limit_usd": 40.0,
-   "calls_priced": 1,
-   "asked": 9,
-   "remaining": 0,
-   "ceiling_usd": 40.0,
-   "charge_usd": 0.42898,
-   "in_flight_usd": 0.0,
-   "stopped": false,
-   "sent": 1,
-   "posts_held": 0
-  }
- },
+ "classifier_run": null,
  "needs_you": [
   {
    "raw_title": "Adult Nursing Laboratory Military CPL",

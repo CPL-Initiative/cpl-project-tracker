@@ -2,20 +2,46 @@
  "schema": 1,
  "_about": "Credentials with no Common SUBJ after the subject fill (kb/_exhibit_subject_fill.py), each with why, and a suggested subject from its title words where one exists. A suggestion is never a decision: title words were wrong on ASE MIL7 (Sam, 2026-11-11). The Commons' Exhibit card counts `no_subject`.",
  "rule": "A credential with no Common SUBJ takes the subject of the courses colleges credit for it (over half of them, several colleges first, then one), else its issuer family's; title words, TOP and CIP never decide; a family or certification link that names another subject holds it for a person; a subject already on the title always wins.",
- "written_at": "2026-12-08T19:51:56Z",
+ "written_at": "2026-12-09T22:49:55Z",
  "mode": "on",
  "live_read": true,
  "by_rung": {
   "courses, several colleges": 0,
-  "courses, one college": 0,
+  "courses, one college": 6,
   "issuer family": 0
  },
- "written": 0,
+ "written": 6,
  "not_yet_written": 0,
- "no_subject": 0,
- "left": 0,
- "left_exhibits": 0,
+ "no_subject": 3,
+ "left": 3,
+ "left_exhibits": 4,
  "suggested": 0,
  "not_held": [],
- "items": []
+ "items": [
+  {
+   "title": "Building Information Modeling (BIM)",
+   "why": "no signal",
+   "issuer": "California Community Colleges",
+   "exhibits": [
+    "MAPCXS-BIM(-1-001",
+    "MAPICI-BIM(-1-001"
+   ]
+  },
+  {
+   "title": "Concrete Construction",
+   "why": "no signal",
+   "issuer": "California Community Colleges",
+   "exhibits": [
+    "MAPCXS-CC1-1-001"
+   ]
+  },
+  {
+   "title": "Project Management for Construction",
+   "why": "no signal",
+   "issuer": "California Community Colleges",
+   "exhibits": [
+    "MAPCXS-PMFC-1-001"
+   ]
+  }
+ ]
 }

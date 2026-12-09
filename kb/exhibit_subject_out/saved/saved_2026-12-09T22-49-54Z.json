@@ -1,0 +1,204 @@
+{
+ "table": "kb_curation",
+ "mode": "save",
+ "at": "2026-12-09T22-49-54Z",
+ "run_id": "48423693837",
+ "ruling": "Sam, in session 2026-11-11: fill the exhibits' missing subject as automatically as possible; a complete canonical ecosystem is a good one, even if imperfect; ASE MIL7 is automotive, not HVAC. Rule decided by SkyTamarind (Session 638): courses at several colleges, then one college, then the issuer family; title words, TOP and CIP never decide",
+ "rule": "A credential with no Common SUBJ takes the subject of the courses colleges credit for it (over half of them, several colleges first, then one), else its issuer family's; title words, TOP and CIP never decide; a family or certification link that names another subject holds it for a person; a subject already on the title always wins.",
+ "cohort": "exhibit-subject-s638@bot",
+ "undo": "python3 kb/_exhibit_subject_fill.py --undo (one DELETE by the cohort)",
+ "fills": [
+  {
+   "title": "Accelerated Academic English for Nonnative Speakers III",
+   "subject": "ESOL",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Baking Skills and Principles",
+   "subject": "CULN",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Black and White Photography 1",
+   "subject": "PHOT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Black and White Photography 2",
+   "subject": "PHOT",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Conditioning and Alignment",
+   "subject": "DANC",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  },
+  {
+   "title": "Human Anatomy & Physiology Ii",
+   "subject": "BIOL",
+   "rung": "b",
+   "source": "courses, one college",
+   "exhibits": 1
+  }
+ ],
+ "rows": [
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Accelerated Academic English for Nonnative Speakers III",
+   "field": "subj_override",
+   "value": "ESOL",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Accelerated Academic English for Nonnative Speakers III",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Baking Skills and Principles",
+   "field": "subj_override",
+   "value": "CULN",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Baking Skills and Principles",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Black and White Photography 1",
+   "field": "subj_override",
+   "value": "PHOT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Black and White Photography 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Black and White Photography 2",
+   "field": "subj_override",
+   "value": "PHOT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Black and White Photography 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Conditioning and Alignment",
+   "field": "subj_override",
+   "value": "DANC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Conditioning and Alignment",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Human Anatomy & Physiology Ii",
+   "field": "subj_override",
+   "value": "BIOL",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Human Anatomy & Physiology Ii",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  }
+ ],
+ "result": "written",
+ "inserted": [
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Accelerated Academic English for Nonnative Speakers III",
+   "field": "subj_override",
+   "value": "ESOL",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Accelerated Academic English for Nonnative Speakers III",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Baking Skills and Principles",
+   "field": "subj_override",
+   "value": "CULN",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Baking Skills and Principles",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Black and White Photography 1",
+   "field": "subj_override",
+   "value": "PHOT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Black and White Photography 1",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Black and White Photography 2",
+   "field": "subj_override",
+   "value": "PHOT",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Black and White Photography 2",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Conditioning and Alignment",
+   "field": "subj_override",
+   "value": "DANC",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Conditioning and Alignment",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Human Anatomy & Physiology Ii",
+   "field": "subj_override",
+   "value": "BIOL",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  },
+  {
+   "course_id": "_CREDENTIAL_REVIEW::Human Anatomy & Physiology Ii",
+   "field": "subj_source",
+   "value": "courses, one college",
+   "reviewer_email": "exhibit-subject-s638@bot"
+  }
+ ],
+ "skipped_as_duplicate": []
+}
