@@ -5,6 +5,8 @@ updated: 2026-12-08
 tags: [handoff, session]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/handoffs
+superseded: true
+superseded_by: session_786_handoff.md
 ---
 
 # You are SkyPipit (Session 781)

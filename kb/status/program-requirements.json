@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-08T21:37:55Z",
-  "session": 784,
-  "moniker": "SkyTakahe",
+  "written_at": "2026-12-09T08:04:37Z",
+  "session": 785,
+  "moniker": "SkyKiwi",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_785_handoff.md",
+  "handoff": "docs/session_786_handoff.md",
   "next_step": {
-    "title": "Check the WEXP daily build, then the nosubj rechecks",
-    "text": "The build after the CRIM M10HY move should drop WEXP M10HY from the inactive list; then the Dec 9 hunt rechecks. The harvest stays with the night routine."
+    "title": "COBIx's notes for Sky, then the exhibit subject recheck",
+    "text": "Work the newest COBIx notes for Sky on issue 3358 (four PRs and the mapped re-mint); WEXP A3 waits on its course list being committed. The harvest stays with the night routine."
   },
   "round": {
     "_what": "The Programs job's current round of Sam's rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -348,6 +348,10 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-09T08:05:00Z",
+      "text": "No harvest data moved in Sam's session 785; the night routine read on as S785n. The other S785 session loaded Cerritos and Fresno City course outcomes from Simple Syllabus. Today's headline: 15,779 of 20,282 active programs have a complete record, at 118 colleges."
+    },
     {
       "at": "2026-12-08T21:35:00Z",
       "text": "No harvest data moved in Sam's session 784 (main fixed, the WEXP A2 move applied, the CPL Pathways Reading line). The harvest stays with the night routine. Today's headline: 15,779 of 20,282 active programs have a complete record, at 118 colleges."
@@ -1503,7 +1507,7 @@
   "next_run": {
     "name": "CPL Queue",
     "every_hours": 1,
-    "at": "2026-12-09T06:12:00Z"
+    "at": "2026-12-09T08:12:00Z"
   },
   "harvest": {
     "day": "2026-12-08",

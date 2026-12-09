@@ -479,3 +479,24 @@ post "Ready for COBIx review on d28c2e146dd5513ed7bef41f45c7161e4731bbbb".
 ## Moved from docs/INDEX.md Update history (S784 checkpoint)
 
 - 2026-12-07 (S776 SkyPotoroo, Sam's session, full checkpoint, Dec 6 to 07): Sam's seven Commons items (#4272, #4278, #4273, #4270, #4275, #4276, #4277), the dash (#4271, #4274), #4280 (a job leaves Sam's Priority List when nothing awaits his ruling; the collapsed "COBI is working on" section), #4281 (the live-read-failed line, capped fold lists, the Worker hunt row closed); the Dec 6 exhibit subject corrections loaded (run 47723646383, 83 titles, 166 rows). Lanes `commons` and `cer-procedures` compacted into `docs/roadmap_archive_9.md`; KB note `methodology-a-list-is-for-the-person-who-must-act`.
+
+
+## Moved from lanes/commons.md (S785 checkpoint)
+
+**LIVE (#4336, S780): the course hand-over panel opens beside the view.** Below the header, the page gives up its width from 900px, a resize stops at 360px of view; the List panel too. Guard `tests/commons_panels_beside.test.js`. **S781 (`claude/s781-handover-cover-narrow`):** the hand-over panel covers the view where its minimum would leave under 360px (check 5). **S782 (`claude/s782-list-panel-cover`):** the List panel stacks under the table where its row cannot leave 360px of list beside the panel's minimum (`cl-cover`, check 6); NEXT cleared.
+**LIVE (#4306, `fdc74946`, S778):** the credit-recommendation card's live-fail line clears when a null read follows a
+failed one (COBIx's #4281 note 1). Note 2 (`sig()` pushes each `.cmf-livefail` twice) is harmless and stands.
+**Pitfall (S779):** a receipt commit by github-actions[bot] starts no `test`; push a real follow-up commit
+([`branch_policy`](../branch_policy.md), S491). (the pitfall stands in `branch_policy`.)
+
+## Moved from lanes/common-subjects-reference.md (S785 checkpoint)
+
+**LIVE (#4320, `947c033d`, S779): WEXP A1 applied,** nine M-IDs to WEXP (Sam, Dec 7; dry run #4300). Its map is last in
+`ALIAS_MAPS`; resolve from the era before it, since the subj4 fold reused the strings BUSI M1091, BUSI M10QJ and FIRE
+M1320. `supabase-rekey` 47917075577 succeeded; a live SELECT finds 0 `kb_curation` rows naming the nine old ids.
+**DONE (S781):** the inactive file on `main` (ids through the 12-07 alias map) lists none of the nine under old or new
+ids; `hunt-subjects-wexp-a1-remint-apply` retired.
+
+## Moved from docs/INDEX.md update history (S785 checkpoint)
+
+- 2026-12-07 (S777 SkyNumbat, Sam's session, full checkpoint): #4295 (ASE bundle title through a plan that overrules Sam's Nov 17 save; apply run 47837175470, 5 applied), #4296 (Sam's Citrus common-subject batch), #4297 (a ruled job waits on its PR, off Sam's list) merged; #4298 to #4301 open; Gavilan and Citrus outlines in flight. Lanes `common-subjects-reference` and `commons` compacted; handoff `session_778_handoff.md`.

@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 784,
-  "moniker": "SkyTakahe",
+  "session": 785,
+  "moniker": "SkyKiwi",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_785_handoff.md",
+  "handoff": "docs/session_786_handoff.md",
   "calls": [
     {
       "title": "The noncredit subject title list",
@@ -62,13 +62,17 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-08T21:37:55Z",
+  "written_at": "2026-12-09T08:04:46Z",
   "project": "subjects",
   "next_step": {
-    "title": "Check the WEXP daily build, then the WEXP course moves",
-    "text": "WEXP M10HY replaced CRIM M10HY (Santa Barbara AJ 290) and the live re-key ran. Next the daily build should drop WEXP M10HY from the inactive list; then the 49 course moves and the pile mint, recheck Dec 14."
+    "title": "The last part of the WEXP cleanup",
+    "text": "Waits on the Subjects bot committing the ruled course list under kb/reference/; then one course move per course and the pile mint (recheck 2026-12-14)."
   },
   "changes": [
+    {
+      "at": "2026-12-09T08:05:00Z",
+      "text": "Checked the WEXP A2 daily build (WEXP M10HY left the inactive cards). A3 is held: its ruled course list is not committed, and a rebuild from the state list does not match the ruling's counts."
+    },
     {
       "at": "2026-12-08T21:35:00Z",
       "text": "The WEXP A2 move applied: CRIM M10HY is now WEXP M10HY (4404), the live re-key found no rows to move (run 48163732068), and its hunt row retired (4406)."

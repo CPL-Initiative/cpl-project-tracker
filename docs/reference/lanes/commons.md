@@ -47,9 +47,7 @@ on every item, milestones and parts, a run log. The list as it stood: [`docs/roa
 **Moved (S777):** S776's seven Commons items (#4270 to #4278), #4280 (a job leaves Sam's Priority List when nothing awaits him; `cplCommons.cardFold.v2.priority.cobiWorking`; **DECIDED** the link-blue Prompt Bot button stays, Sam, Dec 6 5:51 PM PT) and #4281 (the live-read-failed line): verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/commons.md (S777 checkpoint)*.
 **Moved (S779):** the #4313 and #4307 OPEN lines as S778 left them: verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/commons.md (S779 checkpoint)*.
 **Moved (S778):** #4297's paragraph (a ruled job waits on its PR), S777's Gavilan and Citrus IN PROGRESS block and COBIx's #4281 notes as they stood: verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/commons.md (S778 checkpoint)*.
-**LIVE (#4336, S780): the course hand-over panel opens beside the view.** Below the header, the page gives up its width from 900px, a resize stops at 360px of view; the List panel too. Guard `tests/commons_panels_beside.test.js`. **S781 (`claude/s781-handover-cover-narrow`):** the hand-over panel covers the view where its minimum would leave under 360px (check 5). **S782 (`claude/s782-list-panel-cover`):** the List panel stacks under the table where its row cannot leave 360px of list beside the panel's minimum (`cl-cover`, check 6); NEXT cleared.
-**LIVE (#4306, `fdc74946`, S778):** the credit-recommendation card's live-fail line clears when a null read follows a
-failed one (COBIx's #4281 note 1). Note 2 (`sig()` pushes each `.cmf-livefail` twice) is harmless and stands.
+**Moved (S785):** the #4336 and #4306 lines: verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/commons.md (S785 checkpoint)*.
 **Moved (S783):** the #4326 and #4313 OPEN lines as S779 left them (#4326 merged): verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/commons.md (S783 checkpoint)*.
 **LIVE (#4307, `4c8ee658`; #4323, `5c24b10e`; S779): Gavilan's PDF outlines loaded.** Read 47839879771, load run
 47919429196, receipt `kb/receipts/course_outcomes_gavilan_47919429196.json`: 1,014 inserted (545 SLO, 469 objective),
@@ -58,12 +56,12 @@ cut lives in `kb/_course_outcomes_pdf_cut.py`; `commons_cor_still_needed` accept
 The 13 skips (11 C-numbered common courses, SPAN 23, PHIL 23 cut by `pdf_items_cut`) sit on
 `hunt-courses-gavilan-pdf-outlines-skipped` (recheck 2026-12-12). Undo:
 `select public.course_outcomes_delete_by_flag('pdf_outline_read', true)` (confirms 1,014 ids), then `false`.
-**Pitfall (S779):** a receipt commit by github-actions[bot] starts no `test`; push a real follow-up commit
-([`branch_policy`](../branch_policy.md), S491). **Sam's ruling (Dec 7, 8:20 AM PT, relayed by COBIx on #4307):** Citrus
+**Sam's ruling (Dec 7, 8:20 AM PT, relayed by COBIx on #4307):** Citrus
 SLOs on hold; objectives only, from its public CourseLeaf outlines. **LIVE (S782, #4370, #4386): Citrus objectives
 loaded,** 972 rows (6,967 objectives at 972 of 1,029 courses, 0 SLOs), load run 48100000869, receipt
 `kb/receipts/course_outcomes_citruscollege_48100000869.json` with its live SELECT (ids 116775 to 117746);
 `hunt-courses-citrus-objectives-load` retired. **LIVE (S783, #4389, #4390): 29 common-number courses** read from the catalog's C-less addresses, load run 48123222618, ids 117747 to 117775, live SELECT on the receipt; #4390 merged (`ecce8cd5`). **NEXT (Citrus):** 22 codes stay on `hunt-courses-citrus-common-number-404s` (recheck 2026-12-15) with reasons; `hunt-courses-citrus-outline-stubs` (6 pages).
+**MERGED (#4418, S785, issue #4409): the Simple Syllabus reader** (`kb/_simple_syllabus_read.py`), one syllabus per course (Sam, Dec 8 PM). Read 48193440338: Cerritos 930 courses (917 with SLOs, 30 with objectives; dry run 947 rows), Fresno City 1,424 (1,421 SLOs, 1,418 objectives; dry run 2,839 rows); person lines cut, `person_free` stops any. **LIVE (#4420 merged 06:30Z Dec 9; #4423 marks the failed run's rollback do-not-run):** Cerritos 947 rows (run 48207785293), Fresno City 2,839 (run 48208170496), live SELECT on each receipt; Cerritos left `queue.json`. `source_kind` admits only course_outline, catalog, other (test 12). Citrus SLOs wait on a CourseLeaf API (Sam, Dec 8, 2:15 PM PT): `hunt-courses-citrus-slos-wait-courseleaf-api`, recheck 2027-03-09.
 **Known, not addressed:** the nightly Commons click-through check has failed every night since Dec 1
 (`#coci-lookup/list/nomid`, `#exhibits/list/nosubj`); it is a scheduled monitor, not the merge gate. **Needs a
 person:** delete the never-merge branch `claude/priority-list-screens` (head 5165a8249) on GitHub.
