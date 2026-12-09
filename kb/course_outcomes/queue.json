@@ -3,8 +3,6 @@
  "colleges": {
   "antelope_valley": {"state": "held", "on": "2026-11-18", "by": "S680", "source": "#3493, trial 44253513949",
                       "why": "the eLumen 2026-27 catalog prints none: 11 of 12 trial pages answered with the description and units only, no SLO or objective heading in the page source, and PSY 101 came back empty. As at College of Marin, the course outline reports on avc.elumenapp.com/public are untried; waits on the same reader for eLumen's public Course Outline Report, then a 12-page trial"},
-  "cerritos": {"state": "none", "on": "2026-10-14", "by": "S387", "source": "#2101",
-               "why": "its CourseLeaf course entries print no SLOs"},
   "chaffey": {"state": "none", "on": "2026-10-13", "by": "S380", "source": "#2073, discovery 38392162605, read 38394075773",
               "why": "both public dashboard reports (225 and 1225) print objectives only; its outcomes FAQ keeps course outcomes on section syllabi"},
   "citrus": {"state": "held", "on": "2026-12-08", "by": "S785", "source": "Sam, 2026-12-08, 2:15 PM PT (Courses chat), relayed by COBIx on #4409",
