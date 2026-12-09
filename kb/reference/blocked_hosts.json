@@ -1,0 +1,84 @@
+{
+  "_what": "Hosts and paths a recheck, the outline census or a reader does not fetch, because the host's robots.txt disallows automated reads or a firewall challenge answered. Read by kb/_blocked_hosts.py before any request, robots.txt included. A listed host is skipped, never routed around. Skipping a fetch never closes a hunt row or a college's row on #collect/outlines-blocked (Sam, 2026-11-30, 2:04 PM PT: COBI keeps hunting).",
+  "_rule": "One entry per host, or per host and path prefix. Fields: host, path_prefix (null = the whole host; compared unquoted and case-folded), path_exact (optional: the entry covers that one page, with or without a trailing slash, and nothing under it), college, reason (robots_disallow | challenge | http_401 | http_403), recorded_on, evidence, unblock_when, unblock_met (null, or {on, what, source}). An entry whose unblock_met is set no longer skips. Only a recorded change adds or lifts an entry: a hand-over, a new link, or a robots.txt change a person recorded. No run re-reads a listed host to see whether it changed.",
+  "entries": [
+    {
+      "host": "santamonica.curriqunet.com",
+      "path_prefix": null,
+      "college": "Santa Monica College",
+      "reason": "robots_disallow",
+      "detail": "robots.txt: User-agent: * / Disallow: / (every path)",
+      "recorded_on": "2026-12-08",
+      "evidence": "COBIx note #4412, section 8 (Dec 8, 2026): robots.txt HTTP 200, Disallow: /",
+      "unblock_when": "A hand-over of Santa Monica outlines, or a robots.txt change a person recorded. No automated read of this host, robots.txt included (Sam's standing rule: no automated reads of Santa Monica).",
+      "unblock_met": null
+    },
+    {
+      "host": "catalog.swccd.edu",
+      "path_prefix": null,
+      "college": "Southwestern College",
+      "reason": "challenge",
+      "detail": "robots.txt and course pages answered HTTP 202 with a WAF challenge",
+      "recorded_on": "2026-12-08",
+      "evidence": "kb/reference/programs/item1_sort_20261202.md line 52 (robots: challenge); kb/_program_source_census.py line 748 (scout of 2026-11-12); COBIx note #4412, section 4",
+      "unblock_when": "A hand-over, a new link on another host (the OATS spreadsheets on www.swccd.edu, #4412 section 4), or a recorded change in the host's challenge.",
+      "unblock_met": null
+    },
+    {
+      "host": "catalog.mpc.edu",
+      "path_prefix": null,
+      "college": "Monterey Peninsula College",
+      "reason": "challenge",
+      "detail": "robots.txt answered HTTP 202 with a challenge",
+      "recorded_on": "2026-12-08",
+      "evidence": "COBIx note #4412, section 6",
+      "unblock_when": "A hand-over, a new link on another host (the MPC COR Library on Google Drive, #4412 section 6), or a recorded change in the host's challenge.",
+      "unblock_met": null
+    },
+    {
+      "host": "www.curricunet.com",
+      "path_prefix": null,
+      "college": "Skyline College and Cañada College (San Mateo district, /SMCCCD/)",
+      "reason": "robots_disallow",
+      "detail": "robots.txt: User-agent: * / Disallow: / (the whole host, not only /SMCCCD/); the read log shows ROBOTS_DISALLOW for /SMCCCD/",
+      "recorded_on": "2026-12-09",
+      "evidence": "COBIx note on #4449, section 4 (Dec 9, 2026; Courses' blocked-hosts-skip.md, from saved evidence); COBIx comment on #3358, 2026-12-09T15:14Z, asking to list it on #4446",
+      "unblock_when": "A hand-over of the district's outlines, or a robots.txt change a person recorded. The browser runner does not read this host either.",
+      "unblock_met": null
+    },
+    {
+      "host": "www.cloviscollege.edu",
+      "path_prefix": null,
+      "college": "Clovis Community College",
+      "reason": "http_403",
+      "detail": "HTTP 403 from the AWS load balancer on robots.txt and on the outcomes page; not retried",
+      "recorded_on": "2026-12-09",
+      "evidence": "COBIx note on #4449, section 4 (Dec 9, 2026; Courses' blocked-hosts-skip.md, from saved evidence); COBIx comment on #3358, 2026-12-09T15:14Z, asking to list it on #4446",
+      "unblock_when": "A hand-over, a new link on another host, or a recorded change in the host's answer. Also listed by college in kb/reference/blocked_program_colleges.json (2026-12-02).",
+      "unblock_met": null
+    },
+    {
+      "host": "www.cos.edu",
+      "path_prefix": "/en-us/Outcomes-Assessment/Lists/Course%20Outcomes",
+      "college": "College of the Sequoias",
+      "reason": "http_401",
+      "detail": "HTTP 401 (401 UNAUTHORIZED) on the SharePoint list page Course Outcomes",
+      "recorded_on": "2026-12-09",
+      "evidence": "COBIx note on #4449, section 4 (Dec 9, 2026; Courses' blocked-hosts-skip.md, from saved evidence); COBIx comment on #3358, 2026-12-09T15:14Z, asking to list it on #4446",
+      "unblock_when": "A hand-over of the course outcomes list, a public link to it, or a recorded change in the page's answer.",
+      "unblock_met": null
+    },
+    {
+      "host": "www.cos.edu",
+      "path_prefix": null,
+      "path_exact": "/en-us/Governance/Academic-Senate/Curriculum-Committee/Outlines/",
+      "college": "College of the Sequoias",
+      "reason": "http_401",
+      "detail": "HTTP 401 (401 UNAUTHORIZED) on the outlines folder page. Single outline PDFs under the folder answer 200 when the exact file name is known, so the entry covers the folder page only, not the files under it",
+      "recorded_on": "2026-12-09",
+      "evidence": "COBIx note on #4449, section 4 (Dec 9, 2026; Courses' blocked-hosts-skip.md, from saved evidence); COBIx comment on #3358, 2026-12-09T15:14Z, asking to list it on #4446",
+      "unblock_when": "A hand-over of the outline file list, a public index of it, or a recorded change in the folder page's answer.",
+      "unblock_met": null
+    }
+  ]
+}

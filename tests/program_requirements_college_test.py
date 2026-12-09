@@ -6039,7 +6039,9 @@ check(C.page_award_kinds({"url": SK + "programs/accounting-as.php"}) == {"as"}
 # is never extracted, and a page the browser read gets after the WAF's header still reads.
 import _program_source_census as CEN  # noqa: E402
 
-SW_ROOT = "https://catalog.swccd.edu/"
+# The fixture host is a stand-in, never listed in kb/reference/blocked_hosts.json: the real catalog.swccd.edu is listed
+# (#4446), so the census skips it before robots.txt and these challenge checks would never run (Courses, 2026-12-09).
+SW_ROOT = "https://catalog.waf-fixture.example.edu/"
 SW_PAGE = {k: SW_ROOT + "associate-degree-certificate-programs/" + v for k, v in
            (("arch", "architecture/as-architecture-technology/"), ("acct", "accounting/as-accounting/"),
             ("biol", "biology/as-biology/"))}

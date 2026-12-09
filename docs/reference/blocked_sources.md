@@ -1,7 +1,7 @@
 ---
 title: "Blocked sources: what a session does before a refused read becomes a hunt row"
 created: 2026-11-11
-updated: 2026-12-02
+updated: 2026-12-09
 tags: [reference, program-requirements-harvest, course-outcomes, procedures, cobix]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference
@@ -22,6 +22,14 @@ when blocked and/or incorporate the strategy that allowed you to uncover the oth
 solve this issue for our cors and other catalogs at other colleges."* And: *"if we can get him to go back to all the
 catalogs and cors he got previously blocked on and tag team with you through the pr comments process, that would be a
 game changer."* The seven steps are COBIx's (#3083), accepted by S636 with one condition, stated under step 6.
+
+**The skip list (#4446, Courses, 2026-12-09):** a host or page already recorded as robots-disallowed, challenged,
+401 or 403 goes on [`kb/reference/blocked_hosts.json`](../../kb/reference/blocked_hosts.json) with its reason, date,
+evidence and unblock trigger. `kb/_blocked_hosts.py` reads it before any request, robots.txt included: the census
+`Reader` files the row `skipped_listed` and the hand-over pickup's `fetch_api` asks nothing. A recheck reads the list
+before it fetches, and writes "skipped: listed blocked (reason, date)" on the hunt row, which stays open with its
+recheck date (Sam, 2026-11-30: COBI keeps hunting). Only a recorded change (a hand-over, a new link, a robots.txt
+change a person recorded) lifts an entry, by setting its `unblock_met`; no run re-reads a listed host to see.
 
 ## The procedure
 

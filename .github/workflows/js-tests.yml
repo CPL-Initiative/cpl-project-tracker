@@ -3239,6 +3239,11 @@ jobs:
       - name: Blocked-catalog to-do (kb/_blocked_catalogs.py)
         if: matrix.shard == 5
         run: python3 tests/blocked_catalogs_test.py
+      # Hosts already recorded as robots-disallowed, challenged, 401 or 403 are asked nothing, robots.txt included
+      # (kb/reference/blocked_hosts.json; Courses, 2026-12-09, #4446).
+      - name: Blocked hosts skipped before any request (kb/_blocked_hosts.py)
+        if: matrix.shard == 5
+        run: python3 tests/blocked_hosts_test.py
       # COR still needed: every college in exactly one group (S755; Sam, 2026-11-29; kb/cor_routes.json).
       - name: COR still needed groups (kb/_cor_still_needed.py)
         if: matrix.shard == 5

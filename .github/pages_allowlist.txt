@@ -120,6 +120,8 @@ withhold kb/reference/restricted_table_access.json
 withhold kb/reference/blocked_catalog_hunt.json
 # The colleges whose program pages are blocked (S764): kb/_collect_hunts.py reads it; the page reads collect_hunts.json.
 withhold kb/reference/blocked_program_colleges.json
+# The hosts a recheck or reader asks nothing (#4446): kb/_blocked_hosts.py reads it; no page does.
+withhold kb/reference/blocked_hosts.json
 withhold kb/reference/ncl_lookup_per_college_s757.json
 # The COR routes a person chose (S755): kb/_cor_still_needed.py reads it; the page reads commons_data.json.
 withhold kb/cor_routes.json
