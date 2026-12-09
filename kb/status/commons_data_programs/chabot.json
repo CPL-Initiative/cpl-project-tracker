@@ -1,4 +1,4 @@
-{"schema":1,"college":"Chabot College","slug":"chabot","basis":"live","census_at":"2026-12-09 02:59Z","correction_rules":true,"programs":[
+{"schema":1,"college":"Chabot College","slug":"chabot","basis":"live","census_at":"2026-12-09 06:52Z","correction_rules":true,"programs":[
 {"cn":"11259","title":"Automotive Technology: Maintenance Training","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"09661","title":"Spanish","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"32521","title":"Spanish","award":"A.A- T Degree","cause":"page_not_found","lever":"reader_page_search","url":null},

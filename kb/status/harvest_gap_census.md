@@ -1,6 +1,6 @@
 # Harvest gap census
 
-Written by `kb/_harvest_gap_census.py` (2026-12-09 02:59Z, live). Every active program without a passing record, each with one cause and one lever. Counts are a snapshot; rerun `harvest-gap-census.yml` for today's.
+Written by `kb/_harvest_gap_census.py` (2026-12-09 06:52Z, live). Every active program without a passing record, each with one cause and one lever. Counts are a snapshot; rerun `harvest-gap-census.yml` for today's.
 
 Universe 20282 · passing 15779 · without a passing record 2297.
 
@@ -23,9 +23,10 @@ Of those without a passing record, 31 are named as a gap in their college's own 
 | Cause | Programs |
 |---|---:|
 | no closed list in the Program Course File | 1289 |
-| page not found | 976 |
+| page not found | 968 |
 | page found, never extracted | 1 |
 | extracted, places none of its courses | 30 |
+| extracted, not loaded | 8 |
 | extracted, no score (an error) | 1 |
 
 ## Top levers

@@ -1,7 +1,7 @@
 {
  "_readme": "A dated snapshot of main at `commit` (as_of: the newest capture it reads), written by kb/_program_requirements_heading_agreement.py from the files the tree commits (git ls-files). Rewritten by a dispatch of harvest-gap-census.yml beside the gap census; nothing gates a PR on its freshness, so it can trail the records. Each record's own heading (program.section_heading) against the program it is filed under (sources.json: COCI title and award). check_would_fail_passing counts the records that pass on the committed files (passes_live) whose heading names another award type (heading_award_check, in no pass rule). award_not_program counts headings that name an award and none of the program's title words, set aside (Pasadena's one page for an A.S. and its certificate).",
  "commit": {
-  "sha": "124201b352478ac2fbc83e25d3147dc50614b4b7",
+  "sha": "32519dd5c1fa707831c5003e454039bd9c7349c9",
   "date": "2026-12-09"
  },
  "as_of": "2026-12-08",
@@ -9,8 +9,8 @@
   "main"
  ],
  "totals": {
-  "records": 19442,
-  "agree": 15997,
+  "records": 19450,
+  "agree": 16005,
   "disagree": 199,
   "cannot_tell": 3246,
   "heading_absent": 252,
@@ -3001,9 +3001,9 @@
    "college": "Fullerton College",
    "read_from": "main",
    "platform": "courseleaf",
-   "records": 322,
+   "records": 330,
    "pdf_records": 0,
-   "agree": 321,
+   "agree": 329,
    "disagree": 0,
    "cannot_tell": 1,
    "heading_absent": 1,
