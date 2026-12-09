@@ -44,7 +44,7 @@
   "bullet_inside_an_item_kept": 1,
   "outline_effective_fall_2021_or_older": 496,
   "filename_says_removed": 1,
-  "slos_only_in_older_file_pending": 5,
+  "newest_outline_prints_no_slos": 8,
   "no_slos_in_any_file": 3,
   "repeated_items_kept_as_printed": 7,
   "record_codes": 989,
@@ -71,12 +71,15 @@
    "why": "held (#4452): a Spring 2005 outline with one SLO and no objectives or description, confidence 55"
   }
  ],
- "slos_only_in_older_file_pending": [
+ "newest_outline_prints_no_slos": [
   "BUSI 120A",
   "BUSI 70",
+  "CSIS 178A",
+  "ENGL 18",
   "LNSK 331F",
   "MEDA 105",
-  "THEA 40A"
+  "THEA 40A",
+  "THEA 57"
  ],
  "no_slos_in_any_file": [
   "CSIS 178A",
