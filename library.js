@@ -204,6 +204,9 @@
   function teamPhrase() {
     try { return window.localStorage.getItem(TEAM_KEY) || ""; } catch (e) { return ""; }
   }
+  // The Library opens with the team phrase OR a reviewer sign-in (Sam, 2026-12-08 4:45 PM PT): RLS on cpl_library and its
+  // drafts, pictures, checks and division settings already allows team_pass_ok() OR is_allowed_reviewer().
+  function unlocked() { return !!(teamPhrase() || reviewerToken()); }
   function storedAuthor() {
     try { return window.localStorage.getItem(AUTHOR_KEY) || ""; } catch (e) { return ""; }
   }
@@ -214,6 +217,7 @@
     var h = { apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON };
     var p = teamPhrase();
     if (p) h["x-team-pass"] = p;
+    else { var rt = reviewerToken(); if (rt) h.Authorization = "Bearer " + rt; }  // a reviewer sign-in alone
     if (extra) for (var k in extra) if (Object.prototype.hasOwnProperty.call(extra, k)) h[k] = extra[k];
     return h;
   }
@@ -788,7 +792,8 @@
 
   // ── data ────────────────────────────────────────────────────────────────────
   function load() {
-    if (!teamPhrase()) { state.rows = null; state.error = null; render(); return Promise.resolve(); }
+    openAtLastRead = unlocked();
+    if (!unlocked()) { state.rows = null; state.error = null; render(); return Promise.resolve(); }
     state.loading = true; state.error = null; render();
     var url = TABLE_URL + "?select=*&retired_at=is.null&order=made_on.desc.nullslast,title.asc";
     return window.fetch(url, { headers: headers() }).then(function (res) {
@@ -3553,7 +3558,7 @@
     state.formFor = rm.recordId || null;
   }
   function remRecord(rm) {
-    if (!rm || rm.recordId || !teamPhrase()) return Promise.resolve();
+    if (!rm || rm.recordId || !unlocked()) return Promise.resolve();
     var name = rm.name, done = window.CPL_REMEDIATE && window.CPL_REMEDIATE.outName ? window.CPL_REMEDIATE.outName(name) : name;
     var have = (state.rows || []).filter(function (r) { return !r.retired_at && (r.file_name === name || r.file_name === done); })[0];
     if (have) {
@@ -4566,7 +4571,7 @@
     }
     if (kbView) kbView.hidden = true;
 
-    if (!teamPhrase()) {
+    if (!unlocked()) {
       root.innerHTML = head;
       if (window.CPL_TEAM_PHRASE && typeof window.CPL_TEAM_PHRASE.lockedBanner === "function") {
         root.appendChild(quietLock(window.CPL_TEAM_PHRASE.lockedBanner({ what: "The Library" })));
@@ -5328,6 +5333,17 @@
       window.CPL_TABS.loadScript("sierra/sidebar.js", "CPL_SIERRA_BAR", showSierraBar);
     }
   }
+  // A reviewer sign-in (or sign-out) made while the Library is on screen re-reads it only when it changes whether the
+  // Library is open, so no reload is needed and an hourly token refresh does not redraw the tab under a person typing.
+  var openAtLastRead = null;
+  window.addEventListener("cpl-session-changed", function () {
+    try {
+      var cur = window.CPL_TABS && typeof window.CPL_TABS.current === "function" ? window.CPL_TABS.current() : null;
+      if (cur !== "library" || !document.getElementById(ROOT_ID)) return;
+      if (unlocked() === openAtLastRead) return;
+      load();
+    } catch (e) { /* the next visit to the tab reads it */ }
+  });
   window.addEventListener("cpl-tab-activated", function (e) {
     if (e && e.detail && e.detail.tab === "library") ensureSierraBar();
     else showSierraBar();

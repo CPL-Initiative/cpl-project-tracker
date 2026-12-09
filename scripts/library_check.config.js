@@ -16,10 +16,15 @@ const MAIN = require("../a11y.config.js");
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const slugs = String(process.env.LIBRARY_CHECK_PAGES || "").split(",").map((s) => s.trim()).filter(Boolean);
+// The page file of each slug, from the record's url (library_check.py page_rel): a piece's copy need not sit at
+// library/<slug>/ (the Innovation Showcase pages sit under library/cpl-innovation-showcase/). Absent, the slug's own folder.
+const FILE = /^library\/[a-z0-9-]+(?:\/[a-z0-9-]+)*\/index\.html$/;
+const files = JSON.parse(process.env.LIBRARY_CHECK_FILES || "{}");
 const targets = {};
 slugs.forEach((slug) => {
   if (!SLUG.test(slug)) throw new Error(`library_check.config.js: ${slug} is not a Library slug`);
-  const file = `library/${slug}/index.html`;
+  const file = files[slug] || `library/${slug}/index.html`;
+  if (!FILE.test(file)) throw new Error(`library_check.config.js: ${file} is not a Library page file`);
   targets[slug] = { file, title: `Library page ${slug} (the check run, Light)` };
   targets[`${slug}-dark`] = { file, title: `Library page ${slug} (the check run, Dark)`, widths: [390, 1280],
     seed: (page) => page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark")) };

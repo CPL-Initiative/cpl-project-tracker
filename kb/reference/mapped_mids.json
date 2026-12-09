@@ -1,0 +1,4026 @@
+{
+  "_about": "The mapped M-IDs: the ready M-IDs of the mapped remint, pinned from COBIx's work order. 'Mapped' is a label (Sam's Dec 2 2026, 2:55 PM PT definition: the courses are similar enough that a student could argue for credit between them); no id changes for the 563 listed here. The split part joins with its new id at the apply. kb/_mapped_remint.py's V0 refuses a catalog that drifted from this list.",
+  "_built_by": "kb/_mapped_remint.py --pin-from (the <details> list of #4419 section 2)",
+  "_source": "COBIx, issue #4419 (facts read Dec 8 2026, 5:35 to 6:00 PM PT on origin/main 210ad20f)",
+  "_pinned_on": "2026-12-09",
+  "_ids_current_through": "kb/wexp_remint_out/2026-12-08/alias_map.json",
+  "_title_note": "Titles are the list's own (the displayed title: a curator's unified_title, else the catalog's common title) and cut at 38 characters; V0 compares the first 38.",
+  "rulings": [
+    {
+      "at": "2026-12-08 16:12 PT",
+      "by": "Sam",
+      "where": "Courses chat",
+      "ruling": "The mapped bar: outline text from at least 3 districts covering at least 25% of an M-ID's members, the outlines agreeing with each other (agreement runs before the bar test)."
+    },
+    {
+      "at": "2026-12-08 16:39 PT",
+      "by": "Sam",
+      "where": "Courses chat",
+      "ruling": "Release the art umbrella hold; the 131 art M-IDs are scored on their own evidence."
+    },
+    {
+      "at": "2026-12-08 16:41 PT",
+      "by": "Sam",
+      "where": "Courses chat",
+      "ruling": "Sky runs the remint."
+    },
+    {
+      "at": "2026-12-08 17:24 PT",
+      "by": "Sam",
+      "where": "Courses chat",
+      "ruling": "EMST M1058 and EMST M1022 stay separate. No merge."
+    },
+    {
+      "at": "2026-12-08 17:25 PT",
+      "by": "Sam",
+      "where": "Courses chat",
+      "ruling": "DENT M1105 splits by TOP code into nursing/LVN, dental hygiene and other."
+    },
+    {
+      "at": "2026-12-08 17:25 PT",
+      "by": "Sam",
+      "where": "Courses chat",
+      "ruling": "COMP M1038 splits by language into C, C++ and C#."
+    }
+  ],
+  "decisions": {
+    "D1": {
+      "text": "DENT M1105 keeps its id with the dental hygiene part; nursing/LVN mints under NRSR (Nursing); other mints under PHMT (Pharmacy Technology), the choice most worth a look. Signals beside TOP: the local subject codes separate the same way, and 0 of 3 nursing-to-dental-hygiene outline pairs link.",
+      "status": "Sky's default, S786, under the ask test; COBIx may bring to Sam"
+    },
+    "D2": {
+      "text": "The 25 DENT M1105 members folded into C-ID HIT 107 X stay members of DENT M1105, and so does a member whose display routes to a C-ID by its one approval (Moorpark HS M15; six COMP M1038 C++ members).",
+      "status": "Sky's default, S786, under the ask test; COBIx may bring to Sam"
+    },
+    "D3": {
+      "text": "COMP M1038 keeps its id with C++; C and C# mint under COMP. The two C-ID/CCN carriers go to C++ by title; the pipeline's carrier rule keeps a course with two approvals in its M-ID and assigns no part.",
+      "status": "Sky's default, S786, under the ask test; COBIx may bring to Sam"
+    },
+    "D4": {
+      "text": "EMST M1058 and EMST M1022 are not touched.",
+      "status": "Sky's default, S786, under the ask test; COBIx may bring to Sam"
+    },
+    "D5": {
+      "text": "The 563 existing ready M-IDs keep their ids; the pinned list kb/reference/mapped_mids.json labels them.",
+      "status": "Sky's default, S786, under the ask test; COBIx may bring to Sam"
+    }
+  },
+  "count": 564,
+  "eligible_total": 8672,
+  "mids": [
+    {
+      "id": "AGAB M1086",
+      "title": "Introduction to Sustainable Agricultur",
+      "eligible": 5,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "AGAS M1082",
+      "title": "Advanced Livestock Selection and Carca",
+      "eligible": 10,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "AGMA M1114",
+      "title": "Hydraulics (Fluid Power)",
+      "eligible": 11,
+      "outlines": 5,
+      "districts": 4
+    },
+    {
+      "id": "AGPR M1015",
+      "title": "Introduction to Viticulture",
+      "eligible": 6,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "AGPS M1027",
+      "title": "Fall Sustainable Vegetable and Fruit P",
+      "eligible": 11,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "ANTH M1042",
+      "title": "Introduction to Forensic Anthropology ",
+      "eligible": 34,
+      "outlines": 15,
+      "districts": 10
+    },
+    {
+      "id": "ANTH M1063",
+      "title": "Introduction to Archaeological Field M",
+      "eligible": 8,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "ANTH M1101",
+      "title": "Magic, Witchcraft, and Religion",
+      "eligible": 62,
+      "outlines": 36,
+      "districts": 21
+    },
+    {
+      "id": "ARAB M1008",
+      "title": "Intermediate Modern Standard Arabic 2",
+      "eligible": 13,
+      "outlines": 5,
+      "districts": 3
+    },
+    {
+      "id": "ARCH M1012",
+      "title": "Advanced Revit--Building Information M",
+      "eligible": 6,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "ARCH M1054",
+      "title": "Architectural Rendering and Visual Com",
+      "eligible": 11,
+      "outlines": 6,
+      "districts": 4
+    },
+    {
+      "id": "ARCH M1071",
+      "title": "Intro to Computer Aided Design AutoCAD",
+      "eligible": 5,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "ARTH M1029",
+      "title": "Women and Art",
+      "eligible": 9,
+      "outlines": 6,
+      "districts": 4
+    },
+    {
+      "id": "ARTH M1139",
+      "title": "Introduction to the History of Islamic",
+      "eligible": 16,
+      "outlines": 7,
+      "districts": 7
+    },
+    {
+      "id": "ARTS M1004",
+      "title": "Creative Darkroom: Alternative Process",
+      "eligible": 9,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "ARTS M1036",
+      "title": "Wheel Thrown Ceramics, Advanced",
+      "eligible": 7,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "ARTS M1046",
+      "title": "Advanced Life Drawing",
+      "eligible": 9,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "ARTS M1180",
+      "title": "Beginning Wheel Thrown Ceramics",
+      "eligible": 8,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "ARTS M1201",
+      "title": "Ceramics Beginning Handbuilding",
+      "eligible": 5,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "ARTS M1209",
+      "title": "Advanced Black and White Darkroom Phot",
+      "eligible": 12,
+      "outlines": 6,
+      "districts": 5
+    },
+    {
+      "id": "ARTS M1210",
+      "title": "Intermediate Black and White Photograp",
+      "eligible": 12,
+      "outlines": 7,
+      "districts": 5
+    },
+    {
+      "id": "ARTS M1214",
+      "title": "Introduction to Ceramics: Hand-Buildin",
+      "eligible": 8,
+      "outlines": 6,
+      "districts": 6
+    },
+    {
+      "id": "ARTS M1229",
+      "title": "Ceramics - Handbuilding 1",
+      "eligible": 14,
+      "outlines": 6,
+      "districts": 4
+    },
+    {
+      "id": "ARTS M1236",
+      "title": "Ceramics 3",
+      "eligible": 22,
+      "outlines": 11,
+      "districts": 7
+    },
+    {
+      "id": "ARTS M1238",
+      "title": "Wheel Thrown Ceramics, Intermediate",
+      "eligible": 9,
+      "outlines": 5,
+      "districts": 3
+    },
+    {
+      "id": "ARTS M1240",
+      "title": "Ceramics 4",
+      "eligible": 7,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "ARTS M1244",
+      "title": "Sculpture - Ceramics",
+      "eligible": 22,
+      "outlines": 8,
+      "districts": 5
+    },
+    {
+      "id": "ARTS M1291",
+      "title": "Gallery and Exhibition Design",
+      "eligible": 11,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "ARTS M1354",
+      "title": "Digital Photography",
+      "eligible": 23,
+      "outlines": 11,
+      "districts": 10
+    },
+    {
+      "id": "ARTS M1375",
+      "title": "Life Drawing - Intermediate",
+      "eligible": 12,
+      "outlines": 6,
+      "districts": 5
+    },
+    {
+      "id": "ARTS M1379",
+      "title": "Drawing: Perspective",
+      "eligible": 11,
+      "outlines": 5,
+      "districts": 3
+    },
+    {
+      "id": "ARTS M1383",
+      "title": "Representational Drawing",
+      "eligible": 5,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "ARTS M1386",
+      "title": "Printmaking 1 - Etching and Relief",
+      "eligible": 7,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "ARTS M1387",
+      "title": "Printmaking 2 - Etching, Relief, and L",
+      "eligible": 14,
+      "outlines": 7,
+      "districts": 5
+    },
+    {
+      "id": "ARTS M1398",
+      "title": "Figure Painting",
+      "eligible": 9,
+      "outlines": 5,
+      "districts": 5
+    },
+    {
+      "id": "ARTS M1411",
+      "title": "The History of Photography",
+      "eligible": 58,
+      "outlines": 27,
+      "districts": 21
+    },
+    {
+      "id": "ARTS M1429",
+      "title": "Painting 2: Watercolor",
+      "eligible": 13,
+      "outlines": 8,
+      "districts": 4
+    },
+    {
+      "id": "ARTS M1432",
+      "title": "Printmaking 2",
+      "eligible": 12,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "ARTS M1436",
+      "title": "Watercolor 2",
+      "eligible": 13,
+      "outlines": 5,
+      "districts": 5
+    },
+    {
+      "id": "ARTS M1443",
+      "title": "Printmaking 3",
+      "eligible": 7,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "ARTS M1444",
+      "title": "Sculpture 3",
+      "eligible": 10,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "ARTS M1455",
+      "title": "Intermediate Watercolor Painting",
+      "eligible": 15,
+      "outlines": 5,
+      "districts": 5
+    },
+    {
+      "id": "ARTS M1459",
+      "title": "Ceramics: Wheel Throwing - Intermediat",
+      "eligible": 9,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "ARTS M1464",
+      "title": "Introduction to Museum Studies and Gal",
+      "eligible": 12,
+      "outlines": 6,
+      "districts": 4
+    },
+    {
+      "id": "ARTS M1474",
+      "title": "Printmaking 4",
+      "eligible": 5,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "ARTS M1480",
+      "title": "Lettering & Typography 2",
+      "eligible": 13,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "ARTS M1488",
+      "title": "Mural Painting",
+      "eligible": 19,
+      "outlines": 6,
+      "districts": 5
+    },
+    {
+      "id": "ARTS M1663",
+      "title": "Ceramic-Intermediate Handbuilding",
+      "eligible": 8,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "ASTR M1038",
+      "title": "Introduction to Astronomy: Stars and t",
+      "eligible": 17,
+      "outlines": 8,
+      "districts": 6
+    },
+    {
+      "id": "ATHL M1135",
+      "title": "Intercollegiate Football",
+      "eligible": 59,
+      "outlines": 15,
+      "districts": 10
+    },
+    {
+      "id": "ATHL M1150",
+      "title": "Women's Intercollegiate Sand Volleybal",
+      "eligible": 15,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "ATHL M1174",
+      "title": "Intercollegiate Water Polo — Men",
+      "eligible": 19,
+      "outlines": 5,
+      "districts": 5
+    },
+    {
+      "id": "ATHL M1175",
+      "title": "Intercollegiate Soccer — Men",
+      "eligible": 58,
+      "outlines": 15,
+      "districts": 12
+    },
+    {
+      "id": "ATHL M1178",
+      "title": "Intercollegiate Volleyball — Men",
+      "eligible": 10,
+      "outlines": 5,
+      "districts": 5
+    },
+    {
+      "id": "ATHL M1342",
+      "title": "Intercollegiate Wrestling - Men",
+      "eligible": 16,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "AUTB M1036",
+      "title": "Automotive Refinishing Materials and E",
+      "eligible": 12,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "AUTO M1006",
+      "title": "Smog Check Inspector Training Level 2",
+      "eligible": 15,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "AUTO M1028",
+      "title": "Automotive Air Conditioning",
+      "eligible": 7,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "AUTO M1029",
+      "title": "Automotive Heating and Air Conditionin",
+      "eligible": 15,
+      "outlines": 10,
+      "districts": 9
+    },
+    {
+      "id": "AUTO M1036",
+      "title": "Automotive Steering, Suspension, and A",
+      "eligible": 12,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "AUTO M1061",
+      "title": "Automotive Automatic Transmission and ",
+      "eligible": 10,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "AUTO M1066",
+      "title": "Heavy-Duty Vehicle Automatic Transmiss",
+      "eligible": 21,
+      "outlines": 9,
+      "districts": 7
+    },
+    {
+      "id": "AUTO M1067",
+      "title": "Automobile Service Consultant (C1)",
+      "eligible": 10,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "AUTO M1107",
+      "title": "Automotive Engines",
+      "eligible": 10,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "AUTO M1131",
+      "title": "Automotive Steering and Suspension",
+      "eligible": 12,
+      "outlines": 8,
+      "districts": 7
+    },
+    {
+      "id": "AUTO M1139",
+      "title": "Manual Transmission and Drivetrain Sys",
+      "eligible": 11,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "AUTO M1146",
+      "title": "Brakes",
+      "eligible": 6,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "AUTO M1175",
+      "title": "Ford ASSET Automotive Manual Drive Tra",
+      "eligible": 15,
+      "outlines": 8,
+      "districts": 7
+    },
+    {
+      "id": "AUTO M1208",
+      "title": "Hybrid Vehicles and Advanced Electric ",
+      "eligible": 16,
+      "outlines": 6,
+      "districts": 5
+    },
+    {
+      "id": "AUTO M1216",
+      "title": "Steering and Suspension",
+      "eligible": 17,
+      "outlines": 7,
+      "districts": 6
+    },
+    {
+      "id": "AVIA M1038",
+      "title": "Instrument Pilot/Instructor Ground Sch",
+      "eligible": 6,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "AVIA M1040",
+      "title": "Private Pilot 2 Simulation Lab",
+      "eligible": 6,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "AVIA M1043",
+      "title": "Commercial Pilot Aviation Ground Schoo",
+      "eligible": 20,
+      "outlines": 11,
+      "districts": 5
+    },
+    {
+      "id": "BIOL M1022",
+      "title": "Anatomy of the Head and Neck",
+      "eligible": 19,
+      "outlines": 5,
+      "districts": 5
+    },
+    {
+      "id": "BIOL M1032",
+      "title": "Introduction to Anatomy and Physiology",
+      "eligible": 5,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "BIOL M1036",
+      "title": "Animal Behavior",
+      "eligible": 6,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "BIOL M1063",
+      "title": "Biology of Human Cancer",
+      "eligible": 8,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "BIOL M1126",
+      "title": "Marine Biology (Non-Laboratory)",
+      "eligible": 54,
+      "outlines": 28,
+      "districts": 21
+    },
+    {
+      "id": "BIOL M1167",
+      "title": "Principles of Infectious Diseases and ",
+      "eligible": 8,
+      "outlines": 5,
+      "districts": 4
+    },
+    {
+      "id": "BIOL M1217",
+      "title": "Genetics",
+      "eligible": 7,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "BIOL M1218",
+      "title": "Introduction to Human Genetics",
+      "eligible": 24,
+      "outlines": 11,
+      "districts": 7
+    },
+    {
+      "id": "BIOL M1227",
+      "title": "Introduction to Human Nutrition",
+      "eligible": 5,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "BSOT M1213",
+      "title": "Medical Office Procedures",
+      "eligible": 16,
+      "outlines": 7,
+      "districts": 6
+    },
+    {
+      "id": "BSOT M1215",
+      "title": "Microsoft Office (Word, Excel, PowerPo",
+      "eligible": 12,
+      "outlines": 7,
+      "districts": 5
+    },
+    {
+      "id": "BSOT M1219",
+      "title": "Introduction to Personal Information M",
+      "eligible": 10,
+      "outlines": 5,
+      "districts": 3
+    },
+    {
+      "id": "BUSI M1001",
+      "title": "Intermediate Accounting 1",
+      "eligible": 28,
+      "outlines": 19,
+      "districts": 11
+    },
+    {
+      "id": "BUSI M1019",
+      "title": "Introduction to Accounting: Bookkeepin",
+      "eligible": 21,
+      "outlines": 15,
+      "districts": 9
+    },
+    {
+      "id": "BUSI M1024",
+      "title": "Accounting for Small Business",
+      "eligible": 13,
+      "outlines": 6,
+      "districts": 5
+    },
+    {
+      "id": "BUSI M1027",
+      "title": "Computerized Accounting",
+      "eligible": 24,
+      "outlines": 6,
+      "districts": 6
+    },
+    {
+      "id": "BUSI M1032",
+      "title": "Hospitality Managerial Accounting and ",
+      "eligible": 45,
+      "outlines": 20,
+      "districts": 14
+    },
+    {
+      "id": "BUSI M1037",
+      "title": "Accounting for Entrepreneurs and Busin",
+      "eligible": 10,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "BUSI M1038",
+      "title": "Accounting Ethics",
+      "eligible": 23,
+      "outlines": 10,
+      "districts": 9
+    },
+    {
+      "id": "BUSI M1041",
+      "title": "Excel for Accounting",
+      "eligible": 7,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "BUSI M1056",
+      "title": "Accounting for Government and Nonprofi",
+      "eligible": 14,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "BUSI M1057",
+      "title": "Governmental and Non-Profit Accounting",
+      "eligible": 14,
+      "outlines": 8,
+      "districts": 5
+    },
+    {
+      "id": "BUSI M1068",
+      "title": "Tax Accounting 1",
+      "eligible": 13,
+      "outlines": 11,
+      "districts": 4
+    },
+    {
+      "id": "BUSI M1069",
+      "title": "Intermediate Accounting 2",
+      "eligible": 20,
+      "outlines": 13,
+      "districts": 10
+    },
+    {
+      "id": "BUSI M1082",
+      "title": "Payroll Tax Accounting with Accounting",
+      "eligible": 54,
+      "outlines": 29,
+      "districts": 20
+    },
+    {
+      "id": "BUSI M1088",
+      "title": "Accounting for QuickBooks for Certific",
+      "eligible": 22,
+      "outlines": 15,
+      "districts": 11
+    },
+    {
+      "id": "BUSI M1090",
+      "title": "Keyboarding for Speed and Accuracy",
+      "eligible": 13,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "BUSI M1100",
+      "title": "Principles of Advertising and Promotio",
+      "eligible": 13,
+      "outlines": 6,
+      "districts": 6
+    },
+    {
+      "id": "BUSI M1125",
+      "title": "Basic Appraisal Principles and Procedu",
+      "eligible": 5,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "BUSI M1128",
+      "title": "Auditing",
+      "eligible": 22,
+      "outlines": 11,
+      "districts": 9
+    },
+    {
+      "id": "BUSI M1140",
+      "title": "Organizational Behavior",
+      "eligible": 25,
+      "outlines": 13,
+      "districts": 8
+    },
+    {
+      "id": "BUSI M1143",
+      "title": "Bookkeeping",
+      "eligible": 9,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "BUSI M1199",
+      "title": "Small Business Management",
+      "eligible": 32,
+      "outlines": 20,
+      "districts": 14
+    },
+    {
+      "id": "BUSI M1215",
+      "title": "Individual Income Taxation - Federal -",
+      "eligible": 19,
+      "outlines": 7,
+      "districts": 6
+    },
+    {
+      "id": "BUSI M1228",
+      "title": "International Documentation and Supply",
+      "eligible": 22,
+      "outlines": 8,
+      "districts": 8
+    },
+    {
+      "id": "BUSI M1234",
+      "title": "Digital Commerce: Content and Services",
+      "eligible": 21,
+      "outlines": 18,
+      "districts": 11
+    },
+    {
+      "id": "BUSI M1294",
+      "title": "Introduction to Ethics and Fraud in Ac",
+      "eligible": 6,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "BUSI M1301",
+      "title": "Federal and California Individual Inco",
+      "eligible": 16,
+      "outlines": 6,
+      "districts": 5
+    },
+    {
+      "id": "BUSI M1307",
+      "title": "Personal Finance and Investments",
+      "eligible": 12,
+      "outlines": 10,
+      "districts": 3
+    },
+    {
+      "id": "BUSI M1328",
+      "title": "Human Resource Management",
+      "eligible": 39,
+      "outlines": 21,
+      "districts": 16
+    },
+    {
+      "id": "BUSI M1331",
+      "title": "Human Relations in the Workplace",
+      "eligible": 10,
+      "outlines": 6,
+      "districts": 5
+    },
+    {
+      "id": "BUSI M1340",
+      "title": "QuickBooks for Small Business Accounti",
+      "eligible": 11,
+      "outlines": 7,
+      "districts": 6
+    },
+    {
+      "id": "BUSI M1361",
+      "title": "International Marketing",
+      "eligible": 16,
+      "outlines": 5,
+      "districts": 4
+    },
+    {
+      "id": "BUSI M1374",
+      "title": "Warehouse Management and Material Hand",
+      "eligible": 14,
+      "outlines": 7,
+      "districts": 5
+    },
+    {
+      "id": "BUSI M1377",
+      "title": "Computer Keyboarding: 10 Key",
+      "eligible": 11,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "BUSI M1408",
+      "title": "Retail Marketing, Merchandising & Cust",
+      "eligible": 29,
+      "outlines": 16,
+      "districts": 10
+    },
+    {
+      "id": "BUSI M1420",
+      "title": "Principles of Marketing",
+      "eligible": 50,
+      "outlines": 29,
+      "districts": 17
+    },
+    {
+      "id": "BUSI M1429",
+      "title": "Sales and Self-Promotion: Fundamentals",
+      "eligible": 17,
+      "outlines": 9,
+      "districts": 8
+    },
+    {
+      "id": "BUSI M1432",
+      "title": "Principles of Retailing Management",
+      "eligible": 12,
+      "outlines": 6,
+      "districts": 5
+    },
+    {
+      "id": "BUSI M1434",
+      "title": "Computerized Accounting Practice Using",
+      "eligible": 17,
+      "outlines": 8,
+      "districts": 7
+    },
+    {
+      "id": "BUSI M1439",
+      "title": "QuickBooks",
+      "eligible": 17,
+      "outlines": 7,
+      "districts": 7
+    },
+    {
+      "id": "BUSI M1492",
+      "title": "Content Considerations for Digital Mar",
+      "eligible": 6,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "CARP M1020",
+      "title": "Basic Wall Framing",
+      "eligible": 5,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "CARP M1032",
+      "title": "Commercial Floor Framing",
+      "eligible": 5,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "CDEV M1010",
+      "title": "Administration 1: Programs in Early Ch",
+      "eligible": 44,
+      "outlines": 11,
+      "districts": 11
+    },
+    {
+      "id": "CDEV M1024",
+      "title": "Adult Supervision and Mentoring in Ear",
+      "eligible": 43,
+      "outlines": 15,
+      "districts": 9
+    },
+    {
+      "id": "CDEV M1068",
+      "title": "Positive Guidance in Early Childhood P",
+      "eligible": 18,
+      "outlines": 10,
+      "districts": 8
+    },
+    {
+      "id": "CDEV M1085",
+      "title": "Infant and Toddler Development and Car",
+      "eligible": 6,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "CDEV M1087",
+      "title": "Infant and Toddler Education and Care",
+      "eligible": 18,
+      "outlines": 13,
+      "districts": 6
+    },
+    {
+      "id": "CDEV M1092",
+      "title": "Infant and Toddler Development and Car",
+      "eligible": 8,
+      "outlines": 6,
+      "districts": 3
+    },
+    {
+      "id": "CDEV M1157",
+      "title": "Guidance for Young Children",
+      "eligible": 7,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "CDEV M1167",
+      "title": "Children with Special Needs",
+      "eligible": 21,
+      "outlines": 7,
+      "districts": 6
+    },
+    {
+      "id": "CDEV M1182",
+      "title": "Introduction to Dual Language Learning",
+      "eligible": 7,
+      "outlines": 5,
+      "districts": 3
+    },
+    {
+      "id": "CDEV M1185",
+      "title": "Infant and Toddler Development",
+      "eligible": 54,
+      "outlines": 21,
+      "districts": 14
+    },
+    {
+      "id": "CDEV M1197",
+      "title": "Emergent Literacy and Children's Liter",
+      "eligible": 6,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "CDEV M1290",
+      "title": "Infant/Toddler Growth and Development ",
+      "eligible": 10,
+      "outlines": 8,
+      "districts": 5
+    },
+    {
+      "id": "CHEM M1006",
+      "title": "Introductory General, Organic, and Bio",
+      "eligible": 6,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "CHIN M1001",
+      "title": "Chinese 1",
+      "eligible": 6,
+      "outlines": 5,
+      "districts": 4
+    },
+    {
+      "id": "CHIN M1022",
+      "title": "Intermediate Mandarin (Second Quarter)",
+      "eligible": 14,
+      "outlines": 6,
+      "districts": 3
+    },
+    {
+      "id": "CNSM M1009",
+      "title": "Building Codes and Zoning",
+      "eligible": 6,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "CNSM M1018",
+      "title": "Computer Applications in Construction ",
+      "eligible": 12,
+      "outlines": 6,
+      "districts": 6
+    },
+    {
+      "id": "CNST M1025",
+      "title": "Finish Carpentry 1 - Interior Finish",
+      "eligible": 17,
+      "outlines": 8,
+      "districts": 8
+    },
+    {
+      "id": "CNST M1072",
+      "title": "Stair Building and Framing",
+      "eligible": 15,
+      "outlines": 8,
+      "districts": 5
+    },
+    {
+      "id": "CNST M1137",
+      "title": "Residential Wiring",
+      "eligible": 6,
+      "outlines": 5,
+      "districts": 5
+    },
+    {
+      "id": "COMM M1068",
+      "title": "Rhetoric of Popular Culture",
+      "eligible": 6,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "COMP M1009",
+      "title": "Developing Using AWS Cloud Services",
+      "eligible": 9,
+      "outlines": 5,
+      "districts": 3
+    },
+    {
+      "id": "COMP M1068",
+      "title": "Essential Tools for Machine/Deep Learn",
+      "eligible": 10,
+      "outlines": 5,
+      "districts": 3
+    },
+    {
+      "id": "COUN M1063",
+      "title": "Co-Occurring Disorders: Addictions and",
+      "eligible": 13,
+      "outlines": 9,
+      "districts": 4
+    },
+    {
+      "id": "COUN M1069",
+      "title": "Introduction to College",
+      "eligible": 23,
+      "outlines": 11,
+      "districts": 5
+    },
+    {
+      "id": "CRIM M1011",
+      "title": "Alcohol, Narcotics and Drug Abuse",
+      "eligible": 5,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "CRIM M1080",
+      "title": "Sexual Assault, Police and Community R",
+      "eligible": 9,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "CRIM M1099",
+      "title": "Transportation and Border Security Man",
+      "eligible": 8,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "CRIM M1106",
+      "title": "Civil Litigation Practice and Procedur",
+      "eligible": 20,
+      "outlines": 11,
+      "districts": 11
+    },
+    {
+      "id": "CRIM M1135",
+      "title": "Control and Supervision in Corrections",
+      "eligible": 15,
+      "outlines": 6,
+      "districts": 4
+    },
+    {
+      "id": "CRIM M1143",
+      "title": "Field Probation Officer Core Course (F",
+      "eligible": 10,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "CRIM M1151",
+      "title": "Terrorism and Counterterrorism for Pub",
+      "eligible": 8,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "CRIM M1160",
+      "title": "Ethics/Custody Crime Scene and Evidenc",
+      "eligible": 8,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "CRIM M1171",
+      "title": "Understanding Street and Prison Gangs",
+      "eligible": 12,
+      "outlines": 9,
+      "districts": 8
+    },
+    {
+      "id": "CRIM M1213",
+      "title": "Introduction to Emergency Management",
+      "eligible": 7,
+      "outlines": 5,
+      "districts": 5
+    },
+    {
+      "id": "CRIM M1236",
+      "title": "Police Field Operations",
+      "eligible": 8,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "CRIM M1259",
+      "title": "Intelligence Analysis and Security Man",
+      "eligible": 27,
+      "outlines": 13,
+      "districts": 10
+    },
+    {
+      "id": "CRIM M1265",
+      "title": "Interviewing, Interrogation and Crisis",
+      "eligible": 7,
+      "outlines": 7,
+      "districts": 3
+    },
+    {
+      "id": "CRIM M1275",
+      "title": "Investigative Report Writing for the P",
+      "eligible": 10,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "CRIM M1293",
+      "title": "Patrol Procedures and Police Report Wr",
+      "eligible": 23,
+      "outlines": 12,
+      "districts": 8
+    },
+    {
+      "id": "CULN M1010",
+      "title": "Pastry Skills and Principles",
+      "eligible": 7,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "CULN M1016",
+      "title": "American Regional Cuisine",
+      "eligible": 7,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "CULN M1023",
+      "title": "Artisanal Breads, Specialty Breads",
+      "eligible": 7,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "CULN M1045",
+      "title": "Professional Baking and Pastry Product",
+      "eligible": 12,
+      "outlines": 6,
+      "districts": 6
+    },
+    {
+      "id": "CULN M1092",
+      "title": "International Cuisine",
+      "eligible": 5,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "CULN M1096",
+      "title": "Cuisines of the World",
+      "eligible": 8,
+      "outlines": 7,
+      "districts": 4
+    },
+    {
+      "id": "CULN M1124",
+      "title": "Food and Wine Pairing",
+      "eligible": 11,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "CULN M1147",
+      "title": "Menu Planning for Child Nutrition",
+      "eligible": 13,
+      "outlines": 9,
+      "districts": 8
+    },
+    {
+      "id": "DANC M1004",
+      "title": "Modern Dance 1",
+      "eligible": 36,
+      "outlines": 15,
+      "districts": 12
+    },
+    {
+      "id": "DANC M1005",
+      "title": "Tap Dance 1",
+      "eligible": 20,
+      "outlines": 6,
+      "districts": 5
+    },
+    {
+      "id": "DANC M1006",
+      "title": "Choreography 2",
+      "eligible": 12,
+      "outlines": 8,
+      "districts": 5
+    },
+    {
+      "id": "DANC M1009",
+      "title": "Jazz Dance 2",
+      "eligible": 33,
+      "outlines": 12,
+      "districts": 10
+    },
+    {
+      "id": "DANC M1019",
+      "title": "Ballet, Advanced",
+      "eligible": 8,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "DANC M1031",
+      "title": "Advanced Jazz Dance",
+      "eligible": 9,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "DANC M1061",
+      "title": "Beginning Ballet A",
+      "eligible": 18,
+      "outlines": 10,
+      "districts": 8
+    },
+    {
+      "id": "DANC M1071",
+      "title": "Ballet 1",
+      "eligible": 34,
+      "outlines": 11,
+      "districts": 10
+    },
+    {
+      "id": "DANC M1074",
+      "title": "Ballet 2",
+      "eligible": 32,
+      "outlines": 11,
+      "districts": 10
+    },
+    {
+      "id": "DANC M1077",
+      "title": "Ballet 3",
+      "eligible": 26,
+      "outlines": 7,
+      "districts": 6
+    },
+    {
+      "id": "DANC M1084",
+      "title": "Ballet 4",
+      "eligible": 22,
+      "outlines": 6,
+      "districts": 5
+    },
+    {
+      "id": "DANC M1092",
+      "title": "Ballroom Dance - Intermediate",
+      "eligible": 7,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "DANC M1107",
+      "title": "Beginning Hip Hop Dance A",
+      "eligible": 10,
+      "outlines": 5,
+      "districts": 3
+    },
+    {
+      "id": "DANC M1108",
+      "title": "Beginning Dance - Jazz",
+      "eligible": 18,
+      "outlines": 9,
+      "districts": 9
+    },
+    {
+      "id": "DANC M1109",
+      "title": "Beginning Modern Dance A",
+      "eligible": 18,
+      "outlines": 11,
+      "districts": 9
+    },
+    {
+      "id": "DANC M1111",
+      "title": "Tap Dance: Beginning",
+      "eligible": 11,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "DANC M1123",
+      "title": "Choreography",
+      "eligible": 13,
+      "outlines": 6,
+      "districts": 5
+    },
+    {
+      "id": "DANC M1131",
+      "title": "Choreography 1",
+      "eligible": 14,
+      "outlines": 11,
+      "districts": 8
+    },
+    {
+      "id": "DANC M1136",
+      "title": "Pilates - Reformer with Mat",
+      "eligible": 8,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "DANC M1197",
+      "title": "Hip Hop Dance",
+      "eligible": 8,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "DANC M1198",
+      "title": "Hip Hop Dance 1",
+      "eligible": 9,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "DANC M1200",
+      "title": "Hip Hop Dance 2",
+      "eligible": 9,
+      "outlines": 5,
+      "districts": 3
+    },
+    {
+      "id": "DANC M1202",
+      "title": "Hip Hop Dance 3",
+      "eligible": 6,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "DANC M1204",
+      "title": "Intermediate Hip-Hop Dance",
+      "eligible": 12,
+      "outlines": 5,
+      "districts": 5
+    },
+    {
+      "id": "DANC M1214",
+      "title": "Jazz Dance 1",
+      "eligible": 38,
+      "outlines": 15,
+      "districts": 12
+    },
+    {
+      "id": "DANC M1218",
+      "title": "Latin Social and Salsa Dance 1",
+      "eligible": 7,
+      "outlines": 6,
+      "districts": 3
+    },
+    {
+      "id": "DANC M1283",
+      "title": "Intermediate Jazz Dance",
+      "eligible": 20,
+      "outlines": 9,
+      "districts": 9
+    },
+    {
+      "id": "DANC M1285",
+      "title": "Dance, Modern, Intermediate",
+      "eligible": 15,
+      "outlines": 8,
+      "districts": 8
+    },
+    {
+      "id": "DANC M1289",
+      "title": "Tap Dance, Intermediate",
+      "eligible": 7,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "DANC M1296",
+      "title": "Jazz Dance 4",
+      "eligible": 20,
+      "outlines": 5,
+      "districts": 4
+    },
+    {
+      "id": "DANC M1324",
+      "title": "Rehearsal and Performance in Dance",
+      "eligible": 9,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "DANC M1327",
+      "title": "Dance Production",
+      "eligible": 10,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "DANC M1344",
+      "title": "Hip Hop 1",
+      "eligible": 21,
+      "outlines": 8,
+      "districts": 6
+    },
+    {
+      "id": "DANC M1346",
+      "title": "Hip Hop 2",
+      "eligible": 14,
+      "outlines": 6,
+      "districts": 4
+    },
+    {
+      "id": "DANC M1351",
+      "title": "Hip Hop - Intermediate",
+      "eligible": 6,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "DENT M1020",
+      "title": "Clinical Chairside Assisting",
+      "eligible": 12,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "DENT M1036",
+      "title": "Clinical Dental Hygiene #2",
+      "eligible": 9,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "DENT M1037",
+      "title": "Clinical Dental Hygiene #3",
+      "eligible": 9,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "DENT M1046",
+      "title": "Medical Assisting Externship: Administ",
+      "eligible": 18,
+      "outlines": 9,
+      "districts": 5
+    },
+    {
+      "id": "DENT M1059",
+      "title": "Infection and Hazard Control and Medic",
+      "eligible": 9,
+      "outlines": 5,
+      "districts": 4
+    },
+    {
+      "id": "DENT M1062",
+      "title": "Pit and Fissure Sealants and Coronal P",
+      "eligible": 11,
+      "outlines": 5,
+      "districts": 4
+    },
+    {
+      "id": "DENT M1080",
+      "title": "Tooth Morphology, Oral Histology, and ",
+      "eligible": 10,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "DENT M1092",
+      "title": "General and Oral Pathology",
+      "eligible": 11,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "DRAF M1020",
+      "title": "Computer Aided Drafting (CAD)",
+      "eligible": 11,
+      "outlines": 7,
+      "districts": 5
+    },
+    {
+      "id": "DRAF M1040",
+      "title": "Geometric Dimensioning and Tolerancing",
+      "eligible": 24,
+      "outlines": 12,
+      "districts": 10
+    },
+    {
+      "id": "ECON M1020",
+      "title": "International Economics",
+      "eligible": 5,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "ECON M1021",
+      "title": "Introduction to Economics",
+      "eligible": 14,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "ELCT M1010",
+      "title": "Fundamentals of Direct Current Electri",
+      "eligible": 7,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "ELCT M1011",
+      "title": "Foundations of Electronics-DC and AC C",
+      "eligible": 9,
+      "outlines": 5,
+      "districts": 4
+    },
+    {
+      "id": "ELET M1071",
+      "title": "Introduction to Microcontrollers and E",
+      "eligible": 9,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "ENGL M1042",
+      "title": "Advanced Creative Writing",
+      "eligible": 9,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "ENGL M1053",
+      "title": "African American Literature - Honors",
+      "eligible": 10,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "ENGL M1107",
+      "title": "Introduction to the Bible as Literatur",
+      "eligible": 37,
+      "outlines": 22,
+      "districts": 12
+    },
+    {
+      "id": "ENGL M1122",
+      "title": "California Literature",
+      "eligible": 10,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "ENGL M1197",
+      "title": "Writing in Creative Nonfiction",
+      "eligible": 13,
+      "outlines": 5,
+      "districts": 4
+    },
+    {
+      "id": "ENGL M1249",
+      "title": "Fiction Writing (Adv)",
+      "eligible": 10,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "ENGL M1280",
+      "title": "Unmasking Comics: The Dawn of the Grap",
+      "eligible": 10,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "ENGL M1330",
+      "title": "Introduction to Shakespeare (The Drama",
+      "eligible": 45,
+      "outlines": 21,
+      "districts": 16
+    },
+    {
+      "id": "ENGL M1352",
+      "title": "Multicultural Literature by American W",
+      "eligible": 12,
+      "outlines": 7,
+      "districts": 6
+    },
+    {
+      "id": "ENGL M1369",
+      "title": "American Literature: The Short Story",
+      "eligible": 25,
+      "outlines": 10,
+      "districts": 7
+    },
+    {
+      "id": "ENGL M1375",
+      "title": "Women Writers: Multicultural Perspecti",
+      "eligible": 9,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "ENGR M1008",
+      "title": "Introduction to Circuit Analysis",
+      "eligible": 5,
+      "outlines": 5,
+      "districts": 4
+    },
+    {
+      "id": "ENVR M1011",
+      "title": "Watershed Ecology and Habitat Restorat",
+      "eligible": 9,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "ENVR M1103",
+      "title": "Forest Health and Protection",
+      "eligible": 5,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "ENVS M1083",
+      "title": "Theory, Operation, and Maintenance of ",
+      "eligible": 8,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "ETHN M1018",
+      "title": "Introduction to Chicana and Chicano St",
+      "eligible": 11,
+      "outlines": 7,
+      "districts": 4
+    },
+    {
+      "id": "ETHS M1060",
+      "title": "African American Studies",
+      "eligible": 55,
+      "outlines": 21,
+      "districts": 12
+    },
+    {
+      "id": "ETHS M1080",
+      "title": "Introduction to Asian American and Pac",
+      "eligible": 18,
+      "outlines": 6,
+      "districts": 4
+    },
+    {
+      "id": "ETHS M1082",
+      "title": "Introduction to Asian American Studies",
+      "eligible": 37,
+      "outlines": 11,
+      "districts": 11
+    },
+    {
+      "id": "ETHS M1117",
+      "title": "Introduction to Native American Studie",
+      "eligible": 44,
+      "outlines": 14,
+      "districts": 10
+    },
+    {
+      "id": "ETHS M1124",
+      "title": "Introduction to Native American and In",
+      "eligible": 12,
+      "outlines": 5,
+      "districts": 4
+    },
+    {
+      "id": "ETHS M1150",
+      "title": "Introduction to Black Studies",
+      "eligible": 18,
+      "outlines": 9,
+      "districts": 7
+    },
+    {
+      "id": "ETHS M1179",
+      "title": "Introduction to Latine and Chicanx Stu",
+      "eligible": 8,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "ETHS M1206",
+      "title": "Introduction to Ethnic Studies",
+      "eligible": 45,
+      "outlines": 13,
+      "districts": 13
+    },
+    {
+      "id": "ETHS M1239",
+      "title": "Asian Pacific Islanders in United Stat",
+      "eligible": 7,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "FASH M1021",
+      "title": "Fundamental Principles of Clothing Con",
+      "eligible": 11,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "FASH M1025",
+      "title": "Retail and Fashion Buying Practices",
+      "eligible": 10,
+      "outlines": 6,
+      "districts": 5
+    },
+    {
+      "id": "FASH M1061",
+      "title": "Draping",
+      "eligible": 6,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "FASH M1062",
+      "title": "Advanced Draping and Fashion Design",
+      "eligible": 15,
+      "outlines": 8,
+      "districts": 5
+    },
+    {
+      "id": "FASH M1069",
+      "title": "History of Fashion",
+      "eligible": 10,
+      "outlines": 5,
+      "districts": 5
+    },
+    {
+      "id": "FASH M1074",
+      "title": "Introduction to the Fashion Industry",
+      "eligible": 10,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "FASH M1077",
+      "title": "Computer Aided Fashion Design and Merc",
+      "eligible": 16,
+      "outlines": 5,
+      "districts": 5
+    },
+    {
+      "id": "FASH M1080",
+      "title": "Fashion Promotion and Management",
+      "eligible": 10,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "FASH M1083",
+      "title": "Introduction to Fashion Styling and Cu",
+      "eligible": 8,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "FASH M1094",
+      "title": "Home Staging and Visual Merchandising",
+      "eligible": 19,
+      "outlines": 6,
+      "districts": 6
+    },
+    {
+      "id": "FASH M1098",
+      "title": "Tailoring",
+      "eligible": 7,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "FASH M1099",
+      "title": "Textiles",
+      "eligible": 21,
+      "outlines": 7,
+      "districts": 6
+    },
+    {
+      "id": "FCSH M1003",
+      "title": "Admin 2: Personnel and Leadership in E",
+      "eligible": 7,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "FCSH M1020",
+      "title": "Development of Infants and Toddlers",
+      "eligible": 35,
+      "outlines": 10,
+      "districts": 9
+    },
+    {
+      "id": "FDNT M1053",
+      "title": "Introduction to Careers in Nutrition, ",
+      "eligible": 9,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "FIRE M1010",
+      "title": "Firefighter Type 1 (S131)",
+      "eligible": 5,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "FIRE M1014",
+      "title": "Rescue Systems 1",
+      "eligible": 6,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "FIRE M1034",
+      "title": "Fire Inspector 1D: Field Inspection - ",
+      "eligible": 17,
+      "outlines": 6,
+      "districts": 5
+    },
+    {
+      "id": "FIRE M1049",
+      "title": "Fire Inspector 1B: Introduction to Fir",
+      "eligible": 16,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "FIRE M1055",
+      "title": "Fire Inspector 1C: Field Inspection",
+      "eligible": 14,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "FIRE M1064",
+      "title": "S-200 Initial Attack Incident Commande",
+      "eligible": 8,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "FIRE M1066",
+      "title": "I-200 Incident Command System for Init",
+      "eligible": 18,
+      "outlines": 6,
+      "districts": 6
+    },
+    {
+      "id": "FIRE M1068",
+      "title": "Fire Operations in the Wildland/Urban ",
+      "eligible": 11,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "FIRE M1070",
+      "title": "Portable Pumps and Water Use (S-211)",
+      "eligible": 9,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "FIRE M1076",
+      "title": "Wildland Firefighting - Firing Operati",
+      "eligible": 10,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "FIRE M1080",
+      "title": "Engine Boss (Single Resource) (Blended",
+      "eligible": 19,
+      "outlines": 8,
+      "districts": 5
+    },
+    {
+      "id": "FIRE M1082",
+      "title": "Heavy Equipment Boss (S-236)",
+      "eligible": 5,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "FIRE M1111",
+      "title": "General Administrative Functions for C",
+      "eligible": 12,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "FIRE M1135",
+      "title": "Fire Marshal Certification: Company Of",
+      "eligible": 13,
+      "outlines": 5,
+      "districts": 4
+    },
+    {
+      "id": "FIRE M1145",
+      "title": "Intermediate Incident Command System: ",
+      "eligible": 11,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "FIRE M1151",
+      "title": "S-339 Division/Group Supervisor- ALL R",
+      "eligible": 9,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "FIRE M1166",
+      "title": "Chief Fire Officer 3A: Human Resources",
+      "eligible": 15,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "FIRE M1176",
+      "title": "Chief Fire Officer 3C: General Adminis",
+      "eligible": 15,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "FIRE M1258",
+      "title": "Rope Rescue Awareness/Operations",
+      "eligible": 18,
+      "outlines": 5,
+      "districts": 4
+    },
+    {
+      "id": "FIRE M1268",
+      "title": "Fire Behavior and Combustion",
+      "eligible": 33,
+      "outlines": 17,
+      "districts": 12
+    },
+    {
+      "id": "FIRE M1300",
+      "title": "Hazardous Materials First Responder Op",
+      "eligible": 14,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "FIRE M1325",
+      "title": "Fire Fighting Tactics and Strategy",
+      "eligible": 7,
+      "outlines": 5,
+      "districts": 5
+    },
+    {
+      "id": "FIRE M1326",
+      "title": "Wildland Fire Logistics, Finance, and ",
+      "eligible": 7,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "FIRE M1332",
+      "title": "Fire Protection Hydraulics and Water S",
+      "eligible": 14,
+      "outlines": 5,
+      "districts": 5
+    },
+    {
+      "id": "FIRE M1346",
+      "title": "Wildland Fire Operations (Ground, Air)",
+      "eligible": 8,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "FTVE M1068",
+      "title": "Introduction to Documentary Filmmaking",
+      "eligible": 10,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "FTVE M1095",
+      "title": "Screenwriting: Intermediate",
+      "eligible": 9,
+      "outlines": 5,
+      "districts": 5
+    },
+    {
+      "id": "GEOG M1002",
+      "title": "Data Acquisition and Management in Geo",
+      "eligible": 10,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "GEOG M1027",
+      "title": "Introduction to Climate Change",
+      "eligible": 8,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "GEOG M1090",
+      "title": "Introduction to Environmental Remote S",
+      "eligible": 23,
+      "outlines": 11,
+      "districts": 9
+    },
+    {
+      "id": "GEOL M1014",
+      "title": "Natural Disasters",
+      "eligible": 14,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "GEOL M1025",
+      "title": "Geologic Field Studies of the Eastern ",
+      "eligible": 15,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "GEOL M1057",
+      "title": "Introduction to Physical Oceanography",
+      "eligible": 45,
+      "outlines": 19,
+      "districts": 12
+    },
+    {
+      "id": "GEOL M1061",
+      "title": "Geologic Studies of Point Reyes and th",
+      "eligible": 6,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "GEOL M1064",
+      "title": "Field Studies in Geology: Southern Cal",
+      "eligible": 9,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "GERM M1001",
+      "title": "Intermediate German 1",
+      "eligible": 9,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "GERM M1016",
+      "title": "Elementary German 2",
+      "eligible": 14,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "GERO M1004",
+      "title": "Dying and Death",
+      "eligible": 9,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "GFCD M1001",
+      "title": "Web Programming: JavaScript",
+      "eligible": 23,
+      "outlines": 14,
+      "districts": 6
+    },
+    {
+      "id": "GFCD M1039",
+      "title": "Packaging Design",
+      "eligible": 5,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "HEIT M1014",
+      "title": "Basic Pharmacology A",
+      "eligible": 8,
+      "outlines": 5,
+      "districts": 5
+    },
+    {
+      "id": "HEIT M1019",
+      "title": "CPT (Current Procedural Terminology) A",
+      "eligible": 16,
+      "outlines": 7,
+      "districts": 6
+    },
+    {
+      "id": "HEIT M1030",
+      "title": "Introduction to Public Health Informat",
+      "eligible": 6,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "HEIT M1040",
+      "title": "Healthcare Reimbursement and Revenue M",
+      "eligible": 11,
+      "outlines": 6,
+      "districts": 5
+    },
+    {
+      "id": "HIST M1074",
+      "title": "History of Latin America",
+      "eligible": 12,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "HIST M1085",
+      "title": "History of Mexico, Colonial to Contemp",
+      "eligible": 11,
+      "outlines": 6,
+      "districts": 5
+    },
+    {
+      "id": "HIST M1098",
+      "title": "Native American History",
+      "eligible": 9,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "HIST M1178",
+      "title": "Cultural History of Mexico",
+      "eligible": 43,
+      "outlines": 20,
+      "districts": 16
+    },
+    {
+      "id": "HIST M1191",
+      "title": "Women in United States History",
+      "eligible": 14,
+      "outlines": 8,
+      "districts": 7
+    },
+    {
+      "id": "HLTH M1005",
+      "title": "Medical Assisting Administrative",
+      "eligible": 7,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "HLTH M1043",
+      "title": "CPT (Current Procedural Terminology) B",
+      "eligible": 9,
+      "outlines": 5,
+      "districts": 4
+    },
+    {
+      "id": "HLTH M1053",
+      "title": "Introduction to Pharmacology and Medic",
+      "eligible": 15,
+      "outlines": 8,
+      "districts": 6
+    },
+    {
+      "id": "HLTH M1075",
+      "title": "Clinical Hematology, Hemostasis, and B",
+      "eligible": 8,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "HLTH M1084",
+      "title": "Community Health Worker (CHW) Principl",
+      "eligible": 6,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "HLTH M1108",
+      "title": "The Electronic Health Record",
+      "eligible": 7,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "HLTH M1129",
+      "title": "Introduction to Public Health",
+      "eligible": 10,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "HORT M1028",
+      "title": "Introduction to Floral Design- Spring ",
+      "eligible": 17,
+      "outlines": 7,
+      "districts": 5
+    },
+    {
+      "id": "HORT M1049",
+      "title": "Nursery and Greenhouse Practices: Summ",
+      "eligible": 13,
+      "outlines": 5,
+      "districts": 5
+    },
+    {
+      "id": "HORT M1074",
+      "title": "Horticultural Practices: Turfgrass Man",
+      "eligible": 8,
+      "outlines": 5,
+      "districts": 4
+    },
+    {
+      "id": "HORT M1090",
+      "title": "California Native Plants & Plant Commu",
+      "eligible": 8,
+      "outlines": 5,
+      "districts": 4
+    },
+    {
+      "id": "HTEC M1070",
+      "title": "Medical Law and Ethics",
+      "eligible": 5,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "HTEC M1086",
+      "title": "Phlebotomy",
+      "eligible": 10,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "HTEC M1232",
+      "title": "Medical Terminology 1",
+      "eligible": 5,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "HUMA M1057",
+      "title": "Conflict Resolution and Mediation",
+      "eligible": 5,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "IDST M1052",
+      "title": "Stress and Anxiety Management for Emot",
+      "eligible": 12,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "IDST M1064",
+      "title": "Life and Career Planning",
+      "eligible": 40,
+      "outlines": 11,
+      "districts": 9
+    },
+    {
+      "id": "IMNT M1006",
+      "title": "Programmable Logic Controllers (PLCs)",
+      "eligible": 21,
+      "outlines": 11,
+      "districts": 7
+    },
+    {
+      "id": "INDT M1060",
+      "title": "Electrical Power Motors and Controls",
+      "eligible": 7,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "INDT M1129",
+      "title": "Reciprocating Powerplant Systems and C",
+      "eligible": 10,
+      "outlines": 6,
+      "districts": 3
+    },
+    {
+      "id": "INDT M1145",
+      "title": "Powerplant Theory and Maintenance Fund",
+      "eligible": 9,
+      "outlines": 5,
+      "districts": 3
+    },
+    {
+      "id": "INTD M1004",
+      "title": "History of Interior Architecture and F",
+      "eligible": 10,
+      "outlines": 5,
+      "districts": 4
+    },
+    {
+      "id": "INTD M1007",
+      "title": "Kitchen and Bath Design",
+      "eligible": 15,
+      "outlines": 6,
+      "districts": 5
+    },
+    {
+      "id": "INTD M1020",
+      "title": "Interior Design Studio 1",
+      "eligible": 8,
+      "outlines": 5,
+      "districts": 5
+    },
+    {
+      "id": "INTD M1033",
+      "title": "Materials and Products for Interior Ar",
+      "eligible": 6,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "ITAL M1026",
+      "title": "Intermediate Italian 1",
+      "eligible": 12,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "ITIS M1040",
+      "title": "Windows Server--Administering",
+      "eligible": 10,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "ITIS M1042",
+      "title": "Introduction to SQL Databases and NoSQ",
+      "eligible": 12,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "ITIS M1084",
+      "title": "Advanced Website Development Using Jav",
+      "eligible": 9,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "ITIS M1128",
+      "title": "Wide Area Networks Implementation and ",
+      "eligible": 10,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "ITIS M1231",
+      "title": "Introduction to Computer Forensics Inv",
+      "eligible": 8,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "ITIS M1377",
+      "title": "Business Programming - Java--Beginning",
+      "eligible": 5,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "ITIS M1436",
+      "title": "Introduction to SQL Programming",
+      "eligible": 18,
+      "outlines": 11,
+      "districts": 10
+    },
+    {
+      "id": "ITIS M1439",
+      "title": "Beginning iOS App Development",
+      "eligible": 7,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "ITIS M1458",
+      "title": "Microsoft Outlook",
+      "eligible": 9,
+      "outlines": 5,
+      "districts": 5
+    },
+    {
+      "id": "ITIS M1477",
+      "title": "Python Programming",
+      "eligible": 10,
+      "outlines": 6,
+      "districts": 5
+    },
+    {
+      "id": "ITIS M1488",
+      "title": "Microsoft Windows Client (MD-100/101) ",
+      "eligible": 8,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "ITIS M1504",
+      "title": "Switching, Routing, and Wireless Essen",
+      "eligible": 6,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "ITIS M1578",
+      "title": "Introduction to Web Development Coding",
+      "eligible": 9,
+      "outlines": 6,
+      "districts": 5
+    },
+    {
+      "id": "JAPN M1022",
+      "title": "Japanese 1",
+      "eligible": 8,
+      "outlines": 6,
+      "districts": 6
+    },
+    {
+      "id": "JAPN M1024",
+      "title": "Japanese 2",
+      "eligible": 7,
+      "outlines": 6,
+      "districts": 6
+    },
+    {
+      "id": "JAPN M1026",
+      "title": "Japanese 3",
+      "eligible": 5,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "JAPN M1029",
+      "title": "Japanese 4",
+      "eligible": 5,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "JAPN M1032",
+      "title": "Beginning Japanese",
+      "eligible": 7,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "JOUR M1017",
+      "title": "Digital Documentary Broadcast Producti",
+      "eligible": 13,
+      "outlines": 5,
+      "districts": 5
+    },
+    {
+      "id": "KINE M1002",
+      "title": "Theories and Strategies of Badminton 1",
+      "eligible": 51,
+      "outlines": 21,
+      "districts": 15
+    },
+    {
+      "id": "KINE M1024",
+      "title": "Pickleball Level 2",
+      "eligible": 20,
+      "outlines": 5,
+      "districts": 3
+    },
+    {
+      "id": "KINE M1098",
+      "title": "Soccer, Advanced",
+      "eligible": 24,
+      "outlines": 8,
+      "districts": 6
+    },
+    {
+      "id": "KINE M1102",
+      "title": "Swimming - Advanced",
+      "eligible": 23,
+      "outlines": 8,
+      "districts": 7
+    },
+    {
+      "id": "KINE M1104",
+      "title": "Tennis - Advanced",
+      "eligible": 30,
+      "outlines": 8,
+      "districts": 7
+    },
+    {
+      "id": "KINE M1105",
+      "title": "Weight Training - Advanced",
+      "eligible": 23,
+      "outlines": 8,
+      "districts": 7
+    },
+    {
+      "id": "KINE M1136",
+      "title": "Step Aerobics and Weight Training",
+      "eligible": 29,
+      "outlines": 10,
+      "districts": 5
+    },
+    {
+      "id": "KINE M1169",
+      "title": "Archery 1 - Beginning Archery",
+      "eligible": 7,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "KINE M1171",
+      "title": "Intermediate Archery",
+      "eligible": 7,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "KINE M1178",
+      "title": "Fitness for Martial Arts - Introductio",
+      "eligible": 12,
+      "outlines": 8,
+      "districts": 6
+    },
+    {
+      "id": "KINE M1209",
+      "title": "Introduction to Athletic Training",
+      "eligible": 13,
+      "outlines": 7,
+      "districts": 5
+    },
+    {
+      "id": "KINE M1213",
+      "title": "Beginning Adapted Badminton",
+      "eligible": 28,
+      "outlines": 9,
+      "districts": 7
+    },
+    {
+      "id": "KINE M1220",
+      "title": "Badminton - Intermediate",
+      "eligible": 25,
+      "outlines": 9,
+      "districts": 8
+    },
+    {
+      "id": "KINE M1224",
+      "title": "Beginning Baseball",
+      "eligible": 14,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "KINE M1230",
+      "title": "Baseball 1",
+      "eligible": 20,
+      "outlines": 8,
+      "districts": 7
+    },
+    {
+      "id": "KINE M1241",
+      "title": "Theory of Baseball",
+      "eligible": 11,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "KINE M1244",
+      "title": "Basketball",
+      "eligible": 50,
+      "outlines": 16,
+      "districts": 13
+    },
+    {
+      "id": "KINE M1245",
+      "title": "Basketball - Beginning",
+      "eligible": 37,
+      "outlines": 12,
+      "districts": 10
+    },
+    {
+      "id": "KINE M1269",
+      "title": "Theory of Basketball",
+      "eligible": 11,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "KINE M1271",
+      "title": "Theories and Strategies of Intercolleg",
+      "eligible": 19,
+      "outlines": 7,
+      "districts": 4
+    },
+    {
+      "id": "KINE M1281",
+      "title": "Intermediate Soccer Beach Volleyball",
+      "eligible": 42,
+      "outlines": 13,
+      "districts": 7
+    },
+    {
+      "id": "KINE M1308",
+      "title": "Swim for Fitness - Beginning",
+      "eligible": 5,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "KINE M1312",
+      "title": "Intercollegiate Women's Flag Football ",
+      "eligible": 16,
+      "outlines": 8,
+      "districts": 7
+    },
+    {
+      "id": "KINE M1315",
+      "title": "Beginning Futsal",
+      "eligible": 11,
+      "outlines": 5,
+      "districts": 5
+    },
+    {
+      "id": "KINE M1318",
+      "title": "Golf - Beginning",
+      "eligible": 32,
+      "outlines": 9,
+      "districts": 9
+    },
+    {
+      "id": "KINE M1319",
+      "title": "Hatha Yoga - Beginning",
+      "eligible": 6,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "KINE M1320",
+      "title": "Hiking for Fitness 1- Fundamentals",
+      "eligible": 11,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "KINE M1330",
+      "title": "Pickleball - Beginning",
+      "eligible": 30,
+      "outlines": 8,
+      "districts": 6
+    },
+    {
+      "id": "KINE M1334",
+      "title": "Beginning Spinning",
+      "eligible": 8,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "KINE M1336",
+      "title": "Beginning Surfing - Techniques and Ana",
+      "eligible": 7,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "KINE M1338",
+      "title": "Beginning Table Tennis",
+      "eligible": 8,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "KINE M1339",
+      "title": "Tennis - Beginning",
+      "eligible": 39,
+      "outlines": 17,
+      "districts": 15
+    },
+    {
+      "id": "KINE M1342",
+      "title": "Volleyball - Beginning",
+      "eligible": 39,
+      "outlines": 13,
+      "districts": 12
+    },
+    {
+      "id": "KINE M1344",
+      "title": "Yoga, Beginning",
+      "eligible": 24,
+      "outlines": 8,
+      "districts": 7
+    },
+    {
+      "id": "KINE M1402",
+      "title": "Introduction to Care/Prevention of Act",
+      "eligible": 46,
+      "outlines": 24,
+      "districts": 15
+    },
+    {
+      "id": "KINE M1405",
+      "title": "Fitness Center",
+      "eligible": 6,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "KINE M1414",
+      "title": "Tai Chi for Health and Wellness",
+      "eligible": 12,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "KINE M1426",
+      "title": "Mountaineering and Rock Climbing",
+      "eligible": 12,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "KINE M1433",
+      "title": "Theory of Coaching",
+      "eligible": 12,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "KINE M1486",
+      "title": "Cross Training",
+      "eligible": 10,
+      "outlines": 5,
+      "districts": 3
+    },
+    {
+      "id": "KINE M1501",
+      "title": "Self-Defense",
+      "eligible": 21,
+      "outlines": 8,
+      "districts": 7
+    },
+    {
+      "id": "KINE M1529",
+      "title": "Physiology of Exercise",
+      "eligible": 7,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "KINE M1576",
+      "title": "Walking for Fitness: Intermediate",
+      "eligible": 15,
+      "outlines": 6,
+      "districts": 4
+    },
+    {
+      "id": "KINE M1586",
+      "title": "Fitness for Life",
+      "eligible": 8,
+      "outlines": 5,
+      "districts": 4
+    },
+    {
+      "id": "KINE M1610",
+      "title": "Off-Season Training for Women's Interc",
+      "eligible": 43,
+      "outlines": 14,
+      "districts": 8
+    },
+    {
+      "id": "KINE M1615",
+      "title": "Vinyasa Yoga: Intermediate",
+      "eligible": 8,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "KINE M1616",
+      "title": "Football",
+      "eligible": 6,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "KINE M1628",
+      "title": "Ultimate Frisbee 1",
+      "eligible": 14,
+      "outlines": 5,
+      "districts": 4
+    },
+    {
+      "id": "KINE M1641",
+      "title": "Golf",
+      "eligible": 34,
+      "outlines": 10,
+      "districts": 9
+    },
+    {
+      "id": "KINE M1644",
+      "title": "Golf - Intermediate",
+      "eligible": 23,
+      "outlines": 8,
+      "districts": 7
+    },
+    {
+      "id": "KINE M1655",
+      "title": "Beginner Hatha Chair Yoga",
+      "eligible": 21,
+      "outlines": 13,
+      "districts": 9
+    },
+    {
+      "id": "KINE M1664",
+      "title": "Kickboxing for Fitness - Level 1",
+      "eligible": 17,
+      "outlines": 7,
+      "districts": 6
+    },
+    {
+      "id": "KINE M1671",
+      "title": "Soccer Beginning",
+      "eligible": 100,
+      "outlines": 34,
+      "districts": 24
+    },
+    {
+      "id": "KINE M1676",
+      "title": "Softball 1",
+      "eligible": 10,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "KINE M1682",
+      "title": "Volleyball 1",
+      "eligible": 47,
+      "outlines": 13,
+      "districts": 11
+    },
+    {
+      "id": "KINE M1683",
+      "title": "Walking Beginning",
+      "eligible": 63,
+      "outlines": 18,
+      "districts": 15
+    },
+    {
+      "id": "KINE M1703",
+      "title": "Tennis 2",
+      "eligible": 20,
+      "outlines": 5,
+      "districts": 4
+    },
+    {
+      "id": "KINE M1720",
+      "title": "Soccer 3",
+      "eligible": 13,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "KINE M1731",
+      "title": "Indoor Soccer",
+      "eligible": 8,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "KINE M1750",
+      "title": "Swimming - Intermediate",
+      "eligible": 30,
+      "outlines": 13,
+      "districts": 12
+    },
+    {
+      "id": "KINE M1753",
+      "title": "Tennis - Intermediate",
+      "eligible": 40,
+      "outlines": 16,
+      "districts": 14
+    },
+    {
+      "id": "KINE M1755",
+      "title": "Weight Training - Intermediate",
+      "eligible": 25,
+      "outlines": 8,
+      "districts": 7
+    },
+    {
+      "id": "KINE M1758",
+      "title": "Yoga - Intermediate",
+      "eligible": 28,
+      "outlines": 9,
+      "districts": 8
+    },
+    {
+      "id": "KINE M1764",
+      "title": "Introduction to Sports Management",
+      "eligible": 9,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "KINE M1765",
+      "title": "Introduction to Sports Medicine",
+      "eligible": 6,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "KINE M1785",
+      "title": "Soccer 4",
+      "eligible": 9,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "KINE M1788",
+      "title": "Tennis 4",
+      "eligible": 11,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "KINE M1794",
+      "title": "Karate",
+      "eligible": 9,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "KINE M1808",
+      "title": "Pilates Mat Teaching: Foundations",
+      "eligible": 39,
+      "outlines": 17,
+      "districts": 10
+    },
+    {
+      "id": "KINE M1818",
+      "title": "Pilates Beginning",
+      "eligible": 34,
+      "outlines": 10,
+      "districts": 8
+    },
+    {
+      "id": "KINE M1824",
+      "title": "Yoga Teaching Methodology and Professi",
+      "eligible": 7,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "KINE M1827",
+      "title": "Sports Officiating for Men's and Women",
+      "eligible": 27,
+      "outlines": 7,
+      "districts": 6
+    },
+    {
+      "id": "KINE M1836",
+      "title": "Pickleball",
+      "eligible": 33,
+      "outlines": 14,
+      "districts": 10
+    },
+    {
+      "id": "KINE M1846",
+      "title": "Sport Psychology",
+      "eligible": 27,
+      "outlines": 11,
+      "districts": 9
+    },
+    {
+      "id": "KINE M1847",
+      "title": "Psychology of Sports",
+      "eligible": 9,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "KINE M1854",
+      "title": "Off-Season Skills and Conditioning for",
+      "eligible": 15,
+      "outlines": 7,
+      "districts": 4
+    },
+    {
+      "id": "KINE M1861",
+      "title": "Sport in Society",
+      "eligible": 43,
+      "outlines": 19,
+      "districts": 14
+    },
+    {
+      "id": "KINE M1865",
+      "title": "Softball",
+      "eligible": 17,
+      "outlines": 7,
+      "districts": 7
+    },
+    {
+      "id": "KINE M1867",
+      "title": "Theory of Softball",
+      "eligible": 12,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "KINE M1873",
+      "title": "Women and Sport",
+      "eligible": 14,
+      "outlines": 7,
+      "districts": 3
+    },
+    {
+      "id": "KINE M1874",
+      "title": "Women in Sports",
+      "eligible": 7,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "KINE M1894",
+      "title": "Yoga",
+      "eligible": 50,
+      "outlines": 16,
+      "districts": 13
+    },
+    {
+      "id": "KINE M1909",
+      "title": "Volleyball Advanced",
+      "eligible": 15,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "KINE M1999",
+      "title": "Advanced Golf",
+      "eligible": 18,
+      "outlines": 5,
+      "districts": 4
+    },
+    {
+      "id": "KINE M2003",
+      "title": "Yoga - Advanced",
+      "eligible": 15,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "LEGL M1007",
+      "title": "California and Federal Civil Procedure",
+      "eligible": 9,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "LEGL M1014",
+      "title": "Elder Law",
+      "eligible": 7,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "LEGL M1029",
+      "title": "Probate Administration/Estate Planning",
+      "eligible": 13,
+      "outlines": 7,
+      "districts": 6
+    },
+    {
+      "id": "LEGL M1030",
+      "title": "Real Property Law and Procedures",
+      "eligible": 19,
+      "outlines": 9,
+      "districts": 9
+    },
+    {
+      "id": "LEGL M1032",
+      "title": "Personal Injury and the Law of Torts",
+      "eligible": 23,
+      "outlines": 14,
+      "districts": 10
+    },
+    {
+      "id": "MACH M1004",
+      "title": "Advanced Manufacturing Using CAD/CAM",
+      "eligible": 11,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "MACH M1051",
+      "title": "Machine Tool Technology Specialization",
+      "eligible": 10,
+      "outlines": 5,
+      "districts": 3
+    },
+    {
+      "id": "MANU M1047",
+      "title": "Principles of Fluid Power Systems",
+      "eligible": 13,
+      "outlines": 5,
+      "districts": 4
+    },
+    {
+      "id": "MANU M1069",
+      "title": "Adv Manual CNC Mill & Microcomputer As",
+      "eligible": 7,
+      "outlines": 5,
+      "districts": 4
+    },
+    {
+      "id": "MATH M1036",
+      "title": "College Algebra",
+      "eligible": 29,
+      "outlines": 9,
+      "districts": 6
+    },
+    {
+      "id": "MATH M1080",
+      "title": "Intermediate Algebra (Non-STEM Majors)",
+      "eligible": 69,
+      "outlines": 21,
+      "districts": 12
+    },
+    {
+      "id": "MATH M1089",
+      "title": "Pre-Algebra",
+      "eligible": 12,
+      "outlines": 5,
+      "districts": 3
+    },
+    {
+      "id": "MATH M1121",
+      "title": "Math for Liberal Arts",
+      "eligible": 19,
+      "outlines": 7,
+      "districts": 5
+    },
+    {
+      "id": "MATH M1226",
+      "title": "Discrete Mathematics",
+      "eligible": 16,
+      "outlines": 7,
+      "districts": 5
+    },
+    {
+      "id": "MATH M1240",
+      "title": "Elements of Algebra and Statistics for",
+      "eligible": 11,
+      "outlines": 5,
+      "districts": 3
+    },
+    {
+      "id": "MATH M1291",
+      "title": "Precalculus",
+      "eligible": 22,
+      "outlines": 12,
+      "districts": 6
+    },
+    {
+      "id": "MATH M1295",
+      "title": "Precalculus with Trigonometry A",
+      "eligible": 8,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "MATH M1362",
+      "title": "Contemporary Mathematics for Technical",
+      "eligible": 8,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "MRKT M1003",
+      "title": "Advertising and Promotion",
+      "eligible": 7,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "MRKT M1009",
+      "title": "Digital Marketing",
+      "eligible": 9,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "MRKT M1099",
+      "title": "Introduction to Online Advertising",
+      "eligible": 7,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "MRKT M1139",
+      "title": "Consumer Behavior and Interpreting Mar",
+      "eligible": 9,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "MULT M1078",
+      "title": "Introduction to Game Design",
+      "eligible": 17,
+      "outlines": 11,
+      "districts": 5
+    },
+    {
+      "id": "MULT M1116",
+      "title": "Game Play Mechanics and Prototyping",
+      "eligible": 7,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "MULT M1159",
+      "title": "Introduction to Virtual, Mixed, and Au",
+      "eligible": 7,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "MUSI M1044",
+      "title": "Jazz, Blues, and Popular Music in the ",
+      "eligible": 12,
+      "outlines": 10,
+      "districts": 3
+    },
+    {
+      "id": "MUSI M1069",
+      "title": "Film Music Appreciation",
+      "eligible": 9,
+      "outlines": 9,
+      "districts": 5
+    },
+    {
+      "id": "MUSI M1074",
+      "title": "Jazz Appreciation",
+      "eligible": 16,
+      "outlines": 10,
+      "districts": 3
+    },
+    {
+      "id": "MUSI M1126",
+      "title": "Beginning Guitar",
+      "eligible": 32,
+      "outlines": 10,
+      "districts": 5
+    },
+    {
+      "id": "MUSI M1148",
+      "title": "Voice - Beginning",
+      "eligible": 19,
+      "outlines": 9,
+      "districts": 7
+    },
+    {
+      "id": "MUSI M1165",
+      "title": "Chamber Music Ensemble",
+      "eligible": 5,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "MUSI M1217",
+      "title": "Classical Guitar 1",
+      "eligible": 12,
+      "outlines": 9,
+      "districts": 5
+    },
+    {
+      "id": "MUSI M1218",
+      "title": "Classical Guitar 2",
+      "eligible": 11,
+      "outlines": 7,
+      "districts": 3
+    },
+    {
+      "id": "MUSI M1319",
+      "title": "Percussion Ensemble",
+      "eligible": 10,
+      "outlines": 6,
+      "districts": 6
+    },
+    {
+      "id": "MUSI M1363",
+      "title": "History of Jazz",
+      "eligible": 37,
+      "outlines": 16,
+      "districts": 11
+    },
+    {
+      "id": "MUSI M1367",
+      "title": "History of Rock Music",
+      "eligible": 18,
+      "outlines": 6,
+      "districts": 4
+    },
+    {
+      "id": "MUSI M1371",
+      "title": "History of Rock",
+      "eligible": 6,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "MUSI M1372",
+      "title": "History of Rock and Roll",
+      "eligible": 9,
+      "outlines": 5,
+      "districts": 3
+    },
+    {
+      "id": "MUSI M1374",
+      "title": "Jazz Improvisation 1",
+      "eligible": 8,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "MUSI M1405",
+      "title": "Songwriting 1",
+      "eligible": 6,
+      "outlines": 5,
+      "districts": 4
+    },
+    {
+      "id": "MUSI M1465",
+      "title": "Jazz Improvisation",
+      "eligible": 11,
+      "outlines": 7,
+      "districts": 6
+    },
+    {
+      "id": "MUSI M1501",
+      "title": "Piano 4",
+      "eligible": 14,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "NRSR M1075",
+      "title": "Foundational Concepts of Nursing",
+      "eligible": 6,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "NRSR M1076",
+      "title": "Nursing Health and Illness Concepts 1",
+      "eligible": 7,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "NRSR M1077",
+      "title": "Nursing Health and Illness Concepts 2",
+      "eligible": 5,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "NRSR M1081",
+      "title": "Advanced Medical Surgical and Maternal",
+      "eligible": 21,
+      "outlines": 10,
+      "districts": 9
+    },
+    {
+      "id": "NRSR M1082",
+      "title": "Mental Health Concepts",
+      "eligible": 6,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "NRSR M1083",
+      "title": "Concepts of Nursing: Mental Health",
+      "eligible": 5,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "NRSR M1100",
+      "title": "Foundations of Nursing Practice",
+      "eligible": 5,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "NRSR M1106",
+      "title": "Accelerated Track Gerontology and Comm",
+      "eligible": 9,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "NRSR M1110",
+      "title": "Health and Illness 3",
+      "eligible": 8,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "NRSR M1115",
+      "title": "Mental Health and Psychiatric Nursing",
+      "eligible": 25,
+      "outlines": 9,
+      "districts": 6
+    },
+    {
+      "id": "NRSR M1125",
+      "title": "Medical Surgical Nursing 1",
+      "eligible": 16,
+      "outlines": 7,
+      "districts": 5
+    },
+    {
+      "id": "NRSR M1128",
+      "title": "Pharmacology 1",
+      "eligible": 13,
+      "outlines": 5,
+      "districts": 4
+    },
+    {
+      "id": "NRSR M1169",
+      "title": "Intermediate Concepts of Vocational Nu",
+      "eligible": 12,
+      "outlines": 7,
+      "districts": 6
+    },
+    {
+      "id": "NRSR M1174",
+      "title": "Concepts of Obstetrical Nursing with F",
+      "eligible": 8,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "NRSR M1175",
+      "title": "Pediatric Nursing",
+      "eligible": 22,
+      "outlines": 11,
+      "districts": 10
+    },
+    {
+      "id": "NRSR M1177",
+      "title": "Maternal, Newborn, and Reproductive He",
+      "eligible": 13,
+      "outlines": 10,
+      "districts": 6
+    },
+    {
+      "id": "NRSR M1179",
+      "title": "Pharmacology for Nursing",
+      "eligible": 18,
+      "outlines": 5,
+      "districts": 5
+    },
+    {
+      "id": "PARA M1022",
+      "title": "Contract Law for Paralegals",
+      "eligible": 10,
+      "outlines": 7,
+      "districts": 6
+    },
+    {
+      "id": "PARA M1037",
+      "title": "Introduction to Civil Procedure and Li",
+      "eligible": 17,
+      "outlines": 9,
+      "districts": 8
+    },
+    {
+      "id": "PARA M1054",
+      "title": "Wills, Trusts, and Probate Administrat",
+      "eligible": 19,
+      "outlines": 11,
+      "districts": 6
+    },
+    {
+      "id": "PARA M1075",
+      "title": "Basic Bankruptcy Law for Paralegals",
+      "eligible": 10,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "PHOT M1011",
+      "title": "Advanced Photoshop",
+      "eligible": 9,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "PHOT M1026",
+      "title": "Basic Photography",
+      "eligible": 7,
+      "outlines": 5,
+      "districts": 5
+    },
+    {
+      "id": "PHOT M1068",
+      "title": "Community Documentary Photography",
+      "eligible": 11,
+      "outlines": 5,
+      "districts": 3
+    },
+    {
+      "id": "PHOT M1078",
+      "title": "Medium and Large Format Film Photograp",
+      "eligible": 7,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "PHOT M1114",
+      "title": "Fashion, Wedding, and Portrait Photogr",
+      "eligible": 15,
+      "outlines": 6,
+      "districts": 6
+    },
+    {
+      "id": "PHOT M1208",
+      "title": "Black and White Darkroom Photography: ",
+      "eligible": 16,
+      "outlines": 6,
+      "districts": 6
+    },
+    {
+      "id": "PHSC M1003",
+      "title": "Astronomy the Solar System",
+      "eligible": 10,
+      "outlines": 5,
+      "districts": 5
+    },
+    {
+      "id": "PHSC M1029",
+      "title": "Honors Introduction to Oceanography",
+      "eligible": 6,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "PLMB M1009",
+      "title": "Plumbing Code 1",
+      "eligible": 8,
+      "outlines": 6,
+      "districts": 3
+    },
+    {
+      "id": "PLMB M1017",
+      "title": "Plumbing Code Application, Plumbing Fi",
+      "eligible": 7,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "POLS M1056",
+      "title": "Contemporary Issues in California Stat",
+      "eligible": 16,
+      "outlines": 5,
+      "districts": 4
+    },
+    {
+      "id": "PSYC M1032",
+      "title": "Principles of Learning and Behavior Mo",
+      "eligible": 7,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "PSYC M1055",
+      "title": "An Introduction to Cognitive Psycholog",
+      "eligible": 20,
+      "outlines": 7,
+      "districts": 6
+    },
+    {
+      "id": "PSYC M1058",
+      "title": "Introduction to Counseling",
+      "eligible": 9,
+      "outlines": 8,
+      "districts": 4
+    },
+    {
+      "id": "PSYC M1087",
+      "title": "Psychology of Gender",
+      "eligible": 15,
+      "outlines": 6,
+      "districts": 5
+    },
+    {
+      "id": "PTAS M1020",
+      "title": "Introduction to Physical Therapy",
+      "eligible": 8,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "PUBS M1005",
+      "title": "Introduction to Public Administration",
+      "eligible": 9,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "RADT M1015",
+      "title": "Prin of Radiation: Biology-Protection",
+      "eligible": 11,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "RADT M1029",
+      "title": "Principles of Radiographic Exposure",
+      "eligible": 5,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "RADT M1042",
+      "title": "Introduction to Radiologic Technology",
+      "eligible": 9,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "RADT M1045",
+      "title": "Radiographic Pathology",
+      "eligible": 15,
+      "outlines": 5,
+      "districts": 5
+    },
+    {
+      "id": "RADT M1048",
+      "title": "Radiobiology",
+      "eligible": 5,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "REAL M1013",
+      "title": "Real Estate Residential License Apprai",
+      "eligible": 10,
+      "outlines": 8,
+      "districts": 4
+    },
+    {
+      "id": "REAL M1014",
+      "title": "Legal Aspects of Real Estate",
+      "eligible": 57,
+      "outlines": 29,
+      "districts": 19
+    },
+    {
+      "id": "REAL M1022",
+      "title": "Real Estate Economics",
+      "eligible": 40,
+      "outlines": 19,
+      "districts": 13
+    },
+    {
+      "id": "REAL M1032",
+      "title": "Real Estate Finance",
+      "eligible": 55,
+      "outlines": 29,
+      "districts": 17
+    },
+    {
+      "id": "REAL M1038",
+      "title": "Real Estate Practice",
+      "eligible": 49,
+      "outlines": 22,
+      "districts": 18
+    },
+    {
+      "id": "REAL M1039",
+      "title": "Real Estate Practices",
+      "eligible": 21,
+      "outlines": 13,
+      "districts": 4
+    },
+    {
+      "id": "REAL M1040",
+      "title": "Real Estate Principles",
+      "eligible": 64,
+      "outlines": 35,
+      "districts": 21
+    },
+    {
+      "id": "REAL M1288",
+      "title": "Introduction to Escrow Procedures",
+      "eligible": 12,
+      "outlines": 7,
+      "districts": 5
+    },
+    {
+      "id": "RECR M1006",
+      "title": "Introduction to Recreation Services an",
+      "eligible": 17,
+      "outlines": 7,
+      "districts": 5
+    },
+    {
+      "id": "ROBO M1003",
+      "title": "Introduction to Robotics",
+      "eligible": 16,
+      "outlines": 9,
+      "districts": 4
+    },
+    {
+      "id": "RSPT M1028",
+      "title": "Respiratory Care in Neonatal and Pedia",
+      "eligible": 21,
+      "outlines": 9,
+      "districts": 7
+    },
+    {
+      "id": "SLNA M1011",
+      "title": "Beginning American Sign Language",
+      "eligible": 7,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "SLNA M1012",
+      "title": "American Deaf Culture",
+      "eligible": 8,
+      "outlines": 5,
+      "districts": 4
+    },
+    {
+      "id": "SLNA M1042",
+      "title": "Linguistics of American Sign Language",
+      "eligible": 12,
+      "outlines": 5,
+      "districts": 5
+    },
+    {
+      "id": "SLNA M1044",
+      "title": "Structure and Culture of American Sign",
+      "eligible": 8,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "SLNA M1061",
+      "title": "Deaf Culture",
+      "eligible": 14,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "SLNA M1067",
+      "title": "Introduction to Deaf Studies",
+      "eligible": 10,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "SLNA M1071",
+      "title": "Fingerspelling",
+      "eligible": 8,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "SLNA M1073",
+      "title": "American Sign Language: Fingerspelling",
+      "eligible": 6,
+      "outlines": 3,
+      "districts": 3
+    },
+    {
+      "id": "SOCS M1051",
+      "title": "Personal Financial Planning",
+      "eligible": 9,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "SONO M1013",
+      "title": "Advanced Applications of Vascular Tech",
+      "eligible": 9,
+      "outlines": 5,
+      "districts": 3
+    },
+    {
+      "id": "THTR M1021",
+      "title": "Acting for Film and Television",
+      "eligible": 5,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "THTR M1075",
+      "title": "Techniques of Audition",
+      "eligible": 13,
+      "outlines": 5,
+      "districts": 5
+    },
+    {
+      "id": "THTR M1118",
+      "title": "Beginning Principles of Stage Combat",
+      "eligible": 12,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "THTR M1155",
+      "title": "Introduction to Scenic Design & Art Di",
+      "eligible": 14,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "THTR M1291",
+      "title": "Introduction to Recording and Sound Re",
+      "eligible": 12,
+      "outlines": 7,
+      "districts": 5
+    },
+    {
+      "id": "VIET M1001",
+      "title": "Elementary Vietnamese 1",
+      "eligible": 14,
+      "outlines": 8,
+      "districts": 4
+    },
+    {
+      "id": "VIET M1004",
+      "title": "Intermediate Vietnamese (Second Quarte",
+      "eligible": 8,
+      "outlines": 6,
+      "districts": 3
+    },
+    {
+      "id": "WELD M1012",
+      "title": "Advanced Gas Tungsten Arc Welding (TIG",
+      "eligible": 15,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "WELD M1022",
+      "title": "Advanced SMAW (Stick Welding)",
+      "eligible": 8,
+      "outlines": 4,
+      "districts": 3
+    },
+    {
+      "id": "WELD M1046",
+      "title": "Intermediate Gas Tungsten Arc Welding ",
+      "eligible": 9,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "WELD M1049",
+      "title": "Gas Metal Arc Welding (GMAW)",
+      "eligible": 7,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "WELD M1050",
+      "title": "Gas Tungsten Arc Welding (GTAW)",
+      "eligible": 9,
+      "outlines": 4,
+      "districts": 4
+    },
+    {
+      "id": "WELD M1061",
+      "title": "Shielded Metal Arc Welding (Stick Elec",
+      "eligible": 10,
+      "outlines": 4,
+      "districts": 3
+    }
+  ],
+  "pending_parts": [
+    {
+      "label": "DENT M1105 [nursing/LVN]",
+      "split_of": "DENT M1105",
+      "part": "nursing/LVN",
+      "title": "Pharmacology",
+      "eligible": 6,
+      "outlines": 3,
+      "districts": 3,
+      "id": null,
+      "joins_at_apply": "the allocated id of this split part, written by the apply"
+    }
+  ]
+}

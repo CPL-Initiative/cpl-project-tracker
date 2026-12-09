@@ -703,5 +703,87 @@ finally:
     lpg.ROOT = saved_root
     shutil.rmtree(tmpp, ignore_errors=True)
 
+# F. A record whose url names a nested Pages copy (the Innovation Showcase pages sit under library/cpl-innovation-showcase/)
+#    is planned, checked, stamped and listed at that page; its report and proof sit beside it.
+tmpn = Path(tempfile.mkdtemp(prefix="libcheck-n-"))
+try:
+    nest = rec("cpl-pathways-nested", url=P + "cpl-innovation-showcase/nested-path/", publish_target="public")
+    q1 = rec("with-query", url=P + "cpl-opportunity/?college=Cerritos%20College")
+    q2 = rec("elsewhere", url="https://claude.ai/artifact/abc")
+    check(lc.page_dir(nest) == "library/cpl-innovation-showcase/nested-path" and lc.page_rel(nest).endswith("/nested-path/index.html")
+          and lc.page_dir(q1) == "" and lc.page_dir(q2) == "" and lc.page_dir(rec("flat")) == "library/flat"
+          and lc.page_dir(rec("dots", url=P + "../x/")) == "" and lc.page_dir(rec("root", url=P)) == "",
+          "F1 page_dir: a nested library/<a>/<b>/ url names its folder; a query url, another site, the library root or a .. segment name none")
+    check(not lc.on_pages(nest, tmpn), "F2 no page in the checkout, not on pages")
+    (tmpn / "library" / "cpl-innovation-showcase" / "nested-path").mkdir(parents=True)
+    (tmpn / "library" / "cpl-innovation-showcase" / "nested-path" / "index.html").write_text(PAGE, encoding="utf-8")
+    check(lc.on_pages(nest, tmpn) and lc.plan([nest], [], [], tmpn) == ["cpl-pathways-nested"],
+          "F3 a nested page in the checkout is on pages and the plan names it by slug")
+    check(lc.report_rel(nest, datetime(2026, 11, 20, 20, tzinfo=timezone.utc)) ==
+          "library/cpl-innovation-showcase/nested-path/accessibility/20261120-200000Z.txt"
+          and lc.proof_rel(lc.SITE + "library/cpl-innovation-showcase/nested-path/accessibility/20261120-200000Z.txt")
+          == "library/cpl-innovation-showcase/nested-path/accessibility/20261120-200000Z.json",
+          "F4 the report sits beside the nested page and its proof is found there")
+    seen_n = {}
+
+    def eng_n(slugs, out):
+        seen_n["files"] = json.loads(os.environ.get("LIBRARY_CHECK_FILES") or "{}")
+        return {"targets": {s: {"pass": True, "findings": 0} for s in slugs} | {s + "-dark": {"pass": True, "findings": 0} for s in slugs}}
+    saved_n = (lp.api, lc.ROOT, lc.RECEIPTS, os.environ.get("GITHUB_RUN_ID"))
+    posted_n = []
+
+    def api_n(path, method="GET", body=None, headers=None):
+        if method == "POST":
+            posted_n.extend(body)
+            return [dict(b, id="chk-n", checked_at="2026-11-20T20:00:01+00:00", created_at="2026-11-20T20:00:01+00:00") for b in body]
+        if path.startswith("cpl_library_settings") or path.startswith("cpl_library_division"):
+            return list(SET.values())
+        if path.startswith("cpl_library_checks"):
+            return []
+        return [nest]
+    lp.api, lc.ROOT, lc.RECEIPTS = api_n, tmpn, tmpn / "kb" / "receipts" / "library_checks"
+    os.environ["GITHUB_RUN_ID"] = "9"
+    try:
+        (tmpn / "pn.json").write_text(json.dumps({"check": ["cpl-pathways-nested"]}), encoding="utf-8")
+        import contextlib
+        import io
+        with contextlib.redirect_stdout(io.StringIO()):
+            try:
+                lc.check_phase(str(tmpn / "pn.json"), engine=eng_n, now=datetime(2026, 11, 20, 20, 0, 0, tzinfo=timezone.utc))
+            except Exception as e:  # noqa: BLE001
+                seen_n["err"] = repr(e)
+        rep_n = tmpn / "library" / "cpl-innovation-showcase" / "nested-path" / "accessibility"
+        check(seen_n.get("files") == {"cpl-pathways-nested": "library/cpl-innovation-showcase/nested-path/index.html"}
+              and (rep_n / "20261120-200000Z.txt").exists() and (rep_n / "20261120-200000Z.json").exists()
+              and not (tmpn / "library" / "cpl-pathways-nested").exists()
+              and "report linked" in (tmpn / "library" / "cpl-innovation-showcase" / "nested-path" / "index.html").read_text(encoding="utf-8")
+              and len(posted_n) == 1 and posted_n[0]["url"] == nest["url"],
+              "F5 ⭐ the check run hands the engine the nested page file, writes the report and proof beside it, makes no library/<slug>/ folder, "
+              "stamps the page and inserts one row at the record's url" + (" " + seen_n["err"] if "err" in seen_n else ""))
+    finally:
+        lp.api, lc.ROOT, lc.RECEIPTS = saved_n[0], saved_n[1], saved_n[2]
+        if saved_n[3] is None:
+            os.environ.pop("GITHUB_RUN_ID", None)
+        else:
+            os.environ["GITHUB_RUN_ID"] = saved_n[3]
+    # F6. Sam, Dec 8, 2026, 4:26 PM PT: the url-path change is limited to the showcase folder.
+    out_nested = rec("nested-elsewhere", url=P + "other-section/nested-path/")
+    legacy_a = rec("chancellor-christian-cpl-summit-address-captioned-mvvieclg", url=P + "chancellor-summit-address/", public_listed=True)
+    legacy_b = rec("ell-healthcare-pathways-cpl-starting-points-mw9tepdk", url=P + "ell-healthcare-pathways-cpl-starting-points/", public_listed=True)
+    show_home = rec("cpl-innovation-showcase", url=P + "cpl-innovation-showcase/")
+    for d in (("other-section", "nested-path"), ("chancellor-summit-address",), ("ell-healthcare-pathways-cpl-starting-points",),
+              ("cpl-innovation-showcase",)):
+        (tmpn / "library" / Path(*d)).mkdir(parents=True, exist_ok=True)
+        (tmpn / "library" / Path(*d) / "index.html").write_text(PAGE, encoding="utf-8")
+    check(lc.page_dir(out_nested) == "" and not lc.on_pages(out_nested, tmpn)
+          and lc.page_dir(legacy_a) == "" and not lc.on_pages(legacy_a, tmpn)
+          and lc.page_dir(legacy_b) == "" and not lc.on_pages(legacy_b, tmpn)
+          and lc.plan([nest, out_nested, legacy_a, legacy_b, show_home], [], [], tmpn) == ["cpl-innovation-showcase", "cpl-pathways-nested"],
+          "F6 the showcase guard: a nested url outside library/cpl-innovation-showcase/ is skipped, and so are the two public legacy "
+          "records whose folder is not their slug; the showcase landing page and the nested showcase page are still planned")
+
+finally:
+    shutil.rmtree(tmpn, ignore_errors=True)
+
 print("\nlibrary_check_test.py: %s" % ("all checks passed" if not fails else "%d FAILED" % len(fails)))
 sys.exit(1 if fails else 0)

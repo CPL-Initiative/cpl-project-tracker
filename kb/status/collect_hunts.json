@@ -2,7 +2,7 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 284,
+  "rows": 283,
   "frees": 44633,
   "frees_by_unit": {
    "CR rows": 31055,
@@ -11,7 +11,7 @@
    "courses": 44633,
    "credentials": 881,
    "other": 4604,
-   "programs": 2243
+   "programs": 2197
   },
   "kinds": {
    "cr_map_cr_id": {
@@ -67,8 +67,8 @@
     "frees": 244
    },
    "programs_no_current_catalog": {
-    "rows": 2,
-    "frees": 196
+    "rows": 1,
+    "frees": 189
    },
    "reader_build_item": {
     "rows": 1,
@@ -106,10 +106,6 @@
     "rows": 1,
     "frees": 71
    },
-   "programs_unlanded_branch": {
-    "rows": 3,
-    "frees": 62
-   },
    "pile_mint_course_moves": {
     "rows": 1,
     "frees": 50
@@ -123,8 +119,8 @@
     "frees": 159
    },
    "programs_finder_not_found": {
-    "rows": 4,
-    "frees": 92
+    "rows": 5,
+    "frees": 111
    },
    "outline_elumen_guest": {
     "rows": 1,
@@ -232,6 +228,10 @@
    },
    "programs_item1_empty_blocks": {
     "rows": 1,
+    "frees": 4
+   },
+   "programs_unlanded_branch": {
+    "rows": 2,
     "frees": 4
    },
    "programs_rule_a_recall": {
@@ -3028,34 +3028,6 @@
    "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766"
   },
   {
-   "area": "programs",
-   "id": "hunt-programs-s782n-unlanded",
-   "key": "hunt-programs-s782n-unlanded",
-   "kind": "programs_unlanded_branch",
-   "college": "Statewide",
-   "source": "Branches of the S782n night run, 2026-12-08",
-   "reason": "What the 13:12Z firing left in flight. (1) Mt. San Jacinto: the free capture 48069076381 (claude/s782n-lookup-mtsanjacinto) found no page by title and award for its 22 programs with no closed list (self-test 98 of 104, none false), and listed 31 filed programs whose page now covers more of the state's list; the paid read of those 31 runs on claude/s782n-reread-mtsanjacinto (sources_from=48069076381). Next: a live read of checked rows, keep-better, the pin tests named on hunt-programs-keep-better-replaces-pinned-record, a PR, then step=reread. (2) San Diego Mesa: free capture 48069080642 on claude/s782n-lookup-sdmesa, 18 programs to look up; read its capture_preview.json. (3) Receipts owed a PR: the reread steps on claude/s782n-rereadload-latradetech (02892, 21839) and claude/s782n-rereadload-gavilan (12002). (4) Fullerton's eight new records (#4363): after its merge, step=load only= the eight from a branch cut from main, 8 max.",
-   "examples": [
-    "Mt. San Jacinto 04388 Business Administration, coverage 0.818 filed, 1.0 now",
-    "San Diego Mesa, 18 programs with no closed list",
-    "Fullerton 41372 Autonomous Systems Technician"
-   ],
-   "found_on": "2026-12-08",
-   "owner": "The CPL queue",
-   "recheck_on": "2026-12-10",
-   "recheck_note": "S786n, 2026-12-09: (1) Mt. San Jacinto's 30 rereads are live (reread 48268955034, #4431); (3) the Los Angeles Trade-Technical and Gavilan reread receipts are on main (48076682809, 48077793609); (4) Fullerton's eight are live (load 48268950877, #4431). Left: (2) San Diego Mesa's 18 programs to look up; S785n read capture 48069080642 as listing 0 rereads, and the lookup's outcome is not recorded.",
-   "frees": {
-    "n": 58,
-    "what": "programs read or captured and not yet live (31, 18, 1 and 8)"
-   },
-   "actions": [
-    "No source"
-   ],
-   "pillar": "Collect",
-   "from": "Sky, the S782n night run (2026-12-08)",
-   "leaves_when": "each of the four is live with its receipt on main, or carries its own row"
-  },
-  {
    "kind": "outline_reread",
    "college": "San Diego Miramar College",
    "source": "Course outlines (SLOs and objectives)",
@@ -4079,6 +4051,35 @@
    "pillar": "Curate",
    "from": "S776, Exhibits production note 2 (#4228)",
    "what_is_unreachable": "exhibit title subject held from the Dec 4 filing"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-sdmesa-lookup-found-rule-b",
+   "key": "hunt-programs-sdmesa-lookup-found-rule-b",
+   "kind": "programs_finder_not_found",
+   "college": "San Diego Mesa College",
+   "source": "Free capture 48069080642 (2026-12-08, claude/s782n-lookup-sdmesa); College page read 48289776105",
+   "reason": "The state lists no course for 18 San Diego Mesa programs. The capture's title-and-award lookup found 8 (05335, 05367, 13504, 18271, 18272, 18273, 22295, 22322; all Active) and filed none: each came back 'rule B: a course-descriptions or general-education page'. A runner read three of the entries (22295 Accounting, entry 17544; 05335 French, 17617; 22322 Chemistry, 17571): each is the program's own entry, its Requirements tab prints the courses and a units total (23.0, 26.0, 35.0), and the Courses tab alone is course descriptions. Rule B set that tab aside only for a program with listed courses, so it typed each entry whole. The fix is PR #4437 (rule B types a looked-up entry by its other tabs). After its merge: one free capture of San Diego Mesa on a branch cut from main, then a paid read with only= the programs it files (about $0.05 each), then step=load. The other 10 were not matched (no page read names them by title and award; 09425 CSU General Education Breadth, 18268 and 18269 Liberal Arts & Sciences: Math & Pre-Engineering among them). Imperial Valley 45036 was found and left unfiled under the same rule by capture 48244929056 and may be the same case: its entry was not read. It leaves when the 8 are filed and loaded with a receipt, the 10 each have a page or a recorded reason, and 45036 is read.",
+   "examples": [
+    "22295 Accounting, Certificate of Achievement: https://sdccd.curriqunet.com/catalog/iq/17540/programs/17544",
+    "05335 French, A.A. Degree: https://sdccd.curriqunet.com/catalog/iq/17540/programs/17617",
+    "22322 Chemistry, Certificate of Achievement: https://sdccd.curriqunet.com/catalog/iq/17540/programs/17571"
+   ],
+   "found_on": "2026-12-09",
+   "recheck_on": "2026-12-11",
+   "owner": "COBI (Programs)",
+   "frees": {
+    "n": 19,
+    "what": "programs (8 found and unfiled, 10 not matched, Imperial Valley 45036)"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "S786n night run, the 11:12Z firing of 2026-12-09"
   },
   {
    "area": "programs",
@@ -5172,34 +5173,6 @@
    "found_on": "2026-12-09",
    "recheck_on": "2026-12-10",
    "recheck_note": "S786n, 2026-12-09: 45774 is read (run 48269388257, $0.05), merged in #4432 and loaded (run 48273416781; live SELECT 09:44:07Z, Los Medanos 89 to 90). The row stays for the six pinned pages not read.",
-   "owner": "The CPL queue (nightly)",
-   "frees": {
-    "n": 7,
-    "what": "programs"
-   },
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "pillar": "Collect",
-   "from": "S786n night run, the 09:12Z firing of 2026-12-09"
-  },
-  {
-   "area": "programs",
-   "id": "hunt-programs-madera-catalog-edition-unconfirmed",
-   "key": "hunt-programs-madera-catalog-edition-unconfirmed",
-   "kind": "programs_no_current_catalog",
-   "college": "Madera Community College",
-   "source": "Free capture 48269416681; https://madera.curriqunet.com/catalog/iq/2025-2026-MCC-Catalog-Cover",
-   "reason": "Madera's capture address names the 2025-2026 catalog cover while the capture reports catalog year 2026-2027; which edition the pages are is not confirmed. The sandbox proxy refused the host (403), so the page was not looked at from the session and nothing went around the refusal. The capture listed 0 programs to reread (7 held, no gain); nothing was paid for or filed. Next: read the address from an Actions runner and name the 2026-2027 catalog's link if this one is the older edition (never read an older edition).",
-   "examples": [
-    "https://madera.curriqunet.com/catalog/iq/2025-2026-MCC-Catalog-Cover",
-    "capture 48269416681 says 2026-2027"
-   ],
-   "found_on": "2026-12-09",
-   "recheck_on": "2026-12-10",
    "owner": "The CPL queue (nightly)",
    "frees": {
     "n": 7,
