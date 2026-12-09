@@ -72,7 +72,7 @@
   },
   {
    "blurb": "Distilled, durable, reusable knowledge \u2014 the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).",
-   "count": 617,
+   "count": 618,
    "docs": [
     {
      "created": "2026-08-14",
@@ -2795,6 +2795,26 @@
      "title": "A locked mock's figures of record are the port's anchor test",
      "type": "methodology",
      "updated": "2026-08-31"
+    },
+    {
+     "created": "2026-12-09",
+     "governs": [
+      "chatbox/supabase/functions/cpl-chat/index.ts",
+      "docs/reference/lanes/sierra-retrieval-corpus.md"
+     ],
+     "path": "docs/kb-notes/methodology-a-long-page-is-read-at-the-passage-the-question-names.md",
+     "status": "published",
+     "tags": [
+      "methodology",
+      "retrieval",
+      "sierra",
+      "library",
+      "silent-failure",
+      "pitfall"
+     ],
+     "title": "A long reference page is read at the passage the question names",
+     "type": "methodology",
+     "updated": "2026-12-09"
     },
     {
      "created": "2026-12-04",
@@ -17963,8 +17983,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 736,
+   "count": 737,
    "docs": [
+    {
+     "created": "2026-12-09",
+     "governs": [],
+     "n": 788,
+     "path": "docs/session_788_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 788 handoff (from S787 SkyOsprey, 2026-12-09: Delta and MPC outlines loaded, Sierra finds a long library page's passage, hardening live without the salt)",
+     "type": null,
+     "updated": "2026-12-09"
+    },
     {
      "created": "2026-12-09",
      "governs": [],
@@ -30041,5 +30075,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1652
+ "total": 1654
 }

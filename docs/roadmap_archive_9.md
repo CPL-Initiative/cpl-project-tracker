@@ -547,6 +547,31 @@ Starting Points*, both set with *Publish to Public Library* on the card; then th
 Deploying, Live (only once the page's own address answers), or Failed with the function's reason (`not_configured`,
 `token_refused` named). Guard `tests/library_publish_now.test.js`.
 
+## Moved from lanes/sierra-retrieval-corpus.md (S787 checkpoint)
+
+**Test traffic (S651, plan v2 Q4 on #3111).** Sierra's test callers carry fixed session ids (`smoke-ci`, `health-probe`, `preflight`, `sierra-ask-workflow`, `ab-cap-probe`): 30 days of `chat_interactions` read 09:21Z 2026-11-14 held 2,391 turns, 2,146 from those five (`smoke-ci` 2,024), 245 across 141 other sessions. **DECIDED** `d-sierra-test-session-ids-excluded-s651`: a report excludes the five ids. **NEXT:** an `is_test` column set by the edge function (a deploy, so not built unattended).
+
+**A named college's funding section (S529, live).** The funding note gives each of the 118 institutions a section headed `<full name>: CPL funding standing` (`scripts/funding_sierra_note.js`); a funding question that names one college reads that section by heading, ahead of the similarity search (`fetchCollegeFundingSection`). Deployed with handoff 530's held changes on Sam's Sheet 153 *deploy all*. The index race behind S528's miss: `cpl_assistant_lessons.md`, S543.
+
+**Instructions matched to the question (S540, 2026-11-01; Sam: *"worrying that we are removing part of her brain"*).** Before #2647 every active instruction went newest first to 9,000 characters (19, about 9,360), the question playing no part. First step: match each to the question, matches first, log sent/matched/dropped ids; Jev later, behind a flag. Sam, Sheet 153 card 3, *deploy*, then *"deploy all"* with handoff 530's three held changes: built #2647, preview A/B, one deploy of main. Fable's advice: `docs/sierra_rules_lessons.md`, *Matched instructions*.
+
+**CPL-AI's course ratings (SkyFern, 2026-11-07; #2869, #2870; live).** Sam, 2026-11-06: *"I do want the CPL-AI recs on public view."* cpl-chat reads the Catalog's `library/adopt/adopt_ai.json` (an hour's cache; `CPL_AI_URL` overrides) and lists the named college's rated courses by tier, or the colleges with the most Strong evidence, under a rule that keeps a rating evidence for faculty review. `cplAiPick` chooses the credential: among every route's matches CPL-AI rated, the one whose words the question uses most (the routes had ranked LA City Certified Welder first for a Security+ question, on "city"). Each answer's timings carry `cpl_ai {credential, college, loaded, chars}`. `tests/sierra_cpl_ai.test.js` (37); smoke mode 18. **Deployed on Sam's go** (in session 2026-11-07, Sheet 164 card 5): preview A/B run 42333759325 (preview all modes OK, no regressions), deploy run 42334534191 on 36ddc5b4.
+
+## Moved from lanes/library.md (S787 checkpoint)
+
+- **PR 2, the move (call 5), after that:** remove the deliverable binaries from `main` (the five Title 5 files can go now;
+  `.gitignore` `exports/*.docx`, and `kb/_build_55050_redline_docx.py` still writes there), take the Summit film's two
+  player pages off the site, and add a guard test so a deliverable binary cannot be committed again. Then the vault's
+  binaries (29 on 2026-10-05).
+
+## Moved from lanes/program-requirements-harvest (S787 checkpoint)
+
+**S786n (2026-12-09):** Cuesta 32132, 35717, 36981 and Los Medanos 45774 were read from the Dec 9 free captures ($0.21), merged (#4432) and loaded (19,389 to 19,393 live); Los Medanos's six other pinned pages were not read (`hunt-programs-los-medanos-six-pins-not-read`), and Imperial Valley 38186's filed page now reads as claimed (`hunt-programs-imperial-valley-38186-page-claimed`). **S786n, the 10:12Z firing:** a runner read 38186's three addresses (run 48279375212): the filed page still answers under the program's title and both candidates are Business Office Technician, so the filed record stands and the claim is a reader item (a capture does not open a filed page its section no longer lists); the page now prints five courses where the filed record found the state's eight, so no reread was sent.
+
 ## Moved from docs/INDEX.md update history (S786 checkpoint)
 
 - 2026-12-07 (S778 SkyQuoll, Sam's session, full checkpoint): #4301 (fixes-main after the ASE rename), #4302, #4303, #4304 (emergency prep and sheet metal and plumbing filing), #4306 (the cr card's live-fail line), #4300 (WEXP A1 dry run, A2 migration; nothing applied) merged by the COBIx workflow; #4299, #4307, #4311, #4312, #4298 and #4313 open. Lanes `cer-procedures`, `commons`, `common-subjects-reference`, `map-custom-reports`, `governance-team-enablement`; handoff 779.
+
+## Moved from docs/INDEX.md update history (S787 checkpoint)
+
+- 2026-12-07 (S779 SkyRosella, Sam's session, full checkpoint): #4307 (the PDF outline cut in its own module), #4323 (Gavilan loaded, 1,014 rows, run 47919429196), #4320 (WEXP A1 applied; the daily push lost, re-dispatched 47927444134), #4318 (dash student-count migration applied), #4319, #4314; the dec7 and emergency_smpl exhibit loads; #4326 (fixes-main) and #4313 open. Lanes `commons`, `common-subjects-reference`, `cer-procedures`, `map-custom-reports`; Pipeline re-mint card; handoff 780.

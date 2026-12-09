@@ -764,3 +764,9 @@ Free captures that gained nothing: Shasta 18146, 18147, 18152 (rule A, no text; 
 - **Two docs disagree about the conductor.** The routine's prompt names conductor mode (Sam, 2026-11-25) while `docs/reference/scheduled_sessions.md` still says "No conductor (Sam, 2026-11-15)"; the run followed the prompt. `list_sessions`, `get_trigger`, `set_session_tags` and `get_session` were not among the run's tools.
 - **Spend from committed accounts** (paid reads by the UTC day the run was created): Nov 29 $8.02, Nov 30 $14.14, Dec 1 $7.60, Dec 2 $1.91. `model_spend_daily.json` prints 17.23 and 4.51 for Nov 30 and Dec 1 because it dates three Dec 1 runs (Irvine Valley 46590378324, Glendale 46591171456, Long Beach City 46592079970) from a kept capture's `started`.
 - **Census of 2026-12-01 22:02Z:** universe 20,282; passing 15,739; with a gap 2,450; gaps noted 2,093; no closed list 1,330; page not found 1,025.
+
+## S787 SkyOsprey (2026-12-09): two outline loads and the receipt commit that starts no test
+
+- **Delta (#4458) and Monterey Peninsula (#4459) loaded:** Delta read 20261209162753, run 48359604913, 1,469 live rows (ids 121563-123031); MPC read 20261209163629, run 48364207498, 2,459 live rows (1,226 SLO, 1,233 objective; ids 123032-125490), with COBIx's notes 5 and 6 on its receipt. Main merged into MPC once after Delta landed; its `.load` line stayed, and the push path filter compares before and after, so no second load ran.
+- **Pitfall:** the load workflow's github-actions receipt commit starts no `test` (the runs read action_required). The session's live-SELECT push onto the receipt is the next real change `branch_policy` asks for; keep the receipt's indent=1 JSON so that diff stays small.
+- Program source census shards 2 to 4 timed out on MPC's branch push (an external TimeoutError, noted on #4459). MPC hunt rows #4461 merged (recheck 2026-12-16); the label rename `newest_outline_prints_no_slos` merged as #4465.

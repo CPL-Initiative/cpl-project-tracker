@@ -15,7 +15,7 @@ related:
 
 Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).
 
-617 document(s).
+618 document(s).
 
 | Title | Type | Status | Created | Updated |
 |---|---|---|---|---|
@@ -158,6 +158,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [A liveness set must be able to contain what it judges — or it condemns by construction](../kb-notes/methodology-a-liveness-set-must-be-able-to-contain-what-it-judges.md) | methodology | published | 2026-09-05 | 2026-10-05 |
 | [A load id should be the content, so an unchanged load writes nothing](../kb-notes/methodology-a-load-id-should-be-the-content.md) | methodology | published | 2026-10-02 | 2026-10-02 |
 | [A locked mock's figures of record are the port's anchor test](../kb-notes/methodology-a-locked-mock-s-figures-of-record-are-the-port-s-anchor-test.md) | methodology | published | 2026-08-31 | 2026-08-31 |
+| [A long reference page is read at the passage the question names](../kb-notes/methodology-a-long-page-is-read-at-the-passage-the-question-names.md) | methodology | published | 2026-12-09 | 2026-12-09 |
 | [A loop in a command substitution fails open](../kb-notes/methodology-a-loop-in-a-command-substitution-fails-open.md) | methodology | published | 2026-12-04 | 2026-12-04 |
 | [A manager must show everything it manages, or say what it cannot see](../kb-notes/methodology-a-manager-must-show-everything-it-manages.md) | methodology | published | 2026-08-15 | 2026-08-15 |
 | [A materialized view cannot carry RLS — its suppression has no backstop](../kb-notes/methodology-a-materialized-view-cannot-carry-rls.md) | methodology | published | 2026-08-11 | 2026-08-11 |
