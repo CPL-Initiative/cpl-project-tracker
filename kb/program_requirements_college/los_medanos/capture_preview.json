@@ -1,0 +1,731 @@
+{
+ "college": "Los Medanos College",
+ "catalog_url": "https://lmc.elumenapp.com/catalog/26-27/art",
+ "platform": "elumen",
+ "catalog_year": "2026-2027",
+ "programs": 103,
+ "with_closed_list": 97,
+ "started": "2026-12-09T06:35:54Z",
+ "elumen": {
+  "catalog": "26-27",
+  "read": "publish/content",
+  "menu_programs": 7,
+  "errors": [],
+  "menu_departments": 0,
+  "department_programs": 7,
+  "menu_hubs": [],
+  "hub_programs": 7,
+  "walk_pages": 82,
+  "walk_menus": 3,
+  "walk_programs": 112,
+  "walk_stopped_at_cap": false,
+  "program_pages_listed": 119,
+  "listing_failed": 0,
+  "program_pages": 119
+ },
+ "pages_read": 119,
+ "pages_listed": 119,
+ "pages_answered": 119,
+ "listing_failed": 0,
+ "banner_h1": null,
+ "site_pins": {
+  "36611": {
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/foundational-grammar-for-general-communication-certificate-of-competency-fall-2022",
+   "bound": false,
+   "why": "the pinned page was not read"
+  },
+  "36616": {
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/essential-pronunciation-conversation-certificate-of-competency-summer-2022",
+   "bound": false,
+   "why": "the pinned page was not read"
+  },
+  "38619": {
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/fundamental-writing-skills-certificate-of-competency-fall-2022",
+   "bound": false,
+   "why": "the pinned page was not read"
+  },
+  "39636": {
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/intermediate-english-for-college-career-success-certificate-of-competency-fall-2022",
+   "bound": false,
+   "why": "the pinned page was not read"
+  },
+  "39637": {
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/advanced-english-for-academic-professional-development-certificate-of-competency-fall-2022",
+   "bound": false,
+   "why": "the pinned page was not read"
+  },
+  "42909": {
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/college-of-esl-success-certificate-of-competency-fall-2023",
+   "bound": false,
+   "why": "the pinned page was not read"
+  },
+  "45774": {
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/business-communications-certificate-of-completion-fall-2026",
+   "bound": true
+  }
+ },
+ "catalog_lookup": {
+  "self_test": {
+   "tested": 86,
+   "hits": 76,
+   "recall": 0.884,
+   "false": 0,
+   "false_off_own": 0,
+   "false_no_claims": 0,
+   "shared": 0,
+   "false_matches": [],
+   "no_claims_matches": [],
+   "searches": true,
+   "score": 88,
+   "sample": 1.0,
+   "catalog_list": null
+  },
+  "programs": 6,
+  "by_result": {
+   "found": 3,
+   "not_matched": 3
+  },
+  "found": 3,
+  "found_active": 3,
+  "found_pages": 3,
+  "found_programs": [
+   {
+    "control_number": "01553",
+    "title": "Registered Nursing",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "url": "https://lmc.elumenapp.com/catalog/26-27/program/registered-nursing-associate-of-science-as-summer-2022",
+    "h1": "Registered Nursing Associate of Science (AS)",
+    "page_title": "Registered Nursing Associate of Science (AS)",
+    "awards": [
+     "as"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "31903",
+    "title": "Basic Law Enforcement Academy - Intensive",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "url": "https://lmc.elumenapp.com/catalog/26-27/program/basic-law-enforcement-academy-intensive-certificate-of-achievement-coa-spring-2022",
+    "h1": "Basic Law Enforcement Academy-Intensive Certificate of Achievement (COA)",
+    "page_title": "Basic Law Enforcement Academy-Intensive Certificate of Achievement (COA)",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "32222",
+    "title": "Criminal Investigations",
+    "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+    "status": "Active",
+    "url": "https://lmc.elumenapp.com/catalog/26-27/program/criminal-investigations-certificate-of-achievement-coa-summer-2022",
+    "h1": "Criminal Investigations Certificate of Achievement (COA)",
+    "page_title": "Criminal Investigations Certificate of Achievement (COA)",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
+   }
+  ],
+  "other_programs": [
+   {
+    "control_number": "36387",
+    "title": "Basic Vocabulary and Reading",
+    "award": "Noncredit program",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "36669",
+    "title": "Elementary Algebra and Arithmetic",
+    "award": "Noncredit program",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "38697",
+    "title": "Elementary Algebra and Prealgebra Skills",
+    "award": "Noncredit program",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   }
+  ],
+  "yields": [],
+  "yield_unjudged": 0,
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 45,
+   "right": 41,
+   "wrong": 0,
+   "not_found": 4,
+   "recall": 0.911,
+   "wrongs": [],
+   "not_read": 1,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [],
+   "raw_wrong": 0,
+   "oracle_errors_dropped": [],
+   "clears": true,
+   "reads": true,
+   "bar": 91,
+   "filed": 3,
+   "unfiled": {}
+  }
+ },
+ "loads": 202,
+ "seconds": 828.3,
+ "found": 90,
+ "by_method": {
+  "catalog_lookup": 3,
+  "no_closed_list": 3,
+  "not_found": 10,
+  "sitemap_page": 87
+ },
+ "shared_pages": {},
+ "not_found": [
+  {
+   "control_number": "32882",
+   "title": "Intersegmental General Education Transfer Curriculum (IGETC)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "near_miss": {
+    "why": "no page read names the program"
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "32883",
+   "title": "CSU General Education (CSU-GE-Breadth)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "near_miss": {
+    "why": "no page read names the program"
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "36611",
+   "title": "Foundational Grammar for General Communication",
+   "award": "Noncredit program",
+   "near_miss": {
+    "url": "https://lmc.elumenapp.com/catalog/26-27/program/foundational-grammar-for-general-communication-certificate-of-competency-fall-2022",
+    "why": "the reconcile entry's site_pages pin is refused: the pinned page was not read"
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "36616",
+   "title": "Essential Pronunciation and Conversation",
+   "award": "Noncredit program",
+   "near_miss": {
+    "url": "https://lmc.elumenapp.com/catalog/26-27/program/essential-pronunciation-conversation-certificate-of-competency-summer-2022",
+    "why": "the reconcile entry's site_pages pin is refused: the pinned page was not read"
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "38619",
+   "title": "Fundamental Writing Skills",
+   "award": "Noncredit program",
+   "near_miss": {
+    "url": "https://lmc.elumenapp.com/catalog/26-27/program/fundamental-writing-skills-certificate-of-competency-fall-2022",
+    "why": "the reconcile entry's site_pages pin is refused: the pinned page was not read"
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "39636",
+   "title": "Intermediate English for College and Career Success",
+   "award": "Noncredit program",
+   "near_miss": {
+    "url": "https://lmc.elumenapp.com/catalog/26-27/program/intermediate-english-for-college-career-success-certificate-of-competency-fall-2022",
+    "why": "the reconcile entry's site_pages pin is refused: the pinned page was not read"
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "39637",
+   "title": "Advanced English for Academic and Professional Advancement",
+   "award": "Noncredit program",
+   "near_miss": {
+    "url": "https://lmc.elumenapp.com/catalog/26-27/program/advanced-english-for-academic-professional-development-certificate-of-competency-fall-2022",
+    "why": "the reconcile entry's site_pages pin is refused: the pinned page was not read"
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "42909",
+   "title": "College ESL Success",
+   "award": "Noncredit program",
+   "near_miss": {
+    "url": "https://lmc.elumenapp.com/catalog/26-27/program/college-of-esl-success-certificate-of-competency-fall-2023",
+    "why": "the reconcile entry's site_pages pin is refused: the pinned page was not read"
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "45141",
+   "title": "CSU GE-Breadth",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "near_miss": {
+    "why": "no page read names the program"
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "45253",
+   "title": "California General Education Transfer Curriculum (Cal-GETC)-COA",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "near_miss": {
+    "why": "no page read names the program"
+   },
+   "status": "Active"
+  }
+ ],
+ "page_claimed": [],
+ "page_challenged": [],
+ "coverage_bands": {
+  "0.5-0.8": 3,
+  "0.8-1.0": 16,
+  "1.0": 68
+ },
+ "would_extract": {
+  "against": "kb/program_requirements_college/los_medanos",
+  "kept": 84,
+  "kept_moved": 0,
+  "programs": 5,
+  "list": [
+   {
+    "control_number": "21903",
+    "title": "Management and Supervision: Business",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://lmc.elumenapp.com/catalog/26-27/program/management-supervision-certificate-of-achievement-coa-fall-2026",
+    "coverage": 0.941,
+    "was_url": "https://lmc.elumenapp.com/catalog/26-27/program/management-supervision-certificate-of-achievement-coa-fall-2026",
+    "was_coverage": 0.882,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "30469",
+    "title": "Information Technology (Basic)",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "url": "https://lmc.elumenapp.com/catalog/26-27/program/information-technology-basic-certificate-of-achievement-coa-fall-2026",
+    "coverage": 1.0,
+    "was_url": "https://lmc.elumenapp.com/catalog/26-27/program/information-technology-basic-certificate-of-achievement-coa-fall-2026",
+    "was_coverage": 0.5,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "30473",
+    "title": "Computer  Applications Support Specialist (Advanced)",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://lmc.elumenapp.com/catalog/26-27/program/computer-applications-support-specialist-advanced-certificate-of-achievement-fall-2026",
+    "coverage": 1.0,
+    "was_url": "https://lmc.elumenapp.com/catalog/26-27/program/computer-applications-support-specialist-advanced-certificate-of-achievement-fall-2026",
+    "was_coverage": 0.5,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "44494",
+    "title": "Welding Technology",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://lmc.elumenapp.com/catalog/26-27/program/welding-certificate-of-achievement-coa-fall-2026",
+    "coverage": 1.0,
+    "was_url": "https://lmc.elumenapp.com/catalog/26-27/program/welding-certificate-of-achievement-coa-fall-2026",
+    "was_coverage": 0.929,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "45774",
+    "title": "Non-Credit Business Communication",
+    "award": "Noncredit program",
+    "url": "https://lmc.elumenapp.com/catalog/26-27/program/business-communications-certificate-of-completion-fall-2026",
+    "coverage": 1.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   }
+  ],
+  "held_worse_window": [],
+  "held_no_gain": [
+   {
+    "control_number": "32657",
+    "title": "Mathematics",
+    "award": "A.S. T Degree",
+    "url": "https://lmc.elumenapp.com/catalog/26-27/program/associate-in-science-in-mathematics-2-0-for-transfer-adt-spring-2027",
+    "coverage": 0.818,
+    "was_coverage": 0.818
+   }
+  ],
+  "held_opens_on_list": [],
+  "refused_passing": [],
+  "forced_unbound": []
+ },
+ "fingerprints": {
+  "01528": {
+   "sha256": "545d3bed915800359ff316639564a40b7723e5fe12d8286c9f2c3fb86edb0278",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/accounting-associate-of-science-as-degree-fall-2025"
+  },
+  "01530": {
+   "sha256": "d9865ae640902bc9b947a87f5977a4a4ba5e55e9f95b94913a9899393486c3d4",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/small-business-operations-associate-of-science-degree-as-fall-2026"
+  },
+  "01531": {
+   "sha256": "270efc82cfcbb78db6ff29d7b11c1b89083ff760c509b96c89419a0c0d6cd636",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/management-supervision-associate-of-science-degree-as-fall-2026"
+  },
+  "01536": {
+   "sha256": "ba1eb8bc090d93d58a8d13c83c672b5401ae2d2c434208039aa48749c261d6d8",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/journalism-associate-of-arts-degree-aa-fall-2025"
+  },
+  "01540": {
+   "sha256": "517bd49ba6abde6dee084d8e0d78bba31bce0319cbe4e62a15d1fb7c8f44bcb8",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/electrical-technology-associate-in-science-degree-as-spring-2022"
+  },
+  "01544": {
+   "sha256": "9872aa4a7668bb4b6c08baf9c4133b8657531eecc6adb16dac256356b5a59608",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/welding-associate-of-science-degree-as-spring-2022"
+  },
+  "01546": {
+   "sha256": "3a8d180f077d39d0e8a1d24ff8333f727ab84de9add3f9d97196c2c6ad3e943c",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/fine-arts-associate-of-arts-degree-aa-fall-2026"
+  },
+  "01547": {
+   "sha256": "bc248bcb8432cc1fdbcc437cecbaa068047d5395b137def60d974db4d122ef74",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/music-associate-of-arts-aa-summer-2022"
+  },
+  "01553": {
+   "sha256": "44a280ee129720112e73c1618d44baf0422e03aa44692acc98ec7ea11735e018",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/registered-nursing-associate-of-science-as-summer-2022"
+  },
+  "01554": {
+   "sha256": "768ca0954b902003fda1e23477efa0627384a58379365c30eadaddb8b429f572",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/vocational-nursing-certificate-of-achievement-coa-fall-2025"
+  },
+  "01576": {
+   "sha256": "633242b20d62c1215c8be4e3938dfc255b677e48a2304f151489680ee22ae739",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/fire-technology-associate-of-science-degree-as-fall-2025"
+  },
+  "01591": {
+   "sha256": "aa247aa407f7fb1f0aafae1acd581a273f66c4cf873ebbee66ff3e3912212f67",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/recording-arts-associate-in-arts-degree-aa-spring-2022"
+  },
+  "09568": {
+   "sha256": "feca773acc83baa6a004c20ac25d148c6ec1b5e82f5eac17da92ca5b3f8c3fb8",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/instrumentation-technology-associate-of-science-degree-as-spring-2022"
+  },
+  "09569": {
+   "sha256": "29f278493a7fc80722082c2322327849c415e7f6ef53fd9040df8d834cade10c",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/graphic-communications-associate-of-arts-degree-aa-fall-2026"
+  },
+  "11090": {
+   "sha256": "f16cb5f26a596020b737f4ade11352801e9c87cd51f7f0396a7ea5fc01eb3965",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/automotive-technology-associate-of-science-degree-as-spring-2022"
+  },
+  "16971": {
+   "sha256": "701fed520ca43e86dd84d7dc035bfefde1f75e8dcc237c8e9819d74a5472ff17",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/process-technology-associate-of-science-degree-as-fall-2025"
+  },
+  "17039": {
+   "sha256": "07301584ad50a315d1782a979240ac91aa1afbb4e88ffc8e91a56cc38b8a62e1",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/engineering-associate-of-science-degree-as-spring-2022"
+  },
+  "21902": {
+   "sha256": "45df5ca23ade7d6bafc03c311328057eb64742b933f81d16ecd140f795f4c6c5",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/accounting-certificate-of-achievement-fall-2025"
+  },
+  "21903": {
+   "sha256": "36da1aed02db53fce9a9b5ebf70eefbaf96f84f94dfa6df98e047d30fc068b72",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/management-supervision-certificate-of-achievement-coa-fall-2026"
+  },
+  "21904": {
+   "sha256": "454f7cba20cd32a2cd1abcfefca874c379fd16ebda8dacd5ff2d142d191d9f65",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/small-business-operations-certificate-of-achievement-coa-fall-2026"
+  },
+  "21907": {
+   "sha256": "9e89c9d1888be73efe5c6fed240ad9d55b2c1276a486198e0b73d9143dd2b0eb",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/electrical-technology-certificate-of-achievement-coa-spring-2022"
+  },
+  "21908": {
+   "sha256": "7b88dff15fb47615f347c96232a525eb82e77bb25e74cb170d1edaec8e4c5537",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/instrumentation-technology-certificate-of-achievement-coa-spring-2022"
+  },
+  "21910": {
+   "sha256": "9ddafef7628bea9c3ece21feb42ed4d712107e3ff9b9b83b76b4d2dcda2ad32a",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/process-technology-certificate-of-achievement-coa-fall-2025"
+  },
+  "21911": {
+   "sha256": "3d04eceb51d8129130b8092a053fcc679ca240e42e1b0476f81f875157a0340b",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/automotive-technology-certificate-of-achievement-coa-spring-2022"
+  },
+  "21913": {
+   "sha256": "fef1bf1b90ca0c6841d8ba034538053f721bc1773e77f69b8996ee565219b3a6",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/recording-arts-certificate-of-achievement-coa-spring-2022"
+  },
+  "21914": {
+   "sha256": "6d17a1f8ba350689189f698e37e8ff0ce3b89aa07122826d6355626b33738900",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/graphic-communications-certificate-of-achievement-coa-fall-2026"
+  },
+  "21916": {
+   "sha256": "1f6655064792582212d468e455813ae0addb15f1b965310d302253dafb143126",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/early-childhood-education-certificate-of-achievement-coa-fall-2026"
+  },
+  "21917": {
+   "sha256": "9e1fcad6d2a330ebb1d902fb49cecccebae547482b06dfe39a6b0271590e5a24",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/fire-technology-certificate-of-achievement-coa-fall-2026"
+  },
+  "21918": {
+   "sha256": "736c59ed3ecff9a41ed8ff819d35953e5b902288d7caf79ce330d26d9be08d3a",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/fire-academy-certificate-of-achievement-coa-spring-2027"
+  },
+  "30466": {
+   "sha256": "0671d8d12b1aed6b4baa5a0ffcf58d69d0664c09dc547b97331bc6cda2625597",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/computer-applications-support-specialist-associate-of-science-degree-as-fall-2026"
+  },
+  "30467": {
+   "sha256": "44e661d6498679141ea8a788708a6c65d52c016745bda1bb54007b880e2542b3",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/information-technology-associate-of-science-degree-as-fall-2026"
+  },
+  "30468": {
+   "sha256": "c36488589d0797439ef5748d051e048694d8bb59eb936aeb38fb4b4bed89ac9f",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/information-technology-advanced-certificate-of-achievement-coa-fall-2026"
+  },
+  "30469": {
+   "sha256": "f4c90d460a00b8fed43460cce1978affbc2e3d5906a0dd49deac634d66f90ff8",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/information-technology-basic-certificate-of-achievement-coa-fall-2026"
+  },
+  "30473": {
+   "sha256": "82cd40f96365712090335c0ed6b66244b8cb41360a738a58ef33b0e8f994c3ec",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/computer-applications-support-specialist-advanced-certificate-of-achievement-fall-2026"
+  },
+  "30476": {
+   "sha256": "4df63381568014f13404d233e516c4da752409dd427532d91d1427a4628aed98",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/computer-applications-support-specialist-basic-certificate-of-achievement-fall-2026"
+  },
+  "30835": {
+   "sha256": "413a899165c7e98e7aed81b38fd987027bfc151516a554887fd42073c087096e",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/psychology-associate-of-arts-degree-for-transfer-aa-t-fall-2026"
+  },
+  "30849": {
+   "sha256": "5bf98dc8e2b6ec8dc29dc92ae87f688227c20d4af48bc31eba675bb0d2e8776d",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/sociology-associate-in-arts-for-transfer-aa-t-fall-2025"
+  },
+  "30894": {
+   "sha256": "0f71b53bc44ade5e5bdd0cc74f41aa6168ed45079031d6ec69c5a5fb341cda39",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/early-childhood-education-associate-of-science-degree-for-transfer-as-t-fall-2025"
+  },
+  "31656": {
+   "sha256": "302b108a464f3b810365cb3a1cc36c1a89cf67fc26de3ae44e0bf22982eba55e",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/theatre-arts-associate-of-arts-degree-for-transfer-aa-t-fall-2025"
+  },
+  "31768": {
+   "sha256": "d0c2d3de966e658578377637c7b9992e6bd177aa5ffed7434536c6616d1f6ac7",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/acting-associate-of-arts-degree-aa-spring-2022"
+  },
+  "31782": {
+   "sha256": "c9a844a0d540c83a39c73333da2e332f4d1ba114b5803924eca838cc58f25a39",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/kinesiology-associate-in-arts-for-transfer-aa-t-fall-2025"
+  },
+  "31841": {
+   "sha256": "a1dc12a8d8cdc027660ab516a953038a2853a8aa43fbe44073d70c70ff5098c3",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/physics-associate-in-science-for-transfer-2-0-ast-fall-2026"
+  },
+  "31903": {
+   "sha256": "f45e8f551220c086657fa0ef0bde251f432acd4c05ec92c67a2b6bb22306a13d",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/basic-law-enforcement-academy-intensive-certificate-of-achievement-coa-spring-2022"
+  },
+  "32029": {
+   "sha256": "a13190953827380a4684a91214fcd57e7c8c06f4159ad2ba11c3efc88ad4e2fd",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/liberal-arts-behavioral-science-and-social-science-associate-of-arts-fall-2026"
+  },
+  "32030": {
+   "sha256": "0b4a7e841bcb700adb1aa45d90763ce1b87eda211b37df7627d8c16743ca39c2",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/liberal-arts-math-and-science-associate-of-arts-fall-2026"
+  },
+  "32031": {
+   "sha256": "e3ac97293cd2b4ee4f8d63400338c605c757e02f34c099940e2b8a3afbb1fd95",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/liberal-arts-arts-and-humanities-associate-of-arts-fall-2026"
+  },
+  "32188": {
+   "sha256": "74457d050400873a3dc8af7e4caeb5e72b876d30da50c687506243902ecacda6",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/history-associate-of-arts-degree-for-transfer-aat-fall-2026"
+  },
+  "32221": {
+   "sha256": "01f53518002490153ed1a61a15e0f5bb93d94d425bde0ec8f3d0cffe8c8cacdc",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/administration-of-justice-certificate-of-achievement-spring-2022"
+  },
+  "32222": {
+   "sha256": "dbfc359323b432ead1af0dda2589b7523181c5e1525eb5bfdda5d022e73780a9",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/criminal-investigations-certificate-of-achievement-coa-summer-2022"
+  },
+  "32228": {
+   "sha256": "fb53915e637a8aaf27110e69e524b41b131f7131b04101770950435cad3aa369",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/administration-of-justice-associate-of-science-degree-for-transfer-as-t-fall-2025"
+  },
+  "32233": {
+   "sha256": "055581ae6967f3ac631ca901b738dd362f95806d35f29aa239ea7e517d1a6103",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/criminal-law-certificate-of-achievement-coa-spring-2022"
+  },
+  "32455": {
+   "sha256": "832e5e80a2720dce1ac52a10e801f5307fd51c75d746659abe8c18630df904bc",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/journalism-associate-in-arts-for-transfer-degree-aa-t-fall-2026"
+  },
+  "32471": {
+   "sha256": "0571472920de8b5a8fa58005b579fa53a26c8261c963fd726f899a17a9f6ce70",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/studio-arts-associate-of-arts-degree-for-transfer-aa-t-fall-2026"
+  },
+  "32483": {
+   "sha256": "ad3009f346b0ac2d7a3e3ace5625dd94a1e0c7904ab0c81c59ed50cc646a8235",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/english-associate-in-arts-for-transfer-aa-t-fall-2026"
+  },
+  "32655": {
+   "sha256": "48bdff5d3169869629943f8d3e76fe0b98e02dd1488aced56171d5047f9caa46",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/computer-science-associate-in-science-for-transfer-degree-ast-fall-2025"
+  },
+  "32657": {
+   "sha256": "c7af983305ffc479863b8fdcc5fae2ce1af3f8d1500b5bed3c1d0192d7eb7b52",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/associate-in-science-in-mathematics-2-0-for-transfer-adt-spring-2027"
+  },
+  "32785": {
+   "sha256": "c16c1de06777136562e8c3bd7633ac0bc681ebd4da3ccd70af4e12a7f35c8f87",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/art-history-associate-of-arts-degree-for-transfer-aa-t-fall-2026"
+  },
+  "32855": {
+   "sha256": "137f44a4966005215293e8cf17addf93e918f69baaab4efea8e811b8cd53d054",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/anthropology-associate-of-arts-degree-for-transfer-aa-t-fall-2026"
+  },
+  "32867": {
+   "sha256": "43e71da0dd67c94b1038aa83a0b54a1d0c235a3352c9265cd65e488930a77b4d",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/music-associate-in-arts-for-transfer-aa-t-fall-2025"
+  },
+  "35128": {
+   "sha256": "0ca8b5fa93602c9f957fc9c3b9fb5d45a130ec0791089aae59e75938ab4245f7",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/biology-associate-in-science-for-transfer-degree-ast-fall-2025"
+  },
+  "35285": {
+   "sha256": "7c6f37ab08f421a27ccfc4ae482387fa513c0b2a361f217f2108a4b123578494",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/chemistry-associate-in-science-for-transfer-degree-ast-fall-2025"
+  },
+  "35433": {
+   "sha256": "3eed1d45d277cb94ddc7f0598d9f7fd4cffe82441c000cb3fcfdce7270d465f8",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/spanish-associate-of-arts-degree-for-transfer-aa-t-fall-2025"
+  },
+  "36228": {
+   "sha256": "f6dbf979f739d15be04cd47f0212c0af6bac8c607c63cdb7efec7744a013a872",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/social-justice-lgbtq-studies-associate-in-arts-for-transfer-degree-aat-fall-2026"
+  },
+  "36496": {
+   "sha256": "3a26c8fae795866fcd6b995c81d6147cccdf170df7426336d4e8b7efb7607c19",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/transit-electrical-technology-certificate-of-achievement-coa-spring-2022"
+  },
+  "36530": {
+   "sha256": "6917b3d4e84c06bbdb4d9f8bc6c79ee43257a6543f1ce67a4b6c4c35320edbc8",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/social-justice-studies-african-american-studies-associate-in-arts-for-transfer-degree-aat-fall-2025"
+  },
+  "38236": {
+   "sha256": "44ede53c651e98237e1f5ccb0e8a24cc0158d9327715133993217b69313b7a41",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/humanities-associate-of-arts-degree-aa-fall-2026"
+  },
+  "38361": {
+   "sha256": "b1d3c9b1ef004d665d7cbbe8eba41a46943362f32962096abdf84d7b284d4943",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/american-sign-language-associate-of-arts-degree-aa-fall-2024"
+  },
+  "38363": {
+   "sha256": "6e49287e06f0a33b9677df71b8732663ce05ed86c71d696388a9d9e875f19ad6",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/american-sign-language-certificate-of-achievement-coa-spring-2022"
+  },
+  "38364": {
+   "sha256": "bfaceb14e77971d7f5af617670ac86112952247a7d7f61ec5380f5999694006d",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/three-dimensional-design-certificate-of-achievement-coa-fall-2026"
+  },
+  "38365": {
+   "sha256": "db7b9c7436e8f8b8f8e618b9b7e4a4a91b1c2e2157ed482028c3a3456c164ce5",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/spanish-certificate-of-achievement-coa-spring-2022"
+  },
+  "38393": {
+   "sha256": "0c4bbd679c68efba67de998ac2411ef2e82578f7bd37d620ec424091377bd00f",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/philosophy-associate-in-arts-for-transfer-degree-aat-fall-2025"
+  },
+  "38480": {
+   "sha256": "f6fae51e940f0f624e35c0aa0f44ae0496e3827018c6e8932bf927d0e7932d20",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/social-justice-chicano-chicana-studies-associate-in-arts-for-transfer-degree-aat-fall-2025"
+  },
+  "38510": {
+   "sha256": "e1092b1951ad352653ce2b430e1c76c5952f86c4c892310b227555dd587396ff",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/political-science-associate-of-arts-degree-for-transfer-aa-t-fall-2026"
+  },
+  "39829": {
+   "sha256": "c79f6522ddcf5fb8f13691d1b6b34d2eb0b0a418b06319757ed9f881a7a8422b",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/college-career-preparation-certificate-of-completion-noncredit-54-hours-spring-2022"
+  },
+  "39830": {
+   "sha256": "2091dc7443bd3907d0ce0f9d4b7c2f7c63f868583a81d005e1be3019c877c784",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/construction-pre-apprenticeship-certificate-of-completion-noncredit-220-hours-summer-2024"
+  },
+  "40610": {
+   "sha256": "c7299e743b59985c861b8accdc005882790cb9457ccfc964ebf6d99d6876c98f",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/basic-drone-piloting-certificate-of-completion-fall-2022"
+  },
+  "41896": {
+   "sha256": "c8e1ecb9694f864895e00d86f609beaf1fb0dbcd2ca0f782549b326dd7d03c5b",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/business-administration-2-0-associate-of-science-degree-for-transfer-as-t-fall-2026"
+  },
+  "42574": {
+   "sha256": "c7a6f46b1dc0197a0f37edcafabb48390736c4ffb08034936de88f9eea51f3c3",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/law-public-policy-and-society-associate-in-arts-for-transfer-fall-2026"
+  },
+  "42679": {
+   "sha256": "b5ab79611c822b247c93e8bb8ca34b914287aa2e53e9ea928f4d872af6800fb5",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/ethnic-studies-associate-of-arts-fall-2023"
+  },
+  "42680": {
+   "sha256": "d9e971c4f1c12ef6c20c023846f119395dfe40c43503ffa05415fabd98118965",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/hip-hop-studies-certificate-of-achievement-fall-2023"
+  },
+  "42681": {
+   "sha256": "086bcb2e7da5144c7133d7cab1bcd75e6b2afb4ff190d1bababf4524d758fec6",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/creative-writing-certificate-of-achievement-fall-2026"
+  },
+  "43225": {
+   "sha256": "4769599ffeec540d01fdd083c103326e0cd05834eb09b301d1a3499140898317",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/photography-certificate-of-achievement-summer-2023"
+  },
+  "44331": {
+   "sha256": "e0e61f4c8c73649c54f9a7f02e25486db6926834f7dad884a9b7b5ba0907cae3",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/automotive-maintenance-detailing-and-surface-enhancement-certificate-of-completion-non-credit-fall-2024"
+  },
+  "44473": {
+   "sha256": "391ce1e31893025873dbf3e3d3495652abd031be599039dcae0c93fd1bf13361",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/associate-in-science-in-early-childhood-education-master-teacher-fall-2024"
+  },
+  "44474": {
+   "sha256": "56bf110e4eaba971aa7791d98ece59b1cb6f04d323250157c4205d06526b16ae",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/associate-in-science-in-early-childhood-education-site-supervisor-fall-2024"
+  },
+  "44494": {
+   "sha256": "e5f4d8598515316d20182ac9f8b0451c725f36beafbbb3fbee349c17151d2c3f",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/welding-certificate-of-achievement-coa-fall-2026"
+  },
+  "44534": {
+   "sha256": "43b33fb9655ea52f107dd6933050bd5e0fec4c0f3afa6a5164ba82c2e6e63e4f",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/communication-studies-2-0-associate-in-arts-for-transfer-degree-aa-t-fall-2025"
+  },
+  "44667": {
+   "sha256": "6141680f374e7ca8836ba7dcd65b4f63f1944667c09d32468a3049005b1f85d7",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/early-childhood-education-certificate-of-achievement-site-supervisor-coa-spring-2025"
+  },
+  "44821": {
+   "sha256": "78f444ecb71a0291a5bc33fc314356807ba0febcd2333ea2e3ee4a9f526296f5",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/early-childhood-education-certificate-of-achievement-master-teacher-coa-spring-2025"
+  },
+  "45774": {
+   "sha256": "5e646693a82475228b12b15055efe6bb3e481c2cec39356946c318495d1d3e84",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/business-communications-certificate-of-completion-fall-2026"
+  }
+ },
+ "run": "48244781719"
+}
