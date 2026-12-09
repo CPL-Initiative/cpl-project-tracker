@@ -955,20 +955,34 @@ answer_must_not_match -i "total(ing|s)? (of )?[0-9]+(\.[0-9]+)? units|[0-9]+(\.[
 # considerations". kb/_build_roep_display.py writes the facts once, to
 # program_requirement_records.display (Sierra) and cpl_pathways_roep_data.js
 # (the page), so the retrieval assert reads the figure the page shows and the
-# answer assert holds Sierra to it. The Ironworker A.S. reads up to 31.5 of the
-# 34-38 units its catalog prints (15 courses with CPL Cerritos has articulated).
+# answer assert holds Sierra to it. The expected figure is read from the page's
+# own data file (S788: a typed-in 31.5 went stale when Cerritos articulated a
+# 16th Ironworker course and the build moved to 38.0), so the check compares
+# Sierra's table to the page, never to a number someone typed here.
+ROEP_JS="$(dirname "$0")/../cpl_pathways_roep_data.js"
+EXPECT_UP_TO="$(python3 - "$ROEP_JS" <<'PY' 2>/dev/null
+import re, sys
+s = open(sys.argv[1]).read()
+i = s.find('"key": "cerritos_42158"')
+j = s.find('"key":', i + 10)
+m = re.search(r'"display":\s*\{.*?"up_to":\s*([0-9.]+)', s[i:j if j > 0 else len(s)], re.S) if i >= 0 else None
+print(m.group(1) if m else "")
+PY
+)"
 echo "===================================================================="
 echo "MODE: 7t CPL figure on a checked program (Cerritos, Field Ironworkers A.S.)"
 rrow="$(curl -sS --max-time 30 "$REST_BASE/program_requirement_records?select=control_number,up_to:display->figure->>up_to,build:display->>build&college=eq.Cerritos%20College&control_number=eq.42158" \
   -H "apikey: $ANON" -H "Authorization: Bearer $ANON")"
+if [ -z "$EXPECT_UP_TO" ]; then rrow="(no expected figure: cerritos_42158 has no display.figure.up_to in cpl_pathways_roep_data.js) $rrow"; fi
 case "$rrow" in
-  *'"up_to":"31.5"'*) echo "  [assert ok] 7t ⭐ the anon key reads the Ironworker A.S. display facts (up to 31.5 units; $(printf '%s' "$rrow" | grep -o '"build":"[^"]*"'))" ;;
-  *) echo "::error::7t ⭐ the anon key read $(printf '%s' "$rrow" | head -c 200) for Cerritos 42158 — expected display.figure.up_to 31.5. Check that the display build the page carries was applied: its receipt is stored in cpl-receipts and named in kb/receipts/index/ (python3 kb/_build_roep_display.py --verify-sql)."; fail=1 ;;
+  "(no expected"*) echo "::error::7t ⭐ $(printf '%s' "$rrow" | head -c 300)"; fail=1 ;;
+  *'"up_to":"'"$EXPECT_UP_TO"'"'*) echo "  [assert ok] 7t ⭐ the anon key reads the Ironworker A.S. display facts (up to $EXPECT_UP_TO units, as the page shows; $(printf '%s' "$rrow" | grep -o '"build":"[^"]*"'))" ;;
+  *) echo "::error::7t ⭐ the anon key read $(printf '%s' "$rrow" | head -c 200) for Cerritos 42158 — expected display.figure.up_to ${EXPECT_UP_TO:-(unreadable from cpl_pathways_roep_data.js)}, the figure the page carries. Check that the display build the page carries was applied: its receipt is stored in cpl-receipts and named in kb/receipts/index/ (python3 kb/_build_roep_display.py --verify-sql)."; fail=1 ;;
 esac
 run "7t CPL on a checked program (Cerritos, Field Ironworkers A.S.)" \
   '{"query":"Which courses in the Field Ironworkers A.S. degree at Cerritos College can a learner clear through credit for prior learning?","session_id":"smoke-ci","history":[]}'
 answer_must_match "\bIWAP[ -]?4[01]\.[0-9]" "7t names an Ironworker course by number"
-answer_must_match "31\.5" "7t ⭐ gives the CPL figure the display build states (up to 31.5 of the 34-38 units the catalog prints)"
+answer_must_match "$(printf '%s' "${EXPECT_UP_TO:-x.x}" | sed 's/\.0$//; s/\./\\./g')" "7t ⭐ gives the CPL figure the display build states (up to ${EXPECT_UP_TO:-?} units, as the page shows)"
 
 # Who the CPL Initiative serves (Sam, open-asks sheets 33-34, 2026-10-04): his
 # statement counts California's 116 community colleges and names Cal State LA
