@@ -56,7 +56,8 @@ let L = null;
 try {
   L = liftBlock(FN, "// ── LIBRARY BLOCK START", "// ── LIBRARY BLOCK END",
     ["matchLibrary", "buildLibraryContext", "libraryPageText", "libraryHosted", "libraryAsk", "LIBRARY_RULE", "LIBRARY_PAGE",
-     "LIBRARY_TEXT_MAX", "LIBRARY_TEXT_TOTAL", "LIBRARY_MAX_PIECES"]);
+     "LIBRARY_TEXT_MAX", "LIBRARY_TEXT_TOTAL", "LIBRARY_MAX_PIECES",
+     "libraryCut", "libraryPageFull", "matchLibraryByText", "libraryPhrases"]);
 } catch (e) { check("(0) the library block lifts out of index.ts — " + e.message, false); }
 check("(0) the library block lifts out of index.ts", !!L && typeof L.matchLibrary === "function");
 if (!L) finish();
@@ -170,6 +171,27 @@ const slugs = (q, colleges) => L.matchLibrary(q, PIECES, colleges || []).map((p)
     /library: \{\s*pieces: libraryMatched\.map\(\(p: any\) => p\.slug\)/.test(FN));
   check("(7) the read is cached and fails soft", /const LIBRARY_TTL_MS = 10 \* 60 \* 1000;/.test(FN) &&
     /return libraryCache \? libraryCache\.rows : \[\];/.test(FN) && /AbortSignal\.timeout\(4000\)/.test(FN));
+}
+
+// (8) S787, 2026-12-09: a student asked from an adult education consortium the piece's title
+// never names. The page's text names it, and the consortium's card sits past the opening.
+{
+  const html = fs.readFileSync(path.join(ROOT, "library/ell-healthcare-pathways-cpl-starting-points/index.html"), "utf8");
+  const full = L.libraryPageFull(html);
+  const piece = { slug: "ell-hp", title: "ELL Healthcare Pathways CPL Starting Points", url: PAGES + "library/ell-healthcare-pathways-cpl-starting-points/",
+    summary: "", topics: [], for_kind: "agency", for_name: "International Rescue Committee" };
+  const q = "i am a student at Los Angeles Regional Adult Education Consortium, Los Angeles. where can i get credit at a college?";
+  const texts = new Map([[piece.url, full]]);
+  check("(8) the whole page is kept for the turn's cut", full.length > L.LIBRARY_TEXT_MAX, String(full.length));
+  check("(8) a consortium the title never names finds the piece by its text",
+    L.matchLibrary(q, [piece], []).length === 0 && L.matchLibraryByText(q, [piece], texts).map((p) => p.slug).join() === "ell-hp");
+  const shown = L.libraryCut(full, L.LIBRARY_TEXT_MAX, q);
+  check("(8) the cut keeps that consortium's card: its member colleges and its credit",
+    shown.length <= L.LIBRARY_TEXT_MAX + 8 && /fiscal agent Los Angeles Unified School District/.test(shown)
+    && /Credit already articulated in MAP at Los Angeles Mission College/.test(shown), String(shown.length));
+  check("(8) a question naming nothing keeps the old cut: opening and end",
+    L.libraryCut(full, L.LIBRARY_TEXT_MAX, "") === L.libraryCut(full, L.LIBRARY_TEXT_MAX));
+  check("(8) words every piece shares make no phrase", L.libraryPhrases("credit for prior learning at a college").length === 0);
 }
 
 finish();
