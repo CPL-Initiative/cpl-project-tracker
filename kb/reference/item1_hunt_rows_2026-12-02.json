@@ -926,7 +926,7 @@
    "kind": "programs_item1_page_not_found",
    "college": "Fullerton College",
    "source": "Sam's item 1 sort (kb/reference/programs/item1_sort_20261202.csv, bucket c, code B: bot check) against the harvest's committed capture",
-   "reason": "8 Active programs with no page found. The sort's own reader was stopped at this host (bot check); the harvest's capture of 2026-12-02 read 434 pages, so the catalog is on file: 8 with a closed list no page bound.",
+   "reason": "8 Active programs with no page found. The sort's own reader was stopped at this host (bot check); the harvest's capture of 2026-12-08 read 434 pages, so the catalog is on file: 8 with a closed list no page bound.",
    "examples": [
     "44110 Drone and Autonomous Systems",
     "46098 Drone and Autonomous Systems",
@@ -955,7 +955,7 @@
    },
    "match": {
     "capture": {
-     "started": "2026-12-02",
+     "started": "2026-12-08",
      "platform": "courseleaf",
      "catalog_url": "https://catalog.nocccd.edu/fullerton-college/",
      "pages_read": 434,
@@ -964,35 +964,35 @@
     },
     "programs": {
      "41372": {
-      "method": "not_found",
+      "method": "sitemap_page",
       "why": "no page bound in the capture (no near miss recorded)"
      },
      "42402": {
-      "method": "not_found",
+      "method": "sitemap_page",
       "why": "no page bound in the capture (no near miss recorded)"
      },
      "44110": {
-      "method": "not_found",
+      "method": "sitemap_page",
       "why": "no page bound in the capture (no near miss recorded)"
      },
      "46098": {
-      "method": "not_found",
+      "method": "sitemap_page",
       "why": "no page bound in the capture (no near miss recorded)"
      },
      "46115": {
-      "method": "not_found",
+      "method": "sitemap_page",
       "why": "no page bound in the capture (no near miss recorded)"
      },
      "46119": {
-      "method": "not_found",
+      "method": "sitemap_page",
       "why": "no page bound in the capture (no near miss recorded)"
      },
      "46122": {
-      "method": "not_found",
+      "method": "sitemap_page",
       "why": "no page bound in the capture (no near miss recorded)"
      },
      "46124": {
-      "method": "not_found",
+      "method": "sitemap_page",
       "why": "no page bound in the capture (no near miss recorded)"
      }
     }
