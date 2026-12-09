@@ -4008,9 +4008,18 @@
       "eligible": 10,
       "outlines": 4,
       "districts": 3
+    },
+    {
+      "id": "NRSR M1298",
+      "title": "Pharmacology",
+      "eligible": 6,
+      "outlines": 3,
+      "districts": 3,
+      "split_from": "DENT M1105 [nursing/LVN]"
     }
   ],
-  "pending_parts": [
+  "pending_parts": [],
+  "applied_parts": [
     {
       "label": "DENT M1105 [nursing/LVN]",
       "split_of": "DENT M1105",
@@ -4019,8 +4028,9 @@
       "eligible": 6,
       "outlines": 3,
       "districts": 3,
-      "id": null,
-      "joins_at_apply": "the allocated id of this split part, written by the apply"
+      "id": "NRSR M1298",
+      "joins_at_apply": null,
+      "joined_on": "2026-12-09"
     }
   ]
 }

@@ -1,8 +1,8 @@
 {
   "_status": "PREVIEW — members carry College + CourseControlNumber (the re-key fix).",
   "_generated_at": "2026-05-22",
-  "count": 15520,
-  "member_courses_total": 63856,
+  "count": 15524,
+  "member_courses_total": 63852,
   "memberships": {
     "POLS M1007": [
       {
@@ -184757,33 +184757,6 @@
         "top_code": "0707.10: Computer Programming"
       },
       {
-        "college": "El Camino College",
-        "control_number": "CCC000180396",
-        "subject": "CSCI",
-        "course_number": "25",
-        "units": 4.0,
-        "credit_status": "Credit",
-        "top_code": "0706.00: Computer Science (Transfer)"
-      },
-      {
-        "college": "Evergreen Valley College",
-        "control_number": "CCC000605059",
-        "subject": "COMSC",
-        "course_number": "079C",
-        "units": 3.0,
-        "credit_status": "Credit",
-        "top_code": "0706.00: Computer Science (Transfer)"
-      },
-      {
-        "college": "Foothill College",
-        "control_number": "CCC000567776",
-        "subject": "C S",
-        "course_number": "020A",
-        "units": 4.5,
-        "credit_status": "Credit",
-        "top_code": "0707.00: Computer Software Development"
-      },
-      {
         "college": "Fullerton College",
         "control_number": "CCC000588957",
         "subject": "CIS",
@@ -184821,30 +184794,12 @@
       },
       {
         "college": "Los Angeles Pierce College",
-        "control_number": "CCC000608079",
-        "subject": "CS",
-        "course_number": "114",
-        "units": 3.0,
-        "credit_status": "Credit",
-        "top_code": "0701.00: Information Technology, General"
-      },
-      {
-        "college": "Los Angeles Pierce College",
         "control_number": "CCC000608080",
         "subject": "CS",
         "course_number": "116",
         "units": 3.0,
         "credit_status": "Credit",
         "top_code": "0707.10: Computer Programming"
-      },
-      {
-        "college": "Los Angeles Southwest College",
-        "control_number": "CCC000134987",
-        "subject": "CS",
-        "course_number": "114",
-        "units": 3.0,
-        "credit_status": "Credit",
-        "top_code": "0701.00: Information Technology, General"
       },
       {
         "college": "Los Angeles Southwest College",
@@ -184857,45 +184812,9 @@
       },
       {
         "college": "Los Angeles Trade Technical College",
-        "control_number": "CCC000615000",
-        "subject": "CS",
-        "course_number": "115",
-        "units": 3.0,
-        "credit_status": "Credit",
-        "top_code": "0707.10: Computer Programming"
-      },
-      {
-        "college": "Los Angeles Trade Technical College",
         "control_number": "CCC000615001",
         "subject": "CS",
         "course_number": "116",
-        "units": 3.0,
-        "credit_status": "Credit",
-        "top_code": "0707.10: Computer Programming"
-      },
-      {
-        "college": "Los Angeles Valley College",
-        "control_number": "CCC000419891",
-        "subject": "CO SCI",
-        "course_number": "895",
-        "units": 3.0,
-        "credit_status": "Credit",
-        "top_code": "0701.00: Information Technology, General"
-      },
-      {
-        "college": "Los Angeles Valley College",
-        "control_number": "CCC000608134",
-        "subject": "CS",
-        "course_number": "115",
-        "units": 3.0,
-        "credit_status": "Credit",
-        "top_code": "0707.10: Computer Programming"
-      },
-      {
-        "college": "Mt. San Antonio College",
-        "control_number": "CCC000534716",
-        "subject": "CISP",
-        "course_number": "41",
         "units": 3.0,
         "credit_status": "Credit",
         "top_code": "0707.10: Computer Programming"
@@ -184928,15 +184847,6 @@
         "top_code": "0707.10: Computer Programming"
       },
       {
-        "college": "Berkeley City College",
-        "control_number": "CCC000347996",
-        "subject": "CIS",
-        "course_number": "23",
-        "units": 4.0,
-        "credit_status": "Credit",
-        "top_code": "0707.10: Computer Programming"
-      },
-      {
         "college": "Cabrillo College",
         "control_number": "CCC000359470",
         "subject": "CS",
@@ -184946,46 +184856,10 @@
         "top_code": "0706.00: Computer Science (Transfer)"
       },
       {
-        "college": "City College of San Francisco",
-        "control_number": "CCC000576757",
-        "subject": "CS",
-        "course_number": "114B",
-        "units": 4.0,
-        "credit_status": "Credit",
-        "top_code": "0707.10: Computer Programming"
-      },
-      {
-        "college": "College of Alameda",
-        "control_number": "CCC000440244",
-        "subject": "CIS",
-        "course_number": "23",
-        "units": 4.0,
-        "credit_status": "Credit",
-        "top_code": "0707.10: Computer Programming"
-      },
-      {
-        "college": "College of the Canyons",
-        "control_number": "CCC000606057",
-        "subject": "CMPSCI",
-        "course_number": "235",
-        "units": 3.0,
-        "credit_status": "Credit",
-        "top_code": "0706.00: Computer Science (Transfer)"
-      },
-      {
         "college": "Irvine Valley College",
         "control_number": "CCC000555872",
         "subject": "CS",
         "course_number": "37",
-        "units": 3.0,
-        "credit_status": "Credit",
-        "top_code": "0706.00: Computer Science (Transfer)"
-      },
-      {
-        "college": "Irvine Valley College",
-        "control_number": "CCC000555873",
-        "subject": "CS",
-        "course_number": "36",
         "units": 3.0,
         "credit_status": "Credit",
         "top_code": "0706.00: Computer Science (Transfer)"
@@ -185009,83 +184883,11 @@
         "top_code": "0707.10: Computer Programming"
       },
       {
-        "college": "San Joaquin Delta College",
-        "control_number": "CCC000636716",
-        "subject": "CSP",
-        "course_number": "32A",
-        "units": 3.0,
-        "credit_status": "Credit",
-        "top_code": "0707.10: Computer Programming"
-      },
-      {
-        "college": "Santa Ana College",
-        "control_number": "CCC000602482",
-        "subject": "CMPR",
-        "course_number": "213",
-        "units": 3.0,
-        "credit_status": "Credit",
-        "top_code": "0707.10: Computer Programming"
-      },
-      {
-        "college": "Santa Barbara City College",
-        "control_number": "CCC000418300",
-        "subject": "CS",
-        "course_number": "137",
-        "units": 3.0,
-        "credit_status": "Credit",
-        "top_code": "0707.00: Computer Software Development"
-      },
-      {
-        "college": "Santa Monica College",
-        "control_number": "CCC000589182",
-        "subject": "CS",
-        "course_number": "33",
-        "units": 3.0,
-        "credit_status": "Credit",
-        "top_code": "0707.10: Computer Programming"
-      },
-      {
-        "college": "Santa Monica College",
-        "control_number": "CCC000601177",
-        "subject": "CS",
-        "course_number": "50",
-        "units": 3.0,
-        "credit_status": "Credit",
-        "top_code": "0707.10: Computer Programming"
-      },
-      {
         "college": "Santa Monica College",
         "control_number": "CCC000601178",
         "subject": "CS",
         "course_number": "52",
         "units": 3.0,
-        "credit_status": "Credit",
-        "top_code": "0707.10: Computer Programming"
-      },
-      {
-        "college": "Santiago Canyon College",
-        "control_number": "CCC000343531",
-        "subject": "CMPR",
-        "course_number": "213",
-        "units": 3.0,
-        "credit_status": "Credit",
-        "top_code": "0701.00: Information Technology, General"
-      },
-      {
-        "college": "Southwestern College",
-        "control_number": "CCC000436305",
-        "subject": "CIS",
-        "course_number": "166",
-        "units": 3.0,
-        "credit_status": "Credit",
-        "top_code": "0707.10: Computer Programming"
-      },
-      {
-        "college": "West Valley College",
-        "control_number": "CCC000615203",
-        "subject": "CIST",
-        "course_number": "37",
-        "units": 4.0,
         "credit_status": "Credit",
         "top_code": "0707.10: Computer Programming"
       },
@@ -210625,30 +210427,12 @@
       },
       {
         "college": "City College of San Francisco",
-        "control_number": "CCC000581190",
-        "subject": "VOCN",
-        "course_number": "41D",
-        "units": 3.0,
-        "credit_status": "Credit",
-        "top_code": "1230.20: Licensed Vocational Nursing"
-      },
-      {
-        "college": "City College of San Francisco",
         "control_number": "CCC000634557",
         "subject": "VOCN",
         "course_number": "51D",
         "units": 3.0,
         "credit_status": "Credit",
         "top_code": "1230.00: Nursing"
-      },
-      {
-        "college": "College of Marin",
-        "control_number": "CCC000569863",
-        "subject": "NE",
-        "course_number": "188",
-        "units": 1.0,
-        "credit_status": "Credit",
-        "top_code": "1230.10: Registered Nursing"
       },
       {
         "college": "Cypress College",
@@ -210696,33 +210480,6 @@
         "top_code": "1240.20: Dental Hygienist"
       },
       {
-        "college": "Glendale Community College",
-        "control_number": "CCC000642892",
-        "subject": "EMS",
-        "course_number": "242",
-        "units": 3.0,
-        "credit_status": "Credit",
-        "top_code": "1251.00: Paramedic"
-      },
-      {
-        "college": "Imperial Valley College",
-        "control_number": "CCC000583213",
-        "subject": "NURS",
-        "course_number": "109",
-        "units": 1.0,
-        "credit_status": "Credit",
-        "top_code": "1230.10: Registered Nursing"
-      },
-      {
-        "college": "Lassen College",
-        "control_number": "CCC000576641",
-        "subject": "VN",
-        "course_number": "50",
-        "units": 4.0,
-        "credit_status": "Credit",
-        "top_code": "1201.00: Health Occupations, General"
-      },
-      {
         "college": "Lassen College",
         "control_number": "CCC000639734",
         "subject": "NURS",
@@ -210768,15 +210525,6 @@
         "top_code": "0401.00: Biology, General"
       },
       {
-        "college": "Los Angeles Pierce College",
-        "control_number": "CCC000064872",
-        "subject": "NURSING",
-        "course_number": "402",
-        "units": 1.0,
-        "credit_status": "Credit",
-        "top_code": "1230.10: Registered Nursing"
-      },
-      {
         "college": "Los Angeles Southwest College",
         "control_number": "CCC000336512",
         "subject": "NURSING",
@@ -210800,15 +210548,6 @@
         "subject": "LVN",
         "course_number": "140",
         "units": 3.0,
-        "credit_status": "Credit",
-        "top_code": "1230.20: Licensed Vocational Nursing"
-      },
-      {
-        "college": "Madera College",
-        "control_number": "CCC000640965",
-        "subject": "LVN",
-        "course_number": "113",
-        "units": 3.5,
         "credit_status": "Credit",
         "top_code": "1230.20: Licensed Vocational Nursing"
       },
@@ -210892,24 +210631,6 @@
         "units": 2.0,
         "credit_status": "Credit",
         "top_code": "1240.20: Dental Hygienist"
-      },
-      {
-        "college": "San Bernardino Valley College",
-        "control_number": "CCC000608871",
-        "subject": "HUMSV",
-        "course_number": "133",
-        "units": 3.0,
-        "credit_status": "Credit",
-        "top_code": "2104.00: Human Services"
-      },
-      {
-        "college": "Santa Rosa Junior College",
-        "control_number": "CCC000193405",
-        "subject": "PHT",
-        "course_number": "155",
-        "units": 4.0,
-        "credit_status": "Credit",
-        "top_code": "1221.00: Pharmacy Technology"
       },
       {
         "college": "Shasta College",
@@ -605711,6 +605432,293 @@
         "credit_status": "Credit",
         "top_code": "1013.00"
       }
+    ],
+    "NRSR M1298": [
+      {
+        "college": "City College of San Francisco",
+        "control_number": "CCC000581190",
+        "subject": "VOCN",
+        "course_number": "41D",
+        "units": 3.0,
+        "credit_status": "Credit",
+        "top_code": "1230.20: Licensed Vocational Nursing"
+      },
+      {
+        "college": "College of Marin",
+        "control_number": "CCC000569863",
+        "subject": "NE",
+        "course_number": "188",
+        "units": 1.0,
+        "credit_status": "Credit",
+        "top_code": "1230.10: Registered Nursing"
+      },
+      {
+        "college": "Imperial Valley College",
+        "control_number": "CCC000583213",
+        "subject": "NURS",
+        "course_number": "109",
+        "units": 1.0,
+        "credit_status": "Credit",
+        "top_code": "1230.10: Registered Nursing"
+      },
+      {
+        "college": "Lassen College",
+        "control_number": "CCC000576641",
+        "subject": "VN",
+        "course_number": "50",
+        "units": 4.0,
+        "credit_status": "Credit",
+        "top_code": "1201.00: Health Occupations, General"
+      },
+      {
+        "college": "Los Angeles Pierce College",
+        "control_number": "CCC000064872",
+        "subject": "NURSING",
+        "course_number": "402",
+        "units": 1.0,
+        "credit_status": "Credit",
+        "top_code": "1230.10: Registered Nursing"
+      },
+      {
+        "college": "Madera College",
+        "control_number": "CCC000640965",
+        "subject": "LVN",
+        "course_number": "113",
+        "units": 3.5,
+        "credit_status": "Credit",
+        "top_code": "1230.20: Licensed Vocational Nursing"
+      }
+    ],
+    "PHMT M1105": [
+      {
+        "college": "Glendale Community College",
+        "control_number": "CCC000642892",
+        "subject": "EMS",
+        "course_number": "242",
+        "units": 3.0,
+        "credit_status": "Credit",
+        "top_code": "1251.00: Paramedic"
+      },
+      {
+        "college": "San Bernardino Valley College",
+        "control_number": "CCC000608871",
+        "subject": "HUMSV",
+        "course_number": "133",
+        "units": 3.0,
+        "credit_status": "Credit",
+        "top_code": "2104.00: Human Services"
+      },
+      {
+        "college": "Santa Rosa Junior College",
+        "control_number": "CCC000193405",
+        "subject": "PHT",
+        "course_number": "155",
+        "units": 4.0,
+        "credit_status": "Credit",
+        "top_code": "1221.00: Pharmacy Technology"
+      }
+    ],
+    "COMP M1115": [
+      {
+        "college": "El Camino College",
+        "control_number": "CCC000180396",
+        "subject": "CSCI",
+        "course_number": "25",
+        "units": 4.0,
+        "credit_status": "Credit",
+        "top_code": "0706.00: Computer Science (Transfer)"
+      },
+      {
+        "college": "Evergreen Valley College",
+        "control_number": "CCC000605059",
+        "subject": "COMSC",
+        "course_number": "079C",
+        "units": 3.0,
+        "credit_status": "Credit",
+        "top_code": "0706.00: Computer Science (Transfer)"
+      },
+      {
+        "college": "Los Angeles Pierce College",
+        "control_number": "CCC000608079",
+        "subject": "CS",
+        "course_number": "114",
+        "units": 3.0,
+        "credit_status": "Credit",
+        "top_code": "0701.00: Information Technology, General"
+      },
+      {
+        "college": "Los Angeles Southwest College",
+        "control_number": "CCC000134987",
+        "subject": "CS",
+        "course_number": "114",
+        "units": 3.0,
+        "credit_status": "Credit",
+        "top_code": "0701.00: Information Technology, General"
+      },
+      {
+        "college": "College of the Canyons",
+        "control_number": "CCC000606057",
+        "subject": "CMPSCI",
+        "course_number": "235",
+        "units": 3.0,
+        "credit_status": "Credit",
+        "top_code": "0706.00: Computer Science (Transfer)"
+      },
+      {
+        "college": "Irvine Valley College",
+        "control_number": "CCC000555873",
+        "subject": "CS",
+        "course_number": "36",
+        "units": 3.0,
+        "credit_status": "Credit",
+        "top_code": "0706.00: Computer Science (Transfer)"
+      },
+      {
+        "college": "Santa Barbara City College",
+        "control_number": "CCC000418300",
+        "subject": "CS",
+        "course_number": "137",
+        "units": 3.0,
+        "credit_status": "Credit",
+        "top_code": "0707.00: Computer Software Development"
+      },
+      {
+        "college": "Santa Monica College",
+        "control_number": "CCC000601177",
+        "subject": "CS",
+        "course_number": "50",
+        "units": 3.0,
+        "credit_status": "Credit",
+        "top_code": "0707.10: Computer Programming"
+      },
+      {
+        "college": "West Valley College",
+        "control_number": "CCC000615203",
+        "subject": "CIST",
+        "course_number": "37",
+        "units": 4.0,
+        "credit_status": "Credit",
+        "top_code": "0707.10: Computer Programming"
+      }
+    ],
+    "COMP M1116": [
+      {
+        "college": "Foothill College",
+        "control_number": "CCC000567776",
+        "subject": "C S",
+        "course_number": "020A",
+        "units": 4.5,
+        "credit_status": "Credit",
+        "top_code": "0707.00: Computer Software Development"
+      },
+      {
+        "college": "Los Angeles Trade Technical College",
+        "control_number": "CCC000615000",
+        "subject": "CS",
+        "course_number": "115",
+        "units": 3.0,
+        "credit_status": "Credit",
+        "top_code": "0707.10: Computer Programming"
+      },
+      {
+        "college": "Los Angeles Valley College",
+        "control_number": "CCC000419891",
+        "subject": "CO SCI",
+        "course_number": "895",
+        "units": 3.0,
+        "credit_status": "Credit",
+        "top_code": "0701.00: Information Technology, General"
+      },
+      {
+        "college": "Los Angeles Valley College",
+        "control_number": "CCC000608134",
+        "subject": "CS",
+        "course_number": "115",
+        "units": 3.0,
+        "credit_status": "Credit",
+        "top_code": "0707.10: Computer Programming"
+      },
+      {
+        "college": "Mt. San Antonio College",
+        "control_number": "CCC000534716",
+        "subject": "CISP",
+        "course_number": "41",
+        "units": 3.0,
+        "credit_status": "Credit",
+        "top_code": "0707.10: Computer Programming"
+      },
+      {
+        "college": "Berkeley City College",
+        "control_number": "CCC000347996",
+        "subject": "CIS",
+        "course_number": "23",
+        "units": 4.0,
+        "credit_status": "Credit",
+        "top_code": "0707.10: Computer Programming"
+      },
+      {
+        "college": "City College of San Francisco",
+        "control_number": "CCC000576757",
+        "subject": "CS",
+        "course_number": "114B",
+        "units": 4.0,
+        "credit_status": "Credit",
+        "top_code": "0707.10: Computer Programming"
+      },
+      {
+        "college": "College of Alameda",
+        "control_number": "CCC000440244",
+        "subject": "CIS",
+        "course_number": "23",
+        "units": 4.0,
+        "credit_status": "Credit",
+        "top_code": "0707.10: Computer Programming"
+      },
+      {
+        "college": "San Joaquin Delta College",
+        "control_number": "CCC000636716",
+        "subject": "CSP",
+        "course_number": "32A",
+        "units": 3.0,
+        "credit_status": "Credit",
+        "top_code": "0707.10: Computer Programming"
+      },
+      {
+        "college": "Santa Ana College",
+        "control_number": "CCC000602482",
+        "subject": "CMPR",
+        "course_number": "213",
+        "units": 3.0,
+        "credit_status": "Credit",
+        "top_code": "0707.10: Computer Programming"
+      },
+      {
+        "college": "Santa Monica College",
+        "control_number": "CCC000589182",
+        "subject": "CS",
+        "course_number": "33",
+        "units": 3.0,
+        "credit_status": "Credit",
+        "top_code": "0707.10: Computer Programming"
+      },
+      {
+        "college": "Santiago Canyon College",
+        "control_number": "CCC000343531",
+        "subject": "CMPR",
+        "course_number": "213",
+        "units": 3.0,
+        "credit_status": "Credit",
+        "top_code": "0701.00: Information Technology, General"
+      },
+      {
+        "college": "Southwestern College",
+        "control_number": "CCC000436305",
+        "subject": "CIS",
+        "course_number": "166",
+        "units": 3.0,
+        "credit_status": "Credit",
+        "top_code": "0707.10: Computer Programming"
+      }
     ]
   },
   "_subj4_remint_applied_at": "2026-05-23T19:22:06Z",
@@ -605722,5 +605730,6 @@
       "receipt": "kb/prefix_fold_out/2026-09-03",
       "at": "2026-09-04T01:57:31Z"
     }
-  ]
+  ],
+  "_mapped_remint_split_applied_at": "2026-12-09 (S786, mapped-remint-4419)"
 }

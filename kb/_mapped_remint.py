@@ -57,7 +57,10 @@ memory on the committed files and writes nothing.
 Run:
   python3 kb/_mapped_remint.py --pin-from <#4419 body.md>   # writes kb/reference/mapped_mids.json from the list
   python3 kb/_mapped_remint.py                              # dry run -> kb/mapped_remint_out/<date>/
-There is no --apply here: the apply is a separate PR after COBIx's review of this dry run.
+  python3 kb/_mapped_remint.py --apply --receipt kb/mapped_remint_out/<date>/alias_map.json --fresh-read <live.json>
+The apply (S786, after COBIx's No blockers on #4443) reruns the plan, gates P1 and P3, writes the rehearsed split to
+kb/coci_minted_courses.json, kb/coci_minted_memberships.json and kb/coci_articulations.json, stamps the receipt and
+joins the part's id to the pin. There is no --rekey-skyview: no id is renamed, so SkyView's layout keeps every point.
 """
 import argparse
 import copy
@@ -239,9 +242,10 @@ def v0_check(pins, courses, singletons, curations, later_maps):
     """V0: each pinned id, resolved through the maps since the pin, stands in the catalog under its pinned title and
     is not merged away; the split parts name the two split ids. Returns the problems, empty when it passes."""
     bad = []
-    if pins.get("count") != 564 or len(pins.get("mids") or []) != 563 or len(pins.get("pending_parts") or []) != 1:
-        bad.append(f"the pin holds {len(pins.get('mids') or [])} ids and {len(pins.get('pending_parts') or [])} "
-                   f"parts (count {pins.get('count')}), not 563 and 1 (564)")
+    n_m, n_p = len(pins.get("mids") or []), len(pins.get("pending_parts") or [])
+    if pins.get("count") != 564 or (n_m, n_p) not in ((563, 1), (564, 0)):
+        bad.append(f"the pin holds {n_m} ids and {n_p} parts (count {pins.get('count')}), not 563 and 1 (564), "
+                   "or 564 and none once applied")
     seen = Counter(r["id"] for r in pins.get("mids") or [])
     bad += [f"{k} is pinned {n} times" for k, n in sorted(seen.items()) if n > 1]
     for r in pins.get("mids") or []:
@@ -876,10 +880,65 @@ def run(root=ROOT, pins=None):
     return plan, scan_dependents(root), pathway_references(root, plan), honors_check(c, s, cur, pins)
 
 
+def apply_to_files(plan, docs, receipt_path, live_rows, today):
+    """The apply: P1 (the recomputed plan equals the reviewed receipt and manifest), P3 (the live kb_curation read
+    matches the committed overlay for the split ids), every dry-run gate, then the rehearsed split written to the
+    three id-keyed files, the receipt stamped APPLIED and the part's id joined to the pin. Returns the counts."""
+    with open(receipt_path, encoding="utf-8") as f:
+        receipt = json.load(f)
+    with open(os.path.join(os.path.dirname(receipt_path), "split_manifest.json"), encoding="utf-8") as f:
+        manifest = json.load(f)
+    if receipt.get("_applied_at"):
+        sys.exit("the receipt is already APPLIED")
+    v = plan["validation"]
+    v["P1_matches_receipt"] = {"pass": plan["alias"] == receipt.get("aliases") and receipt.get("_scope") == plan["scopes"]
+                               and {k: a["new_id"] for k, a in plan["allocation"].items()} == manifest.get("new_ids")
+                               and plan["manifest"] == manifest.get("members")}
+    v["P3_fresh_read"] = er.fresh_read_check(live_rows, docs["curation"]["curations"],
+                                             {"alias": {sid: sid for sid in SPLITS}})
+    bad = [k for k, x in v.items() if not x.get("pass")]
+    for k in ("P1_matches_receipt", "P3_fresh_read"):
+        print(f"  {k}: {'ok' if v[k].get('pass') else 'FAIL'}")
+    if bad:
+        sys.exit("APPLY BLOCKED - " + ", ".join(bad) + ": " + json.dumps({k: v[k] for k in bad})[:600])
+    after, gates = rehearse(docs, plan)
+    if not all(g["pass"] for g in gates.values()):
+        sys.exit("APPLY BLOCKED - the rehearsal's gates: " + json.dumps(gates)[:600])
+    after["courses"]["count"] = len(after["courses"]["courses"])
+    after["memberships"]["count"] = len(after["memberships"]["memberships"])
+    after["memberships"]["member_courses_total"] = sum(len(x) for x in after["memberships"]["memberships"].values())
+    stamp = f"{today} ({SESSION}, {SCOPE})"
+    for name in ("courses", "memberships", "articulations"):
+        after[name]["_mapped_remint_split_applied_at"] = stamp
+        er.dump(os.path.join(HERE, er.FILES[name]), after[name])
+    counts = {"records_added": len(plan["records"]), "members_moved": len(member_moves(plan)),
+              "articulations_moved": gates["R4_articulations_moved"]["moved"]}
+    receipt.update({"_status": "Mapped remint (S786, #4419) id-level moves (receipt) - APPLIED. Each split id maps to "
+                               "itself (the kept part); its parts ride in `splits`.",
+                    "_applied_at": today, "_counts": counts,
+                    "_reviewed": "COBIx, No blockers on 123927db (#4443, comment 7553463832)"})
+    er.dump(receipt_path, receipt)
+    manifest["_status"] = "Mapped remint (S786, #4419) member-level split manifest - APPLIED"
+    manifest["_applied_at"] = today
+    er.dump(os.path.join(os.path.dirname(receipt_path), "split_manifest.json"), manifest)
+    pins = load_pins(ROOT)
+    for part in pins.get("pending_parts") or []:
+        nid = plan["allocation"][part["label"]]["new_id"]
+        pins["mids"].append({"id": nid, "title": part["title"], "eligible": part["eligible"],
+                             "outlines": part["outlines"], "districts": part["districts"], "split_from": part["label"]})
+        pins.setdefault("applied_parts", []).append({**part, "id": nid, "joins_at_apply": None, "joined_on": today})
+    pins["pending_parts"] = []
+    er.dump(os.path.join(ROOT, PIN_PATH), pins)
+    return counts
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--pin-from", help="#4419's body as a file: write kb/reference/mapped_mids.json from its list")
     ap.add_argument("--date", help="the dry run's folder date (default today)")
+    ap.add_argument("--apply", action="store_true", help="apply the reviewed --receipt (needs --fresh-read)")
+    ap.add_argument("--receipt", help="the reviewed alias_map.json the apply must reproduce (P1)")
+    ap.add_argument("--fresh-read", help="live kb_curation rows from fresh_read.sql, a JSON list (P3)")
     args = ap.parse_args(argv)
     today = args.date or date.today().isoformat()
     if args.pin_from:
@@ -889,6 +948,20 @@ def main(argv=None):
         er.dump(os.path.join(ROOT, PIN_PATH), pins)
         print(f"pinned {pins['count']} ({len(pins['mids'])} ids, {len(pins['pending_parts'])} split part), "
               f"{pins['eligible_total']} eligible courses -> {PIN_PATH}")
+        return 0
+
+    if args.apply:
+        if not (args.receipt and args.fresh_read):
+            sys.exit("--apply needs --receipt and --fresh-read")
+        with open(args.fresh_read, encoding="utf-8") as f:
+            live = json.load(f)
+        plan, _, _, _ = run()
+        docs = load_inputs(ROOT)[0]
+        counts = apply_to_files(plan, docs, args.receipt, live, today)
+        rel = os.path.relpath(os.path.abspath(args.receipt), ROOT).replace(os.sep, "/")
+        print(f"APPLIED - {counts}. Next:")
+        for i, s_ in enumerate(next_steps(rel)[2:], 1):
+            print(f"  {i}. {s_}")
         return 0
 
     plan, deps, refs, honors = run()

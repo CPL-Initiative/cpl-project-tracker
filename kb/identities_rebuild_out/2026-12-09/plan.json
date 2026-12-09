@@ -1,0 +1,73 @@
+{
+  "_status": "DRY-RUN 2026-12-09 — nothing applied",
+  "_generated_by": "kb/_identities_rebuild.py",
+  "_rule": "the 1b entry rule (kb/_remint_apply_articulations.py) on the current catalog, for every articulated M-ID; C-ID/CCN entries pass through; M-ID entries no record names are held for a ruling. Not recomputed: the records' adoption_leverage, adoption_leverage_count, over_merged and identity_confidence. Not covered: a merge member with no articulation record gets no entry, so its college never reaches its target's potential list",
+  "counts": {
+    "articulated_ids": 2320,
+    "entries_before": 2316,
+    "fill": 1,
+    "refresh": 7,
+    "refresh_substantive": 0,
+    "same": 2137,
+    "keep_cid": 172,
+    "cid_no_entry": 2,
+    "null_key": 1,
+    "no_record": 0,
+    "orphan_held": 0,
+    "cid_unarticulated_kept": 0,
+    "entries_after_apply": 2317,
+    "entries_after_apply_with_drop": 2317,
+    "merge_targets_with_articulated_members": 453,
+    "merge_targets_reached_by_a_member_without_entry": 0,
+    "merge_targets_whose_lists_change": 0
+  },
+  "refresh_why": {
+    "offering differs from the membership": 1,
+    "metadata only": 6
+  },
+  "over_merged_flips_on_refresh": {},
+  "fills_over_merged": 0,
+  "public_figures": {
+    "could_adopt_total": [
+      113,
+      113
+    ],
+    "could_adopt_sectors_changed": {},
+    "prescriptive_credentials_changed": 0,
+    "prescriptive_sample": []
+  },
+  "rows": null,
+  "orphan_rows": null,
+  "fill": [
+    "NRSR M1298"
+  ],
+  "refresh": {
+    "DENT M1105": "offering differs from the membership",
+    "FDNT M10DA": "metadata only",
+    "FDNT M10DG": "metadata only",
+    "FDNT M10EZ": "metadata only",
+    "FDNT M10GD": "metadata only",
+    "TRVL M10AB": "metadata only",
+    "TRVL M10AC": "metadata only"
+  },
+  "orphan": [],
+  "entry_hashes": {
+    "DENT M1105": "8407cd8b4dea9353",
+    "FDNT M10DA": "d2cb7b37f57be82f",
+    "FDNT M10DG": "66d22cf058e8b7f6",
+    "FDNT M10EZ": "c4049e3e7b025b4e",
+    "FDNT M10GD": "c890cd7ad2877e19",
+    "NRSR M1298": "ff8e8bd52ecac7b8",
+    "TRVL M10AB": "8fa0dae3a08ff1a7",
+    "TRVL M10AC": "ed5e7501b6d8c63f"
+  },
+  "cid_no_entry": [
+    "AG-AB 108 108",
+    "AG-PS 128 128 L"
+  ],
+  "null_key": [
+    "NULL"
+  ],
+  "no_record": [],
+  "merge_targets": {}
+}

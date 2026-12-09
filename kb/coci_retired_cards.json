@@ -1,6 +1,6 @@
 {
 "_about":"Retired shared courses (the version 5 rule), kept for the record and out of every count, waiting pile, to-do and fetch plan (Sam, 2026-11-17). Built by kb/_build_retired_cards.py; read through kb/_flags.py. not_seen_this_term lists cards that stay counted and carry the Fall 2025 note.",
-"_ids_current_through":"kb/wexp_remint_out/2026-12-08/alias_map.json",
+"_ids_current_through":"kb/mapped_remint_out/2026-12-09/alias_map.json",
 "_inputs":{
 "coci_courses":{
 "path":"coci_lookup_data.js",
@@ -16,7 +16,7 @@
 },
 "memberships":{
 "path":"kb/coci_minted_memberships.json",
-"sha256":"832da0fd1a92b6088e6b4b46b6f13f7bb45d8ac6cb0bc7c27f6d3b4265259a57"
+"sha256":"2317180234cc562e5dcdad5d07da3b41164fc0f1816311448afa20a355a09ad3"
 },
 "status":{
 "path":"kb/reference/coci_program_course_file.csv.gz",

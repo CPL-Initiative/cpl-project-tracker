@@ -95,6 +95,7 @@ ALIAS_MAPS = [
     "kb/alignment_remint_out/2026-11-28/alias_map.json",  # 2026-11-28 (the common-subject alignment re-mint, S749 — stamps: _alignment_remint_from; r-full-remint-for-new-joins-sam-2026-11-28 and r-remint-dryrun-defaults-sam-2026-11-28: 346 ids, NUTR->FDNT 320, AERO->MILS 9, PHTC->PHOT 4, PUBR->PREL 1, TOUR->TRVL 12; the ledger is kb/mid_forwarding.csv)
     "kb/wexp_remint_out/2026-12-07/alias_map.json",       # 2026-12-07 (WEXP cleanup A1, S777 dry run #4300, applied S779 SkyRosella — stamps: _wexp_remint_from; nine whole M-IDs to WEXP, each keeping its number: BUSI M1091 M10QJ, CDEV M10TB, ELET M10FR, FIRE M1320, ITIS M11PO, REAL M10DR M10DS, THTR M10RN; Sam, Dec 7 5:52 AM PT, Subjects' chat)
     "kb/wexp_remint_out/2026-12-08/alias_map.json",       # 2026-12-08 (WEXP cleanup A2, dry run #4401, applied S784 SkyTakahe — stamps: _wexp_remint_from; CRIM M10HY to WEXP M10HY, kept number, after the A2 unmerge #4345; Sam, Dec 7 5:52 AM PT, Subjects' chat)
+    "kb/mapped_remint_out/2026-12-09/alias_map.json",     # 2026-12-09 (the mapped remint, S786, dry run #4443, work order #4419 — stamps: _mapped_remint_split_from; a split, so each id maps to itself: DENT M1105 keeps dental hygiene, nursing/LVN -> NRSR M1298, other -> PHMT M1105; COMP M1038 keeps C++, C -> COMP M1115, C# -> COMP M1116; Sam, Dec 8 5:25 PM PT, Courses chat)
 ]
 
 

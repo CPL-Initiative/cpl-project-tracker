@@ -65,12 +65,19 @@ check("V0 passes a pinned id a later map re-keyed onto its own course",
       M.v0_check(pins, moved, {}, {}, [{first: {"new_id": "ZZZZ M1999"}}]) == [])
 
 # ── (2) the committed pin ────────────────────────────────────────────────────
-check("the pin holds 563 ids and 1 split part (564)",
-      len(pins["mids"]) == 563 and len(pins["pending_parts"]) == 1 and pins["count"] == 564)
+pin_applied = not pins["pending_parts"]
+check("the pin holds 563 ids and 1 split part (564), or 564 ids once applied",
+      pins["count"] == 564 and ((len(pins["mids"]), len(pins["pending_parts"])) == ((564, 0) if pin_applied else (563, 1))))
 check("the pin's eligible courses total 8,672", pins["eligible_total"] == 8672 ==
       sum(r["eligible"] for r in pins["mids"]) + sum(p["eligible"] for p in pins["pending_parts"]))
-check("the pending part is DENT M1105 [nursing/LVN], its id still to come",
-      pins["pending_parts"][0]["label"] == "DENT M1105 [nursing/LVN]" and pins["pending_parts"][0]["id"] is None)
+if pin_applied:
+    check("the applied part is DENT M1105 [nursing/LVN] as NRSR M1298, joined to the pinned ids",
+          [(x["label"], x["id"]) for x in pins["applied_parts"]] == [("DENT M1105 [nursing/LVN]", "NRSR M1298")]
+          and pins["mids"][-1] == {"id": "NRSR M1298", "title": "Pharmacology", "eligible": 6, "outlines": 3,
+                                   "districts": 3, "split_from": "DENT M1105 [nursing/LVN]"})
+else:
+    check("the pending part is DENT M1105 [nursing/LVN], its id still to come",
+          pins["pending_parts"][0]["label"] == "DENT M1105 [nursing/LVN]" and pins["pending_parts"][0]["id"] is None)
 check("the pin's era stamp is a registered map", pins["_ids_current_through"] in ac.ALIAS_MAPS)
 check("the pin carries the six rulings and the five decisions as Sky's default",
       len(pins["rulings"]) == 6 and all(d["status"] == M.SKY_DEFAULT for d in pins["decisions"].values())
@@ -133,6 +140,28 @@ if outs:
     check("each split id maps to itself, so the chain keeps the stored id",
           all(ac.step(v) == k for k, v in receipt["aliases"].items()) and set(receipt["aliases"]) == set(M.SPLITS))
     check("the Supabase re-key finds no pair to move", rk.load_alias(rp) == {})
+    check("the pin and the receipt agree on whether the split is applied", pin_applied == applied)
+    if applied:
+        kb = os.path.join(ROOT, "kb")
+        with open(os.path.join(kb, "coci_minted_courses.json"), encoding="utf-8") as f:
+            courses = json.load(f)["courses"]
+        with open(os.path.join(kb, "coci_minted_memberships.json"), encoding="utf-8") as f:
+            mem = json.load(f)["memberships"]
+        with open(os.path.join(kb, "coci_articulations.json"), encoding="utf-8") as f:
+            arts = json.load(f)["articulations"]
+        new = {"NRSR M1298": ("DENT M1105", "NRSR", 6), "PHMT M1105": ("DENT M1105", "PHMT", 3),
+               "COMP M1115": ("COMP M1038", "COMP", 9), "COMP M1116": ("COMP M1038", "COMP", 13)}
+        check("applied: each new id is a record stamped from its parent, on its code, with its members",
+              all(courses.get(n, {}).get(M.STAMP) == par and courses[n]["subject_4letter"] == code
+                  and len(mem.get(n) or []) == k for n, (par, code, k) in new.items()),
+              str({n: (courses.get(n, {}).get(M.STAMP), len(mem.get(n) or [])) for n in new}))
+        check("applied: the kept ids keep dental hygiene (6 + 26 staying) and C++ (13 + 6 staying)",
+              len(mem["DENT M1105"]) == 32 and len(mem["COMP M1038"]) == 19)
+        check("applied: Pierce's two articulations moved to NRSR M1298, West LA's RDH stayed",
+              sum(1 for a in arts if a.get("course_id") == "NRSR M1298") == 2
+              and sum(1 for a in arts if a.get("course_id") == "DENT M1105") == 1)
+        check("applied: the live read is committed beside the receipt",
+              os.path.exists(os.path.join(os.path.dirname(rp), "fresh_read.json")))
     if not applied:
         plan, deps, refs, honors = M.run(ROOT)
         bad = [k for k, v in plan["validation"].items() if not v.get("pass")]
