@@ -3,12 +3,12 @@
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
   "rows": 331,
-  "frees": 46994,
+  "frees": 46222,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 4,
-   "courses": 46994,
+   "courses": 46222,
    "credentials": 1061,
    "other": 4454,
    "programs": 2155
@@ -28,7 +28,7 @@
    },
    "outline_reread": {
     "rows": 37,
-    "frees": 6788
+    "frees": 6016
    },
    "programs_source_stale": {
     "rows": 1,
@@ -500,33 +500,6 @@
     "No source"
    ],
    "key": "outline_source|Santa Monica College"
-  },
-  {
-   "kind": "outline_reread",
-   "college": "Cerritos College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "no SLO is on an Active-program course yet (a load receipt names it), and the census found no course outline system",
-   "found_on": "2026-12-06",
-   "frees": {
-    "n": 1345,
-    "what": "courses"
-   },
-   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
-   "pillar": "Collect",
-   "examples": [
-    "A&P 120",
-    "A&P 150",
-    "A&P 151"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_reread|Cerritos College"
   },
   {
    "area": "programs",
@@ -1417,6 +1390,33 @@
     "No source"
    ],
    "key": "outline_source|Hartnell College"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Cerritos College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+   "found_on": "2026-12-06",
+   "frees": {
+    "n": 573,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-12-13",
+   "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
+   "examples": [
+    "A&P 120",
+    "A&P 150",
+    "A&P 151"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Cerritos College"
   },
   {
    "kind": "outline_source",
