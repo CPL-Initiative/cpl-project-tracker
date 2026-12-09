@@ -41,6 +41,17 @@ Object.keys(RM.m).forEach((id) => RM.m[id].forEach((r) => {
 }));
 const before = Object.keys(raw).filter((cn) => raw[cn].size > 1).length;
 
+// One synthetic key naming one code at two genuinely different colleges, so (6) always has a
+// case: the build drops the pinned Citrus rows, which were today's only such keys (S786, #4454).
+// It joins the page's payload only; `raw` and the counts in (5) are the real data's.
+const SYN_CN = 999999901;
+{
+  const ci = (name) => RM.colleges.findIndex((c) => String(c).trim() === name);
+  const a = ci("Citrus College"), b = ci("College of the Desert"), host = Object.keys(RM.m)[0];
+  if (a < 0 || b < 0) throw new Error("fixture colleges missing from ccr_universe_members.json");
+  RM.m[host].push([SYN_CN, "SYNTH 1", a], [SYN_CN, "SYNTH 1", b]);
+}
+
 const tpl = fs.readFileSync(P("ccr_atlas_v1.html"), "utf8");
 const ujs = fs.readFileSync(P("ccr_universe.js"), "utf8");
 const safe = (o) => JSON.stringify(o).replace(/<\//g, "<\\/");
@@ -88,13 +99,18 @@ const CN = (n) => "CCC" + String(n).padStart(9, "0");
   let after = 0;
   Object.keys(raw).forEach((cn) => { if (!cm(CN(cn)).ok) after++; });
   console.log(`  refused control numbers: ${before} before the fold, ${after} after`);
-  check("(5) ⭐ refused control numbers drop from 1,761 to 439", before === 1761 && after === 439, `${before} -> ${after}`);
+  // 1,761 -> 439 before the build dropped the 110 pinned Citrus rows (drop_false_college_rows,
+  // excel_to_dashboard.py); 1,652 -> 330 on a payload built with that drop (S786, #4454).
+  check("(5) ⭐ refused control numbers drop from 1,761 to 439 (1,652 to 330 once the build drops the pinned Citrus rows)",
+    (before === 1761 && after === 439) || (before === 1652 && after === 330), `${before} -> ${after}`);
 
   // One code at two genuinely different colleges still refuses, in words that say so.
-  const same = Object.keys(raw).find((cn) => {
+  const real = Object.keys(raw).find((cn) => {
     const codes = new Set([...raw[cn]].map((s) => s.split("\u0001")[0]));
     return codes.size === 1 && !cm(CN(cn)).ok;
   });
+  const same = real === undefined ? SYN_CN : real;
+  check("(6a) the shared-code key it tries is refused", !st().canMove(CN(same)).ok, JSON.stringify(st().canMove(CN(same))));
   w.__ccrApplyMove(CN(same), "KINE M1417");
   const h2 = d.querySelector("#u-hint").textContent;
   check("(6) a key naming one code under two college labels says so, never \"also  ()\"",

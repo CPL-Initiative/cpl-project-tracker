@@ -154,8 +154,8 @@ check("(7) at exactly 25%, a ready M-ID sits on the bar", st.get("MUSC M9008") =
 check("(7) with a cushion, a ready M-ID is not on the bar", scored["ARTS M9001"]["on_the_bar"] is False)
 
 doc = mmr.summarize(scored, "kb/status/mid_outcomes_compare_fixture.json", "fixture", pending_ids)
-keys = {"bar", "trigger", "trigger_met", "target_high", "pool", "ready", "needs_text", "held", "held_by", "on_the_bar"}
-check("(8) the JSON carries the follow-up's keys", keys <= set(doc) and set(doc["held_by"]) == {"weak_agreement", "over_merge", "split"})
+FILE_KEYS = {"bar", "trigger", "trigger_met", "target_high", "pool", "ready", "needs_text", "held", "held_by", "on_the_bar"}
+check("(8) the JSON carries the follow-up's keys", FILE_KEYS <= set(doc) and set(doc["held_by"]) == {"weak_agreement", "over_merge", "split"})
 check("(8) the bar is Sam's: 3 districts, 25%, adopted Dec 8 4:12 PM PT, no 8-outline escape",
       doc["bar"] == {"districts": 3, "coverage": 0.25, "adopted_by": "Sam", "adopted_at": "2026-12-08 16:12 PT"})
 check("(8) no art, EMT or rulings-open keys remain", not ({"if_art_released", "ready_recorded_holds_only", "rulings_open"} & set(doc)))
@@ -225,7 +225,7 @@ check("(10) under 5 eligible colleges, the M-ID leaves the pool", "ECON M9010" n
 path = os.path.join(ROOT, mmr.OUT)
 if os.path.exists(path):
     d = json.load(open(path, encoding="utf-8"))
-    check("(9) the committed file carries the keys and adds up", keys <= set(d) and sum(d["held_by"].values()) == d["held"]
+    check("(9) the committed file carries the keys and adds up", FILE_KEYS <= set(d) and sum(d["held_by"].values()) == d["held"]
           and d["ready"] + d["needs_text"] + d["held"] == d["pool"])
 else:
     print("SKIP (9) %s is not on file yet; the compare job on main writes it" % mmr.OUT)
