@@ -94,11 +94,33 @@ def pages_url(slug):
     return PAGES + slug + "/"
 
 
+def page_dir(record):
+    """The folder under library/ that the record's url names: library/<a>[/<b>...] for the url PAGES + "<a>[/<b>...]/",
+    each segment a Library slug, no query and no fragment; "" for any other address. A piece's Pages copy need not sit at
+    library/<its slug>/: the Innovation Showcase pages live under library/cpl-innovation-showcase/. Pure."""
+    u = (record or {}).get("url") or ""
+    if not u.startswith(PAGES) or not u.endswith("/"):
+        return ""
+    segs = u[len(PAGES):-1].split("/")
+    if not all(lp.SLUG.match(x) for x in segs):
+        return ""
+    # Sam, Dec 8, 2026, 4:26 PM PT (via COBIx): the url-path change is limited to the showcase folder. A page at
+    # library/<other>/ whose folder is not its slug is read as before, so it is not newly checked or stamped.
+    if segs != [(record or {}).get("slug") or ""] and segs[0] != "cpl-innovation-showcase":
+        return ""
+    return "library/" + "/".join(segs)
+
+
+def page_rel(record):
+    """The page file in the checkout the record's url names ("" when it names none). Pure."""
+    d = page_dir(record)
+    return d + "/index.html" if d else ""
+
+
 def on_pages(record, root=None):
-    """True when the record names its own Pages copy and the copy is in the checkout."""
-    slug, root = (record or {}).get("slug") or "", root or ROOT
-    return bool(lp.SLUG.match(slug)) and record.get("url") == pages_url(slug) and \
-        (Path(root) / "library" / slug / "index.html").exists()
+    """True when the record's url names a Pages copy of its own and the copy is in the checkout."""
+    rel = page_rel(record)
+    return bool(rel) and (Path(root or ROOT) / rel).exists()
 
 
 def _ts(v):
@@ -203,7 +225,7 @@ def content_hash(page):
 def proof_rel(report_url):
     """The committed JSON beside a check's report, from the report's Pages address; "" when it is not one of ours."""
     rel = (report_url or "")[len(SITE):] if (report_url or "").startswith(SITE) else ""
-    return rel[:-4] + ".json" if re.match(r"^library/[a-z0-9-]+/accessibility/[0-9]{8}-[0-9]{6}Z\.txt$", rel) else ""
+    return rel[:-4] + ".json" if re.match(r"^library/[a-z0-9-]+(?:/[a-z0-9-]+)*/accessibility/[0-9]{8}-[0-9]{6}Z\.txt$", rel) else ""
 
 
 def proof_of(check, root=None):
@@ -263,7 +285,7 @@ def drifted(record, checks, root=None):
     pr = proof_of(c, root) if c else None
     if not pr or pr.get("check_id") != c.get("id"):
         return True
-    page = (Path(root or ROOT) / "library" / record["slug"] / "index.html").read_text(encoding="utf-8")
+    page = (Path(root or ROOT) / page_rel(record)).read_text(encoding="utf-8")
     return pr.get("sha256") != content_hash(page)
 
 
@@ -292,8 +314,9 @@ def skipped(records, moved, root=None):
     return out
 
 
-def report_rel(slug, at):
-    return "library/%s/accessibility/%s.txt" % (slug, at.strftime("%Y%m%d-%H%M%SZ"))
+def report_rel(record, at):
+    """The report sits beside the page the record's url names (library/<path>/accessibility/)."""
+    return "%s/accessibility/%s.txt" % (page_dir(record), at.strftime("%Y%m%d-%H%M%SZ"))
 
 
 def report_text(record, key, url, settings, res, engine, run_url, at):
@@ -494,7 +517,7 @@ def restamp(records, checks, settings):
     for r in records:
         if r.get("retired_at") or not on_pages(r):
             continue
-        p = ROOT / "library" / r["slug"] / "index.html"
+        p = ROOT / page_rel(r)
         page = p.read_text(encoding="utf-8")
         new = stamp(page, footer_block(certified_check(r, checks, page), settings_for(r, settings)))
         if new != page:
@@ -535,16 +558,16 @@ def check_phase(plan_path, engine=run_engine, now=None):
     for r in list(todo):
         if not r.get("public_listed"):
             continue
-        page = (ROOT / "library" / r["slug"] / "index.html").read_text(encoding="utf-8")
+        page = (ROOT / page_rel(r)).read_text(encoding="utf-8")
         if drift_unlists(r, checks, page):
             unlist_pair(r, "its page changed since its last passing check", receipt, rpath, errors)
     if todo:
         try:
             # The page carries the line it will show if it passes, so the page checked is the page served.
             for r in todo:
-                p = ROOT / "library" / r["slug"] / "index.html"
+                p = ROOT / page_rel(r)
                 before[r["slug"]] = p.read_text(encoding="utf-8")
-                rel = report_rel(r["slug"], now)
+                rel = report_rel(r, now)
                 report_of[r["slug"]] = rel
                 st = settings_for(r, settings)
                 prospective = {"result": "pass", "standard": st.get("standard"), "tool_or_reviewer": st.get("reviewer_or_tool"),
@@ -552,6 +575,8 @@ def check_phase(plan_path, engine=run_engine, now=None):
                 checked = stamp(before[r["slug"]], footer_block(prospective, st))
                 p.write_text(checked, encoding="utf-8")
                 sha_of[r["slug"]] = content_hash(checked)
+            # The engine's config reads each slug's page file from here (library_check.config.js).
+            os.environ["LIBRARY_CHECK_FILES"] = json.dumps({r["slug"]: page_rel(r) for r in todo})
             with tempfile.TemporaryDirectory() as tmp:
                 out = engine([r["slug"] for r in todo], os.path.join(tmp, "engine.json"))
             for r in todo:
@@ -571,8 +596,9 @@ def check_phase(plan_path, engine=run_engine, now=None):
                     raise
         except BaseException:
             # No check record, no claim: every page goes back as it was and no report stays behind.
-            for slug, text in before.items():
-                (ROOT / "library" / slug / "index.html").write_text(text, encoding="utf-8")
+            for r in todo:
+                if r["slug"] in before:
+                    (ROOT / page_rel(r)).write_text(before[r["slug"]], encoding="utf-8")
             for rel in report_of.values():
                 if (ROOT / rel).exists():
                     (ROOT / rel).unlink()
@@ -590,14 +616,14 @@ def check_phase(plan_path, engine=run_engine, now=None):
             if not g:
                 if (ROOT / report_of[r["slug"]]).exists():
                     (ROOT / report_of[r["slug"]]).unlink()
-                (ROOT / "library" / r["slug"] / "index.html").write_text(before[r["slug"]], encoding="utf-8")
+                (ROOT / page_rel(r)).write_text(before[r["slug"]], encoding="utf-8")
                 continue
             proof = {"check_id": g.get("id"), "library_id": g.get("library_id"), "version_key": g.get("version_key"),
                      "url": g.get("url"), "result": g.get("result"), "sha256": sha_of[r["slug"]],
                      "report": SITE + report_of[r["slug"]],
-                     "_about": "The page this check saw: sha256 of library/%s/index.html with the accessibility line taken "
+                     "_about": "The page this check saw: sha256 of %s with the accessibility line taken "
                                "out (scripts/library_check.py content_hash). The line prints this check's pass only while "
-                               "the page still has this hash." % r["slug"]}
+                               "the page still has this hash." % page_rel(r)}
             (ROOT / report_of[r["slug"]][:-4]).with_suffix(".json").write_text(json.dumps(proof, indent=2) + "\n", encoding="utf-8")
     # Every line from the rows actually written: a failed page reads Not yet certified at once.
     stamped = restamp(records, checks, settings)
@@ -637,7 +663,7 @@ def list_phase(check_file, now=None):
             continue
         if not fresh or not on_pages(fresh):
             continue
-        page = (ROOT / "library" / fresh["slug"] / "index.html").read_text(encoding="utf-8")
+        page = (ROOT / page_rel(fresh)).read_text(encoding="utf-8")
         c = certified_check(fresh, checks, page)
         if not c or c.get("id") != n.get("check_id"):
             waiting.append({"slug": fresh["slug"], "why": "its page is not the page this run's check saw"})
