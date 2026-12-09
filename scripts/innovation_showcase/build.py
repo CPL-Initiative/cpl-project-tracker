@@ -29,7 +29,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 OUT_SHOW = ROOT / "library" / "cpl-innovation-showcase" / "index.html"
 OUT_STORY = ROOT / "library" / "my-cpl-story" / "index.html"
-SHOWN = ("k", "name", "college", "path", "units", "unitsLabel", "unitsNote", "head", "story", "quote", "fit", "photo")
+SHOWN = ("k", "name", "college", "path", "units", "unitsLabel", "unitsNote", "head", "story", "quote", "fit", "photo", "pos")
 AUG8 = "2026-08-08"
 
 
@@ -62,14 +62,14 @@ def showcase():
 
     trades = []
     for t in ap["trades_30plus"]:
-        p = sorted(t["pairs"], key=lambda x: -x["units"])
-        if len(p) == 1:
-            txt = f"{units(p[0]['units'])} units, {p[0]['college']}"
-        elif len(p) == 2:
-            txt = f"up to {units(p[0]['units'])} units, {p[0]['college']}"
+        # Sam, Dec 8: trade and colleges, no units; more than one college shows a count whose names show on hover or focus.
+        cs = [x["college"] for x in t["pairs"]]
+        if len(cs) == 1:
+            where = cs[0]
         else:
-            txt = f"{units(p[-1]['units'])} to {units(p[0]['units'])} units at {len(p)} colleges"
-        trades.append(f"   <li><b>{t['label']}</b> {txt}</li>")
+            names = ", ".join(cs)
+            where = f'<span class="cols" tabindex="0" title="{names}">{len(cs)} colleges<span class="vh">: {names}</span></span>'
+        trades.append(f"   <li><b>{t['label']}</b> at {where}</li>")
 
     scraped = day(lm["scraped_at"])
     sources = (f"Sources: MAP dashboard feed, {scraped}; COBI Commons and the CPL Fact Sheet data, {scraped}; "
@@ -115,6 +115,27 @@ def stories():
     return t.replace("__STORIES__", json.dumps(out, ensure_ascii=False)), len(out), sum(1 for q in out if "photo" in q)
 
 
+# The Library's publish job (scripts/library_check.py) stamps one accessibility line in a marked block before
+# </body> of each listed page, these two among them. The line is that job's, not this build's: --check compares the
+# pages without it, and a rebuild carries the committed line over. (S782n: the 11:17Z stamp of 2026-12-08 turned
+# main red, because --check compared the stamped page with a fresh build byte for byte.)
+CHECK_LINE = re.compile(r"\n?<!-- cpl-library-check:[\s\S]*?<!-- /cpl-library-check -->\n?")
+TAIL = "</body></html>"
+
+
+def without_check_line(html):
+    return CHECK_LINE.sub("", html)
+
+
+def carry_check_line(committed, fresh):
+    """fresh, with the committed page's check line (if it has one) put back before </body>."""
+    m = CHECK_LINE.search(committed or "")
+    if not m or not fresh.rstrip().endswith(TAIL):
+        return fresh
+    cut = fresh.rstrip()[:-len(TAIL)]
+    return cut + "\n" + m.group(0).strip("\n") + "\n" + TAIL + fresh[len(fresh.rstrip()):]
+
+
 def main():
     show = showcase()
     story, total, with_photo = stories()
@@ -123,13 +144,13 @@ def main():
         raise SystemExit(f"build: placeholders left unfilled: {sorted(set(left))}")
     if "--check" in sys.argv:
         bad = [str(p.relative_to(ROOT)) for p, s in ((OUT_SHOW, show), (OUT_STORY, story))
-               if not p.exists() or p.read_text() != s]
+               if not p.exists() or without_check_line(p.read_text()) != s]
         if bad:
             raise SystemExit("build --check: out of date, rerun scripts/innovation_showcase/build.py: " + ", ".join(bad))
         print("build --check: both pages match")
         return
-    OUT_SHOW.write_text(show)
-    OUT_STORY.write_text(story)
+    OUT_SHOW.write_text(carry_check_line(OUT_SHOW.read_text() if OUT_SHOW.exists() else "", show))
+    OUT_STORY.write_text(carry_check_line(OUT_STORY.read_text() if OUT_STORY.exists() else "", story))
     print(f"wrote {OUT_SHOW.relative_to(ROOT)} and {OUT_STORY.relative_to(ROOT)} ({total} stories, {with_photo} with photos)")
 
 

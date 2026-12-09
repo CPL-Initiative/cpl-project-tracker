@@ -12,6 +12,7 @@ import gzip
 import importlib.util
 import json
 import os
+import urllib.parse
 import re
 import sys
 import shutil
@@ -246,6 +247,10 @@ def _():
         if not all("objectives" in r for r in rows):
             continue  # filed before the reader took objectives: the plan's reread
         slo = [r for r in rows if has_slos(r)]
+        # An objectives-only host's outlines print no SLOs (Citrus, S782; read.OBJECTIVES_ONLY_HOSTS): its pages that
+        # answered stand in for the SLO pages, so the same bar holds them to objectives on most pages.
+        if urllib.parse.urlparse(docs[0].get("host") or "").netloc.lower() in read.OBJECTIVES_ONLY_HOSTS:
+            slo = [r for r in rows if r.get("status") == 200]
         assert slo, (host, slug, "no SLO pages")
         # A page from a report whose template prints no objectives section is not counted (Feather River's 485, S689).
         slo = [r for r in slo if read.prints_objectives(r.get("report"))]

@@ -118,9 +118,25 @@ check("(5) a padded number's alternate drops its zeros; an unpadded code has non
       and T.course_url_alternates(FH, "APSM 154C") == [] and T.course_url_alternates(FH, "ENGL 100") == []
       and T.course_url_alternates(FH, "C S 1A") == [],
       (T.course_url_alternates(FH, "ART 015A"), T.course_url_alternates(FH, "ENGL 100")))
+# (6) A common course number without its C (Citrus College: read 48075657356 answered 404 on ENGL-C1000, and the
+# catalog's own outline list, discover run 48119182712, addresses it at ENGL-1000; S783).
+CT = "https://catalog.citruscollege.edu/course-outlines/{CODE}/"
+check("(6) a common course number's alternate drops its C; the C run into the subject, a subject ending in C, and a "
+      "three-digit number have none",
+      T.course_url_alternates(CT, "ENGL C1000") == [CT.replace("{CODE}", "ENGL-1000")]
+      and T.course_url_alternates(CT, "STAT C1000H") == [CT.replace("{CODE}", "STAT-1000H")]
+      and T.course_url_alternates(CT, "ENGL C1000E") == [CT.replace("{CODE}", "ENGL-1000E")]
+      and T.course_url_alternates(CT, "ARTHC 1100") == [] and T.course_url_alternates(CT, "MUSC 1000") == []
+      and T.course_url_alternates(CT, "ENGL 103") == [],
+      (T.course_url_alternates(CT, "ENGL C1000"), T.course_url_alternates(CT, "MUSC 1000")))
+check("(6) one alternate per common course number, and an honors number keeps its letter",
+      len(T.course_url_alternates(CT, "ENGL C1000")) == 1 and T.common_number_bare("HIST C1001H") == "HIST 1001H")
+
 padded = [c for c, e in fi["index"].items() if e[0].get("alt_reports")]
-check("(5) Foothill's index carries the alternate on its zero-padded codes and on no other",
-      len(padded) >= 40 and all(any(w[0] == "0" and w[1:2].isdigit() for w in c.split()) for c in padded)
+check("(5) Foothill's index carries the alternate on its zero-padded codes and its common course numbers, and on no "
+      "other",
+      len(padded) >= 40 and all(any(w[0] == "0" and w[1:2].isdigit() for w in c.split())
+                                or T.common_number_bare(c) for c in padded)
       and "ART 015A" in padded and fi["index"]["ART 015A"][0]["alt_reports"] == [FH.replace("{CODE}", "ART-15A")],
       (len(padded), padded[:3]))
 ANSWERS = {FH.replace("{CODE}", "ART-015A"): 404, FH.replace("{CODE}", "ART-15A"): 200,

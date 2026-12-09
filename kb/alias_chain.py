@@ -94,6 +94,7 @@ ALIAS_MAPS = [
     "kb/stray_code_remint_out/2026-11-25/applied/alias_map.json",  # 2026-11-25 (the stray-code re-mint, S733 SkyGodwit — r-no-mid-on-a-stray-code-sam-2026-11-25; only the 20 merged shells, each onto its merge target; the 60 retired ids have no successor and take no map)
     "kb/alignment_remint_out/2026-11-28/alias_map.json",  # 2026-11-28 (the common-subject alignment re-mint, S749 — stamps: _alignment_remint_from; r-full-remint-for-new-joins-sam-2026-11-28 and r-remint-dryrun-defaults-sam-2026-11-28: 346 ids, NUTR->FDNT 320, AERO->MILS 9, PHTC->PHOT 4, PUBR->PREL 1, TOUR->TRVL 12; the ledger is kb/mid_forwarding.csv)
     "kb/wexp_remint_out/2026-12-07/alias_map.json",       # 2026-12-07 (WEXP cleanup A1, S777 dry run #4300, applied S779 SkyRosella — stamps: _wexp_remint_from; nine whole M-IDs to WEXP, each keeping its number: BUSI M1091 M10QJ, CDEV M10TB, ELET M10FR, FIRE M1320, ITIS M11PO, REAL M10DR M10DS, THTR M10RN; Sam, Dec 7 5:52 AM PT, Subjects' chat)
+    "kb/wexp_remint_out/2026-12-08/alias_map.json",       # 2026-12-08 (WEXP cleanup A2, dry run #4401, applied S784 SkyTakahe — stamps: _wexp_remint_from; CRIM M10HY to WEXP M10HY, kept number, after the A2 unmerge #4345; Sam, Dec 7 5:52 AM PT, Subjects' chat)
 ]
 
 

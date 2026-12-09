@@ -158115,24 +158115,25 @@
       "cte": true,
       "_subj4_fold_from": "CRIM M11DX"
     },
-    "CRIM M10HY": {
-      "course_id": "CRIM M10HY",
+    "WEXP M10HY": {
+      "course_id": "WEXP M10HY",
       "common_title": "Work Exp: Admin of Justice",
       "subject": "AJ",
-      "subject_4letter": "CRIM",
+      "subject_4letter": "WEXP",
       "course_number": "290",
       "college": "Santa Barbara City College",
       "control_number": "CCC000596981",
       "credit_status": "Credit",
       "typical_units": 3.0,
       "top_code": "2105.00",
-      "discipline": "Administration of Justice",
+      "discipline": "Work Experience Instructors",
       "discipline_source": null,
       "discipline_confidence": null,
       "discipline_inferred_at": null,
       "_remint_from": "M-ID AJ 900",
       "_subj4_remint_from": "AJ M10KV",
-      "cte": true
+      "cte": true,
+      "_wexp_remint_from": "CRIM M10HY"
     },
     "CRIM M10ID": {
       "course_id": "CRIM M10ID",

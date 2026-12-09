@@ -134,7 +134,7 @@ var S=__STORIES__;
 var i=0,t=null,paused=false,DUR=14000,CTA_EVERY=8,pos=0;var SEQ=[];S.forEach(function(p,n){SEQ.push(n);if((n+1)%CTA_EVERY===0)SEQ.push(-1);});if(SEQ[SEQ.length-1]!==-1)SEQ.push(-1);
 var q=new URLSearchParams(location.search);if(q.get("s"))i=Math.max(0,Math.min(S.length-1,parseInt(q.get("s"),10)||0));if(q.get("still"))paused=true;pos=Math.max(0,SEQ.indexOf(i));if(q.get("cta"))pos=SEQ.indexOf(-1);
 var sl=document.getElementById("slides"),dots=document.getElementById("dots");
-S.forEach(function(p,n){var el;if(p.photo){el=document.createElement("div");var im=document.createElement("img");im.src=p.photo;im.alt=p.name+", "+p.college;el.appendChild(im);}else{el=document.createElement("div");el.className="ph";el.textContent="Photo coming";}
+S.forEach(function(p,n){var el;if(p.photo){el=document.createElement("div");var im=document.createElement("img");im.src=p.photo;im.alt=p.name+", "+p.college;if(p.pos)im.style.objectPosition=p.pos;el.appendChild(im);}else{el=document.createElement("div");el.className="ph";el.textContent="Photo coming";}
  el.className+=" hero-slide"+(p.fit?" fit":"");el.setAttribute("aria-hidden","true");sl.appendChild(el);var d=document.createElement("i");d.title="Story "+(n+1);d.style.cursor="pointer";d.onclick=function(){pos=SEQ.indexOf(n);showPos();play()};dots.appendChild(d);});
 function esc(x){return String(x).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
 var MQ=matchMedia("(max-width:900px)"),userNav=false;function say(m){if(!userNav)return;userNav=false;var L=document.getElementById("live");L.textContent="";setTimeout(function(){L.textContent=m},60);}

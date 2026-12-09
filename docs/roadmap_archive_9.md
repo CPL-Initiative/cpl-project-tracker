@@ -455,3 +455,27 @@ rows whose filing diverges from the printed title (`f-nov24-subject-filings-dive
 ## Moved from docs/INDEX.md (S780 checkpoint), the oldest update-history line
 
 - 2026-12-04 (S773 SkyPotoroo, Sam's session, light checkpoint): #4162 (orphan hunt-seed gaps out; the totals test checks every gap names a row), #4163 ("nearly the same title" for stopword and fuzzy pairs), #4101 (C-ID pattern folds, merged after S773 merged `main` in), #4164, #4165, CPLBrain#908 (#4159's wording in the Adult Ed page source); the routine ran beside it as S773n; handoff `session_774_handoff.md`; lessons `ci_merge_lessons.md` *S773*.
+
+## Moved from docs/INDEX.md Update history (S783 checkpoint)
+
+- 2026-12-05 (S776 SkyPotoroo, Sam's session, full checkpoint): #4205 (the migration runner rolls back a write-back with no change), #4206 (Exhibits production note 1: 557 common title changes as a ruled plan; applied 6611823f, 555 renamed, 1 held), #4208 (4 held Review-card titles, live 4/4) merged; #4210 and #4211 (`fixes-main`, tests read titles through the moves) open; one KB note; handoff 777 (SkyNumbat).
+
+## Moved from lanes/commons.md (S783 checkpoint)
+
+**OPEN #4326 (`fixes-main`, head `fb087587`, S779):** `main` went red after `eab2f2d1` (the exhibit subjects load
+that emptied the no-subject worklist) and #4307 (Citrus and Gavilan into `cor_found`); `commons_live_fail_line` (L1
+nosubj, L3), `commons_cor_still_needed` and `commons_status_build_test` each get their own fixture. **NEXT:** it merges
+first. **OPEN #4313 (S778; Sam, Dec 7, 7:16 AM PT, issue #4309; COBIx No blockers on `d28c2e14`, out of draft):** his
+ruled jobs as `job_ruling` entries in `kb/reference/rulings_waiting.json`; programs item 4 gets its own hunt row; the 249
+against 442 Active-programs question is in its body. **NEXT:** after #4326 merges, re-run its `test` once; when green,
+post "Ready for COBIx review on d28c2e146dd5513ed7bef41f45c7161e4731bbbb".
+
+## Moved from lanes/my-college-action-page.md (S784 checkpoint)
+
+✅ **UI pass on a college's page (S370, #2030).** The public contact measure reads the coordinator, else the counselor, from `map_college_contacts_pub` (it read the absent `primary_contact_email`, so every college told the public "No contact listed in MAP" beside its listed coordinator); signed in, MAP's primary contact. Seeded targets `my-college-page` and `-dark`; controls are underlined words; clean light and dark at 320, 390, 1440. Guard `tests/my_college_public_contact.test.js`.
+
+✅ **The queue lists each college's program record items (S385, #2093; Sam, Open Asks Sheet 77 card 3):** *Program record items for the colleges to correct* counts them a college from `program_record_college_items` and opens each college to its list, read on demand; My College's *Your program records, for review* reads the same view (S386). Detail: the [harvest lane](program-requirements-harvest.md).
+
+## Moved from docs/INDEX.md Update history (S784 checkpoint)
+
+- 2026-12-07 (S776 SkyPotoroo, Sam's session, full checkpoint, Dec 6 to 07): Sam's seven Commons items (#4272, #4278, #4273, #4270, #4275, #4276, #4277), the dash (#4271, #4274), #4280 (a job leaves Sam's Priority List when nothing awaits his ruling; the collapsed "COBI is working on" section), #4281 (the live-read-failed line, capped fold lists, the Worker hunt row closed); the Dec 6 exhibit subject corrections loaded (run 47723646383, 83 titles, 166 rows). Lanes `commons` and `cer-procedures` compacted into `docs/roadmap_archive_9.md`; KB note `methodology-a-list-is-for-the-person-who-must-act`.

@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 160,
  "with_closed_list": 140,
- "started": "2026-11-19T07:36:19Z",
+ "started": "2026-12-02T06:26:09Z",
  "catalog_year_from": "the procedure record's catalog step",
  "procedure_step": {
   "start": "https://www.lamc.edu/academics/calendar-schedules/schedules-catalog",
@@ -21,7 +21,7 @@
   "bytes": 7941524,
   "pages_total": 238,
   "error": null,
-  "chars_total": 1291151,
+  "chars_total": 1291156,
   "pypdf_accepted": 130,
   "sample": [
    "p72: 'Los Angeles Mission College Catalog 2026 / 2027\\n72\\nEDUCATIONAL PROGRAM – STEM, HEALTH, AND FITNESS\\nother factors that impact human health and health dispari-\\nties; the importance of equitable access to health education \\nand healthcare; and '",
@@ -1701,7 +1701,7 @@
  "loads": 2,
  "pages_listed": 1,
  "pages_answered": 1,
- "seconds": 114.9,
+ "seconds": 91.4,
  "found": 127,
  "by_method": {
   "no_closed_list": 20,
@@ -1919,7 +1919,8 @@
    "near_miss": {
     "why": "rule A: no page prints the program's title with its award",
     "rule": "A",
-    "refused_b": 0
+    "refused_b": 0,
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -1943,7 +1944,8 @@
    "near_miss": {
     "why": "rule A: no page prints the program's title with its award",
     "rule": "A",
-    "refused_b": 0
+    "refused_b": 0,
+    "page_checks": true
    },
    "status": "Active - Teachout Only"
   },
@@ -2041,16 +2043,26 @@
   "against": "kb/program_requirements_college/los_angeles_mission",
   "kept": 124,
   "kept_moved": 0,
-  "programs": 2,
+  "programs": 3,
   "list": [
+   {
+    "control_number": "08372",
+    "title": "Chicano Studies",
+    "award": "A.A. Degree",
+    "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=57",
+    "coverage": 1.0,
+    "was_url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=57",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
    {
     "control_number": "43091",
     "title": "Public Health Science",
     "award": "A.S. T Degree",
     "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=71",
     "coverage": 0.833,
-    "was_url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=72",
-    "was_coverage": 0.778,
+    "was_url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=71",
+    "was_coverage": 0.833,
     "was_method": "pdf_pages"
    },
    {
@@ -2059,23 +2071,20 @@
     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
     "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=220",
     "coverage": 0.897,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
+    "was_url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=220",
+    "was_coverage": 0.897,
+    "was_method": "pdf_pages"
    }
   ],
   "held_worse_window": [],
-  "held_no_gain": [
-   {
-    "control_number": "08372",
-    "title": "Chicano Studies",
-    "award": "A.A. Degree",
-    "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=57",
-    "coverage": 1.0,
-    "was_coverage": 1.0
-   }
-  ],
+  "held_no_gain": [],
   "held_opens_on_list": [],
+  "only": [
+   "08372",
+   "43091",
+   "44849"
+  ],
+  "not_named": [],
   "refused_passing": [],
   "forced_unbound": []
  },
@@ -2089,7 +2098,7 @@
    "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=30"
   },
   "03348": {
-   "sha256": "5a1a1ddb14387f7641f99db8b78713a30b2e608a26349e7ce3a56e80fd837c59",
+   "sha256": "7cfb1fa23980d0b3b89a6e2c4c5620e77080f465c286a6751994a2f1112dfba9",
    "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=20"
   },
   "03351": {
@@ -2113,7 +2122,7 @@
    "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=73"
   },
   "08348": {
-   "sha256": "5b3606352b164feb41a4154643fb0985e8bb78a9dfbcdb37339e46d5194b1eba",
+   "sha256": "e7269bec6558c4145f2c560eab728abce58e92aac5b6f3ed91ab9f9cb9d2a36f",
    "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=24"
   },
   "08352": {
@@ -2165,15 +2174,15 @@
    "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=44"
   },
   "11975": {
-   "sha256": "a1bb5c69b046fed5fd98a7679b1486528fc4685497f1bb8d36e560e13a1d6dfc",
+   "sha256": "157ad5bc12560308692b68b647d9e0babde007df440b16187387f5203772b68c",
    "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=23"
   },
   "11977": {
-   "sha256": "63191c7ffeec271ffd9152b60b27f19cc53b6875d0e56769431166818dc54385",
+   "sha256": "ff961a7d5c29a5dd605b6b9d6696ef177d7faf2cc9c256b08ae23d2f515e0a36",
    "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=22"
   },
   "11978": {
-   "sha256": "938bc9d522bdfb31d62759a6be80b907da2353a8dcf70093c0a187a74952cee5",
+   "sha256": "30fa6fd7e5ce095d80916f731e5339cfce56b037932f743e1fd332310865d949",
    "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=23"
   },
   "15995": {
@@ -2213,7 +2222,7 @@
    "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=43"
   },
   "33084": {
-   "sha256": "daa602caff717de3b89728f1c4491cdc927cc58096d70258a2582488262fe25e",
+   "sha256": "fa6c9099f5d9a55d1383affbf8185921a579494c9ff48175fa7c4eb5a80fef8a",
    "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=54"
   },
   "33109": {
@@ -2221,7 +2230,7 @@
    "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=29"
   },
   "33131": {
-   "sha256": "fbc5ed09b44db30612dacc57c6b1e363b251ccc17b08f57ed0ef50a041a809da",
+   "sha256": "52395952cb892639814ea7a0eb173af9542150b4868711c8f01870bbecdce1c5",
    "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=19"
   },
   "33215": {
@@ -2249,11 +2258,11 @@
    "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=56"
   },
   "33613": {
-   "sha256": "5e9bb3f45ea870fa95adfb36150628b4f0d5e333bc83803a264a2b75cd124b58",
+   "sha256": "72bd077d8d9a45a7cec327e8ff1f47100c689700d83ee2f6540aeb3408d82e79",
    "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=39"
   },
   "33689": {
-   "sha256": "2698a880853b4258060857a204007cd9d954f6f21ad32f75604161cca0cf5d66",
+   "sha256": "e5cba26fb4a774f60e165c6b8270f4499d765a1bc58be532f38d38af7014a54d",
    "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=21"
   },
   "33950": {
@@ -2301,11 +2310,11 @@
    "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=72"
   },
   "35913": {
-   "sha256": "47f8a55ebad16bb67127cf0910ee847d417743759d7e3954c049a2852d2552d9",
+   "sha256": "24380e29486ba96bf2352fda0a2c4bd2d83d45e6d17423f8d0f2281de4b19db7",
    "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=20"
   },
   "35915": {
-   "sha256": "79664203ad38eccc6beb7aec42a4b463590abfa2517df2184bcde015ffa3d4c2",
+   "sha256": "e86c753bb814adec6c9cc8ee077f698b428a8b327439110dafec4bdc5b93c820",
    "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=18"
   },
   "36317": {
@@ -2425,7 +2434,7 @@
    "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=80"
   },
   "42561": {
-   "sha256": "bb2042318aef023b2e6c8862f0357130b6961c3886eecdbb09484a1dde2f4059",
+   "sha256": "a65f66a493d1aa5f0bff1e335bb8dc1c6ab394cc8e86a4da7d0de4e654792d44",
    "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=18"
   },
   "42628": {
@@ -2481,7 +2490,7 @@
    "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=67"
   },
   "43619": {
-   "sha256": "543a93d2877f802f43238882a06a2a9c7c2a35be39d1fe33d52daabf29f5ce08",
+   "sha256": "0fbc8f1356168e0cf6a52b65b7edf0bfd864b660df37ab6af97d4c09984fe85d",
    "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=54"
   },
   "43738": {
@@ -2521,7 +2530,7 @@
    "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=71"
   },
   "44849": {
-   "sha256": "6cc1ba0971b201d4130c049c80181f55988baa0b6828d10431877006c17a7d9f",
+   "sha256": "44ccbba0def483b2a3c7802afffb97898c75d10ae25312634aba594d888da95b",
    "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=220"
   },
   "44857": {
@@ -2541,7 +2550,7 @@
    "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=69"
   },
   "45104": {
-   "sha256": "f97908bb0f244c224c3c3038ae493e19167e56830f1af3616318392c9f40a604",
+   "sha256": "9f9a5a873534b60e6ee00ec0f616a9cbb3ca20df78c9a3c833072d6d2a485fa0",
    "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=53"
   },
   "45350": {
@@ -2585,9 +2594,14 @@
    "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=47"
   },
   "46235": {
-   "sha256": "4d02cea1a01bc1d2027f56be015cc072b4c672b4942a799184ab2d54a5398a34",
+   "sha256": "9cfe396e5b12e2019c0cbb185f30a779e36b67195ae6b9a13778cf7dddd4f41e",
    "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=39"
   }
  },
- "run": "44475511939"
+ "staged_from": {
+  "run": "46824477979",
+  "proof": "text sha256 of 127 programs",
+  "pages_loaded": 0
+ },
+ "run": "48058916026"
 }

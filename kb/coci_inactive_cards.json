@@ -1,6 +1,6 @@
 {
 "_about":"Inactive shared courses, kept for the record and out of every count, waiting pile, to-do and fetch plan (Sam, 2026-11-17: flag the record, never delete it). Built by kb/_build_inactive_cards.py; read through kb/_flags.py.",
-"_ids_current_through":"kb/wexp_remint_out/2026-12-07/alias_map.json",
+"_ids_current_through":"kb/wexp_remint_out/2026-12-08/alias_map.json",
 "_inputs":{
 "articulations":{
 "path":"kb/coci_articulations.json",
@@ -12,15 +12,15 @@
 },
 "credential_reference":{
 "path":"credential_reference_data.js",
-"sha256":"5409b7f42680ccd02c2df4bc5953e9f8706130f194025f3102708a93ba26631f"
+"sha256":"1267f8b2248884decb75684f587479e971df5cf2a82b53f4a416db509f401ebb"
 },
 "curation":{
 "path":"kb/coci_curation.json",
-"sha256":"1d88efcf6a703c4af713fd63aa8a3490721cea62c30d58152648b85d9d9e86e7"
+"sha256":"9978e7c73954eb0a04700d37e21c45c7fcc66c1bb809fc4dc6f02bb69e958689"
 },
 "list_members":{
 "path":"unified_courses_members.js",
-"sha256":"791c328a9489590ebd8e6eb2958a518c4991ca767ffac7a4aca9130ab0c6a534"
+"sha256":"ba2bd73973f986ac892f3896ed63ef7cec9abd15ceb8d0af7bedc672dd3642b6"
 },
 "memberships":{
 "path":"kb/coci_minted_memberships.json",
@@ -28,7 +28,7 @@
 },
 "one_course_cards":{
 "path":"kb/coci_minted_singletons.json",
-"sha256":"f30cbf8de5f23f2161d79b4c1284f26d0abda61920911d3a8a0895b55b86296a"
+"sha256":"ce4f075ff190cd929969e20c50e36c8e22a9db26c3511e6bd73871f98e0f5fb6"
 }
 },
 "_note":"Inactive: no college's course sits on this shared course any more, and no exhibit points to it. Kept for the record; nothing to do.",

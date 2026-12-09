@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 186,
  "with_closed_list": 186,
- "started": "2026-11-27T14:38:20Z",
+ "started": "2026-12-02T06:26:31Z",
  "scope": "/cuyamaca/",
  "sitemap": {
   "url": "https://catalog.gcccd.edu/sitemap.xml",
@@ -68,6 +68,8 @@
     }
    ],
    "searches": false,
+   "score": 81,
+   "sample": 1.0,
    "catalog_list": null
   },
   "programs": 0,
@@ -79,10 +81,45 @@
   "other_programs": [],
   "yields": [],
   "yield_unjudged": 0,
-  "yield_refused_passing": 0
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 169,
+   "right": 71,
+   "wrong": 1,
+   "not_found": 97,
+   "recall": 0.42,
+   "wrongs": [
+    {
+     "control_number": "32363",
+     "title": "Physics",
+     "award": "A.S. T Degree",
+     "found": "https://catalog.gcccd.edu/cuyamaca/associate-degree-programs-certificates/stem/physics/physics-transfer-as-t/",
+     "read_from": "https://catalog.gcccd.edu//cuyamaca/associate-degree-programs-certificates/stem/physics/physics-2-transfer-as-t/"
+    }
+   ],
+   "not_read": 2,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [
+    {
+     "control_number": "32363",
+     "title": "Physics",
+     "award": "A.S. T Degree",
+     "found": "https://catalog.gcccd.edu/cuyamaca/associate-degree-programs-certificates/stem/physics/physics-transfer-as-t/",
+     "read_from": "https://catalog.gcccd.edu//cuyamaca/associate-degree-programs-certificates/stem/physics/physics-2-transfer-as-t/"
+    }
+   ],
+   "raw_wrong": 1,
+   "oracle_errors_dropped": [],
+   "clears": false,
+   "reads": true,
+   "bar": 42,
+   "filed": 0,
+   "unfiled": {}
+  }
  },
  "loads": 226,
- "seconds": 1089.7,
+ "seconds": 1120.6,
  "found": 180,
  "by_method": {
   "not_found": 1,
@@ -411,6 +448,13 @@
   "held_worse_window": [],
   "held_no_gain": [],
   "held_opens_on_list": [],
+  "only": [
+   "05061",
+   "10418",
+   "18633",
+   "32363"
+  ],
+  "not_named": [],
   "refused_passing": [],
   "forced_unbound": []
  },
@@ -1136,5 +1180,10 @@
    "url": "https://catalog.gcccd.edu/cuyamaca/associate-degree-programs-certificates/stem/physics/physics-2-transfer-as-t/"
   }
  },
- "run": "46017556328"
+ "staged_from": {
+  "run": "46824500423",
+  "proof": "text sha256 of 180 programs",
+  "pages_loaded": 0
+ },
+ "run": "48057993131"
 }

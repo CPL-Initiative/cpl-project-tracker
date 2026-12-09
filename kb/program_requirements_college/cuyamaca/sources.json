@@ -481,11 +481,13 @@
     "title": 0.0,
     "section": "as",
     "section_line": "preschool children associate in science and certificate of achievement",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 15,
-  "text_chars": 3366
+  "text_chars": 3366,
+  "text_truncated": false
  },
  {
   "control_number": "05062",
@@ -1403,11 +1405,13 @@
     "title": 0.0,
     "section": "as",
     "section_line": "infants and toddlers associate in science and certificate of achievement",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 16,
-  "text_chars": 3345
+  "text_chars": 3345,
+  "text_truncated": false
  },
  {
   "control_number": "10421",
@@ -3134,11 +3138,13 @@
     "title": 1.0,
     "section": null,
     "section_line": null,
-    "section_fit": 0.0
+    "section_fit": 0.0,
+    "exact": 0
    }
   },
   "listed": 12,
-  "text_chars": 3098
+  "text_chars": 3098,
+  "text_truncated": false
  },
  {
   "control_number": "18634",
@@ -5669,11 +5675,13 @@
     "title": 1.0,
     "section": "adt",
     "section_line": "physics› physics for transfer (as-t)",
-    "section_fit": 0.5
+    "section_fit": 0.5,
+    "exact": 0
    }
   },
   "listed": 6,
-  "text_chars": 3106
+  "text_chars": 3106,
+  "text_truncated": false
  },
  {
   "control_number": "32384",

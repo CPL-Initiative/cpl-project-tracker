@@ -1,12 +1,12 @@
 {
  "_about": "The CER procedures run (kb/_cer_procedures.py): what each procedure settled and held, and the titles that need a person. A pre-fill no reason holds saves under its procedure (Open Asks Sheet 94 card 2); a held one pre-fills the tab and waits for a person.",
- "_generated_at": "2026-12-07T21:07:41Z",
+ "_generated_at": "2026-12-08T19:51:53Z",
  "procedures_hash": "75e72fb99f8c",
- "queue": 14,
+ "queue": 29,
  "saved_not_folded": 0,
- "waiting": 14,
- "proposed": 10,
- "needs_you_count": 14,
+ "waiting": 29,
+ "proposed": 25,
+ "needs_you_count": 18,
  "not_yet_asked": 0,
  "fold_held": 0,
  "procedures": [
@@ -21,9 +21,18 @@
     "words": "it would be helpful to have a procedure that pre-seeds the common exhibit titles and issuing agencies -- all the APs should be an easy win, right?",
     "skill": "Rule 5d"
    },
-   "settled": 0,
+   "settled": 2,
    "held": 2,
-   "sample": []
+   "sample": [
+    [
+     "Foundations of Photography",
+     "Foundations of Photography"
+    ],
+    [
+     "Introduction to Digital Photography",
+     "Introduction to Digital Photography"
+    ]
+   ]
   },
   {
    "id": "statewide-catalog",
@@ -111,9 +120,26 @@
     "words": "Sam's Cx procedure: CCN title, then C-ID, then the course's own title",
     "skill": "Rule 5c"
    },
-   "settled": 0,
-   "held": 5,
-   "sample": []
+   "settled": 9,
+   "held": 9,
+   "sample": [
+    [
+     "BAKE 241 Credit By Exam",
+     "Baking Skills and Principles"
+    ],
+    [
+     "BIOL 40B: Human Anatomy & Physiology II",
+     "Human Anatomy & Physiology Ii"
+    ],
+    [
+     "DAN-120 Conditioning and Alignment",
+     "Conditioning and Alignment"
+    ],
+    [
+     "ESOL 570 Accelerated Academic English for Nonnative Speakers III (Non-credit version for ESOL 70)",
+     "Accelerated Academic English for Nonnative Speakers III"
+    ]
+   ]
   },
   {
    "id": "high-school-rop",
@@ -173,7 +199,7 @@
     "skill": "Rule 5g"
    },
    "settled": 0,
-   "held": 0,
+   "held": 1,
    "sample": []
   },
   {
@@ -202,8 +228,8 @@
     "words": "Many exhibits use I, II, III and I skipped adjusting some of those to 1,2,3 for consistency.",
     "skill": "Rule 5h"
    },
-   "settled": 0,
-   "held": 1,
+   "settled": 2,
+   "held": 2,
    "sample": []
   },
   {
@@ -232,7 +258,7 @@
     "words": "the credential-merge doctrine: what folds and what stays distinct",
     "skill": "Rule 8c"
    },
-   "settled": 0,
+   "settled": 1,
    "held": 2,
    "sample": []
   },
@@ -248,7 +274,7 @@
     "skill": null
    },
    "settled": 0,
-   "held": 2,
+   "held": 4,
    "sample": []
   },
   {
@@ -261,12 +287,51 @@
     "date": "2026-10-18",
     "words": "have you classify and complete common exhibit titles"
    },
-   "settled": 0,
-   "held": 14,
-   "sample": []
+   "settled": 5,
+   "held": 18,
+   "sample": [
+    [
+     "Black and White Photography I",
+     "Black and White Photography 1"
+    ],
+    [
+     "Black and White Photography II",
+     "Black and White Photography 2"
+    ],
+    [
+     "Building Information Modeling (BIM)",
+     "Building Information Modeling (BIM)"
+    ],
+    [
+     "Concrete Construction",
+     "Concrete Construction"
+    ],
+    [
+     "Project Management for Construction",
+     "Project Management for Construction"
+    ]
+   ]
   }
  ],
- "classifier_run": null,
+ "classifier_run": {
+  "calls": 1,
+  "answered": 1,
+  "errors": [],
+  "cost_usd": 0.43,
+  "spend": {
+   "estimate_usd": 5.8,
+   "limit_usd": 40.0,
+   "calls_priced": 1,
+   "asked": 9,
+   "remaining": 0,
+   "ceiling_usd": 40.0,
+   "charge_usd": 0.42898,
+   "in_flight_usd": 0.0,
+   "stopped": false,
+   "sent": 1,
+   "posts_held": 0
+  }
+ },
  "needs_you": [
   {
    "raw_title": "Adult Nursing Laboratory Military CPL",
@@ -334,6 +399,19 @@
    ]
   },
   {
+   "raw_title": "ESOL 505 Advanced Reading and Writing for College Preparation",
+   "why": "the classifier is unsure (0.70)",
+   "proposal": {
+    "title": "Reading and Writing for College Preparation Advanced",
+    "issuer": "California Community Colleges",
+    "confidence": 0.7,
+    "note": "Stripped the ESOL 505 course code and moved the leading 'Advanced' to the end. This looks like a Woodland noncredit ESOL course with CPL type Other, and no school is named, so the issuer is California Community Colleges. Not joined to the house family 'ESL Academic Reading and Writing Advanced', since it is not clearly the same course."
+   },
+   "colleges": [
+    "Woodland Community College"
+   ]
+  },
+  {
    "raw_title": "FINRA Series 63 – Uniform Securities State Law Examination",
    "why": "the classifier is unsure (0.75)",
    "proposal": {
@@ -357,6 +435,19 @@
    },
    "colleges": [
     "San Jose City College"
+   ]
+  },
+  {
+   "raw_title": "Human Anatomy & Physiology I",
+   "why": "the classifier is unsure (0.82)",
+   "proposal": {
+    "title": "Human Anatomy and Physiology 1",
+    "issuer": "California Community Colleges",
+    "confidence": 0.82,
+    "note": "Used an Arabic level numeral and wrote '&' as 'and'. Kept this separate from the unnumbered family 'Human Anatomy and Physiology', because the first course of a sequence is a narrower competency. No CCN or C-ID was confirmed."
+   },
+   "colleges": [
+    "Foothill College"
    ]
   },
   {
@@ -412,6 +503,19 @@
    ]
   },
   {
+   "raw_title": "Lighting for Photography",
+   "why": "the classifier is unsure (0.72)",
+   "proposal": {
+    "title": "Photographic Lighting",
+    "issuer": "California Community Colleges",
+    "confidence": 0.72,
+    "note": "Joined to the existing California Community Colleges family 'Photographic Lighting' as likely the same course content. Faculty may split it back out to 'Lighting for Photography'."
+   },
+   "colleges": [
+    "Cabrillo College"
+   ]
+  },
+  {
    "raw_title": "Linux Operating System and Apache Web Server - CompTIA",
    "why": "the classifier is unsure (0.72)",
    "proposal": {
@@ -435,6 +539,19 @@
    },
    "colleges": [
     "Southwestern College"
+   ]
+  },
+  {
+   "raw_title": "Residential Construction Framing",
+   "why": "the classifier is unsure (0.74)",
+   "proposal": {
+    "title": "Residential Framing",
+    "issuer": "California Community Colleges",
+    "confidence": 0.74,
+    "note": "Joined to the existing California Community Colleges family 'Residential Framing' as likely the same competency. Faculty may split it back out to 'Residential Construction Framing'."
+   },
+   "colleges": [
+    "San Jose City College"
    ]
   },
   {

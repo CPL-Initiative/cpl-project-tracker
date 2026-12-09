@@ -1,8 +1,8 @@
 {
   "_about": "CER unclassified-triage assignments synced from Supabase kb_curation (_UNCLASSIFIED::<raw_title> namespace). Each entry assigns a raw MAP exhibit title a unified credential title (+ optional issuer). RECORDED here for durability/review; the fold into kb/unified_titles.json + kb/credentials.json is PR-3 (dry-run-first, since it mutates the curated credential KB).",
   "_synced_from": "Supabase project hvuwhnbuahrtptokpqfh, table public.kb_curation",
-  "_synced_at": "2026-12-06T06:18:24Z",
-  "count": 3156,
+  "_synced_at": "2026-12-08T21:39:28Z",
+  "count": 3167,
   "assignments": {
     "1st Receiver Ops & Decon": {
       "issuing_agency": "",
@@ -5155,6 +5155,18 @@
       "reviewed_at": "2026-10-31T15:29:09.545335+00:00",
       "unified_title": "Empowering Entrepreneurs"
     },
+    "BAKE 241 Credit By Exam": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-course-identity@bot",
+      "reviewed_at": "2026-12-08T19:51:55.387707+00:00",
+      "unified_title": "Baking Skills and Principles"
+    },
+    "BIOL 40B: Human Anatomy & Physiology II": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-course-identity@bot",
+      "reviewed_at": "2026-12-08T19:51:55.387707+00:00",
+      "unified_title": "Human Anatomy & Physiology Ii"
+    },
     "BIOL 40C: Human Anatomy & Physiology III": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "cer-procedure-course-identity@bot",
@@ -5623,6 +5635,18 @@
       "reviewed_at": "2026-10-31T15:28:46.326193+00:00",
       "unified_title": "Fundamentals of Biotechnology"
     },
+    "Black and White Photography I": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-08T19:51:55.387707+00:00",
+      "unified_title": "Black and White Photography 1"
+    },
+    "Black and White Photography II": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-08T19:51:55.387707+00:00",
+      "unified_title": "Black and White Photography 2"
+    },
     "Boatworks 101 Apprenticeship Industry Recognized Training": {
       "issuing_agency": "",
       "reviewed_by": "slee@cccco.edu",
@@ -5652,6 +5676,12 @@
       "unified_title": "Building Construction for Fire Protection",
       "reviewed_by": "map@rccd.edu",
       "reviewed_at": "2026-06-02T18:32:36.011415+00:00"
+    },
+    "Building Information Modeling (BIM)": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-08T19:51:55.387707+00:00",
+      "unified_title": "Building Information Modeling (BIM)"
     },
     "Building Plans Examiner": {
       "issuing_agency": "International Code Council",
@@ -8496,6 +8526,12 @@
       "reviewed_at": "2026-10-31T14:01:01.108182+00:00",
       "unified_title": "Concept Art and Design for Entertainment Media"
     },
+    "Concrete Construction": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-08T19:51:55.387707+00:00",
+      "unified_title": "Concrete Construction"
+    },
     "Confined Space Rescue Technician": {
       "issuing_agency": "Office of the State Fire Marshall",
       "reviewed_by": "map@rccd.edu",
@@ -9181,6 +9217,12 @@
       "reviewed_by": "map@rccd.edu",
       "reviewed_at": "2026-07-08T00:04:28.01849+00:00",
       "unified_title": "Customer Relations for the Technician"
+    },
+    "DAN-120 Conditioning and Alignment": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-course-identity@bot",
+      "reviewed_at": "2026-12-08T19:51:55.387707+00:00",
+      "unified_title": "Conditioning and Alignment"
     },
     "DANCEST 302 - Choreography II": {
       "issuing_agency": "California Community Colleges",
@@ -10015,6 +10057,12 @@
       "reviewed_at": "2026-11-22T15:28:37.367+00:00",
       "unified_title": "ESL - Comprehensive 5",
       "supersedes": "ESL - Comprehensive V"
+    },
+    "ESOL 570 Accelerated Academic English for Nonnative Speakers III (Non-credit version for ESOL 70)": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-course-identity@bot",
+      "reviewed_at": "2026-12-08T19:51:55.387707+00:00",
+      "unified_title": "Accelerated Academic English for Nonnative Speakers III"
     },
     "ESRI Technical Certification - GEOG 025": {
       "issuing_agency": "Esri (Environmental Systems Research Institute)",
@@ -11062,6 +11110,12 @@
       "unified_title": "Foreman Training",
       "reviewed_by": "map@rccd.edu",
       "reviewed_at": "2026-06-02T18:25:47.237638+00:00"
+    },
+    "Foundations of Photography": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-08T19:51:55.387707+00:00",
+      "unified_title": "Foundations of Photography"
     },
     "Foundations of Photography NC": {
       "issuing_agency": "California Community Colleges",
@@ -14240,6 +14294,12 @@
       "reviewed_by": "slee@cccco.edu",
       "reviewed_at": "2026-10-31T13:46:14.036887+00:00",
       "unified_title": "Introduction to Digital Art"
+    },
+    "Introduction to Digital Photography": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-08T19:51:55.387707+00:00",
+      "unified_title": "Introduction to Digital Photography"
     },
     "Introduction to Direct and Alternating Current Circuits - Credit by Exam (ECHT 110 )": {
       "issuing_agency": "California Community Colleges",
@@ -17717,6 +17777,12 @@
       "reviewed_by": "slee@cccco.edu",
       "reviewed_at": "2026-10-31T15:30:31.945634+00:00",
       "unified_title": "Introduction to Programming Concepts and Methodologies"
+    },
+    "Project Management for Construction": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-08T19:51:55.387707+00:00",
+      "unified_title": "Project Management for Construction"
     },
     "Psych c1000 - Introduction to Psychology - AP Credit": {
       "unified_title": "AP Psychology",

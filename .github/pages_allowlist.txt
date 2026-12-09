@@ -509,6 +509,7 @@ publish kb/reference/industry_credential_skills.json
 publish kb/reference/industry_credential_watch.json
 publish kb/reference/issuer_family_subject.json
 publish kb/reference/issuer_tags.json
+publish kb/reference/library_replace_config.json
 publish kb/reference/map_college_names.json
 publish kb/reference/map_college_roster_rules.json
 publish kb/reference/map_cpl_opportunities_verified.json

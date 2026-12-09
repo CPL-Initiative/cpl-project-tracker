@@ -96,6 +96,12 @@ report "status: collect_hunts.json"   "python3 kb/_collect_hunts.py --check" \
 report "status: mid_readiness.json"  "python3 kb/_mid_readiness.py --check" \
   "behind this tree (notice only: the main job rebuilds it after each merge; a wave PR need not commit it)"
 run "re-mint blast radius"    "python3 kb/_build_remint_blast_radius.py --check"
+# A new map in kb/alias_chain.py ALIAS_MAPS moves the alias era, and kb/_flags.py then sets aside these four as stamped
+# before it (S784: #4404's first head missed them; COBIx caught it, coci_flags_test and noncredit_mirror_pairs_test red).
+run "flags: not applicable"     "python3 kb/_build_not_applicable.py --check"
+run "flags: inactive cards"     "python3 kb/_build_inactive_cards.py --check"
+run "flags: retired cards"      "python3 kb/_build_retired_cards.py --check"
+run "noncredit mirror pairs"    "python3 kb/_build_noncredit_mirror_pairs.py --check"
 run "docs corpus lint"        "python3 tests/docs_audit_test.py"
 run "docs index builder"      "python3 tests/docs_index_build_test.py"
 run "American spelling"       "python3 tests/american_spelling_test.py"
@@ -177,6 +183,8 @@ if [ "$fail" -ne 0 ]; then
   echo "    && python3 kb/_build_cobi_admin_surface.py && python3 kb/_build_sierra_rule_defaults.py \\"
   echo "    && python3 fact-sheet/_build_statewide_catalog.py && python3 kb/credential_aliases.py \\"
   echo "    && python3 kb/slash_titles.py && python3 kb/_build_spend_daily.py --sessions-only"
+  echo "  after a re-mint apply: python3 kb/_build_not_applicable.py && python3 kb/_build_inactive_cards.py \\"
+  echo "    && python3 kb/_build_retired_cards.py && python3 kb/_build_noncredit_mirror_pairs.py"
   echo "A STALE status: line names its builder; run the subject family in its order, from the first stale one:"
   echo "  kb/_build_local_subject_titles.py, _held_subject_codes.py, _build_noncredit_subject_titles.py,"
   echo "  _build_local_subject_recommendations.py, _mid_readiness.py, _outline_hunt.py, _statewide_subject_codes.py,"

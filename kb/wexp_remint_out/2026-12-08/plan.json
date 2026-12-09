@@ -1,0 +1,58 @@
+{
+  "scopes": [
+    "wexp-cleanup-a2"
+  ],
+  "moves": {
+    "CRIM M10HY": {
+      "old_id": "CRIM M10HY",
+      "source": "singleton",
+      "title": "Work Exp: Admin of Justice",
+      "route": "WEXP",
+      "discipline": "Work Experience Instructors",
+      "discipline_before": "Administration of Justice",
+      "top_code": "2105.00",
+      "members": 1,
+      "list_members": "Santa Barbara City College AJ 290",
+      "new_id": "WEXP M10HY",
+      "how": "kept number"
+    }
+  },
+  "alias": {
+    "CRIM M10HY": "WEXP M10HY"
+  },
+  "validation": {
+    "V0_pinned_nine": {
+      "pass": true,
+      "problems": [],
+      "found": 1
+    },
+    "V0b_nothing_merged_into_them": {
+      "pass": true,
+      "pointers": []
+    },
+    "P0_not_applied": {
+      "pass": true,
+      "applied_before": [
+        "BUSI M1091",
+        "BUSI M10QJ",
+        "CDEV M10TB",
+        "ELET M10FR",
+        "FIRE M1320",
+        "ITIS M11PO",
+        "REAL M10DR",
+        "REAL M10DS",
+        "THTR M10RN"
+      ]
+    },
+    "V2_new_ids_unique_and_free": {
+      "pass": true,
+      "unplaced": []
+    },
+    "V3_codes_and_bands": {
+      "pass": true
+    }
+  },
+  "gapfilled": [],
+  "waiting_on_a2": {},
+  "reused_retired_ids": []
+}

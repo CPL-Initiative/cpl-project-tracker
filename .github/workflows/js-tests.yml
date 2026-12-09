@@ -501,6 +501,11 @@ jobs:
       - name: Library publishing model against Postgres (set_public refuses with no passing check)
         if: matrix.shard == 4
         run: python3 tests/library_publishing_sql_proof.py
+      # Replace with a new version (Library part B, S782): the replace and restore functions, their gate, the stale-link
+      # refusal, the version snapshot and the rollback, against the same throwaway Postgres.
+      - name: Library replace and restore against Postgres (a new version keeps the old one in versions)
+        if: matrix.shard == 4
+        run: python3 tests/library_replace_sql_proof.py
       # Hand it over in place (Sam, 2026-11-20): the hand-over table, its private bucket and its three functions run
       # against the same throwaway Postgres. The anon key and a non-reviewer are shut out, the reviewer's name is
       # stamped by the database, no API role reads a file back, and the rollback keeps handed-over rows.
@@ -2527,6 +2532,13 @@ jobs:
       - name: WEXP cleanup re-mint guard (kb/_wexp_remint.py)
         if: matrix.shard == 3
         run: python3 tests/wexp_remint_s777_test.py
+      # WEXP cleanup A2 (S784): CRIM M10HY to WEXP M10HY, the dry-run receipt recomputed and the apply rehearsed.
+      - name: WEXP cleanup A2 re-mint guard (kb/_wexp_remint.py)
+        if: matrix.shard == 3
+        run: python3 tests/wexp_remint_a2_test.py
+      - name: WEXP re-mint names the era-keyed flag builders (kb/_wexp_remint.py)
+        if: matrix.shard == 3
+        run: python3 tests/wexp_remint_flag_builders_test.py
       # crnc_mirrors re-key (Session 225) — the 6th id-keyed artifact class,
       # missing from the post-apply chain until the recode left 398 of its
       # keys on retired ids: one lookup per map (never iterated within a map),
@@ -3117,12 +3129,25 @@ jobs:
       - name: Outcome read order (the newer read wins by date)
         if: matrix.shard == 4
         run: python3 tests/outcome_read_order_test.py
+      # De Anza's live outlines move from eLumen's printed code to the records' code (S781n): the guarded UPDATE, its
+      # rollback and the plan agree with each other and with the filed read 46312672023. No network.
+      - name: De Anza code re-key (the SQL, the rollback and the plan agree with the filed read)
+        if: matrix.shard == 4
+        run: python3 tests/deanza_code_rekey_s781n_test.py
       # The eLumen roads (Sam, 2026-11-28 and 2026-11-29): LACCD's public outline library and the eLumen public
       # view. No staff field, email or guest token is filed, no outline is dropped, the join reads its confidence,
       # and the load takes the read. Made-up records, no network. Pure-stdlib python.
       - name: eLumen outline reads (LACCD library, public view, whitelist, no-drop, load)
         if: matrix.shard == 3
         run: python3 tests/laccd_elumen_read_test.py
+      - name: Simple Syllabus reads (Cerritos, Fresno City; one syllabus per course, fixtures, load rows)
+        if: matrix.shard == 3
+        run: python3 tests/simple_syllabus_read_test.py
+      # De Anza's eLumen tenant prints a campus letter before the number (ACCT D001A for the records' ACCT 1A); the
+      # join drops it for that college only and flags the row (S781n). Replays the filed read 46312672023 by code.
+      - name: eLumen campus letter (De Anza's printed code joins the records' code)
+        if: matrix.shard == 3
+        run: python3 tests/elumen_campus_prefix_test.py
       # Objectives with every SLO read (S649; Sam, 2026-11-13): each outline system's
       # trial pages file objectives where they print them, a read with SLOs and no
       # objectives is named by the reread plan, and the objectives load posts only

@@ -1,0 +1,235 @@
+{
+ "pagination": {
+  "total": 24853,
+  "returned": 1000,
+  "page": 0,
+  "page_size": 1000
+ },
+ "items": [
+  {
+   "code": "jmeubnay5",
+   "title": "ACCTG 4A 31146",
+   "sub_title": "Financial Accounting",
+   "term_name": "2027SP",
+   "term_id": "876ab562-8307-4490-9473-482ab785255f",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  },
+  {
+   "code": "owk7371rh",
+   "title": "ACCTG 4A 32674",
+   "sub_title": "Financial Accounting",
+   "term_name": "2027SP",
+   "term_id": "876ab562-8307-4490-9473-482ab785255f",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  },
+  {
+   "code": "d5qi0cxvq",
+   "title": "AHLTH 11 36496",
+   "sub_title": "Healthcare Ethical Concepts",
+   "term_name": "2027SP",
+   "term_id": "876ab562-8307-4490-9473-482ab785255f",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  },
+  {
+   "code": "efoocr11z",
+   "title": "AHLTH 11 36499",
+   "sub_title": "Healthcare Ethical Concepts",
+   "term_name": "2027SP",
+   "term_id": "876ab562-8307-4490-9473-482ab785255f",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  },
+  {
+   "code": "0lc0byvup",
+   "title": "AHLTH 11 36771",
+   "sub_title": "Healthcare Ethical Concepts",
+   "term_name": "2027SP",
+   "term_id": "876ab562-8307-4490-9473-482ab785255f",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  },
+  {
+   "code": "gmdhjb6oh",
+   "title": "AHLTH 11 36775",
+   "sub_title": "Healthcare Ethical Concepts",
+   "term_name": "2027SP",
+   "term_id": "876ab562-8307-4490-9473-482ab785255f",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  },
+  {
+   "code": "831l6mmlr",
+   "title": "AHLTH 12 36898",
+   "sub_title": "Pharmacology",
+   "term_name": "2027SP",
+   "term_id": "876ab562-8307-4490-9473-482ab785255f",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  },
+  {
+   "code": "xyfisn2mv",
+   "title": "AHLTH 12 36900",
+   "sub_title": "Pharmacology",
+   "term_name": "2027SP",
+   "term_id": "876ab562-8307-4490-9473-482ab785255f",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  },
+  {
+   "code": "2dlsojbpg",
+   "title": "ARTH 2 30402",
+   "sub_title": "Introduction to the Visual Arts",
+   "term_name": "2027SP",
+   "term_id": "876ab562-8307-4490-9473-482ab785255f",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  },
+  {
+   "code": "b8ypgjtuf",
+   "title": "ARTH 2 30431",
+   "sub_title": "Introduction to the Visual Arts",
+   "term_name": "2027SP",
+   "term_id": "876ab562-8307-4490-9473-482ab785255f",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  },
+  {
+   "code": "htqt26oj2",
+   "title": "ARTH 2 31643",
+   "sub_title": "Introduction to the Visual Arts",
+   "term_name": "2027SP",
+   "term_id": "876ab562-8307-4490-9473-482ab785255f",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  },
+  {
+   "code": "cpo6i17qv",
+   "title": "ARTH 2 35550",
+   "sub_title": "Introduction to the Visual Arts",
+   "term_name": "2027SP",
+   "term_id": "876ab562-8307-4490-9473-482ab785255f",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  },
+  {
+   "code": "6gtm2vced",
+   "title": "ASL 1 34790",
+   "sub_title": "Beginning American Sign Language",
+   "term_name": "2027SP",
+   "term_id": "876ab562-8307-4490-9473-482ab785255f",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  },
+  {
+   "code": "wzqtfp8b4",
+   "title": "ASL 7 34804",
+   "sub_title": "Deaf History",
+   "term_name": "2027SP",
+   "term_id": "876ab562-8307-4490-9473-482ab785255f",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  },
+  {
+   "code": "695eiz5mj",
+   "title": "AT 40 33522",
+   "sub_title": "Preparing for Employment Opportunities",
+   "term_name": "2027SP",
+   "term_id": "876ab562-8307-4490-9473-482ab785255f",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  },
+  {
+   "code": "boj9uqg22",
+   "title": "AT 40 36153",
+   "sub_title": "Preparing for Employment Opportunities",
+   "term_name": "2027SP",
+   "term_id": "876ab562-8307-4490-9473-482ab785255f",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  },
+  {
+   "code": "413cyr8vv",
+   "title": "AT 40 36154",
+   "sub_title": "Preparing for Employment Opportunities",
+   "term_name": "2027SP",
+   "term_id": "876ab562-8307-4490-9473-482ab785255f",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  },
+  {
+   "code": "u1zc9otwe",
+   "title": "BA 18 31369",
+   "sub_title": "Business and the Legal Environment",
+   "term_name": "2027SP",
+   "term_id": "876ab562-8307-4490-9473-482ab785255f",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  },
+  {
+   "code": "ypfrgov37",
+   "title": "BA 18 32692",
+   "sub_title": "Business and the Legal Environment",
+   "term_name": "2027SP",
+   "term_id": "876ab562-8307-4490-9473-482ab785255f",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  },
+  {
+   "code": "5fmjfcolz",
+   "title": "BA 33 91026",
+   "sub_title": "Human Relations in the Workplace",
+   "term_name": "2027SP",
+   "term_id": "876ab562-8307-4490-9473-482ab785255f",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  },
+  {
+   "code": "u8rpbuila",
+   "title": "BA 33 91027",
+   "sub_title": "Human Relations in the Workplace",
+   "term_name": "2027SP",
+   "term_id": "876ab562-8307-4490-9473-482ab785255f",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  },
+  {
+   "code": "9bgcvxhbc",
+   "title": "BA 5 63202",
+   "sub_title": "Business Planning",
+   "term_name": "2027SP",
+   "term_id": "876ab562-8307-4490-9473-482ab785255f",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  },
+  {
+   "code": "hewp1j35c",
+   "title": "BA 5 63204",
+   "sub_title": "Business Planning",
+   "term_name": "2027SP",
+   "term_id": "876ab562-8307-4490-9473-482ab785255f",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  },
+  {
+   "code": "nm3m0iedr",
+   "title": "BIOL 5 33035",
+   "sub_title": "No title available",
+   "term_name": "2027SP",
+   "term_id": "876ab562-8307-4490-9473-482ab785255f",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  },
+  {
+   "code": "4izrlxyv0",
+   "title": "BT 42 92026",
+   "sub_title": "Computer Applications for Managers",
+   "term_name": "2027SP",
+   "term_id": "876ab562-8307-4490-9473-482ab785255f",
+   "visibility": "general_public",
+   "family_name": "syllabus"
+  }
+ ]
+}

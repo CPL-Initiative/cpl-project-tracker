@@ -20,6 +20,28 @@ try { built = execFileSync("python3", ["scripts/innovation_showcase/build.py", "
 catch (e) { built = String(e.stdout || "") + String(e.stderr || e.message); }
 check("(1) both pages match a fresh build", /both pages match/.test(built), built.trim());
 
+// (7) The Library's publish job stamps an accessibility line before </body> (scripts/library_check.py). On
+// 2026-12-08 that stamp turned main red: --check compared the stamped page with a fresh build byte for byte. The
+// line is the Library's: the check reads past it, a rebuild carries it over, and any other change still fails.
+let line = "";
+try {
+  line = execFileSync("python3", ["-c", [
+    "import sys; sys.path.insert(0, 'scripts/innovation_showcase'); sys.path.insert(0, 'scripts')",
+    "import build, library_check as lc",
+    "fresh = '<main>x</main></body></html>\\n'",
+    "block = lc.START + '\\n<div class=\"cpl-check-line\"><p>Accessibility: Not yet certified.</p></div>\\n' + lc.END",
+    "stamped = '<main>x</main>\\n' + block + '\\n</body></html>\\n'",
+    "print('past' if build.without_check_line(stamped) == fresh else 'not past')",
+    "print('carried' if build.carry_check_line(stamped, fresh) == stamped else 'not carried')",
+    "print('plain' if build.carry_check_line(fresh, fresh) == fresh else 'not plain')",
+    "print('edit caught' if build.without_check_line(stamped.replace('x', 'y')) != fresh else 'edit missed')",
+  ].join("\n")], { cwd: ROOT, encoding: "utf8" });
+} catch (e) { line = String(e.stdout || "") + String(e.stderr || ""); }
+check("(7) the check reads past the Library's accessibility line", /^past$/m.test(line), line.trim());
+check("(7) a rebuild carries the committed line over", /^carried$/m.test(line), line.trim());
+check("(7) a page with no line is written as built", /^plain$/m.test(line), line.trim());
+check("(7) a change outside the line still fails the check", /^edit caught$/m.test(line), line.trim());
+
 const pages = {
   show: path.join(ROOT, "library/cpl-innovation-showcase/index.html"),
   story: path.join(ROOT, "library/my-cpl-story/index.html"),
@@ -69,6 +91,13 @@ check("(4) every story has its photo", S.every((p) => p.photo && fs.existsSync(p
   S.filter((p) => !p.photo).map((p) => p.k).join(", "));
 check("(4) the page carries no src note or full name", S.every((p) => !("src" in p) && !("fullName" in p)));
 check("(4) photo alt text is name and college", /im\.alt=p\.name\+", "\+p\.college/.test(html));
+// (8) Sam, Dec 8 (#4395): six photos sit higher in the frame; every other slide keeps the CSS default (50% 30%).
+const POS = {ismael: "50% 55%", koa: "50% 55%", brandon: "50% 100%", haley: "50% 100%", marth: "50% 55%", david: "50% 70%"};
+check("(8) the six repositioned photos carry their object-position and no other story carries one",
+  S.every((p) => (POS[p.k] || undefined) === p.pos), S.filter((p) => (POS[p.k] || undefined) !== p.pos).map((p) => p.k).join(", "));
+check("(8) the slide builder writes a story's pos to the photo's object-position",
+  /if\(p\.pos\)im\.style\.objectPosition=p\.pos;/.test(html));
+check("(8) the ellipse and the fade are unchanged", (html.match(/clip-path:ellipse\(67% 60% at 75% 50%\)/g) || []).length === 3);
 
 let fail = 0;
 for (const [name, ok, why] of results) { if (!ok) fail++; console.log((ok ? "PASS " : "FAIL ") + name + (ok || !why ? "" : "  -- " + why)); }

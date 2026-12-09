@@ -1,29 +1,29 @@
 {
  "_about": "Snapshot-tier metrics for the public CPL Fact Sheet (fact-sheet/). Sourced from the same MAP Custom Reporting Module exhibit data as COBI's headline KPI cards, so the two never diverge. Refreshed by the daily dashboard cron.",
- "_as_of": "2026-12-08T01:36:57.057Z",
+ "_as_of": "2026-12-08T21:27:25.247Z",
  "credit_recommendations": {
-  "total": "17,806",
-  "ccc": "1,518",
-  "local": "16,288",
+  "total": "17,814",
+  "ccc": "1,520",
+  "local": "16,294",
   "by_type": [
    "Standardized Assessment: 8,312",
-   "Industry Certification: 6,220",
-   "Credit By Exam: 2,532",
+   "Industry Certification: 6,223",
+   "Credit By Exam: 2,537",
    "Portfolio Review: 473",
    "Military: 165"
   ]
  },
  "map_exhibits": {
-  "total": "2,641",
+  "total": "2,646",
   "ccc": "159",
-  "local": "2,482",
+  "local": "2,487",
   "originating_colleges": "91"
  },
  "statewide_exhibits": {
   "total": "159",
   "program_areas": "12",
-  "distinct_credit_recs": "1,300",
-  "adoptions": "1,505",
+  "distinct_credit_recs": "1,302",
+  "adoptions": "1,507",
   "adopting_colleges": "69",
   "by_sector": [
    {
@@ -64,8 +64,8 @@
    {
     "sector": "Emergency Medical Services",
     "exhibits": 5,
-    "credit_recs": 65,
-    "adoptions": 66,
+    "credit_recs": 67,
+    "adoptions": 68,
     "could_adopt": 44
    },
    {
@@ -129,7 +129,7 @@
   "adopting_ccc": "69"
  },
  "veteran_sprint": {
-  "star_colleges": "79",
+  "star_colleges": "81",
   "basic_training_colleges": "94 Colleges"
  }
 }

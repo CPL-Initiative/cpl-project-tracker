@@ -1,0 +1,405 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "citruscollege",
+ "load_run": "48123222618",
+ "reads": [
+  "kb/course_outcomes/citruscollege/read_48120213385_p1of1.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "posted": 29,
+ "inserted": 29,
+ "kept": 0,
+ "skipped": 29,
+ "skipped_rows": [
+  {
+   "course_code": "ARTH C1100",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ARTH C1100H",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ARTH C1200",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ARTH C1200H",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "COMM C1000",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "COMM C1000H",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "COMM C1004",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "COMM C1004H",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ECON C2001",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ECON C2002",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ENGL C1000",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ENGL C1000E",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ENGL C1000H",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ENGL C1001",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ENGL C1001H",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ENGL C1002",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ENGL C1002H",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ENGL C1003",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ENGL C1003H",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "HIST C1001",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 3 objective(s) load as their own row"
+  },
+  {
+   "course_code": "HIST C1001H",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "HIST C1002",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "HIST C1002H",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 11 objective(s) load as their own row"
+  },
+  {
+   "course_code": "POLS C1000",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "POLS C1000H",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PSYC C1000",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PSYC C1000H",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "STAT C1000",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 10 objective(s) load as their own row"
+  },
+  {
+   "course_code": "STAT C1000H",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 10 objective(s) load as their own row"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 117747,
+   "kind": "objective",
+   "college": "Citrus College",
+   "course_code": "ARTH C1100"
+  },
+  {
+   "id": 117748,
+   "kind": "objective",
+   "college": "Citrus College",
+   "course_code": "ARTH C1100H"
+  },
+  {
+   "id": 117749,
+   "kind": "objective",
+   "college": "Citrus College",
+   "course_code": "ARTH C1200"
+  },
+  {
+   "id": 117750,
+   "kind": "objective",
+   "college": "Citrus College",
+   "course_code": "ARTH C1200H"
+  },
+  {
+   "id": 117751,
+   "kind": "objective",
+   "college": "Citrus College",
+   "course_code": "COMM C1000"
+  },
+  {
+   "id": 117752,
+   "kind": "objective",
+   "college": "Citrus College",
+   "course_code": "COMM C1000H"
+  },
+  {
+   "id": 117753,
+   "kind": "objective",
+   "college": "Citrus College",
+   "course_code": "COMM C1004"
+  },
+  {
+   "id": 117754,
+   "kind": "objective",
+   "college": "Citrus College",
+   "course_code": "COMM C1004H"
+  },
+  {
+   "id": 117755,
+   "kind": "objective",
+   "college": "Citrus College",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 117756,
+   "kind": "objective",
+   "college": "Citrus College",
+   "course_code": "ECON C2002"
+  },
+  {
+   "id": 117757,
+   "kind": "objective",
+   "college": "Citrus College",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 117758,
+   "kind": "objective",
+   "college": "Citrus College",
+   "course_code": "ENGL C1000E"
+  },
+  {
+   "id": 117759,
+   "kind": "objective",
+   "college": "Citrus College",
+   "course_code": "ENGL C1000H"
+  },
+  {
+   "id": 117760,
+   "kind": "objective",
+   "college": "Citrus College",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 117761,
+   "kind": "objective",
+   "college": "Citrus College",
+   "course_code": "ENGL C1001H"
+  },
+  {
+   "id": 117762,
+   "kind": "objective",
+   "college": "Citrus College",
+   "course_code": "ENGL C1002"
+  },
+  {
+   "id": 117763,
+   "kind": "objective",
+   "college": "Citrus College",
+   "course_code": "ENGL C1002H"
+  },
+  {
+   "id": 117764,
+   "kind": "objective",
+   "college": "Citrus College",
+   "course_code": "ENGL C1003"
+  },
+  {
+   "id": 117765,
+   "kind": "objective",
+   "college": "Citrus College",
+   "course_code": "ENGL C1003H"
+  },
+  {
+   "id": 117766,
+   "kind": "objective",
+   "college": "Citrus College",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 117767,
+   "kind": "objective",
+   "college": "Citrus College",
+   "course_code": "HIST C1001H"
+  },
+  {
+   "id": 117768,
+   "kind": "objective",
+   "college": "Citrus College",
+   "course_code": "HIST C1002"
+  },
+  {
+   "id": 117769,
+   "kind": "objective",
+   "college": "Citrus College",
+   "course_code": "HIST C1002H"
+  },
+  {
+   "id": 117770,
+   "kind": "objective",
+   "college": "Citrus College",
+   "course_code": "POLS C1000"
+  },
+  {
+   "id": 117771,
+   "kind": "objective",
+   "college": "Citrus College",
+   "course_code": "POLS C1000H"
+  },
+  {
+   "id": 117772,
+   "kind": "objective",
+   "college": "Citrus College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 117773,
+   "kind": "objective",
+   "college": "Citrus College",
+   "course_code": "PSYC C1000H"
+  },
+  {
+   "id": 117774,
+   "kind": "objective",
+   "college": "Citrus College",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 117775,
+   "kind": "objective",
+   "college": "Citrus College",
+   "course_code": "STAT C1000H"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (117747, 117748, 117749, 117750, 117751, 117752, 117753, 117754, 117755, 117756, 117757, 117758, 117759, 117760, 117761, 117762, 117763, 117764, 117765, 117766, 117767, 117768, 117769, 117770, 117771, 117772, 117773, 117774, 117775);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted.",
+ "live_select": {
+  "at": "2026-12-08T17:58Z",
+  "by": "S783 SkyHeron (Supabase MCP)",
+  "query": "select kind, count(*), count(distinct course_code), min(id), max(id) from course_outcomes where college = 'Citrus College' and id between 117747 and 117775 group by kind",
+  "result": "objective: 29 rows, 29 courses, ids 117747-117775; Citrus College holds 1,001 rows in all"
+ }
+}

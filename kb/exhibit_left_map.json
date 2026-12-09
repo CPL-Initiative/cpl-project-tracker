@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "built_from": {
-  "audit": "2026-12-08T01:42:45+00:00",
-  "unified_titles": 6336
+  "audit": "2026-12-08T21:46:53+00:00",
+  "unified_titles": 6347
  },
  "rule": {
   "graded": [
@@ -11323,6 +11323,10 @@
    "type": "CPL type not recorded",
    "group": ""
   },
+  "Accelerated Academic English for Nonnative Speakers III": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Access Floor Systems": {
    "type": "Industry Certification",
    "group": "cert"
@@ -12119,6 +12123,10 @@
    "type": "CPL type not recorded",
    "group": ""
   },
+  "Baking Skills and Principles": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Baking and Pastry": {
    "type": "Credit By Exam and Portfolio Review (mixed)",
    "group": "graded"
@@ -12427,6 +12435,14 @@
    "type": "CPL type not recorded",
    "group": ""
   },
+  "Black and White Photography 1": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Black and White Photography 2": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Blueprint Reading 1": {
    "type": "Credit By Exam, Industry Certification and Standardized Assessment (mixed)",
    "group": "mixed"
@@ -12514,6 +12530,10 @@
   "Building Construction for Fire Protection": {
    "type": "Credit By Exam, Portfolio Review and Industry Certification (mixed)",
    "group": "mixed"
+  },
+  "Building Information Modeling (BIM)": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Building Plans Examiner": {
    "type": "CPL type not recorded",
@@ -13787,6 +13807,10 @@
    "type": "Industry Certification",
    "group": "cert"
   },
+  "Concrete Construction": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
   "Concrete Slabs and Footings": {
    "type": "Portfolio Review",
    "group": "graded"
@@ -13796,6 +13820,10 @@
    "group": ""
   },
   "Concurrent Support for SLAM Mathematics": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Conditioning and Alignment": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -16430,6 +16458,10 @@
   "Human Anatomy": {
    "type": "Portfolio Review, Industry Certification and Military (mixed)",
    "group": "mixed"
+  },
+  "Human Anatomy & Physiology Ii": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Human Anatomy and Physiology": {
    "type": "Credit By Exam",
@@ -20222,6 +20254,10 @@
   "Project Management Professional (PMP)": {
    "type": "Industry Certification",
    "group": "cert"
+  },
+  "Project Management for Construction": {
+   "type": "CPL type not recorded",
+   "group": ""
   },
   "Pronunciation and Fluency": {
    "type": "CPL type not recorded",

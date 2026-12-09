@@ -1,6 +1,6 @@
 {
- "_about": "The self-recall count for Citrus College's CourseLeaf course outlines of record at catalog.citruscollege.edu/course-outlines/{CODE}/ (kb/cor_routes.json; S778). Trial 47862432988 read 12 pages: 9 answered 200 and are counted here; ARTH C1100, ECON 1001 and POLS C1000 answered 404 (the catalog serves no outline at that address) and carry no count. No page prints an SLO heading, so every SLO count is 0 and the outline prints objectives only. Recounted by eye against this trial, the second one: the first, 47858970264, filed 0 of 9 right because the reader read past the Major Course Content heading (ACCT 100: 82 filed, 21 printed); host_objectives_end (kb/_course_outcomes_read.py) now ends the objectives there, and this trial files 9 of 9 right. This file is never edited to match a parse.",
- "trial": "47862432988",
+ "_about": "The self-recall count for Citrus College's CourseLeaf course outlines of record at catalog.citruscollege.edu/course-outlines/{CODE}/ (kb/cor_routes.json; S778, recounted S782). Trial 48073185785 read 24 pages: 22 answered 200 and are counted here; ARTH C1100 and ENGL 103 answered 404 and carry no count. No page prints an SLO heading, so every SLO count is 0 and the outline prints objectives only (an objectives-only host, OBJECTIVES_ONLY_HOSTS in kb/_course_outcomes_read.py). Earlier counts: trial 47858970264 (0 of 9 right, read past Major Course Content), trial 47862432988 (9 of 9 right, under the 12-page floor). This file is never edited to match a parse.",
+ "trial": "48073185785",
  "parser_fingerprint": "72756d3b07346c6a426a90d63db6a841",
  "slugs": "citrus",
  "host": "catalog.citruscollege.edu",
@@ -8,65 +8,156 @@
   "ACCT 100": {
    "slo": 0,
    "objective": 21,
-   "by": "S778 Citrus recall worker",
-   "from": "trial 47862432988's filed page (kb/course_outcomes/trial_47862432988/ACCT_100.txt and .html.gz), read by eye apart from the parser: the items under the Course Objectives heading up to the Major Course Content heading, one objective per list item (the page's <li> count agrees); the page prints no student learning outcomes heading, so the SLO count is 0",
-   "at": "2026-12-07T16:17:59Z"
+   "by": "S782 SkyWombat",
+   "from": "trial 48073185785's filed page (kb/course_outcomes/trial_48073185785/ACCT_100.html.gz and .txt), counted apart from the parser: the <li> items between the Course Objectives and Major Course Content headings in the page HTML, agreeing with the non-blank lines between those headings in the page text (KINC 101 and GEOG 102 also read by eye); the page prints no student learning outcomes heading, so the SLO count is 0",
+   "at": "2026-12-08T14:20:00Z"
+  },
+  "ANTH 210": {
+   "slo": 0,
+   "objective": 7,
+   "by": "S782 SkyWombat",
+   "from": "trial 48073185785's filed page (kb/course_outcomes/trial_48073185785/ANTH_210.html.gz and .txt), counted apart from the parser: the <li> items between the Course Objectives and Major Course Content headings in the page HTML, agreeing with the non-blank lines between those headings in the page text (KINC 101 and GEOG 102 also read by eye); the page prints no student learning outcomes heading, so the SLO count is 0",
+   "at": "2026-12-08T14:20:00Z"
+  },
+  "ART 100": {
+   "slo": 0,
+   "objective": 5,
+   "by": "S782 SkyWombat",
+   "from": "trial 48073185785's filed page (kb/course_outcomes/trial_48073185785/ART_100.html.gz and .txt), counted apart from the parser: the <li> items between the Course Objectives and Major Course Content headings in the page HTML, agreeing with the non-blank lines between those headings in the page text (KINC 101 and GEOG 102 also read by eye); the page prints no student learning outcomes heading, so the SLO count is 0",
+   "at": "2026-12-08T14:20:00Z"
+  },
+  "ASTR 115": {
+   "slo": 0,
+   "objective": 9,
+   "by": "S782 SkyWombat",
+   "from": "trial 48073185785's filed page (kb/course_outcomes/trial_48073185785/ASTR_115.html.gz and .txt), counted apart from the parser: the <li> items between the Course Objectives and Major Course Content headings in the page HTML, agreeing with the non-blank lines between those headings in the page text (KINC 101 and GEOG 102 also read by eye); the page prints no student learning outcomes heading, so the SLO count is 0",
+   "at": "2026-12-08T14:20:00Z"
   },
   "BARB 101": {
    "slo": 0,
    "objective": 6,
-   "by": "S778 Citrus recall worker",
-   "from": "trial 47862432988's filed page (kb/course_outcomes/trial_47862432988/BARB_101.txt and .html.gz), read by eye apart from the parser: the items under the Course Objectives heading up to the Major Course Content heading, one objective per list item (the page's <li> count agrees); the page prints no student learning outcomes heading, so the SLO count is 0",
-   "at": "2026-12-07T16:17:59Z"
+   "by": "S782 SkyWombat",
+   "from": "trial 48073185785's filed page (kb/course_outcomes/trial_48073185785/BARB_101.html.gz and .txt), counted apart from the parser: the <li> items between the Course Objectives and Major Course Content headings in the page HTML, agreeing with the non-blank lines between those headings in the page text (KINC 101 and GEOG 102 also read by eye); the page prints no student learning outcomes heading, so the SLO count is 0",
+   "at": "2026-12-08T14:20:00Z"
   },
-  "CHIN 101": {
+  "BIOT 107": {
    "slo": 0,
-   "objective": 5,
-   "by": "S778 Citrus recall worker",
-   "from": "trial 47862432988's filed page (kb/course_outcomes/trial_47862432988/CHIN_101.txt and .html.gz), read by eye apart from the parser: the items under the Course Objectives heading up to the Major Course Content heading, one objective per list item (the page's <li> count agrees); the page prints no student learning outcomes heading, so the SLO count is 0",
-   "at": "2026-12-07T16:17:59Z"
+   "objective": 19,
+   "by": "S782 SkyWombat",
+   "from": "trial 48073185785's filed page (kb/course_outcomes/trial_48073185785/BIOT_107.html.gz and .txt), counted apart from the parser: the <li> items between the Course Objectives and Major Course Content headings in the page HTML, agreeing with the non-blank lines between those headings in the page text (KINC 101 and GEOG 102 also read by eye); the page prints no student learning outcomes heading, so the SLO count is 0",
+   "at": "2026-12-08T14:20:00Z"
+  },
+  "CHEM 103": {
+   "slo": 0,
+   "objective": 17,
+   "by": "S782 SkyWombat",
+   "from": "trial 48073185785's filed page (kb/course_outcomes/trial_48073185785/CHEM_103.html.gz and .txt), counted apart from the parser: the <li> items between the Course Objectives and Major Course Content headings in the page HTML, agreeing with the non-blank lines between those headings in the page text (KINC 101 and GEOG 102 also read by eye); the page prints no student learning outcomes heading, so the SLO count is 0",
+   "at": "2026-12-08T14:20:00Z"
+  },
+  "CHLD 100": {
+   "slo": 0,
+   "objective": 6,
+   "by": "S782 SkyWombat",
+   "from": "trial 48073185785's filed page (kb/course_outcomes/trial_48073185785/CHLD_100.html.gz and .txt), counted apart from the parser: the <li> items between the Course Objectives and Major Course Content headings in the page HTML, agreeing with the non-blank lines between those headings in the page text (KINC 101 and GEOG 102 also read by eye); the page prints no student learning outcomes heading, so the SLO count is 0",
+   "at": "2026-12-08T14:20:00Z"
+  },
+  "COMM 100": {
+   "slo": 0,
+   "objective": 9,
+   "by": "S782 SkyWombat",
+   "from": "trial 48073185785's filed page (kb/course_outcomes/trial_48073185785/COMM_100.html.gz and .txt), counted apart from the parser: the <li> items between the Course Objectives and Major Course Content headings in the page HTML, agreeing with the non-blank lines between those headings in the page text (KINC 101 and GEOG 102 also read by eye); the page prints no student learning outcomes heading, so the SLO count is 0",
+   "at": "2026-12-08T14:20:00Z"
   },
   "COUN 130": {
    "slo": 0,
    "objective": 17,
-   "by": "S778 Citrus recall worker",
-   "from": "trial 47862432988's filed page (kb/course_outcomes/trial_47862432988/COUN_130.txt and .html.gz), read by eye apart from the parser: the items under the Course Objectives heading up to the Major Course Content heading, one objective per list item (the page's <li> count agrees); the page prints no student learning outcomes heading, so the SLO count is 0",
-   "at": "2026-12-07T16:17:59Z"
+   "by": "S782 SkyWombat",
+   "from": "trial 48073185785's filed page (kb/course_outcomes/trial_48073185785/COUN_130.html.gz and .txt), counted apart from the parser: the <li> items between the Course Objectives and Major Course Content headings in the page HTML, agreeing with the non-blank lines between those headings in the page text (KINC 101 and GEOG 102 also read by eye); the page prints no student learning outcomes heading, so the SLO count is 0",
+   "at": "2026-12-08T14:20:00Z"
+  },
+  "DANC 102": {
+   "slo": 0,
+   "objective": 4,
+   "by": "S782 SkyWombat",
+   "from": "trial 48073185785's filed page (kb/course_outcomes/trial_48073185785/DANC_102.html.gz and .txt), counted apart from the parser: the <li> items between the Course Objectives and Major Course Content headings in the page HTML, agreeing with the non-blank lines between those headings in the page text (KINC 101 and GEOG 102 also read by eye); the page prints no student learning outcomes heading, so the SLO count is 0",
+   "at": "2026-12-08T14:20:00Z"
+  },
+  "DRAF 101": {
+   "slo": 0,
+   "objective": 5,
+   "by": "S782 SkyWombat",
+   "from": "trial 48073185785's filed page (kb/course_outcomes/trial_48073185785/DRAF_101.html.gz and .txt), counted apart from the parser: the <li> items between the Course Objectives and Major Course Content headings in the page HTML, agreeing with the non-blank lines between those headings in the page text (KINC 101 and GEOG 102 also read by eye); the page prints no student learning outcomes heading, so the SLO count is 0",
+   "at": "2026-12-08T14:20:00Z"
+  },
+  "ENGR 101": {
+   "slo": 0,
+   "objective": 16,
+   "by": "S782 SkyWombat",
+   "from": "trial 48073185785's filed page (kb/course_outcomes/trial_48073185785/ENGR_101.html.gz and .txt), counted apart from the parser: the <li> items between the Course Objectives and Major Course Content headings in the page HTML, agreeing with the non-blank lines between those headings in the page text (KINC 101 and GEOG 102 also read by eye); the page prints no student learning outcomes heading, so the SLO count is 0",
+   "at": "2026-12-08T14:20:00Z"
   },
   "ESTH 140": {
    "slo": 0,
    "objective": 16,
-   "by": "S778 Citrus recall worker",
-   "from": "trial 47862432988's filed page (kb/course_outcomes/trial_47862432988/ESTH_140.txt and .html.gz), read by eye apart from the parser: the items under the Course Objectives heading up to the Major Course Content heading, one objective per list item (the page's <li> count agrees); the page prints no student learning outcomes heading, so the SLO count is 0",
-   "at": "2026-12-07T16:17:59Z"
+   "by": "S782 SkyWombat",
+   "from": "trial 48073185785's filed page (kb/course_outcomes/trial_48073185785/ESTH_140.html.gz and .txt), counted apart from the parser: the <li> items between the Course Objectives and Major Course Content headings in the page HTML, agreeing with the non-blank lines between those headings in the page text (KINC 101 and GEOG 102 also read by eye); the page prints no student learning outcomes heading, so the SLO count is 0",
+   "at": "2026-12-08T14:20:00Z"
   },
-  "GER 101": {
+  "FOR 101": {
    "slo": 0,
    "objective": 6,
-   "by": "S778 Citrus recall worker",
-   "from": "trial 47862432988's filed page (kb/course_outcomes/trial_47862432988/GER_101.txt and .html.gz), read by eye apart from the parser: the items under the Course Objectives heading up to the Major Course Content heading, one objective per list item (the page's <li> count agrees); the page prints no student learning outcomes heading, so the SLO count is 0",
-   "at": "2026-12-07T16:17:59Z"
+   "by": "S782 SkyWombat",
+   "from": "trial 48073185785's filed page (kb/course_outcomes/trial_48073185785/FOR_101.html.gz and .txt), counted apart from the parser: the <li> items between the Course Objectives and Major Course Content headings in the page HTML, agreeing with the non-blank lines between those headings in the page text (KINC 101 and GEOG 102 also read by eye); the page prints no student learning outcomes heading, so the SLO count is 0",
+   "at": "2026-12-08T14:20:00Z"
+  },
+  "GEOG 102": {
+   "slo": 0,
+   "objective": 4,
+   "by": "S782 SkyWombat",
+   "from": "trial 48073185785's filed page (kb/course_outcomes/trial_48073185785/GEOG_102.html.gz and .txt), counted apart from the parser: the <li> items between the Course Objectives and Major Course Content headings in the page HTML, agreeing with the non-blank lines between those headings in the page text (KINC 101 and GEOG 102 also read by eye); the page prints no student learning outcomes heading, so the SLO count is 0",
+   "at": "2026-12-08T14:20:00Z"
+  },
+  "HIST 102": {
+   "slo": 0,
+   "objective": 10,
+   "by": "S782 SkyWombat",
+   "from": "trial 48073185785's filed page (kb/course_outcomes/trial_48073185785/HIST_102.html.gz and .txt), counted apart from the parser: the <li> items between the Course Objectives and Major Course Content headings in the page HTML, agreeing with the non-blank lines between those headings in the page text (KINC 101 and GEOG 102 also read by eye); the page prints no student learning outcomes heading, so the SLO count is 0",
+   "at": "2026-12-08T14:20:00Z"
+  },
+  "ITAL 101": {
+   "slo": 0,
+   "objective": 25,
+   "by": "S782 SkyWombat",
+   "from": "trial 48073185785's filed page (kb/course_outcomes/trial_48073185785/ITAL_101.html.gz and .txt), counted apart from the parser: the <li> items between the Course Objectives and Major Course Content headings in the page HTML, agreeing with the non-blank lines between those headings in the page text (KINC 101 and GEOG 102 also read by eye); the page prints no student learning outcomes heading, so the SLO count is 0",
+   "at": "2026-12-08T14:20:00Z"
   },
   "JPN 101": {
    "slo": 0,
    "objective": 7,
-   "by": "S778 Citrus recall worker",
-   "from": "trial 47862432988's filed page (kb/course_outcomes/trial_47862432988/JPN_101.txt and .html.gz), read by eye apart from the parser: the items under the Course Objectives heading up to the Major Course Content heading, one objective per list item (the page's <li> count agrees); the page prints no student learning outcomes heading, so the SLO count is 0",
-   "at": "2026-12-07T16:17:59Z"
+   "by": "S782 SkyWombat",
+   "from": "trial 48073185785's filed page (kb/course_outcomes/trial_48073185785/JPN_101.html.gz and .txt), counted apart from the parser: the <li> items between the Course Objectives and Major Course Content headings in the page HTML, agreeing with the non-blank lines between those headings in the page text (KINC 101 and GEOG 102 also read by eye); the page prints no student learning outcomes heading, so the SLO count is 0",
+   "at": "2026-12-08T14:20:00Z"
   },
-  "MUSC 100": {
+  "KINC 101": {
    "slo": 0,
-   "objective": 4,
-   "by": "S778 Citrus recall worker",
-   "from": "trial 47862432988's filed page (kb/course_outcomes/trial_47862432988/MUSC_100.txt and .html.gz), read by eye apart from the parser: the items under the Course Objectives heading up to the Major Course Content heading, one objective per list item (the page's <li> count agrees); the page prints no student learning outcomes heading, so the SLO count is 0",
-   "at": "2026-12-07T16:17:59Z"
+   "objective": 3,
+   "by": "S782 SkyWombat",
+   "from": "trial 48073185785's filed page (kb/course_outcomes/trial_48073185785/KINC_101.html.gz and .txt), counted apart from the parser: the <li> items between the Course Objectives and Major Course Content headings in the page HTML, agreeing with the non-blank lines between those headings in the page text (KINC 101 and GEOG 102 also read by eye); the page prints no student learning outcomes heading, so the SLO count is 0",
+   "at": "2026-12-08T14:20:00Z"
   },
-  "OFF 101": {
+  "MTRK 101": {
    "slo": 0,
-   "objective": 7,
-   "by": "S778 Citrus recall worker",
-   "from": "trial 47862432988's filed page (kb/course_outcomes/trial_47862432988/OFF_101.txt and .html.gz), read by eye apart from the parser: the items under the Course Objectives heading up to the Major Course Content heading, one objective per list item (the page's <li> count agrees); the page prints no student learning outcomes heading, so the SLO count is 0",
-   "at": "2026-12-07T16:17:59Z"
+   "objective": 16,
+   "by": "S782 SkyWombat",
+   "from": "trial 48073185785's filed page (kb/course_outcomes/trial_48073185785/MTRK_101.html.gz and .txt), counted apart from the parser: the <li> items between the Course Objectives and Major Course Content headings in the page HTML, agreeing with the non-blank lines between those headings in the page text (KINC 101 and GEOG 102 also read by eye); the page prints no student learning outcomes heading, so the SLO count is 0",
+   "at": "2026-12-08T14:20:00Z"
+  },
+  "MUSE 101": {
+   "slo": 0,
+   "objective": 6,
+   "by": "S782 SkyWombat",
+   "from": "trial 48073185785's filed page (kb/course_outcomes/trial_48073185785/MUSE_101.html.gz and .txt), counted apart from the parser: the <li> items between the Course Objectives and Major Course Content headings in the page HTML, agreeing with the non-blank lines between those headings in the page text (KINC 101 and GEOG 102 also read by eye); the page prints no student learning outcomes heading, so the SLO count is 0",
+   "at": "2026-12-08T14:20:00Z"
   }
  }
 }
