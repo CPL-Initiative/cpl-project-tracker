@@ -2536,6 +2536,9 @@ jobs:
       - name: WEXP cleanup A2 re-mint guard (kb/_wexp_remint.py)
         if: matrix.shard == 3
         run: python3 tests/wexp_remint_a2_test.py
+      - name: WEXP re-mint names the era-keyed flag builders (kb/_wexp_remint.py)
+        if: matrix.shard == 3
+        run: python3 tests/wexp_remint_flag_builders_test.py
       # crnc_mirrors re-key (Session 225) — the 6th id-keyed artifact class,
       # missing from the post-apply chain until the recode left 398 of its
       # keys on retired ids: one lookup per map (never iterated within a map),
