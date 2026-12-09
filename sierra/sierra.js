@@ -603,7 +603,11 @@
 
     if (!resp.ok) {
       var msg = 'Sorry — something went wrong (error ' + resp.status + ').';
-      if (resp.status === 429) msg = 'I\'m getting a lot of questions right now. Please wait a minute and try again.';
+      if (resp.status === 429) {
+        msg = 'I\'m getting a lot of questions right now. Please wait a minute and try again.';
+        // The daily quota answers with its own words and code "daily_ip" or "daily_global" (#4439).
+        try { var eb = await resp.json(); if (eb && /^daily_/.test(eb.code || '') && eb.error) msg = eb.error; } catch (e) { /* keep the minute message */ }
+      }
       bubble.innerHTML = renderMarkdown(msg);
       return;
     }

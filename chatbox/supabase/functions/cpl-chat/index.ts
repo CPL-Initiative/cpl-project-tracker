@@ -5,14 +5,15 @@ const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const ANTHROPIC_API_KEY = Deno.env.get("ANTHROPIC_API_KEY")!;
 
-const ALLOWED_ORIGINS = [
+/* EXACT-MATCH ORIGIN ALLOWLIST (#4439). An origin is allowed only when it parses as scheme://host[:port] and equals an
+ * entry below character for character (isAllowedOrigin). Sam, 2026-12-09 5:31 AM PT: the localhost entries are dropped
+ * from production. There is no prefix test and no "null" entry; no named surface sends "null" (the iframe guide uses
+ * allow-same-origin, the health probe sends the github.io origin). CORS constrains browsers only: a script that sends
+ * no Origin header is not stopped by it, so the durable daily quota below is the spend control. */
+const ALLOWED_ORIGINS = new Set([
   "https://map.rccd.edu",
   "https://cpl-initiative.github.io",
-  "http://localhost",
-  "http://localhost:3000",
-  "http://localhost:8000",
-  "null",  // file:// origins for local testing — REMOVE before production
-];
+]);
 
 const MATCH_THRESHOLD = 0.5;
 const MATCH_COUNT = 5;
@@ -94,7 +95,7 @@ const MAX_TOKENS = 8192;
  *
  * ⚠ THE PRICE CUT IS REAL BUT IT IS NOT THE WHOLE BILL. Haiku 4.5 is $1/$5 per
  * MTok against Sonnet 4.6's $3/$15 — 3× both directions. This endpoint is
- * INPUT-dominated (MAX_TOKENS caps every answer at 2,048), so the saving lands
+ * INPUT-dominated (MAX_TOKENS caps every answer at 8,192), so the saving lands
  * where the spend is.
  *
  * ⛔ PROMPT CACHING IS OFF ON THIS MODEL, AND THAT WAS NOT NOTICED FOR WEEKS.
@@ -322,10 +323,67 @@ function checkRateLimit(ip: string): boolean {
   return true;
 }
 
-function corsHeaders(origin: string) {
-  const allowed = ALLOWED_ORIGINS.some((o) => origin === o || origin.startsWith(o));
+/* ── DURABLE DAILY QUOTA (Postgres: chat_quota_take, kb/migrations/2026-12-09_sierra_chat_quota_and_privacy.sql) ──
+ * The per-minute limiter above lives in one isolate and resets on a cold start. This one is counted in the database:
+ * a per-IP daily limit and a statewide daily limit, both in turns, per UTC day. A turn costs about $0.05 (measured:
+ * 23 requests, $1.21, 2026-09-11), so the statewide limit is a dollar cap within a factor of two. Sam ruled the
+ * defaults on 2026-12-09 (5:31 AM PT): 600 turns a day statewide, 150 per IP hash. The CPL_CHAT_DAILY_IP_LIMIT and
+ * CPL_CHAT_DAILY_GLOBAL_LIMIT secrets change them without a deploy. Public visitors only: a reviewer or team-phrase
+ * holder is identified server-side (viewer.kind) and is not counted. The IP reaches the database only as a salted,
+ * per-day SHA-256 digest. Fails OPEN on a database error (logged): the same outage would stop the answer anyway, and
+ * the per-minute limiter still stands. */
+const DAILY_IP_LIMIT = Number(Deno.env.get("CPL_CHAT_DAILY_IP_LIMIT")) || 150;
+const DAILY_GLOBAL_LIMIT = Number(Deno.env.get("CPL_CHAT_DAILY_GLOBAL_LIMIT")) || 600;
+
+async function ipDigest(ip: string, day: string): Promise<string> {
+  const salt = Deno.env.get("CPL_CHAT_QUOTA_SALT") || "";
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(salt + "|" + day + "|" + ip));
+  return Array.from(new Uint8Array(buf)).slice(0, 16).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function secondsUntilUtcMidnight(nowMs: number): number {
+  const d = new Date(nowMs);
+  const next = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1);
+  return Math.max(60, Math.ceil((next - nowMs) / 1000));
+}
+
+async function takeDailyQuota(sb: any, ip: string): Promise<"ok" | "ip" | "global"> {
+  try {
+    const day = new Date().toISOString().slice(0, 10);
+    const { data, error } = await sb.rpc("chat_quota_take", {
+      p_day: day, p_ip_hash: await ipDigest(ip, day),
+      p_ip_limit: DAILY_IP_LIMIT, p_global_limit: DAILY_GLOBAL_LIMIT,
+    });
+    if (error) { console.error("cpl-chat: chat_quota_take failed, failing open:", error.message); return "ok"; }
+    return data === "ip" || data === "global" ? data : "ok";
+  } catch (e) {
+    console.error("cpl-chat: chat_quota_take threw, failing open:", e);
+    return "ok";
+  }
+}
+
+const QUOTA_MESSAGE: Record<string, string> = {
+  ip: "You have asked Sierra a lot of questions today. Please come back tomorrow, or write to map@rccd.edu and the CPL team will help.",
+  global: "Sierra has reached her limit of questions for today. Please come back tomorrow, or write to map@rccd.edu and the CPL team will help.",
+};
+
+function isAllowedOrigin(origin: string): boolean {
+  try {
+    const u = new URL(origin);
+    // A real Origin header is exactly scheme://host[:port]; re-serializing must give the same string back.
+    return (u.protocol === "https:" || u.protocol === "http:")
+      && origin === u.protocol + "//" + u.host
+      && ALLOWED_ORIGINS.has(origin);
+  } catch {
+    return false;   // "null", "", anything that does not parse
+  }
+}
+
+function corsHeaders(origin: string): Record<string, string> {
+  const allowed = isAllowedOrigin(origin);
   return {
-    "Access-Control-Allow-Origin": allowed ? origin : "",
+    ...(allowed ? { "Access-Control-Allow-Origin": origin } : {}),
+    "Vary": "Origin",
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     // x-team-pass (v66): the shared team phrase a COBI reader may hold, so the
     // function can ask team_pass_ok() who is asking. A preflight that does not
@@ -5501,8 +5559,8 @@ const QUERY_CAP_BRIEFING = 20000;
  * row. One surface serves both shapes, and the number is set for an area that
  * roughly doubles, because this sweep proposes new rows itself.
  *
- * ⚠ AND THIS IS NOT THE BINDING LIMIT. MAX_TOKENS caps the REPLY at 2048
- * (~8,000 characters), which must carry a verdict for EVERY row in the area.
+ * ⚠ AND THIS IS NOT THE BINDING LIMIT. MAX_TOKENS caps the REPLY at 8,192
+ * (it was 2,048, ~8,000 characters, when this was written), which must carry a verdict for EVERY row in the area.
  * Raising the input budget does nothing for that, so the sweep contract budgets
  * its own output explicitly — one line per row — and a reply cut off mid-object
  * is reported as an output problem, never as an undeployed surface. */
@@ -7674,6 +7732,17 @@ Deno.serve(async (req: Request) => {
      * to serve one surface would cost every other surface its cache. */
     if (drafting) systemPrompt.volatile += DRAFTING_BLOCK;
     if (searchFailed) systemPrompt.volatile += SEARCH_FAILED_NOTE;
+
+    // 3b. Durable daily quota (public visitors only; see takeDailyQuota). Before the model call, which is the spend.
+    if (viewer.kind === "public") {
+      const quota = await takeDailyQuota(sb, ip);
+      if (quota !== "ok") {
+        return new Response(JSON.stringify({ error: QUOTA_MESSAGE[quota], code: "daily_" + quota }), {
+          status: 429,
+          headers: { ...headers, "Content-Type": "application/json", "Retry-After": String(secondsUntilUtcMidnight(Date.now())) },
+        });
+      }
+    }
 
     // 4. Call the model
     markTiming(timings, "model_sent", Date.now());
