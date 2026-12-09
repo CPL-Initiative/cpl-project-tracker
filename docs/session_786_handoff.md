@@ -179,3 +179,57 @@ configured: claude-fable-5-2. Cost: not measured + $3.45 paid reads; 09:13-10:10
 Fullerton, 3 Cuesta, 1 Los Medanos inserted; 30 Mt. San Jacinto replaced); outline rows 0. Substantive PRs merged:
 2 (#4430, #4432), and the receipts #4431 and #4433. Waiting on COBIx: #4425 @ 2e6a302e and this section's PR.
 Hunt rows added: 8.
+
+### The 10:12Z firing (10:13Z to about 10:40Z)
+
+The 09:12Z firing's section merged at 10:12Z (#4434) and no session was live (no PR updated in the last 30 minutes;
+the runs in flight were `main`'s own builds), so this firing ran as S786n. Queue lock `S786n 2026-12-09T10:12Z` taken
+and released. Not the night's first firing: no dashboard dispatch (today's run 48242092499 succeeded).
+
+Mode: single (the gap census's `next_wave` lists 32 programs at eight colleges, 23 of them at College of the Desert
+behind its robots hold and none of the other seven above two; no outline host is due a read; so no lane holds 25
+programs due, `f-programs-due-is-census-next-wave-s776n`). No worker agents.
+
+**Open PRs at the start, each with a disposition.**
+
+- #4425 (Imperial Valley's free capture; COBIx Blockers for a missing hunt row, no re-read after two Ready comments
+  on an unchanged head): ported. Its one file, `capture_preview.json`, is in this section's PR byte for byte
+  (blob `40d995e0`), beside the read that answers the blocker; #4425 is closed with a pointer.
+
+**Imperial Valley 38186, read from a runner** (College page read, run 48279375212; plan
+`kb/college_reads/imperial_valley_38186_pages.json`; the sandbox proxy refuses the host, and nothing went around it).
+The filed page `.../8606/8641` answers 200 under MICROSOFT OFFICE AND WINDOWS (CERTIFICATE), so the filed record
+keeps its page. Both candidates are another program (Business Office Technician, certificate and A.S.). The capture
+does not open 8641 because its section no longer lists it. The page now prints CIS 115, 112, 113, 114 and 159 (13
+units) where the filed record found the state's eight courses, so a reread would cover two of eight; none was sent.
+The hunt row stays as a reader item (owner Sky (Programs), recheck 2026-12-16).
+
+**Step 7, the Exhibits-tab rule Sam sent on 2026-11-19** (a course outside COCI gives its own title). The procedure
+`non-coci-course-takes-course-title` has been in `kb/cer_procedures.json`, off, since #4293; its dry run reads 18
+waiting and writes nothing. The missing `cer_procedure_built` row is inserted (one row, `cer-routine-s786n@bot`,
+INSERT-only; live return 10:19:35Z; receipt `kb/cer_procedures_out/routine/2026-12-09.json` with its undo). No switch
+row exists, so the rule stays off until Sam presses Turn on in the Rules view.
+
+**Steps 5, 6, 9 read live at 10:16Z.** No to-do marked done since Dec 8. No open re-analysis request. The Library's
+two requested rows and three revise requests are the four that wait on people (`d-library-four-wait-on-people-s650`);
+nothing new.
+
+**Rechecks.** Three hunt rows retired on evidence: `hunt-courses-deanza-code-rekey-apply` (applied by run
+48092704015: 1,705 updated; live, the backup table holds 1,705, 1,645 moved rows carry `campus_prefix_dropped` and
+the other 60 confidence 95), `hunt-exhibits-cer-procedure-request-38b4` (above) and
+`hunt-courses-pr-4293-night-handoff-777-open` (#4293 merged at 06:21Z). Rows 157 to 154. Of the 101 rows dated
+Dec 10 or earlier at the start, the rest were not rechecked: outcome not recorded
+(`hunt-collect-rechecks-due-dec-9-not-run`, recheck 2026-12-10).
+
+**Not done.** No program read or reread and no outline read: the seven small `next_wave` colleges (9 programs, each
+read before) and San Diego Mesa's 18 lookups (`hunt-programs-s782n-unlanded`) keep their rows. Step 10 (credentials)
+was not read. COBIx's notes for Sky on #3358 (#4414, #4415, #4417, #4419) are day-session work and were left.
+
+**Hunt rows added: 0.** Three rows carry tonight's note (the 38186 row, the De Anza rollback row, the rechecks row).
+
+**Let go.** No PR subscription, check-in or artifact watch is held; no worker ran; no run is in flight. Memory row:
+`m-collection-s786n-2`.
+
+Mode: single (32 programs on next_wave, 23 behind a robots hold; no outline host due). Serving model: not measured:
+no get_session; configured: claude-fable-5-2. Cost: not measured + $0 paid reads; 10:13-10:40 UTC. Collected: 0/0
+rows; outline rows 0. Substantive PRs merged: 0. Waiting on COBIx: this section's PR. Hunt rows added: 0.
