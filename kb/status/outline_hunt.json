@@ -10,14 +10,14 @@
  "totals": {
   "listed": 50,
   "mids": 50,
-  "candidate_mids": 188,
+  "candidate_mids": 172,
   "skipped": {
    "not an M-ID": 564,
    "not CTE": 40314,
    "not credit": 1325,
    "shell title": 14,
    "few districts": 5926,
-   "already comparable": 971
+   "already comparable": 987
   }
  },
  "courses": [
@@ -295,38 +295,6 @@
   },
   {
    "rank": 18,
-   "college": "Citrus College",
-   "college_read": true,
-   "code": "RNRS 191",
-   "course_title": "Introduction to Medical/Surgical Nursing I",
-   "units": 5,
-   "mid": "NRSR M1120",
-   "mid_title": "Introduction to Medical-Surgical Nursing 1",
-   "discipline": "Nursing",
-   "districts": 8,
-   "members": 9,
-   "districts_with_text": 1,
-   "class_now": "Not enough text",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 19,
-   "college": "Mt. San Jacinto College",
-   "college_read": true,
-   "code": "THA 124",
-   "course_title": "Scenic Painting",
-   "units": 3,
-   "mid": "THTR M1279",
-   "mid_title": "Scenic Painting",
-   "discipline": "Drama/Theater Arts",
-   "districts": 8,
-   "members": 9,
-   "districts_with_text": 1,
-   "class_now": "Not enough text",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 20,
    "college": "Contra Costa College",
    "college_read": true,
    "code": "BOT 228",
@@ -342,7 +310,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 21,
+   "rank": 19,
    "college": "Allan Hancock College",
    "college_read": true,
    "code": "BUS 363",
@@ -358,7 +326,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 22,
+   "rank": 20,
    "college": "Crafton Hills College",
    "college_read": true,
    "code": "CIS 121",
@@ -374,7 +342,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 23,
+   "rank": 21,
    "college": "Allan Hancock College",
    "college_read": true,
    "code": "LE 427",
@@ -390,7 +358,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 24,
+   "rank": 22,
    "college": "Lake Tahoe Community College",
    "college_read": true,
    "code": "CUL 128",
@@ -406,7 +374,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 25,
+   "rank": 23,
    "college": "College of the Siskiyous",
    "college_read": true,
    "code": "EMS 9060",
@@ -422,7 +390,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 26,
+   "rank": 24,
    "college": "Lassen College",
    "college_read": true,
    "code": "GSS 75.02",
@@ -438,7 +406,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 27,
+   "rank": 25,
    "college": "Skyline College",
    "college_read": false,
    "code": "HTM. 140",
@@ -454,7 +422,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 28,
+   "rank": 26,
    "college": "Allan Hancock College",
    "college_read": true,
    "code": "FTEC 306",
@@ -470,7 +438,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 29,
+   "rank": 27,
    "college": "Shasta College",
    "college_read": true,
    "code": "FIRS 106",
@@ -486,7 +454,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 30,
+   "rank": 28,
    "college": "Cabrillo College",
    "college_read": true,
    "code": "FT 166",
@@ -502,7 +470,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 31,
+   "rank": 29,
    "college": "Las Positas College",
    "college_read": true,
    "code": "FST 165",
@@ -518,7 +486,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 32,
+   "rank": 30,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JFT 230",
@@ -534,7 +502,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 33,
+   "rank": 31,
    "college": "City College of San Francisco",
    "college_read": true,
    "code": "F SC 125",
@@ -550,7 +518,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 34,
+   "rank": 32,
    "college": "Crafton Hills College",
    "college_read": true,
    "code": "HEALTH 105",
@@ -566,7 +534,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 35,
+   "rank": 33,
    "college": "Diablo Valley College",
    "college_read": true,
    "code": "HORT 150",
@@ -582,23 +550,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 36,
-   "college": "Santa Barbara City College",
-   "college_read": false,
-   "code": "MUS 156",
-   "course_title": "Bebop Vocal Jazz Ensemble",
-   "units": 1,
-   "mid": "MUSI M1601",
-   "mid_title": "Jazz Voice: BeBop and Improvisation",
-   "discipline": "Music",
-   "districts": 7,
-   "members": 10,
-   "districts_with_text": 1,
-   "class_now": "Confirmed",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 37,
+   "rank": 34,
    "college": "City College of San Francisco",
    "college_read": true,
    "code": "DMI 151",
@@ -614,7 +566,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 38,
+   "rank": 35,
    "college": "City College of San Francisco",
    "college_read": true,
    "code": "DMI 152",
@@ -630,7 +582,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 39,
+   "rank": 36,
    "college": "Imperial Valley College",
    "college_read": false,
    "code": "WELD 230",
@@ -646,7 +598,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 40,
+   "rank": 37,
    "college": "Las Positas College",
    "college_read": true,
    "code": "AUTO SDR",
@@ -662,7 +614,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 41,
+   "rank": 38,
    "college": "Allan Hancock College",
    "college_read": true,
    "code": "VOCE 7109",
@@ -678,7 +630,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 42,
+   "rank": 39,
    "college": "Lassen College",
    "college_read": true,
    "code": "BUS 34A",
@@ -694,7 +646,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 43,
+   "rank": 40,
    "college": "Napa Valley College",
    "college_read": false,
    "code": "CFS 161",
@@ -710,7 +662,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 44,
+   "rank": 41,
    "college": "Fullerton College",
    "college_read": false,
    "code": "CSTR 038 F",
@@ -726,7 +678,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 45,
+   "rank": 42,
    "college": "City College of San Francisco",
    "college_read": true,
    "code": "CNST 1069",
@@ -742,7 +694,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 46,
+   "rank": 43,
    "college": "Rio Hondo College",
    "college_read": true,
    "code": "PAC 78",
@@ -758,7 +710,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 47,
+   "rank": 44,
    "college": "Allan Hancock College",
    "college_read": true,
    "code": "LE 450",
@@ -774,7 +726,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 48,
+   "rank": 45,
    "college": "Palomar College",
    "college_read": true,
    "code": "PHOT 222",
@@ -790,7 +742,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 49,
+   "rank": 46,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JLE 140",
@@ -806,17 +758,65 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 50,
-   "college": "Cosumnes River College",
-   "college_read": false,
-   "code": "NUTRI 370",
-   "course_title": "Food Service Management",
+   "rank": 47,
+   "college": "Diablo Valley College",
+   "college_read": true,
+   "code": "HOSP 135",
+   "course_title": "Catering",
    "units": 3,
-   "mid": "CULN M1123",
-   "mid_title": "Food Service Management",
+   "mid": "CULN M1070",
+   "mid_title": "Catering",
    "discipline": "Culinary Arts/Food Technology",
    "districts": 6,
-   "members": 6,
+   "members": 8,
+   "districts_with_text": 1,
+   "class_now": "Not enough text",
+   "why": "one more district's outline makes this M-ID comparable"
+  },
+  {
+   "rank": 48,
+   "college": "Cypress College",
+   "college_read": false,
+   "code": "DA 067 C",
+   "course_title": "Dental Specialties",
+   "units": 3,
+   "mid": "DENT M1084",
+   "mid_title": "Dental Specialties",
+   "discipline": "Dental Technology",
+   "districts": 6,
+   "members": 8,
+   "districts_with_text": 1,
+   "class_now": "Not enough text",
+   "why": "one more district's outline makes this M-ID comparable"
+  },
+  {
+   "rank": 49,
+   "college": "Moreno Valley College",
+   "college_read": true,
+   "code": "DEH 22",
+   "course_title": "Oral Radiology Interpretation",
+   "units": 1,
+   "mid": "DENT M1103",
+   "mid_title": "Oral Radiology",
+   "discipline": "Dental Technology",
+   "districts": 6,
+   "members": 8,
+   "districts_with_text": 1,
+   "class_now": "Not enough text",
+   "why": "one more district's outline makes this M-ID comparable"
+  },
+  {
+   "rank": 50,
+   "college": "Foothill College",
+   "college_read": true,
+   "code": "D A 73",
+   "course_title": "DENTAL ASSISTING SUPERVISED CLINIC",
+   "units": 5.5,
+   "mid": "DENT M1128",
+   "mid_title": "Introduction to PreClinic/Clinic for Dental Hygiene",
+   "discipline": "Dental Technology",
+   "districts": 6,
+   "members": 8,
    "districts_with_text": 1,
    "class_now": "Not enough text",
    "why": "one more district's outline makes this M-ID comparable"
