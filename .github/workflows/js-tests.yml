@@ -3153,6 +3153,11 @@ jobs:
       - name: Simple Syllabus reads (Cerritos, Fresno City; one syllabus per course, fixtures, load rows)
         if: matrix.shard == 3
         run: python3 tests/simple_syllabus_read_test.py
+      # Delta's 2026-27 SLO book, Sam's hand-over (S786, #4447): the CSV byte for byte, SLOs as printed, the
+      # cross-listed record codes, unmatched courses flagged and listed, and the loader taking the read. No network.
+      - name: Delta SLO hand-over (converter, key, cross-listed codes, load rows)
+        if: matrix.shard == 3
+        run: python3 tests/delta_handover_convert_test.py
       # De Anza's eLumen tenant prints a campus letter before the number (ACCT D001A for the records' ACCT 1A); the
       # join drops it for that college only and flags the row (S781n). Replays the filed read 46312672023 by code.
       - name: eLumen campus letter (De Anza's printed code joins the records' code)
