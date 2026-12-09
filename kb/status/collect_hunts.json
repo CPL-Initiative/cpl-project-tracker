@@ -2,15 +2,15 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 287,
-  "frees": 45486,
+  "rows": 284,
+  "frees": 44633,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 4,
-   "courses": 45486,
+   "courses": 44633,
    "credentials": 881,
-   "other": 4605,
+   "other": 4604,
    "programs": 2243
   },
   "kinds": {
@@ -33,10 +33,6 @@
    "programs_source_stale": {
     "rows": 1,
     "frees": 1290
-   },
-   "courses_apply_deferred": {
-    "rows": 1,
-    "frees": 853
    },
    "outline_verdict": {
     "rows": 2,
@@ -111,8 +107,8 @@
     "frees": 71
    },
    "programs_unlanded_branch": {
-    "rows": 4,
-    "frees": 63
+    "rows": 3,
+    "frees": 62
    },
    "pile_mint_course_moves": {
     "rows": 1,
@@ -306,10 +302,6 @@
     "rows": 1,
     "frees": 0
    },
-   "routine_request_waiting": {
-    "rows": 1,
-    "frees": 0
-   },
    "signin_magic_link_template": {
     "rows": 1,
     "frees": 0
@@ -353,6 +345,7 @@
   {
    "area": "courses",
    "id": "hunt-courses-deanza-rekey-rollback-where",
+   "recheck_note": "S786n, 2026-12-09 (the 10:12Z firing), live read: the move is applied (run 48092704015, 1,705 updated; backup table course_outcomes_backup_m20261208153142 holds 1,705). Of the 1,705 moved rows 1,645 carry campus_prefix_dropped and the other 60 carry confidence 95, so the proposed WHERE (the flag or confidence = 95) reaches all 1,705. The fix is still owed.",
    "key": "hunt-courses-deanza-rekey-rollback-where",
    "kind": "reader_fix",
    "college": "De Anza College",
@@ -961,36 +954,6 @@
     "No source"
    ],
    "key": "outline_source|Moorpark College"
-  },
-  {
-   "area": "courses",
-   "id": "hunt-courses-deanza-code-rekey-apply",
-   "key": "hunt-courses-deanza-code-rekey-apply",
-   "kind": "courses_apply_deferred",
-   "college": "De Anza College",
-   "source": "kb/migrations/2026-12-08_s781n_deanza_course_code_rekey.sql (#4357), over public.course_outcomes rows of read 46312672023",
-   "reason": "The guarded move of 1,705 live De Anza course_outcomes rows at 853 courses from eLumen's printed code to the records' code is filed and not applied: #4357 leaves kb/migrations/.apply untouched. Gate order: #4355 (the matcher that drops the campus letter) merged; #4349's Cerritos Library record apply finished; then .apply points at this file on its own branch, one apply at a time, and supabase-migrate.yml runs it from main after that PR merges.",
-   "examples": [
-    "ACCT D001A becomes ACCT 1A (Financial Accounting I)",
-    "ACCT D052. becomes ACCT 52 (Advanced Accounting)",
-    "ACCT D064. becomes ACCT 64 (Payroll and Business Tax Accounting)"
-   ],
-   "found_on": "2026-12-08",
-   "owner": "The CPL queue",
-   "recheck_on": "2026-12-09",
-   "frees": {
-    "n": 853,
-    "what": "courses whose filed outlines join their Active-program course"
-   },
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "pillar": "Collect",
-   "from": "Sky, the S781n night run (2026-12-08, the 09:12Z firing); filed by the 11:12Z firing on COBIx's review of #4357",
-   "leaves_when": "the file's read-back shows 1,705 rows moved and 0 planned rows left at a printed code, and python3 scripts/next_slo_colleges.py --college de_anza gives the new count"
   },
   {
    "kind": "outline_source",
@@ -2394,7 +2357,7 @@
    ],
    "found_on": "2026-12-09",
    "recheck_on": "2026-12-10",
-   "recheck_note": "S786n, 2026-12-09: of the 155 rows due, 79 exhibit no-signal rows were rechecked from a live read (57 retired, 22 moved to 2026-12-12), the two load rows retired with their receipts, and three programs rows carry tonight's note. The other 70 rows due by Dec 9 were not rechecked: outcome not recorded. Most are owned by a person or an area bot (Sam, Malone, Pedro, COBIx, Credentials); the queue's own are the Foothill, Long Beach City, Desert and Evergreen Valley outline rows, the De Anza re-key apply, the census wave and the item 1 paid read.",
+   "recheck_note": "S786n, 2026-12-09 (the 10:12Z firing): rechecked and retired three more (the De Anza re-key apply, the Exhibits-tab rule of Nov 19 and PR #4293's open handoff); Imperial Valley 38186 is read and stays as a reader item. 101 rows carried a recheck date of Dec 10 or earlier at this firing's start; the rest were not rechecked: outcome not recorded.",
    "owner": "The CPL queue (nightly)",
    "frees": {
     "n": 151,
@@ -7430,6 +7393,7 @@
   {
    "area": "programs",
    "id": "hunt-programs-imperial-valley-38186-page-claimed",
+   "recheck_note": "S786n, 2026-12-09 (the 10:12Z firing): a runner read the three addresses on the catalog's own JSON (College page read, run 48279375212, plan kb/college_reads/imperial_valley_38186_pages.json; the sandbox proxy refuses the host). .../8606/8641 answers 200 and is headed MICROSOFT OFFICE AND WINDOWS (CERTIFICATE), so the filed record keeps its page. The two candidates are another program: .../8606/8619 is BUSINESS OFFICE TECHNICIAN (CERTIFICATE) and .../8580/8309 is BUSINESS OFFICE TECHNICIAN (MAJOR - A.S.). The capture's claim is a reader item: entry 8641 is not among the entries its section lists (the read prints it as hidden), so the capture never opens it, and it offers two pages that share CIS codes with the state's list. The page has also changed since the filed read: it now prints CIS 115, 112, 113, 114 and 159 for 13 units, where the filed record found the state's eight (CIS 115, 120, 121, 124, 125, 130, 131, 159); a reread would cover two of the eight, so keep-better keeps the filed record and no reread was sent. It leaves when a capture reads a filed page its section no longer lists before it calls the program page claimed.",
    "key": "hunt-programs-imperial-valley-38186-page-claimed",
    "kind": "programs_item1_page_held",
    "college": "Imperial Valley College",
@@ -7441,8 +7405,8 @@
     "candidate .../8518/8580/8309"
    ],
    "found_on": "2026-12-09",
-   "recheck_on": "2026-12-10",
-   "owner": "The CPL queue (nightly)",
+   "recheck_on": "2026-12-16",
+   "owner": "COBI (Programs)",
    "frees": {
     "n": 1,
     "what": "programs"
@@ -8180,32 +8144,6 @@
    "leaves_when": "the cause is named, or a second night passes with every firing releasing its lock"
   },
   {
-   "area": "courses",
-   "id": "hunt-courses-pr-4293-night-handoff-777-open",
-   "key": "hunt-courses-pr-4293-night-handoff-777-open",
-   "kind": "programs_unlanded_branch",
-   "college": "Statewide",
-   "source": "#4293, branch claude/relaxed-pasteur-yg1ip2 (the 12:12Z firing of 2026-12-07)",
-   "reason": "The draft PR holds a night section for handoff 777 and two not-in-index files. Handoffs 780 to 782 say it stays untouched. It is a person's call whether its two data files land or the PR closes.",
-   "examples": [
-    "kb/cer_procedures.json",
-    "kb/college_reads/desert_outline_index_not_in_read.json"
-   ],
-   "found_on": "2026-12-07",
-   "owner": "Sam",
-   "recheck_on": "2026-12-10",
-   "frees": {
-    "n": 1,
-    "what": "draft PR to land or close"
-   },
-   "actions": [
-    "No source"
-   ],
-   "pillar": "Collect",
-   "from": "Sky, the S782n night run (2026-12-08)",
-   "leaves_when": "#4293 is merged or closed"
-  },
-  {
    "area": "programs",
    "id": "hunt-programs-mission-2026-27",
    "key": "hunt-programs-mission-2026-27",
@@ -8443,34 +8381,6 @@
    ],
    "pillar": "Build",
    "from": "COBIx review of #4094, 2026-12-02; added by Sky"
-  },
-  {
-   "area": "exhibits",
-   "id": "hunt-exhibits-cer-procedure-request-38b4",
-   "key": "hunt-exhibits-cer-procedure-request-38b4",
-   "kind": "routine_request_waiting",
-   "college": "Statewide",
-   "source": "kb_curation, _CER_PROCEDURE_REQUEST::2026-11-19T17:41:13Z-38b4 (Teach a rule, Send to the routine)",
-   "reason": "One rule sent from the Exhibits tab on 2026-11-19 has no cer_procedure_built row beside it. Its words open: 'when an exhibit has a credit recommendation/articulation to a course that is not in COCI and is Cx, portfolio, or used to clear a prerequisite for admission, the recommended title should be'. The cer-procedures lane records no outcome for it, and the night runs since have put collection first. It leaves when the rule is built or answered.",
-   "examples": [
-    "_CER_PROCEDURE_REQUEST::2026-11-19T17:41:13Z-38b4"
-   ],
-   "found_on": "2026-12-04",
-   "recheck_on": "2026-12-05",
-   "owner": "The CPL queue (nightly)",
-   "frees": {
-    "n": 0,
-    "what": "not counted"
-   },
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "pillar": "Build",
-   "from": "S773n night run, 2026-12-04 (docs/session_773_handoff.md, Night run (S773n))",
-   "examples_note": "one item"
   },
   {
    "area": "signin",
