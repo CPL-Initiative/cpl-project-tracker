@@ -1,14 +1,14 @@
 {
-  "scraped_at": "2026-12-08T21:27:25.720389+00:00",
+  "scraped_at": "2026-12-09T06:20:13.704430+00:00",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "star_threshold": 0.75,
   "statewide": {
     "vets": 34565,
-    "jst": 33580,
-    "star_colleges": 81
+    "jst": 33714,
+    "star_colleges": 82
   },
-  "computed_star_colleges": 81,
+  "computed_star_colleges": 82,
   "colleges": {
     "Chaffey College": {
       "vets": 207,
@@ -27,7 +27,7 @@
     },
     "City College of San Francisco": {
       "vets": 1326,
-      "jst": 1856,
+      "jst": 1861,
       "star": true
     },
     "San Diego Mesa College": {
@@ -52,7 +52,7 @@
     },
     "Bakersfield College": {
       "vets": 431,
-      "jst": 616,
+      "jst": 620,
       "star": true
     },
     "Norco College": {
@@ -77,18 +77,18 @@
     },
     "Long Beach City College": {
       "vets": 880,
-      "jst": 887,
+      "jst": 890,
       "star": true
+    },
+    "Riverside City College": {
+      "vets": 1508,
+      "jst": 1005,
+      "star": false
     },
     "De Anza College": {
       "vets": 273,
       "jst": 1004,
       "star": true
-    },
-    "Riverside City College": {
-      "vets": 1508,
-      "jst": 933,
-      "star": false
     },
     "El Camino College": {
       "vets": 327,
@@ -127,7 +127,7 @@
     },
     "College of the Desert": {
       "vets": 264,
-      "jst": 442,
+      "jst": 430,
       "star": true
     },
     "Modesto Junior College": {
@@ -265,6 +265,11 @@
       "jst": 55,
       "star": true
     },
+    "Las Positas College": {
+      "vets": 234,
+      "jst": 148,
+      "star": false
+    },
     "College of the Sequoias": {
       "vets": 266,
       "jst": 174,
@@ -278,11 +283,6 @@
     "Lemoore College": {
       "vets": 76,
       "jst": 45,
-      "star": false
-    },
-    "Las Positas College": {
-      "vets": 234,
-      "jst": 134,
       "star": false
     },
     "Rio Hondo College": {
@@ -355,14 +355,14 @@
       "jst": 140,
       "star": true
     },
-    "Coalinga College": {
-      "vets": 26,
-      "jst": 30,
-      "star": true
-    },
     "Palo Verde College": {
       "vets": 15,
       "jst": 12,
+      "star": true
+    },
+    "Coalinga College": {
+      "vets": 26,
+      "jst": 30,
       "star": true
     },
     "Hartnell College": {
@@ -405,25 +405,25 @@
       "jst": 90,
       "star": true
     },
+    "Crafton Hills College": {
+      "vets": 637,
+      "jst": 30,
+      "star": false
+    },
     "Madera College": {
       "vets": 59,
       "jst": 52,
       "star": true
     },
-    "Crafton Hills College": {
-      "vets": 637,
-      "jst": 26,
+    "American River College": {
+      "vets": 311,
+      "jst": 60,
       "star": false
     },
     "College of Alameda": {
       "vets": 21,
       "jst": 30,
       "star": true
-    },
-    "American River College": {
-      "vets": 311,
-      "jst": 58,
-      "star": false
     },
     "Compton College": {
       "vets": 45,
@@ -432,7 +432,7 @@
     },
     "Cuesta College": {
       "vets": 208,
-      "jst": 186,
+      "jst": 178,
       "star": true
     },
     "Los Medanos College": {
@@ -445,14 +445,14 @@
       "jst": 30,
       "star": false
     },
+    "Woodland Community College": {
+      "vets": 24,
+      "jst": 18,
+      "star": true
+    },
     "Santa Monica College": {
       "vets": 631,
       "jst": 4,
-      "star": false
-    },
-    "Woodland Community College": {
-      "vets": 24,
-      "jst": 10,
       "star": false
     },
     "Mendocino College": {
@@ -510,6 +510,11 @@
       "jst": 153,
       "star": true
     },
+    "Gavilan College": {
+      "vets": 269,
+      "jst": 138,
+      "star": false
+    },
     "Ohlone College": {
       "vets": 56,
       "jst": 138,
@@ -523,11 +528,6 @@
     "Butte College": {
       "vets": 315,
       "jst": 123,
-      "star": false
-    },
-    "Gavilan College": {
-      "vets": 269,
-      "jst": 96,
       "star": false
     },
     "Santa Barbara City College": {

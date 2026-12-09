@@ -3,9 +3,9 @@
  "programs": 332,
  "with_closed_list": 326,
  "found": 330,
- "extracted": 322,
+ "extracted": 330,
  "errors": 0,
- "passed_machine_checks": 302,
+ "passed_machine_checks": 310,
  "failed": {
   "coverage": 9,
   "invented": 1,
@@ -13,10 +13,10 @@
   "repeated": 1,
   "outcomes": 0
  },
- "cost_usd_run": 0.31,
- "cost_usd_filed": 22.67,
- "cost_per_program": 0.0704,
- "extract_calls": 6,
+ "cost_usd_run": 0.49,
+ "cost_usd_filed": 23.16,
+ "cost_per_program": 0.0702,
+ "extract_calls": 8,
  "extract_failed": [],
  "not_found": [
   {
@@ -61,5 +61,5 @@
    "status": "Active"
   }
  ],
- "run": "46828853894"
+ "run": "48048832137"
 }

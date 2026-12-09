@@ -1,4 +1,4 @@
-{"schema":1,"college":"Mission College","slug":"mission","basis":"live","census_at":"2026-12-09 02:59Z","correction_rules":false,"programs":[
+{"schema":1,"college":"Mission College","slug":"mission","basis":"live","census_at":"2026-12-09 06:52Z","correction_rules":false,"programs":[
 {"cn":"38614","title":"English for Child Care","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"40961","title":"English for Child Development","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"18068","title":"Liberal Arts: English Communication","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},

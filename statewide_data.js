@@ -141173,6 +141173,10 @@ window.CPL_STATEWIDE = {
           "credit": "7.5-14 hours in Emergency Medical Technician"
         },
         {
+          "course": "FIRETEC 2",
+          "credit": "3 hours in Fire Behavior and Combustion"
+        },
+        {
           "course": "FIRETEC 4",
           "credit": "3 hours in Building Construction for Fire Protection"
         },
@@ -141210,6 +141214,13 @@ window.CPL_STATEWIDE = {
           ]
         },
         {
+          "credit": "3 hours in Fire Behavior and Combustion",
+          "cid": "",
+          "eids": [
+            "MAPICA-CFFP1-1-001"
+          ]
+        },
+        {
           "credit": "3 hours in Building Construction for Fire Protection",
           "cid": "FIRE 130 X",
           "eids": [
@@ -141228,44 +141239,45 @@ window.CPL_STATEWIDE = {
         {
           "id": "MAPICA-CFFP1-1-001",
           "title": "Cal-JAC Fire Fighter Paramedic Journeyperson Certificate",
-          "units": 36.0,
-          "lines": 9
+          "units": 39.0,
+          "lines": 10
         }
       ],
       "adopter_units": {
         "Bakersfield College": 6.0,
-        "Chaffey College": 18.0,
+        "Chaffey College": 21.0,
         "Glendale Community College": 6.0,
         "Lake Tahoe Community College": 6.0
       },
       "adopter_lines": {
         "Bakersfield College": 2,
-        "Chaffey College": 3,
+        "Chaffey College": 4,
         "Glendale Community College": 2,
         "Lake Tahoe Community College": 2
       },
       "adopter_rec_idx": {
         "Bakersfield College": [
-          3,
-          4
+          4,
+          5
         ],
         "Chaffey College": [
           0,
           1,
-          2
+          2,
+          3
         ],
         "Glendale Community College": [
-          7,
-          8
+          8,
+          9
         ],
         "Lake Tahoe Community College": [
-          5,
-          6
+          6,
+          7
         ]
       },
       "peer_units_median": 6.0,
-      "peer_units_max": 18.0,
-      "rec_units_total": 36.0
+      "peer_units_max": 21.0,
+      "rec_units_total": 39.0
     },
     {
       "exhibit_id": "MAPCBEH-EARS-1-001",
@@ -448895,11 +448907,11 @@ window.CPL_STATEWIDE = {
       },
       {
         "college": "Chaffey College",
-        "credit_recs": 566,
+        "credit_recs": 567,
         "exhibits": 470,
         "disciplines": 19,
-        "ccc_collaborative": 91,
-        "industry_certs": 144,
+        "ccc_collaborative": 92,
+        "industry_certs": 145,
         "pct": 3.2
       },
       {
@@ -449824,12 +449836,12 @@ window.CPL_STATEWIDE = {
       },
       {
         "discipline": "Public and Protective Services",
-        "credit_recs": 1647,
+        "credit_recs": 1648,
         "exhibits": 648,
         "courses": 732,
         "colleges": 58,
-        "ccc_collaborative": 546,
-        "pct": 9.2
+        "ccc_collaborative": 547,
+        "pct": 9.3
       },
       {
         "discipline": "Information Technology",
@@ -450022,7 +450034,7 @@ window.CPL_STATEWIDE = {
       },
       {
         "cpl_type": "Industry Certification",
-        "credit_recs": 6223,
+        "credit_recs": 6224,
         "exhibits": 1566,
         "colleges": 85,
         "pct": 34.9
@@ -450066,7 +450078,7 @@ window.CPL_STATEWIDE = {
       },
       {
         "mode": "Apprenticeships, internships, work-based learning, industry-based experiential learning (A)",
-        "credit_recs": 3558,
+        "credit_recs": 3559,
         "exhibits": 646,
         "colleges": 47,
         "pct": 20.0
@@ -450139,7 +450151,7 @@ window.CPL_STATEWIDE = {
       },
       {
         "category": "CCC Collaborative",
-        "credit_recs": 1520,
+        "credit_recs": 1521,
         "exhibits": 197,
         "colleges": 70,
         "disciplines": 12,
@@ -450557,8 +450569,8 @@ window.CPL_STATEWIDE = {
       }
     ]
   },
-  "generated_at": "2026-12-08T21:26:31",
-  "total_credit_recs": 17814,
+  "generated_at": "2026-12-09T06:19:20",
+  "total_credit_recs": 17815,
   "cip_sectors": {
     "01": "Agricultural/Animal/Plant/Veterinary Science and Related Fields",
     "03": "Natural Resources and Conservation",

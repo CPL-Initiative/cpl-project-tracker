@@ -57,6 +57,9 @@ DELAY_MS = 400
 FILE_CAP = 4 * 1024 * 1024
 CONFIDENCE = 80
 FLAG = "source_simple_syllabus_public"
+# course_outcomes.source_kind admits course_outline, catalog and other only (its check constraint); a syllabus
+# is "other", and source_system "simple_syllabus" names it (S785: the first load stopped with HTTP 400 on "syllabus").
+SOURCE_KIND = "other"
 RULING = "Sam, 2026-12-08: 2:06 PM PT (Cerritos), 2:22 PM PT (one representative syllabus), ~2:29 PM PT (Fresno City)"
 
 # One row per tenant: the college's program records folder and the titles that are no course.
@@ -475,7 +478,7 @@ def row_of(it: dict, page: dict | None, status, tenant: str, join: Join, college
            "title": it.get("sub_title"), "term_name": it.get("term_name"), "term_start": it.get("term_start"),
            "section": p["section"], "doc_code": it.get("code"), "syllabi_for_course": it.get("syllabi_for_course"),
            "report": "https://%s.simplesyllabus.com/api2/doc-html/%s" % (tenant, it.get("code")), "status": status,
-           "source_kind": "syllabus", "lead": None, "maps_to": None, "objectives_lead": None,
+           "source_kind": SOURCE_KIND, "lead": None, "maps_to": None, "objectives_lead": None,
            "match": "code" if rec else "none", "confidence": CONFIDENCE, "flags": [FLAG], "why_none": None,
            "note": None}
     if rec:
@@ -520,7 +523,7 @@ def summarize(rows: list[dict]) -> dict:
 def head_of(run: str, tenant: str, meta: dict, terms: int, gaps: list[str], record_count: int) -> dict:
     cfg = TENANTS[tenant]
     return {"run": run, "road": "simple_syllabus_public", "host": "https://%s.simplesyllabus.com" % tenant,
-            "system": "simple_syllabus", "source_kind": "syllabus", "slugs": cfg["slug"], "tenant": tenant,
+            "system": "simple_syllabus", "source_kind": SOURCE_KIND, "slugs": cfg["slug"], "tenant": tenant,
             "collects": ["slo", "objective"], "ruling": RULING, "confidence": CONFIDENCE, "flag": FLAG,
             "choice": "one syllabus per course: newest term start_date, then lowest section, then lowest doc code",
             "list": meta, "terms_read": terms, "active_courses": record_count, "gaps": {"count": len(gaps),
