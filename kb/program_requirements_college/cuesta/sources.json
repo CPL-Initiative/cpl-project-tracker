@@ -2346,12 +2346,39 @@
   "title": "Philosophy",
   "award": "A.A- T Degree",
   "shape": "adt",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30227",
+   "title": "PHILOSOPHY - Associate in Arts for Transfer",
+   "h1": "PHILOSOPHY - Associate in Arts for Transfer",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 4987,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30227",
+    "title": "PHILOSOPHY - Associate in Arts for Transfer",
+    "h1": "PHILOSOPHY - Associate in Arts for Transfer",
+    "awards": [
+     "adt"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 98,
+   "below_floor": "the matcher found 174 of 176 closed-list programs on their own page, 0 on another program's and 2 off their own page (the old floor: 80% of at least 10, none false)"
+  }
  },
  {
   "control_number": "32139",
@@ -3368,12 +3395,39 @@
   "title": "Agriculture Plant Science",
   "award": "A.S. T Degree",
   "shape": "adt",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30078",
+   "title": "AGRICULTURE PLANT SCIENCE - Associate in Science for Transfer",
+   "h1": "AGRICULTURE PLANT SCIENCE - Associate in Science for Transfer",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 3276,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30078",
+    "title": "AGRICULTURE PLANT SCIENCE - Associate in Science for Transfer",
+    "h1": "AGRICULTURE PLANT SCIENCE - Associate in Science for Transfer",
+    "awards": [
+     "adt"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 98,
+   "below_floor": "the matcher found 174 of 176 closed-list programs on their own page, 0 on another program's and 2 off their own page (the old floor: 80% of at least 10, none false)"
+  }
  },
  {
   "control_number": "36261",
@@ -3735,12 +3789,39 @@
   "title": "GED PREPARATION",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30148",
+   "title": "GED PREPARATION - Certificate of Competency",
+   "h1": "GED PREPARATION - Certificate of Competency",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 661,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30148",
+    "title": "GED PREPARATION - Certificate of Competency",
+    "h1": "GED PREPARATION - Certificate of Competency",
+    "awards": [
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 98,
+   "below_floor": "the matcher found 174 of 176 closed-list programs on their own page, 0 on another program's and 2 off their own page (the old floor: 80% of at least 10, none false)"
+  }
  },
  {
   "control_number": "37046",

@@ -1,4 +1,4 @@
-{"schema":1,"college":"Norco College","slug":"norco","basis":"live","census_at":"2026-12-09 08:08Z","correction_rules":true,"programs":[
+{"schema":1,"college":"Norco College","slug":"norco","basis":"live","census_at":"2026-12-09 09:48Z","correction_rules":true,"programs":[
 {"cn":"30096","title":"Construction Technology","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"30097","title":"Construction Technology","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"30100","title":"Early Childhood Intervention Assistant","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},

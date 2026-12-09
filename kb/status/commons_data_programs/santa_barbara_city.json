@@ -1,4 +1,4 @@
-{"schema":1,"college":"Santa Barbara City College","slug":"santa_barbara_city","basis":"live","census_at":"2026-12-09 08:08Z","correction_rules":false,"programs":[
+{"schema":1,"college":"Santa Barbara City College","slug":"santa_barbara_city","basis":"live","census_at":"2026-12-09 09:48Z","correction_rules":false,"programs":[
 {"cn":"35241","title":"Biology","award":"A.S. T Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"32342","title":"Elementary Teacher Education","award":"A.A- T Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"32757","title":"ESL Beginning High Certificate of Completion","award":null,"cause":"no_closed_list","lever":"program_course_file_refresh","url":null,"not_in_catalog":"D","bar":20,"flags":["coci_only_not_in_catalog"]},

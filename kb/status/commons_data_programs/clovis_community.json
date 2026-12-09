@@ -1,4 +1,4 @@
-{"schema":1,"college":"Clovis Community College","slug":"clovis_community","basis":"live","census_at":"2026-12-09 08:08Z","correction_rules":true,"programs":[
+{"schema":1,"college":"Clovis Community College","slug":"clovis_community","basis":"live","census_at":"2026-12-09 09:48Z","correction_rules":true,"programs":[
 {"cn":"33471","title":"Criminal Justice: Law Enforcement","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"33930","title":"Criminology-Corrections","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"33474","title":"English","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},

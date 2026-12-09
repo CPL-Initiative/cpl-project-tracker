@@ -2,21 +2,21 @@
  "college": "Cuesta College",
  "programs": 206,
  "with_closed_list": 198,
- "found": 183,
- "extracted": 183,
+ "found": 186,
+ "extracted": 186,
  "errors": 0,
  "passed_machine_checks": 168,
  "failed": {
-  "coverage": 0,
+  "coverage": 3,
   "invented": 0,
   "arithmetic": 15,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 0.11,
- "cost_usd_filed": 10.93,
- "cost_per_program": 0.0597,
- "extract_calls": 2,
+ "cost_usd_run": 0.16,
+ "cost_usd_filed": 11.09,
+ "cost_per_program": 0.0596,
+ "extract_calls": 3,
  "extract_failed": [],
  "not_found": [
   {
@@ -218,5 +218,5 @@
    "status": "Active"
   }
  ],
- "run": "45787691549"
+ "run": "48269383757"
 }
