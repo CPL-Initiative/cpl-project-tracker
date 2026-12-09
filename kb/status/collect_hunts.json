@@ -3,12 +3,12 @@
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
   "rows": 284,
-  "frees": 44599,
+  "frees": 44587,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 4,
-   "courses": 44599,
+   "courses": 44587,
    "credentials": 881,
    "other": 4674,
    "programs": 2197
@@ -23,12 +23,12 @@
     "frees": 1776
    },
    "outline_source": {
-    "rows": 44,
-    "frees": 34478
+    "rows": 43,
+    "frees": 33504
    },
    "outline_reread": {
-    "rows": 39,
-    "frees": 7218
+    "rows": 40,
+    "frees": 8180
    },
    "programs_source_stale": {
     "rows": 1,
@@ -806,49 +806,6 @@
    "key": "outline_source|Grossmont College"
   },
   {
-   "kind": "outline_source",
-   "college": "Monterey Peninsula College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "the census found no course outline system",
-   "found_on": "2026-12-06",
-   "frees": {
-    "n": 974,
-    "what": "courses"
-   },
-   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
-   "pillar": "Collect",
-   "examples": [
-    "ADMJ 2",
-    "ADMJ 3",
-    "ADMJ 4"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_source|Monterey Peninsula College",
-   "also": [
-    {
-     "key": "hunt-courses-mpc-held-no-current-outline",
-     "source": "Sam's MPC COR Library hand-over (#4452), parsed into mpc_cor.csv on claude/mpc-cor-handover (727b7a04); kb/_mpc_handover_convert.py on #4459 (head d48525a6); COBIx's follow-up on #4459 (comment 7559601746)",
-     "reason": "The MPC load holds two courses (HELD in kb/_mpc_handover_convert.py) because neither has a usable current outline. ENGL 2's only file is a screen print of a CurricUNET search page named WRONG, with no units, SLOs or objectives; POLS 90's only outline is from Spring 2005, with one SLO and no objectives or description. The row leaves when a current outline for each loads, or Sam resolves it.",
-     "owner": "COBI (Courses)",
-     "recheck_on": "2026-12-16"
-    },
-    {
-     "key": "hunt-courses-mpc-slos-for-current-outline",
-     "source": "Sam's MPC COR Library hand-over (#4452), parsed into mpc_cor.csv on claude/mpc-cor-handover (727b7a04); kb/_mpc_handover_convert.py on #4459 (head d48525a6); COBIx's follow-up on #4459 (comment 7559601746)",
-     "reason": "SLOs for the current outline. Under Sam's Dec 8 newest-outline rule, the newest outline loads and an older file's SLOs do not, so eight MPC courses load with no SLOs: BUSI 120A, BUSI 70, LNSK 331F, MEDA 105 and THEA 40A print SLOs only in an older, superseded outline (their newest outline's objectives load), and CSIS 178A, ENGL 18 and THEA 57 print none in any file. The row leaves when a current outline with SLOs loads for each, or Sam resolves it.",
-     "owner": "COBI (Courses)",
-     "recheck_on": "2026-12-16"
-    }
-   ]
-  },
-  {
    "kind": "outline_reread",
    "college": "San Joaquin Delta College",
    "source": "Course outlines (SLOs and objectives)",
@@ -874,6 +831,49 @@
     "No source"
    ],
    "key": "outline_reread|San Joaquin Delta College"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Monterey Peninsula College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "no SLO is on an Active-program course yet (a load receipt names it), and the census found no course outline system",
+   "found_on": "2026-12-06",
+   "frees": {
+    "n": 962,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-12-13",
+   "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
+   "examples": [
+    "ADMJ 2",
+    "ADMJ 3",
+    "ADMJ 4"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Monterey Peninsula College",
+   "also": [
+    {
+     "key": "hunt-courses-mpc-held-no-current-outline",
+     "source": "Sam's MPC COR Library hand-over (#4452), parsed into mpc_cor.csv on claude/mpc-cor-handover (727b7a04); kb/_mpc_handover_convert.py on #4459 (head d48525a6); COBIx's follow-up on #4459 (comment 7559601746)",
+     "reason": "The MPC load holds two courses (HELD in kb/_mpc_handover_convert.py) because neither has a usable current outline. ENGL 2's only file is a screen print of a CurricUNET search page named WRONG, with no units, SLOs or objectives; POLS 90's only outline is from Spring 2005, with one SLO and no objectives or description. The row leaves when a current outline for each loads, or Sam resolves it.",
+     "owner": "COBI (Courses)",
+     "recheck_on": "2026-12-16"
+    },
+    {
+     "key": "hunt-courses-mpc-slos-for-current-outline",
+     "source": "Sam's MPC COR Library hand-over (#4452), parsed into mpc_cor.csv on claude/mpc-cor-handover (727b7a04); kb/_mpc_handover_convert.py on #4459 (head d48525a6); COBIx's follow-up on #4459 (comment 7559601746)",
+     "reason": "SLOs for the current outline. Under Sam's Dec 8 newest-outline rule, the newest outline loads and an older file's SLOs do not, so eight MPC courses load with no SLOs: BUSI 120A, BUSI 70, LNSK 331F, MEDA 105 and THEA 40A print SLOs only in an older, superseded outline (their newest outline's objectives load), and CSIS 178A, ENGL 18 and THEA 57 print none in any file. The row leaves when a current outline with SLOs loads for each, or Sam resolves it.",
+     "owner": "COBI (Courses)",
+     "recheck_on": "2026-12-16"
+    }
+   ]
   },
   {
    "kind": "outline_source",
