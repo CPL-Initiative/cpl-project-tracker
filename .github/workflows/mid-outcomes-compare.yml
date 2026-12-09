@@ -71,12 +71,15 @@ jobs:
         run: |
           python3 kb/_mid_readiness.py
           python3 kb/_outline_hunt.py
+          # Ready to remint as mapped (#4414): Sam's 25% bar over the newest compare, the card's figure on the Commons.
+          # Guarded so a failure here never keeps the night's report from landing; commons-data-main.yml rebuilds it.
+          python3 kb/_mid_mapped_readiness.py || echo "::warning::kb/_mid_mapped_readiness.py failed; the compare report still lands, and commons-data-main.yml rebuilds the file after the next merge."
 
       - name: Commit the report and the two files that name it
         run: |
           # Quoted, so git's pathspec stages the removed reports too.
           git add -A -- 'kb/status/mid_outcomes_compare_*'
-          git add kb/status/mid_readiness.json kb/status/outline_hunt.json
+          git add kb/status/mid_readiness.json kb/status/outline_hunt.json kb/status/mapped_remint_readiness.json
           if git diff --cached --quiet; then echo "No change to the report."; exit 0; fi
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

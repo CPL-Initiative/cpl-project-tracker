@@ -1815,6 +1815,11 @@ jobs:
       - name: Re-mint readiness (the draft gate)
         if: matrix.shard == 1
         run: python3 tests/mid_readiness_test.py
+      # Ready to remint as mapped (#4414): Sam's 25% bar, the agreement check on every bar passer, a below-bar weak
+      # result as needs more text, the two ruled splits held until they run. Pure-stdlib python on a fixture.
+      - name: Mapped remint readiness (Sam's 25% bar)
+        if: matrix.shard == 1
+        run: python3 tests/mid_mapped_readiness_test.py
       # PR 14 (S763): the compare runs nightly and after each outcomes load, and the tree keeps its newest report only.
       - name: MID outcomes compare publish (keep the newest, the schedule)
         if: matrix.shard == 1

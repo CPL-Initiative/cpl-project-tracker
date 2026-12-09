@@ -51,7 +51,7 @@
     held: "kb/status/held_subject_codes.json", readiness: "kb/status/mid_readiness.json", history: "kb/status/commons_history.json", spend: "kb/reference/model_spend_daily.json",
     doubt: "kb/ccr_doubt.json", integ: "kb/status/cdc_integrations.json", bots: "kb/reference/cobi_area_bots.json",
     hunts: "kb/status/collect_hunts.json", goals: "kb/reference/commons_card_goals.json",
-    folds: "kb/reference/cid_pattern_folds.json" };
+    folds: "kb/reference/cid_pattern_folds.json", mapped: "kb/status/mapped_remint_readiness.json" };
   /* Collect / Curate / Connect, then the Plan (Sam, 2026-11-21, item 4: "check every card sits under the right one"):
      Credentials and Credit Recommendations are curated references, so they sit under Curate. College Data Collection
      folded into Colleges and catalogs (Sam's card goals, 2026-12-02, relayed by COBIx), so it has no card of its own.
@@ -1437,6 +1437,38 @@
     }).join(", ");
   }
   /* kb/reference/cid_pattern_folds.json, as the Priority List reads it: the emptied M-IDs and the flagged rows. */
+  /* Ready to remint as mapped (#4414; Sam's bar, Dec 8, 2026, 4:12 PM PT): kb/_mid_mapped_readiness.py writes the counts
+     after the nightly outline comparison. A missing or malformed file reads TBA. */
+  function mappedOf(R) {
+    var nums = ["ready", "trigger", "held", "needs_text", "on_the_bar", "pool"];
+    if (!R || nums.some(function (k) { return typeof R[k] !== "number"; }) || !R.held_by) return null;
+    var hb = R.held_by;
+    return { ready: R.ready, trigger: R.trigger, held: R.held, needsText: R.needs_text, onBar: R.on_the_bar, pool: R.pool,
+      weak: hb.weak_agreement || 0, over: hb.over_merge || 0, split: hb.split || 0,
+      pending: Array.isArray(R.split_pending) ? R.split_pending.filter(function (x) { return x && x.mid; }) : [] };
+  }
+  /* The check's lines (COBIx's follow-up on #4414, Dec 9, 01:33Z, section 4): the figure against the 300 trigger, the
+     trigger line, the bar in words, the held line and the cushion line. */
+  var MAPPED_BAR = "An M-ID is ready when we hold outlines (student learning outcomes or course objectives) from at least 3 districts, covering at least 25% of its courses, the outlines agree with each other, and no hold applies. Sam adopted this bar on Dec 8, 2026, 4:12 PM PT.";
+  var MAPPED_LIST = "The remint itself runs on the pinned list of M-IDs filed for it (kb/reference/mapped_mids.json), not on this count’s set.";
+  function mappedCheck(M) {
+    var R = M.mapped, act = [["The Courses List", "#coci-lookup/courses"]];
+    if (!R) return { ref: "mapped", name: "Ready to remint as mapped", fig: ["TBA"],
+      line: "The count is built after the nightly outline comparison and is not on file yet.", extra: [p([MAPPED_BAR], "cmf-check-line")], act: act };
+    var left = R.trigger - R.ready, share = Math.min(100, share100(R.ready, R.trigger));
+    var trig = left <= 0 ? "Ready to pull the trigger: the " + fmt(R.trigger) + " trigger is met." : fmt(left) + " more to reach " + fmt(R.trigger) + ".";
+    var held = fmt(R.held) + " held: " + fmt(R.weak) + " outlines disagree, " + fmt(R.over) + " over-merged, " + fmt(R.split) + " split into outline groups.";
+    var pend = R.pending.length ? " " + R.pending.map(function (x) { return x.mid; }).join(" and ") + (R.pending.length === 1 ? " is" : " are")
+      + " counted as split: " + R.pending[0].why + "." : "";
+    return { ref: "mapped", name: "Ready to remint as mapped", fig: figOf(R.ready, " of " + fmt(R.trigger) + " needed"),
+      meter: meter(share, fmt(R.ready) + " of " + fmt(R.trigger) + " needed, " + Math.round(share) + " percent"),
+      line: trig,
+      extra: [p([MAPPED_BAR], "cmf-check-line"), p([held + pend], "cmf-check-line"),
+        p([fmt(R.onBar) + " of the " + fmt(R.ready) + " sit exactly on the bar."], "cmf-check-line"),
+        p([fmt(R.needsText) + " of the " + fmt(R.pool) + " M-IDs at 5 or more colleges need more outline text."], "cmf-check-line"),
+        p([MAPPED_LIST], "cmf-check-line")],
+      act: act };
+  }
   function foldsOf(F) {
     if (!F || !Array.isArray(F.folded)) return null;
     var c = F.counts || {};
@@ -3983,6 +4015,7 @@
           ["Owner", "the Courses bot, which also takes the in-doubt cards (Sam’s card goals, December 2, 2026)."]],
         stages: {
           Curate: [
+            mappedCheck(M),
             { ref: "ready", name: "Every card scores ready", fig: figOf(Cd.ready, " of " + fmt(Cd.total)), meter: meterOf(Cd.ready, Cd.total, "cards ready"),
               line: fmt(Cd.review) + " need review and " + fmt(Cd.repair) + " need repair.",
               next: "Jev as a second stage, a same-course yes or no on the top candidates; then SLOs and objectives in the score where the outcomes are on file.",
@@ -4852,6 +4885,7 @@
     foldlookRead();   /* Sam's fold-or-keep rulings on the flagged folds; liveReads puts them and the live saves on the list */
     var goals = readJson(FILES.goals).then(null, function () { return null; });   /* each card's 100 percent means line (Sam, 2026-12-02) */
     var folds = readJson(FILES.folds).then(null, function () { return null; });   /* the C-ID/CCN pattern folds (Sam, 2026-12-02) */
+    var mapped = readJson(FILES.mapped).then(null, function () { return null; });   /* ready to remint as mapped (#4414) */
     foldretireRead();   /* Sam's retire-or-keep rulings on the emptied M-IDs; liveReads puts them and the live saves on the list */
     /* Sam's rulings not yet filed (PR C1): read before the model, so the first draw already leaves them out; the live
        read then marks each applied or waiting and the counts draw again. */
@@ -4859,7 +4893,7 @@
     var ruled = rulingsLoad(rulingsMoved).then(null, function () { return []; });
     CORR.promise = null;   /* Sam's hunt-or-ask rulings for the cor job, read before the first draw */
     ruled = Promise.all([ruled, corRulingsLoad(function () { if (NOW.M) redrawJobs(NOW.M); }).then(null, function () { return []; })]).then(function (r) { return r[0]; });
-    return Promise.all([readJson(FILES.program), readJson(FILES.data), readJson(FILES.skills), titles, heldCodes, history, spend, readiness, doubt, integ, bots, ruled, hunts, goals, folds]).then(function (r) {
+    return Promise.all([readJson(FILES.program), readJson(FILES.data), readJson(FILES.skills), titles, heldCodes, history, spend, readiness, doubt, integ, bots, ruled, hunts, goals, folds, mapped]).then(function (r) {
       var M = model(C, r[0], r[1], r[2], r[3], r[4], r[5], r[6]);
       M._heldFile = r[4] && r[4].totals ? r[4] : null;
       M.laOutlines = laOutlines(r[9]);
@@ -4885,6 +4919,7 @@
           function (e) { M.nosubjLiveError = String(e && e.message || e); redrawJobs(M); redrawCards(M, ["exhibit"]); });
       });
       M.folds = foldsOf(r[14]);
+      M.mapped = mappedOf(r[15]);
       M.foldsNotApplied = r[7] && r[7].folds_not_applied || null;   /* kb/_mid_readiness.py: folds whose course left its M-ID */
       if (r[10] && Array.isArray(r[10].bots)) BOTS = { scheme: botScheme(r[10].scheme), bots: r[10].bots };
       if (opts.job) { JOBS_OPEN.pick = opts.job; if (typeof opts.job === "number") JOBS_PICK.n = opts.job; }   /* #commons/jobs/<key> (or an older <n>): the job the Priority List selects, expanded; drawJobs resolves a key */

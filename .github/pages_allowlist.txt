@@ -551,6 +551,7 @@ publish kb/status/harvest_no_closed_list.json
 publish kb/status/held_subject_codes.json
 publish kb/status/local_subject_recommendations.json
 publish kb/status/local_subject_titles.json
+publish? kb/status/mapped_remint_readiness.json
 publish kb/status/mid_outcomes_compare_2026-11-12.json
 publish kb/status/mid_outcomes_compare_2026-11-12.md
 publish kb/status/mid_readiness.json
