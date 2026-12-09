@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 202,
  "with_closed_list": 184,
- "started": "2026-11-29T08:35:41Z",
+ "started": "2026-12-09T11:58:21Z",
  "curriqunet": {
   "catalog": 70,
   "view_prefix": "https://sdccd.curriqunet.com/catalog/iq/",
@@ -67,8 +67,7 @@
     "awards": [
      "aa"
     ],
-    "filed": false,
-    "unfiled": "rule B: a course-descriptions or general-education page"
+    "filed": true
    },
    {
     "control_number": "05367",
@@ -81,8 +80,7 @@
     "awards": [
      "aa"
     ],
-    "filed": false,
-    "unfiled": "rule B: a course-descriptions or general-education page"
+    "filed": true
    },
    {
     "control_number": "13504",
@@ -95,8 +93,7 @@
     "awards": [
      "aa"
     ],
-    "filed": false,
-    "unfiled": "rule B: a course-descriptions or general-education page"
+    "filed": true
    },
    {
     "control_number": "18271",
@@ -109,8 +106,7 @@
     "awards": [
      "aa"
     ],
-    "filed": false,
-    "unfiled": "rule B: a course-descriptions or general-education page"
+    "filed": true
    },
    {
     "control_number": "18272",
@@ -123,8 +119,7 @@
     "awards": [
      "aa"
     ],
-    "filed": false,
-    "unfiled": "rule B: a course-descriptions or general-education page"
+    "filed": true
    },
    {
     "control_number": "18273",
@@ -137,8 +132,7 @@
     "awards": [
      "aa"
     ],
-    "filed": false,
-    "unfiled": "rule B: a course-descriptions or general-education page"
+    "filed": true
    },
    {
     "control_number": "22295",
@@ -151,8 +145,7 @@
     "awards": [
      "coa"
     ],
-    "filed": false,
-    "unfiled": "rule B: a course-descriptions or general-education page"
+    "filed": true
    },
    {
     "control_number": "22322",
@@ -165,8 +158,7 @@
     "awards": [
      "coa"
     ],
-    "filed": false,
-    "unfiled": "rule B: a course-descriptions or general-education page"
+    "filed": true
    }
   ],
   "other_programs": [
@@ -342,17 +334,16 @@
    "clears": false,
    "reads": true,
    "bar": 91,
-   "filed": 0,
-   "unfiled": {
-    "rule B": 8
-   }
+   "filed": 8,
+   "unfiled": {}
   }
  },
  "loads": 1016,
- "seconds": 4828.8,
- "found": 175,
+ "seconds": 5168.6,
+ "found": 183,
  "by_method": {
-  "no_closed_list": 18,
+  "catalog_lookup": 8,
+  "no_closed_list": 10,
   "not_found": 2,
   "page_claimed": 7,
   "sitemap_page": 175
@@ -530,8 +521,89 @@
   "against": "kb/program_requirements_college/san_diego_mesa",
   "kept": 175,
   "kept_moved": 0,
-  "programs": 0,
-  "list": [],
+  "programs": 8,
+  "list": [
+   {
+    "control_number": "05335",
+    "title": "French",
+    "award": "A.A. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17617",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "05367",
+    "title": "Black Studies",
+    "award": "A.A. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17562",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "13504",
+    "title": "Japanese",
+    "award": "A.A. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17638",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "18271",
+    "title": "Liberal Arts & Sciences: Science Studies-Biological Science",
+    "award": "A.A. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17659",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "18272",
+    "title": "Liberal Arts & Sciences: Science Studies-Chemistry",
+    "award": "A.A. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17660",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "18273",
+    "title": "Liberal Arts & Sciences: Science Studies-Physics",
+    "award": "A.A. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17661",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "22295",
+    "title": "Accounting",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17544",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "22322",
+    "title": "Chemistry",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17571",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   }
+  ],
   "held_worse_window": [],
   "held_no_gain": [],
   "held_opens_on_list": [],
@@ -572,7 +644,7 @@
    "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17710"
   },
   "05313": {
-   "sha256": "3c02be223f0505c9968a809d0c4c6ea88591bcefb71de2201b8ab754fb0df907",
+   "sha256": "1f1a9438ab8ff33172c0d1f9585459a21e68e00dc5e2b5ac79eec931b65620c0",
    "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17579"
   },
   "05314": {
@@ -598,6 +670,10 @@
   "05333": {
    "sha256": "5b49c63382c9dbc18f019cea404d74f9f1e4340abf18adff5e3e98b906d9e335",
    "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17593"
+  },
+  "05335": {
+   "sha256": "200f38cbe74c2fd64675acc8d1c31a08fb8fe5da0d7cc22fbf8708156b48b36f",
+   "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17617"
   },
   "05338": {
    "sha256": "62e0f15214f95a1efbc7ef8f43ce089a50d22d7088d4d832f2a26fae53951586",
@@ -628,7 +704,7 @@
    "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17636"
   },
   "05352": {
-   "sha256": "f3a119802f9ea2bfe4fa98e9c1f0310b5154d17717db24c13fa92bec88b51557",
+   "sha256": "f7f2969dd936f38c871f76590e31cc7a713c9cc1429013881f5526803fa7c791",
    "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17573"
   },
   "05354": {
@@ -666,6 +742,10 @@
   "05366": {
    "sha256": "dc3924570418e540a45457dce05a939647b45fa293e203fadab8d3debf9f6b49",
    "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17549"
+  },
+  "05367": {
+   "sha256": "888cfd9b790e402e3ec378385604a77a138beba54f0814da6dae75862db5f213",
+   "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17562"
   },
   "05368": {
    "sha256": "c227154722dcefd4455a0c55acd30898e391d4926132c40f8b1144d132a429c1",
@@ -775,6 +855,10 @@
    "sha256": "86122d6820b485f4e84c96483b4f24f2756f45c783cbf2e875a559c25d9c6a13",
    "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17618"
   },
+  "13504": {
+   "sha256": "205e9268b87cee75b97314bdb1b81476d8c22bf515b3e41aa1895b1ec5100ed0",
+   "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17638"
+  },
   "16872": {
    "sha256": "8287dfefb33f85cb298860d1628f3c333c55c1813756d852d66d7898914f5d8b",
    "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17587"
@@ -827,6 +911,18 @@
    "sha256": "6f3999d09f96e04319e912f135074c6b05bbdee9141d2c960e3132e2aa5cdb2e",
    "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17655"
   },
+  "18271": {
+   "sha256": "1ef8977dd2a821200bd884160a76e0599b8a2bc456d6bde2c378f8813afc0b8a",
+   "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17659"
+  },
+  "18272": {
+   "sha256": "694f16b2beb91b4075b37801d1699e230486ad0f76cd5f1bf2bcde1d5b0e1030",
+   "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17660"
+  },
+  "18273": {
+   "sha256": "d2c396b2c2765d9c57c382af6023bd530e89153f78c525283393db53d53c4086",
+   "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17661"
+  },
   "18275": {
    "sha256": "4d63d40086651b74debe3c2e79209715581141c4242267555e5e784eb14742ce",
    "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17662"
@@ -840,7 +936,7 @@
    "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17663"
   },
   "18279": {
-   "sha256": "439ccfb06c0caefb5749c32ba2482e894a91bb5a947686c33a1509cb4ae5c8ec",
+   "sha256": "612f196bd0a0d1dec9a83bf31134fcf572d35b202ae3fdcfc7ba1229f744ea13",
    "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17664"
   },
   "18280": {
@@ -879,6 +975,10 @@
    "sha256": "27e35842bcbdb2ca2099f521a9335d6f459ed4a275cdf74f28af497e2c62e355",
    "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17604"
   },
+  "22295": {
+   "sha256": "fb1d9e2166fb0b8f1b35a6a0d0b33d7997c81d667d04607103ab2ab25f3c3c26",
+   "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17544"
+  },
   "22296": {
    "sha256": "23b779933e21a55f31b4d0726bfade78566d7152988e6a43250e047a1f4c61e1",
    "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17566"
@@ -892,7 +992,7 @@
    "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17672"
   },
   "22306": {
-   "sha256": "2067d598361b41fd15d041b4fc399cc25d19e9b73194773a4a1f50918acb8597",
+   "sha256": "cbd71de36efeb870e91daf3001a3507ed2af68ac1f0531c50d6d68c20e41945a",
    "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17580"
   },
   "22307": {
@@ -938,6 +1038,10 @@
   "22321": {
    "sha256": "fdcf53cb5b0d7934473933b15abc2c3cf3fb1b5a3cf30d5302404213d61396ab",
    "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17703"
+  },
+  "22322": {
+   "sha256": "16f95b7bf51f60b106974940f1e5df2a916af36a87768bb3b52354d246f6f0ed",
+   "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17571"
   },
   "23059": {
    "sha256": "8bee60a93b03687248455255c89ce107b6906eb82d8afe0b7d3350a4d5f00111",
@@ -1232,7 +1336,7 @@
    "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/22276"
   },
   "45553": {
-   "sha256": "301cf384a8a17c69c0ef7859e618db4e515c6fd1091851a16d9fd8382fc1063b",
+   "sha256": "be259bb8164cc305e6503cae749cfa16d38906ad4a7ab5273d453d7276696406",
    "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/22317"
   },
   "45835": {
@@ -1240,5 +1344,5 @@
    "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17583"
   }
  },
- "run": "46243273174"
+ "run": "48296571260"
 }
