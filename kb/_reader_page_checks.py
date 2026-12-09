@@ -14,7 +14,9 @@ choose the page by the heading:
           page that is course descriptions on its own, where the entry's other pages print every listed course: San
           Diego City's Cosmetology certificate prints its four courses and "Total Units: 24.0" in its Requirements
           tab and the four descriptions in its Courses tab (entry_less_descriptions(), S741). An entry whose
-          courses print only in a descriptions page is refused as before.
+          courses print only in a descriptions page is refused as before. A program the state lists no course
+          for has nothing to count, so its entry is typed this way only where the title-and-award lookup found
+          it (LOOKUP_FOUND) and its other pages print a units total over at least one course (S786n).
   Rule A  A page counts as the program's own only when one of its lines prints every word of the program's title,
           with its award type within three lines ("Geology, A.S."; a certificate's word on that line or the next).
           Matching course codes alone are not enough. The line must print no other program beside the title: no
@@ -68,6 +70,10 @@ OWN_PARTS = "own_parts"                   # a page's got: the entry's text page 
 #                                           entry with its own child pages (cq_page): [{"title", "text", "child"}]
 OWN_REST_SHARE = 1.0                      # the share of the listed courses an entry's pages other than a descriptions
 #                                           page must print for rule B to type the entry by them (S741)
+LOOKUP_FOUND = "catalog_lookup_found"     # set on the copy ncl_found_source() tests: the title-and-award lookup
+#                                           found this page for a program the state lists no course for (S786n)
+REST_TOTAL = re.compile(r"^\s*Total\s+Units\b", re.I | re.M)                  # a requirements page's own total
+REST_COURSE = re.compile(r"^\s*[A-Z][A-Z&]{1,7}[ \-]?C?\d{1,4}[A-Z]{0,2}\s*$", re.M)   # a course code on its own line
 
 # Words a heading need not print (COBIx's STOP list, file set 1).
 STOP = {"and", "the", "for", "with", "of", "in", "to", "a", "an", "degree", "certificate", "program", "studies"}
@@ -329,7 +335,8 @@ def page_type(text: str | None) -> str:
     return "other"
 
 
-def entry_less_descriptions(got: dict | None, courses: list[dict] | None) -> tuple[str, int] | None:
+def entry_less_descriptions(got: dict | None, courses: list[dict] | None,
+                            looked_up: bool = False) -> tuple[str, int] | None:
     """Rule B on a program entry the reader joined with its own child pages (got[OWN_PARTS], set by cq_page in
     kb/_program_requirements_college.py): (the entry's text without each child page that is course descriptions on
     its own, how many such pages), when at least one child page is and the rest prints every listed course
@@ -349,15 +356,32 @@ def entry_less_descriptions(got: dict | None, courses: list[dict] | None) -> tup
     Preparatory Program 38732, a Certificate of Achievement of 16 units or more, from the catalog's one entry of its
     title, a 6-unit Certificate of Performance printing 3 of its 5 listed courses: another award's page, which rule
     A reads as its own by the word "Certificate". An entry that prints only part of the state's list is no proof
-    the entry is the program's, so it stays refused, as it was before the change."""
+    the entry is the program's, so it stays refused, as it was before the change.
+
+    NO LISTED COURSE (S786n, the 11:12Z firing of 2026-12-09). The state lists no course for 18 San Diego Mesa
+    programs, so the rule above had nothing to count and typed each entry whole. The title-and-award lookup of free
+    capture 48069080642 found 8 of them, each on an entry headed by the program's title with its award, and all 8
+    stayed unfiled under rule B. College-page-read 48289776105 read three (22295 Accounting, Certificate of
+    Achievement, entry 17544; 05335 French, A.A., 17617; 22322 Chemistry, Certificate of Achievement, 17571): each
+    is typed other on its own page, its Requirements tab ("COURSES REQUIRED FOR THE MAJOR", "Total Units: 23.0") and
+    its Summary tab, and descriptions on its Courses tab alone. So where the caller says the lookup found the page
+    (looked_up: one program page alone names the whole title with a matching award, the proof the listed courses
+    give elsewhere), the entry is typed by its other pages when they print a units total and at least one course
+    code on its own line. Without the lookup's word, or where the courses print only in the descriptions tab, the
+    entry is typed whole, as before."""
     parts = [p for p in (got or {}).get(OWN_PARTS) or [] if isinstance(p, dict)]
     rest = [p.get("text") or "" for p in parts
             if not (p.get("child") and page_type(p.get("text")) == "descriptions")]
     left_out = len(parts) - len(rest)
-    if not left_out or not courses:
+    if not left_out or not (courses or looked_up):
         return None
     text = "\n".join(t for t in rest if t)
-    if page_type(text) == "descriptions" or P.coverage(P.find_codes(text, courses), courses) < OWN_REST_SHARE:
+    if page_type(text) == "descriptions":
+        return None
+    if courses:
+        if P.coverage(P.find_codes(text, courses), courses) < OWN_REST_SHARE:
+            return None
+    elif not (REST_TOTAL.search(text) and REST_COURSE.search(text)):
         return None
     return text, left_out
 
@@ -368,7 +392,7 @@ def descriptions_tabs(pg: dict, program: dict) -> int:
     got = pg.get("got") or {}
     if page_type(got.get("body") or pg.get("body") or "") != "descriptions":
         return 0
-    rest = entry_less_descriptions(got, program.get("closed_list") or [])
+    rest = entry_less_descriptions(got, program.get("closed_list") or [], bool(program.get(LOOKUP_FOUND)))
     return rest[1] if rest else 0
 
 
@@ -651,7 +675,7 @@ def site_page(pg: dict, program: dict, text: str, found: dict, field: str) -> tu
     if kind == "descriptions":
         # The descriptions are the entry's own child page and its other pages print every listed course (S741): typed by
         # those pages, a general-education entry still refused below; the text read stays the whole entry's.
-        rest = entry_less_descriptions(got, courses)
+        rest = entry_less_descriptions(got, courses, bool(program.get(LOOKUP_FOUND)))
         if rest is not None:
             kind = page_type(rest[0])
     # A site_pages pin whose page's own heading prints the program's title with its award (PIN_HEADING, set by
