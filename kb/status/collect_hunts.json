@@ -2,16 +2,16 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 331,
-  "frees": 45333,
+  "rows": 338,
+  "frees": 45486,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 4,
-   "courses": 45333,
+   "courses": 45486,
    "credentials": 1061,
-   "other": 4454,
-   "programs": 2155
+   "other": 4605,
+   "programs": 2211
   },
   "kinds": {
    "cr_map_cr_id": {
@@ -74,6 +74,14 @@
     "rows": 1,
     "frees": 189
    },
+   "reader_build_item": {
+    "rows": 1,
+    "frees": 151
+   },
+   "rechecks_not_run": {
+    "rows": 1,
+    "frees": 151
+   },
    "programs_item1_pin_untried": {
     "rows": 2,
     "frees": 175
@@ -126,6 +134,10 @@
     "rows": 1,
     "frees": 30
    },
+   "load_owed": {
+    "rows": 2,
+    "frees": 38
+   },
    "subject_not_read": {
     "rows": 7,
     "frees": 52
@@ -161,6 +173,10 @@
    "programs_named_holds": {
     "rows": 1,
     "frees": 17
+   },
+   "unlanded_branch": {
+    "rows": 1,
+    "frees": 14
    },
    "programs_item1_pin_no_text": {
     "rows": 3,
@@ -218,6 +234,10 @@
     "rows": 1,
     "frees": 4
    },
+   "page_check_refuses_filed_source": {
+    "rows": 1,
+    "frees": 4
+   },
    "programs_item1_empty_blocks": {
     "rows": 1,
     "frees": 4
@@ -235,6 +255,10 @@
     "frees": 2
    },
    "programs_item1_other_program_page": {
+    "rows": 1,
+    "frees": 2
+   },
+   "unlanded_read": {
     "rows": 1,
     "frees": 2
    },
@@ -2331,6 +2355,64 @@
    "key": "outline_reread|San Diego Mesa College"
   },
   {
+   "area": "courses",
+   "id": "hunt-courses-reread-repeats-loaded-read",
+   "key": "hunt-courses-reread-repeats-loaded-read",
+   "kind": "reader_build_item",
+   "college": "Statewide",
+   "source": "python3 scripts/next_slo_colleges.py --next on 2026-12-09 (Diablo Valley College, catalog=diablo_valley, parts=3; SLOs on 880 of 987 Active-program courses); #4365 for the worked case",
+   "reason": "The outline queue offers a loaded college a full reread whenever Active-program courses lack SLOs. At City College of San Francisco that reread asked for the same pages as the loaded read and filed about 71,700 duplicate lines for two new courses. The 06:12Z firing of Dec 9 did not start Diablo Valley's reread for that reason. It leaves when a reread asks only for the Active-program courses with no SLOs on file (from the state's course list), tested on City College of San Francisco's 44 never-asked-for courses, and the queue then offers Diablo Valley again.",
+   "examples": [
+    "Diablo Valley College: 107 Active-program courses without SLOs, reread not started",
+    "City College of San Francisco: 44 courses in the index the read never asked for (ACCT 57, AMS 5, AMSL 2A)",
+    "City College of San Francisco read 48058005429: 1,422 pages for 2 new courses"
+   ],
+   "found_on": "2026-12-09",
+   "recheck_on": "2026-12-11",
+   "owner": "COBI (Courses)",
+   "frees": {
+    "n": 151,
+    "what": "courses"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S785n night run, the 06:12Z firing of 2026-12-09"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-collect-rechecks-due-dec-9-not-run",
+   "key": "hunt-collect-rechecks-due-dec-9-not-run",
+   "kind": "rechecks_not_run",
+   "college": "Statewide",
+   "source": "kb/reference/area_hunt_seeds.json at the 06:12Z firing of 2026-12-09",
+   "reason": "151 hunt rows carried a recheck date of Dec 9 or earlier at the start of the 06:12Z firing (exhibits 80, programs 34, courses 17, credentials 8, skyview 4, subjects 3, common CRs 2, library 2, sign-in 1). The firing rechecked none of them: outcome not recorded. Library briefs, Exhibits-tab rules, re-analysis and credential requests (steps 6 to 10) were not read either. It leaves when a firing rechecks each due row and moves its date or retires it.",
+   "examples": [
+    "hunt-courses-elumen-guest-calbright",
+    "hunt-programs-f (6 City College of San Francisco programs held since Nov 23)",
+    "hunt-programs-unlanded-item1-paid-read"
+   ],
+   "found_on": "2026-12-09",
+   "recheck_on": "2026-12-09",
+   "owner": "The CPL queue (nightly)",
+   "frees": {
+    "n": 151,
+    "what": "hunt rows"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S785n night run, the 06:12Z firing of 2026-12-09"
+  },
+  {
    "area": "programs",
    "id": "hunt-programs-i1read-pins-not-tried-s773n",
    "key": "hunt-programs-i1read-pins-not-tried-s773n",
@@ -3520,6 +3602,34 @@
    ]
   },
   {
+   "area": "programs",
+   "id": "hunt-programs-mt-san-jacinto-30-rereads-owed",
+   "key": "hunt-programs-mt-san-jacinto-30-rereads-owed",
+   "kind": "load_owed",
+   "college": "Mt. San Jacinto College",
+   "source": "#4427 (head e041ef08), paid read 48077888187 of Dec 8 ($3.53)",
+   "reason": "#4427 files 30 rereads keep-better kept at Mt. San Jacinto (29 cover more of the program, 44742 now passes); 44847 ran past the model's output limit and keeps its filed record. None is live. After the merge: python3 -I scripts/reread_live_compare_sql.py origin/main mt_san_jacinto <out.sql> for the live compare (the worker could not read live), then step=reread, college=Mt. San Jacinto College, force=48077888187, 30 rows. It leaves when the reread's receipt records the live SELECT.",
+   "examples": [
+    "44742 (passes after the reread)",
+    "44847 (output limit, filed record kept)"
+   ],
+   "found_on": "2026-12-09",
+   "recheck_on": "2026-12-09",
+   "owner": "The CPL queue (nightly)",
+   "frees": {
+    "n": 30,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S785n night run, the 06:12Z firing of 2026-12-09"
+  },
+  {
    "area": "subjects",
    "pillar": "Collect",
    "kind": "subject_not_read",
@@ -4361,6 +4471,34 @@
    "note": "credentials: NCCER Certification (unspecified); NCCER Commercial Carpenter Journey Level; NCCER Commercial Electrician Level 1; NCCER Commercial Electrician Level 2; NCCER Commercial Electrician Level 3; NCCER Commercial Electrician Level 4 and Journey Level; NCCER Construction Foreman Management; NCCER Construction Superintendent Management; NCCER CORE Curriculum - Introduction to Basic Construction Skills; NCCER Industrial Carpenter Journey Level; NCCER Industrial Electrician Level 1; NCCER Industrial Electrician Level 2; NCCER Industrial Electrician Level 3; NCCER Industrial Electrician Level 4 and Journey Level"
   },
   {
+   "area": "programs",
+   "id": "hunt-programs-s785n-finder-lane-open-at-close",
+   "key": "hunt-programs-s785n-finder-lane-open-at-close",
+   "kind": "unlanded_branch",
+   "college": "Statewide",
+   "source": "#4424 (Los Medanos, head 124df453) and #4425 (Imperial Valley, head 2e6a302e), opened by the 06:12Z firing's page-finder worker",
+   "reason": "The page-finder worker (colleges a to l) had not reported when the 06:12Z firing closed at the queue lock's 90 minutes. Its two PRs are open: Los Medanos (a free capture tried seven page pins, one bound) and Imperial Valley (a free capture ran the title-and-award lookup on seven unlisted programs). Neither is reviewed by the conductor, and any paid read or load the worker asks for is not started. It leaves when the next firing reads both threads and each PR is merged, ported or closed with a pointer.",
+   "examples": [
+    "#4424 Los Medanos",
+    "#4425 Imperial Valley"
+   ],
+   "found_on": "2026-12-09",
+   "recheck_on": "2026-12-09",
+   "owner": "The CPL queue (nightly)",
+   "frees": {
+    "n": 14,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S785n night run, the 06:12Z firing of 2026-12-09"
+  },
+  {
    "kind": "outline_reread",
    "college": "Evergreen Valley College",
    "source": "Course outlines (SLOs and objectives)",
@@ -5040,6 +5178,35 @@
   },
   {
    "area": "programs",
+   "id": "hunt-programs-fullerton-eight-load-owed",
+   "key": "hunt-programs-fullerton-eight-load-owed",
+   "kind": "load_owed",
+   "college": "Fullerton College",
+   "source": "#4363, merged 2026-12-09T06:43Z (its section After the merge)",
+   "reason": "#4363 merged Fullerton's eight new program records and its load has not run, so none of the eight is live. The load is step=load, college=Fullerton College, only=41372,42402,44110,46098,46115,46119,46122,46124, add-only, 8 max, from a branch cut from main, then the live count (321 to 329 at Fullerton) and the receipt. The 06:12Z firing closed at the queue lock's 90 minutes without writing the apply. It leaves when the load's receipt records the live SELECT.",
+   "examples": [
+    "44110 Drone and Autonomous Systems",
+    "46122 Drone and Precision Agriculture Technician",
+    "46124 Solar Panel Inspection Technician"
+   ],
+   "found_on": "2026-12-09",
+   "recheck_on": "2026-12-09",
+   "owner": "The CPL queue (nightly)",
+   "frees": {
+    "n": 8,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S785n night run, the 06:12Z firing of 2026-12-09"
+  },
+  {
+   "area": "programs",
    "id": "hunt-programs-item1-fullerton",
    "key": "programs_item1_page_not_found|fullerton",
    "kind": "programs_item1_page_not_found",
@@ -5294,7 +5461,7 @@
     "F SC 125 (FIRE M1436)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": "2026-12-16",
+   "recheck_on": "2026-12-12",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -5303,7 +5470,16 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_by_hand|City College of San Francisco"
+   "key": "outline_by_hand|City College of San Francisco",
+   "also": [
+    {
+     "key": "hunt-courses-ccsf-248-no-slo-split",
+     "source": "Live read 2026-12-09T06:20Z (coci_program_courses on Active programs against course_outcomes, kind slo: 1,563 courses, 1,315 with SLOs, 248 without), set against kb/course_outline_index/index_44696736058.json (built Nov 20) and read 45128775065 (Nov 23); COBIx on #4365",
+     "reason": "City College of San Francisco's 248 Active-program courses with no SLOs, split by cause. 154 are not in the Nov 20 outline index under that code at all (AIRC 103, AIRC 104, AIRC 105, AIRC 106). 49 are on the index's own missing list: wanted, with no outline found (BCST 163, BSEN 74, BTEC 21A, BTEC 21B). 44 are in the index and were never asked for, because the read takes its wanted list from the loaded program records and the state's course list names more (ACCT 57, AMS 5, AMSL 2A, ART 140D). 1 was read and prints an empty SLO section (ENGL 1B). A reread on the same index repeats the Nov 23 read (#4365: four slices, two new courses), so none of the four groups leaves by a reread. It leaves when the index is rebuilt and the read's wanted list takes the state's Active-program courses, or each group has a recorded reason.",
+     "owner": "COBI (Courses)",
+     "recheck_on": "2026-12-12"
+    }
+   ]
   },
   {
    "area": "programs",
@@ -5929,6 +6105,35 @@
    "rank": 24,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
    "note": "credentials: CNC Operation; Introduction to CNC Programming; Introduction to Mechanical Principles; Print Reading and Shop Practice"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-noce-four-records-lose-page",
+   "key": "hunt-programs-noce-four-records-lose-page",
+   "kind": "page_check_refuses_filed_source",
+   "college": "North Orange Continuing Education",
+   "source": "Free capture 48245729365 (2026-12-09, preview only, 135 of 138 pages answered) on claude/s785n-reread-north_orange_continuing_education",
+   "reason": "Four filed North Orange Continuing Education records no longer get a page in the Dec 9 capture: the page checks refuse the department pages the records were read from. The capture lists 0 programs to reread and 78 kept. The three pages that did not answer are not named in the preview. It leaves when the page check takes a department page a filed record already stands on, tested on these, or each has a recorded reason.",
+   "examples": [
+    "38320 (/business/)",
+    "39625 (/basic-skills/ged-test-preparation/ covers 8 of 8, lost to another program)",
+    "39325"
+   ],
+   "found_on": "2026-12-09",
+   "recheck_on": "2026-12-16",
+   "owner": "COBI (Programs)",
+   "frees": {
+    "n": 4,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S785n night run, the 06:12Z firing of 2026-12-09"
   },
   {
    "area": "programs",
@@ -6632,6 +6837,34 @@
     "No source"
    ],
    "key": "outline_by_hand|Chabot College"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-ccsf-two-new-outlines-unlanded",
+   "key": "hunt-courses-ccsf-two-new-outlines-unlanded",
+   "kind": "unlanded_read",
+   "college": "City College of San Francisco",
+   "source": "Read 48058005429 on the closed branch claude/slo-city_of_san_francisco (head 1bfffe2f); COBIx on #4365",
+   "reason": "Read 48058005429 repeated the Nov 23 read and found two new courses, BIO 32L and SC 11L, and about six changed rows. #4365 is closed with its four duplicate slices unlanded, so these rows are not live. They leave when a small read or load with a declared maximum lands only the new and changed rows, never the four slices.",
+   "examples": [
+    "BIO 32L (part 1 of read 48058005429)",
+    "SC 11L (part 3 of read 48058005429)"
+   ],
+   "found_on": "2026-12-08",
+   "recheck_on": "2026-12-12",
+   "owner": "COBI (Courses)",
+   "frees": {
+    "n": 2,
+    "what": "courses"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S785n night run, the 06:12Z firing of 2026-12-09"
   },
   {
    "area": "programs",
