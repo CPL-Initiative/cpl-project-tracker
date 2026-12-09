@@ -1,0 +1,19 @@
+{
+ "_readme": "S786n night run, 2026-12-09 (the 11:12Z firing). Hunt row hunt-programs-madera-catalog-edition-unconfirmed: Madera Community College's capture address names the 2025-2026 catalog cover (https://madera.curriqunet.com/catalog/iq/2025-2026-MCC-Catalog-Cover) while the capture reports catalog year 2026-2027. This read asks which edition the address serves and whether the site links a 2026-2027 catalog. Two pages, no model call, nothing written. The session container cannot reach the host (proxy 403), and rereads take the current catalog year only.",
+ "college": "Madera Community College",
+ "questions": {
+  "edition": "Which catalog year does the page print in its heading or cover, and does it link another year's catalog?"
+ },
+ "keywords": [
+  "20\\d\\d\\s?[-–]\\s?(?:20)?\\d\\d[^\\n]{0,60}",
+  "[Cc]atalog[^\\n]{0,60}",
+  "[Aa]rchive[^\\n]{0,40}"
+ ],
+ "pages": [
+  {"url": "https://madera.curriqunet.com/catalog/iq/2025-2026-MCC-Catalog-Cover", "answers": ["edition"], "why": "the address the capture reads"},
+  {"url": "https://madera.curriqunet.com/", "answers": ["edition"], "why": "the site's front page, for the list of catalogs it offers"}
+ ],
+ "outside_hosts": {
+  "curriqunet.com": "Madera Community College (madera.curriqunet.com): the college's own catalog, served on its catalog vendor's domain"
+ }
+}
