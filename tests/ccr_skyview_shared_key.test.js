@@ -88,16 +88,24 @@ const CN = (n) => "CCC" + String(n).padStart(9, "0");
   let after = 0;
   Object.keys(raw).forEach((cn) => { if (!cm(CN(cn)).ok) after++; });
   console.log(`  refused control numbers: ${before} before the fold, ${after} after`);
-  check("(5) ⭐ refused control numbers drop from 1,761 to 439", before === 1761 && after === 439, `${before} -> ${after}`);
+  // 1,761 -> 439 before the build dropped the 110 pinned Citrus rows (drop_false_college_rows,
+  // excel_to_dashboard.py); 1,652 -> 330 on a payload built with that drop (S786, #4454).
+  check("(5) ⭐ refused control numbers drop from 1,761 to 439 (1,652 to 330 once the build drops the pinned Citrus rows)",
+    (before === 1761 && after === 439) || (before === 1652 && after === 330), `${before} -> ${after}`);
 
   // One code at two genuinely different colleges still refuses, in words that say so.
   const same = Object.keys(raw).find((cn) => {
     const codes = new Set([...raw[cn]].map((s) => s.split("\u0001")[0]));
     return codes.size === 1 && !cm(CN(cn)).ok;
   });
+  // The pinned Citrus rows were the only such keys; a payload the build cleaned has none left.
+  if (same === undefined) {
+    console.log("  (6) skipped: no key names one code under two college labels in this payload");
+  } else {
   w.__ccrApplyMove(CN(same), "KINE M1417");
   const h2 = d.querySelector("#u-hint").textContent;
   check("(6) a key naming one code under two college labels says so, never \"also  ()\"",
     /names this course twice under two college labels/.test(h2) && !/also\s+\(\)/.test(h2) && !/also\s+\./.test(h2), h2);
+  }
   done();
 })().catch((e) => { console.error(e); process.exit(1); });
