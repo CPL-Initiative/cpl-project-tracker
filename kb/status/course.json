@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 786,
-  "moniker": "SkyFalcon",
+  "session": 787,
+  "moniker": "SkyOsprey",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_787_handoff.md",
+  "handoff": "docs/session_788_handoff.md",
   "calls": [
     {
       "title": "Confirm Kinesiology's 627 where the descriptions and TOP both agree?",
@@ -103,13 +103,17 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-09T17:03:35Z",
+  "written_at": "2026-12-09T22:11:53Z",
   "project": "course",
   "next_step": {
-    "title": "Land the Delta and Monterey Peninsula outline loads",
-    "text": "Delta loads first (1,469 courses, 3,775 SLOs), then Monterey Peninsula (2,989 SLOs, 7,928 objectives), each with a receipt and a live read; the mapped re-mint stands until Sam answers two placement questions."
+    "title": "Read Cuyamaca, Sierra and San Mateo outlines",
+    "text": "Sample five courses per college with the readers from pull request 4449, then load each with a receipt and a live count."
   },
   "changes": [
+    {
+      "at": "2026-12-09T22:12:00Z",
+      "text": "San Joaquin Delta's 1,469 courses with SLOs (4458) and Monterey Peninsula's 2,459 SLO and objective rows (4459) are loaded, each live count on its receipt; Monterey Peninsula's held and older-outline courses are hunt rows rechecked Dec 16 (4461, 4465)."
+    },
     {
       "at": "2026-12-09T17:03:00Z",
       "text": "The mapped re-mint is applied (4445): 564 mapped M-IDs are pinned, DENT M1105 and COMP M1038 split, and Pierce's two articulations moved; the SkyView payloads were rebuilt after it (4454)."

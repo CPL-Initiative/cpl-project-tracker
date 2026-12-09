@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-09T17:03:35Z",
-  "session": 786,
-  "moniker": "SkyFalcon",
+  "written_at": "2026-12-09T22:11:32Z",
+  "session": 787,
+  "moniker": "SkyOsprey",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_787_handoff.md",
+  "handoff": "docs/session_788_handoff.md",
   "next_step": {
-    "title": "Merge the cleared PRs, then load Delta and Monterey Peninsula outlines",
-    "text": "Merge 4450 and 4451 (then the Sierra deploy on Sam's go), then land the Delta outline load before Monterey Peninsula's; the weekly collection targets for Jan 15 are on issue 4453."
+    "title": "Read Cuyamaca, Sierra and San Mateo outlines with the new readers",
+    "text": "Sample five courses per college first with the readers from pull request 4449, then load; San Diego Mesa's free capture and a paid read follow, and the weekly collection targets for Jan 15 on issue 4453 drive the night runs."
   },
   "round": {
     "_what": "The Programs job's current round of Sam's rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -348,6 +348,10 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-09T22:12:00Z",
+      "text": "Sam's session 787 loaded two colleges' course outlines and recorded each live count on its receipt: San Joaquin Delta, 1,469 courses with SLOs (pull request 4458), and Monterey Peninsula, 2,459 rows, 1,226 SLO and 1,233 objective (pull request 4459). Two Monterey Peninsula courses stay held and eight wait for SLOs on their current outline, rechecked Dec 16. Today's headline: 15,789 of 20,282 active programs have a complete record, at 118 colleges."
+    },
     {
       "at": "2026-12-09T17:03:00Z",
       "text": "Sam's session 786 posted a plan for his collect-by-January-15 target on issue 4453: at the rates seen, no type closes by then, so it proposes weekly targets of 300 programs, 8,000 courses with SLOs or objectives, and 900 PLOs. Delta's and Monterey Peninsula's outline loads are on their branches, Delta first. Today's headline: 15,789 of 20,282 active programs have a complete record, at 118 colleges."
@@ -1541,7 +1545,7 @@
       ],
       "outcomes": {
         "slo": [
-          45008,
+          46810,
           88736
         ],
         "plo": [
