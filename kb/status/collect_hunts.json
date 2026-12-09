@@ -2,7 +2,7 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 284,
+  "rows": 290,
   "frees": 44587,
   "frees_by_unit": {
    "CR rows": 31055,
@@ -10,7 +10,7 @@
    "colleges": 4,
    "courses": 44587,
    "credentials": 881,
-   "other": 4674,
+   "other": 4678,
    "programs": 2197
   },
   "kinds": {
@@ -274,9 +274,17 @@
     "rows": 1,
     "frees": 2
    },
+   "sierra_chat_retention": {
+    "rows": 1,
+    "frees": 2
+   },
    "subject_noncredit_decision": {
     "rows": 1,
     "frees": 1
+   },
+   "sierra_smoke_fail": {
+    "rows": 2,
+    "frees": 2
    },
    "coci_cn_district_check": {
     "rows": 1,
@@ -311,6 +319,18 @@
     "frees": 0
    },
    "programs_collection_lane": {
+    "rows": 1,
+    "frees": 0
+   },
+   "sierra_chat_scrub": {
+    "rows": 1,
+    "frees": 0
+   },
+   "sierra_ip_header": {
+    "rows": 1,
+    "frees": 0
+   },
+   "sierra_secret_missing": {
     "rows": 1,
     "frees": 0
    },
@@ -7110,6 +7130,34 @@
    "leaves_when": "the account names a load only when the run filed a new program"
   },
   {
+   "area": "sierra",
+   "id": "hunt-sierra-chat-retention-apply",
+   "key": "hunt-sierra-chat-retention-apply",
+   "kind": "sierra_chat_retention",
+   "college": "Statewide",
+   "source": "kb/migrations/2026-12-09_sierra_chat_retention.sql (not yet named in kb/migrations/.apply)",
+   "reason": "The 90-day retention schedule (Sam, 2026-12-09, 5:31 AM PT) is a committed file that no apply has run: it schedules two pg_cron jobs, the nightly delete of chat_interactions rows older than 90 days and the sweep of chat_quota rows older than 7 days. Its header names the preconditions: a live read confirming pg_cron is enabled and that the migration role may create the runner's backup table in the cron schema. Then a PR names it in .apply.",
+   "examples": [
+    "cron job sierra-chat-retention (17 3 * * *)",
+    "cron job sierra-chat-quota-sweep (27 3 * * *)"
+   ],
+   "found_on": "2026-12-09",
+   "owner": "COBI",
+   "recheck_on": "2026-12-10",
+   "frees": {
+    "n": 2,
+    "what": "cron jobs the file schedules"
+   },
+   "actions": [
+    "Read pg_cron live",
+    "Name the file in .apply",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "COBIx on #4451 (comment 7557996066, follow-ups due 2026-12-10); added by Sky (S787)",
+   "leaves_when": "a live read of cron.job shows both jobs, recorded on the receipt"
+  },
+  {
    "area": "programs",
    "id": "hunt-programs-item1-west-valley",
    "key": "programs_item1_page_not_found|west_valley",
@@ -7267,6 +7315,34 @@
    "pillar": "Build",
    "from": "Sky, the S782n night run (2026-12-08)",
    "leaves_when": "the page carries the public header, or the record stays team-only by a recorded decision",
+   "examples_note": "one item"
+  },
+  {
+   "area": "sierra",
+   "id": "hunt-sierra-smoke-7t-roep-display",
+   "key": "hunt-sierra-smoke-7t-roep-display",
+   "kind": "sierra_smoke_fail",
+   "college": "Cerritos College",
+   "source": "chatbox/smoke_test.sh mode 7t; kb/_build_roep_display.py",
+   "reason": "Smoke 7t failed after the 18:10Z deploy: the anon key reads Cerritos College control number 42158 (Field Ironworkers A.S.) with display.figure.up_to 38.0, where the test expects 31.5. The ROEP display build the page carries was not applied to the live table. python3 kb/_build_roep_display.py --verify-sql gives the read that shows which build is live.",
+   "examples": [
+    "Cerritos 42158 up_to 38.0, expected 31.5"
+   ],
+   "found_on": "2026-12-09",
+   "owner": "COBI",
+   "recheck_on": "2026-12-10",
+   "frees": {
+    "n": 1,
+    "what": "smoke checks (7t)"
+   },
+   "actions": [
+    "Run the display build's verify SQL",
+    "Apply the build",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "chatbox/smoke_test.sh after the cpl-chat deploy of 2026-12-09 18:10Z (run 48368410611); added by Sky (S787)",
+   "leaves_when": "smoke 7t passes on a fresh run",
    "examples_note": "one item"
   },
   {
@@ -8131,6 +8207,33 @@
    "leaves_when": "the cause is named, or a second night passes with every firing releasing its lock"
   },
   {
+   "area": "sierra",
+   "id": "hunt-sierra-smoke-7v-coci-word",
+   "key": "hunt-sierra-smoke-7v-coci-word",
+   "kind": "sierra_smoke_fail",
+   "college": "Statewide",
+   "source": "chatbox/smoke_test.sh mode 7v; cpl-chat's rule on the source's name",
+   "reason": "Smoke 7v failed after the 18:10Z deploy: a follow-up answer named the source 'COCI', an internal Chancellor's Office system name. Sam, 2026-09-18: say 'the catalog data'. The rule is in cpl-chat's prompt, so the follow-up turn either loses it or a source section carries the word into the answer.",
+   "examples": [
+    "a 7v follow-up answer that says COCI"
+   ],
+   "found_on": "2026-12-09",
+   "owner": "COBI",
+   "recheck_on": "2026-12-10",
+   "frees": {
+    "n": 1,
+    "what": "smoke checks (7v)"
+   },
+   "actions": [
+    "Find where the word enters the follow-up",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "chatbox/smoke_test.sh after the cpl-chat deploy of 2026-12-09 18:10Z (run 48368410611); added by Sky (S787)",
+   "leaves_when": "smoke 7v passes on a fresh run",
+   "examples_note": "one item"
+  },
+  {
    "area": "courses",
    "id": "hunt-courses-citrus-slos-wait-courseleaf-api",
    "key": "hunt-courses-citrus-slos-wait-courseleaf-api",
@@ -8394,6 +8497,89 @@
    ],
    "pillar": "Build",
    "from": "COBIx review of #4094, 2026-12-02; added by Sky"
+  },
+  {
+   "area": "sierra",
+   "id": "hunt-sierra-chat-log-scrub-existing",
+   "key": "hunt-sierra-chat-log-scrub-existing",
+   "kind": "sierra_chat_scrub",
+   "college": "Statewide",
+   "source": "#4451 (Sierra hardening, merged 2026-12-09); Sam's ruling of 2026-12-09, 5:39 AM PT, as relayed on #4451",
+   "reason": "The redaction triggers #4451 added scrub personal details from new chat_interactions and sierra_feedback rows only. The rows written before the triggers still hold unscrubbed text, and per Sam's 5:39 AM ruling the scrub of those rows comes with the delete of the backup copy, so no unscrubbed copy outlives the scrub. The row leaves when a reviewed migration runs both and a live read shows no unscrubbed row and no backup table.",
+   "examples": [
+    "chat_interactions rows written before #4451's trigger",
+    "sierra_feedback rows written before #4451's trigger",
+    "the backup copy the scrub would otherwise leave"
+   ],
+   "found_on": "2026-12-09",
+   "owner": "COBI",
+   "recheck_on": "2026-12-10",
+   "frees": {
+    "n": 0,
+    "what": "chat rows (not counted; a live count goes on the migration's receipt)"
+   },
+   "actions": [
+    "Write the scrub migration",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "COBIx on #4451 (comment 7557996066, follow-ups due 2026-12-10); added by Sky (S787)",
+   "leaves_when": "a live read after the scrub's apply shows no unscrubbed row and no backup table"
+  },
+  {
+   "area": "sierra",
+   "id": "hunt-sierra-x-forwarded-for-check",
+   "key": "hunt-sierra-x-forwarded-for-check",
+   "kind": "sierra_ip_header",
+   "college": "Statewide",
+   "source": "cpl-chat handler, the ip from x-forwarded-for's first entry (chatbox/supabase/functions/cpl-chat/index.ts)",
+   "reason": "Both the per-minute limiter and the daily per-IP quota key on the first x-forwarded-for entry. Whether the Supabase edge gateway sets that entry itself or passes on what the visitor sent decides whether the per-IP limits hold. The check reads which entry the gateway appends and keys on that one.",
+   "examples": [
+    "req.headers.get(\"x-forwarded-for\")?.split(\",\")[0]",
+    "the per-minute limiter and takeDailyQuota share the key"
+   ],
+   "found_on": "2026-12-09",
+   "owner": "COBI",
+   "recheck_on": "2026-12-10",
+   "frees": {
+    "n": 0,
+    "what": "per-IP limits (not counted)"
+   },
+   "actions": [
+    "Read the gateway's header",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "COBIx on #4451 (comment 7557996066, follow-ups due 2026-12-10); added by Sky (S787)",
+   "leaves_when": "a test pins the entry the gateway sets, and both limits key on it"
+  },
+  {
+   "area": "sierra",
+   "id": "hunt-sierra-quota-salt-secret",
+   "key": "hunt-sierra-quota-salt-secret",
+   "kind": "sierra_secret_missing",
+   "college": "Statewide",
+   "source": "cpl-chat ipDigest (chatbox/supabase/functions/cpl-chat/index.ts); deploy run 48368410611 (2026-12-09 18:10Z)",
+   "reason": "cpl-chat salts the per-day IP digest with the CPL_CHAT_QUOTA_SALT secret and falls back to an empty salt. The deploy of 2026-12-09 18:10Z ran before the secret was set, so the daily quota's IP digests are unsalted. Sam enters a fresh random value in the Supabase dashboard (Edge Functions, Secrets); no machine prints or sets it. cpl-chat is redeployed after, and the three post-deploy checks on #4451 run again.",
+   "examples": [
+    "CPL_CHAT_QUOTA_SALT absent at the 18:10Z deploy",
+    "chat_quota rows written since that deploy carry unsalted digests"
+   ],
+   "found_on": "2026-12-09",
+   "owner": "COBI",
+   "recheck_on": "2026-12-10",
+   "frees": {
+    "n": 0,
+    "what": "salted IP digests (not counted)"
+   },
+   "actions": [
+    "Enter the secret",
+    "Redeploy cpl-chat",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "COBIx on #4451 (comment 7557996066, follow-ups due 2026-12-10); added by Sky (S787)",
+   "leaves_when": "the secret is set, cpl-chat is redeployed, and the three checks on #4451 pass"
   },
   {
    "area": "signin",
