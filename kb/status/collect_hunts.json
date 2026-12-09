@@ -3,12 +3,12 @@
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
   "rows": 331,
-  "frees": 46222,
+  "frees": 45311,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 4,
-   "courses": 46222,
+   "courses": 45311,
    "credentials": 1061,
    "other": 4454,
    "programs": 2155
@@ -23,12 +23,12 @@
     "frees": 1743
    },
    "outline_source": {
-    "rows": 46,
-    "frees": 36631
+    "rows": 45,
+    "frees": 35487
    },
    "outline_reread": {
-    "rows": 37,
-    "frees": 6016
+    "rows": 38,
+    "frees": 6249
    },
    "programs_source_stale": {
     "rows": 1,
@@ -608,33 +608,6 @@
     "No source"
    ],
    "key": "outline_source|Sacramento City College"
-  },
-  {
-   "kind": "outline_source",
-   "college": "Fresno City College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "the census's fresno.curriqunet.com outline printed no SLO heading",
-   "found_on": "2026-12-06",
-   "frees": {
-    "n": 1144,
-    "what": "courses"
-   },
-   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
-   "pillar": "Collect",
-   "examples": [
-    "ACCTG 19",
-    "ACCTG 4A",
-    "ACCTG 4B"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_source|Fresno City College"
   },
   {
    "kind": "outline_source",
@@ -2187,6 +2160,33 @@
    "overlap": [
     "outline_source|Madera College (478, course outlines, a different hunt)"
    ]
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Fresno City College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census's fresno.curriqunet.com outline printed no SLO heading",
+   "found_on": "2026-12-06",
+   "frees": {
+    "n": 233,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-12-13",
+   "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
+   "examples": [
+    "ACCTG 19",
+    "ACCTG 4A",
+    "ACCTG 4B"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Fresno City College"
   },
   {
    "kind": "outline_reread",
