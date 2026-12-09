@@ -109,5 +109,6 @@
  "rollback": null,
  "rollback_by_key_if_error": "-- also removes rows an earlier load of these read runs inserted\ndelete from public.course_outcomes where kind in ('objective', 'slo') and (college, read_run) in (('Cerritos College', 48193440338));",
  "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted.",
- "superseded_by": "course_outcomes_cerritos_simplesyllabus_48207785293.json: this run inserted 0 (course_outcomes_source_kind_check refused source_kind 'syllabus'); the second run loaded all 947 rows after the reads took source_kind 'other' (S785)"
+ "superseded_by": "course_outcomes_cerritos_simplesyllabus_48207785293.json: this run inserted 0 (course_outcomes_source_kind_check refused source_kind 'syllabus'); the second run loaded all 947 rows after the reads took source_kind 'other' (S785)",
+ "rollback_by_key_if_error_DO_NOT_RUN": "Do not run rollback_by_key_if_error: its key (Cerritos College, read_run 48193440338) now matches the 947 live rows the superseding load (run 48207785293) inserted, and would remove them. This run inserted 0, so it has nothing to roll back (COBIx on #4420; S785)."
 }
