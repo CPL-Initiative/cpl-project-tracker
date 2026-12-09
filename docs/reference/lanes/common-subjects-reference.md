@@ -86,17 +86,15 @@ checkpoint)*. Guards `tests/csr_list.test.js`, `tests/csr_list_panel.test.js`, `
 **LIVE (#4296, S777): Sam's Citrus common-subject batch:** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md (S779 checkpoint), #4296*; its HELD shells and the 601-row note for Sam's sheet stand there.
 **MERGED (#4298, `4cd909d5`):** WEXP cleanup B and C (20 codes, 178 courses off WEXP; 9 codes, 32 courses on); the
 hidden exhibit-pick subject count is 58. **NEXT:** the Hancock WEEX hold's hunt row.
-**LIVE (#4320, `947c033d`, S779): WEXP A1 applied,** nine M-IDs to WEXP (Sam, Dec 7; dry run #4300). Its map is last in
-`ALIAS_MAPS`; resolve from the era before it, since the subj4 fold reused the strings BUSI M1091, BUSI M10QJ and FIRE
-M1320. `supabase-rekey` 47917075577 succeeded; a live SELECT finds 0 `kb_curation` rows naming the nine old ids.
-**DONE (S781):** the inactive file on `main` (ids through the 12-07 alias map) lists none of the nine under old or new
-ids; `hunt-subjects-wexp-a1-remint-apply` retired. **LIVE (#4345, S781): A2 applied** (supabase-migrate 48009079867, receipt `2afcf132`); a live SELECT finds 0
+**Moved (S785):** A1 (#4320) applied and verified: verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md (S785 checkpoint)*. **LIVE (#4345, S781): A2 applied** (supabase-migrate 48009079867, receipt `2afcf132`); a live SELECT finds 0
 `merge_into` rows left, HORT M10KU kept, Feather River's 2 held. **LIVE (#4404, `f93fb852`, S784): CRIM M10HY re-minted to WEXP M10HY,** kept number (dry run #4401, receipt
 `kb/wexp_remint_out/2026-12-08/`, scope `wexp-cleanup-a2`); fresh read 0 rows, every gate passed; map last in `ALIAS_MAPS`;
 `supabase-rekey` 48163732068 succeeded and a live SELECT finds 0 `kb_curation` rows on either id. #4406 retires
-`hunt-subjects-wexp-crim-m10hy-after-a2`. **CHECK:** the next daily build drops WEXP M10HY from
-`kb/coci_inactive_cards.json` (COBIx on #4404). **NEXT:** A3 (49+1 course moves in `kb_curation`, then the pile mint;
-`hunt-subjects-wexp-a3-mint`, recheck 2026-12-14).
+`hunt-subjects-wexp-crim-m10hy-after-a2`. **DONE (S785):** the daily build `be62e424` dropped WEXP M10HY from
+`kb/coci_inactive_cards.json`. **NEXT:** A3 (49+1 course moves in `kb_curation`, then the pile mint;
+`hunt-subjects-wexp-a3-mint`, recheck 2026-12-14). **BLOCKED (S785):** the ruled list (`wexp_cleanup.csv`, A3_no_today_mid)
+is not in the repo, GitHub or `cpl_memory`; a rebuild from the state list misses the counts (El Camino 26 vs 24,
+Grossmont 42 vs 2), so no move is written until the Subjects bot commits it under `kb/reference/` (#4416).
 **DECIDED (S777) `d-wexp-a3-route-a-s777`:** A3's 50 mints (ARC FSE 297 goes to funeral service, not
 WEXP) take route (a), one course-move row per course in `kb_curation`, then a pile-mint run (a follow-up PR after #4300).
 

@@ -15,10 +15,11 @@ related:
 
 One per session, newest first. **Only the highest-numbered handoff is authoritative** — the rest are history.
 
-734 document(s).
+735 document(s).
 
 | N | Handoff | Created |
 |---|---|---|
+| 786 | [Session 786 handoff (from S785 SkyKiwi, 2026-12-09: A2 verified, nosubj hunt rows retired, Simple Syllabus outcomes live, A3 waits on its list)](../session_786_handoff.md) | 2026-12-09 |
 | 785 | [Session 785 handoff (from S784 SkyTakahe, 2026-12-08: main fixed, WEXP A2 applied, the Pathways Reading line)](../session_785_handoff.md) | 2026-12-08 |
 | 784 | [Session 784 handoff (from S783 SkyHeron, 2026-12-08: a checkpoint of S782's afternoon, taken at start)](../session_784_handoff.md) | 2026-12-08 |
 | 783 | [Session 783 handoff (from S782 SkyWombat, 2026-12-08: the web session took the S782 queue over from the phone session; light checkpoint at start)](../session_783_handoff.md) | 2026-12-08 |

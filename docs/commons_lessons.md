@@ -910,3 +910,20 @@ What shipped: #4132 (`0c2240fa`): the doubt row and Courses card read Sam's ruli
   [`methodology-a-rerun-tests-the-original-merge`](kb-notes/methodology-a-rerun-tests-the-original-merge.md).
 - **One worker per issue.** S783's worker PR #4402 fixed #4391 (CPL Pathways showed the pilot count while the table
   loaded); S784 stopped its own duplicate worker on finding it.
+
+## S785 (SkyKiwi, Sam's session, 2026-12-09): two sessions, one moniker
+
+- **Two sessions answered the same opening line.** One started 22:20Z on Dec 8 and the other at 00:43Z on Dec 9. They
+  split the work by message at start: the first kept #4409/#4410/#4418 (the Simple Syllabus reader and
+  `_wexp_remint.py`'s message), the second the A2 check, the hunt rows and the checkpoint. `list_sessions` at start
+  is what caught it; the earlier session's title was the same.
+- **A hunt row's leave rule is read on live rows, then the worklist.** UA Local 342 and Iron Workers (46 credentials)
+  left the Collect list (#4416) after the subject-fill worklist read `no_subject` 0 and a live `kb_curation` read showed
+  a `subj_override` on each title. `exhibit_credentials` in the seeds' totals is the sum of the exhibit rows' `frees`,
+  so it falls with them.
+- **A ruled list that lives only in a bot's chat cannot be rebuilt.** WEXP A3's 50 courses came from the Subjects
+  bot's `wexp_cleanup.csv`; the best rebuild from the state list (no M-ID, coop status C or a work-experience title)
+  gave El Camino 26 against 24 and Grossmont 42 against 2. No move was written; the hunt row waits on the file.
+- **`git add -A` after a dry run commits its plan.** `kb/pile_mint_out/<date>_v3/plan.json` rode into a hunt-row PR
+  and COBIx blocked it (`_pile_mint_apply.py` lands whatever plan it is pointed at). Stage paths by name after a
+  dry run, or delete its output first.

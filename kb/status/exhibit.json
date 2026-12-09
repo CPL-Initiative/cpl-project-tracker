@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 778,
-  "moniker": "SkyQuoll",
+  "session": 785,
+  "moniker": "SkyKiwi",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_779_handoff.md",
+  "handoff": "docs/session_786_handoff.md",
   "calls": [
     {
       "title": "Correct seven triage titles?",
@@ -87,13 +87,17 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-07T17:07:54Z",
+  "written_at": "2026-12-09T08:04:43Z",
   "project": "exhibit",
   "next_step": {
-    "title": "Load Sam's newest exhibit filing, then the emergency prep and plumbing filing",
-    "text": "After 4299 merges, the Dec 7 filing loads as a preview, then on, with a receipt and a live read, and the 59 picks join the no-subject rulings file. Then the emergency prep and sheet metal and plumbing filing (4304, merged) loads the same way."
+    "title": "The exhibit subject recheck",
+    "text": "Recheck hunt-exhibits-g1346-subject-skip on 2026-12-10: a one-title follow-up filing with current code ENVS."
   },
   "changes": [
+    {
+      "at": "2026-12-09T08:05:00Z",
+      "text": "Retired the UA Local 342 and Iron Workers no-signal hunt rows at their recheck (PR 4416): the subject-fill worklist reads no credential without a subject, and each title holds a subject live."
+    },
     {
       "at": "2026-12-07T17:07:34Z",
       "text": "Sam's emergency prep and sheet metal and plumbing filing merged (4304): 48 primary subject changes, nothing loaded yet. Its load waits for the Dec 7 filing (4299), which is cleared and waits on its test."

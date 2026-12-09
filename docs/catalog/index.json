@@ -17949,8 +17949,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 734,
+   "count": 735,
    "docs": [
+    {
+     "created": "2026-12-09",
+     "governs": [],
+     "n": 786,
+     "path": "docs/session_786_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 786 handoff (from S785 SkyKiwi, 2026-12-09: A2 verified, nosubj hunt rows retired, Simple Syllabus outcomes live, A3 waits on its list)",
+     "type": null,
+     "updated": "2026-12-09"
+    },
     {
      "created": "2026-12-08",
      "governs": [],
@@ -29999,5 +30013,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1649
+ "total": 1650
 }
