@@ -103,6 +103,6 @@ Data loads and re-mints take a receipt and a live SELECT.
 ## Let go
 
 S785 (this session) holds no PR subscription, check-in or watch: #4416 merged and dropped on its own; the #4416
-check-in was cancelled. The other S785 session holds none either.
+check-in was canceled. The other S785 session holds none either.
 
 Opening line: *Greetings, you are SkyFalcon (Session 786), see SkyKiwi's handoff — `docs/session_786_handoff.md` — let's keep rolling with our queue.*

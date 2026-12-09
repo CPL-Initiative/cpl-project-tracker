@@ -11,13 +11,13 @@
   },
   "summary": {
     "files": 1668,
-    "bytes": 19559622,
+    "bytes": 19560092,
     "over_budget": 7,
     "handoff_max": 786,
     "always_loaded_files": 1,
     "always_loaded_bytes": 59995,
-    "superseded_files": 5,
-    "superseded_bytes": 66792,
+    "superseded_files": 0,
+    "superseded_bytes": 0,
     "lanes": {
       "always_loaded": {
         "files": 1,
@@ -26,7 +26,7 @@
       },
       "other": {
         "files": 180,
-        "bytes": 6923657,
+        "bytes": 6923853,
         "over": 2
       },
       "index": {
@@ -51,20 +51,18 @@
       },
       "handoff": {
         "files": 735,
-        "bytes": 6052899,
+        "bytes": 6053173,
         "over": 1
       }
     },
     "by_rule": {
       "oversized_doc": 7,
       "kb_note_dialect": 1,
-      "superseded_handoff": 5,
-      "american_spelling": 1,
       "vault_heavy_path": 109
     },
     "vault": {
       "files": 33442,
-      "bytes": 1855319846,
+      "bytes": 1855321334,
       "heavy_bytes": 1351977859,
       "heavy_share": 0.729,
       "ignore_filters": [
@@ -282,76 +280,6 @@
       },
       "message": "108,778 B is 1.8× the handoff budget (60,000 B) — candidate for compaction",
       "path": "docs/session_777_handoff.md"
-    },
-    {
-      "rule": "superseded_handoff",
-      "fixable": true,
-      "detail": {
-        "session": 781,
-        "authoritative": 786,
-        "has_frontmatter": true
-      },
-      "message": "handoff 781 is below the authoritative 786 but is not stamped `superseded: true`",
-      "path": "docs/session_781_handoff.md"
-    },
-    {
-      "rule": "superseded_handoff",
-      "fixable": true,
-      "detail": {
-        "session": 782,
-        "authoritative": 786,
-        "has_frontmatter": true
-      },
-      "message": "handoff 782 is below the authoritative 786 but is not stamped `superseded: true`",
-      "path": "docs/session_782_handoff.md"
-    },
-    {
-      "rule": "superseded_handoff",
-      "fixable": true,
-      "detail": {
-        "session": 783,
-        "authoritative": 786,
-        "has_frontmatter": true
-      },
-      "message": "handoff 783 is below the authoritative 786 but is not stamped `superseded: true`",
-      "path": "docs/session_783_handoff.md"
-    },
-    {
-      "rule": "superseded_handoff",
-      "fixable": true,
-      "detail": {
-        "session": 784,
-        "authoritative": 786,
-        "has_frontmatter": true
-      },
-      "message": "handoff 784 is below the authoritative 786 but is not stamped `superseded: true`",
-      "path": "docs/session_784_handoff.md"
-    },
-    {
-      "rule": "superseded_handoff",
-      "fixable": true,
-      "detail": {
-        "session": 785,
-        "authoritative": 786,
-        "has_frontmatter": true
-      },
-      "message": "handoff 785 is below the authoritative 786 but is not stamped `superseded: true`",
-      "path": "docs/session_785_handoff.md"
-    },
-    {
-      "rule": "american_spelling",
-      "fixable": false,
-      "detail": {
-        "total": 1,
-        "forms": {
-          "cancelled": {
-            "n": 1,
-            "prefer": "canceled"
-          }
-        }
-      },
-      "message": "1 British form — cancelled→canceled",
-      "path": "docs/session_786_handoff.md"
     },
     {
       "rule": "vault_heavy_path",
