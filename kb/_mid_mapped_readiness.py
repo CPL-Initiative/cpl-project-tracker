@@ -5,12 +5,20 @@ Sam, 2026-12-08, 4:12 PM PT: an M-ID is ready when outline text (student learnin
 file from at least 3 districts and covers at least 25% of the M-ID's members. COBIx's note on #4414 and its follow-up
 of Dec 9, 01:33Z (the follow-up wins where they differ) add the rest of the method, built here:
 
-  THE POOL. Every M-ID (a common course whose number starts with M) whose members sit at 5 or more colleges. A course
-  a C-ID/CCN pattern fold moved out of its M-ID counts toward none (the compare's load_members, one copy).
-  THE BAR. Outline text from 3 or more districts (one district is one voice), covering 25% or more of the members.
+  ELIGIBLE COURSES (COBIx, #4419 section 2; the conductor's call, S786): an M-ID's counted members are its credit
+  courses with no C-ID or CCN. Credit is COCI's credit status (coci_lookup_data.js column 6 "C"; a member COCI does not
+  list counts as credit when its units are above zero). A carrier is a course COCI lists with a C-ID or a CCN (columns 8
+  and 9), or one kb/reference/cid_articulations.json (c-id.net's approved courses) names alone (a sequence row, two courses
+  under one C-ID, names neither), joined on college and code.
+  A noncredit course and a carrier stay members of the M-ID; they are not scored. A course a C-ID/CCN pattern fold
+  moved out of its M-ID counts toward none (the compare's load_members, one copy).
+  THE POOL. Every M-ID (a common course whose number starts with M) whose eligible courses sit at 5 or more colleges.
+  THE BAR. Outline text from 3 or more districts (one district is one voice), covering 25% or more of the eligible
+  courses.
   A member has outline text when the newest kb/status/mid_outcomes_compare_<date>.json(.gz) marks it "enough text"
   (at least 2 statements and 12 distinct word stems after boilerplate is removed).
-  THE HOLDS, checked in this order, one reason per M-ID:
+  THE HOLDS, checked in this order, one reason per M-ID. Holds 2 and 3 are Sky's definitions (S786), read from the
+  compare's verdicts, pending COBIx's check; Courses' reference script was not reachable to copy:
     1. split, ruled and not yet run: DENT M1105 (by TOP code) and COMP M1038 (by language), Sam, Dec 8, 5:25 PM PT.
        Each stays whole in the members file until its remint runs, so each is held as a split until two of its parts'
        courses no longer share the M-ID. Its parts are then scored on their own evidence like any M-ID.
@@ -205,16 +213,59 @@ class Sims:
         return self.src.get(k)
 
 
-def classify(members, compare_mids, key_of, college_of, voice, sims, pending_ids):
-    """{mid: scored row} over the pool. college_of: a college name -> its one spelling."""
+def load_eligibility(cmp, root=ROOT):
+    """(college, code) course key -> {"credit": bool, "carrier": bool} from COCI's list and c-id.net's approved courses."""
+    path = os.path.join(root, "coci_lookup_data.js")
+    doc = cmp.load_js(path) if os.path.exists(path) else {}
+    names = [cmp.clean_college(c) for c in doc.get("colleges") or []]
+    out = {}
+    for r in doc.get("rows") or []:
+        if not isinstance(r[0], int) or r[0] >= len(names):
+            continue
+        k = cmp.course_key(names[r[0]], "%s %s" % (r[2], r[3]))
+        if not k:
+            continue
+        e = out.setdefault(k, {"credit": False, "carrier": False})
+        e["credit"] = e["credit"] or r[6] == "C"
+        e["carrier"] = e["carrier"] or bool(r[8]) or bool(r[9])
+    path = os.path.join(root, "kb", "reference", "cid_articulations.json")
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            for a in json.load(f).get("articulations") or []:
+                if a.get("sequence"):   # a multi-course articulation names no one course (the file's own rule)
+                    continue
+                k = cmp.course_key(a.get("college"), "%s %s" % (a.get("subject") or "", a.get("number") or ""))
+                if k:
+                    out.setdefault(k, {"credit": True, "carrier": False})["carrier"] = True
+    return out
+
+
+def eligible_rows(rows, elig, key_of):
+    """The members that count: credit, no C-ID or CCN. A member COCI does not list is credit when its units are above 0."""
+    keep = []
+    for m in rows:
+        e = elig.get(key_of(m["college"], m["code"]))
+        credit = e["credit"] if e else (m.get("units") or 0) > 0
+        if credit and not (e and e["carrier"]):
+            keep.append(m)
+    return keep
+
+
+def classify(members, compare_mids, key_of, college_of, voice, sims, pending_ids, elig=None):
+    """{mid: scored row} over the pool. college_of: a college name -> its one spelling. elig: load_eligibility()'s
+    map; None scores every member (a fixture)."""
     out = {}
     for mid in sorted(members):
+        if not is_mid(mid):
+            continue
         rows = members[mid]
-        if not is_mid(mid) or len({college_of(r["college"]) for r in rows}) < POOL_COLLEGES:
+        counted = rows if elig is None else eligible_rows(rows, elig, key_of)
+        if len({college_of(r["college"]) for r in counted}) < POOL_COLLEGES:
             continue
         rec = PENDING_SPLITS.get(pending_ids.get(mid, ""))
         pend = rec if rec and pending_split(rows, rec, key_of) else None
-        out[mid] = score(mid, rows, compare_mids.get(mid), key_of, voice, sims, sims.has, pend)
+        out[mid] = score(mid, counted, compare_mids.get(mid), key_of, voice, sims, sims.has, pend)
+        out[mid]["all_members"] = len(rows)
     return out
 
 
@@ -239,7 +290,8 @@ def summarize(scored, compare_path, members_at, pending_ids):
     return {
         "_about": "Ready to remint as mapped (#4414; Sam's bar, Dec 8, 2026, 4:12 PM PT). Written by "
                   "kb/_mid_mapped_readiness.py from unified_courses_members.js, the newest MID outcomes compare and "
-                  "the committed reads under kb/course_outcomes/; no-write. Counts are M-IDs. held_by.split includes "
+                  "the committed reads under kb/course_outcomes/; no-write. Counts are M-IDs; an M-ID's members are its eligible "
+                  "courses (credit, no C-ID or CCN). held_by.split includes "
                   "split_pending: Sam's ruled splits whose remint has not run.",
         "members_generated_at": members_at,
         "compare": compare_path,
@@ -277,7 +329,8 @@ def build(root=ROOT):
     del courses
     resolved = cmp.resolve_named(list(PENDING_SPLITS))
     pending_ids = {now: stored for stored, now in resolved.items()}
-    scored = classify(members, doc.get("mids") or {}, cmp.course_key, cmp.norm_college, voice, sims, pending_ids)
+    elig = load_eligibility(cmp, root)
+    scored = classify(members, doc.get("mids") or {}, cmp.course_key, cmp.norm_college, voice, sims, pending_ids, elig)
     return summarize(scored, compare_path, members_at, pending_ids)
 
 

@@ -13,6 +13,7 @@ WHAT THIS GUARDS (each a way the count would call an M-ID ready that is not, or 
   (6) a partial Split with one college in two outline groups is over-merged; two groups of 2+ districts is a split;
   (7) a ready M-ID that one fewer outline drops below the bar is counted on the bar;
   (8) the JSON carries the follow-up's keys, held_by sums to held, and the counts add to the pool;
+  (10) only eligible courses count (credit, no C-ID or CCN; #4419 section 2), for the pool and the 25% denominator;
   (9) the committed file, when present, is current against this tree (the builder's own --check is the slow path;
       this checks its shape only).
 
@@ -173,6 +174,32 @@ after = mmr.classify(members, cmp_mids, key_of, lambda c: c, voice, sims, pendin
 check("(4) once the split runs, DENT M1105's nursing part is scored on its evidence (ready)", after["DENT M1105"]["state"] == "ready")
 check("(4) the M-ID count of the readiness moves from the fixture's 2 to 3 after the split",
       sum(1 for r in after.values() if r["state"] == "ready") == 3)
+
+# (10) eligible courses only (#4419 section 2): a noncredit member and a C-ID/CCN carrier stay members but are not
+# counted, in the pool's 5-college test or the 25% denominator.
+em = {"ECON M9010": [{"college": "E College %d" % i, "code": "E %d" % i, "units": 3} for i in range(8)]}
+for i in range(8):
+    DISTRICT["E College %d" % i] = "E district %d" % i
+el = {("E College 0", "E 0"): {"credit": True, "carrier": True},      # carries a C-ID
+      ("E College 1", "E 1"): {"credit": False, "carrier": False},    # noncredit in COCI
+      ("E College 2", "E 2"): {"credit": True, "carrier": False}}
+em["ECON M9010"][3]["units"] = 0   # COCI does not list it; zero units reads noncredit
+kept = mmr.eligible_rows(em["ECON M9010"], el, key_of)
+check("(10) a carrier, a COCI noncredit course and a zero-unit unlisted course are not eligible; the rest are",
+      [m["code"] for m in kept] == ["E 2", "E 4", "E 5", "E 6", "E 7"])
+# 2 outlines at eligible members 2 and 4, a third at the carrier: 3 districts over all members, 2 over eligible ones.
+ecmp = {"ECON M9010": {"cls": "Confirmed", "level": "partial", "members_with_text": [
+    ["E College %d" % i, "E %d" % i, "t", 3, "", 1, 5] for i in (0, 2, 4)]}}
+sims.add("ECON M9010", [[("E College %d" % i, "E %d" % i) for i in (0, 2, 4)]])
+every = mmr.classify(em, ecmp, key_of, lambda c: c, voice, sims, {}, None)
+counted = mmr.classify(em, ecmp, key_of, lambda c: c, voice, sims, {}, el)
+check("(10) scored on every member, the carrier's outline lifts it to the bar (3 of 8)", every["ECON M9010"]["state"] == "ready")
+check("(10) scored on eligible courses, the carrier's outline does not count: 2 districts, needs more text",
+      counted["ECON M9010"]["state"] == "needs_text" and counted["ECON M9010"]["members"] == 5
+      and counted["ECON M9010"]["all_members"] == 8)
+el2 = dict(el)
+el2[("E College 4", "E 4")] = {"credit": True, "carrier": True}
+check("(10) under 5 eligible colleges, the M-ID leaves the pool", "ECON M9010" not in mmr.classify(em, ecmp, key_of, lambda c: c, voice, sims, {}, el2))
 
 # (9) the committed file's shape, when it is on file (main builds it after the nightly compare).
 path = os.path.join(ROOT, mmr.OUT)
