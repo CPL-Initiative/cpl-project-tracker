@@ -4,12 +4,12 @@
  "shape": "degree",
  "title": "Music",
  "award": "A.A. Degree",
- "source_url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=55",
+ "source_url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=54",
  "record_shape": 6,
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 10745,
+  "input_tokens": 10936,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 10745,
-    "output_tokens": 5027,
+    "input_tokens": 10936,
+    "output_tokens": 5194,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,17 +30,17 @@
     "model": null
    }
   ],
-  "output_tokens": 5027,
+  "output_tokens": 5194,
   "output_tokens_details": {
-   "thinking_tokens": 1538
+   "thinking_tokens": 1599
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.14352,
- "ms": 36725,
- "seconds": 37.0,
+ "cost_usd": 0.14762,
+ "ms": 38866,
+ "seconds": 41.4,
  "parts": null,
  "error": null,
  "score": {
@@ -594,6 +594,10 @@
     "why": "not in the text"
    },
    {
+    "code": "MUS160F",
+    "why": "not in the text"
+   },
+   {
     "code": "MUS 161A",
     "why": "not in the text"
    },
@@ -607,7 +611,7 @@
    },
    {
     "code": "MUS 356",
-    "why": "named only in the preceding program's section (Total Required Units 24.0), not in the A.A. section"
+    "why": "named only in the A.A.-T (ADT) section"
    },
    {
     "code": "MUS 370",
@@ -618,16 +622,12 @@
     "why": "not in the text"
    },
    {
-    "code": "MUS 394",
-    "why": "not in the text"
-   },
-   {
-    "code": "MUS160F",
-    "why": "not in the text"
-   },
-   {
     "code": "MUS371",
     "why": "not in the text"
+   },
+   {
+    "code": "MUS 394",
+    "why": "not in the text (Show Choir)"
    },
    {
     "code": "MUS394",
@@ -635,16 +635,48 @@
    }
   ],
   "notes": [
-   "The text at the top of page 55 (Required Core, Total Required Units 24.0) is the tail of a preceding program, not this A.A.; it was ignored.",
-   "Emphasis: 'Complete one of the following tracks.' Each track has two blocks (required courses and a four-unit ensemble choice, except Track 4 with one block); all track blocks share option_group 'Emphasis track' and the student completes the blocks of one track only. Block names identify the track.",
-   "Track 2's required block has no printed subtotal; MUS-166A shows 4.0 beside it.",
-   "MUS-166A Applied Music is 'taken four times' for 4.0 units in each track.",
-   "Track totals printed: Vocal 38.0, Instrumental 34.0, Piano Performance 37.0, Commercial 35.0; major total 34.0-38.0 including Major Field 26.0.",
-   "MUS-102 is printed as 'Music Explorations' while the closed list's MUS102 is 'Music Appreciation'; matched on code. MUS-101 'Music Appreciation: Western Classical Music' is not in the closed list.",
-   "MUS-380 is printed as 'Musical Workshop – College Cabaret' at 2.0 units; closed list has MUS 380 'Musical Theatre Workshop-Principals' at 1 unit.",
-   "The 60-unit sentence is a generic associate degree requirement, not recorded as degree_total. GE: Ohlone College or Cal-GETC; no GE units printed."
+   "Section read is 'Associate in Arts in Music' under heading MUSIC; the preceding Associate in Arts in Music for Transfer (ADT) section was ignored.",
+   "Emphasis Courses: 'Complete one of the following tracks.' Each track consists of its required-course block plus its own 'Complete four units' ensemble block (Track 4 has no ensemble block); all these blocks share option_group 'Emphasis track' — the student completes one whole track (both blocks of that track), not one block.",
+   "Track 2 prints no subtotal for its required block (only MUS-166A 4.0); stated left null.",
+   "Track totals printed: Vocal 38.0, Instrumental 34.0, Piano 37.0, Commercial 35.0; overall 'Total Required Units for Music Major: 34.0-38.0' recorded as total_units. Major Field total printed as 26.0.",
+   "MUS-166A is printed as 'Applied Music (taken four times)' 4.0 units; recorded with units 4.",
+   "The '60 degree-applicable units' line is a generic A.A. requirement, not recorded as degree_total.",
+   "MUS-102 is titled 'Music Explorations' in the catalog but 'Music Appreciation' in the closed list (MUS102, listed twice); matched by code.",
+   "MUS-160A is titled 'Piano I' in the catalog vs 'Beginning Class Piano' in the closed list; MUS-380 is printed as 'Musical Workshop – College Cabaret' 2.0 units vs closed list 'Musical Theatre Workshop-Principals' 1 unit; matched by code.",
+   "GE: 'Complete Ohlone College or Cal-GETC General Education requirements'; no GE units printed.",
+   "Outcomes are the five printed under this A.A. section (the ADT section prints its own separate list)."
   ]
  },
- "extracted_run": 39063337090,
- "read_run": "39061732843"
+ "extracted_run": "48275523558",
+ "catalog_year": "2026-2027",
+ "source_sha": "170352c4560125d3",
+ "source_codes": [
+  "MUS102",
+  "MUS104",
+  "MUS110A",
+  "MUS110B",
+  "MUS110C",
+  "MUS110D",
+  "MUS111A",
+  "MUS111C",
+  "MUS112A",
+  "MUS112B",
+  "MUS113",
+  "MUS121",
+  "MUS125",
+  "MUS160A",
+  "MUS160C",
+  "MUS160D",
+  "MUS162A",
+  "MUS162B",
+  "MUS162C",
+  "MUS162D",
+  "MUS166A",
+  "MUS352",
+  "MUS355",
+  "MUS356",
+  "MUS380",
+  "MUS381"
+ ],
+ "source_coverage": 0.743
 }

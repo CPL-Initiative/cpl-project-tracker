@@ -978,7 +978,8 @@
    "text_sha": "170352c4560125d3"
   },
   "listed": 37,
-  "text_chars": 16000
+  "text_chars": 16000,
+  "text_truncated": true
  },
  {
   "control_number": "15887",

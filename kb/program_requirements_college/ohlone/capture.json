@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 204,
  "with_closed_list": 179,
- "started": "2026-11-22T13:10:01Z",
+ "started": "2026-12-09T09:50:46Z",
  "pdf": {
   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf",
   "access": "ok",
@@ -13,7 +13,7 @@
   "bytes": 3876301,
   "pages_total": 100,
   "error": null,
-  "chars_total": 714464,
+  "chars_total": 714459,
   "pypdf_accepted": 150,
   "sample": [
    "p31: '92                                                                                                                                      2026-2027 OHLONE COLLEGE CATALOG\\n                                                                       '",
@@ -1910,7 +1910,7 @@
  "loads": 1,
  "pages_listed": 1,
  "pages_answered": 1,
- "seconds": 50.8,
+ "seconds": 85.0,
  "found": 145,
  "by_method": {
   "no_closed_list": 25,
@@ -2444,33 +2444,31 @@
  },
  "would_extract": {
   "against": "kb/program_requirements_college/ohlone",
-  "kept": 127,
+  "kept": 128,
   "kept_moved": 0,
-  "programs": 2,
+  "programs": 1,
   "list": [
    {
-    "control_number": "33319",
-    "title": "Information Technology",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=46",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "46035",
-    "title": "Esports Entrepreneurship and Live Production - Game Design",
-    "award": "Noncredit program",
-    "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=96",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
+    "control_number": "15551",
+    "title": "Music",
+    "award": "A.A. Degree",
+    "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=54",
+    "coverage": 0.743,
+    "was_url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=54",
+    "was_coverage": 0.743,
+    "was_method": "pdf_pages"
    }
   ],
   "held_worse_window": [],
   "held_no_gain": [
+   {
+    "control_number": "32584",
+    "title": "Economics",
+    "award": "A.A- T Degree",
+    "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=29",
+    "coverage": 0.75,
+    "was_coverage": 0.75
+   },
    {
     "control_number": "42924",
     "title": "Cybersecurity",
@@ -2482,8 +2480,7 @@
   ],
   "held_opens_on_list": [],
   "only": [
-   "33319",
-   "46035"
+   "15551"
   ],
   "not_named": [
    {
@@ -2504,16 +2501,6 @@
     "coverage": 1.0,
     "was_url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=11",
     "was_coverage": 1.0,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "15551",
-    "title": "Music",
-    "award": "A.A. Degree",
-    "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=54",
-    "coverage": 0.743,
-    "was_url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=54",
-    "was_coverage": 0.743,
     "was_method": "pdf_pages"
    },
    {
@@ -2650,7 +2637,7 @@
    "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=25"
   },
   "01267": {
-   "sha256": "9a5bb0dbda66f4d1095b3ef8a1b914b27ea6d5be759078dbd9a8abc5a316d517",
+   "sha256": "66e481f4f414f59c0faae4b2d596f11c994821db725dbd209502a5499fafa712",
    "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=43"
   },
   "01271": {
@@ -2662,11 +2649,11 @@
    "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=68"
   },
   "01286": {
-   "sha256": "31e72e860813eaa63515cb7658439812befddb9301e91e2e49e2f0056ee21878",
+   "sha256": "69214d570968ebb80dc1fb00c321031b72873721bf857a451e5f57c456a35172",
    "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=29"
   },
   "08336": {
-   "sha256": "61d1e72f677d7c6cb98bb1dcf5b72e5a884a66de424b307056b3ffe8e3c7a579",
+   "sha256": "9d2cff27a70f3ce74e97c852f77a8e376e075a2a474d8d108281b60ae442f6c4",
    "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=61"
   },
   "08524": {
@@ -2818,7 +2805,7 @@
    "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=43"
   },
   "22215": {
-   "sha256": "fd9515846e77936c64b0c8a6556432a41dbf7adbede203953341d39ecd8482f4",
+   "sha256": "a18b44f8725504c95e665ff4102e5861d4cc9397d9632fa94ea306e92cdff5ba",
    "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=28"
   },
   "22938": {
@@ -2850,7 +2837,7 @@
    "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=75"
   },
   "32584": {
-   "sha256": "483153fe478177e76d255a2cc4d7165247533a4ba2e3b929b111ef1db0a4630c",
+   "sha256": "1b5bb48e856e4ab3949fa6497a74f0d143cfe47159a804a0c2db27dcf42cc8a4",
    "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=29"
   },
   "32585": {
@@ -2866,7 +2853,7 @@
    "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=10"
   },
   "32761": {
-   "sha256": "230cb3c989124cac7e45f77b1f090adc36b1f67ee5c176613069a9927f0cbcd5",
+   "sha256": "5095d0b1e885ae2bae9fb7c5498cec63058a069fa9efb51d45cb76bfe3c241ee",
    "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=28"
   },
   "33318": {
@@ -2942,7 +2929,7 @@
    "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=96"
   },
   "36299": {
-   "sha256": "d6a783643e33391e04bfc1e3688da38e04993402b0ebea41f25fb585c68b4f59",
+   "sha256": "332c414caebc35ddabe3aa90e42f3f3521a0e1efad6157599654f033df7bc421",
    "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=42"
   },
   "36521": {
@@ -2950,7 +2937,7 @@
    "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=5"
   },
   "36523": {
-   "sha256": "06254702e33ec11ed45b86950b3ac5eb78da787425c1e69db880f6a6be038606",
+   "sha256": "98fbfc1af0e875501755bc023ecd257e67f0b24429c3ffb855b7edb5e82399b2",
    "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=42"
   },
   "37482": {
@@ -3042,11 +3029,11 @@
    "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=97"
   },
   "41055": {
-   "sha256": "06325aa7baae69b803f2180d28b0f209f173503d94e20fd99dff56d66b916911",
+   "sha256": "bb563024ff10b98b49b21cf7f06d92880db059750a0d055d91aa62fa515059cb",
    "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=99"
   },
   "41056": {
-   "sha256": "25e2d5e618b6c8ea477c0be2f03802da72b086d9997377eb262fb1937ac3b13e",
+   "sha256": "9d3f8b018d421750d03e7664a350faf85d2b465e93d3c5842282b546a4814ee9",
    "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=99"
   },
   "41057": {
@@ -3058,7 +3045,7 @@
    "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=93"
   },
   "41113": {
-   "sha256": "ae869c74991455799ccfdb324cd7d50834c9c2443600d536d62477531561d1a0",
+   "sha256": "8940b924dcc367c9f3b5af978f3e8d064e08a890f269309341f57ad1f35d848c",
    "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=100"
   },
   "41124": {
@@ -3098,7 +3085,7 @@
    "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=99"
   },
   "42917": {
-   "sha256": "36cf07f7f6e44bcd7e4cf7450b060432606280bb0c7d905909be09a66d871cc9",
+   "sha256": "a5a1284759a739020f274b532bfbe1d42b923335b52b8125a5b1763976af3a5c",
    "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=61"
   },
   "42924": {
@@ -3178,7 +3165,7 @@
    "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=30"
   },
   "45898": {
-   "sha256": "3aaad0b6280f9177bafe84cb7f374541139e735d8c0d1bec44205c42ec059173",
+   "sha256": "bf630bb49ad8c226902d41ed8428230a5539c85dc6ff2162926dc820e34dad60",
    "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=54"
   },
   "45932": {
@@ -3218,9 +3205,14 @@
    "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=62"
   },
   "46267": {
-   "sha256": "892e2a08cabd90945260622c430a7a83673eb3a8c21a72fd89af21925ad13033",
+   "sha256": "2a5b2da9dd6082e66c789484b31bb3945df7ae82b990a04bb4e79a2898399896",
    "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=53"
   }
  },
- "run": "45025966614"
+ "staged_from": {
+  "run": "48274266081",
+  "proof": "text sha256 of 145 programs",
+  "pages_loaded": 0
+ },
+ "run": "48275523558"
 }

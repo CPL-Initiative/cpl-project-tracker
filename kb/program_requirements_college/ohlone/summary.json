@@ -13,10 +13,10 @@
   "repeated": 0,
   "outcomes": 8
  },
- "cost_usd_run": 0.14,
- "cost_usd_filed": 10.15,
- "cost_per_program": 0.07,
- "extract_calls": 2,
+ "cost_usd_run": 0.15,
+ "cost_usd_filed": 10.16,
+ "cost_per_program": 0.0701,
+ "extract_calls": 1,
  "extract_failed": [],
  "not_found": [
   {
@@ -322,5 +322,5 @@
    "status": "Active"
   }
  ],
- "run": "45025966614"
+ "run": "48275523558"
 }
