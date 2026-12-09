@@ -57,7 +57,8 @@ try {
   L = liftBlock(FN, "// ── LIBRARY BLOCK START", "// ── LIBRARY BLOCK END",
     ["matchLibrary", "buildLibraryContext", "libraryPageText", "libraryHosted", "libraryAsk", "LIBRARY_RULE", "LIBRARY_PAGE",
      "LIBRARY_TEXT_MAX", "LIBRARY_TEXT_TOTAL", "LIBRARY_MAX_PIECES",
-     "libraryCut", "libraryPageFull", "matchLibraryByText", "libraryPhrases"]);
+     "libraryCut", "libraryPageFull", "matchLibraryByText", "libraryPhrases", "libraryPassageAt",
+     "LIBRARY_PAGE_MAX", "LIBRARY_TEXT_SCAN_MAX"]);
 } catch (e) { check("(0) the library block lifts out of index.ts — " + e.message, false); }
 check("(0) the library block lifts out of index.ts", !!L && typeof L.matchLibrary === "function");
 if (!L) finish();
@@ -192,6 +193,34 @@ const slugs = (q, colleges) => L.matchLibrary(q, PIECES, colleges || []).map((p)
   check("(8) a question naming nothing keeps the old cut: opening and end",
     L.libraryCut(full, L.LIBRARY_TEXT_MAX, "") === L.libraryCut(full, L.LIBRARY_TEXT_MAX));
   check("(8) words every piece shares make no phrase", L.libraryPhrases("credit for prior learning at a college").length === 0);
+}
+
+// (9) COBIx's notes on #4462 (S787, 2026-12-09).
+{
+  // "Past the opening" is measured against the cut the caller makes: a second piece's smaller
+  // budget takes the card past its own opening, never the opening's list of names.
+  const fill = (n) => Array.from({ length: n }, (_, i) => "filler" + i).join(" ");
+  const text = "Opening: Zephyr Quorum Adult Education Consortium and others.\n" + fill(1500)
+    + "\nZephyr Quorum Adult Education Consortium card: credit at Example Mission College.\n" + fill(3000) + "\nNext steps END";
+  const q = "i study at Zephyr Quorum Adult Education Consortium";
+  const card = text.indexOf("Zephyr Quorum Adult Education Consortium card");
+  check("(9) ⭐ the passage is past the caller's opening, not a fixed 60% of LIBRARY_TEXT_MAX",
+    card > 3600 && card < 20400 && L.libraryPassageAt(text, q, 6000) === card && L.libraryPassageAt(text, q) < 100,
+    String(card));
+  const small = L.libraryCut(text, 6000, q);
+  check("(9) so a 6,000-character cut keeps that card and the end",
+    /card: credit at Example Mission College/.test(small) && /Next steps END$/.test(small) && small.length <= 6008, String(small.length));
+  // A page past LIBRARY_PAGE_MAX keeps its opening and its real end, so the no-question cut
+  // still equals the whole page's (the drafter's readingText follows the same rules).
+  const whole = "START " + fill(20000) + " END";
+  check("(9) the test page is longer than the cap", whole.length > 160000 && whole.length > L.LIBRARY_PAGE_MAX, String(whole.length));
+  const kept = L.libraryPageFull("<p>" + whole + "</p>");
+  check("(9) ⭐ a 160,000-character page: libraryPageText equals libraryCut of the whole page",
+    L.libraryPageText("<p>" + whole + "</p>") === L.libraryCut(whole, L.LIBRARY_TEXT_MAX));
+  check("(9) what the instance keeps stays near the cap, with the opening and the real end",
+    kept.length <= L.LIBRARY_PAGE_MAX + 4 && kept.startsWith("START ") && kept.endsWith(" END"), String(kept.length));
+  check("(9) the text-match fallback fetches at most LIBRARY_TEXT_SCAN_MAX hosted pieces",
+    L.LIBRARY_TEXT_SCAN_MAX === 25 && /libraryHosted\(p\.url\)\)\.slice\(0, LIBRARY_TEXT_SCAN_MAX\)/.test(FN));
 }
 
 finish();

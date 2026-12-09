@@ -6503,7 +6503,15 @@ const LIBRARY_TEXT_MAX = 34000;
 const LIBRARY_TEXT_TOTAL = 40000;
 // What the instance keeps of a page, so the passage a question names survives to the cut
 // buildLibraryContext makes with the question in hand (ELL Healthcare Pathways reads 68,287).
+// A page longer than this keeps its opening and its last LIBRARY_TEXT_MAX characters
+// (libraryPageFull), so libraryPageText still equals libraryCut of the whole page with no
+// question, and still agrees with the drafter's readingText (library.js), at any length. Only
+// a question's passage between the two parts is lost; no hosted page is near the cap today.
 const LIBRARY_PAGE_MAX = 150000;
+// The most hosted pieces the text-match fallback fetches on a turn no title or topic fit,
+// newest first as cpl_library_public lists them: each is a 4-second fetch on a cold instance,
+// and the library listed 21 hosted pieces on 2026-12-09.
+const LIBRARY_TEXT_SCAN_MAX = 25;
 const LIBRARY_STOP = new Set([
   "what", "where", "which", "when", "how", "does", "have", "about", "their", "they",
   "with", "from", "that", "this", "there", "here", "could", "would", "should", "will",
@@ -6570,7 +6578,7 @@ function libraryCut(text: string, max: number, query = ""): string {
   // A long page loses its middle, but not the passage the question names (S787, 2026-12-09:
   // a student at Los Angeles Regional Adult Education Consortium got nothing, because that
   // consortium's card sat in the middle of ELL Healthcare Pathways CPL Starting Points).
-  const at = libraryPassageAt(text, query);
+  const at = libraryPassageAt(text, query, max);
   const head0 = Math.floor(max * 0.6);
   if (at > head0) {
     const head = Math.floor(max * 0.4), focus = Math.floor(max * 0.35), tail = max - head - focus;
@@ -6605,7 +6613,8 @@ function libraryPhrases(query: string): string[] {
   }
   return out;
 }
-function libraryPassageAt(text: string, query: string): number {
+// max: the cut the caller makes, so "past the opening" means past that cut's opening.
+function libraryPassageAt(text: string, query: string, max = LIBRARY_TEXT_MAX): number {
   // One pass to words, then plain indexOf per phrase: a long question makes a few hundred phrases.
   const raw = String(text || "").toLowerCase();
   let norm = "";
@@ -6617,7 +6626,7 @@ function libraryPassageAt(text: string, query: string): number {
     if (word) { norm += raw[i]; back.push(i); gap = false; }
     else if (!gap) { norm += " "; back.push(i); gap = true; }
   }
-  const head = Math.floor(LIBRARY_TEXT_MAX * 0.6);
+  const head = Math.floor(max * 0.6);
   for (const ph of libraryPhrases(query).slice(0, 400)) {
     let at = norm.indexOf(ph), first = -1;
     while (at >= 0) {
@@ -6662,7 +6671,10 @@ function libraryPageFull(html: string): string {
     .replace(/&#x([0-9a-f]+);/gi, (_m, n) => String.fromCodePoint(parseInt(n, 16)))
     .replace(/&([a-z]+);/gi, (m, n) => LIBRARY_ENTITIES[n.toLowerCase()] ?? m);
   const text = body.split("\n").map((l) => l.replace(/\s+/g, " ").trim()).filter(Boolean).join("\n");
-  return text.slice(0, LIBRARY_PAGE_MAX);
+  if (text.length <= LIBRARY_PAGE_MAX) return text;
+  // Past the cap: the opening and the real end, so the no-question cut matches the whole page's.
+  const tail = LIBRARY_TEXT_MAX;
+  return text.slice(0, LIBRARY_PAGE_MAX - tail) + "\n …\n" + text.slice(text.length - tail);
 }
 
 const LIBRARY_RULE = `
@@ -7778,7 +7790,8 @@ Deno.serve(async (req: Request) => {
     let libraryTexts = libraryMatched.length > 0 ? await fetchLibraryTexts(libraryMatched) : null;
     if (libraryMatched.length === 0 && libraryPhrases(trimmedQuery).length > 0 && !libraryAsk(trimmedQuery)) {
       // Nothing in a title or topic fit: a hosted piece whose text names the question does (S787).
-      const hosted = (libraryRows || []).filter((p: any) => p && libraryHosted(p.url));
+      // At most LIBRARY_TEXT_SCAN_MAX pieces, so a large library never fans out a fetch per piece.
+      const hosted = (libraryRows || []).filter((p: any) => p && libraryHosted(p.url)).slice(0, LIBRARY_TEXT_SCAN_MAX);
       const allTexts = hosted.length > 0 ? await fetchLibraryTexts(hosted) : null;
       libraryMatched = matchLibraryByText(trimmedQuery, hosted, allTexts);
       libraryTexts = libraryMatched.length > 0 ? allTexts : null;
