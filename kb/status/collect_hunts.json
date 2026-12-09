@@ -3,12 +3,12 @@
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
   "rows": 284,
-  "frees": 44661,
+  "frees": 44599,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 4,
-   "courses": 44661,
+   "courses": 44599,
    "credentials": 881,
    "other": 4674,
    "programs": 2197
@@ -23,12 +23,12 @@
     "frees": 1776
    },
    "outline_source": {
-    "rows": 45,
-    "frees": 35509
+    "rows": 44,
+    "frees": 34478
    },
    "outline_reread": {
-    "rows": 38,
-    "frees": 6249
+    "rows": 39,
+    "frees": 7218
    },
    "programs_source_stale": {
     "rows": 1,
@@ -726,33 +726,6 @@
   },
   {
    "kind": "outline_source",
-   "college": "San Joaquin Delta College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "the census found no course outline system",
-   "found_on": "2026-12-06",
-   "frees": {
-    "n": 1031,
-    "what": "courses"
-   },
-   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
-   "pillar": "Collect",
-   "examples": [
-    "ACCT 10A",
-    "ACCT 11",
-    "ACCT 1A"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_source|San Joaquin Delta College"
-  },
-  {
-   "kind": "outline_source",
    "college": "El Camino College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
@@ -874,6 +847,33 @@
      "recheck_on": "2026-12-16"
     }
    ]
+  },
+  {
+   "kind": "outline_reread",
+   "college": "San Joaquin Delta College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "no SLO is on an Active-program course yet (a load receipt names it), and the census found no course outline system",
+   "found_on": "2026-12-06",
+   "frees": {
+    "n": 969,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-12-13",
+   "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
+   "examples": [
+    "ACCT 10A",
+    "ACCT 11",
+    "ACCT 1A"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|San Joaquin Delta College"
   },
   {
    "kind": "outline_source",

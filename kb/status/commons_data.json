@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-09T09:49:23Z",
+ "written_at": "2026-12-09T18:28:20Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -158,7 +158,7 @@
   "coe": "The regional labor market crosswalk is committed but not yet read per college here.",
   "loaded": "The load time is a column of the live program requirements table, which this file does not carry.",
   "owners": "The gap census names the change that would move each program, not who makes it; an owner joins each ask when the asks are filed with one.",
-  "slo": "Course SLO reads are committed for 50 hosts under kb/course_outcomes/<host>/, not yet read per college here; the SLO queue's state shows where the queue holds a college.",
+  "slo": "Course SLO reads are committed for 51 hosts under kb/course_outcomes/<host>/, not yet read per college here; the SLO queue's state shows where the queue holds a college.",
   "objectives": "Course objectives are committed for 42 hosts (ccc, cccd, cerritos_simplesyllabus, chabot, citruscollege, craftonhills, cuesta, elumen_avc, elumen_bakersfield, elumen_deanza, elumen_marin, elumen_porterville, elumen_sccollege, elumen_solano, elumen_westhillslemoore, elumen_westvalley, foothill, fresnocitycollege_simplesyllabus, gavilan, grok_cerro_coso_community, grok_college_of_the_desert, grok_evergreen_valley, grok_foothill, grok_lassen, grok_mt_san_jacinto, hancockcollege, laccd, lan, laspositas, lbcc_public, msjc_crosslist, mtsac_webcms, palomar, rccd, redwoods, reedley, riohondo, sac, saddleback, sdccd, shasta, siskiyous) under kb/course_outcomes/<host>/, not yet read per college here."
  },
  "statewide": {
@@ -13218,7 +13218,9 @@
    },
    "programs_file": "kb/status/commons_data_programs/san_joaquin_delta.json",
    "outcomes_file": "kb/status/commons_data_programs/san_joaquin_delta.outcomes.json",
-   "outline_system": null,
+   "outline_system": [
+    "handover"
+   ],
    "objectives_printed": null,
    "read_at": "2026-11-29T21:46:38Z",
    "read_kind": "capture",
@@ -13265,7 +13267,13 @@
      "cost_usd": 14.97,
      "platform": "acalog"
     },
-    "slo_read": null,
+    "slo_read": {
+     "run": "20261209162753",
+     "at": "2026-12-09T16:27:53Z",
+     "system": "handover",
+     "source_kind": "other",
+     "file": "kb/course_outcomes/san_joaquin_delta_handover/read_20261209162753_p1of1.json"
+    },
     "plo_programs": 227,
     "ppm_member": {
      "host": "programmap.deltacollege.edu",
