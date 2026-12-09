@@ -3,12 +3,12 @@
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
   "rows": 331,
-  "frees": 45311,
+  "frees": 45333,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 4,
-   "courses": 45311,
+   "courses": 45333,
    "credentials": 1061,
    "other": 4454,
    "programs": 2155
@@ -24,7 +24,7 @@
    },
    "outline_source": {
     "rows": 45,
-    "frees": 35487
+    "frees": 35509
    },
    "outline_reread": {
     "rows": 38,
@@ -386,6 +386,33 @@
   },
   {
    "kind": "outline_source",
+   "college": "Fullerton College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census found no course outline system",
+   "found_on": "2026-12-06",
+   "frees": {
+    "n": 1457,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-12-13",
+   "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
+   "examples": [
+    "ACCT 001",
+    "ACCT 100",
+    "ACCT 100BF"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Fullerton College"
+  },
+  {
+   "kind": "outline_source",
    "college": "Pasadena City College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census recorded sign_in at login.microsoftonline.com",
@@ -410,33 +437,6 @@
     "No source"
    ],
    "key": "outline_source|Pasadena City College"
-  },
-  {
-   "kind": "outline_source",
-   "college": "Fullerton College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "the census found no course outline system",
-   "found_on": "2026-12-06",
-   "frees": {
-    "n": 1435,
-    "what": "courses"
-   },
-   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-13",
-   "owner": "COBI (the nightly SLO read)",
-   "pillar": "Collect",
-   "examples": [
-    "ACCT 001",
-    "ACCT 100",
-    "ACCT 100BF"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_source|Fullerton College"
   },
   {
    "kind": "outline_reread",
@@ -5045,7 +5045,7 @@
    "kind": "programs_item1_page_not_found",
    "college": "Fullerton College",
    "source": "Sam's item 1 sort (kb/reference/programs/item1_sort_20261202.csv, bucket c, code B: bot check) against the harvest's committed capture",
-   "reason": "8 Active programs with no page found. The sort's own reader was stopped at this host (bot check); the harvest's capture of 2026-12-02 read 434 pages, so the catalog is on file: 8 with a closed list no page bound.",
+   "reason": "8 Active programs with no page found. The sort's own reader was stopped at this host (bot check); the harvest's capture of 2026-12-08 read 434 pages, so the catalog is on file: 8 with a closed list no page bound.",
    "examples": [
     "44110 Drone and Autonomous Systems",
     "46098 Drone and Autonomous Systems",

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-09T06:42:37Z",
+ "written_at": "2026-12-09T06:59:15Z",
  "rows": [
   {
    "key": "requirements",
@@ -15,7 +15,7 @@
    "status_file": "kb/status/program-requirements.json",
    "pair": [
     {
-     "n": 15774,
+     "n": 15782,
      "of": 20282,
      "words": "complete at 118 colleges",
      "open": "#program-requirements/list"
@@ -33,7 +33,7 @@
      "open": "#program-requirements/list/fail"
     },
     {
-     "n": 2458,
+     "n": 2450,
      "words": "active programs with no record yet",
      "owner": "the harvest",
      "carry": "routine",
@@ -55,15 +55,15 @@
    ],
    "machine": {
     "what": "the last college read",
-    "at": "2026-12-08T11:24:34Z",
+    "at": "2026-12-08T11:26:50Z",
     "every_hours": null
    },
    "facts": {
     "active": 20282,
-    "complete": 15774,
+    "complete": 15782,
     "failing": 2050,
-    "unread": 2458,
-    "records": 19439,
+    "unread": 2450,
+    "records": 19447,
     "colleges": 118,
     "outside_active": 1615,
     "confirmed": 33,
@@ -346,7 +346,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-04T06:33:26Z",
+    "at": "2026-12-08T10:19:26Z",
     "every_hours": null
    },
    "facts": {
@@ -786,7 +786,7 @@
    {
     "ref": "requirements",
     "title": "Program Requirements",
-    "n": 2458,
+    "n": 2450,
     "words": "active programs with no record yet",
     "owner": "the harvest",
     "open": "#program-requirements/list/unread"
