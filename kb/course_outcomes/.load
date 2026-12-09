@@ -1,2 +1,2 @@
-host=fresnocitycollege_simplesyllabus
-run=2026-12-09T02:15Z S785 Fresno City College, Simple Syllabus read 48193440338 (1 part; one public syllabus per course, Sam 2026-12-08 2:22 and ~2:29 PM PT; source_kind other; dry run 2,839 rows, 3 skipped with no SLO section; insert-only)
+host=san_joaquin_delta_handover
+run=2026-12-09T17:11Z S786 San Joaquin Delta College, 2026-27 SLO book, Sam's hand-over (#4447; read 20261209162753, 1 part; source_kind other; dry run 1,469 rows, 3,775 items, 0 skipped; insert-only)
