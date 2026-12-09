@@ -1090,6 +1090,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `kb/_second_reader.py` | workflows: `second-reader.yml` | — |
 | `kb/_seed_projects_apply.py` | workflows: `projects-seed-apply.yml` | — |
 | `kb/_seed_workplan_goals_apply.py` | workflows: `workplan-goals-seed-apply.yml` | — |
+| `kb/_simple_syllabus_read.py` | workflows: `simple-syllabus-read.yml` | — |
 | `kb/_statewide_subject_codes.py` | workflows: `daily-dashboard.yml` | — |
 | `kb/_subj4_apply.py` | workflows: `phase-1e-apply.yml` | — |
 | `kb/_subj4_apply_supabase.py` | workflows: `phase-1e-apply.yml` | — |
@@ -1169,7 +1170,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `kb/cos_match_out` | none found | committed by: `cos-authority-sync.yml` |
 | `kb/cos_matches.json` | tabs: `credential-reference` · scripts: `kb/_match_cos_authority.py` | committed by: `cos-authority-sync.yml` |
 | `kb/course_crosswalk.json` | scripts: `kb/_anchor_rekey_apply.py`, `kb/_curation_01.py`, `kb/_esl_package_dryrun.py`, `kb/_zband_retire_dryrun.py` | scripts: `kb/_anchor_rekey_apply.py`, `kb/_seed_cx_common_courses.py` |
-| `kb/course_outcomes` | none found | committed by: `course-outcomes-read.yml` |
+| `kb/course_outcomes` | none found | committed by: `course-outcomes-read.yml`, `simple-syllabus-read.yml` |
 | `kb/course_outcomes/*/read_*.json` | scripts: `kb/_build_commons_status.py` | — |
 | `kb/course_outcomes/ccsf_recall.json` | scripts: `kb/_course_outcomes_read.py` | — |
 | `kb/course_outcomes/citrus_recall.json` | scripts: `kb/_course_outcomes_read.py` | — |
@@ -1944,6 +1945,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `tests/exhibits_review_build_test.py` | workflows: `js-tests.yml` | — |
 | `tests/exhibits_sweep_build_test.py` | workflows: `js-tests.yml` | — |
 | `tests/file_found_subject_titles_test.py` | workflows: `js-tests.yml` | — |
+| `tests/fixtures` | none found | committed by: `simple-syllabus-read.yml` |
 | `tests/fixtures/ela_s714_sections.json` | scripts: `kb/_program_piles_s714_ela.py` | — |
 | `tests/fixtures/option_lists_statewide_s727.json` | scripts: `kb/_program_piles_s727_arc.py` | — |
 | `tests/fixtures/saddleback_shapes_statewide_s730.json` | scripts: `kb/_program_piles_s730_saddleback.py` | — |
@@ -2258,6 +2260,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `tests/session_spend_build_test.py` | workflows: `js-tests.yml` | — |
 | `tests/sheet181_ruled_renames_test.py` | workflows: `js-tests.yml` | — |
 | `tests/side_by_side_test.py` | workflows: `js-tests.yml` | — |
+| `tests/simple_syllabus_read_test.py` | workflows: `js-tests.yml` | — |
 | `tests/skyview_built_from_source_test.py` | workflows: `js-tests.yml` | — |
 | `tests/slash_titles_test.py` | workflows: `js-tests.yml` | — |
 | `tests/spend_daily_build_test.py` | workflows: `js-tests.yml` | — |
@@ -2302,6 +2305,8 @@ collapse to one `<date>` family so writer and reader edges join.
 | `tests/veteran_sprint_jst_test.py` | workflows: `js-tests.yml` | — |
 | `tests/video_context_test.py` | workflows: `js-tests.yml` | — |
 | `tests/vision_2030_first_light_test.py` | workflows: `js-tests.yml` | — |
+| `tests/wexp_remint_a2_test.py` | workflows: `js-tests.yml` | — |
+| `tests/wexp_remint_flag_builders_test.py` | workflows: `js-tests.yml` | — |
 | `tests/wexp_remint_s777_test.py` | workflows: `js-tests.yml` | — |
 | `tests/wexp_subjects_sam_2026_12_07_test.py` | workflows: `js-tests.yml` | — |
 | `tests/workflow_failure_watch_test.py` | workflows: `js-tests.yml` | — |
@@ -2342,6 +2347,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | Service | Called by |
 |---|---|
 | `%s` | scripts: `kb/_college_contacts_harvest.py`, `kb/_laccd_elumen_read.py`, `kb/_program_sequence_ppm.py` |
+| `%s.simplesyllabus.com` | scripts: `kb/_simple_syllabus_read.py` |
 | `*.github.io` | scripts: `scripts/catalog_framing.py` |
 | `127.0.0.1` | `worker:cloudflare-worker-proxy.js`, `worker:worker-to-paste.js` |
 | `127.0.0.1:` | modules: `prototype/check_ccr_atlas.js`, `prototype/check_skyview_sweep.js`, `scripts/a11y.js`, `scripts/check_memory_briefing_layout.js`, `scripts/commons_clickthrough.js`, `scripts/commons_data_values_check.js`, `scripts/tab_review_sheet/capture.js`, `scripts/tab_review_sheet/tab.js` · scripts: `prototype/mockup_harness/capture.mjs`, `prototype/mockup_harness/capture_model_words.mjs`, `prototype/mockup_harness/capture_mycpl.mjs` |
@@ -2587,5 +2593,5 @@ check these BY HAND before trusting an absence:
 - `kb/_row_audit_prune.py`
 - `scripts/supabase_migrate.py`
 
-Coverage: 503 Supabase tables · 72 RPCs · 16 edge functions · 1615 file
-datasets · 213 external services · 813 consumers · 82 workflows · 41 tabs.
+Coverage: 503 Supabase tables · 72 RPCs · 16 edge functions · 1620 file
+datasets · 214 external services · 815 consumers · 83 workflows · 41 tabs.

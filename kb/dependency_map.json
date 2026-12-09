@@ -4,10 +4,10 @@
   "supabase_tables": 503,
   "rpcs": 72,
   "edge_functions": 16,
-  "file_datasets": 1615,
-  "external_services": 213,
-  "consumers": 813,
-  "workflows": 82,
+  "file_datasets": 1620,
+  "external_services": 214,
+  "consumers": 815,
+  "workflows": 83,
   "data_js_files": 71,
   "tabs": 41
  },
@@ -354,6 +354,18 @@
      "direction": "read",
      "how": "url",
      "line": 421
+    }
+   ],
+   "main_committers": []
+  },
+  "external:%s.simplesyllabus.com": {
+   "consumers": [
+    {
+     "id": "script:kb/_simple_syllabus_read.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "url",
+     "line": 477
     }
    ],
    "main_committers": []
@@ -1779,7 +1791,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 4218,
+     "line": 4235,
      "tabs": [
       "cpl-pathways"
      ]
@@ -2605,7 +2617,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 4217,
+     "line": 4234,
      "tabs": [
       "cpl-pathways"
      ]
@@ -3874,7 +3886,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 4216,
+     "line": 4233,
      "tabs": [
       "cpl-pathways"
      ]
@@ -4917,7 +4929,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 2528,
+     "line": 2545,
      "tabs": [
       "cpl-pathways"
      ]
@@ -6883,7 +6895,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 2242,
+     "line": 2259,
      "tabs": [
       "cpl-pathways"
      ]
@@ -7170,7 +7182,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 5006,
+     "line": 5026,
      "tabs": [
       "cpl-pathways"
      ]
@@ -7211,7 +7223,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 4322,
+     "line": 4339,
      "tabs": [
       "cpl-pathways"
      ]
@@ -7561,7 +7573,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 5288,
+     "line": 5318,
      "tabs": [
       "cpl-pathways"
      ]
@@ -7858,7 +7870,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 5275,
+     "line": 5305,
      "tabs": [
       "cpl-pathways"
      ]
@@ -7935,7 +7947,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 5269,
+     "line": 5299,
      "tabs": [
       "cpl-pathways"
      ]
@@ -8294,7 +8306,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 3626,
+     "line": 3643,
      "tabs": [
       "cpl-pathways"
      ]
@@ -8344,7 +8356,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 5235,
+     "line": 5265,
      "tabs": [
       "cpl-pathways"
      ]
@@ -8367,7 +8379,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 3798,
+     "line": 3815,
      "tabs": [
       "cpl-pathways"
      ]
@@ -8430,7 +8442,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 5283,
+     "line": 5313,
      "tabs": [
       "cpl-pathways"
      ]
@@ -8644,7 +8656,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 5256,
+     "line": 5286,
      "tabs": [
       "cpl-pathways"
      ]
@@ -12706,6 +12718,19 @@
    "consumers": [
     {
      "id": "workflow:workplan-goals-seed-apply.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:kb/_simple_syllabus_read.py": {
+   "consumers": [
+    {
+     "id": "workflow:simple-syllabus-read.yml",
      "kind": "workflow",
      "direction": "run",
      "how": "yaml",
@@ -16919,6 +16944,10 @@
    "producers": [
     {
      "by": "workflow:course-outcomes-read.yml",
+     "how": "commit"
+    },
+    {
+     "by": "workflow:simple-syllabus-read.yml",
      "how": "commit"
     }
    ],
@@ -27961,7 +27990,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 4679,
+     "line": 4696,
      "tabs": [
       "cpl-pathways"
      ]
@@ -31055,7 +31084,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2876,
+     "line": 2893,
      "tabs": [
       "cpl-pathways"
      ]
@@ -33962,6 +33991,17 @@
      "direction": "run",
      "how": "yaml",
      "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:tests/fixtures": {
+   "consumers": [],
+   "producers": [
+    {
+     "by": "workflow:simple-syllabus-read.yml",
+     "how": "commit"
     }
    ],
    "served": false,
@@ -38091,6 +38131,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:tests/simple_syllabus_read_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:tests/skyview_built_from_source_test.py": {
    "consumers": [
     {
@@ -38651,6 +38704,32 @@
    "main_committers": []
   },
   "file:tests/vision_2030_first_light_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:tests/wexp_remint_a2_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:tests/wexp_remint_flag_builders_test.py": {
    "consumers": [
     {
      "id": "workflow:js-tests.yml",
@@ -47982,7 +48061,7 @@
      "kind": "module",
      "direction": "read",
      "how": "helper",
-     "line": 4522,
+     "line": 4539,
      "tabs": [
       "cpl-pathways"
      ]
@@ -48021,7 +48100,7 @@
      "kind": "module",
      "direction": "read",
      "how": "helper",
-     "line": 2227,
+     "line": 2244,
      "tabs": [
       "cpl-pathways"
      ]
@@ -51232,7 +51311,7 @@
      "kind": "module",
      "direction": "read",
      "how": "helper",
-     "line": 2697,
+     "line": 2714,
      "tabs": [
       "cpl-pathways"
      ]
@@ -68613,7 +68692,7 @@
      "kind": "module",
      "direction": "read",
      "how": "helper",
-     "line": 1998,
+     "line": 2015,
      "tabs": [
       "cpl-pathways"
      ]
@@ -73231,7 +73310,7 @@
      "kind": "module",
      "direction": "read",
      "how": "helper",
-     "line": 1659,
+     "line": 1665,
      "tabs": [
       "cpl-pathways"
      ]
@@ -73321,7 +73400,7 @@
      "kind": "module",
      "direction": "read",
      "how": "helper",
-     "line": 1682,
+     "line": 1692,
      "tabs": [
       "cpl-pathways"
      ]
@@ -89799,6 +89878,8 @@
     "tests/stray_code_remint_test.py",
     "tests/athl_four_remint_test.py",
     "tests/wexp_remint_s777_test.py",
+    "tests/wexp_remint_a2_test.py",
+    "tests/wexp_remint_flag_builders_test.py",
     "tests/rekey_crnc_mirrors_test.py",
     "tests/custom_report_response_test.py",
     "tests/probe_lifecycle_checks_test.py",
@@ -89882,6 +89963,7 @@
     "tests/outcome_read_order_test.py",
     "tests/deanza_code_rekey_s781n_test.py",
     "tests/laccd_elumen_read_test.py",
+    "tests/simple_syllabus_read_test.py",
     "tests/elumen_campus_prefix_test.py",
     "tests/course_outcomes_objectives_standing_test.py",
     "tests/next_slo_colleges_test.py",
@@ -90416,6 +90498,21 @@
    ],
    "adds": [],
    "push": null,
+   "deploys": [],
+   "chain": [],
+   "urls": []
+  },
+  "simple-syllabus-read.yml": {
+   "name": "Simple Syllabus read",
+   "crons": [],
+   "scripts": [
+    "kb/_simple_syllabus_read.py"
+   ],
+   "adds": [
+    "kb/course_outcomes/",
+    "tests/fixtures/"
+   ],
+   "push": "triggering branch",
    "deploys": [],
    "chain": [],
    "urls": []
