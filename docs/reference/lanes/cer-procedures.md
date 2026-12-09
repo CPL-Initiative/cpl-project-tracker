@@ -121,7 +121,7 @@ The review queue's builder, the students function and the buttons: `docs/exhibit
 
 Sheet 148's rulings (the Credential Catalog's name and links, the CER and EACR tabs retired) and Sheet 149's (fold, routine) are in the lessons doc.
 
-**Rules (`#exhibits/rules`, SkyBilberry, 2026-10-31; Teach a rule's *Send to the routine*):** verbatim in `docs/exhibit_canonicalization_lessons_archive.md`, *Moved from the lane (S774 checkpoint)*. Guards: `tests/exhibits_rules.test.js`, `tests/cer_procedures_test.py`.
+**Rules (`#exhibits/rules`, SkyBilberry, 2026-10-31; Teach a rule's *Send to the routine*):** verbatim in `docs/exhibit_canonicalization_lessons_archive.md`, *Moved from the lane (S774 checkpoint)*. Guards: `tests/exhibits_rules.test.js`, `tests/cer_procedures_test.py`. **The rule Sam sent on 2026-11-19** (a course outside COCI gives its own title; `non-coci-course-takes-course-title`) is in the store, off, since #4293, and its `cer_procedure_built` row is live (S786n, 2026-12-09; receipt `kb/cer_procedures_out/routine/2026-12-09.json`; its dry run reads 18 waiting). It turns on only on Sam's Turn on in the Rules view.
 
 **IB and CLEP on the AP pattern (SkyInkberry and SkyTeaberry, 2026-11-01; Sam kept both, Sheet 150 cards 1 and 2)** moved verbatim to `docs/cer_v2_redesign_lessons.md` (*Moved from the lane, SkyBeacon, 2026-11-06*).
 

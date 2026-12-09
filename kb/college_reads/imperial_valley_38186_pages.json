@@ -1,0 +1,19 @@
+{
+ "_readme": "S786n night run, 2026-12-09 (the 10:12Z firing). Imperial Valley College 38186 Microsoft Office & Windows (Approved) holds a filed record read from .../8518/8606/8641 (heading MICROSOFT OFFICE AND WINDOWS (CERTIFICATE), 8 of 8 listed courses). The Dec 9 free capture (run 48244929056, #4425) did not read that page and reports the program as page claimed, with two candidate pages, .../8606/8619 and .../8580/8309. Hunt row hunt-programs-imperial-valley-38186-page-claimed says what decides it: a free read of the three addresses. This read asks, on the catalog's own JSON as the capture reads it, whether 8641 still answers under the program's title and what the two candidates are headed. Three entries, no render, no model call. The session container cannot reach the host (proxy 403).",
+ "college": "Imperial Valley College",
+ "questions": {
+  "heading": "Does the entry still answer, what is its heading, and does it list CIS 115, 120, 121, 124, 125, 130, 131 and 159?"
+ },
+ "keywords": [
+  "MICROSOFT",
+  "Windows",
+  "CIS ?1\\d\\d",
+  "Certificate",
+  "[Uu]nits"
+ ],
+ "pages": [
+  {"url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8641", "answers": ["heading"], "cq_view": true, "cq_catalog": 15},
+  {"url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8619", "answers": ["heading"], "cq_view": true, "cq_catalog": 15},
+  {"url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8309", "answers": ["heading"], "cq_view": true, "cq_catalog": 15}
+ ]
+}

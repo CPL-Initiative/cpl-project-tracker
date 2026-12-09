@@ -1,0 +1,51 @@
+{
+ "what": "The CPL queue routine's step 7 (rules sent from the Exhibits tab): one cer_procedure_built row for the rule Sam sent on 2026-11-19, INSERT-only, ON CONFLICT DO NOTHING (Rule 10).",
+ "session": "S786n, the 10:12Z firing of 2026-12-09",
+ "table": "public.kb_curation",
+ "cohort_reviewer_email": "cer-routine-s786n@bot",
+ "request": "_CER_PROCEDURE_REQUEST::2026-11-19T17:41:13Z-38b4",
+ "request_sent_by": "slee@cccco.edu",
+ "request_sent_at": "2026-11-19T17:41:13.297418+00:00",
+ "procedure": "non-coci-course-takes-course-title",
+ "procedure_state": "in kb/cer_procedures.json since #4293 (e34e573a), on: false; no cer_procedure_switch row exists, so it stays off (Turn on is the person's word)",
+ "pre_read": {
+  "at": "2026-12-09T10:19Z",
+  "built_rows_for_request": 0,
+  "switch_rows_for_request": 0
+ },
+ "dry_run": "python3 kb/_cer_procedures.py --try non-coci-course-takes-course-title (writes nothing): 18 waiting, 0 settled, 0 held, 0 changed",
+ "row": {
+  "course_id": "_CER_PROCEDURE_REQUEST::2026-11-19T17:41:13Z-38b4",
+  "field": "cer_procedure_built",
+  "value": {
+   "procedure": "non-coci-course-takes-course-title",
+   "name": "A course outside COCI gives its own title",
+   "kind": "guidance",
+   "on": false,
+   "request": "_CER_PROCEDURE_REQUEST::2026-11-19T17:41:13Z-38b4",
+   "at": "2026-12-09T10:19:26Z",
+   "queue": {
+    "waiting": 18,
+    "settled": 0,
+    "held": 0,
+    "changed": 0,
+    "examples": []
+   },
+   "reasks": 18,
+   "pr": 4293
+  }
+ },
+ "inserted": 1,
+ "live_select": {
+  "sql": "insert ... on conflict (course_id, field) do nothing returning course_id, field, reviewer_email, reviewed_at",
+  "returned": [
+   {
+    "course_id": "_CER_PROCEDURE_REQUEST::2026-11-19T17:41:13Z-38b4",
+    "field": "cer_procedure_built",
+    "reviewer_email": "cer-routine-s786n@bot",
+    "reviewed_at": "2026-12-09T10:19:35.963967+00:00"
+   }
+  ]
+ },
+ "undo": "delete from kb_curation where reviewer_email = 'cer-routine-s786n@bot' and field = 'cer_procedure_built';"
+}
