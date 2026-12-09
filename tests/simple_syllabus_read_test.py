@@ -178,6 +178,28 @@ check("(6b) a Continued section joins its list", len(r["objectives"]) == 3, r["o
 r = S.read_page("<h2>Student Learning Outcomes</h2><p>Students will score 3.5 or better on 2 essays.</p><h2>N</h2>")
 check("(6b) a decimal or a bare number is no marker", len(r["outcomes"]) == 1, r["outcomes"])
 
+# (10b) privacy in the items themselves (the S785 full read's FM 19, RN 35B and ADN 220)
+r = S.read_page("<h2>Course Objectives</h2><p>1. Develop a planned program of work experience.<br>"
+                "Title: Work Experience - ( FM - 19 )<br>Section #: 63401 - Units: 8.00<br>Instructor: Pat Doe<br>"
+                "Term: 2023SP<br>Room: BE 133</p><h2>N</h2>")
+check("(10b) a schedule block under objectives files nothing after it",
+      r["objectives"] == ["1. Develop a planned program of work experience."] and r["privacy_cut"] >= 1, r)
+r = S.read_page("<h2>Course Objectives</h2><p>1. Describe resources. Teacher: 2. Discuss risk. Teacher:</p><h2>N</h2>")
+check("(10b) a trailing Teacher: label is cut", r["objectives"] == ["1. Describe resources.", "2. Discuss risk."],
+      r["objectives"])
+r = S.read_page("<h2>Student Learning Outcomes</h2><ul><li>Apply safety protocols.</li><li>The student will email "
+                "Ms. Doe at pdoe@example.edu to reschedule.</li></ul><h2>N</h2>")
+check("(10b) an item with an email or a titled name is dropped", r["outcomes"] == ["Apply safety protocols."],
+      r["outcomes"])
+try:
+    S.person_free([{"code_printed": "X 1", "outcomes": ["Instructor: Pat Doe"], "objectives": []}])
+    check("(10b) the filer stops on a person's label", False)
+except SystemExit as e:
+    check("(10b) the filer stops on a person's label", "PRIVACY STOP" in str(e))
+r = S.read_page("<h2>Student Learning Outcomes</h2><p>1. Measured by instructor evaluation. 2. Plan a term "
+                "project.</p><h2>N</h2>")
+check("(10b) an outcome that only mentions an instructor or a term is kept", len(r["outcomes"]) == 2, r["outcomes"])
+
 # (7)-(9): a filed read over fixture pages, and the loader's own rows_from on it
 cer_lib = [{"code": "pnbwtwblq", "title": "ENGL C1000 30138", "sub_title": "Academic Reading and Writing",
             "term_name": "2026 Fall", "term_id": "f26"},

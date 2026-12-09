@@ -70,7 +70,7 @@ TITLE = re.compile(r"^(?P<subject>.+?)\s+(?P<number>\S+)\s+(?P<section>\d{4,6})(
 KEPT = ("code", "code_printed", "course_key", "title", "term_name", "term_start", "section", "doc_code",
         "syllabi_for_course", "report", "status", "source_kind", "heading", "lead", "outcomes", "shape", "fingerprint",
         "maps_to", "objectives", "objectives_heading", "objectives_lead", "objectives_fingerprint", "named_by",
-        "college", "college_from_file", "match", "confidence", "flags", "why_none", "note")
+        "college", "college_from_file", "match", "confidence", "flags", "why_none", "note", "privacy_cut")
 PERSON_HEAD = re.compile(r"instructor|faculty|contact|office|professor|teacher", re.I)
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 
@@ -287,12 +287,58 @@ def items_of(fragment: str) -> list[str]:
 LETTER = re.compile(r"[^\W\d_]")
 
 
+# Privacy (S785 full read): a section-schedule block printed under an outcome heading files the section's Title,
+# Section #, Instructor, meeting days and room (Fresno's FM 19 and MKTG 19), a "Teacher:" label trails an item (RN 35B),
+# and a policy line names a staff member with her address (Cerritos ADN 220). An item is cut at the first such label;
+# once a schedule block starts, nothing after it in that section is kept; an item that carries an email address or
+# names a person by title is dropped. person_free() is the filer's hard stop for anything that slips past.
+SCHEDULE = re.compile(r"\s*\b(Title|Section\s*#|Instructor|Meeting Days(?:/Times)?|Start Date|Census Date)\s*[:#]", re.I)
+CONTACT = re.compile(r"\s*\b(Teacher|Professor|Faculty|E-?mail|Phone|Office(?:\s+Hours)?|End Date|Term|Room)\s*:",
+                     re.I)
+TITLED_NAME = re.compile(r"\b(Mr|Ms|Mrs|Dr)\.\s+[A-Z][a-z]+")
+
+
+def clean_items(items: list[str]) -> tuple[list[str], int]:
+    """The items with schedule and contact text removed, and how many items were dropped or cut."""
+    out, touched = [], 0
+    for x in items:
+        if EMAIL.search(x) or TITLED_NAME.search(x):
+            touched += 1
+            continue
+        m = SCHEDULE.search(x)
+        if m:
+            head = x[:m.start()].strip()
+            touched += 1
+            if LETTER.search(head):
+                out.append(head)
+            touched += len(items) - items.index(x) - 1
+            break
+        c = CONTACT.search(x)
+        if c:
+            touched += 1
+            x = x[:c.start()].strip()
+        if LETTER.search(x):
+            out.append(x)
+    return out, touched
+
+
+def person_free(rows: list[dict]) -> None:
+    """Refuse to file a read whose items carry an email address, a schedule or contact label, or a titled name."""
+    for r in rows:
+        for x in (r.get("outcomes") or []) + (r.get("objectives") or []):
+            if EMAIL.search(x) or SCHEDULE.search(x) or TITLED_NAME.search(x) or re.search(
+                    r"\b(Instructor|Teacher|Professor)\s*:", x, re.I):
+                raise SystemExit("PRIVACY STOP: %s files %r" % (r.get("code_printed"), x[:80]))
+
+
 def read_page(page: str) -> dict:
     """SLOs and objectives as printed. An objectives heading that also names outcomes is not the objectives."""
     slo_head, slo_html = section(page, SLO_WORDS)
     obj_head, obj_html = section(page, OBJ_WORDS, exclude=SLO_WORDS)
-    slos, objs = items_of(slo_html), items_of(obj_html)
-    return {"heading": slo_head, "outcomes": slos, "objectives_heading": obj_head, "objectives": objs}
+    slos, n1 = clean_items(items_of(slo_html))
+    objs, n2 = clean_items(items_of(obj_html))
+    return {"heading": slo_head, "outcomes": slos, "objectives_heading": obj_head, "objectives": objs,
+            "privacy_cut": n1 + n2}
 
 
 def fingerprint(items: list[str]) -> str:
@@ -445,7 +491,8 @@ def row_of(it: dict, page: dict | None, status, tenant: str, join: Join, college
     row.update(heading=page["heading"], outcomes=slos,
                shape="list" if len(slos) > 1 else ("paragraph" if slos else "none"),
                fingerprint=fingerprint(slos) if slos else None, objectives_heading=page["objectives_heading"],
-               objectives=objs, objectives_fingerprint=fingerprint(objs) if objs else None)
+               objectives=objs, objectives_fingerprint=fingerprint(objs) if objs else None,
+               privacy_cut=page.get("privacy_cut", 0))
     if status != 200:
         row["note"] = "the syllabus answered HTTP %s" % status
     elif not slos and not objs and not row["why_none"]:
@@ -466,7 +513,8 @@ def summarize(rows: list[dict]) -> dict:
             "in_program_records": sum(1 for r in rows if r.get("named_by")),
             "not_in_program_records": sum(1 for r in rows if not r.get("named_by")),
             "not_200": sum(1 for r in rows if r.get("status") != 200),
-            "kept_sams_save": sum(1 for r in rows if r.get("note") == "kept: Sam's save")}
+            "kept_sams_save": sum(1 for r in rows if r.get("note") == "kept: Sam's save"),
+            "privacy_cut_items": sum(r.get("privacy_cut") or 0 for r in rows)}
 
 
 def head_of(run: str, tenant: str, meta: dict, terms: int, gaps: list[str], record_count: int) -> dict:
@@ -492,6 +540,7 @@ def now() -> str:
 
 
 def file_read(run: str, rows: list[dict], head: dict, folder: str) -> list[str]:
+    person_free(rows)
     parts, paths = split_rows(rows), []
     os.makedirs(folder, exist_ok=True)
     for i, part in enumerate(parts, 1):
