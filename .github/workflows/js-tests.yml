@@ -3138,6 +3138,11 @@ jobs:
       - name: Mt. SAC WebCMS objectives (converter, key rule, dedupe, loader skip and flag)
         if: matrix.shard == 4
         run: python3 tests/mtsac_webcms_convert_test.py
+      # MPC's COR library, Sam's hand-over (S786, #4452): the CSV less its superseded file names, the U+F0B7 strip,
+      # confidence 85 or the row's lower score, the two holds, the flags, decimal course keys, the loader's rows.
+      - name: MPC COR hand-over (converter, holds, flags, bullet strip, load rows)
+        if: matrix.shard == 4
+        run: python3 tests/mpc_handover_convert_test.py
       # The newer read wins by its date, never by the run number's size (Sam, 2026-11-30): a 14-digit Grok run must
       # not outrank a later tracker reread, in the loader or in the builders that pick a course's newest read.
       # Made-up records, no network. Pure-stdlib python.

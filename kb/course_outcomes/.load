@@ -1,2 +1,2 @@
-host=san_joaquin_delta_handover
-run=2026-12-09T17:11Z S786 San Joaquin Delta College, 2026-27 SLO book, Sam's hand-over (#4447; read 20261209162753, 1 part; source_kind other; dry run 1,469 rows, 3,775 items, 0 skipped; insert-only)
+host=monterey_peninsula_handover
+run=2026-12-09T17:45Z S787 Monterey Peninsula College, COR library, Sam's hand-over (#4452; read 20261209163629, 1 part; source_kind course_outline; dry run 2,459 rows: 1,226 SLO with 2,989 items, 1,233 objective with 7,928 items, 10 skipped with reasons; ENGL 2 and POLS 90 held; insert-only)
