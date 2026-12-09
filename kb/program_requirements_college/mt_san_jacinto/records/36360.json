@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 10082,
-    "output_tokens": 3590,
+    "output_tokens": 3022,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,40 +30,41 @@
     "model": null
    }
   ],
-  "output_tokens": 3590,
+  "output_tokens": 3022,
   "output_tokens_details": {
-   "thinking_tokens": 1290
+   "thinking_tokens": 905
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.11213,
- "ms": 27301,
- "seconds": 27.8,
+ "cost_usd": 0.10077,
+ "ms": 22910,
+ "seconds": 23.2,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 40,
+   "placed": 41,
    "listed": 41,
-   "share": 0.976,
-   "missing": [
-    "BIOL115"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "BIOLC1000",
+     "listed": "BIOL115",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 1,
-   "codes": [
-    "BIOLC1000"
-   ],
-   "flagged": [
-    "BIOLC1000"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
@@ -460,16 +461,15 @@
    }
   ],
   "notes": [
-   "Requirements tab prints 'Total Units 18-19' and 'Units for Major 18-19'; recorded as total_units. 'Total Units for A.A.-T Degree 60 units' recorded as degree_total; Cal-GETC Pattern 34 as ge_units.",
-   "Transferrable electives are 'as needed to reach 60 transferable units' with no units printed; electives_fill_degree set true. Page also notes 'Possible double counting: 13 units'.",
-   "PSYC/SOCI-121 printed as a cross-listed alternative to STAT-C1000; recorded as two alternatives PSYC-121 and SOCI-121.",
-   "Closed list stores CDE101, CDE148, CDEVC1000, CDEVC1000H without spaces; matched to catalog CDE-101, CDE-148, CDEV-C1000, CDEV-C1000H.",
-   "BIOL-C1000 (non-honors) is not in the closed list; only BIOL C1000H is, so BIOL-C1000 is marked catalog_addition.",
-   "Units are printed only on the first row of each core 'or' group and not beside individual List A courses; those units left null.",
-   "No program learning outcomes are printed in the text.",
-   "Careers drawn from the overview sentence 'broad undergraduate preparation for students interested in child and adolescent care and education, elementary education, special education, and a variety of youth-related social service careers'; reviewer may judge whether the first three are career fields.",
-   "The Program Map tab is a recommended sequence including GE courses and was not used for blocks."
+   "Requirements tab prints units only beside the first course of each core row and none beside List A courses; per-course units left null.",
+   "STAT-C1000 row lists 'or PSYC/SOCI-121'; recorded PSYC-121 and SOCI-121 as separate alternatives.",
+   "BIOL-C1000 is not in the closed list (only BIOL C1000H is); marked as catalog addition.",
+   "Closed list writes CDE101, CDE148, CDEVC1000, CDEVC1000H without space/hyphen; matched to catalog CDE-101, CDE-148, CDEV-C1000, CDEV-C1000H.",
+   "Page prints 'Possible double counting: 13 units' between major and Cal-GETC; transferable electives fill to 60 units with no units printed.",
+   "Program Map tab is a recommended sequence (total 60-61) and was not used for requirements.",
+   "No program learning outcomes printed; Career Exploration tab shows no content. Careers taken from the overview description."
   ]
  },
- "extracted_run": "39779328144"
+ "extracted_run": "48077888187",
+ "catalog_year": "2026-2027"
 }

@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 10001,
-    "output_tokens": 2605,
+    "output_tokens": 2435,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,40 +30,41 @@
     "model": null
    }
   ],
-  "output_tokens": 2605,
+  "output_tokens": 2435,
   "output_tokens_details": {
-   "thinking_tokens": 843
+   "thinking_tokens": 775
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.0921,
- "ms": 20744,
- "seconds": 21.9,
+ "cost_usd": 0.0887,
+ "ms": 19372,
+ "seconds": 19.5,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 26,
+   "placed": 27,
    "listed": 27,
-   "share": 0.963,
-   "missing": [
-    "BIOL115"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "BIOLC1000",
+     "listed": "BIOL115",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 1,
-   "codes": [
-    "BIOLC1000"
-   ],
-   "flagged": [
-    "BIOLC1000"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
@@ -183,7 +184,7 @@
       "alternatives": [
        {
         "code": "SOCI-121",
-        "units": null,
+        "units": 3,
         "catalog_addition": false
        }
       ],
@@ -383,14 +384,14 @@
    }
   ],
   "notes": [
-   "PSYC/SOCI-121 and PSYC/SOCI-105(H) are cross-listed; recorded as PSYC codes with SOCI codes as alternatives.",
-   "List B also allows any List A course not already used; List C allows any List A or List B course not already used. Those courses are not repeated in the List B/C blocks.",
-   "Individual units are not printed beside List A/B/C courses; only list totals (3-4, 3, 3) are printed.",
-   "BIOL-C1000 is printed in the catalog but the closed list only has BIOL C1000H; marked as catalog addition.",
-   "Closed-list codes CDEVC1000, CDEVC1000H, PSYC108H matched to catalog codes CDEV-C1000, CDEV-C1000H, PSYC-108H despite formatting differences.",
-   "Degree total 60 units printed ('Total Units for A.A.-T Degree: 60 units'); Cal-GETC 34 units; possible double counting 13 units; transferable electives as needed to reach 60 units with no units printed.",
-   "No program learning outcomes or careers printed; the Career Exploration tab had no content in the text. Program map lists areas of interest (Business & Industry, Education and Advocacy, Neuroscience, Therapy and Counseling) as elective guidance, not recorded as careers."
+   "List B also allows any List A course not already used; List C allows any List A or List B course not already used. These courses are recorded only in their own list.",
+   "PSYC/SOCI-121 and PSYC/SOCI-105(H) are cross-listed; recorded as PSYC codes with SOCI alternatives.",
+   "Units are printed only for the core courses and as list totals (List A 3-4, List B 3, List C 3); individual list courses have no printed units.",
+   "Degree total of 60 units printed as 'Total Units for A.A.-T Degree: 60 units'; Cal-GETC Pattern 34; possible double counting 13 units; transferable electives as needed to reach 60 units.",
+   "BIOL-C1000 is not in the closed list (only BIOL C1000H is); recorded as a catalog addition.",
+   "Program Map tab lists a recommended sequence including GE and other courses; it was not used for requirements. No program learning outcomes or careers were printed in the supplied text (Career Exploration tab content not included)."
   ]
  },
- "extracted_run": "39779328144"
+ "extracted_run": "48077888187",
+ "catalog_year": "2026-2027"
 }

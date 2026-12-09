@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 7909,
-    "output_tokens": 2273,
+    "output_tokens": 2630,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,43 +30,46 @@
     "model": null
    }
   ],
-  "output_tokens": 2273,
+  "output_tokens": 2630,
   "output_tokens_details": {
-   "thinking_tokens": 649
+   "thinking_tokens": 945
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.0771,
- "ms": 18638,
- "seconds": 19.2,
+ "cost_usd": 0.08424,
+ "ms": 21583,
+ "seconds": 21.7,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 21,
+   "placed": 23,
    "listed": 23,
-   "share": 0.913,
-   "missing": [
-    "ECON201",
-    "ECON202"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "ECONC2001",
+     "listed": "ECON202",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "ECONC2002",
+     "listed": "ECON201",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 2,
-   "codes": [
-    "ECONC2001",
-    "ECONC2002"
-   ],
-   "flagged": [
-    "ECONC2001",
-    "ECONC2002"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
@@ -342,21 +345,22 @@
   "missing_explained": [
    {
     "code": "ECON 201",
-    "why": "not in the text; catalog lists ECON-C2002 instead"
+    "why": "not in the text; catalog lists ECON-C2002 (Principles of Macroeconomics) instead"
    },
    {
     "code": "ECON 202",
-    "why": "not in the text; catalog lists ECON-C2001 instead"
+    "why": "not in the text; catalog lists ECON-C2001 (Principles of Microeconomics) instead"
    }
   ],
   "notes": [
-   "The block headed 'Recommended Courses' reads 'Select one of the following: 3' and its 3 units are counted in the 24-unit total (15 required + 9 elective per the overview), so it is recorded as a required choose-one block rather than a non-counting recommended block; reviewer should confirm.",
-   "Units are printed only beside the required courses and as block totals; individual elective/choice course units and honors alternatives' units are not printed, so they are null.",
-   "'MGT/ENGR-505' is a cross-listed course recorded as MGT-505 with ENGR-505 as alternative.",
-   "ECON-C2001 and ECON-C2002 are not in the closed list (flagged as catalog additions); their honors twins ECON-C2001H and ECON-C2002H are in the closed list.",
-   "The Program Map tab shows a recommended sequence and was not used for requirements.",
-   "No program learning outcomes are printed in the text."
+   "The block headed 'Recommended Courses' reads 'Select one of the following: 3' and its 3 units are needed to reach the printed Total Units 24 (15 required + 3 + 6); the overview also says 15 units are required plus 9 elective units. It was recorded as a required choose_courses block (pick 1) rather than 'recommended'; reviewer should confirm.",
+   "ECON-C2002 and ECON-C2001 are not in the closed list (closed list has ECON 201/202 and the honors C-numbered versions), so they are marked catalog_addition.",
+   "'MGT/ENGR-505' is recorded as MGT-505 with ENGR-505 as its cross-listed alternative.",
+   "Units are printed only for the Required Courses rows and as block totals; courses in the choice lists and honors alternatives have no units printed beside them, so their units are null.",
+   "No program learning outcomes are printed in the text.",
+   "Careers are taken from the overview sentence about potential salary and/or career advancement for individuals working in these fields."
   ]
  },
- "extracted_run": "39779328144"
+ "extracted_run": "48077888187",
+ "catalog_year": "2026-2027"
 }

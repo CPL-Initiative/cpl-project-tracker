@@ -2,27 +2,121 @@
  "college": "Mt. San Jacinto College",
  "programs": 174,
  "with_closed_list": 152,
- "found": 116,
+ "found": 113,
  "extracted": 116,
  "errors": 0,
- "passed_machine_checks": 97,
+ "passed_machine_checks": 100,
  "failed": {
   "coverage": 3,
   "invented": 0,
-  "arithmetic": 19,
+  "arithmetic": 16,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd": 9.28,
- "cost_per_program": 0.08,
+ "cost_usd_run": 3.53,
+ "cost_usd_filed": 9.31,
+ "cost_per_program": 0.0803,
+ "extract_calls": 31,
+ "extract_failed": [
+  {
+   "control_number": "44847",
+   "status": "part 1 of 2: the record ran past max_tokens",
+   "kept_filed": true
+  }
+ ],
  "not_found": [
+  {
+   "control_number": "04404",
+   "title": "Music",
+   "award": "A.A. Degree",
+   "near_miss": {
+    "url": "https://catalog.msjc.edu/instructional-programs/music/",
+    "label": {
+     "award": 0,
+     "title": 1.0
+    },
+    "field": "innerText",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 0.0,
+    "net": 0,
+    "listed": 3,
+    "why": "coarse net: the page's code tokens name 0 of 3 listed courses",
+    "error": null,
+    "chars": {
+     "body": 5063,
+     "content": 15721,
+     "tabs": 0
+    },
+    "tab_panels": [
+     [
+      "Program Learning Outcomes",
+      591
+     ],
+     [
+      "Careers and Salaries",
+      1128
+     ]
+    ],
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "04405",
+   "title": "Theater Arts",
+   "award": "A.A. Degree",
+   "near_miss": {
+    "url": "https://catalog.msjc.edu/instructional-programs/liberal-arts/liberal-arts-mathematics-science-aa/",
+    "label": {
+     "award": 1,
+     "title": 0.5
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 0.0,
+    "net": 0,
+    "listed": 12,
+    "why": "coarse net: the page's code tokens name 0 of 12 listed courses",
+    "error": null,
+    "chars": {
+     "body": 2262,
+     "content": 16690,
+     "tabs": 5092
+    },
+    "tab_panels": [
+     [
+      "Requirements",
+      5072
+     ],
+     [
+      "Career Exploration",
+      604
+     ]
+    ],
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "08688",
+   "title": "Alcohol & Drug Studies",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "why": "no page read names the program",
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
   {
    "control_number": "08689",
    "title": "Humanities",
    "award": "A.A. Degree",
    "near_miss": {
     "why": "no page read names the program"
-   }
+   },
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "12877",
@@ -30,7 +124,8 @@
    "award": "A.S. Degree",
    "near_miss": {
     "why": "no page read names the program"
-   }
+   },
+   "status": "Active"
   },
   {
    "control_number": "17904",
@@ -65,7 +160,8 @@
       604
      ]
     ]
-   }
+   },
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "18192",
@@ -73,7 +169,8 @@
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
    "near_miss": {
     "why": "no page read names the program"
-   }
+   },
+   "status": "Active"
   },
   {
    "control_number": "24030",
@@ -81,7 +178,8 @@
    "award": "Noncredit program",
    "near_miss": {
     "why": "no page read names the program"
-   }
+   },
+   "status": "Active"
   },
   {
    "control_number": "24376",
@@ -89,7 +187,8 @@
    "award": "Noncredit program",
    "near_miss": {
     "why": "no page read names the program"
-   }
+   },
+   "status": "Active"
   },
   {
    "control_number": "24448",
@@ -115,7 +214,8 @@
      "tabs": 0
     },
     "tab_panels": []
-   }
+   },
+   "status": "Active"
   },
   {
    "control_number": "24450",
@@ -123,7 +223,8 @@
    "award": "Noncredit program",
    "near_miss": {
     "why": "no page read names the program"
-   }
+   },
+   "status": "Active"
   },
   {
    "control_number": "32553",
@@ -162,7 +263,8 @@
       604
      ]
     ]
-   }
+   },
+   "status": "Active"
   },
   {
    "control_number": "32823",
@@ -201,7 +303,8 @@
       604
      ]
     ]
-   }
+   },
+   "status": "Active"
   },
   {
    "control_number": "35093",
@@ -209,7 +312,8 @@
    "award": "Noncredit program",
    "near_miss": {
     "why": "no page read names the program"
-   }
+   },
+   "status": "Active"
   },
   {
    "control_number": "35829",
@@ -217,16 +321,17 @@
    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
    "near_miss": {
     "why": "no page read names the program"
-   }
+   },
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "38818",
    "title": "Construction Technology",
    "award": "Noncredit program",
    "near_miss": {
-    "url": "https://catalog.msjc.edu/instructional-programs/automotive-transportation-technology/automotive-technology-as/",
+    "url": "https://catalog.msjc.edu/instructional-programs/automotive-transportation-technology/automotive-transportation-technology-certificate/",
     "label": {
-     "award": 0,
+     "award": 1,
      "title": 0.5
     },
     "field": "innerText+tabs",
@@ -238,25 +343,26 @@
     "why": "coarse net: the page's code tokens name 0 of 3 listed courses",
     "error": null,
     "chars": {
-     "body": 2247,
-     "content": 14398,
-     "tabs": 2726
+     "body": 2547,
+     "content": 14522,
+     "tabs": 1264
     },
     "tab_panels": [
      [
       "Program Map",
-      1980
+      845
      ],
      [
       "Requirements",
-      705
+      378
      ],
      [
       "Career Exploration",
-      604
+      1869
      ]
     ]
-   }
+   },
+   "status": "Active"
   },
   {
    "control_number": "38819",
@@ -265,7 +371,7 @@
    "near_miss": {
     "url": "https://catalog.msjc.edu/instructional-programs/culinary-arts/culinary-arts--hospitality-certificate/",
     "label": {
-     "award": 0,
+     "award": 1,
      "title": 1.0
     },
     "field": "innerText+tabs",
@@ -295,16 +401,17 @@
       1854
      ]
     ]
-   }
+   },
+   "status": "Active"
   },
   {
    "control_number": "38820",
    "title": "Digital Communication",
    "award": "Noncredit program",
    "near_miss": {
-    "url": "https://catalog.msjc.edu/instructional-programs/communication-studies/communication-studies-aat/",
+    "url": "https://catalog.msjc.edu/instructional-programs/creative-media/digital-media/digital-media-certificate/",
     "label": {
-     "award": 0,
+     "award": 1,
      "title": 0.5
     },
     "field": "innerText+tabs",
@@ -316,37 +423,38 @@
     "why": "coarse net: the page's code tokens name 0 of 2 listed courses",
     "error": null,
     "chars": {
-     "body": 2475,
-     "content": 18981,
-     "tabs": 7057
+     "body": 1614,
+     "content": 15230,
+     "tabs": 3065
     },
     "tab_panels": [
      [
       "Program Map",
-      4881
+      2252
      ],
      [
       "Requirements",
-      2135
+      772
      ],
      [
-      "Career Exploration",
-      604
+      "Careers and Salaries",
+      1824
      ]
     ]
-   }
+   },
+   "status": "Active"
   },
   {
    "control_number": "39949",
    "title": "Health Careers",
    "award": "Noncredit program",
    "near_miss": {
-    "url": "https://catalog.msjc.edu/instructional-programs/allied-health/",
+    "url": "https://catalog.msjc.edu/instructional-programs/allied-health/medical-laboratory-assistant-certificate/",
     "label": {
-     "award": 0,
+     "award": 1,
      "title": 0.5
     },
-    "field": "innerText",
+    "field": "innerText+tabs",
     "coverage": 0.0,
     "body": 0.0,
     "content": 0.0,
@@ -355,25 +463,26 @@
     "why": "coarse net: the page's code tokens name 0 of 2 listed courses",
     "error": null,
     "chars": {
-     "body": 3450,
-     "content": 17310,
-     "tabs": 0
+     "body": 2824,
+     "content": 14499,
+     "tabs": 922
     },
     "tab_panels": [
      [
-      "Degrees/Certificates",
-      53
+      "Program Map",
+      659
      ],
      [
-      "Program Learning Outcomes",
-      3637
+      "Requirements",
+      222
      ],
      [
       "Careers and Salaries",
-      1238
+      1853
      ]
     ]
-   }
+   },
+   "status": "Active"
   },
   {
    "control_number": "40534",
@@ -412,7 +521,8 @@
       604
      ]
     ]
-   }
+   },
+   "status": "Active"
   },
   {
    "control_number": "40535",
@@ -420,7 +530,8 @@
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
    "near_miss": {
     "why": "no page read names the program"
-   }
+   },
+   "status": "Active"
   },
   {
    "control_number": "40549",
@@ -428,7 +539,8 @@
    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
    "near_miss": {
     "why": "no page read names the program"
-   }
+   },
+   "status": "Active"
   },
   {
    "control_number": "43810",
@@ -436,7 +548,8 @@
    "award": "Noncredit program",
    "near_miss": {
     "why": "no page read names the program"
-   }
+   },
+   "status": "Active"
   },
   {
    "control_number": "45049",
@@ -475,7 +588,8 @@
       1853
      ]
     ]
-   }
+   },
+   "status": "Approved"
   },
   {
    "control_number": "45127",
@@ -483,8 +597,9 @@
    "award": "Noncredit program",
    "near_miss": {
     "why": "no page read names the program"
-   }
+   },
+   "status": "Active"
   }
  ],
- "run": "42212319155"
+ "run": "48077888187"
 }

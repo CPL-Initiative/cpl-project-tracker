@@ -9,7 +9,7 @@
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 9131,
+  "input_tokens": 9148,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 9131,
-    "output_tokens": 2527,
+    "input_tokens": 9148,
+    "output_tokens": 2928,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,43 +30,47 @@
     "model": null
    }
   ],
-  "output_tokens": 2527,
+  "output_tokens": 2928,
   "output_tokens_details": {
-   "thinking_tokens": 858
+   "thinking_tokens": 1104
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.08706,
- "ms": 20624,
- "seconds": 21.0,
+ "cost_usd": 0.09515,
+ "ms": 23124,
+ "seconds": 23.3,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 18,
+   "placed": 19,
    "listed": 21,
-   "share": 0.857,
+   "share": 0.905,
    "missing": [
-    "ECON202",
     "MATH211",
     "MATHC2210H"
    ],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "ECONC2001",
+     "listed": "ECON202",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 3,
+   "count": 2,
    "codes": [
-    "ECONC2001",
     "MATHC2220",
     "MATHC2220H"
    ],
    "flagged": [
-    "ECONC2001",
     "MATHC2220",
     "MATHC2220H"
    ],
@@ -166,8 +170,8 @@
     "minimum": null,
     "option_group": "Required Core Courses",
     "stated": {
-     "min": 13,
-     "max": 14
+     "min": null,
+     "max": null
     },
     "courses": [
      {
@@ -217,8 +221,8 @@
     "minimum": null,
     "option_group": "Required Core Courses",
     "stated": {
-     "min": 13,
-     "max": 14
+     "min": null,
+     "max": null
     },
     "courses": [
      {
@@ -362,26 +366,30 @@
   "missing_explained": [
    {
     "code": "MATH 211",
-    "why": "not in the text"
+    "why": "not in the requirements text; catalog lists MATH-C2220 (Calculus II) or MATH-C2220H or MATH-135 instead"
    },
    {
     "code": "MATH C2210H",
-    "why": "not in the requirements; catalog requires MATH-C2220 (Calculus II) or alternatives"
+    "why": "not in the requirements text; only MATH-C2210 appears in the program map, not in requirements"
    },
    {
     "code": "ECON 202",
-    "why": "not in the text; catalog lists ECON-C2001 instead"
+    "why": "not in the text; catalog lists ECON-C2001 (Principles of Microeconomics) in its place"
    }
   ],
   "notes": [
-   "The 13-14 units printed for 'Select Option 1 or Option 2' are recorded as stated on both option blocks; no units are printed beside the courses within the options.",
-   "GEOL-100 alternative is the pair 'GEOG-101 & GEOG-104' (taken together); both recorded as alternatives on GEOL-100.",
-   "MATH-C2220 and MATH-C2220H (Calculus II) and ECON-C2001 are not in the closed list; closed list has MATH 211, MATH C2210H (Calculus I) and ECON 202, possibly older numbering or a different calculus course. Reviewer should check.",
-   "Degree total 60 units, Cal-GETC 34 units with possible double counting of 13; transferable electives fill to 60 with no units printed.",
-   "Program Map tab courses (e.g., CHEM-100, MATH-C2210) are a recommended sequence, not requirements, and were not recorded as blocks.",
-   "Career Exploration tab content is not present in the text; career field taken from overview sentence 'career in Environmental Science'.",
-   "No program learning outcomes printed in the text."
+   "The catalog prints 13-14 units for 'Select Option 1 or Option 2' as a whole, not for each option; each option block's stated is left null (Option 1 sums 13, Option 2 sums 14 by course units, not printed beside the courses).",
+   "No units are printed beside the courses in Options 1 and 2, so their units are null.",
+   "GEOL-100 alternative is the pair 'GEOG-101 & GEOG-104' (Physical Geography and Physical Geography Lab) taken together; recorded as two alternatives on the GEOL-100 entry.",
+   "MATH-C2220 (Calculus II) and MATH-C2220H are not in the closed list, which instead names MATH 211 and MATH C2210H (Calculus I); reviewer should check whether the requirement changed.",
+   "ECON-C2001 is not in the closed list (which lists ECON 202 and ECON C2001H), likely a renumbering of ECON 202.",
+   "Degree total of 60 units and Cal-GETC 34 units are printed; 'Possible double counting: 13'. Transferable electives fill to 60 units with no units printed.",
+   "The Program Map tab (70 units, recommended sequence) is a sample plan and was not used for requirements.",
+   "No program learning outcomes are printed in the text.",
+   "Career taken from 'pursing a Bachelor's degree and career in Environmental Science'.",
+   "URL slug says environmental-studies-ast while the section is titled Environmental Science, A.S.-T."
   ]
  },
- "extracted_run": "39779328144"
+ "extracted_run": "48077888187",
+ "catalog_year": "2026-2027"
 }
