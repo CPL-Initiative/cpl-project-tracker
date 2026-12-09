@@ -66,7 +66,7 @@ Deep reference `CLAUDE.md` points at rather than carries: the pipeline and build
 | [COBI Library mock: handoff for Sky](../reference/library_mock/library-mock-spec.md) | library_mock | `library-mock-spec.md` |  |  |
 | [Primary-source statutory and regulatory text](../reference/statute/README.md) | statute | `README.md` |  |  |
 | [Approval-prompt guards — why the allowlist never worked, and where the hooks must live](../reference/approval_prompt_hooks.md) | — | `approval_prompt_hooks.md` | 2026-09-19 | 2026-11-14 |
-| [Blocked sources: what a session does before a refused read becomes a hunt row](../reference/blocked_sources.md) | — | `blocked_sources.md` | 2026-11-11 | 2026-12-02 |
+| [Blocked sources: what a session does before a refused read becomes a hunt row](../reference/blocked_sources.md) | — | `blocked_sources.md` | 2026-11-11 | 2026-12-09 |
 | [Branch policy — the full record (CLAUDE.md offload)](../reference/branch_policy.md) | — | `branch_policy.md` | 2026-08-28 | 2026-12-03 |
 | [COBIx on pull requests: the review loop without Sam in the middle](../reference/cobix_pr_loop.md) | — | `cobix_pr_loop.md` |  |  |
 | [Collection rules — checklists for every Commons area bot](../reference/collection_rules.md) | — | `collection_rules.md` | 2026-12-01 | 2026-12-02 |

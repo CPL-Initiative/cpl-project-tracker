@@ -621,6 +621,24 @@ ROBOTS_CHALLENGED = ("User-agent: *\nDisallow: /\n"
                      "# robots.txt answered a WAF challenge (S683): its rules are unknown, so nothing is read\n")
 
 
+# A host on kb/reference/blocked_hosts.json (Courses, 2026-12-09): recorded robots-disallowed or challenged, so a
+# recheck or reader asks it nothing, robots.txt included, until a recorded change lifts the entry. The Reader holds
+# ROBOTS_CHALLENGED for it, so every caller of _robots_for refuses it with no change of its own; load() names the skip.
+
+
+def _blocked_entry(url: str) -> dict | None:
+    import importlib.util
+    try:
+        from _blocked_hosts import blocked_entry
+    except ImportError:
+        spec = importlib.util.spec_from_file_location(
+            "_blocked_hosts", os.path.join(os.path.dirname(os.path.abspath(__file__)), "_blocked_hosts.py"))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        blocked_entry = mod.blocked_entry
+    return blocked_entry(url)
+
+
 def challenge_header(headers) -> str | None:
     """The header naming a WAF's challenge, as 'name: value', or None."""
     for name, values in WAF_HEADERS:
@@ -742,6 +760,12 @@ class Reader:
     def _robots_for(self, url: str) -> str | None:
         root = site_root(url)
         if root not in self.robots:
+            listed = _blocked_entry(root + "robots.txt")   # a whole-host entry only: robots.txt is the host's
+            if listed:
+                # A host already recorded as robots-disallowed or challenged (kb/reference/blocked_hosts.json):
+                # not even its robots.txt is asked again. The row says why it was skipped.
+                self.robots[root] = ROBOTS_CHALLENGED
+                return ROBOTS_CHALLENGED
             try:
                 r = self.request.get(root + "robots.txt", timeout=15000)
                 if challenge_header(getattr(r, "headers", None)):
@@ -756,6 +780,12 @@ class Reader:
 
     def load(self, url: str) -> dict:
         out = {"url": url}
+        listed = _blocked_entry(url)   # a whole-host or a path-prefix entry, matched on this address
+        if listed:
+            out.update(access="skipped_listed", status=None, title="", body="",
+                       skipped_listed="%s%s (%s, recorded %s)" % (listed.get("host"), listed.get("path_prefix") or "",
+                                                                  listed.get("reason"), listed.get("recorded_on")))
+            return out
         robots = self._robots_for(url)
         if robots == ROBOTS_CHALLENGED:
             # Filed as the challenge it is, so a capture stops and its programs read as refused, never absent.
