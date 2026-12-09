@@ -1,0 +1,1035 @@
+{
+ "college": "Imperial Valley College",
+ "catalog_url": "https://imperial.curriqunet.com/catalog/iq/8512/8586",
+ "platform": "curriqunet",
+ "catalog_year": "2026-2027",
+ "programs": 149,
+ "with_closed_list": 142,
+ "started": "2026-12-09T06:38:35Z",
+ "curriqunet": {
+  "catalog": 15,
+  "view_prefix": "https://imperial.curriqunet.com/catalog/iq/",
+  "errors": [],
+  "sections": [
+   "Degrees, Certificates, and Transfer Planning",
+   "Student Equity and Achievement Program",
+   "Student Support Services and Special Programs",
+   "Academic Programs"
+  ],
+  "nodes_read": 9,
+  "calls": 20,
+  "entries": 133,
+  "stopped_at_cap": false,
+  "same_title_entries": 0,
+  "group_ends": {
+   "pages": 38,
+   "lines": 45
+  },
+  "entries_read": 133,
+  "twin_ids": {},
+  "failed_calls": 0
+ },
+ "pages_read": 133,
+ "pages_listed": 133,
+ "pages_answered": 133,
+ "listing_failed": 0,
+ "banner_h1": null,
+ "site_pins": {
+  "19060": {
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8350",
+   "bound": false,
+   "passed_over": "no_closed_list",
+   "why": "passed over: the program has no closed course list, so no pin is tried for it (catalog_lookup, where this capture ran the title-and-award lookup, holds its answer)",
+   "catalog_lookup": {
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   }
+  },
+  "19061": {
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8350",
+   "bound": false,
+   "passed_over": "no_closed_list",
+   "why": "passed over: the program has no closed course list, so no pin is tried for it (catalog_lookup, where this capture ran the title-and-award lookup, holds its answer)",
+   "catalog_lookup": {
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   }
+  },
+  "19062": {
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8350",
+   "bound": false,
+   "passed_over": "no_closed_list",
+   "why": "passed over: the program has no closed course list, so no pin is tried for it (catalog_lookup, where this capture ran the title-and-award lookup, holds its answer)",
+   "catalog_lookup": {
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   }
+  },
+  "31442": {
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8336",
+   "bound": false,
+   "passed_over": "no_closed_list",
+   "why": "passed over: the program has no closed course list, so no pin is tried for it (catalog_lookup, where this capture ran the title-and-award lookup, holds its answer)",
+   "catalog_lookup": {
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   }
+  }
+ },
+ "catalog_lookup": {
+  "self_test": {
+   "tested": 122,
+   "hits": 112,
+   "recall": 0.918,
+   "false": 0,
+   "false_off_own": 0,
+   "false_no_claims": 0,
+   "shared": 2,
+   "false_matches": [],
+   "no_claims_matches": [],
+   "searches": true,
+   "score": 92,
+   "sample": 1.0,
+   "catalog_list": null
+  },
+  "programs": 7,
+  "by_result": {
+   "not_matched": 6,
+   "found": 1
+  },
+  "found": 1,
+  "found_active": 1,
+  "found_pages": 1,
+  "found_programs": [
+   {
+    "control_number": "45036",
+    "title": "California General Education Transfer Curriculum",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "status": "Active",
+    "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8639",
+    "h1": "CALIFORNIA GENERAL EDUCATION TRANSFER CURRICULUM (CALGETC) (CERTIFICATE)",
+    "page_title": "CALIFORNIA GENERAL EDUCATION TRANSFER CURRICULUM (CALGETC) (CERTIFICATE)",
+    "awards": [
+     "certificate"
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
+   }
+  ],
+  "other_programs": [
+   {
+    "control_number": "18538",
+    "title": "CSU General Education Breadth",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "18539",
+    "title": "IGETC",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "title_has_no_words"
+   },
+   {
+    "control_number": "19060",
+    "title": "University Studies: Arts and Humanities",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "19061",
+    "title": "University Studies: Behavioral and Social Sciences",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "19062",
+    "title": "University Studies: Science and Mathematics",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "31442",
+    "title": "Mathematics",
+    "award": "A.S. T Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   }
+  ],
+  "yields": [],
+  "yield_unjudged": 0,
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 116,
+   "right": 105,
+   "wrong": 0,
+   "not_found": 11,
+   "recall": 0.905,
+   "wrongs": [],
+   "not_read": 0,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [],
+   "raw_wrong": 0,
+   "oracle_errors_dropped": [],
+   "clears": true,
+   "reads": true,
+   "bar": 91,
+   "filed": 0,
+   "unfiled": {
+    "rule B": 1
+   }
+  }
+ },
+ "loads": 154,
+ "seconds": 853.9,
+ "found": 124,
+ "by_method": {
+  "no_closed_list": 7,
+  "not_found": 9,
+  "page_claimed": 9,
+  "sitemap_page": 124
+ },
+ "shared_pages": {
+  "https://imperial.curriqunet.com/catalog/iq/8518/8580/8313": [
+   "31457",
+   "43019"
+  ]
+ },
+ "not_found": [
+  {
+   "control_number": "08983",
+   "title": "Agriculture Plant Science",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "near_miss": {
+    "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8297",
+    "label": {
+     "award": 0,
+     "title": 1.0
+    },
+    "field": "innerText",
+    "coverage": 0.833,
+    "body": 0.833,
+    "content": 0.833,
+    "net": 5,
+    "listed": 6,
+    "why": "a candidate, lost to a program the page names more fully",
+    "error": null,
+    "chars": {
+     "body": 6791,
+     "content": 6791,
+     "tabs": 0
+    },
+    "tab_panels": [],
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "24051",
+   "title": "ESL Civics",
+   "award": "Noncredit program",
+   "near_miss": {
+    "url": "https://imperial.curriqunet.com/catalog/iq/8518/8581/8598",
+    "label": {
+     "award": 1,
+     "title": 0.5
+    },
+    "field": "innerText",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 0.0,
+    "net": 0,
+    "listed": 2,
+    "why": "coarse net: the page's code tokens name 0 of 2 listed courses",
+    "error": null,
+    "chars": {
+     "body": 1326,
+     "content": 1326,
+     "tabs": 0
+    },
+    "tab_panels": []
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "24098",
+   "title": "English as a Second Language- Advanced Fluency",
+   "award": "Noncredit program",
+   "near_miss": {
+    "why": "no page read names the program"
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "24435",
+   "title": "ESL Survival Skills",
+   "award": "Noncredit program",
+   "near_miss": {
+    "why": "no page read names the program"
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "30336",
+   "title": "Electrical Trades",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8321",
+    "label": {
+     "award": 1,
+     "title": 0.5
+    },
+    "field": "innerText",
+    "coverage": 0.2,
+    "body": 0.2,
+    "content": 0.2,
+    "net": 1,
+    "listed": 5,
+    "why": "coarse net: the page's code tokens name 1 of 5 listed courses",
+    "error": null,
+    "chars": {
+     "body": 4619,
+     "content": 4619,
+     "tabs": 0
+    },
+    "tab_panels": [],
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "30337",
+   "title": "Electrical Trades",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "near_miss": {
+    "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8633",
+    "label": {
+     "award": 1,
+     "title": 0.5
+    },
+    "field": "innerText",
+    "coverage": 0.2,
+    "body": 0.2,
+    "content": 0.2,
+    "net": 1,
+    "listed": 5,
+    "why": "coarse net: the page's code tokens name 1 of 5 listed courses",
+    "error": null,
+    "chars": {
+     "body": 3196,
+     "content": 3196,
+     "tabs": 0
+    },
+    "tab_panels": [],
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "36695",
+   "title": "Public Health Science",
+   "award": "A.S. T Degree",
+   "near_miss": {
+    "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8651",
+    "label": {
+     "award": 1,
+     "title": 0.667
+    },
+    "field": "innerText",
+    "coverage": 0.111,
+    "body": 0.111,
+    "content": 0.111,
+    "net": 2,
+    "listed": 18,
+    "why": "coarse net: the page's code tokens name 2 of 18 listed courses",
+    "error": null,
+    "chars": {
+     "body": 3017,
+     "content": 3017,
+     "tabs": 0
+    },
+    "tab_panels": [],
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "39802",
+   "title": "Chicana/o Studies",
+   "award": "A.A. Degree",
+   "near_miss": {
+    "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8313",
+    "label": {
+     "award": 1,
+     "title": 0.5
+    },
+    "field": "innerText",
+    "coverage": 0.053,
+    "body": 0.053,
+    "content": 0.053,
+    "net": 1,
+    "listed": 19,
+    "why": "coarse net: the page's code tokens name 1 of 19 listed courses",
+    "error": null,
+    "chars": {
+     "body": 5808,
+     "content": 5808,
+     "tabs": 0
+    },
+    "tab_panels": [],
+    "page_checks": true
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "40055",
+   "title": "Nutrition and Dietetics",
+   "award": "A.S. T Degree",
+   "near_miss": {
+    "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8651",
+    "label": {
+     "award": 1,
+     "title": 0.5
+    },
+    "field": "innerText",
+    "coverage": 0.071,
+    "body": 0.071,
+    "content": 0.071,
+    "net": 1,
+    "listed": 14,
+    "why": "coarse net: the page's code tokens name 1 of 14 listed courses",
+    "error": null,
+    "chars": {
+     "body": 3017,
+     "content": 3017,
+     "tabs": 0
+    },
+    "tab_panels": [],
+    "page_checks": true
+   },
+   "status": "Active"
+  }
+ ],
+ "page_claimed": [
+  {
+   "control_number": "08995",
+   "title": "Child Development - Infant/Toddler Specialization",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "pages": [
+    "https://imperial.curriqunet.com/catalog/iq/8518/8580/8312"
+   ],
+   "status": "Active"
+  },
+  {
+   "control_number": "15727",
+   "title": "Child Development - Administration: Specialization",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "pages": [
+    "https://imperial.curriqunet.com/catalog/iq/8518/8580/8312"
+   ],
+   "status": "Active"
+  },
+  {
+   "control_number": "30263",
+   "title": "Building Construction Technology: Carpentry Specialization",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "pages": [
+    "https://imperial.curriqunet.com/catalog/iq/8518/8606/8616",
+    "https://imperial.curriqunet.com/catalog/iq/8518/8580/8305"
+   ],
+   "status": "Active"
+  },
+  {
+   "control_number": "30445",
+   "title": "Water Treatment Systems Technology: Wastewater Treatment Specialization",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "pages": [
+    "https://imperial.curriqunet.com/catalog/iq/8518/8606/8644",
+    "https://imperial.curriqunet.com/catalog/iq/8518/8580/8351"
+   ],
+   "status": "Active"
+  },
+  {
+   "control_number": "31878",
+   "title": "Diesel Farm Machinery and Heavy Equipment Technician",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "pages": [
+    "https://imperial.curriqunet.com/catalog/iq/8518/8606/8638",
+    "https://imperial.curriqunet.com/catalog/iq/8518/8580/8334"
+   ],
+   "status": "Approved"
+  },
+  {
+   "control_number": "35191",
+   "title": "Child Development Children with Special Needs Specialization",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "pages": [
+    "https://imperial.curriqunet.com/catalog/iq/8518/8580/8312"
+   ],
+   "status": "Active"
+  },
+  {
+   "control_number": "36052",
+   "title": "Retail Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "pages": [
+    "https://imperial.curriqunet.com/catalog/iq/8518/8606/8618",
+    "https://imperial.curriqunet.com/catalog/iq/8518/8606/8617",
+    "https://imperial.curriqunet.com/catalog/iq/8518/8580/8308",
+    "https://imperial.curriqunet.com/catalog/iq/8518/8580/8307"
+   ],
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "38186",
+   "title": "Microsoft Office & Windows",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "pages": [
+    "https://imperial.curriqunet.com/catalog/iq/8518/8606/8619",
+    "https://imperial.curriqunet.com/catalog/iq/8518/8580/8309"
+   ],
+   "status": "Approved"
+  },
+  {
+   "control_number": "38199",
+   "title": "Low Voltage Systems Technician",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "pages": [
+    "https://imperial.curriqunet.com/catalog/iq/8518/8606/8633",
+    "https://imperial.curriqunet.com/catalog/iq/8518/8606/8655",
+    "https://imperial.curriqunet.com/catalog/iq/8518/8606/8635",
+    "https://imperial.curriqunet.com/catalog/iq/8518/8580/8650",
+    "https://imperial.curriqunet.com/catalog/iq/8518/8580/8321"
+   ],
+   "status": "Active"
+  }
+ ],
+ "page_challenged": [],
+ "coverage_bands": {
+  "0.5-0.8": 13,
+  "0.8-1.0": 34,
+  "1.0": 77
+ },
+ "would_extract": {
+  "against": "kb/program_requirements_college/imperial_valley",
+  "kept": 124,
+  "kept_moved": 0,
+  "programs": 0,
+  "list": [],
+  "held_worse_window": [],
+  "held_no_gain": [],
+  "held_opens_on_list": [],
+  "refused_passing": [],
+  "forced_unbound": []
+ },
+ "fingerprints": {
+  "01864": {
+   "sha256": "7b9084ebb274e516ae6ca15473be924f861c459fc9bd00ebe89b7af632bf7b92",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8265"
+  },
+  "01868": {
+   "sha256": "e460d971fe64141a1c685154b63eb9753a2bd22b0e9cfac80df1e60ae1620c20",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8309"
+  },
+  "01873": {
+   "sha256": "cda6d8dbe3474518d73c4c6663c057b3805436ee24fcf7fdf04271eebd010c76",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8325"
+  },
+  "01877": {
+   "sha256": "5c937ae561c7481374cf8a67100e6aa0b1e69140ff7fa67bce16d2c322f52394",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8302"
+  },
+  "01880": {
+   "sha256": "9ae0e8e4140119c7465935b674fdc18e3863b318f4ad201f870e1edafde99370",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8352"
+  },
+  "01887": {
+   "sha256": "d25e62090a17ec807797f884c3a69af587cdee96e8b3334e50885fee20fa7fc0",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8327"
+  },
+  "01889": {
+   "sha256": "837468d608068e307937a3754c8acde77294e3b361cc921b136e646c81d99bc1",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8338"
+  },
+  "01890": {
+   "sha256": "8ef02c9985b8bd06ea1951efb5e30099c51fffab69f7a80eeed3b4cb6228dfd3",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8339"
+  },
+  "01893": {
+   "sha256": "3cb568fcb28a1444fc465509f9d8d363a4163260bb058ec91128d2346b3c2b06",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8640"
+  },
+  "01906": {
+   "sha256": "7e894fa3b5ec1e2b31004965d938427065154d7037e91167a34ffc6f8ba17e38",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8272"
+  },
+  "01908": {
+   "sha256": "b68233b3bdc00309c4b30101e690b33983e702c70203fcfb43853b1e9ca5fcd1",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8312"
+  },
+  "01911": {
+   "sha256": "543046cc17a499278a29e853202c9cd2b9f542d1c62fe75e4540ae7f16826ee4",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8326"
+  },
+  "01912": {
+   "sha256": "c968316f3cc7a189498729f5d5da1b76531658fedaca89c395240248c6a659c1",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8346"
+  },
+  "01922": {
+   "sha256": "6d0fb43a407e201876473e367825ede1d976b68e0e2c3a9759d0b4a5a04346f2",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8271"
+  },
+  "08984": {
+   "sha256": "8f6906fa23a8edf94f233b9137b62482ce4668364cf884ad732e1a5ca4a94516",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8308"
+  },
+  "08988": {
+   "sha256": "10abb9241d4fb1da250b1617ea36017a815a74418027d89110a12436a9e9476b",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8307"
+  },
+  "08997": {
+   "sha256": "4919da92f031c2d27765158feeca9bb21e0b909cb4f4d693318cfeb6d45553fc",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8303"
+  },
+  "08998": {
+   "sha256": "6891c1dbf92b2aa93121035175e7d1b32006968a6214e5bf2d5916c2d365a427",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8316"
+  },
+  "09001": {
+   "sha256": "a45b4a1a12f983d19624f896a921b81fbe7a168ba05b90e80c920f4fd8af2064",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8328"
+  },
+  "09002": {
+   "sha256": "6c84d4a6120728a1037a97cc28ae1c536c6883661b80297923233390bff72295",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8333"
+  },
+  "10943": {
+   "sha256": "283cf8485d3226fff8411d849ed1c3c73094ca749890fa672f181fe1c9c60bd5",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8636"
+  },
+  "11793": {
+   "sha256": "c6c5120d2ab708aa452cda3d3e34d950ece9b5e2e5ae18f80019cb61ed1d5eb0",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8323"
+  },
+  "15735": {
+   "sha256": "735b713b355454734038668364e221afa6dfa0276afa53f8836cfcfb8a9b109a",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8612"
+  },
+  "15827": {
+   "sha256": "02e3793d8de3b42d974b347993fe90e72331f950a0fda85002cb1d5d9c208ecb",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8351"
+  },
+  "16782": {
+   "sha256": "015b85106de365742b3c6e6ec5ac9c7506ab6e47c5366f70643ddcc24f6351d4",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8649"
+  },
+  "16809": {
+   "sha256": "877aaebe59a906374734418231abf4be08d17d11eb8ff3356f78d31e432671d1",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8270/8277"
+  },
+  "16810": {
+   "sha256": "48ba1e5ebc1497e78bf1acf5efe1220e01ca111f0106806b929010bd8bbeb1b4",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8270/8278"
+  },
+  "16811": {
+   "sha256": "180eaddb15d42004a097d547874abe4d7fc1f48d6ee38c2097a33f8e6f135be6",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8270/8287"
+  },
+  "16812": {
+   "sha256": "d8f7ffe8a363432a20895643b8a595cd5602431cd4ab58445f524b655c0ab3e6",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8270/8289"
+  },
+  "16813": {
+   "sha256": "2c43d5b8bf38a7e15c055b8cd474754fc2feccdf5323d22328c64101a87e0eb7",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8270/8290"
+  },
+  "16814": {
+   "sha256": "84f77e30c5698333133d6c5a2f9debad689304a4ce333838befc04a85eee9f31",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8270/8291"
+  },
+  "16815": {
+   "sha256": "141567ab0103c1f2e59d7b7c470665405f98dfa7f1f096b1ecf57c236afe4477",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8270/8294"
+  },
+  "19340": {
+   "sha256": "1be384b385430a4526493aecd7ff80ec24c5d0057455219303885727f417cfd2",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8298"
+  },
+  "19711": {
+   "sha256": "29faf23ff005cbf653c808dbd02f4d0a85578afcadc848f21a247610cf2c6a75",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8318"
+  },
+  "19712": {
+   "sha256": "155d24d5f941d03c0a58fdefbbb39c341972b0be21c11fabf2b8eba8da156c82",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8632"
+  },
+  "21456": {
+   "sha256": "44231dbff44f42d3d630fcc0b7c0b1217aeee3bf5fcd86ecdbe04f506dd905e5",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8618"
+  },
+  "21459": {
+   "sha256": "cb9f5a612afa14e5f796f2138d21571bcb878c28159492b28948d45726bbaaea",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8608"
+  },
+  "21460": {
+   "sha256": "a5ea97b46a1cff8924b9e908533247c24e52588fafc01aeeef6bfdf7b868803b",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8619"
+  },
+  "21462": {
+   "sha256": "b2646d40251ad8c13feb724a61497ee131bb1ac79fc22e752d0b30d69d4e378d",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8617"
+  },
+  "21466": {
+   "sha256": "fac6b27ef734574aa38a28116e1903e8ebf422bad586194afc124a7d4f624470",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8270/8281"
+  },
+  "21467": {
+   "sha256": "eada3c4ab2be45b09fcb2d9193841fd4f9f834eca160f4d9f995efd039c4367e",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8270/8282"
+  },
+  "21468": {
+   "sha256": "2ffae59a25acd918db48a8dae57b4daa363c129dfd577745d1e2df1b125c90e4",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8270/8285"
+  },
+  "21469": {
+   "sha256": "dfa27da346227bd3e926aeb56e3c30a4b81167516afe21a9971dc32d88e1a43e",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8270/8286"
+  },
+  "21470": {
+   "sha256": "95f116f485457d290ad76b7ecf885b14f4256b40fdba3091d48e6a1efbf0975a",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8270/8288"
+  },
+  "21471": {
+   "sha256": "ccddf9f363261ea22913b0f68dc62beb34561eec0f9d15153a4271ed6dc80114",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8270/8292"
+  },
+  "21472": {
+   "sha256": "92b20498ba3a56abd39a5ec17710531c0b7106728b06c5fe6a98e3159bc02292",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8270/8293"
+  },
+  "21473": {
+   "sha256": "c5c588e7cdc20bac712a337093e2d50a94606bb16fdeaaf800f21ba1bbc0a338",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8613"
+  },
+  "21475": {
+   "sha256": "31b004f0f7da87b17dd69838bbc459f51f6f1b531be255ff90c147f651bbb81a",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8646"
+  },
+  "21477": {
+   "sha256": "d1aae4ac4c32ce882b37fa3756a2d1af038a0475a29280422f4af072e54aa10e",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8642"
+  },
+  "21480": {
+   "sha256": "91b5b36c48e903382f935fdca2fb2465ca2163acbc148e9c2a0d1f86f828694c",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8609"
+  },
+  "21481": {
+   "sha256": "16c3e20c730f55de906daeeaed313cf4b251d3209bf526218ec4552353faa0d8",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8610"
+  },
+  "21482": {
+   "sha256": "a9147ad79bcef4bc323a3e81090f4eedccabcdc57b7106ea6b49c844692d8623",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8628"
+  },
+  "21483": {
+   "sha256": "26b150c07f09a5661960d5ccb7071f0bad635047e185d5cde4888c4df756583e",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8637"
+  },
+  "30183": {
+   "sha256": "010d8a544d8c788eb249075491fae8be08298b7255072f2f27031fbc7ac025f4",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8622"
+  },
+  "30262": {
+   "sha256": "ce3e1067f40de8251b9aeb288aef069885a75ef80e66a78a21f4b05bd863cff6",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8305"
+  },
+  "30275": {
+   "sha256": "db613c5e2a749f7d2a7e3e2727bcbba74c010bc1a01346d9b0cb3db0eac320f8",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8616"
+  },
+  "30322": {
+   "sha256": "d0669a7b1504f7fbc8aee5baa766b18c79bad56cdfebf8a3dde9f686911831d8",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8321"
+  },
+  "30362": {
+   "sha256": "660bbbd56a8a188f71b496946872eef7aad0f53613f4153e7e3715ef7938307f",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8644"
+  },
+  "30438": {
+   "sha256": "b1d9e4fc2b478a3265449aaf964adfa4b0a284a984c9b89ccfa6df128187f8d9",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8635"
+  },
+  "30807": {
+   "sha256": "f824a0ca9bf44f698e01d1147f50387beb191fe61a551b44e68eb447ae13cb1b",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8270/8280"
+  },
+  "30808": {
+   "sha256": "d420890450295e7359bbbadfed021687ed4e3dbc857fdcea1605026a9e3cfca1",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8270/8284"
+  },
+  "30809": {
+   "sha256": "0f2457e3b39deb0d55d5898ff9ca529856bd42c8e35eef35e0da0351ae9b473e",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8270/8295"
+  },
+  "30810": {
+   "sha256": "5e612b03e4db297913d89b1c2f2cb54556fc24876914be27f41cf4db0b829345",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8270/8283"
+  },
+  "30900": {
+   "sha256": "1a5a1592b5d02b73ed2d26aca447ae817c84449658b9a394eeca7cba949b7e46",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8347"
+  },
+  "30901": {
+   "sha256": "7b15bc18f5f400f57accafeafe50a6977eced667fccb7d59f87093195b8fafe1",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8319"
+  },
+  "31278": {
+   "sha256": "6a3c8f73d041455c2db03598eea2faad2e482a8c3c2800a751fe187ea6623784",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8627"
+  },
+  "31380": {
+   "sha256": "57dad2570e03323b94ce6552af5927aef77d6a25f382a86bea77c1b41607691d",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8273"
+  },
+  "31457": {
+   "sha256": "3499704805db40f1c2eb1ad705a96d69cf5eeb03087bad6b4daa3ade7e4e157a",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8313"
+  },
+  "31458": {
+   "sha256": "44072c6d7ec0279a00776624e9ac77290db90d38527a7245414cc07b94d08b75",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8324"
+  },
+  "31459": {
+   "sha256": "ad6e8313345aec2b1792e89112ed153b0a9890a61e6d1ecb6621bb144c0b304b",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8342"
+  },
+  "31688": {
+   "sha256": "84ef66581481a8f3ee6e195af0a4aa34d3e67572c65061fce185062c514af22b",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8335"
+  },
+  "32350": {
+   "sha256": "1a18a9f8b990d09ac4a8b6fa9510ff8694bb207b818bdaeba893eaf29e0ae5c1",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8300"
+  },
+  "32451": {
+   "sha256": "3f055a0a89cfb7fb24be02c28983f9eb0c9c2059fd104545828a9fe6cb5a7b93",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8332"
+  },
+  "32588": {
+   "sha256": "88c348b283960ecba9e5a4ebd2a9099cbadb3a5385319b7141ef16f62a144db7",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8349"
+  },
+  "32596": {
+   "sha256": "c8087e0a029356b6f3c6e1b15e1ad1ebd8a271c4dbb72fa015c866a3541b439a",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8344"
+  },
+  "32662": {
+   "sha256": "18e123b94e54cb2458c54f509834eccf3ec590a5fb24eb0f3d000e4e70b14386",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8337"
+  },
+  "33202": {
+   "sha256": "8af81e3ee53047668dd33b612aaaa5058781481b2116d6eae56b794b27ce1e08",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8348"
+  },
+  "33272": {
+   "sha256": "97bcb4dc031760623bb3a6c37a91433156f4259f4ebbc1b201dabf755a9922f6",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8690"
+  },
+  "33926": {
+   "sha256": "f10941cc1b622e02ea6a7ceececb05ec969dbffc9aa882494a4b1710fdb14915",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8296"
+  },
+  "35417": {
+   "sha256": "54d1e10f95589f42c24acb599b5f9f59d33df3bab48b66efbf0fcbfdd3b019f0",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8304"
+  },
+  "35426": {
+   "sha256": "7d4bea9336d18a2e126116bbc7e66ffe32d297b855ff02f15dfba687e46ed664",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8315"
+  },
+  "35440": {
+   "sha256": "1ca292a1a1d8673d2ec7e48b7f2699fa8e8466ad24067a329c67810f733cfaed",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8297"
+  },
+  "35587": {
+   "sha256": "45b084e2f06194289be2f6cf9caa392be7a397c2e7c9bd2a274cd453027a49a4",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8329"
+  },
+  "36071": {
+   "sha256": "67f8ddf9af9ad06a5937d70faf8136e456b1c57c00aea9745f7b5b4960b96c02",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8581/8583"
+  },
+  "36151": {
+   "sha256": "52c5e02164670fd13c76f9f1f7498e8e2cad966e892fbb3059dcef93e4b5779c",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8310"
+  },
+  "36755": {
+   "sha256": "db885de41bb2d7e4c5040822c7b4ac8be435c4f533d500eff5d393a22ba8f36a",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8274"
+  },
+  "36756": {
+   "sha256": "9493cd1b90e100c89ca369323dc88eb7f0f845a9e98f7a5bee656a1d113f5775",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8611"
+  },
+  "36786": {
+   "sha256": "fcafbe0a9d9bbfb6d747dd0989fad0840538a7a23ea430c0aaf93221e78ecacf",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8320"
+  },
+  "37392": {
+   "sha256": "dbc50c00ebd64de53f3900bc2ed91d0b30048d5718c828ef830e08e55bd1444f",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8341"
+  },
+  "37751": {
+   "sha256": "993345dab0e11442780e9522a289d590412e97af70621227146d92af8c342463",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8301"
+  },
+  "38183": {
+   "sha256": "36a923dbf215efd8962ae5839a2566f501e00f8e4a02ea811d62aab3312f3cbe",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8314"
+  },
+  "38184": {
+   "sha256": "b7a1a6b03b92f0bf3ae98730ce9768ce4179b58469013f7f7153baf7fd4a3ebf",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8626"
+  },
+  "38185": {
+   "sha256": "680f544e48e4b64201d38abfd0f520ebff9d6252a47998a86e4321ae0fa798b2",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8630"
+  },
+  "38210": {
+   "sha256": "7fdf5a645210b4030f4c3266469abf93533fa01a7aeb44389a7d18531fa23271",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8629"
+  },
+  "39569": {
+   "sha256": "c67cd1b04edfe9124f8e9b31fdd788ca0700c0cf6cc6a76c8994aa3db82c1787",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8299"
+  },
+  "40053": {
+   "sha256": "1b5657cb80cd4efb928112c5223229b46bb552cc436338d9aab7945cbcae42e8",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8331"
+  },
+  "41064": {
+   "sha256": "17e5c9e5eca451f267891d34c26b173e8ab496994f7917430cd8bf1ea8663a89",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8343"
+  },
+  "41181": {
+   "sha256": "c66560567f0fc9f8a3ff4fed0a24267916c323712158a52e2856d3bb695e49f0",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8581/8660"
+  },
+  "41182": {
+   "sha256": "03653df76d29235bac71d7efc7b6ca7babee7869ebb9f8f628ce6913daff39f5",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8581/8661"
+  },
+  "41191": {
+   "sha256": "47a350d3903664409d4f26fe9d6131c56797ff1d6e58e817942c34847c3f3083",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8614"
+  },
+  "41193": {
+   "sha256": "c88a27fd731001c0ae4a25b3f6b70e709bfbd8f956c14316d7b5bd818b2dfbb2",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8633"
+  },
+  "41270": {
+   "sha256": "fda0182c9b12f411fcacd4af1cc0ab48c46a6a344df66d81c477c6c4cef99e45",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8615"
+  },
+  "41288": {
+   "sha256": "1843689e0b3b602f1775eb9a74092a132e0b554378c27029e571b430a30200e0",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8306"
+  },
+  "42238": {
+   "sha256": "83aec31e14a64e3fa8e9f07856d0f412cd7316903c417b7265fec1f6c31848a6",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8620"
+  },
+  "42241": {
+   "sha256": "eba9ceb84e9439f7117eca3000e8923dc7f37c8e390a383815e273e0c11b6411",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8597"
+  },
+  "42286": {
+   "sha256": "f4fc416f94638fbc3f6820b9010b1ad1d9f20cec4cf5b261731771c6d0e8765d",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8334"
+  },
+  "42287": {
+   "sha256": "b79bda88636af310d791709b38498e8f3ddb59eed3ab8a7942e5fe9c2644872d",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8638"
+  },
+  "42288": {
+   "sha256": "7a35727cf8c40b71dcaf57c4e2d2eba68a42de91915eb4c44adb04b3a74d2deb",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8317"
+  },
+  "42408": {
+   "sha256": "4b98d39234533b6c48d59096b417c24ad0e76928af02142c14e1c4b29405c767",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8330"
+  },
+  "42535": {
+   "sha256": "5cc203b617c4346c5475403065222adf73ac5bf4e8d5a22f57333c129646ba87",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8581/8598"
+  },
+  "43019": {
+   "sha256": "3499704805db40f1c2eb1ad705a96d69cf5eeb03087bad6b4daa3ade7e4e157a",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8313"
+  },
+  "43102": {
+   "sha256": "67e8afb262c376c93b38d57446cb9efb1e1c96d56a52e8b53d455c705b7a6a1e",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8648"
+  },
+  "43146": {
+   "sha256": "a931ea82f2198181f77f6ceb39fa3d31d1ca52eeca7270380b7a2faa21d9dd57",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8602"
+  },
+  "43147": {
+   "sha256": "1b9b54aa4314bb3da50820bfabdeb3c7d7bdbd205a40fb35f3ff96cd9ff88e02",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8603"
+  },
+  "43284": {
+   "sha256": "670620f2e1788fcbbbd6cf1fa148690b57b237306dc7f2b648948eddd234ab63",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8643"
+  },
+  "43909": {
+   "sha256": "e9c6c9688cda5c19e681c5e2d022c00a22f12fb051f15a12d772df691c494be7",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8621"
+  },
+  "45007": {
+   "sha256": "39928861145ca0d10dd2f4dd33a01d6d676dbc5f2771641f6f4181df5e11ef86",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8345"
+  },
+  "45112": {
+   "sha256": "45610957089ef92004901c1949fbf4fcd3f01e5a7ce2b178a1c97f3540ba9101",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8651"
+  },
+  "45113": {
+   "sha256": "339fbe2bee4c6bbeebcb84fd06a2b6af785636ee0af2b34f716c572acc062aa6",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8652"
+  },
+  "45114": {
+   "sha256": "4b53d6ba3f2e9240680b5778bf09a24d55ecba256c535fce5f0b5c4c21810c20",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8653"
+  },
+  "45115": {
+   "sha256": "7fc6325252bc10351edbc637a98509d14a18f0bba489f64f7b633d20e14e2844",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8659"
+  },
+  "45116": {
+   "sha256": "65f491f0f996f6e087a4841420af3e1c67ce9fd6be6ce609bc8d81f3b14cfa2a",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8654"
+  },
+  "45375": {
+   "sha256": "44f0f34aad2406a935df09c0ae1e089d9a5d64759958b5227c89cd68bcfc20a0",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8650"
+  },
+  "45382": {
+   "sha256": "9bc1efab2dc093f39a940cc96a9c03ef73c45bd8480d384f6fa4c9cf30d80bf6",
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8655"
+  }
+ },
+ "run": "48244929056"
+}
