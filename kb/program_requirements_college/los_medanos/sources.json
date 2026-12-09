@@ -3778,11 +3778,30 @@
   "title": "Non-Credit Business Communication",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 1.0,
+  "codes_found": [
+   "BUS58N",
+   "BUS59N"
+  ],
+  "source": {
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/business-communications-certificate-of-completion-fall-2026",
+   "title": "Business Communications Certificate of Completion",
+   "h1": "Business Communications Certificate of Completion",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "noncredit",
+    "section_line": "business communications certificate of completion",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "blocked-catalog-120-2026-11-28"
+  },
   "listed": 2,
-  "text_chars": 0
+  "text_chars": 1571,
+  "text_truncated": false
  }
 ]
