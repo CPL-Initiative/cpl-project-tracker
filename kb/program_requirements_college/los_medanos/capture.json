@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 103,
  "with_closed_list": 97,
- "started": "2026-11-29T07:34:27Z",
+ "started": "2026-12-09T06:35:54Z",
  "elumen": {
   "catalog": "26-27",
   "read": "publish/content",
@@ -15,7 +15,7 @@
   "department_programs": 7,
   "menu_hubs": [],
   "hub_programs": 7,
-  "walk_pages": 83,
+  "walk_pages": 82,
   "walk_menus": 3,
   "walk_programs": 112,
   "walk_stopped_at_cap": false,
@@ -28,11 +28,47 @@
  "pages_answered": 119,
  "listing_failed": 0,
  "banner_h1": null,
+ "site_pins": {
+  "36611": {
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/foundational-grammar-for-general-communication-certificate-of-competency-fall-2022",
+   "bound": false,
+   "why": "the pinned page was not read"
+  },
+  "36616": {
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/essential-pronunciation-conversation-certificate-of-competency-summer-2022",
+   "bound": false,
+   "why": "the pinned page was not read"
+  },
+  "38619": {
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/fundamental-writing-skills-certificate-of-competency-fall-2022",
+   "bound": false,
+   "why": "the pinned page was not read"
+  },
+  "39636": {
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/intermediate-english-for-college-career-success-certificate-of-competency-fall-2022",
+   "bound": false,
+   "why": "the pinned page was not read"
+  },
+  "39637": {
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/advanced-english-for-academic-professional-development-certificate-of-competency-fall-2022",
+   "bound": false,
+   "why": "the pinned page was not read"
+  },
+  "42909": {
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/college-of-esl-success-certificate-of-competency-fall-2023",
+   "bound": false,
+   "why": "the pinned page was not read"
+  },
+  "45774": {
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/business-communications-certificate-of-completion-fall-2026",
+   "bound": true
+  }
+ },
  "catalog_lookup": {
   "self_test": {
-   "tested": 85,
-   "hits": 75,
-   "recall": 0.882,
+   "tested": 86,
+   "hits": 76,
+   "recall": 0.884,
    "false": 0,
    "false_off_own": 0,
    "false_no_claims": 0,
@@ -123,11 +159,11 @@
   "yield_unjudged": 0,
   "yield_refused_passing": 0,
   "found_read": {
-   "tested": 43,
-   "right": 39,
+   "tested": 45,
+   "right": 41,
    "wrong": 0,
    "not_found": 4,
-   "recall": 0.907,
+   "recall": 0.911,
    "wrongs": [],
    "not_read": 1,
    "floor": 0.8,
@@ -142,14 +178,14 @@
    "unfiled": {}
   }
  },
- "loads": 203,
- "seconds": 834.7,
- "found": 89,
+ "loads": 202,
+ "seconds": 828.3,
+ "found": 90,
  "by_method": {
   "catalog_lookup": 3,
   "no_closed_list": 3,
-  "not_found": 11,
-  "sitemap_page": 86
+  "not_found": 10,
+  "sitemap_page": 87
  },
  "shared_pages": {},
  "not_found": [
@@ -176,25 +212,8 @@
    "title": "Foundational Grammar for General Communication",
    "award": "Noncredit program",
    "near_miss": {
-    "url": "https://lmc.elumenapp.com/catalog/26-27/program/foundational-grammar-for-general-communication-college-skills-certificate-fall-2022",
-    "label": {
-     "award": 0,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 2,
-    "why": "coarse net: the page's code tokens name 0 of 2 listed courses",
-    "error": null,
-    "chars": {
-     "body": 2565,
-     "content": 2565,
-     "tabs": 0
-    },
-    "tab_panels": []
+    "url": "https://lmc.elumenapp.com/catalog/26-27/program/foundational-grammar-for-general-communication-certificate-of-competency-fall-2022",
+    "why": "the reconcile entry's site_pages pin is refused: the pinned page was not read"
    },
    "status": "Active"
   },
@@ -203,25 +222,8 @@
    "title": "Essential Pronunciation and Conversation",
    "award": "Noncredit program",
    "near_miss": {
-    "url": "https://lmc.elumenapp.com/catalog/26-27/program/essential-pronunciation-conversation-college-skills-certificate-fall-2022",
-    "label": {
-     "award": 0,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 2,
-    "why": "coarse net: the page's code tokens name 0 of 2 listed courses",
-    "error": null,
-    "chars": {
-     "body": 2562,
-     "content": 2562,
-     "tabs": 0
-    },
-    "tab_panels": []
+    "url": "https://lmc.elumenapp.com/catalog/26-27/program/essential-pronunciation-conversation-certificate-of-competency-summer-2022",
+    "why": "the reconcile entry's site_pages pin is refused: the pinned page was not read"
    },
    "status": "Active"
   },
@@ -230,25 +232,8 @@
    "title": "Fundamental Writing Skills",
    "award": "Noncredit program",
    "near_miss": {
-    "url": "https://lmc.elumenapp.com/catalog/26-27/program/fundamental-writing-skills-college-skills-certificate-fall-2022",
-    "label": {
-     "award": 0,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 2,
-    "why": "coarse net: the page's code tokens name 0 of 2 listed courses",
-    "error": null,
-    "chars": {
-     "body": 2505,
-     "content": 2505,
-     "tabs": 0
-    },
-    "tab_panels": []
+    "url": "https://lmc.elumenapp.com/catalog/26-27/program/fundamental-writing-skills-certificate-of-competency-fall-2022",
+    "why": "the reconcile entry's site_pages pin is refused: the pinned page was not read"
    },
    "status": "Active"
   },
@@ -257,25 +242,8 @@
    "title": "Intermediate English for College and Career Success",
    "award": "Noncredit program",
    "near_miss": {
-    "url": "https://lmc.elumenapp.com/catalog/26-27/program/intermediate-english-for-college-career-success-college-skills-certificate-fall-2022",
-    "label": {
-     "award": 0,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 3,
-    "why": "coarse net: the page's code tokens name 0 of 3 listed courses",
-    "error": null,
-    "chars": {
-     "body": 2688,
-     "content": 2688,
-     "tabs": 0
-    },
-    "tab_panels": []
+    "url": "https://lmc.elumenapp.com/catalog/26-27/program/intermediate-english-for-college-career-success-certificate-of-competency-fall-2022",
+    "why": "the reconcile entry's site_pages pin is refused: the pinned page was not read"
    },
    "status": "Active"
   },
@@ -284,25 +252,8 @@
    "title": "Advanced English for Academic and Professional Advancement",
    "award": "Noncredit program",
    "near_miss": {
-    "url": "https://lmc.elumenapp.com/catalog/26-27/program/advanced-english-for-academic-professional-advancement-skills-college-skills-certificate-fall-2022",
-    "label": {
-     "award": 0,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 3,
-    "why": "coarse net: the page's code tokens name 0 of 3 listed courses",
-    "error": null,
-    "chars": {
-     "body": 2686,
-     "content": 2686,
-     "tabs": 0
-    },
-    "tab_panels": []
+    "url": "https://lmc.elumenapp.com/catalog/26-27/program/advanced-english-for-academic-professional-development-certificate-of-competency-fall-2022",
+    "why": "the reconcile entry's site_pages pin is refused: the pinned page was not read"
    },
    "status": "Active"
   },
@@ -311,25 +262,8 @@
    "title": "College ESL Success",
    "award": "Noncredit program",
    "near_miss": {
-    "url": "https://lmc.elumenapp.com/catalog/26-27/program/intermediate-english-for-college-career-success-college-skills-certificate-fall-2022",
-    "label": {
-     "award": 0,
-     "title": 0.667
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 3,
-    "why": "coarse net: the page's code tokens name 0 of 3 listed courses",
-    "error": null,
-    "chars": {
-     "body": 2688,
-     "content": 2688,
-     "tabs": 0
-    },
-    "tab_panels": []
+    "url": "https://lmc.elumenapp.com/catalog/26-27/program/college-of-esl-success-certificate-of-competency-fall-2023",
+    "why": "the reconcile entry's site_pages pin is refused: the pinned page was not read"
    },
    "status": "Active"
   },
@@ -350,33 +284,6 @@
     "why": "no page read names the program"
    },
    "status": "Active"
-  },
-  {
-   "control_number": "45774",
-   "title": "Non-Credit Business Communication",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://lmc.elumenapp.com/catalog/26-27/program/automotive-maintenance-detailing-and-surface-enhancement-certificate-of-completion-non-credit-fall-2024",
-    "label": {
-     "award": 1,
-     "title": 0.5
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 2,
-    "why": "coarse net: the page's code tokens name 0 of 2 listed courses",
-    "error": null,
-    "chars": {
-     "body": 1506,
-     "content": 1506,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
   }
  ],
  "page_claimed": [],
@@ -384,143 +291,23 @@
  "coverage_bands": {
   "0.5-0.8": 3,
   "0.8-1.0": 16,
-  "1.0": 67
+  "1.0": 68
  },
  "would_extract": {
   "against": "kb/program_requirements_college/los_medanos",
-  "kept": 71,
+  "kept": 84,
   "kept_moved": 0,
-  "programs": 13,
+  "programs": 1,
   "list": [
    {
-    "control_number": "01531",
-    "title": "Management and Supervision: Business",
-    "award": "A.S. Degree",
-    "url": "https://lmc.elumenapp.com/catalog/26-27/program/management-supervision-associate-of-science-degree-as-fall-2026",
-    "coverage": 0.941,
-    "was_url": "https://lmc.elumenapp.com/catalog/26-27/program/management-supervision-associate-of-science-degree-as-fall-2026",
-    "was_coverage": 0.882,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "01553",
-    "title": "Registered Nursing",
-    "award": "A.S. Degree",
-    "url": "https://lmc.elumenapp.com/catalog/26-27/program/registered-nursing-associate-of-science-as-summer-2022",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "30466",
-    "title": "Computer Applications Support Specialist",
-    "award": "A.S. Degree",
-    "url": "https://lmc.elumenapp.com/catalog/26-27/program/computer-applications-support-specialist-associate-of-science-degree-as-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://lmc.elumenapp.com/catalog/26-27/program/computer-applications-support-specialist-associate-of-science-degree-as-fall-2026",
-    "was_coverage": 0.5,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "30467",
-    "title": "Information Technology",
-    "award": "A.S. Degree",
-    "url": "https://lmc.elumenapp.com/catalog/26-27/program/information-technology-associate-of-science-degree-as-fall-2026",
+    "control_number": "45774",
+    "title": "Non-Credit Business Communication",
+    "award": "Noncredit program",
+    "url": "https://lmc.elumenapp.com/catalog/26-27/program/business-communications-certificate-of-completion-fall-2026",
     "coverage": 1.0,
     "was_url": null,
     "was_coverage": 0.0,
     "was_method": "not_found"
-   },
-   {
-    "control_number": "30468",
-    "title": "Information Technology (Advanced)",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://lmc.elumenapp.com/catalog/26-27/program/information-technology-advanced-certificate-of-achievement-coa-fall-2026",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "30476",
-    "title": "Computer Applications Support Specialist (Basic)",
-    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-    "url": "https://lmc.elumenapp.com/catalog/26-27/program/computer-applications-support-specialist-basic-certificate-of-achievement-fall-2026",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "31903",
-    "title": "Basic Law Enforcement Academy - Intensive",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "url": "https://lmc.elumenapp.com/catalog/26-27/program/basic-law-enforcement-academy-intensive-certificate-of-achievement-coa-spring-2022",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "32029",
-    "title": "Liberal Arts:  Behavioral Science and Social Science",
-    "award": "A.A. Degree",
-    "url": "https://lmc.elumenapp.com/catalog/26-27/program/liberal-arts-behavioral-science-and-social-science-associate-of-arts-fall-2026",
-    "coverage": 0.898,
-    "was_url": "https://lmc.elumenapp.com/catalog/26-27/program/liberal-arts-behavioral-science-and-social-science-associate-of-arts-fall-2026",
-    "was_coverage": 0.864,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "32030",
-    "title": "Liberal Arts:  Math and Science",
-    "award": "A.A. Degree",
-    "url": "https://lmc.elumenapp.com/catalog/26-27/program/liberal-arts-math-and-science-associate-of-arts-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://lmc.elumenapp.com/catalog/26-27/program/liberal-arts-math-and-science-associate-of-arts-fall-2026",
-    "was_coverage": 0.972,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "32188",
-    "title": "History",
-    "award": "A.A- T Degree",
-    "url": "https://lmc.elumenapp.com/catalog/26-27/program/history-associate-of-arts-degree-for-transfer-aat-fall-2026",
-    "coverage": 0.931,
-    "was_url": "https://lmc.elumenapp.com/catalog/26-27/program/history-associate-of-arts-degree-for-transfer-aat-fall-2026",
-    "was_coverage": 0.862,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "32222",
-    "title": "Criminal Investigations",
-    "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
-    "url": "https://lmc.elumenapp.com/catalog/26-27/program/criminal-investigations-certificate-of-achievement-coa-summer-2022",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "38510",
-    "title": "Political Science",
-    "award": "A.A- T Degree",
-    "url": "https://lmc.elumenapp.com/catalog/26-27/program/political-science-associate-of-arts-degree-for-transfer-aa-t-fall-2026",
-    "coverage": 0.667,
-    "was_url": "https://lmc.elumenapp.com/catalog/26-27/program/political-science-associate-of-arts-degree-for-transfer-aa-t-fall-2026",
-    "was_coverage": 0.5,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "42574",
-    "title": "Law, Public Policy and Society",
-    "award": "A.A- T Degree",
-    "url": "https://lmc.elumenapp.com/catalog/26-27/program/law-public-policy-and-society-associate-in-arts-for-transfer-fall-2026",
-    "coverage": 0.867,
-    "was_url": "https://lmc.elumenapp.com/catalog/26-27/program/law-public-policy-and-society-associate-in-arts-for-transfer-fall-2026",
-    "was_coverage": 0.8,
-    "was_method": "sitemap_page"
    }
   ],
   "held_worse_window": [],
@@ -536,19 +323,7 @@
   ],
   "held_opens_on_list": [],
   "only": [
-   "01531",
-   "01553",
-   "30466",
-   "30467",
-   "30468",
-   "30476",
-   "31903",
-   "32029",
-   "32030",
-   "32188",
-   "32222",
-   "38510",
-   "42574"
+   "45774"
   ],
   "not_named": [
    {
@@ -951,12 +726,16 @@
   "44821": {
    "sha256": "78f444ecb71a0291a5bc33fc314356807ba0febcd2333ea2e3ee4a9f526296f5",
    "url": "https://lmc.elumenapp.com/catalog/26-27/program/early-childhood-education-certificate-of-achievement-master-teacher-coa-spring-2025"
+  },
+  "45774": {
+   "sha256": "5e646693a82475228b12b15055efe6bb3e481c2cec39356946c318495d1d3e84",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/business-communications-certificate-of-completion-fall-2026"
   }
  },
  "staged_from": {
-  "run": "46238546705",
-  "proof": "text sha256 of 89 programs",
+  "run": "48244781719",
+  "proof": "text sha256 of 90 programs",
   "pages_loaded": 0
  },
- "run": "46239766511"
+ "run": "48269388257"
 }
