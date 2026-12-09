@@ -106,3 +106,76 @@ S785 (this session) holds no PR subscription, check-in or watch: #4416 merged an
 check-in was canceled. The other S785 session holds none either.
 
 Opening line: *Greetings, you are SkyFalcon (Session 786), see SkyKiwi's handoff — `docs/session_786_handoff.md` — let's keep rolling with our queue.*
+
+## Night run (S786n), 2026-12-09
+
+### The 09:12Z firing (09:13Z to about 10:10Z)
+
+Handoff 786 was written at 08:34Z and no session was live at 09:13Z (no PR updated in the last 30 minutes, no run
+in flight), so this firing ran as S786n. Queue lock `S786n 2026-12-09T09:12Z` taken and released.
+`daily-dashboard.yml` already had a successful run today (48242092499), so none was dispatched.
+
+Mode: conductor (976 Active programs with no page found and 1,289 with no closed list on the Dec 9 census, so two
+lanes each held more than 25 programs due; no outline host was due a read). Two workers: the page finder and
+lookup (colleges a to l) and rereads (colleges m to z). The split was written before either started.
+
+**Open PRs at the start, each with a disposition.**
+
+- #4424 (Los Medanos's free capture, COBIx Blockers for a missing hunt row): the row landed in #4430; the
+  extracted read staged from the capture merged in #4432, which replaces the preview, so #4424 is closed with a
+  pointer. Its branch stays as the capture's record.
+- #4425 (Imperial Valley's free capture, COBIx Blockers for a missing hunt row): the row landed in #4430 and a
+  Ready comment on the unchanged head asks for the re-read (09:32Z). No new COBIx comment at close.
+
+**The loads the last firing owed, both live** (live read before each; live SELECT 09:21:32Z; receipts in #4431):
+
+- Fullerton College, `step=load`, `only=` the eight of #4363 (run 48268950877): 8 inserted, 321 to 329.
+- Mt. San Jacinto College, `step=reread`, `force=48077888187` (run 48268955034): 30 replaced, 0 held.
+
+**Collection.**
+
+- Finder lane. Cuesta 32132, 35717, 36981 (read 48269383757, $0.16; each flagged `no_state_course_list`) and
+  Los Medanos 45774 (read 48269388257, $0.05) merged in #4432 and loaded (runs 48273411806 and 48273416781; live
+  SELECT 09:44:07Z, `program_requirement_records` 19,389 to 19,393; receipts in #4433).
+- Reread lane. Six free captures, oldest read first (Woodland Community, Madera, Santa Rosa Junior, Sierra, West
+  Los Angeles, Ohlone), and three paid reads ($3.24): nothing landed. Woodland's 14 rereads and Ohlone's one tie
+  with the filed record, and a tie keeps the filed record; Santa Rosa Junior kept 0 of 8. Branches and runs:
+  `hunt-programs-s786n-rereads-unlanded`.
+- Course outlines: none tonight. The queue's next read is still Diablo Valley's reread, which waits on
+  `hunt-courses-reread-repeats-loaded-read` (a reader build item, recheck 2026-12-11).
+
+**The Dec 9 rechecks.** Of the 155 hunt rows due, the 79 exhibit no-signal rows were rechecked: the subject-fill
+worklist reads `no_subject` 0, and a live `kb_curation` read at 09:24Z finds a `subj_override` on 272 of their 303
+titles. 57 rows retired; 22 stay with a note, recheck 2026-12-12 (31 titles matched no saved subject as the row
+spells them). The two load rows retired. The other 74 due rows were not rechecked: outcome not recorded
+(`hunt-collect-rechecks-due-dec-9-not-run`, now recheck 2026-12-10).
+
+**Not done.** Steps 6 to 10 (Library briefs, Exhibits-tab rules, re-analysis, credentials) were not read. COBIx's
+notes for Sky on #3358 (#4414, #4415, #4417, #4419, the mapped remint) are day-session work and were left.
+
+**Hunt rows added (8),** all in `kb/reference/area_hunt_seeds.json` (208 rows at the start, 157 now):
+
+| Row | Owner | Recheck |
+|---|---|---|
+| `hunt-programs-los-medanos-six-pins-not-read` | the CPL queue | 2026-12-10 |
+| `hunt-programs-imperial-valley-38186-page-claimed` | the CPL queue | 2026-12-10 |
+| `hunt-programs-diablo-valley-pinned-pages-not-listed` | Sky (Programs) | 2026-12-16 |
+| `hunt-programs-diablo-valley-12143-pin-address-form` | Sky (Programs) | 2026-12-16 |
+| `hunt-programs-capture-lists-passing-first-reads` | Sky (Programs) | 2026-12-10 |
+| `hunt-programs-held-for-person-listed-every-capture` | Sky (Programs) | 2026-12-10 |
+| `hunt-programs-madera-catalog-edition-unconfirmed` | the CPL queue | 2026-12-10 |
+| `hunt-programs-s786n-rereads-unlanded` | Sky (Programs) | 2026-12-10 |
+
+**Known and unaddressed.** A Ready comment on an unchanged head did not bring a COBIx re-read of #4425 in 35
+minutes; the review seems to follow a push. `kb/reference/area_hunt_seeds.json` still does not survive a JSON
+rewrite (rows were edited as text). The reread lane paid $3.24 for reads that could only tie: the first two reader
+rows above are the fix.
+
+**Let go.** No PR subscription, check-in or artifact watch is held. Both workers reported and stopped; no run is in
+flight. Memory row: `m-collection-s786n-1`.
+
+Mode: conductor (976 page-not-found, 1,289 no closed list; 2 workers). Serving model: not measured: no get_session;
+configured: claude-fable-5-2. Cost: not measured + $3.45 paid reads; 09:13-10:10 UTC. Collected: 12/30 rows (8
+Fullerton, 3 Cuesta, 1 Los Medanos inserted; 30 Mt. San Jacinto replaced); outline rows 0. Substantive PRs merged:
+2 (#4430, #4432), and the receipts #4431 and #4433. Waiting on COBIx: #4425 @ 2e6a302e and this section's PR.
+Hunt rows added: 8.
