@@ -103,7 +103,8 @@
   "2026-12-03": 3.02,
   "2026-12-04": 5.28,
   "2026-12-06": 0.3,
-  "2026-12-08": 4.09
+  "2026-12-08": 4.09,
+  "2026-12-09": 0.21
  },
  "runner_runs": {
   "38322747831": {
@@ -1915,6 +1916,16 @@
    "college": "mt_san_jacinto",
    "usd": 3.53,
    "day": "2026-12-08"
+  },
+  "48269383757": {
+   "college": "cuesta",
+   "usd": 0.16,
+   "day": "2026-12-09"
+  },
+  "48269388257": {
+   "college": "los_medanos",
+   "usd": 0.05,
+   "day": "2026-12-09"
   }
  },
  "runner_since": "2026-11-17",
@@ -1945,9 +1956,9 @@
    "sessions": 5,
    "not_available": 0,
    "tags": {
-    "curation": 136.0,
+    "collection": 256.0,
     "infrastructure": 109.9,
-    "collection": 256.0
+    "curation": 136.0
    },
    "untagged_usd": 0.0,
    "estimate_usd": 288.0

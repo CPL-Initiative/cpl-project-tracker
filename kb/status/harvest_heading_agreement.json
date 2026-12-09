@@ -1,16 +1,16 @@
 {
  "_readme": "A dated snapshot of main at `commit` (as_of: the newest capture it reads), written by kb/_program_requirements_heading_agreement.py from the files the tree commits (git ls-files). Rewritten by a dispatch of harvest-gap-census.yml beside the gap census; nothing gates a PR on its freshness, so it can trail the records. Each record's own heading (program.section_heading) against the program it is filed under (sources.json: COCI title and award). check_would_fail_passing counts the records that pass on the committed files (passes_live) whose heading names another award type (heading_award_check, in no pass rule). award_not_program counts headings that name an award and none of the program's title words, set aside (Pasadena's one page for an A.S. and its certificate).",
  "commit": {
-  "sha": "6953ca6b737b0563a30dd66d92da9a9313862f86",
+  "sha": "9b1260c32f0b14b48ec78a06eb6e939b8f8562ae",
   "date": "2026-12-09"
  },
- "as_of": "2026-12-08",
+ "as_of": "2026-12-09",
  "read_from": [
   "main"
  ],
  "totals": {
-  "records": 19450,
-  "agree": 16006,
+  "records": 19454,
+  "agree": 16010,
   "disagree": 199,
   "cannot_tell": 3245,
   "heading_absent": 252,
@@ -2063,9 +2063,9 @@
    "college": "Cuesta College",
    "read_from": "main",
    "platform": "curriqunet",
-   "records": 183,
+   "records": 186,
    "pdf_records": 0,
-   "agree": 183,
+   "agree": 186,
    "disagree": 0,
    "cannot_tell": 0,
    "heading_absent": 0,
@@ -4343,9 +4343,9 @@
    "college": "Los Medanos College",
    "read_from": "main",
    "platform": "elumen",
-   "records": 89,
+   "records": 90,
    "pdf_records": 0,
-   "agree": 89,
+   "agree": 90,
    "disagree": 0,
    "cannot_tell": 0,
    "heading_absent": 0,
