@@ -1,7 +1,7 @@
 ---
 title: "Sierra retrieval + corpus — lane state"
 created: 2026-08-28
-updated: 2026-11-14
+updated: 2026-12-09
 tags: [reference, roadmap-lane]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -86,7 +86,7 @@ Guard: `tests/sierra_training_round1.test.js`.
 
 **The public CPL Library (S469, live since 03:13Z 2026-10-25; smoke 7x green).** Sierra reads `cpl_library_public()` and a piece's page when the tracker hosts it: [lane](library.md#sierra-reads-the-library-sam-2320z-2026-10-24-built-s469), smoke 7x.
 
-**Statewide exhibits in full (S398-S399, live).** For a request for the whole set, Sierra receives the Fact Sheet's 164 statewide exhibits by program area (`fact-sheet/statewide_catalog.json`, rebuilt daily): #2164, deployed 2026-10-16 on Sam's go (Open Asks Sheet 85 card 7; deploy run 38943025631, production smoke 38943211844 green with mode 7w). **NEXT:** render the Fact Sheet's baked title lists from the catalog (132 baked, 50 current titles missing); retire the April vault note `map-exhibit-analysis.md`; curate the 22 "Other Statewide" exhibits into program areas.
+**Statewide exhibits in full (S398-S399, live):** verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/sierra-retrieval-corpus.md (S786 checkpoint)*.
 
 **Sierra quotes complete records (S416, live):** the record moved verbatim to `docs/cpl_assistant_lessons.md` (*Moved from the lane, SkyFern*).
 
@@ -111,3 +111,4 @@ Sam asked Sierra for the military and non-military split of Chaffey's applied un
 
 **Every institution's JST standing (S543, live).** A JST question that names no single college reads the funding note's section *Veteran JSTs: which institutions have met the 75 percent condition* by heading (every institution not yet met with its counts, then the met), and her live metrics name `MilitaryStudents` the statewide JST count. Deployed on Sam's Sheet 154 *deploy* (#2666). Story: `cpl_assistant_lessons.md`, S543.
 
+**Sierra hardening (#4451 open, cleared by COBIx; issue #4439; S786):** an origin allowlist, public-only caps of 150 per IP hash and 600 a day, redaction triggers, 90-day retention (its file is not in `.apply`). **NEXT, Sam's go** (relayed by COBIx on #4451, 8:15 AM PT 2026-12-09): after the merge, set `CPL_CHAT_QUOTA_SALT`, dispatch `cpl-chat-deploy.yml`, check that an allowed origin replies, a lookalike is refused and the quota counts, and post the result on #4451. Hunt rows due 2026-12-10: the backfill and backup drop, the retention `.apply`, the salt and deploy, `x-forwarded-for`.

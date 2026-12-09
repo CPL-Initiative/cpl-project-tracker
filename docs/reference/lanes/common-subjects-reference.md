@@ -1,7 +1,7 @@
 ---
 title: "Common Subjects Reference (CSR) — one Common SUBJ per MQ discipline — lane state"
 created: 2026-10-19
-updated: 2026-12-07
+updated: 2026-12-09
 tags: [reference, roadmap-lane, csr, commons, subjects, mq-disciplines]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -145,7 +145,7 @@ The stray-codes paragraph (S730 to S733: `r-no-mid-on-a-stray-code-sam-2026-11-2
 **RECORDED, not applied (#3991, S756): Sam's CTE remint intents** (`kb/cte_remint/intents_2026-11-29.json`; FCSH M1020, BIOL M1022, HLTH M1157): verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md (S766 checkpoint)*. **NEXT:** its dry run under the playbook ([`mid_lifecycle`](../mid_lifecycle.md)).
 
 **LIVE (#4101): C-ID pattern folds** (`kb/reference/cid_pattern_folds.json`, `r-cid-pattern-fold-sam-2026-12-02`): verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md (S778 checkpoint)*.
-**NEXT, the re-mint readiness, in order:** (1) after #4096 merges, rerun `kb/_mid_outcomes_compare.py --source live` without writing (expect ready 259 to 280, 8 needs-text to ready) and confirm `mid_readiness.json`; (2) credit M-IDs count only COCI type C members, and C-ID or CCN carriers leave the scoring (191 in 111 M-IDs); (3) Collect hunt rows for the 151 M-IDs that need outline text (American River, El Camino, Santa Rosa, Canyons, Cypress, Monterey Peninsula, then Santa Barbara, San Joaquin Delta, Southwestern, Gavilan; owner, 2026-12-09 recheck, examples); (4) HELD for Sam, as Collect hunt row `hunt-subjects-remint-evidence-bar` (owner Subjects, Sam rules; recheck 2026-12-09; examples ADS 190 X, AG-AB 104, AG-EH 132 X): the re-mint evidence records wait for him to adopt the bar; the 49 C-ID/CCN candidates are review-only.
+**The mapped re-mint, APPLIED (#4445, S786, 2026-12-09; dry run #4443; COBIx's #4419):** the 564 mapped M-IDs are pinned (`kb/reference/mapped_mids.json`); DENT M1105 and COMP M1038 split (the ids, runs and receipt: [`mid_lifecycle`](../mid_lifecycle.md), the re-mint record). **The Ready-to-remint-as-mapped card (#4444, COBIx's #4414):** `kb/_mid_mapped_readiness.py` builds `kb/status/mapped_remint_readiness.json` on `main`; eligible members only, and only paired outlines count toward the bar (`hunt-courses-outlines-not-in-pairs`, recheck 2026-12-16). After the apply: ready 552, pool 2,622, needs text 1,243, held 827 (711 weak agreement, 62 over-merge, 54 split), 202 on the bar. Two placement questions are with Sam (asked in session, S786): split the other part by sibling subject (EMST, COUN, PHMT), and whether nursing/LVN joins NRSR M1128, NRSR M1179 or VNRS M1017; the apply stands until he answers. **NEXT:** COBIx's non-blocking #4444 note (the `paired` line above the hold returns), a small PR. The S778 readiness list: verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md (S786 checkpoint)*.
 
 **NEXT (S749), in order:**
 1. **After #3958:** confirm 1,663 picks apply, 0 refused, on the next dashboard build. Not blocking: SkyView's leftover *Dietetics/Nutritional Science* island; stale `_machine_cluster_members` and `current_home` fields.
@@ -161,13 +161,7 @@ The stray-codes paragraph (S730 to S733: `r-no-mid-on-a-stray-code-sam-2026-11-2
 3. **The Accounting move, RULED (Sam, 2:35 PM PT, 2026-12-01, relayed by COBIx: *"move them to acct"*):** ACC, ACCT, ACCTG and ACTG leave Business for ACCT, over his Business saves of 2026-11-24; Copper Mountain's ACC (ACCESS) excluded; mixed families stay in BUSI; a later college save that differs wins. The dry run (#3867, `kb/_acct_repoint_dryrun.py`): 372 M-IDs and 907 courses; re-run it from current main first and explain a difference over 5%. It is the plan's PR A, after PR 9 and PR 17, with a backup of every affected row and the ruling in the same commit (DR-25).
 4. **The 35 held and the 50 under 90** (the stray-codes paragraph above): Sam's picks.
 
-**NEXT (S719), in order:** (1) re-point the folded local codes (the Accounting codes' dry run is #3867, item 4 above), a re-mint under
-[`docs/coursecontrolnumber_remint.md`](../../coursecontrolnumber_remint.md), dry run first: ACCT, ACCTG, ACC and ACTG
-to ACCT under Accounting, LING, HOSP, the religion codes (RLST, RELS, RELG) to RLST, MCOM, AERO (its AFROTC courses
-to MILS); `kb/reference/subject_discipline_map.json` still sends ACC, ACCT and ACCTG to Business; AT and INS are
-homonyms (Automotive, tutoring), read college by college; (2) test CIP in place of TOP for MQ type, on the September 2026 taxonomy (#3948); (3) collect the
-outline's MQ discipline in the SLO pass ([`data_sources`](../data_sources.md)); (4) re-read `kb/reference/mq_sections.json`
-from the 20th edition. The MQ view and the local subject-title collection live in [`commons`](commons.md).
+**NEXT (S719)** (re-point the folded local codes: LING, HOSP, the religion codes, MCOM, AERO; CIP in place of TOP for MQ type, #3948; the outline's MQ discipline; `mq_sections.json` from the 20th edition): verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md (S786 checkpoint)*.
 
 **The Subjects card (S694, #3620):** each college's local subject codes and printed names beside the common subject codes, on the Commons front at `#commons/subjects`; where it stands and its NEXT: [`commons`](commons.md).
 
