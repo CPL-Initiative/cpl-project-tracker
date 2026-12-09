@@ -1,2 +1,2 @@
-host=fresnocitycollege_simplesyllabus
-run=2026-12-09T02:15Z S785 Fresno City College, Simple Syllabus read 48193440338 (1 part; one public syllabus per course, Sam 2026-12-08 2:22 and ~2:29 PM PT; source_kind other; dry run 2,839 rows, 3 skipped with no SLO section; insert-only)
+host=monterey_peninsula_handover
+run=2026-12-09T17:45Z S787 Monterey Peninsula College, COR library, Sam's hand-over (#4452; read 20261209163629, 1 part; source_kind course_outline; dry run 2,459 rows: 1,226 SLO with 2,989 items, 1,233 objective with 7,928 items, 10 skipped with reasons; ENGL 2 and POLS 90 held; insert-only)
