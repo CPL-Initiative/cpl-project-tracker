@@ -1,11 +1,11 @@
 # CPL Pathways: Cerritos Iron and Steel, public-safe showcase copy
 
-This is a static copy of the CPL Pathways mock "CPL Pathways: Cerritos Iron and Steel", canvas revision 49 (7 December 2026). It was made for tomorrow's showcase.
+This is a static copy of the CPL Pathways mock "CPL Pathways: Cerritos Iron and Steel", canvas revision 52 (8 December 2026). It was made for tomorrow's showcase.
 
 - `index.html` loads `app.js` and three font files from the same folder. Open `index.html` in a browser directly; there is no build step and no server is needed.
 - `app.js` is the TSX precompiled ahead of time with esbuild 0.24. It bundles the production builds of React 18.3.1 and ReactDOM 18.3.1. Babel standalone is no longer included, so the page does not compile anything in the browser. The minified output was run through Prettier (print width 120) so no line is longer than about 1 KB.
 - `source-sans-3.woff2`, `source-sans-3-italic.woff2` and `playfair-display.woff2` are the Source Sans 3 (normal and italic) and Playfair Display fonts, subset to the characters the page uses. They are separate files, not base64 inside the HTML. If a font file is missing, the page falls back to Arial and Georgia.
-- `showcase-1440.png` is a 1440 px screenshot of this copy, with Area 2 expanded in a full-width row.
+- `showcase-1440.png` and `showcase-390.png` are screenshots of this copy at 1440 px and 390 px, with Area 2 expanded in a full-width row, showing the Rev 50 chips.
 
 ## What was stripped, and why
 
@@ -20,9 +20,13 @@ The canvas itself was not changed. It still has its ASSIST chips and ids, which 
 
 ## What was kept
 
-- The CB05 transfer chips on the local general education course lists ("Transfers to UC and CSU", "Transfers to CSU"). These come from the Chancellor's Office course file `kb/reference/cb_course_basic_fall2025.csv` (Cerritos, fall 2025), not from ASSIST.
+- The CB05 transfer chips on the local general education course lists. These come from the Chancellor's Office course file `kb/reference/cb_course_basic_fall2025.csv` (Cerritos, fall 2025), not from ASSIST. Since Rev 50 (Sam, 8 December 2026), CB05 A courses show two small chips, "CSU" then "UC", and CB05 B courses show one "CSU" chip. C and not-in-file courses are unchanged: no transfer chip. Clicking a chip opens a popup:
+  - A: "This course transfers to the California State University (CSU) and the University of California (UC). This comes from the Chancellor's Office course file (CB05 transfer status, fall 2025)."
+  - B: "This course transfers to the California State University (CSU). This comes from the Chancellor's Office course file (CB05 transfer status, fall 2025)."
 - The CVC chips and the CVC sidebar, including "Go to CVC" (opens search.cvc.edu in a new tab).
 - The corrected CLEP rows from Rev 48 and everything else from Rev 49.
+- Since Rev 51 (Sam, 8 December 2026): clicking or tapping anywhere on a certificate, degree or B.S. path card that has an "Open courses" link opens that card's course map in place, the same as the link. "Open courses" stays. "Details", the CPL chip and other controls inside the card keep their own behavior, and their clicks and key presses do not reach the card. The card is keyboard-accessible: it is role="button" with tabindex="0", Enter and Space open the course map, it has a visible focus ring, and its aria-label reads "Open courses for <card name>". The pointer changes over the card, and the card gets a light hover and press tint.
+- Since Rev 52 (8 December 2026): a card click or tap, and the "Open courses" link, both mark that program as chosen for its step (as in Rev 42), so the path step shows the program and its "Up to N units" CPL count, and both open the course map. The two paths stay identical. "Details" does not choose the program.
 
 ## Known limitations
 

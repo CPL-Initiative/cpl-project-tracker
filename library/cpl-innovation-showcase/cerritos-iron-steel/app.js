@@ -7909,6 +7909,10 @@ Error generating stack: ` +
   });
   var Up = gt(() => {
     var { useState: U, useRef: Wt, useEffect: St, useLayoutEffect: sm } = React;
+    // Rev 51: keys pressed on a control inside a clickable path card stay with that control and do not reach the card.
+    var stopInnerKey = (e) => {
+      e.stopPropagation();
+    };
     function lm(e) {
       return React.createElement(
         "div",
@@ -15281,8 +15285,8 @@ Error generating stack: ` +
         whiteSpace: "nowrap",
       },
       p2 = {
-        A: "Transfers to UC and CSU. Source: the Chancellor's Office course file (CB05 transfer status, fall 2025).",
-        B: "Transfers to CSU. Source: the Chancellor's Office course file (CB05 transfer status, fall 2025).",
+        A: "This course transfers to the California State University (CSU) and the University of California (UC). This comes from the Chancellor's Office course file (CB05 transfer status, fall 2025).",
+        B: "This course transfers to the California State University (CSU). This comes from the Chancellor's Office course file (CB05 transfer status, fall 2025).",
       },
       h2 = "Not in the Chancellor's Office course file, so no transfer chip.",
       g2 =
@@ -15315,7 +15319,8 @@ Error generating stack: ` +
             if (b.cb05 !== "A" && b.cb05 !== "B") return null;
             let L = "cb05-" + k,
               f = r === L,
-              u = b.cb05 === "A" ? "Transfers to UC and CSU" : "Transfers to CSU";
+              u = b.cb05 === "A" ? ["CSU", "UC"] : ["CSU"],
+              N = b.cb05 === "A" ? "Transfers to CSU and UC" : "Transfers to CSU";
             return React.createElement(
               "span",
               {
@@ -15335,15 +15340,13 @@ Error generating stack: ` +
                 {
                   type: "button",
                   "aria-label":
-                    "Transfer status of " +
-                    b.code +
-                    ": " +
-                    (b.cb05 === "A" ? "Transfers to UC and CSU" : "Transfers to CSU"),
+                    "Transfer status of " + b.code + ": " + N,
                   "aria-expanded": f ? "true" : "false",
                   "data-chip": L,
                   onClick: (p) => {
                     (p.preventDefault(), p.stopPropagation(), i(f ? null : L));
                   },
+                  onKeyDown: stopInnerKey,
                   style: {
                     background: "none",
                     border: "none",
@@ -15353,16 +15356,24 @@ Error generating stack: ` +
                     cursor: "pointer",
                     display: "inline-flex",
                     alignItems: "center",
+                    gap: 4,
                     color: g.seal,
                   },
                 },
-                React.createElement(
-                  "span",
-                  {
-                    "data-transfer-chip-face": "true",
-                    style: { ...Cp, boxShadow: f ? "0 0 0 1px " + g.seal : "0 0 0 1px " + g.border },
-                  },
-                  u,
+                u.map((F) =>
+                  React.createElement(
+                    "span",
+                    {
+                      key: F,
+                      "data-transfer-chip-face": F,
+                      style: {
+                        ...Cp,
+                        width: Ot,
+                        boxShadow: f ? "0 0 0 1px " + g.seal : "0 0 0 1px " + g.border,
+                      },
+                    },
+                    F,
+                  ),
                 ),
               ),
               f
@@ -16000,6 +16011,7 @@ Error generating stack: ` +
                 onClick: (w) => {
                   (w.preventDefault(), w.stopPropagation(), Cn(S ? null : a));
                 },
+                onKeyDown: stopInnerKey,
                 style: {
                   background: "none",
                   border: "none",
@@ -16198,6 +16210,19 @@ Error generating stack: ` +
             jr = !!(Qt && Kn[Qt] === V),
             U1 = (De) => {
               (De && De.stopPropagation(), Zn && Fc(d));
+            },
+            cardOpen = !!(m === "prog" && $t),
+            cardAct = cardOpen || !!Qt,
+            cardName = [ts, Vt].filter((De) => !!De).join(", "),
+            fromInner = (De) => {
+              let Tn = De.target,
+                Cu =
+                  Tn && Tn.closest
+                    ? Tn.closest(
+                        "button, a[href], input, select, textarea, [role=button], [role=dialog], [data-def-popup]",
+                      )
+                    : null;
+              return !!Cu && Cu !== De.currentTarget;
             };
           return React.createElement(
             "div",
@@ -16210,11 +16235,26 @@ Error generating stack: ` +
               "data-chosen": jr ? "true" : void 0,
               "data-cpl-halo": w ? "true" : "false",
               "data-cvc-selected": me && me.code === a.code ? "true" : void 0,
-              role: Qt ? "button" : void 0,
-              tabIndex: Qt ? 0 : void 0,
-              "aria-pressed": Qt ? jr : void 0,
-              onClick: Qt ? () => cu(V) : void 0,
-              onKeyDown: Qt ? Fr(() => cu(V)) : void 0,
+              role: cardAct ? "button" : void 0,
+              tabIndex: cardAct ? 0 : void 0,
+              "aria-pressed": !cardOpen && Qt ? jr : void 0,
+              "aria-label": cardOpen ? "Open courses for " + cardName : void 0,
+              "data-card-opens-courses": cardOpen ? V : void 0,
+              className: cardOpen ? "cplpw-opencard" : void 0,
+              onClick: cardOpen
+                ? (De) => {
+                    fromInner(De) || lu(V);
+                  }
+                : Qt
+                  ? () => cu(V)
+                  : void 0,
+              onKeyDown: cardOpen
+                ? (De) => {
+                    De.target === De.currentTarget && (De.key === "Enter" || De.key === " ") && (De.preventDefault(), lu(V));
+                  }
+                : Qt
+                  ? Fr(() => cu(V))
+                  : void 0,
               style: {
                 boxSizing: "border-box",
                 height: "auto",
@@ -16229,7 +16269,7 @@ Error generating stack: ` +
                 gap: 0,
                 minWidth: 0,
                 textAlign: "left",
-                cursor: Qt ? "pointer" : "default",
+                cursor: cardAct ? "pointer" : "default",
                 ...eu(jr, w),
                 ...(me && me.code === a.code ? { boxShadow: "0 0 0 2px " + g.seal } : {}),
               },
@@ -16359,7 +16399,7 @@ Error generating stack: ` +
                   Zn
                     ? React.createElement(
                         "button",
-                        { type: "button", "data-card-details": d, "aria-expanded": S, onClick: U1, style: J },
+                        { type: "button", "data-card-details": d, "aria-expanded": S, onClick: U1, onKeyDown: stopInnerKey, style: J },
                         S ? "Hide details" : "Details",
                       )
                     : null,
@@ -16372,6 +16412,7 @@ Error generating stack: ` +
                           onClick: (De) => {
                             (De.stopPropagation(), lu(V));
                           },
+                          onKeyDown: stopInnerKey,
                           style: J,
                         },
                         "Open courses",
@@ -16549,6 +16590,10 @@ Error generating stack: ` +
           let d =
             Ma[a] ||
             (M && (M.kind === "step" || M.kind === "courses") ? (M.kind === "step" ? M.id : M.stepId) : "associate");
+          // Rev 52: opening a program's course map also marks that program chosen for its step (Rev 42), so the path step shows the program and its "Up to N units" CPL count.
+          // The card click and the "Open courses" link both call this, so the two paths stay identical.
+          let chosenStep = Ma[a];
+          chosenStep && Yp((m) => ({ ...m, [chosenStep]: a }));
           kt({ kind: "courses", stepId: d, progId: a });
         },
         C1 = () => kt((a) => (a && a.kind === "whole" ? null : { kind: "whole" })),
@@ -17882,7 +17927,7 @@ Error generating stack: ` +
         "div",
         {
           "data-page-bg": "catalog",
-          "data-rev": "49",
+          "data-rev": "52",
           style: {
             fontFamily: O,
             color: g.body,
@@ -17898,7 +17943,7 @@ Error generating stack: ` +
         React.createElement(
           "style",
           null,
-          ".cplpw-whole-path{display:inline-block;margin:0;padding:4px 12px;border:0;border-radius:6px;background:" +
+          ".cplpw-opencard{transition:background-color 80ms ease}.cplpw-opencard:hover{background-color:#F7F5F1 !important}.cplpw-opencard:active{background-color:#E6EEF7 !important}.cplpw-opencard:focus{outline:none}.cplpw-opencard:focus-visible{outline:2px solid #002F6D;outline-offset:2px}.cplpw-whole-path{display:inline-block;margin:0;padding:4px 12px;border:0;border-radius:6px;background:" +
             g.seal +
             ";color:" +
             g.white +
