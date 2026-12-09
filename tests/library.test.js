@@ -94,6 +94,10 @@ function loadModule(opts) {
     w.localStorage.setItem("cpl_team_pass", opts.phrase);
     if (opts.author) w.localStorage.setItem("cpl_library_author", opts.author);
   }
+  if (opts.reviewer) {
+    w.CPL_REVIEWER_SIGNIN = { getSession: function () { return { access_token: opts.reviewer, email: "reviewer@example.org" }; } };
+  }
+  if (opts.tabs) w.CPL_TABS = { current: function () { return opts.tabs; } };
   if (opts.banner) {
     w.CPL_TEAM_PHRASE = { lockedBanner: function (o) {
       const d = w.document.createElement("div"); d.setAttribute("data-tp-locked", ""); d.textContent = "Locked: " + o.what; return d; } };
@@ -142,6 +146,57 @@ block("(2)", function () {
     check("(2) without the phrase the tab fetches nothing", m.calls.length === 0, JSON.stringify(m.calls));
     check("(2) it shows the team-phrase banner", !!m.root.querySelector("[data-tp-locked]") && /Locked: The Library/.test(m.root.textContent));
     check("(2) and paints no count", !/pieces|not filed/.test(m.root.textContent), m.root.textContent);
+  });
+});
+
+// ── (2b) A reviewer sign-in alone opens the Library (Sam, 2026-12-08 4:45 PM PT) ──
+block("(2b)", function () {
+  const m = loadModule({ banner: true, reviewer: "rr.ee.vv", tabs: "library" });
+  return Promise.resolve(m.M.activate()).then(settle).then(function () {
+    const c = m.calls.filter(function (x) { return /\/rest\/v1\/cpl_library\?/.test(x.url); })[0] || { init: {} };
+    check("(2b) a reviewer token with no team phrase reads cpl_library", !!c.url, JSON.stringify(m.calls.map(function (x) { return x.url; })));
+    check("(2b) the read sends the reviewer sign-in as Authorization, and no x-team-pass",
+      c.init.headers && c.init.headers.Authorization === "Bearer rr.ee.vv" && !("x-team-pass" in c.init.headers), JSON.stringify(c.init.headers));
+    check("(2b) it shows the records, not the lock", !m.root.querySelector("[data-tp-locked]") && m.root.querySelectorAll(".lib-item").length === 5, m.root.textContent.slice(0, 300));
+  });
+});
+block("(2c)", function () {
+  // Locked, then a reviewer signs in while the Library is on screen: the tab re-reads with no reload.
+  const m = loadModule({ banner: true, tabs: "library" });
+  return Promise.resolve(m.M.activate()).then(settle).then(function () {
+    check("(2c) it starts locked", !!m.root.querySelector("[data-tp-locked]") && m.calls.length === 0);
+    m.w.CPL_REVIEWER_SIGNIN = { getSession: function () { return { access_token: "rr.ee.vv" }; } };
+    m.w.dispatchEvent(new m.w.CustomEvent("cpl-session-changed", { detail: { signedIn: true } }));
+    return settle();
+  }).then(function () {
+    check("(2c) a sign-in while on the tab opens it without a reload", !m.root.querySelector("[data-tp-locked]") &&
+      m.calls.some(function (x) { return /\/rest\/v1\/cpl_library\?/.test(x.url) && x.init.headers.Authorization === "Bearer rr.ee.vv"; }), m.root.textContent.slice(0, 300));
+    const n = m.calls.length;
+    m.w.dispatchEvent(new m.w.CustomEvent("cpl-session-changed", { detail: { signedIn: true } }));
+    return settle().then(function () {
+      check("(2c) a later token refresh does not re-read", m.calls.length === n, m.calls.length + " vs " + n);
+    });
+  });
+});
+block("(2d)", function () {
+  const writes = [];
+  const m = loadModule({ reviewer: "rr.ee.vv", tabs: "library", fetch: function (url, init) {
+    if (init && init.method) { writes.push({ url: url, init: init }); return response(201, [{}]); }
+    return response(200, ROWS);
+  } });
+  return Promise.resolve(m.M.activate()).then(settle).then(function () {
+    openAdd(m);
+    const doc = m.w.document;
+    doc.getElementById("la-url").value = "https://drive.google.com/file/d/xyz/view";
+    doc.getElementById("la-title").value = "Summit deck, version 2";
+    doc.getElementById("la-kind").value = "deck";
+    doc.getElementById("la-by").value = "Sam";
+    doc.getElementById("lib-addform").dispatchEvent(new m.w.Event("submit", { bubbles: true, cancelable: true }));
+    return settle();
+  }).then(function () {
+    const w0 = writes[0] || { init: { headers: {} } };
+    check("(2d) a write by a signed-in reviewer with no phrase carries the reviewer sign-in",
+      w0.init.method === "POST" && w0.init.headers.Authorization === "Bearer rr.ee.vv" && !("x-team-pass" in w0.init.headers), JSON.stringify(w0.init));
   });
 });
 
