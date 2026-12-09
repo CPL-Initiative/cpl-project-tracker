@@ -13,6 +13,7 @@ WHAT THIS GUARDS (each a way the count would call an M-ID ready that is not, or 
   (6) a partial Split with one college in two outline groups is over-merged; two groups of 2+ districts is a split;
   (7) a ready M-ID that one fewer outline drops below the bar is counted on the bar;
   (8) the JSON carries the follow-up's keys, held_by sums to held, and the counts add to the pool;
+  (11) an outline the compare counts but the committed reads lack is counted, and a ready verdict uses paired outlines only;
   (10) only eligible courses count (credit, no C-ID or CCN; #4419 section 2), for the pool and the 25% denominator;
   (9) the committed file, when present, is current against this tree (the builder's own --check is the slow path;
       this checks its shape only).
@@ -174,6 +175,25 @@ after = mmr.classify(members, cmp_mids, key_of, lambda c: c, voice, sims, pendin
 check("(4) once the split runs, DENT M1105's nursing part is scored on its evidence (ready)", after["DENT M1105"]["state"] == "ready")
 check("(4) the M-ID count of the readiness moves from the fixture's 2 to 3 after the split",
       sum(1 for r in after.values() if r["state"] == "ready") == 3)
+
+# (11) outlines not in the pairs (COBIx's blocker on #4444): an outline the compare counts but the committed reads lack
+# is counted per M-ID, and only paired outlines count toward a ready verdict.
+um, uc, us = {}, {}, FakeSims()
+for mid, n, outs, unpaired in (("HIST M9011", 10, [0, 1, 2], {2}), ("PSYC M9012", 10, [0, 1, 2, 3, 4], {4})):
+    rows, rec, keys = mid_with(mid, n, [outs])
+    um[mid], uc[mid] = rows, rec
+    us.add(mid, [[k for i, k in zip(outs, keys[0]) if i not in unpaired]])
+u = mmr.classify(um, uc, key_of, lambda c: c, voice, us, {}, None)
+check("(11) passing the bar only with an unpaired outline reads needs more text",
+      u["HIST M9011"]["state"] == "needs_text" and u["HIST M9011"]["passes_bar"] and u["HIST M9011"]["passes_bar_in_pairs"] is False
+      and u["HIST M9011"]["outlines_not_in_pairs"] == 1)
+check("(11) passing on paired outlines alone is ready, and the unpaired one is still counted",
+      u["PSYC M9012"]["state"] == "ready" and u["PSYC M9012"]["outlines_not_in_pairs"] == 1)
+ud = mmr.summarize(u, "f", "f", {})
+check("(11) the JSON carries the total, the M-IDs affected and the ready M-IDs affected",
+      (ud["outlines_not_in_pairs"], ud["mids_with_outlines_not_in_pairs"], ud["ready_with_outlines_not_in_pairs"],
+       ud["needs_text_bar_only_with_unpaired"]) == (2, 2, 1, 1) and ud["not_in_pairs_by_mid"] == {"HIST M9011": 1, "PSYC M9012": 1})
+check("(11) the JSON says the remint runs on #4419's pinned list", "kb/reference/mapped_mids.json" in ud["_about"])
 
 # (10) eligible courses only (#4419 section 2): a noncredit member and a C-ID/CCN carrier stay members but are not
 # counted, in the pool's 5-college test or the 25% denominator.

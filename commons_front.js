@@ -1450,6 +1450,7 @@
   /* The check's lines (COBIx's follow-up on #4414, Dec 9, 01:33Z, section 4): the figure against the 300 trigger, the
      trigger line, the bar in words, the held line and the cushion line. */
   var MAPPED_BAR = "An M-ID is ready when we hold outlines (student learning outcomes or course objectives) from at least 3 districts, covering at least 25% of its courses, the outlines agree with each other, and no hold applies. Sam adopted this bar on Dec 8, 2026, 4:12 PM PT.";
+  var MAPPED_LIST = "The remint itself runs on the pinned list of M-IDs filed for it (kb/reference/mapped_mids.json), not on this count’s set.";
   function mappedCheck(M) {
     var R = M.mapped, act = [["The Courses List", "#coci-lookup/courses"]];
     if (!R) return { ref: "mapped", name: "Ready to remint as mapped", fig: ["TBA"],
@@ -1464,7 +1465,8 @@
       line: trig,
       extra: [p([MAPPED_BAR], "cmf-check-line"), p([held + pend], "cmf-check-line"),
         p([fmt(R.onBar) + " of the " + fmt(R.ready) + " sit exactly on the bar."], "cmf-check-line"),
-        p([fmt(R.needsText) + " of the " + fmt(R.pool) + " M-IDs at 5 or more colleges need more outline text."], "cmf-check-line")],
+        p([fmt(R.needsText) + " of the " + fmt(R.pool) + " M-IDs at 5 or more colleges need more outline text."], "cmf-check-line"),
+        p([MAPPED_LIST], "cmf-check-line")],
       act: act };
   }
   function foldsOf(F) {

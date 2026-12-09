@@ -88,6 +88,7 @@ async function view(mapped) {
   check("(5) the two ruled splits are named while they wait", /COMP M1038 and DENT M1105 are counted as split: split ruled Dec 8, 5:25 PM PT, not yet run\./.test(v.text));
   check("(5) no art umbrella, EMT merge or rulings-open words", !/art umbrella|EMT|ruling open|rulings open/i.test(v.text));
   check("(6) the cushion line, exactly", /216 of the 563 sit exactly on the bar\./.test(v.text));
+  check("the card says the remint runs on the pinned list, not the card's set", /The remint itself runs on the pinned list of M-IDs filed for it \(kb\/reference\/mapped_mids\.json\), not on this count’s set\./.test(v.text));
   check("plain words: no glyph in the check", !/[←-⇿☀-➿\u{1F300}-\u{1FAFF}]/u.test(v.text));
 
   const at299 = await view(fixture(299, { split_pending: [] }));

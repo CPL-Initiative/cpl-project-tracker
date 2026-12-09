@@ -35,8 +35,14 @@ of Dec 9, 01:33Z (the follow-up wins where they differ) add the rest of the meth
 
 The pair links are recomputed here from the committed reads under kb/course_outcomes/ with the compare's own reader,
 stems and weighting (outcome_rows_from_files, build_courses, Space: one copy of each), so a link means what the
-compare's LINK means. KNOWN MISS: a member whose text the compare read live but the committed reads lack is counted
-toward the bar and left out of the pairs.
+compare's LINK means. OUTLINES NOT IN THE PAIRS (COBIx's blocker on #4444; the conductor's rule, S786): an outline the
+compare read live that the committed reads lack has no vector, so it cannot be paired. Such outlines are counted on every
+scored M-ID (outlines_not_in_pairs, and a total), and a ready verdict uses only the outlines in the pairs: they alone
+must pass the bar, and agreement is scored on them alone. An M-ID that passes the bar only with the unpaired outlines
+reads needs more text. The hunt row hunt-courses-outlines-not-in-pairs (kb/reference/area_hunt_seeds.json) leaves when
+every outline the compare counts is in the committed reads, or the builder takes the compare's own links.
+
+THE REMINT'S LIST. The remint runs on #4419's pinned list (kb/reference/mapped_mids.json), not on this file's ready set.
 
 Writes kb/status/mapped_remint_readiness.json and nothing else: no table, no M-ID. The card on the Commons Courses and
 M-IDs card reads it. No stored id is compared but the two ruled splits, which pass kb/alias_chain.py first.
@@ -180,15 +186,22 @@ def score(mid, rows, cmp_rec, key_of, voice, vec_sim, has_vec, pending):
     groups = _rows(rec.get("groups")) if rec.get("cls") == "Split" else []
     if sum(1 for g in groups if (g.get("districts") or 0) >= 2) >= 2:
         return dict(out, state="held", hold="split")
+    paired = [r for r in outl if has_vec(key_of(r[0], r[1]))]
+    out["outlines_not_in_pairs"] = len(outl) - len(paired)
     if not passes:
         return dict(out, state="needs_text", hold=None)
-    text = [{"key": k, "college": r[0], "source": vec_sim.source(k)}
-            for r in outl for k in [key_of(r[0], r[1])] if has_vec(k)]
+    # The stricter rule: only outlines in the pairs count toward a ready verdict, and only they are scored for agreement.
+    by_d = defaultdict(int)
+    for r in paired:
+        by_d[voice(r[0])] += 1
+    if not (len(by_d) >= BAR["districts"] and len(paired) >= BAR["coverage"] * n):
+        return dict(out, state="needs_text", hold=None, passes_bar_in_pairs=False)
+    text = [{"key": k, "college": r[0], "source": vec_sim.source(k)} for r in paired for k in [key_of(r[0], r[1])]]
     ps, gs, indep = agreement(text, vec_sim, voice)
     out.update(pairs_link=round(ps, 4), largest_group=round(gs, 4), independent_pairs=indep)
     if weak(ps, gs):
         return dict(out, state="held", hold="weak_agreement")
-    return dict(out, state="ready", hold=None, on_the_bar=on_the_bar(len(outl), n, by_district))
+    return dict(out, state="ready", hold=None, on_the_bar=on_the_bar(len(paired), n, by_d))
 
 
 LINK = 0.30   # replaced by the compare's own LINK in build()
@@ -291,7 +304,8 @@ def summarize(scored, compare_path, members_at, pending_ids):
         "_about": "Ready to remint as mapped (#4414; Sam's bar, Dec 8, 2026, 4:12 PM PT). Written by "
                   "kb/_mid_mapped_readiness.py from unified_courses_members.js, the newest MID outcomes compare and "
                   "the committed reads under kb/course_outcomes/; no-write. Counts are M-IDs; an M-ID's members are its eligible "
-                  "courses (credit, no C-ID or CCN). held_by.split includes "
+                  "courses (credit, no C-ID or CCN). The remint runs on #4419's pinned list "
+                  "(kb/reference/mapped_mids.json), not on this file's ready set. held_by.split includes "
                   "split_pending: Sam's ruled splits whose remint has not run.",
         "members_generated_at": members_at,
         "compare": compare_path,
@@ -305,6 +319,13 @@ def summarize(scored, compare_path, members_at, pending_ids):
         "held": n["held"],
         "held_by": held_by,
         "on_the_bar": len(ids["on_the_bar"]),
+        "outlines_not_in_pairs": sum(r.get("outlines_not_in_pairs", 0) for r in scored.values()),
+        "mids_with_outlines_not_in_pairs": sum(1 for r in scored.values() if r.get("outlines_not_in_pairs")),
+        "ready_with_outlines_not_in_pairs": sum(1 for r in scored.values()
+                                                if r["state"] == "ready" and r.get("outlines_not_in_pairs")),
+        "needs_text_bar_only_with_unpaired": sum(1 for r in scored.values() if r.get("passes_bar_in_pairs") is False),
+        "not_in_pairs_by_mid": {m: r["outlines_not_in_pairs"] for m, r in sorted(scored.items())
+                                if r.get("outlines_not_in_pairs")},
         "split_pending": pending,
         "ready_ids": ids["ready"],
         "on_the_bar_ids": ids["on_the_bar"],

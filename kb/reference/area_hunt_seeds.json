@@ -2,12 +2,12 @@
  "_what": "Area-bot hunt-row seeds (Exhibits, Subjects, Common CRs, Courses, Programs), Dec 2, 2026, normalized by COBIx to kb/_collect_hunts.py's row shape at 45c492b4. Drop in as kb/reference/area_hunt_seeds.json; nothing here is derived by machine, so each row needs its own leave rule (a read succeeds or Sam resolves it).",
  "schema_from": "origin/claude/s763-collect-hunts 45c492b4ce08f37246ea23e4b023fc323e645464 kb/_collect_hunts.py build()",
  "totals": {
-  "rows": 154,
+  "rows": 155,
   "by_area": {
    "exhibits": 28,
    "subjects": 7,
    "common_crs": 2,
-   "courses": 33,
+   "courses": 34,
    "programs": 67,
    "skyview": 4,
    "library": 4,
@@ -4591,6 +4591,35 @@
    ],
    "pillar": "Collect",
    "from": "S785n night run, the 06:12Z firing of 2026-12-09"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-outlines-not-in-pairs",
+   "key": "hunt-courses-outlines-not-in-pairs",
+   "kind": "count_fix",
+   "college": "Statewide",
+   "source": "python3 kb/_mid_mapped_readiness.py on 2026-12-09 (members file 2026-12-09 06:33, compare 2026-12-09); COBIx's blocker on #4444",
+   "reason": "The mapped remint readiness count reads which outlines an M-ID has from the nightly compare, which reads the live table, and pairs them from the committed reads. 400 outlines in 325 M-IDs are in the compare and not in the committed reads, so they cannot be paired. The builder counts them per M-ID (outlines_not_in_pairs) and gives a ready verdict on paired outlines alone, which moves 70 M-IDs that pass the bar only with unpaired outlines to needs more text. It leaves when every outline the compare counts is in the committed reads, or the builder takes the compare's own links.",
+   "examples": [
+    "KINE M1492: 4 of its 10 outlines are not in the committed reads",
+    "ARTS M1025: 9 outlines, 1 unpaired; it passes the bar only with that one",
+    "CHIN M1022: 3 of its 6 outlines are not in the committed reads"
+   ],
+   "found_on": "2026-12-09",
+   "recheck_on": "2026-12-16",
+   "owner": "Sky (Courses)",
+   "frees": {
+    "n": 70,
+    "what": "M-IDs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Curate",
+   "from": "S786, COBIx's review of #4444 (comment 7553842583)"
   },
   {
    "area": "programs",
