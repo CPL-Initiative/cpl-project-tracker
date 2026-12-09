@@ -22170,191 +22170,6 @@ window.CPL_STATEWIDE = {
       "rec_units_total": 6.0
     },
     {
-      "exhibit_id": "MAPMM-RT-1-001",
-      "exhibit_ids": [
-        "MAPMM-RT-1-001"
-      ],
-      "title": "Military Recruit Training (Basic Training)",
-      "unified_title": "Military Recruit Training (Basic Training)",
-      "is_classified": true,
-      "issuing_agency": "American Council on Education (ACE)",
-      "training_agency": "U.S. Armed Forces",
-      "confidence_title": 0.85,
-      "confidence_issuer": 0.85,
-      "quality_flag": "",
-      "raw_titles": [
-        "Recruit Training"
-      ],
-      "cpl_type": "Military",
-      "discipline": "Education",
-      "sector": "Academic Transfer & General Education",
-      "cip_sector": "31",
-      "top_codes": [
-        "105",
-        "40"
-      ],
-      "collaborative_type": "Local",
-      "adopters": 2,
-      "adopter_names": [
-        "Cuesta College",
-        "Glendale Community College"
-      ],
-      "potential": 107,
-      "potential_names": [
-        "Allan Hancock College",
-        "American River College",
-        "Antelope Valley College",
-        "Bakersfield College",
-        "Barstow Community College",
-        "Butte College",
-        "Cabrillo College",
-        "Cañada College",
-        "Cerritos College",
-        "Cerro Coso Community College",
-        "Chabot College",
-        "Chaffey College",
-        "Citrus College",
-        "City College of San Francisco",
-        "Clovis Community College",
-        "Coalinga College",
-        "Coastline Community College",
-        "College of Marin",
-        "College of San Mateo",
-        "College of the Canyons",
-        "College of the Desert",
-        "College of the Redwoods",
-        "College of the Sequoias",
-        "College of the Siskiyous",
-        "Columbia College",
-        "Compton College",
-        "Contra Costa College",
-        "Copper Mountain College",
-        "Cosumnes River College",
-        "Crafton Hills College",
-        "Cuyamaca College",
-        "Cypress College",
-        "De Anza College",
-        "Diablo Valley College",
-        "East Los Angeles College",
-        "El Camino College",
-        "Evergreen Valley College",
-        "Feather River College",
-        "Folsom Lake College",
-        "Foothill College",
-        "Fresno City College",
-        "Fullerton College",
-        "Gavilan College",
-        "Golden West College",
-        "Grossmont College",
-        "Hartnell College",
-        "Imperial Valley College",
-        "Irvine Valley College",
-        "Lake Tahoe Community College",
-        "Laney College",
-        "Las Positas College",
-        "Lassen College",
-        "Lemoore College",
-        "Long Beach City College",
-        "Los Angeles City College",
-        "Los Angeles Harbor College",
-        "Los Angeles Mission College",
-        "Los Angeles Pierce College",
-        "Los Angeles Southwest College",
-        "Los Angeles Trade Technical College",
-        "Los Angeles Valley College",
-        "Los Medanos College",
-        "Madera College",
-        "Mendocino College",
-        "Merced College",
-        "Mission College",
-        "Modesto Junior College",
-        "Monterey Peninsula College",
-        "Moorpark College",
-        "Moreno Valley College",
-        "Mt. San Antonio College",
-        "Mt. San Jacinto College",
-        "Napa Valley College",
-        "Norco College",
-        "Ohlone College",
-        "Orange Coast College",
-        "Palo Verde College",
-        "Palomar College",
-        "Pasadena City College",
-        "Porterville College",
-        "Reedley College",
-        "Rio Hondo College",
-        "Riverside City College",
-        "Sacramento City College",
-        "Saddleback College",
-        "San Bernardino Valley College",
-        "San Diego City College",
-        "San Diego Mesa College",
-        "San Diego Miramar College",
-        "San Joaquin Delta College",
-        "San Jose City College",
-        "Santa Ana College",
-        "Santa Barbara City College",
-        "Santa Monica College",
-        "Santa Rosa Junior College",
-        "Santiago Canyon College",
-        "Shasta College",
-        "Sierra College",
-        "Skyline College",
-        "Solano Community College",
-        "Southwestern College",
-        "Taft College",
-        "Ventura College",
-        "Victor Valley College",
-        "West Los Angeles College",
-        "West Valley College",
-        "Yuba College"
-      ],
-      "total_addressable": 109,
-      "credit_recs": [
-        {
-          "course": "KINA 231",
-          "credit": "1 hour in CARDIO BOOTCAMP"
-        },
-        {
-          "course": "KINA 201",
-          "credit": "1 hour in WEIGHT TRAINING"
-        },
-        {
-          "course": "KIN 167",
-          "credit": "1 hour in WEIGHT TRAINING"
-        }
-      ],
-      "authoritative_recs": [],
-      "exhibit_records": [
-        {
-          "id": "MAPMM-RT-1-001",
-          "title": "Recruit Training",
-          "units": 3.0,
-          "lines": 3
-        }
-      ],
-      "adopter_units": {
-        "Cuesta College": 2.0,
-        "Glendale Community College": 1.0
-      },
-      "adopter_lines": {
-        "Cuesta College": 2,
-        "Glendale Community College": 1
-      },
-      "adopter_rec_idx": {
-        "Cuesta College": [
-          0,
-          1
-        ],
-        "Glendale Community College": [
-          2
-        ]
-      },
-      "peer_units_median": 1.5,
-      "peer_units_max": 2.0,
-      "rec_units_total": 3.0
-    },
-    {
       "exhibit_id": "MAPCXO-E-MA-1-001",
       "exhibit_ids": [
         "MAPCXO-E-MA-1-001"
@@ -240305,6 +240120,125 @@ window.CPL_STATEWIDE = {
       "rec_units_total": 3.0
     },
     {
+      "exhibit_id": "MAPMM-RT-1-001",
+      "exhibit_ids": [
+        "MAPMM-RT-1-001"
+      ],
+      "title": "Military Recruit Training (Basic Training)",
+      "unified_title": "Military Recruit Training (Basic Training)",
+      "is_classified": true,
+      "issuing_agency": "American Council on Education (ACE)",
+      "training_agency": "U.S. Armed Forces",
+      "confidence_title": 0.85,
+      "confidence_issuer": 0.85,
+      "quality_flag": "",
+      "raw_titles": [
+        "Recruit Training"
+      ],
+      "cpl_type": "Military",
+      "discipline": "Education",
+      "sector": "Academic Transfer & General Education",
+      "cip_sector": "31",
+      "top_codes": [
+        "40"
+      ],
+      "collaborative_type": "Local",
+      "adopters": 1,
+      "adopter_names": [
+        "Cuesta College"
+      ],
+      "potential": 52,
+      "potential_names": [
+        "American River College",
+        "Bakersfield College",
+        "Butte College",
+        "Cabrillo College",
+        "Cerritos College",
+        "Chaffey College",
+        "Coastline Community College",
+        "College of Marin",
+        "College of San Mateo",
+        "College of the Canyons",
+        "College of the Siskiyous",
+        "Columbia College",
+        "Contra Costa College",
+        "Cosumnes River College",
+        "Cuyamaca College",
+        "East Los Angeles College",
+        "El Camino College",
+        "Feather River College",
+        "Foothill College",
+        "Fresno City College",
+        "Fullerton College",
+        "Glendale Community College",
+        "Grossmont College",
+        "Imperial Valley College",
+        "Lassen College",
+        "Long Beach City College",
+        "Los Angeles Harbor College",
+        "Modesto Junior College",
+        "Monterey Peninsula College",
+        "Moreno Valley College",
+        "Mt. San Antonio College",
+        "Mt. San Jacinto College",
+        "Norco College",
+        "Orange Coast College",
+        "Porterville College",
+        "Reedley College",
+        "Rio Hondo College",
+        "Riverside City College",
+        "Sacramento City College",
+        "Saddleback College",
+        "San Diego City College",
+        "San Diego Mesa College",
+        "San Diego Miramar College",
+        "San Joaquin Delta College",
+        "Santa Ana College",
+        "Santa Barbara City College",
+        "Shasta College",
+        "Skyline College",
+        "Southwestern College",
+        "Taft College",
+        "Victor Valley College",
+        "West Los Angeles College"
+      ],
+      "total_addressable": 53,
+      "credit_recs": [
+        {
+          "course": "KINA 231",
+          "credit": "1 hour in CARDIO BOOTCAMP"
+        },
+        {
+          "course": "KINA 201",
+          "credit": "1 hour in WEIGHT TRAINING"
+        }
+      ],
+      "authoritative_recs": [],
+      "exhibit_records": [
+        {
+          "id": "MAPMM-RT-1-001",
+          "title": "Recruit Training",
+          "units": 2.0,
+          "lines": 2
+        }
+      ],
+      "adopter_units": {
+        "Cuesta College": 2.0
+      },
+      "adopter_lines": {
+        "Cuesta College": 2
+      },
+      "adopter_rec_idx": {
+        "Cuesta College": [
+          0,
+          1
+        ]
+      },
+      "peer_units_median": 2.0,
+      "peer_units_max": 2.0,
+      "rec_units_total": 2.0
+    },
+    {
       "exhibit_id": "MAPMM-J-1-001|MAPMM-M1-1-001",
       "exhibit_ids": [
         "MAPMM-J-1-001",
@@ -449159,8 +449093,8 @@ window.CPL_STATEWIDE = {
       },
       {
         "college": "Glendale Community College",
-        "credit_recs": 165,
-        "exhibits": 115,
+        "credit_recs": 164,
+        "exhibits": 114,
         "disciplines": 14,
         "ccc_collaborative": 43,
         "industry_certs": 46,
@@ -449953,9 +449887,9 @@ window.CPL_STATEWIDE = {
       },
       {
         "discipline": "Education",
-        "credit_recs": 119,
+        "credit_recs": 118,
         "exhibits": 59,
-        "courses": 82,
+        "courses": 81,
         "colleges": 32,
         "ccc_collaborative": 33,
         "pct": 0.7
@@ -450055,7 +449989,7 @@ window.CPL_STATEWIDE = {
       },
       {
         "cpl_type": "Military",
-        "credit_recs": 165,
+        "credit_recs": 164,
         "exhibits": 80,
         "colleges": 39,
         "pct": 0.9
@@ -450078,15 +450012,15 @@ window.CPL_STATEWIDE = {
       },
       {
         "mode": "Apprenticeships, internships, work-based learning, industry-based experiential learning (A)",
-        "credit_recs": 3559,
-        "exhibits": 646,
+        "credit_recs": 3560,
+        "exhibits": 647,
         "colleges": 47,
         "pct": 20.0
       },
       {
         "mode": "Industry training (I)",
-        "credit_recs": 3195,
-        "exhibits": 1323,
+        "credit_recs": 3194,
+        "exhibits": 1322,
         "colleges": 80,
         "pct": 17.9
       },
@@ -450106,7 +450040,7 @@ window.CPL_STATEWIDE = {
       },
       {
         "mode": "Military training (M)",
-        "credit_recs": 246,
+        "credit_recs": 245,
         "exhibits": 97,
         "colleges": 41,
         "pct": 1.4
@@ -450143,7 +450077,7 @@ window.CPL_STATEWIDE = {
     "collaborative_analysis": [
       {
         "category": "Local",
-        "credit_recs": 15948,
+        "credit_recs": 15947,
         "exhibits": 7319,
         "colleges": 100,
         "disciplines": 23,
@@ -450569,8 +450503,8 @@ window.CPL_STATEWIDE = {
       }
     ]
   },
-  "generated_at": "2026-12-09T15:02:30",
-  "total_credit_recs": 17815,
+  "generated_at": "2026-12-09T23:39:51",
+  "total_credit_recs": 17814,
   "cip_sectors": {
     "01": "Agricultural/Animal/Plant/Veterinary Science and Related Fields",
     "03": "Natural Resources and Conservation",

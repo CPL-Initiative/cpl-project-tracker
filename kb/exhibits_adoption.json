@@ -1,9 +1,9 @@
 {
  "schema": 1,
  "_about": "The Exhibits tab's credential panel, \"Who could adopt it?\" (kb/_build_exhibits_review.py): Exhibit Adoption's per-credential view. Per canonical credential: a = college index -> [units, [[course, credit recommendation]]] for each college that articulated it; c = college index -> [[course, \"\", units]] for each college that already teaches a course mapped to its M-ID identity (statewide_prescriptive.js; never the TOP or C-ID program overlap); w = colleges withheld because the identity is over-merged; x = [[exhibit id, MAP title, units]]; s = the CIP sector; p = the median articulating college's units (the peer benchmark).",
- "written_at": "2026-12-09T15:22:11Z",
+ "written_at": "2026-12-09T23:49:07Z",
  "sources": {
-  "statewide": "2026-12-09T15:02:30"
+  "statewide": "2026-12-09T23:39:51"
  },
  "cip_sectors": {
   "01": "Agricultural/Animal/Plant/Veterinary Science and Related Fields",
@@ -2073,7 +2073,7 @@
   "Military Police Investigations (MPI)": {"a": {"55": [6.0, [["AJ 61", "3 units in AJ 61 Evidence"], ["AJ 63", "3 units in AJ 63 Criminal Investigation"]]]}, "x": [["MAPMM-AMPI-1-001", "AR-1728-0145 Military Police Investigations (MPI)", 6.0]], "s": "43", "p": 6.0},
   "Military Police Officer Basic": {"a": {"55": [12.0, [["AJ 50", "3 units in AJ 50 Introduction to Administration of Justice"], ["AJ 60", "3 units in AJ 60 Criminal Law"], ["AJ 63", "3 units in AJ 63 Criminal Investigation"], ["AJ 64", "3 units in AJ 64 Police Patrol Operations"]]]}, "x": [["MAPMM-JAMP-1-001", "AR-2201-0655 Military Police Basic Officer Leader Branch", 12.0], ["MAPMM-JMMP1-1-001", "MC-1728-0016 Military Police Officer Basic", 6.0]], "s": "43", "p": 12.0},
   "Military Police Senior Leader Course (SLC)": {"a": {"55": [6.0, [["AJ 55", "3 units in AJ 55 Introduction to Correctional Science"], ["AJ 64", "3 units in AJ 64 Police Patrol Operations"]]]}, "x": [["MAPMM-AMPS-1-001", "AR-1728-0143 Military Police, Senior Leader (SLC)", 6.0]], "s": "43", "p": 6.0},
-  "Military Recruit Training (Basic Training)": {"a": {"33": [2.0, [["KINA 231", "1 hour in CARDIO BOOTCAMP"], ["KINA 201", "1 hour in WEIGHT TRAINING"]]], "47": [1.0, [["KIN 167", "1 hour in WEIGHT TRAINING"]]]}, "c": {"85": [["KIN R146A", "", 1.0]]}, "w": 27, "x": [["MAPMM-RT-1-001", "Recruit Training", 3.0]], "s": "31", "p": 1.5},
+  "Military Recruit Training (Basic Training)": {"a": {"33": [2.0, [["KINA 231", "1 hour in CARDIO BOOTCAMP"], ["KINA 201", "1 hour in WEIGHT TRAINING"]]]}, "c": {"85": [["KIN R146A", "", 1.0]]}, "w": 27, "x": [["MAPMM-RT-1-001", "Recruit Training", 2.0]], "s": "31", "p": 2.0},
   "Military Tactical Wheeled Vehicle: Chassis (ASE MIL4)": {"a": {"48": [9.5, [["AUTO G140", "5 hours in Automotive Chassis: Brakes"], ["AUTO G141", "4.5 hours in Automotive Chassis: Steering & Suspension"]]]}, "x": [["MAPICI-ASEM2-1-001", "Automotive Service Excellence MIL4 - Chassis", 9.5]], "s": "47", "p": 9.5},
   "Military Tactical Wheeled Vehicle: Drive Train (ASE MIL3)": {"a": {"48": [9.5, [["AUTO G140", "5 hours in Automotive Chassis: Brakes"], ["AUTO G141", "4.5 hours in Automotive Chassis: Steering & Suspension"]]]}, "x": [["MAPICI-ASEM1-1-001", "Automotive Service Excellence MIL3 - Drive Train", 9.5]], "s": "47", "p": 9.5},
   "Military Tactical Wheeled Vehicle: Electrical/Electronic Systems (ASE MIL6)": {"a": {"48": [10.0, [["AUTO G120", "5 hours in Electrical/Electronic Systems: Introductory"], ["AUTO G121", "5 hours in Electrical/Electronic Systems: Advanced"]]]}, "x": [["MAPICI-ASEM3-1-001", "Automotive Service Excellence MIL6 - Electrical/Electronic Systems", 10.0]], "s": "47", "p": 10.0},

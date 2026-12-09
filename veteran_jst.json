@@ -1,14 +1,14 @@
 {
-  "scraped_at": "2026-12-09T15:03:27.830697+00:00",
+  "scraped_at": "2026-12-09T23:40:45.067695+00:00",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "star_threshold": 0.75,
   "statewide": {
     "vets": 34565,
-    "jst": 33772,
-    "star_colleges": 82
+    "jst": 34058,
+    "star_colleges": 83
   },
-  "computed_star_colleges": 82,
+  "computed_star_colleges": 83,
   "colleges": {
     "Chaffey College": {
       "vets": 207,
@@ -17,7 +17,7 @@
     },
     "Los Angeles Pierce College": {
       "vets": 286,
-      "jst": 195,
+      "jst": 213,
       "star": false
     },
     "Santiago Canyon College": {
@@ -27,7 +27,7 @@
     },
     "City College of San Francisco": {
       "vets": 1326,
-      "jst": 1861,
+      "jst": 1878,
       "star": true
     },
     "San Diego Mesa College": {
@@ -52,7 +52,7 @@
     },
     "Bakersfield College": {
       "vets": 431,
-      "jst": 620,
+      "jst": 626,
       "star": true
     },
     "Norco College": {
@@ -82,7 +82,7 @@
     },
     "Riverside City College": {
       "vets": 1508,
-      "jst": 1063,
+      "jst": 1097,
       "star": false
     },
     "De Anza College": {
@@ -142,7 +142,7 @@
     },
     "Barstow Community College": {
       "vets": 103,
-      "jst": 155,
+      "jst": 157,
       "star": true
     },
     "Mt. San Jacinto College": {
@@ -205,6 +205,11 @@
       "jst": 478,
       "star": true
     },
+    "Crafton Hills College": {
+      "vets": 637,
+      "jst": 197,
+      "star": false
+    },
     "Clovis Community College": {
       "vets": 135,
       "jst": 201,
@@ -230,20 +235,25 @@
       "jst": 564,
       "star": true
     },
-    "Ventura College": {
-      "vets": 238,
-      "jst": 207,
-      "star": true
-    },
     "Victor Valley College": {
       "vets": 74,
       "jst": 350,
+      "star": true
+    },
+    "Ventura College": {
+      "vets": 238,
+      "jst": 203,
       "star": true
     },
     "Golden West College": {
       "vets": 227,
       "jst": 178,
       "star": true
+    },
+    "Las Positas College": {
+      "vets": 234,
+      "jst": 166,
+      "star": false
     },
     "Evergreen Valley College": {
       "vets": 92,
@@ -264,11 +274,6 @@
       "vets": 60,
       "jst": 55,
       "star": true
-    },
-    "Las Positas College": {
-      "vets": 234,
-      "jst": 148,
-      "star": false
     },
     "College of the Sequoias": {
       "vets": 266,
@@ -367,7 +372,7 @@
     },
     "Hartnell College": {
       "vets": 122,
-      "jst": 111,
+      "jst": 112,
       "star": true
     },
     "Skyline College": {
@@ -382,7 +387,7 @@
     },
     "Copper Mountain College": {
       "vets": 83,
-      "jst": 84,
+      "jst": 85,
       "star": true
     },
     "Foothill College": {
@@ -404,11 +409,6 @@
       "vets": 108,
       "jst": 90,
       "star": true
-    },
-    "Crafton Hills College": {
-      "vets": 637,
-      "jst": 30,
-      "star": false
     },
     "Madera College": {
       "vets": 59,
@@ -447,7 +447,7 @@
     },
     "Woodland Community College": {
       "vets": 24,
-      "jst": 18,
+      "jst": 28,
       "star": true
     },
     "Santa Monica College": {
@@ -482,8 +482,8 @@
     },
     "Contra Costa College": {
       "vets": 36,
-      "jst": 17,
-      "star": false
+      "jst": 33,
+      "star": true
     },
     "Yuba College": {
       "vets": 78,
