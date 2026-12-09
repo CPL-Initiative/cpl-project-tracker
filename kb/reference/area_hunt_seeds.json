@@ -4291,7 +4291,8 @@
    ],
    "found_on": "2026-12-08",
    "owner": "The CPL queue",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-12-10",
+   "recheck_note": "S786n, 2026-12-09: (1) Mt. San Jacinto's 30 rereads are live (reread 48268955034, #4431); (3) the Los Angeles Trade-Technical and Gavilan reread receipts are on main (48076682809, 48077793609); (4) Fullerton's eight are live (load 48268950877, #4431). Left: (2) San Diego Mesa's 18 programs to look up; S785n read capture 48069080642 as listing 0 rereads, and the lookup's outcome is not recorded.",
    "frees": {
     "n": 58,
     "what": "programs read or captured and not yet live (31, 18, 1 and 8)"
@@ -4715,7 +4716,8 @@
     "#4425 Imperial Valley"
    ],
    "found_on": "2026-12-09",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-12-10",
+   "recheck_note": "S786n, 2026-12-09: both threads read. COBIx's blocker on each asked for a hunt row; the rows are on main (#4430) and a Ready comment on each unchanged head asks for the re-review (09:32Z). Cuesta's and Los Medanos's paid reads ran and loaded (#4432). The row leaves when #4424 and #4425 merge or close.",
    "owner": "The CPL queue (nightly)",
    "frees": {
     "n": 14,
@@ -4744,7 +4746,8 @@
     "hunt-programs-unlanded-item1-paid-read"
    ],
    "found_on": "2026-12-09",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-12-10",
+   "recheck_note": "S786n, 2026-12-09: of the 155 rows due, 79 exhibit no-signal rows were rechecked from a live read (57 retired, 22 moved to 2026-12-12), the two load rows retired with their receipts, and three programs rows carry tonight's note. The other 70 rows due by Dec 9 were not rechecked: outcome not recorded. Most are owned by a person or an area bot (Sam, Malone, Pedro, COBIx, Credentials); the queue's own are the Foothill, Long Beach City, Desert and Evergreen Valley outline rows, the De Anza re-key apply, the census wave and the item 1 paid read.",
    "owner": "The CPL queue (nightly)",
    "frees": {
     "n": 151,
@@ -4774,6 +4777,7 @@
    ],
    "found_on": "2026-12-09",
    "recheck_on": "2026-12-10",
+   "recheck_note": "S786n, 2026-12-09: 45774 is read (run 48269388257, $0.05), merged in #4432 and loaded (run 48273416781; live SELECT 09:44:07Z, Los Medanos 89 to 90). The row stays for the six pinned pages not read.",
    "owner": "The CPL queue (nightly)",
    "frees": {
     "n": 7,
