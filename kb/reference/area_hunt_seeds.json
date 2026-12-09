@@ -5717,7 +5717,7 @@
     "After it applies: a pile-mint dry run, then its apply under the playbook"
    ],
    "from": "S777, COBIx's blocker on #4300 (head 898a84aa)",
-   "recheck_note": "S785, 2026-12-09: A2 is complete and the daily build dropped WEXP M10HY from the inactive cards, so A3 is next. Its 50-course list (wexp_cleanup.csv, A3_no_today_mid rows) is not in this repo, GitHub or cpl_memory. A rebuild from the state list (no M-ID, coop status C or a work-experience title) does not match the ruling's counts (El Camino 26 against 24, Grossmont 42 against 2), so no course move is written from it. Waits on the list being committed under kb/reference/ by the Subjects bot or Sam."
+   "recheck_note": "S785, 2026-12-09: A2 is complete and the daily build dropped WEXP M10HY from the inactive cards, so A3 is next. Its 50-course list (wexp_cleanup.csv, A3_no_today_mid rows) is not in this repo, GitHub or cpl_memory. A rebuild from the state list (no M-ID, coop status C or a work-experience title) does not match the ruling's counts (El Camino 26 against 24, Grossmont 42 against 2), so no course move is written from it. Waits on the list being committed under kb/reference/ by the Subjects bot, the one owner of that step (it holds the list); Sky then writes the course moves."
   },
   {
    "area": "subjects",
