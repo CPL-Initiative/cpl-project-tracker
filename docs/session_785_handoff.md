@@ -105,3 +105,71 @@ S784 drops what it holds at sign-off: the COBIx watcher and its PR subscriptions
 `list_sessions` (or the open PRs and `main`'s commits since this handoff) and agree one writer.
 
 Opening line: *Greetings, you are SkyKiwi (Session 785), see SkyTakahe's handoff — `docs/session_785_handoff.md` — let's keep rolling with our queue.*
+
+## Night run (S785n), 2026-12-09
+
+### The 06:12Z firing (06:13Z to about 07:45Z)
+
+S785 worked after this handoff (its last PR update was 02:12Z) and was not live at 06:13Z, so this firing ran as
+S785n. Queue lock `S785n 2026-12-09T06:13Z` taken and released. `daily-dashboard.yml` dispatched at 06:13Z
+(run 48242092499, success).
+
+**Mode: conductor.** The harvest gap census of 02:59Z counts 976 Active programs with no page found and 1,289 with
+no closed list, so two lanes each held more than 25 programs due: rereads (colleges m to z) and the page finder and
+lookup (colleges a to l), one worker each. The split was written before either started; both stayed off Fullerton,
+Cerritos, Fresno City and City College of San Francisco.
+
+**Open PRs at the start, each with a disposition.**
+
+- #4293 (handoff 777's night section, cleared Dec 7, left a draft): marked ready; merged.
+- #4364 (handoff 782's night section): `main` merged in once (the day's docs-lint files conflicted; `main`'s copies
+  kept); merged on COBIx's carried clear.
+- #4420 (S785's Cerritos and Fresno City outcomes load): merged on COBIx's check. S785 opened #4423 at 06:55Z (a
+  do-not-run note on the failed first load's receipt); it is S785's and this firing left it alone.
+- #4363 (Fullerton's eight records): `test` was red on one check, `tests/item1_round_test.py`. The new capture
+  changes `kb/reference/item1_hunt_rows_2026-12-02.json`; the head 106064a2 merges `main` and commits that rebuilt
+  file. COBIx cleared it and it merged at 06:43Z. **Its load has not run:** `hunt-programs-fullerton-eight-load-owed`.
+- #4365 (City College of San Francisco's repeat outline read): closed on COBIx's Blockers, no `.load` written.
+  The 248 Active-program courses with no SLOs, from a live read at 06:20Z (1,563 courses, 1,315 with SLOs) set
+  against the Nov 20 index and the Nov 23 read: 154 not in the index, 49 on the index's missing list, 44 in the index
+  and never asked for, 1 with an empty SLO section (`hunt-courses-ccsf-248-no-slo-split`).
+
+**Collection.**
+
+- Lane A, rereads. Mt. San Jacinto: #4427 (head e041ef08, ready, `test` green) files the Dec 8 paid read
+  48077888187 ($3.53, no spend tonight); keep-better kept 30. Not live: `hunt-programs-mt-san-jacinto-30-rereads-owed`
+  names the live compare and the reread. San Diego Mesa (capture 48069080642) and North Orange Continuing Education
+  (free capture 48245729365) each list 0 programs to reread.
+- Lane B, page finder. The worker had not reported at close. Its PRs #4424 (Los Medanos) and #4425 (Imperial Valley)
+  are open and unread by the conductor: `hunt-programs-s785n-finder-lane-open-at-close`.
+- Course outlines. The queue's next was a full reread of Diablo Valley (880 of 987). Not started: the same reread at
+  City College of San Francisco filed four duplicate slices for two new courses
+  (`hunt-courses-reread-repeats-loaded-read`, a reader build item).
+
+**Not done.** Steps 6 to 10 (Library briefs, Exhibits-tab rules, re-analysis, credentials) were not read, and none
+of the 151 hunt rows due by Dec 9 was rechecked: outcome not recorded (`hunt-collect-rechecks-due-dec-9-not-run`).
+COBIx's notes for Sky on #3358 (#4414, #4415, #4417, #4419, the mapped remint) are day-session work and were left.
+
+**Hunt rows added (8),** all in `kb/reference/area_hunt_seeds.json`:
+
+| Row | Owner | Recheck |
+|---|---|---|
+| `hunt-courses-ccsf-248-no-slo-split` | Sky (Courses) | 2026-12-12 |
+| `hunt-courses-ccsf-two-new-outlines-unlanded` | Sky (Courses) | 2026-12-12 |
+| `hunt-courses-reread-repeats-loaded-read` | Sky (Courses) | 2026-12-11 |
+| `hunt-programs-fullerton-eight-load-owed` | the CPL queue | next firing |
+| `hunt-programs-mt-san-jacinto-30-rereads-owed` | the CPL queue | next firing |
+| `hunt-programs-noce-four-records-lose-page` | Sky (Programs) | 2026-12-16 |
+| `hunt-programs-s785n-finder-lane-open-at-close` | the CPL queue | next firing |
+| `hunt-collect-rechecks-due-dec-9-not-run` | the CPL queue | next firing |
+
+**Known and unaddressed.** `python3 kb/_item1_round.py` rewrites `kb/reference/area_hunt_seeds.json` on `main` too
+(145 lines move); no test pins that file to the builder, so it was left as `main` holds it.
+
+**Let go.** No PR subscription, check-in or artifact watch is held; the two wake-ups this firing scheduled have
+fired or are dropped. The page-finder worker may still be running; its PRs are the next firing's to read.
+
+Mode: conductor (976 page-not-found, 1,289 no closed list; 2 workers). Serving model: not measured: no get_session;
+configured: claude-fable-5-2. Cost: not measured + $0 paid reads; 06:13-07:45 UTC. Collected: 0/0 rows live (8
+Fullerton records and 30 Mt. San Jacinto rereads merged or filed, loads owed); outline rows 0. Substantive PRs merged:
+2 (#4363, #4420). Waiting on COBIx: #4427 @ e041ef08, #4424 @ 124df453, #4425 @ 2e6a302e, #4422. Hunt rows added: 8.
