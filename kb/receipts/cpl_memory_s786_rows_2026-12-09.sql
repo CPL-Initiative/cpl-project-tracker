@@ -1,4 +1,4 @@
--- NOT YET RUN. The conductor of SkyFalcon (S786) runs it through the Supabase MCP and records the verify here.
+-- RUN 2026-12-09 ~17:25Z by the S786 conductor through the Supabase MCP. Verify: six rows created with one log create each; m-mapped-remint-applied-s786 already existed (filed earlier in S786, kept as is: ON CONFLICT DO NOTHING; its earlier log entry predates this receipt).
 -- cpl_memory rows for SkyFalcon (S786, Sam's session, 2026-12-09), the Rule 9 checkpoint's step 10, prepared by the documents worker.
 -- INSERT ... ON CONFLICT (slug) DO NOTHING, then the cpl_memory_log append, then the verify (one call, three statements).
 -- Seven rows: one milestone, two pitfalls, two facts, one session decision (proposed) and Sam's go relayed by COBIx

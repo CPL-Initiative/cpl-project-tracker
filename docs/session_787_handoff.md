@@ -101,3 +101,12 @@ S786's conductor drops every PR subscription, check-in and artifact watch it hol
 brief named none to carry, so S787 starts with none and subscribes to its own.
 
 Opening line: *Greetings, you are SkyOsprey (Session 787), see SkyFalcon's handoff — `docs/session_787_handoff.md` — let's keep rolling with our queue.*
+
+## Late additions (S786 conductor, ~17:25Z, emergency context; the checkpoint above is full)
+
+- **Delta load #4458:** `.load` pushed (host=san_joaquin_delta_handover); load run 48359604913 commits its receipt to the branch. Then run on the live table and record on that receipt: `select count(*), count(distinct course_code) from course_outcomes where college='San Joaquin Delta College' and read_run='20261209162753'` (expect 1,469 rows, 3,775 items). Post Ready once `test` passes.
+- **MPC load #4459** (COBIx cleared d48525a6): after Delta's receipt, push `.load` `host=monterey_peninsula_handover`; record the same SELECT (Monterey Peninsula College, read_run '20261209163629'); in that receipt note COBIx's 5 (the five older-file courses are settled by Sam's Dec 8 newest-outline rule) and 6 (283 vs 281 = the two held courses). When #4458 merges, merge main once and keep MPC's `.load` line.
+- **MPC follow-up PR** (COBIx 7559601746): hunt rows in `kb/reference/area_hunt_seeds.json` for ENGL 2 and POLS 90, and "SLOs for the current outline" (BUSI 120A, BUSI 70, LNSK 331F, MEDA 105, THEA 40A, CSIS 178A, ENGL 18, THEA 57), recheck 2026-12-16; rename the label to `newest_outline_prints_no_slos` with its test.
+- **#4450 and #4451** carry COBIx clears on 664c3246 / 56eb07ec (merges of main); post Ready when `test` passes. After #4451 merges: Sam's go (8:15 AM PT, relayed by COBIx) for the CPL_CHAT_QUOTA_SALT secret and `cpl-chat-deploy.yml`, then the three checks on #4451 and the Dec 10 hunt rows.
+- **cpl_memory receipt** `kb/receipts/cpl_memory_s786_rows_2026-12-09.sql` is run (six created).
+- **Let go:** S786 drops its subscriptions on #4450, #4451, #4458, #4459, #4460 and stops the COBIx watcher; S787 restarts the watcher and subscribes afresh.
