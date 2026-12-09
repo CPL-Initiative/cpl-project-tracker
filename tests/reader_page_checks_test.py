@@ -813,6 +813,98 @@ setters = [name for name, fn in inspect.getmembers(C, inspect.isfunction) if "RC
 check(setters == ["cq_page"], "the curriQunet reader alone sets the parts, so the change reaches no other platform "
       "(%r)" % setters)
 
+# S786n (the 11:12Z firing of 2026-12-09): a program the state lists no course for. San Diego Mesa's free capture
+# 48069080642 looked up 18 and found 8, all unfiled under rule B; college-page-read 48289776105 read three of the
+# entries. The fixture is 22295 Accounting's entry 17544 as that read printed it: the heading, the Requirements tab
+# (typed other), the Summary tab (other) and the Courses tab (descriptions; three of its ten courses kept here).
+MESA = "https://sdccd.curriqunet.com/catalog/iq/"
+ACCT_ENTRY = {"id": 17544, "text": "Accounting - Certificate of Achievement: Mesa", "aliaspath": "17540/programs/17544",
+              "haschildbodynavs": True}
+ACCT_ROWS = [("ACCT 116A", "Financial Accounting", "4.0"), ("ACCT 116B", "Managerial Accounting", "4.0"),
+             ("ACCT 150", "Computer Accounting Applications", "3.0"), ("ACCT 201A", "Intermediate Accounting I", "3.0"),
+             ("BUSE 119", "Business Communications", "3.0"), ("CBTE 180", "Microsoft Office", "3.0")]
+ACCT_REQ_HTML = ("<div>COURSES REQUIRED FOR THE MAJOR:</div><div>Semester Units: 20.0</div>"
+                 + "".join("<div>%s</div><div>%s (Active)</div><div>%s</div>" % r for r in ACCT_ROWS)
+                 + "<div>Select One Course From:</div><div>Semester Units: 3.0</div><div>3.0</div>"
+                   "<div>ACCT 120</div><div>Federal Income Tax (Active)</div><div>3.0</div><div>OR</div>"
+                   "<div>ACCT 125</div><div>Government &amp; Not-for-Profit Accounting (Active)</div><div>3.0</div>")
+ACCT_REQ = cq_json("Requirements", [(None, ACCT_REQ_HTML + "<div>Total Units: 23.0</div>")])
+ACCT_SUMMARY = cq_json("Summary", [(None, "<p>Qualifies the graduate as a bookkeeper, account clerk, accounting "
+                                          "technician, audit or tax aide, or accountant trainee.</p><p>Learning "
+                                          "Outcome(s): Students who complete the Accounting Program will be able to: "
+                                          "Demonstrate basic competency in financial and managerial accounting.</p>")])
+
+
+def acct_description(subject, number, name, hours, rule):
+    return ("<style>.custom-course-summary-context-wrapper {margin-bottom: 5px;}</style><div>%s</div><div>%s</div>"
+            "<div>%s</div><div>%s</div><div>Grading:</div><div>Letter Grade Only</div><div>%s</div><div>This course "
+            "is a study of accounting information.</div><div>FT; AA/AS; CSU.</div>" % (subject, number, name, hours, rule))
+
+
+ACCT_COURSES = cq_json("Courses", [(None, "".join([
+    acct_description("ACCT", "116A", "Financial Accounting", "64 - 72 hours lecture ; 4 units",
+                     'Advisory: ACCT 102 with a Grade of "C" or better, or equivalent'),
+    acct_description("ACCT", "116B", "Managerial Accounting", "64 - 72 hours lecture ; 4 units",
+                     'Prerequisite: ACCT 116A with a Grade of "C" or better, or equivalent'),
+    acct_description("ACCT", "150", "Computer Accounting Applications", "48 - 54 hours lecture ; 3 units",
+                     "Advisory: Completion of or concurrent enrollment in: ACCT 102")]))])
+ACCT_OWN = cq_json(ACCT_ENTRY["text"], [])
+acct_pg = C.cq_page(ACCT_ENTRY, ACCT_OWN, MESA, [ACCT_REQ, ACCT_SUMMARY, ACCT_COURSES])
+acct = prog("22295", "Accounting", "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units", [])
+acct_found = dict(acct, **{RC.LOOKUP_FOUND: True})
+acct_types = [RC.page_type(p["text"]) for p in acct_pg["got"][RC.OWN_PARTS]]
+check(RC.page_type(acct_pg["body"]) == "descriptions" and acct_types == ["other", "other", "other", "descriptions"],
+      "Mesa's Accounting entry types as the runner read it: descriptions whole, its Courses tab alone page by page "
+      "(%r)" % acct_types)
+check(RC.site_page(acct_pg, acct, acct_pg["body"], {}, "innerText")
+      == (None, "rule B: a course-descriptions or general-education page")
+      and RC.entry_less_descriptions(acct_pg["got"], []) is None and RC.descriptions_tabs(acct_pg, acct) == 0,
+      "without the lookup's word a program with no listed course is typed whole and refused, as before")
+kept, why = RC.site_page(acct_pg, acct_found, acct_pg["body"], {}, "innerText")
+check(why is None and kept is not None and kept[0] == acct_pg["body"] and RC.descriptions_tabs(acct_pg, acct_found) == 1,
+      "found by the lookup, the entry is typed by its Requirements and Summary tabs and kept, the text the whole "
+      "entry's (%r)" % why)
+# The courses print only in the descriptions tab: refused, lookup or not.
+acct_only_desc = C.cq_page(ACCT_ENTRY, ACCT_OWN, MESA, [ACCT_SUMMARY, ACCT_COURSES])
+check(RC.site_page(acct_only_desc, acct_found, acct_only_desc["body"], {}, "innerText")[0] is None,
+      "found by the lookup, an entry whose courses print only in its descriptions tab is still refused")
+# The other pages print courses and no units total: refused.
+acct_no_total = C.cq_page(ACCT_ENTRY, ACCT_OWN, MESA, [cq_json("Requirements", [(None, ACCT_REQ_HTML)]), ACCT_COURSES])
+check(RC.site_page(acct_no_total, acct_found, acct_no_total["body"], {}, "innerText")[0] is None,
+      "found by the lookup, an entry whose other pages print no units total is still refused")
+# The other pages print a total and no course on its own line: refused.
+acct_no_course = C.cq_page(ACCT_ENTRY, ACCT_OWN, MESA, [
+    cq_json("Requirements", [(None, "<div>See the department for the course list.</div><div>Total Units: 23.0</div>")]),
+    ACCT_COURSES])
+check(RC.site_page(acct_no_course, acct_found, acct_no_course["body"], {}, "innerText")[0] is None,
+      "found by the lookup, an entry whose other pages name no course is still refused")
+# The other pages are a general-education pattern: rule B's own general-education check still refuses.
+acct_ge = C.cq_page(ACCT_ENTRY, ACCT_OWN, MESA, [
+    cq_json("Requirements", [(None, ACCT_REQ_HTML + "<div>Total Units: 23.0</div><div>IGETC Area 1A</div><div>CSU GE "
+                                    "Area 2</div><div>Cal-GETC Area 3A</div><div>General Education Requirements</div>")]),
+    ACCT_COURSES])
+check(RC.page_type(RC.entry_less_descriptions(acct_ge["got"], [], True)[0]) == "ge"
+      and RC.site_page(acct_ge, acct_found, acct_ge["body"], {}, "innerText")[0] is None,
+      "found by the lookup, an entry whose other pages are a general-education pattern is still refused")
+# A program with listed courses is held to every listed course, whatever the caller says (the self-recall's 38732).
+check(RC.entry_less_descriptions(cpa_pg["got"], cpa["closed_list"], True) is None,
+      "a program with listed courses still needs every one on its other pages: the lookup's word changes nothing there")
+# The lookup's filing: the found page becomes the program's source, and the mark stays off the filed record.
+acct_answer = {"result": "found", "page": {"url": acct_pg["url"], "h1": acct_pg["h1"], "title": acct_pg["title"]}}
+acct_reg = {"catalog_url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27", "catalog_year": "2026-2027",
+            "catalog_platform": "curriqunet", "catalog_format": "html"}
+acct_rec, acct_why = C.ncl_found_source("San Diego Mesa College", acct, acct_reg, acct_answer, [acct_pg])
+check(acct_why is None and acct_rec is not None and acct_rec["method"] == "catalog_lookup"
+      and acct_rec["source"]["url"] == acct_pg["url"] and "Total Units: 23.0" in acct_rec["text"]
+      and RC.LOOKUP_FOUND not in json.dumps(acct_rec) and RC.LOOKUP_FOUND not in acct,
+      "the lookup files Mesa's Accounting entry as the program's source, and the mark is on no filed record (%r)"
+      % acct_why)
+check(C.ncl_found_source("San Diego Mesa College", acct, acct_reg, acct_answer, [acct_only_desc])
+      == (None, "rule B: a course-descriptions or general-education page"),
+      "the lookup still leaves a descriptions-only entry unfiled, with rule B's reason")
+setters = [name for name, fn in inspect.getmembers(C, inspect.isfunction) if "RC.LOOKUP_FOUND" in inspect.getsource(fn)]
+check(setters == ["ncl_found_source"], "the title-and-award lookup's filing alone sets the mark (%r)" % setters)
+
 # S764: the S763 night's three held colleges (COBIx, 2026-12-02 6:35 AM PT). Each heading is the page's own, copied
 # from the capture's sources.json (h1, the title before "|", the address's last segment), and each refusal beside it
 # is the same heading under another award, so the new forms name only their own kind.

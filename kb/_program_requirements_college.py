@@ -2611,7 +2611,9 @@ def ncl_found_source(college: str, program: dict, reg: dict, answer: dict | None
         return None, why
     got = pg.get("got") or {}
     body = got.get("body") or pg.get("body") or ""
-    kept, why = RC.site_page(pg, program, body, {}, "innerText")
+    # The lookup's answer is the proof the page is the program's (one program page alone names the whole title with
+    # a matching award), so rule B may type a curriQunet entry without its own Courses tab (RC.LOOKUP_FOUND, S786n).
+    kept, why = RC.site_page(pg, dict(program, **{RC.LOOKUP_FOUND: True}), body, {}, "innerText")
     if kept is None:
         return None, why
     text, found, field = kept
