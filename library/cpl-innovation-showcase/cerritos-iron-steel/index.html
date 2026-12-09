@@ -9,6 +9,8 @@
     @font-face { font-family: 'Source Sans 3'; font-style: normal; font-weight: 200 900; font-display: swap; src: url(source-sans-3.woff2) format('woff2'); }
     @font-face { font-family: 'Source Sans 3'; font-style: italic; font-weight: 200 900; font-display: swap; src: url(source-sans-3-italic.woff2) format('woff2'); }
     @font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 200 900; font-display: swap; src: url(playfair-display.woff2) format('woff2'); }
+    /* WCAG 2.2 2.5.8: every control at least 24 by 24 CSS px (the Library check measures it). */
+    #root button, #root input, #root select, #root summary { min-height: 24px; }
   </style>
 </head>
 <body>
