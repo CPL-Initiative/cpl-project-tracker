@@ -277,6 +277,16 @@ check("(10) no Instructor text kept beyond the placeholder",
           for f in glob.glob(os.path.join(FIX, "*.html"))))
 check("(10) no editors in any list fixture", '"editors"' not in alltext)
 
+# (11) no hold goes quiet (Sam, Dec 2; COBIx on #4418): Citrus's SLO hold has a dated recheck and a hunt seed
+queue = json.load(open(os.path.join(ROOT, "kb", "course_outcomes", "queue.json")))["colleges"]["citrus"]
+seeds = json.load(open(os.path.join(ROOT, "kb", "reference", "area_hunt_seeds.json")))["rows"]
+seed = [x for x in seeds if x.get("key") == "hunt-courses-citrus-slos-wait-courseleaf-api"]
+check("(11) the Citrus queue row names a recheck date and its hunt row",
+      re.search(r"Recheck \d{4}-\d{2}-\d{2}", queue["why"]) and "hunt-courses-citrus-slos-wait-courseleaf-api" in
+      queue["why"], queue["why"])
+check("(11) the Citrus hunt seed has an owner, a recheck and a leave rule",
+      len(seed) == 1 and seed[0].get("recheck_on") and seed[0].get("owner") and seed[0].get("leaves_when"), seed)
+
 fails = [r for r in results if not r[1]]
 for name, ok, detail in results:
     print(("PASS " if ok else "FAIL ") + name + ("" if ok else "  -> %s" % (detail,)))
