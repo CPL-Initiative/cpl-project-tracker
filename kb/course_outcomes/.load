@@ -1,2 +1,2 @@
-host=citruscollege
-run=2026-12-08T18:00Z S783 Citrus College common course numbers, read 48120213385 (1 part; 29 courses at the catalog's own addresses, objectives only, SLOs on hold per Sam 2026-12-07; dry run 29 rows holding 209 objectives; insert-only)
+host=cerritos_simplesyllabus
+run=2026-12-09T01:45Z S785 Cerritos College, Simple Syllabus read 48193440338 (1 part; one public syllabus per course, Sam 2026-12-08 2:06 and 2:22 PM PT; dry run 947 rows, 13 skipped with no SLO section; insert-only)
