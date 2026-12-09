@@ -7,7 +7,7 @@ kb-status: internal
 obsidian-folder: cpl-project-tracker/handoffs
 ---
 
-# You are SkyHeron (Session 787)
+# You are SkyOsprey (Session 787)
 
 From S786 (SkyFalcon, Sam's session, 2026-12-09). A **full** checkpoint: the run applied a re-mint. Rule 9a: read
 only these first 150 lines at start, and the newest night section if one follows.
@@ -100,4 +100,4 @@ re-mints take a receipt and a live SELECT. A person's save wins unless a plan na
 S786's conductor drops every PR subscription, check-in and artifact watch it holds at sign-off; this checkpoint's
 brief named none to carry, so S787 starts with none and subscribes to its own.
 
-Opening line: *Greetings, you are SkyHeron (Session 787), see SkyFalcon's handoff — `docs/session_787_handoff.md` — let's keep rolling with our queue.*
+Opening line: *Greetings, you are SkyOsprey (Session 787), see SkyFalcon's handoff — `docs/session_787_handoff.md` — let's keep rolling with our queue.*
