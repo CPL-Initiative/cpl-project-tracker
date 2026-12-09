@@ -4,12 +4,12 @@
  "shape": "certificate",
  "title": "Accounting",
  "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
- "source_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=86",
+ "source_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=85",
  "record_shape": 6,
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 10096,
+  "input_tokens": 10890,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 10096,
-    "output_tokens": 1157,
+    "input_tokens": 10890,
+    "output_tokens": 1212,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,17 +30,17 @@
     "model": null
    }
   ],
-  "output_tokens": 1157,
+  "output_tokens": 1212,
   "output_tokens_details": {
-   "thinking_tokens": 239
+   "thinking_tokens": 268
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.06352,
- "ms": 9494,
- "seconds": 10.1,
+ "cost_usd": 0.0678,
+ "ms": 10617,
+ "seconds": 17.9,
  "parts": null,
  "error": null,
  "score": {
@@ -218,12 +218,27 @@
   "course_outcomes": [],
   "missing_explained": [],
   "notes": [
-   "Catalog prints codes without a space (e.g. ACCT1); these match closed-list codes such as ACCT 1, so none is marked as a catalog addition.",
-   "The identical Student Learning Outcomes list is printed under both the certificate and the A.S.; recorded from the certificate section.",
-   "Careers in the A.S. section (accounting manager, internal auditor, etc.) belong to the degree and were not recorded for this certificate.",
-   "Printed course units sum to the stated 31.5 units."
+   "The certificate section prints its own Student Learning Outcomes list. It is identical to the one printed for the Accounting A.S.",
+   "The closed list stores no units for BCA33. The catalog prints 3 units for it in the certificate section.",
+   "The listed course units sum to 31.5, matching the printed certificate total.",
+   "The career titles printed on page 87 (accounting manager, internal auditor, etc.) belong to the A.S. section and are not recorded here.",
+   "GNBUS10 and GNBUS18 appear only in the A.S. section, so they are not recorded for this certificate."
   ]
  },
- "extracted_run": "39006340803",
- "catalog_year": "2026-2027"
+ "extracted_run": "48270090435",
+ "catalog_year": "2026-2027",
+ "source_sha": "8d83cc621cc347e5",
+ "source_codes": [
+  "ACCT1",
+  "ACCT2",
+  "ACCT3",
+  "ACCT50",
+  "ACCT6",
+  "ACCT9",
+  "BCA15",
+  "BCA20",
+  "BCA33",
+  "GNBUS56"
+ ],
+ "source_coverage": 1.0
 }

@@ -4,12 +4,12 @@
  "shape": "certificate",
  "title": "Entrepreneurship",
  "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
- "source_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=117",
+ "source_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=116",
  "record_shape": 6,
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 12077,
+  "input_tokens": 11190,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 12077,
-    "output_tokens": 1302,
+    "input_tokens": 11190,
+    "output_tokens": 1220,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,17 +30,17 @@
     "model": null
    }
   ],
-  "output_tokens": 1302,
+  "output_tokens": 1220,
   "output_tokens_details": {
-   "thinking_tokens": 369
+   "thinking_tokens": 281
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.07435,
- "ms": 10529,
- "seconds": 11.1,
+ "cost_usd": 0.06916,
+ "ms": 10282,
+ "seconds": 10.5,
  "parts": null,
  "error": null,
  "score": {
@@ -230,11 +230,25 @@
   "course_outcomes": [],
   "missing_explained": [],
   "notes": [
-   "Codes are printed without a space in the catalog (e.g., ACCT50); they match the closed list codes (ACCT 50, etc.).",
-   "The description refers once to the 'Entrepreneurship Certificate of Completion' although the award is headed Certificate of Achievement; reviewer may wish to check.",
-   "Choosing ACCT6 (4 units) in the elective block would bring the total to 16 units, above the printed 15-unit total; the catalog prints 15 units."
+   "Codes are printed without a space between subject and number (e.g., ACCT50); recorded as printed. They match closed-list codes (ACCT 50 etc.).",
+   "The description calls the award 'Entrepreneurship Certificate of Completion' in one sentence, though the section heading and award line say Certificate of Achievement.",
+   "Printed total is 15 units; choosing ACCT6 (4 units) in the elective block would yield 16 units, above the printed total and the award's under-16 unit range."
   ]
  },
- "extracted_run": "39006340803",
- "catalog_year": "2026-2027"
+ "extracted_run": "48270090435",
+ "catalog_year": "2026-2027",
+ "source_sha": "fe4bde5f389ac6ad",
+ "source_codes": [
+  "ACCT3",
+  "ACCT50",
+  "ACCT6",
+  "ACCT9",
+  "GNBUS13",
+  "GNBUS18",
+  "GNBUS21",
+  "GNBUS57",
+  "GNBUS58",
+  "GNBUS59"
+ ],
+ "source_coverage": 1.0
 }

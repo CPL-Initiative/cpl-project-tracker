@@ -4,12 +4,12 @@
  "shape": "certificate",
  "title": "Plant Protection",
  "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
- "source_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=97",
+ "source_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=94",
  "record_shape": 6,
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 13138,
+  "input_tokens": 13143,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 13138,
-    "output_tokens": 4577,
+    "input_tokens": 13143,
+    "output_tokens": 4467,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,17 +30,17 @@
     "model": null
    }
   ],
-  "output_tokens": 4577,
+  "output_tokens": 4467,
   "output_tokens_details": {
-   "thinking_tokens": 1260
+   "thinking_tokens": 993
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.14409,
- "ms": 33701,
- "seconds": 34.1,
+ "cost_usd": 0.14191,
+ "ms": 31962,
+ "seconds": 32.4,
  "parts": null,
  "error": null,
  "score": {
@@ -50,20 +50,23 @@
    "listed": 33,
    "share": 0.97,
    "missing": [
-    "BIOL10L"
+    "AG32"
    ],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "BIOLC1000",
+     "listed": "BIOL10L",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 1,
-   "codes": [
-    "BIOLC1000"
-   ],
-   "flagged": [
-    "BIOLC1000"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
@@ -148,77 +151,77 @@
     },
     "courses": [
      {
-      "code": "BIOLC1000",
+      "code": "BIOL C1000",
       "units": 4,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": true
      },
      {
-      "code": "BIOL1",
+      "code": "BIOL 1",
       "units": 5,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "BIOL7",
+      "code": "BIOL 7",
       "units": 5,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "BIOL15",
+      "code": "BIOL 15",
       "units": 4,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "BIOL24",
+      "code": "BIOL 24",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "BIOL25",
+      "code": "BIOL 25",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "CHEM2A",
+      "code": "CHEM 2A",
       "units": 5,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "CHEM2B",
+      "code": "CHEM 2B",
       "units": 4,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "CHEM10",
+      "code": "CHEM 10",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "ECOL10",
+      "code": "ECOL 10",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "ENVHR15",
+      "code": "ENVHR 15",
       "units": 3,
       "units_max": null,
       "alternatives": [],
@@ -237,42 +240,42 @@
     },
     "courses": [
      {
-      "code": "ENVHR10",
+      "code": "ENVHR 10",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "ENVHR11",
+      "code": "ENVHR 11",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "PLSCI12",
+      "code": "PLSCI 12",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "PLSCI21",
+      "code": "PLSCI 21",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "PLSCI22L",
+      "code": "PLSCI 22L",
       "units": 4,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "PLSCI34",
+      "code": "PLSCI 34",
       "units": 3,
       "units_max": null,
       "alternatives": [],
@@ -291,42 +294,42 @@
     },
     "courses": [
      {
-      "code": "ENVHR10",
+      "code": "ENVHR 10",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "PLSCI30",
+      "code": "PLSCI 30",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "PLSCI31",
+      "code": "PLSCI 31",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "PLSCI32",
+      "code": "PLSCI 32",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "PLSCI33",
+      "code": "PLSCI 33",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "PLSCI34",
+      "code": "PLSCI 34",
       "units": 3,
       "units_max": null,
       "alternatives": [],
@@ -345,77 +348,77 @@
     },
     "courses": [
      {
-      "code": "AG40",
+      "code": "AG 40",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "AG42",
+      "code": "AG 42",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "AG45",
+      "code": "AG 45",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "AG45L",
+      "code": "AG 45L",
       "units": 4,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "AG46",
+      "code": "AG 46",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "PLSCI11",
+      "code": "PLSCI 11",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "ENVHR20",
+      "code": "ENVHR 20",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "ENVHR21",
+      "code": "ENVHR 21",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "ENVHR24",
+      "code": "ENVHR 24",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "PLSCI20L",
+      "code": "PLSCI 20L",
       "units": 4,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "PLSCI25",
+      "code": "PLSCI 25",
       "units": 3,
       "units_max": null,
       "alternatives": [],
@@ -429,152 +432,152 @@
     "minimum": 9,
     "option_group": null,
     "stated": {
-     "min": 9,
-     "max": 9
+     "min": null,
+     "max": null
     },
     "courses": [
      {
-      "code": "ENVHR10",
+      "code": "ENVHR 10",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "ENVHR11",
+      "code": "ENVHR 11",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "PLSCI12",
+      "code": "PLSCI 12",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "PLSCI21",
+      "code": "PLSCI 21",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "PLSCI22L",
+      "code": "PLSCI 22L",
       "units": 4,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "PLSCI34",
+      "code": "PLSCI 34",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "PLSCI30",
+      "code": "PLSCI 30",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "PLSCI31",
+      "code": "PLSCI 31",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "PLSCI32",
+      "code": "PLSCI 32",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "PLSCI33",
+      "code": "PLSCI 33",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "AG40",
+      "code": "AG 40",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "AG42",
+      "code": "AG 42",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "AG45",
+      "code": "AG 45",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "AG45L",
+      "code": "AG 45L",
       "units": 4,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "AG46",
+      "code": "AG 46",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "PLSCI11",
+      "code": "PLSCI 11",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "ENVHR20",
+      "code": "ENVHR 20",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "ENVHR21",
+      "code": "ENVHR 21",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "ENVHR24",
+      "code": "ENVHR 24",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "PLSCI20L",
+      "code": "PLSCI 20L",
       "units": 4,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "PLSCI25",
+      "code": "PLSCI 25",
       "units": 3,
       "units_max": null,
       "alternatives": [],
@@ -584,39 +587,74 @@
    },
    {
     "name": "Internship (3 units required)",
-    "rule": "all",
-    "minimum": null,
+    "rule": "choose_units",
+    "minimum": 3,
     "option_group": null,
     "stated": {
      "min": 3,
      "max": 3
     },
-    "courses": [
-     {
-      "code": "AG32",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
+    "courses": []
    }
   ],
   "course_outcomes": [],
   "missing_explained": [
    {
     "code": "BIOL 10L",
-    "why": "not in the text"
+    "why": "not in the text; the Physical & Biological Sciences list prints BIOLC1000 Introduction to Biology with Lab instead"
+   },
+   {
+    "code": "AG 32",
+    "why": "the Internship (3 units required) line is cut off before any course is printed; AG32 Internship appears only in other certificates' sections"
    }
   ],
   "notes": [
-   "The catalog prints codes without a space (e.g. BIOL1); these were matched to the closed list's spaced codes (BIOL 1). BIOLC1000 has no match in the closed list and is marked as a catalog addition.",
-   "The Electives block (9 units) prints no course list of its own; it says 'Select 9 units of additional courses listed above from Crop Health, Pest Management Systems & Methods, or Production Systems.' The block lists the union of those three blocks' courses, each once. Presumably a course cannot count both in its own block and as an elective; reviewer should check.",
-   "ENVHR10 and PLSCI34 appear in both Crop Health and Pest Management Systems & Methods blocks, as printed.",
-   "Block totals as printed sum to 45 units (12+9+6+6+9+3), matching the stated 45-unit total.",
-   "Certificate courses must be completed with a 2.0 GPA or better; DPR also requires 24 months of documented work experience for PCA exam eligibility (not a course requirement)."
+   "The catalog text ends mid-line at 'Internship (3 units required) ..........'; the course(s) under that heading are not printed. AG 32 Internship is likely the course, but it is not placed because the text does not show it. Reviewer should check the full page.",
+   "The Electives block says 'Select 9 units of additional courses listed above from Crop Health, Pest Management Systems & Methods, or Production Systems'; its course list is the union of those three blocks (deduplicated), and courses used to satisfy those blocks presumably cannot count again ('additional').",
+   "ENVHR 10 and PLSCI 34 each appear in both Crop Health and Pest Management Systems & Methods.",
+   "BIOLC1000 (written BIOL C1000) is not in the closed list and is recorded as a catalog addition.",
+   "Block totals 12+9+6+6+9+3 = 45, matching the printed 45 units.",
+   "Courses must be completed with a 2.0 grade point average or better. PCA exam also requires 24 months of technical work experience (not a course requirement).",
+   "Codes are printed without spaces in the catalog (e.g., BIOL1, PLSCI22L); recorded with a space between subject and number."
   ]
  },
- "extracted_run": "39006340803",
- "catalog_year": "2026-2027"
+ "extracted_run": "48270090435",
+ "catalog_year": "2026-2027",
+ "source_sha": "60c67f3eadbff554",
+ "source_codes": [
+  "AG32",
+  "AG40",
+  "AG42",
+  "AG45",
+  "AG45L",
+  "AG46",
+  "BIOL1",
+  "BIOL10L",
+  "BIOL15",
+  "BIOL24",
+  "BIOL25",
+  "BIOL7",
+  "CHEM10",
+  "CHEM2A",
+  "CHEM2B",
+  "ECOL10",
+  "ENVHR10",
+  "ENVHR11",
+  "ENVHR15",
+  "ENVHR20",
+  "ENVHR21",
+  "ENVHR24",
+  "PLSCI11",
+  "PLSCI12",
+  "PLSCI20L",
+  "PLSCI21",
+  "PLSCI22L",
+  "PLSCI25",
+  "PLSCI30",
+  "PLSCI31",
+  "PLSCI32",
+  "PLSCI33",
+  "PLSCI34"
+ ],
+ "source_coverage": 1.0
 }

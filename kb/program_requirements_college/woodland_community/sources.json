@@ -66,10 +66,11 @@
    ],
    "extractor": "pypdf",
    "heading_named": true,
-   "text_sha": "ee46387b9c3f3611"
+   "text_sha": "37787da240b9a687"
   },
   "listed": 20,
-  "text_chars": 16000
+  "text_chars": 16000,
+  "text_truncated": true
  },
  {
   "control_number": "18868",
@@ -98,10 +99,11 @@
    ],
    "extractor": "pypdf",
    "heading_named": true,
-   "text_sha": "86d06de4106b1651"
+   "text_sha": "c887f9182f09fee2"
   },
   "listed": 5,
-  "text_chars": 10820
+  "text_chars": 10830,
+  "text_truncated": false
  },
  {
   "control_number": "18869",
@@ -139,7 +141,8 @@
    "text_sha": "8d83cc621cc347e5"
   },
   "listed": 10,
-  "text_chars": 11726
+  "text_chars": 11732,
+  "text_truncated": false
  },
  {
   "control_number": "18877",
@@ -299,10 +302,11 @@
    ],
    "extractor": "pypdf",
    "heading_named": true,
-   "text_sha": "f43bacb417d9e200"
+   "text_sha": "fb723d7377f7352d"
   },
   "listed": 15,
-  "text_chars": 16000
+  "text_chars": 16000,
+  "text_truncated": true
  },
  {
   "control_number": "19215",
@@ -465,7 +469,8 @@
    "text_sha": "945449f557f49243"
   },
   "listed": 10,
-  "text_chars": 13557
+  "text_chars": 13557,
+  "text_truncated": false
  },
  {
   "control_number": "19230",
@@ -736,10 +741,11 @@
    ],
    "extractor": "pypdf",
    "heading_named": true,
-   "text_sha": "a0961a6c9cb9bc2e"
+   "text_sha": "a2fb71f402aebbfc"
   },
   "listed": 12,
-  "text_chars": 16000
+  "text_chars": 16000,
+  "text_truncated": true
  },
  {
   "control_number": "32288",
@@ -771,10 +777,11 @@
    ],
    "extractor": "pypdf",
    "heading_named": true,
-   "text_sha": "4a2bc2a4bdcdc54d"
+   "text_sha": "c08f07f61184979c"
   },
   "listed": 7,
-  "text_chars": 13263
+  "text_chars": 13268,
+  "text_truncated": false
  },
  {
   "control_number": "32322",
@@ -1296,10 +1303,11 @@
    ],
    "extractor": "pypdf",
    "heading_named": true,
-   "text_sha": "63cab38723ee8922"
+   "text_sha": "384a672954427fc1"
   },
   "listed": 12,
-  "text_chars": 13001
+  "text_chars": 13015,
+  "text_truncated": false
  },
  {
   "control_number": "35568",
@@ -1515,10 +1523,11 @@
    ],
    "extractor": "pypdf",
    "heading_named": true,
-   "text_sha": "22a6344933680e8a"
+   "text_sha": "856e708e0aced4fc"
   },
   "listed": 13,
-  "text_chars": 4256
+  "text_chars": 4260,
+  "text_truncated": false
  },
  {
   "control_number": "35956",
@@ -1611,10 +1620,11 @@
    ],
    "extractor": "pypdf",
    "heading_named": true,
-   "text_sha": "24f33f163d4a1aee"
+   "text_sha": "60c67f3eadbff554"
   },
   "listed": 33,
-  "text_chars": 16000
+  "text_chars": 16000,
+  "text_truncated": true
  },
  {
   "control_number": "35962",
@@ -1903,10 +1913,11 @@
    ],
    "extractor": "pypdf",
    "heading_named": true,
-   "text_sha": "4b4619901e52e855"
+   "text_sha": "5bf4e35006ecd982"
   },
   "listed": 3,
-  "text_chars": 4449
+  "text_chars": 4450,
+  "text_truncated": false
  },
  {
   "control_number": "38284",
@@ -1932,10 +1943,11 @@
    ],
    "extractor": "pypdf",
    "heading_named": true,
-   "text_sha": "5c5f27cfd6edcd28"
+   "text_sha": "5c40671bbea52d3a"
   },
   "listed": 3,
-  "text_chars": 4395
+  "text_chars": 4396,
+  "text_truncated": false
  },
  {
   "control_number": "38793",
@@ -1966,10 +1978,11 @@
    ],
    "extractor": "pypdf",
    "heading_named": true,
-   "text_sha": "aad314c7dd46b97d"
+   "text_sha": "e52ee32b68a842c2"
   },
   "listed": 6,
-  "text_chars": 13111
+  "text_chars": 13125,
+  "text_truncated": false
  },
  {
   "control_number": "38794",
@@ -2044,10 +2057,11 @@
    ],
    "extractor": "pypdf",
    "heading_named": true,
-   "text_sha": "63cab38723ee8922"
+   "text_sha": "384a672954427fc1"
   },
   "listed": 7,
-  "text_chars": 13001
+  "text_chars": 13015,
+  "text_truncated": false
  },
  {
   "control_number": "40050",
@@ -2082,10 +2096,11 @@
    ],
    "extractor": "pypdf",
    "heading_named": true,
-   "text_sha": "6318a3cf9872ecd9"
+   "text_sha": "fe4bde5f389ac6ad"
   },
   "listed": 10,
-  "text_chars": 13070
+  "text_chars": 13084,
+  "text_truncated": false
  },
  {
   "control_number": "40082",

@@ -4,12 +4,12 @@
  "shape": "noncredit",
  "title": "Intermediate English Skills",
  "award": "Noncredit program",
- "source_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=157",
+ "source_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=156",
  "record_shape": 6,
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 6739,
+  "input_tokens": 7647,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 6739,
-    "output_tokens": 947,
+    "input_tokens": 7647,
+    "output_tokens": 1022,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,17 +30,17 @@
     "model": null
    }
   ],
-  "output_tokens": 947,
+  "output_tokens": 1022,
   "output_tokens_details": {
-   "thinking_tokens": 295
+   "thinking_tokens": 294
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.0459,
- "ms": 8262,
- "seconds": 8.7,
+ "cost_usd": 0.05103,
+ "ms": 9683,
+ "seconds": 10.7,
  "parts": null,
  "error": null,
  "score": {
@@ -179,11 +179,18 @@
   "course_outcomes": [],
   "missing_explained": [],
   "notes": [
-   "This is a noncredit Certificate of Competency, but the catalog prints only '0 UNITS' / '0 Units' and no hours, so measure is recorded as units with the printed 0 values; no hours were found in the text.",
-   "The catalog prints codes without a space (e.g. 'ESOL540'); these match closed-list codes ESOL 540, ESOL 512 and ESOL 530.",
-   "The preceding section (Foundational English Skills) on the same page also lists ESOL512; it was not read for this record."
+   "The catalog prints this noncredit certificate's total as '0 UNITS' and each course as '0 Units'; no hours are printed, so measure is 'units' and the printed 0 is recorded as total_units. A reviewer may want to confirm the hours elsewhere.",
+   "Catalog prints codes without a space (ESOL540, ESOL512, ESOL530); these match closed-list ESOL 540, ESOL 512, ESOL 530.",
+   "Page 156 contains the Academic Preparedness and Career Development certificate and page 157 the Foundational English Skills certificate; neither was read for this record. The page-156 header line '»Intermediate English Skills (Noncredit Certificate)' appears to be a navigation link, not this section."
   ]
  },
- "extracted_run": "39006340803",
- "catalog_year": "2026-2027"
+ "extracted_run": "48270090435",
+ "catalog_year": "2026-2027",
+ "source_sha": "5c40671bbea52d3a",
+ "source_codes": [
+  "ESOL512",
+  "ESOL530",
+  "ESOL540"
+ ],
+ "source_coverage": 1.0
 }

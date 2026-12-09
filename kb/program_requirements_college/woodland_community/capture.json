@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 69,
  "with_closed_list": 65,
- "started": "2026-11-19T13:04:46Z",
+ "started": "2026-12-09T09:19:49Z",
  "pdf": {
   "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf",
   "access": "ok",
@@ -13,7 +13,7 @@
   "bytes": 7731359,
   "pages_total": 238,
   "error": null,
-  "chars_total": 702008,
+  "chars_total": 702245,
   "pypdf_accepted": 65,
   "sample": [
    "p72: 'TRANSFER TO CSU WITH AN  \\nASSOCIATE DEGREE FOR TRANSFER\\nCalifornia Community Colleges are now offering associate \\ndegrees for transfer (ADT) to the CSU. These may include \\nAssociate in Arts for Transfer (AA-T) or Associate in Science \\nfor T'",
@@ -342,7 +342,7 @@
     "cn_printed": false,
     "titled": true,
     "coverage": 0.857,
-    "opens": "[page 196] MATHEMATICS (AS-T) AS-T: Associate in Science for Transfer This degree is intended for students who wish to transfer to a California State University to complete a Bachelor's Degree in Mathematics. The AS-T "
+    "opens": "[page 196] »Mathematics (AS-T) MATHEMATICS (AS-T) AS-T: Associate in Science for Transfer This degree is intended for students who wish to transfer to a California State University to complete a Bachelor's Degree in M"
    },
    {
     "control_number": "32388",
@@ -940,18 +940,12 @@
     "opens": "[page 91] The Associate of Science in Modern Policing program provides a comprehensive law enforcement model that emphasizes community cooperation, public trust, and impartial enforcement of the law. The program is ba"
    }
   ],
-  "page_checks": {
-   "read": 1,
-   "own_page": 1,
-   "no_own_page": 0,
-   "not_printed": 0
-  },
   "unproven": []
  },
  "loads": 1,
  "pages_listed": 1,
  "pages_answered": 1,
- "seconds": 29.2,
+ "seconds": 35.9,
  "found": 65,
  "by_method": {
   "no_closed_list": 4,
@@ -1012,108 +1006,98 @@
  },
  "would_extract": {
   "against": "kb/program_requirements_college/woodland_community",
-  "kept": 34,
+  "kept": 35,
   "kept_moved": 0,
-  "programs": 17,
+  "programs": 15,
   "list": [
    {
-    "control_number": "19213",
-    "title": "Agriculture Science",
-    "award": "A.S. Degree",
-    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=98",
+    "control_number": "18865",
+    "title": "Environmental Horticulture",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=94",
     "coverage": 1.0,
-    "was_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=98",
-    "was_coverage": 0.778,
+    "was_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=94",
+    "was_coverage": 1.0,
     "was_method": "pdf_pages"
    },
    {
-    "control_number": "19218",
-    "title": "Business Management",
-    "award": "A.S. Degree",
-    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=121",
-    "coverage": 1.0,
-    "was_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=121",
-    "was_coverage": 0.941,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "30714",
-    "title": "Psychology",
-    "award": "A.A- T Degree",
-    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=213",
-    "coverage": 1.0,
-    "was_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=213",
-    "was_coverage": 0.917,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "31402",
-    "title": "Earth Science",
-    "award": "A.S. Degree",
-    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=171",
-    "coverage": 1.0,
-    "was_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=171",
-    "was_coverage": 0.857,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "31433",
-    "title": "Geology",
-    "award": "A.S. T Degree",
-    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=171",
-    "coverage": 1.0,
-    "was_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=171",
-    "was_coverage": 0.667,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "32345",
-    "title": "Mathematics",
-    "award": "A.S. T Degree",
-    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=196",
-    "coverage": 0.857,
-    "was_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=81",
-    "was_coverage": 0.571,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "35369",
-    "title": "Biology",
-    "award": "A.S. T Degree",
-    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=113",
-    "coverage": 1.0,
-    "was_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=113",
-    "was_coverage": 0.9,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "35723",
+    "control_number": "18868",
     "title": "Agriculture Business",
-    "award": "A.S. T Degree",
-    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=99",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=94",
     "coverage": 1.0,
-    "was_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=99",
-    "was_coverage": 0.923,
+    "was_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=94",
+    "was_coverage": 1.0,
     "was_method": "pdf_pages"
    },
    {
-    "control_number": "35733",
-    "title": "Economics",
+    "control_number": "18869",
+    "title": "Accounting",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=85",
+    "coverage": 1.0,
+    "was_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=85",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "19214",
+    "title": "Environmental Horticulture",
+    "award": "A.S. Degree",
+    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=94",
+    "coverage": 1.0,
+    "was_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=94",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "19229",
+    "title": "Chemical Dependency Counselor",
+    "award": "A.S. Degree",
+    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=181",
+    "coverage": 1.0,
+    "was_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=181",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "32248",
+    "title": "Sustainable Agriculture",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=94",
+    "coverage": 1.0,
+    "was_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=94",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "32288",
+    "title": "Early Childhood Education",
+    "award": "A.S. T Degree",
+    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=141",
+    "coverage": 1.0,
+    "was_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=141",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "35518",
+    "title": "Executive Administrative Assistant",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=116",
+    "coverage": 1.0,
+    "was_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=116",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "35743",
+    "title": "Social Justice Studies",
     "award": "A.A- T Degree",
-    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=148",
+    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=189",
     "coverage": 1.0,
-    "was_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=148",
-    "was_coverage": 0.8,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "35956",
-    "title": "Chemistry",
-    "award": "A.S. T Degree",
-    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=127",
-    "coverage": 1.0,
-    "was_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=127",
-    "was_coverage": 0.75,
+    "was_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=189",
+    "was_coverage": 1.0,
     "was_method": "pdf_pages"
    },
    {
@@ -1122,144 +1106,9 @@
     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=94",
     "coverage": 1.0,
-    "was_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=97",
-    "was_coverage": 0.97,
+    "was_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=94",
+    "was_coverage": 1.0,
     "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "35962",
-    "title": "Political Science",
-    "award": "A.A- T Degree",
-    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=211",
-    "coverage": 1.0,
-    "was_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=211",
-    "was_coverage": 0.909,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "36606",
-    "title": "Child and Adolescent Development",
-    "award": "A.A- T Degree",
-    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=191",
-    "coverage": 1.0,
-    "was_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=191",
-    "was_coverage": 0.889,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "36655",
-    "title": "Law, Public Policy, and Society",
-    "award": "A.A- T Degree",
-    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=193",
-    "coverage": 1.0,
-    "was_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=193",
-    "was_coverage": 0.913,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "38794",
-    "title": "Business Management",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=116",
-    "coverage": 1.0,
-    "was_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=118",
-    "was_coverage": 0.933,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "41416",
-    "title": "Business Administration 2.0",
-    "award": "A.S. T Degree",
-    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=120",
-    "coverage": 1.0,
-    "was_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=120",
-    "was_coverage": 0.667,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "43104",
-    "title": "Social Work and Human Services",
-    "award": "A.A- T Degree",
-    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=180",
-    "coverage": 1.0,
-    "was_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=180",
-    "was_coverage": 0.812,
-    "was_method": "pdf_pages"
-   }
-  ],
-  "held_worse_window": [],
-  "held_no_gain": [
-   {
-    "control_number": "18865",
-    "title": "Environmental Horticulture",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=94",
-    "coverage": 1.0,
-    "was_coverage": 1.0
-   },
-   {
-    "control_number": "18868",
-    "title": "Agriculture Business",
-    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=94",
-    "coverage": 1.0,
-    "was_coverage": 1.0
-   },
-   {
-    "control_number": "18869",
-    "title": "Accounting",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=85",
-    "coverage": 1.0,
-    "was_coverage": 1.0
-   },
-   {
-    "control_number": "19214",
-    "title": "Environmental Horticulture",
-    "award": "A.S. Degree",
-    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=94",
-    "coverage": 1.0,
-    "was_coverage": 1.0
-   },
-   {
-    "control_number": "19229",
-    "title": "Chemical Dependency Counselor",
-    "award": "A.S. Degree",
-    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=181",
-    "coverage": 1.0,
-    "was_coverage": 1.0
-   },
-   {
-    "control_number": "32248",
-    "title": "Sustainable Agriculture",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=94",
-    "coverage": 1.0,
-    "was_coverage": 1.0
-   },
-   {
-    "control_number": "32288",
-    "title": "Early Childhood Education",
-    "award": "A.S. T Degree",
-    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=141",
-    "coverage": 1.0,
-    "was_coverage": 1.0
-   },
-   {
-    "control_number": "35518",
-    "title": "Executive Administrative Assistant",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=116",
-    "coverage": 1.0,
-    "was_coverage": 1.0
-   },
-   {
-    "control_number": "35743",
-    "title": "Social Justice Studies",
-    "award": "A.A- T Degree",
-    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=189",
-    "coverage": 1.0,
-    "was_coverage": 1.0
    },
    {
     "control_number": "38283",
@@ -1267,7 +1116,9 @@
     "award": "Noncredit program",
     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=156",
     "coverage": 1.0,
-    "was_coverage": 1.0
+    "was_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=156",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
    },
    {
     "control_number": "38284",
@@ -1275,7 +1126,9 @@
     "award": "Noncredit program",
     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=156",
     "coverage": 1.0,
-    "was_coverage": 1.0
+    "was_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=156",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
    },
    {
     "control_number": "38793",
@@ -1283,7 +1136,9 @@
     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=116",
     "coverage": 1.0,
-    "was_coverage": 1.0
+    "was_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=116",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
    },
    {
     "control_number": "38835",
@@ -1291,7 +1146,9 @@
     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=116",
     "coverage": 1.0,
-    "was_coverage": 1.0
+    "was_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=116",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
    },
    {
     "control_number": "40050",
@@ -1299,52 +1156,195 @@
     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
     "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=116",
     "coverage": 1.0,
+    "was_url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=116",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   }
+  ],
+  "held_worse_window": [],
+  "held_no_gain": [
+   {
+    "control_number": "19213",
+    "title": "Agriculture Science",
+    "award": "A.S. Degree",
+    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=98",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "19218",
+    "title": "Business Management",
+    "award": "A.S. Degree",
+    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=121",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "30714",
+    "title": "Psychology",
+    "award": "A.A- T Degree",
+    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=213",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "31402",
+    "title": "Earth Science",
+    "award": "A.S. Degree",
+    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=171",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "31433",
+    "title": "Geology",
+    "award": "A.S. T Degree",
+    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=171",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "32345",
+    "title": "Mathematics",
+    "award": "A.S. T Degree",
+    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=196",
+    "coverage": 0.857,
+    "was_coverage": 0.857
+   },
+   {
+    "control_number": "35369",
+    "title": "Biology",
+    "award": "A.S. T Degree",
+    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=113",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "35723",
+    "title": "Agriculture Business",
+    "award": "A.S. T Degree",
+    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=99",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "35733",
+    "title": "Economics",
+    "award": "A.A- T Degree",
+    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=148",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "35962",
+    "title": "Political Science",
+    "award": "A.A- T Degree",
+    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=211",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "36606",
+    "title": "Child and Adolescent Development",
+    "award": "A.A- T Degree",
+    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=191",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "36655",
+    "title": "Law, Public Policy, and Society",
+    "award": "A.A- T Degree",
+    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=193",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "38794",
+    "title": "Business Management",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=116",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "41416",
+    "title": "Business Administration 2.0",
+    "award": "A.S. T Degree",
+    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=120",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "43104",
+    "title": "Social Work and Human Services",
+    "award": "A.A- T Degree",
+    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=180",
+    "coverage": 1.0,
     "was_coverage": 1.0
    }
   ],
   "held_opens_on_list": [],
+  "only": [
+   "18865",
+   "18868",
+   "18869",
+   "19214",
+   "19229",
+   "32248",
+   "32288",
+   "35518",
+   "35743",
+   "35961",
+   "38283",
+   "38284",
+   "38793",
+   "38835",
+   "40050"
+  ],
+  "not_named": [],
   "refused_passing": [],
   "forced_unbound": []
  },
  "fingerprints": {
   "18865": {
-   "sha256": "366a64ffe3a11cbd1b181ab211654c6f4f29f208273fecd96df65a13d30fca55",
+   "sha256": "56191783d87d459f5d77286cfa293634fabfb9f76c19125311f799157f473584",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=94"
   },
   "18868": {
-   "sha256": "d8b1308664ce179889d1841879a4820ec51d3f07856a208c50a288b5d6f7cb40",
+   "sha256": "2c4695c77df2ea36beb125643263516152265d7818413fa07675815bebb5ded3",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=94"
   },
   "18869": {
-   "sha256": "6ae119219b4e00cf489362c8bb6326448602b27aa178f248c738f6afbfa0acdf",
+   "sha256": "db4cd2cdde29588390f4cbd995d367467f36e4db1dff89ceada244628ba9b259",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=85"
   },
   "18877": {
-   "sha256": "e15e7b46991501492b77ee3bb3b08bb1cd215d9c9d8153746f536364649b74d8",
+   "sha256": "4048569b26769c291e0a414b2bbd5c27a8c9df122d3a51a58c0c73cdb5692bae",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=139"
   },
   "18881": {
-   "sha256": "f0fdf6abb4f432b7d56e9132142d318013e78f4b857450114859db8be1d35d68",
+   "sha256": "ee0a506c6b83edca4cb73152658d893b156e600da2c138e3313384ee5c5d34d1",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=178"
   },
   "19213": {
-   "sha256": "3b28101b03730b013a1bf4ac83c17111b330db0ecf21450a9efd4a39fa01c413",
+   "sha256": "108ca2fff32a9368f4ab2db694357c03104bd5c56865333efc48491b42ae3b75",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=98"
   },
   "19214": {
-   "sha256": "a673766d342e1346a9eb00b794cb3c0e54ba8321fee86020664b7c4c79f4d609",
+   "sha256": "8f813d1935dd9dde85391cb275a9070669b6d9e0116769b2e83c94706ee4d803",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=94"
   },
   "19215": {
-   "sha256": "55d63eb3d6f72883b9a05ff9d87cc5173243dc31ab988a3b93360f5bf91d6a2d",
+   "sha256": "3fd94e14e10f4a896877d2fb40b43847a6cf37a96159f1f02bee748361a6f13f",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=87"
   },
   "19218": {
-   "sha256": "ae7851c117012efae913dd7323c3340f6a3a93be5d469eafb75859d0ee173271",
+   "sha256": "088a6ba1b7cc586538d8633568554242dd8b8888385f723f5f581c808bc31865",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=121"
   },
   "19224": {
-   "sha256": "7a52fd72eb9c114205cbd159138fd07f688b404daf99d131891568c3162fc94c",
+   "sha256": "98a859672712754d89d1af9646742ac63c16d1b27a633298f9645e482e3f3e61",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=142"
   },
   "19229": {
@@ -1352,143 +1352,143 @@
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=181"
   },
   "19230": {
-   "sha256": "2521f75d5ba15e4d221b98b61aa344f3164472afde73fc87fcae3f1eab51f19e",
+   "sha256": "874e2149a376e2ec5dfc36184cfe5f75dcb3028c82832aa4c03400d221e49f3e",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=91"
   },
   "19449": {
-   "sha256": "981b2f03ed2bcdd65ca9707930855c4473afd8352bfbaad0e291fbe72fa5d83e",
+   "sha256": "ee5ec976b99dacc48a4dab64c4524c7700308ad242b2e08a5de92f187f35e2bd",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=179"
   },
   "30714": {
-   "sha256": "ca53a3a6692444101bea107d7d3d1258adce28f3b03d78afab83779c01706d74",
+   "sha256": "157494e32bcb7ace3406abc0ae3fe9705cff2c70a70eef7009ec68cb092fd1b5",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=213"
   },
   "31402": {
-   "sha256": "903db9ed8539d79aa82e62452e8d0f6037a9c00a759586526c14b15d678befef",
+   "sha256": "9b4e543622732c5eae021ee04691e3a1a0831a53693f5b403efed5ba8e6247ae",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=171"
   },
   "31433": {
-   "sha256": "41814d17e1112d271742dca42e23ab930360202eb8844a7da1dccb055047c99e",
+   "sha256": "99b594559c2fd1bf068e01b9c285982cca0bfdcf7d714cd634a679901adb444b",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=171"
   },
   "32164": {
-   "sha256": "5ca07ba358c8c4430a69b12710d527694b2cfbe0e09f8787a3ee001540ffa84a",
+   "sha256": "9154d07b90c2101adc84e1469a6e46926c0fc9c7f037efd9c21afd3a72741682",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=217"
   },
   "32248": {
-   "sha256": "80c836c81a9ef15e5f262b19813827644eb8c5f822d09e62811b147d809b62ce",
+   "sha256": "7c584851d4866c2bba986dbe06bc95ebe98b147e325ac311c954f36e2062d751",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=94"
   },
   "32288": {
-   "sha256": "1586dc2e7922435c32506fc58c9edadc52f39e9a3a2eb5c496ee46e6f4778e37",
+   "sha256": "b591f64bfddd0a0d5e92f29d6b0bb877618469ed72f2f86595ce470f28d59c4c",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=141"
   },
   "32322": {
-   "sha256": "ba30871e00d4ab66be56ffe9fe59ac9bdf210ba218a553391801b653ebdfefa5",
+   "sha256": "b2acc8c718c847da169f8bb4fcaeb4f7fbeed16cff007c2a10888895a471fd0a",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=175"
   },
   "32340": {
-   "sha256": "886d7121d8189964051efccd611ac8189a045cde5f8495f1467d656810345e88",
+   "sha256": "d5e7c06c0b1e60116226ab92bc5ac2b4d5f9313720249e5a8bc1e7c9ba356e55",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=152"
   },
   "32345": {
-   "sha256": "ddbee4d53e5a633c16788f08c941ff08cf5c7e82438c70b0bae3cabf6a97195b",
+   "sha256": "703dd8b6bf2ce6268754ddc3b733befe0572789d529717e2258921463ab42541",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=196"
   },
   "32388": {
-   "sha256": "4e41bf0b39261732706b8132ba3eba12f93a782753bd5e70861db4e9a014c3a7",
+   "sha256": "cbb6633fdcdbd16bea31d9815729b26d8479c1bd053fb1e217a993bb4553b180",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=90"
   },
   "33252": {
-   "sha256": "6efc747e981503d528d9983863a1f9f9736e1caa672307afa762a920d0c2ec06",
+   "sha256": "516578970ce8e122ef155f31c6141e796483aadc7585e777515715d645e727d2",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=163"
   },
   "35089": {
-   "sha256": "90d29360a3b36ccab98d48eeba41b7110613941e4b92165be1dc2b14cbc1472c",
+   "sha256": "d9b9a2a7758a33013cef23937588ade79596d14a3bc88f6887673c19b827acf0",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=167"
   },
   "35279": {
-   "sha256": "11f256b0b2ed52f685b3bd50ef7f647bb499aaa69ee3eddc6bfbabbd3e9551d5",
+   "sha256": "553ba53fddd94ee124d72ee494aa8d6b359c326ddba10e25b26c0420e1aea7a3",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=224"
   },
   "35333": {
-   "sha256": "923f3f8d9bb893c98f0bfd20a65daf1e97b491fb0d67c7601a4b17d477495d6f",
+   "sha256": "92793661a91c820f30e4e790f0bc99023e7f1cf1b2a85db1221d54376358c540",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=133"
   },
   "35343": {
-   "sha256": "e7f04b50a90c32a2fd0bc2863cf868d9440688bea0edee7722c2dd4342175ec6",
+   "sha256": "7d3afba199f6ab83a10e771698d2645016887def4f71d36867c088e9991b589f",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=138"
   },
   "35369": {
-   "sha256": "86f041633b964a366dd3d64f6bd6ece7f6b335a3865550214e002705f91430dd",
+   "sha256": "a6b19227b308172734645a7278e4147b25f255642150f474ac8fd0278f47e508",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=113"
   },
   "35370": {
-   "sha256": "1dfa9a4ccc0990b0e4075d7210ed5aa7217a32770606e3b79d0ef9fcde1a876f",
+   "sha256": "c3de90eea48c8b864381eda02785f071274c27e3eaef9a78eb04b9ab1b98daa8",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=108"
   },
   "35387": {
-   "sha256": "923f3f8d9bb893c98f0bfd20a65daf1e97b491fb0d67c7601a4b17d477495d6f",
+   "sha256": "92793661a91c820f30e4e790f0bc99023e7f1cf1b2a85db1221d54376358c540",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=133"
   },
   "35438": {
-   "sha256": "f516c87cd8ee3ef835c368819ccc9a83db0753be1fa1049c23648dfc96fdbe33",
+   "sha256": "72d8482ae41c9c034c3fb10be373c109f231623e055a9c595eea77aab7c9159c",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=133"
   },
   "35518": {
-   "sha256": "b665d3fd9c4b96145d497c02f6fcf4385f78ea66d50259cc9c0618b4739af94c",
+   "sha256": "850c955591a69f6056cb9b69d5e4c453510b40a7328e476700266137993edd1e",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=116"
   },
   "35568": {
-   "sha256": "623edae6377356b0f47f8f1e9331e4ff0e34a9123b298eb1654c3d25b35d35d0",
+   "sha256": "21f197be007f661f57eadf78dc0ca1f6e275cbae746618886f91a62762569d5c",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=100"
   },
   "35722": {
-   "sha256": "01d76d061fd6d0dad30740eacecf877f769cb417397f7021ec702d6eb53da0bd",
+   "sha256": "200c748db24e5f71729ab28d05e0c4cb9d7c6feede889450b98c789c8e5725d6",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=100"
   },
   "35723": {
-   "sha256": "98fcbb495d89745533a124abadd3b289eac5ee63307e5f38fd968ad788719c51",
+   "sha256": "f80bdb355825510f31b977a2d700b8c195db4ae2dade6ff41d66c89ca2003291",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=99"
   },
   "35733": {
-   "sha256": "a943d8b18328cc923ad29abc76dc76def9a71c94e60dd7bb43e57d02000f6b3a",
+   "sha256": "9e20ffcdf89c566d21a9430da6015fcf1fdc6cff682a878652760c27a34f1a23",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=148"
   },
   "35736": {
-   "sha256": "d37513d80311629c125813e93663d8cfdfad199afc295ed9f29501ef91c721ab",
+   "sha256": "8047300bd0259a6513e754bf2be2708427013ae90dfd4229c7fb69f5dedacfe0",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=204"
   },
   "35743": {
-   "sha256": "f12fe14b397cd2c8d583153cd4ffeb5659452cbf837b8bc646989df54080344b",
+   "sha256": "7d1ecc85694155379d195b51e151a51e1452a7da1dbc6228efb3fd89f6a5a67a",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=189"
   },
   "35956": {
-   "sha256": "6b50cb2d7549d7aa67e95e77437d4858f5b49ace4e3a1c8e57c9fe72ebf3cf95",
+   "sha256": "6c96d0bf017b28a2003896d8f1ebde3c6762e6f634558366aa6f209ef83ba28b",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=127"
   },
   "35961": {
-   "sha256": "1e3af298af56e5a4863aaa2e58005caee5655e675d025fc31d1b3019528d1689",
+   "sha256": "d61950c1a368e94263661c4e41b61babdabb66d366fc1ad25ea8c92c52340958",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=94"
   },
   "35962": {
-   "sha256": "eab7849c834fb1a8c7de966f8bc7b07a303c7dfda489a3340386231fe1c67f8b",
+   "sha256": "5fc318115e4d046ec126f7c9c57fecd5564e1c4b8d3008b79054495a87364552",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=211"
   },
   "36036": {
-   "sha256": "f7c73b0df5fc17c41284be7c125c03890e70aefa3ff54f4fdb9cd395606148a9",
+   "sha256": "02ed36fd19437b2c98d3ab9e22799146725efda4a6f337416dafe564b75b9fb9",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=224"
   },
   "36606": {
-   "sha256": "02e6708b9408797e6724c1efe812f39624092a16194e094a8e80e613d4b090cf",
+   "sha256": "023adac0192e7c8c36e59a3df7f633df70db93de73292060a04e9920445558e0",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=191"
   },
   "36655": {
-   "sha256": "ffa0e212347cbbcb15da42fd449c1dc2c2e693244f3150b0a299de66254c8569",
+   "sha256": "b3ccdfa9cba84152528ac0e5365700b458da9acd1ff89c03d692d5456b73bc2b",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=193"
   },
   "37287": {
-   "sha256": "ca69694ab53948dceaebd3288fbcaa9976cc464ec55f63460f9908cf3fa98312",
+   "sha256": "0d59b272d2c8354e8c8fa9986b3e2311375d8a88f6174751198855fef2c753f6",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=164"
   },
   "37804": {
@@ -1496,59 +1496,59 @@
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=116"
   },
   "38282": {
-   "sha256": "415a96fccff409a2f285627b519d323950fe7fb42de8216e61828fa83c0c3c24",
+   "sha256": "70c1758d6c8599a2d0e41482e889de832d13d3869680209eee2346e46ec88770",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=156"
   },
   "38283": {
-   "sha256": "5417fe3d7d255ca6fde60e5d9ca755c50973c849469c64376395d543cf5d4d0b",
+   "sha256": "d9b5cca433559a0f2dcbbaff680be8a15121913a2eaf71405edc014045926a08",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=156"
   },
   "38284": {
-   "sha256": "9724399db69836e667cb3c51622defe0e3aa391980ecadd194bdadafaec1d046",
+   "sha256": "02cfc9e287d45b9cb5cb457a86493127ef0eb931bc7319d1ac18f42a1420ad48",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=156"
   },
   "38793": {
-   "sha256": "bf74e040155ff44a9aae54e59bde95593dbf1d5e69e611007c2941db79789405",
+   "sha256": "dd9af66718e3b18b575848d44025d72aa80024e99ca8e6c36f794d3afac411f1",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=116"
   },
   "38794": {
-   "sha256": "bf74e040155ff44a9aae54e59bde95593dbf1d5e69e611007c2941db79789405",
+   "sha256": "dd9af66718e3b18b575848d44025d72aa80024e99ca8e6c36f794d3afac411f1",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=116"
   },
   "38835": {
-   "sha256": "b665d3fd9c4b96145d497c02f6fcf4385f78ea66d50259cc9c0618b4739af94c",
+   "sha256": "850c955591a69f6056cb9b69d5e4c453510b40a7328e476700266137993edd1e",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=116"
   },
   "40050": {
-   "sha256": "d56178cb0717637ed183ae1629928a444b21f1e6c9c5decb7058a2b7111731c2",
+   "sha256": "4d09fff4d38556bc42b5d508bad3ba849014de4d0a1bba1e1cea7a684affb909",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=116"
   },
   "40082": {
-   "sha256": "79311cd1a421cf28a7ce42239e0fc664760cec11620537124ee64be1e7bab342",
+   "sha256": "579e609888f11f674157c590e9bd22032d6c8113b965d13b7cf6fb29464cbd6c",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=140"
   },
   "40573": {
-   "sha256": "f3b9e14c5aebf6a08e33acc082c7fb500671057746fee2f8638d0474052e2e04",
+   "sha256": "7dffb8abe440c2655ee02d861713a1456a47b091993a4b8da75f9b7f8d595ea0",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=192"
   },
   "41273": {
-   "sha256": "b951f51b20b65df4d5f41bd9f74c36dce8617a15ac75abbd73d8776ec2f534cb",
+   "sha256": "9256ee95e64a075f432bf2044798801afcb62b11465560cb2b03b5bbb92f37da",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=220"
   },
   "41416": {
-   "sha256": "3eeeebbdf08df95520f197d547dd4c9887719b1711d331d019bb809da67111b5",
+   "sha256": "dc4956b7e25341003afcab8b3f1869d09ca16f2f6bb223057f02cb77e03f3b9f",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=120"
   },
   "42694": {
-   "sha256": "c24e5a79d7d5f281263c00978b65e36121e484117c2cbe0fd3df6b8c7b97df82",
+   "sha256": "872174ccbe3a2c17c9ed77fcd8d1e9a25f592bd7a62e66db376ee654ff6ef857",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=130"
   },
   "43104": {
-   "sha256": "1a1913350f51e2e2b22990a9ce2d1ba0469e938959316ee30652bffe995db189",
+   "sha256": "a7974ac92f0fa1b532919f6572ae0c253d23e1dec3f6a9f1f4f357b9db62ae4c",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=180"
   },
   "43907": {
-   "sha256": "cb1398eea2951c8676b3e19de537637ffefc4ce593780bb66cfbecb1c2ed15d3",
+   "sha256": "4a3519703b0154991ded236d44cee28f9f51c7dcea7f430e641082562a11b356",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=150"
   },
   "44759": {
@@ -1560,13 +1560,18 @@
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=94"
   },
   "46380": {
-   "sha256": "97ad21332566a3fc6856ccab8cf37b4b58558124f2362f516ef283820a5ebd52",
+   "sha256": "28bafcc47adc2968ccb04b5494d1175aecd07c71f8234103ee224fb1b82ad588",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=177"
   },
   "46465": {
-   "sha256": "840a6b0425e062ed1f2c044c45a191bde3ea95aa0e104a6ebe57cc3a37d80633",
+   "sha256": "64fd4707c852217b276bd98d96f882b5941acd5dd057a8d6899d3c02eaf8a717",
    "url": "https://wcc.yccd.edu/wp-content/uploads/2026/06/WCC-Catalog-2026-27.pdf#page=91"
   }
  },
- "run": "44529735880"
+ "staged_from": {
+  "run": "48269412491",
+  "proof": "text sha256 of 65 programs",
+  "pages_loaded": 0
+ },
+ "run": "48270090435"
 }
